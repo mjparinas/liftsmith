@@ -5,6 +5,8 @@ import type { Message } from "@/lib/i18n";
 // src/lib/messageText.ts, which needs only this file. English is the source. {brand} is the app's name.
 
 export const en = {
+  "rmd.commitTitle": "You locked in {time}",
+  "rmd.commitBody": "You locked this in on {day} — the bar is waiting.",
   "rmd.streakOne": "One workout today keeps your {weeks}-week streak.",
   "rmd.streakMany": "{needed} workouts left this week to keep your {weeks}-week streak.",
   "rmd.firstReady": "Your first workout is ready",
@@ -135,6 +137,8 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "rmd.commitTitle": "Reservaste las {time}",
+  "rmd.commitBody": "Lo reservaste el {day}: la barra te espera.",
   "rmd.streakOne": "Un entrenamiento hoy mantiene tu racha de {weeks} semanas.",
   "rmd.streakMany": "Te quedan {needed} entrenamientos esta semana para mantener tu racha de {weeks} semanas.",
   "rmd.firstReady": "Tu primer entrenamiento está listo",
@@ -272,6 +276,8 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "rmd.commitTitle": "Tu as bloqué {time}",
+  "rmd.commitBody": "Tu as bloqué ce créneau {day} — la barre t'attend.",
   "rmd.streakOne": "Une séance aujourd’hui préserve votre série de {weeks} semaines.",
   "rmd.streakMany": "Encore {needed} séances cette semaine pour préserver votre série de {weeks} semaines.",
   "rmd.firstReady": "Votre première séance est prête",
@@ -411,6 +417,8 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "rmd.commitTitle": "Du hast {time} festgelegt",
+  "rmd.commitBody": "Du hast diesen Termin am {day} festgelegt — die Stange wartet.",
   "rmd.streakOne": "Ein Training heute hält deine Serie von {weeks} Wochen.",
   "rmd.streakMany": "Noch {needed} Trainings diese Woche, um deine Serie von {weeks} Wochen zu halten.",
   "rmd.firstReady": "Dein erstes Training ist bereit",
@@ -549,6 +557,8 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "rmd.commitTitle": "Hai fissato le {time}",
+  "rmd.commitBody": "Lo hai fissato {day}: il bilanciere ti aspetta.",
   "rmd.streakOne": "Un allenamento oggi mantiene la tua serie di {weeks} settimane.",
   "rmd.streakMany": "Ancora {needed} allenamenti questa settimana per mantenere la serie di {weeks} settimane.",
   "rmd.firstReady": "Il tuo primo allenamento è pronto",
@@ -685,6 +695,8 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "rmd.commitTitle": "{time}を予約済みです",
+  "rmd.commitBody": "{day}に予約した時間です。バーが待っています。",
   "rmd.streakOne": "今日1回ワークアウトすれば、{weeks}週間の連続記録をキープできます。",
   "rmd.streakMany": "{weeks}週間の連続記録をキープするには、今週あと{needed}回のワークアウトが必要です。",
   "rmd.firstReady": "最初のワークアウトの準備ができました",
@@ -810,6 +822,8 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "rmd.commitTitle": "Você confirmou {time}",
+  "rmd.commitBody": "Você confirmou na {day} — a barra está esperando.",
   "rmd.streakOne": "Um treino hoje mantém sua sequência de {weeks} semanas.",
   "rmd.streakMany": "Faltam {needed} treinos nesta semana para manter sua sequência de {weeks} semanas.",
   "rmd.firstReady": "Seu primeiro treino está pronto",
@@ -963,6 +977,8 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "rmd.commitTitle": "{time} 약속 시간입니다",
+  "rmd.commitBody": "{day}에 잡은 약속이에요 — 바벨이 기다리고 있어요.",
   "rmd.streakOne": "오늘 한 번만 운동하면 {weeks}주 연속 기록이 이어져요.",
   "rmd.streakMany": "{weeks}주 연속 기록을 이어 가려면 이번 주에 운동 {needed}번이 남았어요.",
   "rmd.firstReady": "첫 운동이 준비됐어요",
@@ -1102,6 +1118,8 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "rmd.commitTitle": "{time} için söz verdin",
+  "rmd.commitBody": "{day} günü söz verdin — bar seni bekliyor.",
   "rmd.streakOne": "Bugün bir antrenman {weeks} haftalık serini korur.",
   "rmd.streakMany": "{weeks} haftalık serini korumak için bu hafta {needed} antrenman kaldı.",
   "rmd.firstReady": "İlk antrenmanın hazır",
@@ -1257,6 +1275,8 @@ export const tr: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "rmd.commitTitle": "Zaklepałeś {time}",
+  "rmd.commitBody": "Zaklepałeś ten termin ({day}) — sztanga czeka.",
   "rmd.streakOne": "Jeden trening dziś utrzyma twoją passę: {weeks} tyg.",
   "rmd.streakMany": "Treningi do zrobienia w tym tygodniu: {needed}, żeby utrzymać passę ({weeks} tyg.).",
   "rmd.firstReady": "Twój pierwszy trening jest gotowy",

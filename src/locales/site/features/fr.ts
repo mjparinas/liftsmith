@@ -309,6 +309,10 @@ export const fr: FeaturesText = {
       body: "Choisissez votre matériel, vos minutes et ce que vous voulez travailler, et le même moteur écrit une séance avec séries, répétitions, repos et la raison de chaque exercice. Chaque séance a son propre lien à partager, et Commencer dans l’application l’ouvre comme routine.",
       note: "Commencer dans l’application ouvre l’application Android ; sur iPhone et ordinateur, elle ouvre l’application web.",
     },
+    "just-one-lift": {
+      name: "Juste 1 exercice et coups de pouce d'habitude",
+      body: "Les jours de fatigue, démarre par 1 exercice principal (~10 min) pour garder le rythme et déroule la suite en un geste une fois échauffé. Bloque ta prochaine séance sur le résumé et reçois des rappels pour tes étoiles de maîtrise proches et tes pics de fraîcheur.",
+    },
     "routine-library": {
       name: "Bibliothèque de routines",
       body: "Cherchez les routines publiées par d'autres selon l'objectif, des mots et ce que votre salle propose, enregistrez-en une d'un geste et notez-la avec des étoiles. Publiez la vôtre depuis son éditeur, avec ou sans votre nom, et elle a sa propre page sur le site. Seuls les exercices et les séries sont partagés, jamais vos charges ni vos notes.",

@@ -53,9 +53,9 @@ export function useInsights(): Insight[] {
   const coachTargets = useCoachNotes((s) => s.targets);
   // Recomputed when the log changes or once an hour, not every tick.
   const own = useMemo(
-    () => insights({ events, profile, now, streak: g.streak, coachTargets }),
+    () => insights({ events, profile, now, streak: g.streak, coachTargets, stats }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [events, profile, hour, g.streak.needed, g.streak.atRisk, g.streak.weeks, coachTargets],
+    [events, profile, hour, g.streak.needed, g.streak.atRisk, g.streak.weeks, coachTargets, stats],
   );
   // Friend nudges (friendNotes.ts) join by tone, after the lifter's own notes of the same tone.
   const notes = useMemo(() => {

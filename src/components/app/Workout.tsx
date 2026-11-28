@@ -754,8 +754,25 @@ export function Workout() {
           <span aria-hidden className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-mint/15 text-mint">
             <Icon name="flag" size={28} />
           </span>
-          <h2 className="mt-2 text-2xl font-bold">{t("wk.allDone")}</h2>
-          <p className="mt-1 text-muted">{t("wk.allDoneBody")}</p>
+          <h2 className="mt-2 text-2xl font-bold">{t(active.keepGoing?.length ? "hb.one.doneTitle" : "wk.allDone")}</h2>
+          <p className="mt-1 text-muted">{t(active.keepGoing?.length ? "hb.one.doneBody" : "wk.allDoneBody")}</p>
+          {active.keepGoing?.length ? (
+            <div className="mt-4">
+              <Button
+                kind="ghost"
+                icon="play"
+                className="w-full"
+                data-testid="one-lift-expand"
+                onClick={() => {
+                  haptic("tap");
+                  sound.start();
+                  s.expandWorkout();
+                }}
+              >
+                {t("hb.one.keepGoing", { count: active.keepGoing.length })}
+              </Button>
+            </div>
+          ) : null}
           {active.askFeedback && <Feedback name={exercise(active.askFeedback).name} onPick={s.feedback} />}
         </div>
       ) : ex && item ? (

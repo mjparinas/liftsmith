@@ -91,6 +91,7 @@ export const emails: Record<string, Words> = {
       "„Wenig Zeit“ während des Trainings kürzt den Rest, ohne die Hauptübungen zu verlieren.",
       "Dein Kalender kann ein Training kürzen, damit du vor dem nächsten Termin fertig bist.",
       "Pro: Bank oder Rack belegt? Der Plan weicht sofort aus.",
+      "Wenig Energie? Tippe auf „Nur 1 Übung“ (~10 Min.) und entfalte den Rest mit einem Tipp, wenn du warm bist.",
     ],
     dyk: "Die Standarddauer kann „Zuletzt verwendet“ sein, dann bleibt der Regler, wo du ihn gelassen hast.",
   },

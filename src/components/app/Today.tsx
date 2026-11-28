@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { Info } from "@/components/Info";
 import { SCREEN_TITLE } from "@/components/titles";
 import { useProMember } from "@/lib/billing";
-import { busyTimes, fitLength, freeMinutes, type Busy } from "@/lib/calendar";
+import { busyTimes, fitLength, freeMinutes, trainingDays, type Busy } from "@/lib/calendar";
 import { scheduleOn } from "@/lib/coachSchedule";
 import { dayKey as calendarDayKey, sessionDetail } from "@/lib/dashboard";
 import type { SessionSummary } from "@/lib/derive";
@@ -15,6 +15,7 @@ import { exercise, EXERCISE_BY_ID } from "@/lib/exercises";
 import { bonusToday, freeAdaptiveLeft } from "@/lib/freeAdaptive";
 import { itemSeconds, planSeconds } from "@/lib/generator";
 import { useOutOfOrder } from "@/lib/gymExtrasApi";
+import { activeCommit, commitIsToday, makeOneLiftPlan, shouldOfferOneLift } from "@/lib/habits";
 import { prSetIds } from "@/lib/history";
 import { clockTime, inSentence, list, t } from "@/lib/i18n";
 import { activeInjuries, PART_LABEL } from "@/lib/injury";
@@ -241,6 +242,14 @@ export function Today() {
   // Before the first workout and with no health data, the score is a placeholder: the card says so in one line
   // and keeps the check-in, without the ring, signals or the call picker (UX audit, 2026-11-13).
   const fresh = !!readiness && stats.sessions.length === 0 && readiness.signals.every((g) => g.points === 0);
+  const startOneLift = useApp((st) => st.startOneLift);
+  const commit = activeCommit(profile, now);
+  const todayCommit = !active && !resting && commitIsToday(commit, now) ? commit : null;
+  const oneLiftOffer = useMemo(() => {
+    if (active || resting) return null;
+    if (!shouldOfferOneLift({ now, profile, events, stats, preview, streak, readiness, days: trainingDays(profile) })) return null;
+    return preview ? makeOneLiftPlan(preview) : null;
+  }, [active, resting, now, profile, events, stats, preview, streak, readiness]);
 
   // Beside the plan on the desktop, between the call and the plan on a phone (see the columns below).
   const sideCards = (
@@ -394,6 +403,17 @@ export function Today() {
         )}
         {/* Check in sits with the gym and the week (Melvin, 2026-11-14): a message to the lifter's coach. */}
         {!active && !resting && <CheckInChip />}
+        {todayCommit && (
+          <span
+            className="inline-flex items-center gap-1.5 rounded-full border border-mint/40 bg-mint/12 px-3 py-1.5 text-mint"
+            data-testid="today-commit-chip"
+          >
+            <Icon name="check" size={14} strokeWidth={2.5} />
+            {t("hb.commit.todayChip", {
+              time: clockTime(new Date(todayCommit.at).getHours(), new Date(todayCommit.at).getMinutes()),
+            })}
+          </span>
+        )}
         {/* "Something hurts?" sits with How do you feel? in the readiness card when that's on screen; an injury
             being trained around stays up here, where it reads as today's status. */}
         {/* Pregnancy and after birth (pregnancy.ts): today's status, and the way to the setting that explains it. */}
@@ -582,6 +602,52 @@ export function Today() {
               </div>
             )}
             {!fixed && !resting && <PlanExtras />}
+            {oneLiftOffer && (
+              <section
+                className="card-tint animate-rise mt-4 flex items-start gap-3 p-4"
+                style={{ "--tint": HUE.ember } as CSSProperties}
+                data-testid="one-lift-card"
+              >
+                <span
+                  aria-hidden
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-xl"
+                  style={{ background: `color-mix(in srgb, ${HUE.ember} 18%, transparent)`, color: HUE.ember }}
+                >
+                  <Icon name="flame" size={20} />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="font-semibold">{t("hb.one.title")}</p>
+                  <p className="mt-0.5 text-sm text-muted">
+                    {t("hb.one.body", {
+                      name: exercise(oneLiftOffer.starter.items[0]!.exerciseId).name,
+                      sets: oneLiftOffer.starter.items[0]!.sets,
+                      min: oneLiftOffer.starter.estMinutes,
+                    })}
+                  </p>
+                  <div className="mt-3">
+                    <Button
+                      kind="ghost"
+                      icon="play"
+                      className="py-2 text-sm"
+                      data-testid="one-lift-start"
+                      onClick={() => {
+                        haptic("tap");
+                        sound.start();
+                        if (startOneLift()) {
+                          if (partNow(useApp.getState().active) === "warm") go("stretch", "warmup");
+                          else go("workout");
+                        }
+                      }}
+                    >
+                      {t("hb.one.cta", {
+                        name: exercise(oneLiftOffer.starter.items[0]!.exerciseId).name,
+                        min: oneLiftOffer.starter.estMinutes,
+                      })}
+                    </Button>
+                  </div>
+                </div>
+              </section>
+            )}
 
             {resting ? null : preview && preview.items.length > 0 ? (
               <>
