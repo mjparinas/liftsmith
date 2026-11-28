@@ -8,6 +8,7 @@ import { can } from "../entitlements";
 import { exercise } from "../exercises";
 import { injuredTarget, planSeconds, restFor, setSeconds, type Plan, type PlanItem, type SetTarget } from "../generator";
 import { noteVisit, visitFor } from "../gymVisits";
+import { makeOneLiftPlan } from "../habits";
 import { t } from "../i18n";
 import { activeInjuries } from "../injury";
 import { roundLoad } from "../loads";
@@ -90,6 +91,8 @@ export interface Active {
    */
   parts?: LivePart[];
   part?: number;
+  /** Remaining exercises held back when started via "Just 1 lift" (habits.ts), unfolded by expandWorkout(). */
+  keepGoing?: PlanItem[];
 }
 
 /** The part on now: warm-up, lifting, rehab or cool-down. A workout without parts is lifting. */
@@ -446,6 +449,10 @@ export interface WorkoutSlice {
   goTo(index: number): void;
   /** Link exercise `index` with the next one as a superset, or split them. Works on Today's plan and mid-workout. */
   toggleSuperset(index: number): void;
+  /** Starts a 1-exercise "Just 1 lift" session from Today's plan, holding the rest in reserve (habits.ts). */
+  startOneLift(): boolean;
+  /** Unfolds the exercises held back from a "Just 1 lift" start ("I'm warmed up — keep going"). */
+  expandWorkout(): boolean;
   /** `skip`: the part on now (a cool-down) was skipped, so it isn't recorded. */
   finish(opts?: { at?: number; auto?: boolean; skip?: boolean }): AppEvent | null;
   discard(): void;
@@ -725,6 +732,35 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
         overridden,
         gymKind: g.equipment.length ? "equipped" : "bodyweight",
       });
+    },
+
+    startOneLift() {
+      const base = get().preview;
+      if (!base) return false;
+      const split = makeOneLiftPlan(base);
+      if (!split) return false;
+      get().start(split.starter);
+      const a = get().active;
+      if (!a) return false;
+      const next: Active = { ...a, keepGoing: split.rest };
+      set({ active: next });
+      persistActive(next);
+      track("feature", { name: "one_lift_start" });
+      return true;
+    },
+
+    expandWorkout() {
+      const a = get().active;
+      if (!a?.keepGoing?.length) return false;
+      const prevLen = a.plan.items.length;
+      const items = [...a.plan.items, ...a.keepGoing];
+      const now = Date.now();
+      const plan = { ...a.plan, items, estMinutes: Math.round(planSeconds(items) / 60) };
+      const next = loadItem(get().events, { ...a, plan, keepGoing: undefined, lastAt: now }, prevLen, now);
+      set({ active: next });
+      persistActive(next);
+      track("feature", { name: "one_lift_expand", detail: String(a.keepGoing.length) });
+      return true;
     },
 
     noteSetSpeed(exerciseId, speed, failed, mean) {
@@ -1062,6 +1098,8 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
       });
       set({ active: null, undoable: null });
       persistActive(null);
+      const nc = get().profile.nextCommit;
+      if (nc && at >= nc.at - 18 * 3_600_000) get().setProfile({ nextCommit: undefined });
       get().replan();
       return end;
     },

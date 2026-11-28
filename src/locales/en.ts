@@ -66,6 +66,7 @@ import * as gloss from "./text/gloss";
 import * as goal from "./text/goal";
 import * as gp from "./text/gp";
 import * as gym from "./text/gym";
+import * as hb from "./text/hb";
 import * as hr from "./text/hr";
 import * as hx from "./text/hx";
 import * as imp from "./text/imp";
@@ -219,6 +220,7 @@ export const en = {
   ...goal.en,
   ...gp.en,
   ...gym.en,
+  ...hb.en,
   ...hr.en,
   ...imp.en,
   ...info.en,

@@ -301,6 +301,10 @@ export const es: FeaturesText = {
       body: "Elige tu equipo, tus minutos y qué entrenar, y el mismo motor escribe un entrenamiento con series, repeticiones, descanso y por qué está cada ejercicio. Cada entrenamiento tiene su propio enlace para compartir, y Empezar en la app lo abre como rutina.",
       note: "Empezar en la app abre la app de Android; en iPhone y en el ordenador abre la app web.",
     },
+    "just-one-lift": {
+      name: "Solo 1 ejercicio y empujones de hábito",
+      body: "En días con poca energía o tarde, empieza con 1 ejercicio (~10 min) para mantener tu semana y despliega el resto en un toque si entras en calor. Reserva tu próxima sesión al terminar y recibe avisos de estrellas de dominio cercanas, ventanas de frescura y tu ritmo.",
+    },
     "routine-library": {
       name: "Biblioteca de rutinas",
       body: "Busca rutinas que otros publicaron por objetivo, palabras y lo que tiene tu gimnasio, guarda una con un toque y puntúala con estrellas. Publica la tuya desde su editor, con o sin tu nombre, y tendrá su propia página en la web. Solo salen los ejercicios y las series, nunca tus pesos ni tus notas.",

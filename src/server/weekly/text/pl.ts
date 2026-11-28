@@ -90,6 +90,7 @@ export const emails: Record<string, Words> = {
       "„Mało czasu” w trakcie treningu skraca to, co zostało, bez utraty głównych ćwiczeń.",
       "Kalendarz może skrócić trening, żeby zmieścił się przed następnym spotkaniem.",
       "Pro: ławka albo klatka zajęta? Plan od razu znajdzie obejście.",
+      "Mało energii? Wybierz „Tylko 1 ćwiczenie” (~10 min) i rozwiń resztę jednym stuknięciem, gdy się rozgrzejesz.",
     ],
     dyk: "Domyślna długość treningu może być ustawiona na „Ostatnio użyta”, żeby suwak został tam, gdzie go zostawiasz.",
   },

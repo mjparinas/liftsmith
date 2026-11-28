@@ -91,6 +91,7 @@ export const emails: Record<string, Words> = {
       '"Poco tiempo" durante el entrenamiento recorta lo que queda sin perder los ejercicios principales.',
       "Tu calendario puede acortar un entrenamiento para que acabes antes de tu próxima reunión.",
       "Pro: ¿banco o rack ocupado? El plan lo rodea al momento.",
+      '¿Con poca energía? Toca "Solo 1 ejercicio" (~10 min) y despliega el resto en un toque si entras en calor.',
     ],
     dyk: 'La duración predeterminada puede ser "La última usada", para que el control se quede donde lo dejaste.',
   },

@@ -264,6 +264,8 @@ export interface Profile {
   proPlan?: PlanSource;
   /** Calendar (roadmap MVP+2): training days written to the calendar, and busy times read with permission. */
   calendar?: CalendarPrefs;
+  /** Explicit pre-commitment for the next workout (habits.ts): when they locked in and when they tapped Lock in. */
+  nextCommit?: { at: number; setAt: number };
   /** Lean mode: no confetti, celebration sounds or pop-ups (Settings). */
   lean?: boolean;
   /** Share cards when a screenshot is taken (StatsShare.tsx); on unless turned off (Settings › Your data and privacy). */

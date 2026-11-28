@@ -302,6 +302,10 @@ export const it: FeaturesText = {
       body: "Scegli attrezzatura, minuti e cosa allenare, e lo stesso motore scrive un allenamento con serie, ripetizioni, recupero e il perché di ogni esercizio. Ogni allenamento ha un suo link da condividere, e Inizia nell’app lo apre come routine.",
       note: "Inizia nell’app apre l’app Android; su iPhone e computer apre la web app.",
     },
+    "just-one-lift": {
+      name: "Solo 1 esercizio e spinte per la costanza",
+      body: "Nei giorni con poca energia inizia con 1 esercizio (~10 min) per salvare la settimana e apri il resto in un tocco quando sei caldo. Fissa la prossima sessione nel riepilogo e ricevi promemoria per stelle di padronanza vicine e finestre di picco.",
+    },
     "routine-library": {
       name: "Libreria di routine",
       body: "Cerca le routine pubblicate da altri per obiettivo, parole e attrezzatura della tua palestra, salvane una con un tocco e valutala con le stelle. Pubblica la tua dal suo editor, con o senza il tuo nome, e avrà una sua pagina sul sito. Escono solo esercizi e serie, mai i tuoi carichi o le tue note.",

@@ -64,6 +64,7 @@ import * as gloss from "./text/gloss";
 import * as goal from "./text/goal";
 import * as gp from "./text/gp";
 import * as gym from "./text/gym";
+import * as hb from "./text/hb";
 import * as hr from "./text/hr";
 import * as hx from "./text/hx";
 import * as imp from "./text/imp";
@@ -217,6 +218,7 @@ export const it: Partial<Record<MessageKey, Message>> = {
   ...goal.it,
   ...gp.it,
   ...gym.it,
+  ...hb.it,
   ...hr.it,
   ...imp.it,
   ...info.it,

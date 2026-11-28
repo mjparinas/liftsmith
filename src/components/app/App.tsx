@@ -380,7 +380,13 @@ export function App() {
     // Today's plan, named in the app's language, for the welcome and first-workout emails (reminders.ts).
     provideNextPlan(() => {
       const p = useApp.getState().preview;
-      return p ? { names: p.items.map((i) => EXERCISE_BY_ID.get(i.exerciseId)?.name ?? "").filter(Boolean), minutes: p.estMinutes } : null;
+      return p
+        ? {
+            names: p.items.map((i) => EXERCISE_BY_ID.get(i.exerciseId)?.name ?? "").filter(Boolean),
+            minutes: p.estMinutes,
+            items: p.items.map((i) => ({ exerciseId: i.exerciseId, sets: i.sets })),
+          }
+        : null;
     });
     const refresh = () => {
       if (document.visibilityState !== "visible") return;

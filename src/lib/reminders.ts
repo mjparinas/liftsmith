@@ -18,8 +18,9 @@ import { storePro } from "./billing";
 import { trainingDays } from "./calendar";
 import type { Stats } from "./derive";
 import { exercise } from "./exercises";
-import { goalStreak } from "./game";
-import { currentLang } from "./i18n";
+import { game, goalStreak } from "./game";
+import { activeCommit, closestOpenLoop, peakWindow } from "./habits";
+import { currentLang, inSentence, list, t } from "./i18n";
 import { isNative } from "./juice";
 import {
   addDays,
@@ -38,7 +39,7 @@ import { rehabInjuries, rehabRoutine, rehabTimes } from "./partExtras";
 import { currentSeason, seasonReminder, seasonsOn } from "./seasons";
 import { SITE_URL } from "./site";
 import { isTeen } from "./teen";
-import type { AppEvent, Profile } from "./types";
+import { MUSCLE_LABEL, type AppEvent, type Profile } from "./types";
 import { isUnlocked } from "./unlocks";
 
 export const HORIZON_DAYS = 14;
@@ -54,8 +55,8 @@ export const deviceTz = () => {
   }
 };
 
-/** Today's planned workout, for the welcome and first-workout emails (App.tsx provides it from the store). */
-let nextPlan: () => { names: string[]; minutes: number } | null = () => null;
+/** Today's planned workout, for the welcome/first-workout emails and open-loop push reminders (App.tsx provides it). */
+let nextPlan: () => { names: string[]; minutes: number; items?: { exerciseId: string; sets: number }[] } | null = () => null;
 export const provideNextPlan = (f: typeof nextPlan) => {
   nextPlan = f;
 };
@@ -116,6 +117,33 @@ export function rehabInput(profile: Profile, events: readonly AppEvent[], now: n
 export function seasonInput(profile: Profile, events: readonly AppEvent[], stats: Stats, now: number): PlanInput["season"] {
   if (!seasonsOn(profile) || !isUnlocked("seasons", profile, stats.sessions.length)) return undefined;
   return seasonReminder(currentSeason(events, stats, profile, now)) ?? undefined;
+}
+
+/** The closest open loop today's workout can close, phrased for a push notification (habits.ts). */
+export function openLoopLine(profile: Profile, stats: Stats, events: readonly AppEvent[], now: number): string | undefined {
+  const np = nextPlan();
+  const planStub = np?.items?.length ? { items: np.items as import("./generator").PlanItem[] } : null;
+  const g = game(events, stats, profile, now);
+  const loop = closestOpenLoop({ events, stats, profile, plan: planStub, achievementsList: g.achievements, now });
+  if (!loop) return undefined;
+  if (loop.kind === "mastery") {
+    return t("hb.loop.mastery", { count: loop.setsLeft, name: loop.exerciseName, star: loop.star });
+  }
+  if (loop.kind === "badge") {
+    return loop.unit === "workouts"
+      ? t("hb.loop.badgeWorkouts", { name: loop.name, tier: loop.tierLabel })
+      : t("hb.loop.badgeSets", { count: loop.left, name: loop.name, tier: loop.tierLabel });
+  }
+  return t("hb.loop.goal", { days: loop.daysPerWeek });
+}
+
+/** Peak-window framing for a push notification when big muscles are 95%+ fresh today (habits.ts). */
+export function peakWindowLine(profile: Profile, stats: Stats, events: readonly AppEvent[], now: number): string | undefined {
+  const pw = peakWindow(events, stats, profile, now);
+  if (!pw) return undefined;
+  const text = list(pw.muscles.map((m) => inSentence(MUSCLE_LABEL[m], true)));
+  const muscles = text.charAt(0).toLocaleUpperCase() + text.slice(1);
+  return t("hb.peak.push", { muscles, pct: pw.avgPct });
 }
 
 export function planInput(profile: Profile, stats: Stats, now: number, channel: "push" | "email", tz = deviceTz()): PlanInput {
@@ -186,7 +214,17 @@ export async function schedulePush(profile: Profile, stats: Stats, now = Date.no
     if (!(await pushAllowed())) return [];
     const rehab = events ? rehabInput(profile, events, now) : undefined;
     const season = events ? seasonInput(profile, events, stats, now) : undefined;
-    const input = { ...planInput(profile, stats, now, "push"), ...(rehab ? { rehab } : {}), ...(season ? { season } : {}) };
+    const commit = activeCommit(profile, now) ?? undefined;
+    const loop = events ? openLoopLine(profile, stats, events, now) : undefined;
+    const peak = events ? peakWindowLine(profile, stats, events, now) : undefined;
+    const input = {
+      ...planInput(profile, stats, now, "push"),
+      ...(rehab ? { rehab } : {}),
+      ...(season ? { season } : {}),
+      ...(commit ? { commit } : {}),
+      ...(loop ? { openLoop: loop } : {}),
+      ...(peak ? { peakWindow: peak } : {}),
+    };
     const msgs = plan(input, now + 60_000, now + HORIZON_DAYS * DAY, "push");
     if (!msgs.length) return [];
     if (!channelMade) {
