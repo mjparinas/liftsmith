@@ -139,6 +139,11 @@ export interface PlanInput {
   days: number[];
   /** Workout time, "HH:MM", local. */
   time: string;
+  /**
+   * Push only: each weekday's reminder time learned from when the lifter usually starts (usualTime.ts), 30 minutes
+   * before. It wins over `time`; a locked-in session or a planned day wins over it.
+   */
+  dayTimes?: Partial<Record<number, string>>;
   daysPerWeek: number;
   /** When setup finished (ms). Comebacks count from here when there's no workout yet. */
   startedAt: number;
@@ -179,6 +184,12 @@ export interface PlanInput {
    * ends (local midnights) and the tier now.
    */
   season?: { title: string; weeks: number; start: number; finale: number; end: number; tier: number };
+  /** Explicit pre-commitment (habits.ts): when the lifter locked in their next session and when they set it. */
+  commit?: { at: number; setAt: number };
+  /** Push only: the closest open loop (mastery star, badge, weekly goal) the next session can close. */
+  openLoop?: string;
+  /** Push only: peak-window framing when recovered big muscles are at 95%+ today. */
+  peakWindow?: string;
 }
 
 /** Whether the rehab is due on the local day starting at `day`, from what was done before then (partExtras rehabDue). */
@@ -363,15 +374,35 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
       }
     }
 
-    // Reminder: push on each training day at the lifter's time; email once a week, on the first morning of their week.
-    if (!email && input.days.includes(wd) && !trainedToday) {
-      const first = !input.firstWorkoutAt;
-      add(
-        "reminder",
-        atTime(day, time, tz),
-        first ? say(lang, "rmd.firstReady") : say(lang, "rmd.todayReady"),
-        streakLine ?? (first ? say(lang, "rmd.firstReadyBody") : say(lang, "rmd.todayReadyBody")),
-      );
+    // Reminder: push on each training day (or a locked-in session) at the lifter's time; email once a week, on the first morning of their week.
+    const committed = !email && input.commit && dateKey(input.commit.at, tz) === key ? input.commit : null;
+    if (!email && (input.days.includes(wd) || committed) && !trainedToday) {
+      const isFirst = !input.firstWorkoutAt;
+      const learned = input.dayTimes?.[wd];
+      const sendAt = committed ? committed.at : atTime(day, learned ? clampTime(learned) : time, tz);
+      const near = day - dayStart(from, tz) <= DAY;
+      const isToday = day === dayStart(from, tz);
+      if (committed) {
+        const cp = parts(committed.at, tz);
+        const ctime = `${String(cp.h).padStart(2, "0")}:${String(cp.mi).padStart(2, "0")}`;
+        add(
+          "reminder",
+          sendAt,
+          say(lang, "rmd.commitTitle", { time: ctime }),
+          streakLine ??
+            (near && input.openLoop ? input.openLoop : say(lang, "rmd.commitBody", { day: dayName(lang, parts(committed.setAt, tz).wd) })),
+        );
+      } else {
+        add(
+          "reminder",
+          sendAt,
+          isFirst ? say(lang, "rmd.firstReady") : say(lang, "rmd.todayReady"),
+          streakLine ??
+            (isFirst
+              ? say(lang, "rmd.firstReadyBody")
+              : (near && input.openLoop) || (isToday && input.peakWindow) || say(lang, "rmd.todayReadyBody")),
+        );
+      }
     }
     if (email && wd === first && input.days.length) {
       const lastWeek = input.weekStart === addDays(monday, -7, tz) ? input.weekDays : null;

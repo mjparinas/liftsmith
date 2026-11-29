@@ -264,6 +264,8 @@ export interface Profile {
   proPlan?: PlanSource;
   /** Calendar (roadmap MVP+2): training days written to the calendar, and busy times read with permission. */
   calendar?: CalendarPrefs;
+  /** Explicit pre-commitment for the next workout (habits.ts): when they locked in and when they tapped Lock in. */
+  nextCommit?: { at: number; setAt: number };
   /** Lean mode: no confetti, celebration sounds or pop-ups (Settings). */
   lean?: boolean;
   /** Share cards when a screenshot is taken (StatsShare.tsx); on unless turned off (Settings › Your data and privacy). */
@@ -381,6 +383,9 @@ export interface Profile {
     emailOff?: boolean;
     /** The number on the app icon (iconBadge.ts, Melvin 2026-11-19). Missing means on. */
     badge?: boolean;
+    /** Reminders at the time the lifter usually starts, learned from their workouts (usualTime.ts, Melvin 2026-11-29).
+     *  Missing means on; false uses the picked time. */
+    usualTime?: boolean;
   };
   /** One-rep max goals with a date (goals.ts). */
   goals?: import("./goals").LiftGoal[];

@@ -79,6 +79,20 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         added: "2026-11-27",
       },
       {
+        id: "just-one-lift",
+        name: "Just 1 lift and smart habit nudges",
+        body: "On low-energy or late days, start a 10-minute single-lift session to keep your week going and unfold the rest in one tap once you're warmed up. Lock in your next workout on the summary screen, and get reminders for close mastery stars, peak freshness windows and your weekly rhythm.",
+        tier: "free",
+        added: "2026-11-28",
+      },
+      {
+        id: "usual-time",
+        name: "Reminders at your usual time",
+        body: "Workout reminders come 30 minutes before you usually start, learned from when you actually train in the last eight weeks, each weekday on its own. A time you plan or lock in still wins, and one switch in Settings › Reminders goes back to the time you picked.",
+        tier: "free",
+        added: "2026-11-29",
+      },
+      {
         id: "pick-weights",
         name: "Learns the lifts you like",
         body: "Popular lifts are picked most often. Star an exercise and it comes up far more; swap one away and it comes up less, fading over a few months.",

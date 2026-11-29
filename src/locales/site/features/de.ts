@@ -308,6 +308,14 @@ export const de: FeaturesText = {
       body: "Wähle deine Geräte, deine Minuten und was du trainieren willst, und dieselbe Engine schreibt ein Workout mit Sätzen, Wiederholungen, Pausen und dem Grund für jede Übung. Jedes Workout hat einen eigenen Link zum Teilen, und In der App starten öffnet es als Routine.",
       note: "In der App starten öffnet die Android-App; auf dem iPhone und am Computer öffnet es die Web-App.",
     },
+    "usual-time": {
+      name: "Erinnerungen zu deiner üblichen Zeit",
+      body: "Erinnerungen kommen 30 Minuten vor deiner üblichen Startzeit, gelernt aus deinen echten Trainings der letzten acht Wochen, für jeden Wochentag einzeln. Eine geplante oder festgelegte Zeit hat Vorrang, und ein Schalter unter Einstellungen › Erinnerungen geht zurück zur gewählten Zeit.",
+    },
+    "just-one-lift": {
+      name: "Nur 1 Übung und smarte Gewohnheits-Impulse",
+      body: "An Tagen mit wenig Energie startest du mit 1 Hauptübung (~10 Min.) und entfaltest den Rest mit einem Tipp, sobald du warm bist. Lege deinen nächsten Termin am Ende fest und erhalte Hinweise auf nahe Meisterschaftssterne und Top-Erholungsfenster.",
+    },
     "routine-library": {
       name: "Routinen-Bibliothek",
       body: "Durchsuche Routinen, die andere veröffentlicht haben, nach Ziel, Stichwort und dem, was dein Studio hat, speichere eine mit einem Tippen und bewerte sie mit Sternen. Veröffentliche deine eigene aus ihrem Editor, mit oder ohne deinen Namen, und sie bekommt eine eigene Seite auf der Website. Nur Übungen und Sätze gehen raus, nie deine Gewichte oder Notizen.",
