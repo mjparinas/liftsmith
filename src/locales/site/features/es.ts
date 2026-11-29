@@ -313,6 +313,11 @@ export const es: FeaturesText = {
       name: "Solo 1 ejercicio y empujones de hábito",
       body: "En días con poca energía o tarde, empieza con 1 ejercicio (~10 min) para mantener tu semana y despliega el resto en un toque si entras en calor. Reserva tu próxima sesión al terminar y recibe avisos de estrellas de dominio cercanas, ventanas de frescura y tu ritmo.",
     },
+    "plan-my-week": {
+      name: "Planifica tu semana",
+      body: "Elige los días que entrenarás esta semana, una hora para cada uno y el gimnasio, en pocos toques. Esos días tu recordatorio llega a la hora que elegiste y te repite tu propio plan, y Hoy muestra la semana con lo hecho.",
+      note: "Recordatorios push en Android y iPhone; en la web, el email del lunes repite el plan.",
+    },
     "routine-library": {
       name: "Biblioteca de rutinas",
       body: "Busca rutinas que otros publicaron por objetivo, palabras y lo que tiene tu gimnasio, guarda una con un toque y puntúala con estrellas. Publica la tuya desde su editor, con o sin tu nombre, y tendrá su propia página en la web. Solo salen los ejercicios y las series, nunca tus pesos ni tus notas.",

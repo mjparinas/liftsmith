@@ -42,6 +42,7 @@ import { isTeen } from "./teen";
 import { MUSCLE_LABEL, type AppEvent, type Profile } from "./types";
 import { isUnlocked } from "./unlocks";
 import { shownStart, usualOn, usualReminderTimes, usualTimes } from "./usualTime";
+import { planReminders } from "./weekPlan";
 
 export const HORIZON_DAYS = 14;
 const DAY = 86_400_000;
@@ -154,6 +155,7 @@ export function planInput(profile: Profile, stats: Stats, now: number, channel: 
   const weekDays = new Set(starts.filter((t) => t >= monday).map((t) => dayStart(t, tz))).size;
   const g = goalStreak(stats, profile, now);
   const prefs = profile.messages;
+  const weekPlan = planReminders(profile, now);
   return {
     tz,
     days: trainingDays(profile),
@@ -174,6 +176,7 @@ export function planInput(profile: Profile, stats: Stats, now: number, channel: 
     teen: isTeen(profile, now) || undefined,
     kinds: (channel === "push" ? prefs?.push : prefs?.email?.kinds) ?? {},
     lang: currentLang(),
+    ...(weekPlan ? { weekPlan } : {}),
   };
 }
 
@@ -347,6 +350,7 @@ export function subscriptionBody(
     best: i.best ?? null,
     next: i.next ?? null,
     season: season ?? null,
+    weekPlan: i.weekPlan ?? null,
   };
 }
 

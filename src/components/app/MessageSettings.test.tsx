@@ -85,6 +85,7 @@ describe("Settings › Reminders on the web", () => {
         "unit",
         "week",
         "weekDays",
+        "weekPlan",
         "weekStart",
       ].sort(),
     );

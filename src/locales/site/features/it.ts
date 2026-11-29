@@ -314,6 +314,11 @@ export const it: FeaturesText = {
       name: "Solo 1 esercizio e spinte per la costanza",
       body: "Nei giorni con poca energia inizia con 1 esercizio (~10 min) per salvare la settimana e apri il resto in un tocco quando sei caldo. Fissa la prossima sessione nel riepilogo e ricevi promemoria per stelle di padronanza vicine e finestre di picco.",
     },
+    "plan-my-week": {
+      name: "Pianifica la tua settimana",
+      body: "Scegli in pochi tocchi i giorni in cui ti allenerai questa settimana, un orario per ciascuno e la palestra. In quei giorni il promemoria arriva all'ora scelta e ti ripete il tuo piano, e Oggi mostra la settimana con ciò che hai fatto.",
+      note: "Promemoria push su Android e iPhone; sul web, l'email del lunedì ripete il piano.",
+    },
     "routine-library": {
       name: "Libreria di routine",
       body: "Cerca le routine pubblicate da altri per obiettivo, parole e attrezzatura della tua palestra, salvane una con un tocco e valutala con le stelle. Pubblica la tua dal suo editor, con o senza il tuo nome, e avrà una sua pagina sul sito. Escono solo esercizi e serie, mai i tuoi carichi o le tue note.",

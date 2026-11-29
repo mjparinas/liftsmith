@@ -191,6 +191,12 @@ export interface PlanInput {
   season?: { title: string; weeks: number; start: number; finale: number; end: number; tier: number };
   /** Explicit pre-commitment (habits.ts): when the lifter locked in their next session and when they set it. */
   commit?: { at: number; setAt: number };
+  /**
+   * Plan my week (weekPlan.ts): the weeks (local midnights of their first day) the lifter planned, every session planned
+   * in them (start, and the gym's name) and when the newest plan was made. In a planned week the plan replaces the
+   * usual training days: reminders come on the planned days at the planned times and quote the plan back.
+   */
+  weekPlan?: { weeks: number[]; sessions: { at: number; gym?: string }[]; setAt: number };
   /** Push only: the closest open loop (mastery star, badge, weekly goal) the next session can close. */
   openLoop?: string;
   /** Push only: peak-window framing when recovered big muscles are at 95%+ today. */
@@ -351,12 +357,27 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
   const first = input.firstDay === 0 ? 0 : 1;
   /** The last day of the lifter's week: Sunday, or Saturday when weeks start on Sunday. */
   const lastDay = (first + 6) % 7;
+  const wp = input.weekPlan;
+  /** "HH:MM" of an instant in the lifter's zone. */
+  const clock = (ms: number) => {
+    const p = parts(ms, tz);
+    return `${String(p.h).padStart(2, "0")}:${String(p.mi).padStart(2, "0")}`;
+  };
 
   for (let day = dayStart(from, tz); day < to; day = addDays(day, 1, tz)) {
     const wd = parts(day + 12 * 3600_000, tz).wd;
     const key = dateKey(day + 12 * 3600_000, tz);
     const monday = weekStartIn(day + 12 * 3600_000, tz, first);
     const trainedToday = last >= day;
+    // Plan my week: in a week the lifter planned, its days are the training days and each has its own time.
+    const plannedWeek = (ms: number) => {
+      const wk = dateKey(weekStartIn(ms + 12 * 3600_000, tz, first) + 12 * 3600_000, tz);
+      return !!wp?.weeks.some((w) => dateKey(w + 12 * 3600_000, tz) === wk);
+    };
+    const sessionOn = (d: number) => wp?.sessions.find((x) => dateKey(x.at, tz) === dateKey(d + 12 * 3600_000, tz));
+    const trainsOn = (d: number) => (plannedWeek(d) ? !!sessionOn(d) : input.days.includes(parts(d + 12 * 3600_000, tz).wd));
+    const planned = plannedWeek(day) ? sessionOn(day) : undefined;
+    const isDay = trainsOn(day);
     const candidates: Message[] = [];
     const add = (kind: MessageKind, at: number, title: string, body: string, route = "today", tag = "", streak?: Message["streak"]) => {
       if (at >= from && at < to && on(kind))
@@ -382,10 +403,11 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
 
     // Reminder: push on each training day (or a locked-in session) at the lifter's time; email once a week, on the first morning of their week.
     const committed = !email && input.commit && dateKey(input.commit.at, tz) === key ? input.commit : null;
-    if (!email && (input.days.includes(wd) || committed) && !trainedToday) {
+    if (!email && (isDay || committed) && !trainedToday) {
       const isFirst = !input.firstWorkoutAt;
+      // A locked-in session first, then the planned session (Plan my week), then the learned usual time, then the picked time.
       const learned = input.dayTimes?.[wd];
-      const sendAt = committed ? committed.at : atTime(day, learned ? clampTime(learned) : time, tz);
+      const sendAt = committed ? committed.at : planned ? planned.at : atTime(day, learned ? clampTime(learned) : time, tz);
       const near = day - dayStart(from, tz) <= DAY;
       const isToday = day === dayStart(from, tz);
       if (committed) {
@@ -397,6 +419,21 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
           say(lang, "rmd.commitTitle", { time: ctime }),
           streakLine ??
             (near && input.openLoop ? input.openLoop : say(lang, "rmd.commitBody", { day: dayName(lang, parts(committed.setAt, tz).wd) })),
+        );
+      } else if (planned && wp) {
+        // The lifter's own plan, quoted back: the time and gym in the title, the week's days and when they planned it below.
+        const ws = dayStart(weekStartIn(day + 12 * 3600_000, tz, first), tz);
+        const we = addDays(ws, 7, tz);
+        const days = wp.sessions.filter((x) => x.at >= ws && x.at < we).map((x) => dayName(lang, parts(x.at, tz).wd));
+        add(
+          "reminder",
+          sendAt,
+          planned.gym
+            ? say(lang, "rmd.planTitleGym", { time: clock(planned.at), gym: planned.gym })
+            : say(lang, "rmd.planTitle", { time: clock(planned.at) }),
+          streakLine ?? say(lang, "rmd.planBody", { day: dayName(lang, parts(wp.setAt, tz).wd), days: listOf(lang, days) }),
+          "today",
+          ":plan",
         );
       } else {
         add(
@@ -410,7 +447,26 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
         );
       }
     }
-    if (email && wd === first && input.days.length) {
+    if (email && wd === first && plannedWeek(day) && wp) {
+      // The weekly email in a planned week: the plan itself, day by day, as the lifter wrote it.
+      const we = addDays(day, 7, tz);
+      const items = wp.sessions
+        .filter((x) => x.at >= day && x.at < we)
+        .map((x) =>
+          x.gym
+            ? say(lang, "rmd.planItemGym", { day: dayName(lang, parts(x.at, tz).wd), time: clock(x.at), gym: x.gym })
+            : say(lang, "rmd.planItem", { day: dayName(lang, parts(x.at, tz).wd), time: clock(x.at) }),
+        );
+      if (items.length)
+        add(
+          "reminder",
+          atTime(day, sendHour, tz),
+          say(lang, "rmd.planWeek"),
+          say(lang, "rmd.planWeekBody", { list: listOf(lang, items) }),
+          "today",
+          ":plan",
+        );
+    } else if (email && wd === first && input.days.length) {
       const lastWeek = input.weekStart === addDays(monday, -7, tz) ? input.weekDays : null;
       const names = [...input.days].sort((a, b) => ((a + 7 - first) % 7) - ((b + 7 - first) % 7)).map((d) => dayName(lang, d));
       add(
@@ -453,7 +509,7 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
 
     // Rehab (push): the physio's exercises at the workout time on a day without a workout reminder (that day's Today
     // offers the rehab beside the lifting), when they're due. Done today means it isn't.
-    if (!email && input.rehab && !input.days.includes(wd)) {
+    if (!email && input.rehab && !isDay) {
       const r = input.rehab;
       const { due, done } = rehabDueOn(r, day, tz);
       const doneToday = r.times.some((at) => at >= day && at < addDays(day, 1, tz));
@@ -472,11 +528,11 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
     const since = Math.max(last, input.startedAt);
     const missedDays: number[] = [];
     for (let d = addDays(day, -1, tz); d > since && missedDays.length < 3; d = addDays(d, -1, tz)) {
-      if (input.days.includes(parts(d + 12 * 3600_000, tz).wd)) missedDays.push(d);
+      if (trainsOn(d)) missedDays.push(d);
       if (day - d > 8 * DAY) break;
     }
     const yesterday = addDays(day, -1, tz);
-    if (!trainedToday && missedDays[0] === yesterday && missedDays.length === (email ? 2 : 1) && !input.days.includes(wd)) {
+    if (!trainedToday && missedDays[0] === yesterday && missedDays.length === (email ? 2 : 1) && !isDay) {
       add(
         "missed",
         atTime(day, sendHour, tz),

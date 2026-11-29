@@ -1207,6 +1207,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Nothing here comes from a crate, so every colour, frame and title has a sure path: the sets you log.",
   },
+  "plan-my-week": {
+    title: "Plan your week, and hear it back",
+    intro: "Pick this week's days, a time for each and the gym, and your reminders quote your own plan back to you.",
+    points: [
+      "On Today, tap Plan my week. It starts from your training days, or last week's plan once you have one.",
+      "Tap a day to add it, then move its time with − and + in 15-minute steps. With more than one gym, pick where.",
+      'On a planned day your reminder comes at the time you picked: "Your plan: 07:30 at Iron Works", with the week as you wrote it.',
+      "Today shows the week with what's done, and Change opens the plan again. Plans for this week and next are kept.",
+    ],
+    dyk: "A lighter week is fine. The plan only repeats what you chose, and you can change it any time.",
+  },
   "earn-week-back": {
     title: "Missed a week? Earn it back",
     intro: "A week short of your goal no longer has to end your streak. One extra workout the week after saves it.",

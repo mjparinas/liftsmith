@@ -933,4 +933,6 @@ Did you know? Team links now work when an athlete signs in after opening them, s
 
 **New, 2026-11-27.** "Stars for every lift you keep coming back to" (`lift-mastery`): mastery stars at 25, 100, 300 and 1,000 sets, where they show, and the figure colours, profile titles and share card frames they unlock ([Lift mastery](lift-mastery.md)), with a screenshot of the Locker's new figure colours, frames and titles, in every language.
 
+**New, 2026-11-29.** "Plan your week, and hear it back" (`plan-my-week`): Plan my week on Today, the days, 15-minute times and gym, reminders that quote the plan, and the week on Today ([Plan my week](week-plan.md)), in every language. Its screenshot is the Plan my week sheet, opened from Today's card.
+
 **New, 2026-11-29.** "Missed a week? Earn it back" (`earn-week-back`): one workout past the goal the week after saves a missed week, which keeps the streak without adding to it, how Today and Awards count it, and that a freeze goes first and it works once every four weeks ([Engagement and juice](engagement-and-juice.md) "Earn the week back"), with a screenshot of the streak card on Awards, in every language.

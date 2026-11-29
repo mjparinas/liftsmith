@@ -5,6 +5,13 @@ import type { Message } from "@/lib/i18n";
 // src/lib/messageText.ts, which needs only this file. English is the source. {brand} is the app's name.
 
 export const en = {
+  "rmd.planTitle": "Your plan: {time} today",
+  "rmd.planTitleGym": "Your plan: {time} at {gym}",
+  "rmd.planBody": "Your week, as you planned it on {day}: {days}.",
+  "rmd.planWeek": "Your plan for this week",
+  "rmd.planWeekBody": "As you planned it: {list}. Change it any time in the app.",
+  "rmd.planItem": "{day} {time}",
+  "rmd.planItemGym": "{day} {time} at {gym}",
   "rmd.commitTitle": "You locked in {time}",
   "rmd.commitBody": "You locked this in on {day} — the bar is waiting.",
   "rmd.streakOne": "One workout today keeps your {weeks}-week streak.",
@@ -137,6 +144,13 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "rmd.planTitle": "Tu plan: hoy a las {time}",
+  "rmd.planTitleGym": "Tu plan: {time} en {gym}",
+  "rmd.planBody": "Tu semana, como la planeaste el {day}: {days}.",
+  "rmd.planWeek": "Tu plan para esta semana",
+  "rmd.planWeekBody": "Como lo planeaste: {list}. Cámbialo cuando quieras en la app.",
+  "rmd.planItem": "{day} {time}",
+  "rmd.planItemGym": "{day} {time} en {gym}",
   "rmd.commitTitle": "Reservaste las {time}",
   "rmd.commitBody": "Lo reservaste el {day}: la barra te espera.",
   "rmd.streakOne": "Un entrenamiento hoy mantiene tu racha de {weeks} semanas.",
@@ -276,6 +290,13 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "rmd.planTitle": "Ton plan : {time} aujourd'hui",
+  "rmd.planTitleGym": "Ton plan : {time} à {gym}",
+  "rmd.planBody": "Ta semaine, telle que tu l'as prévue {day} : {days}.",
+  "rmd.planWeek": "Ton plan pour cette semaine",
+  "rmd.planWeekBody": "Comme tu l'as prévu : {list}. Modifie-le quand tu veux dans l'appli.",
+  "rmd.planItem": "{day} {time}",
+  "rmd.planItemGym": "{day} {time} à {gym}",
   "rmd.commitTitle": "Tu as bloqué {time}",
   "rmd.commitBody": "Tu as bloqué ce créneau {day} — la barre t'attend.",
   "rmd.streakOne": "Une séance aujourd’hui préserve votre série de {weeks} semaines.",
@@ -417,6 +438,13 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "rmd.planTitle": "Dein Plan: heute {time}",
+  "rmd.planTitleGym": "Dein Plan: {time} · {gym}",
+  "rmd.planBody": "Deine Woche, wie du sie am {day} geplant hast: {days}.",
+  "rmd.planWeek": "Dein Plan für diese Woche",
+  "rmd.planWeekBody": "So hast du sie geplant: {list}. Du kannst ihn jederzeit in der App ändern.",
+  "rmd.planItem": "{day} {time}",
+  "rmd.planItemGym": "{day} {time} · {gym}",
   "rmd.commitTitle": "Du hast {time} festgelegt",
   "rmd.commitBody": "Du hast diesen Termin am {day} festgelegt — die Stange wartet.",
   "rmd.streakOne": "Ein Training heute hält deine Serie von {weeks} Wochen.",
@@ -557,6 +585,13 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "rmd.planTitle": "Il tuo piano: oggi alle {time}",
+  "rmd.planTitleGym": "Il tuo piano: {time} · {gym}",
+  "rmd.planBody": "La tua settimana, come l'hai pianificata {day}: {days}.",
+  "rmd.planWeek": "Il tuo piano per questa settimana",
+  "rmd.planWeekBody": "Come l'hai pianificata: {list}. Puoi cambiarlo quando vuoi nell'app.",
+  "rmd.planItem": "{day} {time}",
+  "rmd.planItemGym": "{day} {time} · {gym}",
   "rmd.commitTitle": "Hai fissato le {time}",
   "rmd.commitBody": "Lo hai fissato {day}: il bilanciere ti aspetta.",
   "rmd.streakOne": "Un allenamento oggi mantiene la tua serie di {weeks} settimane.",
@@ -695,6 +730,13 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "rmd.planTitle": "あなたの予定: 今日 {time}",
+  "rmd.planTitleGym": "あなたの予定: {time}・{gym}",
+  "rmd.planBody": "{day}に立てた今週の予定: {days}。",
+  "rmd.planWeek": "今週の予定",
+  "rmd.planWeekBody": "あなたが立てた予定: {list}。アプリでいつでも変更できます。",
+  "rmd.planItem": "{day} {time}",
+  "rmd.planItemGym": "{day} {time}・{gym}",
   "rmd.commitTitle": "{time}を予約済みです",
   "rmd.commitBody": "{day}に予約した時間です。バーが待っています。",
   "rmd.streakOne": "今日1回ワークアウトすれば、{weeks}週間の連続記録をキープできます。",
@@ -822,6 +864,13 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "rmd.planTitle": "Seu plano: hoje às {time}",
+  "rmd.planTitleGym": "Seu plano: {time} · {gym}",
+  "rmd.planBody": "Sua semana, como você planejou ({day}): {days}.",
+  "rmd.planWeek": "Seu plano para esta semana",
+  "rmd.planWeekBody": "Como você planejou: {list}. Mude quando quiser no app.",
+  "rmd.planItem": "{day} {time}",
+  "rmd.planItemGym": "{day} {time} · {gym}",
   "rmd.commitTitle": "Você confirmou {time}",
   "rmd.commitBody": "Você confirmou na {day} — a barra está esperando.",
   "rmd.streakOne": "Um treino hoje mantém sua sequência de {weeks} semanas.",
@@ -977,6 +1026,13 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "rmd.planTitle": "내 계획: 오늘 {time}",
+  "rmd.planTitleGym": "내 계획: {time} · {gym}",
+  "rmd.planBody": "{day}에 세운 이번 주 계획: {days}.",
+  "rmd.planWeek": "이번 주 계획",
+  "rmd.planWeekBody": "직접 세운 계획: {list}. 앱에서 언제든 바꿀 수 있어요.",
+  "rmd.planItem": "{day} {time}",
+  "rmd.planItemGym": "{day} {time} · {gym}",
   "rmd.commitTitle": "{time} 약속 시간입니다",
   "rmd.commitBody": "{day}에 잡은 약속이에요 — 바벨이 기다리고 있어요.",
   "rmd.streakOne": "오늘 한 번만 운동하면 {weeks}주 연속 기록이 이어져요.",
@@ -1118,6 +1174,13 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "rmd.planTitle": "Planın: bugün {time}",
+  "rmd.planTitleGym": "Planın: {time} · {gym}",
+  "rmd.planBody": "Haftan, planladığın gibi ({day}): {days}.",
+  "rmd.planWeek": "Bu haftaki planın",
+  "rmd.planWeekBody": "Planladığın gibi: {list}. Uygulamada istediğin zaman değiştirebilirsin.",
+  "rmd.planItem": "{day} {time}",
+  "rmd.planItemGym": "{day} {time} · {gym}",
   "rmd.commitTitle": "{time} için söz verdin",
   "rmd.commitBody": "{day} günü söz verdin — bar seni bekliyor.",
   "rmd.streakOne": "Bugün bir antrenman {weeks} haftalık serini korur.",
@@ -1275,6 +1338,13 @@ export const tr: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "rmd.planTitle": "Twój plan: dziś {time}",
+  "rmd.planTitleGym": "Twój plan: {time} · {gym}",
+  "rmd.planBody": "Twój plan na ten tydzień (ułożony: {day}): {days}.",
+  "rmd.planWeek": "Twój plan na ten tydzień",
+  "rmd.planWeekBody": "Twój plan: {list}. Możesz go zmienić w aplikacji w każdej chwili.",
+  "rmd.planItem": "{day} {time}",
+  "rmd.planItemGym": "{day} {time} · {gym}",
   "rmd.commitTitle": "Zaklepałeś {time}",
   "rmd.commitBody": "Zaklepałeś ten termin ({day}) — sztanga czeka.",
   "rmd.streakOne": "Jeden trening dziś utrzyma twoją passę: {weeks} tyg.",

@@ -86,6 +86,14 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         added: "2026-11-28",
       },
       {
+        id: "plan-my-week",
+        name: "Plan my week",
+        body: "Pick the days you'll train this week, a time for each and the gym, in a few taps. On those days your reminder comes at the time you picked and quotes your own plan back to you, and Today shows the week with what's done.",
+        tier: "free",
+        note: "Push reminders on Android and iPhone; on the web, the Monday email quotes the plan.",
+        added: "2026-11-29",
+      },
+      {
         id: "usual-time",
         name: "Reminders at your usual time",
         body: "Workout reminders come 30 minutes before you usually start, learned from when you actually train in the last eight weeks, each weekday on its own. A time you plan or lock in still wins, and one switch in Settings › Reminders goes back to the time you picked.",
