@@ -123,4 +123,3 @@ describe("app links", () => {
     expect(entitlements).toContain("applinks:www.getliftsmith.com");
   });
 });
-
