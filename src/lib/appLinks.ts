@@ -11,7 +11,8 @@ import { THIRTY_BY_SLUG } from "./thirtyDay";
 // verified: the manifest's autoVerify intent filter claims the paths in APP_LINK_PATHS on www.getliftsmith.com, and
 // public/.well-known/assetlinks.json names the app's signing certificates. The app then gets the link through
 // @capacitor/app (`getLaunchUrl` on a cold start, `appUrlOpen` while running) and shows the screen in its fragment.
-// iOS Universal Links are deferred (open-items.md); the paste box in Routines covers the iPhone meanwhile.
+// iOS Universal Links currently use Associated Domains and apple-app-site-association for app and invite links.
+// The paste box in Routines is still available; wider iOS website link coverage is tracked in open-items.md.
 //
 // Website pages too (Melvin, 2026-11-26: "When I open a link that opens up the Liftsmith website … It should redirect
 // and take me to the app instead"): until then only /app and /invite were claimed, so a gym, routine, profile or
@@ -149,10 +150,12 @@ export function hashFromLink(url: string): string | null {
   return webScreen(parts, u);
 }
 
-/** Listens for app links on Android and calls `open` with each one's hash. Returns the stop function. */
+/** Listens for app links on Android and Universal Links on iOS; calls `open` with each one's hash. Returns the stop function. */
 export async function startAppLinks(open: (hash: string) => void): Promise<() => void> {
   const cap = (globalThis as { Capacitor?: { isNativePlatform?: () => boolean; getPlatform?: () => string } }).Capacitor;
-  if (!cap?.isNativePlatform?.() || cap.getPlatform?.() !== "android") return () => {};
+  if (!cap?.isNativePlatform?.()) return () => {};
+  const platform = cap.getPlatform?.();
+  if (platform !== "android" && platform !== "ios") return () => {};
   const { App } = await import("@capacitor/app");
   const go = (url: string | undefined) => {
     if (url && isAdminLink(url)) return void openAdmin(url);
