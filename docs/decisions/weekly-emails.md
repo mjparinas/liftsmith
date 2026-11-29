@@ -934,3 +934,5 @@ Did you know? Team links now work when an athlete signs in after opening them, s
 **New, 2026-11-27.** "Stars for every lift you keep coming back to" (`lift-mastery`): mastery stars at 25, 100, 300 and 1,000 sets, where they show, and the figure colours, profile titles and share card frames they unlock ([Lift mastery](lift-mastery.md)), with a screenshot of the Locker's new figure colours, frames and titles, in every language.
 
 **New, 2026-11-29.** "Plan your week, and hear it back" (`plan-my-week`): Plan my week on Today, the days, 15-minute times and gym, reminders that quote the plan, and the week on Today ([Plan my week](week-plan.md)), in every language. Its screenshot is the Plan my week sheet, opened from Today's card.
+
+**Extended, 2026-11-29.** "Training on the road" (`travel`) gets a fifth point: back after a break, Today says clean slate and the first week back is easier on its own ([Fresh starts](fresh-starts.md)), in every language. Coming back from a trip is when it matters most, so it extends that email rather than adding one.

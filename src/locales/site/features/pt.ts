@@ -361,6 +361,10 @@ export const pt: FeaturesText = {
       body: "Escolha o equipamento, os minutos e o que treinar, e o mesmo motor monta um treino com séries, repetições, descanso e o motivo de cada exercício. Cada treino tem o próprio link para compartilhar, e Começar no app abre o treino como rotina.",
       note: "Começar no app abre o app de Android; no iPhone e no computador, abre o app web.",
     },
+    "fresh-start": {
+      name: "Recomeços depois de uma pausa",
+      body: "Voltando depois de 10 dias ou mais? As notas do coach mostram página em branco, e a primeira semana de volta já fica mais leve: uma série a menos por exercício, cada série a 2 ou mais repetições da falha e cargas que voltam a subir em três treinos. Depois de um mês abaixo da sua meta semanal, o dia 1 oferece a mesma semana leve com um toque.",
+    },
     "usual-time": {
       name: "Lembretes no seu horário de sempre",
       body: "Os lembretes chegam 30 minutos antes do seu horário de costume, aprendido de quando você realmente treina nas últimas oito semanas, dia a dia. Um horário planejado ou confirmado continua valendo, e um botão em Ajustes › Lembretes volta ao horário que você escolheu.",

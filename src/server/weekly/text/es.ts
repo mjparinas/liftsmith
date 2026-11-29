@@ -763,6 +763,7 @@ export const emails: Record<string, Words> = {
       "En los teléfonos se elige el gimnasio correcto al llegar, y el plan se ajusta a lo que hay.",
       "¿Sin gimnasio? Las habilidades con el peso corporal y el cuerpo completo con mancuernas viajan bien, y 20 minutos también cuentan.",
       "Un congelador de racha cubre la semana en que de verdad no puedes entrenar.",
+      "¿Vuelves de un parón? Hoy te dice borrón y cuenta nueva, y tu primera semana de vuelta es más suave sola: una serie menos, 2+ repeticiones en reserva y pesos que vuelven a subir.",
     ],
     dyk: "Los días de estiramientos de 10 minutos o más también mantienen tu racha.",
   },

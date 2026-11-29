@@ -54,6 +54,7 @@ import * as fix from "./text/fix";
 import * as fmt from "./text/fmt";
 import * as food from "./text/food";
 import * as friends from "./text/friends";
+import * as fs from "./text/fs";
 import * as ft from "./text/ft";
 import * as fv from "./text/fv";
 import * as game from "./text/game";
@@ -210,6 +211,7 @@ export const tr: Partial<Record<MessageKey, Message>> = {
   ...fix.tr,
   ...fmt.tr,
   ...food.tr,
+  ...fs.tr,
   ...ft.tr,
   ...friends.tr,
   ...game.tr,

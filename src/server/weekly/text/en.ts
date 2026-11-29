@@ -784,6 +784,7 @@ export const emails: Record<string, Words> = {
       "On the phones the right gym is picked when you arrive, and the plan fits what's there.",
       "No gym at all? Bodyweight skills and dumbbell full body travel well, and 20 minutes still counts.",
       "A streak freeze covers the week you really can't train.",
+      "Back after a break? Today says clean slate, and your first week back is easier on its own: a set fewer, 2+ reps in reserve and weights that build back.",
     ],
     dyk: "Stretch days of 10 minutes or more keep your streak too.",
   },

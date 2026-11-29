@@ -118,6 +118,7 @@ function InsightCard({ insight: i, onDismiss }: { insight: Insight; onDismiss: (
     if (a.kind === "deload") startDeload();
     else if (a.kind === "priority") setProfile({ training: togglePriority(profile.training, a.muscle) });
     else if (a.kind === "plateau") fixPlateau(a.plateau, a.fix);
+    else if (a.kind === "fresh") setProfile({ freshStart: { at: Date.now() } });
     else if (a.kind === "minutes") setProfile({ minutes: a.minutes, minutesDay: dayKey(Date.now()) });
     else if (a.kind === "go") {
       const [route, arg] = a.route.split("/");

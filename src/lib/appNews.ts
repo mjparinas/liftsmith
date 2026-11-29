@@ -46,14 +46,15 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.42.0",
+    version: "0.43.0",
     day: "2026-11-30",
     headline:
-      "Plan my week with reminders that quote your plan, Just 1 lift on low-energy days (with one tap to unfold the rest), lock in your next session on Done, smarter open-loop reminders, peak-window notes, identity streaks and reminders at your usual time",
+      "Plan my week with reminders that quote your plan, Just 1 lift on low-energy days (with one tap to unfold the rest), lock in your next session on Done, smarter open-loop reminders, peak-window notes, identity streaks, reminders at your usual time and a clean slate with an easier first week after a break",
     changes: [
       { id: "planWeek", kind: "new", icon: "calendar" },
       { id: "habitHooks", kind: "new", icon: "flame" },
       { id: "usualTime", kind: "better", icon: "bell" },
+      { id: "freshStart", kind: "new", icon: "sparkle" },
     ],
   },
   {

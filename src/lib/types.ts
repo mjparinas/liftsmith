@@ -282,6 +282,11 @@ export interface Profile {
   nextCommit?: { at: number; setAt: number };
   /** Plan my week (weekPlan.ts, Melvin 2026-11-29): this week's and next week's plans, oldest first. */
   weekPlans?: WeekPlan[];
+  /**
+   * The lifter's own choice about the easier week (freshStart.ts): `{ at }` is Ease me in this week, tapped at `at`;
+   * `{ at, off: true }` is Train as usual for the break whose last workout before it was at `at`.
+   */
+  freshStart?: { at: number; off?: boolean };
   /** Lean mode: no confetti, celebration sounds or pop-ups (Settings). */
   lean?: boolean;
   /** Share cards when a screenshot is taken (StatsShare.tsx); on unless turned off (Settings › Your data and privacy). */

@@ -763,6 +763,7 @@ export const emails: Record<string, Words> = {
       "Telefonlarda vardığında doğru salon seçilir ve plan oradakine uyar.",
       "Hiç salon yok mu? Vücut ağırlığı becerileri ve dambılla tüm vücut yolculukta işe yarar; 20 dakika da sayılır.",
       "Seri dondurma, gerçekten antrenman yapamadığın haftayı kapsar.",
+      "Aradan sonra mı döndün? Bugün ekranı temiz sayfa der ve dönüşteki ilk haftan kendiliğinden hafifler: bir set eksik, 2+ tekrar yedekte ve yavaşça geri gelen ağırlıklar.",
     ],
     dyk: "10 dakika ya da daha uzun esneme günleri de serini korur.",
   },

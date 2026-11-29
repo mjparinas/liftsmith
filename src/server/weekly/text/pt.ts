@@ -764,6 +764,7 @@ export const emails: Record<string, Words> = {
       "No celular, a academia certa é escolhida quando você chega, e o plano se ajusta ao que tem lá.",
       "Nenhuma academia? Habilidades com peso corporal e corpo inteiro com halteres viajam bem, e 20 minutos ainda contam.",
       "Um congelamento de sequência cobre a semana em que você realmente não consegue treinar.",
+      "Voltando de uma pausa? Hoje mostra página em branco, e a primeira semana de volta já fica mais leve: uma série a menos, 2+ repetições na reserva e cargas que voltam a subir.",
     ],
     dyk: "Dias de alongamento de 10 minutos ou mais também mantêm sua sequência.",
   },

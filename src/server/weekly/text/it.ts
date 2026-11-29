@@ -764,6 +764,7 @@ export const emails: Record<string, Words> = {
       "Sui telefoni la palestra giusta viene scelta quando arrivi, e il piano si adatta a ciò che c'è.",
       "Nessuna palestra? Corpo libero e total body con manubri viaggiano bene, e anche 20 minuti contano.",
       "Un congelamento della serie copre la settimana in cui proprio non puoi allenarti.",
+      "Di ritorno dopo una pausa? Oggi ti dice che si riparte da zero, e la prima settimana è più leggera da sola: una serie in meno, 2+ ripetizioni di riserva e carichi che risalgono.",
     ],
     dyk: "Anche i giorni di stretching da 10 minuti in su mantengono la tua serie.",
   },

@@ -308,6 +308,10 @@ export const de: FeaturesText = {
       body: "Wähle deine Geräte, deine Minuten und was du trainieren willst, und dieselbe Engine schreibt ein Workout mit Sätzen, Wiederholungen, Pausen und dem Grund für jede Übung. Jedes Workout hat einen eigenen Link zum Teilen, und In der App starten öffnet es als Routine.",
       note: "In der App starten öffnet die Android-App; auf dem iPhone und am Computer öffnet es die Web-App.",
     },
+    "fresh-start": {
+      name: "Neustart nach einer Pause",
+      body: "Zurück nach 10 Tagen oder mehr? Die Coach-Notizen zeigen einen Neustart, und deine erste Woche zurück ist von selbst leichter: ein Satz weniger pro Übung, jeder Satz 2 oder mehr Wiederholungen vor dem Versagen, und Gewichte, die sich über drei Trainings wieder aufbauen. Nach einem Monat unter deinem Wochenziel bietet der 1. dieselbe leichtere Woche mit einem Tippen.",
+    },
     "usual-time": {
       name: "Erinnerungen zu deiner üblichen Zeit",
       body: "Erinnerungen kommen 30 Minuten vor deiner üblichen Startzeit, gelernt aus deinen echten Trainings der letzten acht Wochen, für jeden Wochentag einzeln. Eine geplante oder festgelegte Zeit hat Vorrang, und ein Schalter unter Einstellungen › Erinnerungen geht zurück zur gewählten Zeit.",

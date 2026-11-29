@@ -44,6 +44,7 @@ import { ScheduleToday } from "./CoachCalendar";
 import { CoachBadge } from "./CoachHome";
 import { CheckInChip, PlanExtras, TodayMoments } from "./Extras";
 import { loadText, repsText, setText } from "./format";
+import { FreshStartChip } from "./FreshStart";
 import { Icon } from "./icons";
 import { CoachNotes } from "./Insights";
 import { Mascot } from "./Mascot";
@@ -431,6 +432,8 @@ export function Today() {
             {t(`preg.chip.${mode.kind}`, { week: mode.week })}
           </button>
         )}
+        {/* The easier week after a break or a fresh month (freshStart.ts): its days left, and the sheet that explains it. */}
+        {!resting && <FreshStartChip now={now} eased={items.some((it) => it.fresh)} />}
         {(hurt.length > 0 || !showCall) && (
           <button
             type="button"
