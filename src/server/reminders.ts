@@ -212,6 +212,8 @@ export function checkBody(b: unknown): { ok: true; body: SubBody } | { ok: false
         // Optional so older apps keep Monday weeks.
         ...(x.firstDay === 0 ? { firstDay: 0 as const } : {}),
         streakWeeks: x.streakWeeks as number,
+        // Optional so older apps keep working (Earn the week back, game.ts goalStreak).
+        ...(x.earnBack === true ? { earnBack: true } : {}),
         pro,
         // Optional so older apps keep working; anything unknown reads as English.
         lang: isMsgLang(x.lang) ? x.lang : undefined,

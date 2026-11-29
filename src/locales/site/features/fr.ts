@@ -309,6 +309,10 @@ export const fr: FeaturesText = {
       body: "Choisissez votre matériel, vos minutes et ce que vous voulez travailler, et le même moteur écrit une séance avec séries, répétitions, repos et la raison de chaque exercice. Chaque séance a son propre lien à partager, et Commencer dans l’application l’ouvre comme routine.",
       note: "Commencer dans l’application ouvre l’application Android ; sur iPhone et ordinateur, elle ouvre l’application web.",
     },
+    "earn-week-back": {
+      name: "Rattrapez la semaine",
+      body: "Objectif hebdomadaire manqué ? Votre série ne repart pas forcément à zéro : une séance de plus que votre objectif la semaine suivante rattrape la semaine manquée. La semaine rattrapée garde la série sans jamais l’allonger, cela fonctionne une fois toutes les quatre semaines, et Aujourd’hui indique combien de séances il faut tant qu’il reste du temps.",
+    },
     "fresh-start": {
       name: "Nouveaux départs après une pause",
       body: "De retour après 10 jours ou plus ? Les notes du coach te disent qu'on repart de zéro, et ta première semaine est plus douce d'elle-même : une série de moins par exercice, chaque série à 2 répétitions ou plus de l'échec, et des charges qui remontent en trois séances. Après un mois sous ton objectif hebdomadaire, le 1er propose la même semaine douce en un geste.",

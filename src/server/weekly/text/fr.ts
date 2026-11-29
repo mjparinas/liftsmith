@@ -1209,4 +1209,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Une semaine plus légère, c'est bien. Le plan ne fait que répéter ce que tu as choisi, et tu peux le modifier quand tu veux.",
   },
+  "earn-week-back": {
+    title: "Une semaine manquée ? Rattrapez-la",
+    intro: "Une semaine sous votre objectif ne met plus forcément fin à votre série. Une séance de plus la semaine suivante la sauve.",
+    points: [
+      "Objectif hebdomadaire manqué ? La semaine suivante, entraînez-vous un jour de plus que votre objectif. La semaine manquée est rattrapée.",
+      "La semaine rattrapée garde votre série sans l’allonger, pour un compte honnête.",
+      "Aujourd’hui et Trophées indiquent combien de séances il faut, et le disent aussi quand ça ne rentre plus.",
+      "Un gel passe toujours en premier, et vous pouvez rattraper une semaine une fois toutes les quatre semaines.",
+    ],
+    dyk: "Quand l’objectif de la semaine devient hors de portée, Aujourd’hui vous dit que la semaine prochaine peut encore la rattraper.",
+  },
 };

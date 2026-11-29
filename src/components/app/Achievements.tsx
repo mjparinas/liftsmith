@@ -203,10 +203,18 @@ export function StreakCard({ g }: { g: Game }) {
       </div>
       <p className="mt-1 text-sm text-muted">
         {s.needed === 0
-          ? t("awards.goalDone")
-          : s.atRisk
-            ? t(s.freezeReady ? "awards.atRiskFreeze" : "awards.atRisk")
-            : t(s.weeks > 0 ? "awards.needKeep" : "awards.needStart", { count: s.needed })}
+          ? s.earnedNow
+            ? t("ewb.earned", { count: s.weeks })
+            : t("awards.goalDone")
+          : s.earnBack
+            ? t("ewb.offer", { count: s.needed, weeks: s.weeks })
+            : s.atRisk
+              ? s.freezeReady
+                ? t("awards.atRiskFreeze")
+                : s.earnNext
+                  ? t("ewb.next", { count: s.weeks })
+                  : t("awards.atRisk")
+              : t(s.weeks > 0 ? "awards.needKeep" : "awards.needStart", { count: s.needed })}
       </p>
       <p className="mt-1 text-xs text-faint">{t("awards.best", { count: s.best })}</p>
     </div>
@@ -562,7 +570,8 @@ export function Achievements() {
         <StreakCard g={g} />
       </Section>
       <Section title={t("awards.badges")} info="badges">
-        <div className="-mx-1 mb-3 flex gap-2 overflow-x-auto px-1 pb-1">
+        {/* Wrap rather than squeeze long category names. */}
+        <div className="-mx-1 mb-3 flex flex-wrap gap-2 px-1 pb-1">
           {FILTERS.map((f) => (
             <Chip key={f} active={filter === f} onClick={() => setFilter(f)}>
               {f === "next"

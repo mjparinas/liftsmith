@@ -40,10 +40,29 @@ export function TodayGame() {
       <button type="button" onClick={() => go("achievements")} className="press block w-full p-4 text-left">
         {s.atRisk && (
           <p
-            className={`mb-3 flex items-start gap-2 rounded-xl px-3 py-2 text-sm ${s.freezeReady ? "bg-accent/10 text-accent" : "bg-warn/15 text-warn"}`}
+            className={`mb-3 flex items-start gap-2 rounded-xl px-3 py-2 text-sm ${s.freezeReady || s.earnNext ? "bg-accent/10 text-accent" : "bg-warn/15 text-warn"}`}
           >
             <Icon name={s.freezeReady ? "snowflake" : "flame"} size={16} className="mt-0.5 shrink-0" />
-            <span>{s.freezeReady ? t("game.freezeSaves", { count: s.weeks }) : t("game.streakResets", { count: s.weeks })}</span>
+            <span>
+              {s.freezeReady
+                ? t("game.freezeSaves", { count: s.weeks })
+                : s.earnNext
+                  ? t("ewb.next", { count: s.weeks })
+                  : t("game.streakResets", { count: s.weeks })}
+            </span>
+          </p>
+        )}
+        {/* Earn the week back (game.ts goalStreak): last week missed, one workout past the goal this week keeps the streak. */}
+        {s.earnBack && s.needed > 0 && (
+          <p className="mb-3 flex items-start gap-2 rounded-xl bg-accent/10 px-3 py-2 text-sm text-accent">
+            <Icon name="flame" size={16} className="mt-0.5 shrink-0" />
+            <span>{t("ewb.offer", { count: s.needed, weeks: s.weeks })}</span>
+          </p>
+        )}
+        {s.earnedNow && (
+          <p className="mb-3 flex items-start gap-2 rounded-xl bg-good/10 px-3 py-2 text-sm text-good">
+            <Icon name="check" size={16} className="mt-0.5 shrink-0" />
+            <span>{t("ewb.earned", { count: s.weeks })}</span>
           </p>
         )}
         <div className="flex items-baseline justify-between">
@@ -59,7 +78,7 @@ export function TodayGame() {
         </div>
         {/* How many more workouts start or keep the streak: here with the week's quests rather than as a chip on
             Today's header (UX audit, 2026-11-13). */}
-        {s.needed > 0 && !s.atRisk && (
+        {s.needed > 0 && !s.atRisk && !s.earnBack && (
           <p className="mt-1 flex items-center gap-1.5 text-sm text-muted">
             <Icon name="target" size={14} className="shrink-0 text-ember" />
             {s.weeks > 0 ? t("today.goalMore", { count: s.needed }) : t("today.streakStart", { count: s.needed })}

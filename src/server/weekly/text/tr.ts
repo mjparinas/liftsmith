@@ -1198,4 +1198,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Daha hafif bir hafta da olur. Plan yalnızca senin seçtiğini tekrar eder ve istediğin zaman değiştirebilirsin.",
   },
+  "earn-week-back": {
+    title: "Bir haftayı mı kaçırdın? Geri kazan",
+    intro: "Hedefinin altında kalan bir hafta artık serini bitirmek zorunda değil. Sonraki hafta bir fazla antrenman onu kurtarır.",
+    points: [
+      "Haftalık hedefini kaçırırsan, sonraki hafta hedefinden bir gün fazla antrenman yap. Kaçan hafta geri kazanılır.",
+      "Kurtarılan hafta serini korur ama ona eklenmez, böylece sayı dürüst kalır.",
+      "Bugün ve Ödüller kaç antrenman gerektiğini, artık sığmadığında da bunu söyler.",
+      "Önce dondurma kullanılır ve dört haftada bir hafta geri kazanabilirsin.",
+    ],
+    dyk: "Bu haftanın hedefi elden kaçınca Bugün ekranı, gelecek haftanın onu hâlâ geri kazandırabileceğini söyler.",
+  },
 };

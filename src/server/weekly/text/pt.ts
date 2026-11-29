@@ -1203,4 +1203,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Uma semana mais leve tudo bem. O plano só repete o que você escolheu, e você pode mudar quando quiser.",
   },
+  "earn-week-back": {
+    title: "Perdeu uma semana? Recupere",
+    intro: "Uma semana abaixo da meta não precisa mais acabar com sua sequência. Um treino a mais na semana seguinte salva tudo.",
+    points: [
+      "Perdeu a meta da semana? Na semana seguinte, treine um dia a mais que a sua meta. A semana perdida é recuperada.",
+      "A semana recuperada mantém sua sequência, mas não soma a ela, então a contagem continua honesta.",
+      "Hoje e Prêmios dizem quantos treinos faltam e avisam também quando não dá mais tempo.",
+      "O congelamento continua vindo primeiro, e dá para recuperar uma semana a cada quatro semanas.",
+    ],
+    dyk: "Quando a meta desta semana fica fora de alcance, Hoje avisa que a próxima semana ainda pode recuperá-la.",
+  },
 };

@@ -361,6 +361,10 @@ export const pl: FeaturesText = {
       body: "Wybierz sprzęt, minuty i co chcesz trenować, a ten sam silnik ułoży trening z seriami, powtórzeniami, przerwami i powodem przy każdym ćwiczeniu. Każdy trening ma własny link do udostępnienia, a Zacznij w aplikacji otwiera go jako rutynę.",
       note: "Zacznij w aplikacji otwiera aplikację na Androida; na iPhonie i komputerze otwiera aplikację webową.",
     },
+    "earn-week-back": {
+      name: "Odrób tydzień",
+      body: "Nie udało się osiągnąć celu tygodnia? Passa nie musi się zerować: jeden trening ponad cel w kolejnym tygodniu odrabia stracony tydzień. Odrobiony tydzień utrzymuje passę, ale nigdy jej nie wydłuża, działa raz na cztery tygodnie, a ekran Dziś mówi, ile treningów potrzeba, póki jest jeszcze czas.",
+    },
     "fresh-start": {
       name: "Nowy start po przerwie",
       body: "Wracasz po 10 dniach lub dłużej? Notatki trenera pokazują czystą kartę, a pierwszy tydzień po powrocie jest lżejszy sam z siebie: seria mniej na ćwiczenie, każda seria 2 lub więcej powtórzeń przed upadkiem mięśniowym i ciężary, które wracają przez trzy treningi. Po miesiącu poniżej tygodniowego celu pierwszy dzień miesiąca daje ten sam lżejszy tydzień jednym dotknięciem.",

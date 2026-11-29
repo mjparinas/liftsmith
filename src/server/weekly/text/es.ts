@@ -1201,4 +1201,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Una semana más ligera está bien. El plan solo repite lo que elegiste, y puedes cambiarlo cuando quieras.",
   },
+  "earn-week-back": {
+    title: "¿Perdiste una semana? Recupérala",
+    intro: "Una semana por debajo de tu objetivo ya no tiene que acabar con tu racha. Un entrenamiento extra la semana siguiente la salva.",
+    points: [
+      "Si no llegas a tu objetivo semanal, la semana siguiente entrena un día más que tu objetivo. La semana perdida queda recuperada.",
+      "La semana recuperada mantiene tu racha pero no la suma, así que la cuenta sigue siendo honesta.",
+      "Hoy y Logros dicen cuántos entrenamientos hacen falta, y cuando ya no caben, también lo dicen.",
+      "Un congelador sigue yendo primero, y puedes recuperar una semana una vez cada cuatro semanas.",
+    ],
+    dyk: "Cuando el objetivo de esta semana ya no se puede cumplir, Hoy te dice que la próxima semana aún puedes recuperarla.",
+  },
 };

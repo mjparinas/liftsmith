@@ -1219,4 +1219,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "A lighter week is fine. The plan only repeats what you chose, and you can change it any time.",
   },
+  "earn-week-back": {
+    title: "Missed a week? Earn it back",
+    intro: "A week short of your goal no longer has to end your streak. One extra workout the week after saves it.",
+    points: [
+      "Miss your weekly goal and, the next week, train one day more than your goal. The missed week is earned back.",
+      "The saved week keeps your streak going but doesn't add to it, so the count stays honest.",
+      "Today and Awards say how many workouts it takes, and when it can no longer fit, they say that too.",
+      "A freeze still comes first, and you can earn a week back once every four weeks.",
+    ],
+    dyk: "When this week's goal slips out of reach, Today tells you next week can still earn it back.",
+  },
 };

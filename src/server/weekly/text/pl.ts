@@ -1200,4 +1200,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Lżejszy tydzień jest w porządku. Plan powtarza tylko to, co wybrano, i możesz go zmienić w każdej chwili.",
   },
+  "earn-week-back": {
+    title: "Stracony tydzień? Odrób go",
+    intro: "Tydzień poniżej celu nie musi już kończyć Twojej passy. Jeden trening więcej w kolejnym tygodniu ją ratuje.",
+    points: [
+      "Nie udało się osiągnąć celu tygodnia? W kolejnym tygodniu trenuj o jeden dzień więcej niż cel. Stracony tydzień jest odrobiony.",
+      "Odrobiony tydzień utrzymuje passę, ale jej nie wydłuża, więc licznik pozostaje uczciwy.",
+      "Ekrany Dziś i Nagrody mówią, ile treningów potrzeba, a także kiedy już się nie zmieszczą.",
+      "Zamrożenie nadal działa pierwsze, a tydzień możesz odrobić raz na cztery tygodnie.",
+    ],
+    dyk: "Gdy cel tego tygodnia staje się nieosiągalny, ekran Dziś mówi, że przyszły tydzień wciąż może go odrobić.",
+  },
 };

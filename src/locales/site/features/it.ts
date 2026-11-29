@@ -302,6 +302,10 @@ export const it: FeaturesText = {
       body: "Scegli attrezzatura, minuti e cosa allenare, e lo stesso motore scrive un allenamento con serie, ripetizioni, recupero e il perché di ogni esercizio. Ogni allenamento ha un suo link da condividere, e Inizia nell’app lo apre come routine.",
       note: "Inizia nell’app apre l’app Android; su iPhone e computer apre la web app.",
     },
+    "earn-week-back": {
+      name: "Recupera la settimana",
+      body: "Hai mancato l’obiettivo settimanale? La serie non deve per forza azzerarsi: un allenamento oltre il tuo obiettivo la settimana dopo recupera la settimana persa. La settimana recuperata mantiene la serie ma non la allunga mai, vale una volta ogni quattro settimane e Oggi ti dice quanti allenamenti servono finché c’è tempo.",
+    },
     "fresh-start": {
       name: "Ripartenze dopo una pausa",
       body: "Di ritorno dopo 10 giorni o più? Le note del coach ti dicono che si riparte da zero, e la prima settimana è più leggera da sola: una serie in meno per esercizio, ogni serie a 2 o più ripetizioni dal cedimento e carichi che risalgono in tre allenamenti. Dopo un mese sotto il tuo obiettivo settimanale, il primo del mese offre la stessa settimana leggera con un tocco.",

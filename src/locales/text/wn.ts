@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.earnWeekBack.title": "Earn the week back",
+  "wn.c.earnWeekBack.body":
+    "Missed your weekly goal? One workout past your goal the week after earns the missed week back, so your streak keeps going. Today says how many it takes while there's still time, once every four weeks.",
   "wn.c.planWeek.title": "Plan my week",
   "wn.c.planWeek.body":
     "Pick the days you'll train, a time for each and the gym. On those days your reminder comes at that time and quotes your plan back to you. Find it on Today.",
@@ -231,6 +234,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.earnWeekBack.title": "Recupera la semana",
+  "wn.c.earnWeekBack.body":
+    "¿No llegaste a tu objetivo semanal? Un entrenamiento por encima de tu objetivo la semana siguiente recupera la semana perdida y tu racha sigue. Hoy te dice cuántos hacen falta mientras hay tiempo, una vez cada cuatro semanas.",
   "wn.c.planWeek.title": "Planifica tu semana",
   "wn.c.planWeek.body":
     "Elige los días que entrenarás, una hora para cada uno y el gimnasio. Esos días tu recordatorio llega a esa hora y te repite tu plan. Está en Hoy.",
@@ -467,6 +473,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.earnWeekBack.title": "Rattrape la semaine",
+  "wn.c.earnWeekBack.body":
+    "Objectif de la semaine manqué ? Une séance de plus que ton objectif la semaine suivante rattrape la semaine manquée, et ta série continue. Aujourd’hui te dit combien il en faut tant qu’il reste du temps, une fois toutes les quatre semaines.",
   "wn.c.planWeek.title": "Planifie ta semaine",
   "wn.c.planWeek.body":
     "Choisis les jours où tu t'entraîneras, une heure pour chacun et la salle. Ces jours-là, ton rappel arrive à cette heure et te répète ton plan. C'est sur Aujourd'hui.",
@@ -707,6 +716,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.earnWeekBack.title": "Hol dir die Woche zurück",
+  "wn.c.earnWeekBack.body":
+    "Wochenziel verpasst? Ein Training mehr als dein Ziel in der Woche danach holt die verpasste Woche zurück, und deine Serie läuft weiter. Heute sagt dir, wie viele es braucht, solange noch Zeit ist, einmal alle vier Wochen.",
   "wn.c.planWeek.title": "Plane deine Woche",
   "wn.c.planWeek.body":
     "Wähle deine Trainingstage, eine Uhrzeit für jeden und das Studio. An diesen Tagen kommt deine Erinnerung zu dieser Zeit und wiederholt deinen Plan. Du findest es unter Heute.",
@@ -942,6 +954,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.earnWeekBack.title": "Recupera la settimana",
+  "wn.c.earnWeekBack.body":
+    "Hai mancato l’obiettivo settimanale? Un allenamento oltre il tuo obiettivo la settimana dopo recupera la settimana persa e la tua serie continua. Oggi ti dice quanti ne servono finché c’è tempo, una volta ogni quattro settimane.",
   "wn.c.planWeek.title": "Pianifica la tua settimana",
   "wn.c.planWeek.body":
     "Scegli i giorni in cui ti allenerai, un orario per ciascuno e la palestra. In quei giorni il promemoria arriva a quell'ora e ti ripete il tuo piano. Lo trovi in Oggi.",
@@ -1178,6 +1193,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.earnWeekBack.title": "先週を取り戻す",
+  "wn.c.earnWeekBack.body":
+    "週の目標を逃しても、翌週に目標より1回多くトレーニングすれば取り戻せて、連続記録が続きます。まだ間に合ううちは何回必要かを「今日」画面が伝えます（4週間に1回まで）。",
   "wn.c.planWeek.title": "今週の予定を立てる",
   "wn.c.planWeek.body":
     "トレーニングする曜日、それぞれの時間、ジムを選びましょう。その日はその時間にリマインダーが届き、あなたの予定を伝えます。「今日」から使えます。",
@@ -1402,6 +1420,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.earnWeekBack.title": "Recupere a semana",
+  "wn.c.earnWeekBack.body":
+    "Perdeu a meta da semana? Um treino acima da sua meta na semana seguinte recupera a semana perdida, e sua sequência continua. Hoje diz quantos faltam enquanto ainda há tempo, uma vez a cada quatro semanas.",
   "wn.c.planWeek.title": "Planeje sua semana",
   "wn.c.planWeek.body":
     "Escolha os dias em que vai treinar, um horário para cada um e a academia. Nesses dias o lembrete chega nesse horário e repete o seu plano. Está em Hoje.",
@@ -1632,6 +1653,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.earnWeekBack.title": "지난주 되찾기",
+  "wn.c.earnWeekBack.body":
+    "주간 목표를 놓쳤나요? 다음 주에 목표보다 한 번 더 운동하면 놓친 주를 되찾고 연속 기록이 이어져요. 아직 시간이 있을 때 오늘 화면이 몇 번 필요한지 알려 줘요(4주에 한 번).",
   "wn.c.planWeek.title": "이번 주 계획 세우기",
   "wn.c.planWeek.body":
     "운동할 요일과 각 요일의 시간, 헬스장을 골라요. 그날에는 그 시간에 알림이 와서 내가 세운 계획을 알려 줘요. 오늘 화면에서 찾을 수 있어요.",
@@ -1848,6 +1872,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.earnWeekBack.title": "Odrób tydzień",
+  "wn.c.earnWeekBack.body":
+    "Nie udało się osiągnąć celu tygodnia? Jeden trening ponad cel w kolejnym tygodniu odrabia stracony tydzień i passa trwa dalej. Ekran Dziś mówi, ile treningów potrzeba, póki jest czas, raz na cztery tygodnie.",
   "wn.c.planWeek.title": "Zaplanuj tydzień",
   "wn.c.planWeek.body":
     "Wybierz dni treningu, godzinę dla każdego i siłownię. W te dni przypomnienie przychodzi o tej godzinie i powtarza twój plan. Znajdziesz to na ekranie Dziś.",
@@ -2077,6 +2104,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.earnWeekBack.title": "Haftayı geri kazan",
+  "wn.c.earnWeekBack.body":
+    "Haftalık hedefini mi kaçırdın? Sonraki hafta hedefinden bir fazla antrenman kaçan haftayı geri kazandırır ve serin devam eder. Bugün ekranı, hâlâ vakit varken kaç antrenman gerektiğini söyler; dört haftada bir.",
   "wn.c.planWeek.title": "Haftanı planla",
   "wn.c.planWeek.body":
     "Antrenman günlerini, her biri için bir saati ve salonu seç. O günlerde hatırlatma o saatte gelir ve planını sana tekrar eder. Bugün ekranında bulabilirsin.",

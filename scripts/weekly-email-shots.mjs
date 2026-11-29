@@ -24,6 +24,7 @@ const catalogue = async (lang) => (await jiti.import(`${process.cwd()}/src/local
 const SCROLL = {
   likes: ["train.favourites"],
   "dyk-plan": ["train.rest"],
+  "earn-week-back": ["awards.streakTitle"],
   blocks: ["settings.block"],
   splits: ["settings.program"],
   rest: ["settings.duringRest"],

@@ -18,6 +18,7 @@ import { BLOG_COACH_PROGRAMS } from "./blog/coachPrograms";
 import { BLOG_COMMUNITY } from "./blog/community";
 import { BLOG_D } from "./blog/d";
 import { BLOG_E } from "./blog/e";
+import { BLOG_EARN_WEEK_BACK } from "./blog/earnWeekBack";
 import { BLOG_F } from "./blog/f";
 import { BLOG_FEATURE_GUIDES } from "./blog/featureGuides";
 import { BLOG_FORM_CUES } from "./blog/formCues";
@@ -328,6 +329,7 @@ export const ARTICLES: Article[] = [
   ...BLOG_WORKOUT_GENERATOR,
   ...BLOG_THIRTY_DAY,
   ...BLOG_PRINTABLE_PLANS,
+  ...BLOG_EARN_WEEK_BACK,
   ...BLOG_FRESH_START,
 ];
 

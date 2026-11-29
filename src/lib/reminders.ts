@@ -167,8 +167,11 @@ export function planInput(profile: Profile, stats: Stats, now: number, channel: 
     weekDays,
     weekStart: monday,
     firstDay: first,
-    // goalStreak counts this week once it's met; the planner wants the weeks before it.
-    streakWeeks: g.weeks - (g.thisWeek >= Math.max(1, profile.daysPerWeek) ? 1 : 0),
+    // goalStreak counts this week once it's met (while earning last week back, only once it's one past the goal);
+    // the planner wants the weeks before it.
+    streakWeeks: g.weeks - (!g.earnBack && g.thisWeek >= Math.max(1, profile.daysPerWeek) ? 1 : 0),
+    // Earn the week back: this week's streak warning counts the goal plus the extra day.
+    ...(g.earnBack ? { earnBack: true as const } : {}),
     pro: storePro(now) ?? proState(profile.pro, now),
     teen: isTeen(profile, now) || undefined,
     kinds: (channel === "push" ? prefs?.push : prefs?.email?.kinds) ?? {},
@@ -337,6 +340,7 @@ export function subscriptionBody(
     weekDays: i.weekDays,
     weekStart: i.weekStart,
     streakWeeks: i.streakWeeks,
+    earnBack: i.earnBack ?? false,
     pro: i.pro,
     teen: i.teen ?? false,
     lang: i.lang,

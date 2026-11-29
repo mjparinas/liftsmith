@@ -64,6 +64,7 @@ describe("Settings › Reminders on the web", () => {
         "consentAt",
         "daysPerWeek",
         "days",
+        "earnBack",
         "email",
         "firstWorkoutAt",
         "id",
