@@ -86,6 +86,14 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         added: "2026-11-28",
       },
       {
+        id: "plan-my-week",
+        name: "Plan my week",
+        body: "Pick the days you'll train this week, a time for each and the gym, in a few taps. On those days your reminder comes at the time you picked and quotes your own plan back to you, and Today shows the week with what's done.",
+        tier: "free",
+        note: "Push reminders on Android and iPhone; on the web, the Monday email quotes the plan.",
+        added: "2026-11-29",
+      },
+      {
         id: "fresh-start",
         name: "Fresh starts after a break",
         body: "Back after 10 days or more? Coach's notes say clean slate, and your first week back is easier on its own: a set fewer per exercise, every set 2 or more reps short of failure, and weights that build back over three workouts. After a month short of your weekly goal, the 1st offers the same easier week in one tap.",

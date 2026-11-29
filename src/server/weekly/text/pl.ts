@@ -1189,4 +1189,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Nic z tego nie pochodzi ze skrzynki, więc każdy kolor, ramka i tytuł ma pewną drogę: serie, które zapisujesz.",
   },
+  "plan-my-week": {
+    title: "Zaplanuj tydzień i usłysz go z powrotem",
+    intro: "Wybierz dni w tym tygodniu, godzinę dla każdego i siłownię, a przypomnienia powtórzą ci twój własny plan.",
+    points: [
+      "Na ekranie Dziś dotknij Zaplanuj mój tydzień. Zaczyna od twoich dni treningu albo, gdy już go masz, od planu z zeszłego tygodnia.",
+      "Dotknij dnia, aby go dodać, i przesuwaj godzinę przyciskami − i + co 15 minut. Przy kilku siłowniach wybierz, gdzie.",
+      "W zaplanowany dzień przypomnienie przychodzi o wybranej godzinie: „Twój plan: 07:30 · Iron Works”, razem z tygodniem tak, jak go zapisano.",
+      "Dziś pokazuje tydzień z tym, co zrobione, a Zmień znowu otwiera plan. Plany na ten i przyszły tydzień są zapisane.",
+    ],
+    dyk: "Lżejszy tydzień jest w porządku. Plan powtarza tylko to, co wybrano, i możesz go zmienić w każdej chwili.",
+  },
 };

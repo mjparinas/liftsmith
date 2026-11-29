@@ -2,6 +2,7 @@ import { nextStart, trainingDays } from "./calendar";
 import { EXERCISE_BY_ID } from "./exercises";
 import { recovery } from "./recovery";
 import { LARGE_MUSCLES, MUSCLES, type AppEvent, type Muscle, type Profile } from "./types";
+import { nextPlanned } from "./weekPlan";
 
 // "What's next" on the workout summary (polish pass, Melvin 2026-11-10): the next training day from the
 // lifter's own schedule, which of today's muscles will be ready by then, and which need longer, using
@@ -31,13 +32,15 @@ export function hoursUntilReady(events: readonly AppEvent[], m: Muscle, now: num
 export function nextUp(
   events: readonly AppEvent[],
   sessionId: string,
-  profile: Pick<Profile, "calendar" | "daysPerWeek">,
+  profile: Pick<Profile, "calendar" | "daysPerWeek" | "weekPlans" | "training">,
   now: number,
 ): NextUp | null {
   // The next session is on another day: today's is done.
   const tomorrow = new Date(now);
   tomorrow.setHours(24, 0, 0, 0);
-  const at = nextStart(trainingDays(profile), profile.calendar?.time ?? "18:00", tomorrow.getTime());
+  // Plan my week: the next planned session when there is one, else the training days.
+  const usual = (from: number) => nextStart(trainingDays(profile), profile.calendar?.time ?? "18:00", from);
+  const at = nextPlanned(profile, tomorrow.getTime(), now, usual);
   if (at === null) return null;
   const trained = new Set<Muscle>();
   for (const e of events) {
