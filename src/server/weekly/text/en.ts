@@ -570,7 +570,7 @@ export const emails: Record<string, Words> = {
       "Home-screen widget: today's call, your weekly goal, a coach's note and Start or Log set.",
       "A Quick Settings tile on Android; Control Center and Siri on iPhone.",
       "Your training days in your calendar.",
-      "Gentle reminders on training days.",
+      "Gentle reminders on training days, 30 minutes before you usually start.",
       "A number on the app icon for messages, likes and follow requests waiting.",
     ],
     dyk: "Log set and +30 s on the lock screen work with the app closed.",

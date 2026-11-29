@@ -361,6 +361,10 @@ export const pl: FeaturesText = {
       body: "Wybierz sprzęt, minuty i co chcesz trenować, a ten sam silnik ułoży trening z seriami, powtórzeniami, przerwami i powodem przy każdym ćwiczeniu. Każdy trening ma własny link do udostępnienia, a Zacznij w aplikacji otwiera go jako rutynę.",
       note: "Zacznij w aplikacji otwiera aplikację na Androida; na iPhonie i komputerze otwiera aplikację webową.",
     },
+    "usual-time": {
+      name: "Przypomnienia o twojej zwykłej porze",
+      body: "Przypomnienia przychodzą 30 minut przed twoją zwykłą porą rozpoczęcia, ustaloną na podstawie prawdziwych treningów z ostatnich ośmiu tygodni, osobno dla każdego dnia tygodnia. Zaplanowana lub zarezerwowana godzina wciąż ma pierwszeństwo, a przełącznik w Ustawienia › Przypomnienia wraca do wybranej godziny.",
+    },
     "just-one-lift": {
       name: "Tylko 1 ćwiczenie i mądre impulsy nawyku",
       body: "W dni bez energii zacznij od 1 głównego ćwiczenia (~10 min), a po rozgrzewce rozwiń resztę jednym stuknięciem. Zaklep kolejny trening na podsumowaniu i dostawaj przypomnienia o bliskich gwiazdkach mistrzostwa i szczycie regeneracji.",

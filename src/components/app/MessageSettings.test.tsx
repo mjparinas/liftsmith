@@ -28,6 +28,15 @@ describe("Settings › Reminders on the web", () => {
     expect(screen.getByText(/Phone notifications are in the Android and iPhone apps/)).toBeInTheDocument();
   });
 
+  it("says the usual time is still being learned, and turns it off with its switch", async () => {
+    const user = userEvent.setup();
+    render(<MessageSettings />);
+    expect(screen.getByText(/After a few workouts, reminders come 30 minutes before you usually start/)).toBeInTheDocument();
+    await user.click(screen.getByRole("switch", { name: "At my usual time" }));
+    expect(useApp.getState().profile.messages?.usualTime).toBe(false);
+    expect(screen.getByText(/the time you picked/)).toBeInTheDocument();
+  });
+
   it("turns email on with one switch, to the signed-in account's address, and sends no workout data", async () => {
     const calls: { method: string; auth: string | null; body: Record<string, unknown> }[] = [];
     vi.stubGlobal(

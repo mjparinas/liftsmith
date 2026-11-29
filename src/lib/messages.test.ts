@@ -80,6 +80,24 @@ describe("push plan", () => {
     expect(reminders[0].title).toBe("Today's workout is ready");
   });
 
+  it("uses a weekday's learned time ahead of the picked one, and a locked-in session ahead of both", () => {
+    const dayTimes = { 3: "07:30", 5: "17:25" };
+    const msgs = plan(input({ lastWorkoutAt: at(0, 7), dayTimes }), MON + 60_000, addDays(MON, 7, TZ), "push");
+    const times = msgs.filter((m) => m.kind === "reminder").map((m) => [parts(m.at, TZ).wd, parts(m.at, TZ).h, parts(m.at, TZ).mi]);
+    expect(times).toEqual([
+      [3, 7, 30],
+      [5, 17, 25],
+    ]);
+    const commit = { at: at(2, 12), setAt: at(0, 8) };
+    const locked = plan(input({ lastWorkoutAt: at(0, 7), dayTimes, commit }), MON + 60_000, addDays(MON, 7, TZ), "push");
+    expect(locked.find((m) => parts(m.at, TZ).wd === 3)?.at).toBe(commit.at);
+  });
+
+  it("keeps a learned time inside waking hours", () => {
+    const msgs = plan(input({ lastWorkoutAt: at(0, 7), dayTimes: { 3: "04:00" } }), MON + 60_000, addDays(MON, 4, TZ), "push");
+    expect(parts(msgs.find((m) => m.kind === "reminder")!.at, TZ).h).toBe(6);
+  });
+
   it("skips today's reminder once there's a workout today", () => {
     const today = plan(input({ lastWorkoutAt: at(0, 9) }), at(0, 10), addDays(MON, 1, TZ), "push");
     expect(today).toEqual([]);

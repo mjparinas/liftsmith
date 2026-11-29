@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.usualTime.title": "Reminders at your usual time",
+  "wn.c.usualTime.body":
+    "Workout reminders now come 30 minutes before you usually start, learned from when you actually train. A time you lock in still wins, and Settings › Reminders › At my usual time switches it off.",
   "wn.c.habitHooks.title": "Just 1 lift, and lock in your next session",
   "wn.c.habitHooks.body":
     "Low on energy or short on time? Start with 1 main lift (~10 min) to keep your week going and tap to unfold the rest once you're warmed up. You can also lock in your next workout on Done, and reminders now highlight close mastery stars, peak freshness windows and your weekly rhythm.",
@@ -222,6 +225,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.usualTime.title": "Recordatorios a tu hora de siempre",
+  "wn.c.usualTime.body":
+    "Los recordatorios llegan ahora 30 minutos antes de tu hora habitual, aprendida de cuándo entrenas de verdad. Una hora que reserves sigue mandando, y Ajustes › Recordatorios › A mi hora de siempre lo desactiva.",
   "wn.c.habitHooks.title": "Solo 1 ejercicio y reserva tu próxima sesión",
   "wn.c.habitHooks.body":
     "¿Con poca energía? Empieza con 1 ejercicio principal (~10 min) para mantener tu semana y despliega el resto si entras en calor. También puedes reservar tu próximo entrenamiento al terminar, y los avisos ahora destacan estrellas de dominio cercanas, ventanas de frescura y tu ritmo semanal.",
@@ -449,6 +455,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.usualTime.title": "Des rappels à votre heure habituelle",
+  "wn.c.usualTime.body":
+    "Les rappels arrivent maintenant 30 minutes avant votre heure habituelle, apprise de vos vraies séances. Une heure que vous bloquez passe avant, et Réglages › Rappels › À mon heure habituelle le désactive.",
   "wn.c.habitHooks.title": "Juste 1 exercice et bloque ta prochaine séance",
   "wn.c.habitHooks.body":
     "Peu d'énergie ? Commence par 1 exercice principal (~10 min) pour garder le rythme, puis déroule la suite une fois échauffé. Tu peux aussi bloquer ta prochaine séance sur l'écran de fin, et les rappels mettent en avant les étoiles de maîtrise proches, tes pics de fraîcheur et ta régularité.",
@@ -680,6 +689,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.usualTime.title": "Erinnerungen zu deiner üblichen Zeit",
+  "wn.c.usualTime.body":
+    "Erinnerungen kommen jetzt 30 Minuten vor deiner üblichen Startzeit, gelernt aus deinen echten Trainings. Eine festgelegte Zeit hat Vorrang, und Einstellungen › Erinnerungen › Zu meiner üblichen Zeit schaltet es aus.",
   "wn.c.habitHooks.title": "Nur 1 Übung und nächsten Termin festlegen",
   "wn.c.habitHooks.body":
     "Wenig Energie? Starte mit 1 Hauptübung (~10 Min.), um deine Woche zu halten, und entfalte den Rest, sobald du warm bist. Außerdem kannst du deinen nächsten Termin am Ende festlegen, und Erinnerungen heben nahe Meisterschaftssterne, Top-Erholungsfenster und deinen Rhythmus hervor.",
@@ -906,6 +918,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.usualTime.title": "Promemoria all'ora di sempre",
+  "wn.c.usualTime.body":
+    "I promemoria ora arrivano 30 minuti prima della tua ora abituale, imparata da quando ti alleni davvero. Un orario fissato vince comunque, e Impostazioni › Promemoria › All'ora di sempre lo disattiva.",
   "wn.c.habitHooks.title": "Solo 1 esercizio e fissa la prossima sessione",
   "wn.c.habitHooks.body":
     "Poca energia? Inizia con 1 esercizio principale (~10 min) per tenere viva la settimana e apri il resto quando sei caldo. Puoi anche fissare il prossimo allenamento a fine sessione, e i promemoria evidenziano stelle di padronanza vicine, picchi di freschezza e il tuo ritmo.",
@@ -1133,6 +1148,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.usualTime.title": "いつもの時間にリマインダー",
+  "wn.c.usualTime.body":
+    "実際にトレーニングを始めた時刻から学び、いつもの開始時刻の 30 分前にリマインダーが届くようになりました。予約した時刻が優先され、設定 › リマインダー › いつもの時間にでオフにできます。",
   "wn.c.habitHooks.title": "まずは1種目だけ＆次回トレーニングを予約",
   "wn.c.habitHooks.body":
     "気が乗らない日はメイン1種目（約10分）だけで今週をつなぎ、体が温まったら残りを続けられます。終了画面で次回の日時を予約でき、通知では間近のマスタリー星・回復ピーク・あなたの習慣リズムをお知らせします。",
@@ -1348,6 +1366,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.usualTime.title": "Lembretes no seu horário de sempre",
+  "wn.c.usualTime.body":
+    "Os lembretes agora chegam 30 minutos antes do seu horário de costume, aprendido de quando você realmente treina. Um horário confirmado continua valendo, e Ajustes › Lembretes › No meu horário de sempre desliga isso.",
   "wn.c.habitHooks.title": "Só 1 exercício e confirme o próximo treino",
   "wn.c.habitHooks.body":
     "Sem energia? Comece com 1 exercício principal (~10 min) para manter a semana e abra o resto depois de aquecer. Também dá para confirmar o próximo treino ao finalizar, e os lembretes agora destacam estrelas de domínio próximas, janelas de pico e seu ritmo semanal.",
@@ -1569,6 +1590,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.usualTime.title": "평소 시간에 오는 알림",
+  "wn.c.usualTime.body":
+    "실제로 운동을 시작한 시간을 배워 평소 시작 시간 30분 전에 알림이 와요. 약속한 시간이 우선이고, 설정 › 알림 › 평소 시간에서 끌 수 있어요.",
   "wn.c.habitHooks.title": "딱 1종목 시작 & 다음 운동 약속 잡기",
   "wn.c.habitHooks.body":
     "에너지가 부족한 날에는 메인 1종목(약 10분)으로 시작해 몸이 풀리면 나머지를 이어갈 수 있어요. 완료 화면에서 다음 운동 시간을 약속할 수 있고, 알림은 가까운 마스터리 별, 최고 컨디션 타이밍, 주간 리듬을 알려줍니다.",
@@ -1776,6 +1800,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.usualTime.title": "Przypomnienia o twojej zwykłej porze",
+  "wn.c.usualTime.body":
+    "Przypomnienia przychodzą teraz 30 minut przed twoją zwykłą porą, ustaloną na podstawie prawdziwych treningów. Zarezerwowana godzina wciąż ma pierwszeństwo, a Ustawienia › Przypomnienia › O mojej zwykłej porze to wyłącza.",
   "wn.c.habitHooks.title": "Tylko 1 ćwiczenie i zaklep kolejny trening",
   "wn.c.habitHooks.body":
     "Mało energii? Zacznij od 1 głównego ćwiczenia (~10 min), aby utrzymać tydzień, i rozwiń resztę po rozgrzewce. Możesz też zaklepać kolejny trening po zakończeniu, a przypomnienia wskazują bliskie gwiazdki mistrzostwa, szczyt regeneracji i Twój rytm.",
@@ -1996,6 +2023,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.usualTime.title": "Her zamanki saatinde hatırlatıcılar",
+  "wn.c.usualTime.body":
+    "Hatırlatıcılar artık gerçekten antrenmana başladığın saatlerden öğrenilen her zamanki saatinden 30 dakika önce gelir. Ayırdığın saat yine önce gelir, Ayarlar › Hatırlatıcılar › Her zamanki saatimde bunu kapatır.",
   "wn.c.habitHooks.title": "Sadece 1 hareket ve sonraki antrenmana söz ver",
   "wn.c.habitHooks.body":
     "Enerjin düşük mü? Haftanı korumak için 1 ana hareketle (~10 dk) başla ve ısınınca kalanını aç. Bitiriş ekranında sonraki antrenmanına söz verebilirsin; bildirimler artık yakın ustalık yıldızlarını, zirve tazelik pencerelerini ve haftalık ritmini öne çıkarır.",

@@ -549,7 +549,7 @@ export const emails: Record<string, Words> = {
       "Widget en la pantalla de inicio: la decisión de hoy, tu objetivo semanal, una nota del coach y Empezar o Registrar serie.",
       "Un acceso en Ajustes rápidos de Android; Centro de control y Siri en iPhone.",
       "Tus días de entrenamiento en tu calendario.",
-      "Recordatorios suaves los días de entrenamiento.",
+      "Recordatorios suaves los días de entrenamiento, 30 minutos antes de tu hora habitual.",
       "Un número en el icono de la app con los mensajes, me gusta y solicitudes de seguimiento que te esperan.",
     ],
     dyk: "Registrar serie y +30 s en la pantalla de bloqueo funcionan con la app cerrada.",
