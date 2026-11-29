@@ -365,6 +365,10 @@ export const tr: FeaturesText = {
       name: "Aradan sonra yeni başlangıç",
       body: "10 gün veya daha uzun aradan sonra mı döndün? Koç notları temiz sayfa der ve dönüşteki ilk haftan kendiliğinden hafifler: hareket başına bir set eksik, her set tükenmeye 2 veya daha fazla tekrar kala biter ve ağırlıklar üç antrenmanda geri gelir. Haftalık hedefinin altında kalan bir aydan sonra ayın 1'i aynı hafif haftayı tek dokunuşla sunar.",
     },
+    "usual-time": {
+      name: "Her zamanki saatinde hatırlatıcılar",
+      body: "Hatırlatıcılar, son sekiz haftada gerçekten başladığın saatlerden her gün için ayrı öğrenilen başlama saatinden 30 dakika önce gelir. Planladığın ya da ayırdığın saat yine önce gelir, Ayarlar › Hatırlatıcılar'daki bir anahtar seçtiğin saate döner.",
+    },
     "just-one-lift": {
       name: "Sadece 1 hareket ve akıllı alışkanlık destekleri",
       body: "Enerjinin düşük olduğu günlerde 1 ana hareketle (~10 dk) başla, ısınınca tek dokunuşla kalanını aç. Özet ekranında sonraki antrenmana söz ver; yakın ustalık yıldızları ve zirve tazelik pencereleri için bildirim al.",

@@ -313,6 +313,10 @@ export const fr: FeaturesText = {
       name: "Nouveaux départs après une pause",
       body: "De retour après 10 jours ou plus ? Les notes du coach te disent qu'on repart de zéro, et ta première semaine est plus douce d'elle-même : une série de moins par exercice, chaque série à 2 répétitions ou plus de l'échec, et des charges qui remontent en trois séances. Après un mois sous ton objectif hebdomadaire, le 1er propose la même semaine douce en un geste.",
     },
+    "usual-time": {
+      name: "Des rappels à votre heure habituelle",
+      body: "Les rappels arrivent 30 minutes avant votre heure de début habituelle, apprise de vos vraies séances des huit dernières semaines, jour par jour. Une heure que vous planifiez ou bloquez passe avant, et un interrupteur dans Réglages › Rappels revient à l'heure choisie.",
+    },
     "just-one-lift": {
       name: "Juste 1 exercice et coups de pouce d'habitude",
       body: "Les jours de fatigue, démarre par 1 exercice principal (~10 min) pour garder le rythme et déroule la suite en un geste une fois échauffé. Bloque ta prochaine séance sur le résumé et reçois des rappels pour tes étoiles de maîtrise proches et tes pics de fraîcheur.",

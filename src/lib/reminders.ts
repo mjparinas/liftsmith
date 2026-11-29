@@ -41,6 +41,7 @@ import { SITE_URL } from "./site";
 import { isTeen } from "./teen";
 import { MUSCLE_LABEL, type AppEvent, type Profile } from "./types";
 import { isUnlocked } from "./unlocks";
+import { shownStart, usualOn, usualReminderTimes, usualTimes } from "./usualTime";
 
 export const HORIZON_DAYS = 14;
 const DAY = 86_400_000;
@@ -217,8 +218,11 @@ export async function schedulePush(profile: Profile, stats: Stats, now = Date.no
     const commit = activeCommit(profile, now) ?? undefined;
     const loop = events ? openLoopLine(profile, stats, events, now) : undefined;
     const peak = events ? peakWindowLine(profile, stats, events, now) : undefined;
+    const base = planInput(profile, stats, now, "push");
+    const dayTimes = events ? usualReminderTimes(profile, events, base.tz, now) : {};
     const input = {
-      ...planInput(profile, stats, now, "push"),
+      ...base,
+      ...(Object.keys(dayTimes).length ? { dayTimes } : {}),
       ...(rehab ? { rehab } : {}),
       ...(season ? { season } : {}),
       ...(commit ? { commit } : {}),
@@ -311,6 +315,8 @@ export function subscriptionBody(
   const email = profile.messages?.email;
   const i = { ...planInput(profile, stats, now, "email"), ...emailExtras(profile, stats, now) };
   const season = events ? seasonInput(profile, events, stats, now) : undefined;
+  // The weekly email names the time the lifter usually starts once it's learned (usualTime.ts), so the web gets it too.
+  const usual = events && usualOn(profile) ? usualTimes(events, i.tz, now).overall : null;
   return {
     id: sub.id,
     token: sub.token,
@@ -320,7 +326,7 @@ export function subscriptionBody(
     resubscribe,
     tz: i.tz,
     days: i.days,
-    time: i.time,
+    time: usual !== null ? shownStart(usual) : i.time,
     daysPerWeek: i.daysPerWeek,
     startedAt: i.startedAt,
     lastWorkoutAt: i.lastWorkoutAt ?? null,
