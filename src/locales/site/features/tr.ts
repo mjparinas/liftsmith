@@ -361,6 +361,10 @@ export const tr: FeaturesText = {
       body: "Ekipmanını, dakikalarını ve neyi çalıştıracağını seç; aynı motor set, tekrar, dinlenme ve her egzersizin nedeniyle bir antrenman yazsın. Her antrenmanın paylaşılacak kendi bağlantısı var ve Uygulamada başla onu rutin olarak açar.",
       note: "Uygulamada başla Android uygulamasını açar; iPhone ve bilgisayarda web uygulamasını açar.",
     },
+    "earn-week-back": {
+      name: "Haftayı geri kazan",
+      body: "Haftalık hedefini kaçırdın mı? Serin sıfırlanmak zorunda değil: sonraki hafta hedefinden bir fazla antrenman, kaçan haftayı geri kazandırır. Kurtarılan hafta seriyi korur ama asla eklemez, dört haftada bir işe yarar ve Bugün ekranı, hâlâ vakit varken kaç antrenman gerektiğini söyler.",
+    },
     "just-one-lift": {
       name: "Sadece 1 hareket ve akıllı alışkanlık destekleri",
       body: "Enerjinin düşük olduğu günlerde 1 ana hareketle (~10 dk) başla, ısınınca tek dokunuşla kalanını aç. Özet ekranında sonraki antrenmana söz ver; yakın ustalık yıldızları ve zirve tazelik pencereleri için bildirim al.",

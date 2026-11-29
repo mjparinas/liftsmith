@@ -43,6 +43,7 @@ import * as done from "./text/done";
 import * as dots from "./text/dots";
 import * as egg from "./text/egg";
 import * as equipment from "./text/equipment";
+import * as ewb from "./text/ewb";
 import * as ex from "./text/ex";
 import * as exp from "./text/exp";
 import * as explain from "./text/explain";
@@ -219,6 +220,7 @@ export const es: Partial<Record<MessageKey, Message>> = {
   ...gp.es,
   ...gym.es,
   ...hb.es,
+  ...ewb.es,
   ...hr.es,
   ...imp.es,
   ...info.es,

@@ -1192,4 +1192,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Nichts davon kommt aus einer Kiste, also hat jede Farbe, jeder Rahmen und jeder Titel einen sicheren Weg: die Sätze, die du einträgst.",
   },
+  "earn-week-back": {
+    title: "Woche verpasst? Hol sie dir zurück",
+    intro: "Eine Woche unter deinem Ziel muss deine Serie nicht mehr beenden. Ein Training mehr in der Woche danach rettet sie.",
+    points: [
+      "Wochenziel verpasst? Trainiere in der nächsten Woche einen Tag mehr als dein Ziel. Die verpasste Woche ist zurückgeholt.",
+      "Die gerettete Woche hält deine Serie, zählt aber nicht dazu, so bleibt die Zahl ehrlich.",
+      "Heute und Erfolge sagen, wie viele Trainings es braucht, und auch, wenn es nicht mehr passt.",
+      "Ein Freeze kommt weiter zuerst, und du kannst einmal alle vier Wochen eine Woche zurückholen.",
+    ],
+    dyk: "Wenn das Wochenziel nicht mehr zu schaffen ist, sagt dir Heute, dass die nächste Woche sie noch zurückholen kann.",
+  },
 };

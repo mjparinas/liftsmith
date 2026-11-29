@@ -302,6 +302,10 @@ export const it: FeaturesText = {
       body: "Scegli attrezzatura, minuti e cosa allenare, e lo stesso motore scrive un allenamento con serie, ripetizioni, recupero e il perché di ogni esercizio. Ogni allenamento ha un suo link da condividere, e Inizia nell’app lo apre come routine.",
       note: "Inizia nell’app apre l’app Android; su iPhone e computer apre la web app.",
     },
+    "earn-week-back": {
+      name: "Recupera la settimana",
+      body: "Hai mancato l’obiettivo settimanale? La serie non deve per forza azzerarsi: un allenamento oltre il tuo obiettivo la settimana dopo recupera la settimana persa. La settimana recuperata mantiene la serie ma non la allunga mai, vale una volta ogni quattro settimane e Oggi ti dice quanti allenamenti servono finché c’è tempo.",
+    },
     "just-one-lift": {
       name: "Solo 1 esercizio e spinte per la costanza",
       body: "Nei giorni con poca energia inizia con 1 esercizio (~10 min) per salvare la settimana e apri il resto in un tocco quando sei caldo. Fissa la prossima sessione nel riepilogo e ricevi promemoria per stelle di padronanza vicine e finestre di picco.",

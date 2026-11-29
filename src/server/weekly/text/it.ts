@@ -1190,4 +1190,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Niente di tutto questo esce da una cassa, quindi ogni colore, cornice e titolo ha una strada sicura: le serie che registri.",
   },
+  "earn-week-back": {
+    title: "Hai perso una settimana? Recuperala",
+    intro: "Una settimana sotto l’obiettivo non deve più chiudere la tua serie. Un allenamento in più la settimana dopo la salva.",
+    points: [
+      "Se manchi l’obiettivo settimanale, la settimana dopo allenati un giorno in più del tuo obiettivo. La settimana persa è recuperata.",
+      "La settimana recuperata mantiene la serie ma non la allunga, così il conto resta onesto.",
+      "Oggi e Premi dicono quanti allenamenti servono e, quando non c’è più spazio, lo dicono.",
+      "Un freeze viene sempre prima, e puoi recuperare una settimana una volta ogni quattro settimane.",
+    ],
+    dyk: "Quando l’obiettivo di questa settimana non è più raggiungibile, Oggi ti dice che la prossima settimana può ancora recuperarla.",
+  },
 };

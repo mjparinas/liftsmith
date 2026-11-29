@@ -361,6 +361,10 @@ export const pl: FeaturesText = {
       body: "Wybierz sprzęt, minuty i co chcesz trenować, a ten sam silnik ułoży trening z seriami, powtórzeniami, przerwami i powodem przy każdym ćwiczeniu. Każdy trening ma własny link do udostępnienia, a Zacznij w aplikacji otwiera go jako rutynę.",
       note: "Zacznij w aplikacji otwiera aplikację na Androida; na iPhonie i komputerze otwiera aplikację webową.",
     },
+    "earn-week-back": {
+      name: "Odrób tydzień",
+      body: "Nie udało się osiągnąć celu tygodnia? Passa nie musi się zerować: jeden trening ponad cel w kolejnym tygodniu odrabia stracony tydzień. Odrobiony tydzień utrzymuje passę, ale nigdy jej nie wydłuża, działa raz na cztery tygodnie, a ekran Dziś mówi, ile treningów potrzeba, póki jest jeszcze czas.",
+    },
     "just-one-lift": {
       name: "Tylko 1 ćwiczenie i mądre impulsy nawyku",
       body: "W dni bez energii zacznij od 1 głównego ćwiczenia (~10 min), a po rozgrzewce rozwiń resztę jednym stuknięciem. Zaklep kolejny trening na podsumowaniu i dostawaj przypomnienia o bliskich gwiazdkach mistrzostwa i szczycie regeneracji.",

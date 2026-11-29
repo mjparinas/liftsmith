@@ -46,11 +46,14 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.40.0",
+    version: "0.41.0",
     day: "2026-11-30",
     headline:
-      "Just 1 lift on low-energy days (with one tap to unfold the rest), lock in your next session on Done, smarter open-loop reminders, peak-window notes and identity streaks",
-    changes: [{ id: "habitHooks", kind: "new", icon: "flame" }],
+      "Earn a missed week back with one extra workout, Just 1 lift on low-energy days (with one tap to unfold the rest), lock in your next session on Done, smarter open-loop reminders, peak-window notes and identity streaks",
+    changes: [
+      { id: "earnWeekBack", kind: "new", icon: "flame", unlock: "awards" },
+      { id: "habitHooks", kind: "new", icon: "flame" },
+    ],
   },
   {
     version: "0.39.0",

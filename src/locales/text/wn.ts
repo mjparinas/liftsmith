@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.earnWeekBack.title": "Earn the week back",
+  "wn.c.earnWeekBack.body":
+    "Missed your weekly goal? One workout past your goal the week after earns the missed week back, so your streak keeps going. Today says how many it takes while there's still time, once every four weeks.",
   "wn.c.habitHooks.title": "Just 1 lift, and lock in your next session",
   "wn.c.habitHooks.body":
     "Low on energy or short on time? Start with 1 main lift (~10 min) to keep your week going and tap to unfold the rest once you're warmed up. You can also lock in your next workout on Done, and reminders now highlight close mastery stars, peak freshness windows and your weekly rhythm.",
@@ -222,6 +225,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.earnWeekBack.title": "Recupera la semana",
+  "wn.c.earnWeekBack.body":
+    "¿No llegaste a tu objetivo semanal? Un entrenamiento por encima de tu objetivo la semana siguiente recupera la semana perdida y tu racha sigue. Hoy te dice cuántos hacen falta mientras hay tiempo, una vez cada cuatro semanas.",
   "wn.c.habitHooks.title": "Solo 1 ejercicio y reserva tu próxima sesión",
   "wn.c.habitHooks.body":
     "¿Con poca energía? Empieza con 1 ejercicio principal (~10 min) para mantener tu semana y despliega el resto si entras en calor. También puedes reservar tu próximo entrenamiento al terminar, y los avisos ahora destacan estrellas de dominio cercanas, ventanas de frescura y tu ritmo semanal.",
@@ -449,6 +455,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.earnWeekBack.title": "Rattrape la semaine",
+  "wn.c.earnWeekBack.body":
+    "Objectif de la semaine manqué ? Une séance de plus que ton objectif la semaine suivante rattrape la semaine manquée, et ta série continue. Aujourd’hui te dit combien il en faut tant qu’il reste du temps, une fois toutes les quatre semaines.",
   "wn.c.habitHooks.title": "Juste 1 exercice et bloque ta prochaine séance",
   "wn.c.habitHooks.body":
     "Peu d'énergie ? Commence par 1 exercice principal (~10 min) pour garder le rythme, puis déroule la suite une fois échauffé. Tu peux aussi bloquer ta prochaine séance sur l'écran de fin, et les rappels mettent en avant les étoiles de maîtrise proches, tes pics de fraîcheur et ta régularité.",
@@ -680,6 +689,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.earnWeekBack.title": "Hol dir die Woche zurück",
+  "wn.c.earnWeekBack.body":
+    "Wochenziel verpasst? Ein Training mehr als dein Ziel in der Woche danach holt die verpasste Woche zurück, und deine Serie läuft weiter. Heute sagt dir, wie viele es braucht, solange noch Zeit ist, einmal alle vier Wochen.",
   "wn.c.habitHooks.title": "Nur 1 Übung und nächsten Termin festlegen",
   "wn.c.habitHooks.body":
     "Wenig Energie? Starte mit 1 Hauptübung (~10 Min.), um deine Woche zu halten, und entfalte den Rest, sobald du warm bist. Außerdem kannst du deinen nächsten Termin am Ende festlegen, und Erinnerungen heben nahe Meisterschaftssterne, Top-Erholungsfenster und deinen Rhythmus hervor.",
@@ -906,6 +918,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.earnWeekBack.title": "Recupera la settimana",
+  "wn.c.earnWeekBack.body":
+    "Hai mancato l’obiettivo settimanale? Un allenamento oltre il tuo obiettivo la settimana dopo recupera la settimana persa e la tua serie continua. Oggi ti dice quanti ne servono finché c’è tempo, una volta ogni quattro settimane.",
   "wn.c.habitHooks.title": "Solo 1 esercizio e fissa la prossima sessione",
   "wn.c.habitHooks.body":
     "Poca energia? Inizia con 1 esercizio principale (~10 min) per tenere viva la settimana e apri il resto quando sei caldo. Puoi anche fissare il prossimo allenamento a fine sessione, e i promemoria evidenziano stelle di padronanza vicine, picchi di freschezza e il tuo ritmo.",
@@ -1133,6 +1148,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.earnWeekBack.title": "先週を取り戻す",
+  "wn.c.earnWeekBack.body":
+    "週の目標を逃しても、翌週に目標より1回多くトレーニングすれば取り戻せて、連続記録が続きます。まだ間に合ううちは何回必要かを「今日」画面が伝えます（4週間に1回まで）。",
   "wn.c.habitHooks.title": "まずは1種目だけ＆次回トレーニングを予約",
   "wn.c.habitHooks.body":
     "気が乗らない日はメイン1種目（約10分）だけで今週をつなぎ、体が温まったら残りを続けられます。終了画面で次回の日時を予約でき、通知では間近のマスタリー星・回復ピーク・あなたの習慣リズムをお知らせします。",
@@ -1348,6 +1366,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.earnWeekBack.title": "Recupere a semana",
+  "wn.c.earnWeekBack.body":
+    "Perdeu a meta da semana? Um treino acima da sua meta na semana seguinte recupera a semana perdida, e sua sequência continua. Hoje diz quantos faltam enquanto ainda há tempo, uma vez a cada quatro semanas.",
   "wn.c.habitHooks.title": "Só 1 exercício e confirme o próximo treino",
   "wn.c.habitHooks.body":
     "Sem energia? Comece com 1 exercício principal (~10 min) para manter a semana e abra o resto depois de aquecer. Também dá para confirmar o próximo treino ao finalizar, e os lembretes agora destacam estrelas de domínio próximas, janelas de pico e seu ritmo semanal.",
@@ -1569,6 +1590,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.earnWeekBack.title": "지난주 되찾기",
+  "wn.c.earnWeekBack.body":
+    "주간 목표를 놓쳤나요? 다음 주에 목표보다 한 번 더 운동하면 놓친 주를 되찾고 연속 기록이 이어져요. 아직 시간이 있을 때 오늘 화면이 몇 번 필요한지 알려 줘요(4주에 한 번).",
   "wn.c.habitHooks.title": "딱 1종목 시작 & 다음 운동 약속 잡기",
   "wn.c.habitHooks.body":
     "에너지가 부족한 날에는 메인 1종목(약 10분)으로 시작해 몸이 풀리면 나머지를 이어갈 수 있어요. 완료 화면에서 다음 운동 시간을 약속할 수 있고, 알림은 가까운 마스터리 별, 최고 컨디션 타이밍, 주간 리듬을 알려줍니다.",
@@ -1776,6 +1800,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.earnWeekBack.title": "Odrób tydzień",
+  "wn.c.earnWeekBack.body":
+    "Nie udało się osiągnąć celu tygodnia? Jeden trening ponad cel w kolejnym tygodniu odrabia stracony tydzień i passa trwa dalej. Ekran Dziś mówi, ile treningów potrzeba, póki jest czas, raz na cztery tygodnie.",
   "wn.c.habitHooks.title": "Tylko 1 ćwiczenie i zaklep kolejny trening",
   "wn.c.habitHooks.body":
     "Mało energii? Zacznij od 1 głównego ćwiczenia (~10 min), aby utrzymać tydzień, i rozwiń resztę po rozgrzewce. Możesz też zaklepać kolejny trening po zakończeniu, a przypomnienia wskazują bliskie gwiazdki mistrzostwa, szczyt regeneracji i Twój rytm.",
@@ -1996,6 +2023,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.earnWeekBack.title": "Haftayı geri kazan",
+  "wn.c.earnWeekBack.body":
+    "Haftalık hedefini mi kaçırdın? Sonraki hafta hedefinden bir fazla antrenman kaçan haftayı geri kazandırır ve serin devam eder. Bugün ekranı, hâlâ vakit varken kaç antrenman gerektiğini söyler; dört haftada bir.",
   "wn.c.habitHooks.title": "Sadece 1 hareket ve sonraki antrenmana söz ver",
   "wn.c.habitHooks.body":
     "Enerjin düşük mü? Haftanı korumak için 1 ana hareketle (~10 dk) başla ve ısınınca kalanını aç. Bitiriş ekranında sonraki antrenmanına söz verebilirsin; bildirimler artık yakın ustalık yıldızlarını, zirve tazelik pencerelerini ve haftalık ritmini öne çıkarır.",

@@ -88,6 +88,10 @@ describe("checking the subscription", () => {
     expect(b.email).toBe("lifter@example.com");
     expect(b.plan).toMatchObject({ tz: TZ, days: [1, 3, 5], streakWeeks: 2 });
     expect(b.plan).not.toHaveProperty("kinds");
+    expect(b.plan).not.toHaveProperty("earnBack");
+    // Earn the week back: kept only when it's exactly true.
+    expect(ok(body({ earnBack: true })).plan).toMatchObject({ earnBack: true });
+    expect(ok(body({ earnBack: "yes" })).plan).not.toHaveProperty("earnBack");
   });
 
   it.each([

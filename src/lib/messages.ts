@@ -155,6 +155,11 @@ export interface PlanInput {
   firstDay?: 0 | 1;
   /** Weeks in a row before this one that met the goal (game.ts goalStreak, less this week). */
   streakWeeks: number;
+  /**
+   * Earn the week back (game.ts goalStreak): last week missed and the week starting at weekStart can still keep the
+   * streak with one workout past the goal, so a streak warning that week counts the goal plus one.
+   */
+  earnBack?: boolean;
   pro: ProState;
   /** Under 18 by the birth year they gave (teen.ts): no promotional email (the feature tour, Pro offers). */
   teen?: boolean;
@@ -358,7 +363,8 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
     let streakDone = 0;
     if (monday === weekStartIn(from, tz, first) && input.streakWeeks >= 1) {
       const done = input.weekStart === monday ? input.weekDays : 0;
-      const needed = goal - done;
+      const target = goal + (input.earnBack && input.weekStart === monday ? 1 : 0);
+      const needed = target - done;
       const daysLeft = 7 - ((wd + 7 - first) % 7); // today included
       if (needed > 0 && needed === daysLeft && !trainedToday) {
         streakDone = done;
@@ -415,7 +421,7 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
       add("streak", atTime(day, sendHour, tz), say(lang, "rmd.keepStreak"), streakLine, "today", "", {
         weeks: input.streakWeeks,
         done: streakDone,
-        goal,
+        goal: goal + (input.earnBack && input.weekStart === monday ? 1 : 0),
       });
 
     // Training seasons: the day one starts, the first day of its finale week (points count twice) and three days

@@ -1059,6 +1059,13 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         added: LAUNCH,
       },
       {
+        id: "earn-week-back",
+        name: "Earn the week back",
+        body: "Miss your weekly goal and your streak doesn't have to reset: one workout past your goal the week after earns the missed week back. The saved week keeps the streak going but never adds to it, it works once every four weeks, and Today says exactly how many workouts it takes while there's still time.",
+        tier: "free",
+        added: "2026-11-29",
+      },
+      {
         id: "locker",
         name: "Themes, accents and app icons",
         body: "Earn themes and accents, and on the phones an app icon in your theme's colours.",
