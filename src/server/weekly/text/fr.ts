@@ -1197,4 +1197,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Rien de tout cela ne vient d'un coffre : chaque couleur, cadre et titre a un chemin sûr, les séries que vous enregistrez.",
   },
+  "plan-my-week": {
+    title: "Planifie ta semaine et entends-la en retour",
+    intro: "Choisis les jours de cette semaine, une heure pour chacun et la salle, et tes rappels te répètent ton propre plan.",
+    points: [
+      "Sur Aujourd'hui, touche Planifier ma semaine. Il part de tes jours d'entraînement, ou du plan de la semaine dernière dès que tu en as un.",
+      "Touche un jour pour l'ajouter, puis déplace son heure avec − et + par pas de 15 minutes. Avec plusieurs salles, choisis où.",
+      "Un jour prévu, ton rappel arrive à l'heure choisie : « Ton plan : 07:30 à Iron Works », avec la semaine telle que tu l'as écrite.",
+      "Aujourd'hui montre la semaine avec ce qui est fait, et Modifier rouvre le plan. Les plans de cette semaine et de la suivante sont gardés.",
+    ],
+    dyk: "Une semaine plus légère, c'est bien. Le plan ne fait que répéter ce que tu as choisi, et tu peux le modifier quand tu veux.",
+  },
 };

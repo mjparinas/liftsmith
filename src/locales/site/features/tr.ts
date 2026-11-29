@@ -369,6 +369,11 @@ export const tr: FeaturesText = {
       name: "Sadece 1 hareket ve akıllı alışkanlık destekleri",
       body: "Enerjinin düşük olduğu günlerde 1 ana hareketle (~10 dk) başla, ısınınca tek dokunuşla kalanını aç. Özet ekranında sonraki antrenmana söz ver; yakın ustalık yıldızları ve zirve tazelik pencereleri için bildirim al.",
     },
+    "plan-my-week": {
+      name: "Haftanı planla",
+      body: "Bu hafta antrenman yapacağın günleri, her biri için bir saati ve salonu birkaç dokunuşla seç. O günlerde hatırlatma seçtiğin saatte gelir ve kendi planını sana tekrar eder; Bugün ekranı haftayı ve yapılanları gösterir.",
+      note: "Android ve iPhone'da anlık bildirim; web'de pazartesi e-postası planı tekrar eder.",
+    },
     "routine-library": {
       name: "Rutin kütüphanesi",
       body: "Başkalarının yayımladığı rutinleri hedefe, kelimelere ve salonundaki ekipmana göre ara, tek dokunuşla kaydet ve yıldızla puanla. Kendi rutinini düzenleyicisinden, adınla ya da adsız yayımla; web sitesinde kendi sayfası olur. Yalnızca hareketler ve setler paylaşılır, ağırlıkların ya da notların asla.",

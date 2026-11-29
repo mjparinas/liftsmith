@@ -61,6 +61,8 @@ const TAP = {
   "auto-supersets": { role: "switch", key: "train.ss", undo: true },
   // The pregnancy setting shows only when Your stats don't say male; the playthrough's lifter is male, so switch and back.
   pregnancy: { role: "button", key: "stats.female", back: "stats.male" },
+  // Today's Plan my week card opens the sheet with the week filled in from the training days.
+  "plan-my-week": { role: "button", key: "pw.offer.cta" },
 };
 const tap = (T, e) => page.getByRole(TAP[e.id].role, { name: T[TAP[e.id].key] }).first().click();
 /** Emails shown at desktop size, because they're about the computer. */

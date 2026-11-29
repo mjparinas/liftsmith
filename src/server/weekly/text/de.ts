@@ -1192,4 +1192,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Nichts davon kommt aus einer Kiste, also hat jede Farbe, jeder Rahmen und jeder Titel einen sicheren Weg: die Sätze, die du einträgst.",
   },
+  "plan-my-week": {
+    title: "Plane deine Woche und hör sie wieder",
+    intro: "Wähle die Tage dieser Woche, eine Uhrzeit für jeden und das Studio, und deine Erinnerungen wiederholen deinen eigenen Plan.",
+    points: [
+      "Tippe unter Heute auf Meine Woche planen. Es startet mit deinen Trainingstagen oder, sobald es einen gibt, mit dem Plan der letzten Woche.",
+      "Tippe auf einen Tag, um ihn hinzuzufügen, und verschiebe die Uhrzeit mit − und + in 15-Minuten-Schritten. Mit mehreren Studios wählst du, wo.",
+      "An einem geplanten Tag kommt deine Erinnerung zur gewählten Zeit: „Dein Plan: 07:30 · Iron Works“, mit der Woche, wie du sie geschrieben hast.",
+      "Heute zeigt die Woche mit dem, was erledigt ist, und Ändern öffnet den Plan wieder. Pläne für diese und die nächste Woche bleiben gespeichert.",
+    ],
+    dyk: "Eine leichtere Woche ist in Ordnung. Der Plan wiederholt nur, was du gewählt hast, und du kannst ihn jederzeit ändern.",
+  },
 };

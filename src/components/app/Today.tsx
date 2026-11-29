@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { Info } from "@/components/Info";
 import { SCREEN_TITLE } from "@/components/titles";
 import { useProMember } from "@/lib/billing";
-import { busyTimes, fitLength, freeMinutes, trainingDays, type Busy } from "@/lib/calendar";
+import { busyTimes, fitLength, freeMinutes, type Busy } from "@/lib/calendar";
 import { scheduleOn } from "@/lib/coachSchedule";
 import { dayKey as calendarDayKey, sessionDetail } from "@/lib/dashboard";
 import type { SessionSummary } from "@/lib/derive";
@@ -35,6 +35,7 @@ import { effortLabel } from "@/lib/training";
 import { EQUIPMENT_LABEL, MUSCLE_LABEL, type Muscle } from "@/lib/types";
 import { fmtVolume } from "@/lib/units";
 import { useNow } from "@/lib/useNow";
+import { planWeekdays } from "@/lib/weekPlan";
 import { callWhy, itemWhy, itemWhyWithoutLoad, pairWhy, sharedLoadNote, whyContext } from "@/lib/why";
 import type { MessageKey } from "@/locales/en";
 
@@ -48,6 +49,7 @@ import { CoachNotes } from "./Insights";
 import { Mascot } from "./Mascot";
 import { NextUpCard } from "./NextUp";
 import { NowPlayingBar } from "./NowPlaying";
+import { WeekPlanCard } from "./PlanWeek";
 import { CoachProgramChip, CoachProgramEndedToday, ProgramAssignToday } from "./ProgramAssignToday";
 import { programName } from "./Programs";
 import { RecoveryMap } from "./RecoveryMap";
@@ -247,7 +249,7 @@ export function Today() {
   const todayCommit = !active && !resting && commitIsToday(commit, now) ? commit : null;
   const oneLiftOffer = useMemo(() => {
     if (active || resting) return null;
-    if (!shouldOfferOneLift({ now, profile, events, stats, preview, streak, readiness, days: trainingDays(profile) })) return null;
+    if (!shouldOfferOneLift({ now, profile, events, stats, preview, streak, readiness, days: planWeekdays(profile, now) })) return null;
     return preview ? makeOneLiftPlan(preview) : null;
   }, [active, resting, now, profile, events, stats, preview, streak, readiness]);
 
@@ -263,6 +265,8 @@ export function Today() {
       {/* The physio's rehab on a day without lifting; beside the lifting it's the Rehab row in the parts. */}
       {!active && (resting || !(preview && preview.items.length > 0)) && <RehabToday />}
       {!active && <CoachNotes limit={2} />}
+      {/* Plan my week (weekPlan.ts): the offer to plan, or this week's plan with today's time and gym. */}
+      {!active && <WeekPlanCard />}
     </>
   );
   const extras = (

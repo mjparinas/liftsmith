@@ -45,6 +45,7 @@ import { BLOG_NEW_FEATURES } from "./blog/newFeatures";
 import { BLOG_O } from "./blog/o";
 import { BLOG_OUTSIDE_WORKOUTS } from "./blog/outsideWorkouts";
 import { BLOG_P } from "./blog/p";
+import { BLOG_PLAN_WEEK } from "./blog/planWeek";
 import { BLOG_PREGNANCY } from "./blog/pregnancy";
 import { BLOG_PRINTABLE_PLANS } from "./blog/printablePlans";
 import { BLOG_Q } from "./blog/q";
@@ -320,6 +321,7 @@ export const ARTICLES: Article[] = [
   ...BLOG_WATCH_ALONE,
   ...BLOG_WATCH_TIMER,
   ...BLOG_LIFT_MASTERY,
+  ...BLOG_PLAN_WEEK,
   ...BLOG_GYM_WIDGETS,
   ...BLOG_USUAL_TIME,
   ...BLOG_WORKOUT_GENERATOR,

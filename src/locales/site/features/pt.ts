@@ -369,6 +369,11 @@ export const pt: FeaturesText = {
       name: "Só 1 exercício e impulsos de hábito",
       body: "Em dias sem energia, comece com 1 exercício (~10 min) para manter a semana e abra o resto em um toque quando aquecer. Confirme seu próximo treino no resumo e receba lembretes de estrelas de domínio próximas e janelas de pico.",
     },
+    "plan-my-week": {
+      name: "Planeje sua semana",
+      body: "Escolha em poucos toques os dias em que vai treinar nesta semana, um horário para cada um e a academia. Nesses dias o lembrete chega no horário escolhido e repete o seu próprio plano, e Hoje mostra a semana com o que já foi feito.",
+      note: "Lembretes push no Android e no iPhone; na web, o e-mail de segunda repete o plano.",
+    },
     "routine-library": {
       name: "Biblioteca de rotinas",
       body: "Busque rotinas que outras pessoas publicaram por objetivo, palavras e o que a sua academia tem, salve uma com um toque e avalie com estrelas. Publique a sua pelo editor, com ou sem seu nome, e ela ganha uma página própria no site. Só os exercícios e as séries são publicados, nunca suas cargas ou anotações.",

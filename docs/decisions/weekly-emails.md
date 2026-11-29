@@ -932,3 +932,5 @@ Did you know? Team links now work when an athlete signs in after opening them, s
 **Extended, 2026-11-27.** "Leave your phone in the locker" (`watch-alone`) gets a fifth point: Start timer on the wrist for planks, wall sits and hangs, with taps at 3, 2, 1 and halfway ([Set timer](set-timer.md) "Started from the watch"), in every language. It extends the watch email rather than adding one, and still waits for the `wearOnPlay` flag.
 
 **New, 2026-11-27.** "Stars for every lift you keep coming back to" (`lift-mastery`): mastery stars at 25, 100, 300 and 1,000 sets, where they show, and the figure colours, profile titles and share card frames they unlock ([Lift mastery](lift-mastery.md)), with a screenshot of the Locker's new figure colours, frames and titles, in every language.
+
+**New, 2026-11-29.** "Plan your week, and hear it back" (`plan-my-week`): Plan my week on Today, the days, 15-minute times and gym, reminders that quote the plan, and the week on Today ([Plan my week](week-plan.md)), in every language. Its screenshot is the Plan my week sheet, opened from Today's card.

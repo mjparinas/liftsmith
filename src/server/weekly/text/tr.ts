@@ -1186,4 +1186,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Bunların hiçbiri sandıktan çıkmaz, yani her rengin, çerçevenin ve unvanın kesin bir yolu var: kaydettiğin setler.",
   },
+  "plan-my-week": {
+    title: "Haftanı planla, sana geri söylensin",
+    intro: "Bu haftanın günlerini, her biri için bir saati ve salonu seç; hatırlatmalar sana kendi planını tekrar etsin.",
+    points: [
+      "Bugün ekranında Haftamı planla'ya dokun. Antrenman günlerinden ya da varsa geçen haftanın planından başlar.",
+      "Bir güne dokunup ekle, saatini − ve + ile 15'er dakika kaydır. Birden fazla salonun varsa nerede olacağını seç.",
+      'Planlanan günde hatırlatma seçtiğin saatte gelir: "Planın: 07:30 · Iron Works", haftanı da yazdığın gibi söyler.',
+      "Bugün ekranı haftayı ve yapılanları gösterir, Değiştir planı yeniden açar. Bu haftanın ve gelecek haftanın planı saklanır.",
+    ],
+    dyk: "Daha hafif bir hafta da olur. Plan yalnızca senin seçtiğini tekrar eder ve istediğin zaman değiştirebilirsin.",
+  },
 };
