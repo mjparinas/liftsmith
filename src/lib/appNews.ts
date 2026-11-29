@@ -46,17 +46,15 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.41.0",
-    day: "2026-12-01",
-    headline: "Plan my week: pick your days, times and gym, and your reminders quote your own plan back to you",
-    changes: [{ id: "planWeek", kind: "new", icon: "calendar" }],
-  },
-  {
-    version: "0.40.0",
+    version: "0.42.0",
     day: "2026-11-30",
     headline:
-      "Just 1 lift on low-energy days (with one tap to unfold the rest), lock in your next session on Done, smarter open-loop reminders, peak-window notes and identity streaks",
-    changes: [{ id: "habitHooks", kind: "new", icon: "flame" }],
+      "Plan my week with reminders that quote your plan, Just 1 lift on low-energy days (with one tap to unfold the rest), lock in your next session on Done, smarter open-loop reminders, peak-window notes, identity streaks and reminders at your usual time",
+    changes: [
+      { id: "planWeek", kind: "new", icon: "calendar" },
+      { id: "habitHooks", kind: "new", icon: "flame" },
+      { id: "usualTime", kind: "better", icon: "bell" },
+    ],
   },
   {
     version: "0.39.0",

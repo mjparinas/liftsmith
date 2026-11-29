@@ -64,6 +64,7 @@ import { BLOG_T } from "./blog/t";
 import { BLOG_TEAM_SESSION } from "./blog/teamSession";
 import { BLOG_THIRTY_DAY } from "./blog/thirtyDay";
 import { BLOG_U } from "./blog/u";
+import { BLOG_USUAL_TIME } from "./blog/usualTime";
 import { BLOG_V } from "./blog/v";
 import { BLOG_W } from "./blog/w";
 import { BLOG_WATCH_ALONE } from "./blog/watchAlone";
@@ -322,6 +323,7 @@ export const ARTICLES: Article[] = [
   ...BLOG_LIFT_MASTERY,
   ...BLOG_PLAN_WEEK,
   ...BLOG_GYM_WIDGETS,
+  ...BLOG_USUAL_TIME,
   ...BLOG_WORKOUT_GENERATOR,
   ...BLOG_THIRTY_DAY,
   ...BLOG_PRINTABLE_PLANS,

@@ -361,6 +361,10 @@ export const pt: FeaturesText = {
       body: "Escolha o equipamento, os minutos e o que treinar, e o mesmo motor monta um treino com séries, repetições, descanso e o motivo de cada exercício. Cada treino tem o próprio link para compartilhar, e Começar no app abre o treino como rotina.",
       note: "Começar no app abre o app de Android; no iPhone e no computador, abre o app web.",
     },
+    "usual-time": {
+      name: "Lembretes no seu horário de sempre",
+      body: "Os lembretes chegam 30 minutos antes do seu horário de costume, aprendido de quando você realmente treina nas últimas oito semanas, dia a dia. Um horário planejado ou confirmado continua valendo, e um botão em Ajustes › Lembretes volta ao horário que você escolheu.",
+    },
     "just-one-lift": {
       name: "Só 1 exercício e impulsos de hábito",
       body: "Em dias sem energia, comece com 1 exercício (~10 min) para manter a semana e abra o resto em um toque quando aquecer. Confirme seu próximo treino no resumo e receba lembretes de estrelas de domínio próximas e janelas de pico.",

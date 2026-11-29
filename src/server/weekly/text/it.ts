@@ -550,7 +550,7 @@ export const emails: Record<string, Words> = {
       "Widget nella schermata Home: la scelta di oggi, il tuo obiettivo settimanale, una nota del coach e Inizia o Registra serie.",
       "Un riquadro nelle Impostazioni rapide di Android; Centro di Controllo e Siri su iPhone.",
       "I tuoi giorni di allenamento nel calendario.",
-      "Promemoria discreti nei giorni di allenamento.",
+      "Promemoria discreti nei giorni di allenamento, 30 minuti prima della tua ora abituale.",
       "Un numero sull'icona dell'app per messaggi, mi piace e richieste di follow in attesa.",
     ],
     dyk: "Registra serie e +30 s sulla schermata di blocco funzionano anche con l'app chiusa.",

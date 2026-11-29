@@ -14,6 +14,11 @@ export const en = {
   "msg.reminderPush": "On your training days at your workout time.",
   "msg.reminderEmail": "One email on Monday with your training week.",
   "msg.webOnly": "Phone notifications are in the Android and iPhone apps. On the web, use email reminders below.",
+  "msg.usual": "At my usual time",
+  "msg.usualOn": "You usually start around {time}, so workout reminders come 30 minutes before. Learned from your last eight weeks.",
+  "msg.usualLearning": "After a few workouts, reminders come 30 minutes before you usually start. Until then they come at {time}.",
+  "msg.usualScattered": "Your start times vary a lot, so reminders stay at {time}.",
+  "msg.usualOff": "Reminders come at {time}, the time you picked.",
   "msg.email": "Email",
   "msg.emailMe": "Email me",
   "msg.emailTo":
@@ -45,6 +50,13 @@ export const es: Partial<Record<Key, Message>> = {
   "msg.reminderPush": "En tus días de entrenamiento, a la hora de tu entrenamiento.",
   "msg.reminderEmail": "Un correo el lunes con tu semana de entrenamiento.",
   "msg.webOnly": "Las notificaciones están en las apps de Android y iPhone. En la web, usa los recordatorios por correo de abajo.",
+  "msg.usual": "A mi hora de siempre",
+  "msg.usualOn":
+    "Sueles empezar hacia las {time}, así que los recordatorios llegan 30 minutos antes. Aprendido de tus últimas ocho semanas.",
+  "msg.usualLearning":
+    "Tras unos cuantos entrenamientos, los recordatorios llegarán 30 minutos antes de tu hora habitual. Hasta entonces llegan a las {time}.",
+  "msg.usualScattered": "Tus horas de inicio cambian mucho, así que los recordatorios siguen a las {time}.",
+  "msg.usualOff": "Los recordatorios llegan a las {time}, la hora que elegiste.",
   "msg.email": "Correo",
   "msg.emailMe": "Enviarme correos",
   "msg.emailTo":
@@ -75,6 +87,12 @@ export const fr: Partial<Record<Key, Message>> = {
   "msg.reminderPush": "Vos jours d’entraînement, à l’heure de votre séance.",
   "msg.reminderEmail": "Un e-mail le lundi avec votre semaine d’entraînement.",
   "msg.webOnly": "Les notifications sont dans les apps Android et iPhone. Sur le web, utilisez les rappels par e-mail ci-dessous.",
+  "msg.usual": "À mon heure habituelle",
+  "msg.usualOn": "Vous commencez souvent vers {time}, donc les rappels arrivent 30 minutes avant. Appris de vos huit dernières semaines.",
+  "msg.usualLearning":
+    "Après quelques séances, les rappels arriveront 30 minutes avant votre heure habituelle. D'ici là, ils arrivent à {time}.",
+  "msg.usualScattered": "Vos heures de début varient beaucoup, donc les rappels restent à {time}.",
+  "msg.usualOff": "Les rappels arrivent à {time}, l'heure que vous avez choisie.",
   "msg.email": "E-mail",
   "msg.emailMe": "M’envoyer des e-mails",
   "msg.emailTo":
@@ -104,6 +122,12 @@ export const de: Partial<Record<Key, Message>> = {
   "msg.reminderPush": "An deinen Trainingstagen zu deiner Trainingszeit.",
   "msg.reminderEmail": "Eine E-Mail am Montag mit deiner Trainingswoche.",
   "msg.webOnly": "Benachrichtigungen aufs Telefon gibt es in den Apps für Android und iPhone. Im Web nutze unten die E-Mail-Erinnerungen.",
+  "msg.usual": "Zu meiner üblichen Zeit",
+  "msg.usualOn": "Du startest meist gegen {time}, also kommen Erinnerungen 30 Minuten vorher. Gelernt aus deinen letzten acht Wochen.",
+  "msg.usualLearning":
+    "Nach ein paar Trainings kommen Erinnerungen 30 Minuten vor deiner üblichen Startzeit. Bis dahin kommen sie um {time}.",
+  "msg.usualScattered": "Deine Startzeiten schwanken stark, deshalb bleiben die Erinnerungen bei {time}.",
+  "msg.usualOff": "Erinnerungen kommen um {time}, die Zeit, die du gewählt hast.",
   "msg.email": "E-Mail",
   "msg.emailMe": "E-Mails an mich",
   "msg.emailTo":
@@ -134,6 +158,12 @@ export const it: Partial<Record<Key, Message>> = {
   "msg.reminderPush": "Nei tuoi giorni di allenamento all’ora dell’allenamento.",
   "msg.reminderEmail": "Un’email il lunedì con la tua settimana di allenamento.",
   "msg.webOnly": "Le notifiche sul telefono sono nelle app per Android e iPhone. Sul web usa i promemoria via email qui sotto.",
+  "msg.usual": "All'ora di sempre",
+  "msg.usualOn": "Di solito inizi verso le {time}, quindi i promemoria arrivano 30 minuti prima. Imparato dalle tue ultime otto settimane.",
+  "msg.usualLearning":
+    "Dopo qualche allenamento, i promemoria arriveranno 30 minuti prima della tua ora abituale. Fino ad allora arrivano alle {time}.",
+  "msg.usualScattered": "I tuoi orari di inizio cambiano molto, quindi i promemoria restano alle {time}.",
+  "msg.usualOff": "I promemoria arrivano alle {time}, l'ora che hai scelto.",
   "msg.email": "Email",
   "msg.emailMe": "Inviami email",
   "msg.emailTo":
@@ -162,6 +192,12 @@ export const ja: Partial<Record<Key, Message>> = {
   "msg.reminderPush": "トレーニング日のワークアウト時刻に。",
   "msg.reminderEmail": "月曜日に1週間のトレーニングをまとめたメールを1通。",
   "msg.webOnly": "スマホの通知は Android と iPhone のアプリで使えます。Web では下のメールのリマインダーをご利用ください。",
+  "msg.usual": "いつもの時間に",
+  "msg.usualOn": "いつも {time} ごろに始めているので、リマインダーはその 30 分前に届きます。直近 8 週間の記録から学習しています。",
+  "msg.usualLearning":
+    "何回かワークアウトすると、いつもの開始時刻の 30 分前にリマインダーが届くようになります。それまでは {time} に届きます。",
+  "msg.usualScattered": "開始時刻のばらつきが大きいため、リマインダーは {time} のままです。",
+  "msg.usualOff": "リマインダーは選んだ時刻の {time} に届きます。",
   "msg.email": "メール",
   "msg.emailMe": "メールで受け取る",
   "msg.emailTo":
@@ -190,6 +226,13 @@ export const pt: Partial<Record<Key, Message>> = {
   "msg.reminderPush": "Nos seus dias de treino, no seu horário de treino.",
   "msg.reminderEmail": "Um e-mail na segunda com a sua semana de treino.",
   "msg.webOnly": "As notificações no celular estão nos apps para Android e iPhone. Na web, use os lembretes por e-mail abaixo.",
+  "msg.usual": "No meu horário de sempre",
+  "msg.usualOn":
+    "Você costuma começar por volta das {time}, então os lembretes chegam 30 minutos antes. Aprendido com suas últimas oito semanas.",
+  "msg.usualLearning":
+    "Depois de alguns treinos, os lembretes chegam 30 minutos antes do seu horário de costume. Até lá, chegam às {time}.",
+  "msg.usualScattered": "Seus horários de início variam muito, então os lembretes continuam às {time}.",
+  "msg.usualOff": "Os lembretes chegam às {time}, o horário que você escolheu.",
   "msg.email": "E-mail",
   "msg.emailMe": "Receber por e-mail",
   "msg.emailTo":
@@ -219,6 +262,11 @@ export const ko: Partial<Record<Key, Message>> = {
   "msg.reminderPush": "운동하는 날, 운동 시간에 보내요.",
   "msg.reminderEmail": "월요일에 한 주의 운동을 담은 이메일 한 통.",
   "msg.webOnly": "휴대폰 알림은 Android와 iPhone 앱에서 받을 수 있어요. 웹에서는 아래 이메일 알림을 사용하세요.",
+  "msg.usual": "평소 시간에",
+  "msg.usualOn": "보통 {time}쯤 시작하니 알림이 30분 전에 와요. 최근 8주 기록에서 배웠어요.",
+  "msg.usualLearning": "운동을 몇 번 하면 평소 시작 시간 30분 전에 알림이 와요. 그 전까지는 {time}에 와요.",
+  "msg.usualScattered": "시작 시간이 많이 달라서 알림은 {time}에 그대로 와요.",
+  "msg.usualOff": "알림은 고른 시간인 {time}에 와요.",
   "msg.email": "이메일",
   "msg.emailMe": "이메일 받기",
   "msg.emailTo":
@@ -247,6 +295,12 @@ export const tr: Partial<Record<Key, Message>> = {
   "msg.reminderPush": "Antrenman günlerinde, antrenman saatinde.",
   "msg.reminderEmail": "Pazartesi, antrenman haftanla birlikte tek bir e-posta.",
   "msg.webOnly": "Telefon bildirimleri Android ve iPhone uygulamalarında. Web'de aşağıdaki e-posta hatırlatıcılarını kullan.",
+  "msg.usual": "Her zamanki saatimde",
+  "msg.usualOn": "Genelde {time} civarında başlıyorsun, bu yüzden hatırlatıcılar 30 dakika önce gelir. Son sekiz haftandan öğrenildi.",
+  "msg.usualLearning":
+    "Birkaç antrenmandan sonra hatırlatıcılar her zamanki başlama saatinden 30 dakika önce gelir. O zamana kadar {time} saatinde gelir.",
+  "msg.usualScattered": "Başlama saatlerin çok değişiyor, bu yüzden hatırlatıcılar {time} saatinde kalıyor.",
+  "msg.usualOff": "Hatırlatıcılar seçtiğin saatte, {time} saatinde gelir.",
   "msg.email": "E-posta",
   "msg.emailMe": "Bana e-posta gönder",
   "msg.emailTo":
@@ -275,6 +329,12 @@ export const pl: Partial<Record<Key, Message>> = {
   "msg.reminderPush": "W dni treningowe o porze treningu.",
   "msg.reminderEmail": "Jeden e-mail w poniedziałek z twoim tygodniem treningowym.",
   "msg.webOnly": "Powiadomienia na telefonie są w aplikacjach na Androida i iPhone'a. W wersji webowej użyj przypomnień e-mail poniżej.",
+  "msg.usual": "O mojej zwykłej porze",
+  "msg.usualOn": "Zwykle zaczynasz około {time}, więc przypomnienia przychodzą 30 minut wcześniej. Na podstawie ostatnich ośmiu tygodni.",
+  "msg.usualLearning":
+    "Po kilku treningach przypomnienia będą przychodzić 30 minut przed twoją zwykłą porą. Do tego czasu przychodzą o {time}.",
+  "msg.usualScattered": "Twoje godziny rozpoczęcia bardzo się różnią, więc przypomnienia zostają o {time}.",
+  "msg.usualOff": "Przypomnienia przychodzą o {time}, czyli o wybranej przez ciebie godzinie.",
   "msg.email": "E-mail",
   "msg.emailMe": "Wysyłaj mi e-maile",
   "msg.emailTo":

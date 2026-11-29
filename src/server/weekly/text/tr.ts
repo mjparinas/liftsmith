@@ -549,7 +549,7 @@ export const emails: Record<string, Words> = {
       "Ana ekran widget'ı: günün kararı, haftalık hedefin, bir koç notu ve Başla ya da Seti kaydet.",
       "Android'de bir Hızlı Ayarlar kutucuğu; iPhone'da Denetim Merkezi ve Siri.",
       "Antrenman günlerin takviminde.",
-      "Antrenman günlerinde nazik hatırlatıcılar.",
+      "Antrenman günlerinde, her zamanki başlama saatinden 30 dakika önce nazik hatırlatıcılar.",
       "Bekleyen mesaj, beğeni ve takip istekleri için uygulama simgesinde bir sayı.",
     ],
     dyk: "Kilit ekranındaki Seti kaydet ve +30 sn, uygulama kapalıyken de çalışır.",
