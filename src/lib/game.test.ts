@@ -11,6 +11,7 @@ import {
   COSMETICS,
   crateFor,
   crates,
+  EARN_GAP,
   game,
   goalStreak,
   isPr,
@@ -128,6 +129,62 @@ describe("streak with freezes", () => {
     expect(st).toMatchObject({ needed: 3, daysLeft: 1, atRisk: true });
     // Wednesday: five days left.
     expect(goalStreak(derive(ev, NOW), profile(), NOW).atRisk).toBe(false);
+  });
+});
+
+describe("earn the week back", () => {
+  /** `n` workouts (Mon onward) in the week `back` weeks before this one. */
+  const daysIn = (back: number, n: number): SetEvent[] => {
+    const mon = weekOf(NOW) - back * W;
+    return Array.from({ length: n }, (_, d) => workout(mon + d * D + 10 * H, `e${back}d${d}`)).flat();
+  };
+  it("saves a missed week with one workout more than the goal the week after, without adding to the streak", () => {
+    // Weeks 4 and 3 met, week 2 missed, week 1 four days (goal 3 + 1).
+    const ev = [...daysIn(4, 3), ...daysIn(3, 3), ...daysIn(1, 4)];
+    const st = goalStreak(derive(ev, NOW), profile(), NOW);
+    expect(st.weeks).toBe(3);
+    expect(st.earned).toEqual([weekOf(NOW) - 2 * W]);
+    expect(st.frozen).toEqual([]);
+    // Only the goal the week after: broken, as before.
+    expect(goalStreak(derive([...daysIn(4, 3), ...daysIn(3, 3), ...daysIn(1, 3)], NOW), profile(), NOW).weeks).toBe(1);
+  });
+  it("offers it this week while the extra day still fits, then earns it, or resets once it can't fit", () => {
+    const before = [...daysIn(3, 3), ...daysIn(2, 3)]; // two goal weeks, then last week missed
+    const st = goalStreak(derive(before, NOW), profile(), NOW);
+    // Wednesday, nothing yet: four needed (goal 3 + 1), five days left. The two weeks wait to be kept.
+    expect(st).toMatchObject({ weeks: 2, earnBack: true, needed: 4, atRisk: false, earnedNow: false });
+    // Three days this week meet the goal, but not the extra day yet: nothing added.
+    const thu = weekOf(NOW) + 3 * D + 18 * H;
+    const three = goalStreak(derive([...before, ...daysIn(0, 3)], thu), profile(), thu);
+    expect(three).toMatchObject({ weeks: 2, earnBack: true, needed: 1 });
+    // The fourth earns last week back and counts this week.
+    const four = goalStreak(derive([...before, ...daysIn(0, 4)], thu), profile(), thu);
+    expect(four).toMatchObject({ weeks: 3, earnBack: false, earnedNow: true, needed: 0, earned: [weekOf(NOW) - W] });
+    // Saturday evening with one workout: three more can't fit in one day, so the streak starts again now.
+    const sat = weekOf(NOW) + 5 * D + 20 * H;
+    const late = goalStreak(derive([...before, ...daysIn(0, 1)], sat), profile(), sat);
+    expect(late).toMatchObject({ weeks: 0, earnBack: false, needed: 2 });
+  });
+  it(`only once every ${EARN_GAP} weeks, so skipping every other week can't hold a streak`, () => {
+    // 6, 5 met; 4 missed, 3 earns it back; 2 missed: too soon, so broken; 1 met.
+    const ev = [...daysIn(6, 3), ...daysIn(5, 3), ...daysIn(3, 4), ...daysIn(1, 4)];
+    const st = goalStreak(derive(ev, NOW), profile(), NOW);
+    expect(st.earned).toEqual([weekOf(NOW) - 4 * W]);
+    expect(st.weeks).toBe(1);
+    expect(st.best).toBe(3);
+  });
+  it("uses a freeze first, and never applies to a 7-day goal", () => {
+    // Weeks 6..3 earn a freeze, week 2 missed: the freeze saves it, the extra day isn't needed.
+    const ev = [6, 5, 4, 3].flatMap((b) => daysIn(b, 3));
+    const frozen = goalStreak(derive([...ev, ...daysIn(1, 3)], NOW), profile(), NOW);
+    expect(frozen).toMatchObject({ weeks: 5, frozen: [weekOf(NOW) - 2 * W], earned: [] });
+    const seven = [...daysIn(3, 7), ...daysIn(2, 7)];
+    expect(goalStreak(derive(seven, NOW), profile({ daysPerWeek: 7 }), NOW)).toMatchObject({ weeks: 0, earnBack: false });
+  });
+  it("says next week can earn it back when this week's goal is out of reach and no freeze is held", () => {
+    const sun = weekOf(NOW) + 6 * D + 18 * H;
+    const st = goalStreak(derive([3, 2, 1].flatMap(goalWeek), sun), profile(), sun);
+    expect(st).toMatchObject({ atRisk: true, freezeReady: false, earnNext: true });
   });
 });
 

@@ -4,6 +4,7 @@ import { estimate } from "./e1rm";
 import { can } from "./entitlements";
 import { EXERCISE_BY_ID } from "./exercises";
 import { foodTargets, targetFor, trainedDays, type CoachFood } from "./foodTargets";
+import { easyWeek, monthStart } from "./freshStart";
 import type { Streak } from "./game";
 import { weeklySets } from "./generator";
 import { identityPattern, peakWindow } from "./habits";
@@ -41,6 +42,8 @@ export type InsightAction =
   | { kind: "plateau"; plateau: Plateau; fix: FixKind; label: string }
   /** Open a screen ("route" or "route/arg"). `pro` marks a button that opens the paywall at a Pro feature. */
   | { kind: "go"; route: string; label: string; pro?: boolean }
+  /** Turn on the easier week for a fresh month (freshStart.ts): saves Profile.freshStart. */
+  | { kind: "fresh"; label: string }
   /** Open the share sheet with a card of a lift going up (estimated one-rep max in kg, from and to). */
   | { kind: "share"; trend: Gain; label: string };
 
@@ -540,6 +543,31 @@ export function insights({ events, profile, now, streak, coachTargets, stats }: 
       advice: t("ins.gain.advice"),
       action: { kind: "share", trend: gain, label: t("card.shareIt") },
     });
+  }
+
+  // 7b. Fresh starts (freshStart.ts): a clean slate after a break, with the easier first week already on, or at the start
+  // of a month that follows a short one, with one tap to ease in.
+  const ease = easyWeek(events, profile, now);
+  if (ease?.kind === "break") {
+    out.push({
+      id: `fresh-break-${ease.since}`,
+      tone: "info",
+      title: t("fs.break.title"),
+      why: t("fs.break.why", { count: ease.days ?? 0 }),
+      advice: t("fs.break.advice"),
+    });
+  } else if (!ease) {
+    const m = monthStart(events, profile, now);
+    if (m) {
+      out.push({
+        id: `fresh-month-${m.month}`,
+        tone: "info",
+        title: t("fs.month.title"),
+        why: t("fs.month.why", { done: m.done, count: m.goal }),
+        advice: t("fs.month.advice"),
+        action: { kind: "fresh", label: t("fs.month.action") },
+      });
+    }
   }
 
   // 8. Peak-window framing (habits.ts): honest urgency when big muscles are 95%+ fresh and no warnings are active.

@@ -361,9 +361,26 @@ export const tr: FeaturesText = {
       body: "Ekipmanını, dakikalarını ve neyi çalıştıracağını seç; aynı motor set, tekrar, dinlenme ve her egzersizin nedeniyle bir antrenman yazsın. Her antrenmanın paylaşılacak kendi bağlantısı var ve Uygulamada başla onu rutin olarak açar.",
       note: "Uygulamada başla Android uygulamasını açar; iPhone ve bilgisayarda web uygulamasını açar.",
     },
+    "earn-week-back": {
+      name: "Haftayı geri kazan",
+      body: "Haftalık hedefini kaçırdın mı? Serin sıfırlanmak zorunda değil: sonraki hafta hedefinden bir fazla antrenman, kaçan haftayı geri kazandırır. Kurtarılan hafta seriyi korur ama asla eklemez, dört haftada bir işe yarar ve Bugün ekranı, hâlâ vakit varken kaç antrenman gerektiğini söyler.",
+    },
+    "fresh-start": {
+      name: "Aradan sonra yeni başlangıç",
+      body: "10 gün veya daha uzun aradan sonra mı döndün? Koç notları temiz sayfa der ve dönüşteki ilk haftan kendiliğinden hafifler: hareket başına bir set eksik, her set tükenmeye 2 veya daha fazla tekrar kala biter ve ağırlıklar üç antrenmanda geri gelir. Haftalık hedefinin altında kalan bir aydan sonra ayın 1'i aynı hafif haftayı tek dokunuşla sunar.",
+    },
+    "usual-time": {
+      name: "Her zamanki saatinde hatırlatıcılar",
+      body: "Hatırlatıcılar, son sekiz haftada gerçekten başladığın saatlerden her gün için ayrı öğrenilen başlama saatinden 30 dakika önce gelir. Planladığın ya da ayırdığın saat yine önce gelir, Ayarlar › Hatırlatıcılar'daki bir anahtar seçtiğin saate döner.",
+    },
     "just-one-lift": {
       name: "Sadece 1 hareket ve akıllı alışkanlık destekleri",
       body: "Enerjinin düşük olduğu günlerde 1 ana hareketle (~10 dk) başla, ısınınca tek dokunuşla kalanını aç. Özet ekranında sonraki antrenmana söz ver; yakın ustalık yıldızları ve zirve tazelik pencereleri için bildirim al.",
+    },
+    "plan-my-week": {
+      name: "Haftanı planla",
+      body: "Bu hafta antrenman yapacağın günleri, her biri için bir saati ve salonu birkaç dokunuşla seç. O günlerde hatırlatma seçtiğin saatte gelir ve kendi planını sana tekrar eder; Bugün ekranı haftayı ve yapılanları gösterir.",
+      note: "Android ve iPhone'da anlık bildirim; web'de pazartesi e-postası planı tekrar eder.",
     },
     "routine-library": {
       name: "Rutin kütüphanesi",

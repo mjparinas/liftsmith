@@ -361,9 +361,26 @@ export const pt: FeaturesText = {
       body: "Escolha o equipamento, os minutos e o que treinar, e o mesmo motor monta um treino com séries, repetições, descanso e o motivo de cada exercício. Cada treino tem o próprio link para compartilhar, e Começar no app abre o treino como rotina.",
       note: "Começar no app abre o app de Android; no iPhone e no computador, abre o app web.",
     },
+    "earn-week-back": {
+      name: "Recupere a semana",
+      body: "Perdeu a meta da semana? Sua sequência não precisa zerar: um treino acima da sua meta na semana seguinte recupera a semana perdida. A semana recuperada mantém a sequência, mas nunca soma a ela, funciona uma vez a cada quatro semanas, e Hoje diz exatamente quantos treinos faltam enquanto ainda há tempo.",
+    },
+    "fresh-start": {
+      name: "Recomeços depois de uma pausa",
+      body: "Voltando depois de 10 dias ou mais? As notas do coach mostram página em branco, e a primeira semana de volta já fica mais leve: uma série a menos por exercício, cada série a 2 ou mais repetições da falha e cargas que voltam a subir em três treinos. Depois de um mês abaixo da sua meta semanal, o dia 1 oferece a mesma semana leve com um toque.",
+    },
+    "usual-time": {
+      name: "Lembretes no seu horário de sempre",
+      body: "Os lembretes chegam 30 minutos antes do seu horário de costume, aprendido de quando você realmente treina nas últimas oito semanas, dia a dia. Um horário planejado ou confirmado continua valendo, e um botão em Ajustes › Lembretes volta ao horário que você escolheu.",
+    },
     "just-one-lift": {
       name: "Só 1 exercício e impulsos de hábito",
       body: "Em dias sem energia, comece com 1 exercício (~10 min) para manter a semana e abra o resto em um toque quando aquecer. Confirme seu próximo treino no resumo e receba lembretes de estrelas de domínio próximas e janelas de pico.",
+    },
+    "plan-my-week": {
+      name: "Planeje sua semana",
+      body: "Escolha em poucos toques os dias em que vai treinar nesta semana, um horário para cada um e a academia. Nesses dias o lembrete chega no horário escolhido e repete o seu próprio plano, e Hoje mostra a semana com o que já foi feito.",
+      note: "Lembretes push no Android e no iPhone; na web, o e-mail de segunda repete o plano.",
     },
     "routine-library": {
       name: "Biblioteca de rotinas",

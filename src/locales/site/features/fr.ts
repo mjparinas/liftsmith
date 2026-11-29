@@ -309,9 +309,26 @@ export const fr: FeaturesText = {
       body: "Choisissez votre matériel, vos minutes et ce que vous voulez travailler, et le même moteur écrit une séance avec séries, répétitions, repos et la raison de chaque exercice. Chaque séance a son propre lien à partager, et Commencer dans l’application l’ouvre comme routine.",
       note: "Commencer dans l’application ouvre l’application Android ; sur iPhone et ordinateur, elle ouvre l’application web.",
     },
+    "earn-week-back": {
+      name: "Rattrapez la semaine",
+      body: "Objectif hebdomadaire manqué ? Votre série ne repart pas forcément à zéro : une séance de plus que votre objectif la semaine suivante rattrape la semaine manquée. La semaine rattrapée garde la série sans jamais l’allonger, cela fonctionne une fois toutes les quatre semaines, et Aujourd’hui indique combien de séances il faut tant qu’il reste du temps.",
+    },
+    "fresh-start": {
+      name: "Nouveaux départs après une pause",
+      body: "De retour après 10 jours ou plus ? Les notes du coach te disent qu'on repart de zéro, et ta première semaine est plus douce d'elle-même : une série de moins par exercice, chaque série à 2 répétitions ou plus de l'échec, et des charges qui remontent en trois séances. Après un mois sous ton objectif hebdomadaire, le 1er propose la même semaine douce en un geste.",
+    },
+    "usual-time": {
+      name: "Des rappels à votre heure habituelle",
+      body: "Les rappels arrivent 30 minutes avant votre heure de début habituelle, apprise de vos vraies séances des huit dernières semaines, jour par jour. Une heure que vous planifiez ou bloquez passe avant, et un interrupteur dans Réglages › Rappels revient à l'heure choisie.",
+    },
     "just-one-lift": {
       name: "Juste 1 exercice et coups de pouce d'habitude",
       body: "Les jours de fatigue, démarre par 1 exercice principal (~10 min) pour garder le rythme et déroule la suite en un geste une fois échauffé. Bloque ta prochaine séance sur le résumé et reçois des rappels pour tes étoiles de maîtrise proches et tes pics de fraîcheur.",
+    },
+    "plan-my-week": {
+      name: "Planifie ta semaine",
+      body: "Choisis les jours où tu t'entraîneras cette semaine, une heure pour chacun et la salle, en quelques touches. Ces jours-là, ton rappel arrive à l'heure choisie et te répète ton propre plan, et Aujourd'hui montre la semaine avec ce qui est fait.",
+      note: "Rappels push sur Android et iPhone ; sur le web, l'e-mail du lundi reprend le plan.",
     },
     "routine-library": {
       name: "Bibliothèque de routines",

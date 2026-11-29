@@ -86,6 +86,28 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         added: "2026-11-28",
       },
       {
+        id: "plan-my-week",
+        name: "Plan my week",
+        body: "Pick the days you'll train this week, a time for each and the gym, in a few taps. On those days your reminder comes at the time you picked and quotes your own plan back to you, and Today shows the week with what's done.",
+        tier: "free",
+        note: "Push reminders on Android and iPhone; on the web, the Monday email quotes the plan.",
+        added: "2026-11-29",
+      },
+      {
+        id: "fresh-start",
+        name: "Fresh starts after a break",
+        body: "Back after 10 days or more? Coach's notes say clean slate, and your first week back is easier on its own: a set fewer per exercise, every set 2 or more reps short of failure, and weights that build back over three workouts. After a month short of your weekly goal, the 1st offers the same easier week in one tap.",
+        tier: "free",
+        added: "2026-11-29",
+      },
+      {
+        id: "usual-time",
+        name: "Reminders at your usual time",
+        body: "Workout reminders come 30 minutes before you usually start, learned from when you actually train in the last eight weeks, each weekday on its own. A time you plan or lock in still wins, and one switch in Settings › Reminders goes back to the time you picked.",
+        tier: "free",
+        added: "2026-11-29",
+      },
+      {
         id: "pick-weights",
         name: "Learns the lifts you like",
         body: "Popular lifts are picked most often. Star an exercise and it comes up far more; swap one away and it comes up less, fading over a few months.",
@@ -1057,6 +1079,13 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         body: "Badges in tiers, 50 levels with rewards, weekly quests, streak freezes and honest leagues.",
         tier: "free",
         added: LAUNCH,
+      },
+      {
+        id: "earn-week-back",
+        name: "Earn the week back",
+        body: "Miss your weekly goal and your streak doesn't have to reset: one workout past your goal the week after earns the missed week back. The saved week keeps the streak going but never adds to it, it works once every four weeks, and Today says exactly how many workouts it takes while there's still time.",
+        tier: "free",
+        added: "2026-11-29",
       },
       {
         id: "locker",

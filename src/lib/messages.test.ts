@@ -80,6 +80,24 @@ describe("push plan", () => {
     expect(reminders[0].title).toBe("Today's workout is ready");
   });
 
+  it("uses a weekday's learned time ahead of the picked one, and a locked-in session ahead of both", () => {
+    const dayTimes = { 3: "07:30", 5: "17:25" };
+    const msgs = plan(input({ lastWorkoutAt: at(0, 7), dayTimes }), MON + 60_000, addDays(MON, 7, TZ), "push");
+    const times = msgs.filter((m) => m.kind === "reminder").map((m) => [parts(m.at, TZ).wd, parts(m.at, TZ).h, parts(m.at, TZ).mi]);
+    expect(times).toEqual([
+      [3, 7, 30],
+      [5, 17, 25],
+    ]);
+    const commit = { at: at(2, 12), setAt: at(0, 8) };
+    const locked = plan(input({ lastWorkoutAt: at(0, 7), dayTimes, commit }), MON + 60_000, addDays(MON, 7, TZ), "push");
+    expect(locked.find((m) => parts(m.at, TZ).wd === 3)?.at).toBe(commit.at);
+  });
+
+  it("keeps a learned time inside waking hours", () => {
+    const msgs = plan(input({ lastWorkoutAt: at(0, 7), dayTimes: { 3: "04:00" } }), MON + 60_000, addDays(MON, 4, TZ), "push");
+    expect(parts(msgs.find((m) => m.kind === "reminder")!.at, TZ).h).toBe(6);
+  });
+
   it("skips today's reminder once there's a workout today", () => {
     const today = plan(input({ lastWorkoutAt: at(0, 9) }), at(0, 10), addDays(MON, 1, TZ), "push");
     expect(today).toEqual([]);
@@ -128,6 +146,17 @@ describe("push plan", () => {
     expect(plan({ ...base, streakWeeks: 0 }, fri, addDays(MON, 7, TZ), "push").filter((m) => m.kind === "streak")).toEqual([]);
     // With plenty of days left there's nothing to say.
     expect(plan(base, MON, addDays(MON, 3, TZ), "push").filter((m) => m.kind === "streak")).toEqual([]);
+  });
+
+  it("counts the extra day while earning last week back (Earn the week back)", () => {
+    // Saturday, two this week, goal 3: normally one more; earning last week back needs two, one for each day left.
+    const sat = addDays(MON, 5, TZ);
+    const base = input({ days: [], weekDays: 2, streakWeeks: 4, lastWorkoutAt: at(3, 18), earnBack: true });
+    const streak = plan(base, sat, addDays(MON, 7, TZ), "push").filter((m) => m.kind === "streak");
+    expect(streak[0].body).toBe("2 workouts left this week to keep your 4-week streak.");
+    expect(streak[0].streak).toEqual({ weeks: 4, done: 2, goal: 4 });
+    // Without it, one more on Saturday isn't every day left, so there's no warning yet.
+    expect(plan({ ...base, earnBack: undefined }, sat, addDays(MON, 6, TZ), "push").filter((m) => m.kind === "streak")).toEqual([]);
   });
 
   it("folds the streak warning into a training day's reminder", () => {

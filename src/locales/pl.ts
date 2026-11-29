@@ -43,6 +43,7 @@ import * as done from "./text/done";
 import * as dots from "./text/dots";
 import * as egg from "./text/egg";
 import * as equipment from "./text/equipment";
+import * as ewb from "./text/ewb";
 import * as ex from "./text/ex";
 import * as exp from "./text/exp";
 import * as explain from "./text/explain";
@@ -54,6 +55,7 @@ import * as fix from "./text/fix";
 import * as fmt from "./text/fmt";
 import * as food from "./text/food";
 import * as friends from "./text/friends";
+import * as fs from "./text/fs";
 import * as ft from "./text/ft";
 import * as fv from "./text/fv";
 import * as game from "./text/game";
@@ -106,6 +108,7 @@ import * as progress from "./text/progress";
 import * as prt from "./text/prt";
 import * as pub from "./text/pub";
 import * as push from "./text/push";
+import * as pw from "./text/pw";
 import * as quest from "./text/quest";
 import * as quote from "./text/quote";
 import * as rarity from "./text/rarity";
@@ -209,6 +212,7 @@ export const pl: Partial<Record<MessageKey, Message>> = {
   ...fix.pl,
   ...fmt.pl,
   ...food.pl,
+  ...fs.pl,
   ...ft.pl,
   ...friends.pl,
   ...game.pl,
@@ -219,6 +223,8 @@ export const pl: Partial<Record<MessageKey, Message>> = {
   ...gp.pl,
   ...gym.pl,
   ...hb.pl,
+  ...ewb.pl,
+  ...pw.pl,
   ...hr.pl,
   ...imp.pl,
   ...info.pl,

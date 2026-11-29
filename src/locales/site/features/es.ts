@@ -301,9 +301,26 @@ export const es: FeaturesText = {
       body: "Elige tu equipo, tus minutos y qué entrenar, y el mismo motor escribe un entrenamiento con series, repeticiones, descanso y por qué está cada ejercicio. Cada entrenamiento tiene su propio enlace para compartir, y Empezar en la app lo abre como rutina.",
       note: "Empezar en la app abre la app de Android; en iPhone y en el ordenador abre la app web.",
     },
+    "earn-week-back": {
+      name: "Recupera la semana",
+      body: "Si no llegas a tu objetivo semanal, tu racha no tiene por qué reiniciarse: un entrenamiento por encima de tu objetivo la semana siguiente recupera la semana perdida. La semana recuperada mantiene la racha pero nunca la suma, funciona una vez cada cuatro semanas y Hoy te dice cuántos entrenamientos hacen falta mientras aún hay tiempo.",
+    },
+    "fresh-start": {
+      name: "Nuevos comienzos tras un parón",
+      body: "¿Vuelves tras 10 días o más? Las notas del coach te dicen borrón y cuenta nueva, y tu primera semana de vuelta es más suave sola: una serie menos por ejercicio, cada serie a 2 o más repeticiones del fallo y pesos que vuelven a subir en tres entrenamientos. Tras un mes por debajo de tu objetivo semanal, el día 1 ofrece la misma semana suave con un toque.",
+    },
+    "usual-time": {
+      name: "Recordatorios a tu hora de siempre",
+      body: "Los recordatorios llegan 30 minutos antes de tu hora habitual de inicio, aprendida de cuándo entrenas de verdad en las últimas ocho semanas, cada día de la semana por separado. Una hora que planifiques o reserves sigue mandando, y un interruptor en Ajustes › Recordatorios vuelve a la hora que elegiste.",
+    },
     "just-one-lift": {
       name: "Solo 1 ejercicio y empujones de hábito",
       body: "En días con poca energía o tarde, empieza con 1 ejercicio (~10 min) para mantener tu semana y despliega el resto en un toque si entras en calor. Reserva tu próxima sesión al terminar y recibe avisos de estrellas de dominio cercanas, ventanas de frescura y tu ritmo.",
+    },
+    "plan-my-week": {
+      name: "Planifica tu semana",
+      body: "Elige los días que entrenarás esta semana, una hora para cada uno y el gimnasio, en pocos toques. Esos días tu recordatorio llega a la hora que elegiste y te repite tu propio plan, y Hoy muestra la semana con lo hecho.",
+      note: "Recordatorios push en Android y iPhone; en la web, el email del lunes repite el plan.",
     },
     "routine-library": {
       name: "Biblioteca de rutinas",

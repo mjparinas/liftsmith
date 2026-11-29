@@ -18,10 +18,12 @@ import { BLOG_COACH_PROGRAMS } from "./blog/coachPrograms";
 import { BLOG_COMMUNITY } from "./blog/community";
 import { BLOG_D } from "./blog/d";
 import { BLOG_E } from "./blog/e";
+import { BLOG_EARN_WEEK_BACK } from "./blog/earnWeekBack";
 import { BLOG_F } from "./blog/f";
 import { BLOG_FEATURE_GUIDES } from "./blog/featureGuides";
 import { BLOG_FORM_CUES } from "./blog/formCues";
 import { BLOG_FORM_VIDEOS } from "./blog/formVideos";
+import { BLOG_FRESH_START } from "./blog/freshStart";
 import { BLOG_G } from "./blog/g";
 import { BLOG_GYM_CHAINS } from "./blog/gymChains";
 import { BLOG_GYM_CLASSES } from "./blog/gymClasses";
@@ -45,6 +47,7 @@ import { BLOG_NEW_FEATURES } from "./blog/newFeatures";
 import { BLOG_O } from "./blog/o";
 import { BLOG_OUTSIDE_WORKOUTS } from "./blog/outsideWorkouts";
 import { BLOG_P } from "./blog/p";
+import { BLOG_PLAN_WEEK } from "./blog/planWeek";
 import { BLOG_PREGNANCY } from "./blog/pregnancy";
 import { BLOG_PRINTABLE_PLANS } from "./blog/printablePlans";
 import { BLOG_Q } from "./blog/q";
@@ -63,6 +66,7 @@ import { BLOG_T } from "./blog/t";
 import { BLOG_TEAM_SESSION } from "./blog/teamSession";
 import { BLOG_THIRTY_DAY } from "./blog/thirtyDay";
 import { BLOG_U } from "./blog/u";
+import { BLOG_USUAL_TIME } from "./blog/usualTime";
 import { BLOG_V } from "./blog/v";
 import { BLOG_W } from "./blog/w";
 import { BLOG_WATCH_ALONE } from "./blog/watchAlone";
@@ -319,10 +323,14 @@ export const ARTICLES: Article[] = [
   ...BLOG_WATCH_ALONE,
   ...BLOG_WATCH_TIMER,
   ...BLOG_LIFT_MASTERY,
+  ...BLOG_PLAN_WEEK,
   ...BLOG_GYM_WIDGETS,
+  ...BLOG_USUAL_TIME,
   ...BLOG_WORKOUT_GENERATOR,
   ...BLOG_THIRTY_DAY,
   ...BLOG_PRINTABLE_PLANS,
+  ...BLOG_EARN_WEEK_BACK,
+  ...BLOG_FRESH_START,
 ];
 
 export const ARTICLE_BY_SLUG = new Map(ARTICLES.map((a) => [`${a.kind}/${a.slug}`, a]));

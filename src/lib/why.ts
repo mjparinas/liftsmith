@@ -67,6 +67,7 @@ export function itemWhy(item: PlanItem, ctx: WhyContext, pair?: string): ItemWhy
   let sets: string | undefined;
   const own = training?.exercises?.[item.exerciseId]?.sets ?? training?.sets;
   if (ctx.week.deload) sets = t("why.deloadSets");
+  else if (item.fresh) sets = t("fs.why.sets");
   else if (ctx.call === "recover") sets = t("why.easySets");
   else if (own !== undefined && !ctx.chosen) sets = t("why.ownSets", { count: own });
 
@@ -141,7 +142,13 @@ export function pairWhy(items: readonly PlanItem[], i: number): string | undefin
 
 /** The line under the target on the workout screen: why that weight and reps, and the set count when the day changed it. */
 export function workoutWhy(item: PlanItem, plan: Pick<Plan, "week" | "call" | "items">): string {
-  const sets = plan.week.deload ? t("why.deloadSets") : plan.call === "recover" ? t("why.easySets") : undefined;
+  const sets = plan.week.deload
+    ? t("why.deloadSets")
+    : item.fresh
+      ? t("fs.why.sets")
+      : plan.call === "recover"
+        ? t("why.easySets")
+        : undefined;
   // An automatic superset says why its rest is shorter.
   const pair = item.group && item.soloRest !== undefined ? t("why.pairRest", { rest: restLabel(item.restSec) }) : undefined;
   // "Machine taken": the stand-in says what it replaced and why it was picked.

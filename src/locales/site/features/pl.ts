@@ -361,9 +361,26 @@ export const pl: FeaturesText = {
       body: "Wybierz sprzęt, minuty i co chcesz trenować, a ten sam silnik ułoży trening z seriami, powtórzeniami, przerwami i powodem przy każdym ćwiczeniu. Każdy trening ma własny link do udostępnienia, a Zacznij w aplikacji otwiera go jako rutynę.",
       note: "Zacznij w aplikacji otwiera aplikację na Androida; na iPhonie i komputerze otwiera aplikację webową.",
     },
+    "earn-week-back": {
+      name: "Odrób tydzień",
+      body: "Nie udało się osiągnąć celu tygodnia? Passa nie musi się zerować: jeden trening ponad cel w kolejnym tygodniu odrabia stracony tydzień. Odrobiony tydzień utrzymuje passę, ale nigdy jej nie wydłuża, działa raz na cztery tygodnie, a ekran Dziś mówi, ile treningów potrzeba, póki jest jeszcze czas.",
+    },
+    "fresh-start": {
+      name: "Nowy start po przerwie",
+      body: "Wracasz po 10 dniach lub dłużej? Notatki trenera pokazują czystą kartę, a pierwszy tydzień po powrocie jest lżejszy sam z siebie: seria mniej na ćwiczenie, każda seria 2 lub więcej powtórzeń przed upadkiem mięśniowym i ciężary, które wracają przez trzy treningi. Po miesiącu poniżej tygodniowego celu pierwszy dzień miesiąca daje ten sam lżejszy tydzień jednym dotknięciem.",
+    },
+    "usual-time": {
+      name: "Przypomnienia o twojej zwykłej porze",
+      body: "Przypomnienia przychodzą 30 minut przed twoją zwykłą porą rozpoczęcia, ustaloną na podstawie prawdziwych treningów z ostatnich ośmiu tygodni, osobno dla każdego dnia tygodnia. Zaplanowana lub zarezerwowana godzina wciąż ma pierwszeństwo, a przełącznik w Ustawienia › Przypomnienia wraca do wybranej godziny.",
+    },
     "just-one-lift": {
       name: "Tylko 1 ćwiczenie i mądre impulsy nawyku",
       body: "W dni bez energii zacznij od 1 głównego ćwiczenia (~10 min), a po rozgrzewce rozwiń resztę jednym stuknięciem. Zaklep kolejny trening na podsumowaniu i dostawaj przypomnienia o bliskich gwiazdkach mistrzostwa i szczycie regeneracji.",
+    },
+    "plan-my-week": {
+      name: "Zaplanuj tydzień",
+      body: "W kilku dotknięciach wybierz dni treningu w tym tygodniu, godzinę dla każdego i siłownię. W te dni przypomnienie przychodzi o wybranej godzinie i powtarza twój własny plan, a Dziś pokazuje tydzień z tym, co już zrobione.",
+      note: "Powiadomienia push na Androidzie i iPhonie; w przeglądarce poniedziałkowy e-mail powtarza plan.",
     },
     "routine-library": {
       name: "Biblioteka rutyn",

@@ -215,6 +215,20 @@ export interface CalendarPrefs {
   read: boolean;
 }
 
+/** One planned session in Plan my week (weekPlan.ts): when, and at which gym (its name kept for the reminders). */
+export interface WeekPlanDay {
+  at: number;
+  gymId?: string;
+  gym?: string;
+}
+
+/** Plan my week (weekPlan.ts): the sessions the lifter planned for the week starting `week` (local midnight), and when. */
+export interface WeekPlan {
+  week: number;
+  days: WeekPlanDay[];
+  setAt: number;
+}
+
 export interface Profile {
   name: string;
   goal: Goal;
@@ -266,6 +280,13 @@ export interface Profile {
   calendar?: CalendarPrefs;
   /** Explicit pre-commitment for the next workout (habits.ts): when they locked in and when they tapped Lock in. */
   nextCommit?: { at: number; setAt: number };
+  /** Plan my week (weekPlan.ts, Melvin 2026-11-29): this week's and next week's plans, oldest first. */
+  weekPlans?: WeekPlan[];
+  /**
+   * The lifter's own choice about the easier week (freshStart.ts): `{ at }` is Ease me in this week, tapped at `at`;
+   * `{ at, off: true }` is Train as usual for the break whose last workout before it was at `at`.
+   */
+  freshStart?: { at: number; off?: boolean };
   /** Lean mode: no confetti, celebration sounds or pop-ups (Settings). */
   lean?: boolean;
   /** Share cards when a screenshot is taken (StatsShare.tsx); on unless turned off (Settings › Your data and privacy). */
@@ -383,6 +404,9 @@ export interface Profile {
     emailOff?: boolean;
     /** The number on the app icon (iconBadge.ts, Melvin 2026-11-19). Missing means on. */
     badge?: boolean;
+    /** Reminders at the time the lifter usually starts, learned from their workouts (usualTime.ts, Melvin 2026-11-29).
+     *  Missing means on; false uses the picked time. */
+    usualTime?: boolean;
   };
   /** One-rep max goals with a date (goals.ts). */
   goals?: import("./goals").LiftGoal[];

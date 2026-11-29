@@ -80,6 +80,13 @@ export function sessionXp(stats: Stats, sessionId: string): number {
 
 export const FREEZE_EVERY = 4;
 export const MAX_FREEZES = 2;
+/**
+ * Earn the week back (Melvin, 2026-11-29): a missed week, with no freeze or stretch day to keep it, can be saved by
+ * training one day more than the goal the week after. The saved week keeps the streak alive but never adds to it,
+ * and a lifter can do it at most once every EARN_GAP weeks, so skipping every other week and doubling up can't hold a
+ * streak. A goal of 7 days has no room for an extra day, so it can't be earned back.
+ */
+export const EARN_GAP = 4;
 
 export interface Streak {
   /**
@@ -102,6 +109,17 @@ export interface Streak {
   atRisk: boolean;
   /** A freeze will be used if this week misses. */
   freezeReady: boolean;
+  /** Week starts of past weeks earned back by an extra workout the week after (EARN_GAP). */
+  earned: number[];
+  /**
+   * Last week missed and nothing kept it, but this week can still earn it back: `needed` then counts the goal plus one
+   * extra day, and `weeks` is the streak waiting to be kept. When the extra day can no longer fit, the streak resets.
+   */
+  earnBack: boolean;
+  /** This week's extra workout has earned last week back. */
+  earnedNow: boolean;
+  /** This week's goal is out of reach with no freeze, but next week could still earn it back with one extra workout. */
+  earnNext: boolean;
 }
 
 function trainingDays(stats: Stats): Map<number, Set<string>> {
@@ -123,14 +141,23 @@ export function goalStreak(stats: Stats, profile: Pick<Profile, "daysPerWeek">, 
   // 2026-11-13 and the number audit, 2026-11-15), so a week short of the goal with one isn't a broken week.
   const stretched = new Set(stats.stretchDays.map(weekOf));
   const weeks = [...days.keys()].filter((w) => w < thisWeekStart).sort((a, b) => a - b);
+  // Earning a week back takes the goal plus one day, so a 7-day goal can't.
+  const earnable = goal < 7;
   let streak = 0;
   let run = 0;
   let freezes = 0;
   let best = 0;
   const frozen: number[] = [];
+  const earned: number[] = [];
+  // Weeks walked, and the walk index of the last week earned back (EARN_GAP counts weeks, not milliseconds, across DST).
+  let idx = 0;
+  let lastEarned = -Infinity;
+  // Last week missed and only this week's extra workout can still keep the streak.
+  let pending: number | null = null;
   if (weeks.length) {
     // Walk every week from the first workout to last week. weekOf(w + 8 days) steps across DST safely.
-    for (let w = weeks[0]!; w < thisWeekStart; w = weekOf(w + WEEK + DAY)) {
+    for (let w = weeks[0]!; w < thisWeekStart; w = weekOf(w + WEEK + DAY), idx++) {
+      const next = weekOf(w + WEEK + DAY);
       if (met(w)) {
         streak++;
         run++;
@@ -140,6 +167,13 @@ export function goalStreak(stats: Stats, profile: Pick<Profile, "daysPerWeek">, 
       } else if (streak > 0 && freezes > 0) {
         freezes--;
         frozen.push(w);
+      } else if (streak > 0 && earnable && idx - lastEarned >= EARN_GAP && next === thisWeekStart) {
+        // Missed last week: this week decides (below).
+        pending = w;
+      } else if (streak > 0 && earnable && idx - lastEarned >= EARN_GAP && (days.get(next)?.size ?? 0) >= goal + 1) {
+        // Earned back by an extra workout the week after: kept, nothing added.
+        earned.push(w);
+        lastEarned = idx;
       } else {
         streak = 0;
         run = 0;
@@ -148,17 +182,36 @@ export function goalStreak(stats: Stats, profile: Pick<Profile, "daysPerWeek">, 
     }
   }
   const thisWeek = days.get(thisWeekStart)?.size ?? 0;
-  const metNow = thisWeek >= goal;
-  const weeksNow = streak + (metNow ? 1 : 0);
   const today = new Date(now);
   today.setHours(0, 0, 0, 0);
   const trainedToday = stats.sessions.some((s) => new Date(s.start).toDateString() === today.toDateString());
   const daysLeft = 7 - Math.round((today.getTime() - thisWeekStart) / DAY);
-  const needed = Math.max(0, goal - thisWeek);
   // Days still free to train: today only counts if not trained yet.
   const free = daysLeft - (trainedToday ? 1 : 0);
+  let earnBack = false;
+  let earnedNow = false;
+  if (pending !== null) {
+    if (thisWeek >= goal + 1) {
+      earned.push(pending);
+      lastEarned = idx - 1;
+      earnedNow = true;
+    } else if (free >= goal + 1 - thisWeek) earnBack = true;
+    else {
+      // The extra day no longer fits: the streak resets now rather than on the first day of next week.
+      streak = 0;
+      run = 0;
+    }
+  }
+  // While earning last week back, this week has to reach the goal plus one before it counts.
+  const target = earnBack ? goal + 1 : goal;
+  const metNow = thisWeek >= target;
+  const weeksNow = streak + (metNow ? 1 : 0);
+  const needed = Math.max(0, target - thisWeek);
   const keptByStretch = stretched.has(thisWeekStart);
   const atRisk = needed > 0 && streak > 0 && free < needed && !keptByStretch;
+  const freezeReady = needed > 0 && freezes > 0 && streak > 0 && !keptByStretch;
+  // idx is this week's walk index: missing it, next week could earn it back if the last one earned is far enough behind.
+  const earnNext = atRisk && !freezeReady && earnable && idx - lastEarned >= EARN_GAP;
   return {
     weeks: weeksNow,
     thisWeek,
@@ -168,7 +221,11 @@ export function goalStreak(stats: Stats, profile: Pick<Profile, "daysPerWeek">, 
     best: Math.max(best, weeksNow),
     daysLeft,
     atRisk,
-    freezeReady: needed > 0 && freezes > 0 && streak > 0 && !keptByStretch,
+    freezeReady,
+    earned,
+    earnBack,
+    earnedNow,
+    earnNext,
   };
 }
 

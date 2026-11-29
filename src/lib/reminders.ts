@@ -41,6 +41,8 @@ import { SITE_URL } from "./site";
 import { isTeen } from "./teen";
 import { MUSCLE_LABEL, type AppEvent, type Profile } from "./types";
 import { isUnlocked } from "./unlocks";
+import { shownStart, usualOn, usualReminderTimes, usualTimes } from "./usualTime";
+import { planReminders } from "./weekPlan";
 
 export const HORIZON_DAYS = 14;
 const DAY = 86_400_000;
@@ -153,6 +155,7 @@ export function planInput(profile: Profile, stats: Stats, now: number, channel: 
   const weekDays = new Set(starts.filter((t) => t >= monday).map((t) => dayStart(t, tz))).size;
   const g = goalStreak(stats, profile, now);
   const prefs = profile.messages;
+  const weekPlan = planReminders(profile, now);
   return {
     tz,
     days: trainingDays(profile),
@@ -164,12 +167,16 @@ export function planInput(profile: Profile, stats: Stats, now: number, channel: 
     weekDays,
     weekStart: monday,
     firstDay: first,
-    // goalStreak counts this week once it's met; the planner wants the weeks before it.
-    streakWeeks: g.weeks - (g.thisWeek >= Math.max(1, profile.daysPerWeek) ? 1 : 0),
+    // goalStreak counts this week once it's met (while earning last week back, only once it's one past the goal);
+    // the planner wants the weeks before it.
+    streakWeeks: g.weeks - (!g.earnBack && g.thisWeek >= Math.max(1, profile.daysPerWeek) ? 1 : 0),
+    // Earn the week back: this week's streak warning counts the goal plus the extra day.
+    ...(g.earnBack ? { earnBack: true as const } : {}),
     pro: storePro(now) ?? proState(profile.pro, now),
     teen: isTeen(profile, now) || undefined,
     kinds: (channel === "push" ? prefs?.push : prefs?.email?.kinds) ?? {},
     lang: currentLang(),
+    ...(weekPlan ? { weekPlan } : {}),
   };
 }
 
@@ -217,8 +224,11 @@ export async function schedulePush(profile: Profile, stats: Stats, now = Date.no
     const commit = activeCommit(profile, now) ?? undefined;
     const loop = events ? openLoopLine(profile, stats, events, now) : undefined;
     const peak = events ? peakWindowLine(profile, stats, events, now) : undefined;
+    const base = planInput(profile, stats, now, "push");
+    const dayTimes = events ? usualReminderTimes(profile, events, base.tz, now) : {};
     const input = {
-      ...planInput(profile, stats, now, "push"),
+      ...base,
+      ...(Object.keys(dayTimes).length ? { dayTimes } : {}),
       ...(rehab ? { rehab } : {}),
       ...(season ? { season } : {}),
       ...(commit ? { commit } : {}),
@@ -311,6 +321,8 @@ export function subscriptionBody(
   const email = profile.messages?.email;
   const i = { ...planInput(profile, stats, now, "email"), ...emailExtras(profile, stats, now) };
   const season = events ? seasonInput(profile, events, stats, now) : undefined;
+  // The weekly email names the time the lifter usually starts once it's learned (usualTime.ts), so the web gets it too.
+  const usual = events && usualOn(profile) ? usualTimes(events, i.tz, now).overall : null;
   return {
     id: sub.id,
     token: sub.token,
@@ -320,7 +332,7 @@ export function subscriptionBody(
     resubscribe,
     tz: i.tz,
     days: i.days,
-    time: i.time,
+    time: usual !== null ? shownStart(usual) : i.time,
     daysPerWeek: i.daysPerWeek,
     startedAt: i.startedAt,
     lastWorkoutAt: i.lastWorkoutAt ?? null,
@@ -328,6 +340,7 @@ export function subscriptionBody(
     weekDays: i.weekDays,
     weekStart: i.weekStart,
     streakWeeks: i.streakWeeks,
+    earnBack: i.earnBack ?? false,
     pro: i.pro,
     teen: i.teen ?? false,
     lang: i.lang,
@@ -337,6 +350,7 @@ export function subscriptionBody(
     best: i.best ?? null,
     next: i.next ?? null,
     season: season ?? null,
+    weekPlan: i.weekPlan ?? null,
   };
 }
 

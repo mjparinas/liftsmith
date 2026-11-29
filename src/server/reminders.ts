@@ -212,6 +212,8 @@ export function checkBody(b: unknown): { ok: true; body: SubBody } | { ok: false
         // Optional so older apps keep Monday weeks.
         ...(x.firstDay === 0 ? { firstDay: 0 as const } : {}),
         streakWeeks: x.streakWeeks as number,
+        // Optional so older apps keep working (Earn the week back, game.ts goalStreak).
+        ...(x.earnBack === true ? { earnBack: true } : {}),
         pro,
         // Optional so older apps keep working; anything unknown reads as English.
         lang: isMsgLang(x.lang) ? x.lang : undefined,
@@ -283,6 +285,27 @@ function extras(x: Record<string, unknown>): Partial<PlanFields> {
       finale: z.finale as number,
       end: z.end as number,
       tier: z.tier as number,
+    };
+  // Plan my week (weekPlan.ts): the planned weeks and sessions, so the weekly email quotes the lifter's own plan.
+  const w = x.weekPlan as Record<string, unknown> | null | undefined;
+  if (
+    w &&
+    Array.isArray(w.weeks) &&
+    w.weeks.length >= 1 &&
+    w.weeks.length <= 2 &&
+    w.weeks.every((v) => num(v) && (v as number) < 1e14) &&
+    Array.isArray(w.sessions) &&
+    w.sessions.length <= 14 &&
+    w.sessions.every((v) => {
+      const r = v as Record<string, unknown> | null;
+      return !!r && typeof r === "object" && num(r.at) && (r.at as number) < 1e14 && (r.gym === undefined || str(r.gym, 80));
+    }) &&
+    num(w.setAt)
+  )
+    out.weekPlan = {
+      weeks: w.weeks as number[],
+      sessions: (w.sessions as { at: number; gym?: string }[]).map((r) => ({ at: r.at, ...(r.gym ? { gym: r.gym } : {}) })),
+      setAt: w.setAt as number,
     };
   return out;
 }
