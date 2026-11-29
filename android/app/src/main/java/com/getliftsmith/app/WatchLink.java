@@ -9,7 +9,6 @@ import com.google.android.gms.wearable.CapabilityClient;
 import com.google.android.gms.wearable.CapabilityInfo;
 import com.google.android.gms.wearable.Node;
 import com.google.android.gms.wearable.PutDataMapRequest;
-import com.google.android.gms.wearable.PutDataRequest;
 import com.google.android.gms.wearable.Wearable;
 import java.util.Set;
 import org.json.JSONObject;
@@ -24,21 +23,25 @@ import org.json.JSONObject;
 final class WatchLink {
 
     static final String PATH_WORKOUT = "/liftsmith/workout";
+    /** Today's call for the watch tile and complication (WatchMessages.today), kept apart from the live workout. */
+    static final String PATH_TODAY = "/liftsmith/today";
     /** Declared by the watch app (wear/src/main/res/values/wear.xml), so only watches with it are opened. */
     static final String CAPABILITY = "liftsmith_watch";
 
+    private static long lastUpdate;
     private static String launchedFor = null;
 
     private WatchLink() {}
 
     /** The workout as the watch shows it: the notification's own fields plus when it was sent. */
-    static void update(Context context, JSONObject state) {
+    static synchronized void update(Context context, JSONObject state) {
         try {
-            state.put("at", System.currentTimeMillis());
-            PutDataMapRequest req = PutDataMapRequest.create(PATH_WORKOUT);
-            req.getDataMap().putString("json", state.toString());
-            PutDataRequest put = req.asPutDataRequest().setUrgent();
-            Wearable.getDataClient(context).putDataItem(put);
+            long at = nextUpdate();
+            state.put("at", at);
+            // The steps after a Machine taken tap are for the phone's own service (WorkoutService), not the watch.
+            JSONObject forWatch = new JSONObject(state.toString());
+            forWatch.remove("takenStep");
+            publish(context, forWatch.toString(), at);
         } catch (Exception ignored) {
             // No Play services (some Android builds): the phone app works the same without a watch.
         }
@@ -49,14 +52,102 @@ final class WatchLink {
         }
     }
 
+    private static long nextUpdate() {
+        lastUpdate = Math.max(System.currentTimeMillis(), lastUpdate + 1);
+        return lastUpdate;
+    }
+
+    private static void publish(Context context, String json, long at) {
+        PutDataMapRequest req = PutDataMapRequest.create(PATH_WORKOUT);
+        req.getDataMap().putString("json", json);
+        req.getDataMap().putLong("at", at);
+        Wearable.getDataClient(context).putDataItem(req.asPutDataRequest().setUrgent());
+        byte[] bytes = req.getDataMap().toByteArray();
+        Wearable.getCapabilityClient(context).getCapability(CAPABILITY, CapabilityClient.FILTER_REACHABLE)
+            .addOnSuccessListener(info -> {
+                for (Node node : info.getNodes()) {
+                    Wearable.getMessageClient(context).sendMessage(node.getId(), PATH_WORKOUT, bytes);
+                }
+            });
+    }
+
     /** The workout ended: the watch goes back to its "start on your phone" screen. */
-    static void stop(Context context) {
+    static synchronized void stop(Context context) {
         launchedFor = null;
         try {
-            Uri uri = new Uri.Builder().scheme("wear").path(PATH_WORKOUT).build();
-            Wearable.getDataClient(context).deleteDataItems(uri);
+            publish(context, "", nextUpdate());
         } catch (Exception ignored) {
             // No Play services.
+        }
+    }
+
+    /**
+     * Today's call for the watch's tile and complication, from the home-screen widget's snapshot, which the app sends
+     * only when a line changes (src/lib/widget.ts). The Data Layer skips an item whose bytes didn't change, so nothing
+     * wakes the watch for nothing. An empty snapshot (signed out) takes it off the watch.
+     */
+    static void today(Context context, String snapshot) {
+        JSONObject today = WatchMessages.today(snapshot);
+        try {
+            if (today == null) {
+                Uri uri = new Uri.Builder().scheme("wear").path(PATH_TODAY).build();
+                Wearable.getDataClient(context).deleteDataItems(uri);
+                return;
+            }
+            PutDataMapRequest req = PutDataMapRequest.create(PATH_TODAY);
+            req.getDataMap().putString("json", today.toString());
+            Wearable.getDataClient(context).putDataItem(req.asPutDataRequest());
+        } catch (Exception ignored) {
+            // No Play services: no watch to tell.
+        }
+    }
+
+    /** Today's plan worked out set by set, for a workout on the watch with the phone away (src/lib/watchWorkout.ts). */
+    static final String PATH_CARRY = "/liftsmith/carry";
+
+    /**
+     * Today's carried plan (WatchMessages.carry checks it). Like today's call, the Data Layer skips bytes that didn't
+     * change, so a watch only wakes for a new plan; an empty one takes it off the watch.
+     */
+    static void carry(Context context, String json) {
+        String carry = WatchMessages.carry(json);
+        try {
+            if (carry == null) {
+                Uri uri = new Uri.Builder().scheme("wear").path(PATH_CARRY).build();
+                Wearable.getDataClient(context).deleteDataItems(uri);
+                return;
+            }
+            PutDataMapRequest req = PutDataMapRequest.create(PATH_CARRY);
+            req.getDataMap().putString("json", carry);
+            Wearable.getDataClient(context).putDataItem(req.asPutDataRequest());
+        } catch (Exception ignored) {
+            // No Play services: no watch to tell.
+        }
+    }
+
+    /**
+     * Watch workouts whose item is still on the Data Layer (they arrived while the listener couldn't run): kept now,
+     * then `then` runs. Called when the app opens.
+     */
+    static void collect(Context context, Runnable then) {
+        try {
+            Uri uri = new Uri.Builder().scheme("wear").path(WatchListenerService.PATH_DONE).build();
+            Wearable.getDataClient(context)
+                .getDataItems(uri, com.google.android.gms.wearable.DataClient.FILTER_PREFIX)
+                .addOnSuccessListener((com.google.android.gms.wearable.DataItemBuffer items) -> {
+                    for (com.google.android.gms.wearable.DataItem item : items) {
+                        WatchListenerService.take(
+                            context,
+                            item.getUri(),
+                            com.google.android.gms.wearable.DataMapItem.fromDataItem(item).getDataMap().getString("json")
+                        );
+                    }
+                    items.release();
+                    then.run();
+                })
+                .addOnFailureListener((Exception e) -> then.run());
+        } catch (Exception e) {
+            then.run();
         }
     }
 

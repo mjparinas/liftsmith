@@ -14,6 +14,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(WorkoutSessionPlugin.class);
         registerPlugin(CalendarPlugin.class);
         registerPlugin(InstallInfoPlugin.class);
+        registerPlugin(SiteLinksPlugin.class);
         registerPlugin(VoiceCoachPlugin.class);
         registerPlugin(AppIconPlugin.class);
         registerPlugin(AccountSignInPlugin.class);
@@ -27,6 +28,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(ScreenshotsPlugin.class);
         registerPlugin(ScreenAwakePlugin.class);
         registerPlugin(AppBadgePlugin.class);
+        registerPlugin(PrintPlugin.class);
         // Edge to edge on every Android version, not only 15+ where it's enforced: the page draws under the
         // status and navigation bars and keeps clear of them with env(safe-area-inset-*) (Capacitor's SystemBars
         // passes the insets through). Transparent bars with light icons to start, as the app opens dark; the

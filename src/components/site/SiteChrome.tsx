@@ -9,9 +9,11 @@ import type { ReactNode } from "react";
 import { BuildStamp } from "@/components/BuildStamp";
 import { LangLink } from "@/components/site/LangLink";
 import { BRAND } from "@/lib/brand";
+import { popularLiftLinks } from "@/lib/popularLifts";
 import { APP_PATH, SITE_URL } from "@/lib/site";
 import { fill, localPath, SITE_LANG_NAME, SITE_LANGS, type SiteLang } from "@/lib/siteLang";
 import { siteText } from "@/locales/site";
+import { CHALLENGE_TEXT } from "@/locales/site/challenge";
 
 import { DocLang } from "./DocLang";
 import { navFor, type NavLink } from "./nav";
@@ -127,7 +129,7 @@ export function SiteFooter({ lang = "en", path }: { lang?: SiteLang; path?: stri
   );
   return (
     <footer className="border-t border-line">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-[1.5fr_repeat(6,1fr)]">
         <div>
           <p className="text-lg font-bold">{BRAND.name}</p>
           <p className="mt-2 max-w-sm text-sm text-muted">
@@ -150,13 +152,19 @@ export function SiteFooter({ lang = "en", path }: { lang?: SiteLang; path?: stri
           { href: "/exercises/", label: l.exercises },
           { href: localPath(lang, "/muscles/"), label: l.muscles },
           { href: localPath(lang, "/programs/"), label: l.programs },
+          { href: localPath(lang, "/challenges/"), label: CHALLENGE_TEXT[lang].challenges },
           { href: "/coach-programs/", label: l.coachPrograms },
           { href: "/routines/", label: l.routineLibrary },
           { href: "/equipment/", label: l.equipment },
           { href: "/guides/", label: l.guides },
           { href: "/blog/", label: l.blog },
         ])}
+        {col(
+          t.cols.exercises,
+          popularLiftLinks(lang).map(([href, label]) => ({ href, label })),
+        )}
         {col(t.cols.tools, [
+          { href: localPath(lang, "/tools/workout-generator/"), label: l.generator },
           { href: "/tools/plate-calculator/", label: l.plates },
           { href: "/tools/one-rep-max-calculator/", label: l.oneRm },
           { href: "/tools/warm-up-calculator/", label: l.warmUp },
@@ -419,12 +427,13 @@ export function SitePage({
 }
 
 /** A grid of linked cards. */
-export function LinkGrid({ items }: { items: { href: string; title: string; body?: string; meta?: string }[] }) {
+export function LinkGrid({ items }: { items: { href: string; title: string; body?: string; meta?: string; image?: string }[] }) {
   return (
     <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((i) => (
         <li key={i.href}>
           <Link href={i.href} className="card press block h-full p-4 hover:border-accent/60">
+            {i.image && <Thumb src={i.image} />}
             <span className="font-semibold">{i.title}</span>
             {i.meta && <span className="mt-0.5 block text-xs text-muted">{i.meta}</span>}
             {i.body && <span className="mt-1.5 block text-sm text-muted">{i.body}</span>}
@@ -432,5 +441,21 @@ export function LinkGrid({ items }: { items: { href: string; title: string; body
         </li>
       ))}
     </ul>
+  );
+}
+
+/** A 1200×630 preview card on a list of pages. The page's title is beside it in the same link, so it's decorative. */
+export function Thumb({ src, eager }: { src: string; eager?: boolean }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt=""
+      width={1200}
+      height={630}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      className="mb-4 aspect-[1200/630] w-full rounded-xl border border-line object-cover"
+    />
   );
 }

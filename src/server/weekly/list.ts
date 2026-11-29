@@ -24,8 +24,15 @@ export interface WeeklyEmail {
   roundup?: boolean;
   /** Not sent to accounts in these roles (a lifter email that would only repeat what they already do). */
   notFor?: Role[];
-  /** Waits until this admin flag is on (coach plans aren't on sale yet). */
-  needsFlag?: "coachPlans";
+  /** Waits until this admin flag is on (coach plans aren't on sale yet; the Wear OS app waits for Google Play). */
+  needsFlag?: "coachPlans" | "wearOnPlay";
+  /** Skipped for anyone who got this Getting started email (its send key): it already told them. */
+  coveredBy?: string;
+  /**
+   * The picture isn't an app screen from weekly-email-shots.mjs but made by its own script (`watch`: email-watch.mjs;
+   * `print`: a printed program sheet, program-pdfs.mjs --email).
+   */
+  art?: "watch" | "print";
   /** A brand-new feature (the day it shipped, ISO): sent next to everyone already past Getting started. */
   fresh?: string;
   /** No Pro line at the end (coach plans, which have prices of their own). */
@@ -84,7 +91,9 @@ export const WEEKLY: WeeklyEmail[] = [
   L("routines", "free", "programs"),
   D("dyk-battery", "settings/look"),
   R("coach-nutrition", "coach", "pro", "trainer", { shot: false }),
-  L("watches", "free", "connections"),
+  // The Wear OS app on Google Play (Melvin, 2026-11-26): once the `wearOnPlay` flag is on, sent next to everyone past
+  // Getting started who didn't get its watch step, with the watch app's own screens (scripts/email-watch.mjs).
+  L("watches", "free", "connections", { fresh: "2026-11-26", needsFlag: "wearOnPlay", coveredBy: "tour:watch", art: "watch" }),
   L("challenges", "free", "friends", { shot: false }),
   L("labs-camera", "lab", "settings/labs"),
   L("calculators-body", "free", "tools/tdee"),
@@ -174,6 +183,32 @@ export const WEEKLY: WeeklyEmail[] = [
   L("campus-clubs", "free", "friends", { fresh: "2026-11-22", shot: false }),
   // New, 2026-11-23: Amy voice for the voice coach (docs/decisions/delightful-extras.md).
   L("voice-amy", "pro", "settings/workout", { fresh: "2026-11-23", shot: false }),
+  // New, 2026-11-24: assign a season program to clients or a school team (docs/decisions/coach-programs.md).
+  R("coach-assign-program", "coach", "pro", "trainer/programs", { fresh: "2026-11-24", shot: false }),
+  // New, 2026-11-25: My team for athletes, team chat and Add athletes on a team card (docs/decisions/school-teams.md "My team").
+  R("my-team", "school", "free", "trainer", { fresh: "2026-11-25", shot: false }),
+  // New, 2026-11-26: today's workout on the watch face: Wear OS tile and complication, Apple Watch complication, Garmin
+  // glance (docs/decisions/watch-apps.md "Today on the watch face").
+  L("watch-today", "free", "today", { fresh: "2026-11-26" }),
+  // New, 2026-11-26: phone-free workouts on the watch, waiting for Google Play's watch approval like the other watch emails
+  // (docs/decisions/watch-apps.md "Phone-free workouts").
+  L("watch-alone", "free", "today", { fresh: "2026-11-26", needsFlag: "wearOnPlay" }),
+  // New, 2026-11-27: website widgets for official gyms: class schedule, equipment and a badge (docs/decisions/gyms.md
+  // "Website widgets").
+  R("gym-widgets", "gym", "free", "gym", { fresh: "2026-11-27", shot: false }),
+  // New, 2026-11-27: a share button beside every max, heaviest set and best (docs/decisions/sharing.md "Share one stat").
+  L("share-stats", "free", "stats", { fresh: "2026-11-27" }),
+  // New, 2026-11-27: the free workout generator on the website, whose links open the app (docs/decisions/workout-generator.md).
+  // Its picture is the website's generator, not an app screen (scripts/generator-shots.mjs).
+  L("workout-generator", "free", "today", { fresh: "2026-11-27" }),
+  // New, 2026-11-27: 30-day challenges with a printable calendar on the website (docs/decisions/thirty-day-challenges.md).
+  L("thirty-day", "free", "challenge", { fresh: "2026-11-27" }),
+  // New, 2026-11-27: printable one-page plans, Print routine in the app and a PDF of every program
+  // (docs/decisions/printable-plans.md). Its picture is a printed sheet.
+  L("printable-plans", "free", "programs", { fresh: "2026-11-27", art: "print" }),
+  // New, 2026-11-27: lift mastery stars and the figure colours, share card frames and profile titles they unlock
+  // (docs/decisions/lift-mastery.md).
+  L("lift-mastery", "free", "achievements", { fresh: "2026-11-27" }),
 ];
 
 /** Pro's prices, as the emails say them (docs/decisions/money.md). */

@@ -24,6 +24,7 @@ export const en = {
   "push.coachTrained": "{name} finished a workout.",
   "push.coachQuiet": "{name} hasn't trained for a week. A quick message might help.",
   "push.coachFull": "{name} tried to join you as a client, but your plan is full. Open Coaching to make room or upgrade.",
+  "push.coachFullAthlete": "{name} tried to join you as an athlete, but your plan is full. Open Coaching to make room or upgrade.",
   "push.coachPain": "{name} rated their pain {text}/10. Worth checking in.",
   "push.coachReview": "{name} left you a review: {text}",
   "push.coachProgramReview": "{name} rated your program: {text}",
@@ -54,6 +55,9 @@ export const en = {
   "push.referralFriend": "You finished three workouts. You and {name} both have a month of Pro.",
   "push.coachPlan": "{name} sent you a program: {text}. Tap to save it.",
   "push.coachPlanEnd": "{name} took back {text}. You can stop it or keep doing it on your own.",
+  "push.coachProgramAssign": "{name} assigned you a program: {text}. Tap to follow it.",
+  "push.coachProgramAssignEnd": "{name} ended {text}. You can stop it or keep the days as your own routines.",
+  "push.teamInvite": "{name} added you to {text}. Open it to join.",
 } as const;
 
 type Key = keyof typeof en;
@@ -78,6 +82,8 @@ export const es: Partial<Record<Key, Message>> = {
   "push.coachTrained": "{name} terminó un entrenamiento.",
   "push.coachQuiet": "{name} lleva una semana sin entrenar. Un mensaje rápido puede ayudar.",
   "push.coachFull": "{name} intentó unirse como cliente, pero tu plan está completo. Abre Entrenador para hacer sitio o mejorar tu plan.",
+  "push.coachFullAthlete":
+    "{name} intentó unirse como atleta, pero tu plan está completo. Abre Entrenador para hacer sitio o mejorar tu plan.",
   "push.coachPain": "{name} valoró su dolor en {text}/10. Conviene preguntarle cómo está.",
   "push.coachReview": "{name} te dejó una reseña: {text}",
   "push.coachProgramReview": "{name} valoró tu programa: {text}",
@@ -108,6 +114,9 @@ export const es: Partial<Record<Key, Message>> = {
   "push.referralFriend": "Terminaste tres entrenamientos. Tú y {name} tenéis un mes de Pro.",
   "push.coachPlan": "{name} te envió un programa: {text}. Toca para guardarlo.",
   "push.coachPlanEnd": "{name} retiró {text}. Puedes dejarlo o seguir haciéndolo por tu cuenta.",
+  "push.coachProgramAssign": "{name} te asignó un programa: {text}. Toca para seguirlo.",
+  "push.coachProgramAssignEnd": "{name} terminó {text}. Puedes dejarlo o guardar los días como rutinas tuyas.",
+  "push.teamInvite": "{name} te añadió a {text}. Ábrelo para unirte.",
 };
 
 export const fr: Partial<Record<Key, Message>> = {
@@ -131,6 +140,8 @@ export const fr: Partial<Record<Key, Message>> = {
   "push.coachQuiet": "{name} n'a pas fait de séance depuis une semaine. Un petit message peut aider.",
   "push.coachFull":
     "{name} a voulu devenir votre client, mais votre forfait est complet. Ouvrez Coaching pour faire de la place ou changer de forfait.",
+  "push.coachFullAthlete":
+    "{name} a voulu devenir votre athlète, mais votre forfait est complet. Ouvrez Coaching pour faire de la place ou changer de forfait.",
   "push.coachPain": "{name} a noté sa douleur à {text}/10. Prenez de ses nouvelles.",
   "push.coachReview": "{name} vous a laissé un avis : {text}",
   "push.coachProgramReview": "{name} a noté votre programme : {text}",
@@ -161,6 +172,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "push.referralFriend": "Tu as terminé trois séances. Toi et {name} avez tous les deux un mois de Pro.",
   "push.coachPlan": "{name} vous a envoyé un programme : {text}. Touchez pour l’enregistrer.",
   "push.coachPlanEnd": "{name} a repris {text}. Vous pouvez l’arrêter ou le continuer seul.",
+  "push.coachProgramAssign": "{name} vous a assigné un programme : {text}. Touchez pour le suivre.",
+  "push.coachProgramAssignEnd": "{name} a terminé {text}. Vous pouvez l’arrêter ou garder les jours comme vos routines.",
+  "push.teamInvite": "{name} vous a ajouté à {text}. Ouvrez pour rejoindre.",
 };
 
 export const de: Partial<Record<Key, Message>> = {
@@ -183,6 +197,8 @@ export const de: Partial<Record<Key, Message>> = {
   "push.coachTrained": "{name} hat ein Workout beendet.",
   "push.coachQuiet": "{name} hat seit einer Woche nicht trainiert. Eine kurze Nachricht kann helfen.",
   "push.coachFull": "{name} wollte dein Kunde werden, aber dein Plan ist voll. Öffne Coaching, um Platz zu schaffen oder upzugraden.",
+  "push.coachFullAthlete":
+    "{name} wollte dein Athlet werden, aber dein Plan ist voll. Öffne Coaching, um Platz zu schaffen oder upzugraden.",
   "push.coachPain": "{name} hat den Schmerz mit {text}/10 bewertet. Frag am besten kurz nach.",
   "push.coachReview": "{name} hat dir eine Bewertung hinterlassen: {text}",
   "push.coachProgramReview": "{name} hat dein Programm bewertet: {text}",
@@ -213,6 +229,9 @@ export const de: Partial<Record<Key, Message>> = {
   "push.referralFriend": "Du hast drei Trainings geschafft. Du und {name} habt beide einen Monat Pro.",
   "push.coachPlan": "{name} hat dir ein Programm geschickt: {text}. Tippe, um es zu speichern.",
   "push.coachPlanEnd": "{name} hat {text} zurückgenommen. Du kannst es beenden oder allein weitermachen.",
+  "push.coachProgramAssign": "{name} hat dir ein Programm zugewiesen: {text}. Tippe, um es zu folgen.",
+  "push.coachProgramAssignEnd": "{name} hat {text} beendet. Du kannst aufhören oder die Tage als eigene Routinen behalten.",
+  "push.teamInvite": "{name} hat dich zu {text} hinzugefügt. Öffne es, um beizutreten.",
 };
 
 export const it: Partial<Record<Key, Message>> = {
@@ -236,6 +255,8 @@ export const it: Partial<Record<Key, Message>> = {
   "push.coachQuiet": "{name} non si allena da una settimana. Un breve messaggio può aiutare.",
   "push.coachFull":
     "{name} ha provato a diventare tuo cliente, ma il tuo piano è pieno. Apri Coaching per fare spazio o passare a un piano superiore.",
+  "push.coachFullAthlete":
+    "{name} ha provato a diventare tuo atleta, ma il tuo piano è pieno. Apri Coaching per fare spazio o passare a un piano superiore.",
   "push.coachPain": "{name} ha valutato il dolore {text}/10. Meglio sentire come sta.",
   "push.coachReview": "{name} ti ha lasciato una recensione: {text}",
   "push.coachProgramReview": "{name} ha valutato il tuo programma: {text}",
@@ -266,6 +287,9 @@ export const it: Partial<Record<Key, Message>> = {
   "push.referralFriend": "Hai finito tre allenamenti. Tu e {name} avete entrambi un mese di Pro.",
   "push.coachPlan": "{name} ti ha inviato un programma: {text}. Tocca per salvarlo.",
   "push.coachPlanEnd": "{name} ha ritirato {text}. Puoi interromperlo o continuare da solo.",
+  "push.coachProgramAssign": "{name} ti ha assegnato un programma: {text}. Tocca per seguirlo.",
+  "push.coachProgramAssignEnd": "{name} ha concluso {text}. Puoi fermarlo o tenere i giorni come tue routine.",
+  "push.teamInvite": "{name} ti ha aggiunto a {text}. Apri per entrare.",
 };
 
 export const ja: Partial<Record<Key, Message>> = {
@@ -289,6 +313,8 @@ export const ja: Partial<Record<Key, Message>> = {
   "push.coachQuiet": "{name}さんは1週間トレーニングしていません。短いメッセージが助けになるかもしれません。",
   "push.coachFull":
     "{name}さんがクライアントとして参加しようとしましたが、プランの上限に達しています。コーチングを開いて枠を空けるか、プランをアップグレードしてください。",
+  "push.coachFullAthlete":
+    "{name}さんが選手として参加しようとしましたが、プランの上限です。コーチングを開いて枠を空けるか、アップグレードしてください。",
   "push.coachPain": "{name}さんが痛みを{text}/10と記録しました。様子を確認しましょう。",
   "push.coachReview": "{name}さんがレビューを書きました：{text}",
   "push.coachProgramReview": "{name}さんがあなたのプログラムを評価しました：{text}",
@@ -319,6 +345,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "push.referralFriend": "3回のワークアウトを終えました。あなたと{name}さんは2人ともProが1か月使えます。",
   "push.coachPlan": "{name}さんからプログラムが届きました：{text}。タップして保存しましょう。",
   "push.coachPlanEnd": "{name}さんが{text}を取り下げました。やめるか、自分で続けるかを選べます。",
+  "push.coachProgramAssign": "{name}さんがプログラムを割り当てました：{text}。タップして始めましょう。",
+  "push.coachProgramAssignEnd": "{name}さんが{text}を終了しました。やめるか、日ごとのルーティンとして残せます。",
+  "push.teamInvite": "{name}さんが{text}にあなたを追加しました。開いて参加しましょう。",
 };
 
 export const pt: Partial<Record<Key, Message>> = {
@@ -341,6 +370,8 @@ export const pt: Partial<Record<Key, Message>> = {
   "push.coachTrained": "{name} terminou um treino.",
   "push.coachQuiet": "{name} não treina há uma semana. Uma mensagem rápida pode ajudar.",
   "push.coachFull": "{name} tentou entrar como seu aluno, mas seu plano está cheio. Abra Coaching para liberar espaço ou fazer upgrade.",
+  "push.coachFullAthlete":
+    "{name} tentou entrar como seu atleta, mas seu plano está cheio. Abra Coaching para liberar espaço ou fazer upgrade.",
   "push.coachPain": "{name} deu nota {text}/10 para a dor. Vale a pena conversar.",
   "push.gymNews": "{name}: {text}",
   "push.clubMsg": "{name}: {text}",
@@ -368,6 +399,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "push.referralFriend": "Você terminou três treinos. Você e {name} ganharam um mês de Pro.",
   "push.coachPlan": "{name} enviou um programa para você: {text}. Toque para salvar.",
   "push.coachPlanEnd": "{name} retirou {text}. Você pode parar ou continuar por conta própria.",
+  "push.coachProgramAssign": "{name} atribuiu um programa a você: {text}. Toque para seguir.",
+  "push.coachProgramAssignEnd": "{name} encerrou {text}. Você pode parar ou guardar os dias como rotinas suas.",
+  "push.teamInvite": "{name} adicionou você a {text}. Abra para entrar.",
   "push.coachReview": "{name} deixou uma avaliação para você: {text}",
   "push.coachProgramSold": "{name} comprou o seu programa “{text}”.",
   "push.coachProgramReview": "{name} avaliou seu programa: {text}",
@@ -393,6 +427,7 @@ export const ko: Partial<Record<Key, Message>> = {
   "push.coachTrained": "{name}님이 운동을 마쳤어요.",
   "push.coachQuiet": "{name}님이 일주일 동안 운동하지 않았어요. 짧은 메시지가 도움이 될 수 있어요.",
   "push.coachFull": "{name}님이 회원으로 가입하려 했지만 요금제 인원이 가득 찼어요. 코칭을 열어 자리를 만들거나 업그레이드하세요.",
+  "push.coachFullAthlete": "{name}님이 선수로 가입하려 했지만 요금제 인원이 가득 찼어요. 코칭을 열어 자리를 만들거나 업그레이드하세요.",
   "push.coachPain": "{name}님이 통증을 {text}/10으로 평가했어요. 확인해 보는 게 좋겠어요.",
   "push.gymNews": "{name}: {text}",
   "push.clubMsg": "{name}: {text}",
@@ -420,6 +455,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "push.referralFriend": "운동 세 번을 마쳤어요. 회원님과 {name}님 모두 Pro 1개월을 받았어요.",
   "push.coachPlan": "{name}님이 프로그램을 보냈어요: {text}. 눌러서 저장하세요.",
   "push.coachPlanEnd": "{name}님이 {text}을(를) 거뒀어요. 멈추거나 혼자 이어갈 수 있어요.",
+  "push.coachProgramAssign": "{name}님이 프로그램을 배정했어요: {text}. 눌러서 따라가세요.",
+  "push.coachProgramAssignEnd": "{name}님이 {text}을(를) 끝냈어요. 멈추거나 날들을 내 루틴으로 남길 수 있어요.",
+  "push.teamInvite": "{name}님이 {text}에 나를 추가했어요. 열어서 참여하세요.",
   "push.coachReview": "{name}님이 리뷰를 남겼어요: {text}",
   "push.coachProgramSold": "{name}님이 내 프로그램 “{text}”을(를) 구매했어요.",
   "push.coachProgramReview": "{name}님이 내 프로그램을 평가했어요: {text}",
@@ -445,6 +483,7 @@ export const tr: Partial<Record<Key, Message>> = {
   "push.coachTrained": "{name} bir antrenmanı bitirdi.",
   "push.coachQuiet": "{name} bir haftadır antrenman yapmadı. Kısa bir mesaj işe yarayabilir.",
   "push.coachFull": "{name} danışanın olarak katılmak istedi ama planın dolu. Yer açmak ya da yükseltmek için Koçluk'u aç.",
+  "push.coachFullAthlete": "{name} sporcun olarak katılmak istedi ama planın dolu. Yer açmak ya da yükseltmek için Koçluk'u aç.",
   "push.coachPain": "{name} ağrısını {text}/10 olarak puanladı. Bir sormakta fayda var.",
   "push.gymNews": "{name}: {text}",
   "push.clubMsg": "{name}: {text}",
@@ -472,6 +511,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "push.referralFriend": "Üç antrenman bitirdin. Sana ve {name} kullanıcısına bir ay Pro.",
   "push.coachPlan": "{name} sana bir program gönderdi: {text}. Kaydetmek için dokun.",
   "push.coachPlanEnd": "{name} {text} programını geri aldı. Durdurabilir veya kendi başına sürdürebilirsin.",
+  "push.coachProgramAssign": "{name} sana bir program atadı: {text}. Takip etmek için dokun.",
+  "push.coachProgramAssignEnd": "{name} {text} programını bitirdi. Durdurabilir veya günleri kendi rutinlerin olarak tutabilirsin.",
+  "push.teamInvite": "{name} seni {text} takımına ekledi. Katılmak için aç.",
   "push.coachReview": "{name} sana bir değerlendirme bıraktı: {text}",
   "push.coachProgramSold": "{name} “{text}” programını satın aldı.",
   "push.coachProgramReview": "{name} programını puanladı: {text}",
@@ -498,6 +540,8 @@ export const pl: Partial<Record<Key, Message>> = {
   "push.coachQuiet": "{name} nie trenuje od tygodnia. Krótka wiadomość może pomóc.",
   "push.coachFull":
     "{name} chce dołączyć jako twój podopieczny, ale twój plan jest pełny. Otwórz Prowadzenie, żeby zrobić miejsce lub zmienić plan.",
+  "push.coachFullAthlete":
+    "{name} próbował dołączyć jako zawodnik, ale plan jest pełny. Otwórz Trenowanie, żeby zwolnić miejsce albo przejść na większy plan.",
   "push.coachPain": "{name} ocenia ból na {text}/10. Warto się odezwać.",
   "push.gymNews": "{name}: {text}",
   "push.clubMsg": "{name}: {text}",
@@ -525,6 +569,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "push.referralFriend": "Masz za sobą trzy treningi. Ty i {name} macie miesiąc Pro.",
   "push.coachPlan": "{name} wysyła ci program: {text}. Stuknij, żeby go zapisać.",
   "push.coachPlanEnd": "{name} wycofuje {text}. Możesz go zatrzymać albo robić dalej samodzielnie.",
+  "push.coachProgramAssign": "{name} przypisuje ci program: {text}. Stuknij, żeby go śledzić.",
+  "push.coachProgramAssignEnd": "{name} kończy {text}. Możesz zatrzymać albo zachować dni jako własne rutyny.",
+  "push.teamInvite": "{name} dodaje cię do drużyny {text}. Otwórz, aby dołączyć.",
   "push.coachReview": "{name} wystawia ci opinię: {text}",
   "push.coachProgramSold": "{name} kupuje twój program „{text}”.",
   "push.coachProgramReview": "{name} ocenia Twój program: {text}",

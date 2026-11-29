@@ -73,11 +73,15 @@ export type CoachPushKind =
   | "coachPaid"
   | "coachProgramSold"
   | "coachFull"
+  | "coachFullAthlete"
   | "coachPain"
   | "coachReview"
   | "coachProgramReview"
   | "coachPlan"
-  | "coachPlanEnd";
+  | "coachPlanEnd"
+  | "coachProgramAssign"
+  | "coachProgramAssignEnd"
+  | "teamInvite";
 
 /** A real gym's pushes (gymExtras.ts): an announcement to the gym's club, and a problem report or trainer to its owner. */
 export type GymPushKind = "gymNews" | "gymIssue" | "gymTrainer";

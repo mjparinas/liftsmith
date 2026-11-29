@@ -118,34 +118,20 @@ describe("the gear each exercise needs is drawn", () => {
     expect(motionFor("machine-row").load).toBe("handle");
   });
 
-  it("keeps the landmine bar a fixed length and tilts it through the rep", () => {
+  it("keeps landmine hands on a narrow sleeve grip within arm reach", () => {
     for (const id of ["landmine-press", "landmine-chest-press", "landmine-row", "landmine-squat"]) {
       const m = motionFor(id);
-      const pole = props(id).find((p) => p.kind === "pole");
-      expect(pole?.kind).toBe("pole");
-      if (!pole || pole.kind !== "pole" || typeof pole.from === "string") throw new Error(id);
-      const pivot = pole.from;
-      const samples = [0, 0.5, 1].map((d) => {
+      expect(m.grip, id).toBe(0.06);
+      expect(
+        props(id).some((p) => p.kind === "pole"),
+        id,
+      ).toBe(true);
+      for (const d of [0, 0.5, 1]) {
         const J = jointsAt(m, B, d);
-        const mid: [number, number, number] = [
-          (J.handL[0] + J.handR[0]) / 2,
-          (J.handL[1] + J.handR[1]) / 2,
-          (J.handL[2] + J.handR[2]) / 2,
-        ];
-        const dx = mid[0] - pivot[0],
-          dy = mid[1] - pivot[1],
-          dz = mid[2] - pivot[2];
-        return {
-          len: Math.hypot(dx, dy, dz),
-          elev: Math.atan2(dy, Math.hypot(dx, dz)),
-        };
-      });
-      // Fixed sleeve length (no rubber-banding along the bar).
-      expect(Math.abs(samples[0]!.len - samples[1]!.len), id).toBeLessThan(0.02);
-      expect(Math.abs(samples[0]!.len - samples[2]!.len), id).toBeLessThan(0.02);
-      // Clear tilt: at least ~25° between the ends of the rep.
-      const sweep = Math.abs(samples[0]!.elev - samples[2]!.elev) * (180 / Math.PI);
-      expect(sweep, id).toBeGreaterThan(25);
+        const reach = B.upper + B.fore + 0.03;
+        expect(Math.hypot(J.handL[0] - J.shL[0], J.handL[1] - J.shL[1], J.handL[2] - J.shL[2]), `${id} L at ${d}`).toBeLessThan(reach);
+        expect(Math.hypot(J.handR[0] - J.shR[0], J.handR[1] - J.shR[1], J.handR[2] - J.shR[2]), `${id} R at ${d}`).toBeLessThan(reach);
+      }
     }
   });
 });
@@ -816,5 +802,31 @@ describe("kneeling, seated and chest-down moves, and machines", () => {
       expect(props(id).filter((p) => p.kind === "rail").length, id).toBeGreaterThanOrEqual(2);
     }
     expect(props("single-arm-shoulder-press-machine").filter((p) => p.kind === "pole")).toHaveLength(1);
+  });
+  it("shows the weight on every leg curl and extension, lying face down where the curl is done lying", () => {
+    // Melvin, 2026-11-25: "the 3D models on the leg curls currently doesn't show weights"
+    const stack = (id: string) => props(id).filter((p) => p.kind === "box" && p.size[1] < 0.06).length;
+    for (const id of [
+      "lying-leg-curl",
+      "single-leg-curl",
+      "seated-leg-curl",
+      "single-leg-seated-leg-curl",
+      "leg-extension",
+      "single-leg-extension",
+    ]) {
+      expect(stack(id), id).toBeGreaterThanOrEqual(6); // the plates of the stack
+      const lever = props(id).find((p) => p.kind === "pole");
+      expect(lever && lever.kind === "pole" && lever.to, id).toMatch(/^ankle/);
+    }
+    for (const id of ["lying-leg-curl", "single-leg-curl", "db-lying-leg-curl", "band-leg-curl"]) {
+      const j = at(id);
+      expect(Math.abs(j.shC[1] - j.hipC[1]), id).toBeLessThan(0.2); // lying, not seated
+      expect(at(id, 1).ankleR[1], id).toBeGreaterThan(j.ankleR[1] + 0.3); // the heel comes up
+    }
+    expect(motionFor("db-lying-leg-curl")).toMatchObject({ load: "dumbbell", hold: "feet" });
+    expect(cables("band-leg-curl").map((c) => c.kind === "cable" && c.to)).toEqual(["ankles"]);
+    // one leg works, the other stays put
+    for (const id of ["single-leg-curl", "single-leg-seated-leg-curl", "single-leg-extension"])
+      expect(Math.abs(at(id, 1).ankleL[1] - at(id, 0).ankleL[1]), id).toBeLessThan(0.01);
   });
 });

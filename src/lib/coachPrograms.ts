@@ -5,7 +5,7 @@ import type { Rating, Review } from "./coachReviews";
 import { openOutside } from "./connections";
 import { isNative } from "./juice";
 import { decodeRoutine, encodeRoutine } from "./routineShare";
-import type { Routine } from "./types";
+import type { ProgramPhase, Routine } from "./types";
 
 export const LEVELS = ["beginner", "intermediate", "advanced", "any"] as const;
 export const GOALS = ["strength", "muscle", "fitness", "fatLoss", "sport"] as const;
@@ -28,6 +28,8 @@ export interface ProgramDay {
   code?: string;
   exercises: number;
   sets: number;
+  /** JS getDay() weekdays (0=Sun … 6=Sat) this day runs, when set for season assigns. */
+  weekdays?: number[];
 }
 
 export interface CoachProgram {
@@ -41,6 +43,10 @@ export interface CoachProgram {
   goal: Goal;
   weeks: number;
   days: ProgramDay[];
+  /** Build, Deload and Peak phases, each its own week, when the program has them (weekdays parallel to days). */
+  phases?: ProgramPhase[];
+  /** The days run one after another whenever the lifter trains; the weekdays are then a suggested rhythm. */
+  inOrder?: true;
   price: number;
   currency: string;
   listed: boolean;
@@ -65,6 +71,12 @@ export interface ProgramDraft {
   weeks: number;
   /** Routine ids from the coach's own routines, in order. */
   routineIds: string[];
+  /** Optional weekdays per routine id index (season programs). */
+  weekdays?: number[][];
+  /** Phases, with weekdays parallel to routineIds; the weeks are then theirs added up. */
+  phases?: ProgramPhase[];
+  /** In order: each lifter gets the next day whenever they train, not on set weekdays. */
+  inOrder?: boolean;
   price: number;
   listed: boolean;
 }
@@ -122,11 +134,22 @@ export async function browse(coach?: string): Promise<CoachProgram[]> {
 export const loadMine = () => api<MinePrograms>("/api/programs/?mine=1", { token: mustToken() });
 
 /** The days as routine codes, from the coach's own saved routines (exercises, sets, supersets and parts; no weights). */
-export function draftDays(draft: Pick<ProgramDraft, "routineIds">, routines: readonly Routine[]): { name: string; code: string }[] {
-  return draft.routineIds
-    .map((id) => routines.find((r) => r.id === id))
-    .filter((r): r is Routine => !!r && r.items.length > 0)
-    .map((r) => ({ name: r.name.trim().slice(0, 40) || "Day", code: encodeRoutine(r) }));
+export function draftDays(
+  draft: Pick<ProgramDraft, "routineIds" | "weekdays">,
+  routines: readonly Routine[],
+): { name: string; code: string; weekdays?: number[] }[] {
+  return draft.routineIds.flatMap((id, i) => {
+    const r = routines.find((x) => x.id === id);
+    if (!r || !r.items.length) return [];
+    const weekdays = draft.weekdays?.[i];
+    return [
+      {
+        name: r.name.trim().slice(0, 40) || "Day",
+        code: encodeRoutine(r),
+        ...(weekdays?.length ? { weekdays } : {}),
+      },
+    ];
+  });
 }
 
 /** What the server keeps from a draft (the routine ids become days). */
@@ -139,16 +162,27 @@ const details = (d: ProgramDraft) => ({
   weeks: d.weeks,
   price: d.price,
   listed: d.listed,
+  inOrder: d.inOrder === true,
 });
 
 export async function saveProgram(draft: ProgramDraft, routines: readonly Routine[]): Promise<CoachProgram> {
-  return (await post<{ program: CoachProgram }>({ action: "save", program: { ...details(draft), days: draftDays(draft, routines) } }))
-    .program;
+  // Days whose routine is gone are left out, and each phase's weekdays with them, so they stay side by side.
+  const kept = draft.routineIds.flatMap((id, i) => (routines.find((x) => x.id === id)?.items.length ? [i] : []));
+  const phases = draft.phases?.map((p) => ({ ...p, weekdays: kept.map((i) => p.weekdays[i] ?? []) }));
+  return (
+    await post<{ program: CoachProgram }>({
+      action: "save",
+      program: { ...details(draft), days: draftDays(draft, routines), ...(phases && phases.length > 1 ? { phases } : {}) },
+    })
+  ).program;
 }
 /** Saves a program's details with the days it already has (the coach didn't pick new ones). */
 export async function saveProgramKeepingDays(draft: ProgramDraft, program: CoachProgram): Promise<CoachProgram> {
-  const days = program.days.flatMap((d) => (d.code ? [{ name: d.name, code: d.code }] : []));
-  return (await post<{ program: CoachProgram }>({ action: "save", program: { ...details(draft), days } })).program;
+  const days = program.days.flatMap((d) =>
+    d.code ? [{ name: d.name, code: d.code, ...(d.weekdays ? { weekdays: d.weekdays } : {}) }] : [],
+  );
+  const phases = program.phases && days.length === program.days.length ? { phases: program.phases } : {};
+  return (await post<{ program: CoachProgram }>({ action: "save", program: { ...details(draft), days, ...phases } })).program;
 }
 export const deleteProgram = async (id: string) => (await post<{ result: "deleted" | "unlisted" }>({ action: "delete", id })).result;
 export const getFree = async (id: string) => (await post<{ program: CoachProgram }>({ action: "get", id })).program;

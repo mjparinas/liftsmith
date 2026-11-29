@@ -264,6 +264,8 @@ export interface Profile {
   proPlan?: PlanSource;
   /** Calendar (roadmap MVP+2): training days written to the calendar, and busy times read with permission. */
   calendar?: CalendarPrefs;
+  /** Explicit pre-commitment for the next workout (habits.ts): when they locked in and when they tapped Lock in. */
+  nextCommit?: { at: number; setAt: number };
   /** Lean mode: no confetti, celebration sounds or pop-ups (Settings). */
   lean?: boolean;
   /** Share cards when a screenshot is taken (StatsShare.tsx); on unless turned off (Settings › Your data and privacy). */
@@ -276,7 +278,18 @@ export interface Profile {
   /** Battery saver for the 3D figures: lower resolution and frame rate (Settings, src/lib/liteDemos.ts). */
   liteDemos?: boolean;
   /** Equipped cosmetics, won from crates (game.ts COSMETICS ids). */
-  cosmetics?: { accent?: string; sound?: string; plates?: string; avatar?: string };
+  cosmetics?: {
+    accent?: string;
+    sound?: string;
+    plates?: string;
+    avatar?: string;
+    /** The 3D figures' colour (a `figure` item, lift mastery 2026-11-27). Missing: the hologram's own cyan. */
+    figure?: string;
+    /** The frame drawn round share cards (a `frame` item). Missing: none. */
+    frame?: string;
+    /** The title on the Friends profile: a `title` item's id, with ":<exercise id>" for one naming a lift. Missing: none. */
+    title?: string;
+  };
   /**
    * Your stats (Settings › Body and units, BodyStats.tsx): the one place for age, sex and height, which
    * TDEE, fitness age, DOTS, strength scores and starting weights all read. Also asked in setup. Apple Health
@@ -477,7 +490,45 @@ export interface TrainingPrefs {
 export type PlanSource =
   | { kind: "adaptive" }
   | { kind: "program"; id: string; startedAt: number; start: Record<string, number> }
-  | { kind: "routine"; id: string };
+  | { kind: "routine"; id: string }
+  /**
+   * A multi-day coach program the lifter is following (coachProgramAssign.ts): Today picks the day whose weekdays
+   * include today, for `weeks` weeks from `startedAt`.
+   */
+  | {
+      kind: "coachProgram";
+      assignId: string;
+      coachId: string;
+      programId: string;
+      title: string;
+      startedAt: number;
+      weeks: number;
+      /** Local routine ids in day order. */
+      dayIds: string[];
+      /** Parallel to dayIds: JS getDay() weekdays (0=Sun … 6=Sat) each day runs. */
+      weekdays: number[][];
+      /** The program's phases in order, when it has more than its one week (weekdays inside are parallel to dayIds). */
+      phases?: ProgramPhase[];
+      /** The assign's `updatedAt` these days came from, so a later change from the coach is picked up once. */
+      syncedAt?: number;
+      /** In order (stage 5): the next day whenever the lifter trains, not by weekday; the weekdays are a rhythm. */
+      inOrder?: boolean;
+    };
+/**
+ * A phase of a coach's program (program builder stage 2, 2026-11-26): its own week repeated for a few weeks. Build runs
+ * the routines as written; Deload halves the sets and goes 10% lighter; Peak cuts the sets by a third.
+ */
+export type PhaseKind = "build" | "deload" | "peak";
+export const PHASE_KINDS: readonly PhaseKind[] = ["build", "deload", "peak"];
+
+export interface ProgramPhase {
+  kind: PhaseKind;
+  /** 1 to 16. */
+  weeks: number;
+  /** Parallel to the program's days: the weekdays (JS getDay()) each day runs in this phase; empty is not in it. */
+  weekdays: number[][];
+}
+
 /** A saved routine (routines.ts): exercises, set counts and supersets, in order. */
 export interface RoutineItem {
   exerciseId: string;
@@ -489,6 +540,11 @@ export interface RoutineItem {
    * Only used when the routine is a rehab program (2026-11-22).
    */
   reps?: number;
+  /**
+   * A coach's rep range for this exercise ends here (`reps` to `repsTo`, e.g. 8 to 10), from the program builder
+   * (2026-11-26). Each lifter's own progression still picks the weight inside it. Missing: the usual range.
+   */
+  repsTo?: number;
   /** A short cue from the physio (about 80 characters). Missing: the usual target note. */
   cue?: string;
 }
@@ -536,6 +592,10 @@ export interface Routine {
    * the program or keep doing it. Stays on the phone with the routine; it does not travel in a share code.
    */
   assignedPlan?: { id: string; coachId: string };
+  /**
+   * A day of a season program assigned by a coach (coachProgramAssign.ts). Stays on the phone; not in a share code.
+   */
+  assignedProgram?: { assignId: string; coachId: string; dayIndex: number };
   /**
    * Workouts with parts (sessions-with-parts.md, stage 3): a warm-up before and a cool-down after the exercises,
    * each with its own stretches or none to let the app pick for the day's muscles. Missing: just the exercises.
@@ -691,8 +751,9 @@ export interface SessionStartEvent extends EventBase {
   /** The lifter changed the call before starting. */
   callOverridden?: boolean;
   challenge?: boolean;
-  /** Logged by hand after the fact on the web dashboard, not tracked live (no timing or heart rate). */
-  source?: "manual";
+  /** Logged by hand after the fact on the web dashboard, not tracked live (no timing or heart rate); or run on a watch
+   *  with the phone away and saved when the watch reached the phone (watchWorkout.ts, "watch"). */
+  source?: "manual" | "watch";
   /** Logged on a school coach's team session tablet (teamSessions.ts on the server): the team's name. */
   team?: string;
   /** The program and day the plan came from (programs.ts). */
@@ -1040,6 +1101,28 @@ export interface InjuryReturnEvent extends EventBase {
   ack: true;
 }
 
+/** Joined a 30-day challenge (thirtyDay.ts), or changed its level when it's already running. */
+export interface ThirtyJoinEvent extends EventBase {
+  type: "thirtyJoin";
+  /** A challenge id (THIRTY_CHALLENGES). */
+  challenge: string;
+  level: "beginner" | "intermediate" | "advanced";
+}
+
+/** One day of a 30-day challenge done: the reps or seconds actually done. `joinId` is the join event's id. */
+export interface ThirtyDayEvent extends EventBase {
+  type: "thirtyDay";
+  joinId: string;
+  day: number;
+  amount: number;
+}
+
+/** Left a 30-day challenge before the end. */
+export interface ThirtyLeaveEvent extends EventBase {
+  type: "thirtyLeave";
+  joinId: string;
+}
+
 // Every event kind, one per line so two changes adding an event don't touch the same line.
 export type AppEvent =
   | ProEvent
@@ -1069,4 +1152,7 @@ export type AppEvent =
   | InjuryHealedEvent
   | PainEvent
   | InjuryReturnEvent
-  | OutsideEvent;
+  | OutsideEvent
+  | ThirtyJoinEvent
+  | ThirtyDayEvent
+  | ThirtyLeaveEvent;

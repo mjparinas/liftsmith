@@ -1,16 +1,20 @@
 import { track } from "../analytics";
 import { startDistance } from "../cardio";
+import { scheduledRoutine } from "../coachSchedule";
 import { derive } from "../derive";
 import { workoutEventIds } from "../editHistory";
 import { markJoke, plateJoke, seenJokes } from "../eggs";
+import { can } from "../entitlements";
 import { exercise } from "../exercises";
 import { injuredTarget, planSeconds, restFor, setSeconds, type Plan, type PlanItem, type SetTarget } from "../generator";
 import { noteVisit, visitFor } from "../gymVisits";
+import { makeOneLiftPlan } from "../habits";
 import { t } from "../i18n";
 import { activeInjuries } from "../injury";
 import { roundLoad } from "../loads";
 import { deleteEvents } from "../localdb";
 import { cardioItem, extraOffer, rehabItems, type ExtraOffer } from "../partExtras";
+import { pickWeights } from "../pickWeights";
 import { bodyMode } from "../pregnancy";
 import { target } from "../progression";
 import { moveItem } from "../reorder";
@@ -19,6 +23,7 @@ import { partDefaults } from "../routines";
 import { doneParts, enterPart, movePart, planParts, type LivePart, type LivePartKind } from "../sessions";
 import { implementsFor } from "../sides";
 import { afterSet, linksOf, toggleLink } from "../superset";
+import { takenPick } from "../takenSwap";
 import { toast } from "../toast";
 import type { AppEvent, Gym, LoadKind, Muscle, Profile, Rating, Routine, SetTag } from "../types";
 import { WARMUP_REST, warmupFor, warmupsOn } from "../warmup";
@@ -86,6 +91,8 @@ export interface Active {
    */
   parts?: LivePart[];
   part?: number;
+  /** Remaining exercises held back when started via "Just 1 lift" (habits.ts), unfolded by expandWorkout(). */
+  keepGoing?: PlanItem[];
 }
 
 /** The part on now: warm-up, lifting, rehab or cool-down. A workout without parts is lifting. */
@@ -159,6 +166,50 @@ export const UNDO_MS = 10_000;
 export interface Logged {
   evs: AppEvent[];
   next: Active;
+}
+
+/**
+ * The workout after swapping the exercise on screen for `toId`, without saving anything: Swap, "Machine taken" and the
+ * sets the watches step through with the phone app asleep (sessionAhead.ts takenStep) all use it, so they agree.
+ */
+export function swappedActive(
+  a: Active,
+  events: AppEvent[],
+  profile: Profile,
+  g: Gym,
+  toId: string,
+  taken = false,
+  now = Date.now(),
+): Active {
+  const item = a.plan.items[a.index];
+  const to = exercise(toId);
+  const t = injuredTarget(to, target(to, events, profile, g, now), activeInjuries(events), g, bodyMode(profile, now));
+  const done = setsDone(events, a.sessionId, item.exerciseId);
+  const newItem: PlanItem = {
+    ...item,
+    exerciseId: toId,
+    target: t.target,
+    injuryPct: t.injuryPct,
+    mode: t.mode,
+    sets: Math.max(1, item.sets - done),
+    // Swapped again while the first was taken: it still stands in for the exercise that was planned.
+    takenFrom: taken ? (item.takenFrom ?? item.exerciseId) : undefined,
+  };
+  // A program keeps its sets and reps (and the lift the sets count for); only the weight changes,
+  // to what the new exercise usually takes. A ladder step keeps bodyweight.
+  if (item.setTargets) {
+    const rest = item.setTargets.slice(Math.min(done, item.setTargets.length - 1));
+    newItem.setTargets = rest.map((x) => ({ ...x, weight: t.target.weight }));
+    newItem.target = { ...t.target, reps: rest[0].reps, note: item.target.note };
+    newItem.sets = rest.length;
+  }
+  // The new exercise gets its own warm-ups, unless working sets were already done.
+  const warmed = new Set(a.plan.items.slice(0, a.index).flatMap((i) => exercise(i.exerciseId).primary));
+  const wu = done || !warmupsOn(profile) ? [] : warmupFor(exercise(toId), t.target.weight, g, warmed);
+  newItem.warmup = wu.length ? wu : undefined;
+  const items = [...a.plan.items];
+  items[a.index] = newItem;
+  return loadItem(events, { ...a, plan: { ...a.plan, items } }, a.index, now);
 }
 
 /**
@@ -388,12 +439,20 @@ export interface WorkoutSlice {
   /** Skip the rest of the warm-ups and go to the working weight. */
   skipWarmup(): void;
   feedback(r: Rating): void;
-  swap(toId: string, avoid: boolean): void;
+  /** `taken`: the equipment was busy ("Machine taken"), so the new exercise says why it's there (why.ts workoutWhy). */
+  swap(toId: string, avoid: boolean, taken?: boolean): void;
+  /** "Machine taken" from the watch or the phone (takenSwap.ts): swaps to the best pick. Pro, like working around
+   *  taken equipment. Returns the new exercise's id, or null when there's nothing to swap to. */
+  takenSwap(): string | null;
   /** Adds an exercise at the end of the workout in progress (the exercise browser's "Add an exercise"). */
   addExercise(exerciseId: string): void;
   goTo(index: number): void;
   /** Link exercise `index` with the next one as a superset, or split them. Works on Today's plan and mid-workout. */
   toggleSuperset(index: number): void;
+  /** Starts a 1-exercise "Just 1 lift" session from Today's plan, holding the rest in reserve (habits.ts). */
+  startOneLift(): boolean;
+  /** Unfolds the exercises held back from a "Just 1 lift" start ("I'm warmed up — keep going"). */
+  expandWorkout(): boolean;
   /** `skip`: the part on now (a cool-down) was skipped, so it isn't recorded. */
   finish(opts?: { at?: number; auto?: boolean; skip?: boolean }): AppEvent | null;
   discard(): void;
@@ -412,7 +471,7 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
       const g = gym();
       const { preview, profile, events } = get();
       if (g && preview) {
-        const routine = profile.routines?.find((x) => x.id === preview.routineId);
+        const routine = profile.routines?.find((x) => x.id === preview.routineId) ?? scheduledRoutine(preview.routineId);
         const was = partsOn(picks, profile, routine, preview, g, events, Date.now());
         // Lifting off needs cardio or rehab to do: switching it off turns the cardio on, and switching the last of
         // them off brings the lifting back (Melvin, 2026-11-14: "only do cardio and stretch").
@@ -582,12 +641,18 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
       const base = given ?? get().preview;
       const g = gym();
       if (!base || !g || !base.items.length) return;
+      if (base.routineId?.startsWith("coach-schedule-") && !scheduledRoutine(base.routineId)) {
+        get().pickRoutine(null);
+        return;
+      }
       let plan: Plan = base;
       const sessionId = uid();
       const now = Date.now();
       const r = get().readiness;
       const picks = get().partPicks;
-      const routine = plan.routineId ? get().profile.routines?.find((x) => x.id === plan.routineId) : undefined;
+      const routine = plan.routineId
+        ? (get().profile.routines?.find((x) => x.id === plan.routineId) ?? scheduledRoutine(plan.routineId, now))
+        : undefined;
       // Rehab beside the lifting and cardio after it (stage 5): added to the end of the plan, each exercise marked
       // with its part, so the workout runs them like any exercise and the sets say which part they were.
       const { events, profile } = get();
@@ -667,6 +732,35 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
         overridden,
         gymKind: g.equipment.length ? "equipped" : "bodyweight",
       });
+    },
+
+    startOneLift() {
+      const base = get().preview;
+      if (!base) return false;
+      const split = makeOneLiftPlan(base);
+      if (!split) return false;
+      get().start(split.starter);
+      const a = get().active;
+      if (!a) return false;
+      const next: Active = { ...a, keepGoing: split.rest };
+      set({ active: next });
+      persistActive(next);
+      track("feature", { name: "one_lift_start" });
+      return true;
+    },
+
+    expandWorkout() {
+      const a = get().active;
+      if (!a?.keepGoing?.length) return false;
+      const prevLen = a.plan.items.length;
+      const items = [...a.plan.items, ...a.keepGoing];
+      const now = Date.now();
+      const plan = { ...a.plan, items, estMinutes: Math.round(planSeconds(items) / 60) };
+      const next = loadItem(get().events, { ...a, plan, keepGoing: undefined, lastAt: now }, prevLen, now);
+      set({ active: next });
+      persistActive(next);
+      track("feature", { name: "one_lift_expand", detail: String(a.keepGoing.length) });
+      return true;
     },
 
     noteSetSpeed(exerciseId, speed, failed, mean) {
@@ -865,47 +959,34 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
       persistActive(next);
     },
 
-    swap(toId, avoid) {
+    swap(toId, avoid, taken = false) {
       const a = get().active;
       const g = gym();
       if (!a || !g) return;
       const item = a.plan.items[a.index];
-      const to = exercise(toId);
-      const t = injuredTarget(
-        to,
-        target(to, get().events, get().profile, g, Date.now()),
-        activeInjuries(get().events),
-        g,
-        bodyMode(get().profile, Date.now()),
-      );
-      const done = setsDone(get().events, a.sessionId, item.exerciseId);
-      const newItem: PlanItem = {
-        ...item,
-        exerciseId: toId,
-        target: t.target,
-        injuryPct: t.injuryPct,
-        mode: t.mode,
-        sets: Math.max(1, item.sets - done),
-      };
-      // A program keeps its sets and reps (and the lift the sets count for); only the weight changes,
-      // to what the new exercise usually takes. A ladder step keeps bodyweight.
-      if (item.setTargets) {
-        const rest = item.setTargets.slice(Math.min(done, item.setTargets.length - 1));
-        newItem.setTargets = rest.map((x) => ({ ...x, weight: t.target.weight }));
-        newItem.target = { ...t.target, reps: rest[0].reps, note: item.target.note };
-        newItem.sets = rest.length;
-      }
-      // The new exercise gets its own warm-ups, unless working sets were already done.
-      const warmed = new Set(a.plan.items.slice(0, a.index).flatMap((i) => exercise(i.exerciseId).primary));
-      const wu = done || !warmupsOn(get().profile) ? [] : warmupFor(exercise(toId), t.target.weight, g, warmed);
-      newItem.warmup = wu.length ? wu : undefined;
-      const items = [...a.plan.items];
-      items[a.index] = newItem;
+      const next = swappedActive(a, get().events, get().profile, g, toId, taken);
       commit([{ type: "swap", id: uid(), at: Date.now(), sessionId: a.sessionId, from: item.exerciseId, to: toId, avoid }]);
-      track("feature", { name: "swap", detail: avoid ? "not available here" : "swap" });
-      const next = loadItem(get().events, { ...a, plan: { ...a.plan, items } }, a.index);
+      track("feature", { name: "swap", detail: avoid ? "not available here" : taken ? "taken" : "swap" });
       set({ active: next });
       persistActive(next);
+    },
+
+    takenSwap() {
+      const a = get().active;
+      const g = gym();
+      if (!a || !g || !can("replan")) return null;
+      const { events, profile } = get();
+      const now = Date.now();
+      const to = takenPick(
+        a.plan.items[a.index],
+        a.plan.items.map((i) => i.exerciseId),
+        g,
+        activeInjuries(events),
+        bodyMode(profile, now),
+        pickWeights(events, profile, now),
+      );
+      if (to) get().swap(to, false, true);
+      return to;
     },
 
     addExercise(exerciseId) {
@@ -1017,6 +1098,8 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
       });
       set({ active: null, undoable: null });
       persistActive(null);
+      const nc = get().profile.nextCommit;
+      if (nc && at >= nc.at - 18 * 3_600_000) get().setProfile({ nextCommit: undefined });
       get().replan();
       return end;
     },

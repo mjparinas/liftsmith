@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useState } from "react";
 
 import { track } from "@/lib/analytics";
+import { WEEKDAYS } from "@/lib/calendar";
 import { money } from "@/lib/coachPay";
+import { assignProgram, endProgramAssigns, isNoTargets, noAthletes, type AssignScope } from "@/lib/coachProgramAssign";
 import {
   deleteProgram,
   GOALS,
@@ -17,16 +19,23 @@ import {
   type MinePrograms,
   type ProgramDraft,
 } from "@/lib/coachPrograms";
-import { t } from "@/lib/i18n";
+import { PROGRAM_TEMPLATES, routinesFromTemplate, type ProgramTemplate } from "@/lib/coachProgramTemplates";
+import { weekStartDay } from "@/lib/derive";
+import { t, tFor } from "@/lib/i18n";
 import { haptic, oops } from "@/lib/juice";
+import { draftFromPhases, emptyWeek, phasesFromDraft, phasesFromProgram, type PhaseDraft, type Week } from "@/lib/programWeek";
 import { copyText, shareUrl } from "@/lib/shareLinks";
 import { SITE_URL } from "@/lib/site";
 import { useApp } from "@/lib/store";
-import { trainerError } from "@/lib/trainer";
+import { loadTeams, type Team } from "@/lib/teams";
+import { loadOverview, trainerError, type Overview, type Person } from "@/lib/trainer";
+import type { Routine } from "@/lib/types";
 
 import { factsLine } from "./CoachProgram";
+import { ProgramCalendar } from "./ProgramCalendar";
+import { ProgramPhases } from "./ProgramPhases";
+import { ProgramWeekEditor } from "./ProgramWeekEditor";
 import { go } from "./router";
-import { RoutinesSheet } from "./Routines";
 import { BumpField, Button, Chip, EmptyState, InlineSwitch, Section, Sheet, Skeleton } from "./ui";
 
 // Coaching › Programs (docs/decisions/coach-programs.md): a coach turns a few of their routines into a program with a
@@ -34,6 +43,32 @@ import { BumpField, Button, Chip, EmptyState, InlineSwitch, Section, Sheet, Skel
 // then shares its link. Paid programs sell on the website; the apps only ever show free ones and ones a lifter has.
 
 const FIELD = "mt-1 w-full rounded-xl border border-line bg-raised px-3 py-2";
+
+const templateId = (): string => {
+  const c = globalThis.crypto;
+  if (typeof c?.randomUUID === "function") return c.randomUUID();
+  const b = new Uint8Array(16);
+  c.getRandomValues(b);
+  return Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
+};
+
+/** Builds draft fields and local routines from a template (kept outside render for purity). */
+function draftFromTemplate(tpl: ProgramTemplate, d: ProgramDraft, existing: readonly Routine[], now = Date.now()) {
+  const { routines: made, routineIds, weekdays } = routinesFromTemplate(tpl, now, templateId, existing);
+  return {
+    made,
+    draft: {
+      ...d,
+      title: d.title.trim() || tpl.title,
+      about: d.about.trim() || tpl.about,
+      goal: tpl.goal,
+      weeks: tpl.weeks,
+      routineIds,
+      weekdays,
+    } satisfies ProgramDraft,
+    weeks: String(tpl.weeks),
+  };
+}
 
 const blank = (): ProgramDraft => ({
   title: "",
@@ -46,10 +81,12 @@ const blank = (): ProgramDraft => ({
   listed: true,
 });
 
-export function CoachPrograms() {
+export function CoachPrograms({ sports = false }: { sports?: boolean }) {
   const [data, setData] = useState<MinePrograms | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [editing, setEditing] = useState<{ draft: ProgramDraft; program?: CoachProgram } | null>(null);
+  const [assigning, setAssigning] = useState<CoachProgram | null>(null);
+  const [calendar, setCalendar] = useState<CoachProgram | null>(null);
   const reload = useCallback(() => {
     loadMine()
       .then(setData)
@@ -66,19 +103,22 @@ export function CoachPrograms() {
       <Skeleton className="mt-4 h-28" />
     );
 
-  const full = data.mine.length >= PROGRAM_LIMITS.perCoach;
+  const mine = data.mine ?? [];
+  const full = mine.length >= PROGRAM_LIMITS.perCoach;
   return (
-    <Section title={t("cpg.mine")} icon="layers" info="coachPrograms">
-      <p className="px-1 text-sm text-muted">{data.pay.ready ? t("cpg.mineHint") : t("cpg.mineHintFree")}</p>
-      {data.mine.length === 0 ? (
-        <EmptyState icon="layers" title={t("cpg.noneMine")} body={t("cpg.noneMineBody")} />
+    <Section title={t("cpg.mine")} icon="layers" info={sports ? undefined : "coachPrograms"}>
+      <p className="px-1 text-sm text-muted">
+        {sports ? t("cpg.mineHintSports") : data.pay?.ready ? t("cpg.mineHint") : t("cpg.mineHintFree")}
+      </p>
+      {mine.length === 0 ? (
+        <EmptyState icon="layers" title={t("cpg.noneMine")} body={sports ? t("cpg.noneMineBodySports") : t("cpg.noneMineBody")} />
       ) : (
         <ul className="mt-3 space-y-3">
-          {data.mine.map((p) => (
-            <li key={p.id}>
+          {mine.map((p) => (
+            <li key={p.id} className="card p-4">
               <button
                 type="button"
-                className="press card w-full p-4 text-left"
+                className="press w-full text-left"
                 onClick={() => {
                   haptic("tick");
                   setEditing({ program: p, draft: toDraft(p) });
@@ -86,16 +126,38 @@ export function CoachPrograms() {
               >
                 <div className="flex items-start justify-between gap-2">
                   <span className="min-w-0 font-semibold break-words">{p.title}</span>
-                  <span className="num shrink-0 rounded-full bg-raised px-2 py-0.5 text-xs font-semibold text-muted">
-                    {p.price ? money(p.price, p.currency) : t("cpg.free")}
-                  </span>
+                  {!sports && (
+                    <span className="num shrink-0 rounded-full bg-raised px-2 py-0.5 text-xs font-semibold text-muted">
+                      {p.price ? money(p.price, p.currency) : t("cpg.free")}
+                    </span>
+                  )}
                 </div>
                 <p className="mt-0.5 text-xs text-faint">{factsLine(p)}</p>
                 <p className="mt-1 text-sm text-muted">
                   {p.listed ? t("cpg.listed") : t("cpg.unlisted")}
-                  {p.price ? ` · ${t("cpg.sales", { count: p.sales ?? 0 })}` : ""}
+                  {!sports && p.price ? ` · ${t("cpg.sales", { count: p.sales ?? 0 })}` : ""}
                 </p>
               </button>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Button
+                  kind="ghost"
+                  onClick={() => {
+                    haptic("tick");
+                    setAssigning(p);
+                  }}
+                >
+                  {t("cpg.assign")}
+                </Button>
+                <Button
+                  kind="ghost"
+                  onClick={() => {
+                    haptic("tick");
+                    setCalendar(p);
+                  }}
+                >
+                  {t("cpg.assignCalendar")}
+                </Button>
+              </div>
             </li>
           ))}
         </ul>
@@ -114,7 +176,8 @@ export function CoachPrograms() {
           <Editor
             start={editing.draft}
             program={editing.program}
-            payReady={data.pay.ready}
+            payReady={data.pay.ready && !sports}
+            hidePrice={sports}
             currency={data.pay.currency}
             onDone={() => {
               setEditing(null);
@@ -122,6 +185,24 @@ export function CoachPrograms() {
             }}
           />
         )}
+      </Sheet>
+      <Sheet
+        open={!!assigning}
+        onClose={() => setAssigning(null)}
+        title={assigning ? t("cpg.assignTitle", { title: assigning.title }) : ""}
+      >
+        {assigning && (
+          <AssignSheet
+            program={assigning}
+            athlete={sports}
+            onDone={() => {
+              setAssigning(null);
+            }}
+          />
+        )}
+      </Sheet>
+      <Sheet open={!!calendar} onClose={() => setCalendar(null)} title={t("cpg.cal.title")} wide>
+        {calendar && <ProgramCalendar programId={calendar.id} athlete={sports} />}
       </Sheet>
     </Section>
   );
@@ -138,6 +219,7 @@ function toDraft(p: CoachProgram): ProgramDraft {
     routineIds: [],
     price: p.price,
     listed: p.listed,
+    ...(p.inOrder ? { inOrder: true } : {}),
   };
 }
 
@@ -145,12 +227,15 @@ function Editor({
   start,
   program,
   payReady,
+  hidePrice = false,
   currency,
   onDone,
 }: {
   start: ProgramDraft;
   program?: CoachProgram;
   payReady: boolean;
+  /** Sports and school coaches do not charge for a program, so the price field and the Stripe line both stay off. */
+  hidePrice?: boolean;
   currency: string | null;
   onDone: () => void;
 }) {
@@ -161,31 +246,41 @@ function Editor({
   const [price, setPrice] = useState(start.price ? String(start.price) : "");
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<string | null>(null);
-  const [routinesOpen, setRoutinesOpen] = useState(false);
-  // An existing program keeps its days unless the coach picks new ones.
-  const keepDays = !!program && d.routineIds.length === 0;
+  // The program's phases, each with its week (programWeek.ts); one phase is the program's week repeated. A saved program
+  // whose days are no longer the coach's own routines, unchanged, keeps its saved days (null) until the coach lays out
+  // a new week.
+  const [phases, setPhases] = useState<PhaseDraft[] | null>(() =>
+    program
+      ? phasesFromProgram(program.days, program.phases, program.weeks, routines)
+      : phasesFromDraft(start.routineIds, start.weekdays, start.weeks, start.phases),
+  );
+  const [sel, setSel] = useState(0);
+  const phase = phases ? (phases[sel] ?? phases[0]!) : null;
+  const setWeek = (w: Week) => phases && setPhases(phases.map((p) => (p === phase ? { ...p, week: w } : p)));
+  const firstDay = weekStartDay();
+  const laid = phases ? draftFromPhases(phases, firstDay) : null;
+  const multi = !!phases && phases.length > 1;
+  const singleWeeks = Math.min(16, Math.max(1, Math.round(Number(weeks) || 8)));
+  const totalWeeks = multi ? phases.reduce((n, p) => n + p.weeks, 0) : singleWeeks;
+  const keepDays = !!program && !laid;
   const priceNum = Number(price) || 0;
   const ok =
     d.title.trim().length > 0 &&
-    (keepDays || d.routineIds.length > 0) &&
+    (keepDays || (laid?.routineIds.length ?? 0) > 0) &&
+    // Every phase needs a workout in its week.
+    (!multi || phases.every((p) => p.week.some(Boolean))) &&
     (!priceNum || (payReady && priceNum >= PROGRAM_LIMITS.price[0] && priceNum <= PROGRAM_LIMITS.price[1]));
-
-  const toggleDay = (id: string) => {
-    haptic("select");
-    setD((x) =>
-      x.routineIds.includes(id)
-        ? { ...x, routineIds: x.routineIds.filter((r) => r !== id) }
-        : x.routineIds.length >= PROGRAM_LIMITS.days
-          ? x
-          : { ...x, routineIds: [...x.routineIds, id] },
-    );
-  };
 
   const save = async () => {
     setBusy(true);
     setNote(null);
     try {
-      const draft = { ...d, weeks: Math.min(16, Math.max(1, Math.round(Number(weeks) || 8))), price: payReady ? priceNum : 0 };
+      const draft = {
+        ...d,
+        ...(laid ?? {}),
+        weeks: totalWeeks,
+        price: payReady ? priceNum : 0,
+      };
       if (keepDays && program) {
         // Same days as before: the server keeps them when the coach sends them back as they were.
         await saveProgramKeepingDays(draft, program);
@@ -228,8 +323,32 @@ function Editor({
     if (!(await shareUrl(link, program.title))) setNote((await copyText(link)) ? t("cpg.copied") : link);
   };
 
+  const applyTemplate = (tpl: ProgramTemplate) => {
+    const { made, draft, weeks } = draftFromTemplate(tpl, d, routines);
+    for (const r of made) useApp.getState().saveRoutine(r);
+    setD(draft);
+    setPhases(phasesFromDraft(draft.routineIds, draft.weekdays, Number(weeks) || 8));
+    setSel(0);
+    setWeeks(weeks);
+    haptic("success");
+    track("feature", { name: "coach_program", detail: `template_${tpl.id}` });
+  };
+
   return (
     <div className="space-y-4">
+      {!program && (
+        <div>
+          <p className="text-sm font-medium">{t("cpg.template")}</p>
+          <p className="text-xs text-faint">{t("cpg.templateHint")}</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {PROGRAM_TEMPLATES.map((tpl) => (
+              <Chip key={tpl.id} onClick={() => applyTemplate(tpl)}>
+                {t(`cpg.template.${tpl.id}`)}
+              </Chip>
+            ))}
+          </div>
+        </div>
+      )}
       <div>
         <label htmlFor="cpg-title" className="text-sm font-medium">
           {t("cpg.name")}
@@ -259,29 +378,41 @@ function Editor({
       </div>
       <div>
         <p className="text-sm font-medium">{t("cpg.days.label")}</p>
-        <p className="text-xs text-faint">
-          {keepDays ? t("cpg.days.keep", { count: program?.days.length ?? 0 }) : t("cpg.days.hint", { count: PROGRAM_LIMITS.days })}
-        </p>
-        {routines.length === 0 ? (
-          <div className="mt-2">
-            <p className="text-sm text-muted">{t("cpg.days.none")}</p>
-            <Button kind="ghost" icon="plus" className="mt-2" onClick={() => setRoutinesOpen(true)}>
-              {t("cpg.days.make")}
-            </Button>
-          </div>
-        ) : (
-          <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={t("cpg.days.label")}>
-            {routines.map((r) => {
-              const at = d.routineIds.indexOf(r.id);
-              return (
-                <Chip key={r.id} active={at >= 0} onClick={() => toggleDay(r.id)}>
-                  {at >= 0 ? `${at + 1}. ` : ""}
-                  {r.name}
-                </Chip>
-              );
-            })}
-          </div>
-        )}
+        <p className="text-xs text-faint">{t("cpg.days.what")}</p>
+        <div className="mt-2">
+          {phases && phase ? (
+            <div className="space-y-3">
+              <ProgramPhases
+                phases={phases}
+                sel={sel}
+                onSelect={setSel}
+                singleWeeks={singleWeeks}
+                onChange={(next, at) => {
+                  // Back to one phase: its weeks become the program's weeks again.
+                  if (next.length === 1) setWeeks(String(next[0]!.weeks));
+                  setPhases(next);
+                  setSel(at);
+                }}
+              />
+              <ProgramWeekEditor key={sel} week={phase.week} onChange={setWeek} weeks={totalWeeks} phases={multi ? phases : undefined} />
+            </div>
+          ) : (
+            <div className="space-y-2">
+              <p className="text-sm text-muted">{t("cpg.days.keep", { count: program?.days.length ?? 0 })}</p>
+              <Button kind="ghost" icon="calendar" onClick={() => setPhases([{ kind: "build", weeks: singleWeeks, week: emptyWeek() }])}>
+                {t("cpg.days.newWeek")}
+              </Button>
+            </div>
+          )}
+        </div>
+        {/* In order (stage 5): the days follow one another whenever the lifter trains; the week is then a rhythm. */}
+        <InlineSwitch
+          className="mt-3"
+          label={t("cpg.inOrder.label")}
+          hint={t("cpg.inOrder.hint")}
+          on={d.inOrder === true}
+          onChange={(v) => setD({ ...d, inOrder: v })}
+        />
       </div>
       <div>
         <p className="text-sm font-medium">{t("cpg.levelLabel")}</p>
@@ -303,24 +434,26 @@ function Editor({
           ))}
         </div>
       </div>
-      <BumpField label={t("cpg.weeksLabel")} value={weeks} onChange={setWeeks} step={1} start={8} min={1} max={16} />
-      {payReady ? (
-        <div>
-          <BumpField
-            label={t("cpg.priceLabel", { currency: (currency ?? "usd").toUpperCase() })}
-            value={price}
-            onChange={setPrice}
-            step={1}
-            start={20}
-            min={0}
-            max={PROGRAM_LIMITS.price[1]}
-            placeholder={t("cpg.free")}
-          />
-          <p className="mt-1 text-xs text-faint">{t("cpg.priceHint")}</p>
-        </div>
-      ) : (
-        <p className="text-sm text-muted">{t("cpg.priceNeedsPay")}</p>
-      )}
+      {/* With phases, the program's weeks are the phases' weeks added up (shown on the phase bar). */}
+      {!multi && <BumpField label={t("cpg.weeksLabel")} value={weeks} onChange={setWeeks} step={1} start={8} min={1} max={16} />}
+      {!hidePrice &&
+        (payReady ? (
+          <div>
+            <BumpField
+              label={t("cpg.priceLabel", { currency: (currency ?? "usd").toUpperCase() })}
+              value={price}
+              onChange={setPrice}
+              step={1}
+              start={20}
+              min={0}
+              max={PROGRAM_LIMITS.price[1]}
+              placeholder={t("cpg.free")}
+            />
+            <p className="mt-1 text-xs text-faint">{t("cpg.priceHint")}</p>
+          </div>
+        ) : (
+          <p className="text-sm text-muted">{t("cpg.priceNeedsPay")}</p>
+        ))}
       <InlineSwitch label={t("cpg.listedLabel")} hint={t("cpg.listedHint")} on={d.listed} onChange={(v) => setD({ ...d, listed: v })} />
       {note && (
         <p className="text-sm text-warn" role="status">
@@ -347,7 +480,175 @@ function Editor({
           </Button>
         )}
       </div>
-      <RoutinesSheet open={routinesOpen} onClose={() => setRoutinesOpen(false)} />
     </div>
   );
+}
+
+function AssignSheet({ program, onDone, athlete }: { program: CoachProgram; onDone: () => void; athlete: boolean }) {
+  const [overview, setOverview] = useState<Overview | null>(null);
+  const [teams, setTeams] = useState<Team[]>([]);
+  const [scope, setScope] = useState<AssignScope | null>(null);
+  const [picked, setPicked] = useState<string[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState<string | null>(null);
+  const [weekdays, setWeekdays] = useState<number[][]>(() =>
+    program.days.map((d, i) => d.weekdays ?? defaultWeekdays(program.days.length, i)),
+  );
+
+  useEffect(() => {
+    void loadOverview()
+      .then(setOverview)
+      .catch(() => setOverview(null));
+    void loadTeams()
+      .then((o) => setTeams(o.teams ?? []))
+      .catch(() => setTeams([]));
+  }, []);
+
+  const clients = overview?.clients ?? [];
+  // A team with no athletes can't take a program (Melvin, 2026-11-26): say why and what to do, never a bare error.
+  const team = scope?.type === "team" ? teams.find((x) => x.id === scope.teamId) : undefined;
+  const emptyTeam = !!team && team.members === 0;
+  const goAssign = async () => {
+    if (!scope) return;
+    setBusy(true);
+    setNote(null);
+    try {
+      const r = await assignProgram(program.id, scope, weekdays);
+      if (!r.assigned.length && team) {
+        oops();
+        setNote(noAthletes(team));
+      } else {
+        haptic("success");
+        track("feature", { name: "trainer", detail: "assignProgram" });
+        setNote(tFor(athlete, "cpg.assignDone", { count: r.assigned.length, skip: r.skipped.length }));
+        if (r.assigned.length) setTimeout(onDone, 1200);
+      }
+    } catch (e) {
+      oops();
+      setNote(team && isNoTargets(e) ? noAthletes(team) : trainerError(e));
+    }
+    setBusy(false);
+  };
+
+  const takeBack = async () => {
+    setBusy(true);
+    try {
+      await endProgramAssigns({ programId: program.id });
+      haptic("toggle");
+      setNote(t("cpg.assignTaken"));
+      track("feature", { name: "trainer", detail: "endProgram" });
+    } catch (e) {
+      oops();
+      setNote(trainerError(e));
+    }
+    setBusy(false);
+  };
+
+  return (
+    <div className="space-y-4">
+      <p className="text-sm text-muted">{tFor(athlete, "cpg.assignHint")}</p>
+      {program.days.map((d, i) => (
+        <div key={i}>
+          <p className="text-sm font-medium">{d.name}</p>
+          <div className="mt-1 flex flex-wrap gap-1" role="group" aria-label={t("cpg.weekdays")}>
+            {WEEKDAYS.map((label, w) => {
+              const on = weekdays[i]?.includes(w) ?? false;
+              return (
+                <Chip
+                  key={w}
+                  active={on}
+                  onClick={() =>
+                    setWeekdays((all) =>
+                      all.map((row, ri) => {
+                        if (ri !== i) return row;
+                        return on ? row.filter((x) => x !== w) : [...row, w].sort((a, b) => a - b);
+                      }),
+                    )
+                  }
+                >
+                  {label}
+                </Chip>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+      <div className="flex flex-wrap gap-2">
+        <Chip active={scope?.type === "allClients"} onClick={() => setScope({ type: "allClients" })} disabled={!clients.length}>
+          {tFor(athlete, "cpg.assignAll", { count: clients.length })}
+        </Chip>
+        <Chip active={scope?.type === "clients"} onClick={() => setScope({ type: "clients", ids: picked })} disabled={!clients.length}>
+          {tFor(athlete, "cpg.assignPick")}
+        </Chip>
+        {teams.map((team) => (
+          <Chip
+            key={team.id}
+            active={scope?.type === "team" && scope.teamId === team.id}
+            onClick={() => {
+              setScope({ type: "team", teamId: team.id });
+              setNote(team.members === 0 ? noAthletes(team) : null);
+            }}
+          >
+            {t("cpg.assignTeam", { name: team.name, count: team.members })}
+          </Chip>
+        ))}
+      </div>
+      {scope?.type === "clients" && (
+        <div className="flex flex-wrap gap-2">
+          {clients.map((c: Person) => {
+            const on = picked.includes(c.id);
+            return (
+              <Chip
+                key={c.id}
+                active={on}
+                onClick={() => {
+                  const next = on ? picked.filter((x) => x !== c.id) : [...picked, c.id];
+                  setPicked(next);
+                  setScope({ type: "clients", ids: next });
+                }}
+              >
+                {c.name}
+              </Chip>
+            );
+          })}
+        </div>
+      )}
+      {note && (
+        <p className="text-sm text-muted" role="status">
+          {note}
+        </p>
+      )}
+      <Button
+        className="w-full"
+        disabled={busy || !scope || emptyTeam || (scope.type === "clients" && !scope.ids.length) || weekdays.some((w) => !w.length)}
+        onClick={() => void goAssign()}
+      >
+        {t("cpg.assignGo")}
+      </Button>
+      <Button kind="danger" className="w-full" disabled={busy} onClick={() => void takeBack()}>
+        {t("cpg.assignTakeBack")}
+      </Button>
+    </div>
+  );
+}
+
+function defaultWeekdays(days: number, i: number): number[] {
+  if (days === 4) return [[1], [2], [4], [5]][i] ?? [1 + i];
+  if (days === 6) return [[1], [2], [3], [4], [5], [6]][i] ?? [1 + i];
+  if (days === 3)
+    return (
+      [
+        [1, 4],
+        [2, 5],
+        [3, 6],
+      ][i] ?? [1]
+    );
+  if (days === 2)
+    return (
+      [
+        [1, 4],
+        [2, 5],
+      ][i] ?? [1]
+    );
+  return [((i % 5) + 1) as number];
 }

@@ -46,10 +46,103 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.40.0",
+    day: "2026-11-30",
+    headline:
+      "Just 1 lift on low-energy days (with one tap to unfold the rest), lock in your next session on Done, smarter open-loop reminders, peak-window notes and identity streaks",
+    changes: [{ id: "habitHooks", kind: "new", icon: "flame" }],
+  },
+  {
+    version: "0.39.0",
+    day: "2026-11-29",
+    headline: "Lift mastery stars for every exercise, with figure colours, share card frames and profile titles to unlock",
+    changes: [{ id: "mastery", kind: "new", icon: "star" }],
+  },
+  {
+    version: "0.38.0",
+    day: "2026-11-28",
+    headline:
+      "30-day challenges with the day's number on Today, a free workout generator on the website, share any best or max as a card, exercise charts with new bests in gold, website widgets for gym owners, print any routine on one page, and start hold timers on your watch",
+    changes: [
+      { id: "thirtyDay", kind: "new", icon: "calendar" },
+      { id: "workoutGenerator", kind: "new", icon: "globe" },
+      { id: "shareStats", kind: "new", icon: "share" },
+      { id: "liftCharts", kind: "better", icon: "chart" },
+      { id: "timerSeconds", kind: "better", icon: "hourglass" },
+      { id: "gymWidgets", kind: "new", icon: "link" },
+      { id: "printRoutine", kind: "new", icon: "print" },
+      { id: "watchHoldTimer", kind: "new", icon: "watch" },
+      { id: "watchSecond", kind: "fixed", icon: "watch" },
+      { id: "smoothBar", kind: "better", icon: "hourglass" },
+    ],
+  },
+  {
+    version: "0.31.0",
+    day: "2026-11-27",
+    headline:
+      "Workouts on your watch with your phone away, and bar speed from your wrist: your watch measures each rep, buzzes when it's time to end the set and tunes your first weight",
+    changes: [
+      { id: "watchAlone", kind: "new", icon: "watch", gate: "native" },
+      { id: "watchSpeed", kind: "new", icon: "watch", unlock: "more", gate: "native" },
+    ],
+  },
+  {
+    version: "0.29.0",
+    day: "2026-11-26",
+    headline:
+      "Coach programs run in phases with a one-tap deload, coaches can set reps and tweak a program for one client, lifters see it on Today, a program can run in order, 13 new stretches, changing, rating and hands-free sets on the watch, today's workout on your watch face, and Machine taken in one tap",
+    changes: [
+      { id: "watchToday", kind: "new", icon: "watch", gate: "native" },
+      { id: "machineTaken", kind: "new", icon: "swap" },
+      { id: "watchAdjust", kind: "new", icon: "watch", gate: "native" },
+      { id: "watchAuto", kind: "new", icon: "watch", unlock: "more", gate: "native" },
+      { id: "programPhases", kind: "new", icon: "layers" },
+      { id: "programTweaks", kind: "new", icon: "people" },
+      { id: "programAthlete", kind: "new", icon: "calendar" },
+      { id: "programInOrder", kind: "new", icon: "layers" },
+      { id: "moreStretches", kind: "new", icon: "stretch" },
+      { id: "chatInPlace", kind: "better", icon: "chat" },
+      { id: "coachNoteTop", kind: "fixed", icon: "chat" },
+      { id: "siteLinks", kind: "fixed", icon: "link", gate: "native" },
+    ],
+  },
+  {
+    version: "0.20.1",
+    day: "2026-11-26",
+    headline: "My team for school athletes, and coaches lay out programs on a week and a month with Auto-arrange",
+    changes: [
+      { id: "myTeam", kind: "new", icon: "trophy" },
+      { id: "programBuilder", kind: "new", icon: "calendar" },
+      { id: "teamAdd", kind: "fixed", icon: "people" },
+      { id: "programDays", kind: "fixed", icon: "layers" },
+      { id: "legCurlWeights", kind: "better", icon: "dumbbell" },
+    ],
+  },
+  {
+    version: "0.18.1",
+    day: "2026-11-25",
+    headline: "Stop coaching and turn off its tools from Coaching setup",
+    changes: [
+      { id: "coachCalendar", kind: "new", icon: "calendar" },
+      { id: "stopCoach", kind: "fixed", icon: "people" },
+    ],
+  },
+  {
+    version: "0.17.0",
+    day: "2026-11-24",
+    headline: "Personal trainers, sports coaches and physios each see the tools that fit their role",
+    changes: [{ id: "coachRoles", kind: "better", icon: "people" }],
+  },
+  {
+    version: "0.16.0",
+    day: "2026-11-24",
+    headline: "Assign a season program to clients or a school team, with a calendar of who has lifted",
+    changes: [{ id: "assignProgram", kind: "new", icon: "layers" }],
+  },
+  {
     version: "0.15.0",
     day: "2026-11-23",
-    headline:
-      "Amy voice for the voice coach, and check for updates from Settings on the phones",
+    headline: "Amy voice for the voice coach, and check for updates from Settings on the phones",
     changes: [
       { id: "voiceAmy", kind: "new", icon: "speaker" },
       { id: "checkUpdates", kind: "new", icon: "repeat", gate: "native" },

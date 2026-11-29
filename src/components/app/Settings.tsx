@@ -8,18 +8,20 @@ import { useEffect, useId, useState, type ReactNode } from "react";
 
 import { CARD_TITLE, SECTION_LABEL } from "@/components/titles";
 import { cleanA11y, TEXT_SIZES, type Colours, type Contrast, type Hand, type TextSize } from "@/lib/a11y";
+import { openAdmin } from "@/lib/adminLink";
 import { analyticsOn, askFirstHere, installId, setAnalytics, track } from "@/lib/analytics";
 import { useAccount } from "@/lib/auth";
 import { entActive, useBilling } from "@/lib/billing";
 import { BRAND } from "@/lib/brand";
 import { COMMIT, versionLabel } from "@/lib/build";
+import { coachingNav } from "@/lib/coachMode";
 import { communityOn } from "@/lib/community";
 import { weekOf } from "@/lib/derive";
 import { can } from "@/lib/entitlements";
 import { saveFile, setsCsv, stamp } from "@/lib/exportData";
 import type { Term } from "@/lib/glossary";
 import { visitsOn } from "@/lib/gymVisits";
-import { english, t } from "@/lib/i18n";
+import { english, t, tFor } from "@/lib/i18n";
 import { installInfo, type InstallInfo } from "@/lib/installInfo";
 import { feel, isNative } from "@/lib/juice";
 import { labOn, LABS, setLab, type LabFlag } from "@/lib/labs";
@@ -167,13 +169,16 @@ function ProCard() {
 /** Coaching: what it holds for this lifter, their coach's name or how many clients they coach. */
 function CoachingRow() {
   const who = useCoachNotes((s) => s.who);
+  const nav = coachingNav(who.role);
   const first = who.coaches[0];
   const sub = first
     ? t("trn.rowClient", { name: first.name || t("trn.noName") })
     : who.clients
-      ? t("trn.rowCoach", { count: who.clients })
+      ? tFor(who.role === "coach", "trn.rowCoach", { count: who.clients })
       : t("trn.rowNote");
-  return <NavRow title={t("trn.row")} sub={sub} icon="people" onClick={() => go("trainer")} />;
+  return (
+    <NavRow title={nav ? t(`trn.role.${nav.role}`) : t("trn.row")} sub={sub} icon={nav?.icon ?? "people"} onClick={() => go("trainer")} />
+  );
 }
 
 /** Settings' second row: sign in to back up and sync, or who's signed in. */
@@ -333,8 +338,9 @@ export function Settings() {
 function SettingsMain() {
   const { profile } = useApp();
   const desktop = useDesktop();
-  const coaching = useCoachNotes((s) => s.coaching);
+  const inNav = useCoachNotes((s) => !!coachingNav(s.who.role));
   const more = useUnlocked("more");
+  const staff = useAccount((s) => !!s.account?.staff);
   const goal = t(`goal.${profile.goal}`);
   const program = programName(profile.planSource?.kind === "program" ? profile.planSource.id : undefined) ?? t("settings.adaptive");
   const sums: Record<Group, string> = {
@@ -355,8 +361,8 @@ function SettingsMain() {
       <div className="mt-2">
         <NavRow title={t("conn.row")} sub={t("conn.rowNote")} icon="link" onClick={() => go("connections")} />
       </div>
-      {/* On desktop, an account that coaches or is coached has Coaching in the sidebar (App.tsx), so the row goes. */}
-      {!(desktop && coaching) && (
+      {/* On desktop, a trainer, coach or physio has their item in the sidebar (App.tsx), so the row goes. */}
+      {!(desktop && inNav) && (
         <div className="mt-2">
           <CoachingRow />
         </div>
@@ -384,6 +390,8 @@ function SettingsMain() {
         <div className="space-y-3">
           {communityOn() && <NavRow title={t("cmty.title")} sub={t("cmty.rowSub")} icon="lightbulb" onClick={() => go("community")} />}
           <NavRow title={t("settings.feedback")} onClick={() => go("feedback")} />
+          {/* Staff only (adminLink.ts): the admin panel in an in-app browser tab, which asks for its own sign-in. */}
+          {staff && <NavRow title={t("settings.admin")} sub={t("settings.adminSub")} icon="server" onClick={() => void openAdmin()} />}
           {/* The version and What's new (WhatsNew.tsx, docs/decisions/whats-new.md). */}
           <VersionRow />
         </div>

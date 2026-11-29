@@ -35,6 +35,7 @@ public class WorkoutSessionPlugin extends Plugin {
     private BroadcastReceiver receiver;
     private BroadcastReceiver watchHr;
     private BroadcastReceiver watchMotion;
+    private BroadcastReceiver watchWorkout;
 
     /** Whether the web app is there to take a notification tap (WorkoutService.tapped). */
     static boolean isLive() {
@@ -48,6 +49,9 @@ public class WorkoutSessionPlugin extends Plugin {
             public void onReceive(Context context, Intent intent) {
                 JSObject data = new JSObject();
                 data.put("action", intent.getStringExtra(WorkoutService.EXTRA_ACTION));
+                // What a watch sent with it (its weight and reps, or a rating), as JSON the web app reads (tapData).
+                String extra = intent.getStringExtra(WorkoutService.EXTRA_DATA);
+                if (extra != null) data.put("data", extra);
                 // When it was tapped, so a set is logged at its own time even if the web app is slow to hear it.
                 long at = intent.getLongExtra("at", 0L);
                 if (at > 0) data.put("at", at);
@@ -84,12 +88,24 @@ public class WorkoutSessionPlugin extends Plugin {
             new IntentFilter(WatchListenerService.BROADCAST_MOTION),
             ContextCompat.RECEIVER_NOT_EXPORTED
         );
+        // A workout a watch ran with the phone away reached the phone (WatchWorkouts): the web app saves it.
+        watchWorkout = new BroadcastReceiver() {
+            @Override
+            public void onReceive(Context context, Intent intent) {
+                notifyListeners("watchWorkout", new JSObject(), true);
+            }
+        };
+        ContextCompat.registerReceiver(getContext(), watchWorkout, new IntentFilter(WatchWorkouts.BROADCAST), ContextCompat.RECEIVER_NOT_EXPORTED);
+        // Any still on the Data Layer (the listener service couldn't run when they came).
+        WatchLink.collect(getContext(), () -> {});
         // Notification taps made while the app was closed, oldest first, with the time of each (WorkoutTaps).
         // Kept until the web app listens, which logs each at its own time.
         for (org.json.JSONObject tap : WorkoutTaps.drain(getContext())) {
             JSObject data = new JSObject();
             data.put("action", tap.optString("action"));
             data.put("at", tap.optLong("at", 0L));
+            String extra = tap.optString("data", "");
+            if (!extra.isEmpty()) data.put("data", extra);
             notifyListeners("action", data, true);
         }
         current = this;
@@ -125,6 +141,7 @@ public class WorkoutSessionPlugin extends Plugin {
         if (receiver != null) getContext().unregisterReceiver(receiver);
         if (watchHr != null) getContext().unregisterReceiver(watchHr);
         if (watchMotion != null) getContext().unregisterReceiver(watchMotion);
+        if (watchWorkout != null) getContext().unregisterReceiver(watchWorkout);
     }
 
     @PluginMethod
@@ -170,10 +187,17 @@ public class WorkoutSessionPlugin extends Plugin {
         // The notification after each of the next Log sets, so its Log set works with the app closed (sessionAhead.ts).
         JSArray ahead = call.getArray("ahead");
         i.putExtra("ahead", ahead == null ? "[]" : ahead.toString());
+        // Machine taken (takenSwap.ts): the state after a watch's tap and the sets after it, for a tap with the app closed.
+        JSObject takenStep = call.getObject("takenStep");
+        i.putExtra("takenStep", takenStep == null ? "" : takenStep.toString());
+        i.putExtra("why", call.getString("why", ""));
         // The set timer (holds, carries, cardio), phase by phase, counted down by the service on its own (TimerPhases).
         JSArray timer = call.getArray("timer");
         i.putExtra("timer", timer == null ? "[]" : timer.toString());
         i.putExtra("timerOver", call.getString("timerOver", ""));
+        // The watches' weight ladder for this set (watchAdjust.ts), kept by the service for the watches with the app closed.
+        JSObject adj = call.getObject("adj");
+        i.putExtra("adj", adj == null ? "" : adj.toString());
         // The same workout on a Wear OS watch (WatchLink, android/wear) and a Garmin watch (GarminLink, garmin/), sent
         // before the service starts, so a watch never misses a change because the phone's service couldn't start.
         WatchLink.update(getContext(), call.getData());
@@ -186,7 +210,39 @@ public class WorkoutSessionPlugin extends Plugin {
     @PluginMethod
     public void setWidget(PluginCall call) {
         String json = call.getString("json");
-        if (json != null) WorkoutWidget.save(getContext(), json);
+        if (json != null) {
+            WorkoutWidget.save(getContext(), json);
+            // The same call on the watches: the Wear OS tile and complication, and the Garmin glance.
+            WatchLink.today(getContext(), json);
+            GarminLink.today(getContext(), json);
+        }
+        call.resolve();
+    }
+
+    /** Today's plan worked out set by set (src/lib/watchWorkout.ts Carry), for workouts on the watch with the phone away. */
+    @PluginMethod
+    public void setCarry(PluginCall call) {
+        String json = call.getString("json", "");
+        WatchLink.carry(getContext(), json);
+        GarminLink.carry(getContext(), json);
+        call.resolve();
+    }
+
+    /** The watch workouts waiting to be saved, as each watch sent them. */
+    @PluginMethod
+    public void watchWorkouts(PluginCall call) {
+        JSArray list = new JSArray();
+        for (org.json.JSONObject o : WatchWorkouts.all(getContext())) list.put(o);
+        JSObject r = new JSObject();
+        r.put("list", list);
+        call.resolve(r);
+    }
+
+    /** Saved by the web app (or one it can't save): forgotten here. */
+    @PluginMethod
+    public void doneWatchWorkout(PluginCall call) {
+        String id = call.getString("id", "");
+        if (!id.isEmpty()) WatchWorkouts.remove(getContext(), id);
         call.resolve();
     }
 

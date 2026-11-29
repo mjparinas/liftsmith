@@ -8,12 +8,15 @@
 // School teams (SchoolTeams.tsx) sit at the bottom; a team link is #/trainer/team.<code>.
 import { useEffect, useState } from "react";
 
+import { SECTION_LABEL } from "@/components/titles";
 import { track } from "@/lib/analytics";
 import { useAccount } from "@/lib/auth";
 import { savePendingCoach } from "@/lib/coachInvite";
-import { COACH_TABS } from "@/lib/coachMode";
+import { COACH_TABS, coachTools } from "@/lib/coachMode";
+import { assignProgram, endProgramAssign, type ProgramAssign } from "@/lib/coachProgramAssign";
+import { loadMine, type CoachProgram } from "@/lib/coachPrograms";
 import { can } from "@/lib/entitlements";
-import { date, list, t } from "@/lib/i18n";
+import { date, list, t, tFor } from "@/lib/i18n";
 import { haptic, oops, sound } from "@/lib/juice";
 import { liveRead } from "@/lib/liveRead";
 import { phaseRoutineName, rehabProgram, type RehabProgram } from "@/lib/rehab";
@@ -48,19 +51,26 @@ import {
 } from "@/lib/trainer";
 import type { Routine } from "@/lib/types";
 import { fmtNum, fmtWeight } from "@/lib/units";
+import { useNow } from "@/lib/useNow";
 
+import { Avatar } from "./AvatarFace";
+import { ClientProgramDays } from "./ClientProgramDays";
 import { ClientBody } from "./CoachBody";
+import { CalendarAccessScreen, TrainingActivityScreen } from "./CoachCalendar";
 import { backToCoaching, ChatScreen } from "./CoachChat";
 import { CheckinScreen, CheckinToday, ClientCheckins, FormsScreen } from "./CoachCheckins";
-import { CoachHome, NoteCard } from "./CoachHome";
+import { CoachHome } from "./CoachHome";
 import { ClientPayments } from "./CoachPay";
 import { ClientPain, PerWeekPicker, PlanPhase, protocolRoutine, RehabPrograms } from "./CoachRehab";
 import { ClientSessions, SessionToday } from "./CoachSessions";
 import { ClientTargets } from "./CoachTargets";
 import { CoachVideos, VideoScreen } from "./FormVideos";
 import { Icon } from "./icons";
+import { MessageButton } from "./MessageButton";
+import { ProgramCalendar } from "./ProgramCalendar";
 import { go } from "./router";
 import { partLabel } from "./Stretch";
+import { TeamChat } from "./TeamChat";
 import { Button, EmptyState, ScreenHeader, Section, Sheet } from "./ui";
 
 const CLIENT = "c.";
@@ -69,17 +79,23 @@ const TEAM = "team.";
 const CHECKIN = "f.";
 // A form video (FormVideos.tsx), for the coach or the client.
 const VIDEO = "v.";
+// A school team's chat (TeamChat.tsx), for its athletes and coach.
+const TEAM_CHAT = "tc.";
 
 export function Trainer({ arg }: { arg?: string }) {
   const account = useAccount((s) => s.account);
   const code = arg && !arg.includes(".") && !(COACH_TABS as readonly string[]).includes(arg) ? codeFrom(arg) : "";
-  if (!account) return <SignedOut code={code} />;
+  // Signed out with a team's link: the code waits with its "team." mark, so signing in opens the team (coachInvite.ts).
+  if (!account) return <SignedOut code={arg?.startsWith(TEAM) ? `${TEAM}${teamCodeFrom(arg.slice(TEAM.length))}` : code} />;
   if (arg?.startsWith(CLIENT)) return <ClientScreen id={arg.slice(CLIENT.length)} />;
   if (arg?.startsWith(CHAT)) return <ChatScreen id={arg.slice(CHAT.length)} />;
+  if (arg?.startsWith(TEAM_CHAT)) return <TeamChat id={arg.slice(TEAM_CHAT.length)} />;
   // A school team's link (#/trainer/team.<code>, SchoolTeams.tsx) fills in the team code instead.
   if (arg?.startsWith(TEAM)) return <CoachHome team={teamCodeFrom(arg.slice(TEAM.length))} />;
   if (arg?.startsWith(CHECKIN)) return <CheckinScreen id={arg.slice(CHECKIN.length)} />;
   if (arg?.startsWith(VIDEO)) return <VideoScreen id={arg.slice(VIDEO.length)} />;
+  if (arg === "training-activity") return <TrainingActivityScreen />;
+  if (arg === "calendar-access") return <CalendarAccessScreen />;
   if (arg === "forms") return <FormsScreen />;
   // Back from paying a coach on Stripe's page.
   if (arg === "paid") return <CoachHome tab="mine" paid />;
@@ -105,7 +121,7 @@ function SignedOut({ code }: { code: string }) {
       <EmptyState
         icon="lock"
         title={code ? t("trn.signInCode") : t("trn.signIn")}
-        body={code ? t("trn.signInCodeBody", { code: showCode(code) }) : t("trn.signInBody")}
+        body={code ? t("trn.signInCodeBody", { code: showCode(code.replace(TEAM, "")) }) : t("trn.signInBody")}
         action={<Button onClick={() => go("account")}>{t("account.signIn")}</Button>}
       />
     </div>
@@ -150,16 +166,40 @@ export function CoachNoteToday() {
   );
 }
 
+/**
+ * The coach's note as one card, the note and what to do with it together (Melvin, 2026-11-26: the buttons sat under
+ * the card and didn't read as part of it): who it's from with their initial, the words, then Open coaching and Got it
+ * on a footer inside the same card.
+ */
 function NoteToday({ n }: { n: ShownNote }) {
+  const name = n.coach || t("trn.noName");
   return (
-    <Section title={n.role === "trainer" ? t("trn.fromTrainer") : t("trn.fromCoach")} icon="chat">
-      <NoteCard note={n} coach={n.coach} />
-      <div className="flex flex-wrap gap-2">
-        <Button kind="ghost" className="flex-1" onClick={() => go("trainer")}>
+    <section
+      className="card card-tint mt-4 p-4"
+      style={{ ["--tint" as string]: "var(--color-violet)" }}
+      aria-labelledby="coach-note-title"
+      data-testid="coach-note-today"
+    >
+      <div className="flex items-center gap-3">
+        <Avatar name={name} size={40} />
+        <div className="min-w-0 flex-1">
+          <h2 id="coach-note-title" className={SECTION_LABEL}>
+            {n.role === "trainer" ? t("trn.fromTrainer") : t("trn.fromCoach")}
+          </h2>
+          <p className="mt-0.5 truncate text-sm">
+            <span className="font-semibold">{name}</span>
+            <span className="text-muted"> · {date(n.at, { month: "short", day: "numeric" })}</span>
+          </p>
+        </div>
+      </div>
+      <p className="mt-3 text-[1.0625rem] leading-relaxed whitespace-pre-line break-words">{n.text}</p>
+      <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-3">
+        <Button kind="ghost" icon="chat" className="flex-1" onClick={() => go("trainer")}>
           {t("trn.noteOpen")}
         </Button>
         <Button
           kind="quiet"
+          icon="check"
           onClick={() => {
             haptic("tick");
             dismissNote(n);
@@ -168,7 +208,7 @@ function NoteToday({ n }: { n: ShownNote }) {
           {t("coach.gotIt")}
         </Button>
       </div>
-    </Section>
+    </section>
   );
 }
 
@@ -234,16 +274,134 @@ function NoteToClient({ clientId, saved, onChange }: { clientId: string; saved: 
   );
 }
 
+/** Season program assign + this client's month calendar (docs/decisions/coach-programs.md). */
+function ClientProgramAssign({
+  clientId,
+  assigns,
+  onChange,
+  athlete,
+}: {
+  clientId: string;
+  assigns: ProgramAssign[];
+  onChange: () => void;
+  athlete: boolean;
+}) {
+  const [open, setOpen] = useState(false);
+  const [cal, setCal] = useState(false);
+  const [programs, setPrograms] = useState<CoachProgram[] | null>(null);
+  const [note, setNote] = useState<string | null>(null);
+  const now = useNow(60_000);
+  const openOnes = assigns.filter((a) => a.status === "pending" || a.status === "active");
+  const active = openOnes.find((a) => a.status === "active") ?? openOnes[0];
+  const openAssign = () => {
+    setOpen(true);
+    void loadMine()
+      .then((m) => setPrograms(m.mine))
+      .catch(() => setPrograms([]));
+  };
+  const assignOne = async (p: CoachProgram) => {
+    try {
+      const weekdays = p.days.map((d, i) => d.weekdays ?? [[1], [2], [4], [5], [3], [6]][i] ?? [1 + (i % 5)]);
+      const r = await assignProgram(p.id, { type: "clients", ids: [clientId] }, weekdays);
+      haptic("success");
+      track("feature", { name: "trainer", detail: "assignProgram" });
+      setNote(tFor(athlete, "cpg.assignDone", { count: r.assigned.length, skip: r.skipped.length }));
+      setOpen(false);
+      onChange();
+    } catch (e) {
+      oops();
+      setNote(trainerError(e));
+    }
+  };
+  return (
+    <Section title={t("cpg.clientAssign")} icon="calendar">
+      {active && (
+        <div className="card mb-3 p-4">
+          <p className="font-semibold">{active.title}</p>
+          <p className="mt-1 text-sm text-muted">
+            {active.status === "active" && active.startedAt
+              ? t("cpg.clientFollowing", {
+                  week: Math.min(active.weeks, Math.floor((now - active.startedAt) / (7 * 86_400_000)) + 1),
+                  weeks: active.weeks,
+                })
+              : t("cpg.clientPending")}
+          </p>
+          {active.status === "active" && (
+            <Button kind="ghost" className="mt-2" onClick={() => setCal(true)}>
+              {t("cpg.assignCalendar")}
+            </Button>
+          )}
+          <ClientProgramDays assign={active} athlete={athlete} onChange={onChange} />
+        </div>
+      )}
+      {note && (
+        <p className="mb-2 text-sm text-muted" role="status">
+          {note}
+        </p>
+      )}
+      <div className="flex flex-wrap gap-2">
+        <Button kind="ghost" icon="layers" onClick={openAssign}>
+          {t("cpg.clientAssign")}
+        </Button>
+        {active && (
+          <Button
+            kind="danger"
+            onClick={() =>
+              void endProgramAssign(active.id)
+                .then(() => {
+                  haptic("toggle");
+                  setNote(t("cpg.assignTaken"));
+                  onChange();
+                })
+                .catch((e: unknown) => setNote(trainerError(e)))
+            }
+          >
+            {t("cpg.assignTakeBack")}
+          </Button>
+        )}
+      </div>
+      <Sheet open={open} onClose={() => setOpen(false)} title={t("cpg.clientAssign")}>
+        <p className="text-sm text-muted">{tFor(athlete, "cpg.assignHint")}</p>
+        {!programs ? (
+          <p className="mt-3 text-sm text-muted">…</p>
+        ) : programs.length === 0 ? (
+          <p className="mt-3 text-sm text-muted">{t("cpg.noneMineBody")}</p>
+        ) : (
+          <ul className="mt-3 space-y-2">
+            {programs.map((p) => (
+              <li key={p.id}>
+                <Button kind="ghost" className="w-full" onClick={() => void assignOne(p)}>
+                  {p.title}
+                </Button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Sheet>
+      {active && (
+        <Sheet open={cal} onClose={() => setCal(false)} title={t("cpg.cal.title")} wide>
+          <ProgramCalendar programId={active.programId} clientId={clientId} athlete={athlete} />
+        </Sheet>
+      )}
+    </Section>
+  );
+}
+
 /** The coach's routines for one client (stage 2): how each is going, take one back, or assign another. */
 function ClientPlans({
   clientId,
   plans,
   physio,
+  rehab,
+  athlete,
   onChange,
 }: {
   clientId: string;
   plans: PlanProgress[];
   physio: boolean;
+  /** Show rehab programs in the assign sheet (physio first; personal trainer after own routines; sports coach never). */
+  rehab: boolean;
+  athlete: boolean;
   onChange: () => void;
 }) {
   const saved = useApp((s) => s.profile.routines);
@@ -263,7 +421,7 @@ function ClientPlans({
       onChange();
     } catch (e) {
       oops();
-      setNote(trainerError(e));
+      setNote(trainerError(e, athlete));
     }
   };
   // Rehab protocols (2026-11-17): moving a phase sends the client that phase and takes the old one back.
@@ -285,7 +443,7 @@ function ClientPlans({
       onChange();
     } catch (e) {
       oops();
-      setNote(trainerError(e));
+      setNote(trainerError(e, athlete));
     }
   };
   const pickProtocol = (p: RehabProgram, phase: number, self: boolean) => void give(protocolRoutine(p, phase, self));
@@ -297,11 +455,11 @@ function ClientPlans({
       onChange();
     } catch (e) {
       oops();
-      setNote(trainerError(e));
+      setNote(trainerError(e, athlete));
     }
   };
   return (
-    <Section title={t("trn.plans")} icon="layers">
+    <Section title={tFor(athlete, "trn.plans")} icon="layers">
       {plans.length > 0 && (
         <ul className="card mb-3 divide-y divide-line">
           {plans.map((p) => (
@@ -349,8 +507,8 @@ function ClientPlans({
       )}
       <Sheet open={picking} onClose={() => setPicking(false)} title={t("trn.assignTitle")}>
         <PerWeekPicker value={perWeek} onChange={setPerWeek} />
-        {/* A physio sees the rehab programs first; a trainer sees their own routines first. */}
-        {physio && <RehabPrograms onPick={pickProtocol} />}
+        {/* A physio sees the rehab programs first; a trainer sees their own routines first; sports coaches never. */}
+        {rehab && physio && <RehabPrograms onPick={pickProtocol} />}
         {(physio || routines.length > 0) && <p className="mb-2 text-sm font-semibold">{t("trn.assignOwn")}</p>}
         {routines.length ? (
           <ul className="space-y-2">
@@ -380,7 +538,7 @@ function ClientPlans({
         ) : (
           <p className="text-sm text-muted">{t("trn.assignNone")}</p>
         )}
-        {!physio && (
+        {rehab && !physio && (
           <div className="mt-4">
             <RehabPrograms onPick={pickProtocol} />
           </div>
@@ -442,9 +600,11 @@ function ClientScreen({ id }: { id: string }) {
   const [saved, setSaved] = useState<Note | null>(null);
   const [body, setBody] = useState<BodyShare | null>(null);
   const [physio, setPhysio] = useState(false);
+  const [tools, setTools] = useState(() => coachTools(null));
   const [targets, setTargets] = useState<Targets | null>(null);
   const [teen, setTeen] = useState(false);
   const [checkins, setCheckins] = useState<Pick<ClientView, "checkins" | "repeat" | "forms" | "slots" | "pay" | "role">>({});
+  const [programAssigns, setProgramAssigns] = useState<ProgramAssign[]>([]);
   const [error, setError] = useState<string | null>(null);
   // Bumped after assigning or taking back a routine, to load the client again.
   const [version, setVersion] = useState(0);
@@ -456,16 +616,20 @@ function ClientScreen({ id }: { id: string }) {
       () => loadClient(id),
       (v) => {
         if (!live) return;
-        setReport(clientReport(v, Date.now()));
+        const report = clientReport(v, Date.now());
+        // Sports coaches do not take payments, so a failed charge never leads their report.
+        setReport(v.role === "coach" ? { ...report, flags: report.flags.filter((f) => f.kind !== "payFailed") } : report);
         setSaved(v.note ?? null);
         setBody(v.body ?? null);
-        // A coach who works as a physio sees pain first, and rehab programs lead the assign sheet.
+        // Role gates tools on the report (2026-11-24); physio still leads with pain and rehab.
         setPhysio(v.role === "physio");
+        setTools(coachTools(v.role ?? null));
         setTargets(v.targets ?? null);
         setTeen(v.teen === true);
         setCheckins({ checkins: v.checkins, repeat: v.repeat, forms: v.forms, slots: v.slots, pay: v.pay, role: v.role });
+        setProgramAssigns(v.programAssigns ?? []);
       },
-    ).catch((e: unknown) => live && setError(trainerError(e)));
+    ).catch((e: unknown) => live && setError(trainerError(e, useCoachNotes.getState().who.role === "coach")));
     return () => {
       live = false;
     };
@@ -491,6 +655,7 @@ function ClientScreen({ id }: { id: string }) {
       </div>
     );
   if (!report) return <ScreenHeader back={back} title={t("trn.loading")} />;
+  const athlete = checkins.role === "coach";
   const remove = async () => {
     try {
       await unlinkPerson(id);
@@ -499,18 +664,18 @@ function ClientScreen({ id }: { id: string }) {
       go("trainer");
     } catch (e) {
       oops();
-      setError(trainerError(e));
+      setError(trainerError(e, athlete));
     }
   };
   const names = report.names;
   return (
     // Desktop layout: the report flows into two columns (.desk-cols), what to do first.
     <div className="desk-cols pb-2">
-      <ScreenHeader className="desk-span" back={back} kicker={t("trn.client")} title={report.name || t("trn.noName")} />
+      <ScreenHeader className="desk-span" back={back} kicker={tFor(athlete, "trn.client")} title={report.name || t("trn.noName")} />
       <div className="desk-span mt-3">
-        <Button className="w-full" icon="chat" onClick={() => go("trainer", `${CHAT}${id}`)}>
+        <MessageButton id={id} name={report.name || t("trn.noName")} className="w-full">
           {t("trn.messageNamed", { name: report.name || t("trn.noName") })}
-        </Button>
+        </MessageButton>
       </div>
       <Section title={t("trn.todo")} icon="flag">
         <ul className="space-y-2">
@@ -525,9 +690,15 @@ function ClientScreen({ id }: { id: string }) {
           })}
         </ul>
       </Section>
-      {physio && <ClientPain name={report.name} rehab={report.rehab} names={names} />}
-      <ClientSessions client={{ id, name: report.name, since: 0 }} slots={checkins.slots ?? []} onChange={() => setVersion((n) => n + 1)} />
-      {checkins.pay && (
+      {physio && tools.rehab && <ClientPain name={report.name} rehab={report.rehab} names={names} />}
+      {tools.sessions && (
+        <ClientSessions
+          client={{ id, name: report.name, since: 0 }}
+          slots={checkins.slots ?? []}
+          onChange={() => setVersion((n) => n + 1)}
+        />
+      )}
+      {tools.pay && checkins.pay && (
         <ClientPayments
           key={checkins.pay.price?.at ?? 0}
           clientId={id}
@@ -552,6 +723,11 @@ function ClientScreen({ id }: { id: string }) {
           ))}
         </div>
       </Section>
+      {report.schedule && (
+        <Section title={t("trn.calendar.adherence")} icon="calendar">
+          <p className="card p-4 text-sm">{t("trn.calendar.adherenceLine", report.schedule)}</p>
+        </Section>
+      )}
       <Section title={t("trn.recent")} icon="clock">
         {report.sessions.length ? (
           <ul className="card divide-y divide-line">
@@ -588,27 +764,41 @@ function ClientScreen({ id }: { id: string }) {
           <p className="px-1 text-sm text-muted">{t("trn.noWorkouts")}</p>
         )}
       </Section>
-      <ClientPlans key={String(physio)} clientId={id} plans={report.plans} physio={physio} onChange={() => setVersion((n) => n + 1)} />
-      {!physio && report.rehab && <ClientPain name={report.name} rehab={report.rehab} names={names} />}
-      <ClientCheckins
+      <ClientPlans
+        key={`${physio}-${tools.rehab}`}
         clientId={id}
-        forms={checkins.forms ?? []}
-        checkins={checkins.checkins ?? []}
-        repeat={checkins.repeat ?? null}
-        teen={teen}
+        plans={report.plans}
+        physio={physio}
+        rehab={tools.rehab || checkins.role === "trainer"}
+        athlete={athlete}
         onChange={() => setVersion((n) => n + 1)}
       />
-      <CoachVideos clientId={id} name={report.name} teen={teen} />
-      <ClientTargets
-        key={targets?.at ?? 0}
-        clientId={id}
-        saved={targets}
-        body={body}
-        teen={teen}
-        name={report.name}
-        now={report.now}
-        onChange={() => setVersion((n) => n + 1)}
-      />
+      <ClientProgramAssign clientId={id} assigns={programAssigns} athlete={athlete} onChange={() => setVersion((n) => n + 1)} />
+      {/* Pain shared with a personal trainer: secondary, below plans (not for sports coaches). */}
+      {!physio && checkins.role === "trainer" && report.rehab && <ClientPain name={report.name} rehab={report.rehab} names={names} />}
+      {tools.checkins && (
+        <ClientCheckins
+          clientId={id}
+          forms={checkins.forms ?? []}
+          checkins={checkins.checkins ?? []}
+          repeat={checkins.repeat ?? null}
+          teen={teen}
+          onChange={() => setVersion((n) => n + 1)}
+        />
+      )}
+      {tools.videos && <CoachVideos clientId={id} name={report.name} teen={teen} />}
+      {tools.nutrition && (
+        <ClientTargets
+          key={targets?.at ?? 0}
+          clientId={id}
+          saved={targets}
+          body={body}
+          teen={teen}
+          name={report.name}
+          now={report.now}
+          onChange={() => setVersion((n) => n + 1)}
+        />
+      )}
       {report.readiness && <ClientReadiness name={report.name} r={report.readiness} shares={report.shares} />}
       {body && <ClientBody name={report.name} body={body} />}
       {report.prs.length > 0 && (
@@ -630,9 +820,9 @@ function ClientScreen({ id }: { id: string }) {
           ? t("trn.sharedList", { name: report.name || t("trn.noName"), list: list(report.shares.map((k) => t(KIND_WORD[k]))) })
           : t("trn.sharedNone", { name: report.name || t("trn.noName") })}
       </p>
-      <p className="mt-2 px-1 text-xs text-muted">{t("trn.whatYouSee")}</p>
+      <p className="mt-2 px-1 text-xs text-muted">{tFor(athlete, "trn.whatYouSee")}</p>
       <Button kind="danger" className="mt-4 w-full" onClick={() => void remove()}>
-        {t("trn.remove")}
+        {tFor(athlete, "trn.remove")}
       </Button>
     </div>
   );

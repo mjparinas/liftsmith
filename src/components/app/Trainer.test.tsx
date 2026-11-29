@@ -18,8 +18,12 @@ import { CoachNoteToday, Trainer } from "./Trainer";
 
 const calls: { url: string; body: unknown; auth?: string }[] = [];
 let linked = false;
+let inviteKind: "coach" | "team" | "invalid" | "offline" = "coach";
+const TEAM = { id: "t1", name: "School squad", code: "", school: "Central", coachId: "k1", coachName: "Sam", members: 2 };
 // Whether this account coaches (an invite out and a client). Client-side tests turn it off: a client sees only their coach.
 let coaching = true;
+/** The coach's How you work role; defaults to personal trainer so PT tools show in coach-side tests. */
+let coachRole: "trainer" | "coach" | "physio" | null = "trainer";
 const asClient = () => {
   linked = true;
   coaching = false;
@@ -55,13 +59,18 @@ const SLOT = { id: "s1", coachId: "k1", start: NOW + 2 * 86_400_000, minutes: 60
 /** An upcoming session for the coach's schedule (its calendar starts at this month). */
 const SOON = Date.now() + 2 * 86_400_000;
 let mySessions: { booked: unknown[]; open: unknown[] } = { booked: [], open: [] };
+/** What GET /api/teams/ answers (null: the server's plain "ok", as in most tests). */
+let teamsData: unknown = null;
+let assigns: unknown[] = [];
 const CODE = "r1~UHVzaA~bench-press.4~lateral-raise.3";
 
 beforeEach(() => {
   localStorage.clear();
   calls.length = 0;
   linked = false;
+  inviteKind = "coach";
   coaching = true;
+  coachRole = "trainer";
   assigned = [];
   note = null;
   shared = null;
@@ -69,6 +78,8 @@ beforeEach(() => {
   trainer = false;
   payOn = false;
   mySessions = { booked: [], open: [] };
+  teamsData = null;
+  assigns = [];
   const account = { token: "tok", id: "me", email: "me@example.com", providers: ["email"], via: "email" as const };
   localStorage.setItem(ACCOUNT_KEY, JSON.stringify(account));
   useAccount.setState({ account });
@@ -86,6 +97,7 @@ beforeEach(() => {
         forms: [FORM],
         checkins: answered,
         repeat: null,
+        role: coachRole,
         pay: payOn
           ? {
               account: { ready: true, currency: "cad" },
@@ -94,6 +106,23 @@ beforeEach(() => {
               payments: [],
             }
           : null,
+      });
+    if (url.startsWith("/api/programs/")) return Response.json({ mine: [], pay: { ready: false } });
+    if (url === "/api/teams/" && !body && teamsData) return Response.json(teamsData);
+    if (url.startsWith("/api/teams/?board="))
+      return Response.json({ team: TEAM, board: [{ id: "me", name: "Maya", workouts: 2, sets: 30 }] });
+    if (url === "/api/teams/" && body?.action === "chat")
+      return Response.json({
+        team: { id: "t1", name: "School squad" },
+        coach: false,
+        more: false,
+        messages: body.after
+          ? []
+          : [{ id: "tm1", name: "Sam", coach: true, at: NOW, body: "Lift at 4 tomorrow", mine: false, canDelete: false }],
+      });
+    if (url === "/api/teams/" && body?.action === "say")
+      return Response.json({
+        message: { id: "tm2", name: "Maya", coach: false, at: NOW + 1, body: body.text, mine: true, canDelete: true },
       });
     if (url === "/api/coach/?checkin=ci1") return Response.json({ checkin: CHECKIN });
     if (url === "/api/coach/?chat=k1")
@@ -112,11 +141,14 @@ beforeEach(() => {
         plans: linked ? [{ id: "p1", coachId: "k1", clientId: "me", name: "Push day", code: CODE, at: NOW }] : [],
         notes: linked ? [{ coachId: "k1", clientId: "me", text: "Deload this week.\nSleep more.", at: NOW }] : [],
         setup: { days: 3 },
+        role: coaching ? coachRole : null,
+        coach: coaching,
         targets: linked ? [{ coachId: "k1", clientId: "me", kcal: 2400, protein: 160, at: NOW }] : [],
         forms: [FORM],
         checkins: linked ? [CHECKIN] : [],
         slots: coaching ? [{ ...SLOT, coachId: "me", id: "s0", clientId: "c1", start: SOON }] : [],
         sessions: mySessions,
+        programAssigns: assigns,
         pay: payOn
           ? {
               account: { ready: true, currency: "cad" },
@@ -135,8 +167,18 @@ beforeEach(() => {
     if (body?.action === "sendForm") return Response.json({ checkin: { ...CHECKIN, clientId: body.client, coachId: "me" } });
     if (body?.action === "repeatForm") return Response.json({ repeat: body.id ? { formId: body.id, nextAt: NOW + 7 * 86_400_000 } : null });
     if (body?.action === "role") return Response.json({ role: body.role });
+    if (body?.action === "stopCoach") {
+      coaching = false;
+      coachRole = null;
+      return Response.json({ stopped: true });
+    }
     if (body?.action === "form") return Response.json({ form: { ...body.form, id: "f2", at: NOW } });
     if (body?.action === "answer") return Response.json({ checkin: { ...CHECKIN, answers: body.answers, answeredAt: NOW } });
+    if (body?.action === "preview" && inviteKind === "offline") throw new TypeError("Failed to fetch");
+    if (url === "/api/teams/" && body?.action === "preview")
+      return inviteKind === "team" ? Response.json({ team: TEAM }) : Response.json({ error: "unknown" }, { status: 400 });
+    if (url === "/api/teams/" && body?.action === "join") return Response.json({ team: TEAM });
+    if (body?.action === "preview" && inviteKind !== "coach") return Response.json({ error: "unknown" }, { status: 400 });
     if (body?.action === "preview") return Response.json({ coach: { id: "k1", name: "Sam", since: NOW } });
     if (body?.action === "join") {
       asClient();
@@ -177,7 +219,7 @@ describe("trainer mode", () => {
     coaching = false;
     const u = userEvent.setup();
     render(<Trainer />);
-    await u.type(await screen.findByLabelText(/Got a code from your coach/), "abcd-2345");
+    await u.type(await screen.findByLabelText(/Enter a coach or school team code/), "abcd-2345");
     await u.click(screen.getByRole("button", { name: "Check code" }));
     expect(await screen.findByText("Share your workouts with Sam?")).toBeInTheDocument();
     expect(screen.getByText(/Everything else stays private/)).toBeInTheDocument();
@@ -197,6 +239,49 @@ describe("trainer mode", () => {
     // The sharing lead names the coach (it showed a raw "{name}" before, 2026-11-13).
     expect(screen.getByText(/anything else you want Sam to see/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Message Sam" })).toBeInTheDocument();
+  });
+
+  it.each(["aprj-khtd", "https://www.getliftsmith.com/app/#/trainer/team.APRJKHTD"])(
+    "one input accepts a school invite %s and keeps age and consent before joining",
+    async (input) => {
+      coaching = false;
+      inviteKind = "team";
+      const u = userEvent.setup();
+      render(<Trainer />);
+      const field = await screen.findByLabelText(/Enter a coach or school team code/);
+      expect(screen.getAllByRole("textbox")).toHaveLength(1);
+      await u.type(field, input);
+      await u.click(screen.getByRole("button", { name: "Check code" }));
+      expect(await screen.findByText(/School squad/)).toBeInTheDocument();
+      expect(calls.some((c) => (c.body as { action?: string })?.action === "join")).toBe(false);
+      await u.click(screen.getByRole("button", { name: "16" }));
+      await u.click(screen.getByRole("button", { name: "Join the team" }));
+      expect(calls.find((c) => c.url === "/api/teams/" && (c.body as { action?: string })?.action === "join")).toMatchObject({
+        body: { code: "APRJKHTD", age: 16 },
+      });
+    },
+  );
+
+  it("shows one error only after neither invite type matches", async () => {
+    coaching = false;
+    inviteKind = "invalid";
+    const u = userEvent.setup();
+    render(<Trainer />);
+    await u.type(await screen.findByLabelText(/Enter a coach or school team code/), "APRJ-KHTD");
+    await u.click(screen.getByRole("button", { name: "Check code" }));
+    expect(await screen.findByText(/That code isn't right or has expired/)).toBeInTheDocument();
+    expect(calls.filter((c) => (c.body as { action?: string })?.action === "preview")).toHaveLength(2);
+  });
+
+  it("does not try a team lookup when the coach lookup loses its connection", async () => {
+    coaching = false;
+    inviteKind = "offline";
+    const u = userEvent.setup();
+    render(<Trainer />);
+    await u.type(await screen.findByLabelText(/Enter a coach or school team code/), "APRJ-KHTD");
+    await u.click(screen.getByRole("button", { name: "Check code" }));
+    await screen.findByRole("status");
+    expect(calls.filter((c) => (c.body as { action?: string })?.action === "preview")).toHaveLength(1);
   });
 
   it("an invite link fills in the code and shows whose it is", async () => {
@@ -268,8 +353,13 @@ describe("trainer mode", () => {
     expect(await screen.findByText(/Deload this week/)).toBeInTheDocument();
     unmount();
     render(<CoachNoteToday />);
-    expect(screen.getByText(/Deload this week/)).toBeInTheDocument();
-    expect(screen.getByText(/From Sam/)).toBeInTheDocument();
+    // One card: who it's from, the note and both buttons together (Melvin, 2026-11-26).
+    const card = screen.getByTestId("coach-note-today");
+    expect(card).toHaveTextContent(/Deload this week/);
+    expect(card).toHaveTextContent("From your coach");
+    expect(card).toHaveTextContent("Sam");
+    expect(within(card).getByRole("button", { name: "Open coaching" })).toBeInTheDocument();
+    expect(within(card).getByRole("button", { name: "Got it" })).toBeInTheDocument();
     await u.click(screen.getByRole("button", { name: "Got it" }));
     expect(screen.queryByText(/Deload this week/)).toBeNull();
   });
@@ -310,13 +400,14 @@ describe("pages for each side", () => {
     expect(screen.getByRole("heading", { name: "What Sam sees" })).toBeInTheDocument();
   });
 
-  it("a coach gets a page per job as tabs, and a tab replaces the page", async () => {
+  it("a personal trainer gets a page per job as tabs, and a tab replaces the page", async () => {
     const u = userEvent.setup();
     render(<Trainer />);
     const nav = await screen.findByRole("navigation", { name: "Coaching pages" });
     for (const name of ["Clients", "Messages", "Schedule", "Check-ins", "Setup"])
       expect(within(nav).getByRole("button", { name })).toBeInTheDocument();
     expect(within(nav).getByRole("button", { name: "Clients" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("heading", { name: "Your clients" })).toBeInTheDocument();
     // Sessions, setup and the forms are on their own pages, not under the client list.
     expect(screen.queryByText("New clients start with")).toBeNull();
     expect(screen.queryByRole("button", { name: "Add times" })).toBeNull();
@@ -324,13 +415,44 @@ describe("pages for each side", () => {
     expect(location.hash).toBe("#/coaching/messages");
   });
 
+  it("a sports coach leads with Programs and Athletes, without Schedule or Check-ins", async () => {
+    coachRole = "coach";
+    render(<Trainer />);
+    const nav = await screen.findByRole("navigation", { name: "Coaching pages" });
+    expect(within(nav).getByRole("button", { name: "Programs" })).toHaveAttribute("aria-current", "page");
+    expect(within(nav).getByRole("button", { name: "Athletes" })).toBeInTheDocument();
+    expect(within(nav).getByRole("button", { name: "Messages" })).toBeInTheDocument();
+    expect(within(nav).queryByRole("button", { name: "Schedule" })).toBeNull();
+    expect(within(nav).queryByRole("button", { name: "Check-ins" })).toBeNull();
+    expect(within(nav).queryByRole("button", { name: "Payments" })).toBeNull();
+  });
+
+  it("a sports coach's list says athletes", async () => {
+    coachRole = "coach";
+    render(<Trainer arg="clients" />);
+    expect(await screen.findByRole("heading", { name: "Your athletes" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Invite athletes" })).toBeInTheDocument();
+    expect(screen.queryByText("Your clients")).toBeNull();
+    expect(screen.queryByText("Invite clients")).toBeNull();
+  });
+
+  it("a sports coach's report says athlete", async () => {
+    coachRole = "coach";
+    render(<Trainer arg="c.c1" />);
+    expect(await screen.findByText("Athlete")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Routines for this athlete" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Remove athlete" })).toBeInTheDocument();
+    expect(screen.queryByText("Remove client")).toBeNull();
+  });
+
   it("someone new to coaching picks a side first", async () => {
     coaching = false;
+    coachRole = null;
     render(<Trainer />);
     expect(await screen.findByText("How will you use coaching?")).toBeInTheDocument();
     expect(screen.getByText("I train with a coach")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /I coach clients/ })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /I coach a high school team/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /I'm a personal trainer/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /I'm a coach/ })).toBeInTheDocument();
   });
 
   it("signed out, a coach's code waits through signing in or making an account", () => {
@@ -643,6 +765,14 @@ describe("personal trainer or coach", () => {
     expect(screen.queryByText("I coach as")).not.toBeInTheDocument();
   });
 
+  it("a coach, trainer or physio can stop coaching", async () => {
+    const u = userEvent.setup();
+    vi.spyOn(window, "confirm").mockReturnValue(true);
+    render(<Trainer arg="setup" />);
+    await u.click(await screen.findByRole("button", { name: "Stop coaching" }));
+    expect(calls.find((c) => (c.body as { action?: string })?.action === "stopCoach")).toBeDefined();
+  });
+
   it("a client with a personal trainer sees the word trainer", async () => {
     asClient();
     trainer = true;
@@ -747,5 +877,98 @@ describe("client payments", () => {
     await u.click(await screen.findByRole("button", { name: /Pay for a session/ }));
     expect(calls.find((c) => (c.body as { action?: string })?.action === "payCheckout")).toMatchObject({ body: { id: "k1" } });
     expect(open).toHaveBeenCalledWith("https://checkout.stripe.com/c/x", "_blank", "noopener");
+  });
+});
+
+describe("My team (school team athletes)", () => {
+  const ATHLETE_TEAMS = {
+    school: null,
+    codeSent: false,
+    teams: [],
+    joined: [{ ...TEAM, coachName: "Sam" }],
+    members: {},
+    live: {},
+    invites: [],
+    invited: {},
+    chatUnread: { t1: 3 },
+  };
+  const ASSIGN = {
+    id: "a1",
+    coachId: "k1",
+    clientId: "me",
+    programId: "p1",
+    teamId: "t1",
+    title: "Preseason strength",
+    weeks: 6,
+    days: [{ name: "Day A", code: CODE, weekdays: [1] }],
+    status: "pending",
+    createdAt: NOW,
+    acceptedAt: null,
+    startedAt: null,
+    endedAt: null,
+  };
+
+  it("an athlete sees their team, coach, programs and chats, and never the coach's tabs", async () => {
+    asClient();
+    // A role left on the account (a stray tap on the first page) doesn't turn an athlete into a coach.
+    coachRole = "coach";
+    teamsData = ATHLETE_TEAMS;
+    assigns = [ASSIGN];
+    render(<Trainer arg="programs" />);
+    expect(await screen.findByRole("heading", { level: 1, name: "My team" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "School squad" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Team chat" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Message Sam" })).toBeInTheDocument();
+    expect(screen.getByText("Preseason strength")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Follow this program" })).toBeInTheDocument();
+    expect(await screen.findByText("Maya")).toBeInTheDocument();
+    expect(screen.queryByRole("navigation", { name: /pages/i })).toBeNull();
+    for (const tab of ["Programs", "Athletes", "Setup", "Clients"]) expect(screen.queryByRole("button", { name: tab })).toBeNull();
+    // Only a coach adds another coach or team, and a team coach is never offered the cycle (Melvin, 2026-11-25).
+    expect(screen.queryByRole("button", { name: "Add a coach or team" })).toBeNull();
+    expect(screen.queryByText("Share your cycle with Sam")).toBeNull();
+  });
+
+  it("an athlete a coach added joins with their age, no code needed", async () => {
+    asClient();
+    teamsData = { ...ATHLETE_TEAMS, joined: [], invites: [{ ...TEAM, coachName: "Sam" }], chatUnread: {} };
+    const u = userEvent.setup();
+    render(<Trainer />);
+    expect(await screen.findByText("Sam added you to School squad")).toBeInTheDocument();
+    await u.click(screen.getByRole("button", { name: "15" }));
+    await u.click(screen.getByRole("button", { name: "Join the team" }));
+    expect(calls.find((c) => (c.body as { action?: string })?.action === "accept")).toMatchObject({ body: { team: "t1", age: 15 } });
+  });
+
+  it("the team chat shows the coach marked and sends a message", async () => {
+    asClient();
+    const u = userEvent.setup();
+    render(<Trainer arg="tc.t1" />);
+    expect(await screen.findByText("Lift at 4 tomorrow")).toBeInTheDocument();
+    expect(screen.getByText("Coach")).toBeInTheDocument();
+    await u.type(screen.getByLabelText("Message the team"), "On my way");
+    await u.click(screen.getByRole("button", { name: "Send" }));
+    expect(await screen.findByText("On my way")).toBeInTheDocument();
+    expect(calls.find((c) => (c.body as { action?: string })?.action === "say")).toMatchObject({ body: { team: "t1", text: "On my way" } });
+  });
+
+  it("on a phone, Team chat and Message open in a sheet over My team, not a new screen", async () => {
+    asClient();
+    teamsData = ATHLETE_TEAMS;
+    const u = userEvent.setup();
+    render(<Trainer arg="programs" />);
+    await u.click(await screen.findByRole("button", { name: "Team chat" }));
+    const sheet = await screen.findByRole("dialog", { name: "School squad" });
+    expect(await within(sheet).findByText("Lift at 4 tomorrow")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "My team" })).toBeInTheDocument();
+    await u.click(within(sheet).getByRole("button", { name: /Close/ }));
+    await u.click(screen.getByRole("button", { name: "Message Sam" }));
+    expect(await screen.findByRole("dialog", { name: "Sam" })).toBeInTheDocument();
+  });
+
+  it("a team link opened signed out keeps the team code for after signing in", () => {
+    useAccount.setState({ account: null });
+    render(<Trainer arg="team.APRJKHTD" />);
+    expect(localStorage.getItem("liftsmith.coachInvite")).toBe("team.APRJKHTD");
   });
 });

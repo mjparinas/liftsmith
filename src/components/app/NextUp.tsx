@@ -3,7 +3,9 @@
 import { useMemo, type CSSProperties } from "react";
 
 import { SECTION_LABEL } from "@/components/titles";
+import { track } from "@/lib/analytics";
 import { clockTime, date, inSentence, list, t } from "@/lib/i18n";
+import { haptic, sound } from "@/lib/juice";
 import { nextUp } from "@/lib/nextUp";
 import { useApp } from "@/lib/store";
 import { MUSCLE_LABEL, type Muscle } from "@/lib/types";
@@ -11,17 +13,34 @@ import { useNow } from "@/lib/useNow";
 
 import { Icon } from "./icons";
 import { HUE } from "./theme";
+import { Button } from "./ui";
 
 /**
  * "What's next" on the workout summary (polish pass, Melvin 2026-11-10): the next training day and why
- * the next plan will look the way it does, from the recovery model run forward to that day.
+ * the next plan will look the way it does, from the recovery model run forward to that day, plus a one-tap
+ * pre-commitment lock-in (habits.ts, Melvin 2026-11-28).
  */
 export function NextUpCard({ sessionId }: { sessionId: string }) {
-  const { events, profile } = useApp();
+  const { events, profile, setProfile } = useApp();
   const now = useNow(60_000);
   const n = useMemo(() => nextUp(events, sessionId, profile, now), [events, sessionId, profile, now]);
   if (!n) return null;
   const d = new Date(n.at);
+  const day = date(d, { weekday: "long" });
+  const time = clockTime(d.getHours(), d.getMinutes());
+  const locked = profile.nextCommit?.at === n.at;
+  const toggleCommit = () => {
+    if (locked) {
+      haptic("tick");
+      sound.tick();
+      setProfile({ nextCommit: undefined });
+    } else {
+      haptic("success");
+      sound.tick();
+      setProfile({ nextCommit: { at: n.at, setAt: Date.now() } });
+      track("feature", { name: "next_commit" });
+    }
+  };
   // Mid-sentence muscle names in lower case ("Chest and quads will be fresh"), the first one capitalised.
   const muscles = (ms: readonly Muscle[]) => {
     const text = list(ms.map((m) => inSentence(MUSCLE_LABEL[m], true)));
@@ -45,16 +64,26 @@ export function NextUpCard({ sessionId }: { sessionId: string }) {
       >
         <Icon name="calendar" size={20} />
       </span>
-      <div className="min-w-0">
+      <div className="min-w-0 flex-1">
         <h2 className={SECTION_LABEL}>{t("pol.next.title")}</h2>
-        <p className="mt-0.5 font-semibold">
-          {t("pol.next.when", { day: date(d, { weekday: "long" }), time: clockTime(d.getHours(), d.getMinutes()) })}
-        </p>
+        <p className="mt-0.5 font-semibold">{t("pol.next.when", { day, time })}</p>
         {lines.map((l) => (
           <p key={l} className="mt-1 text-sm text-muted">
             {l}
           </p>
         ))}
+        <div className="mt-3">
+          <Button
+            kind={locked ? "quiet" : "ghost"}
+            icon={locked ? "check" : "calendar"}
+            className="py-2 text-sm"
+            aria-pressed={locked}
+            onClick={toggleCommit}
+            data-testid="next-up-commit"
+          >
+            {locked ? t("hb.commit.locked", { day, time }) : t("hb.commit.lock", { day, time })}
+          </Button>
+        </div>
       </div>
     </section>
   );

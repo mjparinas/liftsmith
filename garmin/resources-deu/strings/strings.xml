@@ -6,4 +6,14 @@
     <string id="Bpm">$1$ S/min</string>
     <string id="HintLog">START: Satz eintragen</string>
     <string id="HintAdd">DOWN: +30 s</string>
+    <string id="TodayNone" scope="glance">Öffne Liftsmith auf deinem Handy für den heutigen Plan.</string>
+    <string id="HintRate">MENU: Bewerten</string>
+    <string id="HintLogTaken">START: Eintragen · UP: Belegt</string>
+    <string id="HintAddTaken">DOWN: +30 s · UP: Belegt</string>
+    <string id="HintStartWatch">START: Auf der Uhr starten</string>
+    <string id="HintFinish">START: Beenden</string>
+    <string id="OnWatch">Ohne Handy · BACK: Beenden</string>
+    <string id="FinishAsk">Beenden und fürs Handy speichern?</string>
+    <string id="SavedForPhone">Auf der Uhr gespeichert. Es geht aufs Handy, sobald beide wieder beisammen sind.</string>
+    <string id="HintTimer">START: $1$</string>
 </strings>

@@ -29,6 +29,30 @@ async function plan(sql: string): Promise<string[]> {
 
 const CASES: { name: string; sql: string; uses: string[]; noScan: string[] }[] = [
   {
+    name: "season programs: client's pending/active assigns (coachProgramAssign.ts assignsForClient)",
+    sql: "SELECT * FROM coach_program_assigns WHERE client_id = ? AND status IN ('pending', 'active') ORDER BY created_at DESC",
+    uses: ["coach_program_assigns_client"],
+    noScan: ["coach_program_assigns"],
+  },
+  {
+    name: "season programs: coach's program cohort (coachProgramAssign.ts assignsForProgram)",
+    sql: "SELECT * FROM coach_program_assigns WHERE coach_id = ? AND program_id = ? AND status IN ('pending', 'active') ORDER BY created_at DESC",
+    uses: ["coach_program_assigns_coach"],
+    noScan: ["coach_program_assigns"],
+  },
+  {
+    name: "season programs: team assigns (coachProgramAssign.ts assignsForTeam)",
+    sql: "SELECT * FROM coach_program_assigns WHERE coach_id = ? AND team_id = ? AND status IN ('pending', 'active') ORDER BY created_at DESC",
+    uses: ["coach_program_assigns_team"],
+    noScan: ["coach_program_assigns"],
+  },
+  {
+    name: "season programs: open assigns for a pair (coachProgramAssign.ts endOpen)",
+    sql: "SELECT id, title FROM coach_program_assigns WHERE coach_id = ? AND client_id = ? AND status IN ('pending', 'active')",
+    uses: ["coach_program_assigns_pair"],
+    noScan: ["coach_program_assigns"],
+  },
+  {
     name: "gym imports: map gyms staff deleted (gymPlaces.ts deletedRefs)",
     sql: "SELECT source_ref FROM gym_places_deleted WHERE source_ref IN (?, ?, ?)",
     uses: ["sqlite_autoindex_gym_places_deleted_1"],
@@ -419,6 +443,72 @@ const CASES: { name: string; sql: string; uses: string[]; noScan: string[] }[] =
     noScan: ["library_saves"],
   },
   {
+    name: "my team: a team's chat page (teamChat.ts teamChat)",
+    sql: "SELECT id, account_id, created_at, body FROM team_messages WHERE team_id = ? AND created_at < ? ORDER BY created_at DESC LIMIT 50",
+    uses: ["team_messages_team"],
+    noScan: ["team_messages"],
+  },
+  {
+    name: "my team: unread team chat (teamChat.ts teamChatUnread)",
+    sql: "SELECT COUNT(*) AS n FROM (SELECT account_id FROM team_messages WHERE team_id = ? AND created_at > ? LIMIT 100) WHERE account_id != ?",
+    uses: ["team_messages_team"],
+    noScan: ["team_messages"],
+  },
+  {
+    name: "my team: a lifter's chat reads (teamChat.ts teamChatUnread)",
+    sql: "SELECT team_id, read_at FROM team_chat_reads WHERE account_id = ?",
+    uses: ["team_chat_reads_account"],
+    noScan: ["team_chat_reads"],
+  },
+  {
+    name: "my team: teams a coach asked a lifter to join (teams.ts teamsOverview)",
+    sql: "SELECT t.* FROM team_invites ti JOIN teams t ON t.id = ti.team_id WHERE ti.account_id = ? ORDER BY ti.created_at",
+    uses: ["team_invites_account"],
+    noScan: ["team_invites"],
+  },
+  {
+    name: "my team: who a team is waiting on (teams.ts teamsOverview)",
+    sql: "SELECT account_id, created_at FROM team_invites WHERE team_id = ? ORDER BY created_at",
+    uses: ["sqlite_autoindex_team_invites_1"],
+    noScan: ["team_invites"],
+  },
+  {
+    name: "my team: who left a team, for adding back (teams.ts teamsOverview)",
+    sql: "SELECT account_id, left_at FROM team_left WHERE team_id = ? ORDER BY left_at DESC LIMIT 50",
+    uses: ["sqlite_autoindex_team_left_1"],
+    noScan: ["team_left"],
+  },
+  {
+    name: "my team: did this athlete leave this team (teams.ts inviteToTeam)",
+    sql: "SELECT COUNT(*) AS n FROM team_left WHERE team_id = ? AND account_id = ?",
+    uses: ["sqlite_autoindex_team_left_1"],
+    noScan: ["team_left"],
+  },
+  {
+    name: "my team: an account's leavings, on delete (teams.ts teamDeletes)",
+    sql: "DELETE FROM team_left WHERE account_id = ?",
+    uses: ["team_left_account"],
+    noScan: ["team_left"],
+  },
+  {
+    name: "my team: a team's assistant coaches (teams.ts assistantsOf)",
+    sql: "SELECT assistant_id FROM coach_calendar_access WHERE owner_id = ? AND scope = ? AND assistant_id IS NOT NULL",
+    uses: ["coach_calendar_access_owner"],
+    noScan: ["coach_calendar_access"],
+  },
+  {
+    name: "team chat: writers' avatars (teamChat.ts avatarsOf)",
+    sql: "SELECT account_id, avatar FROM social_profiles WHERE account_id IN (?, ?)",
+    uses: ["sqlite_autoindex_social_profiles_1"],
+    noScan: ["social_profiles"],
+  },
+  {
+    name: "coach sharing: is this client on the coach's team (coach.ts onCoachTeam)",
+    sql: "SELECT COUNT(*) AS n FROM team_members tm JOIN teams t ON t.id = tm.team_id WHERE tm.account_id = ? AND t.coach_id = ?",
+    uses: ["team_members_account"],
+    noScan: ["team_members"],
+  },
+  {
     name: "team sessions: a session's sets (teamSessions.ts pushSession, liveBoard)",
     sql: "SELECT athlete_id, exercise_id, COUNT(*) AS c FROM team_session_sets WHERE session_id = ? AND reps > 0 GROUP BY athlete_id, exercise_id",
     uses: ["sqlite_autoindex_team_session_sets_1"],
@@ -459,6 +549,48 @@ const CASES: { name: string; sql: string; uses: string[]; noScan: string[] }[] =
     sql: "DELETE FROM team_session_sets WHERE athlete_id = ?",
     uses: ["team_session_sets_athlete"],
     noScan: ["team_session_sets"],
+  },
+  {
+    name: "pins: sends cut short, every two hours (pins.ts postDue)",
+    sql: "UPDATE pins SET status = 'failed', error = '', updated_at = ? WHERE status = 'posting' AND updated_at < ?",
+    uses: ["pins_updated"],
+    noScan: ["pins"],
+  },
+  {
+    name: "pins: videos Pinterest is processing (pins.ts postDue)",
+    sql: "SELECT id FROM pins WHERE status = 'processing' ORDER BY created_at LIMIT 5",
+    uses: ["pins_status"],
+    noScan: ["pins"],
+  },
+  {
+    name: "pins: what went out in the last day (pins.ts postDue)",
+    sql: "SELECT kind, posted_at FROM pins WHERE posted_at > ? ORDER BY posted_at DESC",
+    uses: ["pins_posted"],
+    noScan: ["pins"],
+  },
+  {
+    name: "pins: the last pin posted (pins.ts postDue)",
+    sql: "SELECT kind FROM pins WHERE posted_at IS NOT NULL ORDER BY posted_at DESC LIMIT 1",
+    uses: ["pins_posted"],
+    noScan: ["pins"],
+  },
+  {
+    name: "pins: the queue, oldest first (pins.ts postDue)",
+    sql: "SELECT id FROM pins WHERE status = 'ready' ORDER BY created_at, id LIMIT 20",
+    uses: ["pins_status"],
+    noScan: ["pins"],
+  },
+  {
+    name: "pins: an exercise made again (pins.ts addMade)",
+    sql: "SELECT media_url, cover_url, status FROM pins WHERE exercise = ?",
+    uses: ["pins_exercise"],
+    noScan: ["pins"],
+  },
+  {
+    name: "pins: waiting to post (pins.ts queuedCount)",
+    sql: "SELECT COUNT(*) AS n FROM pins WHERE status IN ('review', 'ready')",
+    uses: ["USING COVERING INDEX pins_"],
+    noScan: ["pins"],
   },
 ];
 

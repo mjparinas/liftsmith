@@ -14,12 +14,15 @@ import { checkinFlags, type Checkin, type CheckinFlag, type Form, type Repeat } 
 import { coachCode, coachSignup, saveCoachSignup } from "./coachInvite";
 import type { ClientPay, OverviewPay } from "./coachPay";
 import type { ClientLimits, CoachTier } from "./coachPlans";
+import type { ProgramAssign } from "./coachProgramAssign";
+import { clearScheduleCache, setScheduleCache, type ScheduleCell } from "./coachSchedule";
 import type { Shown, Status } from "./coachStatus";
 import { cycleState } from "./cycle";
+import { dayKey as calendarDay } from "./dashboard";
 import { derive, weekOf, type Pr, type SessionSummary } from "./derive";
 import { EXERCISE_BY_ID } from "./exercises";
 import { targetFor, trainedDays } from "./foodTargets";
-import { t } from "./i18n";
+import { t, tFor } from "./i18n";
 import { injuries, PART_LABEL } from "./injury";
 import { stalls, type Stall } from "./insights";
 import { track } from "./net";
@@ -29,6 +32,7 @@ import { gradedSet } from "./progression";
 import { phaseTitle } from "./rehab";
 import { areaInjuries, phaseCheck, phaseTo, sessionPhase, type PhaseCheck } from "./rehabPhases";
 import { decodeRoutine } from "./routineShare";
+import { pickCell, scheduleRoutineId } from "./scheduleDays";
 import { APP_PATH, SITE_URL } from "./site";
 import type { StickerId } from "./stickers";
 import {
@@ -81,11 +85,14 @@ export interface Note {
   at: number;
 }
 export interface Overview {
+  schedule?: ScheduleCell[];
   invite: Invite | null;
   clients: Person[];
   coaches: Person[];
   /** Routines this lifter's coaches gave them. */
   plans: Plan[];
+  /** Season programs this lifter's coaches assigned (pending or active). */
+  programAssigns?: ProgramAssign[];
   /** Notes this lifter's coaches left them, newest first. */
   notes?: Note[];
   /** What this coach's new clients start setup with. */
@@ -108,6 +115,8 @@ export interface Overview {
   targets?: Targets[];
   /** Form videos and notes on them waiting for this account (formVideos.ts), counted with unread messages. */
   videos?: number;
+  /** Unread team chat messages on the school teams this account coaches or is on (teamChat.ts), counted with messages. */
+  teamChat?: number;
   /** This coach's check-in forms, and the check-ins waiting for this lifter to answer. */
   forms?: Form[];
   checkins?: Checkin[];
@@ -198,11 +207,14 @@ export interface Targets {
   at: number;
 }
 export interface ClientView {
+  schedule?: ScheduleCell[];
   name: string;
   daysPerWeek: number | null;
   events: unknown[];
   /** Routines this coach gave the client. */
   plans: Plan[];
+  /** Season programs this coach assigned to the client. */
+  programAssigns?: ProgramAssign[];
   /** This coach's note to the client. */
   note?: Note | null;
   /** The client's body data, when they share it. */
@@ -240,7 +252,11 @@ function token(): string {
   return a.token;
 }
 
-export const loadOverview = async () => api<Overview>("/api/coach/", { token: token() });
+/** The required lists are always there, even from an older server or a cached copy that lacks one, so no screen reads `.length` of nothing. */
+export const loadOverview = async () => {
+  const o = await api<Overview>("/api/coach/", { token: token() });
+  return { ...o, clients: o.clients ?? [], coaches: o.coaches ?? [], plans: o.plans ?? [] };
+};
 export const loadClient = async (id: string) => api<ClientView>(`/api/coach/?client=${encodeURIComponent(id)}`, { token: token() });
 /** A fresh invite. The first one from a coach who came in through the coaches page says so, for the admin panel's counts. */
 export async function newInvite(): Promise<Invite> {
@@ -330,6 +346,8 @@ export function sharedWith(o: Pick<Overview, "shared" | "bodyShared" | "painShar
 }
 export const saveRole = async (role: Role) =>
   (await api<{ role: Role | null }>("/api/coach/", { token: token(), body: { action: "role", role } })).role;
+export const stopCoaching = async () =>
+  void (await api<{ stopped: boolean }>("/api/coach/", { token: token(), body: { action: "stopCoach" } }));
 /** "Your trainer" when every coach a lifter has is a personal trainer, else "Your coach". */
 export const trainersOnly = (people: readonly Pick<Person, "role">[]) => people.length > 0 && people.every((p) => p.role === "trainer");
 export const setCoachAlerts = async (on: boolean) =>
@@ -344,19 +362,25 @@ export const showCode = (code: string) => (code.length === 8 ? `${code.slice(0, 
 /** The link a coach sends: it opens Coaching in the app with the code filled in. */
 export const inviteUrl = (code: string, base = SITE_URL) => `${base.replace(/\/$/, "")}${APP_PATH}#/trainer/${code}`;
 /** The code in a pasted invite link, or the typed code itself, tidied. Empty when it can't be one. */
-export const codeFrom = (text: string) => coachCode(text);
+/** A coach's code (a team's link is not one: Trainer.tsx reads those itself). */
+export const codeFrom = (text: string) => {
+  const c = coachCode(text);
+  return c.startsWith("team.") ? "" : c;
+};
 
-export function trainerError(e: unknown): string {
+/** `athlete` is a sports coach's wording (client for a personal trainer or physio). */
+export function trainerError(e: unknown, athlete = false): string {
   if (e instanceof AuthError) {
     if (e.message === "offline") return t("trn.err.offline");
     if (e.message === "slow") return t("trn.err.slow");
     if (e.message === "unknown") return t("trn.err.unknown");
-    if (e.message === "self") return t("trn.err.self");
+    if (e.message === "self") return tFor(athlete, "trn.err.self");
     if (e.message === "full") return t("trn.err.full");
     if (e.message === "coachFull") return t("trn.err.coachFull");
+    if (e.message === "plansFull") return tFor(athlete, "trn.err.plansFull");
     if (e.message === "taken") return t("trn.err.taken");
     if (e.message === "slotsFull") return t("trn.err.slotsFull");
-    if (e.message === "gone") return t("trn.err.gone");
+    if (e.message === "gone") return tFor(athlete, "trn.err.gone");
   }
   return t("trn.err.failed");
 }
@@ -666,6 +690,7 @@ export interface Report {
   lastAt: number | null;
   /** The last 10 workouts, newest first. */
   sessions: SessionSummary[];
+  schedule?: { completed: number; unlogged: number; trainedOnRest: number };
   /** New bests in the last 30 days, newest first. */
   prs: Pr[];
   stalls: Stall[];
@@ -750,6 +775,19 @@ export function clientReport(view: ClientView, now: number): Report {
     if (!flags.some((f) => f.kind !== "prs") && goal) flags.push({ kind: "onTrack", done: weeks[3]!.count, goal });
   }
   const recent = sessions.slice(0, 10);
+  const cells = view.schedule ?? [];
+  const dates = [...new Set(cells.map((d) => d.date))].filter((day) => day < calendarDay(now));
+  const finished = new Set(events.flatMap((e) => (e.type === "sessionEnd" ? [e.sessionId] : [])));
+  const done = new Set(events.flatMap((e) => (e.type === "sessionStart" && e.routine && finished.has(e.sessionId) ? [e.routine] : [])));
+  const trainedDays = new Set(sessions.map((s) => calendarDay(s.start)));
+  const schedule = { completed: 0, unlogged: 0, trainedOnRest: 0 };
+  for (const day of dates) {
+    const cell = pickCell(cells, day);
+    if (cell?.kind === "workout") {
+      if (done.has(scheduleRoutineId(cell))) schedule.completed++;
+      else schedule.unlogged++;
+    } else if (cell?.kind === "rest" && trainedDays.has(day)) schedule.trainedOnRest++;
+  }
   return {
     name: view.name,
     now,
@@ -757,6 +795,7 @@ export function clientReport(view: ClientView, now: number): Report {
     weeks,
     lastAt,
     sessions: recent,
+    ...(dates.length ? { schedule } : {}),
     prs,
     stalls: stalled,
     flags,
@@ -981,6 +1020,8 @@ const PLANS = "liftsmith.coachPlans";
 const PLANS_SEEN = "liftsmith.coachPlans.seen";
 const PLANS_READY = "liftsmith.coachPlans.ready";
 const PLANS_ENDED = "liftsmith.coachPlans.ended";
+const PROGRAM_ASSIGNS = "liftsmith.coachProgramAssigns";
+const PROGRAM_ASSIGNS_SEEN = "liftsmith.coachProgramAssigns.seen";
 const NOBODY: Who = { coaches: [], clients: 0 };
 /** At most one look a quarter of an hour, on open and on return to the app (like Health imports). */
 const EVERY = 15 * 60_000;
@@ -1004,6 +1045,8 @@ interface NotesState {
   checkins: (Checkin & { coach: string })[];
   /** Form videos and notes on them waiting for this account (formVideo.ts): counted with unread messages. */
   videos: number;
+  /** Unread team chat messages (teamChat.ts): counted with unread messages. */
+  teamChat: number;
   /** Sessions this lifter booked with a coach, for Today. */
   sessions: (Slot & { coach: string })[];
   /** The newest daily nutrition targets from a coach, with the coach's name, for coach's notes and Health. */
@@ -1011,20 +1054,29 @@ interface NotesState {
   /** Notes "Got it" hid, as coachId:at, so an edited note shows again. */
   seen: string[];
   /**
-   * This account coaches (picked a role, has an invite out or a client) or is coached: the desktop sidebar shows
-   * Coaching only then (docs/decisions/desktop-layout.md). Kept on the device so it shows before the first load.
+   * This account coaches (picked a role, has an invite out or a client) or is coached. The sidebar uses `who.role`
+   * instead (docs/decisions/desktop-layout.md). Kept on the device so it shows before the first load.
    */
   coaching: boolean;
   /** Who this lifter trains with and how many clients they coach, for the badge by their name (coachBadge). */
   who: Who;
   /** Programs this lifter's coaches sent, with the coach's name and role, for Today's "save it" card (2026-11-15). */
   plans: ShownPlan[];
+  /** Season programs assigned to this lifter, with the coach's name. */
+  programAssigns: ShownProgramAssign[];
+  /** Season assigns "Not now" hid on Today, by id. */
+  programAssignsSeen: string[];
   /** Plans "Not now" hid on Today, by id. */
   plansSeen: string[];
   /** An overview has loaded, so a missing plan id is really gone and not just "not fetched yet". */
   plansReady: boolean;
   /** Plan ids the lifter already answered on the "taken back" card (stop or keep). */
   plansEnded: string[];
+}
+/** A season program assign with who sent it. */
+export interface ShownProgramAssign extends ProgramAssign {
+  coach: string;
+  role?: Role;
 }
 /** A program from a coach, with who sent it. */
 export interface ShownPlan extends Plan {
@@ -1040,6 +1092,11 @@ export interface Who {
    * `clients` still says so once someone has joined.
    */
   self?: boolean;
+  /**
+   * How you work, for the sidebar and the Settings row (2026-11-24). Missing on a cache from before that, until the
+   * next overview.
+   */
+  role?: Role | null;
 }
 
 function readJson<T>(key: string, fallback: T): T {
@@ -1063,12 +1120,15 @@ export const useCoachNotes = create<NotesState>(() => ({
   unread: [],
   checkins: [],
   videos: 0,
+  teamChat: 0,
   sessions: [],
   targets: typeof window === "undefined" ? null : readJson<(Targets & { coach: string }) | null>(TARGETS, null),
   seen: typeof window === "undefined" ? [] : readJson<string[]>(SEEN, []),
   coaching: typeof window === "undefined" ? false : readJson<boolean>(COACHING, false),
   who: typeof window === "undefined" ? NOBODY : readJson<Who>(WHO, NOBODY),
   plans: typeof window === "undefined" ? [] : readJson<ShownPlan[]>(PLANS, []),
+  programAssigns: typeof window === "undefined" ? [] : readJson<ShownProgramAssign[]>(PROGRAM_ASSIGNS, []),
+  programAssignsSeen: typeof window === "undefined" ? [] : readJson<string[]>(PROGRAM_ASSIGNS_SEEN, []),
   plansSeen: typeof window === "undefined" ? [] : readJson<string[]>(PLANS_SEEN, []),
   plansReady: typeof window === "undefined" ? false : readJson<boolean>(PLANS_READY, false),
   plansEnded: typeof window === "undefined" ? [] : readJson<string[]>(PLANS_ENDED, []),
@@ -1092,8 +1152,26 @@ export function shownNotes(o: Pick<Overview, "notes" | "coaches">): ShownNote[] 
 /** Keeps the latest notes for Today (Coaching calls it with what it loaded, so both agree). */
 export function keepNotes(
   o: Pick<Overview, "notes" | "coaches"> &
-    Partial<Pick<Overview, "clients" | "unread" | "targets" | "checkins" | "sessions" | "invite" | "role" | "coach" | "plans" | "videos">>,
+    Partial<
+      Pick<
+        Overview,
+        | "clients"
+        | "unread"
+        | "targets"
+        | "checkins"
+        | "sessions"
+        | "invite"
+        | "role"
+        | "coach"
+        | "plans"
+        | "programAssigns"
+        | "videos"
+        | "teamChat"
+        | "schedule"
+      >
+    >,
 ): void {
+  if (o.schedule) setScheduleCache(o.schedule);
   const notes = shownNotes(o);
   const coaching = usesCoaching(o);
   writeJson(COACHING, coaching);
@@ -1111,15 +1189,41 @@ export function keepNotes(
     coaches: o.coaches.map((c) => ({ id: c.id, name: c.name, ...(c.role ? { role: c.role } : {}) })),
     clients: o.clients?.length ?? 0,
     self: !!(o.coach || o.invite || (o.clients?.length ?? 0) > 0 || o.role),
+    role: o.role ?? null,
   };
   writeJson(WHO, who);
   const plans: ShownPlan[] = (o.plans ?? []).map((p) => {
     const c = o.coaches.find((x) => x.id === p.coachId);
     return { ...p, coach: c?.name ?? "", ...(c?.role ? { role: c.role } : {}) };
   });
+  const programAssigns: ShownProgramAssign[] = (o.programAssigns ?? []).map((p) => {
+    const c = o.coaches.find((x) => x.id === p.coachId);
+    return { ...p, coach: c?.name ?? "", ...(c?.role ? { role: c.role } : {}) };
+  });
   writeJson(PLANS, plans);
+  writeJson(PROGRAM_ASSIGNS, programAssigns);
   writeJson(PLANS_READY, true);
-  useCoachNotes.setState({ notes, unread, targets, checkins, sessions, coaching, who, plans, videos: o.videos ?? 0, plansReady: true });
+  useCoachNotes.setState({
+    notes,
+    unread,
+    targets,
+    checkins,
+    sessions,
+    coaching,
+    who,
+    plans,
+    programAssigns,
+    videos: o.videos ?? 0,
+    teamChat: o.teamChat ?? 0,
+    plansReady: true,
+  });
+}
+
+/** "Not now" on Today's season program card. */
+export function dismissProgramAssign(id: string): void {
+  const programAssignsSeen = [...useCoachNotes.getState().programAssignsSeen.filter((x) => x !== id), id].slice(-50);
+  writeJson(PROGRAM_ASSIGNS_SEEN, programAssignsSeen);
+  useCoachNotes.setState({ programAssignsSeen });
 }
 
 /**
@@ -1156,7 +1260,8 @@ export function dismissPlan(id: string): void {
 }
 
 /** Everything waiting in coaching: unread messages, plus form videos and their notes. */
-export const coachWaiting = (s: Pick<NotesState, "unread" | "videos">) => s.unread.reduce((n, u) => n + u.count, 0) + (s.videos || 0);
+export const coachWaiting = (s: Pick<NotesState, "unread" | "videos" | "teamChat">) =>
+  s.unread.reduce((n, u) => n + u.count, 0) + (s.videos || 0) + (s.teamChat || 0);
 
 /** A form video or its notes were opened here: that many fewer wait, until the next load says otherwise. */
 export function videosSeen(n: number): void {
@@ -1189,16 +1294,18 @@ export function coachBadge(who: Who): string | null {
         ? t("trn.badge.physio", { name })
         : t("trn.badge.coach", { name });
   }
-  return who.clients > 0 ? t("trn.badge.coaching", { count: who.clients }) : null;
+  return who.clients > 0 ? tFor(who.role === "coach", "trn.badge.coaching", { count: who.clients }) : null;
 }
 
 let lastLook = 0;
 /** Signed in: looks for new notes from the lifter's coaches, at most every 15 minutes. Quiet on any failure. */
 export async function refreshCoachNotes(now = Date.now(), force = false): Promise<void> {
-  if (!readAccount() || (!force && now - lastLook < EVERY)) return;
+  const account = readAccount();
+  if (!account || (!force && now - lastLook < EVERY)) return;
   lastLook = now;
   try {
-    keepNotes(await track(loadOverview()));
+    const overview = await track(loadOverview());
+    if (readAccount()?.token === account.token) keepNotes(overview);
   } catch {
     // offline or signed out: keep what was there
   }
@@ -1213,6 +1320,8 @@ export function dismissNote(n: Note): void {
 
 /** Signed out, or the lifter erased their data: nothing from a coach stays on the device. */
 export function forgetNotes(): void {
+  lastLook = 0;
+  clearScheduleCache();
   writeJson(CACHE, []);
   writeJson(TARGETS, null);
   writeJson(COACHING, false);

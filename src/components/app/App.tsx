@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useSyncExternalStore, type ReactNode } from "react";
 
+import { setFigureColour } from "@/components/demo/colours";
 import { applyA11y, readPhoneTextScale, savedA11y } from "@/lib/a11y";
 import { startAnalytics, track } from "@/lib/analytics";
 import { applyAppearance, savedAppearance, useLight } from "@/lib/appearance";
@@ -13,6 +14,7 @@ import { startBilling, useBilling, useProMember } from "@/lib/billing";
 import { BRAND } from "@/lib/brand";
 import { refreshCheckins, useCheckins } from "@/lib/buddy";
 import { pendingCoach, savePendingCoach, startCoachInvite } from "@/lib/coachInvite";
+import { coachingNav } from "@/lib/coachMode";
 import { startConnections } from "@/lib/connections";
 import { redeemSaved, sendClaim, startCreator, useCreator } from "@/lib/creator";
 import { installDiag } from "@/lib/diag";
@@ -37,6 +39,7 @@ import { startFlags } from "@/lib/remoteFlags";
 import { startSeasons } from "@/lib/remoteSeasons";
 import { keepStorage } from "@/lib/saving";
 import { onSessionAction } from "@/lib/sessionNotify";
+import { setCardFrame } from "@/lib/shareImage";
 import { linkAction, runShortcut, type ShortcutAction } from "@/lib/shortcuts";
 import { refreshSocial, socialOn } from "@/lib/social";
 import { startLive } from "@/lib/socialLive";
@@ -93,6 +96,7 @@ import { ScreenshotShare } from "./StatsShare";
 import { StretchScreen } from "./Stretch";
 import { SyncSpinner } from "./SyncSpinner";
 import TeamSession from "./TeamSession";
+import { ThirtyDayScreen } from "./ThirtyDay";
 import { Toaster } from "./Toaster";
 import { Today } from "./Today";
 import { Tools } from "./Tools";
@@ -101,8 +105,10 @@ import { TrainingSettings } from "./TrainingSettings";
 import { CountDot, TodaySkeleton } from "./ui";
 import { UpdateToast } from "./UpdateToast";
 import { useUnlocked } from "./useUnlocked";
+import { useWatchCarry, useWatchWorkouts } from "./WatchCarry";
 import { WhatsNewNote } from "./WhatsNew";
 import { Workout } from "./Workout";
+import { runWatchTap } from "./workout/watchAdjust";
 
 const TABS: { route: Route; label: MessageKey; icon: IconName }[] = [
   { route: "today", label: "tab.today", icon: "today" },
@@ -153,11 +159,23 @@ export function App() {
     const accent = COSMETICS.find((c) => c.id === profile.cosmetics?.accent)?.value;
     if (accent) applyAccent(accent, light);
   }, [themeId, profile.cosmetics, appearance, light]); // eslint-disable-line react-hooks/exhaustive-deps
+  // The figure colour and share card frame picked in the Locker (lift mastery, mastery.ts), while they're still owned.
+  const figure = profile.cosmetics?.figure;
+  const frame = profile.cosmetics?.frame;
+  const owned = played.owned;
+  useEffect(() => {
+    const pick = (id: string | undefined) => (id && owned.has(id) ? COSMETICS.find((c) => c.id === id)?.value : undefined);
+    setFigureColour(pick(figure));
+    setCardFrame(pick(frame));
+  }, [figure, frame, owned]);
   // Language (i18n.ts): the phone's language, read again on return in case it changed, or the
   // one picked in Settings. useLang re-renders the whole app when it changes.
   useLang();
   // The home-screen widget (widget.ts): today's call and why, the weekly goal and the top coach's note.
   useHomeWidget();
+  // Phone-free watch workouts (WatchCarry.ts): today's plan on the watches, and the workouts they ran on their own.
+  useWatchCarry();
+  useWatchWorkouts();
   const language = profile.language;
   useEffect(() => {
     setLanguage(language);
@@ -331,7 +349,15 @@ export function App() {
       sessionStorage.setItem("ls.resumed", "1");
       run(fromLink);
     }
-    return onSessionAction(run);
+    return onSessionAction((a, at, data) => {
+      // The watches' weight, reps and "How did it feel?" (workout/watchAdjust.ts); everything else is a shortcut.
+      if (runWatchTap(a, at, data)) {
+        // Start timer from a watch opens the workout too, so its clock counts and logs the hold when it runs out.
+        if ((a === "log" || a === "timer") && !isRoute(location.hash, "workout")) go("workout");
+        return;
+      }
+      if (a !== "adjust" && a !== "rate" && a !== "timer") run(a, at);
+    });
   }, [ready]);
   // Android App Links (appLinks.ts): a tapped link to the app on our domain opens its screen here. Waits
   // for the store, like shortcuts, so a cold start's link lands after loading.
@@ -354,7 +380,13 @@ export function App() {
     // Today's plan, named in the app's language, for the welcome and first-workout emails (reminders.ts).
     provideNextPlan(() => {
       const p = useApp.getState().preview;
-      return p ? { names: p.items.map((i) => EXERCISE_BY_ID.get(i.exerciseId)?.name ?? "").filter(Boolean), minutes: p.estMinutes } : null;
+      return p
+        ? {
+            names: p.items.map((i) => EXERCISE_BY_ID.get(i.exerciseId)?.name ?? "").filter(Boolean),
+            minutes: p.estMinutes,
+            items: p.items.map((i) => ({ exerciseId: i.exerciseId, sets: i.sets })),
+          }
+        : null;
     });
     const refresh = () => {
       if (document.visibilityState !== "visible") return;
@@ -518,6 +550,7 @@ export function App() {
     season: <SeasonScreen />,
     library: <Library key={arg ?? ""} arg={arg} />,
     teamsession: <TeamSession key={arg ?? ""} arg={arg} />,
+    challenge: <ThirtyDayScreen key={arg ?? ""} arg={arg} />,
   };
   const screen = screens[route];
   const showNav = !FULL_SCREEN.has(route);
@@ -664,10 +697,11 @@ const SETTINGS_SCREENS: ReadonlySet<Route> = new Set<Route>([
 ]);
 
 // The desktop layout's navigation (layout.ts, docs/decisions/desktop-layout.md): the phone's tabs down the left
-// side, then Programs and Tools, Coaching for accounts that coach or are coached, and Settings at the foot (Melvin,
-// 2026-11-13). On the phone these stay a tap away from Today, Progress and Settings; on desktop the sidebar is their
-// one control, so the other links to them hide there (one control, one destination). It sets --nav-h to 0 (nothing covers
-// the bottom of the page) and --side-w to its width, so bars pinned to the bottom of a screen and toasts start after it.
+// side, then Programs and Tools, then the coaching item only for a personal trainer, sports coach or physio (named
+// and icon'd for that role, Melvin 2026-11-24), and Settings at the foot (Melvin, 2026-11-13). On the phone these stay
+// a tap away from Today, Progress and Settings; on desktop the sidebar is their one control, so the other links to them
+// hide there (one control, one destination). It sets --nav-h to 0 (nothing covers the bottom of the page) and --side-w
+// to its width, so bars pinned to the bottom of a screen and toasts start after it.
 function Sidebar({ route }: { route: Route }) {
   useEffect(() => {
     const root = document.documentElement;
@@ -680,8 +714,9 @@ function Sidebar({ route }: { route: Route }) {
   }, []);
   const waiting = useFriendsWaiting();
   const tabs = useTabs();
-  const coaching = useCoachNotes((s) => s.coaching);
+  const navRole = coachingNav(useCoachNotes((s) => s.who.role ?? null));
   const coachUnread = useCoachNotes(coachWaiting);
+  const coachLabel = navRole ? t(`trn.role.${navRole.role}`) : "";
   return (
     <nav
       className="fixed inset-y-0 left-0 z-40 flex w-60 flex-col gap-6 overflow-y-auto border-r border-line/70 bg-bg/92 px-3 py-6 backdrop-blur-xl"
@@ -706,13 +741,13 @@ function Sidebar({ route }: { route: Route }) {
         ))}
         <SideItem route="programs" label={t("prog.title")} icon="layers" on={route === "programs"} />
         <SideItem route="tools" label={t("tools.title")} icon="bolt" on={route === "tools"} />
-        {coaching && (
+        {navRole && (
           <SideItem
             route="trainer"
-            label={t("trn.title")}
-            icon="target"
+            label={coachLabel}
+            icon={navRole.icon}
             on={route === "trainer"}
-            dot={coachUnread > 0 ? `${t("trn.title")}, ${t("trn.unread", { count: coachUnread })}` : undefined}
+            dot={coachUnread > 0 ? `${coachLabel}, ${t("trn.unread", { count: coachUnread })}` : undefined}
             count={coachUnread}
           />
         )}

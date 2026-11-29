@@ -1186,6 +1186,40 @@ const SCHEMA = [
     PRIMARY KEY (team_id, account_id)
   )`,
   `CREATE INDEX IF NOT EXISTS team_members_account ON team_members (account_id)`,
+  // My team (2026-11-25, teams.ts and teamChat.ts): a coach adds an athlete already linked to them to a team (they say
+  // their age and agree before they're on it), and each team has a chat for its athletes and coach.
+  `CREATE TABLE IF NOT EXISTS team_invites (
+    team_id TEXT NOT NULL,
+    account_id TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    PRIMARY KEY (team_id, account_id)
+  )`,
+  `CREATE INDEX IF NOT EXISTS team_invites_account ON team_invites (account_id)`,
+  // Athletes who left a team or were taken off it, so its coach can add them back (2026-11-25). Gone when they rejoin.
+  `CREATE TABLE IF NOT EXISTS team_left (
+    team_id TEXT NOT NULL,
+    account_id TEXT NOT NULL,
+    left_at INTEGER NOT NULL,
+    PRIMARY KEY (team_id, account_id)
+  )`,
+  `CREATE INDEX IF NOT EXISTS team_left_account ON team_left (account_id)`,
+  `CREATE TABLE IF NOT EXISTS team_messages (
+    id TEXT PRIMARY KEY,
+    team_id TEXT NOT NULL,
+    account_id TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    body TEXT NOT NULL
+  )`,
+  `CREATE INDEX IF NOT EXISTS team_messages_team ON team_messages (team_id, created_at)`,
+  `CREATE INDEX IF NOT EXISTS team_messages_account ON team_messages (account_id)`,
+  `CREATE TABLE IF NOT EXISTS team_chat_reads (
+    team_id TEXT NOT NULL,
+    account_id TEXT NOT NULL,
+    read_at INTEGER NOT NULL DEFAULT 0,
+    pushed_at INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (team_id, account_id)
+  )`,
+  `CREATE INDEX IF NOT EXISTS team_chat_reads_account ON team_chat_reads (account_id)`,
   // Team sessions (2026-11-19, teamSessions.ts): one workout a coach runs for a whole team from one tablet, and the
   // sets each athlete logs there. Written into the athletes' own accounts when it ends (`written`).
   `CREATE TABLE IF NOT EXISTS team_sessions (
@@ -1380,6 +1414,47 @@ const SCHEMA = [
   )`,
   "CREATE INDEX IF NOT EXISTS program_owners_account ON program_owners (account_id)",
   "CREATE INDEX IF NOT EXISTS program_owners_payment ON program_owners (payment_id)",
+  // Season programs a coach assigns to clients or a school team (coachProgramAssign.ts): weekday-bound standing plans.
+  `CREATE TABLE IF NOT EXISTS coach_program_assigns (
+    id TEXT PRIMARY KEY,
+    coach_id TEXT NOT NULL,
+    client_id TEXT NOT NULL,
+    program_id TEXT NOT NULL,
+    team_id TEXT,
+    title TEXT NOT NULL,
+    weeks INTEGER NOT NULL,
+    days TEXT NOT NULL,
+    status TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    accepted_at INTEGER,
+    started_at INTEGER,
+    ended_at INTEGER
+  )`,
+  "CREATE INDEX IF NOT EXISTS coach_program_assigns_client ON coach_program_assigns (client_id, status, created_at)",
+  "CREATE INDEX IF NOT EXISTS coach_program_assigns_coach ON coach_program_assigns (coach_id, program_id, status)",
+  "CREATE INDEX IF NOT EXISTS coach_program_assigns_team ON coach_program_assigns (team_id, status, created_at)",
+  "CREATE INDEX IF NOT EXISTS coach_program_assigns_pair ON coach_program_assigns (coach_id, client_id, status)",
+  // A coach's calendar (coachSchedule.ts): one cell per coach, scope and civil date. scope is `all`, `team:<id>` or `client:<id>`.
+  `CREATE TABLE IF NOT EXISTS coach_schedule_days (
+    coach_id TEXT NOT NULL,
+    scope TEXT NOT NULL,
+    date TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    name TEXT NOT NULL DEFAULT '',
+    code TEXT NOT NULL DEFAULT '',
+    updated_at INTEGER NOT NULL,
+    PRIMARY KEY (coach_id, scope, date)
+  )`,
+  "CREATE INDEX IF NOT EXISTS coach_schedule_days_scope ON coach_schedule_days (scope, date)",
+  `CREATE TABLE IF NOT EXISTS coach_calendar_access (
+    id TEXT PRIMARY KEY,
+    owner_id TEXT NOT NULL,
+    scope TEXT NOT NULL,
+    assistant_id TEXT,
+    expires_at INTEGER NOT NULL
+  )`,
+  "CREATE INDEX IF NOT EXISTS coach_calendar_access_owner ON coach_calendar_access (owner_id)",
+  "CREATE INDEX IF NOT EXISTS coach_calendar_access_assistant ON coach_calendar_access (assistant_id)",
   // Ratings and reviews of programs (programReviews.ts, 2026-11-16): one per lifter and program, from adults who've had
   // it two weeks, with one public reply from its coach. Hidden and reply_hidden work as in coach_reviews.
   `CREATE TABLE IF NOT EXISTS program_reviews (
@@ -1532,7 +1607,31 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS community_bans (
     account_id TEXT PRIMARY KEY,
     at INTEGER NOT NULL
+  )`, // Pinterest pins and clips made from the 3D figures (pins.ts, docs/decisions/pinterest.md): two rows per exercise.
+  `CREATE TABLE IF NOT EXISTS pins (
+    id TEXT PRIMARY KEY,
+    exercise TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    title TEXT NOT NULL,
+    description TEXT NOT NULL,
+    alt TEXT NOT NULL,
+    link TEXT NOT NULL,
+    board TEXT NOT NULL,
+    media_url TEXT NOT NULL,
+    cover_url TEXT NOT NULL DEFAULT '',
+    status TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL,
+    posted_at INTEGER,
+    pin_id TEXT,
+    media_id TEXT,
+    error TEXT NOT NULL DEFAULT '',
+    tries INTEGER NOT NULL DEFAULT 0
   )`,
+  "CREATE INDEX IF NOT EXISTS pins_status ON pins (status, created_at)",
+  "CREATE INDEX IF NOT EXISTS pins_exercise ON pins (exercise)",
+  "CREATE INDEX IF NOT EXISTS pins_posted ON pins (posted_at)",
+  "CREATE INDEX IF NOT EXISTS pins_updated ON pins (status, updated_at)",
 ];
 
 /**
@@ -1595,6 +1694,8 @@ const COLUMNS: [table: string, column: string, def: string][] = [
   // A tagline and a home gym (a gym_places id) on the profile (Melvin, 2026-11-14).
   ["social_profiles", "tagline", "TEXT NOT NULL DEFAULT ''"],
   ["social_profiles", "home_gym", "TEXT NOT NULL DEFAULT ''"],
+  // A profile title from the locker (lift mastery, 2026-11-27; titles.ts), '' for none.
+  ["social_profiles", "title", "TEXT NOT NULL DEFAULT ''"],
   // Friends gap list 2: a club's weekly crew goal, set by its starter ('' and 0 for none).
   ["clubs", "goal_metric", "TEXT NOT NULL DEFAULT ''"],
   ["clubs", "goal_target", "INTEGER NOT NULL DEFAULT 0"],
@@ -1686,6 +1787,15 @@ const COLUMNS: [table: string, column: string, def: string][] = [
   // Where the picture's file lives in Vercel Blob (gymBlob.ts, 2026-11-19); '' while its bytes are still in `image`.
   // Once it's set, `image` is left empty.
   ["gym_photos", "url", "TEXT NOT NULL DEFAULT ''"],
+  // A coach program's phases (Build, Deload, Peak, each its own week for a few weeks; programPhases.ts, 2026-11-26), as
+  // JSON, and the snapshot an assign takes of them. '' when the program is one week repeated.
+  ["coach_programs", "phases", "TEXT NOT NULL DEFAULT ''"],
+  ["coach_program_assigns", "phases", "TEXT NOT NULL DEFAULT ''"],
+  ["coach_programs", "in_order", "INTEGER NOT NULL DEFAULT 0"],
+  ["coach_program_assigns", "in_order", "INTEGER NOT NULL DEFAULT 0"],
+  ["coach_program_assigns", "tweaks", "TEXT NOT NULL DEFAULT ''"],
+  ["coach_program_assigns", "own_weekdays", "INTEGER NOT NULL DEFAULT 0"],
+  ["coach_program_assigns", "updated_at", "INTEGER NOT NULL DEFAULT 0"],
 ];
 
 /**

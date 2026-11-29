@@ -109,7 +109,7 @@ Did you know? If your gym lacks something a program needs, the app puts in a sta
 Free · Lifters · Screen: the workout with warm-up sets shown, or the stretch part
 Warming up well means heavier, safer working sets. The app plans it for you.
 - Ramp-up sets worked out for each heavy lift.
-- 48 stretches with 3D demos: a warm-up before, a cool-down after, or a stretch routine any day.
+- 61 stretches with 3D demos: a warm-up before, a cool-down after, or a stretch routine any day.
 - A workout can run warm-up, lifting and cool-down in order, with Skip between them.
 - Stretch days of 10 minutes or more keep your streak.
 Did you know? Tools › Warm-up gives the warm-up sets for any weight, for lifts outside the app's plan.
@@ -879,3 +879,56 @@ The voice coach can now use Amy, a clear English voice built into the app, or ke
 - Phone voice can pick among the voices your device lists, in every app language.
 Did you know? The free voice coach and lock-screen rest cues still use system speech when you need them. ([Delightful extras](delightful-extras.md))
 
+### C10 · Assign a season program to the whole roster (**New**, 2026-11-24)
+Pro · Coaches · No screenshot (Coaching › Programs) · `fresh`, so it goes next to coaches already in the series
+Put Upper/Lower or Push/Pull/Legs on your clients or school team for N weeks — athletes follow once, Today runs the right day, and a calendar shows who has lifted.
+- In Coaching › Programs, start from Upper/Lower or Push/Pull/Legs, set the weekdays, then Assign to… clients or a team.
+- Athletes get a push and Follow this program once on Today. Their own progression picks the weights.
+- On a scheduled weekday, Today shows that day's workout. Off days stay rest — no lift scheduled.
+- Open the program calendar to see Done and Not yet for each day. School teams show first names only, never weights.
+Did you know? You can assign the same way from a school team card or a single client's report. ([Coaches' programs](coach-programs.md))
+
+### C11 · Your athletes get a My team dashboard (**New**, 2026-11-25)
+Free · School coaches · No screenshot (My team needs a team) · `fresh`, so it goes next to everyone already in the series
+Athletes on your school team now open My team: their team, you as their coach, the programs you assigned, team chat and a chat with you, all on one screen.
+- Add athletes who already coach with you straight from your team card. They get an invite and join with one tap.
+- Athletes no longer see Programs, Athletes or Setup. My team shows them only what they need.
+- Team chat is for the whole team and you. You can delete any message, and athletes show by first name.
+- Assigned programs sit on My team with Follow, and the week board shows who has trained.
+- Athletes following a program see it on Today with what's up next, and their month sits on My team.
+Did you know? Team links now work when an athlete signs in after opening them, so nobody is left off the roster. ([School teams](school-teams.md))
+
+
+**New, 2026-11-25.** The coach assignment tip includes the month calendar for scheduling workouts and rest days.
+
+**New, 2026-11-26.** The "Share and sell your programs" email gets a point on phases (Build, a one-tap Deload week, Peak) and coach-set reps with Auto as the default.
+
+**New, 2026-11-26.** The "Assign a season program" email's Did you know line adds changing a day for one client from their report.
+
+**New, 2026-11-26.** The My team email gets a point on "From your coach" on Today, Up next and the month on My team.
+
+**New, 2026-11-26.** The "Share and sell your programs" email's Did you know line adds Run the days in order.
+
+**New, 2026-11-26.** "Your workout on your wrist" (`watches`) now waits for the `wearOnPlay` admin flag and goes out next (`fresh`) once it's on, with a new picture: the Wear OS app's own screens (`scripts/email-watch.mjs`, drawn from the watch's layout by `scripts/wear-shots/`) instead of Connected apps. Anyone who got Getting started's new watch step skips it (`coveredBy: "tour:watch"`). Melvin, 2026-11-26: "for the emails we send out for new users, can you add the fact that we now have support for wear os (android) smart watches, dont forget to add screen shots to those emails".
+
+**New, 2026-11-26.** "Labs: log sets without touching the screen" (`labs-hands-off`) gets a point for hands-free watch sets (`labWatchAuto`, [Watch apps](watch-apps.md) "Hands-free watch sets"), in every language. It extends that email rather than adding one, so the screenshot stays as it is.
+
+**New, 2026-11-26.** "Your workout on your wrist" (`watches`) gets a point for changing the weight and reps on the watch and answering how an exercise felt ([Watch apps](watch-apps.md) "Adjust and rate a set"), in every language. It extends that email rather than adding one, so its picture stays as it is.
+**New, 2026-11-26.** "Your workout on your wrist" (`watches`) adds Machine taken to its Log set point (the email already has five points) ([Watch apps](watch-apps.md) "Machine taken"), in every language. It extends that email rather than adding one, so the screenshot stays as it is.
+
+**New, 2026-11-26.** "Today's workout on your watch face" (`watch-today`): the Wear OS tile and complication, the Apple Watch complication and the Garmin glance with today's call ([Watch apps](watch-apps.md) "Today on the watch face"), with a screenshot of Today, in every language.
+
+**New, 2026-11-26.** "Labs: the camera as a coach" (`labs-coach`) gets a fifth point for wrist bar speed (`labWatchSpeed`, [Watch apps](watch-apps.md) "Bar speed from the wrist"), in every language. It extends that email rather than adding one, so the screenshot stays as it is.
+
+**New, 2026-11-26.** "Leave your phone in the locker" (`watch-alone`): phone-free workouts on Wear OS, Apple Watch and Garmin, Start on watch, logging on the wrist and the phone saving it later ([Watch apps](watch-apps.md) "Phone-free workouts"), with a screenshot of Today, in every language. It waits for the `wearOnPlay` flag like the other watch emails.
+
+**New, 2026-11-27.** "Put your gym on your own website" (`gym-widgets`, gym owners): the class schedule, equipment and badge widgets for the gym's own site, where to find them and how to paste the code ([Gyms](gyms.md) "Website widgets"), in every language, without a screenshot like the other role emails.
+
+**New, 2026-11-27.** "Share the numbers you're proudest of" (`share-stats`): the small share button beside every estimated max, heaviest set, best for a rep count and recent personal best ([Sharing](sharing.md) "Share one stat"), with a screenshot of Progress at New bests, in every language.
+**New, 2026-11-27.** "One move a day for 30 days" (`thirty-day`): the twelve 30-day challenges, Tools › 30-day challenges, the one-tap Done on Today, a missed day that waits and the printable calendar on the website ([30-day challenges](thirty-day-challenges.md)), with a screenshot of the challenge list, in every language.
+
+**New, 2026-11-27.** "Print a workout on one page" (`printable-plans`): the printable page and free PDF of every program, public routines on one page and Print routine in the app with the next weights and a QR code ([Printable plans](printable-plans.md)). Its picture is the dumbbell full body's sheet as it prints (`art: "print"`, drawn by `node scripts/program-pdfs.mjs --email`), in every language.
+
+**Extended, 2026-11-27.** "Leave your phone in the locker" (`watch-alone`) gets a fifth point: Start timer on the wrist for planks, wall sits and hangs, with taps at 3, 2, 1 and halfway ([Set timer](set-timer.md) "Started from the watch"), in every language. It extends the watch email rather than adding one, and still waits for the `wearOnPlay` flag.
+
+**New, 2026-11-27.** "Stars for every lift you keep coming back to" (`lift-mastery`): mastery stars at 25, 100, 300 and 1,000 sets, where they show, and the figure colours, profile titles and share card frames they unlock ([Lift mastery](lift-mastery.md)), with a screenshot of the Locker's new figure colours, frames and titles, in every language.

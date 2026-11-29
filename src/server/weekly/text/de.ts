@@ -91,6 +91,7 @@ export const emails: Record<string, Words> = {
       "„Wenig Zeit“ während des Trainings kürzt den Rest, ohne die Hauptübungen zu verlieren.",
       "Dein Kalender kann ein Training kürzen, damit du vor dem nächsten Termin fertig bist.",
       "Pro: Bank oder Rack belegt? Der Plan weicht sofort aus.",
+      "Wenig Energie? Tippe auf „Nur 1 Übung“ (~10 Min.) und entfalte den Rest mit einem Tipp, wenn du warm bist.",
     ],
     dyk: "Die Standarddauer kann „Zuletzt verwendet“ sein, dann bleibt der Regler, wo du ihn gelassen hast.",
   },
@@ -154,7 +155,7 @@ export const emails: Record<string, Words> = {
     intro: "Gutes Aufwärmen heißt schwerere und sicherere Arbeitssätze. Die App plant es für dich.",
     points: [
       "Aufwärmsätze werden für jede schwere Übung berechnet.",
-      "48 Dehnübungen mit 3D-Demos: Aufwärmen davor, Cool-down danach oder eine Dehnroutine an jedem Tag.",
+      "61 Dehnübungen mit 3D-Demos: Aufwärmen davor, Cool-down danach oder eine Dehnroutine an jedem Tag.",
       "Ein Training kann Aufwärmen, Krafttraining und Cool-down nacheinander abspielen, mit „Überspringen“ dazwischen.",
       "Dehntage ab 10 Minuten halten deine Serie.",
     ],
@@ -367,7 +368,8 @@ export const emails: Record<string, Words> = {
     points: [
       "Die Apps für Wear OS und Apple Watch zeigen den Satz oder den Pausen-Countdown.",
       "Die Herzfrequenz kommt vom Sensor der Uhr.",
-      "„Satz eintragen“ und +30 s vom Handgelenk, mit Vibration am Pausenende.",
+      "„Satz eintragen“ und +30 s vom Handgelenk, mit Vibration am Pausenende. Gerät belegt? Ein Tipp setzt die beste Übung für dein Studio ein, mit Gewicht.",
+      "Ändere Gewicht und Wiederholungen mit der Krone oder − und +, und sag, wie sich eine Übung angefühlt hat.",
       "Eine App für Garmin-Uhren kommt bald.",
     ],
     dyk: "Der Sperrbildschirm zeigt auch den Pausen-Countdown, den nächsten Satz und seine Scheiben.",
@@ -513,7 +515,7 @@ export const emails: Record<string, Words> = {
     points: [
       "Jede Übung zeigt deine Sätze, das bewegte Gesamtgewicht und das geschätzte Maximum.",
       "Sieh, wo du im Vergleich zu trainierten Leuten mit deinem Gewicht, Alter und Geschlecht stehst.",
-      "Pro: Diagramme von einer Woche bis zu einem Jahr, Wochensätze pro Muskel im Vergleich zum Ziel und Verläufe der Maximalkraft.",
+      "Pro: Diagramme von einer Woche bis zur gesamten Zeit (tippe auf eine Einheit für ihren Wert, Bestleistungen sind markiert), Wochensätze pro Muskel im Vergleich zum Ziel und Verläufe der Maximalkraft.",
       "Die Kraftstandards auf der Website stammen von echten Sportlern, die sich zum Mitzählen entscheiden.",
     ],
     dyk: "„Meine Werte mitzählen“ unter Einstellungen › Deine Daten und Datenschutz entscheidet, ob deine zu diesen Standards beitragen.",
@@ -526,6 +528,7 @@ export const emails: Record<string, Words> = {
       "Technik-Check: Kniebeugen über der Parallele, verkürzte Wiederholungen und seitliches Kippen.",
       "Hantelweg-Wiederholung: eine Wiederholung mit eingezeichnetem Weg der Stange und einem Hinweis.",
       "Heutiges Maximum aus dem Aufwärmen: ein Anstoß für dein erstes Arbeitsgewicht.",
+      "Hantelgeschwindigkeit am Handgelenk: keine Kamera? Deine Uhr misst das Tempo jeder Wiederholung, vibriert, wenn es Zeit zum Aufhören ist, und speist das heutige Maximum.",
     ],
     dyk: "Ein Experiment, das ein anderes braucht, erscheint erst, wenn dieses an ist.",
   },
@@ -615,6 +618,7 @@ export const emails: Record<string, Words> = {
       "Sprache: Sag „100 für 8“ oder „zu leicht“, erkannt auf deinem Handy.",
       "Die Lautstärketaste am Handy oder an den Kopfhörern trägt den Satz ein.",
       "Deine Uhr oder die Bewegungssensoren des Handys können die Wiederholungen zählen.",
+      "Freihändige Sätze mit der Uhr: Starte deinen nächsten Satz, und die Uhr beendet die Pause, zählt ihn und trägt ihn selbst ein.",
       "Der Tempo-Coach zählt bei jeder Wiederholung das Absenken, Halten und Heben.",
     ],
     dyk: "Beim Eintragen per Sprache verlässt nie ein Ton dein Handy.",
@@ -824,13 +828,13 @@ export const emails: Record<string, Words> = {
     title: "Teile und verkaufe deine Programme",
     intro: "Mach aus den Programmen, die du immer wieder ausgibst, etwas, dem jeder folgen kann, kostenlos oder mit Preis.",
     points: [
-      "Wähle unter Coaching › Programme bis zu sieben deiner Routinen als Tage und gib Name, Level, Ziel und Anzahl Wochen an.",
-      "Lass den Preis leer für ein kostenloses Programm, oder leg einen fest, sobald Zahlungen mit Stripe eingerichtet sind.",
-      "Kostenpflichtige Programme werden auf der Website gekauft, und das Geld geht auf dein Stripe-Konto.",
+      "Unter Coaching › Programme legst du deine Routinen auf die Tage einer Woche, mit Ruhetagen dazwischen (Automatisch planen macht das für dich), prüfst den Monat und gibst dann Name, Level, Ziel und Anzahl Wochen an.",
+      "Lass den Preis leer für ein kostenloses Programm, oder leg einen fest, sobald Zahlungen mit Stripe eingerichtet sind. Kostenpflichtige Programme werden auf der Website gekauft, und das Geld geht auf dein Stripe-Konto.",
       "Teile den Link überall. Wer es hat, behält es, auch wenn du es von der Liste nimmst.",
       "Jedes veröffentlichte Programm bekommt eine eigene Seite auf der Website, und wer es seit zwei Wochen hat, kann es bewerten.",
+      "Lass es in Phasen laufen: Aufbauwochen, eine Deload-Woche mit weniger, leichteren Sätzen (mit einem Tippen hinzugefügt) und eine Peak-Phase, und lege Wiederholungen für eine Übung fest (etwa 8 bis 12) oder lass sie auf Auto.",
     ],
-    dyk: "Ein Programm enthält keine Gewichte: Die eigene Progression jedes Trainierenden wählt sie, also passt ein Programm für Anfänger und Erfahrene.",
+    dyk: "Ein Programm enthält keine Gewichte: Die eigene Progression jedes Trainierenden wählt sie, also passt ein Programm für Anfänger und Erfahrene. Schalte Tage der Reihe nach ein, und jede Person macht den nächsten Tag, wann immer sie trainiert.",
   },
   "screenshot-share": {
     title: "Screenshot machen, Karte zum Teilen bekommen",
@@ -1070,5 +1074,122 @@ export const emails: Record<string, Words> = {
       "Die Telefonstimme kann unter den Stimmen wählen, die das Gerät auflistet, in jeder App-Sprache.",
     ],
     dyk: "Der kostenlose Sprachcoach und die Pausenansagen auf dem Sperrbildschirm nutzen weiter die Systemstimme, wenn du sie brauchst.",
+  },
+  "coach-assign-program": {
+    title: "Saisonprogramm für die ganze Gruppe zuweisen",
+    intro:
+      "Upper/Lower oder Push/Pull/Legs für N Wochen an Klienten oder Schulteam — einmal folgen, Heute zeigt den richtigen Tag, der Kalender wer schon gehoben hat.",
+    points: [
+      "Unter Coaching › Programme mit Upper/Lower oder Push/Pull/Legs starten, Wochentage setzen, dann Zuweisen an… Klienten oder Team.",
+      "Athletinnen bekommen eine Push und folgen einmal auf Heute. Die eigene Progression wählt die Gewichte.",
+      "Am geplanten Wochentag zeigt Heute dieses Training. Freie Tage bleiben Ruhe.",
+      "Der Programmkalender zeigt Erledigt und Noch nicht. Schulteams: nur Vornamen, nie Gewichte.",
+      "Plane Trainings und Ruhetage im Monatskalender. Athleten sehen den geplanten Tag unter Heute.",
+    ],
+    dyk: "Gleicher Weg vom Schulteam-Karte oder dem Bericht eines Klienten. Du kannst auch einen Tag für eine Person in ihrem Bericht ändern, und Änderungen am Programm erreichen weiter alle anderen Tage.",
+  },
+  "my-team": {
+    title: "Deine Athleten bekommen das Dashboard Mein Team",
+    intro:
+      "Athleten deines Schulteams öffnen jetzt Mein Team: ihr Team, dich als Coach, die zugewiesenen Programme, den Team-Chat und einen Chat mit dir, alles auf einem Bildschirm.",
+    points: [
+      "Füge Athleten, die du schon coachst, direkt über die Teamkarte hinzu. Sie bekommen eine Einladung und treten mit einem Tippen bei.",
+      "Athleten sehen Programme, Athleten und Einrichtung nicht mehr. Mein Team zeigt nur, was sie brauchen.",
+      "Der Team-Chat ist für das ganze Team und dich. Du kannst jede Nachricht löschen, Athleten erscheinen mit Vornamen.",
+      "Zugewiesene Programme stehen mit Folgen auf Mein Team, und die Wochentafel zeigt, wer trainiert hat.",
+      "Wer einem Programm folgt, sieht es auf Heute mit dem, was als Nächstes kommt, und den Monat in Mein Team.",
+    ],
+    dyk: "Team-Links funktionieren jetzt auch, wenn sich ein Athlet erst nach dem Öffnen anmeldet, also fehlt niemand im Kader.",
+  },
+  "watch-today": {
+    title: "Das heutige Training auf dem Zifferblatt",
+    intro:
+      "Deine Uhr zeigt jetzt, was heute ansteht, ohne dass du etwas öffnest: das Training, wie lange es dauert und wie bereit du bist.",
+    points: [
+      "Auf Wear OS fügst du die Kachel „Heutiges Training“ oder eine Komplikation hinzu. „Am Handy starten“ öffnet das Training auf deinem Handy.",
+      "Auf der Apple Watch fügst du die Liftsmith-Komplikation hinzu. Ein Tipp öffnet die Uhr-App mit der heutigen Empfehlung.",
+      "Auf Garmin zeigt der Liftsmith-Glance dieselbe Zeile, sobald du die App einmal auf der Uhr geöffnet hast.",
+      "Es ist dieselbe Empfehlung mit demselben Grund wie unter Heute auf dem Handy, und sie ändert sich mit deinem Plan.",
+    ],
+    dyk: "Ein Plan von gestern erscheint nie als heutiger: Nach Mitternacht wartet die Uhr auf den neuen Plan von deinem Handy.",
+  },
+  "watch-alone": {
+    title: "Lass dein Handy im Spind",
+    intro: "Der heutige Plan ist jetzt auch auf deiner Uhr, also trainierst du nur mit dem Handgelenk und speicherst alles später.",
+    points: [
+      "Läuft auf dem Handy kein Training, zeigt die Uhr das heutige mit „Auf der Uhr starten“ (START bei Garmin).",
+      "Satz eintragen, +30 s, die Vibration am Pausenende und Gewicht und Wiederholungen ändern gehen am Handgelenk, mit der Herzfrequenz der Uhr.",
+      "Tippe auf „Beenden“, wenn du fertig bist. Die Uhr behält das Training, bis dein Handy wieder in der Nähe ist, ob die App offen ist oder nicht.",
+      "Dein Handy speichert es dann, als hättest du dort eingetragen: jeden Satz, deine Bestwerte, die nächsten Gewichte und Health.",
+      "Unterarmstütz, Wandsitzen und Hängen bekommen „Timer starten“ am Handgelenk, mit Tippen bei 3, 2, 1 und zur Hälfte, und der Satz trägt sich selbst ein, wenn die Zeit um ist.",
+    ],
+    dyk: "Geplant wird weiter auf dem Handy, daher warten „Gerät belegt“ und „Plan ändern“, bis es zurück ist.",
+  },
+  "gym-widgets": {
+    title: "Dein Studio auf deiner eigenen Website",
+    intro: "Kursplan, Geräte und ein „Finde uns auf Liftsmith“-Abzeichen können jetzt auf deiner Website stehen, immer aktuell.",
+    points: [
+      "Öffne dein Studio in der App, tippe auf Seite des Studios verwalten und such Widgets für deine Website.",
+      "Wähle Kursplan, Geräte oder Abzeichen, eine helle oder dunkle Optik und eine von zehn Sprachen, und sieh sie dir so an, wie sie erscheinen.",
+      "Kopiere den Code und füge ihn in einen HTML- oder Einbettungsblock deiner Website ein. Squarespace, Wix und WordPress haben einen.",
+      "Änderst du einen Kurs oder deine Geräte in der App, ändert sich das Widget auf deiner Website mit.",
+    ],
+    dyk: "Die Widgets haben keine Skripte, Cookies oder Tracking, und jedes verlinkt auf die Seite deines Studios, damit neue Mitglieder es mit einem Tipp hinzufügen.",
+  },
+  "share-stats": {
+    title: "Teile die Zahlen, auf die du am stolzesten bist",
+    intro: "Jedes geschätzte Maximum, jeder schwerste Satz und jede Bestleistung hat jetzt einen kleinen Teilen-Knopf daneben.",
+    points: [
+      "Du findest ihn neben deinen Maxima und neuen Bestleistungen unter Fortschritt und auf der Seite jeder Übung.",
+      "Auf der Seite einer Übung hat auch jede Zeile der Bestwerte-Tabelle einen, von deinem schwersten Satz bis zu deinem Bestwert für 15 Wiederholungen.",
+      "Ein Tippen macht daraus eine Karte mit dieser Zahl, dem Liftsmith-Logo und der Website im Look der App.",
+      "Poste sie, schick sie oder speichere sie. Die Gewichte lassen sich ausblenden, und dein Name steht nur drauf, wenn du ihn hinzufügst.",
+    ],
+    dyk: "Dein Einladungslink kann mit auf die Karte, und wer damit beitritt, folgt dir zurück.",
+  },
+  "workout-generator": {
+    title: "Schick einem Freund ein Workout, auch ohne App",
+    intro: "Unsere Website hat jetzt einen kostenlosen Trainingsplan-Generator mit derselben Engine wie dein Heute-Bildschirm.",
+    points: [
+      "Auf getliftsmith.com/tools/workout-generator wählst du Geräte, Minuten und was du trainieren willst: Ganzkörper, einen Split oder einen Bereich.",
+      "Er schreibt Sätze, Wiederholungen, Pausen und Aufwärmsätze und sagt, warum jede Übung dabei ist.",
+      "Jedes Workout hat einen eigenen Link. Teil ihn mit einem Freund: Derselbe Link ergibt immer dasselbe Workout.",
+      "In der App starten öffnet es als Routine, bereit zum Speichern oder Starten, mit deinen eigenen Gewichten beim Training.",
+    ],
+    dyk: "Heute macht das jeden Tag für dich und weiß außerdem, was du zuletzt gehoben hast und welche Muskeln sich noch erholen.",
+  },
+  "thirty-day": {
+    title: "Eine Übung am Tag, 30 Tage lang",
+    intro: "Zwölf 30-Tage-Challenges sind da, von Kniebeugen und Liegestützen bis zu Plank und Klimmzügen, jede in drei Stufen.",
+    points: [
+      "Such dir eine unter Tools › 30-Tage-Challenges aus und wähl Einsteiger, Fortgeschritten oder Profi.",
+      "Heute zeigt die Zahl des Tages mit einem Tipp auf Geschafft. Mehr oder weniger gemacht? Ändere sie vorher mit − und +.",
+      "Jeder vierte Tag ist ein Ruhetag, und ein verpasster Tag wartet einfach auf dich: Du fängst nie von vorn an.",
+      "Jede Challenge hat eine Seite auf unserer Website mit einem Kalender zum Ausdrucken für den Kühlschrank.",
+    ],
+    dyk: "Challenge-Tage sind keine Trainings, sie ändern also nie deinen Plan, deine Serie oder dein Wochenziel.",
+  },
+  "printable-plans": {
+    title: "Ein Training auf einer Seite drucken",
+    intro:
+      "Jedes Programm und jede Routine lässt sich jetzt auf einer Seite drucken, mit Kästchen zum Ausfüllen und einem QR-Code zurück in die App.",
+    points: [
+      "Öffne eine deiner Routinen und tippe auf „Routine drucken“. Das Blatt zeigt jede Übung mit Sätzen, Wiederholungen und Pause und dem Gewicht, das fürs nächste Mal geplant ist.",
+      "Trag ein, was du hebst, in die vier Spalten für die Einheiten, eine pro Training.",
+      "Jede Programmseite auf der Website hat ein kostenloses PDF zum Herunterladen, in zehn Sprachen.",
+      "Der QR-Code auf deinem Blatt fügt die gleiche Routine bei allen hinzu, die ihn scannen. Deine Gewichte und Notizen bleiben bei dir.",
+    ],
+    dyk: "Auf dem Handy kann das Druckfenster das Blatt auch als PDF speichern, praktisch zum Weiterschicken.",
+  },
+  "lift-mastery": {
+    title: "Sterne für jede Übung, zu der du immer wieder zurückkehrst",
+    intro: "Jede Übung bringt jetzt bis zu vier Meisterschaftssterne für die Sätze, die du einträgst, und sie schalten Neues frei.",
+    points: [
+      "Der erste Stern kommt bei 25 Sätzen einer Übung, dann bei 100, 300 und 1.000. Jeder Arbeitssatz zählt einmal.",
+      "Die Übungsseite zeigt deine Sterne und die Sätze bis zum nächsten, und der Trainingsbildschirm zeigt sie neben dem Namen der Übung.",
+      "Sterne und die Sätze jeder Muskelgruppe schalten Farben für die 3D-Figur frei.",
+      "Titel mit dem Namen deiner Übung stehen unter deinem Namen in deinem Freunde-Profil. Bestleistungen und Scheibenclubs schalten Rahmen für deine Karten frei.",
+    ],
+    dyk: "Nichts davon kommt aus einer Kiste, also hat jede Farbe, jeder Rahmen und jeder Titel einen sicheren Weg: die Sätze, die du einträgst.",
   },
 };

@@ -66,6 +66,11 @@ export const it: FeaturesText = {
     },
   },
   features: {
+    "gym-widgets": {
+      name: "Widget per il sito della tua palestra",
+      body: "Le palestre ufficiali mostrano l’orario dei corsi, l’attrezzatura o un badge Trovaci su Liftsmith sul proprio sito con una riga di codice. Si aggiornano da soli, nella lingua e nell’aspetto scelti, e portano alla pagina della palestra.",
+      note: "Nessuno script, cookie o tracciamento sul sito della palestra.",
+    },
     "gym-insights": {
       name: "Dati per i titolari di palestre",
       body: "Titolari e staff delle palestre ufficiali vedono quanti atleti si sono allenati lì nelle ultime quattro settimane, gli orari pieni e tranquilli, l'attrezzatura usata e i problemi aperti, con un passo successivo.",
@@ -193,7 +198,7 @@ export const it: FeaturesText = {
     },
     stretching: {
       name: "Stretching",
-      body: "48 allungamenti con dimostrazioni in 3D: un riscaldamento facoltativo prima, un defaticamento dopo o una routine di stretching in qualsiasi giorno. Qualche secondo per metterti in posizione prima di ogni allungamento e di ogni lato, e lo schermo resta acceso.",
+      body: "61 allungamenti con dimostrazioni in 3D: un riscaldamento facoltativo prima, un defaticamento dopo o una routine di stretching in qualsiasi giorno. Qualche secondo per metterti in posizione prima di ogni allungamento e di ogni lato, e lo schermo resta acceso.",
     },
     "workout-parts": {
       name: "Allenamenti in parti",
@@ -234,7 +239,8 @@ export const it: FeaturesText = {
     "exercise-stats": {
       name: "Statistiche di ogni esercizio",
       body: "Tocca un esercizio della libreria per vedere le tue serie, il peso totale sollevato, il massimale stimato e il confronto con persone allenate del tuo peso, età e sesso secondo standard di forza pubblicati.",
-      proPart: "I grafici da una settimana a un anno fanno parte delle statistiche avanzate di Pro.",
+      proPart:
+        "Le statistiche avanzate di Pro aggiungono i grafici, da una settimana a tutto lo storico: tocca una sessione per il suo valore, con i record segnati.",
     },
     "log-past": {
       name: "Registra un allenamento passato",
@@ -291,10 +297,28 @@ export const it: FeaturesText = {
       name: "Le tue routine",
       body: "Crea routine dal catalogo esercizi, senza limiti di numero, e condividile con un link.",
     },
+    "workout-generator": {
+      name: "Generatore di allenamenti gratis sul sito",
+      body: "Scegli attrezzatura, minuti e cosa allenare, e lo stesso motore scrive un allenamento con serie, ripetizioni, recupero e il perché di ogni esercizio. Ogni allenamento ha un suo link da condividere, e Inizia nell’app lo apre come routine.",
+      note: "Inizia nell’app apre l’app Android; su iPhone e computer apre la web app.",
+    },
+    "just-one-lift": {
+      name: "Solo 1 esercizio e spinte per la costanza",
+      body: "Nei giorni con poca energia inizia con 1 esercizio (~10 min) per salvare la settimana e apri il resto in un tocco quando sei caldo. Fissa la prossima sessione nel riepilogo e ricevi promemoria per stelle di padronanza vicine e finestre di picco.",
+    },
     "routine-library": {
       name: "Libreria di routine",
       body: "Cerca le routine pubblicate da altri per obiettivo, parole e attrezzatura della tua palestra, salvane una con un tocco e valutala con le stelle. Pubblica la tua dal suo editor, con o senza il tuo nome, e avrà una sua pagina sul sito. Escono solo esercizi e serie, mai i tuoi carichi o le tue note.",
       note: "Per pubblicare servono un account e 18 anni. Chiunque può sfogliare.",
+    },
+    "thirty-day": {
+      name: "Sfide di 30 giorni",
+      body: "Dodici sfide di 30 giorni, da squat, piegamenti e plank a trazioni e burpee, ognuna su tre livelli: un esercizio al giorno, un po’ di più ogni giorno, con un giorno di riposo ogni quattro. Oggi mostra il numero del giorno con un Fatto a un tocco, e un giorno saltato ti aspetta. Ogni sfida ha una pagina sul sito con un calendario da stampare.",
+    },
+    "printable-plans": {
+      name: "Schede di allenamento da stampare",
+      body: "Stampa qualsiasi programma o routine su una pagina: ogni allenamento con serie, ripetizioni e recupero, caselle per segnare a mano quattro sedute e un codice QR che lo apre nell'app. Ogni pagina programma del sito ha un PDF gratis in dieci lingue, e Stampa la routine nell'app aggiunge i carichi previsti per la prossima volta.",
+      note: "Sul telefono, la finestra di stampa può anche salvarla in PDF.",
     },
     library: {
       name: "1.000 esercizi",
@@ -407,6 +431,10 @@ export const it: FeaturesText = {
       body: "Fai uno screenshot e compare un foglio con le card del tuo allenamento: l’ultimo mese, tre mesi, sei mesi, l’anno o da sempre, come totali, come divisione delle serie o come migliori alzate. Scorrile, nascondi i pesi con l’occhio e condividile con il tuo link d’invito stampato sulla card. Le stesse card sono in Condividi il mio allenamento, in Progressi. Ogni link che condividi ora porta il tuo invito, in un link che lo dice.",
       note: "Gli screenshot lo aprono su Android 14 e successivi e su iPhone, e si può disattivare. Altrove, aprilo da Progressi. Chi ha meno di 18 anni condivide senza link d’invito.",
     },
+    "share-stats": {
+      name: "Condividi ogni record o massimale",
+      body: "Un piccolo pulsante di condivisione è accanto ai tuoi massimali stimati, alla tua serie più pesante, a ogni record per numero di ripetizioni e ai tuoi record recenti. Un tocco crea una scheda con quel numero, il logo di Liftsmith e il sito, con lo stile dell’app, pronta da pubblicare o salvare.",
+    },
     coaching: {
       name: "Segui i clienti",
       body: "Collega i clienti, vedi i loro risultati e assegna loro routine, sul telefono o su un grande schermo.",
@@ -439,6 +467,10 @@ export const it: FeaturesText = {
       name: "Gratis per le squadre delle superiori",
       body: "Gli allenatori delle superiori che confermano un’email scolastica hanno Pro gratis, come gli atleti dai 13 ai 18 anni delle loro squadre, con una classifica settimanale della squadra. Massa grassa e profili pubblici restano disattivati per i minori di 18 anni.",
     },
+    "my-team": {
+      name: "La mia squadra per atleti scolastici",
+      body: "Un atleta di una squadra scolastica apre Coaching sulla casa della sua squadra: la squadra e il coach, i programmi assegnati con Segui, una chat di squadra con il coach, una chat con il coach e la settimana della squadra. Un coach può aggiungere a una squadra gli atleti arrivati con il suo invito; ognuno indica l’età e accetta prima.",
+    },
     "team-session": {
       name: "Sessioni di squadra su un tablet",
       body: "Un allenatore scolastico guida un allenamento per tutta la squadra da un tablet: ogni atleta tocca il proprio nome e registra le sue serie, con il peso da dove aveva lasciato, e il tabellone mostra chi non ha iniziato. Alla fine, le serie di ognuno vengono salvate nel suo account. Funziona senza campo.",
@@ -458,7 +490,7 @@ export const it: FeaturesText = {
     },
     "coach-roles": {
       name: "Per personal trainer e coach",
-      body: "Indica se sei un personal trainer che lavora uno a uno o un coach di gruppi e squadre. I clienti vedono la parola giusta e gli strumenti che usi di più vengono prima.",
+      body: "Indica se sei personal trainer, coach sportivo o fisioterapista. I clienti vedono la parola giusta e compaiono solo gli strumenti di quel ruolo; i messaggi restano per tutti.",
     },
     "coach-booking": {
       name: "Prenotazione e calendario delle sessioni",
@@ -480,14 +512,42 @@ export const it: FeaturesText = {
     },
     "coach-programs": {
       name: "Programmi dei coach",
-      body: "Coach e personal trainer trasformano le loro routine in un programma, con livello, obiettivo e numero di settimane, gratuito o a pagamento, e ne condividono il link. Salvi i suoi giorni nelle tue routine con un tocco e la tua progressione sceglie i carichi. I programmi a pagamento pagano il coach tramite il suo account Stripe.",
+      body: "Coach e personal trainer trasformano le loro routine in un programma, con livello, obiettivo e numero di settimane, gratuito o a pagamento, e ne condividono il link. Salvi i suoi giorni nelle tue routine con un tocco e la tua progressione sceglie i carichi. I programmi a pagamento pagano il coach tramite il suo account Stripe. Una vista settimana mette ogni routine nei suoi giorni con i riposi, una vista mese mostra come procede e Organizza da solo distribuisce le routine per te.",
       note: "I programmi a pagamento si acquistano sul sito; le app per Android e iPhone mostrano quelli gratuiti e quelli che hai.",
       proPart: "Ottenere programmi è gratis; crearli fa parte del coaching, che è Pro.",
+    },
+    "program-phases": {
+      name: "Fasi del programma e ripetizioni del coach",
+      body: "Il programma di un coach può andare per fasi, ognuna con la propria settimana: Costruzione, una settimana di Scarico con meno serie e carichi più leggeri, e un Picco con meno serie per arrivare freschi. Aggiungi uno scarico con un tocco, vedi ogni fase sul mese e imposta le ripetizioni di un esercizio (per esempio da 8 a 12) o lasciale su Auto perché le scelga lo storico di ciascuno. Chi lo segue vede fase e settimana sotto il piano di Oggi.",
+      proPart: "Seguire un programma è gratis; crearne uno fa parte del coaching, che è Pro.",
+    },
+    "client-program-copy": {
+      name: "Adatta un programma a un cliente",
+      body: "Cambia un giorno del programma di un coach solo per un cliente, per esempio un esercizio sostituito per un infortunio. Il giorno risulta cambiato per quella persona e un tocco riporta il giorno del programma. Le modifiche al programma arrivano comunque a tutti e a ogni giorno non cambiato, e l'app di ciascuno le riceve da sola.",
+      proPart: "Essere clienti è gratis; seguire clienti è Pro.",
+    },
+    "coach-program-today": {
+      name: "Dal tuo coach, su Oggi",
+      body: "Chi segue il programma di un coach lo vede su Oggi: da chi arriva, il giorno di oggi, la settimana e la fase, e il prossimo con il suo giorno. Un atleta di una squadra scolastica vede anche il mese in La mia squadra, con i giorni fatti, saltati e in arrivo.",
+    },
+    "program-in-order": {
+      name: "Programmi che vanno in ordine",
+      body: "Un coach può far andare un programma in ordine: ognuno fa il giorno successivo quando si allena, invece che in giorni fissi, e la settimana resta un ritmo consigliato. Oggi dice cosa viene dopo.",
+      proPart: "Essere clienti è gratis; seguire clienti è Pro.",
     },
     "coach-pages": {
       name: "Una pagina per ogni lato",
       body: "I clienti vedono solo il loro coach: gli scrivono con un tocco, rispondono ai check-in, prenotano sessioni e scelgono cosa condividere. I coach hanno una pagina per ogni attività, con clienti, messaggi, agenda, check-in e pagamenti in schede, sul web e sul telefono.",
       proPart: "Essere cliente è gratis; allenare clienti è Pro.",
+    },
+    "coach-calendar": {
+      name: "Calendario degli allenamenti",
+      body: "Assegna allenamenti o giorni di riposo sul calendario mensile. Gli atleti vedono il programma del giorno in Oggi. Invita gli assistenti a modificare un calendario e controlla l’attività degli atleti.",
+    },
+    "coach-assign-program": {
+      name: "Assegna un programma di stagione a clienti o a una squadra",
+      body: "I coach assegnano un programma di più giorni (Upper/Lower, Push/Pull/Legs o il proprio) come piano fisso per giorni della settimana per N settimane. Gli atleti lo seguono una volta; Oggi mostra l’allenamento del giorno. Un calendario mostra chi ha fatto ogni giorno e chi non ancora — solo nomi di battesimo per le squadre scolastiche, mai i pesi.",
+      proPart: "Seguire un programma è gratis; assegnarlo fa parte del coaching, che è Pro.",
     },
     "trainer-directory": {
       name: "Nella directory dei trainer",
@@ -517,6 +577,10 @@ export const it: FeaturesText = {
       proPart: "Tutti i livelli e i loro premi sono gratis; Pro aggiunge un premio bonus su tre livelli.",
       note: "Le icone di stagione sono su Android e iPhone; il web riceve il tema. Le stagioni si possono disattivare nelle Impostazioni.",
     },
+    "lift-mastery": {
+      name: "Padronanza degli esercizi e sblocchi",
+      body: "Ogni esercizio guadagna fino a quattro stelle di padronanza con le serie che registri: 25, 100, 300 e 1.000. La pagina dell'esercizio e la schermata dell'allenamento mostrano le tue stelle e le serie che mancano alla prossima. Le stelle e le serie di ogni gruppo muscolare sbloccano colori per la figura 3D e titoli per il tuo profilo Amici che nominano il tuo esercizio. I record personali e i club dei dischi sbloccano cornici per le tue card da condividere.",
+    },
     locker: {
       name: "Temi, colori e icone dell’app",
       body: "Guadagna temi e colori d’accento e, sui telefoni, un’icona dell’app nei colori del tuo tema.",
@@ -525,6 +589,31 @@ export const it: FeaturesText = {
     watch: {
       name: "App per orologi",
       body: "L’allenamento su Wear OS e Apple Watch: la serie o il conto alla rovescia del riposo, il battito dall’orologio, Registra serie e +30 s, e una vibrazione a fine riposo.",
+    },
+    "watch-today": {
+      name: "L'allenamento di oggi sull'orologio",
+      body: "Un riquadro e una complicazione del quadrante su Wear OS, una complicazione su Apple Watch e un glance su Garmin mostrano la scelta di oggi, quanto dura e quanto sei in forma, come «Spingi · 45 min · Prontezza 82». Su Wear OS, Avvia sul telefono lo apre sul telefono.",
+      note: "Apple Watch non può aprire l'app dell'iPhone, quindi la sua complicazione apre l'app dell'orologio.",
+    },
+    "watch-adjust": {
+      name: "Modifica e valuta una serie sull’orologio",
+      body: "Ruota la corona o la ghiera, o premi − e +, per cambiare peso e ripetizioni dal polso, con gli stessi passi del telefono: i tuoi dischi, i manubri o il pacco pesi della macchina. Dopo l’ultima serie di un esercizio l’orologio chiede com’è andata e la tua risposta decide il peso successivo.",
+      note: "Wear OS, Apple Watch e Garmin (tasti UP e DOWN).",
+    },
+    "machine-taken": {
+      name: "Macchina occupata",
+      body: "Qualcuno sulla macchina? Un tocco sull'orologio o in Cambia il piano mette l'esercizio migliore della tua palestra che non la usa, con il peso e il perché.",
+      note: "Wear OS, Apple Watch e Garmin (il tasto UP), e Cambia il piano sul telefono e sul web.",
+    },
+    "watch-alone": {
+      name: "Allenamenti sull'orologio, senza telefono",
+      body: "Il piano di oggi viaggia sul tuo orologio. Tocca Inizia sull'orologio, registra ogni serie con peso e ripetizioni al polso, e l'allenamento viene salvato, record compresi, quando il telefono è di nuovo vicino.",
+      note: "Wear OS, Apple Watch e Garmin.",
+    },
+    "watch-timer": {
+      name: "Timer delle tenute sull'orologio",
+      body: "Su plank, wall sit o sospensione alla sbarra, Avvia il timer al polso conta la tenuta con tocchi a 3, 2, 1 e a metà, e il telefono avvia lo stesso timer. Se ti fermi prima vengono registrati i secondi tenuti.",
+      note: "Wear OS, Apple Watch e Garmin (START), anche negli allenamenti senza telefono.",
     },
     widgets: {
       name: "Widget della schermata Home",
@@ -667,6 +756,16 @@ export const it: FeaturesText = {
     "lab-hands-free": {
       name: "Serie a mani libere",
       body: "Mentre un contatore di ripetizioni conta, la serie si registra da sola pochi secondi dopo l’ultima ripetizione.",
+    },
+    "lab-watch-auto": {
+      name: "Serie a mani libere con l'orologio",
+      body: "Inizia la serie successiva e il tuo orologio chiude il recupero, conta le ripetizioni e registra la serie da solo, con una vibrazione a ogni passo.",
+      note: "Wear OS e Apple Watch, con il conteggio delle ripetizioni con l'orologio attivo.",
+    },
+    "lab-watch-speed": {
+      name: "Velocità dal polso",
+      body: "L'orologio misura quanto velocemente sollevi ogni ripetizione e vibra quando la serie è rallentata abbastanza da chiuderla. Le velocità del riscaldamento regolano il primo carico di lavoro, senza fotocamera.",
+      note: "Wear OS e Apple Watch, con il conteggio delle ripetizioni dell'orologio attivo.",
     },
     "lab-voice": {
       name: "Registra le serie con la voce",

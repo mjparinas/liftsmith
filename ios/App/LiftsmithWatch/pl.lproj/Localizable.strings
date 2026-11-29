@@ -5,3 +5,14 @@
 "Heart rate %lld beats per minute" = "Tętno: %lld na minutę";
 "Log set" = "Zapisz serię";
 "+30 s" = "+30 s";
+"Lighter" = "Lżej";
+"Heavier" = "Ciężej";
+"Fewer reps" = "Mniej powtórzeń";
+"More reps" = "Więcej powtórzeń";
+"Turn the crown to change" = "Obróć koronkę, aby zmienić";
+"Machine taken" = "Maszyna zajęta";
+"Start on watch" = "Zacznij na zegarku";
+"Finish" = "Zakończ";
+"Tap again to finish" = "Dotknij jeszcze raz, aby zakończyć";
+"Phone-free: kept on the watch" = "Bez telefonu: zapisane na zegarku";
+"Saved on the watch. It goes to your phone when they’re together again." = "Zapisano na zegarku. Trafi do telefonu, gdy znów będą razem.";

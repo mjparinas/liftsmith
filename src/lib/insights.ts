@@ -1,11 +1,13 @@
 import { blockWeek, weekStart } from "./block";
+import { derive, type Stats } from "./derive";
 import { estimate } from "./e1rm";
 import { can } from "./entitlements";
 import { EXERCISE_BY_ID } from "./exercises";
 import { foodTargets, targetFor, trainedDays, type CoachFood } from "./foodTargets";
 import type { Streak } from "./game";
 import { weeklySets } from "./generator";
-import { date, inSentence, list, t } from "./i18n";
+import { identityPattern, peakWindow } from "./habits";
+import { date, inSentence, list, t, weekday } from "./i18n";
 import { injuries, PART_LABEL } from "./injury";
 import { fromCm, lengthUnit, measuresOf } from "./measure";
 import { foodDays, loggedWeek, proteinShort, weekIntake } from "./nutrition";
@@ -73,6 +75,8 @@ export interface InsightInput {
   streak?: Pick<Streak, "needed" | "atRisk" | "weeks">;
   /** Daily nutrition targets from the lifter's coach (trainer mode), which the food notes go by when set. */
   coachTargets?: CoachFood | null;
+  /** Pre-derived stats when the caller already has them (avoids re-deriving for habit notes). */
+  stats?: Stats;
 }
 
 const name = (id: string) => EXERCISE_BY_ID.get(id)?.name ?? id;
@@ -157,7 +161,7 @@ function slopePerWeek(points: { at: number; v: number }[]): number {
   return den ? (num / den) * WEEK : 0;
 }
 
-export function insights({ events, profile, now, streak, coachTargets }: InsightInput): Insight[] {
+export function insights({ events, profile, now, streak, coachTargets, stats }: InsightInput): Insight[] {
   const out: Insight[] = [];
   const week = blockWeek(profile, now);
   const unit = profile.unit;
@@ -536,6 +540,56 @@ export function insights({ events, profile, now, streak, coachTargets }: Insight
       advice: t("ins.gain.advice"),
       action: { kind: "share", trend: gain, label: t("card.shareIt") },
     });
+  }
+
+  // 8. Peak-window framing (habits.ts): honest urgency when big muscles are 95%+ fresh and no warnings are active.
+  const derived = stats ?? derive(events, now);
+  if (!out.some((x) => x.tone === "warn")) {
+    const pw = peakWindow(events, derived, profile, now);
+    if (pw) {
+      const mText = list(pw.muscles.map((m) => inSentence(MUSCLE_LABEL[m], true)));
+      const muscles = mText.charAt(0).toLocaleUpperCase() + mText.slice(1);
+      out.push({
+        id: `peak-window-${Math.floor(now / DAY)}`,
+        tone: "info",
+        title: t("hb.peak.title"),
+        why: t("hb.peak.why", { muscles, pct: pw.avgPct }),
+        advice: t("hb.peak.advice"),
+      });
+    }
+  }
+
+  // 9. Identity labeling (habits.ts): reflect real consistency patterns back as identity.
+  const idp = identityPattern(derived, profile, now);
+  if (idp) {
+    const wk = weekStart(profile, now);
+    if (idp.kind === "weekday") {
+      const day = weekday(idp.weekday);
+      out.push({
+        id: `identity-weekday-${idp.weekday}-${wk}`,
+        tone: "good",
+        title: t("hb.id.weekdayTitle", { day }),
+        why: t("hb.id.weekdayWhy", { day, weeks: idp.weeks }),
+        advice: t("hb.id.weekdayAdvice", { day }),
+      });
+    } else if (idp.kind === "goal") {
+      out.push({
+        id: `identity-goal-${idp.weeks}-${wk}`,
+        tone: "good",
+        title: t("hb.id.goalTitle", { days: idp.daysPerWeek }),
+        why: t("hb.id.goalWhy", { days: idp.daysPerWeek, weeks: idp.weeks }),
+        advice: t("hb.id.goalAdvice"),
+      });
+    } else {
+      const morning = idp.slot === "morning";
+      out.push({
+        id: `identity-tod-${idp.slot}-${wk}`,
+        tone: "good",
+        title: t(morning ? "hb.id.morningTitle" : "hb.id.eveningTitle"),
+        why: t(morning ? "hb.id.morningWhy" : "hb.id.eveningWhy", { count: idp.count, total: idp.total }),
+        advice: t("hb.id.timeAdvice"),
+      });
+    }
   }
 
   const rank = { warn: 0, info: 1, good: 2 } as const;

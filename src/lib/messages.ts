@@ -179,6 +179,12 @@ export interface PlanInput {
    * ends (local midnights) and the tier now.
    */
   season?: { title: string; weeks: number; start: number; finale: number; end: number; tier: number };
+  /** Explicit pre-commitment (habits.ts): when the lifter locked in their next session and when they set it. */
+  commit?: { at: number; setAt: number };
+  /** Push only: the closest open loop (mastery star, badge, weekly goal) the next session can close. */
+  openLoop?: string;
+  /** Push only: peak-window framing when recovered big muscles are at 95%+ today. */
+  peakWindow?: string;
 }
 
 /** Whether the rehab is due on the local day starting at `day`, from what was done before then (partExtras rehabDue). */
@@ -201,6 +207,8 @@ export interface Message {
   body: string;
   /** Route to open on tap. */
   route: string;
+  /** Streak warnings and milestones: the weeks in a row and, for a warning, this week's workouts and goal (the email's streak card). */
+  streak?: { weeks: number; done?: number; goal?: number };
 }
 
 const DAY = 86_400_000;
@@ -340,17 +348,20 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
     const monday = weekStartIn(day + 12 * 3600_000, tz, first);
     const trainedToday = last >= day;
     const candidates: Message[] = [];
-    const add = (kind: MessageKind, at: number, title: string, body: string, route = "today", tag = "") => {
-      if (at >= from && at < to && on(kind)) candidates.push({ key: `${kind}:${key}${tag}`, kind, at, title, body, route });
+    const add = (kind: MessageKind, at: number, title: string, body: string, route = "today", tag = "", streak?: Message["streak"]) => {
+      if (at >= from && at < to && on(kind))
+        candidates.push({ key: `${kind}:${key}${tag}`, kind, at, title, body, route, ...(streak ? { streak } : {}) });
     };
 
     // Streak: this week's goal is reachable only if every day left has a workout.
     let streakLine: string | null = null;
+    let streakDone = 0;
     if (monday === weekStartIn(from, tz, first) && input.streakWeeks >= 1) {
       const done = input.weekStart === monday ? input.weekDays : 0;
       const needed = goal - done;
       const daysLeft = 7 - ((wd + 7 - first) % 7); // today included
       if (needed > 0 && needed === daysLeft && !trainedToday) {
+        streakDone = done;
         streakLine =
           needed === 1
             ? say(lang, "rmd.streakOne", { weeks: input.streakWeeks })
@@ -358,15 +369,34 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
       }
     }
 
-    // Reminder: push on each training day at the lifter's time; email once a week, on the first morning of their week.
-    if (!email && input.days.includes(wd) && !trainedToday) {
-      const first = !input.firstWorkoutAt;
-      add(
-        "reminder",
-        atTime(day, time, tz),
-        first ? say(lang, "rmd.firstReady") : say(lang, "rmd.todayReady"),
-        streakLine ?? (first ? say(lang, "rmd.firstReadyBody") : say(lang, "rmd.todayReadyBody")),
-      );
+    // Reminder: push on each training day (or a locked-in session) at the lifter's time; email once a week, on the first morning of their week.
+    const committed = !email && input.commit && dateKey(input.commit.at, tz) === key ? input.commit : null;
+    if (!email && (input.days.includes(wd) || committed) && !trainedToday) {
+      const isFirst = !input.firstWorkoutAt;
+      const sendAt = committed ? committed.at : atTime(day, time, tz);
+      const near = day - dayStart(from, tz) <= DAY;
+      const isToday = day === dayStart(from, tz);
+      if (committed) {
+        const cp = parts(committed.at, tz);
+        const ctime = `${String(cp.h).padStart(2, "0")}:${String(cp.mi).padStart(2, "0")}`;
+        add(
+          "reminder",
+          sendAt,
+          say(lang, "rmd.commitTitle", { time: ctime }),
+          streakLine ??
+            (near && input.openLoop ? input.openLoop : say(lang, "rmd.commitBody", { day: dayName(lang, parts(committed.setAt, tz).wd) })),
+        );
+      } else {
+        add(
+          "reminder",
+          sendAt,
+          isFirst ? say(lang, "rmd.firstReady") : say(lang, "rmd.todayReady"),
+          streakLine ??
+            (isFirst
+              ? say(lang, "rmd.firstReadyBody")
+              : (near && input.openLoop) || (isToday && input.peakWindow) || say(lang, "rmd.todayReadyBody")),
+        );
+      }
     }
     if (email && wd === first && input.days.length) {
       const lastWeek = input.weekStart === addDays(monday, -7, tz) ? input.weekDays : null;
@@ -381,7 +411,12 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
       );
     }
 
-    if (streakLine) add("streak", atTime(day, sendHour, tz), say(lang, "rmd.keepStreak"), streakLine);
+    if (streakLine)
+      add("streak", atTime(day, sendHour, tz), say(lang, "rmd.keepStreak"), streakLine, "today", "", {
+        weeks: input.streakWeeks,
+        done: streakDone,
+        goal,
+      });
 
     // Training seasons: the day one starts, the first day of its finale week (points count twice) and three days
     // before it ends. Not a nudge to train more: points stop at the lifter's own weekly goal.
@@ -564,7 +599,7 @@ export function milestone(
   prev: Pick<PlanInput, "firstWorkoutAt" | "streakWeeks"> | null,
   next: Pick<PlanInput, "firstWorkoutAt" | "streakWeeks" | "lang">,
   now: number,
-): { key: string; title: string; body: string } | null {
+): { key: string; title: string; body: string; streak?: Message["streak"] } | null {
   const { lang } = next;
   if (next.firstWorkoutAt && !prev?.firstWorkoutAt && now - next.firstWorkoutAt < 3 * DAY) {
     return {
@@ -579,6 +614,7 @@ export function milestone(
       key: `milestone:streak${w}`,
       title: say(lang, "rmd.streakWeeks", { weeks: w }),
       body: say(lang, "rmd.streakWeeksBody", { weeks: w }),
+      streak: { weeks: w },
     };
   return null;
 }

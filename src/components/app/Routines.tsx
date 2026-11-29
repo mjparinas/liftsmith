@@ -5,16 +5,18 @@ import { useId, useMemo, useState } from "react";
 import { track } from "@/lib/analytics";
 import { readPicked } from "@/lib/coachMode";
 import { available, exercise } from "@/lib/exercises";
-import { t } from "@/lib/i18n";
+import { currentLang, t } from "@/lib/i18n";
 import { PART_LABEL } from "@/lib/injury";
-import { withInvite } from "@/lib/inviteLink";
-import { haptic, sound } from "@/lib/juice";
+import { invitePrinted, withInvite } from "@/lib/inviteLink";
+import { haptic, oops, sound } from "@/lib/juice";
 import { useDesktop } from "@/lib/layout";
+import { canPrint, printSheet } from "@/lib/print";
 import { TIMED } from "@/lib/progression";
 import { moveItem as moveTo } from "@/lib/reorder";
 import { CUE_MAX, MAX_ITEMS, moveItem, NAME_MAX, REPS_MAX, routineFrom } from "@/lib/routines";
 import { codeFromLink, encodeRoutine, routineUrl } from "@/lib/routineShare";
 import { copyText, shareUrl } from "@/lib/shareLinks";
+import { SITE_URL } from "@/lib/site";
 import { useApp } from "@/lib/store";
 import { linkedToNext, linksOf, toggleLink, withLinks } from "@/lib/superset";
 import { useCoachNotes } from "@/lib/trainer";
@@ -25,6 +27,7 @@ import { ExerciseBrowser } from "./ExerciseBrowser";
 import { Icon } from "./icons";
 import { PublishRoutine } from "./PublishRoutine";
 import { go } from "./router";
+import { routinePrintSheet } from "./routinePrint";
 import { SendToFriend } from "./SendToFriend";
 import { RoutinePartsEditor, routinePartsLine } from "./Stretch";
 import { Bump, Button, Chip, EmptyState, InlineSwitch, LinkToggle, Sheet } from "./ui";
@@ -32,6 +35,16 @@ import { useShareInvite } from "./useShareInvite";
 
 // Saved routines (routines.ts): pick one for today, save today's plan or a finished workout, or build
 // one from the exercise library. All of it is optional and happens before or after a workout.
+
+/** The rep ranges a coach picks from in the program builder (2026-11-26); Auto keeps each lifter's own. */
+const REP_RANGES: readonly [number, number][] = [
+  [3, 5],
+  [5, 8],
+  [6, 10],
+  [8, 12],
+  [10, 15],
+  [12, 20],
+];
 
 const newId = () => (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : Math.random().toString(36).slice(2));
 
@@ -272,18 +285,56 @@ function ShareRoutine({ routine }: { routine: Routine }) {
   );
 }
 
-function RoutineEditor({
+/**
+ * "Print routine" (docs/decisions/printable-plans.md): the routine on one page with the weights the app plans next,
+ * boxes to log four sessions and a QR code of its share link. The phone's print window also saves it as a PDF.
+ */
+function PrintRoutine({ routine }: { routine: Routine }) {
+  const { gyms, profile, events } = useApp();
+  const gym = gyms.find((g) => g.id === profile.activeGymId) ?? gyms[0];
+  const invite = useShareInvite();
+  const [note, setNote] = useState<string | null>(null);
+  if (!canPrint()) return null;
+  const print = async () => {
+    haptic("tap");
+    const code = await invite.get();
+    const link = withInvite(routineUrl(encodeRoutine(routine)), code);
+    const shown = code ? invitePrinted(code) : SITE_URL.replace(/^https?:\/\//, "");
+    track("feature", { name: "routine_print", detail: "print" });
+    const sheet = routinePrintSheet({ routine, events, profile, gym, now: Date.now(), link, shown, lang: currentLang() });
+    if (await printSheet(sheet)) setNote(null);
+    else {
+      oops();
+      setNote(t("prt.failed"));
+    }
+  };
+  return (
+    <div>
+      <Button kind="ghost" icon="print" className="w-full" onClick={print}>
+        {t("prt.print")}
+      </Button>
+      <p className="mt-1 text-xs text-faint" role="status">
+        {note ?? t("prt.printHint")}
+      </p>
+    </div>
+  );
+}
+
+export function RoutineEditor({
   initial,
   onSave,
   onDelete,
   onCancel,
   shareable,
+  coachReps,
 }: {
   initial: Routine;
   onSave: (r: Routine) => void;
   onDelete?: () => void;
   onCancel: () => void;
   shareable?: boolean;
+  /** The coach program builder (2026-11-26): each exercise may get a rep range, or stay Auto. */
+  coachReps?: boolean;
 }) {
   const { gyms, profile } = useApp();
   const gym = gyms.find((g) => g.id === profile.activeGymId) ?? gyms[0];
@@ -299,6 +350,8 @@ function RoutineEditor({
   const [perWeek, setPerWeek] = useState<number | undefined>(initial.perWeek);
   const showRehab = isCoach || !!initial.rehab;
   const [adding, setAdding] = useState(initial.items.length === 0);
+  // Which exercise's rep range choices are open (the program builder only).
+  const [rangeOpen, setRangeOpen] = useState<number | null>(null);
   // Desktop layout (layout.ts): the exercise browser stays open beside the routine, and rows drag to a new place
   // (the up and down buttons still work, for the keyboard).
   const desktop = useDesktop();
@@ -481,6 +534,42 @@ function RoutineEditor({
                       </button>
                     </div>
                   </div>
+                  {coachReps && !rehab && !ex.cardio && !TIMED.has(it.exerciseId) && (
+                    <div className="mt-1 pl-[52px]">
+                      <button
+                        type="button"
+                        aria-expanded={rangeOpen === i}
+                        onClick={() => {
+                          tick();
+                          setRangeOpen(rangeOpen === i ? null : i);
+                        }}
+                        className="press min-h-11 rounded-full px-1 text-sm text-muted"
+                      >
+                        {t("rt.range.button", {
+                          range: it.repsTo && it.reps ? `${it.reps}–${it.repsTo}` : t("rt.range.auto"),
+                        })}
+                      </button>
+                      {rangeOpen === i && (
+                        <div className="mt-1 flex flex-wrap gap-2" role="group" aria-label={t("rt.range.label", { name: ex.name })}>
+                          <Chip
+                            active={!it.repsTo}
+                            onClick={() => setItems(items.map((x, k) => (k === i ? { ...x, reps: undefined, repsTo: undefined } : x)))}
+                          >
+                            {t("rt.range.auto")}
+                          </Chip>
+                          {REP_RANGES.map(([lo, hi]) => (
+                            <Chip
+                              key={lo * 100 + hi}
+                              active={it.reps === lo && it.repsTo === hi}
+                              onClick={() => setItems(items.map((x, k) => (k === i ? { ...x, reps: lo, repsTo: hi } : x)))}
+                            >
+                              {`${lo}–${hi}`}
+                            </Chip>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
                   {rehab && (
                     <div className="mt-1 space-y-2 pl-[52px]">
                       <div className="flex items-center gap-1">
@@ -533,9 +622,10 @@ function RoutineEditor({
             className="w-full"
             disabled={!items.length || (rehab && !rehabPart)}
             onClick={() => {
+              // A plain routine keeps only a coach's rep range (both ends); a physio's single number and cue go.
               const plain = items.map((item) => {
                 const next = { ...item };
-                delete next.reps;
+                if (!next.repsTo) delete next.reps;
                 delete next.cue;
                 return next;
               });
@@ -561,6 +651,7 @@ function RoutineEditor({
             {t("rt.save")}
           </Button>
           {shareable && <ShareRoutine routine={initial} />}
+          {shareable && <PrintRoutine routine={initial} />}
           {shareable && <PublishRoutine routine={initial} />}
           {shareable && <SendToFriend name={initial.name} items={initial.items} />}
           {onDelete && (

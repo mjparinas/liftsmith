@@ -27,6 +27,7 @@ import { BLOG_GYM_CHAINS } from "./blog/gymChains";
 import { BLOG_GYM_CLASSES } from "./blog/gymClasses";
 import { BLOG_GYM_INSIGHTS } from "./blog/gymInsights";
 import { BLOG_GYM_OPEN_NOW } from "./blog/gymOpenNow";
+import { BLOG_GYM_WIDGETS } from "./blog/gymWidgets";
 import { BLOG_H } from "./blog/h";
 import { BLOG_HEALTH_TRENDS } from "./blog/healthTrends";
 import { BLOG_I } from "./blog/i";
@@ -35,13 +36,17 @@ import { BLOG_INVITES } from "./blog/invites";
 import { BLOG_J } from "./blog/j";
 import { BLOG_K } from "./blog/k";
 import { BLOG_L } from "./blog/l";
+import { BLOG_LIFT_MASTERY } from "./blog/liftMastery";
 import { BLOG_M } from "./blog/m";
+import { BLOG_MACHINE_TAKEN } from "./blog/machineTaken";
+import { BLOG_MY_TEAM } from "./blog/myTeam";
 import { BLOG_N } from "./blog/n";
 import { BLOG_NEW_FEATURES } from "./blog/newFeatures";
 import { BLOG_O } from "./blog/o";
 import { BLOG_OUTSIDE_WORKOUTS } from "./blog/outsideWorkouts";
 import { BLOG_P } from "./blog/p";
 import { BLOG_PREGNANCY } from "./blog/pregnancy";
+import { BLOG_PRINTABLE_PLANS } from "./blog/printablePlans";
 import { BLOG_Q } from "./blog/q";
 import { BLOG_R } from "./blog/r";
 import { BLOG_REHAB_DONE } from "./blog/rehabDone";
@@ -52,13 +57,19 @@ import { BLOG_SCREENSHOT_SHARE } from "./blog/screenshotShare";
 import { BLOG_SEARCH_TOPICS } from "./blog/searchTopics";
 import { BLOG_SEASONS } from "./blog/seasons";
 import { BLOG_SETTINGS_SEARCH } from "./blog/settingsSearch";
+import { BLOG_SHARE_STATS } from "./blog/shareStats";
 import { BLOG_SITE_PAGES } from "./blog/sitePages";
 import { BLOG_T } from "./blog/t";
 import { BLOG_TEAM_SESSION } from "./blog/teamSession";
+import { BLOG_THIRTY_DAY } from "./blog/thirtyDay";
 import { BLOG_U } from "./blog/u";
 import { BLOG_V } from "./blog/v";
 import { BLOG_W } from "./blog/w";
+import { BLOG_WATCH_ALONE } from "./blog/watchAlone";
+import { BLOG_WATCH_TIMER } from "./blog/watchTimer";
+import { BLOG_WATCH_TODAY } from "./blog/watchToday";
 import { BLOG_WIDGETS } from "./blog/widgets";
+import { BLOG_WORKOUT_GENERATOR } from "./blog/workoutGenerator";
 import { BLOG_X } from "./blog/x";
 import { BLOG_Y } from "./blog/y";
 import { BLOG_Z } from "./blog/z";
@@ -87,7 +98,8 @@ export type CtaTopic =
   | "measure"
   | "health"
   | "stretch"
-  | "coach";
+  | "coach"
+  | "challenge";
 
 export type Block =
   { h2: string } | { p: string } | { ul: string[] } | { ol: string[] } | { tip: string } | { cta: CtaTopic } | { exercises: string[] };
@@ -230,6 +242,13 @@ export const CTA_COPY: Record<CtaTopic, { title: string; body: string; button: s
     button: "See how coaching works",
     href: "/coaches/",
   },
+  // 30-day challenges: goes to the challenges with their printable calendars (/challenges/), each with Join in the app.
+  challenge: {
+    title: "Pick a 30-day challenge",
+    body: "Twelve challenges at three levels, each with a calendar to print. Join one in Liftsmith and Today shows the day's number with a one-tap Done.",
+    button: "See the challenges",
+    href: "/challenges/",
+  },
 };
 
 export const ARTICLES: Article[] = [
@@ -270,6 +289,7 @@ export const ARTICLES: Article[] = [
   ...BLOG_REHAB_PHASES,
   ...BLOG_COACH_PROGRAMS,
   ...BLOG_SCREENSHOT_SHARE,
+  ...BLOG_SHARE_STATS,
   ...BLOG_FORM_CUES,
   ...BLOG_AUTO_SUPERSETS,
   ...BLOG_CLUB_CHAT,
@@ -292,7 +312,17 @@ export const ARTICLES: Article[] = [
   ...BLOG_FORM_VIDEOS,
   ...BLOG_ROUTINE_LIBRARY,
   ...BLOG_TEAM_SESSION,
+  ...BLOG_MY_TEAM,
+  ...BLOG_MACHINE_TAKEN,
   ...BLOG_PREGNANCY,
+  ...BLOG_WATCH_TODAY,
+  ...BLOG_WATCH_ALONE,
+  ...BLOG_WATCH_TIMER,
+  ...BLOG_LIFT_MASTERY,
+  ...BLOG_GYM_WIDGETS,
+  ...BLOG_WORKOUT_GENERATOR,
+  ...BLOG_THIRTY_DAY,
+  ...BLOG_PRINTABLE_PLANS,
 ];
 
 export const ARTICLE_BY_SLUG = new Map(ARTICLES.map((a) => [`${a.kind}/${a.slug}`, a]));

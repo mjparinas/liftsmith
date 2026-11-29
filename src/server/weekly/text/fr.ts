@@ -92,6 +92,7 @@ export const emails: Record<string, Words> = {
       "« Peu de temps » pendant la séance raccourcit ce qui reste sans perdre les exercices principaux.",
       "Votre agenda peut raccourcir une séance pour finir avant votre prochain rendez-vous.",
       "Pro : banc ou rack occupé ? Le plan s'adapte sur-le-champ.",
+      "Peu d'énergie ? Lance « Juste 1 exercice » (~10 min) et déroule la suite en un geste une fois échauffé.",
     ],
     dyk: "La durée par défaut peut être « Dernière utilisée », pour que le curseur reste où vous l'avez laissé.",
   },
@@ -155,7 +156,7 @@ export const emails: Record<string, Words> = {
     intro: "Bien s'échauffer, c'est des séries de travail plus lourdes et plus sûres. L'app le planifie pour vous.",
     points: [
       "Les séries de montée sont calculées pour chaque exercice lourd.",
-      "48 étirements avec démos en 3D : un échauffement avant, un retour au calme après, ou une routine d'étirements n'importe quel jour.",
+      "61 étirements avec démos en 3D : un échauffement avant, un retour au calme après, ou une routine d'étirements n'importe quel jour.",
       "Une séance peut enchaîner échauffement, musculation et retour au calme, avec Passer entre les parties.",
       "Les jours d'étirements de 10 minutes ou plus gardent votre série.",
     ],
@@ -367,7 +368,8 @@ export const emails: Record<string, Words> = {
     points: [
       "Les apps Wear OS et Apple Watch affichent la série ou le compte à rebours du repos.",
       "La fréquence cardiaque vient du capteur de la montre.",
-      "Enregistrer la série et +30 s depuis le poignet, avec une vibration à la fin du repos.",
+      "Enregistrer la série et +30 s depuis le poignet, avec une vibration à la fin du repos. Machine occupée ? Une touche met le meilleur exercice pour ta salle, avec sa charge.",
+      "Change la charge et les répétitions avec la couronne ou − et +, et dis comment s'est passé un exercice.",
       "Une app pour montres Garmin arrive bientôt.",
     ],
     dyk: "L'écran verrouillé affiche aussi le compte à rebours, la série suivante et ses disques.",
@@ -514,7 +516,7 @@ export const emails: Record<string, Words> = {
     points: [
       "Chaque exercice montre vos séries, le total soulevé et le maximum estimé.",
       "Comparez-vous à des pratiquants entraînés de votre poids, âge et sexe.",
-      "Pro : graphiques d'une semaine à un an, séries hebdomadaires par muscle face à l'objectif et tendances du maximum sur une répétition.",
+      "Pro : graphiques d'une semaine à tout l'historique (touchez une séance pour voir son chiffre, records marqués), séries hebdomadaires par muscle face à l'objectif et tendances du maximum sur une répétition.",
       "Les standards de force du site viennent de vrais pratiquants qui choisissent d'y contribuer.",
     ],
     dyk: "« Compter mes charges » dans Réglages › Vos données et confidentialité décide si les vôtres aident à bâtir ces standards.",
@@ -527,6 +529,7 @@ export const emails: Record<string, Words> = {
       "Contrôle technique : squats au-dessus de la parallèle, répétitions écourtées et inclinaison d'un côté.",
       "Relecture de la trajectoire : une répétition avec le trajet de la barre dessiné et une consigne.",
       "Le maximum du jour à partir de l'échauffement : un ajustement de votre première charge de travail.",
+      "Vitesse au poignet : pas de caméra ? Ta montre mesure la vitesse de chaque répétition, vibre quand il est temps d'arrêter et nourrit le max du jour.",
     ],
     dyk: "Une expérience qui en demande une autre n'apparaît que lorsque celle-ci est activée.",
   },
@@ -616,6 +619,7 @@ export const emails: Record<string, Words> = {
       "Voix : dites « 100 pour 8 » ou « trop facile », reconnu sur votre téléphone.",
       "Le bouton de volume du téléphone ou des écouteurs enregistre la série.",
       "Votre montre, ou les capteurs de mouvement du téléphone, peuvent compter les répétitions.",
+      "Séries mains libres avec la montre : lance ta série suivante et la montre arrête le repos, la compte et l'enregistre seule.",
       "Le coach de tempo compte la descente, la pause et la montée de chaque répétition.",
     ],
     dyk: "Pour l'enregistrement vocal, aucun son ne quitte jamais votre téléphone.",
@@ -826,13 +830,13 @@ export const emails: Record<string, Words> = {
     title: "Partagez et vendez vos programmes",
     intro: "Faites des programmes que vous donnez encore et encore quelque chose que tout le monde peut suivre, gratuit ou payant.",
     points: [
-      "Dans Coaching › Programmes, choisissez jusqu'à sept de vos routines comme jours, puis ajoutez un nom, un niveau, un objectif et un nombre de semaines.",
-      "Laissez le prix vide pour un programme gratuit, ou fixez-en un une fois les paiements Stripe activés.",
-      "Les programmes payants s'achètent sur le site, et l'argent va sur votre compte Stripe.",
+      "Dans Coaching › Programmes, placez vos routines sur les jours d'une semaine avec des repos entre elles (Organiser automatiquement le fait pour vous), vérifiez le mois, puis ajoutez un nom, un niveau, un objectif et le nombre de semaines.",
+      "Laissez le prix vide pour un programme gratuit, ou fixez-en un une fois les paiements Stripe activés. Les programmes payants s'achètent sur le site, et l'argent va sur votre compte Stripe.",
       "Partagez son lien partout. Ceux qui l'ont le gardent, même après l'avoir retiré de la liste.",
       "Chaque programme publié a sa propre page sur le site, et les personnes qui l'ont depuis deux semaines peuvent le noter.",
+      "Faites-le en phases : des semaines de Construction, une semaine de Décharge avec moins de séries, plus légères (ajoutée en un toucher), et un Pic, et fixez les répétitions d'un exercice (par exemple 8 à 12) ou laissez-les sur Auto.",
     ],
-    dyk: "Un programme ne contient pas de charges : la progression de chaque sportif les choisit, alors un même programme convient aux débutants comme aux confirmés.",
+    dyk: "Un programme ne contient pas de charges : la progression de chaque sportif les choisit, alors un même programme convient aux débutants comme aux confirmés. Activez Faire les jours dans l'ordre et chacun fera le jour suivant dès qu'il s'entraîne.",
   },
   "screenshot-share": {
     title: "Une capture d’écran, une carte à partager",
@@ -1074,5 +1078,123 @@ export const emails: Record<string, Words> = {
       "La voix du téléphone peut choisir parmi celles listées par l’appareil, dans chaque langue de l’app.",
     ],
     dyk: "Le coach gratuit et les annonces de repos sur l’écran verrouillé utilisent encore la synthèse système quand il le faut.",
+  },
+  "coach-assign-program": {
+    title: "Assignez un programme de saison à tout le groupe",
+    intro:
+      "Mettez Upper/Lower ou Push/Pull/Legs sur vos clients ou votre équipe scolaire pour N semaines — ils suivent une fois, Aujourd’hui lance le bon jour, et un calendrier montre qui a soulevé.",
+    points: [
+      "Dans Coaching › Programmes, partez d’Upper/Lower ou Push/Pull/Legs, réglez les jours, puis Assignation… clients ou équipe.",
+      "Les athlètes reçoivent une notif et Suivre ce programme une fois. Leur progression choisit les charges.",
+      "Un jour prévu, Aujourd’hui montre cet entraînement. Les jours sans séance restent au repos.",
+      "Le calendrier du programme montre Fait et Pas encore. Les équipes scolaires : prénoms seulement, jamais de poids.",
+      "Planifiez les entraînements et les jours de repos sur un calendrier mensuel. Les athlètes voient leur programme dans Aujourd’hui.",
+    ],
+    dyk: "Vous pouvez aussi assigner depuis la fiche d’équipe scolaire ou le rapport d’un client. Vous pouvez aussi modifier un jour pour un client depuis son rapport, et les modifications du programme atteignent toujours les autres jours.",
+  },
+  "my-team": {
+    title: "Vos athlètes ont un tableau de bord Mon équipe",
+    intro:
+      "Les athlètes de votre équipe scolaire ouvrent maintenant Mon équipe : leur équipe, vous comme entraîneur, les programmes assignés, le chat d'équipe et une discussion avec vous, sur un seul écran.",
+    points: [
+      "Ajoutez depuis la carte de l'équipe les athlètes que vous entraînez déjà. Ils reçoivent une invitation et rejoignent d'un toucher.",
+      "Les athlètes ne voient plus Programmes, Athlètes ni Configuration. Mon équipe ne montre que l'essentiel.",
+      "Le chat d'équipe réunit toute l'équipe et vous. Vous pouvez supprimer n'importe quel message, et les athlètes apparaissent par leur prénom.",
+      "Les programmes assignés sont sur Mon équipe avec Suivre, et le tableau de la semaine montre qui s'est entraîné.",
+      "Les athlètes qui suivent un programme le voient sur Aujourd'hui avec la suite, et leur mois est dans Mon équipe.",
+    ],
+    dyk: "Les liens d'équipe fonctionnent maintenant même si l'athlète se connecte après les avoir ouverts, donc personne ne manque à la liste.",
+  },
+  "watch-today": {
+    title: "La séance du jour sur votre cadran",
+    intro: "Votre montre affiche maintenant ce qui vous attend aujourd’hui sans rien ouvrir : la séance, sa durée et votre forme.",
+    points: [
+      "Sur Wear OS, ajoutez la tuile Séance du jour ou une complication. Démarrer sur le téléphone ouvre la séance sur votre téléphone.",
+      "Sur l’Apple Watch, ajoutez la complication Liftsmith. Un appui ouvre l’app de la montre avec le choix du jour.",
+      "Sur Garmin, l’aperçu Liftsmith affiche la même ligne une fois l’app ouverte sur la montre.",
+      "C’est le même choix et la même raison qu’Aujourd’hui sur votre téléphone, mis à jour quand votre programme change.",
+    ],
+    dyk: "Un programme d’hier ne s’affiche jamais comme celui du jour : après minuit, la montre attend le nouveau programme de votre téléphone.",
+  },
+  "watch-alone": {
+    title: "Laissez votre téléphone au casier",
+    intro:
+      "Le plan du jour vous accompagne maintenant sur votre montre : entraînez-vous avec le poignet seul et tout est enregistré plus tard.",
+    points: [
+      "Quand aucune séance ne tourne sur votre téléphone, la montre affiche celle du jour avec Démarrer sur la montre (START sur Garmin).",
+      "Noter la série, +30 s, la vibration de fin de repos et le choix de la charge et des répétitions fonctionnent au poignet, avec la fréquence cardiaque de la montre.",
+      "Terminez quand vous avez fini. La montre garde la séance jusqu’à ce que votre téléphone soit de nouveau près, app ouverte ou non.",
+      "Votre téléphone l’enregistre alors comme si vous l’aviez notée dessus : chaque série, vos records, les prochaines charges et Santé.",
+      "Planches, chaises contre le mur et suspensions ont Lancer le minuteur au poignet, avec des vibrations à 3, 2, 1 et à mi-parcours, et la série se note toute seule quand le temps est écoulé.",
+    ],
+    dyk: "La planification reste sur le téléphone : Machine occupée et Modifier le plan attendent son retour.",
+  },
+  "gym-widgets": {
+    title: "Votre salle sur votre propre site",
+    intro:
+      "L’horaire des cours, l’équipement et un badge Retrouvez-nous sur Liftsmith peuvent maintenant figurer sur votre site, toujours à jour.",
+    points: [
+      "Ouvrez votre salle dans l’app, touchez Gérer la page de la salle et trouvez Widgets pour votre site.",
+      "Choisissez l’horaire, l’équipement ou le badge, une apparence claire ou sombre et l’une des dix langues, et voyez le rendu.",
+      "Copiez le code et collez-le dans un bloc HTML ou d’intégration de votre site. Squarespace, Wix et WordPress en ont un.",
+      "Changez un cours ou votre équipement dans l’app et le widget de votre site change aussi.",
+    ],
+    dyk: "Les widgets n’ont ni script, ni cookie, ni suivi, et chacun mène à la page de votre salle pour que les nouveaux membres l’ajoutent en un geste.",
+  },
+  "share-stats": {
+    title: "Partagez les chiffres dont vous êtes le plus fier",
+    intro: "Chaque max estimé, série la plus lourde et record personnel a maintenant un petit bouton de partage à côté.",
+    points: [
+      "Il est à côté de vos max et de vos nouveaux records dans Progrès, et sur la page de chaque exercice.",
+      "Sur la page d’un exercice, chaque ligne du tableau des records en a un aussi, de votre série la plus lourde à votre meilleur sur 15 répétitions.",
+      "Un toucher crée une carte avec ce chiffre, le logo Liftsmith et le site, au style de l’app.",
+      "Publiez-la, envoyez-la ou enregistrez-la. Vous pouvez masquer les poids, et votre nom n’apparaît que si vous l’ajoutez.",
+    ],
+    dyk: "Votre lien d’invitation peut figurer sur la carte : un ami qui s’inscrit avec lui vous suit en retour.",
+  },
+  "workout-generator": {
+    title: "Envoyez une séance à un ami, même sans l’application",
+    intro: "Notre site a maintenant un générateur d’entraînement gratuit qui utilise le même moteur que votre écran Aujourd’hui.",
+    points: [
+      "Sur getliftsmith.com/tools/workout-generator, choisissez le matériel, les minutes et ce que vous voulez travailler : corps entier, un split ou une zone.",
+      "Il écrit les séries, les répétitions, le repos et l’échauffement, et dit pourquoi chaque exercice est là.",
+      "Chaque séance a son propre lien. Partagez-le avec un ami : le même lien donne toujours la même séance.",
+      "Commencer dans l’application l’ouvre comme routine, prête à enregistrer ou à lancer, avec vos propres charges au fil des séries.",
+    ],
+    dyk: "Aujourd’hui fait cela pour vous chaque jour, en sachant aussi ce que vous avez soulevé la dernière fois et quels muscles récupèrent encore.",
+  },
+  "thirty-day": {
+    title: "Un mouvement par jour pendant 30 jours",
+    intro: "Douze défis de 30 jours sont arrivés, des squats et pompes au gainage et aux tractions, chacun sur trois niveaux.",
+    points: [
+      "Choisissez-en un dans Outils › Défis de 30 jours, puis Débutant, Intermédiaire ou Avancé.",
+      "Aujourd’hui affiche le chiffre du jour avec un bouton Fait. Vous avez fait plus ou moins ? Changez-le d’abord avec − et +.",
+      "Un jour sur quatre est un jour de repos, et un jour manqué vous attend : pas besoin de recommencer.",
+      "Chaque défi a sa page sur notre site avec un calendrier à imprimer pour le frigo.",
+    ],
+    dyk: "Les jours de défi ne sont pas des séances : ils ne changent jamais votre programme, votre série ni votre objectif de la semaine.",
+  },
+  "printable-plans": {
+    title: "Imprimez une séance sur une page",
+    intro: "Chaque programme ou routine s'imprime maintenant sur une page, avec des cases à remplir et un code QR qui ramène à l'app.",
+    points: [
+      "Ouvrez une de vos routines et touchez Imprimer la routine. La feuille donne chaque exercice avec ses séries, répétitions et repos, et la charge prévue pour la prochaine fois.",
+      "Notez ce que vous soulevez dans les quatre colonnes de séance, une par entraînement.",
+      "Chaque page de programme du site a un PDF gratuit à télécharger, en dix langues.",
+      "Le code QR de votre feuille ajoute la même routine à qui le scanne. Vos charges et vos notes restent chez vous.",
+    ],
+    dyk: "Sur le téléphone, la fenêtre d'impression peut aussi enregistrer la feuille en PDF, pratique pour l'envoyer à un ami.",
+  },
+  "lift-mastery": {
+    title: "Des étoiles pour chaque exercice auquel vous revenez",
+    intro:
+      "Chaque exercice gagne désormais jusqu'à quatre étoiles de maîtrise grâce aux séries enregistrées, et elles débloquent du nouveau.",
+    points: [
+      "La première étoile arrive à 25 séries d'un exercice, puis à 100, 300 et 1 000. Chaque série de travail compte une fois.",
+      "La page de l'exercice montre vos étoiles et les séries qui restent avant la suivante, et l'écran d'entraînement les affiche à côté du nom de l'exercice.",
+      "Les étoiles et les séries de chaque famille de muscles débloquent des couleurs pour la figurine 3D.",
+      "Les titres qui nomment votre exercice s'affichent sous votre nom sur votre profil Amis. Les records et les clubs de disques débloquent des cadres pour vos cartes.",
+    ],
+    dyk: "Rien de tout cela ne vient d'un coffre : chaque couleur, cadre et titre a un chemin sûr, les séries que vous enregistrez.",
   },
 };

@@ -20,6 +20,7 @@ import * as bmi from "./text/bmi";
 import * as body from "./text/body";
 import * as buddy from "./text/buddy";
 import * as buy from "./text/buy";
+import * as c30 from "./text/c30";
 import * as cal from "./text/cal";
 import * as calc from "./text/calc";
 import * as callText from "./text/callText";
@@ -58,12 +59,14 @@ import * as friends from "./text/friends";
 import * as ft from "./text/ft";
 import * as fv from "./text/fv";
 import * as game from "./text/game";
+import * as gen from "./text/gen";
 import * as ghost from "./text/ghost";
 import * as gl from "./text/gl";
 import * as gloss from "./text/gloss";
 import * as goal from "./text/goal";
 import * as gp from "./text/gp";
 import * as gym from "./text/gym";
+import * as hb from "./text/hb";
 import * as hr from "./text/hr";
 import * as hx from "./text/hx";
 import * as imp from "./text/imp";
@@ -80,6 +83,8 @@ import * as mom from "./text/mom";
 import * as month from "./text/month";
 import * as msg from "./text/msg";
 import * as msgKind from "./text/msgKind";
+import * as mst from "./text/mst";
+import * as mt from "./text/mt";
 import * as muscle from "./text/muscle";
 import * as nav from "./text/nav";
 import * as note from "./text/note";
@@ -100,6 +105,7 @@ import * as preg from "./text/preg";
 import * as pro from "./text/pro";
 import * as prog from "./text/prog";
 import * as progress from "./text/progress";
+import * as prt from "./text/prt";
 import * as pub from "./text/pub";
 import * as push from "./text/push";
 import * as quest from "./text/quest";
@@ -146,6 +152,7 @@ import * as variety from "./text/variety";
 import * as vc from "./text/vc";
 import * as vl from "./text/vl";
 import * as warm from "./text/warm";
+import * as wcarry from "./text/wcarry";
 import * as wdg from "./text/wdg";
 import * as why from "./text/why";
 import * as wk from "./text/wk";
@@ -169,11 +176,13 @@ export const en = {
   ...buddy.en,
   ...crew.en,
   ...fv.en,
+  ...mt.en,
   ...buy.en,
   ...cal.en,
   ...calc.en,
   ...card.en,
   ...callText.en,
+  ...gen.en,
   ...category.en,
   ...cause.en,
   ...chk.en,
@@ -211,6 +220,7 @@ export const en = {
   ...goal.en,
   ...gp.en,
   ...gym.en,
+  ...hb.en,
   ...hr.en,
   ...imp.en,
   ...info.en,
@@ -222,9 +232,11 @@ export const en = {
   ...lvl.en,
   ...map.en,
   ...mom.en,
+  ...c30.en,
   ...month.en,
   ...msg.en,
   ...msgKind.en,
+  ...mst.en,
   ...muscle.en,
   ...nav.en,
   ...note.en,
@@ -243,6 +255,7 @@ export const en = {
   ...pol.en,
   ...pr.en,
   ...pro.en,
+  ...prt.en,
   ...prog.en,
   ...progress.en,
   ...pub.en,
@@ -294,6 +307,7 @@ export const en = {
   ...variety.en,
   ...vc.en,
   ...vl.en,
+  ...wcarry.en,
   ...warm.en,
   ...wdg.en,
   ...why.en,

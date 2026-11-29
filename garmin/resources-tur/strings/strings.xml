@@ -6,4 +6,14 @@
     <string id="Bpm">$1$ bpm</string>
     <string id="HintLog">START: Seti kaydet</string>
     <string id="HintAdd">DOWN: +30 s</string>
+    <string id="TodayNone" scope="glance">Bugünkü plan için telefonunda Liftsmith'i aç.</string>
+    <string id="HintRate">MENU: Değerlendir</string>
+    <string id="HintLogTaken">START: Kaydet · UP: Dolu</string>
+    <string id="HintAddTaken">DOWN: +30 sn · UP: Dolu</string>
+    <string id="HintStartWatch">START: Saatte başlat</string>
+    <string id="HintFinish">START: Bitir</string>
+    <string id="OnWatch">Telefonsuz · BACK: Bitir</string>
+    <string id="FinishAsk">Bitirip telefon için kaydedilsin mi?</string>
+    <string id="SavedForPhone">Saatte kaydedildi. Telefon yeniden yakına gelince ona gider.</string>
+    <string id="HintTimer">START: $1$</string>
 </strings>

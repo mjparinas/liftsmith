@@ -111,6 +111,11 @@ export const tr: FeaturesText = {
     },
   },
   features: {
+    "gym-widgets": {
+      name: "Salonunuzun web sitesi için widget'lar",
+      body: "Resmi salonlar tek satır kodla ders programlarını, ekipmanlarını ya da Bizi Liftsmith'te bulun rozetini kendi web sitelerinde gösterir. Seçilen dil ve görünümde kendiliğinden güncel kalır ve salonun sayfasına bağlanır.",
+      note: "Salonun sitesinde betik, çerez ya da izleme yok.",
+    },
     "gym-insights": {
       name: "Salon sahipleri için içgörüler",
       body: "Resmî salonların sahipleri ve personeli, son dört haftada orada kaç sporcunun antrenman yaptığını, yoğun ve sakin saatleri, kullanılan ekipmanı ve açık sorun bildirimlerini bir sonraki adımla görür.",
@@ -244,7 +249,7 @@ export const tr: FeaturesText = {
     },
     stretching: {
       name: "Esneme",
-      body: "3D gösterimli 48 esneme: isteğe bağlı bir ısınma öncesinde, soğuma sonrasında ya da herhangi bir gün esneme rutini. Her esneme ve her taraf öncesinde pozisyon almak için birkaç saniye var ve ekran açık kalır.",
+      body: "3D gösterimli 61 esneme: isteğe bağlı bir ısınma öncesinde, soğuma sonrasında ya da herhangi bir gün esneme rutini. Her esneme ve her taraf öncesinde pozisyon almak için birkaç saniye var ve ekran açık kalır.",
     },
     "workout-parts": {
       name: "Bölümlü antrenmanlar",
@@ -290,7 +295,8 @@ export const tr: FeaturesText = {
     "exercise-stats": {
       name: "Her egzersiz için istatistik",
       body: "Kütüphanede herhangi bir egzersize dokun: setlerin, kaldırdığın toplam ağırlık, tahmini maksimumun ve yayımlanmış güç standartlarına göre aynı kilo, yaş ve cinsiyetteki antrenmanlı sporcularla karşılaştırman.",
-      proPart: "Bir haftadan bir yıla kadar grafikler Pro'nun gelişmiş istatistiklerinin parçası.",
+      proPart:
+        "Pro'nun gelişmiş istatistikleri bir haftadan tüm zamanlara grafikler ekler: değerini görmek için bir antrenmana dokunun, yeni rekorlar işaretli.",
     },
     "log-past": {
       name: "Geçmiş bir antrenmanı kaydet",
@@ -350,10 +356,28 @@ export const tr: FeaturesText = {
       name: "Kendi rutinlerin",
       body: "Egzersiz tarayıcısından sınırsız sayıda rutin oluştur ve link olarak paylaş.",
     },
+    "workout-generator": {
+      name: "Web sitesinde ücretsiz antrenman oluşturucu",
+      body: "Ekipmanını, dakikalarını ve neyi çalıştıracağını seç; aynı motor set, tekrar, dinlenme ve her egzersizin nedeniyle bir antrenman yazsın. Her antrenmanın paylaşılacak kendi bağlantısı var ve Uygulamada başla onu rutin olarak açar.",
+      note: "Uygulamada başla Android uygulamasını açar; iPhone ve bilgisayarda web uygulamasını açar.",
+    },
+    "just-one-lift": {
+      name: "Sadece 1 hareket ve akıllı alışkanlık destekleri",
+      body: "Enerjinin düşük olduğu günlerde 1 ana hareketle (~10 dk) başla, ısınınca tek dokunuşla kalanını aç. Özet ekranında sonraki antrenmana söz ver; yakın ustalık yıldızları ve zirve tazelik pencereleri için bildirim al.",
+    },
     "routine-library": {
       name: "Rutin kütüphanesi",
       body: "Başkalarının yayımladığı rutinleri hedefe, kelimelere ve salonundaki ekipmana göre ara, tek dokunuşla kaydet ve yıldızla puanla. Kendi rutinini düzenleyicisinden, adınla ya da adsız yayımla; web sitesinde kendi sayfası olur. Yalnızca hareketler ve setler paylaşılır, ağırlıkların ya da notların asla.",
       note: "Yayımlamak için hesap ve 18 yaş gerekir. Herkes göz atabilir.",
+    },
+    "thirty-day": {
+      name: "30 günlük meydan okumalar",
+      body: "Squat, şınav ve plank'tan barfiks ve burpee'ye on iki 30 günlük meydan okuma, her biri üç seviyede: günde bir hareket, her gün biraz daha fazla, her dördüncü gün dinlenme. Bugün ekranı günün sayısını tek dokunuşla Tamam ile gösterir, kaçırdığın gün de seni bekler. Her meydan okumanın sitede yazdırılabilir takvimli bir sayfası var.",
+    },
+    "printable-plans": {
+      name: "Yazdırılabilir antrenman planları",
+      body: "Herhangi bir programı veya rutini tek sayfada yazdırın: set, tekrar ve dinlenmeleriyle her antrenman, dört seansı elle not edecek kutular ve uygulamada açan bir QR kodu. Sitedeki her program sayfasında on dilde ücretsiz bir PDF var; uygulamadaki Rutini yazdır ise sonraki sefer için planlanan ağırlıkları da ekler.",
+      note: "Telefonda yazdırma penceresi bunu PDF olarak da kaydedebilir.",
     },
     library: {
       name: "1.000 egzersiz",
@@ -475,6 +499,10 @@ export const tr: FeaturesText = {
       body: "Ekran görüntüsü al, antrenman kartlarından oluşan bir sayfa açılsın: son ay, üç ay, altı ay, yıl ya da tüm zamanlar; toplamlar, setlerin nereye gittiği veya en iyi kaldırışların olarak. Aralarında kaydır, gözle ağırlıkları gizle ve davet bağlantın kartın üstünde basılı olarak paylaş. Aynı kartlar İlerleme'deki Antrenmanımı paylaş altında. Paylaştığın her bağlantı artık davetini taşıyor, bunu söyleyen bir bağlantıyla.",
       note: "Ekran görüntüleri bunu Android 14 ve sonrasında ve iPhone'da açar, kapatılabilir. Başka yerlerde İlerleme'den aç. 18 yaş altı, davet bağlantısı olmadan paylaşır.",
     },
+    "share-stats": {
+      name: "Her rekoru ve maksimumu paylaş",
+      body: "Tahmini maksimumlarının, en ağır setinin, her tekrar sayısındaki rekorunun ve son kişisel rekorlarının yanında küçük bir paylaş düğmesi var. Tek dokunuş, o sayıyla, Liftsmith logosu ve web sitesiyle uygulamanın görünümünde bir kart yapar; paylaşmaya ya da kaydetmeye hazır.",
+    },
     coaching: {
       name: "Danışan çalıştır",
       body: "Danışanlarını bağla, sonuçlarını gör ve onlara rutin ata; telefonda ya da geniş ekranda.",
@@ -507,6 +535,10 @@ export const tr: FeaturesText = {
       name: "Lise takımlarına ücretsiz",
       body: "Okul e-posta adresini doğrulayan lise koçları Pro'yu ücretsiz alır; takımlarındaki 13–18 yaş arası sporcular da öyle, haftalık takım sıralamasıyla. Vücut yağı ve herkese açık profiller 18 yaş altı için kapalı kalır.",
     },
+    "my-team": {
+      name: "Okul sporcuları için Takımım",
+      body: "Okul takımındaki bir sporcu Koçluk'u açınca takımının evini görür: takım ve koçu, Takip et ile atanan programlar, koçun da olduğu takım sohbeti, koçla sohbet ve takımın haftası. Koç, daveti ile katılan sporcuları bir takıma ekleyebilir; her biri önce yaşını girer ve onay verir.",
+    },
     "team-session": {
       name: "Tek tablette takım seansları",
       body: "Lise koçu tüm takımın antrenmanını tek tabletten yönetir: her sporcu adına dokunup kendi setlerini kaydeder, ağırlık kaldığı yerden başlar ve pano kimin başlamadığını gösterir. Bitince her sporcunun setleri kendi hesabına kaydedilir. Çekim olmadan da çalışır.",
@@ -526,7 +558,7 @@ export const tr: FeaturesText = {
     },
     "coach-roles": {
       name: "Kişisel antrenörler ve koçlar için",
-      body: "Birebir çalışan bir kişisel antrenör mü, grupları ve takımları yöneten bir koç mu olduğunu söyle. Danışanlar sana uygun unvanı görür, en çok kullandığın araçlar da öne gelir.",
+      body: "Kişisel antrenör, spor koçu veya fizyo olduğunuzu söyleyin. Danışanlar doğru unvanı görür ve yalnızca o rolün araçları çıkar — mesajlaşma herkes için kalır.",
     },
     "coach-booking": {
       name: "Seans rezervasyonu ve planlama",
@@ -557,9 +589,37 @@ export const tr: FeaturesText = {
     },
     "coach-programs": {
       name: "Koç programları",
-      body: "Koçlar ve kişisel antrenörler rutinlerini seviye, hedef ve kaç hafta uygulanacağıyla birlikte ücretsiz ya da ücretli bir programa dönüştürür ve bağlantısını paylaşır. Günlerini tek dokunuşla rutinlerine kaydedersin, ağırlıkları kendi ilerlemen belirler. Ücretli programların ödemesi koçun kendi Stripe hesabına gider.",
+      body: "Koçlar ve kişisel antrenörler rutinlerini seviye, hedef ve kaç hafta uygulanacağıyla birlikte ücretsiz ya da ücretli bir programa dönüştürür ve bağlantısını paylaşır. Günlerini tek dokunuşla rutinlerine kaydedersin, ağırlıkları kendi ilerlemen belirler. Ücretli programların ödemesi koçun kendi Stripe hesabına gider. Hafta görünümü her rutini dinlenme günleriyle birlikte kendi günlerine koyar, ay görünümü akışı gösterir ve Otomatik yerleştir rutinleri senin için dağıtır.",
       note: "Ücretli programlar web sitesinden satın alınır; Android ve iPhone uygulamaları ücretsiz programları ve sahip olduklarını gösterir.",
       proPart: "Program almak ücretsiz; program oluşturmak Pro olan koçluğun parçası.",
+    },
+    "program-phases": {
+      name: "Program evreleri ve koçun tekrarları",
+      body: "Bir koçun programı evreler halinde ilerleyebilir; her evre kendi haftasını tekrarlar: Gelişim, daha az set ve daha hafif ağırlıklarla bir Deload haftası ve dinç kalmak için daha az setli bir Zirve. Tek dokunuşla deload ekle, her evreyi ayda gör ve bir hareket için tekrarları belirle (örneğin 8-12) ya da Otomatik bırak, her kişinin kendi geçmişi seçsin. Programı izleyenler Bugün planının altında hangi evrede ve haftada olduklarını görür.",
+      proPart: "Bir programı izlemek ücretsizdir; program oluşturmak Pro olan koçluğun parçasıdır.",
+    },
+    "client-program-copy": {
+      name: "Programı tek bir danışana göre ayarla",
+      body: "Bir koçun programındaki bir günü yalnızca bir danışan için değiştir, örneğin sakatlık nedeniyle değiştirilen bir hareket. O gün o kişi için değişti olarak işaretlenir ve tek dokunuş programdaki günü geri getirir. Programda yaptığın değişiklikler herkese ve değiştirmediğin her güne yine ulaşır; herkesin uygulaması bunu kendiliğinden alır.",
+      proPart: "Danışan olmak ücretsizdir; danışan çalıştırmak Pro'dur.",
+    },
+    "coach-program-today": {
+      name: "Bugün ekranında koçundan",
+      body: "Bir koçun programını takip eden kişi bunu Bugün ekranında görür: kimden geldiğini, bugünün gününü, haftayı ve aşamayı, sıradaki günü ve tarihini. Okul takımındaki bir sporcu Takımım'da yapılan, kaçırılan ve gelecek günleriyle ayı da görür.",
+    },
+    "program-in-order": {
+      name: "Sırayla ilerleyen programlar",
+      body: "Koç bir programın günlerini sırayla ilerletebilir: herkes sabit hafta günleri yerine ne zaman antrenman yaparsa sıradaki günü yapar ve hafta önerilen bir düzen olarak kalır. Bugün ekranı sıradakini gösterir.",
+      proPart: "Danışan olmak ücretsizdir; danışan çalıştırmak Pro'dur.",
+    },
+    "coach-calendar": {
+      name: "Antrenman takvimi",
+      body: "Aylık takvimde antrenman veya dinlenme günleri belirle. Sporcular günlük planı Bugün ekranında görür. Yardımcı antrenörleri takvimi düzenlemeye davet et ve sporcuların antrenman etkinliğini incele.",
+    },
+    "coach-assign-program": {
+      name: "Sezon programını danışanlara veya bir takıma ata",
+      body: "Koçlar çok günlük bir programı (Upper/Lower, Push/Pull/Legs veya kendi) N hafta boyunca haftanın günlerine bağlı bir plan olarak atar. Sporcular bir kez takip eder; Bugün o günün antrenmanını gösterir. Program takvimi her günü kim yaptı, kim henüz yapmadı gösterir — okul takımlarında yalnızca adlar, asla ağırlık yok.",
+      proPart: "Programı takip etmek ücretsiz; atamak Pro olan koçluğun parçasıdır.",
     },
     "coach-reviews": {
       name: "Gerçek danışanlardan puanlar ve değerlendirmeler",
@@ -585,6 +645,10 @@ export const tr: FeaturesText = {
       proPart: "Tüm kademeler ve ödülleri ücretsiz; Pro üç kademeye bonus ödül ekler.",
       note: "Sezon uygulama simgeleri Android ve iPhone'da; web'de tema var. Sezonlar Ayarlar'dan kapatılabilir.",
     },
+    "lift-mastery": {
+      name: "Hareket ustalığı ve kilit açmalar",
+      body: "Kaydettiğin setlerle her hareket dört ustalık yıldızına kadar kazanır: 25, 100, 300 ve 1.000. Hareket sayfası ve antrenman ekranı yıldızlarını ve bir sonrakine kalan setleri gösterir. Yıldızlar ve her kas grubu için yaptığın setler 3B figür renklerini ve hareketinin adını taşıyan Arkadaşlar profili unvanlarını açar. Kişisel rekorlar ve plaka kulüpleri paylaşım kartları için çerçeveleri açar.",
+    },
     locker: {
       name: "Temalar, vurgu renkleri ve uygulama simgeleri",
       body: "Tema ve vurgu renkleri kazan; telefonlarda da temanın renklerinde bir uygulama simgesi.",
@@ -593,6 +657,31 @@ export const tr: FeaturesText = {
     watch: {
       name: "Saat uygulamaları",
       body: "Wear OS ve Apple Watch'ta antrenman: set ya da dinlenme geri sayımı, saatten nabız, Seti kaydet ve +30 s, dinlenme bitince de bir titreşim.",
+    },
+    "watch-today": {
+      name: "Bugünkü antrenman saatinde",
+      body: "Wear OS'ta bir kutucuk ve kadran komplikasyonu, Apple Watch'ta bir komplikasyon ve Garmin'de bir bakış; bugünkü öneriyi, süresini ve hazırlığını “Zorla · 45 dk · Hazırlık 82” gibi gösterir. Wear OS'ta Telefonda başlat onu telefonunda açar.",
+      note: "Apple Watch iPhone uygulamasını açamaz, bu yüzden komplikasyonu saat uygulamasını açar.",
+    },
+    "watch-adjust": {
+      name: "Saatte seti değiştir ve değerlendir",
+      body: "Kurmayı veya çerçeveyi çevir ya da − ve + düğmelerine bas; ağırlığı ve tekrarları bileğinden telefonla aynı adımlarla değiştir: plakaların, dambılların ya da makinenin ağırlık yığını. Bir hareketin son setinden sonra saat nasıl geçtiğini sorar ve cevabın bir sonraki ağırlığı belirler.",
+      note: "Wear OS, Apple Watch ve Garmin (UP ve DOWN düğmeleri).",
+    },
+    "machine-taken": {
+      name: "Makine dolu",
+      body: "Makinede biri mi var? Saatinde ya da Planı değiştir'de tek dokunuş, salonunda ona ihtiyaç duymayan en iyi hareketi ağırlığı ve nedeniyle getirir.",
+      note: "Wear OS, Apple Watch ve Garmin (UP düğmesi), telefonda ve web'de Planı değiştir.",
+    },
+    "watch-alone": {
+      name: "Telefonsuz, saatte antrenman",
+      body: "Bugünün planı saatinde seninle. Saatte başlat'a dokun, her seti ağırlığı ve tekrarıyla bilekten kaydet; telefonun yeniden yakına gelince antrenman rekorlarıyla birlikte kaydedilir.",
+      note: "Wear OS, Apple Watch ve Garmin.",
+    },
+    "watch-timer": {
+      name: "Saatte sabit tutuş zamanlayıcıları",
+      body: "Plank, duvar oturuşu veya barda asılmada bileğindeki Zamanlayıcıyı başlat tutuşu sayar; 3, 2, 1 ve yarıda titrer, telefonun da aynı zamanlayıcıyı başlatır. Erken bırakırsan tuttuğun saniyeler kaydedilir.",
+      note: "Wear OS, Apple Watch ve Garmin (START), telefonsuz antrenmanlarda da.",
     },
     widgets: {
       name: "Ana ekran widget'ları",
@@ -735,6 +824,16 @@ export const tr: FeaturesText = {
     "lab-hands-free": {
       name: "Eller serbest setler",
       body: "Bir tekrar sayacı sayarken set, son tekrarından birkaç saniye sonra kendiliğinden kaydedilir.",
+    },
+    "lab-watch-auto": {
+      name: "Saatle eller serbest setler",
+      body: "Bir sonraki setine başla; saatin dinlenmeyi bitirir, tekrarları sayar ve seti kendiliğinden kaydeder, her adımda titreşimle.",
+      note: "Wear OS ve Apple Watch, saatle tekrar sayma açıkken.",
+    },
+    "lab-watch-speed": {
+      name: "Bilekten bar hızı",
+      body: "Saatin her tekrarı ne kadar hızlı kaldırdığını ölçer ve set bitirecek kadar yavaşladığında titrer. Isınma hızları ilk çalışma ağırlığını kamera olmadan ayarlar.",
+      note: "Wear OS ve Apple Watch, saatle tekrar sayma açıkken.",
     },
     "lab-voice": {
       name: "Sesle set kaydı",

@@ -5,6 +5,7 @@
 import { createHash, createPrivateKey, randomBytes, randomInt, sign } from "node:crypto";
 
 import { accessFor, type Access } from "./access";
+import { seesAdminRow } from "./adminAuth";
 import { coachCleanup } from "./coach";
 import { forgetCoachPay } from "./coachPay";
 import { programCleanup } from "./coachPrograms";
@@ -23,6 +24,7 @@ import { placeDeletes } from "./gymPlaces";
 import { posterDeletes } from "./gymPosters";
 import { verifiedEmail, verifyIdToken, type Claims, type Provider } from "./idToken";
 import { programReviewCleanup } from "./programReviews";
+import { codeMail } from "./reminderEmails";
 import { isReviewEmail, reviewCodeMatches } from "./review";
 import { libraryCleanup } from "./routineLibrary";
 import { socialDeletes } from "./social";
@@ -50,6 +52,9 @@ export interface AccountInfo {
   pro: boolean;
   proVia: Access["via"];
   sub: Access["sub"];
+  /** The account's verified address is on ADMIN_EMAILS or SUPPORT_EMAILS (adminAuth.ts), so the app shows Settings ›
+   *  Admin panel. It opens the panel and nothing else: the panel still asks for its own sign-in and two-step. */
+  staff: boolean;
 }
 
 export type Platform = "web" | "android" | "ios";
@@ -71,13 +76,13 @@ export async function accountInfo(id: string): Promise<AccountInfo | null> {
   };
 }
 
-async function access(id: string, email: string | null): Promise<Pick<AccountInfo, "pro" | "proVia" | "sub">> {
+async function access(id: string, email: string | null): Promise<Pick<AccountInfo, "pro" | "proVia" | "sub" | "staff">> {
   const a = await accessFor(id, email);
-  return { pro: a.pro, proVia: a.via, sub: a.sub };
+  return { pro: a.pro, proVia: a.via, sub: a.sub, staff: !!email && seesAdminRow(email.trim().toLowerCase()) };
 }
 
 /** The account's Pro and where it comes from (access.ts). Sync sends it on every round. */
-export async function accountAccess(id: string): Promise<Pick<AccountInfo, "pro" | "proVia" | "sub">> {
+export async function accountAccess(id: string): Promise<Pick<AccountInfo, "pro" | "proVia" | "sub" | "staff">> {
   const rows = await query<{ email: string | null }>("SELECT email FROM accounts WHERE id = ?", [id]);
   return access(id, rows[0]?.email ? String(rows[0].email) : null);
 }
@@ -172,17 +177,18 @@ export const cleanEmail = (v: unknown): string | null => {
   return e.length <= 254 && EMAIL_RE.test(e) ? e : null;
 };
 
-export type SendMail = (to: string, subject: string, text: string) => Promise<boolean>;
+/** Sends one email: the plain text, and its HTML twin in the app's email layout (reminderEmails.ts). */
+export type SendMail = (to: string, subject: string, text: string, html?: string) => Promise<boolean>;
 
 export function resendMail(): SendMail | null {
   const key = process.env.RESEND_API_KEY;
   const from = process.env.MAIL_FROM || process.env.FEEDBACK_FROM;
   if (!key || !from) return null;
-  return async (to, subject, text) => {
+  return async (to, subject, text, html) => {
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from, to: [to], subject, text }),
+      body: JSON.stringify({ from, to: [to], subject, text, ...(html ? { html } : {}) }),
     });
     return r.ok;
   };
@@ -203,13 +209,20 @@ export async function startEmail(email: string, mail: SendMail | null, now = Dat
      ON CONFLICT(email) DO UPDATE SET code_hash = excluded.code_hash, expires_at = excluded.expires_at, tries = 0, sent = excluded.sent, window_start = excluded.window_start`,
     [email, hash(`${email}:${code}`), now + CODE_MS, sent + 1, fresh ? now : Number(r!.window_start)],
   );
-  const text = `Your Liftsmith sign-in code is ${code}\n\nType it in the app to sign in. It works once, for 10 minutes.\n\nIf you didn't ask for it, ignore this email: nobody can sign in without the code.\n\nLiftsmith · https://www.getliftsmith.com`;
+  const m = codeMail({
+    subject: `${code} is your Liftsmith sign-in code`,
+    title: "Your sign-in code",
+    intro: "Type this code in Liftsmith to sign in.",
+    code,
+    note: "It works once, for 10 minutes.",
+    ignore: "If you didn't ask for it, ignore this email: nobody can sign in without the code.",
+  });
   if (!mail) {
     // Local development only: there's no email, so hand the code back.
     if (process.env.NODE_ENV !== "production") return { code: 200, body: { ok: true, devCode: code } };
     return { code: 503, body: { error: "Email sign-in isn't set up yet." } };
   }
-  const ok = await mail(email, `${code} is your Liftsmith sign-in code`, text).catch(() => false);
+  const ok = await mail(email, m.subject, m.text, m.html).catch(() => false);
   if (!ok) return { code: 502, body: { error: "Couldn't send the email. Try again in a minute." } };
   return { code: 200, body: { ok: true } };
 }

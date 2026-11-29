@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { coachingMode, coachingView, coachTabs } from "./coachMode";
+import { coachingMode, coachingNav, coachingView, coachTabs, coachTools, isSportsCoach } from "./coachMode";
 import { coachBadge } from "./trainer";
 
 const NONE = { invite: null, clients: [], coaches: [], role: null, coach: false };
@@ -17,13 +17,37 @@ describe("which coaching pages a lifter sees", () => {
     expect(coachingView(mode, true, "clients")).toEqual({ kind: "client" });
   });
 
-  it("a coach gets a page per job, payments only once the server takes them", () => {
+  it("a personal trainer gets booking tools; payments only once the server takes them", () => {
+    const mode = coachingMode({ ...NONE, coach: true, role: "trainer" }, NO_TEAMS);
+    expect(coachTabs(mode, false, "trainer")).toEqual(["clients", "messages", "schedule", "checkins", "programs", "setup"]);
+    expect(coachTabs(mode, true, "trainer")).toEqual(["clients", "messages", "schedule", "checkins", "programs", "pay", "setup"]);
+    expect(coachingView(mode, false, "schedule", "trainer")).toMatchObject({ kind: "coach", tab: "schedule" });
+    expect(coachingView(mode, false, "teams", "trainer")).toMatchObject({ kind: "coach", tab: "clients" });
+  });
+
+  it("before How you work, a new coach only sees Clients, Messages and Setup", () => {
     const mode = coachingMode({ ...NONE, coach: true }, NO_TEAMS);
-    expect(coachTabs(mode, false)).toEqual(["clients", "messages", "schedule", "checkins", "programs", "setup"]);
-    expect(coachTabs(mode, true)).toEqual(["clients", "messages", "schedule", "checkins", "programs", "pay", "setup"]);
-    expect(coachingView(mode, false, "schedule")).toMatchObject({ kind: "coach", tab: "schedule" });
-    // A page that isn't theirs falls back to the first one.
-    expect(coachingView(mode, false, "teams")).toMatchObject({ kind: "coach", tab: "clients" });
+    expect(coachTabs(mode, true, null)).toEqual(["clients", "messages", "setup"]);
+    expect(coachingView(mode, true, "schedule", null)).toMatchObject({ kind: "coach", tab: "clients" });
+  });
+
+  it("a sports coach leads with Programs; Teams when school; no Schedule or Payments", () => {
+    const mode = coachingMode({ ...NONE, coach: true, role: "coach" }, NO_TEAMS);
+    expect(coachTabs(mode, true, "coach")).toEqual(["programs", "messages", "clients", "setup"]);
+    expect(isSportsCoach(mode, "coach")).toBe(true);
+    const school = coachingMode(
+      { ...NONE, coach: true, role: "coach" },
+      { ...NO_TEAMS, school: { school: "Hill High", active: true } as never },
+    );
+    expect(coachTabs(school, true, "coach")).toEqual(["programs", "teams", "messages", "clients", "setup"]);
+    expect(coachingView(school, true, undefined, "coach")).toMatchObject({ kind: "coach", tab: "programs" });
+  });
+
+  it("a physio gets the same tabs as a personal trainer", () => {
+    const mode = coachingMode({ ...NONE, role: "physio" }, NO_TEAMS);
+    expect(coachTabs(mode, false, "physio")).toEqual(["clients", "messages", "schedule", "checkins", "programs", "setup"]);
+    expect(coachTools("physio").rehab).toBe(true);
+    expect(coachTools("physio").nutrition).toBe(false);
   });
 
   it("an invite, a client or a picked role makes a coach; so does picking it", () => {
@@ -34,16 +58,41 @@ describe("which coaching pages a lifter sees", () => {
     expect(coachingMode(NONE, null).coach).toBe(false);
   });
 
-  it("a school coach gets the Teams page; a coach who trains with a coach too gets My coach", () => {
+  it("a school-only coach gets the sports tabs with Teams; My coach when they train with one too", () => {
     const school = coachingMode(NONE, { ...NO_TEAMS, school: { school: "Hill High", active: true } as never });
-    expect(coachTabs(school, false)).toEqual(["teams"]);
-    const both = coachingMode({ ...NONE, coach: true, coaches: [SAM] }, NO_TEAMS);
-    expect(coachTabs(both, false).at(-1)).toBe("mine");
+    expect(isSportsCoach(school, null)).toBe(true);
+    expect(coachTabs(school, false, null)).toEqual(["programs", "teams", "messages", "clients", "setup"]);
+    const both = coachingMode({ ...NONE, coach: true, role: "trainer", coaches: [SAM] }, NO_TEAMS);
+    expect(coachTabs(both, false, "trainer").at(-1)).toBe("mine");
   });
 
   it("someone who is none of these picks a side first", () => {
     expect(coachingView(coachingMode(NONE, NO_TEAMS), false)).toEqual({ kind: "start" });
     expect(coachingView(coachingMode({ ...NONE, coach: true }, NO_TEAMS), false, "start")).toEqual({ kind: "start" });
+  });
+
+  it("sports coaches hide booking, check-ins, pay, rehab, nutrition and form videos", () => {
+    expect(coachTools("coach")).toEqual({
+      schedule: false,
+      checkins: false,
+      pay: false,
+      rehab: false,
+      nutrition: false,
+      videos: false,
+      sessions: false,
+    });
+    expect(coachTools("trainer").sessions).toBe(true);
+    expect(coachTools("trainer").nutrition).toBe(true);
+  });
+});
+
+describe("the navigation item", () => {
+  it("names a trainer, a coach and a physio, and hides it for everyone else", () => {
+    expect(coachingNav("trainer")).toEqual({ role: "trainer", icon: "dumbbell" });
+    expect(coachingNav("coach")).toEqual({ role: "coach", icon: "flag" });
+    expect(coachingNav("physio")).toEqual({ role: "physio", icon: "bandage" });
+    expect(coachingNav(null)).toBeNull();
+    expect(coachingNav(undefined)).toBeNull();
   });
 });
 
@@ -57,6 +106,27 @@ describe("the badge by the lifter's name", () => {
 
   it("says Coach with a count for someone who coaches, and nothing for everyone else", () => {
     expect(coachBadge({ coaches: [], clients: 4 })).toBe("Coach · 4 clients");
+    expect(coachBadge({ coaches: [], clients: 4, role: "coach" })).toBe("Coach · 4 athletes");
+    expect(coachBadge({ coaches: [], clients: 4, role: "trainer" })).toBe("Coach · 4 clients");
+    expect(coachBadge({ coaches: [], clients: 4, role: "physio" })).toBe("Coach · 4 clients");
     expect(coachBadge({ coaches: [], clients: 0 })).toBeNull();
+  });
+
+  it("an athlete on a school team gets My team, never the coach's tabs, even with a stray role or pick (2026-11-25)", () => {
+    const team = { id: "T1", name: "Volleyball", code: "", school: "Deen", coachId: "c1", coachName: "Pat", members: 3 };
+    const teams = { ...NO_TEAMS, joined: [team] };
+    for (const mode of [
+      coachingMode({ ...NONE, coaches: [SAM] }, teams),
+      coachingMode({ ...NONE, coaches: [SAM], role: "coach" }, teams),
+      coachingMode({ ...NONE, coaches: [SAM] }, teams, "school"),
+      coachingMode({ ...NONE, coaches: [SAM] }, teams, "coach"),
+    ]) {
+      expect(mode).toMatchObject({ coach: false, school: false, athlete: true });
+      expect(coachingView(mode, false, "programs")).toEqual({ kind: "client" });
+    }
+    // Asked to join one (no code needed) counts too.
+    expect(coachingMode({ ...NONE, coaches: [SAM] }, { ...NO_TEAMS, invites: [team] }).athlete).toBe(true);
+    // Someone who really coaches keeps their tabs.
+    expect(coachingMode({ ...NONE, coaches: [SAM], clients: [SAM] }, teams).coach).toBe(true);
   });
 });

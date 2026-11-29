@@ -9,25 +9,28 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 
 import { track } from "@/lib/analytics";
-import { date, t } from "@/lib/i18n";
+import { assignProgram, endProgramAssigns, isNoTargets, noAthletes } from "@/lib/coachProgramAssign";
+import { loadMine, type CoachProgram } from "@/lib/coachPrograms";
+import { date, t, tFor } from "@/lib/i18n";
 import { haptic, oops, sound } from "@/lib/juice";
 import { liveRead } from "@/lib/liveRead";
 import { copyText, shareUrl } from "@/lib/shareLinks";
 import { useApp } from "@/lib/store";
 import {
+  cancelTeamInvite,
   confirmSchoolCode,
   deleteTeam,
+  fullOverview,
+  inviteToTeam,
   joinTeam,
   leaveTeam,
   loadBoard,
   loadTeams,
   makeTeam,
   newTeamCode,
-  previewTeam,
   removeAthlete,
   sendSchoolCode,
   TEAM_AGES,
-  teamCodeFrom,
   teamError,
   teamUrl,
   type BoardRow,
@@ -36,12 +39,14 @@ import {
 } from "@/lib/teams";
 import { loadLiveBoard, useTeamSession, type LiveBoard } from "@/lib/teamSession";
 import { ageOf } from "@/lib/teen";
-import { showCode } from "@/lib/trainer";
+import { showCode, trainerError } from "@/lib/trainer";
 import { useVisible } from "@/lib/visibility";
 
+import { MessageButton } from "./MessageButton";
+import { ProgramCalendar } from "./ProgramCalendar";
 import { go } from "./router";
 import { BoardList } from "./TeamBoardList";
-import { Button, Chip, Sheet } from "./ui";
+import { Button, Chip, CountDot, Sheet } from "./ui";
 
 const INPUT = "min-w-0 flex-1 rounded-xl border border-line bg-raised px-3 py-2";
 
@@ -53,16 +58,9 @@ export function useTeams(): { data: TeamsOverview | null; error: string | null; 
     // The last copy shows at once; the server's answer replaces it (liveRead.ts).
     liveRead("teams", loadTeams, (o) =>
       // Whatever came back, every list is there (an older server, or a reply that isn't ours).
-      setData({
-        school: o.school ?? null,
-        codeSent: !!o.codeSent,
-        teams: o.teams ?? [],
-        joined: o.joined ?? [],
-        members: o.members ?? {},
-        live: o.live ?? {},
-      }),
+      setData(fullOverview(o)),
     ).catch((e: unknown) => {
-      setData({ school: null, codeSent: false, teams: [], joined: [], members: {}, live: {} });
+      setData(fullOverview({}));
       setError(teamError(e));
     });
   }, []);
@@ -70,8 +68,8 @@ export function useTeams(): { data: TeamsOverview | null; error: string | null; 
   return { data, error, reload };
 }
 
-/** An athlete's side: the teams they're on (with the weekly board), and joining one with a team code. */
-export function AthleteTeams({ data, code = "", onChange }: { data: TeamsOverview | null; code?: string; onChange: () => void }) {
+/** An athlete's existing teams and their weekly boards. Joining lives in the shared invite field. */
+export function AthleteTeams({ data, onChange }: { data: TeamsOverview | null; onChange: () => void }) {
   const [note, setNote] = useState<string | null>(null);
   const [board, setBoard] = useState<string | null>(null);
   return (
@@ -79,7 +77,6 @@ export function AthleteTeams({ data, code = "", onChange }: { data: TeamsOvervie
       {data?.joined.map((tm) => (
         <JoinedTeam key={tm.id} team={tm} onBoard={() => setBoard(tm.id)} onChange={onChange} onNote={setNote} />
       ))}
-      <JoinTeam code={code} joined={data?.joined.length ?? 0} onChange={onChange} />
       {note && (
         <p className="text-sm text-muted" role="status">
           {note}
@@ -92,12 +89,21 @@ export function AthleteTeams({ data, code = "", onChange }: { data: TeamsOvervie
 }
 
 /** A school coach's side: prove the school address, then their teams, links, athletes and boards. */
-export function CoachTeams({ data, onChange }: { data: TeamsOverview | null; onChange: () => void }) {
+export function CoachTeams({
+  data,
+  athletes = [],
+  onChange,
+}: {
+  data: TeamsOverview | null;
+  /** Everyone linked to this coach (Athletes): the ones not on a team yet can be added to one. */
+  athletes?: { id: string; name: string }[];
+  onChange: () => void;
+}) {
   const [board, setBoard] = useState<string | null>(null);
   return (
     <div className="space-y-3">
       <p className="px-1 text-sm text-muted">{t("team.lead")}</p>
-      {data && <CoachSide data={data} onBoard={setBoard} onChange={onChange} />}
+      {data && <CoachSide data={data} athletes={athletes} onBoard={setBoard} onChange={onChange} />}
       {board && <Board key={board} team={board} onClose={() => setBoard(null)} />}
     </div>
   );
@@ -145,54 +151,35 @@ function JoinedTeam({
   );
 }
 
-function JoinTeam({ code, joined, onChange }: { code: string; joined: number; onChange: () => void }) {
+export function JoinTeam({
+  code,
+  found,
+  onChange,
+  onCancel,
+  join: joinWith,
+  cancelLabel,
+}: {
+  code: string;
+  found: Team;
+  onChange: () => void;
+  onCancel: () => void;
+  /** How to join: with the team's code (the default), or a coach's invite on My team (MyTeam.tsx). */
+  join?: (age: number) => Promise<unknown>;
+  cancelLabel?: string;
+}) {
   const profile = useApp((s) => s.profile);
   const known = profile.birthYear ? ageOf(profile.birthYear) : 0;
-  const [text, setText] = useState(code ? showCode(code) : "");
-  const [found, setFound] = useState<Team | null>(null);
   const [age, setAge] = useState<number | null>(known >= 13 && known <= 18 ? known : null);
   const [note, setNote] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const check = useCallback(async (raw: string) => {
-    const c = teamCodeFrom(raw);
-    if (!c) return setNote(t("team.err.unknown"));
-    setBusy(true);
-    try {
-      setFound(await previewTeam(c));
-      setNote(null);
-    } catch (e) {
-      oops();
-      setNote(teamError(e));
-    } finally {
-      setBusy(false);
-    }
-  }, []);
-  // Opened from a team link: look it up straight away (looking joins nothing).
-  useEffect(() => {
-    if (!code) return;
-    let live = true;
-    previewTeam(code)
-      .then((tm) => live && setFound(tm))
-      .catch((e: unknown) => live && setNote(teamError(e)));
-    return () => {
-      live = false;
-    };
-  }, [code]);
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    void check(text);
-  };
   const join = async () => {
-    if (!found || age === null) return;
+    if (age === null) return;
     setBusy(true);
     try {
-      await joinTeam(teamCodeFrom(text), age);
+      await (joinWith ? joinWith(age) : joinTeam(code, age));
       haptic("success");
       sound.done();
       track("feature", { name: "team", detail: "join" });
-      setFound(null);
-      setText("");
-      setNote(t("team.joined"));
       onChange();
     } catch (e) {
       oops();
@@ -203,56 +190,33 @@ function JoinTeam({ code, joined, onChange }: { code: string; joined: number; on
   };
   return (
     <div>
-      {found ? (
-        <section className="card card-tint p-4" style={{ ["--tint" as string]: "var(--color-ember)" }} aria-live="polite">
-          <p className="font-semibold">{t("team.consentTitle", { team: found.name })}</p>
-          <p className="text-sm text-muted">{t("team.byCoach", { school: found.school, coach: found.coachName || t("trn.noName") })}</p>
-          <p className="mt-3 text-sm font-semibold" id="team-age">
-            {t("team.ageAsk")}
-          </p>
-          <div className="mt-2 flex flex-wrap gap-2" role="group" aria-labelledby="team-age">
-            {TEAM_AGES.map((a) => (
-              <Chip key={a} active={age === a} onClick={() => setAge(a)}>
-                {String(a)}
-              </Chip>
-            ))}
-          </div>
-          <p className="mt-2 text-xs text-muted">{t("team.ageWhy")}</p>
-          <p className="mt-3 text-sm">{t("team.consentSees", { coach: found.coachName || t("trn.noName") })}</p>
-          <p className="mt-2 text-sm text-muted">{t("team.consentNot")}</p>
-          <p className="mt-2 text-sm text-muted">{t("team.consentBoard")}</p>
-          <p className="mt-2 text-sm">{t("team.proFree")}</p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <Button className="flex-1" disabled={busy || age === null} onClick={() => void join()}>
-              {t("team.agree")}
-            </Button>
-            <Button kind="ghost" onClick={() => setFound(null)}>
-              {t("trn.notNow")}
-            </Button>
-          </div>
-        </section>
-      ) : (
-        <form onSubmit={submit} className="card p-4">
-          <label htmlFor="team-code" className="block text-sm text-muted">
-            {joined ? t("team.codeAnother") : t("team.codeAsk")}
-          </label>
-          <div className="mt-2 flex gap-2">
-            <input
-              id="team-code"
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              className={`num ${INPUT} uppercase tracking-widest`}
-              placeholder="ABCD-EFGH"
-              autoComplete="off"
-              autoCapitalize="characters"
-              spellCheck={false}
-            />
-            <Button submit disabled={busy || !text.trim()}>
-              {t("team.check")}
-            </Button>
-          </div>
-        </form>
-      )}
+      <section className="card card-tint p-4" style={{ ["--tint" as string]: "var(--color-ember)" }} aria-live="polite">
+        <p className="font-semibold">{t("team.consentTitle", { team: found.name })}</p>
+        <p className="text-sm text-muted">{t("team.byCoach", { school: found.school, coach: found.coachName || t("trn.noName") })}</p>
+        <p className="mt-3 text-sm font-semibold" id="team-age">
+          {t("team.ageAsk")}
+        </p>
+        <div className="mt-2 flex flex-wrap gap-2" role="group" aria-labelledby="team-age">
+          {TEAM_AGES.map((a) => (
+            <Chip key={a} active={age === a} onClick={() => setAge(a)}>
+              {String(a)}
+            </Chip>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-muted">{t("team.ageWhy")}</p>
+        <p className="mt-3 text-sm">{t("team.consentSees", { coach: found.coachName || t("trn.noName") })}</p>
+        <p className="mt-2 text-sm text-muted">{t("team.consentNot")}</p>
+        <p className="mt-2 text-sm text-muted">{t("team.consentBoard")}</p>
+        <p className="mt-2 text-sm">{t("team.proFree")}</p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Button className="flex-1" disabled={busy || age === null} onClick={() => void join()}>
+            {t("team.agree")}
+          </Button>
+          <Button kind="ghost" onClick={onCancel}>
+            {cancelLabel ?? t("trn.notNow")}
+          </Button>
+        </div>
+      </section>
       {note && (
         <p className="mt-2 text-sm text-muted" role="status">
           {note}
@@ -264,7 +228,17 @@ function JoinTeam({ code, joined, onChange }: { code: string; joined: number; on
 
 // --- Coaches ---
 
-function CoachSide({ data, onBoard, onChange }: { data: TeamsOverview; onBoard: (id: string) => void; onChange: () => void }) {
+function CoachSide({
+  data,
+  athletes,
+  onBoard,
+  onChange,
+}: {
+  data: TeamsOverview;
+  athletes: { id: string; name: string }[];
+  onBoard: (id: string) => void;
+  onChange: () => void;
+}) {
   const s = data.school;
   if (s?.active)
     return (
@@ -277,6 +251,10 @@ function CoachSide({ data, onBoard, onChange }: { data: TeamsOverview; onBoard: 
             key={tm.id}
             team={tm}
             members={data.members[tm.id] ?? []}
+            invited={data.invited[tm.id] ?? []}
+            left={data.left[tm.id] ?? []}
+            athletes={athletes}
+            unread={data.chatUnread[tm.id] ?? 0}
             live={data.live[tm.id]}
             onBoard={() => onBoard(tm.id)}
             onChange={onChange}
@@ -413,12 +391,23 @@ function Verify({ data, onChange }: { data: TeamsOverview; onChange: () => void 
 function CoachTeam({
   team,
   members,
+  invited,
+  left,
+  athletes,
+  unread,
   live,
   onBoard,
   onChange,
 }: {
   team: Team;
   members: { id: string; name: string; since: number }[];
+  /** Athletes added from the coach's list, waiting to say yes on My team. */
+  invited: { id: string; name: string; since: number }[];
+  /** Athletes who left this team, so one who left by mistake can be added back. */
+  left: { id: string; name: string }[];
+  athletes: { id: string; name: string }[];
+  /** Unread team chat messages. */
+  unread: number;
   /** A team session for this team running on another device. */
   live?: string;
   onBoard: () => void;
@@ -426,6 +415,9 @@ function CoachTeam({
 }) {
   const [note, setNote] = useState<string | null>(null);
   const [watch, setWatch] = useState(false);
+  const [assignOpen, setAssignOpen] = useState(false);
+  const [calOpen, setCalOpen] = useState(false);
+  const [programs, setPrograms] = useState<CoachProgram[] | null>(null);
   // A session on this device opens it again; one on another device (the tablet) offers its live board here.
   const here = useTeamSession((s) => s.session);
   const runningHere = !!here && here.endedAt === undefined;
@@ -447,6 +439,31 @@ function CoachTeam({
     }
     track("feature", { name: "team", detail: "invite" });
   };
+  const openAssign = () => {
+    setAssignOpen(true);
+    void loadMine()
+      .then((m) => setPrograms(m.mine))
+      .catch(() => setPrograms([]));
+  };
+  const assignToTeam = async (p: CoachProgram) => {
+    try {
+      const weekdays = p.days.map((d, i) => d.weekdays ?? [[1], [2], [4], [5], [3], [6]][i] ?? [1 + (i % 5)]);
+      const r = await assignProgram(p.id, { type: "team", teamId: team.id }, weekdays);
+      setAssignOpen(false);
+      if (!r.assigned.length) {
+        oops();
+        setNote(noAthletes(team));
+        return;
+      }
+      haptic("success");
+      track("feature", { name: "trainer", detail: "assignProgram" });
+      setNote(tFor(true, "cpg.assignDone", { count: r.assigned.length, skip: r.skipped.length }));
+    } catch (e) {
+      oops();
+      setAssignOpen(false);
+      setNote(isNoTargets(e) ? noAthletes(team) : trainerError(e));
+    }
+  };
   return (
     <section className="card p-4">
       <div className="flex items-baseline justify-between gap-2">
@@ -463,6 +480,15 @@ function CoachTeam({
           {t("team.board")}
         </Button>
       </div>
+      {/* The team's chat (TeamChat.tsx): the coach and every athlete on the team. */}
+      {members.length > 0 && (
+        <MessageButton team id={team.id} name={team.name} kind="ghost" className="mt-2 w-full">
+          <span className="inline-flex items-center gap-2">
+            {t("mt.chat")}
+            <CountDot n={unread} />
+          </span>
+        </MessageButton>
+      )}
       {/* Team session (TeamSession.tsx): one workout for the whole team on one tablet. */}
       {members.length > 0 && (
         <div className="mt-2 flex flex-wrap gap-2">
@@ -482,7 +508,53 @@ function CoachTeam({
           )}
         </div>
       )}
+      {members.length > 0 && (
+        <div className="mt-2 flex flex-wrap gap-2">
+          <Button kind="ghost" icon="layers" className="flex-1" onClick={openAssign}>
+            {t("cpg.clientAssign")}
+          </Button>
+          <Button kind="ghost" icon="calendar" onClick={() => setCalOpen(true)}>
+            {t("cpg.assignCalendar")}
+          </Button>
+        </div>
+      )}
       {watch && live && <LiveBoardSheet id={live} onClose={() => setWatch(false)} />}
+      <Sheet open={assignOpen} onClose={() => setAssignOpen(false)} title={t("cpg.clientAssign")}>
+        <p className="text-sm text-muted">{tFor(true, "cpg.assignHint")}</p>
+        {!programs ? (
+          <p className="mt-3 text-sm text-muted">…</p>
+        ) : programs.length === 0 ? (
+          <p className="mt-3 text-sm text-muted">{t("cpg.noneMineBody")}</p>
+        ) : (
+          <ul className="mt-3 space-y-2">
+            {programs.map((p) => (
+              <li key={p.id}>
+                <Button kind="ghost" className="w-full" onClick={() => void assignToTeam(p)}>
+                  {p.title}
+                </Button>
+              </li>
+            ))}
+          </ul>
+        )}
+        <Button
+          kind="danger"
+          className="mt-3 w-full"
+          onClick={() =>
+            void endProgramAssigns({ teamId: team.id })
+              .then(() => {
+                haptic("toggle");
+                setNote(t("cpg.assignTaken"));
+                setAssignOpen(false);
+              })
+              .catch((e: unknown) => setNote(trainerError(e)))
+          }
+        >
+          {t("cpg.assignTakeBack")}
+        </Button>
+      </Sheet>
+      <Sheet open={calOpen} onClose={() => setCalOpen(false)} title={t("cpg.cal.title")} wide>
+        <ProgramCalendar teamId={team.id} athlete />
+      </Sheet>
       {members.length > 0 && (
         <details className="mt-3">
           <summary className="press min-h-11 cursor-pointer py-2 text-sm font-semibold text-accent">{t("team.roster")}</summary>
@@ -503,6 +575,7 @@ function CoachTeam({
           </ul>
         </details>
       )}
+      <AddAthletes team={team} members={members} invited={invited} left={left} athletes={athletes} onChange={onChange} onNote={setNote} />
       <div className="mt-2 flex flex-wrap gap-2">
         <Button kind="quiet" onClick={() => void act(() => newTeamCode(team.id), "newCode")}>
           {t("trn.newCode")}
@@ -517,6 +590,90 @@ function CoachTeam({
         </p>
       )}
     </section>
+  );
+}
+
+/**
+ * The coach's athletes who aren't on this team (they joined with the coach's own invite, so a team never counted them;
+ * Melvin, 2026-11-25), each with Add, and the ones added who haven't said yes yet, with Take back. Adding asks them on
+ * My team for their age and agreement, as a team code would. Athletes who left the team are listed too, marked "Left
+ * the team", so one who left by mistake can be added back even without a coach link (Melvin, 2026-11-25).
+ */
+function AddAthletes({
+  team,
+  members,
+  invited,
+  left,
+  athletes,
+  onChange,
+  onNote,
+}: {
+  team: Team;
+  members: { id: string }[];
+  invited: { id: string; name: string }[];
+  left: { id: string; name: string }[];
+  athletes: { id: string; name: string }[];
+  onChange: () => void;
+  onNote: (n: string) => void;
+}) {
+  const on = new Set([...members, ...invited].map((m) => m.id));
+  const gone = new Set(left.map((m) => m.id));
+  const rest = [...left.filter((m) => !on.has(m.id)), ...athletes.filter((a) => !on.has(a.id) && !gone.has(a.id))];
+  if (!rest.length && !invited.length) return null;
+  const run = async (f: () => Promise<void>, note: string, detail: string) => {
+    try {
+      await f();
+      haptic("success");
+      track("feature", { name: "team", detail });
+      onNote(note);
+      onChange();
+    } catch (e) {
+      oops();
+      onNote(teamError(e));
+    }
+  };
+  return (
+    <div className="mt-3 border-t border-line pt-3">
+      <p className="text-sm font-semibold">{t("mt.addTitle")}</p>
+      <p className="text-xs text-muted">{t("mt.addHint")}</p>
+      <ul className="mt-1 divide-y divide-line">
+        {invited.map((m) => (
+          <li key={m.id} className="flex items-center gap-2 py-2">
+            <span className="min-w-0 flex-1">
+              <span className="block truncate">{m.name || t("trn.noName")}</span>
+              <span className="block text-xs text-muted">{t("mt.waiting")}</span>
+            </span>
+            <Button
+              kind="quiet"
+              className="shrink-0 !px-3 !py-2 text-sm"
+              label={t("mt.takeBackNamed", { name: m.name || t("trn.noName") })}
+              onClick={() =>
+                void run(() => cancelTeamInvite(team.id, m.id), t("mt.takenBack", { name: m.name || t("trn.noName") }), "uninvite")
+              }
+            >
+              {t("mt.takeBack")}
+            </Button>
+          </li>
+        ))}
+        {rest.map((a) => (
+          <li key={a.id} className="flex items-center gap-2 py-2">
+            <span className="min-w-0 flex-1">
+              <span className="block truncate">{a.name || t("trn.noName")}</span>
+              {gone.has(a.id) && <span className="block text-xs text-muted">{t("mt.leftTeam")}</span>}
+            </span>
+            <Button
+              kind="ghost"
+              icon="plus"
+              className="shrink-0 !px-3 !py-2 text-sm"
+              label={t("mt.addNamed", { name: a.name || t("trn.noName") })}
+              onClick={() => void run(() => inviteToTeam(team.id, a.id), t("mt.added", { name: a.name || t("trn.noName") }), "addAthlete")}
+            >
+              {t("mt.add")}
+            </Button>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -595,7 +752,9 @@ function Board({ team, onClose }: { team: string | null; onClose: () => void }) 
         <p className="mt-3 text-sm font-semibold">
           {rows.every((r) => r.workouts === 0)
             ? t("team.boardNudgeNone")
-            : t("team.boardNudge", { count: rows.filter((r) => r.workouts === 0).length, name: top?.name || t("trn.noName") })}
+            : rows.every((r) => r.workouts > 0)
+              ? t("team.boardNudgeAll", { name: top?.name || t("trn.noName") })
+              : t("team.boardNudge", { count: rows.filter((r) => r.workouts === 0).length, name: top?.name || t("trn.noName") })}
         </p>
       )}
       {rows && rows.length > 0 && (

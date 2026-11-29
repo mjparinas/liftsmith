@@ -5,19 +5,19 @@
 // pages"). Which side a lifter is on comes from coachMode.ts:
 // - A client sees only their coach: a card per coach with Message first, what the coach sent them (notes, targets,
 //   routines), check-ins waiting, sessions, payments and, per coach, what they share and Stop sharing.
-// - A coach gets one page per job, as tabs at the top (on a phone they wrap onto a second row): Clients, Messages, Schedule,
-//   Check-ins, Payments (once the server takes them), Teams (a school coach), Setup, and My coach when they train with
-//   one too. Each tab is its own route (#/trainer/<tab>) that replaces the page rather than adding a step for back.
-// - Someone who is none of these picks first: train with a coach, coach clients, or coach a high school team.
+// - A personal trainer or physio gets one page per job as tabs; a sports coach leads with Programs (then Teams when
+//   school), Messages, Athletes and Setup — Schedule, Check-ins and Payments stay hidden (coachMode.ts, 2026-11-24).
+//   Each tab is its own route (#/trainer/<tab>) that replaces the page rather than adding a step for back.
+// - Someone who is none of these picks first: train with a coach, personal trainer, or sports / school coach.
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 
 import { track } from "@/lib/analytics";
-import { useAccount } from "@/lib/auth";
+import { AuthError, useAccount } from "@/lib/auth";
 import { useLive, useLivePoll } from "@/lib/chatLive";
 import { savePendingCoach } from "@/lib/coachInvite";
-import { coachingMode, coachingView, readPicked, savePicked, type CoachTab, type Picked } from "@/lib/coachMode";
+import { coachingMode, coachingView, isSportsCoach, readPicked, savePicked, type CoachTab, type Picked } from "@/lib/coachMode";
 import { can } from "@/lib/entitlements";
-import { date, t } from "@/lib/i18n";
+import { date, t, tFor } from "@/lib/i18n";
 import { haptic, oops, sound } from "@/lib/juice";
 import { useDesktop } from "@/lib/layout";
 import { liveRead } from "@/lib/liveRead";
@@ -25,12 +25,11 @@ import { foodDays, weekIntake, weekProtein } from "@/lib/nutrition";
 import { startPush } from "@/lib/push";
 import { copyText, shareUrl } from "@/lib/shareLinks";
 import { useApp } from "@/lib/store";
-import type { TeamsOverview } from "@/lib/teams";
+import { previewTeam, teamCodeFrom, teamError, type Team, type TeamsOverview } from "@/lib/teams";
 import { bodyCompOn } from "@/lib/teen";
 import {
   cancelInvite,
   coachBadge,
-  codeFrom,
   inviteUrl,
   JOIN_SHARES,
   joinCode,
@@ -44,6 +43,7 @@ import {
   sharedWith,
   shareKinds,
   showCode,
+  stopCoaching,
   trainerError,
   trainersOnly,
   unlinkPerson,
@@ -73,8 +73,10 @@ import { ConsentShares, ShareSwitches } from "./CoachShare";
 import { TargetsCard } from "./CoachTargets";
 import { ClientVideos } from "./FormVideos";
 import { Icon, type IconName } from "./icons";
+import { MessageButton } from "./MessageButton";
+import { MyTeam } from "./MyTeam";
 import { go, replaceRoute } from "./router";
-import { AthleteTeams, CoachTeams, useTeams } from "./SchoolTeams";
+import { AthleteTeams, CoachTeams, JoinTeam, useTeams } from "./SchoolTeams";
 import { Button, Chip, ProTag, ScreenHeader, Section, Skeleton, SwitchRow } from "./ui";
 
 const CLIENT = "c.";
@@ -109,7 +111,7 @@ export function CoachHome({
   const [note, setNote] = useState<string | null>(paid ? t("pay.thanks") : null);
   const [picked, setPicked] = useState<Picked>(() => readPicked());
   // Just joined a coach: said once at the top, since joining swaps the first page for the client's.
-  const [joined, setJoined] = useState(false);
+  const [joined, setJoined] = useState<"coach" | "team" | null>(null);
   const teams = useTeams();
   const reload = useCallback(() => {
     // The last copy shows at once; the server's answer replaces it (liveRead.ts).
@@ -142,32 +144,45 @@ export function CoachHome({
     );
 
   const mode = coachingMode(data, teams.data, picked);
+  const role = data.role ?? null;
+  const sports = isSportsCoach(mode, role);
   // A coach's or a team's code to look at goes to the client's side, whatever else the lifter does.
   const joining = !!code || !!team;
-  const view = joining ? { kind: "client" as const } : coachingView(mode, !!data.pay, tab);
+  const view = joining ? { kind: "client" as const } : coachingView(mode, !!data.pay, tab, role);
+  const screenTitle =
+    role === "trainer"
+      ? t("trn.title.trainer")
+      : role === "physio"
+        ? t("trn.title.physio")
+        : role === "coach"
+          ? t("trn.title.coach")
+          : t("trn.title");
   const status = (note || joined) && (
     <p className={`mt-3 text-sm ${note ? "text-warn" : "text-good"}`} role="status">
-      {note ?? t("trn.joined")}
+      {note ?? t(joined === "team" ? "team.joined" : "trn.joined")}
     </p>
   );
-  const onJoined = () => {
-    setJoined(true);
+  const onJoined = (team = false) => {
+    setJoined(team ? "team" : "coach");
     reloadAll();
   };
 
   if (view.kind === "start")
     return (
       <div className="pb-2">
-        <ScreenHeader back={back} title={t("trn.title")} />
+        <ScreenHeader back={back} title={screenTitle} />
         {status}
         <StartPage
           data={data}
-          teams={teams.data}
           onChange={onJoined}
           onPick={(p) => {
             savePicked(p);
             setPicked(p);
-            replaceRoute("trainer", p === "school" ? "teams" : "clients");
+            // Personal trainer path → trainer role; school / sports → coach role (tabs follow).
+            void saveRole(p === "school" ? "coach" : "trainer")
+              .then(() => reload())
+              .catch(() => undefined);
+            replaceRoute("trainer", p === "school" ? "programs" : "clients");
           }}
         />
       </div>
@@ -180,34 +195,46 @@ export function CoachHome({
           back={back}
           kicker={<Badge who={data} />}
           title={
-            trainersOnly(data.coaches)
-              ? t("trn.yourTrainer")
-              : !data.coaches.length && teams.data.joined.length
-                ? t("team.title")
-                : t("trn.yourCoach")
+            mode.athlete && !joining
+              ? t("mt.title")
+              : trainersOnly(data.coaches)
+                ? t("trn.yourTrainer")
+                : !data.coaches.length && teams.data.joined.length
+                  ? t("team.title")
+                  : t("trn.yourCoach")
           }
         />
         {status}
-        <ClientPage
-          data={data}
-          teams={teams.data}
-          code={code}
-          team={team}
-          coachSide={mode.coach || mode.school}
-          onChange={reloadAll}
-          onJoined={onJoined}
-        />
+        {mode.athlete && !joining ? (
+          <MyTeam
+            data={data}
+            teams={teams.data}
+            onChange={reloadAll}
+            onJoined={() => onJoined(true)}
+            more={<AthleteMore data={data} teams={teams.data} onChange={reloadAll} />}
+          />
+        ) : (
+          <ClientPage
+            data={data}
+            teams={teams.data}
+            code={code}
+            team={team}
+            coachSide={mode.coach || mode.school}
+            onChange={reloadAll}
+            onJoined={onJoined}
+          />
+        )}
       </div>
     );
 
   return (
     <div className="pb-2">
-      <ScreenHeader back={back} kicker={data.role ? t(`trn.role.${data.role}`) : undefined} title={t("trn.title")} />
-      <Tabs tabs={view.tabs} tab={view.tab} data={data} />
+      <ScreenHeader back={back} kicker={role ? t(`trn.role.${role}`) : undefined} title={screenTitle} />
+      <Tabs tabs={view.tabs} tab={view.tab} data={data} sports={sports || role === "coach"} />
       {status}
       <div key={view.tab} className="animate-fade">
-        {view.tab === "clients" && <ClientsPage data={data} onChange={reload} planPaid={planPaid} />}
-        {view.tab === "messages" && <MessagesPage data={data} />}
+        {view.tab === "clients" && <ClientsPage data={data} onChange={reload} planPaid={planPaid} athlete={sports} />}
+        {view.tab === "messages" && <MessagesPage data={data} athlete={sports} />}
         {view.tab === "schedule" && (
           <CoachSessions slots={data.slots ?? []} clients={data.clients} role={data.role ?? null} onChange={reload} />
         )}
@@ -219,7 +246,7 @@ export function CoachHome({
         )}
         {view.tab === "programs" && (
           <div className="desk-col">
-            <CoachPrograms />
+            <CoachPrograms sports={sports || role === "coach"} />
           </div>
         )}
         {view.tab === "pay" && data.pay && (
@@ -230,11 +257,11 @@ export function CoachHome({
         {view.tab === "teams" && (
           <div className="desk-col">
             <Section title={t("team.title")} icon="trophy" info="schoolTeams">
-              <CoachTeams data={teams.data} onChange={teams.reload} />
+              <CoachTeams data={teams.data} athletes={data.clients} onChange={reloadAll} />
             </Section>
           </div>
         )}
-        {view.tab === "setup" && <SetupPage data={data} onChange={reload} />}
+        {view.tab === "setup" && <SetupPage data={data} onChange={reload} athlete={sports} />}
         {view.tab === "mine" && (
           <ClientPage data={data} teams={teams.data} code="" team="" coachSide onChange={reloadAll} onJoined={onJoined} />
         )}
@@ -244,7 +271,7 @@ export function CoachHome({
 }
 
 /** The coach's pages as tabs: a row at the top that scrolls sideways on a phone. Each one replaces the page. */
-function Tabs({ tabs, tab, data }: { tabs: CoachTab[]; tab: CoachTab; data: Overview }) {
+function Tabs({ tabs, tab, data, sports }: { tabs: CoachTab[]; tab: CoachTab; data: Overview; sports: boolean }) {
   const unread = Object.entries(data.unread ?? {}).reduce((n, [, c]) => n + c, 0);
   return (
     // Every page in view at once: on a phone the tabs wrap onto a second row rather than hide off the edge.
@@ -253,6 +280,7 @@ function Tabs({ tabs, tab, data }: { tabs: CoachTab[]; tab: CoachTab; data: Over
         {tabs.map((x) => {
           const on = x === tab;
           const count = x === "messages" ? unread : 0;
+          const label = x === "clients" && sports ? t("trn.tab.athletes") : t(`trn.tab.${x}`);
           return (
             <li key={x}>
               <button
@@ -269,7 +297,7 @@ function Tabs({ tabs, tab, data }: { tabs: CoachTab[]; tab: CoachTab; data: Over
                 }`}
               >
                 <Icon name={TAB_ICON[x]} size={16} className={on ? "text-accent" : ""} />
-                {t(`trn.tab.${x}`)}
+                {label}
                 {count > 0 && (
                   <span className="num rounded-full bg-accent px-1.5 text-xs font-bold text-accent-ink">
                     <span aria-hidden>{count}</span>
@@ -310,16 +338,13 @@ function Badge({ who }: { who: Overview }) {
 
 function StartPage({
   data,
-  teams,
   onChange,
   onPick,
 }: {
   data: Overview;
-  teams: TeamsOverview;
-  onChange: () => void;
+  onChange: (team?: boolean) => void;
   onPick: (p: Exclude<Picked, null>) => void;
 }) {
-  const [team, setTeam] = useState(false);
   const pro = can("coaching");
   return (
     <div>
@@ -333,15 +358,6 @@ function StartPage({
         <div className="mt-3">
           <JoinCoach code="" coaches={data.coaches} onChange={onChange} />
         </div>
-        {team ? (
-          <div className="mt-3">
-            <AthleteTeams data={teams} onChange={onChange} />
-          </div>
-        ) : (
-          <Button kind="quiet" className="mt-2 w-full" onClick={() => setTeam(true)}>
-            {t("trn.start.team")}
-          </Button>
-        )}
       </section>
       <button
         type="button"
@@ -396,7 +412,7 @@ function ClientPage({
   /** Also a coach: the coach's pages are a tab away, so no "Coach others too". */
   coachSide: boolean;
   onChange: () => void;
-  onJoined: () => void;
+  onJoined: (team?: boolean) => void;
 }) {
   const coaches = data.coaches;
   const [adding, setAdding] = useState(!!code || !!team || (coaches.length === 0 && teams.joined.length === 0));
@@ -414,7 +430,7 @@ function ClientPage({
       {data.pay && <YourPayments pay={data.pay} coaches={coaches} onChange={onChange} />}
       {teams.joined.length > 0 && (
         <Section title={t("team.title")} icon="trophy">
-          <AthleteTeams data={teams} code={team} onChange={onChange} />
+          <AthleteTeams data={teams} onChange={onChange} />
         </Section>
       )}
       {coaches.map((c) => (
@@ -426,9 +442,7 @@ function ClientPage({
       <Section title={coaches.length || teams.joined.length ? t("trn.addAnother") : t("trn.joinTitle")} icon="plus">
         {adding ? (
           <div className="space-y-3">
-            <JoinCoach code={code} coaches={coaches} onChange={onJoined} />
-            {/* On a team already, joining another is under the team above. */}
-            {teams.joined.length === 0 && <AthleteTeams data={teams} code={team} onChange={onChange} />}
+            <JoinCoach key={code || team} code={team ? `team.${team}` : code} coaches={coaches} onChange={onJoined} />
           </div>
         ) : (
           <Button kind="ghost" icon="plus" className="w-full" onClick={() => setAdding(true)}>
@@ -442,6 +456,32 @@ function ClientPage({
           {t("trn.alsoCoach")}
         </Button>
       )}
+    </div>
+  );
+}
+
+/**
+ * The rest of an athlete's My team (MyTeam.tsx): other coaches they have, check-ins waiting, notes and routines from
+ * their coach and what they share with each coach. Only a coach adds another coach or team (Melvin, 2026-11-25): an
+ * athlete joins one from the coach's link or an invite on My team, never from a code box here.
+ */
+function AthleteMore({ data, teams, onChange }: { data: Overview; teams: TeamsOverview; onChange: () => void }) {
+  const coaches = data.coaches;
+  const teamCoaches = new Set(teams.joined.map((tm) => tm.coachId));
+  return (
+    <div className="space-y-4">
+      {coaches
+        .filter((c) => !teamCoaches.has(c.id))
+        .map((c) => (
+          <CoachCard key={c.id} coach={c} unread={data.unread?.[c.id] ?? 0} />
+        ))}
+      <PendingCheckins
+        checkins={(data.checkins ?? []).map((c) => ({ ...c, coach: coaches.find((p) => p.id === c.coachId)?.name ?? "" }))}
+      />
+      <FromCoach coaches={coaches} plans={data.plans} notes={data.notes ?? []} targets={data.targets ?? []} />
+      {coaches.map((c) => (
+        <Sharing key={c.id} coach={c} on={sharedWith(data, c.id)} onChange={onChange} team={teamCoaches.has(c.id)} />
+      ))}
     </div>
   );
 }
@@ -463,7 +503,7 @@ function CoachCard({ coach, unread }: { coach: Person; unread: number }) {
           </span>
         </span>
       </div>
-      <Button className="mt-3 w-full" icon="chat" onClick={() => go("trainer", `${CHAT}${coach.id}`)}>
+      <MessageButton id={coach.id} name={name} className="mt-3 w-full">
         {t("trn.messageNamed", { name })}
         {unread > 0 && (
           <span className="num ml-1.5 rounded-full bg-surface px-1.5 text-xs font-bold text-ink">
@@ -471,7 +511,7 @@ function CoachCard({ coach, unread }: { coach: Person; unread: number }) {
             <span className="sr-only">{t("trn.unread", { count: unread })}</span>
           </span>
         )}
-      </Button>
+      </MessageButton>
       <p className="mt-2 text-sm text-muted">{t("trn.reachHint", { name })}</p>
     </section>
   );
@@ -542,7 +582,10 @@ function FromCoach({ coaches, plans, notes, targets }: { coaches: Person[]; plan
 }
 
 /** What the lifter shares with one coach, item by item, which they choose, and Stop sharing. */
-function Sharing({ coach, on, onChange }: { coach: Person; on: ShareKind[]; onChange: () => void }) {
+/** What a school team's coach is never offered (Melvin, 2026-11-25: cycle sharing there "seems pretty intrusive"). */
+const TEAM_HIDDEN: readonly ShareKind[] = ["cycle"];
+
+function Sharing({ coach, on, onChange, team = false }: { coach: Person; on: ShareKind[]; onChange: () => void; team?: boolean }) {
   const [note, setNote] = useState<string | null>(null);
   const name = coach.name || t("trn.noName");
   const leave = async () => {
@@ -560,7 +603,7 @@ function Sharing({ coach, on, onChange }: { coach: Person; on: ShareKind[]; onCh
   return (
     <Section title={t("trn.shareTitle", { name })} icon="lock">
       <p className="mb-2 px-1 text-sm text-muted">{t("trn.shareLead", { name })}</p>
-      <ShareSwitches coachId={coach.id} name={name} on={on} onChange={onChange} />
+      <ShareSwitches coachId={coach.id} name={name} on={on} onChange={onChange} hide={team ? TEAM_HIDDEN : []} />
       <p className="mt-2 px-1 text-xs text-muted">{t("trn.shareNever")}</p>
       <Button kind="ghost" className="mt-3 w-full" onClick={() => void leave()}>
         {t("trn.stopSharingNamed", { name })}
@@ -574,44 +617,71 @@ function Sharing({ coach, on, onChange }: { coach: Person; on: ShareKind[]; onCh
   );
 }
 
-/** A coach's code: look it up, see what they'll see, agree. Looking links nothing. */
-function JoinCoach({ code, coaches, onChange }: { code: string; coaches: Person[]; onChange: () => void }) {
-  const [text, setText] = useState(code ? showCode(code) : "");
+/** One coach or school team invite field. Preview first; joining always requires consent. */
+function JoinCoach({ code, coaches, onChange }: { code: string; coaches: Person[]; onChange: (team?: boolean) => void }) {
+  const [text, setText] = useState(code ? showCode(teamCodeFrom(code)) : "");
   const [found, setFound] = useState<Person | null>(null);
+  const [teamFound, setTeamFound] = useState<Team | null>(null);
+  const [checkedCode, setCheckedCode] = useState("");
   const [picked, setPicked] = useState<ShareKind[]>([...JOIN_SHARES]);
   const kinds = shareKinds(bodyCompOn(useApp((s) => s.profile)));
   const [note, setNote] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-  const check = useCallback(async (raw: string) => {
-    const c = codeFrom(raw);
-    if (!c) return setNote(t("trn.err.unknown"));
-    setBusy(true);
+  const [busy, setBusy] = useState(!!code);
+  const resolve = useCallback(async (raw: string) => {
+    const c = teamCodeFrom(raw);
+    if (!c) throw new AuthError("unknown", 400);
+    if (/team\./i.test(raw)) return { code: c, team: await previewTeam(c) };
     try {
-      setFound(await previewCode(c));
-      setNote(null);
+      return { code: c, coach: await previewCode(c) };
     } catch (e) {
-      oops();
-      setNote(trainerError(e));
-    } finally {
-      setBusy(false);
+      // Only a missing invite should try the other kind; preserve network and rate-limit errors.
+      if (!(e instanceof AuthError) || e.message !== "unknown") throw e;
+      return { code: c, team: await previewTeam(c) };
     }
   }, []);
-  // Opened from an invite link: look the code up straight away (looking links nothing).
+  const check = useCallback(
+    async (raw: string, live: () => boolean = () => true) => {
+      setBusy(true);
+      setNote(null);
+      try {
+        const result = await resolve(raw);
+        if (!live()) return;
+        setCheckedCode(result.code);
+        setFound(result.coach ?? null);
+        setTeamFound(result.team ?? null);
+      } catch (e) {
+        if (!live()) return;
+        oops();
+        if (e instanceof AuthError && e.message === "unknown") savePendingCoach("");
+        setNote(e instanceof AuthError && e.message === "lapsed" ? teamError(e) : trainerError(e));
+      } finally {
+        if (live()) setBusy(false);
+      }
+    },
+    [resolve],
+  );
   useEffect(() => {
     if (!code) return;
     let live = true;
-    previewCode(code)
-      .then((p) => live && setFound(p))
+    resolve(code)
+      .then((result) => {
+        if (!live) return;
+        setCheckedCode(result.code);
+        setFound(result.coach ?? null);
+        setTeamFound(result.team ?? null);
+      })
       .catch((e: unknown) => {
         if (!live) return;
-        // A code that no longer works stops waiting on the device.
-        savePendingCoach("");
-        setNote(trainerError(e));
+        if (e instanceof AuthError && e.message === "unknown") savePendingCoach("");
+        setNote(e instanceof AuthError && e.message === "lapsed" ? teamError(e) : trainerError(e));
+      })
+      .finally(() => {
+        if (live) setBusy(false);
       });
     return () => {
       live = false;
     };
-  }, [code]);
+  }, [code, resolve]);
   const submit = (e: FormEvent) => {
     e.preventDefault();
     void check(text);
@@ -620,7 +690,7 @@ function JoinCoach({ code, coaches, onChange }: { code: string; coaches: Person[
     setBusy(true);
     try {
       await joinCode(
-        codeFrom(text),
+        checkedCode,
         picked.filter((k) => kinds.includes(k)),
       );
       savePendingCoach("");
@@ -639,7 +709,19 @@ function JoinCoach({ code, coaches, onChange }: { code: string; coaches: Person[
   };
   return (
     <div>
-      {found ? (
+      {teamFound ? (
+        <JoinTeam
+          code={checkedCode}
+          found={teamFound}
+          onCancel={() => setTeamFound(null)}
+          onChange={() => {
+            savePendingCoach("");
+            setTeamFound(null);
+            setText("");
+            onChange(true);
+          }}
+        />
+      ) : found ? (
         <section className="card card-tint p-4" style={{ ["--tint" as string]: "var(--color-accent)" }} aria-live="polite">
           {found.role && <p className="text-xs font-semibold tracking-wider text-muted uppercase">{t(`trn.role.${found.role}`)}</p>}
           <p className="font-semibold">{t("trn.consentTitle", { name: found.name || t("trn.noName") })}</p>
@@ -672,7 +754,11 @@ function JoinCoach({ code, coaches, onChange }: { code: string; coaches: Person[
             <input
               id="trn-code"
               value={text}
-              onChange={(e) => setText(e.target.value)}
+              onChange={(e) => {
+                setText(e.target.value);
+                setNote(null);
+              }}
+              disabled={busy}
               className="num min-w-0 flex-1 rounded-xl border border-line bg-raised px-3 py-2 uppercase tracking-widest"
               placeholder="ABCD-EFGH"
               autoComplete="off"
@@ -719,7 +805,18 @@ function ProRow() {
 }
 
 /** Clients: the invite, the plan's limit, and every client with their unread messages. */
-function ClientsPage({ data, onChange, planPaid }: { data: Overview; onChange: () => void; planPaid: boolean }) {
+function ClientsPage({
+  data,
+  onChange,
+  planPaid,
+  athlete,
+}: {
+  data: Overview;
+  onChange: () => void;
+  planPaid: boolean;
+  /** Sports coach, including a school coach who has not picked a role yet. */
+  athlete: boolean;
+}) {
   const [note, setNote] = useState<string | null>(null);
   if (!can("coaching")) return <ProRow />;
   const invite = data.invite;
@@ -732,7 +829,7 @@ function ClientsPage({ data, onChange, planPaid }: { data: Overview; onChange: (
       onChange();
     } catch (e) {
       oops();
-      setNote(trainerError(e));
+      setNote(trainerError(e, athlete));
     }
   };
   const stop = async () => {
@@ -742,7 +839,7 @@ function ClientsPage({ data, onChange, planPaid }: { data: Overview; onChange: (
       onChange();
     } catch (e) {
       oops();
-      setNote(trainerError(e));
+      setNote(trainerError(e, athlete));
     }
   };
   const send = async () => {
@@ -754,7 +851,7 @@ function ClientsPage({ data, onChange, planPaid }: { data: Overview; onChange: (
   };
   return (
     <div className="desk:grid desk:grid-cols-[minmax(0,1fr)_22rem] desk:items-start desk:gap-6">
-      <Section title={t("trn.yourClients")} icon="people">
+      <Section title={tFor(athlete, "trn.yourClients")} icon="people">
         {data.clients.length ? (
           // Desktop layout: the client list is a grid of cards, so a coach sees more clients at once.
           <ul className="space-y-2 desk:grid desk:grid-cols-2 desk:gap-3 desk:space-y-0">
@@ -788,15 +885,15 @@ function ClientsPage({ data, onChange, planPaid }: { data: Overview; onChange: (
             })}
           </ul>
         ) : (
-          <p className="card px-4 py-3 text-sm text-muted">{t("trn.noClients")}</p>
+          <p className="card px-4 py-3 text-sm text-muted">{tFor(athlete, "trn.noClients")}</p>
         )}
       </Section>
       <div>
-        <Section title={t("trn.invite")} icon="share">
+        <Section title={tFor(athlete, "trn.invite")} icon="share">
           <div className="card p-4">
             {invite ? (
               <>
-                <p className="text-sm text-muted">{t("trn.inviteHint")}</p>
+                <p className="text-sm text-muted">{tFor(athlete, "trn.inviteHint")}</p>
                 <p
                   className="display num mt-2 text-3xl tracking-widest"
                   aria-label={t("trn.codeIs", { code: invite.code.split("").join(" ") })}
@@ -820,13 +917,13 @@ function ClientsPage({ data, onChange, planPaid }: { data: Overview; onChange: (
               </>
             ) : (
               <>
-                <p className="text-sm text-muted">{t("trn.inviteNone")}</p>
+                <p className="text-sm text-muted">{tFor(athlete, "trn.inviteNone")}</p>
                 <Button className="mt-3 w-full" icon="plus" onClick={() => void make()}>
                   {t("trn.makeInvite")}
                 </Button>
               </>
             )}
-            <p className="mt-3 text-xs text-muted">{t("trn.proFree")}</p>
+            <p className="mt-3 text-xs text-muted">{tFor(athlete, "trn.proFree")}</p>
             {note && (
               <p className="mt-2 text-sm text-muted" role="status">
                 {note}
@@ -835,7 +932,7 @@ function ClientsPage({ data, onChange, planPaid }: { data: Overview; onChange: (
           </div>
         </Section>
         {/* How many clients the coach's plan allows, and the way up when it's full (coach plans). */}
-        {data.plan && <CoachPlanCard plan={data.plan} onChange={onChange} paid={planPaid} />}
+        {data.plan && <CoachPlanCard plan={data.plan} onChange={onChange} paid={planPaid} athlete={athlete} />}
       </div>
     </div>
   );
@@ -845,7 +942,7 @@ function ClientsPage({ data, onChange, planPaid }: { data: Overview; onChange: (
  * Messages: everyone the lifter can message, unread first. On a phone a tap opens the thread; on a desktop the thread
  * opens beside the list.
  */
-function MessagesPage({ data }: { data: Overview }) {
+function MessagesPage({ data, athlete }: { data: Overview; athlete: boolean }) {
   const desktop = useDesktop();
   // Statuses and live unread counts (chatLive.ts), every 20 seconds while this page is open; the overview's until then.
   const me = useAccount((s) => s.account?.id ?? null);
@@ -864,7 +961,7 @@ function MessagesPage({ data }: { data: Overview }) {
     return (
       <div className="card mt-4 px-4 py-6 text-center">
         <p className="font-semibold">{t("trn.msg.noneTitle")}</p>
-        <p className="mt-1 text-sm text-muted">{t("trn.msg.noneBody")}</p>
+        <p className="mt-1 text-sm text-muted">{tFor(athlete, "trn.msg.noneBody")}</p>
       </div>
     );
   return (
@@ -899,7 +996,7 @@ function MessagesPage({ data }: { data: Overview }) {
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-medium">{name}</span>
                     <span className="block truncate text-xs text-muted">
-                      {p.side === "coach" ? t("trn.msg.yourCoach") : t("trn.client")}
+                      {p.side === "coach" ? t("trn.msg.yourCoach") : tFor(athlete, "trn.client")}
                       {lp && ` · ${lp.typing ? t("trn.typingShort") : presenceText(lp.presence, now)}`}
                     </span>
                   </span>
@@ -921,7 +1018,7 @@ function MessagesPage({ data }: { data: Overview }) {
 }
 
 /** Setup: how the coach works, what new clients start with, and alerts. */
-function SetupPage({ data, onChange }: { data: Overview; onChange: () => void }) {
+function SetupPage({ data, onChange, athlete }: { data: Overview; onChange: () => void; athlete: boolean }) {
   const [note, setNote] = useState<string | null>(null);
   if (!can("coaching")) return <ProRow />;
   const alerts = async (on: boolean) => {
@@ -933,18 +1030,23 @@ function SetupPage({ data, onChange }: { data: Overview; onChange: () => void })
       onChange();
     } catch (e) {
       oops();
-      setNote(trainerError(e));
+      setNote(trainerError(e, athlete));
     }
   };
   return (
     <div className="desk-cols">
       <RolePick key={data.role ?? ""} saved={data.role ?? null} onChange={onChange} />
       {/* Keyed by what was loaded, so a reload starts from the saved answers. */}
-      <StartSetup key={JSON.stringify(data.setup ?? {})} setup={data.setup ?? {}} />
+      <StartSetup key={JSON.stringify(data.setup ?? {})} setup={data.setup ?? {}} athlete={athlete} />
       <CoachGyms />
       <MyReviews />
       <div className="mt-3">
-        <SwitchRow label={t("trn.alerts")} hint={t("trn.alertsHint")} on={data.alerts ?? true} onChange={(v) => void alerts(v)} />
+        <SwitchRow
+          label={tFor(athlete, "trn.alerts")}
+          hint={tFor(athlete, "trn.alertsHint")}
+          on={data.alerts ?? true}
+          onChange={(v) => void alerts(v)}
+        />
       </div>
       {note && (
         <p className="mt-2 text-sm text-muted" role="status">
@@ -955,7 +1057,7 @@ function SetupPage({ data, onChange }: { data: Overview; onChange: () => void })
   );
 }
 
-/** Personal trainer, coach or physio: changes the words clients see and what comes first, never which tools there are. */
+/** Personal trainer, sports coach or physio: sets the words clients see and which tools show (coachMode.ts). */
 function RolePick({ saved, onChange }: { saved: Role | null; onChange: () => void }) {
   const [role, setRole] = useState<Role | null>(saved);
   const pick = async (r: Role) => {
@@ -964,6 +1066,19 @@ function RolePick({ saved, onChange }: { saved: Role | null; onChange: () => voi
     try {
       await saveRole(r);
       track("feature", { name: "trainer", detail: `role-${r}` });
+      onChange();
+    } catch {
+      oops();
+      setRole(saved);
+    }
+  };
+  const stop = async () => {
+    if (!window.confirm(t("trn.stopCoachAsk"))) return;
+    try {
+      await stopCoaching();
+      setRole(null);
+      haptic("toggle");
+      track("feature", { name: "trainer", detail: "stopCoach" });
       onChange();
     } catch {
       oops();
@@ -983,6 +1098,11 @@ function RolePick({ saved, onChange }: { saved: Role | null; onChange: () => voi
         ))}
       </div>
       <p className="mt-2 text-sm text-muted">{role ? t(`trn.role.${role}Hint`) : t("trn.role.pick")}</p>
+      {role && (
+        <Button kind="ghost" className="mt-3 w-full" onClick={() => void stop()}>
+          {t("trn.stopCoach")}
+        </Button>
+      )}
     </section>
   );
 }
@@ -1000,7 +1120,7 @@ const LEVEL_CHOICES: { id: Experience; key: "setup.exp.new" | "setup.exp.interme
  * questions in setup (Onboarding's coach path) and can change them later in Settings. Tapping the picked chip again
  * leaves that question to the client. Saved on each tap.
  */
-function StartSetup({ setup: saved }: { setup: Setup }) {
+function StartSetup({ setup: saved, athlete }: { setup: Setup; athlete: boolean }) {
   const [setup, setSetup] = useState<Setup>(saved);
   const [note, setNote] = useState<string | null>(null);
   const pick = async (next: Setup) => {
@@ -1008,11 +1128,11 @@ function StartSetup({ setup: saved }: { setup: Setup }) {
     setSetup(next);
     try {
       setSetup(await saveSetup(next));
-      setNote(t("trn.setupSaved"));
+      setNote(tFor(athlete, "trn.setupSaved"));
     } catch (e) {
       oops();
       setSetup(before);
-      setNote(trainerError(e));
+      setNote(trainerError(e, athlete));
     }
   };
   const toggle = <K extends keyof Setup>(key: K, value: Setup[K]) => {
@@ -1024,9 +1144,9 @@ function StartSetup({ setup: saved }: { setup: Setup }) {
   return (
     <section className="card mt-3 p-4" aria-labelledby="trn-setup">
       <p id="trn-setup" className="font-semibold">
-        {t("trn.setupTitle")}
+        {tFor(athlete, "trn.setupTitle")}
       </p>
-      <p className="mt-1 text-sm text-muted">{t("trn.setupHint")}</p>
+      <p className="mt-1 text-sm text-muted">{tFor(athlete, "trn.setupHint")}</p>
       <p className="mt-3 text-sm font-medium" id="trn-setup-goal">
         {t("trn.setupGoal")}
       </p>

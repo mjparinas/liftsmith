@@ -4,6 +4,34 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.habitHooks.title": "Just 1 lift, and lock in your next session",
+  "wn.c.habitHooks.body":
+    "Low on energy or short on time? Start with 1 main lift (~10 min) to keep your week going and tap to unfold the rest once you're warmed up. You can also lock in your next workout on Done, and reminders now highlight close mastery stars, peak freshness windows and your weekly rhythm.",
+  "wn.c.workoutGenerator.title": "A free workout generator on the website",
+  "wn.c.workoutGenerator.body":
+    "Friends without the app can try getliftsmith.com/tools/workout-generator: pick equipment, minutes and what to train, and the same engine writes the workout, with why for each exercise. A generator link opens here as a routine.",
+  "wn.c.machineTaken.title": "Machine taken? One tap",
+  "wn.c.machineTaken.body":
+    "Tap Machine taken on your Wear OS, Apple Watch or Garmin watch, or in Change the plan, and the best lift for your gym that doesn't need it takes its place, with its weight and why.",
+  "wn.c.programBuilder.title": "Program builder for coaches",
+  "wn.c.programBuilder.body": "Put routines on the days of a week with rest days, see the month, and let Auto-arrange spread them out.",
+  "wn.c.myTeam.title": "My team",
+  "wn.c.myTeam.body":
+    "On a school team? Coaching is now your team's home: the team, your coach, the programs they assigned, a team chat and a chat with your coach.",
+  "wn.c.teamAdd.title": "Athletes show up on their team",
+  "wn.c.teamAdd.body":
+    "A coach can add athletes who joined with their invite to a team, and a team link opened before signing in still joins the team after.",
+  "wn.c.programDays.title": "Clearer program days",
+  "wn.c.programDays.body": "Picked days show in order, identical routine copies show once, and templates stop making new copies.",
+  "wn.c.stopCoach.title": "Stop coaching",
+  "wn.c.stopCoach.body":
+    "Coach, trainer and physio accounts can now choose Stop coaching in Coaching setup. It removes the coach role, live invite and coach-side links.",
+  "wn.c.legCurlWeights.title": "Leg curls show the weight",
+  "wn.c.legCurlWeights.body":
+    "The how-to figures for leg curls and leg extensions now show the machine's weight stack and lever, and the lying, dumbbell and band curls lie face down.",
+  "wn.c.coachCalendar.title": "Workout calendar",
+  "wn.c.coachCalendar.body":
+    "Assign workouts or rest days on a month calendar. Athletes see the scheduled day on Today. Invite assistant coaches to edit a calendar and check the roster’s training activity.",
   "wn.c.deleteWorkout.title": "Undo after deleting a workout",
   "wn.c.deleteWorkout.body":
     "Deleted a workout by mistake? Tap Undo for a few seconds after. A deleted workout now also leaves your Friends feed and Health Connect or Apple Health, and every stat is worked out again from what's left.",
@@ -114,13 +142,115 @@ export const en = {
   "wn.c.voiceAmy.body":
     "Pro unlocks Amy, a clear English voice built into the app. Pick Amy or your phone's text-to-speech in Settings › Workout; Amy falls back to the phone voice if she can't load.",
   "wn.c.checkUpdates.title": "Check for updates in Settings",
-  "wn.c.checkUpdates.body":
-    "On Android and iPhone, Settings › Version lets you check for a newer app and install it when one is ready.",
+  "wn.c.checkUpdates.body": "On Android and iPhone, Settings › Version lets you check for a newer app and install it when one is ready.",
+  "wn.c.coachRoles.title": "Tools that match how you coach",
+  "wn.c.coachRoles.body":
+    "Pick personal trainer, sports coach or physio under Coaching › Setup. Each role shows only its tools — sports coaches lead with season programs and teams; messaging stays for everyone.",
+  "wn.c.assignProgram.title": "Assign a season program",
+  "wn.c.assignProgram.body":
+    "Coaches put Upper/Lower, Push/Pull/Legs or their own multi-day program on athletes or a school team for N weeks. Athletes follow once; Today shows that weekday’s workout. A program calendar shows Done and Not yet — first names only for school teams, never weights.",
+  "wn.c.watchToday.title": "Today's workout on your watch face",
+  "wn.c.watchToday.body":
+    "Add the Liftsmith tile or complication to see today's call, how long and how ready you are. On Wear OS, Start on phone opens it.",
+  "wn.c.shareStats.title": "Share any best or max",
+  "wn.c.shareStats.body":
+    "Tap the small share button beside an estimated max, your heaviest set, a best for a rep count or a recent personal best to post a card of it with the Liftsmith logo.",
+  "wn.c.thirtyDay.title": "30-day challenges",
+  "wn.c.thirtyDay.body":
+    "Squats, push-ups, planks, pull-ups and eight more, at three levels. Join one in Tools and Today shows the day's number with a one-tap Done; a missed day waits for you.",
+  "wn.c.watchAlone.title": "Leave your phone in the locker",
+  "wn.c.watchAlone.body":
+    "Today's plan is already on your Wear OS, Apple Watch or Garmin watch. Tap Start on watch, log every set on the wrist, and it's saved when your phone is near again.",
+  "wn.c.smoothBar.title": "Timer bars fill smoothly",
+  "wn.c.smoothBar.body": "The bar under a hold or stretch timer now fills smoothly instead of jumping once a second.",
+  "wn.c.watchSecond.title": "Watch timers match your phone",
+  "wn.c.watchSecond.body":
+    "Rest and hold timers on Wear OS, Apple Watch and Garmin now turn over on the same second as your phone, instead of up to a second behind.",
+  "wn.c.printRoutine.title": "Print a routine on one page",
+  "wn.c.printRoutine.body":
+    "Print routine in a routine's editor puts it on one page: sets and reps, your next weights, the rest, boxes for four sessions and a QR code so a friend can add it. Every program on the website has a free PDF too.",
+  "wn.c.watchHoldTimer.title": "Start hold timers on your watch",
+  "wn.c.watchHoldTimer.body":
+    "On a plank, wall sit or dead hang, Start timer on Wear OS, Apple Watch or Garmin counts it on your wrist with taps at 3, 2, 1 and halfway, and your phone starts the same timer. Stop early and the seconds you held are logged, phone-free workouts too.",
+  "wn.c.mastery.title": "Lift mastery and new unlocks",
+  "wn.c.mastery.body":
+    "Every exercise earns up to four mastery stars as you log sets: 25, 100, 300 and 1,000. Stars and sets unlock colours for the 3D figure, frames for share cards from your bests, and titles for your Friends profile, like Back squat devotee.",
+  "wn.c.watchAuto.title": "Hands-free sets on your watch",
+  "wn.c.watchAuto.body":
+    "In Labs: start your next set and your Wear OS watch or Apple Watch ends rest, counts the reps and logs the set by itself, with a buzz at each step.",
+  "wn.c.watchSpeed.title": "Bar speed from your wrist",
+  "wn.c.watchSpeed.body":
+    "In Labs: your Wear OS watch or Apple Watch measures how fast you lift each rep, buzzes when the set has slowed enough to end, and tunes your first working weight from your warm-ups. No camera needed.",
+  "wn.c.liftCharts.title": "Charts you can read",
+  "wn.c.liftCharts.body":
+    "Tap or drag any exercise's chart to see each session's number and date, new bests are marked gold, and there's an All time range. Charts are part of Pro.",
+  "wn.c.timerSeconds.title": "Holds by the second",
+  "wn.c.timerSeconds.body":
+    "The − and + on holds and timed sets, the interval timer and 30-day challenge holds now move 1 second at a time. Hold a button to speed up.",
+  "wn.c.watchAdjust.title": "Change and rate a set on your watch",
+  "wn.c.watchAdjust.body":
+    "Turn the crown or press − and + to change the weight and reps on Wear OS, Apple Watch or Garmin, and after an exercise's last set, say how it felt right on your wrist.",
+  "wn.c.programPhases.title": "Phases and reps in coach programs",
+  "wn.c.programPhases.body":
+    "Coaches run a program in phases with a one-tap deload week, and can set reps for an exercise or leave them on Auto. You see your phase and week under Today's plan.",
+  "wn.c.programTweaks.title": "One client's own copy of a program",
+  "wn.c.programTweaks.body":
+    "Coaches can change a day for one client, marked and easy to undo, while program edits still reach everyone. Your app picks up your coach's changes on its own.",
+  "wn.c.programAthlete.title": "From your coach on Today",
+  "wn.c.programAthlete.body":
+    "Following a coach's program? Today says who it's from, the week and phase, and what's up next. School athletes also get their month on My team.",
+  "wn.c.programInOrder.title": "Programs that run in order",
+  "wn.c.programInOrder.body":
+    "A coach can now run a program's days in order: you get the next day whenever you train, not on set weekdays.",
+  "wn.c.chatInPlace.title": "Chats open where you are",
+  "wn.c.chatInPlace.body":
+    "Message your coach or open Team chat and the chat opens right there: in the Messages box on a computer, or over the page on your phone.",
+  "wn.c.siteLinks.title": "Website links open the app",
+  "wn.c.siteLinks.body":
+    "On Android, a link to a gym, routine, profile, exercise or tool on getliftsmith.com now opens that screen here instead of the browser.",
+  "wn.c.coachNoteTop.title": "Your coach's note is at the top of Today",
+  "wn.c.coachNoteTop.body":
+    "A note from your coach now sits at the very top of Today, above your workout, on your phone and on a computer.",
+  "wn.c.moreStretches.title": "13 new stretches",
+  "wn.c.moreStretches.body":
+    "Couch stretch, frog, 90/90 hip switches, band pass-throughs, sleeper stretch, chin tucks and more, each with its 3D demo, for hips, shoulders, neck, wrists and calves.",
+  "wn.c.gymWidgets.title": "Website widgets for gyms",
+  "wn.c.gymWidgets.body":
+    "Own a gym on Liftsmith? Put your class schedule, your equipment or a Find us on Liftsmith badge on your own website with one line of code, from your gym's page in the app. They update on their own.",
 } as const;
 
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.habitHooks.title": "Solo 1 ejercicio y reserva tu próxima sesión",
+  "wn.c.habitHooks.body":
+    "¿Con poca energía? Empieza con 1 ejercicio principal (~10 min) para mantener tu semana y despliega el resto si entras en calor. También puedes reservar tu próximo entrenamiento al terminar, y los avisos ahora destacan estrellas de dominio cercanas, ventanas de frescura y tu ritmo semanal.",
+  "wn.c.workoutGenerator.title": "Un generador de entrenamientos gratis en la web",
+  "wn.c.workoutGenerator.body":
+    "Tus amigos sin la app pueden probar getliftsmith.com/tools/workout-generator: eligen equipo, minutos y qué entrenar, y el mismo motor escribe el entrenamiento, con el porqué de cada ejercicio. Un enlace del generador se abre aquí como rutina.",
+  "wn.c.machineTaken.title": "¿Máquina ocupada? Un toque",
+  "wn.c.machineTaken.body":
+    "Toca Máquina ocupada en tu reloj Wear OS, Apple Watch o Garmin, o en Cambiar el plan, y el mejor ejercicio de tu gimnasio que no la necesita ocupa su lugar, con su peso y por qué.",
+  "wn.c.programBuilder.title": "Creador de programas para entrenadores",
+  "wn.c.programBuilder.body": "Pon rutinas en los días de la semana con descansos, mira el mes y deja que Organizar solo las reparta.",
+  "wn.c.myTeam.title": "Mi equipo",
+  "wn.c.myTeam.body":
+    "¿Estás en un equipo escolar? Coaching es ahora la casa de tu equipo: el equipo, tu entrenador, los programas que te asignó, un chat del equipo y un chat con tu entrenador.",
+  "wn.c.teamAdd.title": "Los atletas aparecen en su equipo",
+  "wn.c.teamAdd.body":
+    "Un entrenador puede añadir a un equipo a los atletas que se unieron con su invitación, y un enlace de equipo abierto antes de iniciar sesión sigue uniéndote después.",
+  "wn.c.programDays.title": "Días del programa más claros",
+  "wn.c.programDays.body":
+    "Los días elegidos salen en orden, las copias idénticas de una rutina salen una vez y las plantillas ya no crean copias nuevas.",
+  "wn.c.stopCoach.title": "Dejar de entrenar",
+  "wn.c.stopCoach.body":
+    "Las cuentas de coach, entrenador y fisioterapeuta pueden elegir Dejar de entrenar en la configuración de Coaching. Se elimina el papel de coach, la invitación activa y los enlaces como coach.",
+  "wn.c.legCurlWeights.title": "Los curls de piernas muestran el peso",
+  "wn.c.legCurlWeights.body":
+    "Las figuras de cómo hacerlo de los curls y extensiones de piernas ahora muestran la pila de pesas y la palanca de la máquina, y los curls tumbado, con mancuerna y con banda se hacen boca abajo.",
+  "wn.c.coachCalendar.title": "Calendario de entrenamientos",
+  "wn.c.coachCalendar.body":
+    "Asigna entrenamientos o días de descanso en un calendario mensual. Los atletas ven lo programado en Hoy. Invita a entrenadores asistentes a editar un calendario y revisa la actividad del equipo.",
   "wn.c.deleteWorkout.title": "Deshacer al eliminar un entrenamiento",
   "wn.c.deleteWorkout.body":
     "¿Eliminaste un entrenamiento por error? Toca Deshacer durante unos segundos. Ahora un entrenamiento eliminado también sale de Amigos y de Health Connect o Salud, y todas las estadísticas se recalculan con lo que queda.",
@@ -240,11 +370,115 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.voiceAmy.body":
     "Pro desbloquea Amy, una voz inglesa clara incluida en la app. Elige Amy o el texto a voz del teléfono en Ajustes › Entrenamiento; Amy vuelve a la voz del teléfono si no puede cargar.",
   "wn.c.checkUpdates.title": "Buscar actualizaciones en Ajustes",
-  "wn.c.checkUpdates.body":
-    "En Android e iPhone, Ajustes › Versión te deja buscar una app más nueva e instalarla cuando esté lista.",
+  "wn.c.checkUpdates.body": "En Android e iPhone, Ajustes › Versión te deja buscar una app más nueva e instalarla cuando esté lista.",
+  "wn.c.coachRoles.title": "Herramientas según cómo entrenas",
+  "wn.c.coachRoles.body":
+    "Elige entrenador personal, coach deportivo o fisio en Coaching › Ajustes. Cada rol muestra solo sus herramientas: los coaches deportivos empiezan por programas de temporada y equipos; los mensajes siguen para todos.",
+  "wn.c.assignProgram.title": "Asigna un programa de temporada",
+  "wn.c.assignProgram.body":
+    "Los entrenadores ponen Upper/Lower, Push/Pull/Legs o su programa de varios días a clientes o un equipo escolar durante N semanas. Siguen una vez; Hoy muestra el entrenamiento de ese día. Un calendario muestra Hecho y Aún no — solo nombres de pila en equipos escolares, nunca pesos.",
+  "wn.c.watchToday.title": "El entrenamiento de hoy en tu esfera",
+  "wn.c.watchToday.body":
+    "Añade el mosaico o la complicación de Liftsmith para ver la propuesta de hoy, cuánto dura y cómo estás de preparado. En Wear OS, Empezar en el móvil lo abre.",
+  "wn.c.shareStats.title": "Comparte cualquier récord o máximo",
+  "wn.c.shareStats.body":
+    "Toca el pequeño botón de compartir junto a un máximo estimado, tu serie más pesada, un récord por repeticiones o un récord reciente para publicar una tarjeta con el logotipo de Liftsmith.",
+  "wn.c.thirtyDay.title": "Retos de 30 días",
+  "wn.c.thirtyDay.body":
+    "Sentadillas, flexiones, plancha, dominadas y ocho más, en tres niveles. Únete a uno en Herramientas y Hoy te muestra la cifra del día con un Hecho de un toque; un día perdido te espera.",
+  "wn.c.watchAlone.title": "Deja el móvil en la taquilla",
+  "wn.c.watchAlone.body":
+    "El plan de hoy ya está en tu reloj Wear OS, Apple Watch o Garmin. Toca Empezar en el reloj, registra cada serie en la muñeca y se guarda cuando el móvil vuelve a estar cerca.",
+  "wn.c.smoothBar.title": "Las barras del temporizador avanzan suaves",
+  "wn.c.smoothBar.body":
+    "La barra bajo el temporizador de una retención o un estiramiento ahora se llena de forma continua, sin saltos cada segundo.",
+  "wn.c.watchSecond.title": "Los temporizadores del reloj van con tu teléfono",
+  "wn.c.watchSecond.body":
+    "El descanso y los temporizadores de las isometrías en Wear OS, Apple Watch y Garmin cambian en el mismo segundo que tu teléfono, en vez de hasta un segundo después.",
+  "wn.c.printRoutine.title": "Imprime una rutina en una página",
+  "wn.c.printRoutine.body":
+    "Imprimir rutina, en el editor de una rutina, la pone en una sola página: series y repeticiones, tus próximos pesos, el descanso, casillas para cuatro sesiones y un código QR para que un amigo la añada. Cada programa de la web también tiene un PDF gratis.",
+  "wn.c.watchHoldTimer.title": "Inicia temporizadores de isometría en tu reloj",
+  "wn.c.watchHoldTimer.body":
+    "En una plancha, sentadilla en pared o colgarse de la barra, Iniciar temporizador en Wear OS, Apple Watch o Garmin cuenta en tu muñeca con toques a los 3, 2, 1 y a la mitad, y tu teléfono inicia el mismo temporizador. Si paras antes, se guardan los segundos que aguantaste, también en entrenamientos sin teléfono.",
+  "wn.c.mastery.title": "Dominio del ejercicio y nuevos desbloqueos",
+  "wn.c.mastery.body":
+    "Cada ejercicio gana hasta cuatro estrellas de dominio a medida que registras series: 25, 100, 300 y 1000. Las estrellas y las series desbloquean colores para la figura 3D, marcos para las tarjetas de tus récords y títulos para tu perfil de Amigos.",
+  "wn.c.watchAuto.title": "Series sin manos en tu reloj",
+  "wn.c.watchAuto.body":
+    "En Labs: empieza tu siguiente serie y tu reloj Wear OS o Apple Watch termina el descanso, cuenta las repeticiones y registra la serie solo, con una vibración en cada paso.",
+  "wn.c.watchSpeed.title": "Velocidad desde la muñeca",
+  "wn.c.watchSpeed.body":
+    "En Labs: tu reloj Wear OS o Apple Watch mide lo rápido que levantas cada repetición, vibra cuando la serie se ha frenado lo suficiente para terminarla y ajusta tu primer peso de trabajo con el calentamiento. Sin cámara.",
+  "wn.c.liftCharts.title": "Gráficos que se leen solos",
+  "wn.c.liftCharts.body":
+    "Toca o arrastra el gráfico de cualquier ejercicio para ver el número y la fecha de cada sesión. Los nuevos récords se marcan en dorado y hay un periodo de todo el historial. Los gráficos son parte de Pro.",
+  "wn.c.timerSeconds.title": "Tiempos al segundo",
+  "wn.c.timerSeconds.body":
+    "Los − y + de las sujeciones y series cronometradas, el temporizador de intervalos y los retos de 30 días ahora cambian de 1 en 1 segundo. Mantén pulsado para ir más rápido.",
+  "wn.c.watchAdjust.title": "Cambia y valora una serie en tu reloj",
+  "wn.c.watchAdjust.body":
+    "Gira la corona o pulsa − y + para cambiar el peso y las repeticiones en Wear OS, Apple Watch o Garmin, y tras la última serie de un ejercicio, di qué tal fue desde la muñeca.",
+  "wn.c.programPhases.title": "Fases y repeticiones en los programas de entrenadores",
+  "wn.c.programPhases.body":
+    "Los entrenadores organizan un programa por fases con una semana de descarga en un toque, y pueden fijar las repeticiones de un ejercicio o dejarlas en Auto. Ves tu fase y semana bajo el plan de Hoy.",
+  "wn.c.programTweaks.title": "La copia propia de un cliente",
+  "wn.c.programTweaks.body":
+    "Los entrenadores pueden cambiar un día para un cliente, marcado y fácil de deshacer, mientras lo que cambian en el programa sigue llegando a todos. Tu app recoge sola los cambios de tu entrenador.",
+  "wn.c.programAthlete.title": "De tu entrenador, en Hoy",
+  "wn.c.programAthlete.body":
+    "¿Sigues el programa de un entrenador? Hoy dice de quién es, la semana y la fase, y lo siguiente. Los deportistas escolares también ven su mes en Mi equipo.",
+  "wn.c.programInOrder.title": "Programas que van en orden",
+  "wn.c.programInOrder.body":
+    "Ahora un entrenador puede hacer que los días vayan en orden: haces el día siguiente cuando entrenas, no en días fijos.",
+  "wn.c.chatInPlace.title": "Los chats se abren donde estás",
+  "wn.c.chatInPlace.body":
+    "Escribe a tu entrenador o abre el chat del equipo y se abre ahí mismo: en el cuadro de Mensajes en el ordenador o sobre la página en el teléfono.",
+  "wn.c.siteLinks.title": "Los enlaces de la web abren la app",
+  "wn.c.siteLinks.body":
+    "En Android, un enlace a un gimnasio, rutina, perfil, ejercicio o herramienta de getliftsmith.com ahora abre esa pantalla aquí y no en el navegador.",
+  "wn.c.coachNoteTop.title": "La nota de tu entrenador, arriba en Hoy",
+  "wn.c.coachNoteTop.body":
+    "La nota de tu entrenador ahora aparece arriba del todo en Hoy, encima de tu entrenamiento, en el teléfono y en el ordenador.",
+  "wn.c.moreStretches.title": "13 estiramientos nuevos",
+  "wn.c.moreStretches.body":
+    "Estiramiento del sofá, rana, cambios de cadera 90/90, pasos de banda, estiramiento del durmiente, retracciones de barbilla y más, cada uno con su demo en 3D, para cadera, hombros, cuello, muñecas y gemelos.",
+  "wn.c.gymWidgets.title": "Widgets web para gimnasios",
+  "wn.c.gymWidgets.body":
+    "¿Tienes un gimnasio en Liftsmith? Pon tu horario de clases, tu equipamiento o una insignia de Encuéntranos en Liftsmith en tu propia web con una línea de código, desde la página de tu gimnasio en la app. Se actualizan solos.",
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.habitHooks.title": "Juste 1 exercice et bloque ta prochaine séance",
+  "wn.c.habitHooks.body":
+    "Peu d'énergie ? Commence par 1 exercice principal (~10 min) pour garder le rythme, puis déroule la suite une fois échauffé. Tu peux aussi bloquer ta prochaine séance sur l'écran de fin, et les rappels mettent en avant les étoiles de maîtrise proches, tes pics de fraîcheur et ta régularité.",
+  "wn.c.workoutGenerator.title": "Un générateur d’entraînement gratuit sur le site",
+  "wn.c.workoutGenerator.body":
+    "Vos amis sans l’application peuvent essayer getliftsmith.com/tools/workout-generator : ils choisissent le matériel, les minutes et ce qu’ils veulent travailler, et le même moteur écrit la séance, avec la raison de chaque exercice. Un lien du générateur s’ouvre ici comme routine.",
+  "wn.c.machineTaken.title": "Machine occupée ? Une touche",
+  "wn.c.machineTaken.body":
+    "Touche Machine occupée sur ta montre Wear OS, Apple Watch ou Garmin, ou dans Modifier le plan, et le meilleur exercice de ta salle qui n'en a pas besoin prend sa place, avec sa charge et pourquoi.",
+  "wn.c.programBuilder.title": "Créateur de programmes pour les coachs",
+  "wn.c.programBuilder.body":
+    "Placez les routines sur les jours de la semaine avec des repos, voyez le mois et laissez Organiser automatiquement les répartir.",
+  "wn.c.myTeam.title": "Mon équipe",
+  "wn.c.myTeam.body":
+    "Dans une équipe scolaire ? Coaching devient la maison de votre équipe : l’équipe, votre coach, les programmes attribués, une discussion d’équipe et une discussion avec votre coach.",
+  "wn.c.teamAdd.title": "Les athlètes apparaissent dans leur équipe",
+  "wn.c.teamAdd.body":
+    "Un coach peut ajouter à une équipe les athlètes venus par son invitation, et un lien d’équipe ouvert avant la connexion fait toujours rejoindre l’équipe ensuite.",
+  "wn.c.programDays.title": "Des jours de programme plus clairs",
+  "wn.c.programDays.body":
+    "Les jours choisis s'affichent dans l'ordre, les copies identiques d'une routine n'apparaissent qu'une fois et les modèles ne créent plus de nouvelles copies.",
+  "wn.c.stopCoach.title": "Arrêter le coaching",
+  "wn.c.stopCoach.body":
+    "Les comptes coach, coach personnel et kinésithérapeute peuvent choisir Arrêter le coaching dans la configuration. Le rôle, l'invitation active et les liens comme coach sont supprimés.",
+  "wn.c.legCurlWeights.title": "Les leg curls montrent la charge",
+  "wn.c.legCurlWeights.body":
+    "Les figures des leg curls et des extensions de jambes montrent maintenant la pile de poids et le levier de la machine, et les curls allongé, avec haltère et avec élastique se font à plat ventre.",
+  "wn.c.coachCalendar.title": "Calendrier des entraînements",
+  "wn.c.coachCalendar.body":
+    "Planifiez les entraînements et les jours de repos sur un calendrier mensuel. Les athlètes voient leur programme dans Aujourd’hui. Invitez des coachs adjoints à modifier un calendrier et consultez l’activité de vos athlètes.",
   "wn.c.deleteWorkout.title": "Annuler après avoir supprimé une séance",
   "wn.c.deleteWorkout.body":
     "Une séance supprimée par erreur ? Touchez Annuler pendant quelques secondes. Une séance supprimée quitte aussi Amis et Health Connect ou Santé, et toutes les stats sont recalculées avec ce qui reste.",
@@ -368,9 +602,113 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.checkUpdates.title": "Chercher les mises à jour dans Réglages",
   "wn.c.checkUpdates.body":
     "Sur Android et iPhone, Réglages › Version permet de chercher une app plus récente et de l'installer quand elle est prête.",
+  "wn.c.coachRoles.title": "Des outils adaptés à votre façon de coach",
+  "wn.c.coachRoles.body":
+    "Choisissez coach personnel, entraîneur sportif ou kiné dans Coaching › Réglages. Chaque rôle n'affiche que ses outils — les entraîneurs sportifs commencent par les programmes de saison et les équipes ; la messagerie reste pour tout le monde.",
+  "wn.c.assignProgram.title": "Assigner un programme de saison",
+  "wn.c.assignProgram.body":
+    "Les coachs mettent Upper/Lower, Push/Pull/Legs ou leur programme de plusieurs jours sur des clients ou une équipe scolaire pour N semaines. Suivre une fois ; Aujourd’hui montre l’entraînement du jour. Un calendrier montre Fait et Pas encore — prénoms seulement pour les équipes scolaires, jamais de poids.",
+  "wn.c.watchToday.title": "La séance du jour sur ton cadran",
+  "wn.c.watchToday.body":
+    "Ajoute la tuile ou la complication Liftsmith pour voir le choix du jour, sa durée et ta forme. Sur Wear OS, Démarrer sur le téléphone l'ouvre.",
+  "wn.c.shareStats.title": "Partagez un record ou un max",
+  "wn.c.shareStats.body":
+    "Touchez le petit bouton de partage à côté d’un max estimé, de votre série la plus lourde, d’un record par répétitions ou d’un record récent pour publier une carte avec le logo Liftsmith.",
+  "wn.c.thirtyDay.title": "Défis de 30 jours",
+  "wn.c.thirtyDay.body":
+    "Squats, pompes, gainage, tractions et huit autres, sur trois niveaux. Rejoignez-en un dans Outils : Aujourd’hui affiche le chiffre du jour avec un bouton Fait, et un jour manqué vous attend.",
+  "wn.c.watchAlone.title": "Laisse ton téléphone au casier",
+  "wn.c.watchAlone.body":
+    "Le plan du jour est déjà sur ta montre Wear OS, Apple Watch ou Garmin. Touche Démarrer sur la montre, note chaque série au poignet, et tout est enregistré quand ton téléphone est de nouveau près.",
+  "wn.c.smoothBar.title": "Les barres de minuteur avancent en douceur",
+  "wn.c.smoothBar.body":
+    "La barre sous le minuteur d’un maintien ou d’un étirement se remplit maintenant en continu, sans sauter chaque seconde.",
+  "wn.c.watchSecond.title": "Les minuteurs de la montre suivent ton téléphone",
+  "wn.c.watchSecond.body":
+    "Le repos et les minuteurs des gainages sur Wear OS, Apple Watch et Garmin changent à la même seconde que ton téléphone, au lieu d'avoir jusqu'à une seconde de retard.",
+  "wn.c.printRoutine.title": "Imprime une routine sur une page",
+  "wn.c.printRoutine.body":
+    "Imprimer la routine, dans l'éditeur d'une routine, la met sur une seule page : séries et répétitions, tes prochaines charges, le repos, des cases pour quatre séances et un code QR pour qu'un ami l'ajoute. Chaque programme du site a aussi son PDF gratuit.",
+  "wn.c.watchHoldTimer.title": "Lance les minuteurs de gainage sur ta montre",
+  "wn.c.watchHoldTimer.body":
+    "Sur une planche, une chaise contre le mur ou une suspension, Lancer le minuteur sur Wear OS, Apple Watch ou Garmin compte à ton poignet avec des vibrations à 3, 2, 1 et à mi-parcours, et ton téléphone lance le même minuteur. Arrête plus tôt et les secondes tenues sont notées, même sans téléphone.",
+  "wn.c.mastery.title": "Maîtrise des exercices et nouveaux déblocages",
+  "wn.c.mastery.body":
+    "Chaque exercice gagne jusqu'à quatre étoiles de maîtrise au fil des séries enregistrées : 25, 100, 300 et 1 000. Les étoiles et les séries débloquent des couleurs pour la figurine 3D, des cadres pour les cartes de vos records et des titres pour votre profil Amis.",
+  "wn.c.watchAuto.title": "Séries mains libres sur ta montre",
+  "wn.c.watchAuto.body":
+    "Dans Labs : lance ta série suivante et ta montre Wear OS ou ton Apple Watch arrête le repos, compte les répétitions et enregistre la série toute seule, avec une vibration à chaque étape.",
+  "wn.c.watchSpeed.title": "La vitesse au poignet",
+  "wn.c.watchSpeed.body":
+    "Dans Labs : ta montre Wear OS ou ton Apple Watch mesure la vitesse de chaque répétition, vibre quand la série a assez ralenti pour l'arrêter et ajuste ta première charge de travail d'après l'échauffement. Sans caméra.",
+  "wn.c.liftCharts.title": "Des graphiques qui se lisent",
+  "wn.c.liftCharts.body":
+    "Touchez ou faites glisser le graphique d'un exercice pour voir le chiffre et la date de chaque séance. Les nouveaux records sont en or et une période couvre tout l'historique. Les graphiques font partie de Pro.",
+  "wn.c.timerSeconds.title": "Des durées à la seconde",
+  "wn.c.timerSeconds.body":
+    "Les − et + des gainages et séries chronométrées, du minuteur d'intervalles et des défis de 30 jours avancent maintenant d'une seconde à la fois. Maintenez le bouton pour accélérer.",
+  "wn.c.watchAdjust.title": "Modifie et note une série sur ta montre",
+  "wn.c.watchAdjust.body":
+    "Tourne la couronne ou appuie sur − et + pour changer la charge et les répétitions sur Wear OS, Apple Watch ou Garmin, et après la dernière série d'un exercice, dis comment c'était depuis ton poignet.",
+  "wn.c.programPhases.title": "Phases et répétitions dans les programmes de coach",
+  "wn.c.programPhases.body":
+    "Les coachs organisent un programme en phases avec une semaine de décharge en un toucher, et peuvent fixer les répétitions d'un exercice ou les laisser sur Auto. Vous voyez votre phase et votre semaine sous le plan d'Aujourd'hui.",
+  "wn.c.programTweaks.title": "La copie d'un programme pour un client",
+  "wn.c.programTweaks.body":
+    "Les coachs peuvent modifier un jour pour un client, marqué et facile à annuler, tandis que les modifications du programme atteignent toujours tout le monde. Votre app récupère seule les changements de votre coach.",
+  "wn.c.programAthlete.title": "De ton coach, sur Aujourd'hui",
+  "wn.c.programAthlete.body":
+    "Tu suis le programme d'un coach ? Aujourd'hui dit de qui il vient, la semaine et la phase, et la suite. Les athlètes scolaires voient aussi leur mois dans Mon équipe.",
+  "wn.c.programInOrder.title": "Des programmes qui se suivent dans l'ordre",
+  "wn.c.programInOrder.body":
+    "Un coach peut maintenant faire suivre les jours dans l'ordre : tu fais le jour suivant dès que tu t'entraînes, pas à jours fixes.",
+  "wn.c.chatInPlace.title": "Les discussions s'ouvrent là où vous êtes",
+  "wn.c.chatInPlace.body":
+    "Écrivez à votre coach ou ouvrez la discussion d'équipe : elle s'ouvre sur place, dans la boîte Messages sur ordinateur ou par-dessus la page sur téléphone.",
+  "wn.c.siteLinks.title": "Les liens du site ouvrent l'appli",
+  "wn.c.siteLinks.body":
+    "Sur Android, un lien vers une salle, une routine, un profil, un exercice ou un outil de getliftsmith.com ouvre maintenant cet écran ici plutôt que dans le navigateur.",
+  "wn.c.coachNoteTop.title": "La note de votre coach en haut d'Aujourd'hui",
+  "wn.c.coachNoteTop.body":
+    "La note de votre coach s'affiche maintenant tout en haut d'Aujourd'hui, au-dessus de votre séance, sur téléphone comme sur ordinateur.",
+  "wn.c.moreStretches.title": "13 nouveaux étirements",
+  "wn.c.moreStretches.body":
+    "Étirement du canapé, grenouille, bascules de hanches 90/90, passages d'élastique, étirement du dormeur, rentrés de menton et plus encore, chacun avec sa démo en 3D, pour les hanches, les épaules, le cou, les poignets et les mollets.",
+  "wn.c.gymWidgets.title": "Des widgets web pour les salles",
+  "wn.c.gymWidgets.body":
+    "Vous gérez une salle sur Liftsmith ? Affichez votre horaire des cours, votre équipement ou un badge Retrouvez-nous sur Liftsmith sur votre propre site avec une ligne de code, depuis la page de votre salle dans l’app. Ils se mettent à jour tout seuls.",
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.habitHooks.title": "Nur 1 Übung und nächsten Termin festlegen",
+  "wn.c.habitHooks.body":
+    "Wenig Energie? Starte mit 1 Hauptübung (~10 Min.), um deine Woche zu halten, und entfalte den Rest, sobald du warm bist. Außerdem kannst du deinen nächsten Termin am Ende festlegen, und Erinnerungen heben nahe Meisterschaftssterne, Top-Erholungsfenster und deinen Rhythmus hervor.",
+  "wn.c.workoutGenerator.title": "Ein kostenloser Trainingsplan-Generator auf der Website",
+  "wn.c.workoutGenerator.body":
+    "Freunde ohne die App können getliftsmith.com/tools/workout-generator ausprobieren: Geräte, Minuten und Bereich wählen, und dieselbe Engine schreibt das Workout, mit dem Grund für jede Übung. Ein Link vom Generator öffnet sich hier als Routine.",
+  "wn.c.machineTaken.title": "Gerät belegt? Ein Tipp",
+  "wn.c.machineTaken.body":
+    "Tippe auf deiner Wear-OS-, Apple- oder Garmin-Uhr oder in „Plan ändern“ auf „Gerät belegt“, und die beste Übung deines Studios, die es nicht braucht, kommt an seine Stelle, mit Gewicht und Grund.",
+  "wn.c.programBuilder.title": "Programm-Baukasten für Coaches",
+  "wn.c.programBuilder.body": "Lege Routinen mit Ruhetagen auf die Wochentage, sieh den Monat und lass Automatisch planen sie verteilen.",
+  "wn.c.myTeam.title": "Mein Team",
+  "wn.c.myTeam.body":
+    "In einem Schulteam? Coaching ist jetzt das Zuhause deines Teams: das Team, dein Coach, die zugewiesenen Programme, ein Team-Chat und ein Chat mit deinem Coach.",
+  "wn.c.teamAdd.title": "Athleten erscheinen in ihrem Team",
+  "wn.c.teamAdd.body":
+    "Ein Coach kann Athleten, die über seine Einladung kamen, einem Team hinzufügen, und ein Team-Link, der vor der Anmeldung geöffnet wurde, führt danach trotzdem ins Team.",
+  "wn.c.programDays.title": "Klarere Programmtage",
+  "wn.c.programDays.body":
+    "Gewählte Tage stehen in Reihenfolge, identische Routinekopien erscheinen nur einmal und Vorlagen legen keine neuen Kopien mehr an.",
+  "wn.c.stopCoach.title": "Coaching beenden",
+  "wn.c.stopCoach.body":
+    "Coach-, Trainer- und Physiotherapie-Konten können jetzt Coaching beenden wählen. Rolle, aktive Einladung und Coach-Verknüpfungen werden entfernt.",
+  "wn.c.legCurlWeights.title": "Beinbeuger zeigen das Gewicht",
+  "wn.c.legCurlWeights.body":
+    "Die Anleitungsfiguren für Beinbeuger und Beinstrecker zeigen jetzt den Gewichtsblock und den Hebel der Maschine, und liegende, Kurzhantel- und Band-Beinbeuger werden in Bauchlage gezeigt.",
+  "wn.c.coachCalendar.title": "Trainingskalender",
+  "wn.c.coachCalendar.body":
+    "Plane Trainings und Ruhetage im Monatskalender. Athleten sehen den geplanten Tag unter Heute. Lade Assistenzcoaches zum Bearbeiten eines Kalenders ein und prüfe die Trainingsaktivität deiner Athleten.",
   "wn.c.deleteWorkout.title": "Rückgängig nach dem Löschen eines Trainings",
   "wn.c.deleteWorkout.body":
     "Ein Training aus Versehen gelöscht? Tippe ein paar Sekunden lang auf Rückgängig. Ein gelöschtes Training verschwindet jetzt auch aus Freunde und aus Health Connect oder Apple Health, und alle Werte werden aus dem Rest neu berechnet.",
@@ -491,9 +829,113 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.checkUpdates.title": "In den Einstellungen nach Updates suchen",
   "wn.c.checkUpdates.body":
     "Auf Android und iPhone kannst du unter Einstellungen › Version nach einer neueren App suchen und sie installieren, wenn eine bereit ist.",
+  "wn.c.coachRoles.title": "Werkzeuge, die zu deiner Rolle passen",
+  "wn.c.coachRoles.body":
+    "Wähle Personal Trainer, Sportcoach oder Physio unter Coaching › Setup. Jede Rolle zeigt nur ihre Tools — Sportcoaches starten mit Saisonprogrammen und Teams; Nachrichten bleiben für alle.",
+  "wn.c.assignProgram.title": "Saisonprogramm zuweisen",
+  "wn.c.assignProgram.body":
+    "Coaches setzen Upper/Lower, Push/Pull/Legs oder ihr mehrtägiges Programm für N Wochen auf Klienten oder ein Schulteam. Einmal folgen; Heute zeigt das Training des Wochentags. Ein Kalender zeigt Erledigt und Noch nicht — nur Vornamen bei Schulteams, nie Gewichte.",
+  "wn.c.watchToday.title": "Das heutige Training auf dem Zifferblatt",
+  "wn.c.watchToday.body":
+    "Füge die Liftsmith-Kachel oder -Komplikation hinzu und sieh die heutige Empfehlung, die Dauer und deine Bereitschaft. Auf Wear OS öffnet „Am Handy starten“ es.",
+  "wn.c.shareStats.title": "Jede Bestleistung und jedes Maximum teilen",
+  "wn.c.shareStats.body":
+    "Tippe auf den kleinen Teilen-Knopf neben einem geschätzten Maximum, deinem schwersten Satz, einer Bestleistung je Wiederholungszahl oder einer neuen Bestleistung, um eine Karte mit dem Liftsmith-Logo zu posten.",
+  "wn.c.thirtyDay.title": "30-Tage-Challenges",
+  "wn.c.thirtyDay.body":
+    "Kniebeugen, Liegestütze, Plank, Klimmzüge und acht weitere, in drei Stufen. Mach unter Tools bei einer mit, und Heute zeigt die Zahl des Tages mit einem Tipp auf Geschafft; ein verpasster Tag wartet auf dich.",
+  "wn.c.watchAlone.title": "Lass dein Handy im Spind",
+  "wn.c.watchAlone.body":
+    "Der heutige Plan ist schon auf deiner Wear OS-, Apple Watch- oder Garmin-Uhr. Tippe auf „Auf der Uhr starten“, trag jeden Satz am Handgelenk ein, und alles wird gespeichert, sobald dein Handy wieder in der Nähe ist.",
+  "wn.c.smoothBar.title": "Timer-Balken laufen flüssig",
+  "wn.c.smoothBar.body":
+    "Der Balken unter dem Timer für Halteübungen und Dehnungen füllt sich jetzt flüssig, statt jede Sekunde zu springen.",
+  "wn.c.watchSecond.title": "Die Timer der Uhr laufen mit dem Handy",
+  "wn.c.watchSecond.body":
+    "Pause und Halte-Timer auf Wear OS, Apple Watch und Garmin springen jetzt in derselben Sekunde wie dein Handy um, statt bis zu einer Sekunde später.",
+  "wn.c.printRoutine.title": "Eine Routine auf einer Seite drucken",
+  "wn.c.printRoutine.body":
+    "Routine drucken im Editor einer Routine bringt sie auf eine Seite: Sätze und Wiederholungen, deine nächsten Gewichte, die Pause, Felder für vier Einheiten und ein QR-Code, mit dem ein Freund sie hinzufügt. Jedes Programm auf der Website gibt es auch als kostenloses PDF.",
+  "wn.c.watchHoldTimer.title": "Halte-Timer auf deiner Uhr starten",
+  "wn.c.watchHoldTimer.body":
+    "Bei Unterarmstütz, Wandsitzen oder Hängen startet Timer starten auf Wear OS, Apple Watch oder Garmin die Zeit am Handgelenk, mit Tippen bei 3, 2, 1 und zur Hälfte, und dein Handy startet denselben Timer. Hörst du früher auf, werden die gehaltenen Sekunden eingetragen, auch beim Training ohne Handy.",
+  "wn.c.mastery.title": "Übungs-Meisterschaft und neue Freischaltungen",
+  "wn.c.mastery.body":
+    "Jede Übung bringt bis zu vier Meisterschaftssterne, während du Sätze einträgst: 25, 100, 300 und 1.000. Sterne und Sätze schalten Farben für die 3D-Figur, Rahmen für die Teilen-Karten deiner Bestleistungen und Titel für dein Freunde-Profil frei.",
+  "wn.c.watchAuto.title": "Freihändige Sätze auf deiner Uhr",
+  "wn.c.watchAuto.body":
+    "In Labs: Starte deinen nächsten Satz, und deine Wear-OS-Uhr oder Apple Watch beendet die Pause, zählt die Wiederholungen und trägt den Satz selbst ein, mit einer Vibration bei jedem Schritt.",
+  "wn.c.watchSpeed.title": "Hantelgeschwindigkeit am Handgelenk",
+  "wn.c.watchSpeed.body":
+    "In Labs: Deine Wear-OS-Uhr oder Apple Watch misst, wie schnell du jede Wiederholung hebst, vibriert, wenn der Satz langsam genug zum Beenden ist, und passt dein erstes Arbeitsgewicht nach dem Aufwärmen an. Ganz ohne Kamera.",
+  "wn.c.liftCharts.title": "Diagramme, die du lesen kannst",
+  "wn.c.liftCharts.body":
+    "Tippe auf das Diagramm einer Übung oder zieh darüber und sieh Wert und Datum jeder Einheit. Neue Bestleistungen sind golden markiert, und es gibt einen Zeitraum für die gesamte Zeit. Diagramme gehören zu Pro.",
+  "wn.c.timerSeconds.title": "Zeiten auf die Sekunde",
+  "wn.c.timerSeconds.body":
+    "Die − und + bei Halteübungen und Zeitsätzen, beim Intervall-Timer und bei 30-Tage-Challenges gehen jetzt in 1-Sekunden-Schritten. Gedrückt halten, um schneller zu werden.",
+  "wn.c.watchAdjust.title": "Satz auf deiner Uhr ändern und bewerten",
+  "wn.c.watchAdjust.body":
+    "Dreh die Krone oder tippe auf − und +, um Gewicht und Wiederholungen auf Wear OS, Apple Watch oder Garmin zu ändern, und sag nach dem letzten Satz einer Übung direkt am Handgelenk, wie es sich angefühlt hat.",
+  "wn.c.programPhases.title": "Phasen und Wiederholungen in Coach-Programmen",
+  "wn.c.programPhases.body":
+    "Coaches teilen ein Programm in Phasen mit einer Deload-Woche per Tippen und können Wiederholungen für eine Übung festlegen oder auf Auto lassen. Deine Phase und Woche siehst du unter dem Plan auf Heute.",
+  "wn.c.programTweaks.title": "Eine eigene Programmkopie pro Person",
+  "wn.c.programTweaks.body":
+    "Coaches können einen Tag für eine Person ändern, markiert und leicht rückgängig zu machen, während Änderungen am Programm weiter alle erreichen. Deine App übernimmt die Änderungen deines Coaches von selbst.",
+  "wn.c.programAthlete.title": "Von deinem Coach auf Heute",
+  "wn.c.programAthlete.body":
+    "Du folgst dem Programm eines Coaches? Heute zeigt, von wem es ist, Woche und Phase und was als Nächstes kommt. Schulsportler sehen ihren Monat auch in Mein Team.",
+  "wn.c.programInOrder.title": "Programme, die der Reihe nach laufen",
+  "wn.c.programInOrder.body":
+    "Ein Coach kann die Tage jetzt der Reihe nach laufen lassen: Du machst den nächsten Tag, wann immer du trainierst, nicht an festen Wochentagen.",
+  "wn.c.chatInPlace.title": "Chats öffnen sich dort, wo du bist",
+  "wn.c.chatInPlace.body":
+    "Schreib deinem Coach oder öffne den Teamchat, und der Chat öffnet sich direkt dort: am Computer im Nachrichtenfenster, am Handy über der Seite.",
+  "wn.c.siteLinks.title": "Links zur Website öffnen die App",
+  "wn.c.siteLinks.body":
+    "Auf Android öffnet ein Link zu einem Studio, einer Routine, einem Profil, einer Übung oder einem Tool auf getliftsmith.com jetzt diesen Bildschirm hier statt im Browser.",
+  "wn.c.coachNoteTop.title": "Die Notiz deines Coaches oben auf Heute",
+  "wn.c.coachNoteTop.body": "Eine Notiz deines Coaches steht jetzt ganz oben auf Heute, über deinem Training, am Handy und am Computer.",
+  "wn.c.moreStretches.title": "13 neue Dehnübungen",
+  "wn.c.moreStretches.body":
+    "Couch-Stretch, Frosch, 90/90-Hüftwechsel, Band-Durchzüge, Sleeper-Stretch, Kinn zurückziehen und mehr, jede mit 3D-Demo, für Hüfte, Schultern, Nacken, Handgelenke und Waden.",
+  "wn.c.gymWidgets.title": "Website-Widgets für Studios",
+  "wn.c.gymWidgets.body":
+    "Du betreibst ein Studio auf Liftsmith? Zeig deinen Kursplan, deine Geräte oder ein „Finde uns auf Liftsmith“-Abzeichen mit einer Zeile Code auf deiner eigenen Website, direkt von der Seite deines Studios in der App. Sie bleiben von selbst aktuell.",
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.habitHooks.title": "Solo 1 esercizio e fissa la prossima sessione",
+  "wn.c.habitHooks.body":
+    "Poca energia? Inizia con 1 esercizio principale (~10 min) per tenere viva la settimana e apri il resto quando sei caldo. Puoi anche fissare il prossimo allenamento a fine sessione, e i promemoria evidenziano stelle di padronanza vicine, picchi di freschezza e il tuo ritmo.",
+  "wn.c.workoutGenerator.title": "Un generatore di allenamenti gratis sul sito",
+  "wn.c.workoutGenerator.body":
+    "Gli amici senza l’app possono provare getliftsmith.com/tools/workout-generator: scelgono attrezzatura, minuti e cosa allenare, e lo stesso motore scrive l’allenamento, con il perché di ogni esercizio. Un link del generatore si apre qui come routine.",
+  "wn.c.machineTaken.title": "Macchina occupata? Un tocco",
+  "wn.c.machineTaken.body":
+    "Tocca Macchina occupata sull'orologio Wear OS, Apple Watch o Garmin, o in Cambia il piano, e l'esercizio migliore della tua palestra che non la usa prende il suo posto, con il peso e il perché.",
+  "wn.c.programBuilder.title": "Costruttore di programmi per coach",
+  "wn.c.programBuilder.body":
+    "Metti le routine nei giorni della settimana con i riposi, guarda il mese e lascia che Organizza da solo le distribuisca.",
+  "wn.c.myTeam.title": "La mia squadra",
+  "wn.c.myTeam.body":
+    "Sei in una squadra scolastica? Coaching ora è la casa della tua squadra: la squadra, il coach, i programmi assegnati, una chat di squadra e una chat con il coach.",
+  "wn.c.teamAdd.title": "Gli atleti compaiono nella loro squadra",
+  "wn.c.teamAdd.body":
+    "Un coach può aggiungere a una squadra gli atleti arrivati con il suo invito, e un link di squadra aperto prima dell’accesso fa comunque entrare nella squadra dopo.",
+  "wn.c.programDays.title": "Giorni del programma più chiari",
+  "wn.c.programDays.body":
+    "I giorni scelti appaiono in ordine, le copie identiche di una routine compaiono una volta sola e i modelli non creano più nuove copie.",
+  "wn.c.stopCoach.title": "Smetti di fare coaching",
+  "wn.c.stopCoach.body":
+    "Gli account coach, personal trainer e fisioterapista possono scegliere Smetti di fare coaching in Configurazione. Ruolo, invito attivo e collegamenti come coach vengono rimossi.",
+  "wn.c.legCurlWeights.title": "I leg curl mostrano il peso",
+  "wn.c.legCurlWeights.body":
+    "Le figure guida di leg curl e leg extension ora mostrano il pacco pesi e la leva della macchina, e i curl da sdraiato, con manubrio e con elastico si fanno a pancia in giù.",
+  "wn.c.coachCalendar.title": "Calendario degli allenamenti",
+  "wn.c.coachCalendar.body":
+    "Assegna allenamenti o giorni di riposo sul calendario mensile. Gli atleti vedono il programma del giorno in Oggi. Invita gli assistenti a modificare un calendario e controlla l’attività degli atleti.",
   "wn.c.deleteWorkout.title": "Annulla dopo aver eliminato un allenamento",
   "wn.c.deleteWorkout.body":
     "Hai eliminato un allenamento per sbaglio? Tocca Annulla per qualche secondo. Ora un allenamento eliminato sparisce anche da Amici e da Health Connect o Apple Salute, e tutte le statistiche vengono ricalcolate da ciò che resta.",
@@ -614,9 +1056,112 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.checkUpdates.title": "Cerca aggiornamenti in Impostazioni",
   "wn.c.checkUpdates.body":
     "Su Android e iPhone, Impostazioni › Versione ti permette di cercare un'app più recente e installarla quando è pronta.",
+  "wn.c.coachRoles.title": "Strumenti adatti a come alleni",
+  "wn.c.coachRoles.body":
+    "Scegli personal trainer, coach sportivo o fisio in Coaching › Setup. Ogni ruolo mostra solo i suoi strumenti: i coach sportivi partono da programmi di stagione e squadre; i messaggi restano per tutti.",
+  "wn.c.assignProgram.title": "Assegna un programma di stagione",
+  "wn.c.assignProgram.body":
+    "I coach mettono Upper/Lower, Push/Pull/Legs o il loro programma di più giorni su clienti o una squadra scolastica per N settimane. Seguono una volta; Oggi mostra l’allenamento del giorno. Un calendario mostra Fatto e Non ancora — solo nomi per le squadre scolastiche, mai i pesi.",
+  "wn.c.watchToday.title": "L'allenamento di oggi sul quadrante",
+  "wn.c.watchToday.body":
+    "Aggiungi il riquadro o la complicazione di Liftsmith per vedere la scelta di oggi, quanto dura e quanto sei in forma. Su Wear OS, Avvia sul telefono lo apre.",
+  "wn.c.shareStats.title": "Condividi ogni record o massimale",
+  "wn.c.shareStats.body":
+    "Tocca il piccolo pulsante di condivisione accanto a un massimale stimato, alla serie più pesante, a un record per ripetizioni o a un record recente per pubblicare una scheda con il logo di Liftsmith.",
+  "wn.c.thirtyDay.title": "Sfide di 30 giorni",
+  "wn.c.thirtyDay.body":
+    "Squat, piegamenti, plank, trazioni e altre otto, su tre livelli. Partecipa a una da Strumenti e Oggi mostra il numero del giorno con un Fatto a un tocco; un giorno saltato ti aspetta.",
+  "wn.c.watchAlone.title": "Lascia il telefono nell'armadietto",
+  "wn.c.watchAlone.body":
+    "Il piano di oggi è già sul tuo orologio Wear OS, Apple Watch o Garmin. Tocca Inizia sull'orologio, registra ogni serie al polso e tutto viene salvato quando il telefono è di nuovo vicino.",
+  "wn.c.smoothBar.title": "Le barre del timer scorrono fluide",
+  "wn.c.smoothBar.body":
+    "La barra sotto il timer di una tenuta o di un allungamento ora si riempie in modo continuo, senza scatti ogni secondo.",
+  "wn.c.watchSecond.title": "I timer dell'orologio vanno col telefono",
+  "wn.c.watchSecond.body":
+    "Il recupero e i timer delle tenute su Wear OS, Apple Watch e Garmin cambiano nello stesso secondo del telefono, invece che fino a un secondo dopo.",
+  "wn.c.printRoutine.title": "Stampa una routine su una pagina",
+  "wn.c.printRoutine.body":
+    "Stampa la routine, nell'editor di una routine, la mette su una sola pagina: serie e ripetizioni, i tuoi prossimi pesi, il recupero, caselle per quattro sessioni e un codice QR per farla aggiungere a un amico. Ogni programma del sito ha anche un PDF gratuito.",
+  "wn.c.watchHoldTimer.title": "Avvia i timer delle tenute sull'orologio",
+  "wn.c.watchHoldTimer.body":
+    "Su plank, wall sit o sospensione alla sbarra, Avvia il timer su Wear OS, Apple Watch o Garmin conta al polso con tocchi a 3, 2, 1 e a metà, e il telefono avvia lo stesso timer. Se ti fermi prima vengono registrati i secondi tenuti, anche negli allenamenti senza telefono.",
+  "wn.c.mastery.title": "Padronanza degli esercizi e nuovi sblocchi",
+  "wn.c.mastery.body":
+    "Ogni esercizio guadagna fino a quattro stelle di padronanza man mano che registri serie: 25, 100, 300 e 1.000. Stelle e serie sbloccano colori per la figura 3D, cornici per le card dei tuoi record e titoli per il tuo profilo Amici.",
+  "wn.c.watchAuto.title": "Serie a mani libere sull'orologio",
+  "wn.c.watchAuto.body":
+    "In Labs: inizia la serie successiva e il tuo orologio Wear OS o Apple Watch chiude il recupero, conta le ripetizioni e registra la serie da solo, con una vibrazione a ogni passo.",
+  "wn.c.watchSpeed.title": "La velocità dal polso",
+  "wn.c.watchSpeed.body":
+    "In Labs: l'orologio Wear OS o l'Apple Watch misura quanto velocemente sollevi ogni ripetizione, vibra quando la serie è rallentata abbastanza da chiuderla e regola il primo carico di lavoro dal riscaldamento. Senza fotocamera.",
+  "wn.c.liftCharts.title": "Grafici che si leggono",
+  "wn.c.liftCharts.body":
+    "Tocca o trascina il grafico di un esercizio per vedere valore e data di ogni sessione. I nuovi record sono segnati in oro e c'è un periodo per tutto lo storico. I grafici fanno parte di Pro.",
+  "wn.c.timerSeconds.title": "Tempi al secondo",
+  "wn.c.timerSeconds.body":
+    "I − e + delle tenute e delle serie a tempo, del timer a intervalli e delle sfide di 30 giorni ora si spostano di 1 secondo alla volta. Tieni premuto per andare più veloce.",
+  "wn.c.watchAdjust.title": "Modifica e valuta una serie sull'orologio",
+  "wn.c.watchAdjust.body":
+    "Ruota la corona o premi − e + per cambiare peso e ripetizioni su Wear OS, Apple Watch o Garmin, e dopo l'ultima serie di un esercizio di' com'è andata direttamente dal polso.",
+  "wn.c.programPhases.title": "Fasi e ripetizioni nei programmi dei coach",
+  "wn.c.programPhases.body":
+    "I coach dividono un programma in fasi con una settimana di scarico in un tocco, e possono impostare le ripetizioni di un esercizio o lasciarle su Auto. Vedi fase e settimana sotto il piano di Oggi.",
+  "wn.c.programTweaks.title": "La copia del programma per un cliente",
+  "wn.c.programTweaks.body":
+    "I coach possono cambiare un giorno per un cliente, segnato e facile da annullare, mentre le modifiche al programma arrivano comunque a tutti. La tua app riceve da sola i cambiamenti del tuo coach.",
+  "wn.c.programAthlete.title": "Dal tuo coach, su Oggi",
+  "wn.c.programAthlete.body":
+    "Segui il programma di un coach? Oggi dice da chi arriva, la settimana e la fase, e il prossimo giorno. Gli atleti scolastici vedono anche il loro mese in La mia squadra.",
+  "wn.c.programInOrder.title": "Programmi che vanno in ordine",
+  "wn.c.programInOrder.body":
+    "Ora un coach può far andare i giorni in ordine: fai il giorno successivo quando ti alleni, non in giorni fissi.",
+  "wn.c.chatInPlace.title": "Le chat si aprono dove sei",
+  "wn.c.chatInPlace.body":
+    "Scrivi al tuo coach o apri la chat della squadra e si apre lì: nel riquadro Messaggi sul computer o sopra la pagina sul telefono.",
+  "wn.c.siteLinks.title": "I link del sito aprono l'app",
+  "wn.c.siteLinks.body":
+    "Su Android, un link a una palestra, una routine, un profilo, un esercizio o uno strumento su getliftsmith.com ora apre quella schermata qui invece che nel browser.",
+  "wn.c.coachNoteTop.title": "La nota del coach in cima a Oggi",
+  "wn.c.coachNoteTop.body": "La nota del tuo coach ora è in cima a Oggi, sopra l'allenamento, sul telefono e sul computer.",
+  "wn.c.moreStretches.title": "13 nuovi allungamenti",
+  "wn.c.moreStretches.body":
+    "Allungamento del divano, rana, cambi d'anca 90/90, passaggi con elastico, allungamento del dormiente, retrazioni del mento e altro, ognuno con la sua demo in 3D, per anche, spalle, collo, polsi e polpacci.",
+  "wn.c.gymWidgets.title": "Widget web per le palestre",
+  "wn.c.gymWidgets.body":
+    "Gestisci una palestra su Liftsmith? Metti l’orario dei corsi, l’attrezzatura o un badge Trovaci su Liftsmith sul tuo sito con una riga di codice, dalla pagina della palestra nell’app. Si aggiornano da soli.",
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.habitHooks.title": "まずは1種目だけ＆次回トレーニングを予約",
+  "wn.c.habitHooks.body":
+    "気が乗らない日はメイン1種目（約10分）だけで今週をつなぎ、体が温まったら残りを続けられます。終了画面で次回の日時を予約でき、通知では間近のマスタリー星・回復ピーク・あなたの習慣リズムをお知らせします。",
+  "wn.c.workoutGenerator.title": "ウェブ版の無料ワークアウトジェネレーター",
+  "wn.c.workoutGenerator.body":
+    "アプリを持っていない友だちも getliftsmith.com/tools/workout-generator で試せます。器具、時間、鍛える部位を選ぶと、同じエンジンが各種目の理由つきでワークアウトを作ります。ジェネレーターのリンクは、ここでルーティンとして開きます。",
+  "wn.c.machineTaken.title": "マシン使用中？ワンタップで",
+  "wn.c.machineTaken.body":
+    "Wear OS、Apple Watch、Garminのウォッチか「プランを変更」で「マシン使用中」をタップすると、そのマシンを使わない、ジムで一番合う種目に重量と理由つきで入れ替わります。",
+  "wn.c.programBuilder.title": "コーチ向けプログラム作成",
+  "wn.c.programBuilder.body": "ルーティンを曜日に置いて休みを入れ、月で確認し、自動で配置に振り分けを任せられます。",
+  "wn.c.myTeam.title": "マイチーム",
+  "wn.c.myTeam.body":
+    "学校のチームに入っていますか？コーチングがチームの拠点になりました。チーム、コーチ、割り当てられたプログラム、チームチャット、コーチとのチャットがまとまっています。",
+  "wn.c.teamAdd.title": "選手がチームに表示されるように",
+  "wn.c.teamAdd.body":
+    "コーチは招待でつながった選手をチームに追加できます。サインイン前に開いたチームのリンクも、サインイン後にチームに参加できます。",
+  "wn.c.programDays.title": "プログラムの日がわかりやすく",
+  "wn.c.programDays.body":
+    "選んだ日が順番どおりに並び、同じルーティンのコピーは1つだけ表示され、テンプレートが新しいコピーを作らなくなりました。",
+  "wn.c.stopCoach.title": "コーチングをやめる",
+  "wn.c.stopCoach.body":
+    "コーチ、パーソナルトレーナー、理学療法士のアカウントは設定からコーチングを終了できます。役割、有効な招待、コーチとしてのリンクが削除されます。",
+  "wn.c.legCurlWeights.title": "レッグカールに重りを表示",
+  "wn.c.legCurlWeights.body":
+    "レッグカールとレッグエクステンションの見本の人形に、マシンのウェイトスタックとレバーが表示されるようになりました。ライイング、ダンベル、バンドのレッグカールはうつ伏せで表示されます。",
+  "wn.c.coachCalendar.title": "トレーニングカレンダー",
+  "wn.c.coachCalendar.body":
+    "月間カレンダーでトレーニングや休養日を設定できます。選手は「今日」でその日の予定を確認できます。アシスタントコーチをカレンダー編集に招待し、選手のトレーニング記録を確認できます。",
   "wn.c.deleteWorkout.title": "ワークアウト削除の取り消し",
   "wn.c.deleteWorkout.body":
     "間違えて削除しても、数秒間は「元に戻す」をタップできます。削除したワークアウトは友達のフィードやヘルスコネクト、Apple ヘルスケアからも消え、統計はすべて残りのデータから計算し直されます。",
@@ -726,11 +1271,112 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.voiceAmy.body":
     "ProでAmyが使えます。アプリ内蔵の明瞭な英語ボイスです。設定 › ワークアウトでAmyか端末の音声を選べ、Amyが使えないときは端末の声に戻ります。",
   "wn.c.checkUpdates.title": "設定でアップデートを確認",
-  "wn.c.checkUpdates.body":
-    "AndroidとiPhoneでは、設定 › バージョンから新しいアプリを確認し、準備ができたらインストールできます。",
+  "wn.c.checkUpdates.body": "AndroidとiPhoneでは、設定 › バージョンから新しいアプリを確認し、準備ができたらインストールできます。",
+  "wn.c.coachRoles.title": "役割に合うツール",
+  "wn.c.coachRoles.body":
+    "コーチング › 設定でパーソナルトレーナー、スポーツコーチ、理学療法士を選べます。役割ごとのツールだけが表示され、スポーツコーチはシーズンプログラムとチームが先。メッセージはどの役割でも使えます。",
+  "wn.c.assignProgram.title": "シーズンプログラムを割り当て",
+  "wn.c.assignProgram.body":
+    "コーチが Upper/Lower、Push/Pull/Legs、または自作の複数日プログラムをクライアントや学校チームに N 週間割り当てます。一度フォローすれば、今日にその曜日のワークアウトが出ます。カレンダーで完了／まだが分かり、学校チームは下の名前のみ、重量は出しません。",
+  "wn.c.watchToday.title": "今日のワークアウトをウォッチフェイスに",
+  "wn.c.watchToday.body":
+    "Liftsmithのタイルやコンプリケーションを追加すると、今日のおすすめ、時間、コンディションが見られます。Wear OSでは「スマホで開始」で開けます。",
+  "wn.c.shareStats.title": "自己ベストや最大重量をシェア",
+  "wn.c.shareStats.body":
+    "推定最大重量、最重量セット、回数ごとの自己ベスト、最近の自己ベストの横にある小さなシェアボタンをタップすると、Liftsmithのロゴ入りカードを投稿できます。",
+  "wn.c.thirtyDay.title": "30日チャレンジ",
+  "wn.c.thirtyDay.body":
+    "スクワット、腕立て伏せ、プランク、懸垂など12種類を3つのレベルで。ツールから参加すると、「今日」にその日の回数とワンタップの完了が表示され、できなかった日は待っていてくれます。",
+  "wn.c.watchAlone.title": "スマホはロッカーに",
+  "wn.c.watchAlone.body":
+    "今日のプランはWear OS、Apple Watch、Garminのウォッチにもう入っています。「ウォッチで開始」をタップし、セットを手首で記録すれば、スマホが近くに戻ったときに保存されます。",
+  "wn.c.smoothBar.title": "タイマーのバーがなめらかに",
+  "wn.c.smoothBar.body": "キープやストレッチのタイマーの下のバーが、1秒ごとに跳ばずになめらかに進むようになりました。",
+  "wn.c.watchSecond.title": "ウォッチのタイマーがスマホと一致",
+  "wn.c.watchSecond.body":
+    "Wear OS、Apple Watch、Garminの休憩タイマーとホールドのタイマーが、最大1秒遅れることなく、スマホと同じ瞬間に切り替わります。",
+  "wn.c.printRoutine.title": "ルーティンを1ページで印刷",
+  "wn.c.printRoutine.body":
+    "ルーティンの編集画面で「ルーティンを印刷」を押すと1ページにまとまります。セットと回数、次の重量、休憩、4回分の記入欄、友達が追加できるQRコード付き。サイトの全プログラムに無料PDFもあります。",
+  "wn.c.watchHoldTimer.title": "キープ種目のタイマーをウォッチで開始",
+  "wn.c.watchHoldTimer.body":
+    "プランク、壁スクワット、ぶら下がりでは、Wear OS・Apple Watch・Garminの「タイマー開始」で手首でカウント。残り3・2・1秒と半分で振動し、スマホも同じタイマーを開始します。途中で止めればキープした秒数を記録。スマホなしのワークアウトでも使えます。",
+  "wn.c.mastery.title": "種目マスタリーと新しいアンロック",
+  "wn.c.mastery.body":
+    "セットを記録するたびに、各種目で最大4つのマスタリースターを獲得できます（25、100、300、1,000セット）。スターとセット数で、3Dフィギュアの色、自己ベストのシェアカード用フレーム、フレンドのプロフィールに表示する称号がアンロックされます。",
+  "wn.c.watchAuto.title": "ウォッチでハンズフリーセット",
+  "wn.c.watchAuto.body":
+    "Labsに追加：次のセットを始めるだけで、Wear OSウォッチやApple Watchが休憩を終え、レップを数え、セットを自動で記録します。各ステップで振動します。",
+  "wn.c.watchSpeed.title": "手首でバースピード",
+  "wn.c.watchSpeed.body":
+    "Labs で：Wear OS ウォッチや Apple Watch が各レップの挙上速度を測り、セットを終えてよいほど遅くなると振動し、ウォームアップから最初のメイン重量を調整します。カメラは不要です。",
+  "wn.c.liftCharts.title": "読み取れるグラフ",
+  "wn.c.liftCharts.body":
+    "種目のグラフをタップまたはドラッグすると、各セッションの数値と日付が見られます。自己ベスト更新は金色で表示され、全期間も選べます。グラフは Pro の機能です。",
+  "wn.c.timerSeconds.title": "1秒単位で調整",
+  "wn.c.timerSeconds.body":
+    "ホールドや時間制セット、インターバルタイマー、30日チャレンジの − と + が1秒ずつ動くようになりました。長押しで速く進みます。",
+  "wn.c.watchAdjust.title": "ウォッチでセットを変更・評価",
+  "wn.c.watchAdjust.body":
+    "Wear OS、Apple Watch、Garmin でリューズを回すか − と + を押して重量と回数を変更でき、種目の最後のセットのあとは手首からどうだったかを答えられます。",
+  "wn.c.programPhases.title": "コーチのプログラムにフェーズと回数設定",
+  "wn.c.programPhases.body":
+    "コーチはワンタップのディロード週を含むフェーズでプログラムを組み、種目の回数を決めるかオートのままにできます。今のフェーズと週は今日のプランの下に表示されます。",
+  "wn.c.programTweaks.title": "クライアントごとのプログラム",
+  "wn.c.programTweaks.body":
+    "コーチは1人のクライアントだけ日を変更でき、変更は表示されて簡単に元に戻せます。プログラムへの編集は全員に届き、アプリがコーチの変更を自動で受け取ります。",
+  "wn.c.programAthlete.title": "今日の画面に「コーチから」",
+  "wn.c.programAthlete.body":
+    "コーチのプログラムに取り組んでいますか？今日の画面に、誰からか、週とフェーズ、次のメニューが表示されます。学校の選手は「マイチーム」で1か月の予定も見られます。",
+  "wn.c.programInOrder.title": "順番に進むプログラム",
+  "wn.c.programInOrder.body":
+    "コーチがプログラムを順番に進めるよう設定できるようになりました。決まった曜日ではなく、トレーニングするたびに次の日に進みます。",
+  "wn.c.chatInPlace.title": "チャットがその場で開きます",
+  "wn.c.chatInPlace.body":
+    "コーチへのメッセージやチームチャットは、その場で開きます。パソコンではメッセージ欄に、スマートフォンでは画面の上に表示されます。",
+  "wn.c.siteLinks.title": "サイトのリンクがアプリで開きます",
+  "wn.c.siteLinks.body":
+    "Android では、getliftsmith.com のジム、ルーティン、プロフィール、種目、ツールへのリンクが、ブラウザではなくアプリのその画面で開くようになりました。",
+  "wn.c.coachNoteTop.title": "コーチのメモが今日のいちばん上に",
+  "wn.c.coachNoteTop.body": "コーチからのメモが、スマートフォンでもパソコンでも、今日の画面のいちばん上、ワークアウトの上に表示されます。",
+  "wn.c.moreStretches.title": "新しいストレッチ13種",
+  "wn.c.moreStretches.body":
+    "カウチストレッチ、カエル、90/90ヒップスイッチ、バンドパススルー、スリーパーストレッチ、チンタックなど。どれも3Dデモ付きで、股関節・肩・首・手首・ふくらはぎに。",
+  "wn.c.gymWidgets.title": "ジム向けウェブサイトウィジェット",
+  "wn.c.gymWidgets.body":
+    "Liftsmithにジムを登録していますか？アプリのジムのページから、クラスのスケジュール、設備、「Liftsmithで見る」バッジを、コード1行で自分のウェブサイトに表示できます。内容は自動で最新になります。",
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.habitHooks.title": "Só 1 exercício e confirme o próximo treino",
+  "wn.c.habitHooks.body":
+    "Sem energia? Comece com 1 exercício principal (~10 min) para manter a semana e abra o resto depois de aquecer. Também dá para confirmar o próximo treino ao finalizar, e os lembretes agora destacam estrelas de domínio próximas, janelas de pico e seu ritmo semanal.",
+  "wn.c.workoutGenerator.title": "Um gerador de treinos grátis no site",
+  "wn.c.workoutGenerator.body":
+    "Amigos sem o app podem testar getliftsmith.com/tools/workout-generator: escolhem equipamento, minutos e o que treinar, e o mesmo motor monta o treino, com o motivo de cada exercício. Um link do gerador abre aqui como rotina.",
+  "wn.c.machineTaken.title": "Aparelho ocupado? Um toque",
+  "wn.c.machineTaken.body":
+    "Toque em Aparelho ocupado no seu relógio Wear OS, Apple Watch ou Garmin, ou em Mudar o plano, e o melhor exercício da sua academia que não precisa dele entra no lugar, com a carga e o porquê.",
+  "wn.c.programBuilder.title": "Criador de programas para treinadores",
+  "wn.c.programBuilder.body": "Coloque rotinas nos dias da semana com descansos, veja o mês e deixe Organizar sozinho distribuí-las.",
+  "wn.c.myTeam.title": "Meu time",
+  "wn.c.myTeam.body":
+    "Está num time escolar? Coaching agora é a casa do seu time: o time, seu técnico, os programas atribuídos, um chat do time e um chat com o técnico.",
+  "wn.c.teamAdd.title": "Atletas aparecem no time",
+  "wn.c.teamAdd.body":
+    "O técnico pode adicionar ao time atletas que entraram com o convite dele, e um link de time aberto antes de entrar ainda leva ao time depois.",
+  "wn.c.programDays.title": "Dias do programa mais claros",
+  "wn.c.programDays.body":
+    "Os dias escolhidos aparecem em ordem, cópias idênticas de uma rotina aparecem uma vez só e os modelos não criam mais cópias novas.",
+  "wn.c.stopCoach.title": "Parar de fazer coaching",
+  "wn.c.stopCoach.body":
+    "Contas de coach, personal trainer e fisioterapeuta podem escolher Parar de fazer coaching nas configurações. O papel, o convite ativo e os links como coach serão removidos.",
+  "wn.c.legCurlWeights.title": "Os flexores mostram o peso",
+  "wn.c.legCurlWeights.body":
+    "As figuras de como fazer da mesa flexora e da cadeira extensora agora mostram a pilha de pesos e a alavanca da máquina, e as flexões deitado, com halter e com elástico são feitas de bruços.",
+  "wn.c.coachCalendar.title": "Calendário de treinos",
+  "wn.c.coachCalendar.body":
+    "Atribua treinos ou dias de descanso no calendário mensal. Os atletas veem a programação do dia em Hoje. Convide treinadores assistentes para editar um calendário e confira a atividade dos atletas.",
   "wn.c.deleteWorkout.title": "Desfazer ao excluir um treino",
   "wn.c.deleteWorkout.body":
     "Excluiu um treino sem querer? Toque em Desfazer por alguns segundos. Agora um treino excluído também sai de Amigos e do Health Connect ou Apple Saúde, e todas as estatísticas são recalculadas com o que sobrou.",
@@ -847,9 +1493,109 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.checkUpdates.title": "Verificar atualizações em Ajustes",
   "wn.c.checkUpdates.body":
     "No Android e no iPhone, Ajustes › Versão deixa você procurar um app mais novo e instalá-lo quando estiver pronto.",
+  "wn.c.coachRoles.title": "Ferramentas que combinam com como você treina",
+  "wn.c.coachRoles.body":
+    "Escolha personal trainer, coach esportivo ou fisio em Coaching › Ajustes. Cada papel mostra só as suas ferramentas — coaches esportivos começam por programas de temporada e equipes; as mensagens ficam para todos.",
+  "wn.c.assignProgram.title": "Atribuir um programa de temporada",
+  "wn.c.assignProgram.body":
+    "Os treinadores põem Upper/Lower, Push/Pull/Legs ou o seu programa de vários dias em clientes ou numa equipa escolar por N semanas. Seguem uma vez; Hoje mostra o treino desse dia. Um calendário mostra Feito e Ainda não — só primeiros nomes em equipas escolares, nunca pesos.",
+  "wn.c.watchToday.title": "O treino de hoje no mostrador",
+  "wn.c.watchToday.body":
+    "Adicione o bloco ou a complicação do Liftsmith para ver a indicação de hoje, quanto dura e como está sua prontidão. No Wear OS, Começar no celular abre o treino.",
+  "wn.c.shareStats.title": "Compartilhe qualquer recorde ou máximo",
+  "wn.c.shareStats.body":
+    "Toque no pequeno botão de compartilhar ao lado de um máximo estimado, da sua série mais pesada, de um recorde por repetições ou de um recorde recente para postar um cartão com o logotipo do Liftsmith.",
+  "wn.c.thirtyDay.title": "Desafios de 30 dias",
+  "wn.c.thirtyDay.body":
+    "Agachamento, flexão, prancha, barra fixa e mais oito, em três níveis. Entre em um pelas Ferramentas e Hoje mostra o número do dia com um Feito de um toque; um dia perdido espera por você.",
+  "wn.c.watchAlone.title": "Deixe o celular no armário",
+  "wn.c.watchAlone.body":
+    "O plano de hoje já está no seu relógio Wear OS, Apple Watch ou Garmin. Toque em Começar no relógio, registre cada série no pulso, e tudo é salvo quando o celular estiver por perto de novo.",
+  "wn.c.smoothBar.title": "As barras do timer andam suave",
+  "wn.c.smoothBar.body": "A barra embaixo do timer de isometria ou alongamento agora enche de forma contínua, sem pular a cada segundo.",
+  "wn.c.watchSecond.title": "Os timers do relógio batem com o celular",
+  "wn.c.watchSecond.body":
+    "O descanso e os timers de isometria no Wear OS, Apple Watch e Garmin agora viram no mesmo segundo que o celular, em vez de até um segundo depois.",
+  "wn.c.printRoutine.title": "Imprima uma rotina em uma página",
+  "wn.c.printRoutine.body":
+    "Imprimir rotina, no editor de uma rotina, coloca tudo em uma página: séries e repetições, seus próximos pesos, o descanso, espaços para quatro sessões e um QR code para um amigo adicionar. Todo programa do site também tem um PDF grátis.",
+  "wn.c.watchHoldTimer.title": "Inicie timers de isometria no seu relógio",
+  "wn.c.watchHoldTimer.body":
+    "Em prancha, cadeirinha na parede ou suspensão na barra, Iniciar timer no Wear OS, Apple Watch ou Garmin conta no seu pulso com toques aos 3, 2, 1 e na metade, e o celular inicia o mesmo timer. Parou antes? Os segundos que você aguentou são registrados, também nos treinos sem celular.",
+  "wn.c.mastery.title": "Domínio do exercício e novos desbloqueios",
+  "wn.c.mastery.body":
+    "Cada exercício ganha até quatro estrelas de domínio conforme você registra séries: 25, 100, 300 e 1.000. Estrelas e séries desbloqueiam cores para a figura 3D, molduras para os cards dos seus recordes e títulos para o seu perfil de Amigos.",
+  "wn.c.watchAuto.title": "Séries sem as mãos no seu relógio",
+  "wn.c.watchAuto.body":
+    "No Labs: comece a próxima série e seu relógio Wear OS ou Apple Watch encerra o descanso, conta as repetições e registra a série sozinho, com uma vibração a cada etapa.",
+  "wn.c.watchSpeed.title": "Velocidade pelo pulso",
+  "wn.c.watchSpeed.body":
+    "No Labs: seu relógio Wear OS ou Apple Watch mede a velocidade de cada repetição, vibra quando a série desacelerou o bastante para terminar e ajusta sua primeira carga de trabalho pelo aquecimento. Sem câmera.",
+  "wn.c.liftCharts.title": "Gráficos fáceis de ler",
+  "wn.c.liftCharts.body":
+    "Toque ou arraste o gráfico de qualquer exercício para ver o número e a data de cada sessão. Os novos recordes ficam em dourado e há um período com todo o histórico. Os gráficos fazem parte do Pro.",
+  "wn.c.timerSeconds.title": "Tempos no segundo",
+  "wn.c.timerSeconds.body":
+    "Os − e + das isometrias e séries cronometradas, do timer de intervalos e dos desafios de 30 dias agora mudam de 1 em 1 segundo. Segure o botão para acelerar.",
+  "wn.c.watchAdjust.title": "Mude e avalie uma série no relógio",
+  "wn.c.watchAdjust.body":
+    "Gire a coroa ou toque em − e + para mudar o peso e as repetições no Wear OS, Apple Watch ou Garmin e, depois da última série de um exercício, diga como foi direto do pulso.",
+  "wn.c.programPhases.title": "Fases e repetições nos programas de treinadores",
+  "wn.c.programPhases.body":
+    "Treinadores dividem um programa em fases com uma semana de deload em um toque, e podem definir as repetições de um exercício ou deixar no Auto. Você vê sua fase e semana abaixo do plano de Hoje.",
+  "wn.c.programTweaks.title": "A cópia do programa de cada cliente",
+  "wn.c.programTweaks.body":
+    "Treinadores podem mudar um dia para um cliente, marcado e fácil de desfazer, enquanto as mudanças no programa continuam chegando a todos. Seu app recebe sozinho as mudanças do seu treinador.",
+  "wn.c.programAthlete.title": "Do seu treinador, em Hoje",
+  "wn.c.programAthlete.body":
+    "Segue o programa de um treinador? Hoje mostra de quem é, a semana e a fase, e o próximo dia. Atletas escolares também veem o mês em Meu time.",
+  "wn.c.programInOrder.title": "Programas que seguem em ordem",
+  "wn.c.programInOrder.body":
+    "Agora um treinador pode fazer os dias seguirem em ordem: você faz o próximo dia sempre que treina, não em dias fixos.",
+  "wn.c.chatInPlace.title": "As conversas abrem onde você está",
+  "wn.c.chatInPlace.body":
+    "Mande mensagem ao seu treinador ou abra o chat da equipe e ele abre ali mesmo: na caixa de Mensagens no computador ou sobre a página no celular.",
+  "wn.c.siteLinks.title": "Links do site abrem o app",
+  "wn.c.siteLinks.body":
+    "No Android, um link para uma academia, rotina, perfil, exercício ou ferramenta do getliftsmith.com agora abre essa tela aqui, e não no navegador.",
+  "wn.c.coachNoteTop.title": "O recado do treinador no topo de Hoje",
+  "wn.c.coachNoteTop.body": "O recado do seu treinador agora fica no topo de Hoje, acima do seu treino, no celular e no computador.",
+  "wn.c.moreStretches.title": "13 alongamentos novos",
+  "wn.c.moreStretches.body":
+    "Alongamento do sofá, sapo, troca de quadril 90/90, passagem com elástico, alongamento do dorminhoco, retração do queixo e mais, cada um com sua demo em 3D, para quadril, ombros, pescoço, punhos e panturrilhas.",
+  "wn.c.gymWidgets.title": "Widgets de site para academias",
+  "wn.c.gymWidgets.body":
+    "Tem uma academia no Liftsmith? Coloque a grade de aulas, os equipamentos ou um selo Encontre a gente no Liftsmith no seu próprio site com uma linha de código, pela página da academia no app. Eles se atualizam sozinhos.",
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.habitHooks.title": "딱 1종목 시작 & 다음 운동 약속 잡기",
+  "wn.c.habitHooks.body":
+    "에너지가 부족한 날에는 메인 1종목(약 10분)으로 시작해 몸이 풀리면 나머지를 이어갈 수 있어요. 완료 화면에서 다음 운동 시간을 약속할 수 있고, 알림은 가까운 마스터리 별, 최고 컨디션 타이밍, 주간 리듬을 알려줍니다.",
+  "wn.c.workoutGenerator.title": "웹사이트의 무료 운동 루틴 생성기",
+  "wn.c.workoutGenerator.body":
+    "앱이 없는 친구도 getliftsmith.com/tools/workout-generator에서 써 볼 수 있어요. 기구, 시간, 부위를 고르면 같은 엔진이 운동마다 이유를 담아 운동을 짜 줘요. 생성기 링크는 여기서 루틴으로 열려요.",
+  "wn.c.machineTaken.title": "기구 사용 중? 한 번 탭",
+  "wn.c.machineTaken.body":
+    "Wear OS, Apple Watch, Garmin 워치나 '계획 변경'에서 '기구 사용 중'을 누르면 그 기구가 필요 없는 헬스장 최고의 운동이 무게와 이유와 함께 그 자리를 채웁니다.",
+  "wn.c.programBuilder.title": "코치용 프로그램 빌더",
+  "wn.c.programBuilder.body": "루틴을 요일에 놓고 휴식일을 넣고, 월로 확인하고, 자동 배치로 나눠 보세요.",
+  "wn.c.myTeam.title": "내 팀",
+  "wn.c.myTeam.body":
+    "학교 팀에 있나요? 이제 코칭이 팀의 홈이에요. 팀, 코치, 배정된 프로그램, 팀 채팅, 코치와의 채팅을 한곳에서 볼 수 있어요.",
+  "wn.c.teamAdd.title": "선수가 팀에 표시돼요",
+  "wn.c.teamAdd.body": "코치는 초대로 연결된 선수를 팀에 추가할 수 있고, 로그인 전에 연 팀 링크도 로그인 후 팀에 참여할 수 있어요.",
+  "wn.c.programDays.title": "프로그램 일정이 더 명확해졌어요",
+  "wn.c.programDays.body": "고른 날이 순서대로 보이고, 같은 루틴 사본은 한 번만 보이며, 템플릿이 더 이상 새 사본을 만들지 않아요.",
+  "wn.c.stopCoach.title": "코칭 종료",
+  "wn.c.stopCoach.body":
+    "코치, 퍼스널 트레이너, 물리치료사 계정은 설정에서 코칭 종료를 선택할 수 있습니다. 역할, 활성 초대와 코치 링크가 제거됩니다.",
+  "wn.c.legCurlWeights.title": "레그 컬에 무게 표시",
+  "wn.c.legCurlWeights.body":
+    "레그 컬과 레그 익스텐션의 동작 안내 인형에 이제 머신의 웨이트 스택과 레버가 보입니다. 라잉, 덤벨, 밴드 레그 컬은 엎드린 자세로 보입니다.",
+  "wn.c.coachCalendar.title": "운동 캘린더",
+  "wn.c.coachCalendar.body":
+    "월간 캘린더에서 운동이나 휴식일을 배정하세요. 선수는 오늘 화면에서 일정을 확인할 수 있습니다. 보조 코치를 초대해 캘린더를 편집하게 하고 선수들의 운동 활동을 확인하세요.",
   "wn.c.deleteWorkout.title": "운동 삭제 실행 취소",
   "wn.c.deleteWorkout.body":
     "실수로 운동을 삭제했나요? 몇 초 동안 실행 취소를 누를 수 있어요. 이제 삭제한 운동은 친구 피드와 헬스 커넥트나 Apple 건강에서도 사라지고, 모든 통계는 남은 기록으로 다시 계산돼요.",
@@ -955,11 +1701,109 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.voiceAmy.body":
     "Pro로 Amy를 쓸 수 있어요. 앱에 들어 있는 또렷한 영어 음성이에요. 설정 › 운동에서 Amy 또는 휴대폰 음성을 고르고, Amy를 쓸 수 없으면 휴대폰 음성으로 돌아가요.",
   "wn.c.checkUpdates.title": "설정에서 업데이트 확인",
-  "wn.c.checkUpdates.body":
-    "Android와 iPhone에서는 설정 › 버전에서 새 앱이 있는지 확인하고, 준비되면 설치할 수 있어요.",
+  "wn.c.checkUpdates.body": "Android와 iPhone에서는 설정 › 버전에서 새 앱이 있는지 확인하고, 준비되면 설치할 수 있어요.",
+  "wn.c.coachRoles.title": "코칭 방식에 맞는 도구",
+  "wn.c.coachRoles.body":
+    "코칭 › 설정에서 퍼스널 트레이너, 스포츠 코치, 물리치료사를 고르세요. 역할마다 맞는 도구만 보이고, 스포츠 코치는 시즌 프로그램과 팀이 먼저 나옵니다. 메시지는 모두 쓸 수 있어요.",
+  "wn.c.assignProgram.title": "시즌 프로그램 배정",
+  "wn.c.assignProgram.body":
+    "코치가 어퍼/로워, 푸시/풀/레그 또는 여러 날 프로그램을 클라이언트나 학교 팀에 N주 배정합니다. 한 번 따르면 오늘에 그날 운동이 나옵니다. 달력에서 완료/아직을 보고, 학교 팀은 이름만, 무게는 절대 안 보입니다.",
+  "wn.c.watchToday.title": "오늘의 운동을 워치 페이스에",
+  "wn.c.watchToday.body":
+    "Liftsmith 타일이나 컴플리케이션을 추가하면 오늘의 추천, 운동 시간, 컨디션을 볼 수 있어요. Wear OS에서는 휴대폰에서 시작으로 열 수 있어요.",
+  "wn.c.shareStats.title": "최고 기록과 최대 중량 공유",
+  "wn.c.shareStats.body":
+    "추정 최대 중량, 최고 중량 세트, 반복 횟수별 최고 기록, 최근 개인 기록 옆의 작은 공유 버튼을 누르면 Liftsmith 로고가 담긴 카드를 올릴 수 있습니다.",
+  "wn.c.thirtyDay.title": "30일 챌린지",
+  "wn.c.thirtyDay.body":
+    "스쿼트, 푸시업, 플랭크, 턱걸이 등 12가지를 세 가지 레벨로. 도구에서 참여하면 오늘 화면에 그날의 숫자와 한 번에 누르는 완료가 나오고, 놓친 날은 기다려 줘요.",
+  "wn.c.watchAlone.title": "휴대폰은 사물함에",
+  "wn.c.watchAlone.body":
+    "오늘의 계획이 이미 Wear OS, Apple Watch, Garmin 워치에 있어요. 워치에서 시작을 탭하고 손목에서 세트를 기록하면, 휴대폰이 다시 가까이 올 때 저장돼요.",
+  "wn.c.smoothBar.title": "타이머 막대가 부드럽게 차요",
+  "wn.c.smoothBar.body": "버티기와 스트레칭 타이머 아래 막대가 1초마다 뛰지 않고 부드럽게 차올라요.",
+  "wn.c.watchSecond.title": "워치 타이머가 휴대폰과 맞아요",
+  "wn.c.watchSecond.body": "Wear OS, Apple Watch, Garmin의 휴식 타이머와 버티기 타이머가 최대 1초 늦지 않고 휴대폰과 같은 순간에 넘어가요.",
+  "wn.c.printRoutine.title": "루틴을 한 장으로 인쇄",
+  "wn.c.printRoutine.body":
+    "루틴 편집 화면에서 루틴 인쇄를 누르면 한 장에 담깁니다. 세트와 반복, 다음 무게, 휴식, 네 번의 기록 칸, 친구가 추가할 수 있는 QR 코드까지. 웹사이트의 모든 프로그램은 무료 PDF도 있어요.",
+  "wn.c.watchHoldTimer.title": "워치에서 버티기 타이머 시작",
+  "wn.c.watchHoldTimer.body":
+    "플랭크, 월 싯, 매달리기에서 Wear OS, Apple Watch, Garmin의 타이머 시작을 누르면 손목에서 시간을 재고 3, 2, 1초와 절반에 진동이 옵니다. 휴대폰도 같은 타이머를 시작해요. 일찍 멈추면 버틴 시간이 기록되고, 휴대폰 없는 운동에서도 됩니다.",
+  "wn.c.mastery.title": "종목 마스터리와 새로운 잠금 해제",
+  "wn.c.mastery.body":
+    "세트를 기록할수록 운동마다 최대 4개의 마스터리 별을 얻습니다(25, 100, 300, 1,000세트). 별과 세트 수로 3D 피규어 색상, 개인 기록 공유 카드 프레임, 친구 프로필 칭호가 잠금 해제됩니다.",
+  "wn.c.watchAuto.title": "워치로 손 안 대는 세트",
+  "wn.c.watchAuto.body":
+    "Labs에서: 다음 세트를 시작하면 Wear OS 워치나 Apple Watch가 휴식을 끝내고, 반복 횟수를 세고, 세트를 저절로 기록해요. 단계마다 진동해요.",
+  "wn.c.watchSpeed.title": "손목으로 바 속도",
+  "wn.c.watchSpeed.body":
+    "Labs에서: Wear OS 워치나 Apple Watch가 각 반복을 들어 올리는 속도를 재고, 세트를 끝내도 될 만큼 느려지면 진동하며, 워밍업으로 첫 본 세트 무게를 맞춥니다. 카메라는 필요 없습니다.",
+  "wn.c.liftCharts.title": "읽기 쉬운 그래프",
+  "wn.c.liftCharts.body":
+    "종목 그래프를 탭하거나 끌면 세션마다 수치와 날짜를 볼 수 있어요. 최고 기록 경신은 금색으로 표시되고 전체 기간도 고를 수 있어요. 그래프는 Pro 기능이에요.",
+  "wn.c.timerSeconds.title": "1초 단위 조정",
+  "wn.c.timerSeconds.body": "버티기와 시간 세트, 인터벌 타이머, 30일 챌린지의 − 와 + 가 이제 1초씩 움직입니다. 길게 누르면 빨라집니다.",
+  "wn.c.watchAdjust.title": "워치에서 세트 변경과 평가",
+  "wn.c.watchAdjust.body":
+    "Wear OS, Apple Watch, Garmin에서 크라운을 돌리거나 − 와 + 를 눌러 무게와 횟수를 바꾸고, 운동의 마지막 세트 뒤에는 손목에서 바로 어땠는지 답하세요.",
+  "wn.c.programPhases.title": "코치 프로그램의 단계와 반복 횟수",
+  "wn.c.programPhases.body":
+    "코치는 한 번 탭으로 넣는 디로드 주와 함께 프로그램을 단계로 나누고, 운동별 반복 횟수를 정하거나 자동으로 둘 수 있습니다. 지금 단계와 주차는 오늘의 계획 아래에 보입니다.",
+  "wn.c.programTweaks.title": "고객별 프로그램 사본",
+  "wn.c.programTweaks.body":
+    "코치는 고객 한 명을 위해 하루를 바꿀 수 있고, 변경은 표시되며 쉽게 되돌릴 수 있어요. 프로그램 수정은 모두에게 반영되고, 앱이 코치의 변경을 알아서 받아요.",
+  "wn.c.programAthlete.title": "오늘 화면에 코치가 보낸 프로그램",
+  "wn.c.programAthlete.body":
+    "코치의 프로그램을 따르고 있나요? 오늘 화면에 누가 보냈는지, 주차와 단계, 다음 운동이 보여요. 학교 선수는 마이 팀에서 한 달도 볼 수 있어요.",
+  "wn.c.programInOrder.title": "순서대로 진행되는 프로그램",
+  "wn.c.programInOrder.body":
+    "이제 코치가 프로그램을 순서대로 진행하게 할 수 있어요. 정해진 요일이 아니라 운동할 때마다 다음 날로 넘어가요.",
+  "wn.c.chatInPlace.title": "채팅이 바로 그 자리에서 열려요",
+  "wn.c.chatInPlace.body":
+    "코치에게 메시지를 보내거나 팀 채팅을 열면 그 자리에서 열려요. 컴퓨터에서는 메시지 창에, 휴대폰에서는 화면 위에 열려요.",
+  "wn.c.siteLinks.title": "웹사이트 링크가 앱에서 열려요",
+  "wn.c.siteLinks.body":
+    "Android에서 getliftsmith.com의 헬스장, 루틴, 프로필, 운동, 도구 링크를 누르면 이제 브라우저 대신 앱의 해당 화면이 열려요.",
+  "wn.c.coachNoteTop.title": "코치 메모가 오늘 맨 위에",
+  "wn.c.coachNoteTop.body": "코치가 남긴 메모가 이제 휴대폰과 컴퓨터 모두에서 오늘 화면 맨 위, 운동 위에 보여요.",
+  "wn.c.moreStretches.title": "새 스트레칭 13가지",
+  "wn.c.moreStretches.body":
+    "카우치 스트레칭, 개구리, 90/90 고관절 전환, 밴드 패스스루, 슬리퍼 스트레칭, 턱 당기기 등. 모두 3D 시연이 있고 고관절, 어깨, 목, 손목, 종아리를 위한 거예요.",
+  "wn.c.gymWidgets.title": "체육관용 웹사이트 위젯",
+  "wn.c.gymWidgets.body":
+    "Liftsmith에 체육관이 있나요? 앱의 체육관 페이지에서 코드 한 줄로 수업 일정, 장비 또는 'Liftsmith에서 보기' 배지를 내 웹사이트에 넣을 수 있습니다. 내용은 자동으로 최신 상태가 됩니다.",
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.habitHooks.title": "Tylko 1 ćwiczenie i zaklep kolejny trening",
+  "wn.c.habitHooks.body":
+    "Mało energii? Zacznij od 1 głównego ćwiczenia (~10 min), aby utrzymać tydzień, i rozwiń resztę po rozgrzewce. Możesz też zaklepać kolejny trening po zakończeniu, a przypomnienia wskazują bliskie gwiazdki mistrzostwa, szczyt regeneracji i Twój rytm.",
+  "wn.c.workoutGenerator.title": "Darmowy generator treningu na stronie",
+  "wn.c.workoutGenerator.body":
+    "Znajomi bez aplikacji mogą wypróbować getliftsmith.com/tools/workout-generator: wybierają sprzęt, minuty i co trenować, a ten sam silnik układa trening z powodem przy każdym ćwiczeniu. Link z generatora otwiera się tutaj jako rutyna.",
+  "wn.c.machineTaken.title": "Maszyna zajęta? Jedno dotknięcie",
+  "wn.c.machineTaken.body":
+    "Dotknij Maszyna zajęta na zegarku Wear OS, Apple Watch lub Garmin albo w Zmień plan, a jej miejsce zajmie najlepsze ćwiczenie w twojej siłowni, które jej nie potrzebuje, z ciężarem i powodem.",
+  "wn.c.programBuilder.title": "Kreator programów dla trenerów",
+  "wn.c.programBuilder.body": "Rozłóż rutyny na dni tygodnia z odpoczynkiem, zobacz miesiąc i pozwól, by Ułóż automatycznie je rozłożyło.",
+  "wn.c.myTeam.title": "Moja drużyna",
+  "wn.c.myTeam.body":
+    "Jesteś w drużynie szkolnej? Coaching to teraz dom twojej drużyny: drużyna, trener, przydzielone programy, czat drużyny i czat z trenerem.",
+  "wn.c.teamAdd.title": "Zawodnicy pojawiają się w drużynie",
+  "wn.c.teamAdd.body":
+    "Trener może dodać do drużyny zawodników, którzy dołączyli przez jego zaproszenie, a link do drużyny otwarty przed zalogowaniem nadal działa po zalogowaniu.",
+  "wn.c.programDays.title": "Czytelniejsze dni programu",
+  "wn.c.programDays.body": "Wybrane dni są po kolei, identyczne kopie rutyny pojawiają się raz, a szablony nie tworzą już nowych kopii.",
+  "wn.c.stopCoach.title": "Zakończ coaching",
+  "wn.c.stopCoach.body":
+    "Konta trenera, trenera personalnego i fizjoterapeuty mogą wybrać Zakończ coaching w ustawieniach. Zostaną usunięte role, aktywne zaproszenie i powiązania trenerskie.",
+  "wn.c.legCurlWeights.title": "Uginanie nóg pokazuje ciężar",
+  "wn.c.legCurlWeights.body":
+    "Postacie z instrukcją uginania i prostowania nóg pokazują teraz stos obciążenia i dźwignię maszyny, a uginanie leżąc, z hantlą i z gumą odbywa się na brzuchu.",
+  "wn.c.coachCalendar.title": "Kalendarz treningów",
+  "wn.c.coachCalendar.body":
+    "Planuj treningi i dni odpoczynku w kalendarzu miesięcznym. Zawodnicy widzą plan dnia na ekranie Dzisiaj. Zaproś asystentów do edycji kalendarza i sprawdzaj aktywność zawodników.",
   "wn.c.deleteWorkout.title": "Cofnij po usunięciu treningu",
   "wn.c.deleteWorkout.body":
     "Usunięto trening przez pomyłkę? Przez kilka sekund możesz dotknąć Cofnij. Usunięty trening znika teraz także ze Znajomych i z Health Connect lub Apple Zdrowie, a wszystkie statystyki są przeliczane z tego, co zostało.",
@@ -1076,9 +1920,111 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.checkUpdates.title": "Sprawdzanie aktualizacji w Ustawieniach",
   "wn.c.checkUpdates.body":
     "Na Androidzie i iPhonie w Ustawienia › Wersja możesz sprawdzić nowszą aplikację i zainstalować ją, gdy będzie gotowa.",
+  "wn.c.coachRoles.title": "Narzędzia dopasowane do roli",
+  "wn.c.coachRoles.body":
+    "Wybierz trenera personalnego, trenera sportowego lub fizjo w Coaching › Ustawienia. Każda rola pokazuje tylko swoje narzędzia — trenerzy sportowi zaczynają od programów sezonowych i drużyn; wiadomości zostają dla wszystkich.",
+  "wn.c.assignProgram.title": "Przypisz program sezonowy",
+  "wn.c.assignProgram.body":
+    "Trenerzy ustawiają Upper/Lower, Push/Pull/Legs lub własny wielodniowy program klientom albo drużynie szkolnej na N tygodni. Śledzą raz; Dziś pokazuje trening tego dnia. Kalendarz pokazuje Zrobione i Jeszcze nie — tylko imiona w drużynach szkolnych, nigdy ciężary.",
+  "wn.c.watchToday.title": "Dzisiejszy trening na tarczy zegarka",
+  "wn.c.watchToday.body":
+    "Dodaj kafelek lub komplikację Liftsmith, aby widzieć dzisiejszą propozycję, czas i gotowość. Na Wear OS Zacznij na telefonie otwiera trening.",
+  "wn.c.shareStats.title": "Udostępnij każdy rekord i maks",
+  "wn.c.shareStats.body":
+    "Dotknij małego przycisku udostępniania obok szacowanego maksa, najcięższej serii, rekordu dla liczby powtórzeń albo ostatniego rekordu życiowego, by opublikować kartę z logo Liftsmith.",
+  "wn.c.thirtyDay.title": "Wyzwania 30-dniowe",
+  "wn.c.thirtyDay.body":
+    "Przysiady, pompki, deska, podciąganie i osiem innych, na trzech poziomach. Dołącz do jednego w Narzędziach, a ekran Dziś pokaże liczbę dnia z przyciskiem Zrobione; opuszczony dzień poczeka.",
+  "wn.c.watchAlone.title": "Zostaw telefon w szafce",
+  "wn.c.watchAlone.body":
+    "Dzisiejszy plan jest już na zegarku Wear OS, Apple Watch lub Garmin. Dotknij Zacznij na zegarku, zapisuj każdą serię na nadgarstku, a wszystko zapisze się, gdy telefon znów będzie blisko.",
+  "wn.c.smoothBar.title": "Paski minutnika płyną płynnie",
+  "wn.c.smoothBar.body": "Pasek pod minutnikiem przytrzymania lub rozciągania wypełnia się teraz płynnie, bez skoków co sekundę.",
+  "wn.c.watchSecond.title": "Minutniki na zegarku zgadzają się z telefonem",
+  "wn.c.watchSecond.body":
+    "Przerwa i minutniki utrzymań na Wear OS, Apple Watch i Garminie zmieniają się w tej samej sekundzie co telefon, a nie do sekundy później.",
+  "wn.c.printRoutine.title": "Wydrukuj zestaw na jednej stronie",
+  "wn.c.printRoutine.body":
+    "Drukuj zestaw w edytorze zestawu mieści go na jednej stronie: serie i powtórzenia, twoje kolejne ciężary, przerwy, pola na cztery treningi i kod QR, żeby znajomy mógł go dodać. Każdy program na stronie ma też darmowy PDF.",
+  "wn.c.watchHoldTimer.title": "Włączaj minutniki ćwiczeń statycznych na zegarku",
+  "wn.c.watchHoldTimer.body":
+    "Przy desce, krzesełku przy ścianie czy zwisie Włącz minutnik na Wear OS, Apple Watch lub Garmin odlicza na nadgarstku z wibracjami przy 3, 2, 1 i w połowie, a telefon włącza ten sam minutnik. Przerwiesz wcześniej? Zapisze się tyle sekund, ile wytrzymałeś, także w treningach bez telefonu.",
+  "wn.c.mastery.title": "Opanowanie ćwiczeń i nowe odblokowania",
+  "wn.c.mastery.body":
+    "Każde ćwiczenie zdobywa do czterech gwiazdek opanowania w miarę zapisywania serii: 25, 100, 300 i 1000. Gwiazdki i serie odblokowują kolory figury 3D, ramki kart z rekordami i tytuły do profilu w Znajomych.",
+  "wn.c.watchAuto.title": "Serie bez rąk na zegarku",
+  "wn.c.watchAuto.body":
+    "W Labs: zacznij kolejną serię, a zegarek z Wear OS lub Apple Watch sam zakończy przerwę, policzy powtórzenia i zapisze serię, wibrując przy każdym kroku.",
+  "wn.c.watchSpeed.title": "Prędkość sztangi z nadgarstka",
+  "wn.c.watchSpeed.body":
+    "W Labs: zegarek z Wear OS lub Apple Watch mierzy, jak szybko podnosisz każde powtórzenie, wibruje, gdy seria zwolniła na tyle, że można ją zakończyć, i dopasowuje pierwszy ciężar roboczy z rozgrzewki. Bez kamery.",
+  "wn.c.liftCharts.title": "Wykresy, które da się odczytać",
+  "wn.c.liftCharts.body":
+    "Dotknij wykresu ćwiczenia lub przeciągnij po nim, aby zobaczyć wynik i datę każdego treningu. Nowe rekordy są zaznaczone na złoto i jest zakres na cały czas. Wykresy są częścią Pro.",
+  "wn.c.timerSeconds.title": "Czas co do sekundy",
+  "wn.c.timerSeconds.body":
+    "Przyciski − i + przy utrzymaniach i seriach na czas, w timerze interwałowym i w 30-dniowych wyzwaniach zmieniają teraz czas o 1 sekundę. Przytrzymaj, aby przyspieszyć.",
+  "wn.c.watchAdjust.title": "Zmień i oceń serię na zegarku",
+  "wn.c.watchAdjust.body":
+    "Obróć koronkę lub naciśnij − i +, aby zmienić ciężar i powtórzenia na Wear OS, Apple Watch lub Garminie, a po ostatniej serii ćwiczenia powiedz z nadgarstka, jak poszło.",
+  "wn.c.programPhases.title": "Fazy i powtórzenia w programach trenerów",
+  "wn.c.programPhases.body":
+    "Trenerzy dzielą program na fazy z tygodniem odciążenia dodawanym jednym dotknięciem i mogą ustalić powtórzenia ćwiczenia albo zostawić Auto. Swoją fazę i tydzień widzisz pod planem na Dziś.",
+  "wn.c.programTweaks.title": "Własna kopia programu dla klienta",
+  "wn.c.programTweaks.body":
+    "Trenerzy mogą zmienić dzień dla jednego klienta, oznaczony i łatwy do cofnięcia, a zmiany w programie nadal trafiają do wszystkich. Twoja aplikacja sama pobiera zmiany od trenera.",
+  "wn.c.programAthlete.title": "Od trenera na ekranie Dziś",
+  "wn.c.programAthlete.body":
+    "Realizujesz program trenera? Dziś pokazuje, od kogo jest, tydzień i fazę oraz to, co następne. Zawodnicy szkolni widzą też swój miesiąc w Mojej drużynie.",
+  "wn.c.programInOrder.title": "Programy realizowane po kolei",
+  "wn.c.programInOrder.body":
+    "Trener może teraz ustawić dni po kolei: robisz następny dzień, kiedy tylko trenujesz, a nie w stałe dni tygodnia.",
+  "wn.c.chatInPlace.title": "Czaty otwierają się tam, gdzie jesteś",
+  "wn.c.chatInPlace.body":
+    "Napisz do trenera albo otwórz czat drużyny, a otworzy się od razu: w okienku Wiadomości na komputerze lub nad stroną na telefonie.",
+  "wn.c.siteLinks.title": "Linki do strony otwierają aplikację",
+  "wn.c.siteLinks.body":
+    "Na Androidzie link do siłowni, rutyny, profilu, ćwiczenia lub narzędzia na getliftsmith.com otwiera teraz ten ekran tutaj zamiast w przeglądarce.",
+  "wn.c.coachNoteTop.title": "Notatka trenera na górze Dzisiaj",
+  "wn.c.coachNoteTop.body": "Notatka od trenera jest teraz na samej górze ekranu Dzisiaj, nad treningiem, na telefonie i na komputerze.",
+  "wn.c.moreStretches.title": "13 nowych ćwiczeń rozciągających",
+  "wn.c.moreStretches.body":
+    "Rozciąganie przy kanapie, żabka, przełożenia bioder 90/90, przekładanie gumy, rozciąganie śpiącego, cofanie brody i więcej, każde z demonstracją 3D, na biodra, barki, szyję, nadgarstki i łydki.",
+  "wn.c.gymWidgets.title": "Widżety na stronę dla siłowni",
+  "wn.c.gymWidgets.body":
+    "Masz siłownię w Liftsmith? Umieść grafik zajęć, sprzęt albo odznakę „Znajdź nas w Liftsmith” na swojej stronie jedną linijką kodu, prosto ze strony siłowni w aplikacji. Aktualizują się same.",
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.habitHooks.title": "Sadece 1 hareket ve sonraki antrenmana söz ver",
+  "wn.c.habitHooks.body":
+    "Enerjin düşük mü? Haftanı korumak için 1 ana hareketle (~10 dk) başla ve ısınınca kalanını aç. Bitiriş ekranında sonraki antrenmanına söz verebilirsin; bildirimler artık yakın ustalık yıldızlarını, zirve tazelik pencerelerini ve haftalık ritmini öne çıkarır.",
+  "wn.c.workoutGenerator.title": "Web sitesinde ücretsiz antrenman oluşturucu",
+  "wn.c.workoutGenerator.body":
+    "Uygulaması olmayan arkadaşların getliftsmith.com/tools/workout-generator adresini deneyebilir: ekipmanı, dakikaları ve neyi çalıştıracağını seçer, aynı motor her egzersizin nedeniyle antrenmanı yazar. Oluşturucu bağlantısı burada rutin olarak açılır.",
+  "wn.c.machineTaken.title": "Makine dolu mu? Tek dokunuş",
+  "wn.c.machineTaken.body":
+    "Wear OS, Apple Watch ya da Garmin saatinde veya Planı değiştir'de Makine dolu'ya dokun; salonunda ona ihtiyaç duymayan en iyi hareket, ağırlığı ve nedeniyle yerine geçer.",
+  "wn.c.programBuilder.title": "Koçlar için program oluşturucu",
+  "wn.c.programBuilder.body": "Rutinleri dinlenme günleriyle haftanın günlerine koy, ayı gör ve Otomatik yerleştir onları dağıtsın.",
+  "wn.c.myTeam.title": "Takımım",
+  "wn.c.myTeam.body":
+    "Bir okul takımında mısın? Koçluk artık takımının evi: takım, koçun, atanan programlar, takım sohbeti ve koçunla sohbet bir arada.",
+  "wn.c.teamAdd.title": "Sporcular takımlarında görünüyor",
+  "wn.c.teamAdd.body":
+    "Koç, daveti ile katılan sporcuları bir takıma ekleyebilir; giriş yapmadan açılan takım bağlantısı da girişten sonra takıma katılır.",
+  "wn.c.programDays.title": "Daha anlaşılır program günleri",
+  "wn.c.programDays.body":
+    "Seçilen günler sırayla görünür, aynı rutinin kopyaları bir kez görünür ve şablonlar artık yeni kopya oluşturmaz.",
+  "wn.c.stopCoach.title": "Koçluğu bırak",
+  "wn.c.stopCoach.body":
+    "Koç, kişisel antrenör ve fizyoterapist hesapları ayarlarda Koçluğu bırak seçebilir. Rol, aktif davet ve koç bağlantıları kaldırılır.",
+  "wn.c.legCurlWeights.title": "Leg curl hareketleri ağırlığı gösteriyor",
+  "wn.c.legCurlWeights.body":
+    "Leg curl ve leg extension nasıl yapılır figürleri artık makinenin ağırlık yığınını ve kolunu gösteriyor; yüzüstü, dambıllı ve bantlı leg curl yüzüstü yatarak yapılıyor.",
+  "wn.c.coachCalendar.title": "Antrenman takvimi",
+  "wn.c.coachCalendar.body":
+    "Aylık takvimde antrenman veya dinlenme günleri belirle. Sporcular günlük planı Bugün ekranında görür. Yardımcı antrenörleri takvimi düzenlemeye davet et ve sporcuların antrenman etkinliğini incele.",
   "wn.c.deleteWorkout.title": "Antrenman silmeyi geri al",
   "wn.c.deleteWorkout.body":
     "Bir antrenmanı yanlışlıkla mı sildin? Birkaç saniye boyunca Geri al'a dokunabilirsin. Silinen antrenman artık Arkadaşlar'dan ve Health Connect ya da Apple Sağlık'tan da kalkar; tüm istatistikler kalanlardan yeniden hesaplanır.",
@@ -1196,4 +2142,77 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.checkUpdates.title": "Ayarlar'da güncelleme denetle",
   "wn.c.checkUpdates.body":
     "Android ve iPhone'da Ayarlar › Sürüm, daha yeni bir uygulama olup olmadığını denetlemeni ve hazır olduğunda yüklemeni sağlar.",
+  "wn.c.coachRoles.title": "Koçluk biçiminize uyan araçlar",
+  "wn.c.coachRoles.body":
+    "Coaching › Kurulum’da kişisel antrenör, spor koçu veya fizyo seçin. Her rol yalnızca kendi araçlarını gösterir — spor koçları sezon programları ve takımlarla başlar; mesajlaşma herkes için kalır.",
+  "wn.c.assignProgram.title": "Sezon programı ata",
+  "wn.c.assignProgram.body":
+    "Koçlar Upper/Lower, Push/Pull/Legs veya kendi çok günlük programlarını danışanlara ya da okul takımına N hafta atar. Bir kez takip; Bugün o günün antrenmanını gösterir. Takvim Yapıldı ve Henüz değil’i gösterir — okul takımlarında yalnızca adlar, asla ağırlık yok.",
+  "wn.c.watchToday.title": "Bugünkü antrenman saat kadranında",
+  "wn.c.watchToday.body":
+    "Liftsmith kutucuğunu veya komplikasyonunu ekle; bugünkü öneriyi, süresini ve hazırlığını gör. Wear OS'ta Telefonda başlat onu açar.",
+  "wn.c.shareStats.title": "Her rekoru ve maksimumu paylaş",
+  "wn.c.shareStats.body":
+    "Tahmini maksimumun, en ağır setinin, bir tekrar sayısındaki rekorun ya da son kişisel rekorunun yanındaki küçük paylaş düğmesine dokun; Liftsmith logolu bir kart paylaş.",
+  "wn.c.thirtyDay.title": "30 günlük meydan okumalar",
+  "wn.c.thirtyDay.body":
+    "Squat, şınav, plank, barfiks ve sekiz tane daha, üç seviyede. Araçlar'dan birine katıl, Bugün ekranı günün sayısını tek dokunuşla Tamam ile göstersin; kaçırdığın gün seni bekler.",
+  "wn.c.watchAlone.title": "Telefonunu dolapta bırak",
+  "wn.c.watchAlone.body":
+    "Bugünün planı Wear OS, Apple Watch veya Garmin saatinde zaten hazır. Saatte başlat'a dokun, her seti bilekten kaydet; telefonun yeniden yakına gelince kaydedilir.",
+  "wn.c.smoothBar.title": "Zamanlayıcı çubukları akıcı doluyor",
+  "wn.c.smoothBar.body": "Tutuş ve esneme zamanlayıcısının altındaki çubuk artık her saniye zıplamadan akıcı şekilde doluyor.",
+  "wn.c.watchSecond.title": "Saatteki zamanlayıcılar telefonla aynı",
+  "wn.c.watchSecond.body":
+    "Wear OS, Apple Watch ve Garmin'deki dinlenme ve tutma zamanlayıcıları artık bir saniyeye kadar geride kalmadan telefonunla aynı saniyede değişiyor.",
+  "wn.c.printRoutine.title": "Bir rutini tek sayfaya yazdır",
+  "wn.c.printRoutine.body":
+    "Rutin düzenleyicideki Rutini yazdır onu tek sayfaya koyar: setler ve tekrarlar, sonraki ağırlıkların, dinlenme, dört antrenman için kutular ve bir arkadaşının ekleyebileceği QR kod. Sitedeki her programın ücretsiz PDF'i de var.",
+  "wn.c.watchHoldTimer.title": "Sabit tutuş zamanlayıcılarını saatinden başlat",
+  "wn.c.watchHoldTimer.body":
+    "Plank, duvar oturuşu veya barda asılmada Wear OS, Apple Watch ya da Garmin'deki Zamanlayıcıyı başlat bileğinde sayar; 3, 2, 1 ve yarıda titrer, telefonun da aynı zamanlayıcıyı başlatır. Erken bırakırsan tuttuğun saniyeler kaydedilir, telefonsuz antrenmanlarda da.",
+  "wn.c.mastery.title": "Hareket ustalığı ve yeni kilit açmalar",
+  "wn.c.mastery.body":
+    "Set kaydettikçe her hareket dört ustalık yıldızına kadar kazanır: 25, 100, 300 ve 1.000. Yıldızlar ve setler 3B figür renklerini, rekor paylaşım kartları için çerçeveleri ve Arkadaşlar profilin için unvanları açar.",
+  "wn.c.watchAuto.title": "Saatinde eller serbest setler",
+  "wn.c.watchAuto.body":
+    "Labs'ta: bir sonraki setine başla; Wear OS saatin ya da Apple Watch dinlenmeyi bitirir, tekrarları sayar ve seti kendiliğinden kaydeder, her adımda titreşimle.",
+  "wn.c.watchSpeed.title": "Bilekten bar hızı",
+  "wn.c.watchSpeed.body":
+    "Labs'te: Wear OS saatin ya da Apple Watch'un her tekrarı ne kadar hızlı kaldırdığını ölçer, set bitirecek kadar yavaşlayınca titrer ve ilk çalışma ağırlığını ısınmadan ayarlar. Kamera gerekmez.",
+  "wn.c.liftCharts.title": "Okunabilen grafikler",
+  "wn.c.liftCharts.body":
+    "Her antrenmanın değerini ve tarihini görmek için bir hareketin grafiğine dokunun veya sürükleyin. Yeni rekorlar altın renkle işaretlenir ve tüm zamanlar aralığı var. Grafikler Pro'nun parçasıdır.",
+  "wn.c.timerSeconds.title": "Saniyesi saniyesine",
+  "wn.c.timerSeconds.body":
+    "Tutuşlarda ve süreli setlerde, aralık zamanlayıcısında ve 30 günlük meydan okumalarda − ve + artık 1'er saniye ilerliyor. Hızlanmak için basılı tutun.",
+  "wn.c.watchAdjust.title": "Saatinde seti değiştir ve değerlendir",
+  "wn.c.watchAdjust.body":
+    "Wear OS, Apple Watch veya Garmin'de kurmayı çevir ya da − ve + düğmelerine basarak ağırlığı ve tekrarları değiştir; bir hareketin son setinden sonra nasıl geçtiğini bileğinden söyle.",
+  "wn.c.programPhases.title": "Koç programlarında evreler ve tekrarlar",
+  "wn.c.programPhases.body":
+    "Koçlar programı tek dokunuşla eklenen bir deload haftasıyla evrelere ayırır ve bir hareketin tekrarlarını belirleyebilir ya da Otomatik bırakabilir. Evreni ve haftanı Bugün planının altında görürsün.",
+  "wn.c.programTweaks.title": "Danışana özel program kopyası",
+  "wn.c.programTweaks.body":
+    "Koçlar bir danışan için bir günü değiştirebilir; değişiklik işaretlenir ve kolayca geri alınır, programdaki düzenlemeler ise herkese ulaşır. Uygulaman koçunun değişikliklerini kendiliğinden alır.",
+  "wn.c.programAthlete.title": "Bugün ekranında koçundan",
+  "wn.c.programAthlete.body":
+    "Bir koçun programını mı takip ediyorsun? Bugün ekranı kimden geldiğini, haftayı ve aşamayı, sıradakini gösterir. Okul sporcuları ayı Takımım'da da görür.",
+  "wn.c.programInOrder.title": "Sırayla ilerleyen programlar",
+  "wn.c.programInOrder.body":
+    "Koç artık bir programın günlerini sırayla ilerletebilir: sabit günlerde değil, ne zaman antrenman yaparsan sıradaki günü yaparsın.",
+  "wn.c.chatInPlace.title": "Sohbetler olduğun yerde açılır",
+  "wn.c.chatInPlace.body":
+    "Koçuna yaz ya da takım sohbetini aç, sohbet hemen orada açılır: bilgisayarda Mesajlar kutusunda, telefonda sayfanın üstünde.",
+  "wn.c.siteLinks.title": "Site bağlantıları uygulamayı açar",
+  "wn.c.siteLinks.body":
+    "Android'de getliftsmith.com'daki bir spor salonu, rutin, profil, egzersiz veya araç bağlantısı artık tarayıcı yerine burada o ekranı açar.",
+  "wn.c.coachNoteTop.title": "Koçunun notu Bugün'ün en üstünde",
+  "wn.c.coachNoteTop.body": "Koçundan gelen not artık telefonda ve bilgisayarda Bugün ekranının en üstünde, antrenmanının üzerinde.",
+  "wn.c.moreStretches.title": "13 yeni esneme",
+  "wn.c.moreStretches.body":
+    "Kanepe esnetmesi, kurbağa, 90/90 kalça geçişleri, bantla omuz geçişi, uyuyan esnetmesi, çene geri çekme ve daha fazlası; her biri 3D gösterimli, kalça, omuz, boyun, bilek ve baldırlar için.",
+  "wn.c.gymWidgets.title": "Salonlar için web sitesi widget'ları",
+  "wn.c.gymWidgets.body":
+    "Liftsmith'te bir salonunuz mu var? Uygulamadaki salon sayfanızdan tek satır kodla ders programınızı, ekipmanınızı ya da Bizi Liftsmith'te bulun rozetini kendi web sitenize koyun. Kendiliğinden güncel kalırlar.",
 };
