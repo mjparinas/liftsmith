@@ -302,6 +302,10 @@ export const it: FeaturesText = {
       body: "Scegli attrezzatura, minuti e cosa allenare, e lo stesso motore scrive un allenamento con serie, ripetizioni, recupero e il perché di ogni esercizio. Ogni allenamento ha un suo link da condividere, e Inizia nell’app lo apre come routine.",
       note: "Inizia nell’app apre l’app Android; su iPhone e computer apre la web app.",
     },
+    "fresh-start": {
+      name: "Ripartenze dopo una pausa",
+      body: "Di ritorno dopo 10 giorni o più? Le note del coach ti dicono che si riparte da zero, e la prima settimana è più leggera da sola: una serie in meno per esercizio, ogni serie a 2 o più ripetizioni dal cedimento e carichi che risalgono in tre allenamenti. Dopo un mese sotto il tuo obiettivo settimanale, il primo del mese offre la stessa settimana leggera con un tocco.",
+    },
     "just-one-lift": {
       name: "Solo 1 esercizio e spinte per la costanza",
       body: "Nei giorni con poca energia inizia con 1 esercizio (~10 min) per salvare la settimana e apri il resto in un tocco quando sei caldo. Fissa la prossima sessione nel riepilogo e ricevi promemoria per stelle di padronanza vicine e finestre di picco.",

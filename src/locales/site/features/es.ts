@@ -301,6 +301,10 @@ export const es: FeaturesText = {
       body: "Elige tu equipo, tus minutos y qué entrenar, y el mismo motor escribe un entrenamiento con series, repeticiones, descanso y por qué está cada ejercicio. Cada entrenamiento tiene su propio enlace para compartir, y Empezar en la app lo abre como rutina.",
       note: "Empezar en la app abre la app de Android; en iPhone y en el ordenador abre la app web.",
     },
+    "fresh-start": {
+      name: "Nuevos comienzos tras un parón",
+      body: "¿Vuelves tras 10 días o más? Las notas del coach te dicen borrón y cuenta nueva, y tu primera semana de vuelta es más suave sola: una serie menos por ejercicio, cada serie a 2 o más repeticiones del fallo y pesos que vuelven a subir en tres entrenamientos. Tras un mes por debajo de tu objetivo semanal, el día 1 ofrece la misma semana suave con un toque.",
+    },
     "just-one-lift": {
       name: "Solo 1 ejercicio y empujones de hábito",
       body: "En días con poca energía o tarde, empieza con 1 ejercicio (~10 min) para mantener tu semana y despliega el resto en un toque si entras en calor. Reserva tu próxima sesión al terminar y recibe avisos de estrellas de dominio cercanas, ventanas de frescura y tu ritmo.",

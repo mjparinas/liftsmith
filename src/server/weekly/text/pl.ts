@@ -762,6 +762,7 @@ export const emails: Record<string, Words> = {
       "Na telefonach właściwa siłownia wybiera się sama po przyjeździe, a plan dopasowuje się do tego, co tam jest.",
       "Żadnej siłowni? Umiejętności z masą ciała i Całe ciało z hantlami świetnie sprawdzają się w podróży, a 20 minut też się liczy.",
       "Zamrożenie passy ratuje tydzień, w którym naprawdę nie da się trenować.",
+      "Wracasz po przerwie? Dziś pokazuje czystą kartę, a pierwszy tydzień po powrocie jest lżejszy sam z siebie: seria mniej, 2+ powtórzenia zapasu i ciężary, które wracają stopniowo.",
     ],
     dyk: "Dni rozciągania trwające 10 minut lub dłużej też podtrzymują passę.",
   },

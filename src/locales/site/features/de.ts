@@ -308,6 +308,10 @@ export const de: FeaturesText = {
       body: "Wähle deine Geräte, deine Minuten und was du trainieren willst, und dieselbe Engine schreibt ein Workout mit Sätzen, Wiederholungen, Pausen und dem Grund für jede Übung. Jedes Workout hat einen eigenen Link zum Teilen, und In der App starten öffnet es als Routine.",
       note: "In der App starten öffnet die Android-App; auf dem iPhone und am Computer öffnet es die Web-App.",
     },
+    "fresh-start": {
+      name: "Neustart nach einer Pause",
+      body: "Zurück nach 10 Tagen oder mehr? Die Coach-Notizen zeigen einen Neustart, und deine erste Woche zurück ist von selbst leichter: ein Satz weniger pro Übung, jeder Satz 2 oder mehr Wiederholungen vor dem Versagen, und Gewichte, die sich über drei Trainings wieder aufbauen. Nach einem Monat unter deinem Wochenziel bietet der 1. dieselbe leichtere Woche mit einem Tippen.",
+    },
     "just-one-lift": {
       name: "Nur 1 Übung und smarte Gewohnheits-Impulse",
       body: "An Tagen mit wenig Energie startest du mit 1 Hauptübung (~10 Min.) und entfaltest den Rest mit einem Tipp, sobald du warm bist. Lege deinen nächsten Termin am Ende fest und erhalte Hinweise auf nahe Meisterschaftssterne und Top-Erholungsfenster.",

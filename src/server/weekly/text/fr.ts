@@ -765,6 +765,7 @@ export const emails: Record<string, Words> = {
       "Sur les téléphones, la bonne salle est choisie à votre arrivée, et le plan s'adapte à ce qu'il y a.",
       "Pas de salle du tout ? Le poids du corps et le corps entier aux haltères voyagent bien, et 20 minutes comptent quand même.",
       "Un gel de série couvre la semaine où vous ne pouvez vraiment pas vous entraîner.",
+      "De retour après une pause ? Aujourd'hui te dit qu'on repart de zéro, et ta première semaine est plus douce d'elle-même : une série de moins, 2+ répétitions en réserve et des charges qui remontent.",
     ],
     dyk: "Les jours d'étirements de 10 minutes ou plus gardent aussi votre série.",
   },

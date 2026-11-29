@@ -86,6 +86,13 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         added: "2026-11-28",
       },
       {
+        id: "fresh-start",
+        name: "Fresh starts after a break",
+        body: "Back after 10 days or more? Coach's notes say clean slate, and your first week back is easier on its own: a set fewer per exercise, every set 2 or more reps short of failure, and weights that build back over three workouts. After a month short of your weekly goal, the 1st offers the same easier week in one tap.",
+        tier: "free",
+        added: "2026-11-29",
+      },
+      {
         id: "pick-weights",
         name: "Learns the lifts you like",
         body: "Popular lifts are picked most often. Star an exercise and it comes up far more; swap one away and it comes up less, fading over a few months.",

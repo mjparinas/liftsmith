@@ -266,6 +266,11 @@ export interface Profile {
   calendar?: CalendarPrefs;
   /** Explicit pre-commitment for the next workout (habits.ts): when they locked in and when they tapped Lock in. */
   nextCommit?: { at: number; setAt: number };
+  /**
+   * The lifter's own choice about the easier week (freshStart.ts): `{ at }` is Ease me in this week, tapped at `at`;
+   * `{ at, off: true }` is Train as usual for the break whose last workout before it was at `at`.
+   */
+  freshStart?: { at: number; off?: boolean };
   /** Lean mode: no confetti, celebration sounds or pop-ups (Settings). */
   lean?: boolean;
   /** Share cards when a screenshot is taken (StatsShare.tsx); on unless turned off (Settings › Your data and privacy). */

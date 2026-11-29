@@ -932,3 +932,5 @@ Did you know? Team links now work when an athlete signs in after opening them, s
 **Extended, 2026-11-27.** "Leave your phone in the locker" (`watch-alone`) gets a fifth point: Start timer on the wrist for planks, wall sits and hangs, with taps at 3, 2, 1 and halfway ([Set timer](set-timer.md) "Started from the watch"), in every language. It extends the watch email rather than adding one, and still waits for the `wearOnPlay` flag.
 
 **New, 2026-11-27.** "Stars for every lift you keep coming back to" (`lift-mastery`): mastery stars at 25, 100, 300 and 1,000 sets, where they show, and the figure colours, profile titles and share card frames they unlock ([Lift mastery](lift-mastery.md)), with a screenshot of the Locker's new figure colours, frames and titles, in every language.
+
+**Extended, 2026-11-29.** "Training on the road" (`travel`) gets a fifth point: back after a break, Today says clean slate and the first week back is easier on its own ([Fresh starts](fresh-starts.md)), in every language. Coming back from a trip is when it matters most, so it extends that email rather than adding one.
