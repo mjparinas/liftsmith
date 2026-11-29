@@ -49,6 +49,8 @@ export interface PlanItem {
   group?: string;
   /** An automatic superset shortened this exercise's rest; this is its rest on its own, used again if the pair is split (autoSuperset.ts). */
   soloRest?: number;
+  /** Eased for the first week back after a break or a fresh month (freshStart.ts): a set fewer, 2+ reps in reserve. */
+  fresh?: boolean;
   /** Swapped in because this exercise's equipment was taken ("Machine taken", takenSwap.ts): the one it stands in for. */
   takenFrom?: string;
 }

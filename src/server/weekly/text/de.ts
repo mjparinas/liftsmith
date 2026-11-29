@@ -764,6 +764,7 @@ export const emails: Record<string, Words> = {
       "Auf den Handys wird beim Ankommen das richtige Studio gewählt, und der Plan passt sich an, was da ist.",
       "Gar kein Studio? Körpergewichts-Skills und Ganzkörper mit Kurzhanteln reisen gut mit, und 20 Minuten zählen auch.",
       "Ein Serien-Freeze deckt die Woche ab, in der du wirklich nicht trainieren kannst.",
+      "Zurück nach einer Pause? Heute zeigt einen Neustart, und deine erste Woche zurück ist von selbst leichter: ein Satz weniger, 2+ Wiederholungen in Reserve und Gewichte, die sich wieder aufbauen.",
     ],
     dyk: "Dehntage ab 10 Minuten halten deine Serie ebenfalls.",
   },

@@ -365,6 +365,10 @@ export const tr: FeaturesText = {
       name: "Haftayı geri kazan",
       body: "Haftalık hedefini kaçırdın mı? Serin sıfırlanmak zorunda değil: sonraki hafta hedefinden bir fazla antrenman, kaçan haftayı geri kazandırır. Kurtarılan hafta seriyi korur ama asla eklemez, dört haftada bir işe yarar ve Bugün ekranı, hâlâ vakit varken kaç antrenman gerektiğini söyler.",
     },
+    "fresh-start": {
+      name: "Aradan sonra yeni başlangıç",
+      body: "10 gün veya daha uzun aradan sonra mı döndün? Koç notları temiz sayfa der ve dönüşteki ilk haftan kendiliğinden hafifler: hareket başına bir set eksik, her set tükenmeye 2 veya daha fazla tekrar kala biter ve ağırlıklar üç antrenmanda geri gelir. Haftalık hedefinin altında kalan bir aydan sonra ayın 1'i aynı hafif haftayı tek dokunuşla sunar.",
+    },
     "usual-time": {
       name: "Her zamanki saatinde hatırlatıcılar",
       body: "Hatırlatıcılar, son sekiz haftada gerçekten başladığın saatlerden her gün için ayrı öğrenilen başlama saatinden 30 dakika önce gelir. Planladığın ya da ayırdığın saat yine önce gelir, Ayarlar › Hatırlatıcılar'daki bir anahtar seçtiğin saate döner.",

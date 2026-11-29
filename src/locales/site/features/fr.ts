@@ -313,6 +313,10 @@ export const fr: FeaturesText = {
       name: "Rattrapez la semaine",
       body: "Objectif hebdomadaire manqué ? Votre série ne repart pas forcément à zéro : une séance de plus que votre objectif la semaine suivante rattrape la semaine manquée. La semaine rattrapée garde la série sans jamais l’allonger, cela fonctionne une fois toutes les quatre semaines, et Aujourd’hui indique combien de séances il faut tant qu’il reste du temps.",
     },
+    "fresh-start": {
+      name: "Nouveaux départs après une pause",
+      body: "De retour après 10 jours ou plus ? Les notes du coach te disent qu'on repart de zéro, et ta première semaine est plus douce d'elle-même : une série de moins par exercice, chaque série à 2 répétitions ou plus de l'échec, et des charges qui remontent en trois séances. Après un mois sous ton objectif hebdomadaire, le 1er propose la même semaine douce en un geste.",
+    },
     "usual-time": {
       name: "Des rappels à votre heure habituelle",
       body: "Les rappels arrivent 30 minutes avant votre heure de début habituelle, apprise de vos vraies séances des huit dernières semaines, jour par jour. Une heure que vous planifiez ou bloquez passe avant, et un interrupteur dans Réglages › Rappels revient à l'heure choisie.",

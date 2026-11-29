@@ -23,6 +23,7 @@ import { BLOG_F } from "./blog/f";
 import { BLOG_FEATURE_GUIDES } from "./blog/featureGuides";
 import { BLOG_FORM_CUES } from "./blog/formCues";
 import { BLOG_FORM_VIDEOS } from "./blog/formVideos";
+import { BLOG_FRESH_START } from "./blog/freshStart";
 import { BLOG_G } from "./blog/g";
 import { BLOG_GYM_CHAINS } from "./blog/gymChains";
 import { BLOG_GYM_CLASSES } from "./blog/gymClasses";
@@ -329,6 +330,7 @@ export const ARTICLES: Article[] = [
   ...BLOG_THIRTY_DAY,
   ...BLOG_PRINTABLE_PLANS,
   ...BLOG_EARN_WEEK_BACK,
+  ...BLOG_FRESH_START,
 ];
 
 export const ARTICLE_BY_SLUG = new Map(ARTICLES.map((a) => [`${a.kind}/${a.slug}`, a]));

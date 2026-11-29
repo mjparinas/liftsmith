@@ -306,6 +306,10 @@ export const it: FeaturesText = {
       name: "Recupera la settimana",
       body: "Hai mancato l’obiettivo settimanale? La serie non deve per forza azzerarsi: un allenamento oltre il tuo obiettivo la settimana dopo recupera la settimana persa. La settimana recuperata mantiene la serie ma non la allunga mai, vale una volta ogni quattro settimane e Oggi ti dice quanti allenamenti servono finché c’è tempo.",
     },
+    "fresh-start": {
+      name: "Ripartenze dopo una pausa",
+      body: "Di ritorno dopo 10 giorni o più? Le note del coach ti dicono che si riparte da zero, e la prima settimana è più leggera da sola: una serie in meno per esercizio, ogni serie a 2 o più ripetizioni dal cedimento e carichi che risalgono in tre allenamenti. Dopo un mese sotto il tuo obiettivo settimanale, il primo del mese offre la stessa settimana leggera con un tocco.",
+    },
     "usual-time": {
       name: "Promemoria all'ora di sempre",
       body: "I promemoria arrivano 30 minuti prima della tua ora di inizio abituale, imparata da quando ti alleni davvero nelle ultime otto settimane, giorno per giorno. Un orario pianificato o fissato vince comunque, e un interruttore in Impostazioni › Promemoria torna all'ora scelta.",

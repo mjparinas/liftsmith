@@ -94,6 +94,13 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         added: "2026-11-29",
       },
       {
+        id: "fresh-start",
+        name: "Fresh starts after a break",
+        body: "Back after 10 days or more? Coach's notes say clean slate, and your first week back is easier on its own: a set fewer per exercise, every set 2 or more reps short of failure, and weights that build back over three workouts. After a month short of your weekly goal, the 1st offers the same easier week in one tap.",
+        tier: "free",
+        added: "2026-11-29",
+      },
+      {
         id: "usual-time",
         name: "Reminders at your usual time",
         body: "Workout reminders come 30 minutes before you usually start, learned from when you actually train in the last eight weeks, each weekday on its own. A time you plan or lock in still wins, and one switch in Settings › Reminders goes back to the time you picked.",

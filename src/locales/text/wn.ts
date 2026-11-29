@@ -10,6 +10,9 @@ export const en = {
   "wn.c.planWeek.title": "Plan my week",
   "wn.c.planWeek.body":
     "Pick the days you'll train, a time for each and the gym. On those days your reminder comes at that time and quotes your plan back to you. Find it on Today.",
+  "wn.c.freshStart.title": "A clean slate after a break",
+  "wn.c.freshStart.body":
+    "Back after 10 days or more? Today says clean slate, and your first week back is easier on its own: a set fewer per exercise and 2+ reps in reserve, with weights that build back. After a short month, the 1st brings the same fresh start with one tap.",
   "wn.c.usualTime.title": "Reminders at your usual time",
   "wn.c.usualTime.body":
     "Workout reminders now come 30 minutes before you usually start, learned from when you actually train. A time you lock in still wins, and Settings › Reminders › At my usual time switches it off.",
@@ -237,6 +240,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.planWeek.title": "Planifica tu semana",
   "wn.c.planWeek.body":
     "Elige los días que entrenarás, una hora para cada uno y el gimnasio. Esos días tu recordatorio llega a esa hora y te repite tu plan. Está en Hoy.",
+  "wn.c.freshStart.title": "Borrón y cuenta nueva tras un parón",
+  "wn.c.freshStart.body":
+    "¿Vuelves tras 10 días o más? Hoy te dice borrón y cuenta nueva, y tu primera semana de vuelta es más suave sola: una serie menos por ejercicio y 2+ repeticiones en reserva, con pesos que vuelven a subir. Tras un mes flojo, el día 1 trae el mismo nuevo comienzo con un toque.",
   "wn.c.usualTime.title": "Recordatorios a tu hora de siempre",
   "wn.c.usualTime.body":
     "Los recordatorios llegan ahora 30 minutos antes de tu hora habitual, aprendida de cuándo entrenas de verdad. Una hora que reserves sigue mandando, y Ajustes › Recordatorios › A mi hora de siempre lo desactiva.",
@@ -473,6 +479,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.planWeek.title": "Planifie ta semaine",
   "wn.c.planWeek.body":
     "Choisis les jours où tu t'entraîneras, une heure pour chacun et la salle. Ces jours-là, ton rappel arrive à cette heure et te répète ton plan. C'est sur Aujourd'hui.",
+  "wn.c.freshStart.title": "On repart de zéro après une pause",
+  "wn.c.freshStart.body":
+    "De retour après 10 jours ou plus ? Aujourd'hui te dit qu'on repart de zéro, et ta première semaine est plus douce d'elle-même : une série de moins par exercice et 2+ répétitions en réserve, avec des charges qui remontent. Après un mois léger, le 1er offre le même nouveau départ en un geste.",
   "wn.c.usualTime.title": "Des rappels à votre heure habituelle",
   "wn.c.usualTime.body":
     "Les rappels arrivent maintenant 30 minutes avant votre heure habituelle, apprise de vos vraies séances. Une heure que vous bloquez passe avant, et Réglages › Rappels › À mon heure habituelle le désactive.",
@@ -713,6 +722,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.planWeek.title": "Plane deine Woche",
   "wn.c.planWeek.body":
     "Wähle deine Trainingstage, eine Uhrzeit für jeden und das Studio. An diesen Tagen kommt deine Erinnerung zu dieser Zeit und wiederholt deinen Plan. Du findest es unter Heute.",
+  "wn.c.freshStart.title": "Ein Neustart nach einer Pause",
+  "wn.c.freshStart.body":
+    "Zurück nach 10 Tagen oder mehr? Heute zeigt einen Neustart, und deine erste Woche zurück ist von selbst leichter: ein Satz weniger pro Übung und 2+ Wiederholungen in Reserve, mit Gewichten, die sich wieder aufbauen. Nach einem schwachen Monat bringt der 1. denselben Neuanfang mit einem Tippen.",
   "wn.c.usualTime.title": "Erinnerungen zu deiner üblichen Zeit",
   "wn.c.usualTime.body":
     "Erinnerungen kommen jetzt 30 Minuten vor deiner üblichen Startzeit, gelernt aus deinen echten Trainings. Eine festgelegte Zeit hat Vorrang, und Einstellungen › Erinnerungen › Zu meiner üblichen Zeit schaltet es aus.",
@@ -948,6 +960,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.planWeek.title": "Pianifica la tua settimana",
   "wn.c.planWeek.body":
     "Scegli i giorni in cui ti allenerai, un orario per ciascuno e la palestra. In quei giorni il promemoria arriva a quell'ora e ti ripete il tuo piano. Lo trovi in Oggi.",
+  "wn.c.freshStart.title": "Si riparte da zero dopo una pausa",
+  "wn.c.freshStart.body":
+    "Di ritorno dopo 10 giorni o più? Oggi ti dice che si riparte da zero, e la prima settimana è più leggera da sola: una serie in meno per esercizio e 2+ ripetizioni di riserva, con carichi che risalgono. Dopo un mese fiacco, il primo del mese porta la stessa ripartenza con un tocco.",
   "wn.c.usualTime.title": "Promemoria all'ora di sempre",
   "wn.c.usualTime.body":
     "I promemoria ora arrivano 30 minuti prima della tua ora abituale, imparata da quando ti alleni davvero. Un orario fissato vince comunque, e Impostazioni › Promemoria › All'ora di sempre lo disattiva.",
@@ -1184,6 +1199,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.planWeek.title": "今週の予定を立てる",
   "wn.c.planWeek.body":
     "トレーニングする曜日、それぞれの時間、ジムを選びましょう。その日はその時間にリマインダーが届き、あなたの予定を伝えます。「今日」から使えます。",
+  "wn.c.freshStart.title": "休み明けはまっさらな再スタート",
+  "wn.c.freshStart.body":
+    "10日以上空いたら、今日の画面に「まっさらな再スタート」が出て、最初の1週間は自動で軽めに。各種目1セット少なく余力2回以上、重量は少しずつ戻ります。少なめだった月のあとは、1日に同じ再スタートをワンタップで選べます。",
   "wn.c.usualTime.title": "いつもの時間にリマインダー",
   "wn.c.usualTime.body":
     "実際にトレーニングを始めた時刻から学び、いつもの開始時刻の 30 分前にリマインダーが届くようになりました。予約した時刻が優先され、設定 › リマインダー › いつもの時間にでオフにできます。",
@@ -1408,6 +1426,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.planWeek.title": "Planeje sua semana",
   "wn.c.planWeek.body":
     "Escolha os dias em que vai treinar, um horário para cada um e a academia. Nesses dias o lembrete chega nesse horário e repete o seu plano. Está em Hoje.",
+  "wn.c.freshStart.title": "Página em branco depois de uma pausa",
+  "wn.c.freshStart.body":
+    "Voltando depois de 10 dias ou mais? Hoje mostra página em branco, e a primeira semana de volta já fica mais leve: uma série a menos por exercício e 2+ repetições na reserva, com cargas que voltam a subir. Depois de um mês fraco, o dia 1 traz o mesmo recomeço com um toque.",
   "wn.c.usualTime.title": "Lembretes no seu horário de sempre",
   "wn.c.usualTime.body":
     "Os lembretes agora chegam 30 minutos antes do seu horário de costume, aprendido de quando você realmente treina. Um horário confirmado continua valendo, e Ajustes › Lembretes › No meu horário de sempre desliga isso.",
@@ -1638,6 +1659,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.planWeek.title": "이번 주 계획 세우기",
   "wn.c.planWeek.body":
     "운동할 요일과 각 요일의 시간, 헬스장을 골라요. 그날에는 그 시간에 알림이 와서 내가 세운 계획을 알려 줘요. 오늘 화면에서 찾을 수 있어요.",
+  "wn.c.freshStart.title": "쉬고 난 뒤 깨끗한 새 출발",
+  "wn.c.freshStart.body":
+    "10일 이상 쉬었다면 오늘 화면이 깨끗한 새 출발을 알려 주고, 복귀 첫 주는 자동으로 가벼워져요. 운동마다 1세트 적게, 여유 2회 이상, 무게는 차근차근 다시 올라가요. 운동이 적었던 달 다음에는 1일에 같은 새 출발을 한 번에 켤 수 있어요.",
   "wn.c.usualTime.title": "평소 시간에 오는 알림",
   "wn.c.usualTime.body":
     "실제로 운동을 시작한 시간을 배워 평소 시작 시간 30분 전에 알림이 와요. 약속한 시간이 우선이고, 설정 › 알림 › 평소 시간에서 끌 수 있어요.",
@@ -1854,6 +1878,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.planWeek.title": "Zaplanuj tydzień",
   "wn.c.planWeek.body":
     "Wybierz dni treningu, godzinę dla każdego i siłownię. W te dni przypomnienie przychodzi o tej godzinie i powtarza twój plan. Znajdziesz to na ekranie Dziś.",
+  "wn.c.freshStart.title": "Czysta karta po przerwie",
+  "wn.c.freshStart.body":
+    "Wracasz po 10 dniach lub dłużej? Dziś pokazuje czystą kartę, a pierwszy tydzień po powrocie jest lżejszy sam z siebie: seria mniej na ćwiczenie i 2+ powtórzenia zapasu, a ciężary wracają stopniowo. Po słabszym miesiącu pierwszy dzień miesiąca daje ten sam nowy start jednym dotknięciem.",
   "wn.c.usualTime.title": "Przypomnienia o twojej zwykłej porze",
   "wn.c.usualTime.body":
     "Przypomnienia przychodzą teraz 30 minut przed twoją zwykłą porą, ustaloną na podstawie prawdziwych treningów. Zarezerwowana godzina wciąż ma pierwszeństwo, a Ustawienia › Przypomnienia › O mojej zwykłej porze to wyłącza.",
@@ -2083,6 +2110,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.planWeek.title": "Haftanı planla",
   "wn.c.planWeek.body":
     "Antrenman günlerini, her biri için bir saati ve salonu seç. O günlerde hatırlatma o saatte gelir ve planını sana tekrar eder. Bugün ekranında bulabilirsin.",
+  "wn.c.freshStart.title": "Aradan sonra temiz sayfa",
+  "wn.c.freshStart.body":
+    "10 gün veya daha uzun aradan sonra mı döndün? Bugün ekranı temiz sayfa der ve ilk haftan kendiliğinden hafifler: hareket başına bir set eksik ve 2+ tekrar yedekte, ağırlıklar yavaşça geri gelir. Zayıf geçen bir aydan sonra ayın 1'i aynı yeni başlangıcı tek dokunuşla getirir.",
   "wn.c.usualTime.title": "Her zamanki saatinde hatırlatıcılar",
   "wn.c.usualTime.body":
     "Hatırlatıcılar artık gerçekten antrenmana başladığın saatlerden öğrenilen her zamanki saatinden 30 dakika önce gelir. Ayırdığın saat yine önce gelir, Ayarlar › Hatırlatıcılar › Her zamanki saatimde bunu kapatır.",

@@ -6,6 +6,7 @@ import { makeGym, type GymPreset } from "../defaults";
 import { derive, setWeekStart } from "../derive";
 import { can } from "../entitlements";
 import { bonusDayCheck, bonusDayEvent, freeAdaptiveLeft } from "../freeAdaptive";
+import { easyWeek, freshPass } from "../freshStart";
 import { generate, injuryPass, planSeconds, type Plan } from "../generator";
 import { gymAt, locate, wantsLocation, type Fix } from "../geo";
 import { withoutBroken } from "../gymExtrasApi";
@@ -205,8 +206,11 @@ export function planSlice(c: Ctx): PlanSlice {
         cycle: !!profile.cycle?.enabled,
         ...(can("healthReadiness") ? healthExternal(events, now, profile) : {}),
       });
-      // Pregnancy and after birth (pregnancy.ts): never a push day or a challenge.
-      const r = bodyMode(profile, now) ? { ...read, call: read.call === "push" ? ("normal" as const) : read.call, challenge: false } : read;
+      // Pregnancy and after birth (pregnancy.ts), and the easier week after a break or a fresh month (freshStart.ts):
+      // never a push day or a challenge.
+      const ease = easyWeek(events, profile, now);
+      const r =
+        bodyMode(profile, now) || ease ? { ...read, call: read.call === "push" ? ("normal" as const) : read.call, challenge: false } : read;
       const call = callOverride ?? r.call;
       // This week's free adaptive workout replaces the free program's day (Melvin, 2026-11-12).
       const trying = get().tryAdaptive && !can("adaptive") && freeAdaptiveLeft(events, now);
@@ -246,6 +250,8 @@ export function planSlice(c: Ctx): PlanSlice {
           : { ...injuryPass(fromRoutine, events, profile, g, now), program: undefined };
       // Plateau fixes adjust the adaptive plan only; programs and routines stay as written.
       if (!fromProgram && !fromRoutine) plan = applyFixes(plan, profile.plateauFixes, events, profile, g, now);
+      // The easier week (freshStart.ts) eases the adaptive plan and built-in programs; routines and coach programs run as written.
+      if (!fromRoutine && !coachOff) plan = freshPass(plan, ease, planSeconds);
       // Warm-up sets off (Settings › Training › Adaptive workouts) holds for programs and routines too.
       const bare = withoutWarmups(plan, profile);
       if (bare !== plan) plan = { ...bare, estMinutes: Math.round(planSeconds(bare.items) / 60) };

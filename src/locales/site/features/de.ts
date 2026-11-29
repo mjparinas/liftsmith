@@ -312,6 +312,10 @@ export const de: FeaturesText = {
       name: "Hol dir die Woche zurück",
       body: "Wochenziel verpasst? Deine Serie muss nicht neu starten: Ein Training mehr als dein Ziel in der Woche danach holt die verpasste Woche zurück. Die gerettete Woche hält die Serie, zählt aber nie dazu, das geht einmal alle vier Wochen, und Heute sagt genau, wie viele Trainings es braucht, solange noch Zeit ist.",
     },
+    "fresh-start": {
+      name: "Neustart nach einer Pause",
+      body: "Zurück nach 10 Tagen oder mehr? Die Coach-Notizen zeigen einen Neustart, und deine erste Woche zurück ist von selbst leichter: ein Satz weniger pro Übung, jeder Satz 2 oder mehr Wiederholungen vor dem Versagen, und Gewichte, die sich über drei Trainings wieder aufbauen. Nach einem Monat unter deinem Wochenziel bietet der 1. dieselbe leichtere Woche mit einem Tippen.",
+    },
     "usual-time": {
       name: "Erinnerungen zu deiner üblichen Zeit",
       body: "Erinnerungen kommen 30 Minuten vor deiner üblichen Startzeit, gelernt aus deinen echten Trainings der letzten acht Wochen, für jeden Wochentag einzeln. Eine geplante oder festgelegte Zeit hat Vorrang, und ein Schalter unter Einstellungen › Erinnerungen geht zurück zur gewählten Zeit.",
