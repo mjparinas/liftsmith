@@ -86,6 +86,13 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         added: "2026-11-28",
       },
       {
+        id: "usual-time",
+        name: "Reminders at your usual time",
+        body: "Workout reminders come 30 minutes before you usually start, learned from when you actually train in the last eight weeks, each weekday on its own. A time you plan or lock in still wins, and one switch in Settings › Reminders goes back to the time you picked.",
+        tier: "free",
+        added: "2026-11-29",
+      },
+      {
         id: "pick-weights",
         name: "Learns the lifts you like",
         body: "Popular lifts are picked most often. Star an exercise and it comes up far more; swap one away and it comes up less, fading over a few months.",

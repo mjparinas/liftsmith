@@ -313,6 +313,10 @@ export const fr: FeaturesText = {
       name: "Rattrapez la semaine",
       body: "Objectif hebdomadaire manqué ? Votre série ne repart pas forcément à zéro : une séance de plus que votre objectif la semaine suivante rattrape la semaine manquée. La semaine rattrapée garde la série sans jamais l’allonger, cela fonctionne une fois toutes les quatre semaines, et Aujourd’hui indique combien de séances il faut tant qu’il reste du temps.",
     },
+    "usual-time": {
+      name: "Des rappels à votre heure habituelle",
+      body: "Les rappels arrivent 30 minutes avant votre heure de début habituelle, apprise de vos vraies séances des huit dernières semaines, jour par jour. Une heure que vous planifiez ou bloquez passe avant, et un interrupteur dans Réglages › Rappels revient à l'heure choisie.",
+    },
     "just-one-lift": {
       name: "Juste 1 exercice et coups de pouce d'habitude",
       body: "Les jours de fatigue, démarre par 1 exercice principal (~10 min) pour garder le rythme et déroule la suite en un geste une fois échauffé. Bloque ta prochaine séance sur le résumé et reçois des rappels pour tes étoiles de maîtrise proches et tes pics de fraîcheur.",

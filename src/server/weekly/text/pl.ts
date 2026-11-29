@@ -548,7 +548,7 @@ export const emails: Record<string, Words> = {
       "Widżet na ekranie głównym: decyzja na dziś, cel tygodniowy, notatka trenera oraz Start lub Zapisz serię.",
       "Kafelek Szybkich ustawień na Androidzie; Centrum sterowania i Siri na iPhonie.",
       "Twoje dni treningowe w kalendarzu.",
-      "Delikatne przypomnienia w dni treningowe.",
+      "Delikatne przypomnienia w dni treningowe, 30 minut przed twoją zwykłą porą.",
       "Liczba na ikonie aplikacji: czekające wiadomości, polubienia i prośby o obserwowanie.",
     ],
     dyk: "Zapisz serię i +30 s na ekranie blokady działają przy zamkniętej aplikacji.",

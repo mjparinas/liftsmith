@@ -139,6 +139,11 @@ export interface PlanInput {
   days: number[];
   /** Workout time, "HH:MM", local. */
   time: string;
+  /**
+   * Push only: each weekday's reminder time learned from when the lifter usually starts (usualTime.ts), 30 minutes
+   * before. It wins over `time`; a locked-in session or a planned day wins over it.
+   */
+  dayTimes?: Partial<Record<number, string>>;
   daysPerWeek: number;
   /** When setup finished (ms). Comebacks count from here when there's no workout yet. */
   startedAt: number;
@@ -379,7 +384,8 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
     const committed = !email && input.commit && dateKey(input.commit.at, tz) === key ? input.commit : null;
     if (!email && (input.days.includes(wd) || committed) && !trainedToday) {
       const isFirst = !input.firstWorkoutAt;
-      const sendAt = committed ? committed.at : atTime(day, time, tz);
+      const learned = input.dayTimes?.[wd];
+      const sendAt = committed ? committed.at : atTime(day, learned ? clampTime(learned) : time, tz);
       const near = day - dayStart(from, tz) <= DAY;
       const isToday = day === dayStart(from, tz);
       if (committed) {

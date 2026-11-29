@@ -305,6 +305,10 @@ export const es: FeaturesText = {
       name: "Recupera la semana",
       body: "Si no llegas a tu objetivo semanal, tu racha no tiene por qué reiniciarse: un entrenamiento por encima de tu objetivo la semana siguiente recupera la semana perdida. La semana recuperada mantiene la racha pero nunca la suma, funciona una vez cada cuatro semanas y Hoy te dice cuántos entrenamientos hacen falta mientras aún hay tiempo.",
     },
+    "usual-time": {
+      name: "Recordatorios a tu hora de siempre",
+      body: "Los recordatorios llegan 30 minutos antes de tu hora habitual de inicio, aprendida de cuándo entrenas de verdad en las últimas ocho semanas, cada día de la semana por separado. Una hora que planifiques o reserves sigue mandando, y un interruptor en Ajustes › Recordatorios vuelve a la hora que elegiste.",
+    },
     "just-one-lift": {
       name: "Solo 1 ejercicio y empujones de hábito",
       body: "En días con poca energía o tarde, empieza con 1 ejercicio (~10 min) para mantener tu semana y despliega el resto en un toque si entras en calor. Reserva tu próxima sesión al terminar y recibe avisos de estrellas de dominio cercanas, ventanas de frescura y tu ritmo.",

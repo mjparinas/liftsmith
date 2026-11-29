@@ -306,6 +306,10 @@ export const it: FeaturesText = {
       name: "Recupera la settimana",
       body: "Hai mancato l’obiettivo settimanale? La serie non deve per forza azzerarsi: un allenamento oltre il tuo obiettivo la settimana dopo recupera la settimana persa. La settimana recuperata mantiene la serie ma non la allunga mai, vale una volta ogni quattro settimane e Oggi ti dice quanti allenamenti servono finché c’è tempo.",
     },
+    "usual-time": {
+      name: "Promemoria all'ora di sempre",
+      body: "I promemoria arrivano 30 minuti prima della tua ora di inizio abituale, imparata da quando ti alleni davvero nelle ultime otto settimane, giorno per giorno. Un orario pianificato o fissato vince comunque, e un interruttore in Impostazioni › Promemoria torna all'ora scelta.",
+    },
     "just-one-lift": {
       name: "Solo 1 esercizio e spinte per la costanza",
       body: "Nei giorni con poca energia inizia con 1 esercizio (~10 min) per salvare la settimana e apri il resto in un tocco quando sei caldo. Fissa la prossima sessione nel riepilogo e ricevi promemoria per stelle di padronanza vicine e finestre di picco.",

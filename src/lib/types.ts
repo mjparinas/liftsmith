@@ -383,6 +383,9 @@ export interface Profile {
     emailOff?: boolean;
     /** The number on the app icon (iconBadge.ts, Melvin 2026-11-19). Missing means on. */
     badge?: boolean;
+    /** Reminders at the time the lifter usually starts, learned from their workouts (usualTime.ts, Melvin 2026-11-29).
+     *  Missing means on; false uses the picked time. */
+    usualTime?: boolean;
   };
   /** One-rep max goals with a date (goals.ts). */
   goals?: import("./goals").LiftGoal[];

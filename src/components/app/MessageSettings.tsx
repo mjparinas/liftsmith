@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { useAccount } from "@/lib/auth";
 import { badgeOn } from "@/lib/badgeCount";
@@ -10,9 +10,10 @@ import { badgeSupported } from "@/lib/iconBadge";
 import { oops } from "@/lib/juice";
 import { clampTime, DEFAULT_ON, EMAIL_KINDS, PUSH_KINDS, type MessageKind } from "@/lib/messages";
 import { resendPushToken } from "@/lib/push";
-import { askPush, deleteEmail, pushAllowed, pushSupported, syncEmail } from "@/lib/reminders";
+import { askPush, deleteEmail, deviceTz, pushAllowed, pushSupported, syncEmail } from "@/lib/reminders";
 import { useApp } from "@/lib/store";
 import type { Profile } from "@/lib/types";
+import { reminderBefore, shownStart, USUAL_MIN_STARTS, usualOn, usualTimes } from "@/lib/usualTime";
 
 import { go } from "./router";
 import { Button, Section, Switch } from "./ui";
@@ -73,7 +74,24 @@ export function MessageSettings() {
   const [hh, mm] = clampTime(profile.calendar?.time ?? "18:00")
     .split(":")
     .map(Number);
-  const time = clockTime(hh, mm);
+  const picked = clockTime(hh, mm);
+  // Reminders at the usual time (usualTime.ts): what was learned, and what that means for the time reminders come.
+  const usualIsOn = usualOn(profile);
+  const [now] = useState(() => Date.now());
+  const usual = useMemo(() => usualTimes(events, deviceTz(), now), [events, now]);
+  const learned = usualIsOn && usual.overall !== null;
+  const asClock = (hhmm: string) => {
+    const [h, m] = hhmm.split(":").map(Number);
+    return clockTime(h, m);
+  };
+  const time = learned ? asClock(reminderBefore(usual.overall!)) : picked;
+  const usualBlurb = !usualIsOn
+    ? t("msg.usualOff", { time: picked })
+    : learned
+      ? t("msg.usualOn", { time: asClock(shownStart(usual.overall!)) })
+      : usual.samples >= USUAL_MIN_STARTS
+        ? t("msg.usualScattered", { time: picked })
+        : t("msg.usualLearning", { time: picked });
   const pushOn = (k: MessageKind) => prefs.push[k] ?? DEFAULT_ON[k];
   const email = prefs.email;
   const emailOn = (k: MessageKind) => email?.kinds[k] ?? DEFAULT_ON[k];
@@ -155,6 +173,8 @@ export function MessageSettings() {
             quietTo: clockTime(8, 0),
           })}
         </p>
+
+        <Toggle id="usual-time" label={t("msg.usual")} blurb={usualBlurb} on={usualIsOn} onChange={(v) => save({ usualTime: v })} />
 
         <div>
           <h3 className="text-sm font-semibold">{t("msg.push")}</h3>

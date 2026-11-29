@@ -365,6 +365,10 @@ export const tr: FeaturesText = {
       name: "Haftayı geri kazan",
       body: "Haftalık hedefini kaçırdın mı? Serin sıfırlanmak zorunda değil: sonraki hafta hedefinden bir fazla antrenman, kaçan haftayı geri kazandırır. Kurtarılan hafta seriyi korur ama asla eklemez, dört haftada bir işe yarar ve Bugün ekranı, hâlâ vakit varken kaç antrenman gerektiğini söyler.",
     },
+    "usual-time": {
+      name: "Her zamanki saatinde hatırlatıcılar",
+      body: "Hatırlatıcılar, son sekiz haftada gerçekten başladığın saatlerden her gün için ayrı öğrenilen başlama saatinden 30 dakika önce gelir. Planladığın ya da ayırdığın saat yine önce gelir, Ayarlar › Hatırlatıcılar'daki bir anahtar seçtiğin saate döner.",
+    },
     "just-one-lift": {
       name: "Sadece 1 hareket ve akıllı alışkanlık destekleri",
       body: "Enerjinin düşük olduğu günlerde 1 ana hareketle (~10 dk) başla, ısınınca tek dokunuşla kalanını aç. Özet ekranında sonraki antrenmana söz ver; yakın ustalık yıldızları ve zirve tazelik pencereleri için bildirim al.",

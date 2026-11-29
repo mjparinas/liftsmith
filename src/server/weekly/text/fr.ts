@@ -551,7 +551,7 @@ export const emails: Record<string, Words> = {
       "Widget d'écran d'accueil : le choix du jour, votre objectif de la semaine, une note du coach et Démarrer ou Enregistrer la série.",
       "Une vignette dans les réglages rapides d'Android ; le centre de contrôle et Siri sur iPhone.",
       "Vos jours d'entraînement dans votre agenda.",
-      "Des rappels discrets les jours d'entraînement.",
+      "Des rappels discrets les jours d'entraînement, 30 minutes avant votre heure habituelle.",
       "Un nombre sur l'icône de l'app pour les messages, j'aime et demandes d'abonnement en attente.",
     ],
     dyk: "Enregistrer la série et +30 s sur l'écran verrouillé fonctionnent même app fermée.",

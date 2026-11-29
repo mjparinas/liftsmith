@@ -365,6 +365,10 @@ export const pt: FeaturesText = {
       name: "Recupere a semana",
       body: "Perdeu a meta da semana? Sua sequência não precisa zerar: um treino acima da sua meta na semana seguinte recupera a semana perdida. A semana recuperada mantém a sequência, mas nunca soma a ela, funciona uma vez a cada quatro semanas, e Hoje diz exatamente quantos treinos faltam enquanto ainda há tempo.",
     },
+    "usual-time": {
+      name: "Lembretes no seu horário de sempre",
+      body: "Os lembretes chegam 30 minutos antes do seu horário de costume, aprendido de quando você realmente treina nas últimas oito semanas, dia a dia. Um horário planejado ou confirmado continua valendo, e um botão em Ajustes › Lembretes volta ao horário que você escolheu.",
+    },
     "just-one-lift": {
       name: "Só 1 exercício e impulsos de hábito",
       body: "Em dias sem energia, comece com 1 exercício (~10 min) para manter a semana e abra o resto em um toque quando aquecer. Confirme seu próximo treino no resumo e receba lembretes de estrelas de domínio próximas e janelas de pico.",

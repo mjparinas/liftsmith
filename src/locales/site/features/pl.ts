@@ -365,6 +365,10 @@ export const pl: FeaturesText = {
       name: "Odrób tydzień",
       body: "Nie udało się osiągnąć celu tygodnia? Passa nie musi się zerować: jeden trening ponad cel w kolejnym tygodniu odrabia stracony tydzień. Odrobiony tydzień utrzymuje passę, ale nigdy jej nie wydłuża, działa raz na cztery tygodnie, a ekran Dziś mówi, ile treningów potrzeba, póki jest jeszcze czas.",
     },
+    "usual-time": {
+      name: "Przypomnienia o twojej zwykłej porze",
+      body: "Przypomnienia przychodzą 30 minut przed twoją zwykłą porą rozpoczęcia, ustaloną na podstawie prawdziwych treningów z ostatnich ośmiu tygodni, osobno dla każdego dnia tygodnia. Zaplanowana lub zarezerwowana godzina wciąż ma pierwszeństwo, a przełącznik w Ustawienia › Przypomnienia wraca do wybranej godziny.",
+    },
     "just-one-lift": {
       name: "Tylko 1 ćwiczenie i mądre impulsy nawyku",
       body: "W dni bez energii zacznij od 1 głównego ćwiczenia (~10 min), a po rozgrzewce rozwiń resztę jednym stuknięciem. Zaklep kolejny trening na podsumowaniu i dostawaj przypomnienia o bliskich gwiazdkach mistrzostwa i szczycie regeneracji.",
