@@ -86,6 +86,14 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         added: "2026-11-28",
       },
       {
+        id: "plan-my-week",
+        name: "Plan my week",
+        body: "Pick the days you'll train this week, a time for each and the gym, in a few taps. On those days your reminder comes at the time you picked and quotes your own plan back to you, and Today shows the week with what's done.",
+        tier: "free",
+        note: "Push reminders on Android and iPhone; on the web, the Monday email quotes the plan.",
+        added: "2026-11-29",
+      },
+      {
         id: "pick-weights",
         name: "Learns the lifts you like",
         body: "Popular lifts are picked most often. Star an exercise and it comes up far more; swap one away and it comes up less, fading over a few months.",

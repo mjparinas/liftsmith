@@ -312,6 +312,11 @@ export const de: FeaturesText = {
       name: "Nur 1 Übung und smarte Gewohnheits-Impulse",
       body: "An Tagen mit wenig Energie startest du mit 1 Hauptübung (~10 Min.) und entfaltest den Rest mit einem Tipp, sobald du warm bist. Lege deinen nächsten Termin am Ende fest und erhalte Hinweise auf nahe Meisterschaftssterne und Top-Erholungsfenster.",
     },
+    "plan-my-week": {
+      name: "Plane deine Woche",
+      body: "Wähle in wenigen Tippern die Trainingstage dieser Woche, eine Uhrzeit für jeden und das Studio. An diesen Tagen kommt deine Erinnerung zur gewählten Zeit und wiederholt deinen eigenen Plan, und Heute zeigt die Woche mit dem, was erledigt ist.",
+      note: "Push-Erinnerungen auf Android und iPhone; im Web wiederholt die Montags-E-Mail den Plan.",
+    },
     "routine-library": {
       name: "Routinen-Bibliothek",
       body: "Durchsuche Routinen, die andere veröffentlicht haben, nach Ziel, Stichwort und dem, was dein Studio hat, speichere eine mit einem Tippen und bewerte sie mit Sternen. Veröffentliche deine eigene aus ihrem Editor, mit oder ohne deinen Namen, und sie bekommt eine eigene Seite auf der Website. Nur Übungen und Sätze gehen raus, nie deine Gewichte oder Notizen.",

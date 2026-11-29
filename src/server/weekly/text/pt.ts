@@ -1191,4 +1191,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Nada disso sai de uma caixa, então cada cor, moldura e título tem um caminho certo: as séries que você registra.",
   },
+  "plan-my-week": {
+    title: "Planeje sua semana e ouça de volta",
+    intro: "Escolha os dias desta semana, um horário para cada um e a academia, e seus lembretes repetem o seu próprio plano.",
+    points: [
+      "Em Hoje, toque em Planejar minha semana. Ele começa pelos seus dias de treino, ou pelo plano da semana passada quando você tiver um.",
+      "Toque num dia para adicioná-lo e mude o horário com − e + de 15 em 15 minutos. Com mais de uma academia, escolha onde.",
+      'Num dia planejado o lembrete chega no horário escolhido: "Seu plano: 07:30 · Iron Works", com a semana como você escreveu.',
+      "Hoje mostra a semana com o que já foi feito, e Mudar abre o plano de novo. Os planos desta semana e da próxima ficam salvos.",
+    ],
+    dyk: "Uma semana mais leve tudo bem. O plano só repete o que você escolheu, e você pode mudar quando quiser.",
+  },
 };

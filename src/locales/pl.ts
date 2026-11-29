@@ -106,6 +106,7 @@ import * as progress from "./text/progress";
 import * as prt from "./text/prt";
 import * as pub from "./text/pub";
 import * as push from "./text/push";
+import * as pw from "./text/pw";
 import * as quest from "./text/quest";
 import * as quote from "./text/quote";
 import * as rarity from "./text/rarity";
@@ -219,6 +220,7 @@ export const pl: Partial<Record<MessageKey, Message>> = {
   ...gp.pl,
   ...gym.pl,
   ...hb.pl,
+  ...pw.pl,
   ...hr.pl,
   ...imp.pl,
   ...info.pl,

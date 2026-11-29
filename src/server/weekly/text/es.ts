@@ -1189,4 +1189,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Nada de esto sale de un cofre, así que cada color, marco y título tiene un camino seguro: las series que registras.",
   },
+  "plan-my-week": {
+    title: "Planifica tu semana y escúchala de vuelta",
+    intro: "Elige los días de esta semana, una hora para cada uno y el gimnasio, y tus recordatorios te repiten tu propio plan.",
+    points: [
+      "En Hoy, toca Planificar mi semana. Empieza con tus días de entrenamiento, o con el plan de la semana pasada cuando ya tengas uno.",
+      "Toca un día para añadirlo y mueve su hora con − y + de 15 en 15 minutos. Si tienes más de un gimnasio, elige dónde.",
+      'En un día planificado tu recordatorio llega a la hora que elegiste: "Tu plan: 07:30 en Iron Works", con la semana tal como la escribiste.',
+      "Hoy muestra la semana con lo hecho, y Cambiar vuelve a abrir el plan. Se guardan los planes de esta semana y la próxima.",
+    ],
+    dyk: "Una semana más ligera está bien. El plan solo repite lo que elegiste, y puedes cambiarlo cuando quieras.",
+  },
 };

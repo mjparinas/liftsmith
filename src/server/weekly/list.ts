@@ -209,6 +209,8 @@ export const WEEKLY: WeeklyEmail[] = [
   // New, 2026-11-27: lift mastery stars and the figure colours, share card frames and profile titles they unlock
   // (docs/decisions/lift-mastery.md).
   L("lift-mastery", "free", "achievements", { fresh: "2026-11-27" }),
+  // New, 2026-11-29: Plan my week, days, times and gym, with reminders that quote the plan (docs/decisions/week-plan.md).
+  L("plan-my-week", "free", "today", { fresh: "2026-11-29" }),
 ];
 
 /** Pro's prices, as the emails say them (docs/decisions/money.md). */

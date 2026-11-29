@@ -46,6 +46,12 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.41.0",
+    day: "2026-12-01",
+    headline: "Plan my week: pick your days, times and gym, and your reminders quote your own plan back to you",
+    changes: [{ id: "planWeek", kind: "new", icon: "calendar" }],
+  },
+  {
     version: "0.40.0",
     day: "2026-11-30",
     headline:

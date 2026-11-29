@@ -365,6 +365,11 @@ export const pl: FeaturesText = {
       name: "Tylko 1 ćwiczenie i mądre impulsy nawyku",
       body: "W dni bez energii zacznij od 1 głównego ćwiczenia (~10 min), a po rozgrzewce rozwiń resztę jednym stuknięciem. Zaklep kolejny trening na podsumowaniu i dostawaj przypomnienia o bliskich gwiazdkach mistrzostwa i szczycie regeneracji.",
     },
+    "plan-my-week": {
+      name: "Zaplanuj tydzień",
+      body: "W kilku dotknięciach wybierz dni treningu w tym tygodniu, godzinę dla każdego i siłownię. W te dni przypomnienie przychodzi o wybranej godzinie i powtarza twój własny plan, a Dziś pokazuje tydzień z tym, co już zrobione.",
+      note: "Powiadomienia push na Androidzie i iPhonie; w przeglądarce poniedziałkowy e-mail powtarza plan.",
+    },
     "routine-library": {
       name: "Biblioteka rutyn",
       body: "Szukaj rutyn opublikowanych przez innych według celu, słów i sprzętu na twojej siłowni, zapisz jedną jednym dotknięciem i oceń ją gwiazdkami. Opublikuj własną z jej edytora, z imieniem lub bez, a dostanie własną stronę w serwisie. Wychodzą tylko ćwiczenia i serie, nigdy twoje ciężary ani notatki.",
