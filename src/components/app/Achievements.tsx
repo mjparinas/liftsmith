@@ -570,8 +570,8 @@ export function Achievements() {
         <StreakCard g={g} />
       </Section>
       <Section title={t("awards.badges")} info="badges">
-        {/* Chips keep their width and the row scrolls: German's long words otherwise squeezed them a letter a line. */}
-        <div className="-mx-1 mb-3 flex gap-2 overflow-x-auto px-1 pb-1 *:shrink-0">
+        {/* Wrap rather than squeeze long category names. */}
+        <div className="-mx-1 mb-3 flex flex-wrap gap-2 px-1 pb-1">
           {FILTERS.map((f) => (
             <Chip key={f} active={filter === f} onClick={() => setFilter(f)}>
               {f === "next"
