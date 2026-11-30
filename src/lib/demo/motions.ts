@@ -1659,11 +1659,7 @@ function stackFloorCables(oneLeg: boolean, stackAt: [number, number], travel = S
   const [sx, sz] = stackAt;
   const ay = stackAttachY();
   if (oneLeg) {
-    return [
-      cable("ankleR", "ankleFloorR"),
-      cable("ankleFloorR", V(sx, 0.02, sz)),
-      cable(V(sx, 0.02, sz), V(sx, ay, sz), travel),
-    ];
+    return [cable("ankleR", "ankleFloorR"), cable("ankleFloorR", V(sx, 0.02, sz)), cable(V(sx, 0.02, sz), V(sx, ay, sz), travel)];
   }
   return [
     cable("ankleL", "ankleFloorL"),
