@@ -55,12 +55,12 @@ if (!umd.includes("export { createPiperPhonemize }")) {
   copyNewer(join(phDir, "piper_phonemize.js"), join(phDir, "piper_phonemize.mjs"));
 }
 
-// ONNX Runtime WASM (onnxruntime-web), pointed at by piperAmy.ts. Single-thread only: Capacitor
-// WebViews rarely expose SharedArrayBuffer, and the threaded builds add tens of megabytes.
+// ONNX Runtime WASM (onnxruntime-web), pointed at by piperAmy.ts. From 1.19 the package only ships
+// the simd-threaded pair; piperAmy.ts sets numThreads = 1 so WebViews without SharedArrayBuffer
+// still run (no workers), and we avoid the larger jsep/asyncify variants.
 const ortPkg = join(root, "node_modules", "onnxruntime-web", "dist");
-for (const f of ["ort-wasm.wasm", "ort-wasm-simd.wasm"]) {
-  const from = join(ortPkg, f);
-  if (existsSync(from)) copyNewer(from, join(onnxDir, f));
+for (const f of ["ort-wasm-simd-threaded.mjs", "ort-wasm-simd-threaded.wasm"]) {
+  copyNewer(join(ortPkg, f), join(onnxDir, f));
 }
 
 writeFileSync(
