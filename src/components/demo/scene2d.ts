@@ -190,8 +190,9 @@ export function createScene2D(canvas: HTMLCanvasElement): Scene {
       if (load === "wheel") ring([mid[0], 0.1, mid[2]], 0.09, "z");
       const discs = poleDiscs(f.s.loading, f.s.unit);
       for (const p of f.motion.props?.(f.body) ?? []) {
-        const prop = discs !== null && p.kind === "pole" ? { ...p, plates: discs, plate: undefined } : p;
-        drawProp(prop, J, line);
+        // machine levers set plate: 0 — never paint the lifter's bar plates on them
+        const prop = discs !== null && p.kind === "pole" && p.plate !== 0 ? { ...p, plates: discs, plate: undefined } : p;
+        drawProp(prop, J, line, f.d);
       }
       ctx.stroke();
 
@@ -232,16 +233,17 @@ export function createScene2D(canvas: HTMLCanvasElement): Scene {
   };
 }
 
-function drawProp(p: Prop, J: Joints, line: (a: Vec, b: Vec) => void) {
+function drawProp(p: Prop, J: Joints, line: (a: Vec, b: Vec) => void, d = 0) {
   if (p.kind === "box") {
     const [sx, sy, sz] = [p.size[0] / 2, p.size[1] / 2, p.size[2] / 2];
     const t = ((p.tilt ?? 0) * Math.PI) / 180,
       c = Math.cos(t),
       s = Math.sin(t);
     const o = p.follow ? anchorAt(J, p.follow) : [0, 0, 0];
+    const lift = (p.rise ?? 0) * d;
     const pt = (x: number, y: number, z: number): Vec => [
       o[0] + p.at[0] + x * c - y * s,
-      o[1] + p.at[1] + x * s + y * c,
+      o[1] + p.at[1] + lift + x * s + y * c,
       o[2] + p.at[2] + z,
     ];
     const v = [-1, 1];
@@ -263,7 +265,10 @@ function drawProp(p: Prop, J: Joints, line: (a: Vec, b: Vec) => void) {
   } else if (p.kind === "rope") {
     const pts = ropePoints(p, J);
     for (let i = 1; i < pts.length; i++) line(pts[i - 1]!, pts[i]!);
-  } else line(anchorAt(J, p.from), anchorAt(J, p.to));
+  } else {
+    const to = anchorAt(J, p.to);
+    line(anchorAt(J, p.from), p.riseTo ? [to[0], to[1] + p.riseTo * d, to[2]] : to);
+  }
 }
 
 const cross3 = (a: Vec, b: Vec): Vec => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];

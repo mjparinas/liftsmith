@@ -85,7 +85,13 @@ function torsoPad(B: Body, hip: Vec, lean: number, where: "back" | "front" = "ba
 }
 const boxP = (x: number, top: number, w = 0.45, d = 0.4): Prop => ({ kind: "box", at: V(x, top / 2), size: V(d, top, w) });
 const rail = (at: Vec, length: number, axis: "x" | "y" | "z" = "z"): Prop => ({ kind: "rail", at, length, axis });
-const cable = (from: Anchor, to: Anchor = "hands"): Prop => ({ kind: "cable", from, to });
+const cable = (from: Anchor, to: Anchor = "hands", riseTo?: number): Prop =>
+  riseTo !== undefined ? { kind: "cable", from, to, riseTo } : { kind: "cable", from, to };
+
+/** How far a selectorized stack's plates travel at the top of a rep (demo metres). */
+const STACK_TRAVEL = 0.3;
+/** Index of the first plate that rises (plates below stay put, like a pin). */
+const STACK_PIN = 3;
 
 /** Seated: hips on a seat of height `seat`, feet on the floor in front. */
 function seated(B: Body, seat = 0.45, lean = -8) {
@@ -608,12 +614,17 @@ function onMachine(m: Motion, pivot: (B: Body, p: Pose, sgn: number) => Vec, o: 
       const p0 = m.pose(B, 0);
       const lever = (sgn: number, to: "handL" | "handR"): Prop => ({ kind: "pole", from: pivot(B, p0, sgn), to, past: 0.07, plate: 0 });
       const back = Math.min(p0.hip[0], p0.sh[0]) - 0.45;
+      const sx = back - 0.2;
+      const ay = stackAttachY();
       return [
         ...(m.props?.(B) ?? []).filter((q) => q.kind !== "cable"),
         rail(V(back, 0.85, -0.42), 1.7, "y"),
         rail(V(back, 0.85, 0.42), 1.7, "y"),
         rail(V(back, 1.7, 0), 0.84, "z"),
-        { kind: "box", at: V(back - 0.2, 0.55, 0), size: V(0.22, 1.1, 0.34) },
+        // weight stack behind the seat; plates rise with the press (not the lifter's prescribed kg)
+        ...weightStack(sx, 0),
+        cable(V(back, 0.12, 0), V(sx, 0.02, 0)),
+        cable(V(sx, 0.02, 0), V(sx, ay, 0), STACK_TRAVEL),
         ...(o.oneArm ? [] : [lever(-1, "handL")]),
         lever(1, "handR"),
       ];
@@ -1042,9 +1053,19 @@ function chestSupportedRow(o: { load?: "dumbbell" | "handle" | "seal" } = {}): M
       };
     },
     props: (B) => {
-      if (!seal) return [torsoPad(B, V(0, 0.68), 60, "front"), bench(-0.25, 0.2, 0.6, 0.3)];
-      const top = reach(B) * 0.97 + 0.12;
-      return [bench(-1.6, 0.25, top, 0.32)];
+      if (seal) {
+        const top = reach(B) * 0.97 + 0.12;
+        return [bench(-1.6, 0.25, top, 0.32)];
+      }
+      const p: Prop[] = [torsoPad(B, V(0, 0.68), 60, "front"), bench(-0.25, 0.2, 0.6, 0.3)];
+      // machine chest-supported row: rising stack behind the pad
+      if (o.load === "handle") {
+        const sx = -0.85,
+          sz = 0;
+        const ay = stackAttachY();
+        p.push(...weightStack(sx, sz), cable(V(-0.4, 0.5, 0), V(sx, 0.02, sz)), cable(V(sx, 0.02, sz), V(sx, ay, sz), STACK_TRAVEL));
+      }
+      return p;
     },
   };
 }
@@ -1072,7 +1093,20 @@ function seatedRow(): Motion {
         headBlend: 0.8,
       };
     },
-    props: () => [bench(-0.35, 0.25, 0.35, 0.3), pad(V(0.72, 0.25), 0.4, 70, 0.5), cable(V(1.05, 0.4), "hands")],
+    props: () => {
+      const sx = 1.35,
+        sz = 0;
+      const ay = stackAttachY();
+      return [
+        bench(-0.35, 0.25, 0.35, 0.3),
+        pad(V(0.72, 0.25), 0.4, 70, 0.5),
+        cable(V(1.05, 0.4), "hands"),
+        // low pulley into the stack on the floor; the stack rises as the handle comes in
+        cable(V(1.05, 0.4), V(sx, 0.02, sz)),
+        cable(V(sx, 0.02, sz), V(sx, ay, sz), STACK_TRAVEL),
+        ...weightStack(sx, sz),
+      ];
+    },
   };
 }
 
@@ -1100,8 +1134,31 @@ function pulldown(o: { straightArm?: boolean } = {}): Motion {
       return { hip, sh, ankle, kneePole, hand: V(p[0], p[1], 0.32), elbowPole: V(-0.3, -1, 1), headBlend: 0.6 };
     },
     props: o.straightArm
-      ? () => [cable(V(1.0, 2.3), "hands")]
-      : (B) => [...seatProps(-12, false)(B), pad(V(0.28, 0.72), 0.12, 0, 0.5), cable(V(0.1, 2.5), "hands")],
+      ? () => {
+          const sx = 1.35,
+            sz = 0;
+          const ay = stackAttachY();
+          // high pulley; cable down the stack as the arms pull
+          return [
+            cable(V(1.0, 2.3), "hands"),
+            cable(V(1.0, 2.3), V(sx, ay + STACK_TRAVEL + 0.15, sz)),
+            cable(V(sx, ay + STACK_TRAVEL + 0.15, sz), V(sx, ay, sz), STACK_TRAVEL),
+            ...weightStack(sx, sz),
+          ];
+        }
+      : (B) => {
+          const sx = -0.55,
+            sz = 0;
+          const ay = stackAttachY();
+          return [
+            ...seatProps(-12, false)(B),
+            pad(V(0.28, 0.72), 0.12, 0, 0.5),
+            cable(V(0.1, 2.5), "hands"),
+            cable(V(0.1, 2.5), V(sx, ay + STACK_TRAVEL + 0.15, sz)),
+            cable(V(sx, ay + STACK_TRAVEL + 0.15, sz), V(sx, ay, sz), STACK_TRAVEL),
+            ...weightStack(sx, sz),
+          ];
+        },
   };
 }
 
@@ -1562,34 +1619,92 @@ function cossack(): Motion {
 
 /**
  * A selectorized machine's weight stack: two guide rods and a column of plates, standing on the floor at
- * `x`, `z`. Leg curls and extensions had no stack, so they looked like sitting on a box with nothing to
- * lift (Melvin, 2026-11-25: "the 3D models on the leg curls currently doesn't show weights").
+ * `x`, `z`. Plates above the pin rise with the rep (`rise`), so the stack moves with the lifter — never
+ * sized to the prescribed weight (Melvin, 2026-11-25: "the 3D models on the leg curls currently doesn't
+ * show weights"; 2026-11-30: weights should move with the legs).
  */
-function weightStack(x: number, z: number, plates = 9): Prop[] {
+function weightStack(x: number, z: number, plates = 9, travel = STACK_TRAVEL): Prop[] {
   const t = 0.045,
     gap = 0.012,
     base = 0.08;
   const top = base + plates * (t + gap);
+  const guide = top + travel + 0.15;
   return [
-    rail(V(x, (top + 0.35) / 2, z - 0.09), top + 0.35, "y"),
-    rail(V(x, (top + 0.35) / 2, z + 0.09), top + 0.35, "y"),
-    rail(V(x, top + 0.35, z), 0.3, "z"),
+    rail(V(x, guide / 2, z - 0.09), guide, "y"),
+    rail(V(x, guide / 2, z + 0.09), guide, "y"),
+    rail(V(x, guide, z), 0.3, "z"),
     ...Array.from({ length: plates }, (_, i): Prop => ({
       kind: "box",
       at: V(x, base + t / 2 + i * (t + gap), z),
       size: V(0.16, t, 0.28),
       steel: true,
+      rise: i >= STACK_PIN ? travel : undefined,
     })),
   ];
 }
 
-/** The machine side of a leg curl or extension: a lever from the knee's pivot to a roller pad at the ankles, and the stack. */
-function legLever(pivot: Vec, oneLeg: boolean, roller: Vec, stackAt: [number, number]): Prop[] {
+/** Rest height of the cable's attachment on the rising plates (mid of the first plate above the pin). */
+function stackAttachY(): number {
+  const t = 0.045,
+    gap = 0.012,
+    base = 0.08;
+  return base + (STACK_PIN + 0.5) * (t + gap);
+}
+
+/**
+ * Cables from the ankles straight down to the floor, along under the machine to the stack, then up to
+ * the rising pin — not diagonally through the air (Melvin, 2026-11-30).
+ */
+function stackFloorCables(oneLeg: boolean, stackAt: [number, number], travel = STACK_TRAVEL): Prop[] {
+  const [sx, sz] = stackAt;
+  const ay = stackAttachY();
+  if (oneLeg) {
+    return [
+      cable("ankleR", "ankleFloorR"),
+      cable("ankleFloorR", V(sx, 0.02, sz)),
+      cable(V(sx, 0.02, sz), V(sx, ay, sz), travel),
+    ];
+  }
   return [
-    { kind: "pole", from: V(pivot[0], pivot[1], 0.3), to: oneLeg ? "ankleR" : "ankles", past: 0.12, plate: 0 },
+    cable("ankleL", "ankleFloorL"),
+    cable("ankleR", "ankleFloorR"),
+    cable("ankleFloorL", V(sx, 0.02, sz - 0.06)),
+    cable("ankleFloorR", V(sx, 0.02, sz + 0.06)),
+    cable(V(sx, 0.02, sz - 0.06), V(sx, ay, sz - 0.06), travel),
+    cable(V(sx, 0.02, sz + 0.06), V(sx, ay, sz + 0.06), travel),
+  ];
+}
+
+/**
+ * The machine side of a leg curl or extension: a roller pad at the ankles, cables under the floor to the
+ * weight stack, and the stack itself rising with the curl or extension.
+ */
+function legLever(_pivot: Vec, oneLeg: boolean, roller: Vec, stackAt: [number, number]): Prop[] {
+  return [
     { kind: "box", at: roller, size: V(0.09, 0.09, oneLeg ? 0.22 : 0.44), follow: oneLeg ? "ankleR" : "ankles" },
+    ...stackFloorCables(oneLeg, stackAt),
     ...weightStack(stackAt[0], stackAt[1]),
   ];
+}
+
+/**
+ * Add a rising weight stack beside a selectorized machine that didn't draw one yet. The cable runs under
+ * the floor to the pin so the stack lifts with the rep, never sized to the lifter's kg.
+ */
+function withStack(m: Motion, at: [number, number] = [-0.55, 0]): Motion {
+  return {
+    ...m,
+    props: (B) => {
+      const [sx, sz] = at;
+      const ay = stackAttachY();
+      return [
+        ...(m.props?.(B) ?? []),
+        ...weightStack(sx, sz),
+        cable(V(sx + 0.4, 0.35, sz), V(sx, 0.02, sz)),
+        cable(V(sx, 0.02, sz), V(sx, ay, sz), STACK_TRAVEL),
+      ];
+    },
+  };
 }
 
 /**
@@ -1748,7 +1863,19 @@ function calfRaise(o: { single?: boolean; machine?: boolean; step?: boolean; loa
     props: () => {
       const p: Prop[] = [];
       if (o.step) p.push({ kind: "box", at: V(0.1, 0.075), size: V(0.25, 0.15, 0.6) });
-      if (o.machine) p.push(pad(V(0, 1.55, 0), 0.25, 0, 0.6), rail(V(-0.15, 1.0, -0.4), 2.0, "y"), rail(V(-0.15, 1.0, 0.4), 2.0, "y"));
+      if (o.machine) {
+        const sx = -0.55,
+          sz = 0;
+        const ay = stackAttachY();
+        p.push(
+          pad(V(0, 1.55, 0), 0.25, 0, 0.6),
+          rail(V(-0.15, 1.0, -0.4), 2.0, "y"),
+          rail(V(-0.15, 1.0, 0.4), 2.0, "y"),
+          cable(V(-0.15, 1.55, 0), V(sx, ay + STACK_TRAVEL + 0.15, sz)),
+          cable(V(sx, ay + STACK_TRAVEL + 0.15, sz), V(sx, ay, sz), STACK_TRAVEL),
+          ...weightStack(sx, sz),
+        );
+      }
       return p;
     },
   };
@@ -4593,7 +4720,19 @@ function seatedHip(o: { out: boolean; band?: boolean }): Motion {
         headBlend: 1,
       };
     },
-    props: o.band ? (B) => [...seatProps(-8, false)(B), cable("kneeL", "kneeR")] : seatProps(-8),
+    props: o.band
+      ? (B) => [...seatProps(-8, false)(B), cable("kneeL", "kneeR")]
+      : (B) => {
+          const sx = -0.55,
+            sz = 0.55;
+          const ay = stackAttachY();
+          return [
+            ...seatProps(-8)(B),
+            ...weightStack(sx, sz),
+            cable(V(0.1, 0.45, 0.35), V(sx, 0.02, sz)),
+            cable(V(sx, 0.02, sz), V(sx, ay, sz), STACK_TRAVEL),
+          ];
+        },
   };
 }
 
@@ -5701,19 +5840,22 @@ function chestPass(): Motion {
 
 /** Seated dip machine: sitting tall, handles beside the ribs pressed down until the arms are straight. */
 function seatedDip(): Motion {
-  return {
-    phases: TEMPO.liftFirst("Press down · 1s", "Return · 2s", "Elbows bent", "Lockout"),
-    load: "handle",
-    grip: 0.3,
-    pose(B, d) {
-      const { hip, sh, ankle, kneePole } = seated(B, 0.45, -4);
-      const top = V(sh[0] - 0.02, sh[1] - 0.12);
-      const bottom = V(sh[0] + 0.02, sh[1] - reach(B) * 0.94);
-      const h = lerpV(top, bottom, ease(d));
-      return { hip, sh, ankle, kneePole, hand: V(h[0], h[1], B.shW + 0.1), elbowPole: V(-1, 0.2, 0.3), headBlend: 0.9 };
+  return withStack(
+    {
+      phases: TEMPO.liftFirst("Press down · 1s", "Return · 2s", "Elbows bent", "Lockout"),
+      load: "handle",
+      grip: 0.3,
+      pose(B, d) {
+        const { hip, sh, ankle, kneePole } = seated(B, 0.45, -4);
+        const top = V(sh[0] - 0.02, sh[1] - 0.12);
+        const bottom = V(sh[0] + 0.02, sh[1] - reach(B) * 0.94);
+        const h = lerpV(top, bottom, ease(d));
+        return { hip, sh, ankle, kneePole, hand: V(h[0], h[1], B.shW + 0.1), elbowPole: V(-1, 0.2, 0.3), headBlend: 0.9 };
+      },
+      props: seatProps(-4),
     },
-    props: seatProps(-4),
-  };
+    [-0.55, 0],
+  );
 }
 
 /** Heel slides: lying face up, knees bent, one heel sliding out until the leg is straight, then the other. */
@@ -6749,7 +6891,7 @@ const MOTIONS: Record<string, () => Motion> = {
   "db-incline-press": () => benchPress({ load: "dumbbell", incline: 30 }),
   "db-fly": () => fly({ posture: "supine", from: 6, to: 78, load: "dumbbell", first: "lower" }),
   "machine-chest-press": () => onMachine(machinePress(), (B, p, sgn) => V(p.sh[0] - 0.15, p.sh[1] + 0.75, sgn * 0.32)),
-  "pec-deck": () => fly({ posture: "seated", from: 82, to: 10, load: "handle", first: "lift" }),
+  "pec-deck": () => withStack(fly({ posture: "seated", from: 82, to: 10, load: "handle", first: "lift" })),
   "cable-fly": () => fly({ posture: "standing", from: 78, to: 8, load: "handle", first: "lift", cable: "high" }),
   "push-up": () => pushUp({}),
   "incline-push-up": () => pushUp({ hands: 0.45 }),
@@ -6767,7 +6909,7 @@ const MOTIONS: Record<string, () => Motion> = {
   "cable-lateral-raise": () => fly({ posture: "standing", from: 8, to: 84, load: "handle", first: "lift", cable: "side", oneArm: true }),
   "band-lateral-raise": () => fly({ posture: "standing", from: 8, to: 82, load: "none", first: "lift", cable: "low" }),
   "rear-delt-fly": () => fly({ posture: "bent", from: 5, to: 80, load: "dumbbell", first: "lift" }),
-  "reverse-pec-deck": () => fly({ posture: "facePad", from: 12, to: 88, load: "handle", first: "lift" }),
+  "reverse-pec-deck": () => withStack(fly({ posture: "facePad", from: 12, to: 88, load: "handle", first: "lift" }), [0.55, 0]),
   "face-pull": facePull,
   "band-pull-apart": () => ({
     ...fly({ posture: "standing", from: 10, to: 86, load: "none", first: "lift" }),
@@ -6953,7 +7095,7 @@ const MOTIONS: Record<string, () => Motion> = {
   "rope-pushdown": () => pushdown({}),
   "cable-hammer-curl": () => curl({ load: "handle", grip: 0.14, cable: "low" }),
   "preacher-curl": () => curl({ load: "barbell", grip: 0.17, posture: "seatedThighs" }),
-  "machine-preacher-curl": () => curl({ load: "handle", grip: 0.17, posture: "seatedThighs" }),
+  "machine-preacher-curl": () => withStack(curl({ load: "handle", grip: 0.17, posture: "seatedThighs" })),
   "hip-abduction": () => seatedHip({ out: true }),
   "hip-adduction": () => seatedHip({ out: false }),
   "seated-leg-curl": () => kneeMachine({ extend: false }),
@@ -7164,7 +7306,7 @@ const MOTIONS: Record<string, () => Motion> = {
   "band-wrist-extension": () => curl({ load: "none", posture: "seatedThighs" }),
   "kb-hammer-curl": () => curl({ load: "kettlebell", grip: 0.2 }),
   "bodyweight-curl": () => leanRow({ angle: 32, handY: 0.95 }),
-  "machine-curl": () => curl({ load: "handle", grip: 0.17, posture: "seatedThighs" }),
+  "machine-curl": () => withStack(curl({ load: "handle", grip: 0.17, posture: "seatedThighs" })),
   "goblet-box-squat": () => squat({ hold: "goblet", load: "dumbbell", holdKind: "centre", box: true, depth: 0.9 }),
   "tempo-squat": () => squat({ hold: "back" }),
   "pin-squat": () => squat({ hold: "back" }),
@@ -7303,8 +7445,8 @@ const MOTIONS: Record<string, () => Motion> = {
   "prone-w-raise": superman,
   "prone-y-raise": superman,
   "incline-t-raise": () => fly({ posture: "facePad", from: 12, to: 88, load: "dumbbell", first: "lift" }),
-  "single-arm-pec-deck": () => fly({ posture: "seated", from: 82, to: 10, load: "handle", first: "lift" }),
-  "single-arm-reverse-pec-deck": () => fly({ posture: "facePad", from: 12, to: 88, load: "handle", first: "lift" }),
+  "single-arm-pec-deck": () => withStack(fly({ posture: "seated", from: 82, to: 10, load: "handle", first: "lift" })),
+  "single-arm-reverse-pec-deck": () => withStack(fly({ posture: "facePad", from: 12, to: 88, load: "handle", first: "lift" }), [0.55, 0]),
   "deficit-pike-push-up": () => pikePushUp({ deficit: 0.15 }),
   "med-ball-push-up": () => pushUp({ width: 0.08, close: true, hands: 0.2, ball: true }),
   "med-ball-chest-pass": chestPass,

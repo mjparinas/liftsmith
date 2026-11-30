@@ -309,16 +309,33 @@ export type Load = "barbell" | "trapbar" | "dumbbell" | "kettlebell" | "ball" | 
 /** Which hands hold the load, or "feet": one dumbbell squeezed between the feet (dumbbell leg curls). */
 export type Hold = "each" | "centre" | "R" | "feet";
 
-/** A joint name, the midpoint of the hands ("hands"), a point just off the upper back ("upperBack", where a band wraps), or a fixed point. */
-export type Anchor = Vec | "hands" | "ankles" | "handL" | "handR" | "ankleL" | "ankleR" | "kneeL" | "kneeR" | "hipC" | "neck" | "upperBack";
+/** A joint name, the midpoint of the hands ("hands"), a point just off the upper back ("upperBack", where a band wraps), the floor under an ankle, or a fixed point. */
+export type Anchor =
+  | Vec
+  | "hands"
+  | "ankles"
+  | "handL"
+  | "handR"
+  | "ankleL"
+  | "ankleR"
+  | "ankleFloorL"
+  | "ankleFloorR"
+  | "ankleFloor"
+  | "kneeL"
+  | "kneeR"
+  | "hipC"
+  | "neck"
+  | "upperBack";
 
 /** Scenery drawn around the figure, in the figure's own frame. */
 export type Prop =
   // centre (offset from `follow` when set), full size, tilt about z (degrees); `steel` draws it as bright as the
-  // bars and plates (a weight stack's plates) instead of as dim furniture
-  | { kind: "box"; at: Vec; size: Vec; tilt?: number; follow?: Anchor; steel?: boolean }
+  // bars and plates (a weight stack's plates) instead of as dim furniture; `rise` lifts the box by that many
+  // metres at the end of a rep (weight-stack plates), driven by the pose's d
+  | { kind: "box"; at: Vec; size: Vec; tilt?: number; follow?: Anchor; steel?: boolean; rise?: number }
   | { kind: "rail"; at: Vec; length: number; axis?: "x" | "y" | "z" } // pull-up bar, dip bars, smith rails
-  | { kind: "cable"; from: Anchor; to: Anchor } // pulley cable or band, follows the joints
+  // pulley cable or band; `riseTo` lifts the `to` end with the weight stack (metres at d = 1)
+  | { kind: "cable"; from: Anchor; to: Anchor; riseTo?: number }
   | PoleProp
   | RopeProp;
 
@@ -622,6 +639,13 @@ export function anchorAt(J: Joints, a: Anchor): Vec {
   if (typeof a !== "string") return a;
   if (a === "hands") return lerpV(J.handL, J.handR, 0.5);
   if (a === "ankles") return lerpV(J.ankleL, J.ankleR, 0.5);
+  // straight down to the floor under the ankles (machine cables that run under the stack)
+  if (a === "ankleFloorL") return [J.ankleL[0], 0.02, J.ankleL[2]];
+  if (a === "ankleFloorR") return [J.ankleR[0], 0.02, J.ankleR[2]];
+  if (a === "ankleFloor") {
+    const m = lerpV(J.ankleL, J.ankleR, 0.5);
+    return [m[0], 0.02, m[2]];
+  }
   if (a === "upperBack") {
     // off the shoulder blades, on the side away from the chest
     const ux = J.shC[0] - J.hipC[0],
