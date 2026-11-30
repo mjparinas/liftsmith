@@ -73,6 +73,7 @@ export async function figureStill(o: StillOptions): Promise<HTMLCanvasElement | 
     scene.resize(o.width, o.height, 1);
     scene.draw({
       J,
+      d,
       effort: 1,
       cam: { yaw: VIEW_YAW.three, pitch: 8, target: box.centre, distance: (box.size * 2.45) / Math.min(1, aspect * 1.15), aspect },
       s,

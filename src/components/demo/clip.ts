@@ -85,6 +85,7 @@ export async function figureClip(o: {
     }
     scene.draw({
       J,
+      d,
       effort,
       cam: {
         yaw: VIEW_YAW.three + turn,
