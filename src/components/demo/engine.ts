@@ -110,6 +110,8 @@ export interface MeshBuf {
 
 export interface Frame {
   J: Joints;
+  /** Pose progress through the rep (0 start, 1 the far end); drives weight-stack rise. */
+  d: number;
   effort: number;
   cam: Camera;
   s: DemoSettings;
@@ -329,6 +331,7 @@ export function startLoop(
       lastTurn = place.yaw(smp.d);
       scene.draw({
         J,
+        d: smp.d,
         effort: smp.effort,
         cam: { yaw, pitch, target: frameBox.centre, distance, aspect },
         s,

@@ -295,7 +295,8 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
   const withPoleLoad = (props: Prop[], f: Frame): Prop[] => {
     const discs = poleDiscs(f.s.loading, f.s.unit);
     if (discs === null) return props;
-    return props.map((p) => (p.kind === "pole" ? { ...p, plates: discs, plate: undefined } : p));
+    // machine levers set plate: 0 — never paint the lifter's bar plates on them
+    return props.map((p) => (p.kind === "pole" && p.plate !== 0 ? { ...p, plates: discs, plate: undefined } : p));
   };
   const makeDumbbell = () => {
     const g = new Group();
@@ -335,8 +336,9 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
   // props and cables (rebuilt when the exercise changes)
   const propGroup = new Group();
   fig.add(propGroup);
-  let cables: { line: LineSegments; from: Anchor; to: Anchor }[] = [];
+  let cables: { line: LineSegments; from: Anchor; to: Anchor; riseTo: number }[] = [];
   let followers: { obj: LineSegments; at: Vec; follow: Anchor }[] = [];
+  let risers: { obj: LineSegments; at: Vec; rise: number }[] = [];
   let ropes: { line: LineSegments; p: RopeProp }[] = [];
   let poles: { line: LineSegments; p: PoleProp }[] = [];
   const ROPE_N = 32;
@@ -347,6 +349,7 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
     }
     cables = [];
     followers = [];
+    risers = [];
     ropes = [];
     poles = [];
     for (const p of props) {
@@ -356,6 +359,7 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
         e.rotation.z = ((p.tilt ?? 0) * Math.PI) / 180;
         propGroup.add(e);
         if (p.follow) followers.push({ obj: e, at: p.at, follow: p.follow });
+        if (p.rise) risers.push({ obj: e, at: p.at, rise: p.rise });
       } else if (p.kind === "rail") {
         const g = new CylinderGeometry(0.016, 0.016, p.length, 8, 1, true);
         if (p.axis === "x") g.rotateZ(Math.PI / 2);
@@ -384,7 +388,7 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
         const line = new LineSegments(g, steelMat);
         line.frustumCulled = false;
         propGroup.add(line);
-        cables.push({ line, from: p.from, to: p.to });
+        cables.push({ line, from: p.from, to: p.to, riseTo: p.riseTo ?? 0 });
       }
     }
   };
@@ -682,7 +686,8 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
       for (const c of cables) {
         const a = c.line.geometry.attributes.position.array as Float32Array;
         a.set(anchorAt(J, c.from), 0);
-        a.set(anchorAt(J, c.to), 3);
+        const to = anchorAt(J, c.to);
+        a.set(c.riseTo ? [to[0], to[1] + c.riseTo * f.d, to[2]] : to, 3);
         c.line.geometry.attributes.position.needsUpdate = true;
       }
       for (const r of ropes) {
@@ -705,6 +710,9 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
       for (const fl of followers) {
         const p = anchorAt(J, fl.follow);
         fl.obj.position.set(p[0] + fl.at[0], p[1] + fl.at[1], p[2] + fl.at[2]);
+      }
+      for (const r of risers) {
+        r.obj.position.set(r.at[0], r.at[1] + r.rise * f.d, r.at[2]);
       }
       heart.visible = !!f.heart;
       if (f.heart) {

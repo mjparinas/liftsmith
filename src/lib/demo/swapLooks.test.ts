@@ -805,7 +805,7 @@ describe("kneeling, seated and chest-down moves, and machines", () => {
   });
   it("shows the weight on every leg curl and extension, lying face down where the curl is done lying", () => {
     // Melvin, 2026-11-25: "the 3D models on the leg curls currently doesn't show weights"
-    const stack = (id: string) => props(id).filter((p) => p.kind === "box" && p.size[1] < 0.06).length;
+    const stack = (id: string) => props(id).filter((p) => p.kind === "box" && p.size[1] < 0.06);
     for (const id of [
       "lying-leg-curl",
       "single-leg-curl",
@@ -814,9 +814,23 @@ describe("kneeling, seated and chest-down moves, and machines", () => {
       "leg-extension",
       "single-leg-extension",
     ]) {
-      expect(stack(id), id).toBeGreaterThanOrEqual(6); // the plates of the stack
-      const lever = props(id).find((p) => p.kind === "pole");
-      expect(lever && lever.kind === "pole" && lever.to, id).toMatch(/^ankle/);
+      expect(stack(id).length, id).toBeGreaterThanOrEqual(6); // the plates of the stack
+      // plates above the pin rise with the curl (decorative travel, not the lifter's kg)
+      expect(
+        stack(id).some((p) => p.kind === "box" && !!p.rise),
+        id,
+      ).toBe(true);
+      // cables run down to the floor then under to the stack — no lever pole through the air
+      expect(
+        props(id).some((p) => p.kind === "pole"),
+        id,
+      ).toBe(false);
+      const floor = cables(id).filter((c) => c.kind === "cable" && typeof c.to === "string" && c.to.startsWith("ankleFloor"));
+      expect(floor.length, id).toBeGreaterThanOrEqual(1);
+      expect(
+        cables(id).some((c) => c.kind === "cable" && !!c.riseTo),
+        id,
+      ).toBe(true);
     }
     for (const id of ["lying-leg-curl", "single-leg-curl", "db-lying-leg-curl", "band-leg-curl"]) {
       const j = at(id);
@@ -828,5 +842,34 @@ describe("kneeling, seated and chest-down moves, and machines", () => {
     // one leg works, the other stays put
     for (const id of ["single-leg-curl", "single-leg-seated-leg-curl", "single-leg-extension"])
       expect(Math.abs(at(id, 1).ankleL[1] - at(id, 0).ankleL[1]), id).toBeLessThan(0.01);
+  });
+  it("shows a rising weight stack on selectorized machines", () => {
+    // Melvin, 2026-11-30: weights move up with the person on every machine animation
+    const rising = (id: string) => props(id).filter((p) => p.kind === "box" && p.rise);
+    for (const id of [
+      "machine-chest-press",
+      "machine-shoulder-press",
+      "incline-machine-press",
+      "machine-lateral-raise",
+      "single-arm-shoulder-press-machine",
+      "lat-pulldown",
+      "seated-cable-row",
+      "standing-calf-raise",
+      "pec-deck",
+      "reverse-pec-deck",
+      "machine-row",
+      "machine-high-row",
+      "machine-curl",
+      "machine-preacher-curl",
+      "hip-abduction",
+      "hip-adduction",
+      "seated-dip-machine",
+    ]) {
+      expect(rising(id).length, id).toBeGreaterThanOrEqual(3);
+      expect(
+        cables(id).some((c) => c.kind === "cable" && !!c.riseTo),
+        id,
+      ).toBe(true);
+    }
   });
 });
