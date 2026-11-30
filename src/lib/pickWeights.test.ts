@@ -10,6 +10,8 @@ import {
   BASE_FRESH,
   buildWeights,
   CACHE_KEY,
+  CLASSIC,
+  CLASSIC_BOOST,
   COMMON,
   draw,
   fade,
@@ -81,9 +83,26 @@ describe("popularity", () => {
     expect(BASE.common).toBeLessThan(BASE.staple);
     expect(BASE.niche).toBeLessThan(BASE.common / 10);
     const w = buildWeights([], undefined, NOW);
-    expect(w.weight("bench-press")).toBe(BASE.staple);
+    expect(w.weight("bench-press")).toBe(BASE.staple * CLASSIC_BOOST);
+    expect(w.weight("machine-chest-press")).toBe(BASE.staple);
     expect(w.weight("db-fly")).toBe(BASE.common);
     expect(w.weight("kb-windmill")).toBe(BASE.niche);
+  });
+
+  it("boosts classic barbell compounds above peer staples", () => {
+    expect(CLASSIC_BOOST).toBeGreaterThan(1);
+    for (const id of CLASSIC) {
+      expect(EXERCISE_BY_ID.has(id), id).toBe(true);
+      expect(STAPLE.has(id), id).toBe(true);
+    }
+    const w = buildWeights([], undefined, NOW);
+    expect(w.weight("bench-press")).toBe(BASE.staple * CLASSIC_BOOST);
+    expect(w.weight("back-squat")).toBe(BASE.staple * CLASSIC_BOOST);
+    expect(w.weight("deadlift")).toBe(BASE.staple * CLASSIC_BOOST);
+    expect(w.weight("overhead-press")).toBe(BASE.staple * CLASSIC_BOOST);
+    expect(w.weight("bench-press")).toBeGreaterThan(w.weight("machine-chest-press"));
+    expect(w.weight("back-squat")).toBeGreaterThan(w.weight("leg-press"));
+    expect(w.weight("overhead-press")).toBeGreaterThan(w.weight("db-shoulder-press"));
   });
 
   it("leaves most exercises niche, so the library can grow without crowding the staples", () => {
@@ -107,7 +126,7 @@ describe("a lifter's first weeks", () => {
     expect(BASE_FRESH.common).toBeLessThan(BASE.common);
     expect(BASE_FRESH.niche).toBeLessThan(BASE.niche);
     const w = buildWeights([], { favourites: ["kb-windmill"] }, NOW, true);
-    expect(w.weight("bench-press")).toBe(BASE_FRESH.staple);
+    expect(w.weight("bench-press")).toBe(BASE_FRESH.staple * CLASSIC_BOOST);
     expect(w.weight("db-fly")).toBe(BASE_FRESH.common);
     expect(w.weight("zercher-squat")).toBe(BASE_FRESH.niche);
     expect(w.weight("kb-windmill")).toBe(BASE_FRESH.staple * LIKE);
@@ -140,10 +159,10 @@ describe("buildWeights", () => {
 
   it("lowers an exercise for each swap away and raises the one swapped in, within limits", () => {
     const one = buildWeights([ts("bench-press", "db-bench-press")], undefined, NOW);
-    expect(one.weight("bench-press")).toBeCloseTo(SWAP_AWAY, 10);
+    expect(one.weight("bench-press")).toBeCloseTo(CLASSIC_BOOST * SWAP_AWAY, 10);
     expect(one.weight("db-bench-press")).toBeCloseTo(SWAP_IN, 10);
     const two = buildWeights([ts("bench-press", "db-bench-press"), ts("bench-press", "db-bench-press")], undefined, NOW);
-    expect(two.weight("bench-press")).toBeCloseTo(SWAP_AWAY ** 2, 10);
+    expect(two.weight("bench-press")).toBeCloseTo(CLASSIC_BOOST * SWAP_AWAY ** 2, 10);
     expect(two.weight("db-bench-press")).toBeCloseTo(SWAP_IN ** 2, 10);
     expect(two.taste("bench-press").away).toBeCloseTo(2, 10);
     expect(two.taste("db-bench-press").into).toBeCloseTo(2, 10);
@@ -152,16 +171,16 @@ describe("buildWeights", () => {
       undefined,
       NOW,
     );
-    expect(many.weight("bench-press")).toBeCloseTo(FLOOR, 10);
+    expect(many.weight("bench-press")).toBeCloseTo(CLASSIC_BOOST * FLOOR, 10);
     expect(many.weight("db-bench-press")).toBeCloseTo(SWAP_IN_MAX, 10);
   });
 
   it("lets old swaps fade and forgets them after a year", () => {
     const half = buildWeights([ts("bench-press", "db-fly", NOW - SWAP_HALF_LIFE)], undefined, NOW);
     expect(half.taste("bench-press").away).toBeCloseTo(0.5, 10);
-    expect(half.weight("bench-press")).toBeCloseTo(SWAP_AWAY ** 0.5, 10);
+    expect(half.weight("bench-press")).toBeCloseTo(CLASSIC_BOOST * SWAP_AWAY ** 0.5, 10);
     const gone = buildWeights([ts("bench-press", "db-fly", NOW - SWAP_FORGET)], undefined, NOW);
-    expect(gone.weight("bench-press")).toBe(1);
+    expect(gone.weight("bench-press")).toBe(CLASSIC_BOOST);
     expect(gone.weight("db-fly")).toBe(BASE.common);
     expect(gone.lowered()).toEqual([]);
   });
@@ -178,7 +197,9 @@ describe("buildWeights", () => {
     expect(w.taste("bench-press").away).toBeCloseTo(fade(DAY), 10);
     expect(w.taste("db-fly").into).toBeCloseTo(fade(DAY) + fade(2 * DAY), 10);
     // A reset at the very moment of a swap forgets that swap too.
-    expect(buildWeights([ts("bench-press", "db-fly", NOW)], resetPick(undefined, "bench-press", NOW), NOW).weight("bench-press")).toBe(1);
+    expect(buildWeights([ts("bench-press", "db-fly", NOW)], resetPick(undefined, "bench-press", NOW), NOW).weight("bench-press")).toBe(
+      CLASSIC_BOOST,
+    );
     // Resetting the one swapped in forgets its rise.
     expect(buildWeights(swaps, resetPick(undefined, "db-fly", NOW), NOW).weight("db-fly")).toBe(BASE.common);
     expect(buildWeights([ts("bench-press", "db-fly", NOW)], resetPick(undefined, "db-fly", NOW), NOW).taste("db-fly").into).toBe(0);
@@ -220,7 +241,8 @@ describe("buildWeights", () => {
             NOW,
           );
           for (const x of ids) {
-            const base = favourites.includes(x) ? BASE.staple : BASE[popularity(x)];
+            const pop = favourites.includes(x) ? BASE.staple : BASE[popularity(x)];
+            const base = CLASSIC.has(x) ? pop * CLASSIC_BOOST : pop;
             expect(w.weight(x)).toBeGreaterThanOrEqual(base * FLOOR - 1e-12);
             expect(w.weight(x)).toBeLessThanOrEqual(base * LIKE * SWAP_IN_MAX + 1e-12);
           }
@@ -385,7 +407,7 @@ describe("SwapCache", () => {
 describe("pickWeights", () => {
   it("reads swaps from the events and likes from the profile", () => {
     const w = pickWeights([swap("bench-press", "db-fly")], { training: { favourites: ["kb-windmill"] } }, NOW, new SwapCache(undefined));
-    expect(w.weight("bench-press")).toBeCloseTo(SWAP_AWAY, 10);
+    expect(w.weight("bench-press")).toBeCloseTo(CLASSIC_BOOST * SWAP_AWAY, 10);
     expect(w.weight("kb-windmill")).toBeCloseTo(BASE.staple * LIKE, 10);
   });
 });
@@ -487,6 +509,14 @@ describe("the adaptive plan", () => {
       expect(share(ps, "staple"), gymId).toBeGreaterThan(0.8);
       expect(share(ps, "niche"), gymId).toBeLessThan(0.05);
     }
+  });
+
+  it("picks classic barbell compounds more often than peer machine and dumbbell staples", () => {
+    const ps = plans("commercial");
+    expect(daysWith(ps, "bench-press")).toBeGreaterThan(days / 5);
+    expect(daysWith(ps, "bench-press")).toBeGreaterThanOrEqual(daysWith(ps, "machine-chest-press"));
+    expect(daysWith(ps, "back-squat")).toBeGreaterThanOrEqual(daysWith(ps, "leg-press"));
+    expect(daysWith(ps, "overhead-press")).toBeGreaterThanOrEqual(daysWith(ps, "db-shoulder-press"));
   });
 
   it("picks a liked exercise far more often", () => {
