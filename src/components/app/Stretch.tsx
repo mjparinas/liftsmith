@@ -369,8 +369,10 @@ function Routine({ mode }: { mode: Mode }) {
       </div>
     );
 
+  // Skip sits under Start on warm-up (and a live cool-down), so the dock is taller than Today's one button.
+  const skip = mode === "warmup" || (live && mode === "cooldown");
   return (
-    <div className="pb-2">
+    <div className={skip ? "pb-36" : "pb-28"}>
       <ScreenHeader
         back={{ label: t("str.back"), onClick: goBack }}
         kicker={live ? <PartStep parts={active!.parts!} index={active!.part ?? 0} /> : undefined}
@@ -405,28 +407,33 @@ function Routine({ mode }: { mode: Mode }) {
           </li>
         ))}
       </ol>
-      <Button
-        icon="play"
-        className="mt-4 w-full py-4 text-lg"
-        disabled={!list.length}
-        onClick={() => {
-          haptic("tap");
-          sound.start();
-          setStage("play");
-        }}
-      >
-        {t("str.start")}
-      </Button>
-      {mode === "warmup" && (
-        <Button kind="ghost" className="mt-3 w-full" onClick={() => startLifting(true)}>
-          {t("str.skipLift")}
-        </Button>
-      )}
-      {live && mode === "cooldown" && (
-        <Button kind="ghost" className="mt-3 w-full" onClick={() => finishWorkout(true)}>
-          {t("str.part.skipFinish")}
-        </Button>
-      )}
+      {/* Start (and Skip) stay pinned above the tab bar so a long list never hides them (same dock as Today). */}
+      <div className="after-side pointer-events-none fixed inset-x-0 bottom-[var(--nav-h,4rem)] z-30 bg-gradient-to-t from-bg via-bg/90 to-transparent px-5 pb-3 pt-8">
+        <div className="pointer-events-auto mx-auto max-w-lg">
+          <Button
+            icon="play"
+            className="w-full py-4 text-lg"
+            disabled={!list.length}
+            onClick={() => {
+              haptic("tap");
+              sound.start();
+              setStage("play");
+            }}
+          >
+            {t("str.start")}
+          </Button>
+          {mode === "warmup" && (
+            <Button kind="ghost" className="mt-3 w-full" onClick={() => startLifting(true)}>
+              {t("str.skipLift")}
+            </Button>
+          )}
+          {live && mode === "cooldown" && (
+            <Button kind="ghost" className="mt-3 w-full" onClick={() => finishWorkout(true)}>
+              {t("str.part.skipFinish")}
+            </Button>
+          )}
+        </div>
+      </div>
       <Sheet open={!!info} onClose={() => setInfo(null)} title={info?.name ?? ""}>
         {info && (
           <div>
