@@ -4,11 +4,12 @@ import type { AppEvent, Profile } from "./types";
 // exercise should maintain a probability of being picked … custom to each user").
 //
 // Every exercise starts from how popular it is: staples (bench press, squats, deadlifts, rows, presses,
-// curls, shrugs, lunges) are picked often, common variations sometimes and unusual moves rarely. A liked
-// exercise (the star, `training.favourites`) is picked much more often. Swapping an exercise away for
-// something else lowers it, and the one swapped in rises a little; both fade over a few months, so a
-// lift the lifter skipped in a bad week comes back. "Not available here" swaps say nothing about taste
-// (the gym was missing something), so they're left to `avoided` in generator.ts.
+// curls, shrugs, lunges) are picked often, common variations sometimes and unusual moves rarely. Classic
+// barbell compounds (CLASSIC) get an extra boost so they win more often than peer machine/DB staples
+// (Melvin, 2026-11-30). A liked exercise (the star, `training.favourites`) is picked much more often.
+// Swapping an exercise away for something else lowers it, and the one swapped in rises a little; both fade
+// over a few months, so a lift the lifter skipped in a bad week comes back. "Not available here" swaps say
+// nothing about taste (the gym was missing something), so they're left to `avoided` in generator.ts.
 //
 // The weights only move the draw among exercises that already passed the hard filters: equipment, a
 // broken-equipment swap at this gym, injuries, recovery and the split day. Nothing here can bring
@@ -98,6 +99,25 @@ export const STAPLE: ReadonlySet<string> = new Set([
   "hanging-leg-raise",
   "hanging-knee-raise",
   "cable-crunch",
+]);
+
+/**
+ * Traditional barbell compounds: a global pick-weight boost so adaptive plans prefer them over equal staple
+ * peers (machines, dumbbells). Melvin, 2026-11-30 — "not getting enough of the traditional exercises".
+ * Every id here must also be in STAPLE; recovery filters are unchanged.
+ */
+export const CLASSIC: ReadonlySet<string> = new Set([
+  "bench-press",
+  "incline-bench-press",
+  "back-squat",
+  "front-squat",
+  "deadlift",
+  "sumo-deadlift",
+  "trap-bar-deadlift",
+  "romanian-deadlift",
+  "overhead-press",
+  "seated-barbell-press",
+  "barbell-row",
 ]);
 
 /** Well-known variations: picked sometimes. Everything not here or in STAPLE is niche. */
@@ -292,6 +312,12 @@ export const BASE: Record<Popularity, number> = { staple: 1, common: 0.2, niche:
 export const BASE_FRESH: Record<Popularity, number> = { staple: 1, common: 0.06, niche: 0.002 };
 export const FRESH_DAYS = 28;
 
+/**
+ * How much more often a classic barbell compound is drawn than a peer staple (Melvin, 2026-11-30). Stacks with
+ * round-one barbell drawWeight; recovery eligibility is unchanged.
+ */
+export const CLASSIC_BOOST = 2.5;
+
 /** A liked exercise starts as a staple, however unusual, and is picked this many times as often as one. */
 export const LIKE = 40;
 /** Each recent swap away multiplies the weight by this. */
@@ -305,9 +331,10 @@ export const SWAP_FORGET = 365 * 86400_000;
 /** No exercise falls below this share of its popularity, so a few swaps never bury a lift for good. */
 export const FLOOR = 0.05;
 
-/** Where an exercise's weight starts before swaps: its popularity, or a staple's when it's liked. */
+/** Where an exercise's weight starts before swaps: its popularity, or a staple's when it's liked; classics get CLASSIC_BOOST. */
 function start(id: string, liked: ReadonlySet<string>, base: Record<Popularity, number>): number {
-  return liked.has(id) ? base.staple : base[popularity(id)];
+  const pop = liked.has(id) ? base.staple : base[popularity(id)];
+  return CLASSIC.has(id) ? pop * CLASSIC_BOOST : pop;
 }
 
 /** New to lifting, or no set logged more than FRESH_DAYS ago (events are in time order). */
