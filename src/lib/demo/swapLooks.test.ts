@@ -821,7 +821,10 @@ describe("kneeling, seated and chest-down moves, and machines", () => {
         id,
       ).toBe(true);
       // cables run down to the floor then under to the stack — no lever pole through the air
-      expect(props(id).some((p) => p.kind === "pole"), id).toBe(false);
+      expect(
+        props(id).some((p) => p.kind === "pole"),
+        id,
+      ).toBe(false);
       const floor = cables(id).filter((c) => c.kind === "cable" && typeof c.to === "string" && c.to.startsWith("ankleFloor"));
       expect(floor.length, id).toBeGreaterThanOrEqual(1);
       expect(
