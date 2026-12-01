@@ -2,6 +2,7 @@
 // named the same on the site as in the app. Server-only: pages pick the few lines they need and pass them to their
 // client components as props, so no catalogue reaches the browser.
 import type { DemoWords } from "@/components/demo/LiftDemoCore";
+import { gripFor, gripKey } from "@/lib/grip";
 import type { Message } from "@/lib/i18n";
 import { EQUIPMENT_NAME, MUSCLE_NAME } from "@/lib/seo";
 import type { SiteLang } from "@/lib/siteLang";
@@ -15,6 +16,7 @@ import * as demo from "@/locales/text/demo";
 import * as equipment from "@/locales/text/equipment";
 import * as ex from "@/locales/text/ex";
 import * as ff from "@/locales/text/ff";
+import * as fmt from "@/locales/text/fmt";
 import * as gen from "@/locales/text/gen";
 import * as muscle from "@/locales/text/muscle";
 import * as pgm from "@/locales/text/pgm";
@@ -87,6 +89,12 @@ export function faultWords(lang: SiteLang, ids: readonly string[]): { id: string
     fix: line(ff, lang, `ff.${id}.fix`) ?? "",
     why: line(ff, lang, `ff.${id}.why`) ?? "",
   }));
+}
+
+/** Overhand / underhand / … for the exercise page when the 3D figure cannot show palm orientation. */
+export function gripLabel(lang: SiteLang, e: Exercise): string | undefined {
+  const style = gripFor(e);
+  return style ? line(fmt, lang, gripKey(style)) : undefined;
 }
 
 /** The activity levels' names and what each means, for the TDEE and macro calculators. */
