@@ -22,7 +22,7 @@ import { MasteryCard } from "./Mastery";
 import { useMyShape } from "./myShape";
 import { ProStats } from "./ProStats";
 import { goBack } from "./router";
-import { SetHints } from "./SetHints";
+import { GripHint, SetHints } from "./SetHints";
 import { ShareStat } from "./ShareStat";
 import { HUE } from "./theme";
 import { EmptyState, ScreenHeader, Section } from "./ui";
@@ -88,6 +88,7 @@ export function ExercisePage({ id }: { id?: string }) {
     <div className="desk-cols pb-2">
       <ScreenHeader className="desk-span" back={back} kicker={list(ex.primary.map((m) => MUSCLE_LABEL[m]))} title={ex.name} />
       <SetHints ex={ex} className="desk-span mt-2" />
+      <GripHint ex={ex} className="desk-span mt-2" />
 
       {next && (
         <section
@@ -110,6 +111,7 @@ export function ExercisePage({ id }: { id?: string }) {
         <Section title={t("ff.howTo")} icon="dumbbell">
           <div className="card p-4">
             <LiftDemo exerciseId={ex.id} body={bodyFor(profile.sex)} shape={shape} controls />
+            <GripHint ex={ex} className="mt-3" />
             <p className="mt-3 text-muted">{ex.setup}</p>
             <ol className="mt-3 space-y-2">
               {ex.cues.map((c, i) => (

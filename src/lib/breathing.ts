@@ -1,6 +1,7 @@
-// The breathing guide on the rest card (Melvin, 2026-11-12: "make it box breathing, maybe even
-// customizable"). A pattern is a list of steps, each a few seconds long; `breathAt` says where in
-// the cycle a moment falls, so the screen, the cues and the tests read the same numbers.
+// The breathing guide in Tools › Breathing (Melvin, 2026-11-12: box breathing, customizable;
+// 2026-11-30: moved off the rest card into Tools). A pattern is a list of steps, each a few seconds
+// long; `breathAt` says where in the cycle a moment falls, so the screen, the cues and the tests
+// read the same numbers.
 
 export type BreathStep = "in" | "sip" | "hold" | "out" | "holdOut";
 export type BreathPatternId = "box" | "relax" | "sigh" | "slow" | "custom";
@@ -130,4 +131,15 @@ function fullAfter(phases: readonly BreathPhase[], i: number, before: number): n
   if (step === "sip") return 1;
   if (step === "out") return 0;
   return before;
+}
+
+/** The point `cycle` (0 to 1) of the way round the box; for box breathing each side is one step. */
+export function boxPoint(cycle: number): { x: number; y: number } {
+  const d = (((cycle % 1) + 1) % 1) * 4;
+  const side = Math.floor(d);
+  const f = d - side;
+  if (side === 0) return { x: 10, y: 90 - 80 * f };
+  if (side === 1) return { x: 10 + 80 * f, y: 10 };
+  if (side === 2) return { x: 90, y: 10 + 80 * f };
+  return { x: 90 - 80 * f, y: 90 };
 }

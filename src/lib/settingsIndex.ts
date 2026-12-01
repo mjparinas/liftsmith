@@ -80,7 +80,6 @@ export const SETTINGS_INDEX: SettingRef[] = [
   S("delight.ghost", "workout"),
   S("delight.plates", "workout"),
   S("ff.setting", "workout"),
-  S("delight.rest", "workout", ["delight.pattern"]),
   // Plan details (Workout › Plan details)
   S("train.rest", "plan"),
   S("train.reps", "plan"),

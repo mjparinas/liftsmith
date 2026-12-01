@@ -25,6 +25,9 @@ export const en = {
   "tools.warm.work": "Working sets: {weight} {unit}",
   "tools.warm.none": "That's light enough to start straight away. A set on the empty bar is plenty.",
   "tools.warm.note": "Rest about {sec} seconds between warm-up sets. They should feel easy.",
+  "tools.breath.title": "Breathing",
+  "tools.breath.hub": "Box breathing and other patterns to settle between sets",
+  "tools.breath.blurb": "Follow the box: a soft sound and buzz at each step, so you can keep your eyes closed.",
 } as const;
 
 type Key = keyof typeof en;
@@ -51,6 +54,9 @@ export const es: Partial<Record<Key, Message>> = {
   "tools.warm.work": "Series de trabajo: {weight} {unit}",
   "tools.warm.none": "Es lo bastante ligero para empezar ya. Con una serie con la barra vacía basta.",
   "tools.warm.note": "Descansa unos {sec} segundos entre series de calentamiento. Deben sentirse fáciles.",
+  "tools.breath.title": "Respiración",
+  "tools.breath.hub": "Respiración cuadrada y otros patrones para calmarte entre series",
+  "tools.breath.blurb": "Sigue el cuadrado: un sonido suave y una vibración en cada paso, para poder cerrar los ojos.",
 };
 
 export const fr: Partial<Record<Key, Message>> = {
@@ -75,6 +81,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "tools.warm.work": "Séries de travail : {weight} {unit}",
   "tools.warm.none": "C'est assez léger pour commencer tout de suite. Une série à barre vide suffit.",
   "tools.warm.note": "Repose-toi environ {sec} secondes entre les séries d'échauffement. Elles doivent sembler faciles.",
+  "tools.breath.title": "Respiration",
+  "tools.breath.hub": "Respiration carrée et d’autres rythmes pour se poser entre les séries",
+  "tools.breath.blurb": "Suivez le carré : un son doux et une vibration à chaque étape, pour garder les yeux fermés.",
 };
 
 export const de: Partial<Record<Key, Message>> = {
@@ -99,6 +108,9 @@ export const de: Partial<Record<Key, Message>> = {
   "tools.warm.work": "Arbeitssätze: {weight} {unit}",
   "tools.warm.none": "Das ist leicht genug, um gleich loszulegen. Ein Satz mit leerer Stange reicht.",
   "tools.warm.note": "Ruh dich zwischen den Aufwärmsätzen etwa {sec} Sekunden aus. Sie sollen sich leicht anfühlen.",
+  "tools.breath.title": "Atmung",
+  "tools.breath.hub": "Box-Atmung und andere Muster, um zwischen den Sätzen zur Ruhe zu kommen",
+  "tools.breath.blurb": "Folge dem Kasten: ein leiser Ton und ein Impuls bei jedem Schritt, damit du die Augen schließen kannst.",
 };
 
 export const it: Partial<Record<Key, Message>> = {
@@ -123,6 +135,9 @@ export const it: Partial<Record<Key, Message>> = {
   "tools.warm.work": "Serie di lavoro: {weight} {unit}",
   "tools.warm.none": "È abbastanza leggero per iniziare subito. Basta una serie col bilanciere scarico.",
   "tools.warm.note": "Riposa circa {sec} secondi tra le serie di riscaldamento. Devono sembrare facili.",
+  "tools.breath.title": "Respirazione",
+  "tools.breath.hub": "Respirazione quadrata e altri schemi per calmarti tra le serie",
+  "tools.breath.blurb": "Segui il quadrato: un suono soft e una vibrazione a ogni passo, così puoi tenere gli occhi chiusi.",
 };
 
 export const ja: Partial<Record<Key, Message>> = {
@@ -147,6 +162,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "tools.warm.work": "本番セット：{weight}{unit}",
   "tools.warm.none": "軽いのですぐ始められます。空のバーで1セットすれば十分です。",
   "tools.warm.note": "ウォームアップの間は約{sec}秒休みます。楽に感じる重さで行いましょう。",
+  "tools.breath.title": "呼吸",
+  "tools.breath.hub": "セット間を整えるボックス呼吸とその他のパターン",
+  "tools.breath.blurb": "ボックスに合わせて。各ステップで小さな音と振動があり、目を閉じたままできます。",
 };
 
 export const pt: Partial<Record<Key, Message>> = {
@@ -171,6 +189,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "tools.warm.work": "Séries de trabalho: {weight} {unit}",
   "tools.warm.none": "Isso é leve o bastante para começar direto. Uma série com a barra vazia já basta.",
   "tools.warm.note": "Descanse cerca de {sec} segundos entre as séries de aquecimento. Elas devem parecer fáceis.",
+  "tools.breath.title": "Respiração",
+  "tools.breath.hub": "Respiração quadrada e outros padrões para se acalmar entre as séries",
+  "tools.breath.blurb": "Siga o quadrado: um som suave e uma vibração a cada passo, para poder fechar os olhos.",
 };
 
 export const ko: Partial<Record<Key, Message>> = {
@@ -195,6 +216,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "tools.warm.work": "본 세트: {weight} {unit}",
   "tools.warm.none": "바로 시작해도 될 만큼 가벼워요. 빈 바로 한 세트면 충분해요.",
   "tools.warm.note": "워밍업 세트 사이에 약 {sec}초 쉬세요. 쉽게 느껴져야 해요.",
+  "tools.breath.title": "호흡",
+  "tools.breath.hub": "세트 사이에 마음을 가라앉히는 박스 호흡과 다른 패턴",
+  "tools.breath.blurb": "상자를 따라가세요. 단계마다 부드러운 소리와 진동이 나서 눈을 감고도 할 수 있어요.",
 };
 
 export const tr: Partial<Record<Key, Message>> = {
@@ -219,6 +243,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "tools.warm.work": "Çalışma setleri: {weight} {unit}",
   "tools.warm.none": "Bu, hemen başlayacak kadar hafif. Boş barla bir set yeterli.",
   "tools.warm.note": "Isınma setleri arasında yaklaşık {sec} saniye dinlen. Kolay gelmeliler.",
+  "tools.breath.title": "Nefes",
+  "tools.breath.hub": "Setler arasında sakinleşmek için kutu nefesi ve diğer kalıplar",
+  "tools.breath.blurb": "Kutuyu takip et: her adımda yumuşak bir ses ve titreşim, böylece gözlerin kapalı kalabilir.",
 };
 
 export const pl: Partial<Record<Key, Message>> = {
@@ -243,4 +270,7 @@ export const pl: Partial<Record<Key, Message>> = {
   "tools.warm.work": "Serie robocze: {weight} {unit}",
   "tools.warm.none": "To na tyle lekko, że możesz zacząć od razu. Jedna seria z pustą sztangą wystarczy.",
   "tools.warm.note": "Odpoczywaj ok. {sec} sekund między seriami rozgrzewkowymi. Powinny być łatwe.",
+  "tools.breath.title": "Oddech",
+  "tools.breath.hub": "Oddech pudełkowy i inne wzorce, by się uspokoić między seriami",
+  "tools.breath.blurb": "Podążaj za kwadratem: miękki dźwięk i wibracja przy każdym kroku, żebyś mógł zamknąć oczy.",
 };
