@@ -2265,11 +2265,15 @@ function ballSideToss(): Motion {
       const sh = add(torsoAt(B, hip, lean), V(0, 0, lerp(-0.1, 0.08, e)));
       const loadAt = V(hip[0] + 0.05, hip[1] + 0.1, -(B.hipW + 0.22));
       const throwAt = V(sh[0] + 0.28, sh[1] - 0.02, 0.62);
-      const c = within(sh, lerpV(loadAt, throwAt, e), reach(B) * 0.97);
+      const t = lerpV(loadAt, throwAt, e);
+      const r = reach(B) * 0.97;
+      // Clamp each hand from its own shoulder so the ±z split never overreaches.
+      const handL = within(V(sh[0], sh[1], -B.shW), V(t[0], t[1], t[2] - 0.05), r);
+      const handR = within(V(sh[0], sh[1], B.shW), V(t[0], t[1], t[2] + 0.05), r);
       return {
         hip,
         sh,
-        hand: per(V(c[0], c[1], c[2] - 0.05), V(c[0], c[1], c[2] + 0.05)),
+        hand: per(handL, handR),
         elbowPole: lerpV(V(0.2, -1, 0.3), V(-0.3, -0.4, 0.9), e),
         kneePole: V(1, 0, 0.4),
         headBlend: 0.75,
