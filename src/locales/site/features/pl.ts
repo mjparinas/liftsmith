@@ -235,9 +235,10 @@ export const pl: FeaturesText = {
       note: "Przeglądarka: tylko Chrome.",
     },
     breathing: {
-      name: "Oddech pudełkowy w przerwie",
-      body: "Przewodnik oddechu na ekranie przerwy, z gotowymi ustawieniami albo twoim własnym rytmem.",
+      name: "Oddech pudełkowy",
+      body: "Przewodnik oddechu w Narzędziach, z oddechem pudełkowym, gotowymi wzorcami lub własnym.",
     },
+
     "voice-coach": {
       name: "Trener głosowy",
       body: "Odzywa się w trakcie treningu, na przykład gdy kończy się przerwa, żebyś nie musiał patrzeć na telefon.",

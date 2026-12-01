@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { breathAt, breathPattern, clampCustom, patternCounts } from "./breathing";
+import { boxPoint, breathAt, breathPattern, clampCustom, patternCounts } from "./breathing";
 
 describe("breathing guide", () => {
   it("is box breathing by default: in, hold, out, hold, 4 s each", () => {
@@ -39,5 +39,13 @@ describe("breathing guide", () => {
       expect(m.size).toBeLessThanOrEqual(1);
       expect(m.left).toBeGreaterThanOrEqual(1);
     }
+  });
+
+  it("moves the box dot one side per quarter of the cycle", () => {
+    expect(boxPoint(0)).toEqual({ x: 10, y: 90 });
+    expect(boxPoint(0.25)).toEqual({ x: 10, y: 10 });
+    expect(boxPoint(0.5)).toEqual({ x: 90, y: 10 });
+    expect(boxPoint(0.75)).toEqual({ x: 90, y: 90 });
+    expect(boxPoint(1)).toEqual({ x: 10, y: 90 });
   });
 });
