@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { loadBar, nearestLoads, plateStyle, smallestJump } from "./plates";
+import { loadBar, nearestLoads, PLATE_FILL, plateFill, plateStyle, smallestJump } from "./plates";
 
 // Loading the bar and drawing each plate (mutation run, 2026-11-13: the plate picture and some of the
 // solver's tie rules weren't checked).
@@ -137,6 +137,13 @@ describe("plateStyle", () => {
     expect(plateStyle(25, "kg")).toMatchObject({ hue: "red", fill: "var(--plate-red)", text: "var(--plate-ink-light)" });
     expect(plateStyle(15, "kg")).toMatchObject({ hue: "yellow", text: "var(--plate-ink-dark)" });
     expect(plateStyle(45, "lb")).toMatchObject({ hue: "blue" });
+  });
+
+  it("exposes the same hex fills the calculator CSS tokens use (for the 3D demo)", () => {
+    expect(plateFill(25, "kg")).toBe(PLATE_FILL.red);
+    expect(plateFill(45, "lb")).toBe(PLATE_FILL.blue);
+    expect(PLATE_FILL.red).toBe("#d33b3b");
+    expect(PLATE_FILL.blue).toBe("#2f6fdb");
   });
 
   it("draws black plates with their own rim and the rest with their fill", () => {

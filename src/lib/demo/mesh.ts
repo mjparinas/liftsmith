@@ -38,18 +38,20 @@ export interface Part {
   M: number;
 }
 
+// Ring/longitude counts sized for smooth lighting on the matte PBR shader; the hologram still
+// reads cleanly at this density (Melvin lab, 2026-11-30).
 export const PARTS: Part[] = [
-  { name: "torso", kind: "torso", NT: 26, M: 30 },
-  { name: "head", kind: "head", NT: 12, M: 20 },
+  { name: "torso", kind: "torso", NT: 32, M: 36 },
+  { name: "head", kind: "head", NT: 16, M: 28 },
   { name: "hair", kind: "hair", NT: 10, M: 10 },
 ];
 for (const s of ["L", "R"] as Side[]) {
   PARTS.push(
-    { name: "thigh" + s, kind: "limb", base: "thigh", a: "hip" + s, b: "knee" + s, side: s, NT: 18, M: 20 },
-    { name: "shin" + s, kind: "limb", base: "shin", a: "knee" + s, b: "ankle" + s, side: s, NT: 18, M: 18 },
-    { name: "upper" + s, kind: "limb", base: "upper", a: "sh" + s, b: "elbow" + s, side: s, NT: 16, M: 18 },
-    { name: "fore" + s, kind: "limb", base: "fore", a: "elbow" + s, b: "hand" + s, side: s, NT: 14, M: 14 },
-    { name: "hand" + s, kind: "hand", side: s, NT: 8, M: 12 },
+    { name: "thigh" + s, kind: "limb", base: "thigh", a: "hip" + s, b: "knee" + s, side: s, NT: 22, M: 24 },
+    { name: "shin" + s, kind: "limb", base: "shin", a: "knee" + s, b: "ankle" + s, side: s, NT: 20, M: 22 },
+    { name: "upper" + s, kind: "limb", base: "upper", a: "sh" + s, b: "elbow" + s, side: s, NT: 18, M: 22 },
+    { name: "fore" + s, kind: "limb", base: "fore", a: "elbow" + s, b: "hand" + s, side: s, NT: 16, M: 18 },
+    { name: "hand" + s, kind: "hand", side: s, NT: 10, M: 14 },
     { name: "foot" + s, kind: "foot", side: s, NT: 12, M: 12 },
   );
 }
@@ -171,15 +173,43 @@ export function evalPart(P: Part, J: Joints, B: Body, pos: Float32Array, meta?: 
       }
     }
   } else if (P.kind === "torso") {
+    // Tube from the hips up into the neck. Neck: hemispherical tip into the head. Pelvis: pinch
+    // shut in place at the hip plane (Barbie crotch — flat seam, no stump hanging between the legs).
+    // tNeck past 1.2 so a slender cylinder clears the trap shelf before the tip meets the head.
     const F = boneFrame(J.hipC, J.shC, "torso", 1);
-    for (let i = 0; i < NT; i++) {
-      const t = lerp(-0.13, 1.16, i / (NT - 1));
-      const sc = i === 0 ? 0.35 : i === 1 ? 0.8 : 1;
-      const c = add(J.hipC, mul(sub(J.shC, J.hipC), t));
+    const L = len(sub(J.shC, J.hipC)) || 1e-3;
+    const tCrotch = -0.04,
+      tShaft0 = 0.02,
+      tShaft1 = 1,
+      tNeck = 1.26;
+    const wNeck = (interp(B.torsoSide, tNeck, 1) + interp(B.torsoSide, tNeck, 2)) / 2;
+    const eNeck = Math.min(0.1, (0.55 * wNeck) / L);
+    const CAP_BOT = CAP;
+    const NB = NT - CAP_BOT - CAP;
+    const rings: { t: number; sc: number; tr: number }[] = [];
+    for (let c = 0; c < CAP_BOT; c++) {
+      const u = c / Math.max(1, CAP_BOT - 1);
+      const tr = lerp(tCrotch, tShaft0, u);
+      rings.push({ t: tr, sc: Math.sin((u * Math.PI) / 2), tr });
+    }
+    for (let i = 0; i < NB; i++) {
+      const u = NB <= 1 ? 0 : i / (NB - 1);
+      const tr = lerp(tShaft0, tShaft1, u);
+      rings.push({ t: tr, sc: 1, tr });
+    }
+    for (let c = CAP - 1; c >= 0; c--) {
+      const ph = ((c / CAP) * Math.PI) / 2;
+      rings.push({ t: tNeck, sc: Math.sin(ph), tr: tNeck + eNeck * Math.cos(ph) });
+    }
+    for (const { t, sc, tr } of rings) {
+      const c = add(J.hipC, mul(sub(J.shC, J.hipC), tr));
+      // Squash the crotch tip front/back so the closed seam reads flat, not like a round bump.
+      const flat = tr < tShaft0 ? lerp(0.15, 1, clamp((tr - tCrotch) / (tShaft0 - tCrotch), 0, 1)) : 1;
       for (let m = 0; m < M; m++) {
         const ang = (m / M) * Math.PI * 2;
-        const rf = (Math.cos(ang) >= 0 ? interp(B.torsoSide, t, 1) : interp(B.torsoSide, t, 2)) * sc;
-        const ro = interp(B.torsoFront, t, 1) * sc;
+        const side = Math.cos(ang) >= 0 ? interp(B.torsoSide, t, 1) : interp(B.torsoSide, t, 2);
+        const rf = side * sc * (Math.cos(ang) >= 0 ? flat : lerp(flat, 1, 0.4));
+        const ro = interp(B.torsoFront, t, 1) * sc * lerp(flat, 1, 0.55);
         put(section(c, F, ang, rf, ro), t, ang);
       }
     }

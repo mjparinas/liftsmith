@@ -1,4 +1,5 @@
 import { EXERCISES } from "../exercises";
+import { PLATE_FILL } from "../plates";
 import type { Muscle } from "../types";
 import { withGear } from "./equipmentMotion";
 import {
@@ -111,12 +112,16 @@ const seatProps =
 type SquatHold = "back" | "front" | "goblet" | "arms" | "hips";
 function squat(o: { hold: SquatHold; load?: Load; depth?: number; box?: boolean; smith?: boolean; holdKind?: Hold }): Motion {
   const depth = o.depth ?? 1;
+  // Barbell back/front: outside the shoulders so hands don't merge into the arms, but inside
+  // the collars (Melvin, 2026-12-01).
+  const backGrip = 0.4;
+  const frontGrip = 0.28;
   return {
     phases: TEMPO.lowerFirst(),
     load: o.load ?? (o.hold === "back" || o.hold === "front" ? "barbell" : "none"),
     hold: o.holdKind,
     stance: 0.19,
-    grip: o.hold === "back" ? 0.34 : o.hold === "front" ? 0.16 : 0.06,
+    grip: o.hold === "back" ? backGrip : o.hold === "front" ? frontGrip : 0.06,
     pose(B, d0) {
       const d = d0 * depth;
       const upright = o.hold === "front" || o.hold === "goblet" ? 0.6 : 1;
@@ -130,12 +135,11 @@ function squat(o: { hold: SquatHold; load?: Load; depth?: number; box?: boolean;
       const leanDeg = (lean * 180) / Math.PI;
       if (o.hold === "back") {
         const bar = V(MIDFOOT, sh[1] - 0.03);
-        return { hip, sh, bar, hand: bar, elbowPole: V(-1, -0.7, 0), kneePole: V(1, 0, 0.45), headBlend: 0.45 };
+        return { hip, sh, bar, hand: bar, elbowPole: V(-1, -0.7, 0.45), kneePole: V(1, 0, 0.45), headBlend: 0.45 };
       }
       if (o.hold === "front") {
-        // Front rack: elbows below the bar and out beside the torso (not pointing up above the bar).
         const bar = add(sh, add(mul(frontOf(leanDeg), 0.12), V(0, 0.02)));
-        return { hip, sh, bar, hand: V(bar[0] - 0.02, bar[1] - 0.04, 0.16), elbowPole: V(0.85, -0.3, 0.26), headBlend: 0.7 };
+        return { hip, sh, bar, hand: V(bar[0] - 0.02, bar[1] - 0.02, frontGrip), elbowPole: V(1, -0.1, 0.45), headBlend: 0.7 };
       }
       if (o.hold === "goblet") {
         const c = onTorso(hip, sh, leanDeg, 0.88, 0.2);
@@ -187,8 +191,57 @@ function hackSquat(): Motion {
   };
 }
 
+/**
+ * Calf raise on the hack squat: same angled sled as the hack squat (not the vertical standing-calf
+ * frame), heels rising on the footplate while the back stays on the pad (Melvin, 2026-12-01).
+ */
+function hackSquatCalfRaise(): Motion {
+  const back = 25;
+  const dir = V(-Math.sin(rad(back)), Math.cos(rad(back)));
+  return {
+    phases: TEMPO.liftFirst("Rise · 1s", "Lower · 2s", "Stretch", "Top"),
+    load: "none",
+    stance: 0.17,
+    pose(B, d) {
+      const ankle0 = V(0.18, 0.2);
+      const rise = lerp(-0.025, 0.09, d);
+      // Body rides the sled a little as the heels lift.
+      const along = rise * 0.35;
+      const ankle = add(ankle0, mul(dir, along));
+      const hip = add(ankle, mul(dir, legMax(B) * 0.97));
+      const sh = torsoAt(B, hip, -back);
+      const pitch = -back + (Math.asin(clamp(rise / 0.2, -1, 1)) * 180) / Math.PI;
+      return {
+        hip,
+        sh,
+        ankle: V(ankle[0], ankle[1], 0.17),
+        foot: pitch,
+        hand: V(sh[0] + 0.05, sh[1] + 0.02, B.shW + 0.08),
+        elbowPole: V(1, -0.6, 0.6),
+        headBlend: 0.3,
+      };
+    },
+    props(B) {
+      const p = this.pose(B, 0.5);
+      // Angled back pad + footplate, plus silver guide rails parallel to the sled (not upright).
+      const mid = add(V(0.05, 0.2), mul(dir, 0.95));
+      return [
+        torsoPad(B, p.hip, -back, "back", 0.4),
+        pad(V(0.2, 0.12), 0.5, -back, 0.6),
+        { kind: "box", at: V(mid[0], mid[1], -0.42), size: V(0.05, 1.9, 0.05), tilt: -back, color: PLATE_FILL.silver },
+        { kind: "box", at: V(mid[0], mid[1], 0.42), size: V(0.05, 1.9, 0.05), tilt: -back, color: PLATE_FILL.silver },
+      ];
+    },
+  };
+}
+
 function legPress(): Motion {
   const recline = 60;
+  // Sled push direction; the footplate's thin axis and the soles both face along it so the
+  // platform sits flush against the feet (Melvin, 2026-12-01).
+  const dir = norm(V(1, 0.85));
+  const plateTilt = (Math.atan2(dir[1], dir[0]) * 180) / Math.PI;
+  const footPitch = -(90 + plateTilt);
   return {
     phases: TEMPO.lowerFirst(),
     load: "none",
@@ -196,13 +249,12 @@ function legPress(): Motion {
     pose(B, d) {
       const hip = V(0, 0.5);
       const sh = torsoAt(B, hip, -recline);
-      const dir = norm(V(1, 0.85));
       const ankle = add(hip, mul(dir, lerp(legMax(B) * 0.96, legMax(B) * 0.42, d)));
       return {
         hip,
         sh,
         ankle: V(ankle[0], ankle[1], 0.17),
-        foot: -115,
+        foot: footPitch,
         kneePole: V(-0.2, 1, 0.35),
         hand: V(0.05, 0.5, B.hipW + 0.18),
         elbowPole: V(-1, 0, 0.6),
@@ -212,7 +264,7 @@ function legPress(): Motion {
     props: (B) => [
       torsoPad(B, V(0, 0.5), -recline, "back", 0.45),
       bench(-0.2, 0.2, 0.36, 0.45),
-      { kind: "box", at: mul(norm(V(1, 0.85)), 0.1), size: V(0.06, 0.6, 0.6), tilt: -40, follow: "ankles" },
+      { kind: "box", at: mul(dir, 0.1), size: V(0.06, 0.6, 0.6), tilt: plateTilt, follow: "ankles" },
     ],
   };
 }
@@ -7522,7 +7574,7 @@ const MOTIONS: Record<string, () => Motion> = {
   "kb-bulgarian-split-squat": () => lunge({ rear: "bench", hands: "dumbbells" }),
   "kb-sumo-squat": () => squat({ hold: "goblet", load: "kettlebell", holdKind: "centre" }),
   "tempo-goblet-squat": () => squat({ hold: "goblet", load: "dumbbell", holdKind: "centre" }),
-  "hack-squat-calf-raise": () => calfRaise({ machine: true, load: "none" }),
+  "hack-squat-calf-raise": hackSquatCalfRaise,
   "smith-bulgarian-split-squat": () => lunge({ rear: "bench", hands: "hips" }),
   "smith-good-morning": () => rdl({ load: "barbell" }),
   "paused-deadlift": () => deadlift(),
