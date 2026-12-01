@@ -168,6 +168,20 @@ describe("exercise demos", () => {
       }
     }
   });
+  it("keeps front-squat elbows high and forward, not flared out", () => {
+    for (const bk of BODY_KEYS) {
+      const B = BODIES[bk];
+      const m = motionFor("front-squat");
+      for (const d of [0, 0.5, 1]) {
+        const J = jointsAt(m, B, d);
+        const fwd = J.elbowR[0] - J.shR[0];
+        const out = J.elbowR[2] - J.shR[2];
+        expect(fwd, `${bk} elbow forward at ${d}`).toBeGreaterThan(0.18);
+        expect(out, `${bk} elbow flare at ${d}`).toBeLessThan(0.16);
+        expect(out, `${bk} elbows tighter than they are forward at ${d}`).toBeLessThan(fwd);
+      }
+    }
+  });
   it("keeps the female figure's hips and glutes in athletic proportion", () => {
     const F = BODIES.female,
       M = BODIES.male;
