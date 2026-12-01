@@ -820,12 +820,18 @@ describe("kneeling, seated and chest-down moves, and machines", () => {
         stack(id).some((p) => p.kind === "box" && !!p.rise),
         id,
       ).toBe(true);
-      // cables run down to the floor then under to the stack — no lever pole through the air
+      // cables run to a fixed floor point near the table then under to the stack — no lever pole through the air
       expect(
         props(id).some((p) => p.kind === "pole"),
         id,
       ).toBe(false);
-      const floor = cables(id).filter((c) => c.kind === "cable" && typeof c.to === "string" && c.to.startsWith("ankleFloor"));
+      const floor = cables(id).filter(
+        (c) =>
+          c.kind === "cable" &&
+          (c.from === "ankleL" || c.from === "ankleR" || c.from === "ankles") &&
+          Array.isArray(c.to) &&
+          Math.abs(c.to[1] - 0.02) < 0.01,
+      );
       expect(floor.length, id).toBeGreaterThanOrEqual(1);
       expect(
         cables(id).some((c) => c.kind === "cable" && !!c.riseTo),
@@ -836,6 +842,17 @@ describe("kneeling, seated and chest-down moves, and machines", () => {
       const j = at(id);
       expect(Math.abs(j.shC[1] - j.hipC[1]), id).toBeLessThan(0.2); // lying, not seated
       expect(at(id, 1).ankleR[1], id).toBeGreaterThan(j.ankleR[1] + 0.3); // the heel comes up
+    }
+    // floor attach stays near the long-leg ankles / table end, not under the curled heels
+    for (const id of ["lying-leg-curl", "single-leg-curl"]) {
+      const long = at(id, 0).ankleR[0];
+      const curled = at(id, 1).ankleR[0];
+      const attach = cables(id).find((c) => c.kind === "cable" && (c.from === "ankleR" || c.from === "ankles") && Array.isArray(c.to));
+      expect(attach && attach.kind === "cable" && Array.isArray(attach.to), id).toBe(true);
+      if (attach && attach.kind === "cable" && Array.isArray(attach.to)) {
+        expect(Math.abs(attach.to[0] - long), id).toBeLessThan(0.05);
+        expect(Math.abs(attach.to[0] - curled), id).toBeGreaterThan(0.2);
+      }
     }
     expect(motionFor("db-lying-leg-curl")).toMatchObject({ load: "dumbbell", hold: "feet" });
     expect(cables("band-leg-curl").map((c) => c.kind === "cable" && c.to)).toEqual(["ankles"]);

@@ -7,8 +7,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import { track } from "@/lib/analytics";
 import {
-  BREATH_PATTERNS,
   boxPoint,
+  BREATH_PATTERNS,
   breathAt,
   breathPattern,
   clampCustom,
@@ -55,20 +55,20 @@ export function BreathTool() {
     lastStep.current = m.index;
   }, [m.index, m.step]);
 
-  const put = (p: Partial<{ breath: typeof id; breathCustom: BreathCustom }>) =>
-    setProfile({ delight: { ...d, ...p } });
+  const put = (p: Partial<{ breath: typeof id; breathCustom: BreathCustom }>) => setProfile({ delight: { ...d, ...p } });
   const pick = (next: typeof id) => {
     haptic("select");
     put({ breath: next });
     lastStep.current = null;
-    setT0(Date.now());
+    // updater runs on the event, not during render (react-hooks/purity)
+    setT0(() => Date.now());
   };
   const bump = (k: keyof BreathCustom, dir: 1 | -1, size: number) => {
     const next = clampCustom({ ...custom, [k]: custom[k] + dir * size });
     if (next[k] === custom[k]) return false;
     put({ breath: "custom", breathCustom: next });
     lastStep.current = null;
-    setT0(Date.now());
+    setT0(() => Date.now());
     return true;
   };
 
@@ -82,9 +82,7 @@ export function BreathTool() {
           {BREATH_PATTERNS.map((p) => (
             <Chip key={p} active={id === p} onClick={() => pick(p)}>
               {t(`extra.p.${p}`)}
-              {p !== "custom" && p !== "relax" && (
-                <span className="text-faint tabular-nums">{patternCounts(breathPattern(p))}</span>
-              )}
+              {p !== "custom" && p !== "relax" && <span className="text-faint tabular-nums">{patternCounts(breathPattern(p))}</span>}
             </Chip>
           ))}
         </div>
