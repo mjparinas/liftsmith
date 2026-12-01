@@ -1653,20 +1653,29 @@ function stackAttachY(): number {
 }
 
 /**
- * Cables from the ankles straight down to the floor, along under the machine to the stack, then up to
- * the rising pin — not diagonally through the air (Melvin, 2026-11-30).
+ * Cables from the ankles to a fixed floor point near the bench (the attach stays put; the cable only
+ * pivots as the legs curl), then under the machine to the stack and up to the rising pin — not
+ * diagonally through the air (Melvin, 2026-11-30).
  */
-function stackFloorCables(oneLeg: boolean, stackAt: [number, number], travel = STACK_TRAVEL): Prop[] {
+function stackFloorCables(
+  oneLeg: boolean,
+  stackAt: [number, number],
+  floorX: number,
+  floorZ: number,
+  travel = STACK_TRAVEL,
+): Prop[] {
   const [sx, sz] = stackAt;
   const ay = stackAttachY();
+  const floorL = V(floorX, 0.02, -floorZ);
+  const floorR = V(floorX, 0.02, floorZ);
   if (oneLeg) {
-    return [cable("ankleR", "ankleFloorR"), cable("ankleFloorR", V(sx, 0.02, sz)), cable(V(sx, 0.02, sz), V(sx, ay, sz), travel)];
+    return [cable("ankleR", floorR), cable(floorR, V(sx, 0.02, sz)), cable(V(sx, 0.02, sz), V(sx, ay, sz), travel)];
   }
   return [
-    cable("ankleL", "ankleFloorL"),
-    cable("ankleR", "ankleFloorR"),
-    cable("ankleFloorL", V(sx, 0.02, sz - 0.06)),
-    cable("ankleFloorR", V(sx, 0.02, sz + 0.06)),
+    cable("ankleL", floorL),
+    cable("ankleR", floorR),
+    cable(floorL, V(sx, 0.02, sz - 0.06)),
+    cable(floorR, V(sx, 0.02, sz + 0.06)),
     cable(V(sx, 0.02, sz - 0.06), V(sx, ay, sz - 0.06), travel),
     cable(V(sx, 0.02, sz + 0.06), V(sx, ay, sz + 0.06), travel),
   ];
@@ -1674,12 +1683,13 @@ function stackFloorCables(oneLeg: boolean, stackAt: [number, number], travel = S
 
 /**
  * The machine side of a leg curl or extension: a roller pad at the ankles, cables under the floor to the
- * weight stack, and the stack itself rising with the curl or extension.
+ * weight stack, and the stack itself rising with the curl or extension. `floorX`/`floorZ` are the fixed
+ * ground attach near the table (long-leg ankle spot), so the cable pivots from there.
  */
-function legLever(_pivot: Vec, oneLeg: boolean, roller: Vec, stackAt: [number, number]): Prop[] {
+function legLever(oneLeg: boolean, roller: Vec, stackAt: [number, number], floorX: number, floorZ: number): Prop[] {
   return [
     { kind: "box", at: roller, size: V(0.09, 0.09, oneLeg ? 0.22 : 0.44), follow: oneLeg ? "ankleR" : "ankles" },
-    ...stackFloorCables(oneLeg, stackAt),
+    ...stackFloorCables(oneLeg, stackAt, floorX, floorZ),
     ...weightStack(stackAt[0], stackAt[1]),
   ];
 }
@@ -1743,7 +1753,9 @@ function kneeMachine(o: { extend: boolean; oneLeg?: boolean }): Motion {
       const knee = V(B.thigh * 0.99, 0.55);
       // the roller sits on the front of the shins for an extension, behind the heels for a curl
       const roller = o.extend ? V(0.07, 0.02) : V(-0.02, -0.07);
-      const p: Prop[] = [...seatProps(-12)(B), ...legLever(knee, !!o.oneLeg, roller, [-0.05, 0.62])];
+      // floor attach at the long-leg ankles, fixed so the cable pivots instead of sliding
+      const long = swing(knee, B.shin * 0.98, o.extend ? 5 : 80);
+      const p: Prop[] = [...seatProps(-12)(B), ...legLever(!!o.oneLeg, roller, [-0.05, 0.62], long[0], 0.13)];
       // the curl's thigh pad, across the top of the thighs just behind the knees
       if (!o.extend) p.push({ kind: "box", at: V(B.thigh * 0.75, 0.55 + 0.13), size: V(0.12, 0.08, 0.46) });
       return p;
@@ -1789,7 +1801,9 @@ function proneCurl(o: { gear: "machine" | "dumbbell" | "band"; oneLeg?: boolean 
       const shX = B.torso;
       if (o.gear === "band") return [cable(V(kneeX - B.shin - 0.75, 0.1, 0), o.oneLeg ? "ankleR" : "ankles")];
       if (o.gear === "dumbbell") return [bench(kneeX + 0.08, shX + 0.25, top, 0.34)];
-      return [bench(kneeX + 0.08, shX + 0.3, top, 0.34), ...legLever(V(kneeX, hipY - 0.01), !!o.oneLeg, V(-0.04, 0.05), [shX + 0.55, 0])];
+      // floor attach at the foot end of the table (long-leg ankles), fixed so the cable pivots
+      const floorX = kneeX - B.shin * 0.98;
+      return [bench(kneeX + 0.08, shX + 0.3, top, 0.34), ...legLever(!!o.oneLeg, V(-0.04, 0.05), [shX + 0.55, 0], floorX, 0.11)];
     },
   };
 }
