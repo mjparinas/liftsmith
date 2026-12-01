@@ -1,0 +1,11 @@
+athlete.glb, briefs.glb, bra.glb
+  Source: https://github.com/kblood/CharacterCreator
+    (output/base_body.glb, clothing_briefs.glb, clothing_bra.glb)
+  Licence: CC0 1.0 (MakeHuman / MPFB game_engine assets). No attribution required.
+  bra.glb is used as a sports-bra layer on the lab bench demo (dark athletic tint at runtime).
+
+soldier.glb
+  Source: three.js examples (Mixamo Soldier). Demo only; not used on the lab page.
+
+Motion on /lab/skin-bench/ is Liftsmith's own bench-press joint solver (src/lib/demo/), not an
+embedded animation clip from these files.

@@ -1,4 +1,4 @@
-import { plateStyle, type Loading } from "@/lib/plates";
+import { PLATE_FILL, plateFill, plateStyle, type Loading } from "@/lib/plates";
 import type { Unit } from "@/lib/types";
 
 import type { PoleDisc } from "./rig";
@@ -11,30 +11,41 @@ export interface DemoDisc {
   r: number;
   w: number;
   z: number;
+  /** Solid fill from the plate calculator palette (`PLATE_FILL`). */
+  color: string;
 }
 
-/** Decorative three-disc look when the workout hasn't passed a real loading. */
+/** Decorative three-disc look when the workout hasn't passed a real loading (competition colours). Plates sit flush — no gaps (Melvin, 2026-12-01). */
 export const DECORATIVE: readonly DemoDisc[] = [
-  { r: 0.225, w: 0.05, z: 0.5 + 0.05 / 2 },
-  { r: 0.19, w: 0.035, z: 0.5 + 0.055 + 0.035 / 2 },
-  { r: 0.14, w: 0.025, z: 0.5 + 0.095 + 0.025 / 2 },
+  { r: 0.225, w: 0.05, z: 0.5 + 0.05 / 2, color: PLATE_FILL.red },
+  { r: 0.19, w: 0.035, z: 0.5 + 0.05 + 0.035 / 2, color: PLATE_FILL.blue },
+  { r: 0.14, w: 0.025, z: 0.5 + 0.05 + 0.035 + 0.025 / 2, color: PLATE_FILL.yellow },
 ];
 
-/** Small-bar decorative stack (curls / skull crushers). */
-export const DECORATIVE_SMALL: readonly DemoDisc[] = DECORATIVE.map((d) => ({
-  r: d.r * 0.55,
-  w: d.w * 0.6,
-  z: 0.42 + (d.z - 0.5) * 0.85,
-}));
+/** Small-bar decorative stack (curls / skull crushers), flush from the collar. */
+export const DECORATIVE_SMALL: readonly DemoDisc[] = (() => {
+  const scaleR = 0.55,
+    scaleW = 0.6,
+    collar = 0.42;
+  let z = collar;
+  return DECORATIVE.map((d) => {
+    const w = d.w * scaleW;
+    z += w / 2;
+    const disc = { r: d.r * scaleR, w, z, color: d.color };
+    z += w / 2;
+    return disc;
+  });
+})();
 
-/** Trap-bar decorative stack (two discs per sleeve). */
+/** Trap-bar decorative stack (two discs per sleeve), flush. */
 export const DECORATIVE_TRAP: readonly DemoDisc[] = [
-  { r: 0.225, w: 0.05, z: 0.42 + 0.05 / 2 },
-  { r: 0.19, w: 0.035, z: 0.47 + 0.035 / 2 },
+  { r: 0.225, w: 0.05, z: 0.42 + 0.05 / 2, color: PLATE_FILL.red },
+  { r: 0.19, w: 0.035, z: 0.42 + 0.05 + 0.035 / 2, color: PLATE_FILL.blue },
 ];
 
 const MAX_DISCS = 8;
-const GAP = 0.004;
+/** No air between plates on the sleeve — they sit face to face (Melvin, 2026-12-01). */
+const GAP = 0;
 
 /** Stable key so the scene rebuilds only when the stack or unit actually changes. */
 export function loadingKey(loading?: Loading | null, unit?: Unit | null): string {
@@ -43,12 +54,12 @@ export function loadingKey(loading?: Loading | null, unit?: Unit | null): string
 }
 
 /** Map a plate weight to demo radius and thickness, scaled for small bars. */
-export function discSize(weight: number, unit: Unit, scale = 1): { r: number; w: number } {
+export function discSize(weight: number, unit: Unit, scale = 1): { r: number; w: number; color: string } {
   const s = plateStyle(weight, unit);
   const t = Math.min(1, Math.max(0, (s.height - 34) / 66));
   const r = (0.12 + t * 0.105) * scale;
   const w = (0.018 + ((s.width - 8) / 6) * 0.032) * (scale < 1 ? 0.6 : 1);
-  return { r, w };
+  return { r, w, color: plateFill(weight, unit) };
 }
 
 /**
@@ -59,9 +70,9 @@ export function sleeveStack(perSide: readonly number[], unit: Unit, collarZ: num
   const out: DemoDisc[] = [];
   let z = collarZ;
   for (const weight of perSide.slice(0, MAX_DISCS)) {
-    const { r, w } = discSize(weight, unit, scale);
+    const { r, w, color } = discSize(weight, unit, scale);
     z += w / 2;
-    out.push({ r, w, z });
+    out.push({ r, w, z, color });
     z += w / 2 + GAP;
   }
   return out;
@@ -88,7 +99,10 @@ export function trapDiscs(loading: Loading | null | undefined, unit: Unit | null
 export function poleDiscs(loading: Loading | null | undefined, unit: Unit | null | undefined): PoleDisc[] | null {
   if (!loading?.oneEnd || !unit) return null;
   if (!loading.perSide.length) return [];
-  return loading.perSide.slice(0, MAX_DISCS).map((w) => discSize(w, unit));
+  return loading.perSide.slice(0, MAX_DISCS).map((w) => {
+    const { r, w: thick } = discSize(w, unit);
+    return { r, w: thick };
+  });
 }
 
 /** Radii only (from `poleDiscs`); kept for callers that don't need thickness. */

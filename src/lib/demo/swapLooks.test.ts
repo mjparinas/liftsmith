@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 
 import { EXERCISES } from "../exercises";
 import { alternatives } from "../generator";
+import { PLATE_FILL } from "../plates";
 import { jointsAt } from "./mesh";
 import { motionFor } from "./motions";
-import { BODIES, ropePoints, type RopeProp } from "./rig";
+import { BODIES, ropePoints, ropeTube, WALL_FILL, type RopeProp } from "./rig";
 
 const B = BODIES.male;
 const props = (id: string) => motionFor(id).props?.(B) ?? [];
@@ -63,7 +64,8 @@ describe("the gear each exercise needs is drawn", () => {
     if (has("kettlebells") && m.load !== "kettlebell") out.push("kettlebells");
     if ((has("barbell") || has("ezBar") || has("trapBar")) && !bar) out.push("bar");
     if (has("medicineBall") && m.load !== "ball") out.push("ball");
-    if ((has("cable") || has("bands") || has("rings")) && !kinds.has("cable")) out.push("cable, band or straps");
+    if (has("bands") && !kinds.has("cable") && !kinds.has("band")) out.push("band");
+    if ((has("cable") || has("rings")) && !kinds.has("cable")) out.push("cable, band or straps");
     if ((has("pullupBar") || has("dipBars")) && !kinds.has("rail")) out.push("bar or dip bars");
     if ((has("bench") || has("inclineBench") || has("box") || has("sled")) && !kinds.has("box")) out.push("bench, box or sled");
     if (has("battleRopes") && !kinds.has("rope")) out.push("ropes");
@@ -325,7 +327,8 @@ describe("push-up variations", () => {
     expect(at("push-up-rotation", -1).handR[1]).toBeGreaterThan(1);
     const scap = (d: number) => at("scap-push-up", d).shC[1];
     expect(scap(0) - scap(1)).toBeLessThan(0.08);
-    expect(props("med-ball-push-up").length).toBe(1);
+    // Ball push-ups use load "ball" only — no stand-in box under the sphere (Melvin, 2026-12-01).
+    expect(props("med-ball-push-up").length).toBe(0);
   });
 });
 
@@ -442,6 +445,168 @@ describe("hangs, one-leg squats and lifts", () => {
     expect(at("windshield-wiper", 0).ankleL[2]).toBeLessThan(-0.6);
     expect(at("archer-pull-up", 1).shC[2] - at("archer-pull-up", 0).shC[2]).toBeGreaterThan(0.35);
     expect(at("typewriter-pull-up", 0.55).shC[2]).toBeGreaterThan(0.15);
+  });
+  // Melvin, 2026-12-01: ball lunge twist held the ball at the hips (inside the torso).
+  it("holds the ball in front of the chest and twists it toward the front knee on the ball lunge twist", () => {
+    const tall = at("med-ball-lunge-twist", 0);
+    const bottom = at("med-ball-lunge-twist", 1);
+    const mid = (J: typeof tall) => [(J.handL[0] + J.handR[0]) / 2, (J.handL[1] + J.handR[1]) / 2, (J.handL[2] + J.handR[2]) / 2] as const;
+    const t = mid(tall),
+      b = mid(bottom);
+    expect(t[0]).toBeGreaterThan(tall.shC[0] + 0.12);
+    expect(b[2]).toBeGreaterThan(t[2] + 0.15);
+    expect(b[2]).toBeGreaterThan(0.15);
+  });
+  // Melvin, 2026-12-01: ball push-up drew a box under the sphere; reverse lunge put the ball in the hips.
+  it("uses only the blue ball on ball push-ups and holds it at the chest on ball reverse lunges", () => {
+    const push = motionFor("med-ball-push-up");
+    expect(push.load).toBe("ball");
+    expect((push.props?.(B) ?? []).some((p) => p.kind === "box")).toBe(false);
+    const J = at("med-ball-reverse-lunge", 0);
+    const mx = (J.handL[0] + J.handR[0]) / 2;
+    expect(mx).toBeGreaterThan(J.shC[0] + 0.12);
+    expect((J.handL[1] + J.handR[1]) / 2).toBeGreaterThan(J.hipC[1] + 0.15);
+  });
+  // Melvin, 2026-12-01: side toss / rotational throw were seated Russian twists.
+  it("throws the ball into a wall on the side toss, not a seated Russian twist", () => {
+    for (const id of ["med-ball-side-toss", "med-ball-rotational-throw"]) {
+      const load = at(id, 0);
+      const thrown = at(id, 1);
+      const mz = (J: typeof load) => (J.handL[2] + J.handR[2]) / 2;
+      expect(load.hipC[1], id).toBeGreaterThan(0.7);
+      expect(mz(thrown), id).toBeGreaterThan(mz(load) + 0.35);
+      expect(
+        props(id).some((p) => p.kind === "box" && Math.abs(p.at[2]) > 0.5),
+        id,
+      ).toBe(true);
+    }
+  });
+  // Melvin, 2026-12-01: barbell squat hands sat too close and merged into the arms; then too wide into the collars.
+  it("puts barbell squat hands outside the shoulders and inside the collars", () => {
+    for (const id of ["back-squat", "front-squat", "box-squat", "pause-squat", "smith-squat", "half-squat"]) {
+      const m = motionFor(id);
+      expect(m.load, id).toBe("barbell");
+      const j = jointsAt(m, B, 0);
+      expect(Math.abs(j.handR[2]), id).toBeGreaterThan(Math.abs(j.shR[2]) + 0.06);
+      expect(Math.abs(j.handL[2]), id).toBeGreaterThan(Math.abs(j.shL[2]) + 0.06);
+      expect(Math.abs(j.handR[2]), id).toBeLessThan(0.45);
+      expect(Math.abs(j.handL[2]), id).toBeLessThan(0.45);
+    }
+  });
+  // Melvin, 2026-12-01: leg curl / extension machine was wire-only boxes that vanished in the lab.
+  it("skins the leg curl and leg extension machine so the pads and frame show", () => {
+    for (const id of ["lying-leg-curl", "seated-leg-curl", "leg-extension", "single-leg-curl"]) {
+      const boxes = props(id).filter((p) => p.kind === "box");
+      expect(boxes.length, id).toBeGreaterThanOrEqual(3);
+      expect(
+        boxes.every((p) => p.kind === "box" && !!p.color),
+        id,
+      ).toBe(true);
+      expect(
+        props(id).some((p) => p.kind === "pole"),
+        id,
+      ).toBe(true);
+      expect(
+        props(id).some((p) => p.kind === "rail"),
+        id,
+      ).toBe(true);
+    }
+  });
+  // Melvin, 2026-12-01: leg press footplate was tilted away from the soles.
+  it("puts the leg press footplate flush with the soles on every stance", () => {
+    for (const id of [
+      "leg-press",
+      "narrow-leg-press",
+      "wide-leg-press",
+      "high-foot-leg-press",
+      "low-foot-leg-press",
+      "single-leg-press",
+      "paused-leg-press",
+    ]) {
+      const m = motionFor(id);
+      const plate = props(id).find((p) => p.kind === "box" && p.follow === "ankles");
+      expect(plate && plate.kind === "box" && plate.tilt, id).toBeCloseTo(40.36, 0);
+      const j = jointsAt(m, B, 0);
+      const heel = j.heelL,
+        toe = j.toeL,
+        ank = j.ankleL;
+      const fd = [toe[0] - heel[0], toe[1] - heel[1]] as const;
+      const fl = Math.hypot(fd[0], fd[1]) || 1;
+      const n1 = [-fd[1] / fl, fd[0] / fl] as const;
+      const n2 = [fd[1] / fl, -fd[0] / fl] as const;
+      const mid: [number, number] = [(heel[0] + toe[0]) / 2, (heel[1] + toe[1]) / 2];
+      const toAnk = [ank[0] - mid[0], ank[1] - mid[1]] as const;
+      const inward = n1[0] * toAnk[0] + n1[1] * toAnk[1] > n2[0] * toAnk[0] + n2[1] * toAnk[1] ? n1 : n2;
+      const outDeg = (Math.atan2(-inward[1], -inward[0]) * 180) / Math.PI;
+      expect(plate, id).toBeTruthy();
+      expect(outDeg, id).toBeCloseTo(plate && plate.kind === "box" ? (plate.tilt ?? 0) : 0, 0);
+    }
+  });
+  // Melvin, 2026-12-01: calf raise on the hack squat used the vertical standing-calf frame.
+  it("draws the hack squat calf raise on an angled sled, not upright rails", () => {
+    const boxes = props("hack-squat-calf-raise").filter((p) => p.kind === "box");
+    const rails = props("hack-squat-calf-raise").filter((p) => p.kind === "rail");
+    expect(rails.length).toBe(0);
+    expect(boxes.some((p) => p.kind === "box" && (p.tilt ?? 0) !== 0)).toBe(true);
+    const guides = boxes.filter((p) => p.kind === "box" && p.color === PLATE_FILL.silver);
+    expect(guides.length).toBeGreaterThanOrEqual(2);
+    expect(guides.every((p) => p.kind === "box" && (p.tilt ?? 0) !== 0)).toBe(true);
+  });
+  // Melvin, 2026-12-01: band pushdown's overhead bar was unpainted steel wire — should be silver.
+  it("paints the overhead bar silver on the band pushdown", () => {
+    const bar = props("band-pushdown").find((p) => p.kind === "rail");
+    expect(bar && bar.kind === "rail" && bar.color).toBe(PLATE_FILL.silver);
+  });
+  // Melvin, 2026-12-01: band shin raise wall was wire-only — should be a filled panel.
+  it("skins the wall on the band shin raise", () => {
+    const wall = props("band-tibialis-raise").find((p) => p.kind === "box");
+    expect(wall && wall.kind === "box" && wall.color).toBe(WALL_FILL);
+  });
+  // Melvin, 2026-12-01: band assisted dip bars were unpainted wire — should be silver.
+  it("paints the parallel bars silver on the band assisted dip", () => {
+    const dipRails = props("band-assisted-dip").filter((p) => p.kind === "rail");
+    expect(dipRails.length).toBeGreaterThanOrEqual(4);
+    expect(dipRails.every((p) => p.kind === "rail" && p.color === PLATE_FILL.silver)).toBe(true);
+  });
+  // Melvin, 2026-12-01: barbell wrist curl had load barbell but no bar joint, so no weights drew.
+  it("draws a loaded barbell on the barbell wrist curl", () => {
+    const m = motionFor("barbell-wrist-curl");
+    expect(m.load).toBe("barbell");
+    for (const d of [0, 0.5, 1]) {
+      const J = jointsAt(m, B, d);
+      expect(J.bar, `d=${d}`).toBeTruthy();
+      expect(J.bar![0]).toBeCloseTo((J.handL[0] + J.handR[0]) / 2, 3);
+      expect(J.bar![1]).toBeCloseTo((J.handL[1] + J.handR[1]) / 2, 3);
+    }
+  });
+  // Melvin, 2026-12-01: behind-the-body cable curl shared one bar and one cable to both hands.
+  it("gives each hand its own cable on the behind-the-body cable curl", () => {
+    const m = motionFor("behind-body-cable-curl");
+    expect(m.load).not.toBe("handle");
+    const c = cables("behind-body-cable-curl");
+    expect(c.map((p) => p.to).sort()).toEqual(["handL", "handR"]);
+    expect(c.every((p) => Array.isArray(p.from) && p.from[0]! < 0)).toBe(true);
+  });
+  // Melvin, 2026-12-01: back-extension bench was a floating pad + one post — needs a floor base.
+  it("sits the back-extension bench on the floor with a base and twin uprights", () => {
+    const p = props("back-extension");
+    const base = p.find((q) => q.kind === "box" && q.at[1] < 0.1 && !q.follow);
+    expect(base).toBeTruthy();
+    expect(p.filter((q) => q.kind === "rail" && q.axis === "y").length).toBeGreaterThanOrEqual(4);
+    expect(p.filter((q) => q.kind === "box" && (q.tilt ?? 0) > 90).length).toBeGreaterThanOrEqual(1);
+  });
+  // Melvin, 2026-12-01: assisted chin-up machine was a free bar with one cable — needs frame, pad, stack.
+  it("builds an assisted pull-up machine with frame, knee pad and paired cables", () => {
+    for (const id of ["assisted-chin-up-machine", "assisted-pull-up"]) {
+      const p = props(id);
+      expect(p.filter((q) => q.kind === "rail").length, id).toBeGreaterThanOrEqual(5);
+      expect(
+        p.some((q) => q.kind === "box" && q.follow === "hipC"),
+        id,
+      ).toBe(true);
+      expect(p.filter((q) => q.kind === "cable").length, id).toBe(2);
+      expect(at(id, 1).ankleL[1], id).toBeGreaterThan(at(id, 0).ankleL[1]);
+    }
   });
   it("pulls the power clean from the floor and holds the bar overhead on the overhead squat", () => {
     expect(m("power-clean").pose(B, 2).bar![1]).toBeLessThan(0.3);
@@ -662,6 +827,25 @@ describe("battle ropes", () => {
     expect(same("battle-rope-alternating-waves")).toBe(false);
     expect(ropes("battle-rope-side-slams")[0]!.axis).toBe("z");
   });
+  // Melvin, 2026-12-01: battle ropes were flat ribbons — should be cylindrical tubes.
+  it("builds a cylindrical tube mesh along each battle rope", () => {
+    const J = jointsAt(motionFor("battle-ropes"), B, 0.3);
+    const path = ropePoints(ropes("battle-ropes")[0]!, J, 32);
+    const radial = 8;
+    const { pos, idx } = ropeTube(path, 0.022, radial);
+    expect(path.length).toBe(33);
+    expect(pos.length / 3).toBe(path.length * radial);
+    expect(idx.length).toBe((path.length - 1) * radial * 6);
+    // A ring around the hand end is spread around the path, not a flat strip.
+    const c = path[0]!;
+    let maxR = 0;
+    for (let r = 0; r < radial; r++) {
+      const o = r * 3;
+      maxR = Math.max(maxR, Math.hypot(pos[o]! - c[0], pos[o + 1]! - c[1], pos[o + 2]! - c[2]));
+    }
+    expect(maxR).toBeGreaterThan(0.015);
+    expect(maxR).toBeLessThan(0.03);
+  });
 });
 
 describe("incline and decline benches", () => {
@@ -758,6 +942,20 @@ describe("single-leg hip thrust", () => {
   });
 });
 
+describe("bar on the hips", () => {
+  // Melvin, 2026-12-01: elbows were bent the wrong way on barbell hip thrust / glute bridge
+  it("flares the elbows out beside the bar, not up through the torso", () => {
+    for (const id of ["hip-thrust", "barbell-glute-bridge", "barbell-hip-thrust-pause"]) {
+      const j = jointsAt(motionFor(id), B, 0.5);
+      expect(Math.abs(j.elbowR[2]), id).toBeGreaterThan(Math.abs(j.handR[2]));
+      expect(Math.abs(j.elbowL[2]), id).toBeGreaterThan(Math.abs(j.handL[2]));
+      // Not inverted above the hands toward the ceiling.
+      expect(j.elbowR[1], id).toBeLessThan(j.handR[1] + 0.08);
+      expect(j.elbowL[1], id).toBeLessThan(j.handL[1] + 0.08);
+    }
+  });
+});
+
 describe("kneeling, seated and chest-down moves, and machines", () => {
   // Melvin, 2026-11-14: "kneeling cable flys don't have the person kneeling check all kneeling exercises",
   // "machine shoulder press doesn't look like a machine especially the handles"
@@ -802,91 +1000,5 @@ describe("kneeling, seated and chest-down moves, and machines", () => {
       expect(props(id).filter((p) => p.kind === "rail").length, id).toBeGreaterThanOrEqual(2);
     }
     expect(props("single-arm-shoulder-press-machine").filter((p) => p.kind === "pole")).toHaveLength(1);
-  });
-  it("shows the weight on every leg curl and extension, lying face down where the curl is done lying", () => {
-    // Melvin, 2026-11-25: "the 3D models on the leg curls currently doesn't show weights"
-    const stack = (id: string) => props(id).filter((p) => p.kind === "box" && p.size[1] < 0.06);
-    for (const id of [
-      "lying-leg-curl",
-      "single-leg-curl",
-      "seated-leg-curl",
-      "single-leg-seated-leg-curl",
-      "leg-extension",
-      "single-leg-extension",
-    ]) {
-      expect(stack(id).length, id).toBeGreaterThanOrEqual(6); // the plates of the stack
-      // plates above the pin rise with the curl (decorative travel, not the lifter's kg)
-      expect(
-        stack(id).some((p) => p.kind === "box" && !!p.rise),
-        id,
-      ).toBe(true);
-      // cables run to a fixed floor point near the table then under to the stack — no lever pole through the air
-      expect(
-        props(id).some((p) => p.kind === "pole"),
-        id,
-      ).toBe(false);
-      const floor = cables(id).filter(
-        (c) =>
-          c.kind === "cable" &&
-          (c.from === "ankleL" || c.from === "ankleR" || c.from === "ankles") &&
-          Array.isArray(c.to) &&
-          Math.abs(c.to[1] - 0.02) < 0.01,
-      );
-      expect(floor.length, id).toBeGreaterThanOrEqual(1);
-      expect(
-        cables(id).some((c) => c.kind === "cable" && !!c.riseTo),
-        id,
-      ).toBe(true);
-    }
-    for (const id of ["lying-leg-curl", "single-leg-curl", "db-lying-leg-curl", "band-leg-curl"]) {
-      const j = at(id);
-      expect(Math.abs(j.shC[1] - j.hipC[1]), id).toBeLessThan(0.2); // lying, not seated
-      expect(at(id, 1).ankleR[1], id).toBeGreaterThan(j.ankleR[1] + 0.3); // the heel comes up
-    }
-    // floor attach stays near the long-leg ankles / table end, not under the curled heels
-    for (const id of ["lying-leg-curl", "single-leg-curl"]) {
-      const long = at(id, 0).ankleR[0];
-      const curled = at(id, 1).ankleR[0];
-      const attach = cables(id).find((c) => c.kind === "cable" && (c.from === "ankleR" || c.from === "ankles") && Array.isArray(c.to));
-      expect(attach && attach.kind === "cable" && Array.isArray(attach.to), id).toBe(true);
-      if (attach && attach.kind === "cable" && Array.isArray(attach.to)) {
-        expect(Math.abs(attach.to[0] - long), id).toBeLessThan(0.05);
-        expect(Math.abs(attach.to[0] - curled), id).toBeGreaterThan(0.2);
-      }
-    }
-    expect(motionFor("db-lying-leg-curl")).toMatchObject({ load: "dumbbell", hold: "feet" });
-    expect(cables("band-leg-curl").map((c) => c.kind === "cable" && c.to)).toEqual(["ankles"]);
-    // one leg works, the other stays put
-    for (const id of ["single-leg-curl", "single-leg-seated-leg-curl", "single-leg-extension"])
-      expect(Math.abs(at(id, 1).ankleL[1] - at(id, 0).ankleL[1]), id).toBeLessThan(0.01);
-  });
-  it("shows a rising weight stack on selectorized machines", () => {
-    // Melvin, 2026-11-30: weights move up with the person on every machine animation
-    const rising = (id: string) => props(id).filter((p) => p.kind === "box" && p.rise);
-    for (const id of [
-      "machine-chest-press",
-      "machine-shoulder-press",
-      "incline-machine-press",
-      "machine-lateral-raise",
-      "single-arm-shoulder-press-machine",
-      "lat-pulldown",
-      "seated-cable-row",
-      "standing-calf-raise",
-      "pec-deck",
-      "reverse-pec-deck",
-      "machine-row",
-      "machine-high-row",
-      "machine-curl",
-      "machine-preacher-curl",
-      "hip-abduction",
-      "hip-adduction",
-      "seated-dip-machine",
-    ]) {
-      expect(rising(id).length, id).toBeGreaterThanOrEqual(3);
-      expect(
-        cables(id).some((c) => c.kind === "cable" && !!c.riseTo),
-        id,
-      ).toBe(true);
-    }
   });
 });

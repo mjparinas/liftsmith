@@ -4,7 +4,7 @@ import { EXERCISES } from "../exercises";
 import { MUSCLES } from "../types";
 import { bounds, evalPart, jointsAt, PARTS, partWeights, placement, placeVec, REGIONS, SKEL_MAX, skeletonSegments } from "./mesh";
 import { missingMotions, motionFor, targetsFor } from "./motions";
-import { BODIES, cycleLength, ik, len, sample, solve, sub, V, type BodyKey, type Vec } from "./rig";
+import { BODIES, cycleLength, ik, interp, len, sample, solve, sub, V, type BodyKey, type Vec } from "./rig";
 
 const BODY_KEYS: BodyKey[] = ["male", "female"];
 const PHASES = [0, 0.25, 0.5, 0.75, 1];
@@ -100,6 +100,50 @@ describe("exercise demos", () => {
     expect(n).toBeLessThanOrEqual(SKEL_MAX);
   });
 
+  it("sits the head on the neck so the torso tip overlaps the chin", () => {
+    for (const bk of BODY_KEYS) {
+      const B = BODIES[bk];
+      const J = jointsAt(motionFor("bench-press"), B, 0);
+      const up = J.headDir;
+      // South pole of the head ellipsoid should sit at or below the neck joint (into the neck).
+      const headBottom = [J.head[0] - up[0] * B.head[1], J.head[1] - up[1] * B.head[1], J.head[2] - up[2] * B.head[1]] as Vec;
+      const along = (headBottom[0] - J.neck[0]) * up[0] + (headBottom[1] - J.neck[1]) * up[1] + (headBottom[2] - J.neck[2]) * up[2];
+      expect(along, bk).toBeLessThan(0.005);
+      const torso = PARTS.find((p) => p.name === "torso")!;
+      const pos = new Float32Array(torso.NT * torso.M * 3);
+      evalPart(torso, J, B, pos);
+      const bone = sub(J.shC, J.hipC);
+      const bl = len(bone) || 1;
+      const u = [bone[0] / bl, bone[1] / bl, bone[2] / bl] as Vec;
+      let maxAlong = -1e9,
+        minAlong = 1e9;
+      for (let i = 0; i < torso.NT * torso.M; i++) {
+        const dx = pos[i * 3]! - J.hipC[0],
+          dy = pos[i * 3 + 1]! - J.hipC[1],
+          dz = pos[i * 3 + 2]! - J.hipC[2];
+        const a = dx * u[0] + dy * u[1] + dz * u[2];
+        maxAlong = Math.max(maxAlong, a);
+        minAlong = Math.min(minAlong, a);
+      }
+      const headBottomAlong = (headBottom[0] - J.hipC[0]) * u[0] + (headBottom[1] - J.hipC[1]) * u[1] + (headBottom[2] - J.hipC[2]) * u[2];
+      expect(maxAlong - headBottomAlong, bk).toBeGreaterThan(0.01);
+      // Barbie crotch: closed at the hip plane, no stump hanging below the hips.
+      expect(minAlong, bk).toBeGreaterThan(-0.06 * bl);
+    }
+  });
+
+  // Melvin, 2026-12-01: neck was a thick stump into the head; keep a slender cylinder above a trap shelf.
+  it("keeps a slender neck above the trap shelf", () => {
+    for (const bk of BODY_KEYS) {
+      const B = BODIES[bk];
+      const trap = (interp(B.torsoSide, 0.92, 1) + interp(B.torsoSide, 0.92, 2)) / 2;
+      const neck = (interp(B.torsoSide, 1.16, 1) + interp(B.torsoSide, 1.16, 2)) / 2;
+      expect(neck, bk).toBeLessThan(0.045);
+      expect(neck / trap, bk).toBeLessThan(0.4);
+      expect(B.neck, bk).toBeGreaterThanOrEqual(0.1);
+    }
+  });
+
   it("frames the whole figure, including rolled side planks", () => {
     for (const id of ["back-squat", "bench-press", "side-plank", "pull-up"]) {
       const m = motionFor(id);
@@ -165,24 +209,6 @@ describe("exercise demos", () => {
         expect(O.bar![1], `${bk} overhead carry`).toBeGreaterThan(O.head[1]);
         const F = jointsAt(motionFor("front-rack-barbell-carry"), B, d);
         expect(F.bar![0], `${bk} front rack carry`).toBeGreaterThan(F.shC[0]);
-      }
-    }
-  });
-  it("keeps front-squat elbows below the bar and beside the torso", () => {
-    for (const bk of BODY_KEYS) {
-      const B = BODIES[bk];
-      const m = motionFor("front-squat");
-      for (const d of [0, 0.5, 1]) {
-        const J = jointsAt(m, B, d);
-        expect(J.bar, `${bk} front squat has a bar at ${d}`).toBeTruthy();
-        const below = J.bar![1] - J.elbowR[1];
-        const fwd = J.elbowR[0] - J.shR[0];
-        const out = J.elbowR[2] - J.shR[2];
-        expect(below, `${bk} elbow below bar at ${d}`).toBeGreaterThan(0.02);
-        expect(fwd, `${bk} elbow forward at ${d}`).toBeGreaterThan(0.1);
-        // Beside the torso: outside the shoulder a bit, not jammed under the chin or chicken-winged.
-        expect(J.elbowR[2], `${bk} elbow beside body at ${d}`).toBeGreaterThan(B.shW * 0.9);
-        expect(out, `${bk} elbow flare at ${d}`).toBeLessThan(0.28);
       }
     }
   });

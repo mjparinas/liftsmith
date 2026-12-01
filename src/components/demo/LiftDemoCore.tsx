@@ -11,7 +11,7 @@ import type { Loading } from "@/lib/plates";
 import type { Muscle, Unit } from "@/lib/types";
 import { probeWebGL } from "@/lib/webgl";
 
-import type { DemoSettings, Loop, View } from "./engine";
+import type { DemoSettings, DemoSkin, Loop, View } from "./engine";
 import { HeartReadout } from "./HeartReadout";
 
 // The demo without the language catalogues: muscle names come in as `labels`, so the public website can pass
@@ -76,6 +76,11 @@ export interface LiftDemoProps {
   loading?: Loading | null;
   /** Gym unit paired with `loading`. */
   unit?: Unit | null;
+  /**
+   * Surface style for the 3D figure: cyan hologram (default), opaque lit skin (`matte`), or translucent
+   * flesh over the hologram wire (`hybrid`). Used by the lab skin preview; the live site stays on holo.
+   */
+  skin?: DemoSkin;
   className?: string;
   /** No frame, backdrop or phase readout: the figure stands on the screen itself (the welcome screen). */
   bare?: boolean;
@@ -164,6 +169,7 @@ export function LiftDemoCore({
   lean,
   loading = null,
   unit = null,
+  skin,
   className = "",
   bare = false,
   onDone,
@@ -235,6 +241,7 @@ export function LiftDemoCore({
     lean: lean ?? 0,
     loading,
     unit,
+    skin,
   };
   const loadSig = loadingKey(loading, unit);
   const latest = useRef(settings);
@@ -314,6 +321,7 @@ export function LiftDemoCore({
     follow,
     lean,
     loadSig,
+    skin,
     dancing,
   ]);
 
