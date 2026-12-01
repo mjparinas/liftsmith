@@ -322,4 +322,12 @@ describe("3D recovery map", () => {
     expect(DEMO_COLOURS.heart).toBe(DARK["--color-heart"]);
     for (const stage of ["#05080c", "#0b1a2a"]) expect(contrast(DEMO_COLOURS.heart, stage)).toBeGreaterThanOrEqual(4.5);
   });
+
+  // Melvin, 2026-12-01: kettlebells are purple (same hex as the plate calculator's purple).
+  it("paints kettlebells purple on the demo stage", async () => {
+    const { DEMO_COLOURS } = await import("@/components/demo/colours");
+    const { PLATE_FILL } = await import("@/lib/plates");
+    expect(DEMO_COLOURS.kettlebell).toBe(PLATE_FILL.purple);
+    for (const stage of ["#05080c", "#0b1a2a"]) expect(contrast(DEMO_COLOURS.kettlebell, stage)).toBeGreaterThanOrEqual(3);
+  });
 });

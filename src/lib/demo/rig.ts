@@ -79,7 +79,8 @@ export const BODIES: Record<BodyKey, Body> = {
     torso: 0.52,
     upper: 0.3,
     fore: 0.28,
-    neck: 0.09,
+    // Longer slender neck so the head sits clear of the trap shelf (Melvin, 2026-12-01).
+    neck: 0.11,
     shDrop: 0.05,
     shW: 0.21,
     hipW: 0.095,
@@ -96,9 +97,12 @@ export const BODIES: Record<BodyKey, Body> = {
       [0.5, 0.106, 0.098],
       [0.66, 0.13, 0.125],
       [0.8, 0.155, 0.135],
-      [0.92, 0.128, 0.135],
-      [1.02, 0.08, 0.105],
-      [1.16, 0.062, 0.062],
+      // Trap shelf stays wide at the shoulder line, then drops hard into a slender neck cylinder.
+      [0.92, 0.132, 0.138],
+      [1.0, 0.1, 0.118],
+      [1.06, 0.052, 0.055],
+      [1.12, 0.038, 0.038],
+      [1.2, 0.036, 0.036],
     ],
     torsoFront: [
       [-0.12, 0.07],
@@ -108,10 +112,11 @@ export const BODIES: Record<BodyKey, Body> = {
       [0.55, 0.162],
       [0.72, 0.215],
       [0.86, 0.242],
-      [0.96, 0.236],
-      [1.03, 0.165],
-      [1.08, 0.084],
-      [1.16, 0.07],
+      [0.96, 0.24],
+      [1.02, 0.15],
+      [1.06, 0.058],
+      [1.12, 0.042],
+      [1.2, 0.04],
     ],
     side: {
       thigh: [
@@ -183,7 +188,7 @@ export const BODIES: Record<BodyKey, Body> = {
     torso: 0.48,
     upper: 0.275,
     fore: 0.255,
-    neck: 0.085,
+    neck: 0.1,
     shDrop: 0.045,
     shW: 0.18,
     hipW: 0.092,
@@ -201,10 +206,13 @@ export const BODIES: Record<BodyKey, Body> = {
       [0.5, 0.086, 0.084],
       [0.64, 0.122, 0.102],
       [0.74, 0.142, 0.106],
-      [0.84, 0.118, 0.106],
-      [0.95, 0.09, 0.1],
-      [1.03, 0.066, 0.074],
-      [1.16, 0.05, 0.05],
+      [0.84, 0.12, 0.108],
+      // Trap shelf, then a thin neck so the head doesn't sit on a stump (Melvin, 2026-12-01).
+      [0.95, 0.092, 0.102],
+      [1.02, 0.07, 0.078],
+      [1.07, 0.042, 0.044],
+      [1.13, 0.032, 0.032],
+      [1.2, 0.03, 0.03],
     ],
     torsoFront: [
       [-0.12, 0.07],
@@ -214,10 +222,11 @@ export const BODIES: Record<BodyKey, Body> = {
       [0.55, 0.14],
       [0.72, 0.162],
       [0.86, 0.178],
-      [0.95, 0.176],
-      [1.02, 0.125],
-      [1.08, 0.062],
-      [1.16, 0.052],
+      [0.95, 0.178],
+      [1.02, 0.118],
+      [1.07, 0.048],
+      [1.13, 0.034],
+      [1.2, 0.032],
     ],
     side: {
       thigh: [
@@ -309,18 +318,40 @@ export type Load = "barbell" | "trapbar" | "dumbbell" | "kettlebell" | "ball" | 
 /** Which hands hold the load, or "feet": one dumbbell squeezed between the feet (dumbbell leg curls). */
 export type Hold = "each" | "centre" | "R" | "feet";
 
-/** A joint name, the midpoint of the hands ("hands"), a point just off the upper back ("upperBack", where a band wraps), or a fixed point. */
-export type Anchor = Vec | "hands" | "ankles" | "handL" | "handR" | "ankleL" | "ankleR" | "kneeL" | "kneeR" | "hipC" | "neck" | "upperBack";
+/** A joint name, the midpoint of the hands ("hands"), a point just off the upper back ("upperBack", where a band wraps), a low rear anchor ("lowBack"), or a fixed point. */
+export type Anchor =
+  Vec | "hands" | "ankles" | "handL" | "handR" | "ankleL" | "ankleR" | "kneeL" | "kneeR" | "hipC" | "neck" | "upperBack" | "lowBack";
+
+/**
+ * A resistance band as a filled green strip through a run of anchors (e.g. hand → under the feet →
+ * hand). Ankle anchors sit on the floor under the midfoot so the band reads as stood on.
+ * With `loop: true` and two anchors (knees or ankles), it wraps front and back around both legs
+ * like a mini-band — not a single chord on the front (Melvin, 2026-12-01).
+ * With `wrap: "back"`, a hand→back→hand run goes around the sides so it never chords through the chest.
+ */
+export interface BandProp {
+  kind: "band";
+  through: Anchor[];
+  /** Closed loop around the through anchors (front + back), for a mini-band above the knees. */
+  loop?: boolean;
+  /** Route around the torso sides (band chest / incline press), never through the body. */
+  wrap?: "back";
+  /** Full width of the filled strip in metres (default 0.05). */
+  width?: number;
+  /** Fill colour (default the demo's band green). */
+  color?: string;
+}
 
 /** Scenery drawn around the figure, in the figure's own frame. */
 export type Prop =
-  // centre (offset from `follow` when set), full size, tilt about z (degrees); `steel` draws it as bright as the
-  // bars and plates (a weight stack's plates) instead of as dim furniture; `rise` lifts the box by that many
-  // metres at the end of a rep (weight-stack plates), driven by the pose's d
-  | { kind: "box"; at: Vec; size: Vec; tilt?: number; follow?: Anchor; steel?: boolean; rise?: number }
-  | { kind: "rail"; at: Vec; length: number; axis?: "x" | "y" | "z" } // pull-up bar, dip bars, smith rails
+  // centre (offset from `follow` when set), full size, tilt about z (degrees); `color` paints a solid fill;
+  // `steel` draws it as bright as the bars and plates (a weight stack's plates) instead of as dim furniture;
+  // `rise` lifts the box by that many metres at the end of a rep (weight-stack plates), driven by the pose's d
+  | { kind: "box"; at: Vec; size: Vec; tilt?: number; follow?: Anchor; color?: string; steel?: boolean; rise?: number }
+  | { kind: "rail"; at: Vec; length: number; axis?: "x" | "y" | "z"; color?: string } // pull-up bar, dip bars, smith rails; `color` paints a solid bar
   // pulley cable or band; `riseTo` lifts the `to` end with the weight stack (metres at d = 1)
   | { kind: "cable"; from: Anchor; to: Anchor; riseTo?: number }
+  | BandProp
   | PoleProp
   | RopeProp;
 
@@ -354,7 +385,8 @@ export const POLE_MAX_PLATES = 8;
 const POLE_PLATE_SEGS = 16 + 16 + 8;
 /** POLE_SEGMENTS line segments that draw a pole: the bar as a thin tube of four lines, then up to POLE_MAX_PLATES discs. */
 export const POLE_SEGMENTS = 4 + POLE_PLATE_SEGS * POLE_MAX_PLATES;
-const POLE_DISC_GAP = 0.004;
+/** No air between landmine plates — they sit face to face (Melvin, 2026-12-01). */
+const POLE_DISC_GAP = 0;
 
 export function poleSegments(p: PoleProp, J: Joints): [Vec, Vec][] {
   const a = anchorAt(J, p.from),
@@ -520,7 +552,8 @@ export function solve(pose: Pose, B: Body, o: PoseOpts): Joints {
   const blend = pose.headBlend ?? 0.45;
   const headDir = norm(add(add(mul(up, 1 - blend * 0.5), mul([0, 1, 0], blend * 0.5)), V(0, 0, (pose.headTilt ?? 0) / 0.2)));
   const neck = add(pose.sh, mul(up, B.neck));
-  const head = add(add(neck, mul(headDir, B.head[1] * 1.05)), V(pose.headBack ?? 0, 0));
+  // Sit the head on the neck with a light overlap (was 0.82 — too deep into the neck; 1.05 floated a gap).
+  const head = add(add(neck, mul(headDir, B.head[1] * 0.94)), V(pose.headBack ?? 0, 0));
   const J = { hipC: pose.hip, shC: pose.sh, neck, head, headDir, bar: pose.bar } as Joints;
   const j = J as unknown as Record<string, Vec>;
   for (const [side, sgn] of SIDES) {
@@ -607,7 +640,6 @@ export function sample(phases: PhaseRow[], t: number): { d: number; label: strin
   return { d: phases[0][1], label: phases[0][3], effort: phases[0][4] };
 }
 
-/** Where an anchor is for the current joints. */
 /**
  * Where a dumbbell squeezed between the feet sits (hold "feet"): between the arches, a little past the ankles
  * toward the toes, its handle running along the shins.
@@ -620,6 +652,7 @@ export function feetLoad(J: Joints): { at: Vec; dir: Vec } {
   return { at: add(lerpV(ankle, toe, 0.35), mul(dir, 0.04)), dir };
 }
 
+/** Where an anchor is for the current joints. */
 export function anchorAt(J: Joints, a: Anchor): Vec {
   if (typeof a !== "string") return a;
   if (a === "hands") return lerpV(J.handL, J.handR, 0.5);
@@ -632,5 +665,233 @@ export function anchorAt(J: Joints, a: Anchor): Vec {
     const c = lerpV(J.hipC, J.shC, 0.85);
     return [c[0] - (uy / l) * 0.13, c[1] + (ux / l) * 0.13, c[2]];
   }
+  if (a === "lowBack") {
+    // Low behind the hips: band incline press (and similar) anchors here, not through the torso.
+    const ux = J.shC[0] - J.hipC[0],
+      uy = J.shC[1] - J.hipC[1];
+    const l = Math.hypot(ux, uy) || 1;
+    return [J.hipC[0] - (uy / l) * 0.4, 0.1, J.hipC[2]];
+  }
   return (J as unknown as Record<string, Vec>)[a];
+}
+
+/** Default fill for a resistance-band prop (bright green on the dark stage). */
+export const BAND_FILL = "#34d399";
+/** Solid fill for demo walls (shin raise, wall sit, …) so they read as a surface, not wire. */
+export const WALL_FILL = "#4a5564";
+
+/** A closed rectangle around two limb joints (knees/ankles): front chord, outer sides, back chord. */
+function loopAround(a: Vec, b: Vec): Vec[] {
+  const dx = b[0] - a[0],
+    dy = b[1] - a[1],
+    dz = b[2] - a[2];
+  const len = Math.hypot(dx, dy, dz) || 1;
+  const across: Vec = [dx / len, dy / len, dz / len];
+  // Prefer facing +X (the figure's front) so the loop has a clear front and back half.
+  let forward: Vec = [-across[2], 0, across[0]];
+  const fl = Math.hypot(forward[0], forward[2]) || 1;
+  forward = [forward[0] / fl, 0, forward[2] / fl];
+  if (forward[0] < 0) forward = [-forward[0], 0, -forward[2]];
+  const r = 0.09; // stand off outside the limb so the band wraps, not chords through it
+  const pad = 0.02;
+  const frontL = add(add(a, mul(forward, r)), mul(across, -pad));
+  const frontR = add(add(b, mul(forward, r)), mul(across, pad));
+  const backR = add(add(b, mul(forward, -r)), mul(across, pad));
+  const backL = add(add(a, mul(forward, -r)), mul(across, -pad));
+  return [frontL, frontR, backR, backL, frontL];
+}
+
+const densify = (raw: Vec[]): Vec[] => {
+  if (raw.length < 2) return raw;
+  const out: Vec[] = [];
+  for (let i = 0; i < raw.length - 1; i++) {
+    const a = raw[i]!,
+      b = raw[i + 1]!;
+    for (let k = 0; k < 3; k++) out.push(lerpV(a, b, k / 3));
+  }
+  out.push(raw[raw.length - 1]!);
+  return out;
+};
+
+/**
+ * Centreline of a band prop: ankle / heels sit on the floor under the midfoot so the strip reads as
+ * stood on; a `loop` wraps front and back around two joints (mini-band); `wrap: "back"` routes a
+ * press band around the sides so it never chords through the chest.
+ */
+export function bandPath(p: BandProp, J: Joints): Vec[] {
+  const under = (a: Anchor): Vec => {
+    const v = anchorAt(J, a);
+    if (a === "ankleL" || a === "ankleR" || a === "ankles") {
+      // On the floor, a little toward the toes so the band sits under the midfoot.
+      return [v[0] + 0.07, 0.02, v[2]];
+    }
+    return v;
+  };
+  const raw = p.through.map(under);
+  if (raw.length < 2) return raw;
+  if (p.loop) return densify(loopAround(raw[0]!, raw[raw.length - 1]!));
+  if (p.wrap === "back") {
+    // Around the sides so the strip never chords through the chest (Melvin, 2026-12-01).
+    if (raw.length === 2) {
+      const a = raw[0]!,
+        b = raw[1]!;
+      const z = (b[2] >= 0 ? 1 : -1) * (Math.max(0.3, Math.abs(b[2]), Math.abs(J.shR[2])) + 0.1);
+      return densify([a, [a[0], a[1], z], b]);
+    }
+    const handL = raw[0]!;
+    const mid = raw[Math.floor((raw.length - 1) / 2)]!;
+    const handR = raw[raw.length - 1]!;
+    const z = Math.max(0.3, Math.abs(handL[2]), Math.abs(handR[2]), Math.abs(J.shL[2]), Math.abs(J.shR[2])) + 0.1;
+    const sideL: Vec = [mid[0], mid[1], -z];
+    const sideR: Vec = [mid[0], mid[1], z];
+    return densify([handL, sideL, mid, sideR, handR]);
+  }
+  return densify(raw);
+}
+
+/**
+ * Cylindrical tube along a path for battle ropes (Melvin, 2026-12-01): `radial` verts per ring,
+ * parallel-transported frames so the tube doesn't twist. Radius in metres.
+ */
+export function ropeTube(path: Vec[], radius: number, radial = 8): { pos: Float32Array; idx: Uint16Array } {
+  const n = path.length;
+  const R = Math.max(3, radial);
+  const rad = Math.max(0.004, radius);
+  const pos = new Float32Array(n * R * 3);
+  const idx = new Uint16Array(Math.max(0, n - 1) * R * 6);
+  if (n < 2) return { pos, idx };
+  // Seed a normal roughly perpendicular to the first tangent.
+  let nx = 0,
+    ny = 1,
+    nz = 0;
+  {
+    const a = path[0]!,
+      b = path[1]!;
+    const tx = b[0] - a[0],
+      ty = b[1] - a[1],
+      tz = b[2] - a[2];
+    const tl = Math.hypot(tx, ty, tz) || 1;
+    // If tangent ≈ up, use +X as the seed normal.
+    if (Math.abs(ty / tl) > 0.9) {
+      nx = 1;
+      ny = 0;
+      nz = 0;
+    }
+  }
+  for (let i = 0; i < n; i++) {
+    const prev = path[Math.max(0, i - 1)]!;
+    const next = path[Math.min(n - 1, i + 1)]!;
+    let tx = next[0] - prev[0],
+      ty = next[1] - prev[1],
+      tz = next[2] - prev[2];
+    const tl = Math.hypot(tx, ty, tz) || 1;
+    tx /= tl;
+    ty /= tl;
+    tz /= tl;
+    // Project previous normal onto the plane ⊥ tangent, then rebuild orthonormal frame.
+    let d = nx * tx + ny * ty + nz * tz;
+    nx -= d * tx;
+    ny -= d * ty;
+    nz -= d * tz;
+    let nl = Math.hypot(nx, ny, nz);
+    if (nl < 1e-4) {
+      // Normal collapsed — pick a fresh one.
+      nx = Math.abs(ty) < 0.9 ? 0 : 1;
+      ny = Math.abs(ty) < 0.9 ? 1 : 0;
+      nz = 0;
+      d = nx * tx + ny * ty + nz * tz;
+      nx -= d * tx;
+      ny -= d * ty;
+      nz -= d * tz;
+      nl = Math.hypot(nx, ny, nz) || 1;
+    }
+    nx /= nl;
+    ny /= nl;
+    nz /= nl;
+    const bx = ty * nz - tz * ny,
+      by = tz * nx - tx * nz,
+      bz = tx * ny - ty * nx;
+    const p = path[i]!;
+    for (let r = 0; r < R; r++) {
+      const a = (r / R) * Math.PI * 2;
+      const ca = Math.cos(a),
+        sa = Math.sin(a);
+      const o = (i * R + r) * 3;
+      pos[o] = p[0] + (nx * ca + bx * sa) * rad;
+      pos[o + 1] = p[1] + (ny * ca + by * sa) * rad;
+      pos[o + 2] = p[2] + (nz * ca + bz * sa) * rad;
+    }
+  }
+  for (let i = 0; i < n - 1; i++) {
+    for (let r = 0; r < R; r++) {
+      const a = i * R + r;
+      const b = i * R + ((r + 1) % R);
+      const c = (i + 1) * R + r;
+      const d = (i + 1) * R + ((r + 1) % R);
+      const o = (i * R + r) * 6;
+      idx[o] = a;
+      idx[o + 1] = b;
+      idx[o + 2] = c;
+      idx[o + 3] = b;
+      idx[o + 4] = d;
+      idx[o + 5] = c;
+    }
+  }
+  return { pos, idx };
+}
+
+/**
+ * Filled ribbon for a band: left/right edge vertices (2 per path point) and triangle indices.
+ * Width is the full strip width in metres.
+ */
+export function bandRibbon(path: Vec[], width: number): { pos: Float32Array; idx: Uint16Array } {
+  const half = Math.max(0.01, width / 2);
+  const n = path.length;
+  const pos = new Float32Array(n * 2 * 3);
+  const idx = new Uint16Array(Math.max(0, n - 1) * 6);
+  for (let i = 0; i < n; i++) {
+    const prev = path[Math.max(0, i - 1)]!;
+    const next = path[Math.min(n - 1, i + 1)]!;
+    const tx = next[0] - prev[0],
+      ty = next[1] - prev[1],
+      tz = next[2] - prev[2];
+    const tl = Math.hypot(tx, ty, tz) || 1;
+    // Prefer a side vector in the horizontal plane so a U under the feet stays flat and wide.
+    let sx = -tz / tl,
+      sy = 0,
+      sz = tx / tl;
+    let sl = Math.hypot(sx, sy, sz);
+    if (sl < 0.25) {
+      // Near-vertical run (hand to floor): face the strip forward.
+      sx = ty / tl;
+      sy = -tx / tl;
+      sz = 0;
+      sl = Math.hypot(sx, sy, sz) || 1;
+    }
+    sx = (sx / sl) * half;
+    sy = (sy / sl) * half;
+    sz = (sz / sl) * half;
+    const p = path[i]!;
+    const o = i * 6;
+    pos[o] = p[0] - sx;
+    pos[o + 1] = p[1] - sy;
+    pos[o + 2] = p[2] - sz;
+    pos[o + 3] = p[0] + sx;
+    pos[o + 4] = p[1] + sy;
+    pos[o + 5] = p[2] + sz;
+  }
+  for (let i = 0; i < n - 1; i++) {
+    const a = i * 2,
+      b = a + 1,
+      c = a + 2,
+      d = a + 3,
+      o = i * 6;
+    idx[o] = a;
+    idx[o + 1] = b;
+    idx[o + 2] = c;
+    idx[o + 3] = b;
+    idx[o + 4] = d;
+    idx[o + 5] = c;
+  }
+  return { pos, idx };
 }
