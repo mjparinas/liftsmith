@@ -1,0 +1,16 @@
+---
+description: What's new and version bumps are for app changes only, never blog posts or website-only content
+alwaysApply: true
+---
+
+# What's new: app changes only
+
+When shipping work, do **not** update What's new (`src/lib/appNews.ts` `RELEASES`, `src/locales/text/wn.ts`) or bump `package.json` for:
+
+- Blog posts, guides, landing pages, SEO
+- Public-site calculators, Pinterest pins, store listing copy
+- Other website-only content
+
+What's new and version bumps are only for changes in the Android, iOS or web **app** (screens, workouts, Settings, Tools, watches, widgets, Labs) that a lifter opens in the product.
+
+See `AGENTS.md` "What's new" and `docs/decisions/whats-new.md`.

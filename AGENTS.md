@@ -55,6 +55,7 @@ There is no Android SDK in cloud sessions; APKs and AABs build in GitHub Actions
 ## What's new (rule, Melvin, 2026-11-19)
 
 - **What's new in the app** (Melvin, 2026-11-19: "add similar whats new button for the latest changes"). Settings › Help › Version shows the version with a **What's new** button that opens the newest release (New, Better and Fixed, each with an icon, a title and a plain line, and Let's go), and Today shows a small note once after an update, never to a lifter with no workouts. One list, `RELEASES` in `src/lib/appNews.ts` with words in `src/locales/text/wn.ts` (all ten languages), feeds the sheet and the website's `/whats-new/`. A change waiting on an unlock is hidden until it opens. When a promotion ships something a lifter will notice, add a release at the top with the `version` it ships as ([App versions](docs/decisions/app-versions.md)). Details in [What's new](docs/decisions/whats-new.md).
+- **App changes only** (Melvin, 2026-11-30: "doesn't update what's new for things like blog posts … only app changes"). What's new is for changes in the Android, iOS or web app a lifter opens (screens, workouts, Settings, Tools, watches, widgets, Labs). Do **not** add What's new entries, bump the app version, or edit `RELEASES` / `wn.ts` for blog posts, guides, landing pages, SEO, calculators on the public site, Pinterest pins, store listing copy or other website-only content. Those stay off What's new even when a lifter would notice them on the website.
 
 ## App versions (rule, Melvin, 2026-11-19)
 
