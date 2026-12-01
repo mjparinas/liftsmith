@@ -98,6 +98,8 @@ const PATHS = {
   toggle: "M8 7h8a5 5 0 0 1 0 10H8A5 5 0 0 1 8 7zM16 10a2 2 0 1 1 0 4 2 2 0 0 1 0-4z",
   search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20.5 20.5 16 16",
   chart: "M3.5 20h17M4.5 15.5l4.5-5.5 4 3.5 6.5-7.5",
+  // Tools › Breathing: three soft gusts of air.
+  wind: "M3 8h11a3 3 0 1 0-2.8-4M3 12h15a3 3 0 1 1-2.8 4M3 16h8a2.5 2.5 0 1 0-2.3-3.5",
 } as const;
 
 export type IconName = keyof typeof PATHS;

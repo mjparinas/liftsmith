@@ -190,9 +190,10 @@ export const de: FeaturesText = {
       note: "Web: nur Chrome.",
     },
     breathing: {
-      name: "Box-Atmung in der Pause",
-      body: "Eine Atemhilfe auf dem Pausenbildschirm, mit Vorlagen oder deinem eigenen Rhythmus.",
+      name: "Box-Atmung",
+      body: "Eine Atemführung unter Werkzeuge, mit Box-Atmung, Voreinstellungen oder deinem eigenen Muster.",
     },
+
     "voice-coach": {
       name: "Sprachcoach",
       body: "Spricht während des Trainings, etwa wenn die Pause vorbei ist, damit du nicht aufs Handy schauen musst.",

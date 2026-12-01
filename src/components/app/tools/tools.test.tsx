@@ -48,12 +48,27 @@ describe("Tools hub", () => {
       "FFMI",
       "Heart rate zones",
       "Interval timer",
+      "Breathing",
     ])
       expect(screen.getByRole("button", { name: new RegExp(name) })).toBeInTheDocument();
     // Max heart rate from age 30 (Tanaka): 208 − 21 = 187.
     expect(screen.getByText("Max 187 bpm")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /Interval timer/ }));
     expect(window.location.hash).toBe("#/tools/intervals");
+  });
+
+  it("opens the breathing guide with box breathing by default", async () => {
+    const user = userEvent.setup();
+    render(<Tools arg="breathing" />);
+    expect(screen.getByRole("button", { name: /Box breathing/ })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("Breathe in through the nose")).toBeInTheDocument();
+    expect(screen.getByText("Box breathing · 4-4-4-4")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Your own/ }));
+    await user.click(screen.getByRole("button", { name: "Longer: Breathe out" }));
+    expect(useApp.getState().profile.delight).toMatchObject({
+      breath: "custom",
+      breathCustom: { in: 4, hold: 4, out: 5, holdOut: 4 },
+    });
   });
 });
 

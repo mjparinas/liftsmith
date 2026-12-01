@@ -235,9 +235,10 @@ export const ko: FeaturesText = {
       note: "웹: Chrome에서만.",
     },
     breathing: {
-      name: "휴식 중 박스 호흡",
-      body: "휴식 화면의 호흡 가이드. 기본 패턴이나 내 패턴으로.",
+      name: "박스 호흡",
+      body: "도구에 있는 호흡 가이드예요. 박스 호흡, 기본 패턴, 또는 나만의 패턴을 쓸 수 있어요.",
     },
+
     "voice-coach": {
       name: "음성 코치",
       body: "휴식이 끝났을 때처럼 운동 중에 말로 알려 줘서 휴대폰을 볼 필요가 없어요.",

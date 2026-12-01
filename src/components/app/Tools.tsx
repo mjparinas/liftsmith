@@ -35,6 +35,7 @@ import { Icon, type IconName } from "./icons";
 import { go } from "./router";
 import { HUE } from "./theme";
 import { BodyFatTool } from "./tools/BodyFatTool";
+import { BreathTool } from "./tools/BreathTool";
 import { FfmiTool } from "./tools/FfmiTool";
 import { HrZonesTool } from "./tools/HrZonesTool";
 import { IntervalTool } from "./tools/IntervalTool";
@@ -157,6 +158,14 @@ const TOOLS: ToolEntry[] = [
     title: () => t("calc.itv.title"),
     line: () => t("calc.itv.hub"),
     screen: IntervalTool,
+  },
+  {
+    arg: "breathing",
+    icon: "wind",
+    tint: HUE.cyan,
+    title: () => t("tools.breath.title"),
+    line: () => t("tools.breath.hub"),
+    screen: BreathTool,
   },
   {
     arg: "stretch",
