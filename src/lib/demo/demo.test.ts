@@ -168,17 +168,21 @@ describe("exercise demos", () => {
       }
     }
   });
-  it("keeps front-squat elbows high and forward, not flared out", () => {
+  it("keeps front-squat elbows below the bar and beside the torso", () => {
     for (const bk of BODY_KEYS) {
       const B = BODIES[bk];
       const m = motionFor("front-squat");
       for (const d of [0, 0.5, 1]) {
         const J = jointsAt(m, B, d);
+        expect(J.bar, `${bk} front squat has a bar at ${d}`).toBeTruthy();
+        const below = J.bar![1] - J.elbowR[1];
         const fwd = J.elbowR[0] - J.shR[0];
         const out = J.elbowR[2] - J.shR[2];
-        expect(fwd, `${bk} elbow forward at ${d}`).toBeGreaterThan(0.18);
-        expect(out, `${bk} elbow flare at ${d}`).toBeLessThan(0.16);
-        expect(out, `${bk} elbows tighter than they are forward at ${d}`).toBeLessThan(fwd);
+        expect(below, `${bk} elbow below bar at ${d}`).toBeGreaterThan(0.02);
+        expect(fwd, `${bk} elbow forward at ${d}`).toBeGreaterThan(0.1);
+        // Beside the torso: outside the shoulder a bit, not jammed under the chin or chicken-winged.
+        expect(J.elbowR[2], `${bk} elbow beside body at ${d}`).toBeGreaterThan(B.shW * 0.9);
+        expect(out, `${bk} elbow flare at ${d}`).toBeLessThan(0.28);
       }
     }
   });

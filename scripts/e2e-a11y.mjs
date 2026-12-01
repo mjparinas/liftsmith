@@ -63,10 +63,7 @@ if (runs("app"))
     if (await skipWarm.isVisible()) await skipWarm.click();
     await page.getByRole("button", { name: /Log (set|warm-up)/ }).click();
     await scan("rest");
-    await page.getByRole("button", { name: "Plate math" }).click();
-    await scan("rest plate math");
-    await page.getByRole("button", { name: "Breathe" }).click();
-    await scan("rest breathing");
+    // Breathe and Plate math left the rest card for Tools (Melvin, 2026-11-30)
     await page.getByRole("button", { name: "End", exact: true }).click();
     await page.getByRole("button", { name: "Finish and save" }).click();
     await page.getByRole("button", { name: /You earned a crate/ }).click();
