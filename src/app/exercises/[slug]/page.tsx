@@ -29,7 +29,7 @@ import {
 import { SITE_URL } from "@/lib/site";
 import { EXAMPLE, hasStartTable, startTable, type StartCell } from "@/lib/startTable";
 import type { Exercise } from "@/lib/types";
-import { faultWords } from "@/locales/site/fromApp";
+import { faultWords, gripLabel } from "@/locales/site/fromApp";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => EXERCISES.map((e) => ({ slug: e.id }));
@@ -76,6 +76,7 @@ export default async function ExercisePage({ params }: Props) {
   const reading = articlesLinking(`/exercises/${e.id}/`);
   const table = guide && hasStartTable(e) ? startTable(e) : null;
   const unit = e.load === "dumbbell" ? "per dumbbell" : e.load === "kettlebell" ? "kettlebell" : "";
+  const grip = gripLabel("en", e);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "HowTo",
@@ -115,6 +116,7 @@ export default async function ExercisePage({ params }: Props) {
       <div className="mt-8 grid gap-8 lg:grid-cols-[1.1fr_1fr]">
         <div>
           <ExerciseDemo id={e.id} labels={MUSCLE_NAME} />
+          {grip && <p className="mt-3 text-sm font-medium text-accent">{grip}</p>}
           <p className="mt-2 text-xs text-muted">Drag to turn the figure. The highlighted muscles are the ones doing the work.</p>
         </div>
         <div>

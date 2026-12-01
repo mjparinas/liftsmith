@@ -71,7 +71,7 @@ import { useMyShape } from "./myShape";
 import { NowPlayingBar } from "./NowPlaying";
 import { type PlateFinish } from "./Plates";
 import { go } from "./router";
-import { SetHints } from "./SetHints";
+import { GripHint, SetHints } from "./SetHints";
 import { SonosBar } from "./Sonos";
 import { PartStep } from "./Stretch";
 import { muscleHue } from "./theme";
@@ -805,6 +805,7 @@ export function Workout() {
                 <h1 className={`mt-0.5 ${SCREEN_TITLE}`}>{ex.name}</h1>
                 <LiftStars exerciseId={ex.id} />
                 <SetHints ex={ex} className="mt-1" />
+                <GripHint ex={ex} className="mt-1" />
                 {note && (
                   <p className="mt-1 text-sm text-muted">
                     <span className="font-semibold text-ink">{t("wk.yourNote")}</span> {note}
@@ -1143,6 +1144,7 @@ export function Workout() {
             <LiftDemo exerciseId={ex.id} body={bodyFor(profile.sex)} shape={shape} bpm={bpm} loading={loading} unit={unit} controls />
             <FavouriteButton exerciseId={ex.id} />
             <SetHints ex={ex} />
+            <GripHint ex={ex} />
             <p className="text-muted">{ex.setup}</p>
             <ol className="space-y-2">
               {ex.cues.map((c, i) => (
