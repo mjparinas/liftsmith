@@ -1248,7 +1248,7 @@ export const it: Partial<Record<Key, Message>> = {
   "phase.back-to-the-left": "Torna a sinistra",
   "phase.balance-breathe": "Equilibrio · respira",
   "phase.ball-at-the-chest": "Palla al petto",
-  "phase.ball-at-the-hip": "Palla all’anca",
+  "phase.ball-at-the-hip": "Palla all'anca",
   "phase.ball-overhead": "Palla sopra la testa",
   "phase.bell-up": "Kettlebell su",
   "phase.bend": "Piega",
