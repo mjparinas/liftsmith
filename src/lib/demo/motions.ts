@@ -116,7 +116,7 @@ function squat(o: { hold: SquatHold; load?: Load; depth?: number; box?: boolean;
     load: o.load ?? (o.hold === "back" || o.hold === "front" ? "barbell" : "none"),
     hold: o.holdKind,
     stance: 0.19,
-    grip: o.hold === "back" ? 0.34 : o.hold === "front" ? 0.15 : 0.06,
+    grip: o.hold === "back" ? 0.34 : o.hold === "front" ? 0.16 : 0.06,
     pose(B, d0) {
       const d = d0 * depth;
       const upright = o.hold === "front" || o.hold === "goblet" ? 0.6 : 1;
@@ -133,9 +133,9 @@ function squat(o: { hold: SquatHold; load?: Load; depth?: number; box?: boolean;
         return { hip, sh, bar, hand: bar, elbowPole: V(-1, -0.7, 0), kneePole: V(1, 0, 0.45), headBlend: 0.45 };
       }
       if (o.hold === "front") {
-        // Front rack: hands just under the bar, elbows high and forward — not flared out to the sides.
+        // Front rack: elbows below the bar and out beside the torso (not pointing up above the bar).
         const bar = add(sh, add(mul(frontOf(leanDeg), 0.12), V(0, 0.02)));
-        return { hip, sh, bar, hand: V(bar[0] - 0.02, bar[1] - 0.085, 0.14), elbowPole: V(1, 0.18, 0.04), headBlend: 0.7 };
+        return { hip, sh, bar, hand: V(bar[0] - 0.02, bar[1] - 0.04, 0.16), elbowPole: V(0.85, -0.3, 0.26), headBlend: 0.7 };
       }
       if (o.hold === "goblet") {
         const c = onTorso(hip, sh, leanDeg, 0.88, 0.2);
@@ -1363,7 +1363,7 @@ function carry(o: { hold: Hold; load: Load; at?: CarryAt }): Motion {
       }
       if (o.load === "barbell" && at === "rack") {
         const bar = add(sh, V(0.12, 0.02));
-        return { ...base, bar, hand: V(bar[0] - 0.02, bar[1] - 0.085, 0.14), elbowPole: V(1, 0.18, 0.04) };
+        return { ...base, bar, hand: V(bar[0] - 0.02, bar[1] - 0.04, 0.16), elbowPole: V(0.85, -0.3, 0.26) };
       }
       if (at === "zercher") {
         // upper arms angled forward, forearms folded up, hands clasped in front of the chest:
@@ -5006,10 +5006,10 @@ function hangClean(): Motion {
         hip,
         sh,
         bar,
-        hand: V(bar[0] - 0.02 * (1 - k), bar[1] - 0.085 * (1 - k), lerp(0.14, 0.22, k)),
+        hand: V(bar[0] - 0.02 * (1 - k), bar[1] - 0.04 * (1 - k), lerp(0.16, 0.22, k)),
         shrug: 0.05 * Math.sin(Math.PI * clamp((d - 0.25) / 0.5, 0, 1)),
-        // Elbows lead high on the pull, then whip round to a high front rack (not flared out).
-        elbowPole: k > 0.5 ? lerpV(V(-0.3, 1, 0.5), V(-1, 0, 0.3), (k - 0.5) * 2) : lerpV(V(1, 0.18, 0.04), V(-0.3, 1, 0.5), k * 2),
+        // Elbows lead high on the pull, then whip round to a front rack with elbows below the bar beside the torso.
+        elbowPole: k > 0.5 ? lerpV(V(-0.3, 1, 0.5), V(-1, 0, 0.3), (k - 0.5) * 2) : lerpV(V(0.85, -0.3, 0.26), V(-0.3, 1, 0.5), k * 2),
         kneePole: V(1, 0, 0.45),
         headBlend: 0.7,
       };
