@@ -84,7 +84,8 @@ export function rebindToSkeleton(cloth: Object3D, donor: Skeleton): void {
  * MakeHuman exports every morph influence as 1. Opposing pairs stack into a shredded midsection.
  * Reset to the clean base mesh (influences all 0).
  */
-export function resetAthleteMorphs(root: Object3D, _body: "male" | "female" = "male"): void {
+export function resetAthleteMorphs(root: Object3D, body: "male" | "female" = "male"): void {
+  void body;
   root.traverse((o) => {
     const mesh = o as SkinnedMesh;
     if (!mesh.isSkinnedMesh || !mesh.morphTargetInfluences) return;
@@ -141,7 +142,8 @@ const GRIP_DROP = 0.06;
  * Each frame: arm + leg IK from Liftsmith joints, plant feet flat, curl fingers around the bar.
  * Clavicles stay at bind. Thigh IK is blended toward bind so hip/glute weights don't hollow out.
  */
-export function poseFromJoints(bones: BoneMap, bind: BindPose, J: Joints, _root?: Object3D): void {
+export function poseFromJoints(bones: BoneMap, bind: BindPose, J: Joints, root?: Object3D): void {
+  void root;
   for (const [name, q] of bind.quats) {
     const bone = bones.get(name);
     if (bone && (ARM.test(name) || LEG.test(name) || FINGER.test(name))) bone.quaternion.copy(q);

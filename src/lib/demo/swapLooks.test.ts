@@ -327,7 +327,8 @@ describe("push-up variations", () => {
     expect(at("push-up-rotation", -1).handR[1]).toBeGreaterThan(1);
     const scap = (d: number) => at("scap-push-up", d).shC[1];
     expect(scap(0) - scap(1)).toBeLessThan(0.08);
-    expect(props("med-ball-push-up").length).toBe(1);
+    // Ball push-ups use load "ball" only — no stand-in box under the sphere (Melvin, 2026-12-01).
+    expect(props("med-ball-push-up").length).toBe(0);
   });
 });
 

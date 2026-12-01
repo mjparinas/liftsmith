@@ -118,7 +118,9 @@ function makeGlCanvas(): { canvas: HTMLCanvasElement; gl: WebGLRenderingContext 
 export function GlbBenchDemo({ skin, body = "male", className = "" }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
   const phaseRef = useRef<HTMLSpanElement>(null);
-  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [status, setStatus] = useState<"loading" | "ready" | "error">(() =>
+    typeof window !== "undefined" && probeWebGL() !== "gpu" ? "error" : "loading",
+  );
 
   useEffect(() => {
     const host = hostRef.current;
@@ -133,14 +135,13 @@ export function GlbBenchDemo({ skin, body = "male", className = "" }: Props) {
     let dragging: { x: number; y: number; yaw: number; pitch: number } | null = null;
     let ready = false;
 
-    if (probeWebGL() !== "gpu") {
-      setStatus("error");
-      return;
-    }
+    if (probeWebGL() !== "gpu") return;
 
     const made = makeGlCanvas();
     if (!made) {
-      setStatus("error");
+      queueMicrotask(() => {
+        if (!dead) setStatus("error");
+      });
       return;
     }
     const { canvas, gl } = made;
@@ -157,7 +158,9 @@ export function GlbBenchDemo({ skin, body = "male", className = "" }: Props) {
         powerPreference: "low-power",
       });
     } catch {
-      setStatus("error");
+      queueMicrotask(() => {
+        if (!dead) setStatus("error");
+      });
       host.replaceChildren();
       return;
     }
@@ -410,8 +413,6 @@ export function GlbBenchDemo({ skin, body = "male", className = "" }: Props) {
       renderer.dispose();
       host.replaceChildren();
     };
-    // skin/body fixed for the mount lifetime of each demo card
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [skin, body]);
 
   return (
