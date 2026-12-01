@@ -847,9 +847,7 @@ describe("kneeling, seated and chest-down moves, and machines", () => {
     for (const id of ["lying-leg-curl", "single-leg-curl"]) {
       const long = at(id, 0).ankleR[0];
       const curled = at(id, 1).ankleR[0];
-      const attach = cables(id).find(
-        (c) => c.kind === "cable" && (c.from === "ankleR" || c.from === "ankles") && Array.isArray(c.to),
-      );
+      const attach = cables(id).find((c) => c.kind === "cable" && (c.from === "ankleR" || c.from === "ankles") && Array.isArray(c.to));
       expect(attach && attach.kind === "cable" && Array.isArray(attach.to), id).toBe(true);
       if (attach && attach.kind === "cable" && Array.isArray(attach.to)) {
         expect(Math.abs(attach.to[0] - long), id).toBeLessThan(0.05);

@@ -55,15 +55,7 @@ const GRIP_KIT: ReadonlySet<Equipment> = new Set([
 ]);
 
 /** Patterns that put hands on a bar in a way where overhand vs underhand is easy to confuse. */
-const BAR_PATTERNS: ReadonlySet<Pattern> = new Set([
-  "hinge",
-  "hpull",
-  "vpull",
-  "hpush",
-  "vpush",
-  "squat",
-  "isolation",
-]);
+const BAR_PATTERNS: ReadonlySet<Pattern> = new Set(["hinge", "hpull", "vpull", "hpush", "vpush", "squat", "isolation"]);
 
 /** Id tokens that force a grip before equipment defaults. */
 function fromId(id: string): GripStyle | undefined {
@@ -72,11 +64,14 @@ function fromId(id: string): GripStyle | undefined {
   if (/false-grip|false grip/.test(id)) return "false";
   if (/neutral-grip|neutral grip|hammer/.test(id)) return "neutral";
   if (/(^|-)(chin|underhand|reverse-grip|reverse-curl)($|-)/.test(id)) return "underhand";
-  if (/(^|-)(overhand|pronated|pull-up|wide-pull|close-grip-pull|commando-pull|archer-pull|l-sit-pull|towel-pull|scapular-pull|typewriter-pull|burpee-pull|negative-pull|band-assisted-pull|assisted-pull)($|-)/.test(id))
+  if (
+    /(^|-)(overhand|pronated|pull-up|wide-pull|close-grip-pull|commando-pull|archer-pull|l-sit-pull|towel-pull|scapular-pull|typewriter-pull|burpee-pull|negative-pull|band-assisted-pull|assisted-pull)($|-)/.test(
+      id,
+    )
+  )
     return "overhand";
   if (/reverse-curl|overhand-curl/.test(id)) return "overhand";
-  if (/-curl$|curl-/.test(id) && /barbell|ez|cable|band/.test(id) && !/reverse|overhand|hammer|wrist/.test(id))
-    return "underhand";
+  if (/-curl$|curl-/.test(id) && /barbell|ez|cable|band/.test(id) && !/reverse|overhand|hammer|wrist/.test(id)) return "underhand";
   return undefined;
 }
 
@@ -102,8 +97,7 @@ export function gripFor(ex: Pick<Exercise, "id" | "needs" | "load" | "pattern" |
   // Trap bar handles face the sides.
   if (ex.needs.includes("trapBar")) return "neutral";
   // Pull-up bar and assisted pull-up default to overhand (chin / underhand caught above).
-  if (ex.needs.includes("pullupBar") || ex.needs.includes("assistedPullup") || ex.needs.includes("rings"))
-    return "overhand";
+  if (ex.needs.includes("pullupBar") || ex.needs.includes("assistedPullup") || ex.needs.includes("rings")) return "overhand";
   if (ex.needs.includes("latPulldown")) return "overhand";
   // Free bar: only patterns where hands wrap a bar people confuse on the figure.
   if (

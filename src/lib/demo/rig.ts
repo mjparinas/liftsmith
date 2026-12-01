@@ -310,19 +310,7 @@ export type Load = "barbell" | "trapbar" | "dumbbell" | "kettlebell" | "ball" | 
 export type Hold = "each" | "centre" | "R" | "feet";
 
 /** A joint name, the midpoint of the hands ("hands"), a point just off the upper back ("upperBack", where a band wraps), or a fixed point. */
-export type Anchor =
-  | Vec
-  | "hands"
-  | "ankles"
-  | "handL"
-  | "handR"
-  | "ankleL"
-  | "ankleR"
-  | "kneeL"
-  | "kneeR"
-  | "hipC"
-  | "neck"
-  | "upperBack";
+export type Anchor = Vec | "hands" | "ankles" | "handL" | "handR" | "ankleL" | "ankleR" | "kneeL" | "kneeR" | "hipC" | "neck" | "upperBack";
 
 /** Scenery drawn around the figure, in the figure's own frame. */
 export type Prop =

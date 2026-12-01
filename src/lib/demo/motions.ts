@@ -1657,13 +1657,7 @@ function stackAttachY(): number {
  * pivots as the legs curl), then under the machine to the stack and up to the rising pin — not
  * diagonally through the air (Melvin, 2026-11-30).
  */
-function stackFloorCables(
-  oneLeg: boolean,
-  stackAt: [number, number],
-  floorX: number,
-  floorZ: number,
-  travel = STACK_TRAVEL,
-): Prop[] {
+function stackFloorCables(oneLeg: boolean, stackAt: [number, number], floorX: number, floorZ: number, travel = STACK_TRAVEL): Prop[] {
   const [sx, sz] = stackAt;
   const ay = stackAttachY();
   const floorL = V(floorX, 0.02, -floorZ);
