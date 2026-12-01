@@ -6,7 +6,7 @@
 
 Plain `major.minor.patch`, one number for every platform:
 
-- **A feature bumps the minor version** (0.2.0 → 0.3.0): anything that goes on the features page, the weekly email list or What's new as New or Better.
+- **A feature bumps the minor version** (0.2.0 → 0.3.0): anything that goes on the features page, the weekly email list or What's new as New or Better. Website-only work (blog posts, guides, landings, SEO) does **not** bump the version or What's new ([What's new](whats-new.md) "App changes only").
 - **Fixes only bump the patch** (0.2.0 → 0.2.1): a pull request that only fixes or tidies something a lifter could notice. Changes a lifter can't notice (CI, docs, admin-only tools, tests, refactors) bump nothing.
 - **The major version** stays 0 until Melvin calls a 1.0.
 
