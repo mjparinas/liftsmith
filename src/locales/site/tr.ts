@@ -103,25 +103,6 @@ export const tr: SiteText = {
     cta: "Tarayıcıda ücretsiz başla",
     demosButton: "3D gösterimi dene",
     checks: ["Başlamak ücretsiz", "Asla reklam yok", "Çevrimdışı çalışır", "{days} günlük Pro denemesi"],
-    glance: "Bir bakışta",
-    facts: [
-      {
-        value: "{n}",
-        label: "egzersiz, ipuçlarıyla",
-      },
-      {
-        value: "15–90",
-        label: "dakikalık antrenmanlar",
-      },
-      {
-        value: "1 dokunuş",
-        label: "ile set kaydı",
-      },
-      {
-        value: "0",
-        label: "reklam, hiçbir zaman",
-      },
-    ],
     how: {
       eyebrow: "Nasıl çalışır",
       title: "Üç adım, sonra sadece kaldır",
@@ -223,7 +204,6 @@ export const tr: SiteText = {
     more: {
       eyebrow: "Ve gerisi",
       title: "Toplandıkça fark yaratan küçük şeyler",
-      all: "Tüm özellikler ve birlikte çalıştığı uygulamalar ve cihazlar",
       items: [
         {
           title: "Çevrimdışı çalışır",

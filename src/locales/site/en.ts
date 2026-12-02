@@ -91,13 +91,6 @@ export const en: SiteText = {
     cta: "Start free in the browser",
     demosButton: "Try a 3D demo",
     checks: ["Free to start", "No ads, ever", "Works offline", "{days}-day Pro trial"],
-    glance: "At a glance",
-    facts: [
-      { value: "{n}", label: "exercises, with cues" },
-      { value: "15–90", label: "minute workouts" },
-      { value: "1 tap", label: "to log a set" },
-      { value: "0", label: "ads, ever" },
-    ],
     how: {
       eyebrow: "How it works",
       title: "Three steps, then you just lift",
@@ -199,7 +192,6 @@ export const en: SiteText = {
     more: {
       eyebrow: "And the rest",
       title: "Small things that add up",
-      all: "Every feature, and the apps and devices it works with",
       items: [
         { title: "Works offline", body: "Everything runs on your phone. No signal in the basement gym is fine." },
         { title: "Any gym, even none", body: "{n} exercises, with bodyweight options for every major muscle for hotels and parks." },

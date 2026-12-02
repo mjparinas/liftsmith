@@ -103,25 +103,6 @@ export const pt: SiteText = {
     cta: "Comece grátis no navegador",
     demosButton: "Experimente uma demo em 3D",
     checks: ["Grátis para começar", "Sem anúncios, nunca", "Funciona offline", "Teste do Pro de {days} dias"],
-    glance: "Em resumo",
-    facts: [
-      {
-        value: "{n}",
-        label: "exercícios, com dicas de execução",
-      },
-      {
-        value: "15–90",
-        label: "minutos de treino",
-      },
-      {
-        value: "1 toque",
-        label: "para registrar uma série",
-      },
-      {
-        value: "0",
-        label: "anúncios, nunca",
-      },
-    ],
     how: {
       eyebrow: "Como funciona",
       title: "Três passos, e aí é só treinar",
@@ -223,7 +204,6 @@ export const pt: SiteText = {
     more: {
       eyebrow: "E mais",
       title: "Pequenos detalhes que fazem diferença",
-      all: "Todos os recursos, e os apps e aparelhos com que ele funciona",
       items: [
         {
           title: "Funciona offline",

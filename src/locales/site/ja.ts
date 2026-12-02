@@ -98,13 +98,6 @@ export const ja: SiteText = {
     cta: "ブラウザで無料で始める",
     demosButton: "3Dデモを試す",
     checks: ["無料で始められる", "広告は一切なし", "オフラインで使える", "Pro を{days}日間無料で体験"],
-    glance: "ひと目でわかる",
-    facts: [
-      { value: "{n}", label: "種目、ポイント解説付き" },
-      { value: "15–90", label: "分のワークアウト" },
-      { value: "1タップ", label: "でセットを記録" },
-      { value: "0", label: "件の広告" },
-    ],
     how: {
       eyebrow: "使い方",
       title: "3ステップで、あとは挙げるだけ",
@@ -206,7 +199,6 @@ export const ja: SiteText = {
     more: {
       eyebrow: "ほかにも",
       title: "小さな工夫の積み重ね",
-      all: "すべての機能と、連携できるアプリ・デバイス",
       items: [
         { title: "オフラインで使える", body: "すべてスマホの中で動きます。地下のジムで電波がなくても大丈夫です。" },
         { title: "どんなジムでも、ジムがなくても", body: "{n}種目。主要な筋肉にはどれも自重の種目があり、ホテルや公園でも使えます。" },

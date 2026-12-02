@@ -104,13 +104,6 @@ export const fr: SiteText = {
     cta: "Commencer gratuitement dans le navigateur",
     demosButton: "Essayer une démo 3D",
     checks: ["Gratuit pour commencer", "Sans publicité, jamais", "Fonctionne hors ligne", "Essai Pro de {days} jours"],
-    glance: "En bref",
-    facts: [
-      { value: "{n}", label: "exercices, avec consignes" },
-      { value: "15–90", label: "minutes par séance" },
-      { value: "1 toucher", label: "pour enregistrer une série" },
-      { value: "0", label: "publicité, jamais" },
-    ],
     how: {
       eyebrow: "Comment ça marche",
       title: "Trois étapes, ensuite vous n’avez plus qu’à soulever",
@@ -212,7 +205,6 @@ export const fr: SiteText = {
     more: {
       eyebrow: "Et le reste",
       title: "Des petits détails qui comptent",
-      all: "Toutes les fonctionnalités, et les apps et appareils compatibles",
       items: [
         { title: "Fonctionne hors ligne", body: "Tout tourne sur votre téléphone. Pas de réseau dans la salle au sous-sol ? Aucun souci." },
         {

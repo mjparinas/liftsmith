@@ -103,25 +103,6 @@ export const ko: SiteText = {
     cta: "브라우저에서 무료로 시작",
     demosButton: "3D 시연 해 보기",
     checks: ["무료로 시작", "광고는 앞으로도 없음", "오프라인 지원", "Pro {days}일 체험"],
-    glance: "한눈에 보기",
-    facts: [
-      {
-        value: "{n}",
-        label: "운동 동작, 자세 팁 포함",
-      },
-      {
-        value: "15–90",
-        label: "분 길이의 운동",
-      },
-      {
-        value: "1번 탭",
-        label: "세트 기록",
-      },
-      {
-        value: "0",
-        label: "광고, 앞으로도",
-      },
-    ],
     how: {
       eyebrow: "사용 방법",
       title: "세 단계면 끝, 이제 들기만 하세요",
@@ -223,7 +204,6 @@ export const ko: SiteText = {
     more: {
       eyebrow: "그리고 더",
       title: "작지만 쌓이면 큰 것들",
-      all: "모든 기능과 함께 쓸 수 있는 앱과 기기",
       items: [
         {
           title: "오프라인 지원",

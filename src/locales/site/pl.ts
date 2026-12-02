@@ -103,25 +103,6 @@ export const pl: SiteText = {
     cta: "Zacznij za darmo w przeglądarce",
     demosButton: "Wypróbuj pokaz 3D",
     checks: ["Darmowy start", "Bez reklam, nigdy", "Działa offline", "{days} dni Pro za darmo"],
-    glance: "W skrócie",
-    facts: [
-      {
-        value: "{n}",
-        label: "ćwiczeń ze wskazówkami",
-      },
-      {
-        value: "15–90",
-        label: "minut treningu",
-      },
-      {
-        value: "1 dotknięcie",
-        label: "zapisuje serię",
-      },
-      {
-        value: "0",
-        label: "reklam, nigdy",
-      },
-    ],
     how: {
       eyebrow: "Jak to działa",
       title: "Trzy kroki, a potem już tylko dźwigasz",
@@ -223,7 +204,6 @@ export const pl: SiteText = {
     more: {
       eyebrow: "I cała reszta",
       title: "Drobiazgi, które robią różnicę",
-      all: "Wszystkie funkcje oraz aplikacje i urządzenia, z którymi działa",
       items: [
         {
           title: "Działa offline",

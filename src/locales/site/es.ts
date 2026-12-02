@@ -103,13 +103,6 @@ export const es: SiteText = {
     cta: "Empieza gratis en el navegador",
     demosButton: "Probar una demo en 3D",
     checks: ["Gratis para empezar", "Sin anuncios, nunca", "Funciona sin conexión", "Prueba de Pro de {days} días"],
-    glance: "De un vistazo",
-    facts: [
-      { value: "{n}", label: "ejercicios, con indicaciones" },
-      { value: "15–90", label: "minutos por entrenamiento" },
-      { value: "1 toque", label: "para registrar una serie" },
-      { value: "0", label: "anuncios, nunca" },
-    ],
     how: {
       eyebrow: "Cómo funciona",
       title: "Tres pasos y solo te queda entrenar",
@@ -211,7 +204,6 @@ export const es: SiteText = {
     more: {
       eyebrow: "Y además",
       title: "Pequeños detalles que suman",
-      all: "Todas las funciones y las apps y dispositivos compatibles",
       items: [
         {
           title: "Funciona sin conexión",
