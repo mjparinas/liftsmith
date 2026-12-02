@@ -210,7 +210,6 @@ export const fr: SiteText = {
     more: {
       eyebrow: "Et le reste",
       title: "Des petits détails qui comptent",
-      all: "Toutes les fonctionnalités, et les apps et appareils compatibles",
       items: [
         { title: "Fonctionne hors ligne", body: "Tout tourne sur votre téléphone. Pas de réseau dans la salle au sous-sol ? Aucun souci." },
         {
@@ -269,7 +268,7 @@ export const fr: SiteText = {
       perYear: "par an",
       perMonth: "par mois",
       priceNote: "Environ {perMonth} par mois, ou {monthly} par mois",
-      trialCta: "Commencer mon essai gratuit de {days} jours dans le navigateur",
+      trialCta: "Essayer Pro gratuitement pendant {days} jours",
       coachLead: "Vous coachez des clients ?",
       coachRest:
         "Vos clients s’entraînent gratuitement, et avec Pro vous voyez leurs séances, leur envoyez des routines et leur laissez des notes.",

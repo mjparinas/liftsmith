@@ -209,7 +209,6 @@ export const es: SiteText = {
     more: {
       eyebrow: "Y además",
       title: "Pequeños detalles que suman",
-      all: "Todas las funciones y las apps y dispositivos compatibles",
       items: [
         {
           title: "Funciona sin conexión",
@@ -268,7 +267,7 @@ export const es: SiteText = {
       perYear: "al año",
       perMonth: "al mes",
       priceNote: "Unos {perMonth} al mes, o {monthly} al mes",
-      trialCta: "Empezar mi prueba gratuita de {days} días en el navegador",
+      trialCta: "Prueba Pro gratis durante {days} días",
       coachLead: "¿Entrenas a clientes?",
       coachRest: "Tus clientes entrenan gratis, y con Pro ves sus entrenamientos, les envías rutinas y les dejas notas.",
       coachCta: "Liftsmith para entrenadores",

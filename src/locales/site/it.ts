@@ -210,7 +210,6 @@ export const it: SiteText = {
     more: {
       eyebrow: "E poi",
       title: "Piccole cose che fanno la differenza",
-      all: "Tutte le funzioni e le app e i dispositivi compatibili",
       items: [
         { title: "Funziona offline", body: "Tutto gira sul telefono. Niente campo nella palestra in cantina? Nessun problema." },
         {
@@ -259,7 +258,7 @@ export const it: SiteText = {
       perYear: "all’anno",
       perMonth: "al mese",
       priceNote: "Circa {perMonth} al mese, oppure {monthly} al mese",
-      trialCta: "Inizia la mia prova gratuita di {days} giorni nel browser",
+      trialCta: "Prova Pro gratis per {days} giorni",
       coachLead: "Alleni dei clienti?",
       coachRest: "I tuoi clienti si allenano gratis, e con Pro vedi i loro allenamenti, mandi routine e lasci note.",
       coachCta: "Liftsmith per i coach",

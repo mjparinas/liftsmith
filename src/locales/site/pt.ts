@@ -221,7 +221,6 @@ export const pt: SiteText = {
     more: {
       eyebrow: "E mais",
       title: "Pequenos detalhes que fazem diferença",
-      all: "Todos os recursos, e os apps e aparelhos com que ele funciona",
       items: [
         {
           title: "Funciona offline",
@@ -282,7 +281,7 @@ export const pt: SiteText = {
       perYear: "por ano",
       perMonth: "por mês",
       priceNote: "Cerca de {perMonth} por mês, ou {monthly} no plano mensal",
-      trialCta: "Começar meu teste grátis de {days} dias no navegador",
+      trialCta: "Experimentar o Pro grátis por {days} dias",
       coachLead: "Tem alunos?",
       coachRest: "Seus alunos treinam grátis, e com o Pro você vê os treinos deles, envia rotinas e deixa notas.",
       coachCta: "Liftsmith para coaches",

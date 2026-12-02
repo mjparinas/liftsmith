@@ -598,10 +598,7 @@ div[lang="pl"], div[lang="tr"] { hyphens: auto; overflow-wrap: anywhere; }
 .btn-primary:active { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 4px 14px -8px color-mix(in srgb, var(--grad-a) 60%, transparent); }
 
 .text-gradient {
-  background: linear-gradient(135deg, var(--text-grad-a), var(--text-grad-b));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--text-grad-a);
 }
 
 /* Loading placeholder. */

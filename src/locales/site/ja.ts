@@ -204,7 +204,6 @@ export const ja: SiteText = {
     more: {
       eyebrow: "ほかにも",
       title: "小さな工夫の積み重ね",
-      all: "すべての機能と、連携できるアプリ・デバイス",
       items: [
         { title: "オフラインで使える", body: "すべてスマホの中で動きます。地下のジムで電波がなくても大丈夫です。" },
         { title: "どんなジムでも、ジムがなくても", body: "{n}種目。主要な筋肉にはどれも自重の種目があり、ホテルや公園でも使えます。" },
@@ -250,7 +249,7 @@ export const ja: SiteText = {
       perYear: "/年",
       perMonth: "/月",
       priceNote: "月あたり約{perMonth}、または月額{monthly}",
-      trialCta: "ブラウザで{days}日間の無料体験を始める",
+      trialCta: "{days}日間無料でProを試す",
       coachLead: "クライアントを指導していますか？",
       coachRest: "クライアントは無料でトレーニングでき、Pro ならワークアウトの確認、ルーティンの送信、メモの共有ができます。",
       coachCta: "コーチ向け Liftsmith",

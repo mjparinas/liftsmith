@@ -221,7 +221,6 @@ export const ko: SiteText = {
     more: {
       eyebrow: "그리고 더",
       title: "작지만 쌓이면 큰 것들",
-      all: "모든 기능과 함께 쓸 수 있는 앱과 기기",
       items: [
         {
           title: "오프라인 지원",
@@ -282,7 +281,7 @@ export const ko: SiteText = {
       perYear: "/년",
       perMonth: "/월",
       priceNote: "월 약 {perMonth}, 또는 월간 요금제 {monthly}",
-      trialCta: "브라우저에서 {days}일 무료 체험 시작",
+      trialCta: "{days}일 동안 Pro 무료로 사용해 보기",
       coachLead: "회원을 코칭하시나요?",
       coachRest: "회원은 무료로 운동하고, 코치는 Pro로 회원의 운동을 보고, 루틴을 보내고, 노트를 남길 수 있어요.",
       coachCta: "코치를 위한 Liftsmith",
