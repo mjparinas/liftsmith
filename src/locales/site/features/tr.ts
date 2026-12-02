@@ -676,6 +676,10 @@ export const tr: FeaturesText = {
       name: "Hareket ustalığı ve kilit açmalar",
       body: "Kaydettiğin setlerle her hareket dört ustalık yıldızına kadar kazanır: 25, 100, 300 ve 1.000. Hareket sayfası ve antrenman ekranı yıldızlarını ve bir sonrakine kalan setleri gösterir. Yıldızlar ve her kas grubu için yaptığın setler 3B figür renklerini ve hareketinin adını taşıyan Arkadaşlar profili unvanlarını açar. Kişisel rekorlar ve plaka kulüpleri paylaşım kartları için çerçeveleri açar.",
     },
+    "lifter-skins": {
+      name: "Figür görünümleri",
+      body: "Ayarlar › Görünüm bölümünde 3B figürün stilini değiştir. İlk günden itibaren Klasik camgöbeği ve Hibrit ten arasında seçim yap, başarı rozetleriyle on bir hologram ve hibrit görünümün daha kilidini aç.",
+    },
     locker: {
       name: "Temalar, vurgu renkleri ve uygulama simgeleri",
       body: "Tema ve vurgu renkleri kazan; telefonlarda da temanın renklerinde bir uygulama simgesi.",

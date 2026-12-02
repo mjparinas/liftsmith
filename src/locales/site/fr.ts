@@ -310,8 +310,14 @@ export const fr: SiteText = {
     description:
       "{name} est gratuit pour commencer, sans publicité, jamais. Pro coûte {monthly} par mois ou {annual} par an, avec un essai gratuit de {days} jours et le partage familial sur la formule annuelle.",
     h1: "Tarifs",
-    intro:
-      "Commencez gratuitement, sans compte ni carte bancaire. Passez à Pro quand vous voulez que {name} planifie chaque séance pour vous. Aucune publicité, quelle que soit la formule.",
+    intro: "Notez vos entraînements gratuitement. Avec Pro, chaque séance s’adapte à vous. Aucune formule ne contient de publicité.",
+    freeAdaptive: "Une séance adaptative par semaine, sans compte ni carte bancaire.",
+    savings: "Économisez {discount} par rapport à l’abonnement mensuel",
+    webTrial:
+      "L’essai sur le web nécessite un compte et une carte bancaire. Si vous êtes éligible et annulez avant la fin de l’essai, vous ne paierez rien.",
+    proof: "Découvrez ce que Pro ajuste pour vous",
+    proofCaption: "Suivez une séance adaptée à votre matériel, au temps dont vous disposez et à votre récupération.",
+    coachesJump: "Pour les coachs",
     included: "Inclus",
     notIncluded: "Non inclus",
     compare: "Gratuit et Pro, côte à côte",
@@ -370,7 +376,7 @@ export const fr: SiteText = {
     },
     {
       q: "Comment fonctionne l’essai gratuit ?",
-      a: "Les nouveaux utilisateurs peuvent essayer Pro gratuitement pendant {days} jours. La boutique vous prévient avant la fin et, si vous résiliez avant, vous ne payez rien. Sinon, la formule choisie démarre à la fin de l’essai.",
+      a: "Si vous êtes éligible, vous pouvez essayer Pro gratuitement pendant {days} jours. Sur le web, il faut un compte et une carte bancaire. Annulez avant la fin de l’essai via Gérer l’abonnement dans l’application web ou dans la boutique où vous vous êtes abonné. Sinon, la formule choisie vous sera facturée.",
     },
     {
       q: "Ma famille peut-elle partager Pro ?",
@@ -378,7 +384,7 @@ export const fr: SiteText = {
     },
     {
       q: "Comment obtenir un remboursement ?",
-      a: "Pro s’achète via Google Play ou l’App Store, donc les remboursements passent par eux : l’historique des commandes de Google Play ou la page « Signaler un problème » d’Apple. S’ils ne peuvent pas vous aider, écrivez-nous et nous ferons notre possible.",
+      a: "Si vous avez payé sur le web, contactez-nous pour demander un remboursement. Pour un achat en boutique, utilisez l’historique des commandes Google Play ou la page « Signaler un problème » d’Apple.",
     },
     {
       q: "J’ai acheté Pro mais il n’apparaît pas.",
@@ -411,12 +417,13 @@ export const fr: SiteText = {
         "Fréquence cardiaque Bluetooth",
         "Démos d’exercices en 3D",
         "Comptage des répétitions par caméra",
-        "Modifier le plan en cours de séance",
+        "Raccourcir une séance quand le temps manque",
+        "Changer d’exercice quand le matériel est occupé",
       ],
       [
         "Programmes fixes (5×5, 3×5, vagues de max d’entraînement et plus)",
         "Vos propres routines",
-        "Séances planifiées selon votre salle, votre temps et votre récupération",
+        "Séances adaptatives selon votre salle, votre temps et votre récupération",
         "Charges et répétitions automatiques avec blocs de RIR et décharges",
         "Programmes poussée/tirage/jambes et haut/bas du corps",
         "Forme selon le sommeil, la VFC et la fréquence cardiaque au repos",
@@ -439,6 +446,7 @@ export const fr: SiteText = {
     ],
     never: "Jamais",
     annualPlan: "Formule annuelle",
+    onceAWeek: "Une fois par semaine",
   },
   coaches: {
     title: "Coachez vos clients avec {name} : rapports, routines et notes",

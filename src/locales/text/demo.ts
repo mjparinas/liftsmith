@@ -22,7 +22,6 @@ export const en = {
   "demo.muscles": "Target muscles",
   "demo.barPath": "Bar path",
   "demo.handPath": "Hand path",
-  "demo.play": "Play",
   "demo.works": "Works",
 } as const;
 
@@ -46,7 +45,6 @@ export const es: Partial<Record<Key, Message>> = {
   "demo.muscles": "Músculos trabajados",
   "demo.barPath": "Recorrido de la barra",
   "demo.handPath": "Recorrido de las manos",
-  "demo.play": "Reproducir",
   "demo.works": "Trabaja",
 };
 
@@ -68,7 +66,6 @@ export const fr: Partial<Record<Key, Message>> = {
   "demo.muscles": "Muscles ciblés",
   "demo.barPath": "Trajet de la barre",
   "demo.handPath": "Trajet des mains",
-  "demo.play": "Lecture",
   "demo.works": "Travaille",
 };
 
@@ -90,7 +87,6 @@ export const de: Partial<Record<Key, Message>> = {
   "demo.muscles": "Zielmuskeln",
   "demo.barPath": "Stangenweg",
   "demo.handPath": "Handweg",
-  "demo.play": "Abspielen",
   "demo.works": "Trainiert",
 };
 
@@ -112,7 +108,6 @@ export const it: Partial<Record<Key, Message>> = {
   "demo.muscles": "Muscoli target",
   "demo.barPath": "Traiettoria del bilanciere",
   "demo.handPath": "Traiettoria delle mani",
-  "demo.play": "Riproduci",
   "demo.works": "Allena",
 };
 
@@ -134,7 +129,6 @@ export const ja: Partial<Record<Key, Message>> = {
   "demo.muscles": "対象の筋肉",
   "demo.barPath": "バーの軌道",
   "demo.handPath": "手の軌道",
-  "demo.play": "再生",
   "demo.works": "鍛える部位",
 };
 
@@ -156,7 +150,6 @@ export const pt: Partial<Record<Key, Message>> = {
   "demo.muscles": "Músculos-alvo",
   "demo.barPath": "Trajetória da barra",
   "demo.handPath": "Trajetória das mãos",
-  "demo.play": "Reproduzir",
   "demo.works": "Trabalha",
 };
 
@@ -178,7 +171,6 @@ export const ko: Partial<Record<Key, Message>> = {
   "demo.muscles": "타깃 근육",
   "demo.barPath": "바 경로",
   "demo.handPath": "손 경로",
-  "demo.play": "재생",
   "demo.works": "자극 부위",
 };
 
@@ -200,7 +192,6 @@ export const tr: Partial<Record<Key, Message>> = {
   "demo.muscles": "Hedef kaslar",
   "demo.barPath": "Bar yolu",
   "demo.handPath": "El yolu",
-  "demo.play": "Oynat",
   "demo.works": "Çalıştırdığı",
 };
 
@@ -222,6 +213,5 @@ export const pl: Partial<Record<Key, Message>> = {
   "demo.muscles": "Mięśnie docelowe",
   "demo.barPath": "Tor sztangi",
   "demo.handPath": "Tor dłoni",
-  "demo.play": "Odtwórz",
   "demo.works": "Angażuje",
 };

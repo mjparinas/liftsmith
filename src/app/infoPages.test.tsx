@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { ContactForm } from "@/components/site/ContactForm";
@@ -41,14 +41,20 @@ describe("info pages", () => {
     vi.unstubAllGlobals();
   });
 
-  it("renders each page with its title, the header and sticky calls to action, and a sitemap entry", () => {
+  it("renders each page with its title, calls to action, and a sitemap entry", () => {
     vi.stubGlobal("fetch", ok({ ok: true }));
     const paths = new Set(siteRoutes().map((r) => r.path));
     for (const { path, Page, h1 } of PAGES) {
       render(<Page />);
       expect(screen.getByRole("heading", { level: 1 }).textContent, path).toBe(h1);
       const ctas = [...document.querySelectorAll("[data-cta]")].map((a) => a.getAttribute("data-cta"));
-      expect(ctas, path).toEqual(expect.arrayContaining(["header", `sticky-${path.slice(1, -1)}`]));
+      expect(ctas, path).toContain("header");
+      if (path === "/pricing/") {
+        expect(ctas).toContain("pricing-page-pro");
+        expect(ctas).not.toContain("sticky-pricing");
+      } else {
+        expect(ctas, path).toContain(`sticky-${path.slice(1, -1)}`);
+      }
       expect(paths.has(path), path).toBe(true);
       cleanup();
     }
@@ -109,11 +115,14 @@ describe("info pages", () => {
     render(<Pricing />);
     expect(screen.getByRole("heading", { name: "Free" })).toBeTruthy();
     expect(screen.getByRole("heading", { name: /^Pro\b.+/ })).toBeTruthy();
-    // The coach plans sit under the Pro card.
     expect(screen.getByRole("heading", { name: "Coach Plus" })).toBeTruthy();
     for (const g of PLAN_TABLE) for (const r of g.rows) expect(screen.getByRole("rowheader", { name: r.feature })).toBeTruthy();
     expect(document.body.textContent).toContain("$6.99");
     expect(document.body.textContent).toContain("$39.99");
+    expect(screen.getByText("Save 52% vs. monthly")).toBeInTheDocument();
+    expect(document.querySelector('[data-cta="pricing-page-pro"]')?.getAttribute("href")).toMatch(/^\/app\/?#\/pro\/pricing$/);
+    expect(screen.getByRole("row", { name: /Adaptive workouts from your gym, time and recovery/ })).toHaveTextContent("Once a week");
+    expect(within(screen.getByRole("main")).getByRole("link", { name: "For coaches" })).toHaveAttribute("href", "#coaches");
   });
 
   it("lists what's new newest first, one entry per day", () => {

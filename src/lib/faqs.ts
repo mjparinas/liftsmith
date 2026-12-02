@@ -133,7 +133,7 @@ export const HELP: HelpTopic[] = [
       },
       {
         q: "How does the free trial work?",
-        a: `New lifters can try Pro free for ${TRIAL_DAYS} days. The store reminds you before it ends, and if you cancel before then you pay nothing. If you don't, the plan you picked starts when the trial ends.`,
+        a: `Eligible lifters can try Pro free for ${TRIAL_DAYS} days. On the web, you'll need an account and a card. To avoid a charge, cancel before the trial ends in Manage subscription in the web app, or in the store where you signed up. Otherwise, the plan you picked starts when the trial ends.`,
       },
       {
         q: "Can my family share Pro?",
@@ -141,7 +141,7 @@ export const HELP: HelpTopic[] = [
       },
       {
         q: "How do I get a refund?",
-        a: "Pro is bought through Google Play or the App Store, so refunds go through them: Google Play's order history, or Apple's Report a Problem page. If they can't help, write to us and we'll do what we can.",
+        a: "If you paid on the web, contact us to request a refund. For store purchases, use Google Play's order history or Apple's Report a Problem page.",
       },
       {
         q: "I bought Pro but it isn't showing.",

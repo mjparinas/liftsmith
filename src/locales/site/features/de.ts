@@ -614,6 +614,10 @@ export const de: FeaturesText = {
       name: "Übungs-Meisterschaft und Freischaltungen",
       body: "Jede Übung bringt bis zu vier Meisterschaftssterne für die Sätze, die du einträgst: 25, 100, 300 und 1.000. Die Übungsseite und der Trainingsbildschirm zeigen deine Sterne und die Sätze bis zum nächsten. Sterne und die Sätze jeder Muskelgruppe schalten Farben für die 3D-Figur frei und Titel für dein Freunde-Profil, die deine Übung nennen. Bestleistungen und Scheibenclubs schalten Rahmen für deine Teilen-Karten frei.",
     },
+    "lifter-skins": {
+      name: "Figur-Stile",
+      body: "Ändere das Aussehen der 3D-Figur unter Einstellungen › Aussehen. Wähle von Anfang an zwischen Klassisches Cyan und Hybrid-Haut und schalte elf weitere Hologramm- und Hybrid-Stile über Abzeichen frei.",
+    },
     locker: {
       name: "Designs, Akzentfarben und App-Symbole",
       body: "Verdiene Designs und Akzentfarben und auf den Handys ein App-Symbol in den Farben deines Designs.",

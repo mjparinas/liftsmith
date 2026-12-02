@@ -22,7 +22,7 @@ import { HeartReadout } from "./HeartReadout";
 // male or female from the same motion, with toggles for the skeleton, target muscles and bar path.
 // In the app the body follows the sex in Settings (male when it isn't set; Melvin, 2026-11-09), so
 // there's no body toggle or body label there; the public site's demos keep the toggle (`bodyToggle`).
-// Phones without WebGL get the same figure drawn with the 2D canvas.
+// Devices without GPU WebGL show the exercise's pre-rendered 3D still instead (public/stills).
 //
 //   <LiftDemo exerciseId="back-squat" />                     inline demo
 //   <LiftDemo exerciseId="back-squat" controls />            full controls
@@ -32,12 +32,6 @@ import { HeartReadout } from "./HeartReadout";
 export interface LiftDemoProps {
   /** Cap on device pixels per CSS pixel (2 by default; the public site uses 1.5). */
   maxDpr?: number;
-  /**
-   * Start playing on its own in 2D mode (on by default). The public site turns it off: the 2D figure means the
-   * phone has no GPU WebGL, and drawing it every frame on the main thread would make the page slow to respond,
-   * so it shows a still pose and a Play button instead.
-   */
-  autoPlay2d?: boolean;
   exerciseId?: string | null;
   /** The movement's name for screen readers when it isn't an exercise (stretches pass "stretch:<id>" as the id). */
   name?: string;
@@ -77,8 +71,8 @@ export interface LiftDemoProps {
   /** Gym unit paired with `loading`. */
   unit?: Unit | null;
   /**
-   * Surface style for the 3D figure: cyan hologram (default), opaque lit skin (`matte`), or translucent
-   * flesh over the hologram wire (`hybrid`). Used by the lab skin preview; the live site stays on holo.
+   * Surface style for the 3D figure: translucent flesh over the hologram wire (`hybrid`, the default),
+   * opaque lit skin (`matte`), or the cyan hologram (`holo`).
    */
   skin?: DemoSkin;
   className?: string;
@@ -100,17 +94,17 @@ const noSubscribe = () => () => {};
 /** The figure for the lifter: the sex set in Settings, the male figure when it isn't set. */
 export const bodyFor = (sex?: string | null): BodyKey => (sex === "female" ? "female" : "male");
 
-export type DemoMode = "3d" | "2d" | "none";
+export type DemoMode = "3d" | "still" | "none";
 /**
- * WebGL when the device draws it on a GPU, the 2D canvas otherwise (no WebGL, or WebGL drawn in software, which
- * turns every frame into a long task on the main thread), nothing where there is no canvas (tests).
+ * WebGL when the device draws it on a GPU, the exercise's still picture otherwise (no WebGL, or WebGL drawn in
+ * software, which turns every frame into a long task on the main thread), nothing where there is no canvas (tests).
  */
 let detected: DemoMode | null = null;
 export function detectMode(): DemoMode {
   if (typeof window === "undefined" || typeof document === "undefined") return "none";
   if (/jsdom/i.test(navigator.userAgent)) return "none";
   if (detected) return detected;
-  detected = probeWebGL() === "gpu" ? "3d" : "2d";
+  detected = probeWebGL() === "gpu" ? "3d" : "still";
   return detected;
 }
 
@@ -133,7 +127,6 @@ export const DEMO_WORDS = {
   muscles: "Target muscles",
   barPath: "Bar path",
   handPath: "Hand path",
-  play: "Play",
   works: "Works",
 };
 export type DemoWords = Record<keyof typeof DEMO_WORDS, string>;
@@ -149,7 +142,6 @@ export function LiftDemoCore({
   labels,
   words: w = DEMO_WORDS,
   maxDpr,
-  autoPlay2d,
   exerciseId = null,
   name: nameProp,
   reps,
@@ -192,9 +184,9 @@ export function LiftDemoCore({
     phaseTextRef.current = phaseText;
   }, [phaseText]);
   const envMode = useSyncExternalStore(noSubscribe, detectMode, () => null);
-  const [fellBack, setFellBack] = useState(false);
   const [failed, setFailed] = useState(false);
-  const mode: DemoMode | null = fellBack ? "2d" : envMode;
+  const [failedStill, setFailedStill] = useState<string | null>(null);
+  const mode: DemoMode | null = failed ? "still" : envMode;
   const [bodyPick, setBodyPick] = useState<BodyKey | null>(null);
   const body: BodyKey = (bodyToggle ? bodyPick : null) ?? bodyProp ?? "male";
   const [viewPick, setViewPick] = useState<View | null>(null);
@@ -202,11 +194,9 @@ export function LiftDemoCore({
   const [skeleton, setSkeleton] = useState(false);
   const [muscles, setMuscles] = useState(true);
   const [path, setPath] = useState(false);
-  const [playPick, setPlayPick] = useState<boolean | null>(null);
   const [dancing, setDancing] = useState(false);
   const taps = useRef<number[]>([]);
-  // The 2D figure is drawn on the main thread; where autoPlay2d is off (the public site), it waits for Play.
-  const playing = dancing || (playPick ?? (!still && (mode !== "2d" || autoPlay2d !== false)));
+  const playing = dancing || !still;
   const canDance =
     danceOn && !still && !follow && !reps && !(typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches);
   const tap = () => {
@@ -233,8 +223,7 @@ export function LiftDemoCore({
     playing: playing && !paused && (dancing || !still),
     reps: dancing ? 1 : reps,
     highlight,
-    // Where the 2D figure waits for Play (the public site), its heart waits too, so the main thread stays free.
-    bpm: mode === "2d" && autoPlay2d === false && !playing ? null : (bpm ?? null),
+    bpm: bpm ?? null,
     fps: lite ? Math.min(fps ?? 60, controls ? LITE.controlsFps : LITE.fps) : (fps ?? (controls ? 60 : 30)),
     maxDpr: lite ? Math.min(maxDpr ?? 2, LITE.maxDpr) : maxDpr,
     follow: follow ?? null,
@@ -254,28 +243,19 @@ export function LiftDemoCore({
 
   // start the loop once the mode is known; 3D is imported only now, so three.js stays out of the main bundle
   useEffect(() => {
-    if (!mode || mode === "none" || !canvasRef.current) return;
+    if (mode !== "3d" || !canvasRef.current) return;
     let cancelled = false;
     const canvas = canvasRef.current;
     (async () => {
       const { startLoop } = await import("./engine");
       let scene;
-      if (mode === "3d") {
-        try {
-          const { createScene3D } = await import("./scene3d");
-          scene = createScene3D(canvas);
-        } catch {
-          detected = "2d";
-          if (!cancelled) setFellBack(true); // a fresh canvas is mounted for the 2D drawing
-          return;
-        }
-      } else {
-        const { createScene2D } = await import("./scene2d");
-        if (!canvas.getContext("2d")) {
-          setFailed(true);
-          return;
-        }
-        scene = createScene2D(canvas);
+      try {
+        const { createScene3D } = await import("./scene3d");
+        scene = createScene3D(canvas);
+      } catch {
+        detected = "still";
+        if (!cancelled) setFailed(true);
+        return;
       }
       if (cancelled) {
         scene.dispose();
@@ -330,7 +310,9 @@ export function LiftDemoCore({
   const ex = exerciseId ? EXERCISES.find((e) => e.id === exerciseId) : undefined;
   const shown = nameProp ?? ex?.name;
   const name = shown ?? w.figure;
-  const alt = shown ? (controls ? w.altDrag : w.alt).replace("{name}", shown) : w.altNone;
+  const interactive = mode !== "still";
+  const noStill = !ex || failedStill === ex.id;
+  const alt = shown ? (controls && interactive ? w.altDrag : w.alt).replace("{name}", shown) : w.altNone;
 
   return (
     <div className={className}>
@@ -338,9 +320,8 @@ export function LiftDemoCore({
         className={`relative overflow-hidden ${bare ? "" : "rounded-2xl border border-line"} ${controls ? "aspect-[4/5] sm:aspect-square" : "h-full min-h-40"}`}
         style={bare ? undefined : { background: "radial-gradient(ellipse at 50% 40%, #0b1a2a 0%, #05080c 72%)" }}
       >
-        {mode && mode !== "none" && !failed && (
+        {mode === "3d" && (
           <canvas
-            key={mode}
             ref={canvasRef}
             // A canvas drawn as a labelled picture; the rule counts every canvas as interactive.
             // eslint-disable-next-line jsx-a11y/no-interactive-element-to-noninteractive-role
@@ -352,85 +333,88 @@ export function LiftDemoCore({
             onClick={tap}
           />
         )}
-        {(mode === "none" || failed) && (
+        {mode === "still" && ex && !noStill && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={`/stills/${ex.id}.webp`}
+            alt={alt}
+            className="absolute inset-0 h-full w-full object-contain"
+            onError={() => setFailedStill(ex.id)}
+          />
+        )}
+        {(mode === "none" || (mode === "still" && noStill)) && (
           <div className="absolute inset-0 grid place-items-center p-4 text-center text-sm text-muted">{name}</div>
         )}
-        <div
-          className={`pointer-events-none absolute inset-x-3 top-2 ${bare ? "hidden" : "flex"} justify-between gap-2 font-mono text-[0.6875rem] uppercase tracking-wider text-muted`}
-        >
-          <span className="truncate">{label ?? (controls ? VIEWS.find((v) => v[0] === view)?.[1] : "")}</span>
-          <span ref={phaseRef} className="shrink-0 text-[#5cc8ff]" aria-hidden />
-        </div>
-        {!!settings.bpm && <HeartReadout bpm={settings.bpm} trend={hrTrend} />}
-        {controls && (
-          <div className="pointer-events-none absolute inset-x-3 bottom-2 flex justify-between font-mono text-[0.6875rem] uppercase tracking-wider text-muted">
-            <span>{bpm ? "" : w.drag}</span>
-            <span>{mode === "2d" ? "2D" : ""}</span>
+        {!controls && (
+          <div
+            className={`pointer-events-none absolute inset-x-3 top-2 ${bare ? "hidden" : "flex"} justify-between gap-2 font-mono text-[0.6875rem] uppercase tracking-wider text-muted`}
+          >
+            <span className="truncate">{label}</span>
+            <span ref={phaseRef} className="shrink-0 text-[#5cc8ff]" aria-hidden />
           </div>
         )}
-      </div>
-      {controls && (
-        <div className="mt-3 space-y-3">
-          {ex && (
-            <p className="flex flex-wrap items-center gap-1.5 text-sm">
-              <span className="font-mono text-[0.6875rem] uppercase tracking-wider text-muted">{w.works}</span>
-              {ex.primary.map((m) => (
-                <span
-                  key={m}
-                  className="rounded-full border border-[#ff5b3a]/60 bg-[#ff5b3a]/10 px-2.5 py-0.5 text-[0.8125rem] text-[#ffb3a3]"
-                >
-                  {labels[m] ?? m}
-                </span>
-              ))}
-              {ex.secondary.map((m) => (
-                <span key={m} className="rounded-full border border-line px-2.5 py-0.5 text-[0.8125rem] text-muted">
-                  {labels[m] ?? m}
-                </span>
-              ))}
-            </p>
-          )}
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label={w.controls}>
+        {!!settings.bpm && <HeartReadout bpm={settings.bpm} trend={hrTrend} />}
+        {controls && interactive && (
+          <>
             {bodyToggle && (
-              <Seg
-                label={w.body}
-                value={body}
-                options={[
-                  ["male", w.male],
-                  ["female", w.female],
-                ]}
-                onPick={setBodyPick}
+              <div className="absolute left-3 top-3">
+                <Glass
+                  label={w.body}
+                  value={body}
+                  options={[
+                    ["male", w.male, SEX.male],
+                    ["female", w.female, SEX.female],
+                  ]}
+                  onPick={setBodyPick}
+                />
+              </div>
+            )}
+            <div className="absolute right-3 top-3 flex flex-col gap-2" role="group" aria-label={w.controls}>
+              <RailButton on={skeleton} label={w.skeleton} onClick={() => setSkeleton((v) => !v)}>
+                {LAYER.skeleton}
+              </RailButton>
+              <RailButton on={muscles} label={w.muscles} onClick={() => setMuscles((v) => !v)}>
+                {LAYER.muscles}
+              </RailButton>
+              <RailButton on={path} label={ex && ex.load === "barbell" ? w.barPath : w.handPath} onClick={() => setPath((v) => !v)}>
+                {LAYER.path}
+              </RailButton>
+            </div>
+            <div className="pointer-events-none absolute inset-x-3 bottom-3 flex justify-center">
+              <Glass
+                label={w.view}
+                value={view}
+                options={VIEWS.map(([k, l]) => [k, l, l] as [View, string, React.ReactNode])}
+                onPick={setView}
               />
-            )}
-            <Seg label={w.view} value={view} options={VIEWS} onPick={setView} />
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <Toggle on={skeleton} onClick={() => setSkeleton((v) => !v)} dot="#f3e6d3">
-              {w.skeleton}
-            </Toggle>
-            <Toggle on={muscles} onClick={() => setMuscles((v) => !v)} dot="#ff5b3a">
-              {w.muscles}
-            </Toggle>
-            <Toggle on={path} onClick={() => setPath((v) => !v)} dot="#d4e0ea">
-              {ex && ex.load === "barbell" ? w.barPath : w.handPath}
-            </Toggle>
-            {/* Only where the 2D figure waits to be started (the public site); once it plays there's no pause. */}
-            {!playing && !still && (
-              <button
-                type="button"
-                onClick={() => setPlayPick(true)}
-                className="press min-h-11 rounded-xl border border-line bg-surface px-3 text-sm"
-              >
-                {w.play}
-              </button>
-            )}
-          </div>
+            </div>
+          </>
+        )}
+      </div>
+      {controls && ex && (
+        <div className="mt-3 flex flex-wrap items-center gap-1.5 text-sm">
+          <ul className="contents">
+            <li className="mr-0.5 font-mono text-[0.6875rem] uppercase tracking-wider text-muted">{w.works}</li>
+            {ex.primary.map((m) => (
+              <li key={m} className="rounded-full border border-[#ff5b3a]/60 bg-[#ff5b3a]/10 px-2.5 py-0.5 text-[0.8125rem] text-[#ffb3a3]">
+                {labels[m] ?? m}
+              </li>
+            ))}
+            {ex.secondary.map((m) => (
+              <li key={m} className="rounded-full border border-line px-2.5 py-0.5 text-[0.8125rem] text-muted">
+                {labels[m] ?? m}
+              </li>
+            ))}
+          </ul>
         </div>
       )}
     </div>
   );
 }
 
-function Seg<T extends string>({
+const GLASS = "border border-line bg-bg/70 backdrop-blur-md";
+
+function Glass<T extends string>({
   label,
   value,
   options,
@@ -438,40 +422,81 @@ function Seg<T extends string>({
 }: {
   label: string;
   value: T;
-  options: [T, string][];
+  options: [T, string, React.ReactNode][];
   onPick: (v: T) => void;
 }) {
   return (
-    <div className="inline-flex overflow-hidden rounded-xl border border-line bg-surface" role="group" aria-label={label}>
-      {options.map(([v, l], i) => (
+    <div className={`inline-flex overflow-hidden rounded-xl ${GLASS}`} role="group" aria-label={label}>
+      {options.map(([v, name, shown], i) => (
         <button
           key={v}
           type="button"
           aria-pressed={v === value}
+          aria-label={name}
           onClick={() => onPick(v)}
-          className={`press min-h-11 px-3 text-sm ${i ? "border-l border-line" : ""} ${v === value ? "bg-accent/15 text-accent" : "text-ink"}`}
+          className={`press grid min-h-11 min-w-11 place-items-center px-3 text-sm ${i ? "border-l border-line" : ""} ${v === value ? "bg-accent/20 text-accent" : "text-ink"}`}
         >
-          {l}
+          {shown}
         </button>
       ))}
     </div>
   );
 }
 
-function Toggle({ on, onClick, dot, children }: { on: boolean; onClick: () => void; dot: string; children: React.ReactNode }) {
+function RailButton({ on, label, onClick, children }: { on: boolean; label: string; onClick: () => void; children: React.ReactNode }) {
   return (
     <button
       type="button"
       aria-pressed={on}
+      aria-label={label}
+      title={label}
       onClick={onClick}
-      className={`press inline-flex min-h-11 items-center gap-2 rounded-xl border px-3 text-sm ${on ? "border-[#2c3b4b] bg-surface text-ink" : "border-line bg-surface text-muted"}`}
+      className={`press grid h-11 w-11 place-items-center rounded-full ${GLASS} ${on ? "!border-accent text-accent" : "text-muted"}`}
     >
-      <span
-        className="h-2.5 w-2.5 rounded-full border"
-        style={{ borderColor: on ? dot : "currentColor", background: on ? dot : "transparent", boxShadow: on ? `0 0 8px ${dot}` : "none" }}
-        aria-hidden
-      />
       {children}
     </button>
   );
 }
+
+const ICON = "h-5 w-5 fill-none stroke-current";
+const SEX: Record<BodyKey, React.ReactNode> = {
+  male: (
+    <svg viewBox="0 0 24 24" className={ICON} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <circle cx="10" cy="14" r="5" />
+      <path d="M14 10l6-6M15 4h5v5" />
+    </svg>
+  ),
+  female: (
+    <svg viewBox="0 0 24 24" className={ICON} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <circle cx="12" cy="9" r="5" />
+      <path d="M12 14v8M9 18h6" />
+    </svg>
+  ),
+};
+const LAYER = {
+  skeleton: (
+    <svg viewBox="0 0 24 24" className={ICON} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <g transform="rotate(-45 12 12)">
+        <path d="M7.500 12h9" />
+        <circle cx="5.500" cy="9.800" r="2.200" />
+        <circle cx="5.500" cy="14.200" r="2.200" />
+        <circle cx="18.500" cy="9.800" r="2.200" />
+        <circle cx="18.500" cy="14.200" r="2.200" />
+      </g>
+    </svg>
+  ),
+  // A flexed arm: fist up, bicep bulging.
+  muscles: (
+    <svg viewBox="0 0 24 24" className={ICON} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M10.2 8.5h2.2a2 2 0 000-4H9.4a2.4 2.4 0 00-2.3 1.8L4.5 16a2.5 2.5 0 002.4 3.2h8.1a4.5 4.5 0 004.5-4.5c0-2.6-2.1-4.6-4.7-4.6-2.3 0-4.4 1.3-5.3 3.4" />
+      <path d="M10.2 8.5L9.1 15" />
+    </svg>
+  ),
+  path: (
+    <svg viewBox="0 0 24 24" className={ICON} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <circle cx="7" cy="18.5" r="2" />
+      <path d="M8.8 17.5C13.5 15.5 9.5 9.5 16.5 5.5" />
+      <path d="M12 5.5h4.5V10" />
+    </svg>
+  ),
+};

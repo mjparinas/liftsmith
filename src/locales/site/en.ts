@@ -268,7 +268,13 @@ export const en: SiteText = {
     description:
       "{name} is free to start, with no ads ever. Pro is {monthly} a month or {annual} a year, with a {days}-day free trial and family sharing on the annual plan.",
     h1: "Pricing",
-    intro: "Start free, with no account and no card. Go Pro when you want {name} to plan every workout for you. No ads on any plan, ever.",
+    intro: "Log your workouts free. With Pro, every workout adapts to you. No ads on either plan.",
+    freeAdaptive: "One adaptive workout a week, with no account or card needed.",
+    savings: "Save {discount} vs. monthly",
+    webTrial: "The web trial requires an account and a card. If you're eligible, you won't be charged if you cancel before it ends.",
+    proof: "See what Pro adjusts for you",
+    proofCaption: "Get a workout that fits your equipment, available time, and recovery.",
+    coachesJump: "For coaches",
     included: "Included",
     notIncluded: "Not included",
     compare: "Free and Pro, side by side",
@@ -301,6 +307,7 @@ export const en: SiteText = {
     rows: PLAN_TABLE.map((g) => g.rows.map((r) => r.feature)),
     never: "Never",
     annualPlan: "Annual plan",
+    onceAWeek: "Once a week",
   },
   coaches: {
     title: "Coach your clients with {name}: reports, routines and notes",
