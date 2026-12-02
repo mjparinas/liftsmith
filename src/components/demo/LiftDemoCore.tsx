@@ -345,76 +345,76 @@ export function LiftDemoCore({
         {(mode === "none" || (mode === "still" && noStill)) && (
           <div className="absolute inset-0 grid place-items-center p-4 text-center text-sm text-muted">{name}</div>
         )}
-        <div
-          className={`pointer-events-none absolute inset-x-3 top-2 ${bare ? "hidden" : "flex"} justify-between gap-2 font-mono text-[0.6875rem] uppercase tracking-wider text-muted`}
-        >
-          <span className="truncate">{label ?? (controls && interactive ? VIEWS.find((v) => v[0] === view)?.[1] : "")}</span>
-          <span ref={phaseRef} className="shrink-0 text-[#5cc8ff]" aria-hidden />
-        </div>
-        {!!settings.bpm && <HeartReadout bpm={settings.bpm} trend={hrTrend} />}
-        {controls && mode === "3d" && (
-          <div className="pointer-events-none absolute inset-x-3 bottom-2 flex justify-between font-mono text-[0.6875rem] uppercase tracking-wider text-muted">
-            <span>{bpm ? "" : w.drag}</span>
-            <span />
+        {!controls && (
+          <div
+            className={`pointer-events-none absolute inset-x-3 top-2 ${bare ? "hidden" : "flex"} justify-between gap-2 font-mono text-[0.6875rem] uppercase tracking-wider text-muted`}
+          >
+            <span className="truncate">{label}</span>
+            <span ref={phaseRef} className="shrink-0 text-[#5cc8ff]" aria-hidden />
           </div>
         )}
+        {!!settings.bpm && <HeartReadout bpm={settings.bpm} trend={hrTrend} />}
+        {controls && interactive && (
+          <>
+            {bodyToggle && (
+              <div className="absolute left-3 top-3">
+                <Glass
+                  label={w.body}
+                  value={body}
+                  options={[
+                    ["male", w.male, SEX.male],
+                    ["female", w.female, SEX.female],
+                  ]}
+                  onPick={setBodyPick}
+                />
+              </div>
+            )}
+            <div className="absolute right-3 top-3 flex flex-col gap-2" role="group" aria-label={w.controls}>
+              <RailButton on={skeleton} label={w.skeleton} onClick={() => setSkeleton((v) => !v)}>
+                {LAYER.skeleton}
+              </RailButton>
+              <RailButton on={muscles} label={w.muscles} onClick={() => setMuscles((v) => !v)}>
+                {LAYER.muscles}
+              </RailButton>
+              <RailButton on={path} label={ex && ex.load === "barbell" ? w.barPath : w.handPath} onClick={() => setPath((v) => !v)}>
+                {LAYER.path}
+              </RailButton>
+            </div>
+            <div className="pointer-events-none absolute inset-x-3 bottom-3 flex justify-center">
+              <Glass
+                label={w.view}
+                value={view}
+                options={VIEWS.map(([k, l]) => [k, l, l] as [View, string, React.ReactNode])}
+                onPick={setView}
+              />
+            </div>
+          </>
+        )}
       </div>
-      {controls && (
-        <div className="mt-3 space-y-3">
-          {ex && (
-            <p className="flex flex-wrap items-center gap-1.5 text-sm">
-              <span className="font-mono text-[0.6875rem] uppercase tracking-wider text-muted">{w.works}</span>
-              {ex.primary.map((m) => (
-                <span
-                  key={m}
-                  className="rounded-full border border-[#ff5b3a]/60 bg-[#ff5b3a]/10 px-2.5 py-0.5 text-[0.8125rem] text-[#ffb3a3]"
-                >
-                  {labels[m] ?? m}
-                </span>
-              ))}
-              {ex.secondary.map((m) => (
-                <span key={m} className="rounded-full border border-line px-2.5 py-0.5 text-[0.8125rem] text-muted">
-                  {labels[m] ?? m}
-                </span>
-              ))}
-            </p>
-          )}
-          {interactive && (
-            <>
-              <div className="flex flex-wrap items-center gap-2" role="group" aria-label={w.controls}>
-                {bodyToggle && (
-                  <Seg
-                    label={w.body}
-                    value={body}
-                    options={[
-                      ["male", w.male],
-                      ["female", w.female],
-                    ]}
-                    onPick={setBodyPick}
-                  />
-                )}
-                <Seg label={w.view} value={view} options={VIEWS} onPick={setView} />
-              </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <Toggle on={skeleton} onClick={() => setSkeleton((v) => !v)} dot="#f3e6d3">
-                  {w.skeleton}
-                </Toggle>
-                <Toggle on={muscles} onClick={() => setMuscles((v) => !v)} dot="#ff5b3a">
-                  {w.muscles}
-                </Toggle>
-                <Toggle on={path} onClick={() => setPath((v) => !v)} dot="#d4e0ea">
-                  {ex && ex.load === "barbell" ? w.barPath : w.handPath}
-                </Toggle>
-              </div>
-            </>
-          )}
+      {controls && ex && (
+        <div className="mt-3 flex flex-wrap items-center gap-1.5 text-sm">
+          <ul className="contents">
+            <li className="mr-0.5 font-mono text-[0.6875rem] uppercase tracking-wider text-muted">{w.works}</li>
+            {ex.primary.map((m) => (
+              <li key={m} className="rounded-full border border-[#ff5b3a]/60 bg-[#ff5b3a]/10 px-2.5 py-0.5 text-[0.8125rem] text-[#ffb3a3]">
+                {labels[m] ?? m}
+              </li>
+            ))}
+            {ex.secondary.map((m) => (
+              <li key={m} className="rounded-full border border-line px-2.5 py-0.5 text-[0.8125rem] text-muted">
+                {labels[m] ?? m}
+              </li>
+            ))}
+          </ul>
         </div>
       )}
     </div>
   );
 }
 
-function Seg<T extends string>({
+const GLASS = "border border-line bg-bg/70 backdrop-blur-md";
+
+function Glass<T extends string>({
   label,
   value,
   options,
@@ -422,40 +422,81 @@ function Seg<T extends string>({
 }: {
   label: string;
   value: T;
-  options: [T, string][];
+  options: [T, string, React.ReactNode][];
   onPick: (v: T) => void;
 }) {
   return (
-    <div className="inline-flex overflow-hidden rounded-xl border border-line bg-surface" role="group" aria-label={label}>
-      {options.map(([v, l], i) => (
+    <div className={`inline-flex overflow-hidden rounded-xl ${GLASS}`} role="group" aria-label={label}>
+      {options.map(([v, name, shown], i) => (
         <button
           key={v}
           type="button"
           aria-pressed={v === value}
+          aria-label={name}
           onClick={() => onPick(v)}
-          className={`press min-h-11 px-3 text-sm ${i ? "border-l border-line" : ""} ${v === value ? "bg-accent/15 text-accent" : "text-ink"}`}
+          className={`press grid min-h-11 min-w-11 place-items-center px-3 text-sm ${i ? "border-l border-line" : ""} ${v === value ? "bg-accent/20 text-accent" : "text-ink"}`}
         >
-          {l}
+          {shown}
         </button>
       ))}
     </div>
   );
 }
 
-function Toggle({ on, onClick, dot, children }: { on: boolean; onClick: () => void; dot: string; children: React.ReactNode }) {
+function RailButton({ on, label, onClick, children }: { on: boolean; label: string; onClick: () => void; children: React.ReactNode }) {
   return (
     <button
       type="button"
       aria-pressed={on}
+      aria-label={label}
+      title={label}
       onClick={onClick}
-      className={`press inline-flex min-h-11 items-center gap-2 rounded-xl border px-3 text-sm ${on ? "border-[#2c3b4b] bg-surface text-ink" : "border-line bg-surface text-muted"}`}
+      className={`press grid h-11 w-11 place-items-center rounded-full ${GLASS} ${on ? "!border-accent text-accent" : "text-muted"}`}
     >
-      <span
-        className="h-2.5 w-2.5 rounded-full border"
-        style={{ borderColor: on ? dot : "currentColor", background: on ? dot : "transparent", boxShadow: on ? `0 0 8px ${dot}` : "none" }}
-        aria-hidden
-      />
       {children}
     </button>
   );
 }
+
+const ICON = "h-5 w-5 fill-none stroke-current";
+const SEX: Record<BodyKey, React.ReactNode> = {
+  male: (
+    <svg viewBox="0 0 24 24" className={ICON} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <circle cx="10" cy="14" r="5" />
+      <path d="M14 10l6-6M15 4h5v5" />
+    </svg>
+  ),
+  female: (
+    <svg viewBox="0 0 24 24" className={ICON} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <circle cx="12" cy="9" r="5" />
+      <path d="M12 14v8M9 18h6" />
+    </svg>
+  ),
+};
+const LAYER = {
+  skeleton: (
+    <svg viewBox="0 0 24 24" className={ICON} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <g transform="rotate(-45 12 12)">
+        <path d="M7.500 12h9" />
+        <circle cx="5.500" cy="9.800" r="2.200" />
+        <circle cx="5.500" cy="14.200" r="2.200" />
+        <circle cx="18.500" cy="9.800" r="2.200" />
+        <circle cx="18.500" cy="14.200" r="2.200" />
+      </g>
+    </svg>
+  ),
+  // A flexed arm: fist up, bicep bulging.
+  muscles: (
+    <svg viewBox="0 0 24 24" className={ICON} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M10.2 8.5h2.2a2 2 0 000-4H9.4a2.4 2.4 0 00-2.3 1.8L4.5 16a2.5 2.5 0 002.4 3.2h8.1a4.5 4.5 0 004.5-4.5c0-2.6-2.1-4.6-4.7-4.6-2.3 0-4.4 1.3-5.3 3.4" />
+      <path d="M10.2 8.5L9.1 15" />
+    </svg>
+  ),
+  path: (
+    <svg viewBox="0 0 24 24" className={ICON} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <circle cx="7" cy="18.5" r="2" />
+      <path d="M8.8 17.5C13.5 15.5 9.5 9.5 16.5 5.5" />
+      <path d="M12 5.5h4.5V10" />
+    </svg>
+  ),
+};
