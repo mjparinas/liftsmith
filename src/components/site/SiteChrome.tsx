@@ -408,17 +408,19 @@ export function SitePage({
   sticky,
   lang = "en",
   path,
+  wide,
 }: {
   kind: string;
   children: ReactNode;
   sticky?: string;
   lang?: SiteLang;
   path?: string;
+  wide?: boolean;
 }) {
   return (
     <LangRoot lang={lang}>
       <SiteHeader lang={lang} />
-      <main className="mx-auto max-w-5xl px-4 pt-8 pb-28 md:pb-16">{children}</main>
+      <main className={`mx-auto ${wide ? "max-w-6xl" : "max-w-5xl"} px-4 pt-8 pb-28 md:pb-16`}>{children}</main>
       <SiteFooter lang={lang} path={path} />
       <div className="h-16 md:hidden" aria-hidden />
       <StickyCta cta={`sticky-${kind}`} text={sticky} lang={lang} />
