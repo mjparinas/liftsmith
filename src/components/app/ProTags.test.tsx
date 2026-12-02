@@ -14,6 +14,7 @@ import type { MessageKey } from "@/locales/en";
 import { makeWorkout } from "@/test/factories";
 
 import { App } from "./App";
+import { finishOnboarding } from "./onboardTest";
 import { go } from "./router";
 
 vi.mock("canvas-confetti", () => ({ default: () => {} }));
@@ -41,11 +42,7 @@ async function onboardFree(user: ReturnType<typeof userEvent.setup>) {
   render(<App />);
   await user.click(await screen.findByRole("button", { name: "Get started" }));
   await screen.findByText("What are you training for?");
-  await user.click(screen.getByRole("button", { name: "Continue" }));
-  await user.click(screen.getByRole("button", { name: /Commercial gym/ }));
-  for (let i = 0; i < 4; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
-  await user.click(await screen.findByRole("button", { name: "Not now, keep the free plan" }));
-  await screen.findByText("Today's workout");
+  await finishOnboarding(user, /Commercial gym/, { declinePro: true });
 }
 
 describe("the paywall", () => {

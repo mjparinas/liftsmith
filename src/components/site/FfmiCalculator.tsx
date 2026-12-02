@@ -113,11 +113,7 @@ export function FfmiCalculator({ t = FFMI_EN }: { t?: FfmiUi }) {
             {fill(t.lean, { lean: w(f.leanKg) })} {fill(t.before, { n: fmtNum(Math.round(f.ffmi * 10) / 10) })}
           </p>
         )}
-        {next && (
-          <p className="mt-3 text-sm">
-            {fill(t.next, { lean: w(next.kg), band: t.labels[next.band].toLowerCase() })}
-          </p>
-        )}
+        {next && <p className="mt-3 text-sm">{fill(t.next, { lean: w(next.kg), band: t.labels[next.band].toLowerCase() })}</p>}
         <table className="num mt-4 w-full text-sm">
           <caption className="sr-only">FFMI bands for {sex === "female" ? t.women : t.men}</caption>
           <tbody className="divide-y divide-line">

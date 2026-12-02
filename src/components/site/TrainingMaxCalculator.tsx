@@ -84,9 +84,7 @@ export function TrainingMaxCalculator({ t = TRAINMAX_EN }: { t?: TrainingMaxUi }
           return (
             <div key={name} className="card p-5">
               <h3 className="font-bold">{name}</h3>
-              <p className="text-sm text-muted">
-                {fill(t.tmLine, { weight: fmtNum(Math.round(w.tm / step) * step), unit })}
-              </p>
+              <p className="text-sm text-muted">{fill(t.tmLine, { weight: fmtNum(Math.round(w.tm / step) * step), unit })}</p>
               <table className="num mt-3 w-full text-sm">
                 <caption className="sr-only">{fill(t.caption, { name })}</caption>
                 <tbody className="divide-y divide-line">
@@ -99,8 +97,7 @@ export function TrainingMaxCalculator({ t = TRAINMAX_EN }: { t?: TrainingMaxUi }
                         {sets.map((s, j) => (
                           <span key={j} className="block">
                             {fmtNum(s.weight)} {unit} × {s.reps}
-                            {s.amrap ? "+" : ""}{" "}
-                            <span className="text-faint">({Math.round(WAVE_WEEKS[k]!.pcts[j]! * 100)}%)</span>
+                            {s.amrap ? "+" : ""} <span className="text-faint">({Math.round(WAVE_WEEKS[k]!.pcts[j]! * 100)}%)</span>
                           </span>
                         ))}
                       </td>

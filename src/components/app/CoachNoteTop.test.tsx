@@ -10,6 +10,7 @@ import { useApp } from "@/lib/store";
 import { keepNotes, type Overview } from "@/lib/trainer";
 
 import { App } from "./App";
+import { finishOnboarding } from "./onboardTest";
 
 vi.mock("canvas-confetti", () => ({ default: () => {} }));
 
@@ -32,11 +33,7 @@ it("puts the coach's note above today's workout", async () => {
   render(<App />);
   await user.click(await screen.findByRole("button", { name: "Get started" }));
   await screen.findByText("What are you training for?");
-  await user.click(screen.getByRole("button", { name: "Continue" }));
-  await user.click(screen.getByRole("button", { name: /Commercial gym/ }));
-  for (let i = 0; i < 2; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
-  await user.click(screen.getByRole("button", { name: "Start training" }));
-  await screen.findByText("Today's workout");
+  await finishOnboarding(user, /Commercial gym/);
   const plan = await screen.findByText("Workout length");
   const overview = {
     coaches: [{ id: "c1", name: "Sam", since: 1 }],
@@ -65,10 +62,7 @@ it("on the desktop puts the call under the note on the left and the rest in the 
     render(<App />);
     await user.click(await screen.findByRole("button", { name: "Get started" }));
     await screen.findByText("What are you training for?");
-    await user.click(screen.getByRole("button", { name: "Continue" }));
-    await user.click(screen.getByRole("button", { name: /Commercial gym/ }));
-    for (let i = 0; i < 2; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
-    await user.click(screen.getByRole("button", { name: "Start training" }));
+    await finishOnboarding(user);
     const plan = await screen.findByText("Workout length");
     act(() =>
       keepNotes({

@@ -119,7 +119,10 @@ export const IT_GUIDES: ToolGuides = {
     [
       "Come controllare una zona stimata rispetto allo sforzo",
       "Il massimo basato sull’età ti dà un punto di partenza. In una camminata o in bici a ritmo costante, confronta la frequenza cardiaca con quanto facilmente riesci a parlare. Il talk test dei CDC descrive lo sforzo moderato come un ritmo a cui puoi tenere una conversazione, ma cantare sarebbe difficile. Datti tempo per assestare il ritmo prima di confrontarlo con una zona.",
-      { href: "https://www.cdc.gov/physical-activity-basics/adding-adults/what-counts.html", label: "Guida dei CDC sull’intensità dell’esercizio" },
+      {
+        href: "https://www.cdc.gov/physical-activity-basics/adding-adults/what-counts.html",
+        label: "Guida dei CDC sull’intensità dell’esercizio",
+      },
     ],
   ],
   "interval-timer": [

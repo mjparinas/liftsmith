@@ -8,6 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useApp } from "@/lib/store";
 
 import { App } from "./App";
+import { finishOnboarding } from "./onboardTest";
 
 vi.mock("canvas-confetti", () => ({ default: () => {} }));
 
@@ -29,11 +30,7 @@ async function openGym(user: ReturnType<typeof userEvent.setup>) {
   render(<App />);
   await user.click(await screen.findByRole("button", { name: "Get started" }));
   await screen.findByText("What are you training for?");
-  await user.click(screen.getByRole("button", { name: "Continue" }));
-  await user.click(screen.getByRole("button", { name: /Dumbbells only/ }));
-  for (let i = 0; i < 2; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
-  await user.click(screen.getByRole("button", { name: "Start training" }));
-  await screen.findByText("Today's workout");
+  await finishOnboarding(user, /Dumbbells only/);
   location.hash = "#/gym";
   await screen.findByText("Dumbbells (kg, each)");
 }

@@ -8,8 +8,7 @@ const rpePage: ToolPageText = {
   description:
     "Tableau RPE et RIR : entrez votre max à une rep, voyez la charge pour 1 à 12 reps entre RPE 6,5 et 10, ou le pourcentage de votre max pour chaque cas.",
   name: "Tableau RPE",
-  intro:
-    "Quelle charge pour une série de 5 à RPE 8 ? Entrez votre max à une rep et lisez-la sur le tableau, ou passez aux pourcentages.",
+  intro: "Quelle charge pour une série de 5 à RPE 8 ? Entrez votre max à une rep et lisez-la sur le tableau, ou passez aux pourcentages.",
   sticky: "La charge de chaque série, calculée",
   mid: {
     title: "Oubliez le tableau à la salle",
@@ -106,8 +105,7 @@ const bodyFatPage: ToolPageText = {
   description:
     "Estimez votre pourcentage de masse grasse à partir du tour de taille, du cou, des hanches et de la taille avec la méthode US Navy, en cm ou pouces, avec les catégories habituelles.",
   name: "Calculateur de masse grasse",
-  intro:
-    "Votre pourcentage de masse grasse au mètre ruban et à la taille, avec la méthode US Navy : pas de balance, compas ou scan.",
+  intro: "Votre pourcentage de masse grasse au mètre ruban et à la taille, avec la méthode US Navy : pas de balance, compas ou scan.",
   sticky: "Suivez la masse grasse avec vos lifts",
   mid: {
     title: "Vos mensurations en tendance",
@@ -336,8 +334,7 @@ export const FR_EXTRA: ExtraTools = {
       pct: "% du max",
       captionWeight:
         "Charge en {unit}, arrondie au {step} le plus proche pour chaque série (lignes : reps ; colonnes : RPE, avec reps en réserve en dessous).",
-      captionPct:
-        "Part de votre max à une rep pour chaque série (lignes : reps ; colonnes : RPE, avec reps en réserve en dessous).",
+      captionPct: "Part de votre max à une rep pour chaque série (lignes : reps ; colonnes : RPE, avec reps en réserve en dessous).",
       reps: "Reps",
       rir: "RIR",
     },
@@ -447,8 +444,7 @@ export const FR_EXTRA: ExtraTools = {
       reserve: "Réserve cardiaque",
       resting: "FC au repos (bpm)",
       zone: "Zone {n} · {name}",
-      underZone2:
-        "Entre séries lourdes, enchaînez quand vous êtes redescendu vers {bpm} bpm environ, le haut de la zone 2.",
+      underZone2: "Entre séries lourdes, enchaînez quand vous êtes redescendu vers {bpm} bpm environ, le haut de la zone 2.",
       zones: [
         ["Récupération", "Échauffements, retour au calme et marche entre les séries."],
         ["Endurance", "Cardio facile où vous pourriez parler, base pour récupérer entre les séries."],
@@ -492,7 +488,7 @@ export const FR_EXTRA: ExtraTools = {
       tmLine: "Max d’entraînement {weight} {unit}",
       weeks: ["Semaine 1 : séries de 5", "Semaine 2 : séries de 3", "Semaine 3 : 5, 3 et 1", "Semaine 4 : semaine légère"],
       caption: "{name} : quatre semaines de séries principales",
-      bump: 'Le « + » signifie autant de reps propres que possible. Ajoutez 2,5 kg (5 lb) au max d’entraînement du développé et du bench et 5 kg (10 lb) au squat et au terre après chaque cycle de quatre semaines.',
+      bump: "Le « + » signifie autant de reps propres que possible. Ajoutez 2,5 kg (5 lb) au max d’entraînement du développé et du bench et 5 kg (10 lb) au squat et au terre après chaque cycle de quatre semaines.",
     },
   },
 };

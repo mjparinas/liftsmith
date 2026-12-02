@@ -72,9 +72,7 @@ export function HeartRateZoneCalculator({ t = HRZONE_EN }: { t?: HrZoneUi }) {
           ]}
           onChange={setMethod}
         />
-        {method === "reserve" && (
-          <NumBox id="rest" label={t.resting} value={resting} onChange={setResting} step={1} min={30} max={110} />
-        )}
+        {method === "reserve" && <NumBox id="rest" label={t.resting} value={resting} onChange={setResting} step={1} min={30} max={110} />}
       </div>
       <div className="card p-5" aria-live="polite">
         <ul className="divide-y divide-line">
@@ -87,9 +85,7 @@ export function HeartRateZoneCalculator({ t = HRZONE_EN }: { t?: HrZoneUi }) {
               />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                  <span className="font-semibold">
-                    {fill(t.zone, { n: String(z.zone), name: t.zones[z.zone - 1]![0] })}
-                  </span>
+                  <span className="font-semibold">{fill(t.zone, { n: String(z.zone), name: t.zones[z.zone - 1]![0] })}</span>
                   <span className="num font-semibold">
                     {z.low}–{z.high} bpm
                   </span>

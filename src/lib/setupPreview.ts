@@ -23,7 +23,10 @@ export type SetupDraft = {
  * A short preview of the first adaptive workout from the setup answers, so the last
  * step can show the payoff before the lifter taps Start training.
  */
-export function setupPreview(draft: SetupDraft, now = Date.now()): {
+export function setupPreview(
+  draft: SetupDraft,
+  now = Date.now(),
+): {
   focus: string;
   minutes: number;
   count: number;

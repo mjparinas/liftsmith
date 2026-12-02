@@ -420,9 +420,7 @@ export function SitePage({
   return (
     <LangRoot lang={lang}>
       <SiteHeader lang={lang} quietStart={sticky === false} />
-      <main
-        className={`mx-auto ${wide ? "max-w-6xl" : "max-w-5xl"} px-4 pt-8 ${sticky === false ? "pb-16" : "pb-28 md:pb-16"}`}
-      >
+      <main className={`mx-auto ${wide ? "max-w-6xl" : "max-w-5xl"} px-4 pt-8 ${sticky === false ? "pb-16" : "pb-28 md:pb-16"}`}>
         {children}
       </main>
       <SiteFooter lang={lang} path={path} />

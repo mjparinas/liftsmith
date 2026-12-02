@@ -335,8 +335,7 @@ export const DE_EXTRA: ExtraTools = {
       pct: "% vom Max",
       captionWeight:
         "Gewicht in {unit}, auf {step} gerundet pro Satz (Zeilen: Wdh.; Spalten: RPE, mit Wiederholungen in Reserve darunter).",
-      captionPct:
-        "Anteil deines Ein-Wiederholungsmaximums pro Satz (Zeilen: Wdh.; Spalten: RPE, mit Wiederholungen in Reserve darunter).",
+      captionPct: "Anteil deines Ein-Wiederholungsmaximums pro Satz (Zeilen: Wdh.; Spalten: RPE, mit Wiederholungen in Reserve darunter).",
       reps: "Wdh.",
       rir: "RIR",
     },
@@ -446,8 +445,7 @@ export const DE_EXTRA: ExtraTools = {
       reserve: "Herzfrequenzreserve",
       resting: "Ruhepuls (bpm)",
       zone: "Zone {n} · {name}",
-      underZone2:
-        "Zwischen schweren Sätzen: starte den nächsten, wenn du wieder unter etwa {bpm} bpm bist, der Oberkante von Zone 2.",
+      underZone2: "Zwischen schweren Sätzen: starte den nächsten, wenn du wieder unter etwa {bpm} bpm bist, der Oberkante von Zone 2.",
       zones: [
         ["Erholung", "Aufwärmen, Abkühlen und Gehen zwischen Sätzen."],
         ["Ausdauer", "Leichtes Cardio, bei dem du reden könntest – Basis für Erholung zwischen Sätzen."],
@@ -491,7 +489,7 @@ export const DE_EXTRA: ExtraTools = {
       tmLine: "Trainingsmaximum {weight} {unit}",
       weeks: ["Woche 1: Fünfer", "Woche 2: Dreier", "Woche 3: 5, 3, 1", "Woche 4: leichte Woche"],
       caption: "{name}: vier Wochen Hauptätze",
-      bump: '„+“ heißt so viele saubere Wdh. wie möglich. Nach jeweils vier Wochen +2,5 kg (5 lb) auf Bank und Drücken-Trainingsmax und +5 kg (10 lb) auf Kniebeuge und Kreuzheben.',
+      bump: "„+“ heißt so viele saubere Wdh. wie möglich. Nach jeweils vier Wochen +2,5 kg (5 lb) auf Bank und Drücken-Trainingsmax und +5 kg (10 lb) auf Kniebeuge und Kreuzheben.",
     },
   },
 };

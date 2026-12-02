@@ -335,8 +335,7 @@ export const IT_EXTRA: ExtraTools = {
       pct: "% del massimo",
       captionWeight:
         "Peso in {unit}, arrotondato al {step} più vicino per ogni serie (righe: ripetizioni; colonne: RPE, con rip in riserva sotto).",
-      captionPct:
-        "Quota del massimale a una rip per ogni serie (righe: ripetizioni; colonne: RPE, con rip in riserva sotto).",
+      captionPct: "Quota del massimale a una rip per ogni serie (righe: ripetizioni; colonne: RPE, con rip in riserva sotto).",
       reps: "Rip",
       rir: "RIR",
     },
@@ -446,8 +445,7 @@ export const IT_EXTRA: ExtraTools = {
       reserve: "Riserva cardiaca",
       resting: "Frequenza a riposo (bpm)",
       zone: "Zona {n} · {name}",
-      underZone2:
-        "Tra serie pesanti, inizia la successiva quando sei di nuovo sotto circa {bpm} bpm, il top della zona 2.",
+      underZone2: "Tra serie pesanti, inizia la successiva quando sei di nuovo sotto circa {bpm} bpm, il top della zona 2.",
       zones: [
         ["Recupero", "Riscaldamento, defaticamento e camminata tra le serie."],
         ["Resistenza", "Cardio facile in cui potresti parlare, base per recuperare tra le serie."],
@@ -491,7 +489,7 @@ export const IT_EXTRA: ExtraTools = {
       tmLine: "Training max {weight} {unit}",
       weeks: ["Settimana 1: serie da 5", "Settimana 2: serie da 3", "Settimana 3: 5, 3 e 1", "Settimana 4: settimana leggera"],
       caption: "{name}: quattro settimane di serie principali",
-      bump: 'Il «+» significa quante rip pulite riesci. Dopo ogni quattro settimane aggiungi 2,5 kg (5 lb) al training max di distensione e panca e 5 kg (10 lb) a squat e stacco.',
+      bump: "Il «+» significa quante rip pulite riesci. Dopo ogni quattro settimane aggiungi 2,5 kg (5 lb) al training max di distensione e panca e 5 kg (10 lb) a squat e stacco.",
     },
   },
 };

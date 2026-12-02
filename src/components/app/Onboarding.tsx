@@ -50,7 +50,10 @@ function Tile({ title, blurb, active, onClick }: { title: string; blurb?: string
       className={`press relative flex w-full flex-col justify-start rounded-2xl border p-4 text-left ${active ? "border-accent/70 bg-accent/12 shadow-[0_0_0_3px_rgb(76_141_255/0.14),0_10px_30px_-14px_rgb(76_141_255/0.7)]" : "border-line bg-surface hover:border-accent/30"}`}
     >
       {active && (
-        <span className="absolute right-3 top-3 grid h-5 w-5 place-items-center rounded-full border border-accent/70 bg-accent/20 text-accent" aria-hidden>
+        <span
+          className="absolute right-3 top-3 grid h-5 w-5 place-items-center rounded-full border border-accent/70 bg-accent/20 text-accent"
+          aria-hidden
+        >
           <svg
             width="12"
             height="12"
@@ -661,11 +664,7 @@ export function Onboarding({ rerun = false }: { rerun?: boolean }) {
               sex,
               knownMaxes: knownMaxes(maxes, unit, profile.knownMaxes),
               preset: keepGyms ? "commercial" : found ? "commercial" : preset,
-              gymName: keepGyms
-                ? gyms.map((g) => gymName(g.name)).join(", ")
-                : found
-                  ? found.kit.name
-                  : t(`gym.kind.${preset}`),
+              gymName: keepGyms ? gyms.map((g) => gymName(g.name)).join(", ") : found ? found.kit.name : t(`gym.kind.${preset}`),
             }}
           />
         )}
@@ -706,7 +705,11 @@ export function Onboarding({ rerun = false }: { rerun?: boolean }) {
               onClick={() => (step < STEPS - 1 ? setStep(step + 1) : finish())}
               disabled={cur === "days" && (bw < 25 || tooYoung(age))}
             >
-              {step < STEPS - 1 ? t("setup.continue") : cur === "save" || (!flow.includes("save") && cur === "days") ? t("setup.startTraining") : t("setup.continue")}
+              {step < STEPS - 1
+                ? t("setup.continue")
+                : cur === "save" || (!flow.includes("save") && cur === "days")
+                  ? t("setup.startTraining")
+                  : t("setup.continue")}
             </Button>
           )}
         </div>

@@ -138,10 +138,7 @@ const bodyFatPage: ToolPageText = {
       "What's a healthy body fat percentage?",
       "The American Council on Exercise puts average at about 18 to 24% for men and 25 to 31% for women, fit at 14 to 17% and 21 to 24%, and athletes lower still. Essential fat is about 2 to 5% for men and 10 to 13% for women.",
     ],
-    [
-      "How often should I measure?",
-      "Once a week or two, at the same time of day and before you eat. Day-to-day changes are mostly water.",
-    ],
+    ["How often should I measure?", "Once a week or two, at the same time of day and before you eat. Day-to-day changes are mostly water."],
   ],
   more: {
     heading: "The formula",
