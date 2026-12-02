@@ -328,6 +328,7 @@ export const it: SiteText = {
       orMonthly: "o {monthly} al mese",
       free: "I tuoi clienti si allenano sempre gratis. Gli allenatori delle superiori che confermano un'email scolastica hanno Pro gratis. Con Coach e Coach Plus {name} non trattiene nulla di quello che ti pagano i clienti di personal training (il 2% con Pro).",
       cta: "Liftsmith per i coach",
+      alt: "La schermata Personal training: elenco clienti, messaggi, calendario, check-in, programmi e un codice d'invito",
     },
   },
   faqs: [

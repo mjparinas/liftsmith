@@ -340,6 +340,7 @@ export const fr: SiteText = {
       orMonthly: "ou {monthly} par mois",
       free: "Vos clients s'entraînent toujours gratuitement. Les entraîneurs de lycée qui confirment une adresse scolaire ont Pro gratuitement. Avec Coach et Coach Plus, {name} ne prend rien sur ce que vos clients d'entraînement personnel vous paient (2 % avec Pro).",
       cta: "Liftsmith pour les coachs",
+      alt: "L'écran d'entraînement personnel : liste des clients, messages, planning, bilans, programmes et code d'invitation",
     },
   },
   faqs: [

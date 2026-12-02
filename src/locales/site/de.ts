@@ -325,6 +325,7 @@ export const de: SiteText = {
       orMonthly: "oder {monthly} im Monat",
       free: "Deine Kunden trainieren immer kostenlos. Schulsport-Coaches mit bestätigter Schuladresse bekommen Pro kostenlos. Mit Coach und Coach Plus behält {name} nichts von dem ein, was Personal-Training-Kunden dir zahlen (2 % mit Pro).",
       cta: "Liftsmith für Coaches",
+      alt: "Der Bildschirm für Personal Training: Kundenliste, Nachrichten, Zeitplan, Check-ins, Programme und ein Einladungscode",
     },
   },
   faqs: [

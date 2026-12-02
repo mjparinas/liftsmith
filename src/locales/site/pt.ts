@@ -342,6 +342,7 @@ export const pt: SiteText = {
       orMonthly: "ou {monthly} por mês",
       free: "Seus alunos sempre treinam grátis. Coaches de ensino médio que confirmam um e-mail escolar ganham o Pro de graça. No Coach e no Coach Plus o {name} não fica com nada do que os alunos de personal training pagam a você (2% no Pro).",
       cta: "Liftsmith para coaches",
+      alt: "A tela de personal training: lista de alunos, mensagens, agenda, check-ins, programas e um código de convite",
     },
   },
   faqs: [
