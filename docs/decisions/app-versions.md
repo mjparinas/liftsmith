@@ -20,6 +20,7 @@ Bump with `node scripts/bump-version.mjs minor` (or `patch`) in the same pull re
 - **Android phone and Wear OS:** `release.yml` passes it as `VERSION_NAME`; without it (a local or CI debug build) `android/app/build.gradle` and `android/wear/build.gradle` read it from package.json, so neither file holds a number.
 - **iPhone, widgets and Apple Watch:** `release.yml` passes it as `MARKETING_VERSION`; the Xcode project's own value is kept equal by the bump script for local builds.
 - **Build numbers are not the version.** The store build number (Android `versionCode`, iOS `CURRENT_PROJECT_VERSION`) comes from the Release workflow's run number, so it keeps rising whatever the version does: iOS uses the run number, the Android phone app the run number × 2 and Wear OS the one after it (run 82: phone 164, watch 165). Wear OS used to add 100,000,000, but Play refused that bundle on 2026-11-26 ("version code is significantly higher than your previous version code"), so the codes moved to this even/odd scheme from run 82. The Play Production review of 0.1.0 is a fixed bundle and isn't touched by later uploads.
+- **Google Play release notes** are generated for the version being uploaded from the matching `RELEASES` headline (`scripts/play-notes.mjs`) and passed to both the phone and Wear OS uploads. A release without a matching What's new entry fails the Android job instead of silently reusing old notes.
 
 `src/lib/appVersion.test.ts` fails when the lockfile, the Xcode project or a Gradle file disagrees with package.json.
 
