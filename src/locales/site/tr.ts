@@ -342,6 +342,7 @@ export const tr: SiteText = {
       orMonthly: "ya da ayda {monthly}",
       free: "Danışanların her zaman ücretsiz antrenman yapar. Okul e-postasını doğrulayan lise koçları Pro'yu ücretsiz alır. Coach ile Coach Plus'ta {name}, kişisel antrenman danışanlarının sana ödediklerinden hiçbir şey almaz (Pro'da %2).",
       cta: "Koçlar için Liftsmith",
+      alt: "Kişisel antrenman ekranı: danışan listesi, mesajlar, takvim, kontroller, programlar ve davet kodu",
     },
   },
   faqs: [

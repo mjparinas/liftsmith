@@ -296,6 +296,7 @@ export const en: SiteText = {
       orMonthly: "or {monthly} a month",
       free: "Your clients always train free. High school coaches who confirm a school email get Pro free. On Coach and Coach Plus {name} takes nothing from what personal-training clients pay you (2% on Pro).",
       cta: "Liftsmith for coaches",
+      alt: "The Personal training screen: client list, messages, schedule, check-ins, programs and an invite code",
     },
   },
   faqs: FAQS,
