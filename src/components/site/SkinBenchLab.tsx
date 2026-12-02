@@ -153,7 +153,7 @@ export function SkinBenchLab() {
           {i + 1}/{LAB_EXERCISES.length}
         </span>
       </p>
-      <LiftDemoCore exerciseId={cur.id} skin={skin} controls bodyToggle labels={{}} fps={30} maxDpr={1.5} autoPlay2d={false} />
+      <LiftDemoCore exerciseId={cur.id} skin={skin} controls bodyToggle labels={{}} fps={30} maxDpr={1.5} />
       <p className="mt-2 text-xs text-muted">Lab only — not in the sitemap. Live site stays on classic cyan.</p>
     </section>
   );

@@ -697,6 +697,7 @@ export const emails: Record<string, Words> = {
       "Sombre, clair ou comme le téléphone.",
       "Gagnez des thèmes et des couleurs d'accent grâce à vos succès.",
       "Sur les téléphones, une icône d'app aux couleurs de votre thème.",
+      "Choisissez une apparence pour le mannequin 3D : Cyan classique, Peau hybride et onze autres à débloquer avec vos badges.",
       "Dix langues, différentes de celle du téléphone si vous voulez.",
     ],
     dyk: "Avec l'apparence claire, un thème ne change que la couleur d'accent.",

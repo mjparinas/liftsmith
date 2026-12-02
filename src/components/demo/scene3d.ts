@@ -46,7 +46,7 @@ import {
 } from "@/lib/demo/rig";
 import { PLATE_FILL } from "@/lib/plates";
 
-import { DEMO_COLOURS, demoSkinFamily, demoSkinPreset, figureColour, type DemoSkin } from "./colours";
+import { DEMO_COLOURS, demoSkinFamily, demoSkinPreset, figureColour, figureSkin, type DemoSkin } from "./colours";
 import type { Frame, Scene } from "./engine";
 
 // The hologram in WebGL: a rim-glow shell plus additive wireframe per body part, target muscles
@@ -519,20 +519,22 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
   const trapbar = new Group();
   const trapPlates = new Group();
   {
-    // Hex frame + sleeves in solid silver (Melvin, 2026-12-01).
+    // Hex frame with the handles at the sides and the sleeves out the front and back, not across like an Olympic bar.
+    const frame = new Group();
+    frame.rotation.y = Math.PI / 2;
     const hex: Vec[] = [
-      [0.32, 0, 0],
-      [0.16, 0, 0.3],
-      [-0.16, 0, 0.3],
-      [-0.32, 0, 0],
-      [-0.16, 0, -0.3],
-      [0.16, 0, -0.3],
+      [0, 0, 0.32],
+      [0.3, 0, 0.16],
+      [0.3, 0, -0.16],
+      [0, 0, -0.32],
+      [-0.3, 0, -0.16],
+      [-0.3, 0, 0.16],
     ];
     const g = keep(new BufferGeometry().setFromPoints([...hex, hex[0]].map((p) => new Vector3(...p))));
-    trapbar.add(new Line(g, silverLineMat));
-    trapbar.add(silverShaftZ(0.014, 0.6, 8, 0));
-    for (const sg of [-1, 1]) trapbar.add(silverShaftZ(0.016, 0.5, 8, sg * 0.55));
-    trapbar.add(trapPlates);
+    frame.add(new Line(g, silverLineMat));
+    for (const sg of [-1, 1]) frame.add(silverShaftZ(0.016, 0.5, 8, sg * 0.57));
+    frame.add(trapPlates);
+    trapbar.add(frame);
   }
   let barLoadKey = "\0";
   const rebuildBars = (f: Frame) => {
@@ -920,7 +922,8 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
     draw(f) {
       ensureParts(f);
       const { s, J } = f;
-      const skin: DemoSkin = s.skin ?? "holo";
+      // Painted muscles (the recovery map) keep the neutral glass shell so recovery bands stay clear and colour-blind safe.
+      const skin: DemoSkin = s.paint ? "holo" : (s.skin ?? figureSkin());
       const family = demoSkinFamily(skin);
       if (skin !== skinFor) {
         skinFor = skin;
@@ -1048,7 +1051,14 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
           place(o, feet ? feet.at : hold === "centre" ? mid : hands[i]!);
           if (o !== bells[i]) return;
           if (feet) o.quaternion.setFromUnitVectors(Z_AXIS, new Vector3(...feet.dir));
-          else o.rotation.set(hold === "centre" ? Math.PI / 2 : 0, 0, 0);
+          else {
+            // Arms out to the side (lateral raise, rear-delt fly): the dumbbell's handle runs front to back, across the forearm.
+            const e = i === 0 ? J.elbowL : J.elbowR;
+            const h = hands[i]!;
+            const fz = Math.abs(h[2] - e[2]) / (Math.hypot(h[0] - e[0], h[1] - e[1], h[2] - e[2]) || 1);
+            const out = hold === "centre" ? 0 : f.motion.bellsFore ? 1 : Math.min(1, Math.max(0, (fz - 0.55) / 0.3));
+            o.rotation.set(hold === "centre" ? Math.PI / 2 : 0, (Math.PI / 2) * out, 0);
+          }
         });
       set(bells, load === "dumbbell");
       set(kbs, load === "kettlebell");

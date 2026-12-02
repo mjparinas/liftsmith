@@ -16,6 +16,7 @@ import { anniversaryLook, doneMoments, fmtTonnage, todayMoments, type Anniversar
 import { suggestedPeriod } from "@/lib/recap";
 import { nextSeasonal, seasonalChallenges } from "@/lib/seasonal";
 import { anniversaryShare } from "@/lib/shareCards";
+import { newlyUnlockedSkins } from "@/lib/skins";
 import { social, socialError, useSocial } from "@/lib/social";
 import type { PersonRow } from "@/lib/socialTypes";
 import { useApp } from "@/lib/store";
@@ -30,6 +31,7 @@ import type { MessageKey } from "@/locales/en";
 import { SECTION_LABEL } from "../titles";
 import { useGame } from "./Achievements";
 import { openStats } from "./BodyStats";
+import { skinSwatchStyle } from "./DelightSettings";
 import { Icon } from "./icons";
 import { go } from "./router";
 import { RoutinesSheet } from "./Routines";
@@ -165,7 +167,9 @@ export function TodayMoments() {
   const anniv = anniversaryLook(events, stats, now);
   // Keyed by the anniversary's own day, so a dismissed card stays gone for the whole week it shows.
   const annivKey = anniv ? `anniversary-${anniv.years}:${new Date(anniv.day).toDateString()}` : "";
-  const fresh = newlyUnlocked(profile.delight?.seenThemes ?? [], unlockContext(events, stats, profile, now));
+  const uctx = unlockContext(events, stats, profile, now);
+  const fresh = newlyUnlocked(profile.delight?.seenThemes ?? [], uctx);
+  const freshSkins = newlyUnlockedSkins(profile.delight?.seenSkins ?? [], uctx);
   const seasonal = seasonalChallenges(events, now);
   const teaser = seasonal.length ? null : nextSeasonal(now);
   if (active) return null;
@@ -201,6 +205,25 @@ export function TodayMoments() {
           <span className="min-w-0 flex-1">
             <span className="block font-semibold">{tr("x.newTheme", { name: fresh[0].name })}</span>
             <span className="block text-sm text-muted">{tr("x.tryTheme", { how: fresh[0].how })}</span>
+          </span>
+        </button>
+      )}
+      {freshSkins.length > 0 && (
+        <button
+          type="button"
+          onClick={() => {
+            haptic("tick");
+            setProfile({
+              delight: { ...profile.delight, seenSkins: [...(profile.delight?.seenSkins ?? []), ...freshSkins.map((s) => s.id)] },
+            });
+            go("settings", "skins");
+          }}
+          className="press card flex w-full items-center gap-3 p-4 text-left"
+        >
+          <span className="h-10 w-10 shrink-0 rounded-full border-4" style={skinSwatchStyle(freshSkins[0])} aria-hidden />
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold">{tr("x.newSkin", { name: freshSkins[0].name })}</span>
+            <span className="block text-sm text-muted">{tr("x.tryTheme", { how: freshSkins[0].how })}</span>
           </span>
         </button>
       )}

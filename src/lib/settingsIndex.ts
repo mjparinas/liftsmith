@@ -98,6 +98,7 @@ export const SETTINGS_INDEX: SettingRef[] = [
   S("msg.badge", "reminders", ["msg.badgeBlurb"]),
   // Look and feel
   S("settings.appearance", "look", ["appearance.dark", "appearance.light", "appearance.system"]),
+  S("delight.skins", "look", ["skin.holo", "skin.hybrid"]),
   S("delight.icon", "look"),
   S("settings.quote", "look"),
   S("ssn.setting", "look"),

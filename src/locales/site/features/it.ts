@@ -599,6 +599,10 @@ export const it: FeaturesText = {
       name: "Padronanza degli esercizi e sblocchi",
       body: "Ogni esercizio guadagna fino a quattro stelle di padronanza con le serie che registri: 25, 100, 300 e 1.000. La pagina dell'esercizio e la schermata dell'allenamento mostrano le tue stelle e le serie che mancano alla prossima. Le stelle e le serie di ogni gruppo muscolare sbloccano colori per la figura 3D e titoli per il tuo profilo Amici che nominano il tuo esercizio. I record personali e i club dei dischi sbloccano cornici per le tue card da condividere.",
     },
+    "lifter-skins": {
+      name: "Aspetti della figura",
+      body: "Cambia lo stile della figura 3D in Impostazioni › Aspetto. Scegli tra Ciano classico e Pelle ibrida fin dal primo giorno e sblocca altri undici aspetti ologramma e ibridi con i badge.",
+    },
     locker: {
       name: "Temi, colori e icone dell’app",
       body: "Guadagna temi e colori d’accento e, sui telefoni, un’icona dell’app nei colori del tuo tema.",

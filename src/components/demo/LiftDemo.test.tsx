@@ -26,9 +26,9 @@ describe("LiftDemo", () => {
     expect(screen.queryByRole("button", { name: "Pause" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Play" })).toBeNull();
     expect(screen.queryByRole("group", { name: "Tempo" })).toBeNull();
-    // the muscles worked come straight under the figure, before the toggles
+    // the toggles sit on the figure's stage; the muscles worked are pills right under it
     const works = screen.getByText("Works");
-    expect(works.compareDocumentPosition(skeleton) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(works.compareDocumentPosition(skeleton) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
   });
 
   it("shows no body toggle or body label in the app; the figure follows the body it's given", () => {
