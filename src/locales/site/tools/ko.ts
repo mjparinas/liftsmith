@@ -1,3 +1,4 @@
+import { KO_EXTRA } from "./extra/ko";
 import { GEN_KO } from "./gen/ko";
 import type { LocalTools } from "./types";
 
@@ -528,4 +529,5 @@ export const KO_TOOLS: LocalTools = {
     },
   },
   "workout-generator": GEN_KO,
+  ...KO_EXTRA,
 };

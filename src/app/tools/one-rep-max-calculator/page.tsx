@@ -4,10 +4,12 @@ import Link from "next/link";
 import { EmbedCode } from "@/components/site/EmbedCode";
 import { OneRmCalculator } from "@/components/site/OneRmCalculator";
 import { Crumbs, CtaBanner, CtaInline, JsonLd, SitePage } from "@/components/site/SiteChrome";
+import { ToolGuideBlocks } from "@/components/site/ToolPage";
 import { BRAND } from "@/lib/brand";
 import { embedFor } from "@/lib/embeds";
 import { pageMeta } from "@/lib/pageMeta";
 import { SITE_URL } from "@/lib/site";
+import { toolGuide } from "@/locales/site/tools/guides";
 
 export const metadata: Metadata = pageMeta({
   title: "1RM calculator: one rep max calculator for any lift",
@@ -58,6 +60,7 @@ const jsonLd = [
 ];
 
 export default function OneRmPage() {
+  const guide = toolGuide("en", "one-rep-max-calculator");
   return (
     <SitePage kind="tool" sticky="Your max, tracked from every set" path="/tools/one-rep-max-calculator/">
       <JsonLd data={jsonLd} />
@@ -75,6 +78,7 @@ export default function OneRmPage() {
         body={`${BRAND.name} updates your estimate from every set you log and shows the trend for every lift.`}
         button="Start tracking free"
       />
+      {guide ? <ToolGuideBlocks guide={guide} /> : null}
       <section className="mt-10">
         <h2 className="text-2xl font-bold tracking-tight">Questions</h2>
         <dl className="mt-4 space-y-5">

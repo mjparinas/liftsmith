@@ -1,3 +1,4 @@
+import { PT_EXTRA } from "./extra/pt";
 import { GEN_PT } from "./gen/pt";
 import type { LocalTools } from "./types";
 
@@ -537,4 +538,5 @@ export const PT_TOOLS: LocalTools = {
     },
   },
   "workout-generator": GEN_PT,
+  ...PT_EXTRA,
 };

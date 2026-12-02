@@ -1,3 +1,4 @@
+import { TR_EXTRA } from "./extra/tr";
 import { GEN_TR } from "./gen/tr";
 import type { LocalTools } from "./types";
 
@@ -536,4 +537,5 @@ export const TR_TOOLS: LocalTools = {
     },
   },
   "workout-generator": GEN_TR,
+  ...TR_EXTRA,
 };

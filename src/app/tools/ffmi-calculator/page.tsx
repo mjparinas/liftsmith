@@ -10,12 +10,14 @@ export const metadata: Metadata = pageMeta({
   description:
     "Work out your fat-free mass index from your weight, height and body fat, normalized to 1.8 m, with bands for men and women and how much lean mass reaches the next one.",
   path: "/tools/ffmi-calculator/",
+  translated: true,
 });
 
 export default function FfmiPage() {
   return (
     <ToolPage
       slug="ffmi-calculator"
+      translated
       name="FFMI calculator"
       intro="Fat-free mass index: how much muscle you carry for your height, which BMI can't tell you, and how much lean mass reaches the next band."
       sticky="Watch your lean mass grow"

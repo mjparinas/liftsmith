@@ -5,7 +5,8 @@
 
 /** The calculators that have a page in every language. The first three are also the ones other sites can embed;
  * TDEE, macros, Wilks and DOTS joined on 2026-11-15 (the traffic plan's calculator pages), the workout generator on
- * 2026-11-27 (docs/decisions/workout-generator.md). */
+ * 2026-11-27 (docs/decisions/workout-generator.md). The seven batch-3 tools (RPE, standards, body fat, FFMI, heart
+ * rate, interval timer, training max) joined on 2026-12-02. */
 export const LOCAL_TOOL_SLUGS = [
   "plate-calculator",
   "one-rep-max-calculator",
@@ -15,6 +16,13 @@ export const LOCAL_TOOL_SLUGS = [
   "wilks-calculator",
   "dots-calculator",
   "workout-generator",
+  "rpe-chart",
+  "strength-standards",
+  "body-fat-calculator",
+  "ffmi-calculator",
+  "heart-rate-zone-calculator",
+  "interval-timer",
+  "training-max-calculator",
 ] as const;
 export type LocalToolSlug = (typeof LOCAL_TOOL_SLUGS)[number];
 
@@ -264,6 +272,160 @@ export interface GenUi {
   see: string;
 }
 
+export interface RpeUi {
+  max: string;
+  maxAria: string;
+  show: string;
+  pct: string;
+  captionWeight: string;
+  captionPct: string;
+  reps: string;
+  rir: string;
+}
+
+export interface StandardsUi {
+  unitsSex: string;
+  man: string;
+  woman: string;
+  lift: string;
+  lifts: Record<string, string>;
+  /** {unit} */
+  bw: string;
+  bwAria: string;
+  age: string;
+  ageAria: string;
+  /** {unit} */
+  weight: string;
+  weightAria: string;
+  reps: string;
+  repsAria: string;
+  /** {weight} with its unit, or empty when none. */
+  e1rm: string;
+  noE1rm: string;
+  /** {n} */
+  standing: string;
+  enterSet: string;
+  tableCaption: string;
+  typical: string;
+  /** {n} */
+  nth: string;
+  note: string;
+}
+
+export interface BodyFatUi {
+  units: string;
+  cm: string;
+  inches: string;
+  sex: string;
+  female: string;
+  male: string;
+  height: string;
+  waist: string;
+  neck: string;
+  hips: string;
+  check: string;
+  women: string;
+  men: string;
+  /** {from}–{to}% */
+  range: string;
+  /** {from}% and up */
+  andUp: string;
+  note: string;
+  labels: { essential: string; athletic: string; fit: string; average: string; high: string };
+}
+
+export interface FfmiUi {
+  units: string;
+  metric: string;
+  imperial: string;
+  sex: string;
+  female: string;
+  male: string;
+  weightKg: string;
+  weightLb: string;
+  heightCm: string;
+  heightIn: string;
+  fat: string;
+  /** {lean}: already formatted with unit. */
+  lean: string;
+  /** {n} the raw FFMI before height adjustment. */
+  before: string;
+  /** {lean} and {band} (lowercased label). */
+  next: string;
+  women: string;
+  men: string;
+  /** under {n} */
+  under: string;
+  /** {from}–{to} */
+  range: string;
+  /** {n} and up */
+  andUp: string;
+  labels: {
+    below: string;
+    average: string;
+    above: string;
+    excellent: string;
+    superior: string;
+    rare: string;
+  };
+}
+
+export interface HrZoneUi {
+  age: string;
+  max: string;
+  /** {age} and {max} */
+  estimated: string;
+  own: string;
+  useEstimate: string;
+  method: string;
+  ofMax: string;
+  reserve: string;
+  resting: string;
+  /** {name} */
+  zone: string;
+  /** {bpm} */
+  underZone2: string;
+  zones: readonly [string, string][];
+}
+
+export interface IntervalUi {
+  kind: string;
+  modes: { emom: string; tabata: string; custom: string };
+  every: string;
+  work: string;
+  rest: string;
+  rounds: string;
+  /** {time}: "5:00" */
+  total: string;
+  phases: { ready: string; work: string; rest: string; done: string };
+  waiting: string;
+  /** {round} and {of} */
+  roundOf: string;
+  /** {round} and {of} */
+  workRound: string;
+  start: string;
+  pause: string;
+  resume: string;
+  reset: string;
+  again: string;
+}
+
+export interface TrainingMaxUi {
+  units: string;
+  tm: string;
+  pct90: string;
+  pct85: string;
+  hint: string;
+  lifts: readonly [string, string, string, string];
+  /** {name} and {unit} */
+  max: string;
+  /** {weight} and {unit} */
+  tmLine: string;
+  weeks: readonly [string, string, string, string];
+  caption: string;
+  bump: string;
+}
+
 export interface ToolUi {
   "plate-calculator": PlateUi;
   "one-rep-max-calculator": OneRmUi;
@@ -273,6 +435,13 @@ export interface ToolUi {
   "wilks-calculator": WilksUi;
   "dots-calculator": DotsUi;
   "workout-generator": GenUi;
+  "rpe-chart": RpeUi;
+  "strength-standards": StandardsUi;
+  "body-fat-calculator": BodyFatUi;
+  "ffmi-calculator": FfmiUi;
+  "heart-rate-zone-calculator": HrZoneUi;
+  "interval-timer": IntervalUi;
+  "training-max-calculator": TrainingMaxUi;
 }
 
 /** The words of one tool page around its calculator. {app} is the app's name; the warm-up page also has {rest}. */
