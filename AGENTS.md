@@ -25,6 +25,7 @@ node scripts/site-screenshots.mjs # real app screenshots for the home page (publ
 node scripts/program-pdfs.mjs    # ready PDFs of every program's printable page (public/pdf/), after npm run build:static
 STILLS=1 npm run build:static && node scripts/og-images.mjs --missing # preview cards (public/og/), exercise stills (public/stills/) and the 3D figures in guides and blog posts (public/articles/fig/) for new pages
 node scripts/article-screens.mjs # real app screenshots for guides and blog posts (public/articles/app/; ONLY=<id> for one; docs/decisions/public-pages-and-seo.md "Pictures")
+node scripts/tool-previews.mjs   # real UI preview thumbnails for every tool on /tools/ (public/tool-previews/; ONLY=<slug> for one; docs/decisions/public-pages-and-seo.md "Tool preview thumbnails")
 STILLS=1 npm run build:static && node scripts/pins.mjs bench-press # a Pinterest pin and 15 s clip in e2e-shots/pins/ (the weekly Pins workflow uploads them; docs/decisions/pinterest.md)
 node scripts/play-capture.mjs && node scripts/play-compose.mjs && node scripts/play-video.mjs # Google Play art (docs/PLAY_LISTING.md)
 node scripts/play-promotions.mjs # Google Play season events: docs/PLAY_PROMOTIONS.md and their images (--doc for the text only)
