@@ -7004,7 +7004,9 @@ const MOTIONS: Record<string, () => Motion> = {
   "db-fly": () => fly({ posture: "supine", from: 6, to: 78, load: "dumbbell", first: "lower" }),
   "machine-chest-press": () => onMachine(machinePress(), (B, p, sgn) => V(p.sh[0] - 0.15, p.sh[1] + 0.75, sgn * 0.32)),
   "pec-deck": () =>
-    onMachine(fly({ posture: "seated", from: 82, to: 10, load: "handle", first: "lift" }), (B, p, sgn) => V(p.sh[0] + 0.05, p.sh[1] - 0.05, sgn * (B.shW + 0.3))),
+    onMachine(fly({ posture: "seated", from: 82, to: 10, load: "handle", first: "lift" }), (B, p, sgn) =>
+      V(p.sh[0] + 0.05, p.sh[1] - 0.05, sgn * (B.shW + 0.3)),
+    ),
   "cable-fly": () => fly({ posture: "standing", from: 78, to: 8, load: "handle", first: "lift", cable: "high" }),
   "push-up": () => pushUp({}),
   "incline-push-up": () => pushUp({ hands: 0.45 }),
@@ -7023,7 +7025,9 @@ const MOTIONS: Record<string, () => Motion> = {
   "band-lateral-raise": () => fly({ posture: "standing", from: 8, to: 82, load: "none", first: "lift", cable: "low" }),
   "rear-delt-fly": () => fly({ posture: "bent", from: 5, to: 80, load: "dumbbell", first: "lift" }),
   "reverse-pec-deck": () =>
-    onMachine(fly({ posture: "facePad", from: 12, to: 88, load: "handle", first: "lift" }), (B, p, sgn) => V(p.sh[0] + 0.05, p.sh[1] - 0.05, sgn * (B.shW + 0.3))),
+    onMachine(fly({ posture: "facePad", from: 12, to: 88, load: "handle", first: "lift" }), (B, p, sgn) =>
+      V(p.sh[0] + 0.05, p.sh[1] - 0.05, sgn * (B.shW + 0.3)),
+    ),
   "face-pull": facePull,
   "band-pull-apart": () => ({
     ...fly({ posture: "standing", from: 10, to: 86, load: "none", first: "lift" }),
@@ -7561,9 +7565,13 @@ const MOTIONS: Record<string, () => Motion> = {
   "prone-y-raise": superman,
   "incline-t-raise": () => fly({ posture: "facePad", from: 12, to: 88, load: "dumbbell", first: "lift" }),
   "single-arm-pec-deck": () =>
-    onMachine(fly({ posture: "seated", from: 82, to: 10, load: "handle", first: "lift" }), (B, p, sgn) => V(p.sh[0] + 0.05, p.sh[1] - 0.05, sgn * (B.shW + 0.3))),
+    onMachine(fly({ posture: "seated", from: 82, to: 10, load: "handle", first: "lift" }), (B, p, sgn) =>
+      V(p.sh[0] + 0.05, p.sh[1] - 0.05, sgn * (B.shW + 0.3)),
+    ),
   "single-arm-reverse-pec-deck": () =>
-    onMachine(fly({ posture: "facePad", from: 12, to: 88, load: "handle", first: "lift" }), (B, p, sgn) => V(p.sh[0] + 0.05, p.sh[1] - 0.05, sgn * (B.shW + 0.3))),
+    onMachine(fly({ posture: "facePad", from: 12, to: 88, load: "handle", first: "lift" }), (B, p, sgn) =>
+      V(p.sh[0] + 0.05, p.sh[1] - 0.05, sgn * (B.shW + 0.3)),
+    ),
   "deficit-pike-push-up": () => pikePushUp({ deficit: 0.15 }),
   "med-ball-push-up": () => pushUp({ width: 0.08, close: true, ball: true }),
   "med-ball-chest-pass": chestPass,
