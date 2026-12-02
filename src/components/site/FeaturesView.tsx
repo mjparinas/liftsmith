@@ -174,10 +174,11 @@ export function FeaturesView({ lang = "en" }: { lang?: SiteLang }) {
           aria-hidden
           className="pointer-events-none absolute inset-x-0 -top-16 h-[420px] bg-[radial-gradient(ellipse_48%_58%_at_68%_42%,color-mix(in_srgb,var(--color-accent)_11%,transparent),transparent_72%)]"
         />
-        <div className="relative grid items-center gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
+        {/* Crumbs sit above the hero grid so they share the same top edge as Blog, Guides and Tools. */}
+        <Crumbs items={[{ label: c.crumb }]} lang={lang} />
+        <div className="relative mt-3 grid items-start gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
           <div>
-            <Crumbs items={[{ label: c.crumb }]} lang={lang} />
-            <h1 className="mt-4 text-4xl leading-[1.06] font-extrabold tracking-tight text-balance md:text-5xl">{fill(c.h1, { name })}</h1>
+            <h1 className="text-4xl leading-[1.06] font-extrabold tracking-tight text-balance md:text-5xl">{fill(c.h1, { name })}</h1>
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
               {withLink(
                 fill(c.intro, { name, count: ALL_FEATURES.length }),
