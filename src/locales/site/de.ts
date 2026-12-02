@@ -81,6 +81,8 @@ export const de: SiteText = {
       soon: "Bald",
       comingSoon: "{store}: bald verfügbar",
       web: "Die iPhone-App kommt bald. Nutze sie heute schon im Browser →",
+      webSmall: "DESKTOP + MOBIL",
+      webBig: "Webbrowser",
     },
   },
   home: {

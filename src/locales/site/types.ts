@@ -71,7 +71,15 @@ export interface SiteText {
     breadcrumb: string;
     banner: { label: string; points: [string, string, string, string]; button: string };
     sticky: string;
-    badges: { playSmall: string; appleSmall: string; soon: string; comingSoon: string; web: string };
+    badges: {
+      playSmall: string;
+      appleSmall: string;
+      soon: string;
+      comingSoon: string;
+      web: string;
+      webSmall: string;
+      webBig: string;
+    };
   };
   home: {
     title: string;

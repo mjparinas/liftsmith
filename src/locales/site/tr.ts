@@ -87,6 +87,8 @@ export const tr: SiteText = {
       soon: "Yakında",
       comingSoon: "{store}: yakında",
       web: "iPhone uygulaması yakında geliyor. Bugün tarayıcında kullan →",
+      webSmall: "MASAÜSTÜ + MOBİL",
+      webBig: "Web tarayıcısı",
     },
   },
   home: {

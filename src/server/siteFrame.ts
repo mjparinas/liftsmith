@@ -60,11 +60,14 @@ export function storeBadges(lang: MsgLang, source: FrameSource): string {
     }
   }
   const apple = STORE_LINKS.appStore;
-  return `<div class="badges">${badge(play, "Google Play", b.playSmall, "Google Play", PLAY_LOGO)}${badge(apple, "App Store", b.appleSmall, "App Store", APPLE_LOGO)}</div>`;
+  const web = `<a class="badge web-badge" href="${APP_PATH}" data-cta="open-app-${source}-badges" aria-label="${esc(b.web)}">${BROWSER_LOGO}<span class="b-text"><span class="b-small">${esc(b.webSmall)}</span><span class="b-big">${esc(b.webBig)}</span></span></a>`;
+  return `<div class="badges">${badge(play, "Google Play", b.playSmall, "Google Play", PLAY_LOGO)}${badge(apple, "App Store", b.appleSmall, "App Store", APPLE_LOGO)}${web}</div>`;
 }
 
 const PLAY_LOGO = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#4285F4" d="M3.6 1.8 13.5 12l-9.9 10.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#34A853" d="M3.6 1.8c.3-.2.8-.2 1.2.1l11.9 6.8-3.2 3.3z"/><path fill="#EA4335" d="m13.5 12 3.2 3.3-11.9 6.8c-.4.3-.9.3-1.2.1z"/><path fill="#FBBC04" d="m16.7 8.7 3.7 2.1c.9.5.9 1.9 0 2.4l-3.7 2.1-3.2-3.3z"/></svg>`;
 const APPLE_LOGO = `<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>`;
+
+const BROWSER_LOGO = `<svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M13 6.5h.01" stroke-linecap="round"/></svg>`;
 
 /** The website's header (SiteHeader in SiteChrome.tsx): logo, the one nav list, Sign in and Start free. */
 function siteHeader(lang: MsgLang): string {
@@ -221,7 +224,8 @@ background:radial-gradient(80% 120% at 0 0,rgb(91 156 255/.22),transparent 60%),
 .banner-go{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 @media (min-width:820px){.banner{grid-template-columns:1.3fr 1fr;align-items:center;padding:44px}.banner-go{align-items:stretch}}
 .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
-.badge{display:inline-flex;align-items:center;gap:10px;height:52px;min-width:164px;padding:0 14px;border-radius:10px;border:1px solid #a6a6a6;background:#000;color:#fff;text-decoration:none}
+.badge{display:inline-flex;align-items:center;gap:10px;width:164px;height:52px;flex:none;padding:0 14px;border-radius:10px;border:1px solid #a6a6a6;background:#000;color:#fff;text-decoration:none}
+.web-badge{gap:8px;padding-left:12px;padding-right:12px}.web-badge .b-small,.web-badge .b-big{white-space:nowrap}.web-badge .b-small{font-size:.5625rem}.web-badge .b-big{font-size:1.125rem}
 .badge.dim{opacity:.6}.badge-wrap{position:relative;display:inline-flex}.soon{position:absolute;top:-8px;right:-8px;border-radius:999px;padding:2px 8px;font-size:.625rem;font-weight:700;text-transform:uppercase;background:var(--accent);color:var(--btn-ink)}
 .b-text{display:flex;flex-direction:column;line-height:1}.b-small{font-size:.625rem;font-weight:500;letter-spacing:.02em}.b-big{margin-top:2px;font-size:1.1875rem;font-weight:600;letter-spacing:-.01em}
 /* Footer */

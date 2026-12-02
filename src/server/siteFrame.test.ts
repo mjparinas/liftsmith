@@ -10,6 +10,13 @@ describe("the server pages' shared frame", () => {
     const html = framePage("en", "Title", "", '<main class="page"><section class="card"></section><section class="card"></section></main>');
     expect(html).toContain(".page>.card+.card{margin-top:16px}");
   });
+
+  it("offers the browser app beside the mobile store badges", () => {
+    const html = framePage("en", "Title", "", "<main></main>");
+    expect(html).toContain('class="badge web-badge"');
+    expect(html).toContain("DESKTOP + MOBILE");
+    expect(html).toContain("Web browser");
+  });
 });
 
 // An invite in every link (Melvin, 2026-11-15): a shared page opened from an invite keeps it on its app and store links.
