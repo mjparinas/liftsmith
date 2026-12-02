@@ -250,6 +250,11 @@ export function countKinds(changes: readonly AppChange[]): Record<NewsKind, numb
 /** The newest release this device has seen, on the device only (the `liftsmith.` prefix is wiped on sign out). */
 export const SEEN_KEY = "liftsmith.whatsNew";
 
+/** A release identity changes when a same-day promotion ships a new app version. */
+export function releaseKey(release: Pick<AppRelease, "version" | "day"> = LATEST): string {
+  return `${release.version}:${release.day}`;
+}
+
 export function readSeen(): string | null {
   try {
     return localStorage.getItem(SEEN_KEY);
@@ -258,9 +263,9 @@ export function readSeen(): string | null {
   }
 }
 
-export function markSeen(day: string = LATEST.day): void {
+export function markSeen(key: string = releaseKey()): void {
   try {
-    localStorage.setItem(SEEN_KEY, day);
+    localStorage.setItem(SEEN_KEY, key);
   } catch {
     // Private mode: the note may show again, which is harmless.
   }
@@ -271,7 +276,7 @@ export function markSeen(day: string = LATEST.day): void {
  * `mark` it seen for a lifter with no workouts yet (everything is new to them, so there's nothing to announce),
  * or `none`. A first setup marks it too (Onboarding.tsx).
  */
-export function autoAction(seen: string | null, latest: string, workouts: number): "show" | "mark" | "none" {
-  if (seen !== null && seen >= latest) return "none";
+export function autoAction(seen: string | null, latestKey: string, workouts: number): "show" | "mark" | "none" {
+  if (seen === latestKey) return "none";
   return workouts > 0 ? "show" : "mark";
 }
