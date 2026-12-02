@@ -39,7 +39,9 @@ export default function ToolsIndex() {
                 />
               </div>
               <div className="flex flex-1 flex-col p-4 sm:p-5">
-                <span className="font-semibold tracking-tight transition-colors group-hover:text-accent">{t.name}</span>
+                <span className="text-xl font-bold leading-snug tracking-tight transition-colors group-hover:text-accent">
+                  {t.name}
+                </span>
                 <span className="mt-1.5 block text-sm leading-relaxed text-muted">{t.blurb}</span>
               </div>
             </Link>
