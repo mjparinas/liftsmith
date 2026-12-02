@@ -61,7 +61,6 @@ export function DemoPicker({
         name={names?.[shown]}
         fps={30}
         maxDpr={1.5}
-        autoPlay2d={false}
         bpm={hr.bpm}
         hrTrend={hr.trend}
       />

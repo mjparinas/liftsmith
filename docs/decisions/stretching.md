@@ -16,7 +16,7 @@ Melvin asked on 2026-11-11: "add all kinds of different stretches, this should b
 
 ## 3D demos
 
-- Every stretch plays on the same 3D figure as the exercises (male or female from Settings, 2D canvas without WebGL). Motions are in `src/lib/demo/stretchMotions.ts`: 53 of their own, and eight that are the same movement as an exercise borrow its motion (band pull-aparts, dead hang, bodyweight squat, glute bridge, dead bug, side lunge, wall slides, deep squat hold).
+- Every stretch plays on the same 3D figure as the exercises (male or female from Settings; name only without GPU WebGL). Motions are in `src/lib/demo/stretchMotions.ts`: 53 of their own, and eight that are the same movement as an exercise borrow its motion (band pull-aparts, dead hang, bodyweight squat, glute bridge, dead bug, side lunge, wall slides, deep squat hold).
 - The demo is asked for `stretch:<id>` (`demoId`), so a stretch and an exercise with the same id ("glute-bridge") can't collide; the engine asks `stretchMotion` first. The stretch's muscles light up on the figure.
 - Floor and front-to-back stretches show side-on (`stretchView`); the rest keep the three-quarter view.
 - `stretchMotions.test.ts` checks every stretch on both bodies through its whole cycle: limbs keep their length, hands and feet reach their targets, nothing goes through the floor.

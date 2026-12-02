@@ -9,7 +9,7 @@ import { detectMode } from "./LiftDemoCore";
 
 // One still frame of the hologram, for share cards: the figure caught mid-rep (the hardest phase of the lift)
 // at a three-quarter view, with the working muscles lit. Same mesh, camera and scenes as the live demo
-// (WebGL on a GPU, the 2D canvas otherwise), drawn once and copied to a plain canvas so it can go onto an image.
+// (WebGL on a GPU, null otherwise), drawn once and copied to a plain canvas so it can go onto an image.
 
 export interface StillOptions {
   exerciseId: string;
@@ -27,17 +27,12 @@ export function stillPoint(phases: readonly (readonly [number, number, number, s
 
 export async function figureStill(o: StillOptions): Promise<HTMLCanvasElement | null> {
   const mode = detectMode();
-  if (mode === "none") return null;
+  if (mode !== "3d") return null;
   const canvas = document.createElement("canvas");
   let scene: Scene | null = null;
   try {
-    if (mode === "3d") {
-      const { createScene3D } = await import("./scene3d");
-      scene = createScene3D(canvas);
-    } else {
-      const { createScene2D } = await import("./scene2d");
-      scene = createScene2D(canvas);
-    }
+    const { createScene3D } = await import("./scene3d");
+    scene = createScene3D(canvas);
     const motion = motionFor(o.exerciseId);
     const body = BODIES[o.body];
     const place = placement(motion, body);
