@@ -11,6 +11,7 @@ import { t } from "@/lib/i18n";
 import { haptic } from "@/lib/juice";
 import { listPhotos, photosForBackup, restorePhotos } from "@/lib/photos";
 import { canPromptInstall, isIos, onInstallChange, promptInstall, storageKept, where, type Where } from "@/lib/saving";
+import { setupPreview, type SetupDraft } from "@/lib/setupPreview";
 import { STORE_LINKS } from "@/lib/site";
 import { useApp } from "@/lib/store";
 
@@ -90,22 +91,44 @@ export function InstallHelp() {
   );
 }
 
-/** The setup wizard's last step before the Pro offer. */
-export function SaveStep() {
+/** The setup wizard's last step before the Pro offer: payoff preview, then optional backup. */
+export function SaveStep({ draft }: { draft?: SetupDraft }) {
   const account = useAccount((s) => s.account);
+  const [installOpen, setInstallOpen] = useState(false);
+  const preview = draft ? setupPreview(draft) : null;
   return (
     <>
-      <h1 className={SCREEN_TITLE}>{t("save.title")}</h1>
-      <div className="card mt-6 p-4">
-        <SavedWhere />
+      <h1 className={SCREEN_TITLE}>{t("setup.preview.title")}</h1>
+      {preview && (
+        <div className="card card-tint mt-6 p-4" style={{ ["--tint" as string]: "var(--color-accent)" }}>
+          <p className="font-semibold">{preview.line}</p>
+          <p className="mt-1 text-sm text-muted">{preview.summary}</p>
+          <p className="mt-3 text-sm text-muted">{t("setup.preview.reassure")}</p>
+        </div>
+      )}
+      <div className="mt-6">
+        <p className="font-semibold">{t("save.benefit")}</p>
+        <p className="mt-1 text-sm text-muted">{t("save.local.calm")}</p>
       </div>
       {!account && (
         <div className="mt-4">
+          <p className="mb-3 text-sm font-semibold">{t("save.backupOptional")}</p>
           <p className="mb-3 text-sm text-muted">{t("save.accounts")}</p>
           <AccountPanel />
         </div>
       )}
-      <InstallHelp />
+      {account && (
+        <p className="mt-4 text-sm text-muted">{t("save.synced", { email: account.email ?? "" })}</p>
+      )}
+      <button
+        type="button"
+        className="press mt-4 min-h-11 text-sm font-semibold text-accent"
+        aria-expanded={installOpen}
+        onClick={() => setInstallOpen(!installOpen)}
+      >
+        {t("save.install.link")}
+      </button>
+      {installOpen && <InstallHelp />}
       <p className="mt-4 text-sm text-muted">{t("save.later")}</p>
     </>
   );

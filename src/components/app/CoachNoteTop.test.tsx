@@ -34,8 +34,8 @@ it("puts the coach's note above today's workout", async () => {
   await screen.findByText("What are you training for?");
   await user.click(screen.getByRole("button", { name: "Continue" }));
   await user.click(screen.getByRole("button", { name: /Commercial gym/ }));
-  for (let i = 0; i < 3; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
-  await user.click(screen.getByRole("button", { name: "Save" }));
+  for (let i = 0; i < 2; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
+  await user.click(screen.getByRole("button", { name: "Start training" }));
   await screen.findByText("Today's workout");
   const plan = await screen.findByText("Workout length");
   const overview = {
@@ -67,8 +67,8 @@ it("on the desktop puts the call under the note on the left and the rest in the 
     await screen.findByText("What are you training for?");
     await user.click(screen.getByRole("button", { name: "Continue" }));
     await user.click(screen.getByRole("button", { name: /Commercial gym/ }));
-    for (let i = 0; i < 3; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
-    await user.click(screen.getByRole("button", { name: "Save" }));
+    for (let i = 0; i < 2; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
+    await user.click(screen.getByRole("button", { name: "Start training" }));
     const plan = await screen.findByText("Workout length");
     act(() =>
       keepNotes({

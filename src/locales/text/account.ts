@@ -10,6 +10,8 @@ export const en = {
   "account.leadIn":
     "Your workouts, gyms and settings sync to your account whenever you're online, so they're safe and on every device you sign in on.",
   "account.signIn": "Sign in",
+  "account.signInOrCreate": "Sign in or create account",
+  "account.newHere": "New here? Any option below creates your account.",
   "account.yours": "Your account",
   "account.apple": "Continue with Apple",
   "account.google": "Continue with Google",
