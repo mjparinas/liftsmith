@@ -7,6 +7,7 @@
 // bands from the feet, ring straps from overhead and Smith machine rails. The pose itself is the
 // family's; only what's held and what's around it change.
 import { EXERCISE_BY_ID } from "../exercises";
+import { PLATE_FILL } from "../plates";
 import { implementsFor, perSide } from "../sides";
 import type { Equipment, Exercise } from "../types";
 import type { Motion } from "./motions";
@@ -19,7 +20,7 @@ const HAND_LOADS: Load[] = ["barbell", "dumbbell", "kettlebell", "ball", "handle
 const LANDMINE_GRIP = 0.06;
 
 const cable = (from: Anchor, to: Anchor): Prop => ({ kind: "cable", from, to });
-const rail = (at: Vec, length: number): Prop => ({ kind: "rail", at, length, axis: "y" });
+const rail = (at: Vec, length: number): Prop => ({ kind: "rail", at, length, axis: "y", color: PLATE_FILL.silver });
 
 /** The weight the exercise holds in its hands, from its equipment. */
 function heldLoad(e: Exercise): Load | undefined {
@@ -165,13 +166,22 @@ export function withGear(exerciseId: string, m: Motion): Motion {
   if (bands) {
     // a band has no bar or handle between the hands
     if (load === "barbell" || load === "dumbbell" || load === "kettlebell" || load === "handle") load = "none";
-    const hasCable = (B: Body) => (m.props?.(B) ?? []).some((p) => p.kind === "cable");
+    // Motion already draws its own band or cable (mini-band around the knees, curl bands, …).
+    const hasOwnBand = (B: Body) => (m.props?.(B) ?? []).some((p) => p.kind === "cable" || p.kind === "band");
     // one band per working hand: a one-arm move's resting hand holds none
     const oneHand = hold === "R";
-    // a band for a press wraps around the upper back from hand to hand; other bands run from under the feet
-    const from =
-      e.pattern === "hpush" && !exerciseId.includes("dip") ? (["upperBack", "upperBack"] as const) : (["ankleL", "ankleR"] as const);
-    extra.push((B) => (hasCable(B) ? [] : oneHand ? [cable(from[1], "handR")] : [cable(from[0], "handL"), cable(from[1], "handR")]));
+    extra.push((B) => {
+      if (hasOwnBand(B)) return [];
+      // Chest / incline press: one filled strip that wraps behind the back around the sides —
+      // never a straight chord from the spine through the torso to the hands (Melvin, 2026-12-01).
+      if (e.pattern === "hpush" && !exerciseId.includes("dip")) {
+        const mid = /incline/.test(exerciseId) ? "lowBack" : "upperBack";
+        if (oneHand) return [{ kind: "band", through: [mid, "handR"], wrap: "back", width: 0.055 }];
+        return [{ kind: "band", through: ["handL", mid, "handR"], wrap: "back", width: 0.055 }];
+      }
+      // Other band moves: from under each foot up to the matching hand.
+      return oneHand ? [cable("ankleR", "handR")] : [cable("ankleL", "handL"), cable("ankleR", "handR")];
+    });
   }
   if (has("cable") && !hasCableLine(m)) {
     // a cable move whose motion draws no cable: run one from a pulley in line with the pull, behind

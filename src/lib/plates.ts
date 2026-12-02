@@ -96,7 +96,7 @@ export function smallestJump(plates: PlateStock[], oneEnd = false): number {
   return light ? (light.w * (oneEnd ? 1 : 2)) / SCALE : 0;
 }
 
-type PlateHue = "red" | "blue" | "yellow" | "green" | "white" | "black" | "silver" | "orange" | "purple";
+export type PlateHue = "red" | "blue" | "yellow" | "green" | "white" | "black" | "silver" | "orange" | "purple";
 
 /**
  * One colour per plate size, so no two plates in a set look alike (Melvin, 2026-11-11: "every plate
@@ -144,6 +144,27 @@ const INK: Record<PlateHue, "dark" | "light"> = {
   orange: "dark",
   purple: "light",
 };
+
+/**
+ * Hex fills matching `--plate-*` in globals.css (dark theme). The 3D demo stage is always dark, so
+ * WebGL materials use these instead of CSS variables.
+ */
+export const PLATE_FILL: Record<PlateHue, string> = {
+  red: "#d33b3b",
+  blue: "#2f6fdb",
+  yellow: "#e7b416",
+  green: "#2e9e5b",
+  white: "#ececec",
+  black: "#23282f",
+  silver: "#a7b1bd",
+  orange: "#f07a2a",
+  purple: "#7445e0",
+};
+
+/** Solid fill for a plate weight (same palette as the plate calculator). */
+export function plateFill(weight: number, unit: "kg" | "lb"): string {
+  return PLATE_FILL[hueFor(weight, unit)];
+}
 
 /** A plate size not in the table (a custom one) gets the colour of the nearest size below it. */
 function hueFor(weight: number, unit: "kg" | "lb"): PlateHue {

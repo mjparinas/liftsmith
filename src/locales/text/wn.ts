@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.classicLifts.title": "More of the classic lifts",
+  "wn.c.classicLifts.body":
+    "Adaptive workouts now lean harder toward traditional barbell compounds — bench press, back squat, deadlift, overhead press and the other classics — when your gym and recovery allow them.",
   "wn.c.earnWeekBack.title": "Earn the week back",
   "wn.c.earnWeekBack.body":
     "Missed your weekly goal? One workout past your goal the week after earns the missed week back, so your streak keeps going. Today says how many it takes while there's still time, once every four weeks.",
@@ -234,6 +237,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.classicLifts.title": "Más de los clásicos",
+  "wn.c.classicLifts.body":
+    "Los entrenamientos adaptativos se inclinan más por los compuestos con barra tradicionales — press de banca, sentadilla trasera, peso muerto, press militar y el resto de clásicos — cuando tu gimnasio y tu recuperación lo permiten.",
   "wn.c.earnWeekBack.title": "Recupera la semana",
   "wn.c.earnWeekBack.body":
     "¿No llegaste a tu objetivo semanal? Un entrenamiento por encima de tu objetivo la semana siguiente recupera la semana perdida y tu racha sigue. Hoy te dice cuántos hacen falta mientras hay tiempo, una vez cada cuatro semanas.",
@@ -473,6 +479,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.classicLifts.title": "Plus de mouvements classiques",
+  "wn.c.classicLifts.body":
+    "Les séances adaptatives privilégient davantage les composés à la barre traditionnels — développé couché, squat arrière, soulevé de terre, développé militaire et les autres classiques — quand ta salle et ta récupération le permettent.",
   "wn.c.earnWeekBack.title": "Rattrape la semaine",
   "wn.c.earnWeekBack.body":
     "Objectif de la semaine manqué ? Une séance de plus que ton objectif la semaine suivante rattrape la semaine manquée, et ta série continue. Aujourd’hui te dit combien il en faut tant qu’il reste du temps, une fois toutes les quatre semaines.",
@@ -716,6 +725,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.classicLifts.title": "Mehr klassische Übungen",
+  "wn.c.classicLifts.body":
+    "Adaptive Workouts setzen stärker auf die klassischen Langhantel-Grundübungen — Bankdrücken, Kniebeuge, Kreuzheben, Schulterdrücken und die anderen Klassiker — wenn dein Studio und deine Erholung es zulassen.",
   "wn.c.earnWeekBack.title": "Hol dir die Woche zurück",
   "wn.c.earnWeekBack.body":
     "Wochenziel verpasst? Ein Training mehr als dein Ziel in der Woche danach holt die verpasste Woche zurück, und deine Serie läuft weiter. Heute sagt dir, wie viele es braucht, solange noch Zeit ist, einmal alle vier Wochen.",
@@ -954,6 +966,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.classicLifts.title": "Più alzate classiche",
+  "wn.c.classicLifts.body":
+    "Gli allenamenti adattivi preferiscono di più i classici con il bilanciere — panca piana, squat, stacco, military press e gli altri — quando la palestra e il recupero lo permettono.",
   "wn.c.earnWeekBack.title": "Recupera la settimana",
   "wn.c.earnWeekBack.body":
     "Hai mancato l’obiettivo settimanale? Un allenamento oltre il tuo obiettivo la settimana dopo recupera la settimana persa e la tua serie continua. Oggi ti dice quanti ne servono finché c’è tempo, una volta ogni quattro settimane.",
@@ -1193,6 +1208,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.classicLifts.title": "定番の種目がもっと出る",
+  "wn.c.classicLifts.body":
+    "アダプティブのワークアウトが、ジムと回復が許すときはベンチプレス、バックスクワット、デッドリフト、オーバーヘッドプレスなど、定番のバーベル種目をより優先するようになりました。",
   "wn.c.earnWeekBack.title": "先週を取り戻す",
   "wn.c.earnWeekBack.body":
     "週の目標を逃しても、翌週に目標より1回多くトレーニングすれば取り戻せて、連続記録が続きます。まだ間に合ううちは何回必要かを「今日」画面が伝えます（4週間に1回まで）。",
@@ -1420,6 +1438,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.classicLifts.title": "Mais dos clássicos",
+  "wn.c.classicLifts.body":
+    "Os treinos adaptativos agora priorizam mais os compostos clássicos com barra — supino, agachamento, levantamento terra, desenvolvimento militar e os outros — quando a academia e a recuperação permitem.",
   "wn.c.earnWeekBack.title": "Recupere a semana",
   "wn.c.earnWeekBack.body":
     "Perdeu a meta da semana? Um treino acima da sua meta na semana seguinte recupera a semana perdida, e sua sequência continua. Hoje diz quantos faltam enquanto ainda há tempo, uma vez a cada quatro semanas.",
@@ -1653,6 +1674,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.classicLifts.title": "클래식 리프트가 더 자주",
+  "wn.c.classicLifts.body":
+    "적응형 운동이 헬스장과 회복이 허용할 때 벤치프레스, 백스쿼트, 데드리프트, 오버헤드 프레스 같은 전통적인 바벨 복합 운동을 더 자주 고릅니다.",
   "wn.c.earnWeekBack.title": "지난주 되찾기",
   "wn.c.earnWeekBack.body":
     "주간 목표를 놓쳤나요? 다음 주에 목표보다 한 번 더 운동하면 놓친 주를 되찾고 연속 기록이 이어져요. 아직 시간이 있을 때 오늘 화면이 몇 번 필요한지 알려 줘요(4주에 한 번).",
@@ -1872,6 +1896,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.classicLifts.title": "Więcej klasycznych ćwiczeń",
+  "wn.c.classicLifts.body":
+    "Treningi adaptacyjne częściej wybierają klasyczne ćwiczenia ze sztangą — wyciskanie na ławce, przysiad, martwy ciąg, wyciskanie nad głowę i inne klasyki — gdy siłownia i regeneracja na to pozwalają.",
   "wn.c.earnWeekBack.title": "Odrób tydzień",
   "wn.c.earnWeekBack.body":
     "Nie udało się osiągnąć celu tygodnia? Jeden trening ponad cel w kolejnym tygodniu odrabia stracony tydzień i passa trwa dalej. Ekran Dziś mówi, ile treningów potrzeba, póki jest czas, raz na cztery tygodnie.",
@@ -2104,6 +2131,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.classicLifts.title": "Daha çok klasik hareket",
+  "wn.c.classicLifts.body":
+    "Uyarlamalı antrenmanlar artık spor salonun ve toparlanman izin verdiğinde bench press, back squat, deadlift, overhead press ve diğer klasik barbell bileşikleri daha sık seçiyor.",
   "wn.c.earnWeekBack.title": "Haftayı geri kazan",
   "wn.c.earnWeekBack.body":
     "Haftalık hedefini mi kaçırdın? Sonraki hafta hedefinden bir fazla antrenman kaçan haftayı geri kazandırır ve serin devam eder. Bugün ekranı, hâlâ vakit varken kaç antrenman gerektiğini söyler; dört haftada bir.",

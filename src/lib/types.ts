@@ -657,9 +657,7 @@ export interface DelightPrefs {
   plateMemory?: boolean;
   /** One common form mistake for the next set on the rest timer (formFaults.ts). On unless turned off. */
   formCheck?: boolean;
-  /** A breathing guide or a mini-game on the rest timer. Off by default. */
-  restExtra?: "breathe" | "game" | "off";
-  /** The breathing guide's pattern (`breathing.ts`). Box breathing unless picked. */
+  /** Breathing pattern in Tools › Breathing (`breathing.ts`). Box breathing unless picked. */
   breath?: BreathPatternId;
   /** Seconds for each side of the lifter's own pattern, when `breath` is "custom". */
   breathCustom?: BreathCustom;

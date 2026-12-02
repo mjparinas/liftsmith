@@ -652,7 +652,9 @@ describe("game layer", () => {
     expect(await screen.findByRole("timer")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Rest-pause" })).toBeNull();
     expect(screen.queryByText(/PR in reach|would be a new best/i)).toBeNull();
-    expect(screen.getByRole("group", { name: "While you rest" })).toBeInTheDocument();
+    expect(screen.queryByRole("group", { name: "While you rest" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Breathe" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Plate math" })).toBeNull();
     for (let i = 1; i < first.sets; i++) {
       await user.click(screen.getByRole("button", { name: "Skip rest" }));
       await user.click(await screen.findByRole("button", { name: /Log set/ }));

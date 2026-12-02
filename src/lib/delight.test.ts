@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 
-import { boxPoint, plateQuiz } from "@/components/app/WorkoutExtras";
 import { makeSet } from "@/test/factories";
 
 import { ACHIEVEMENTS, achName, tierNames } from "./achievements";
@@ -410,26 +409,6 @@ describe("earned themes", () => {
         expect(ratio(p.accent, bg), `${t.id} accent text`).toBeGreaterThanOrEqual(4.5);
       }
       expect(ratio(p.accentInk, p.accent), `${t.id} button text`).toBeGreaterThanOrEqual(4.5);
-    }
-  });
-});
-
-describe("rest extras", () => {
-  it("moves the box breathing dot one side per quarter of the cycle", () => {
-    expect(boxPoint(0)).toEqual({ x: 10, y: 90 });
-    expect(boxPoint(0.25)).toEqual({ x: 10, y: 10 });
-    expect(boxPoint(0.5)).toEqual({ x: 90, y: 10 });
-    expect(boxPoint(0.75)).toEqual({ x: 90, y: 90 });
-    expect(boxPoint(1)).toEqual({ x: 10, y: 90 });
-  });
-  it("builds plate-math questions from the gym's own plates with one right answer", () => {
-    const gym = makeGym("commercial", "kg", "g");
-    for (let seed = 1; seed < 40; seed++) {
-      const q = plateQuiz(gym, seed);
-      expect(q.answer).toBe(q.bar + 2 * q.perSide.reduce((s, x) => s + x, 0));
-      expect(new Set(q.options).size).toBe(3);
-      expect(q.options).toContain(q.answer);
-      expect(q.perSide.every((p) => gym.plates.some((x) => x.weight === p))).toBe(true);
     }
   });
 });

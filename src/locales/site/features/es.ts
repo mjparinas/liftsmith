@@ -183,9 +183,10 @@ export const es: FeaturesText = {
       note: "Web: solo Chrome.",
     },
     breathing: {
-      name: "Respiración cuadrada al descansar",
-      body: "Una guía de respiración en la pantalla de descanso, con ajustes predefinidos o tu propio patrón.",
+      name: "Respiración cuadrada",
+      body: "Una guía de respiración en Herramientas, con respiración cuadrada, ajustes predefinidos o tu propio patrón.",
     },
+
     "voice-coach": {
       name: "Entrenador por voz",
       body: "Te habla durante el entrenamiento, por ejemplo cuando termina el descanso, para que no tengas que mirar el teléfono.",

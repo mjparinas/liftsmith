@@ -365,7 +365,7 @@ const ROWS: Row[] = [
     "barbell",
     "hinge",
     1.1,
-    "Bar over the middle of your foot, shins nearly touching it.",
+    "Bar over the middle of your foot, shins nearly touching it, overhand grip.",
     ["Push the floor away", "Keep the bar close", "Stand tall, don't lean back"],
   ],
   [
@@ -389,7 +389,7 @@ const ROWS: Row[] = [
     "barbell",
     "hpull",
     0.6,
-    "Hinge to about 45° with the bar hanging at your knees.",
+    "Hinge to about 45° with an overhand grip, the bar hanging at your knees.",
     ["Pull to the lower ribs", "Elbows back, not out", "Torso stays still"],
   ],
   [
@@ -1039,7 +1039,7 @@ const ROWS: Row[] = [
     "barbell",
     "hinge",
     0.75,
-    "Stand holding the bar at the hips, knees soft.",
+    "Stand with an overhand grip, bar at the hips, knees soft.",
     ["Push the hips back", "Bar slides down the thighs", "Stop at a strong hamstring stretch"],
   ],
   [
@@ -2984,7 +2984,7 @@ const ROWS: Row[] = [
     "barbell",
     "hinge",
     0.8,
-    "Very wide grip, hips lower than a normal deadlift.",
+    "Very wide overhand grip, hips lower than a normal deadlift.",
     ["Chest up, lats tight", "Push the floor away"],
   ],
   [
@@ -5180,7 +5180,7 @@ const ROWS: Row[] = [
     "barbell",
     "hinge",
     0.6,
-    "Bar on the floor, knees only slightly bent.",
+    "Bar on the floor with an overhand grip, knees only slightly bent.",
     ["Hinge down with a flat back until the bar touches", "Stand up by driving the hips forward"],
   ],
   [
@@ -6872,7 +6872,7 @@ const ROWS: Row[] = [
     "barbell",
     "hinge",
     0.55,
-    "A very wide grip, the bar at the hips.",
+    "A very wide overhand grip, the bar at the hips.",
     ["Push the hips back, shoulder blades squeezed", "Stand up when the hamstrings stretch"],
   ],
   [

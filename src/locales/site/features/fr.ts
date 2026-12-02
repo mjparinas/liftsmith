@@ -191,9 +191,10 @@ export const fr: FeaturesText = {
       note: "Web : Chrome uniquement.",
     },
     breathing: {
-      name: "Respiration carrée pendant le repos",
-      body: "Un guide de respiration sur l’écran de repos, avec des préréglages ou votre propre rythme.",
+      name: "Respiration carrée",
+      body: "Un guide de respiration dans Outils, avec respiration carrée, préréglages ou votre propre rythme.",
     },
+
     "voice-coach": {
       name: "Coach vocal",
       body: "Il parle pendant la séance, par exemple à la fin du repos, pour que vous n’ayez pas à regarder le téléphone.",

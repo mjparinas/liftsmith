@@ -184,9 +184,10 @@ export const it: FeaturesText = {
       note: "Web: solo Chrome.",
     },
     breathing: {
-      name: "Respirazione quadrata durante il riposo",
-      body: "Una guida alla respirazione nella schermata di riposo, con preimpostazioni o il tuo schema.",
+      name: "Respirazione quadrata",
+      body: "Una guida al respiro in Strumenti, con respirazione quadrata, preset o il tuo schema.",
     },
+
     "voice-coach": {
       name: "Coach vocale",
       body: "Parla durante l’allenamento, per esempio quando finisce il riposo, così non devi guardare il telefono.",

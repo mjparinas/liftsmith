@@ -312,10 +312,10 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       },
       {
         id: "breathing",
-        name: "Box breathing during rest",
-        body: "A breathing guide on the rest screen, with presets or your own pattern.",
+        name: "Box breathing",
+        body: "A breathing guide in Tools, with box breathing, presets or your own pattern.",
         tier: "free",
-        added: "2026-11-12",
+        added: "2026-11-30",
       },
       {
         id: "voice-coach",

@@ -1455,6 +1455,8 @@ function mirrorProp(p: Prop): Prop {
       return { ...p, from: mirrorAnchor(p.from), to: mirrorAnchor(p.to) };
     case "rope":
       return { ...p, from: mirrorAnchor(p.from), to: flipZ(p.to), centre: flipZ(p.centre) };
+    case "band":
+      return { ...p, through: p.through.map(mirrorAnchor) };
   }
 }
 /** The same motion done on the other side: every left joint does what the right did, mirrored. */

@@ -1,5 +1,6 @@
 "use client";
 
+import { gripFor, gripKey } from "@/lib/grip";
 import { t } from "@/lib/i18n";
 import { TIMED } from "@/lib/progression";
 import { implementsFor, perSide } from "@/lib/sides";
@@ -40,6 +41,28 @@ export function SideHint({ ex, className = "" }: { ex: Pick<Exercise, "id" | "ca
     <p className={`flex items-center gap-1.5 text-sm font-medium text-accent ${className}`} data-testid="side-hint">
       <Icon name="sides" size={16} className="shrink-0" />
       {t(TIMED.has(ex.id) ? "fmt.sideHold" : "fmt.sideReps")}
+    </p>
+  );
+}
+
+/**
+ * Overhand / underhand / neutral / mixed / false grip next to the 3D figure (Melvin, 2026-11-30: palm
+ * orientation is not clear from the demo). Shown on the exercise page, the workout how-to sheet and
+ * under the name when SetHints is empty.
+ */
+export function GripHint({
+  ex,
+  className = "",
+}: {
+  ex: Pick<Exercise, "id" | "needs" | "load" | "pattern" | "custom" | "cardio">;
+  className?: string;
+}) {
+  const style = gripFor(ex);
+  if (!style) return null;
+  return (
+    <p className={`flex items-center gap-1.5 text-sm font-medium text-accent ${className}`} data-testid="grip-hint">
+      <Icon name="grip" size={16} className="shrink-0" />
+      {t(gripKey(style))}
     </p>
   );
 }

@@ -16,6 +16,10 @@ Built 2026-11-16 (Melvin asked for "offline exercise video or form cues … ther
 - **The rest timer's form check**: one mistake for the next set with its fix, rotating through the exercise's mistakes set by set (`formCheckId`). Between sets only, never during a set, so it adds no tap. On by default; **Form checks while resting** in Settings › Workout turns it off (`profile.delight.formCheck`). Not shown for custom exercises.
 - **The website's exercise pages** list the mistakes for lifts without a written guide (English pages; localized pages exist only for guide lifts, which already cover their mistakes).
 
+## Grip orientation (Melvin, 2026-11-30)
+
+The 3D figure models **hand width**, not whether palms face away, toward you, one of each, or a false grip. For bar and pull-up moves where that matters, `gripFor` in `src/lib/grip.ts` picks overhand, underhand, neutral, mixed or false, and a short accent line (`GripHint`, same pattern as "Weight is per dumbbell") shows beside the demo on the exercise page, the workout how-to sheet and the website's exercise pages (`fmt.grip*`). Setup copy for the Romanian deadlift and a few other bar hinges also names the grip. Palm animation is out of scope; text is the reliable cue.
+
 ## Rules
 
 - Short and actionable: the mistake, the fix, one line of why. No video: the 3D figure is the demo, and everything is text in the bundle, so it works offline.

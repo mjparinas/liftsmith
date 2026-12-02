@@ -24,7 +24,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: ["/", "/api/gyms/photo/"],
-        disallow: ["/app/", "/admin/", "/api/", "/me/", "/share/", ...GYM_TOOL_PAGES, GYM_WIDGETS],
+        disallow: ["/app/", "/admin/", "/api/", "/me/", "/share/", "/lab/", ...GYM_TOOL_PAGES, GYM_WIDGETS],
       },
     ],
     sitemap: [
