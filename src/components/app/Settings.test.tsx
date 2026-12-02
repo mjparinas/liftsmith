@@ -120,14 +120,14 @@ describe("Settings, grouped (2026-11-10)", () => {
     const cyan = screen.getByRole("button", { name: /Classic cyan/ });
     const hybrid = screen.getByRole("button", { name: /Hybrid flesh/ });
     const matrix = screen.getByRole("button", { name: /Matrix/ });
-    expect(cyan).toHaveAttribute("aria-pressed", "true");
-    expect(hybrid).toHaveAttribute("aria-pressed", "false");
+    expect(hybrid).toHaveAttribute("aria-pressed", "true");
+    expect(cyan).toHaveAttribute("aria-pressed", "false");
     expect(matrix).toBeDisabled();
 
-    await user.click(hybrid);
-    expect(useApp.getState().profile.delight?.skin).toBe("hybrid");
-    expect(figureSkin()).toBe("hybrid");
-    expect(hybrid).toHaveAttribute("aria-pressed", "true");
+    await user.click(cyan);
+    expect(useApp.getState().profile.delight?.skin).toBe("holo");
+    expect(figureSkin()).toBe("holo");
+    expect(cyan).toHaveAttribute("aria-pressed", "true");
   });
 
   it("finds Lifter skin through Settings search", async () => {

@@ -357,9 +357,7 @@ function Locker({ g }: { g: Game }) {
     const next = { ...eq, [c.kind]: value };
     setProfile({
       cosmetics: next,
-      ...(c.kind === "figure" && profile.delight?.skin && profile.delight.skin !== "holo"
-        ? { delight: { ...profile.delight, skin: "holo" } }
-        : {}),
+      ...(c.kind === "figure" && profile.delight?.skin !== "holo" ? { delight: { ...profile.delight, skin: "holo" } } : {}),
     });
     if (c.kind === "accent") applyAccent(c.value);
     if (c.kind === "sound") sound.preview(c.value as TimerSound);
