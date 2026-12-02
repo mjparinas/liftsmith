@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { setBillingLive } from "@/lib/billing";
 import { exercise } from "@/lib/exercises";
+import { PRO_PRICING_HASH } from "@/lib/site";
 import { useApp } from "@/lib/store";
 import { makeSet } from "@/test/factories";
 
@@ -73,6 +74,19 @@ describe("welcome screen", () => {
 
 describe("Pro trial offer", () => {
   afterEach(() => setBillingLive(false));
+
+  it("opens Pro after first setup from the website pricing link", async () => {
+    const user = userEvent.setup();
+    location.hash = PRO_PRICING_HASH;
+    render(<App />);
+    await user.click(await screen.findByRole("button", { name: "Get started" }));
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    await user.click(screen.getByRole("button", { name: /Commercial gym/ }));
+    for (let i = 0; i < 3; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
+    await user.click(screen.getByRole("button", { name: "Save" }));
+    expect(await screen.findByRole("heading", { name: "Liftsmith Pro" })).toBeInTheDocument();
+    expect(location.hash).toBe(PRO_PRICING_HASH);
+  });
 
   it("shows no priced offer while billing isn't live", async () => {
     const user = userEvent.setup();

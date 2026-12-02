@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { InfoPage, Section } from "@/components/site/InfoPage";
-import { CtaBanner, CtaButton, JsonLd } from "@/components/site/SiteChrome";
+import { Section } from "@/components/site/InfoPage";
+import { Screenshot } from "@/components/site/Screenshot";
+import { CtaBanner, CtaButton, JsonLd, SitePage } from "@/components/site/SiteChrome";
 import { appJsonLd, appOffers } from "@/lib/appSchema";
 import { COACH_PLANS } from "@/lib/coachPlans";
 import { faqJsonLd } from "@/lib/faqs";
 import { pageMeta } from "@/lib/pageMeta";
-import { PLAN_TABLE } from "@/lib/plans";
-import { APP_PATH, SITE_URL } from "@/lib/site";
-import { fill, localPath, usd, type SiteLang } from "@/lib/siteLang";
+import { PLAN_TABLE, type PlanValue } from "@/lib/plans";
+import { APP_PATH, PRO_PRICING_HASH, SITE_URL } from "@/lib/site";
+import { amountOf, fill, localPath, usd, type SiteLang } from "@/lib/siteLang";
+import { PRICES } from "@/lib/trial";
 import { siteText } from "@/locales/site";
 import { filledFaqs, siteVars } from "@/locales/site/vars";
 
@@ -21,8 +23,8 @@ export function pricingMetadata(lang: SiteLang): Metadata {
   return pageMeta({ title: fill(p.title, vars), description: fill(p.description, vars), path: "/pricing/", lang });
 }
 
-function Mark({ value, words }: { value: boolean | string; words: { yes: string; no: string; text: (s: string) => string } }) {
-  if (typeof value === "string") return <span className="text-sm font-semibold">{words.text(value)}</span>;
+function Mark({ value, words }: { value: PlanValue; words: { yes: string; no: string; labels: Record<string, string> } }) {
+  if (typeof value === "string") return <span className="text-sm font-semibold">{words.labels[value]}</span>;
   return value ? (
     <span className="font-bold text-good">
       ✓<span className="sr-only">{words.yes}</span>
@@ -84,7 +86,7 @@ function CoachPlans({ lang }: { lang: SiteLang }) {
         href={localPath(lang, "/coaches/")}
         prefetch={false}
         data-cta="pricing-coaches"
-        className="mt-3 inline-block font-semibold text-accent underline"
+        className="mt-3 self-start font-semibold text-accent underline"
       >
         {c.cta}
       </Link>
@@ -99,126 +101,161 @@ export function PricingView({ lang }: { lang: SiteLang }) {
   const plans = t.plans;
   const vars = siteVars(lang);
   const billing = filledFaqs(t.billing, vars);
+  const savings = 1 - amountOf(PRICES.annual.price) / (12 * amountOf(PRICES.monthly.price));
+  const discount = new Intl.NumberFormat(lang, { style: "percent" }).format(savings);
   const words = {
     yes: p.included,
     no: p.notIncluded,
-    text: (s: string) => (s === "Never" ? plans.never : s === "Annual plan" ? plans.annualPlan : s),
+    labels: { Never: plans.never, "Annual plan": plans.annualPlan, "Once a week": plans.onceAWeek },
   };
   const pageUrl = `${SITE_URL}${localPath(lang, "/pricing/")}`;
   const app = appJsonLd({ url: pageUrl, description: fill(p.description, vars), lang, offers: appOffers(pageUrl, true) });
   return (
-    <InfoPage kind="pricing" wide title={p.h1} intro={fill(p.intro, vars)} lang={lang} path="/pricing/">
+    <SitePage kind="pricing" sticky={false} lang={lang} path="/pricing/">
       <JsonLd data={[app, faqJsonLd(billing)]} />
-      <div className="grid gap-5 md:grid-cols-2">
-        <section aria-labelledby="free-h" className="card flex flex-col p-7">
-          <h2 id="free-h" className="text-xl font-semibold">
-            {card.free}
-          </h2>
-          <p className="mt-3">
-            <span className="display text-4xl min-[360px]:text-5xl">{usd(lang, 0)}</span> <span className="text-muted">{card.forever}</span>
-          </p>
-          <List items={plans.free} />
-          <Link
-            href={APP_PATH}
-            prefetch={false}
-            data-cta="pricing-page-free"
-            className="press mt-8 inline-flex min-h-14 items-center justify-center rounded-2xl border border-line bg-raised text-lg font-semibold"
-          >
-            {card.startFree}
-          </Link>
-        </section>
-        <section aria-labelledby="pro-h" className="card-tint flex flex-col p-7" style={{ ["--tint" as string]: "var(--color-violet)" }}>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+        <h1 className="text-4xl font-extrabold tracking-tight">{p.h1}</h1>
+        <a href="#coaches" className="font-semibold text-accent underline underline-offset-4">
+          {p.coachesJump}
+        </a>
+      </div>
+      <p className="mt-2 max-w-prose text-muted">{p.intro}</p>
+      <div className="mt-5 grid gap-5 md:grid-cols-2">
+        <section aria-labelledby="pro-h" className="card-tint p-5 sm:p-7" style={{ ["--tint" as string]: "var(--color-violet)" }}>
           <h2 id="pro-h" className="text-xl font-semibold">
             Pro{" "}
             <span className="ml-2 rounded-full bg-accent px-2.5 py-0.5 text-xs font-bold text-accent-ink uppercase">
               {fill(card.daysFree, vars)}
             </span>
           </h2>
-          <p className="mt-3">
-            <span className="display text-4xl min-[360px]:text-5xl">{vars.annual}</span> <span className="text-muted">{card.perYear}</span>
+          <p className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span>
+              <span className="display text-4xl min-[360px]:text-5xl">{vars.annual}</span>{" "}
+              <span className="text-muted">{card.perYear}</span>
+            </span>
+            <span className="text-sm font-semibold text-good">{fill(p.savings, { discount })}</span>
           </p>
-          <p className="mt-1 text-sm text-muted">{fill(card.priceNote, vars)}</p>
-          <List items={plans.pro} />
-          <div className="mt-8">
-            <CtaButton cta="pricing-page-pro" big>
+          <p className="mt-1 text-muted">
+            <span className="font-semibold text-ink">{vars.monthly}</span> {card.perMonth}
+          </p>
+          <div className="mt-4 grid sm:block">
+            <CtaButton cta="pricing-page-pro" href={`${APP_PATH}${PRO_PRICING_HASH}`}>
               {fill(card.trialCta, vars)}
             </CtaButton>
           </div>
-          <p className="mt-3 text-xs text-muted">{card.billed}</p>
+          <p className="mt-2 max-w-prose text-sm text-muted">{p.webTrial}</p>
+        </section>
+        <section aria-labelledby="free-h" className="card p-5 sm:p-7">
+          <h2 id="free-h" className="text-xl font-semibold">
+            {card.free}
+          </h2>
+          <p className="mt-2">
+            <span className="display text-4xl min-[360px]:text-5xl">{usd(lang, 0)}</span> <span className="text-muted">{card.forever}</span>
+          </p>
+          <p className="mt-1 text-muted">{p.freeAdaptive}</p>
+          <Link
+            href={APP_PATH}
+            prefetch={false}
+            data-cta="pricing-page-free"
+            className="press mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-2xl border border-line bg-raised px-6 font-semibold sm:w-auto"
+          >
+            {card.startFree}
+          </Link>
         </section>
       </div>
 
-      <CoachPlans lang={lang} />
+      <div className="mt-10 flex flex-col gap-10">
+        <section
+          aria-labelledby="pro-proof"
+          className="card grid items-center gap-6 p-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,14rem)] sm:p-8"
+        >
+          <div>
+            <h2 id="pro-proof" className="text-2xl font-bold tracking-tight">
+              {p.proof}
+            </h2>
+            <p className="mt-2 text-muted">{p.proofCaption}</p>
+            <List items={plans.pro.slice(3)} />
+          </div>
+          <Screenshot
+            src="/screens/today.webp"
+            alt={t.hero.alt}
+            sizes="(min-width: 640px) 224px, 176px"
+            className="mx-auto w-44 rounded-xl border border-line sm:w-full"
+          />
+        </section>
 
-      <Section title={p.compare} id="compare">
-        <div className="relative overflow-x-auto rounded-2xl border border-line">
-          <table className="w-full min-w-[20rem] border-collapse text-left">
-            <caption className="sr-only">{p.caption}</caption>
-            <thead>
-              <tr className="bg-raised">
-                <th scope="col" className="p-3 font-semibold">
-                  {p.feature}
-                </th>
-                <th scope="col" className="w-20 p-3 text-center font-semibold">
-                  {card.free}
-                </th>
-                <th scope="col" className="w-24 p-3 text-center font-semibold">
-                  Pro
-                </th>
-              </tr>
-            </thead>
-            {PLAN_TABLE.map((g, gi) => (
-              <tbody key={g.group}>
-                <tr>
-                  <th
-                    scope="colgroup"
-                    colSpan={3}
-                    className="border-t border-line bg-surface p-3 text-sm font-bold tracking-wide text-muted uppercase"
-                  >
-                    {plans.groups[gi] ?? g.group}
+        <Section title={p.compare} id="compare">
+          <div className="relative overflow-x-auto rounded-2xl border border-line">
+            <table className="w-full min-w-[20rem] border-collapse text-left">
+              <caption className="sr-only">{p.caption}</caption>
+              <thead>
+                <tr className="bg-raised">
+                  <th scope="col" className="p-3 font-semibold">
+                    {p.feature}
+                  </th>
+                  <th scope="col" className="w-20 p-3 text-center font-semibold">
+                    {card.free}
+                  </th>
+                  <th scope="col" className="w-24 p-3 text-center font-semibold">
+                    Pro
                   </th>
                 </tr>
-                {g.rows.map((r, ri) => (
-                  <tr key={r.feature} className="border-t border-line">
-                    <th scope="row" className="p-3 font-normal">
-                      {plans.rows[gi]?.[ri] ?? r.feature}
+              </thead>
+              {PLAN_TABLE.map((g, gi) => (
+                <tbody key={g.group}>
+                  <tr>
+                    <th
+                      scope="colgroup"
+                      colSpan={3}
+                      className="border-t border-line bg-surface p-3 text-sm font-bold tracking-wide text-muted uppercase"
+                    >
+                      {plans.groups[gi] ?? g.group}
                     </th>
-                    <td className="p-3 text-center">
-                      <Mark value={r.free} words={words} />
-                    </td>
-                    <td className="p-3 text-center">
-                      <Mark value={r.pro} words={words} />
-                    </td>
                   </tr>
-                ))}
-              </tbody>
+                  {g.rows.map((r, ri) => (
+                    <tr key={r.feature} className="border-t border-line">
+                      <th scope="row" className="p-3 font-normal">
+                        {plans.rows[gi]?.[ri] ?? r.feature}
+                      </th>
+                      <td className="p-3 text-center">
+                        <Mark value={r.free} words={words} />
+                      </td>
+                      <td className="p-3 text-center">
+                        <Mark value={r.pro} words={words} />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              ))}
+            </table>
+          </div>
+        </Section>
+
+        <CoachPlans lang={lang} />
+
+        <section id="billing" aria-labelledby="billing-h" className="scroll-mt-20">
+          <h2 id="billing-h" className="text-2xl font-bold tracking-tight">
+            {p.billing}
+          </h2>
+          <div className="mt-4 space-y-3">
+            {billing.map((f) => (
+              <div key={f.q} className="card p-5">
+                <h3 className="text-lg font-semibold">{f.q}</h3>
+                <p className="mt-1.5 leading-relaxed text-muted">{f.a}</p>
+              </div>
             ))}
-          </table>
-        </div>
-      </Section>
+          </div>
+          <p className="mt-4 text-sm text-muted">
+            {p.termsBefore}
+            <Link href="/terms/#billing" className="text-accent underline" hrefLang={lang === "en" ? undefined : "en"}>
+              {p.termsLink}
+            </Link>
+            {p.termsAfter}
+          </p>
+        </section>
 
-      <section id="billing" aria-labelledby="billing-h" className="scroll-mt-20">
-        <h2 id="billing-h" className="text-2xl font-bold tracking-tight">
-          {p.billing}
-        </h2>
-        <div className="mt-4 space-y-3">
-          {billing.map((f) => (
-            <div key={f.q} className="card p-5">
-              <h3 className="text-lg font-semibold">{f.q}</h3>
-              <p className="mt-1.5 leading-relaxed text-muted">{f.a}</p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-4 text-sm text-muted">
-          {p.termsBefore}
-          <Link href="/terms/#billing" className="text-accent underline" hrefLang={lang === "en" ? undefined : "en"}>
-            {p.termsLink}
-          </Link>
-          {p.termsAfter}
-        </p>
-      </section>
-
-      <CtaBanner cta="pricing-end" title={p.endTitle} body={fill(p.endBody, vars)} lang={lang} />
-    </InfoPage>
+        <CtaBanner cta="pricing-end" title={p.endTitle} body={fill(p.endBody, vars)} lang={lang} />
+      </div>
+    </SitePage>
   );
 }

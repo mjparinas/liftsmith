@@ -68,6 +68,9 @@ interface BillingState {
   error: string | null;
   /** The coach plan this device's store subscription is on (coachPlans.ts), once the store has said; Pro or none is "pro". */
   coachTier?: CoachTier;
+  /** Whose web trial eligibility the displayed plans used. A cached or anonymous offer doesn't confirm it. */
+  webOffersFor?: string;
+  webOffersLoading?: boolean;
 }
 
 export const useBilling = create<BillingState>(() => ({ live: false, ent: null, offers: null, busy: false, error: null }));
@@ -482,6 +485,7 @@ const WEB_CACHE_KEY = "liftsmith.webBilling";
 let webStarted = false;
 /** The server (or the last answer cached here) said the web sells Pro. Only then does anything here act as web billing. */
 let webSelling = false;
+let webOffersRequest = 0;
 
 interface WebPrice {
   plan: Plan;
@@ -599,24 +603,41 @@ async function startWebBilling(): Promise<void> {
 
 /** Asks the server for the web's plans and the trial this lifter would get (signed in: their own eligibility). */
 export async function loadWebOffers(): Promise<Offer[] | null> {
+  const request = ++webOffersRequest;
+  const account = readAccount();
   const q = new URLSearchParams({ trial: String(flag("trialDays")) });
   const code = activeCode();
   if (code) q.set("code", code);
-  const r = await api<{ live: boolean; prices?: WebPrice[]; trialDays?: number | null }>(`/api/billing/stripe/?${q.toString()}`, {
-    token: readAccount()?.token,
-  });
-  webSelling = r.live;
-  if (!r.live) {
-    writeWebCache({ live: false });
-    useBilling.setState({ live: false, offers: null, ent: null, error: null });
+  useBilling.setState({ webOffersLoading: true });
+  try {
+    const r = await api<{ live: boolean; prices?: WebPrice[]; trialDays?: number | null }>(`/api/billing/stripe/?${q.toString()}`, {
+      token: account?.token,
+    });
+    if (request !== webOffersRequest) return null;
+    webSelling = r.live;
+    if (!r.live) {
+      writeWebCache({ live: false });
+      useBilling.setState({ live: false, offers: null, ent: null, error: null, webOffersFor: undefined });
+      return null;
+    }
+    const prices = r.prices ?? [];
+    const trialDays = r.trialDays ?? null;
+    writeWebCache({ live: true, prices, trialDays });
+    const offers = webOffers(prices, trialDays);
+    useBilling.setState({
+      live: true,
+      offers,
+      ent: webEnt(useAccount.getState().account?.sub),
+      error: offers.length ? null : "No prices",
+      webOffersFor: account?.id,
+    });
+    return offers;
+  } catch (e) {
+    if (request === webOffersRequest) throw e;
     return null;
+  } finally {
+    if (request === webOffersRequest) useBilling.setState({ webOffersLoading: false });
   }
-  const prices = r.prices ?? [];
-  const trialDays = r.trialDays ?? null;
-  writeWebCache({ live: true, prices, trialDays });
-  const offers = webOffers(prices, trialDays);
-  useBilling.setState({ live: true, offers, ent: webEnt(useAccount.getState().account?.sub), error: offers.length ? null : "No prices" });
-  return offers;
 }
 
 async function buyWeb(plan: Plan, from: string): Promise<BuyResult> {

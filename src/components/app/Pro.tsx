@@ -27,11 +27,12 @@ import type { Plan } from "@/lib/trial";
 import { useNow } from "@/lib/useNow";
 import type { MessageKey } from "@/locales/en";
 
+import { AccountPanel } from "./Account";
 import { CreatorCode } from "./CreatorCode";
 import { celebratePro } from "./ProWelcome";
 import { go, goBack, historyDepth, ROUTES, useRoute, type Route } from "./router";
 import { TrialRecap } from "./TrialMoments";
-import { Button, ScreenHeader } from "./ui";
+import { Button, ScreenHeader, Sheet } from "./ui";
 
 // The paywall (#/pro, also the last step of first-run setup). AGENTS.md "Money": plain prices from the
 // store, annual first, neither plan pre-selected (each is its own button), the trial and renewal terms
@@ -121,11 +122,16 @@ export function ProFeatures({ focus, compact = false }: { focus?: Feature; compa
 
 /** The plan buttons, Restore purchases and the store's terms. `onDone` runs after a purchase that unlocked Pro. */
 export function Plans({ from, onDone }: { from: string; onDone?: (plan: Plan, trial: boolean) => void }) {
-  const { offers, busy, error } = useBilling();
+  const { offers, busy, error, webOffersFor, webOffersLoading } = useBilling();
   const [note, setNote] = useState<string | null>(null);
-  const signedIn = useAccount((s) => !!s.account);
+  const [signIn, setSignIn] = useState(false);
+  const accountId = useAccount((s) => s.account?.id);
+  const signedIn = !!accountId;
   // The web app sells through Stripe (billing.ts), the apps through their store.
   const store = webBilling() ? "web" : platformStore() === "appstore" ? "appstore" : "play";
+  const fromWebPricing = store === "web" && from === "pricing";
+  const awaitingEligibility = fromWebPricing && signedIn && webOffersFor !== accountId;
+  const openSignIn = () => (fromWebPricing ? setSignIn(true) : go("account"));
 
   const pick = async (plan: Plan) => {
     haptic("tick");
@@ -139,8 +145,10 @@ export function Plans({ from, onDone }: { from: string; onDone?: (plan: Plan, tr
     } else if (r === "error") {
       oops();
       setNote(t("pro.error"));
-    } else if (r === "signIn") setNote(t("pro.web.signInFirst"));
-    else if (r === "already") setNote(t("pro.web.already"));
+    } else if (r === "signIn") {
+      if (fromWebPricing && !signedIn) openSignIn();
+      else setNote(t("pro.web.signInFirst"));
+    } else if (r === "already") setNote(t("pro.web.already"));
   };
 
   const doRestore = async () => {
@@ -153,7 +161,15 @@ export function Plans({ from, onDone }: { from: string; onDone?: (plan: Plan, tr
   };
   const restoreLabel = t(store === "web" ? "pro.web.restore" : "pro.restore");
 
-  if (!offers?.length) {
+  if (awaitingEligibility && webOffersLoading) {
+    return (
+      <p role="status" className="mt-6 text-sm text-muted">
+        {t("nav.loading")}
+      </p>
+    );
+  }
+
+  if (!offers?.length || awaitingEligibility) {
     return (
       <div className="mt-6 space-y-3">
         <p className="text-sm text-muted">
@@ -183,11 +199,15 @@ export function Plans({ from, onDone }: { from: string; onDone?: (plan: Plan, tr
         // The web sells Pro to an account, so it follows the lifter to their phone (and survives a cleared browser).
         <div className="card mt-6 p-4 text-sm">
           <p className="text-muted">{t("pro.web.needsAccount")}</p>
-          <Button kind="ghost" className="mt-3 w-full" icon="lock" onClick={() => go("account")}>
+          <Button kind="ghost" className="mt-3 w-full" icon="lock" onClick={openSignIn}>
             {t("pro.web.signIn")}
           </Button>
         </div>
       )}
+      <Sheet open={fromWebPricing && signIn && !signedIn} onClose={() => setSignIn(false)} title={t("account.signIn")}>
+        <p className="mb-4 text-sm text-muted">{t("pro.web.needsAccount")}</p>
+        <AccountPanel />
+      </Sheet>
       <div className="mt-6 space-y-3">
         {offers.map((o) => {
           const name = o.plan === "annual" ? t("pro.yearly") : t("pro.monthly");
@@ -247,6 +267,7 @@ export function Pro() {
   const { live, ent } = useBilling();
   const { profile, setProfile } = useApp();
   const from = proFrom(arg);
+  const fromWebPricing = arg === "pricing" && !isNative();
   const back = from.back;
   // Back steps back through the app's history; on a fresh launch, the screen this was opened for.
   const leave = () => (historyDepth() > 0 ? goBack() : go(back));
@@ -315,7 +336,7 @@ export function Pro() {
       <p className="mt-2 text-muted">{t("pro.lead")}</p>
       {/* In the trial and the two weeks after: what Pro did for this lifter, before what it could do. */}
       <TrialRecap />
-      <ProFeatures focus={active ? undefined : from.feature} />
+      {!fromWebPricing && <ProFeatures focus={active ? undefined : from.feature} />}
       {confirming ? (
         <p role="status" className="card mt-6 p-4 text-sm text-muted">
           {t("pro.web.confirming")}
@@ -373,6 +394,7 @@ export function Pro() {
           }}
         />
       )}
+      {fromWebPricing && <ProFeatures />}
     </div>
   );
 }
