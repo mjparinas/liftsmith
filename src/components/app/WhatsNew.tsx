@@ -6,7 +6,18 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 
 import { CARD_TITLE, SECTION_LABEL } from "@/components/titles";
-import { autoAction, countKinds, KINDS, LATEST, markSeen, readSeen, visibleChanges, type AppChange, type NewsKind } from "@/lib/appNews";
+import {
+  autoAction,
+  countKinds,
+  KINDS,
+  LATEST,
+  markSeen,
+  readSeen,
+  releaseKey,
+  visibleChanges,
+  type AppChange,
+  type NewsKind,
+} from "@/lib/appNews";
 import { checkForUpdate, restartNow, updateNow, useAppUpdate } from "@/lib/appUpdate";
 import { BRAND } from "@/lib/brand";
 import { versionLabel } from "@/lib/build";
@@ -67,7 +78,7 @@ export function WhatsNewSheet({ open, onClose }: { open: boolean; onClose: () =>
   const changes = useNews();
   const version = useVersion();
   useEffect(() => {
-    if (open) markSeen();
+    if (open) markSeen(releaseKey(LATEST));
   }, [open]);
   return (
     <Sheet open={open} onClose={onClose} title={t("wn.title")}>
@@ -195,15 +206,15 @@ export function WhatsNewNote() {
   const changes = useNews();
   const workouts = useApp((s) => s.stats.sessions.length);
   // Decided once when Today opens: a workout finished meanwhile doesn't pop it up.
-  const [act] = useState(() => autoAction(readSeen(), LATEST.day, workouts));
+  const [act] = useState(() => autoAction(readSeen(), releaseKey(LATEST), workouts));
   const [shown, setShown] = useState(act === "show" && changes.length > 0);
   const [open, setOpen] = useState(false);
   useEffect(() => {
-    if (act !== "none" && !shown) markSeen();
+    if (act !== "none" && !shown) markSeen(releaseKey(LATEST));
   }, [act, shown]);
   if (!shown) return null;
   const close = () => {
-    markSeen();
+    markSeen(releaseKey(LATEST));
     setShown(false);
   };
   return (
