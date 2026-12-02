@@ -53,8 +53,8 @@ export interface DemoSettings {
   muscles: boolean;
   path: boolean;
   /**
-   * Surface style: cyan hologram (default), opaque lit skin (`matte`, ship target B), or translucent flesh
-   * over the hologram wire (`hybrid`, compare C).
+   * Surface style: translucent flesh over the hologram wire (`hybrid`, the default), opaque lit skin
+   * (`matte`), or the cyan hologram (`holo`).
    */
   skin?: DemoSkin;
   speed: number;
