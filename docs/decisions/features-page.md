@@ -9,7 +9,7 @@ Part of the decision record. [AGENTS.md](../../AGENTS.md) has the rules that app
 - **One source:** `src/content/features.ts` (`FEATURE_GROUPS`, `CONNECTION_GROUPS`); the page is `src/components/site/FeaturesView.tsx`. Newest comes from each feature's `added` day, so there is no second list to keep. Every change, fixes included, stays on `/whats-new/`, which the Newest section links.
 - **Honest status:** a connection that's built but depends on another company's approval and keys we may never get (Strava, WHOOP, Withings, Polar, Concept2) says **Investigating** (Melvin, 2026-11-12: "not even sure I could get approval or get it to work"); one waiting only on its store listing (the Garmin watch app) says **Coming soon**. Neither ever says Yes. When one goes live, flip its row (and the "Fitness service connections" card) in the same change.
 - **Compatible devices live on their own pages and are linked, not copied:** the Bluetooth smart scale row links `/works-with/scales/` (the scale list, built in its own thread). A future list (heart rate straps, gym machines) gets its own page the same way and a `link` on its row.
-- **The home page** links it under "And the rest" (`home.more.all`, all six languages), and the header's **Features** link and the footer's go to it in every language (they used to go to the home page's #features section; Melvin, 2026-11-12: "Do the header and translations").
+- The header's **Features** link and the footer go to it in every language (they used to go to the home page's #features section; Melvin, 2026-11-12: "Do the header and translations"). The homepage does not add a separate floating link; its primary CTA and feature section carry the page.
 
 ## Languages (Melvin, 2026-11-12)
 

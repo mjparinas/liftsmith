@@ -221,7 +221,6 @@ export const ko: SiteText = {
     more: {
       eyebrow: "그리고 더",
       title: "작지만 쌓이면 큰 것들",
-      all: "모든 기능과 함께 쓸 수 있는 앱과 기기",
       items: [
         {
           title: "오프라인 지원",

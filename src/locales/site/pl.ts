@@ -221,7 +221,6 @@ export const pl: SiteText = {
     more: {
       eyebrow: "I cała reszta",
       title: "Drobiazgi, które robią różnicę",
-      all: "Wszystkie funkcje oraz aplikacje i urządzenia, z którymi działa",
       items: [
         {
           title: "Działa offline",

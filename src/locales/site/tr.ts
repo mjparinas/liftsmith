@@ -221,7 +221,6 @@ export const tr: SiteText = {
     more: {
       eyebrow: "Ve gerisi",
       title: "Toplandıkça fark yaratan küçük şeyler",
-      all: "Tüm özellikler ve birlikte çalıştığı uygulamalar ve cihazlar",
       items: [
         {
           title: "Çevrimdışı çalışır",

@@ -267,15 +267,6 @@ export function HomeView({ lang }: { lang: SiteLang }) {
               </div>
             </article>
           ))}
-          <div className="mx-auto max-w-6xl px-4 pt-2 pb-16">
-            <Link
-              href="/features/"
-              data-cta="home-all-features"
-              className="inline-flex min-h-11 items-center gap-1 font-semibold text-accent underline-offset-4 hover:underline"
-            >
-              {h.more.all} <span aria-hidden>→</span>
-            </Link>
-          </div>
         </section>
 
         {/* Mid-page call to action */}

@@ -221,7 +221,6 @@ export const pt: SiteText = {
     more: {
       eyebrow: "E mais",
       title: "Pequenos detalhes que fazem diferença",
-      all: "Todos os recursos, e os apps e aparelhos com que ele funciona",
       items: [
         {
           title: "Funciona offline",
