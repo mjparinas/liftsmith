@@ -125,7 +125,7 @@ export const en: SiteText = {
           title: "A plan for today, built from your last workouts",
           body: "{name} picks exercises your gym can do and your muscles are ready for, then sets every weight and rep from your history. A daily readiness score from recovery, missed reps and rep speed decides whether today is a push day, an easy day or business as usual, and it shows you why.",
           points: [
-            "Double progression on top of an RIR target",
+            "Add reps, then weight, while keeping a few good reps in reserve (RIR).",
             "4-week blocks that ease into a deload week",
             "Push, as planned, or go easy: you can always override",
           ],
@@ -240,7 +240,7 @@ export const en: SiteText = {
       perYear: "a year",
       perMonth: "a month",
       priceNote: "About {perMonth} a month, or {monthly} a month",
-      trialCta: "Start my {days}-day free trial in the browser",
+      trialCta: "Try Pro free for {days} days",
       coachLead: "Coach clients?",
       coachRest: "Your clients train free, and you see their workouts, send routines and leave notes with Pro.",
       coachCta: "Liftsmith for coaches",
