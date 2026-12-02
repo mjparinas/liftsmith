@@ -14,7 +14,6 @@ import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewTreeObserver;
 import android.widget.Button;
-import android.widget.ScrollView;
 import android.widget.TextView;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -55,7 +54,7 @@ public class WorkoutActivity extends Activity implements WatchHub.Listener {
     /** Finish before every set is logged asks for a second tap within FINISH_CONFIRM_MS, so a stray tap ends nothing. */
     private long finishArmed = 0;
     private static final long FINISH_CONFIRM_MS = 3000;
-    private ScrollView scroll;
+    private WorkoutScrollView scroll;
     private View adjust, weightRow, askBox;
     private final Button[] askButtons = new Button[3];
     /**
@@ -539,7 +538,7 @@ public class WorkoutActivity extends Activity implements WatchHub.Listener {
     private void showScrollBarIfNeeded() {
         if (scroll.canScrollVertically(1) || scroll.canScrollVertically(-1)) {
             scroll.setVerticalScrollBarEnabled(true);
-            scroll.awakenScrollBars();
+            scroll.showBar();
         }
     }
 }

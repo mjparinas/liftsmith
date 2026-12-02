@@ -1759,8 +1759,7 @@ export const pt: Partial<Record<Key, Message>> = {
 
 export const ko: Partial<Record<Key, Message>> = {
   "wn.c.wearScrollbar.title": "Wear OS 스크롤바",
-  "wn.c.wearScrollbar.body":
-    "Wear OS 워치의 오늘 운동이 화면보다 길면, 스크롤할 때 막대가 나타나 아래에 더 있다는 걸 알 수 있어요.",
+  "wn.c.wearScrollbar.body": "Wear OS 워치의 오늘 운동이 화면보다 길면, 스크롤할 때 막대가 나타나 아래에 더 있다는 걸 알 수 있어요.",
   "wn.c.figureAnatomy.title": "더 선명한 3D 피규어",
   "wn.c.figureAnatomy.body":
     "남녀 하는 법 피규어에 진짜 목과 더 부드러운 관절, 양쪽 모두 올바른 음영, 은은한 근육 윤곽이 들어갔어요. 무광 피부도 탁한 갈색이 아니라 자연스럽게 보여요.",

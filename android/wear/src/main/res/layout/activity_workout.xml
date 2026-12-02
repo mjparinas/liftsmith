@@ -2,7 +2,7 @@
 <!-- One column, centred, with room for a round screen's edge. Buttons are at least 52 dp tall (Wear's minimum is 48) and grow with the watch's font size. -->
 <!-- WO-V8: show the scrollbar when the user scrolls (Play Wear quality). fadeScrollbars=false keeps it
      visible while content can scroll, which picky reviewers expect; never set scrollbars to none. -->
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<com.getliftsmith.app.wear.WorkoutScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/scroll"
     android:focusable="true"
     android:focusableInTouchMode="true"
@@ -359,4 +359,4 @@
             android:textSize="12sp"
             android:visibility="gone" />
     </LinearLayout>
-</ScrollView>
+</com.getliftsmith.app.wear.WorkoutScrollView>
