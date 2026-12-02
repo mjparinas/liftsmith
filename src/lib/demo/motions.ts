@@ -42,6 +42,8 @@ export interface Motion {
   pose: (B: Body, d: number) => Pose;
   load: Load;
   hold?: Hold;
+  /** Dumbbells always run front to back (palms facing in, arms out wide), not along the arm. */
+  bellsFore?: boolean;
   stance?: number;
   grip?: number;
   props?: (B: Body) => Prop[];
@@ -612,6 +614,8 @@ function overhead(o: { load: Load; seated?: boolean; machine?: boolean; behind?:
         sh = torsoAt(B, hip, -3);
       }
       const r = reach(B) * 0.985;
+      // Keep the hands within the arm's reach of the shoulder at rest, so the shoulder never rides up to meet them.
+      const fitHand = (h: Vec, z: number) => within(V(sh[0], sh[1] - B.shDrop, B.shW), V(h[0], h[1], z), reach(B) * 0.975);
       if (o.load === "barbell" && o.behind) {
         // Behind the neck: the bar starts on the upper traps behind the neck, travels up behind the
         // head (which nods forward to let it by) and locks out over the back of the head.
@@ -623,14 +627,14 @@ function overhead(o: { load: Load; seated?: boolean; machine?: boolean; behind?:
         return { hip, sh, ankle, kneePole, bar: hand, hand, elbowPole: V(-0.15, -1, 1), headBlend: 1, headBack };
       }
       if (o.load === "barbell") {
-        const hand = V(sh[0] + 0.035 + 0.12 * (1 - Math.pow(s, 4)), sh[1] - 0.01 + r * s);
+        const hand = fitHand(V(sh[0] + 0.035 + 0.12 * (1 - Math.pow(s, 4)), sh[1] - 0.01 + r * s), 0.27);
         const headBack = -0.045 * Math.sin(Math.PI * clamp(s * 1.3, 0, 1));
         return { hip, sh, ankle, kneePole, bar: hand, hand, elbowPole: V(0.6, -1, 0), headBlend: 1, headBack };
       }
       // dumbbells and handles: from ear height out wide to overhead
       const z = lerp(B.shW + 0.12, B.shW - 0.03, s);
       const y = lerp(sh[1] + 0.06, sh[1] + Math.sqrt(Math.max(0.01, r * r - (z - B.shW) ** 2)) * 0.98, s);
-      return { hip, sh, ankle, kneePole, hand: V(sh[0] + 0.04, y, z), elbowPole: V(0, -1, 1), headBlend: 1 };
+      return { hip, sh, ankle, kneePole, hand: fitHand(V(sh[0] + 0.04, y, z), z), elbowPole: V(0, -1, 1), headBlend: 1 };
     },
     props: o.seated ? seatProps(-6) : undefined,
   };
@@ -662,7 +666,7 @@ function benchPress(o: { load: Load; incline?: number; grip?: number; close?: bo
         ankle: onFloor ? V(0.52, ANKLE_H, 0.22) : V(0.72, ANKLE_H, 0.3),
         kneePole: onFloor ? V(0.55, 1, 0.25) : V(0.3, 1, 0.3),
         headBlend: 0,
-        elbowPole: V(0, -1, o.close ? 0.15 : 0.6),
+        elbowPole: V(0, -1, o.close ? 0.4 : 0.6),
       };
       if (o.load === "barbell") return { ...pose, bar: p, hand: p };
       const z = lerp(0.15, 0.27, d);
@@ -739,8 +743,9 @@ function fly(o: {
 }): Motion {
   return {
     phases: o.first === "lower" ? TEMPO.lowerFirst("Open · 2s", "Squeeze · 1s", "Top", "Stretch") : TEMPO.liftFirst(),
-    load: o.load,
+    load: o.cable ? "none" : o.load,
     hold: o.oneArm ? "R" : undefined,
+    bellsFore: o.posture === "bent" || o.posture === "seatedBent",
     stance: o.posture === "standing" ? 0.14 : 0.25,
     pose(B, d) {
       let hip: Vec,
@@ -809,9 +814,18 @@ function fly(o: {
       if (o.posture === "seated" || o.posture === "facePad")
         p.push(...seatProps(o.posture === "facePad" ? 10 : -8, o.posture !== "facePad")(B));
       if (o.posture === "facePad") p.push(pad(V(0.3, 1.1), 0.6, 90 - 10, 0.3));
-      if (o.cable === "high") p.push(cable(V(-0.15, 1.5, -1.0), "handL"), cable(V(-0.15, 1.5, 1.0), "handR"));
-      if (o.cable === "side") p.push(cable(V(0.05, 0.12, -0.35), "handR"));
-      if (o.cable === "low") p.push(cable("ankleL", "handL"), cable("ankleR", "handR"));
+      if (o.cable) {
+        // a tower per working hand: upright, weight stack that rises as the hand pulls, a pulley and a handle in the hand
+        const tower = (z: number, y: number, hand: "handL" | "handR"): Prop[] => [
+          rail(V(-0.3, 1.15, z), 2.3, "y"),
+          { kind: "box", at: V(-0.45, 0.6, z), size: V(0.14, 0.5, 0.3), steel: true, rise: 0.35 },
+          cable(V(-0.3, y, z), hand),
+          { kind: "box", at: V(0, 0, 0), size: V(0.07, 0.07, 0.07), follow: hand, steel: true },
+        ];
+        const y = o.cable === "high" ? 2.0 : 0.2;
+        if (o.cable === "side") p.push(...tower(-0.6, y, "handR"));
+        else p.push(...tower(-1.0, y, "handL"), ...tower(1.0, y, "handR"));
+      }
       return p;
     },
   };
@@ -1370,7 +1384,12 @@ function facePull(): Motion {
       const near = V(sh[0] + 0.1, sh[1] + 0.17, B.shW + 0.06);
       return { hip, sh, hand: lerpV(far, near, d), elbowPole: V(-0.4, 0.6, 1), headBlend: 1 };
     },
-    props: () => [cable(V(1.25, 1.62), "hands")],
+    props: () => [
+      cable(V(1.25, 1.62), "hands"),
+      cable("hands", "handL"),
+      cable("hands", "handR"),
+      { kind: "box", at: V(0, 0, 0), size: V(0.05, 0.05, 0.05), follow: "hands", color: "#2a2f36" },
+    ],
   };
 }
 
@@ -6984,7 +7003,8 @@ const MOTIONS: Record<string, () => Motion> = {
   "db-incline-press": () => benchPress({ load: "dumbbell", incline: 30 }),
   "db-fly": () => fly({ posture: "supine", from: 6, to: 78, load: "dumbbell", first: "lower" }),
   "machine-chest-press": () => onMachine(machinePress(), (B, p, sgn) => V(p.sh[0] - 0.15, p.sh[1] + 0.75, sgn * 0.32)),
-  "pec-deck": () => fly({ posture: "seated", from: 82, to: 10, load: "handle", first: "lift" }),
+  "pec-deck": () =>
+    onMachine(fly({ posture: "seated", from: 82, to: 10, load: "handle", first: "lift" }), (B, p, sgn) => V(p.sh[0] + 0.05, p.sh[1] - 0.05, sgn * (B.shW + 0.3))),
   "cable-fly": () => fly({ posture: "standing", from: 78, to: 8, load: "handle", first: "lift", cable: "high" }),
   "push-up": () => pushUp({}),
   "incline-push-up": () => pushUp({ hands: 0.45 }),
@@ -7002,7 +7022,8 @@ const MOTIONS: Record<string, () => Motion> = {
   "cable-lateral-raise": () => fly({ posture: "standing", from: 8, to: 84, load: "handle", first: "lift", cable: "side", oneArm: true }),
   "band-lateral-raise": () => fly({ posture: "standing", from: 8, to: 82, load: "none", first: "lift", cable: "low" }),
   "rear-delt-fly": () => fly({ posture: "bent", from: 5, to: 80, load: "dumbbell", first: "lift" }),
-  "reverse-pec-deck": () => fly({ posture: "facePad", from: 12, to: 88, load: "handle", first: "lift" }),
+  "reverse-pec-deck": () =>
+    onMachine(fly({ posture: "facePad", from: 12, to: 88, load: "handle", first: "lift" }), (B, p, sgn) => V(p.sh[0] + 0.05, p.sh[1] - 0.05, sgn * (B.shW + 0.3))),
   "face-pull": facePull,
   "band-pull-apart": () => ({
     ...fly({ posture: "standing", from: 10, to: 86, load: "none", first: "lift" }),
@@ -7539,8 +7560,10 @@ const MOTIONS: Record<string, () => Motion> = {
   "prone-w-raise": superman,
   "prone-y-raise": superman,
   "incline-t-raise": () => fly({ posture: "facePad", from: 12, to: 88, load: "dumbbell", first: "lift" }),
-  "single-arm-pec-deck": () => fly({ posture: "seated", from: 82, to: 10, load: "handle", first: "lift" }),
-  "single-arm-reverse-pec-deck": () => fly({ posture: "facePad", from: 12, to: 88, load: "handle", first: "lift" }),
+  "single-arm-pec-deck": () =>
+    onMachine(fly({ posture: "seated", from: 82, to: 10, load: "handle", first: "lift" }), (B, p, sgn) => V(p.sh[0] + 0.05, p.sh[1] - 0.05, sgn * (B.shW + 0.3))),
+  "single-arm-reverse-pec-deck": () =>
+    onMachine(fly({ posture: "facePad", from: 12, to: 88, load: "handle", first: "lift" }), (B, p, sgn) => V(p.sh[0] + 0.05, p.sh[1] - 0.05, sgn * (B.shW + 0.3))),
   "deficit-pike-push-up": () => pikePushUp({ deficit: 0.15 }),
   "med-ball-push-up": () => pushUp({ width: 0.08, close: true, ball: true }),
   "med-ball-chest-pass": chestPass,
