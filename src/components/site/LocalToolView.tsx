@@ -4,13 +4,20 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { BodyFatCalculator } from "@/components/site/BodyFatCalculator";
 import { DotsCalculator } from "@/components/site/DotsCalculator";
+import { FfmiCalculator } from "@/components/site/FfmiCalculator";
 import { generatorProps } from "@/components/site/generatorProps";
+import { HeartRateZoneCalculator } from "@/components/site/HeartRateZoneCalculator";
+import { IntervalTimer } from "@/components/site/IntervalTimer";
 import { MacroCalculator } from "@/components/site/MacroCalculator";
 import { OneRmCalculator } from "@/components/site/OneRmCalculator";
 import { PlateCalculator } from "@/components/site/PlateCalculator";
+import { RpeChart } from "@/components/site/RpeChart";
+import { StrengthStandards } from "@/components/site/StrengthStandards";
 import { TdeeCalculator } from "@/components/site/TdeeCalculator";
 import { ToolPage } from "@/components/site/ToolPage";
+import { TrainingMaxCalculator } from "@/components/site/TrainingMaxCalculator";
 import { WarmupCalculator } from "@/components/site/WarmupCalculator";
 import { WilksCalculator } from "@/components/site/WilksCalculator";
 import { WorkoutGenerator } from "@/components/site/WorkoutGenerator";
@@ -53,6 +60,20 @@ function calculator(lang: GuideLang, slug: LocalToolSlug) {
       return <DotsCalculator t={tools[slug].ui} />;
     case "workout-generator":
       return <WorkoutGenerator {...generatorProps(lang)} />;
+    case "rpe-chart":
+      return <RpeChart t={tools[slug].ui} />;
+    case "strength-standards":
+      return <StrengthStandards t={tools[slug].ui} />;
+    case "body-fat-calculator":
+      return <BodyFatCalculator t={tools[slug].ui} />;
+    case "ffmi-calculator":
+      return <FfmiCalculator t={tools[slug].ui} />;
+    case "heart-rate-zone-calculator":
+      return <HeartRateZoneCalculator t={tools[slug].ui} />;
+    case "interval-timer":
+      return <IntervalTimer t={tools[slug].ui} />;
+    case "training-max-calculator":
+      return <TrainingMaxCalculator t={tools[slug].ui} />;
   }
 }
 

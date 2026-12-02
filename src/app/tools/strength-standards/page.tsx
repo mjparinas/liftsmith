@@ -10,12 +10,14 @@ export const metadata: Metadata = pageMeta({
   description:
     "See how your bench, squat, deadlift, press or row compares with trained lifters of your body weight, age and sex, from any set you've done.",
   path: "/tools/strength-standards/",
+  translated: true,
 });
 
 export default function StrengthStandardsPage() {
   return (
     <ToolPage
       slug="strength-standards"
+      translated
       name="Strength standards"
       intro="How strong am I? Enter a recent set of a big lift and see where it stands against trained lifters like you: same body weight, adjusted for age and sex."
       sticky="Track your strength score"

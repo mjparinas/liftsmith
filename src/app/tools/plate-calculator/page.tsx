@@ -4,11 +4,13 @@ import Link from "next/link";
 import { EmbedCode } from "@/components/site/EmbedCode";
 import { PlateCalculator } from "@/components/site/PlateCalculator";
 import { Crumbs, CtaBanner, CtaInline, JsonLd, SitePage } from "@/components/site/SiteChrome";
+import { ToolGuideBlocks } from "@/components/site/ToolPage";
 import { BRAND } from "@/lib/brand";
 import { embedFor } from "@/lib/embeds";
 import { pageMeta } from "@/lib/pageMeta";
 import { KG_BAR, LB_BAR, plateChart, plateQuestions } from "@/lib/plateChart";
 import { SITE_URL } from "@/lib/site";
+import { toolGuide } from "@/locales/site/tools/guides";
 
 export const metadata: Metadata = pageMeta({
   title: "Plate calculator: plates per side for any weight (lb and kg)",
@@ -56,6 +58,7 @@ const jsonLd = [
 ];
 
 export default function PlatePage() {
+  const guide = toolGuide("en", "plate-calculator");
   return (
     <SitePage kind="tool" sticky="Plates drawn for every set" path="/tools/plate-calculator/">
       <JsonLd data={jsonLd} />
@@ -73,6 +76,7 @@ export default function PlatePage() {
         body={`${BRAND.name} draws the plates for every set and shows what to change for the next one while you rest.`}
         button="Try it free"
       />
+      {guide ? <ToolGuideBlocks guide={guide} /> : null}
       <section className="mt-10 max-w-3xl">
         <h2 className="text-2xl font-bold tracking-tight">Plates per side chart</h2>
         <p className="mt-2 text-muted">

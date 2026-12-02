@@ -5,18 +5,34 @@
 import { useState } from "react";
 
 import { hrZones, tanakaMax } from "@/lib/calculators";
+import { fill } from "@/lib/siteLang";
+import type { HrZoneUi } from "@/locales/site/tools/types";
 
 import { Choice, NumBox } from "./NumBox";
 
-const ZONES = [
-  ["Recovery", "Warm-ups, cool-downs and walking between sets."],
-  ["Endurance", "Easy cardio you could talk through, which builds the base for recovering between sets."],
-  ["Tempo", "Steady cardio that feels like work."],
-  ["Threshold", "Hard intervals and circuits."],
-  ["Maximum", "All-out efforts, a minute or two at most."],
-] as const;
+/** The calculator's words in English; translated pages pass their own (src/locales/site/tools/). */
+export const HRZONE_EN: HrZoneUi = {
+  age: "Age",
+  max: "Maximum heart rate (bpm)",
+  estimated: "Estimated from age: 208 − 0.7 × {age} = {max}.",
+  own: "Your own number.",
+  useEstimate: "Use the estimate",
+  method: "Method",
+  ofMax: "% of max",
+  reserve: "Heart rate reserve",
+  resting: "Resting heart rate (bpm)",
+  zone: "Zone {n} · {name}",
+  underZone2: "Between heavy sets, start the next one once you're back under about {bpm} bpm, the top of zone 2.",
+  zones: [
+    ["Recovery", "Warm-ups, cool-downs and walking between sets."],
+    ["Endurance", "Easy cardio you could talk through, which builds the base for recovering between sets."],
+    ["Tempo", "Steady cardio that feels like work."],
+    ["Threshold", "Hard intervals and circuits."],
+    ["Maximum", "All-out efforts, a minute or two at most."],
+  ],
+};
 
-export function HeartRateZoneCalculator() {
+export function HeartRateZoneCalculator({ t = HRZONE_EN }: { t?: HrZoneUi }) {
   const [age, setAge] = useState(35);
   const [ownMax, setOwnMax] = useState<number | null>(null);
   const [resting, setResting] = useState(60);
@@ -26,12 +42,12 @@ export function HeartRateZoneCalculator() {
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2 [&>*]:min-w-0">
       <div className="card space-y-5 p-5">
-        <NumBox id="age" label="Age" value={age} onChange={setAge} step={1} min={10} max={100} />
+        <NumBox id="age" label={t.age} value={age} onChange={setAge} step={1} min={10} max={100} />
         <div>
           <NumBox
             key={ownMax === null ? `est-${age}` : "own"}
             id="max"
-            label="Maximum heart rate (bpm)"
+            label={t.max}
             value={max}
             onChange={setOwnMax}
             step={1}
@@ -39,25 +55,25 @@ export function HeartRateZoneCalculator() {
             max={230}
           />
           <p className="mt-1 text-sm text-muted">
-            {ownMax === null ? `Estimated from age: 208 − 0.7 × ${age} = ${max}.` : "Your own number."}{" "}
+            {ownMax === null ? fill(t.estimated, { age: String(age), max: String(max) }) : t.own}{" "}
             {ownMax !== null && (
               <button type="button" className="press min-h-11 text-accent underline underline-offset-2" onClick={() => setOwnMax(null)}>
-                Use the estimate
+                {t.useEstimate}
               </button>
             )}
           </p>
         </div>
         <Choice
-          label="Method"
+          label={t.method}
           value={method}
           options={[
-            ["max", "% of max"],
-            ["reserve", "Heart rate reserve"],
+            ["max", t.ofMax],
+            ["reserve", t.reserve],
           ]}
           onChange={setMethod}
         />
         {method === "reserve" && (
-          <NumBox id="rest" label="Resting heart rate (bpm)" value={resting} onChange={setResting} step={1} min={30} max={110} />
+          <NumBox id="rest" label={t.resting} value={resting} onChange={setResting} step={1} min={30} max={110} />
         )}
       </div>
       <div className="card p-5" aria-live="polite">
@@ -72,20 +88,18 @@ export function HeartRateZoneCalculator() {
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                   <span className="font-semibold">
-                    Zone {z.zone} · {ZONES[z.zone - 1][0]}
+                    {fill(t.zone, { n: String(z.zone), name: t.zones[z.zone - 1]![0] })}
                   </span>
                   <span className="num font-semibold">
                     {z.low}–{z.high} bpm
                   </span>
                 </div>
-                <p className="text-sm text-muted">{ZONES[z.zone - 1][1]}</p>
+                <p className="text-sm text-muted">{t.zones[z.zone - 1]![1]}</p>
               </div>
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-sm">
-          Between heavy sets, start the next one once you&apos;re back under about {zones[1]!.high} bpm, the top of zone 2.
-        </p>
+        <p className="mt-3 text-sm">{fill(t.underZone2, { bpm: String(zones[1]!.high) })}</p>
       </div>
     </div>
   );

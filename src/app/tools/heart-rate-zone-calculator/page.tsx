@@ -10,12 +10,14 @@ export const metadata: Metadata = pageMeta({
   description:
     "Work out your maximum heart rate from your age and your five training zones, as a share of max or of heart rate reserve with your resting heart rate.",
   path: "/tools/heart-rate-zone-calculator/",
+  translated: true,
 });
 
 export default function HrZonesPage() {
   return (
     <ToolPage
       slug="heart-rate-zone-calculator"
+      translated
       name="Heart rate zone calculator"
       intro="Your maximum heart rate and five training zones, from your age or your own maximum, with heart rate reserve if you know your resting heart rate."
       sticky="Heart rate on every set"

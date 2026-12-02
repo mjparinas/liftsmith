@@ -7,10 +7,32 @@ import { BRAND } from "@/lib/brand";
 import { embedFor } from "@/lib/embeds";
 import { SITE_URL } from "@/lib/site";
 import { localPath, type SiteLang } from "@/lib/siteLang";
+import { toolGuide, type ToolGuide } from "@/locales/site/tools/guides";
 import type { ToolFrameText } from "@/locales/site/tools/types";
 
 import { EmbedCode } from "./EmbedCode";
 import { Crumbs, CtaBanner, CtaInline, JsonLd, SitePage } from "./SiteChrome";
+
+/** Worked examples under the calculator: how to read a result, with an optional source link. */
+export function ToolGuideBlocks({ guide }: { guide: ToolGuide }) {
+  return (
+    <div className="mt-10 max-w-3xl space-y-8 leading-relaxed">
+      {guide.map(([heading, paragraph, source]) => (
+        <section key={heading}>
+          <h2 className="text-2xl font-bold tracking-tight">{heading}</h2>
+          <p className="mt-3 text-muted">{paragraph}</p>
+          {source ? (
+            <p className="mt-2 text-sm text-muted">
+              <a href={source.href} className="text-accent underline underline-offset-2" rel="noopener noreferrer">
+                {source.label}
+              </a>
+            </p>
+          ) : null}
+        </section>
+      ))}
+    </div>
+  );
+}
 
 export interface ToolPageProps {
   /** The tool's slug under /tools/, also used in each call to action's data-cta. */
@@ -39,6 +61,7 @@ export function ToolPage(p: ToolPageProps) {
   const short = p.slug.replace(/-calculator$/, "");
   const lang = p.lang ?? "en";
   const f = p.frame ?? FRAME_EN;
+  const guide = toolGuide(lang, p.slug);
   // The embed code and the frame it makes are English; translated pages leave it out.
   const embed = lang === "en" ? embedFor(p.slug) : undefined;
   const path = `/tools/${p.slug}/`;
@@ -69,6 +92,7 @@ export function ToolPage(p: ToolPageProps) {
       <div className="mt-8">{p.children}</div>
       <CtaInline cta={`tool-${short}-mid`} title={p.mid.title} body={p.mid.body} button={p.mid.button} />
       {p.more ? <div className="mt-10 max-w-3xl space-y-4 leading-relaxed">{p.more}</div> : null}
+      {guide ? <ToolGuideBlocks guide={guide} /> : null}
       <section className="mt-10">
         <h2 className="text-2xl font-bold tracking-tight">{f.questions}</h2>
         <dl className="mt-4 space-y-5">

@@ -17,18 +17,37 @@ import {
   type IntervalState,
 } from "@/lib/intervals";
 import { sound } from "@/lib/juice";
+import { fill } from "@/lib/siteLang";
+import type { IntervalUi } from "@/locales/site/tools/types";
 
 import { Choice, NumBox } from "./NumBox";
-
-const NAME: Record<IntervalMode, string> = { emom: "EMOM", tabata: "Tabata", custom: "Your own" };
-const PHASE = { ready: "Get ready", work: "Work", rest: "Rest", done: "Done" } as const;
 
 const clock = (ms: number) => {
   const s = Math.ceil(ms / 1000);
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 };
 
-export function IntervalTimer() {
+/** The calculator's words in English; translated pages pass their own (src/locales/site/tools/). */
+export const INTERVAL_EN: IntervalUi = {
+  kind: "Kind",
+  modes: { emom: "EMOM", tabata: "Tabata", custom: "Your own" },
+  every: "Every (seconds)",
+  work: "Work (seconds)",
+  rest: "Rest (seconds)",
+  rounds: "Rounds",
+  total: "Total {time}, with a 5-second count-in.",
+  phases: { ready: "Get ready", work: "Work", rest: "Rest", done: "Done" },
+  waiting: "Ready when you are",
+  roundOf: "Round {round} of {of}",
+  workRound: "Work, round {round} of {of}",
+  start: "Start",
+  pause: "Pause",
+  resume: "Resume",
+  reset: "Reset",
+  again: "Start again",
+};
+
+export function IntervalTimer({ t = INTERVAL_EN }: { t?: IntervalUi }) {
   const [mode, setMode] = useState<IntervalMode>("emom");
   const [plans, setPlans] = useState(PRESETS);
   const [run, setRun] = useState<{ startedAt: number; pausedAt?: number } | null>(null);
@@ -50,7 +69,11 @@ export function IntervalTimer() {
         if (next.phase === "work") sound.restEnd();
         else if (next.phase === "rest") sound.log();
         else if (next.phase === "done") sound.fanfare();
-        setSaid(next.phase === "work" ? `Work, round ${next.round} of ${plan.rounds}` : PHASE[next.phase]);
+        setSaid(
+          next.phase === "work"
+            ? fill(t.workRound, { round: String(next.round), of: String(plan.rounds) })
+            : t.phases[next.phase],
+        );
       } else if (next.left > 0 && next.left <= 3000 && count.current !== Math.ceil(next.left / 1000)) {
         count.current = Math.ceil(next.left / 1000);
         sound.countdown();
@@ -59,7 +82,7 @@ export function IntervalTimer() {
       setNow(at);
     }, 200);
     return () => clearInterval(id);
-  }, [running, run, plan]);
+  }, [running, run, plan, t]);
 
   const set = (patch: Partial<IntervalPlan>) => setPlans((p) => ({ ...p, [mode]: clampPlan({ ...p[mode], ...patch }) }));
   const start = () => {
@@ -82,11 +105,16 @@ export function IntervalTimer() {
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2 [&>*]:min-w-0">
       <div className="card space-y-5 p-5">
-        <Choice label="Kind" value={mode} options={INTERVAL_MODES.map((m) => [m, NAME[m]] as const)} onChange={(m) => !run && setMode(m)} />
+        <Choice
+          label={t.kind}
+          value={mode}
+          options={INTERVAL_MODES.map((m) => [m, t.modes[m]] as const)}
+          onChange={(m) => !run && setMode(m)}
+        />
         <NumBox
           key={`${mode}-w`}
           id="work"
-          label={mode === "emom" ? "Every (seconds)" : "Work (seconds)"}
+          label={mode === "emom" ? t.every : t.work}
           value={plan.work}
           onChange={(n) => set({ work: n })}
           step={1}
@@ -97,7 +125,7 @@ export function IntervalTimer() {
           <NumBox
             key={`${mode}-r`}
             id="rest"
-            label="Rest (seconds)"
+            label={t.rest}
             value={plan.rest}
             onChange={(n) => set({ rest: n })}
             step={1}
@@ -108,21 +136,21 @@ export function IntervalTimer() {
         <NumBox
           key={`${mode}-n`}
           id="rounds"
-          label="Rounds"
+          label={t.rounds}
           value={plan.rounds}
           onChange={(n) => set({ rounds: n })}
           step={1}
           min={1}
           max={99}
         />
-        <p className="text-sm text-muted">Total {clock(totalSeconds(plan) * 1000)}, with a 5-second count-in.</p>
+        <p className="text-sm text-muted">{fill(t.total, { time: clock(totalSeconds(plan) * 1000) })}</p>
       </div>
       <div className="card flex flex-col items-center justify-center p-5 text-center">
         <div role="timer" aria-label="Interval timer">
-          <p className="font-semibold text-muted">{st ? PHASE[st.phase] : "Ready when you are"}</p>
+          <p className="font-semibold text-muted">{st ? t.phases[st.phase] : t.waiting}</p>
           <p className="display text-7xl font-extrabold">{clock(st ? st.left : plan.work * 1000)}</p>
           <p className="num text-muted">
-            Round {Math.max(1, st?.round ?? 1)} of {plan.rounds}
+            {fill(t.roundOf, { round: String(Math.max(1, st?.round ?? 1)), of: String(plan.rounds) })}
           </p>
         </div>
         <p className="sr-only" aria-live="polite">
@@ -131,13 +159,13 @@ export function IntervalTimer() {
         <div className="mt-5 flex flex-wrap justify-center gap-3">
           {!run ? (
             <button type="button" className={btn} onClick={start}>
-              Start
+              {t.start}
             </button>
           ) : (
             <>
               {st?.phase !== "done" && (
                 <button type="button" className={btn} onClick={toggle}>
-                  {run.pausedAt === undefined ? "Pause" : "Resume"}
+                  {run.pausedAt === undefined ? t.pause : t.resume}
                 </button>
               )}
               <button
@@ -145,7 +173,7 @@ export function IntervalTimer() {
                 className="press min-h-12 rounded-2xl border border-line px-5 font-semibold"
                 onClick={() => setRun(null)}
               >
-                {st?.phase === "done" ? "Start again" : "Reset"}
+                {st?.phase === "done" ? t.again : t.reset}
               </button>
             </>
           )}
