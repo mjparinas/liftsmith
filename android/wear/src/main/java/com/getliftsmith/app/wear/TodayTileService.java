@@ -39,21 +39,32 @@ public class TodayTileService extends TileService {
 
     @Override
     protected ListenableFuture<TileBuilders.Tile> onTileRequest(RequestBuilders.TileRequest request) {
-        long now = System.currentTimeMillis();
-        LayoutElementBuilders.LayoutElement layout = layout(this, request.getDeviceConfiguration(), TodayStore.load(this), now);
-        TileBuilders.Tile tile = new TileBuilders.Tile.Builder()
-            .setResourcesVersion(RESOURCES)
-            // Once at midnight, so yesterday's plan never shows as today's.
-            .setFreshnessIntervalMillis(TodayState.untilMidnight(now))
-            .setTileTimeline(TimelineBuilders.Timeline.fromLayoutElement(layout))
-            .build();
-        return CallbackToFutureAdapter.getFuture((c) -> c.set(tile));
+        // Never throw out of a tile request: a crash here makes Play say the tile feature is missing.
+        return CallbackToFutureAdapter.getFuture((c) -> {
+            try {
+                long now = System.currentTimeMillis();
+                LayoutElementBuilders.LayoutElement layout =
+                    layout(this, request.getDeviceConfiguration(), TodayStore.load(this), now);
+                TileBuilders.Tile tile = new TileBuilders.Tile.Builder()
+                    .setResourcesVersion(RESOURCES)
+                    // Once at midnight, so yesterday's plan never shows as today's.
+                    .setFreshnessIntervalMillis(TodayState.untilMidnight(now))
+                    .setTileTimeline(TimelineBuilders.Timeline.fromLayoutElement(layout))
+                    .build();
+                c.set(tile);
+            } catch (Exception e) {
+                c.setException(e);
+            }
+            return "TodayTile";
+        });
     }
 
     @Override
     protected ListenableFuture<ResourceBuilders.Resources> onTileResourcesRequest(RequestBuilders.ResourcesRequest request) {
-        ResourceBuilders.Resources r = new ResourceBuilders.Resources.Builder().setVersion(RESOURCES).build();
-        return CallbackToFutureAdapter.getFuture((c) -> c.set(r));
+        return CallbackToFutureAdapter.getFuture((c) -> {
+            c.set(new ResourceBuilders.Resources.Builder().setVersion(RESOURCES).build());
+            return "TodayTileResources";
+        });
     }
 
     static LayoutElementBuilders.LayoutElement layout(Context context, DeviceParameters device, TodayState t, long now) {

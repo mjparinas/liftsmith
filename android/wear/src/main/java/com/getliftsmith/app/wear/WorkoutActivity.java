@@ -12,7 +12,9 @@ import android.view.InputDevice;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
+import android.view.ViewTreeObserver;
 import android.widget.Button;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -53,7 +55,8 @@ public class WorkoutActivity extends Activity implements WatchHub.Listener {
     /** Finish before every set is logged asks for a second tap within FINISH_CONFIRM_MS, so a stray tap ends nothing. */
     private long finishArmed = 0;
     private static final long FINISH_CONFIRM_MS = 3000;
-    private View scroll, adjust, weightRow, askBox;
+    private ScrollView scroll;
+    private View adjust, weightRow, askBox;
     private final Button[] askButtons = new Button[3];
     /**
      * The set as changed on the watch (watch-apps.md "Adjust and rate a set"): for the set named `editKey`, the
@@ -114,6 +117,13 @@ public class WorkoutActivity extends Activity implements WatchHub.Listener {
         });
         note = findViewById(R.id.note);
         scroll = findViewById(R.id.scroll);
+        // WO-V8: show the position scrollbar as soon as the screen is taller than the round face.
+        scroll.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+            @Override
+            public void onGlobalLayout() {
+                showScrollBarIfNeeded();
+            }
+        });
         adjust = findViewById(R.id.adjust);
         weightRow = findViewById(R.id.weightRow);
         weight = findViewById(R.id.weight);
@@ -520,6 +530,16 @@ public class WorkoutActivity extends Activity implements WatchHub.Listener {
         if (asking) {
             askQ.setText(s.ask.question);
             for (int k = 0; k < 3; k++) askButtons[k].setText(s.ask.answers[k]);
+        }
+        // Buttons coming and going change the height: re-check the scrollbar after the next layout.
+        scroll.post(this::showScrollBarIfNeeded);
+    }
+
+    /** Show the vertical scrollbar when the workout screen is taller than the round face (WO-V8). */
+    private void showScrollBarIfNeeded() {
+        if (scroll.canScrollVertically(1) || scroll.canScrollVertically(-1)) {
+            scroll.setVerticalScrollBarEnabled(true);
+            scroll.awakenScrollBars();
         }
     }
 }
