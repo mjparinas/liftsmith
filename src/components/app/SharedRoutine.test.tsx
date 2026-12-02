@@ -33,8 +33,8 @@ async function onboard(user: ReturnType<typeof userEvent.setup>, gym = /Commerci
   await screen.findByText("What are you training for?");
   await user.click(screen.getByRole("button", { name: "Continue" }));
   await user.click(screen.getByRole("button", { name: gym }));
-  for (let i = 0; i < 3; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
-  await user.click(screen.getByRole("button", { name: "Save" }));
+  for (let i = 0; i < 2; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
+  await user.click(screen.getByRole("button", { name: "Start training" }));
   await screen.findByText("Today's workout");
 }
 

@@ -31,8 +31,8 @@ async function openGym(user: ReturnType<typeof userEvent.setup>) {
   await screen.findByText("What are you training for?");
   await user.click(screen.getByRole("button", { name: "Continue" }));
   await user.click(screen.getByRole("button", { name: /Dumbbells only/ }));
-  for (let i = 0; i < 3; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
-  await user.click(screen.getByRole("button", { name: "Save" }));
+  for (let i = 0; i < 2; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
+  await user.click(screen.getByRole("button", { name: "Start training" }));
   await screen.findByText("Today's workout");
   location.hash = "#/gym";
   await screen.findByText("Dumbbells (kg, each)");

@@ -142,14 +142,15 @@ export function Welcome({
           onCoach(c);
         }}
       />
-      <Sheet open={signIn} onClose={() => setSignIn(false)} title={t("account.signIn")}>
+      <Sheet open={signIn} onClose={() => setSignIn(false)} title={t("account.signInOrCreate")}>
         {restoring === "busy" ? (
           <p role="status" className="py-6 text-center text-muted">
             {t("setup.welcome.restoring")}
           </p>
         ) : (
           <>
-            <p className="mb-4 text-sm text-muted">{t("account.lead")}</p>
+            <p className="mb-2 text-sm text-muted">{t("account.lead")}</p>
+            <p className="mb-4 text-sm text-muted">{t("account.newHere")}</p>
             {restoring === "failed" && (
               <p role="alert" className="mb-3 text-sm text-warn">
                 {t("account.syncError")}

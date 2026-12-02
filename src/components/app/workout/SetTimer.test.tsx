@@ -128,8 +128,8 @@ describe("the set timer in a workout", () => {
     await screen.findByText("What are you training for?");
     await user.click(screen.getByRole("button", { name: "Continue" }));
     await user.click(screen.getByRole("button", { name: /Commercial gym/ }));
-    for (let i = 0; i < 3; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
-    await user.click(screen.getByRole("button", { name: "Save" }));
+    for (let i = 0; i < 2; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
+    await user.click(screen.getByRole("button", { name: "Start training" }));
     await screen.findByText("Today's workout");
     const p = useApp.getState().preview!;
     const hold = {

@@ -88,7 +88,7 @@ describe("a coach's invite on a new install", () => {
     expect(await screen.findByRole("heading", { name: "Where do you train?" })).toBeInTheDocument();
     await u.click(screen.getByRole("button", { name: "Continue" }));
     expect(screen.getByRole("button", { name: "4" })).toHaveAttribute("aria-pressed", "true");
-    await u.click(screen.getByRole("button", { name: "Save" }));
+    await u.click(screen.getByRole("button", { name: "Start training" }));
     await waitFor(() => expect(useApp.getState().profile.onboarded).toBe(true));
     const p = useApp.getState().profile;
     expect(p).toMatchObject({ name: "Alex", goal: "strength", experience: "new", daysPerWeek: 4 });
@@ -129,7 +129,8 @@ describe("a coach signing up from the coaches page", () => {
     const steps = [];
     while (!useApp.getState().profile.onboarded) {
       steps.push(screen.getAllByRole("heading")[0]!.textContent);
-      const next = screen.queryByRole("button", { name: "Continue" }) ?? screen.getByRole("button", { name: /Save|Finish|Done/ });
+      const next =
+        screen.queryByRole("button", { name: "Continue" }) ?? screen.getByRole("button", { name: /Start training|Save|Finish|Done/ });
       await u.click(next);
       if (steps.length > 6) throw new Error(`stuck: ${steps.join(" / ")}`);
     }

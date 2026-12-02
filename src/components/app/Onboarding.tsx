@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { Info } from "@/components/Info";
 import { SCREEN_TITLE } from "@/components/titles";
-import { analyticsOn, setAnalytics, track } from "@/lib/analytics";
+import { track } from "@/lib/analytics";
 import { markSeen } from "@/lib/appNews";
 import { readAccount } from "@/lib/auth";
 import { useBack } from "@/lib/back";
@@ -12,19 +12,17 @@ import { billingLive, useBilling, webBilling } from "@/lib/billing";
 import { BRAND } from "@/lib/brand";
 import { coachSignup, isCoachSignupHash, isTeamCode, pendingCoach, saveCoachSignup, savePendingCoach } from "@/lib/coachInvite";
 import { savePicked } from "@/lib/coachMode";
-import { PRESETS, type GymPreset } from "@/lib/defaults";
+import { PRESETS, unitFromLocale, type GymPreset } from "@/lib/defaults";
 import { estimate } from "@/lib/e1rm";
 import { flag } from "@/lib/flags";
 import { markAdded, placeKit } from "@/lib/gymDirectory";
 import { gymName } from "@/lib/gymNames";
 import { decodeGym, type GymKit } from "@/lib/gymShare";
 import { connectHealth, healthAvailable, readBodyStats, readHints } from "@/lib/health";
-import { connectHeartRate, HrError, hrMessage, hrSupported } from "@/lib/heartRate";
 import { t } from "@/lib/i18n";
 import { haptic } from "@/lib/juice";
 import { KNOWN_LIFTS } from "@/lib/progression";
 import { keepStorage } from "@/lib/saving";
-import { notifyPermission } from "@/lib/sessionNotify";
 import { useApp } from "@/lib/store";
 import { tooYoung } from "@/lib/teen";
 import { declineTrial, startTrial } from "@/lib/trial";
@@ -33,12 +31,11 @@ import { fromKg, toKg } from "@/lib/units";
 import { firstReveal } from "@/lib/unlocks";
 
 import { CoachJoin } from "./CoachJoin";
-import { Mascot } from "./Mascot";
 import { NearbyGyms } from "./NearbyGyms";
 import { Plans, ProFeatures } from "./Pro";
 import { go } from "./router";
 import { SaveStep } from "./Saving";
-import { BumpField, Button, InlineSwitch } from "./ui";
+import { BumpField, Button } from "./ui";
 import { Welcome } from "./Welcome";
 
 function Tile({ title, blurb, active, onClick }: { title: string; blurb?: string; active: boolean; onClick: () => void }) {
@@ -50,10 +47,10 @@ function Tile({ title, blurb, active, onClick }: { title: string; blurb?: string
         haptic("tick");
         onClick();
       }}
-      className={`press relative w-full rounded-2xl border p-4 text-left ${active ? "border-accent/70 bg-accent/12 shadow-[0_0_0_3px_rgb(76_141_255/0.14),0_10px_30px_-14px_rgb(76_141_255/0.7)]" : "border-line bg-surface hover:border-accent/30"}`}
+      className={`press relative flex w-full flex-col justify-start rounded-2xl border p-4 text-left ${active ? "border-accent/70 bg-accent/12 shadow-[0_0_0_3px_rgb(76_141_255/0.14),0_10px_30px_-14px_rgb(76_141_255/0.7)]" : "border-line bg-surface hover:border-accent/30"}`}
     >
       {active && (
-        <span className="btn-primary absolute right-3 top-3 grid h-5 w-5 place-items-center rounded-full" aria-hidden>
+        <span className="absolute right-3 top-3 grid h-5 w-5 place-items-center rounded-full border border-accent/70 bg-accent/20 text-accent" aria-hidden>
           <svg
             width="12"
             height="12"
@@ -134,24 +131,24 @@ const LEVELS: { id: Experience; title: string; blurb: string }[] = [
   },
 ];
 
-type StepId = "goal" | "gym" | "days" | "zone" | "save" | "pro" | "coach";
+type StepId = "goal" | "gym" | "days" | "save" | "pro" | "coach";
 const STEP_NAMES: Record<StepId, string> = {
   goal: "Goal and experience",
   gym: "Gym and units",
   days: "Days and body weight",
-  zone: "Notifications and heart rate",
   save: "Save your progress",
   pro: "Pro trial offer",
   coach: "Coach invite",
 };
-const FULL: StepId[] = ["goal", "gym", "days", "zone", "save", "pro"];
+// Three focused questions, then an optional save/payoff and optional Pro offer. Notifications, heart rate and
+// usage stats wait until Start workout or Settings (setup-wizard.md, Melvin 2026-12-01).
+const FULL: StepId[] = ["goal", "gym", "days", "save", "pro"];
 // Invited by a coach and signed in (trainer mode, 2026-11-12): agree to share, then only the gym and the body. The coach's
 // starting setup answers the goal, experience and days; signing in already saves the workouts; and a client doesn't
 // need Pro, so there's no trial offer. Everything skipped can be changed later in Settings.
 const COACH: StepId[] = ["coach", "gym", "days"];
-// Signing up as a coach from the website's coaches page, signed in (2026-11-12): the usual questions for their own
-// training, minus "Save your progress" (the account already does), then the coaching screen.
-const COACHING = (steps: StepId[]) => steps.filter((s) => s !== "save");
+// Already signed in (coach signup, or signed in on Welcome to an empty account): skip "Save your progress".
+const WITHOUT_SAVE = (steps: StepId[]) => steps.filter((s) => s !== "save");
 
 const KNOWN = [
   {
@@ -203,7 +200,7 @@ export function Onboarding({ rerun = false }: { rerun?: boolean }) {
   // Until then there's nothing to buy, so no priced offer is shown (store review, AGENTS.md "Money").
   // The web app sells Pro too (Stripe), but only to a signed-in account, so its setup doesn't end on the offer: the
   // Pro tags and the paywall carry it there (money.md, "Pro on the web").
-  const fullSteps = rerun || !billingLive() || webBilling() ? 5 : 6;
+  const withPro = !(rerun || !billingLive() || webBilling());
   // A coach's invite waiting on this device (coachInvite.ts); the coach path starts once the lifter is signed in.
   const [coach, setCoach] = useState(() => (rerun ? "" : pendingCoach()));
   const [coachPath, setCoachPath] = useState(false);
@@ -213,9 +210,15 @@ export function Onboarding({ rerun = false }: { rerun?: boolean }) {
   const [coaching, setCoaching] = useState(() => !rerun && !coach && coachSignup());
   const [coachingPath, setCoachingPath] = useState(false);
   const coachingNow = useRef(coaching);
-  const flow = coachPath ? COACH : coachingPath ? COACHING(FULL.slice(0, fullSteps)) : FULL.slice(0, fullSteps);
+  // Signed in on Welcome (or already) skips the save step: the account already backs things up.
+  const [signedInSetup, setSignedInSetup] = useState(() => !!readAccount());
+  const base = withPro ? FULL : FULL.filter((s) => s !== "pro");
+  const flow = coachPath ? COACH : coachingPath || signedInSetup ? WITHOUT_SAVE(base) : base;
   const STEPS = flow.length;
   const cur = flow[step] ?? "goal";
+  // Question steps only (not save/pro) for the "Step N of M" label.
+  const questionTotal = flow.filter((s) => s === "goal" || s === "gym" || s === "days" || s === "coach").length;
+  const questionIndex = flow.slice(0, step + 1).filter((s) => s === "goal" || s === "gym" || s === "days" || s === "coach").length;
   const trialDays = flag("trialDays");
   // The store's own trial length for this person (null once they've used a trial), else the flag's.
   const offers = useBilling((b) => b.offers);
@@ -225,10 +228,6 @@ export function Onboarding({ rerun = false }: { rerun?: boolean }) {
   // Signed in on the welcome screen to an account with nothing on it yet: say so on the first question.
   const [freshAccount, setFreshAccount] = useState(false);
   const [keepGyms, setKeepGyms] = useState(rerun && gyms.length > 0);
-  const [hr, setHr] = useState<string | null>(null);
-  const [hrBusy, setHrBusy] = useState(false);
-  const [hrError, setHrError] = useState<string | null>(null);
-  const [notify, setNotify] = useState<boolean | null>(null);
   const [name, setName] = useState(profile.name);
   const [goal, setGoal] = useState<Goal>(profile.goal);
   // First run starts on New to lifting, the safe guess (lighter starting weights, familiar lifts); a rerun keeps the answer.
@@ -236,11 +235,17 @@ export function Onboarding({ rerun = false }: { rerun?: boolean }) {
   const [preset, setPreset] = useState<GymPreset>("commercial");
   // A gym another lifter listed nearby (gymDirectory.ts), taken instead of a preset.
   const [found, setFound] = useState<{ id: string; kit: GymKit; place?: string } | null>(null);
-  const [unit, setUnit] = useState<Unit>(profile.unit);
+  // First run picks kg/lb from the device locale (US English → lb); a rerun keeps the saved unit.
+  const [unit, setUnit] = useState<Unit>(() => (rerun || profile.onboarded ? profile.unit : unitFromLocale()));
   const [days, setDays] = useState(profile.daysPerWeek);
-  const [bw, setBw] = useState(Math.round(fromKg(profile.bodyweight, profile.unit)));
+  const [bw, setBw] = useState(() => {
+    const u = rerun || profile.onboarded ? profile.unit : unitFromLocale();
+    const kg = profile.bodyweight || (u === "lb" ? 77 : 80);
+    return Math.round(fromKg(kg, u));
+  });
   const [age, setAge] = useState(profile.birthYear ? String(new Date().getFullYear() - profile.birthYear) : "");
   const [sex, setSex] = useState<Profile["sex"]>(profile.sex);
+  const [fineTuneOpen, setFineTuneOpen] = useState(false);
   const [maxesOpen, setMaxesOpen] = useState(false);
   // Known lifts as weight × reps, in the lifter's unit.
   const [maxes, setMaxes] = useState<Record<string, { w: string; r: string }>>(() =>
@@ -253,7 +258,6 @@ export function Onboarding({ rerun = false }: { rerun?: boolean }) {
   );
   const [canHealth, setCanHealth] = useState(false);
   const [healthNote, setHealthNote] = useState<string | null>(null);
-  const [stats, setStats] = useState(analyticsOn());
   const [prefilled, setPrefilled] = useState(false);
   useEffect(() => void healthAvailable().then(setCanHealth), []);
   // The setup funnel: which step each install reached.
@@ -304,7 +308,6 @@ export function Onboarding({ rerun = false }: { rerun?: boolean }) {
     });
     // A first setup has nothing to catch up on: the current release isn't announced to it (appNews.ts).
     if (!rerun && !profile.onboarded) markSeen();
-    setAnalytics(stats);
     // In a browser, ask it to keep this site's storage, so the workouts saved here aren't cleared (saving.ts).
     void keepStorage();
     track("onboarding_complete", {
@@ -372,6 +375,7 @@ export function Onboarding({ rerun = false }: { rerun?: boolean }) {
         }}
         onStart={(signedIn) => {
           setFreshAccount(!!signedIn);
+          setSignedInSetup(!!signedIn || !!readAccount());
           // A school team's code joins after setup (App.tsx opens the team with it), not through the coach path.
           setCoachPath(!!coachNow.current && !isTeamCode(coachNow.current) && !!readAccount());
           setCoachingPath(!coachNow.current && coachingNow.current && !!readAccount());
@@ -381,26 +385,34 @@ export function Onboarding({ rerun = false }: { rerun?: boolean }) {
       />
     );
 
+  const showUnits = !(preset === "bodyweight" && !found && !keepGyms);
+  const years = Number(age);
+  const draftBirthYear = years >= 13 && years <= 100 ? new Date().getFullYear() - years : undefined;
+
   return (
     <main className="aurora safe-top safe-bottom mx-auto flex min-h-dvh max-w-lg flex-col px-5">
-      <div className="mt-6 flex gap-1.5" aria-hidden>
-        {Array.from({ length: STEPS }, (_, i) => (
-          <div
-            key={i}
-            className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${i <= step ? "bg-gradient-to-r from-accent to-accent-2" : "bg-line"}`}
-          />
-        ))}
+      <div className="mt-6 flex items-center gap-3">
+        <div className="flex flex-1 gap-1.5" aria-hidden>
+          {Array.from({ length: STEPS }, (_, i) => (
+            <div
+              key={i}
+              className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${i <= step ? "bg-gradient-to-r from-accent to-accent-2" : "bg-line"}`}
+            />
+          ))}
+        </div>
+        {questionTotal > 0 && (cur === "goal" || cur === "gym" || cur === "days" || cur === "coach") && (
+          <p className="shrink-0 text-xs font-semibold tabular-nums text-muted">
+            {t("setup.stepOf", { n: questionIndex, total: questionTotal })}
+          </p>
+        )}
       </div>
-      <div key={step} className="animate-rise flex-1 py-8">
+      <div key={step} className="animate-rise flex-1 py-8 pb-28">
         {cur === "coach" && <CoachJoin code={coach} name={name} onName={setName} onJoined={joined} onOwn={ownWay} />}
         {cur === "goal" && (
           <>
-            <div className="flex items-center gap-3">
-              <Mascot mood="happy" size={64} className="animate-spring-in shrink-0" />
-              <div>
-                <p className="text-gradient text-sm font-bold uppercase tracking-[0.16em]">{BRAND.name}</p>
-                <h1 className={`mt-1 ${SCREEN_TITLE}`}>{t("setup.goal.title")}</h1>
-              </div>
+            <div>
+              <p className="text-gradient text-sm font-bold uppercase tracking-[0.16em]">{BRAND.name}</p>
+              <h1 className={`mt-1 ${SCREEN_TITLE}`}>{t("setup.goal.title")}</h1>
             </div>
             {freshAccount && (
               <p role="status" className="card mt-4 px-4 py-3 text-sm text-muted">
@@ -418,19 +430,6 @@ export function Onboarding({ rerun = false }: { rerun?: boolean }) {
                 <Tile key={g.id} title={g.title} blurb={g.blurb} active={exp === g.id} onClick={() => setExp(g.id)} />
               ))}
             </div>
-            <label htmlFor="setup-name" className="mt-8 block text-lg font-semibold">
-              {t("setup.name.title")}
-            </label>
-            <p className="text-sm text-muted">{t("setup.name.note")}</p>
-            <input
-              id="setup-name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              autoComplete="given-name"
-              placeholder={t("setup.name.placeholder")}
-              maxLength={40}
-              className="mt-3 w-full rounded-2xl border border-line bg-surface px-4 py-3 text-lg focus:border-accent/70 focus:outline-none"
-            />
           </>
         )}
         {cur === "gym" && (
@@ -478,20 +477,28 @@ export function Onboarding({ rerun = false }: { rerun?: boolean }) {
                 }}
               />
             </div>
-            <h2 className="mt-8 text-lg font-semibold">{t("setup.plates")}</h2>
-            <div className="mt-3 grid grid-cols-2 gap-3">
-              {(["kg", "lb"] as Unit[]).map((u) => (
-                <Tile
-                  key={u}
-                  title={u === "kg" ? t("units.kg") : t("units.lb")}
-                  active={unit === u}
-                  onClick={() => {
-                    setUnit(u);
-                    setBw(Math.round(fromKg(toKg(bw, unit), u)));
-                  }}
-                />
-              ))}
-            </div>
+            {showUnits && (
+              <div className="mt-6 flex items-center justify-between gap-3">
+                <span className="text-sm font-semibold text-muted">{t("setup.plates.short")}</span>
+                <div className="inline-flex rounded-full border border-line bg-surface p-1" role="group" aria-label={t("setup.plates")}>
+                  {(["kg", "lb"] as Unit[]).map((u) => (
+                    <button
+                      key={u}
+                      type="button"
+                      aria-pressed={unit === u}
+                      onClick={() => {
+                        haptic("tick");
+                        setUnit(u);
+                        setBw(Math.round(fromKg(toKg(bw, unit), u)));
+                      }}
+                      className={`press min-h-9 rounded-full px-4 text-sm font-semibold ${unit === u ? "bg-accent/15 text-accent" : "text-muted"}`}
+                    >
+                      {u === "kg" ? t("units.kg") : t("units.lb")}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </>
         )}
         {cur === "days" && (
@@ -507,7 +514,7 @@ export function Onboarding({ rerun = false }: { rerun?: boolean }) {
                     haptic("tick");
                     setDays(d);
                   }}
-                  className={`press num aspect-square rounded-2xl border text-xl font-bold ${days === d ? "btn-primary border-transparent" : "border-line bg-surface"}`}
+                  className={`press num aspect-square rounded-2xl border text-xl font-bold ${days === d ? "border-accent/70 bg-accent/15 text-ink" : "border-line bg-surface"}`}
                 >
                   {d}
                 </button>
@@ -542,152 +549,126 @@ export function Onboarding({ rerun = false }: { rerun?: boolean }) {
               />
               <span className="text-muted">{unit}</span>
             </div>
-            <div className="mt-5 grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-3">
-              <label htmlFor="setup-age" className="font-semibold">
-                {t("setup.age")}
-              </label>
-              <BumpField
-                id="setup-age"
-                label={t("setup.age")}
-                placeholder={t("settings.optional")}
-                value={age}
-                onChange={(v) => setAge(v.slice(0, 3))}
-                step={1}
-                start={30}
-                min={13}
-                max={110}
-                className="w-48"
-              />
-              <span className="font-semibold" id="setup-sex">
-                {t("setup.sex")}
-              </span>
-              <div className="flex gap-2" role="group" aria-labelledby="setup-sex">
-                {(["female", "male"] as const).map((x) => (
-                  <button
-                    key={x}
-                    type="button"
-                    aria-pressed={sex === x}
-                    onClick={() => {
-                      haptic("tick");
-                      setSex(sex === x ? undefined : x);
-                    }}
-                    className={`press min-h-11 rounded-2xl border px-4 text-sm font-semibold ${sex === x ? "border-accent bg-accent/10" : "border-line bg-surface"}`}
-                  >
-                    {x === "female" ? t("setup.female") : t("setup.male")}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <p className="mt-2 text-sm text-muted">{t("setup.ageSex.note")}</p>
-            {/* Nobody under 13 sets the app up (teen.ts, docs/decisions/school-teams.md). */}
-            {tooYoung(age) && (
-              <p role="alert" className="card mt-3 border-warn/50 p-3 text-sm text-warn">
-                {t("team.tooYoung")}
-              </p>
-            )}
             <button
               type="button"
-              aria-expanded={maxesOpen}
-              onClick={() => setMaxesOpen(!maxesOpen)}
-              className="press mt-5 min-h-11 text-sm font-semibold text-accent"
+              aria-expanded={fineTuneOpen}
+              onClick={() => setFineTuneOpen(!fineTuneOpen)}
+              className="press mt-6 min-h-11 text-sm font-semibold text-accent"
             >
-              {maxesOpen ? t("setup.maxes.hide") : t("setup.maxes.show")}
+              {fineTuneOpen ? t("setup.fineTune.hide") : t("setup.fineTune.show")}
             </button>
-            {maxesOpen && (
-              <div className="mt-2 space-y-2">
-                <p className="text-sm text-muted">{t("setup.maxes.note")}</p>
-                {KNOWN.map((k) => (
-                  <div key={k.id}>
-                    <span className="text-sm font-medium">{k.name}</span>
-                    <div className="mt-1 grid grid-cols-[1fr_auto] items-center gap-x-2 gap-y-1.5">
-                      <BumpField
-                        label={t("setup.maxes.weight", { lift: k.name })}
-                        placeholder={unit}
-                        value={maxes[k.id].w}
-                        onChange={(w) => setMaxes({ ...maxes, [k.id]: { ...maxes[k.id], w } })}
-                        step={unit === "lb" ? 5 : 2.5}
-                        start={unit === "lb" ? 135 : 60}
-                        max={unit === "lb" ? 1500 : 700}
-                        className="min-w-0"
-                      />
-                      <span className="text-sm text-muted">{unit}</span>
-                      <BumpField
-                        label={t("setup.maxes.reps", { lift: k.name })}
-                        value={maxes[k.id].r}
-                        onChange={(r) => setMaxes({ ...maxes, [k.id]: { ...maxes[k.id], r: r.slice(0, 2) } })}
-                        step={1}
-                        start={5}
-                        min={1}
-                        max={30}
-                        className="min-w-0"
-                      />
-                      <span className="text-sm text-muted">{t("workout.reps")}</span>
-                    </div>
+            {fineTuneOpen && (
+              <div className="mt-3 space-y-3">
+                <p className="text-sm text-muted">{t("setup.fineTune.note")}</p>
+                <div className="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-3">
+                  <label htmlFor="setup-age" className="font-semibold">
+                    {t("setup.age")}
+                  </label>
+                  <BumpField
+                    id="setup-age"
+                    label={t("setup.age")}
+                    placeholder={t("setup.age")}
+                    value={age}
+                    onChange={(v) => setAge(v.slice(0, 3))}
+                    step={1}
+                    start={30}
+                    min={13}
+                    max={110}
+                    className="w-56"
+                  />
+                  <span className="font-semibold" id="setup-sex">
+                    {t("setup.sex")}
+                  </span>
+                  <div className="flex gap-2" role="group" aria-labelledby="setup-sex">
+                    {(["female", "male"] as const).map((x) => (
+                      <button
+                        key={x}
+                        type="button"
+                        aria-pressed={sex === x}
+                        onClick={() => {
+                          haptic("tick");
+                          setSex(sex === x ? undefined : x);
+                        }}
+                        className={`press min-h-11 rounded-2xl border px-4 text-sm font-semibold ${sex === x ? "border-accent bg-accent/10" : "border-line bg-surface"}`}
+                      >
+                        {x === "female" ? t("setup.female") : t("setup.male")}
+                      </button>
+                    ))}
                   </div>
-                ))}
+                </div>
+                <p className="text-sm text-muted">{t("setup.ageSex.note")}</p>
+                {/* Nobody under 13 sets the app up (teen.ts, docs/decisions/school-teams.md). */}
+                {tooYoung(age) && (
+                  <p role="alert" className="card border-warn/50 p-3 text-sm text-warn">
+                    {t("team.tooYoung")}
+                  </p>
+                )}
+                <button
+                  type="button"
+                  aria-expanded={maxesOpen}
+                  onClick={() => setMaxesOpen(!maxesOpen)}
+                  className="press min-h-11 text-sm font-semibold text-accent"
+                >
+                  {maxesOpen ? t("setup.maxes.hide") : t("setup.maxes.show")}
+                </button>
+                {maxesOpen && (
+                  <div className="space-y-2">
+                    <p className="text-sm text-muted">{t("setup.maxes.note")}</p>
+                    {KNOWN.map((k) => (
+                      <div key={k.id}>
+                        <span className="text-sm font-medium">{k.name}</span>
+                        <div className="mt-1 grid grid-cols-[1fr_auto_1fr_auto] items-center gap-x-2 gap-y-1.5">
+                          <BumpField
+                            label={t("setup.maxes.weight", { lift: k.name })}
+                            placeholder={unit}
+                            value={maxes[k.id].w}
+                            onChange={(w) => setMaxes({ ...maxes, [k.id]: { ...maxes[k.id], w } })}
+                            step={unit === "lb" ? 5 : 2.5}
+                            start={unit === "lb" ? 135 : 60}
+                            max={unit === "lb" ? 1500 : 700}
+                            className="min-w-0"
+                          />
+                          <span className="text-sm text-muted">{unit}</span>
+                          <BumpField
+                            label={t("setup.maxes.reps", { lift: k.name })}
+                            value={maxes[k.id].r}
+                            onChange={(r) => setMaxes({ ...maxes, [k.id]: { ...maxes[k.id], r: r.slice(0, 2) } })}
+                            step={1}
+                            start={5}
+                            min={1}
+                            max={30}
+                            className="min-w-0"
+                          />
+                          <span className="text-sm text-muted">{t("workout.reps")}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
           </>
         )}
-        {cur === "zone" && (
-          <>
-            <h1 className={SCREEN_TITLE}>{t("setup.zone.title")}</h1>
-            <p className="mt-2 text-muted">{t("setup.zone.note")}</p>
-            <div className="mt-6 space-y-3">
-              <Tile
-                title={notify ? t("setup.notify.on") : t("setup.notify.turnOn")}
-                blurb={t("setup.notify.blurb")}
-                active={!!notify}
-                onClick={async () => {
-                  const ok = await notifyPermission();
-                  track("permission", { name: "notifications", granted: ok });
-                  setNotify(ok);
-                }}
-              />
-              {hrSupported() && (
-                <Tile
-                  title={hr ? t("setup.hr.on", { name: hr }) : hrBusy ? t("hr.connecting") : t("setup.hr.connect")}
-                  blurb={t("setup.hr.blurb")}
-                  active={!!hr}
-                  onClick={async () => {
-                    if (hrBusy) return;
-                    setHrBusy(true);
-                    setHrError(null);
-                    try {
-                      const c = await connectHeartRate(
-                        () => {},
-                        () => {},
-                      );
-                      setHr(c.name);
-                      track("feature", { name: "heart_rate", detail: "setup" });
-                      // Released straight away; it's remembered, so the first workout connects by itself.
-                      void c.disconnect();
-                    } catch (e) {
-                      setHrError(e instanceof HrError ? hrMessage(e.problem, e.device) : hrMessage("failed"));
-                    } finally {
-                      setHrBusy(false);
-                    }
-                  }}
-                />
-              )}
-            </div>
-            {hrError && (
-              <p className="mt-3 text-sm text-warn" role="alert">
-                {hrError}
-              </p>
-            )}
-            {notify === false && <p className="mt-3 text-sm text-warn">{t("setup.notify.blocked")}</p>}
-            <div className="card mt-3 p-4">
-              <InlineSwitch
-                label={<span className="font-semibold">{t("setup.stats.title")}</span>}
-                hint={t("setup.stats.note")}
-                on={stats}
-                onChange={setStats}
-              />
-            </div>
-          </>
+        {cur === "save" && (
+          <SaveStep
+            draft={{
+              goal,
+              experience: exp,
+              daysPerWeek: days,
+              unit,
+              bodyweightKg: toKg(bw, unit),
+              birthYear: draftBirthYear,
+              sex,
+              knownMaxes: knownMaxes(maxes, unit, profile.knownMaxes),
+              preset: keepGyms ? "commercial" : found ? "commercial" : preset,
+              gymName: keepGyms
+                ? gyms.map((g) => gymName(g.name)).join(", ")
+                : found
+                  ? found.kit.name
+                  : t(`gym.kind.${preset}`),
+            }}
+          />
         )}
-        {cur === "save" && <SaveStep />}
         {cur === "pro" && (
           <>
             <h1 className={SCREEN_TITLE}>{offerDays ? t("setup.pro.title", { days: offerDays }) : t("pro.title")}</h1>
@@ -714,19 +695,21 @@ export function Onboarding({ rerun = false }: { rerun?: boolean }) {
           </>
         )}
       </div>
-      <div className="flex gap-3 pb-2">
-        <Button kind="ghost" onClick={stepBack}>
-          {t("setup.back")}
-        </Button>
-        {cur !== "pro" && cur !== "coach" && (
-          <Button
-            className="flex-1 py-4 text-lg"
-            onClick={() => (step < STEPS - 1 ? setStep(step + 1) : finish())}
-            disabled={cur === "days" && (bw < 25 || tooYoung(age))}
-          >
-            {step < STEPS - 1 ? t("setup.continue") : t("setup.save")}
+      <div className="sticky bottom-0 z-10 -mx-5 mt-auto border-t border-line/60 bg-bg/85 px-5 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md">
+        <div className="flex gap-3">
+          <Button kind="ghost" onClick={stepBack}>
+            {t("setup.back")}
           </Button>
-        )}
+          {cur !== "pro" && cur !== "coach" && (
+            <Button
+              className="flex-1 py-4 text-lg"
+              onClick={() => (step < STEPS - 1 ? setStep(step + 1) : finish())}
+              disabled={cur === "days" && (bw < 25 || tooYoung(age))}
+            >
+              {step < STEPS - 1 ? t("setup.continue") : cur === "save" || (!flow.includes("save") && cur === "days") ? t("setup.startTraining") : t("setup.continue")}
+            </Button>
+          )}
+        </div>
       </div>
     </main>
   );

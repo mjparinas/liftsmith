@@ -36,8 +36,9 @@ async function onboard(user: ReturnType<typeof userEvent.setup>, gym = /Commerci
   await screen.findByText("What are you training for?");
   await user.click(screen.getByRole("button", { name: "Continue" }));
   await user.click(screen.getByRole("button", { name: gym }));
-  for (let i = 0; i < 3; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
-  await user.click(screen.getByRole("button", { name: "Save" }));
+  // Gym → days → save (zone step removed; Melvin 2026-12-01).
+  for (let i = 0; i < 2; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
+  await user.click(screen.getByRole("button", { name: "Start training" }));
   await screen.findByText("Today's workout");
 }
 
@@ -61,7 +62,7 @@ describe("welcome screen", () => {
     expect(await screen.findByText("Training that adapts to you")).toBeInTheDocument();
     expect(screen.queryByText("What are you training for?")).toBeNull();
     await user.click(screen.getByRole("button", { name: "I already have an account" }));
-    expect(await screen.findByRole("dialog", { name: "Sign in" })).toBeInTheDocument();
+    expect(await screen.findByRole("dialog", { name: "Sign in or create account" })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Close" }));
     await user.click(screen.getByRole("button", { name: "Get started" }));
     expect(await screen.findByText("What are you training for?")).toBeInTheDocument();
@@ -95,8 +96,8 @@ describe("Pro trial offer", () => {
     await screen.findByText("What are you training for?");
     await user.click(screen.getByRole("button", { name: "Continue" }));
     await user.click(screen.getByRole("button", { name: /Commercial gym/ }));
-    for (let i = 0; i < 3; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
-    await user.click(screen.getByRole("button", { name: "Save" }));
+    for (let i = 0; i < 2; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
+    await user.click(screen.getByRole("button", { name: "Start training" }));
     await screen.findByText("Today's workout");
     expect(screen.queryByText(/Start free trial/)).not.toBeInTheDocument();
     expect(useApp.getState().profile.pro).toBeUndefined();
@@ -113,7 +114,7 @@ describe("Pro trial offer", () => {
     await screen.findByText("What are you training for?");
     await user.click(screen.getByRole("button", { name: "Continue" }));
     await user.click(screen.getByRole("button", { name: /Commercial gym/ }));
-    for (let i = 0; i < 4; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
+    for (let i = 0; i < 3; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
     await screen.findByText("Try Pro free for 14 days");
     const plans = screen.getAllByRole("button", { name: /free trial/ });
     expect(plans[0].textContent).toMatch(/Yearly/);
@@ -461,8 +462,8 @@ describe("first run to finished workout", () => {
     await user.click(await screen.findByRole("button", { name: "Run setup again" }));
     await screen.findByText("What are you training for?");
     await user.click(screen.getByRole("button", { name: /Get stronger/ }));
-    for (let i = 0; i < 4; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
-    await user.click(screen.getByRole("button", { name: "Save" }));
+    for (let i = 0; i < 3; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
+    await user.click(screen.getByRole("button", { name: "Start training" }));
     expect(useApp.getState().profile.goal).toBe("strength");
     expect(useApp.getState().gyms).toHaveLength(1);
   });
@@ -501,19 +502,13 @@ describe("first run to finished workout", () => {
     expect(useApp.getState().events.filter((e) => e.type === "set")).toHaveLength(0);
   });
 
-  it("setup asks for a name, Today greets with it, and the daily quote can be turned off", async () => {
+  it("setup skips the name field; Today greets without one, and the daily quote can be turned off", async () => {
     const user = userEvent.setup();
-    render(<App />);
-    await user.click(await screen.findByRole("button", { name: "Get started" }));
-    await screen.findByText("What are you training for?");
-    await user.type(screen.getByLabelText("What should we call you?"), "Melvin Parinas");
-    await user.click(screen.getByRole("button", { name: "Continue" }));
-    await user.click(screen.getByRole("button", { name: /Commercial gym/ }));
-    for (let i = 0; i < 3; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
-    await user.click(screen.getByRole("button", { name: "Save" }));
+    await onboard(user);
     await screen.findByText("Today's workout");
-    expect(useApp.getState().profile.name).toBe("Melvin Parinas");
-    expect(screen.getByText(/^Good (morning|afternoon|evening), Melvin$/)).toBeInTheDocument();
+    expect(useApp.getState().profile.name).toBe("");
+    expect(screen.getByText(/^Good (morning|afternoon|evening)$/)).toBeInTheDocument();
+    expect(screen.queryByLabelText("What should we call you?")).toBeNull();
     expect(screen.getByRole("figure", { name: "Quote of the day" })).toBeInTheDocument();
     act(() => useApp.getState().setProfile({ quotes: false }));
     expect(screen.queryByRole("figure", { name: "Quote of the day" })).not.toBeInTheDocument();
@@ -724,18 +719,18 @@ describe("game layer", () => {
 });
 
 describe("saving your progress", () => {
-  it("says where the data is saved before setup ends", async () => {
+  it("shows the first-workout payoff and optional backup before setup ends", async () => {
     const user = userEvent.setup();
     render(<App />);
     await user.click(await screen.findByRole("button", { name: "Get started" }));
     await screen.findByText("What are you training for?");
     await user.click(screen.getByRole("button", { name: "Continue" }));
     await user.click(screen.getByRole("button", { name: /Commercial gym/ }));
-    for (let i = 0; i < 3; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
-    expect(await screen.findByText("Save your progress")).toBeInTheDocument();
-    expect(screen.getByText(/saved in this browser as you go/)).toBeInTheDocument();
-    expect(screen.getByText(/Add to Home Screen|Install app/)).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Save" }));
+    for (let i = 0; i < 2; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
+    expect(await screen.findByText("Your first workout is ready")).toBeInTheDocument();
+    expect(screen.getByText(/Keep your training synced/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Or add to home screen" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Start training" }));
     await screen.findByText("Today's workout");
   });
 
@@ -787,7 +782,7 @@ describe("Labs", () => {
     await screen.findByText("What are you training for?");
     await user.click(screen.getByRole("button", { name: "Continue" }));
     await user.click(screen.getByRole("button", { name: /Commercial gym/ }));
-    for (let i = 0; i < 4; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
+    for (let i = 0; i < 3; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
     await user.click(await screen.findByRole("button", { name: "Not now, keep the free plan" }));
     await screen.findByText("Today's workout");
     await startSquat(user);
