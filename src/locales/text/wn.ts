@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.wearScrollbar.title": "Wear OS scrollbar",
+  "wn.c.wearScrollbar.body":
+    "When today's workout on your Wear OS watch is taller than the screen, a scrollbar shows while you scroll so you can see there's more below.",
   "wn.c.figureAnatomy.title": "Clearer 3D figures",
   "wn.c.figureAnatomy.body":
     "The male and female how-to figures now have a real neck and smoother joints, correct shading on both sides, and subtle muscle shape — and matte skin looks natural instead of muddy brown.",
@@ -246,6 +249,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.wearScrollbar.title": "Barra de desplazamiento en Wear OS",
+  "wn.c.wearScrollbar.body":
+    "Cuando el entrenamiento de hoy en tu reloj Wear OS es más alto que la pantalla, aparece una barra de desplazamiento al desplazarte para que veas que hay más abajo.",
   "wn.c.figureAnatomy.title": "Figuras 3D más claras",
   "wn.c.figureAnatomy.body":
     "Las figuras de cómo hacerlo, masculina y femenina, ahora tienen un cuello de verdad y articulaciones más suaves, sombreado correcto en ambos lados y una forma muscular sutil; la piel mate se ve natural en vez de marrón turbio.",
@@ -497,6 +503,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.wearScrollbar.title": "Barre de défilement Wear OS",
+  "wn.c.wearScrollbar.body":
+    "Quand la séance du jour sur votre montre Wear OS dépasse l’écran, une barre de défilement apparaît quand vous faites défiler, pour montrer qu’il y a plus en dessous.",
   "wn.c.figureAnatomy.title": "Figurines 3D plus nettes",
   "wn.c.figureAnatomy.body":
     "Les figurines homme et femme du mode d’emploi ont maintenant un vrai cou et des articulations plus fluides, un ombrage correct des deux côtés et une silhouette musculaire légère — et la peau mate a l’air naturelle au lieu d’un brun terne.",
@@ -752,6 +761,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.wearScrollbar.title": "Scrollleiste auf Wear OS",
+  "wn.c.wearScrollbar.body":
+    "Wenn das heutige Training auf deiner Wear-OS-Uhr höher ist als der Bildschirm, erscheint beim Scrollen eine Leiste, damit du siehst, dass darunter noch mehr kommt.",
   "wn.c.figureAnatomy.title": "Klarere 3D-Figuren",
   "wn.c.figureAnatomy.body":
     "Die männliche und weibliche Anleitungsfigur haben jetzt einen echten Hals und weichere Gelenke, korrekte Schattierung auf beiden Seiten und eine dezente Muskelkontur — und matte Haut wirkt natürlich statt schmutzig braun.",
@@ -1002,6 +1014,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.wearScrollbar.title": "Barra di scorrimento su Wear OS",
+  "wn.c.wearScrollbar.body":
+    "Quando l'allenamento di oggi sul tuo orologio Wear OS è più alto dello schermo, mentre scorri compare una barra così vedi che c'è altro sotto.",
   "wn.c.figureAnatomy.title": "Figure 3D più chiare",
   "wn.c.figureAnatomy.body":
     "Le figure come fare, maschile e femminile, ora hanno un collo vero e articolazioni più morbide, ombreggiatura corretta su entrambi i lati e una forma muscolare sottile — e la pelle opaca sembra naturale invece di marrone sporco.",
@@ -1253,6 +1268,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.wearScrollbar.title": "Wear OSのスクロールバー",
+  "wn.c.wearScrollbar.body":
+    "Wear OSウォッチの今日のワークアウトが画面より長いとき、スクロールするとバーが出て、下に続きがあることがわかります。",
   "wn.c.figureAnatomy.title": "3Dフィギュアがよりはっきり",
   "wn.c.figureAnatomy.body":
     "男性・女性のやり方フィギュアに、きちんとした首となめらかな関節、左右どちらも正しい影、さりげない筋肉の形が入りました。マットの肌も濁った茶色ではなく自然な色になります。",
@@ -1492,6 +1510,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.wearScrollbar.title": "Barra de rolagem no Wear OS",
+  "wn.c.wearScrollbar.body":
+    "Quando o treino de hoje no seu relógio Wear OS é mais alto que a tela, uma barra aparece ao rolar para você ver que há mais abaixo.",
   "wn.c.figureAnatomy.title": "Figuras 3D mais nítidas",
   "wn.c.figureAnatomy.body":
     "As figuras de como fazer, masculina e feminina, agora têm um pescoço de verdade e articulações mais suaves, sombreamento correto dos dois lados e uma forma muscular sutil — e a pele fosca fica natural em vez de marrom turvo.",
@@ -1737,6 +1758,8 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.wearScrollbar.title": "Wear OS 스크롤바",
+  "wn.c.wearScrollbar.body": "Wear OS 워치의 오늘 운동이 화면보다 길면, 스크롤할 때 막대가 나타나 아래에 더 있다는 걸 알 수 있어요.",
   "wn.c.figureAnatomy.title": "더 선명한 3D 피규어",
   "wn.c.figureAnatomy.body":
     "남녀 하는 법 피규어에 진짜 목과 더 부드러운 관절, 양쪽 모두 올바른 음영, 은은한 근육 윤곽이 들어갔어요. 무광 피부도 탁한 갈색이 아니라 자연스럽게 보여요.",
@@ -1968,6 +1991,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.wearScrollbar.title": "Pasek przewijania na Wear OS",
+  "wn.c.wearScrollbar.body":
+    "Gdy dzisiejszy trening na zegarku Wear OS jest wyższy niż ekran, podczas przewijania pojawia się pasek, żeby było widać, że poniżej jest więcej.",
   "wn.c.figureAnatomy.title": "Wyraźniejsze figury 3D",
   "wn.c.figureAnatomy.body":
     "Męska i damska figura jak wykonać mają teraz prawdziwą szyję i płynniejsze stawy, poprawne cieniowanie po obu stronach oraz subtelną rzeźbę mięśni — a matowa skóra wygląda naturalnie zamiast błotnistego brązu.",
@@ -2212,6 +2238,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.wearScrollbar.title": "Wear OS kaydırma çubuğu",
+  "wn.c.wearScrollbar.body":
+    "Wear OS saatindeki bugünün antrenmanı ekrandan uzunsa, kaydırırken bir çubuk çıkar; altında daha fazlası olduğunu görürsün.",
   "wn.c.figureAnatomy.title": "Daha net 3B figürler",
   "wn.c.figureAnatomy.body":
     "Erkek ve kadın nasıl yapılır figürlerinde artık gerçek bir boyun ve daha yumuşak eklemler, her iki tarafta doğru gölgeleme ve hafif kas şekli var — mat ten de bulanık kahverengi yerine doğal görünüyor.",

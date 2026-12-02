@@ -35,7 +35,7 @@ Answer **Yes, some parts are restricted** (Pro is a subscription), and add one s
 - **Password:** the 12-digit `REVIEW_SIGNIN_CODE`
 - **Any other information** (500 characters at most):
 
-> No account is needed to use the app: finish the short setup and every screen is reachable. This account has all Pro (paid) features, with no purchase or trial. To sign in: Settings > Account and sync > Continue with email. Enter the username above, tap "Email me a code" (no email is sent to this address), type the password above into the Code box, then tap Sign in. The code is reusable and never expires. Pro includes adaptive workouts, the recovery map and advanced stats.
+> No account needed: finish setup and every screen is reachable. This account has all Pro features, no purchase or trial. Sign in: Settings > Account and sync > Continue with email. Enter the username, tap "Email me a code" (no email is sent), type the password into Code, then Sign in. Code is reusable and never expires. Pro includes adaptive workouts, the recovery map and advanced stats. Wear OS tile: Add tiles > Today's workout.
 
 ## App name (30 characters at most)
 
@@ -85,11 +85,11 @@ RECOVERY AND PROGRESS
 STAY CONSISTENT
 • Streaks count weeks that meet your goal, so rest days never break them.
 • Levels, weekly quests, 150+ badges and a crate after every workout.
-• Workout reminders on your training days, and a home-screen widget and quick settings tile to start a workout.
+• Workout reminders on your training days, and a home-screen widget and phone Quick Settings tile to start a workout.
 • Friends if you want them: post a workout for followers you approve.
 
 ON YOUR WRIST
-• A Wear OS app shows the set, weight and reps or the rest countdown, reads heart rate from the watch, and logs the set with one tap.
+• Wear OS: set, weight and reps or rest countdown, heart rate, one-tap Log set, plus a Wear OS tile and complication for today's call.
 
 YOUR DATA, YOUR PHONE
 • Works fully offline. No account needed.

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Keep the tile preview when R8 shrinks resources: it is only named from the manifest meta-data,
+     and a missing preview fails Wear quality WO-V10 (Play: tile feature not found / no preview). -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/tile_preview,@drawable/ic_workout,@drawable/scrollbar_thumb" />

@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { Section } from "@/components/site/InfoPage";
 import { Screenshot } from "@/components/site/Screenshot";
-import { CtaBanner, CtaButton, JsonLd, SitePage } from "@/components/site/SiteChrome";
+import { Crumbs, CtaBanner, CtaButton, JsonLd, SitePage } from "@/components/site/SiteChrome";
 import { appJsonLd, appOffers } from "@/lib/appSchema";
 import { COACH_PLANS } from "@/lib/coachPlans";
 import { faqJsonLd } from "@/lib/faqs";
@@ -117,7 +117,8 @@ export function PricingView({ lang }: { lang: SiteLang }) {
   return (
     <SitePage kind="pricing" sticky={false} lang={lang} path="/pricing/">
       <JsonLd data={[app, faqJsonLd(billing)]} />
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+      <Crumbs items={[{ label: p.h1 }]} lang={lang} />
+      <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
         <h1 className="text-4xl font-extrabold tracking-tight">{p.h1}</h1>
         <a href="#coaches" className="font-semibold text-accent underline underline-offset-4">
           {p.coachesJump}

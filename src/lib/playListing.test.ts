@@ -34,6 +34,14 @@ describe("Play listing", () => {
   it("has the art the listing names", () => {
     hasArt(doc);
   });
+
+  // WO-G2: if the Wear APK ships a tile or complication, the listing must say so (Play Wear quality).
+  it("mentions the Wear OS tile and complication, and keeps phone Quick Settings distinct", () => {
+    expect(full).toMatch(/Wear OS tile/i);
+    expect(full).toMatch(/complication/i);
+    expect(full).toMatch(/phone Quick Settings tile/i);
+    expect(full).not.toMatch(/and quick settings tile to start/i);
+  });
 });
 
 // docs/PLAY_LISTING_TRANSLATIONS.md holds the same listing in the app's other languages, one "## " section each.
