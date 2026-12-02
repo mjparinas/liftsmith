@@ -189,19 +189,6 @@ export function HomeView({ lang }: { lang: SiteLang }) {
           </div>
         </section>
 
-        {/* Proof line: minutes, one tap, no ads — skip the exercise count vanity metric */}
-        <section aria-label={h.glance} className="border-y border-line">
-          <dl className="mx-auto flex max-w-6xl flex-wrap items-baseline justify-center gap-x-10 gap-y-3 px-4 py-6 text-center sm:justify-between">
-            {h.facts.slice(1).map((f) => (
-              <div key={f.label} className="min-w-[7rem]">
-                <dt className="sr-only">{f.label}</dt>
-                <dd className="num text-2xl font-bold sm:text-3xl">{fill(f.value, vars)}</dd>
-                <dd className="mt-0.5 text-sm text-muted">{f.label}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
         {/* How it works */}
         <section aria-labelledby="how" className="mx-auto max-w-6xl px-4 py-20">
           <h2 id="how" className="text-3xl font-bold tracking-tight sm:text-4xl">

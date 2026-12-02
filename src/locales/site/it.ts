@@ -102,13 +102,6 @@ export const it: SiteText = {
     cta: "Inizia gratis nel browser",
     demosButton: "Prova una demo in 3D",
     checks: ["Gratis per iniziare", "Niente pubblicità, mai", "Funziona offline", "Prova Pro di {days} giorni"],
-    glance: "In breve",
-    facts: [
-      { value: "{n}", label: "esercizi, con indicazioni" },
-      { value: "15–90", label: "minuti ad allenamento" },
-      { value: "1 tocco", label: "per registrare una serie" },
-      { value: "0", label: "pubblicità, mai" },
-    ],
     how: {
       eyebrow: "Come funziona",
       title: "Tre passaggi, poi devi solo sollevare",

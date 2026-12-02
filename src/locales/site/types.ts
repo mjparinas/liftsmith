@@ -84,8 +84,6 @@ export interface SiteText {
     cta: string;
     demosButton: string;
     checks: [string, string, string, string];
-    glance: string;
-    facts: { value: string; label: string }[];
     how: {
       eyebrow: string;
       title: string;
