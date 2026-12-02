@@ -60,7 +60,7 @@ export function storeBadges(lang: MsgLang, source: FrameSource): string {
     }
   }
   const apple = STORE_LINKS.appStore;
-  const web = `<a class="badge web-badge" href="${APP_PATH}" data-cta="open-app-${source}-badges" aria-label="${esc(b.web)}">${BROWSER_LOGO}<span class="b-text"><span class="b-small">${esc(b.webSmall)}</span><span class="b-big">${esc(b.webBig)}</span></span></a>`;
+  const web = `<a class="badge web-badge" href="${APP_PATH}" data-cta="open-app-${source}-badges">${BROWSER_LOGO}<span class="b-text"><span class="b-small">${esc(b.webSmall)}</span><span class="b-big">${esc(b.webBig)}</span></span></a>`;
   return `<div class="badges">${badge(play, "Google Play", b.playSmall, "Google Play", PLAY_LOGO)}${badge(apple, "App Store", b.appleSmall, "App Store", APPLE_LOGO)}${web}</div>`;
 }
 

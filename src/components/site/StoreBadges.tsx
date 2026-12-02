@@ -135,7 +135,6 @@ export function StoreBadges({
           prefetch={false}
           className="web-badge press inline-flex h-[52px] w-[164px] flex-none items-center gap-2 rounded-[10px] border border-[#a6a6a6] bg-black px-3 text-white hover:border-white"
           data-cta={`open-app-${place}`}
-          aria-label={t.web}
         >
           <BrowserLogo />
           <span className="flex flex-col leading-none">
