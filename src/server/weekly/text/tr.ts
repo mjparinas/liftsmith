@@ -695,6 +695,7 @@ export const emails: Record<string, Words> = {
       "Koyu, açık ya da telefonuna uygun.",
       "Başarılarınla temalar ve vurgu renkleri kazan.",
       "Telefonlarda, temanın renklerinde bir uygulama simgesi.",
+      "3B figür için bir görünüm seç: Klasik camgöbeği, Hibrit ten ve rozetlerle açılan on bir görünüm daha.",
       "On dil; istersen telefonununkinden farklı.",
     ],
     dyk: "Tema açık olarak ayarlıysa, kazanılan bir tema yalnızca vurgu rengini değiştirir.",

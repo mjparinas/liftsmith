@@ -46,6 +46,13 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.44.0",
+    day: "2026-12-01",
+    headline:
+      "Lifter skins in Settings › Look and feel: switch the 3D figure between Classic cyan and Hybrid flesh, and unlock eleven more hologram and hybrid skins through badges",
+    changes: [{ id: "lifterSkins", kind: "new", icon: "sparkle" }],
+  },
+  {
     version: "0.43.1",
     day: "2026-11-30",
     headline:

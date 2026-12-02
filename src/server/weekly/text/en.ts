@@ -716,6 +716,7 @@ export const emails: Record<string, Words> = {
       "Dark, light or match your phone.",
       "Earn themes and accents from your achievements.",
       "On the phones, an app icon in your theme's colours.",
+      "Pick a skin for the 3D lifter — Classic cyan, Hybrid flesh, and eleven more unlocked by badges.",
       "Ten languages, separate from your phone's if you like.",
     ],
     dyk: "With Appearance on light, a theme changes the accent colour only.",

@@ -39,6 +39,18 @@ export function setFigureColour(hex: string | undefined) {
 /** The hologram's colour for the next figure drawn. */
 export const figureColour = () => holo;
 
+let activeSkinId: DemoSkin = "hybrid";
+/**
+ * The lifter skin picked in Settings › Look and feel (`src/lib/skins.ts`), set by the app from the profile.
+ * Every figure drawn after it takes it unless a caller passes an explicit `skin` prop (like the skin bench lab).
+ * The website never sets it, so its figures stay on the default hybrid flesh (`hybrid`).
+ */
+export function setFigureSkin(id: DemoSkin | undefined) {
+  activeSkinId = id && id in DEMO_SKIN_PRESETS ? id : "hybrid";
+}
+/** The lifter skin for the next figure drawn. */
+export const figureSkin = (): DemoSkin => activeSkinId;
+
 /** Shader family: cyan rim+wire, opaque flesh, or translucent flesh over wire. */
 export type DemoSkinFamily = "holo" | "matte" | "hybrid";
 

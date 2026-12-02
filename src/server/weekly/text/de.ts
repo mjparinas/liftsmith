@@ -696,6 +696,7 @@ export const emails: Record<string, Words> = {
       "Dunkel, hell oder wie das Handy.",
       "Verdiene Designs und Akzentfarben mit deinen Erfolgen.",
       "Auf den Handys ein App-Symbol in den Farben deines Designs.",
+      "Wähle einen Stil für die 3D-Figur: Klassisches Cyan, Hybrid-Haut und elf weitere über Abzeichen.",
       "Zehn Sprachen, auf Wunsch anders als die deines Handys.",
     ],
     dyk: "Ist das Aussehen auf hell gestellt, ändert ein Design nur die Akzentfarbe.",

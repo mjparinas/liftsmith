@@ -76,6 +76,7 @@ export const en = {
   "awards.reward.item": "{name} ({rarity})",
   "awards.reward.crate": "a bonus crate for your new title",
   "awards.unlocksTheme": "{tier} unlocks the {theme} theme",
+  "awards.unlocksSkin": "{tier} unlocks the {skin} skin",
   "awards.locker.avatar": "Friends avatar",
   "awards.locker.levelOnly": "{name} is yours at level {level}.",
 } as const;
@@ -155,6 +156,7 @@ export const es: Partial<Record<Key, Message>> = {
   "awards.reward.item": "{name} ({rarity})",
   "awards.reward.crate": "un cofre extra por tu nuevo título",
   "awards.unlocksTheme": "{tier} desbloquea el tema {theme}",
+  "awards.unlocksSkin": "{tier} desbloquea el aspecto {skin}",
   "awards.locker.avatar": "Avatar de Amigos",
   "awards.locker.levelOnly": "{name} es tuyo en el nivel {level}.",
 };
@@ -233,6 +235,7 @@ export const fr: Partial<Record<Key, Message>> = {
   "awards.reward.item": "{name} ({rarity})",
   "awards.reward.crate": "un coffre bonus pour votre nouveau titre",
   "awards.unlocksTheme": "{tier} débloque le thème {theme}",
+  "awards.unlocksSkin": "{tier} débloque l’apparence {skin}",
   "awards.locker.avatar": "Avatar Amis",
   "awards.locker.levelOnly": "{name} est à vous au niveau {level}.",
 };
@@ -310,6 +313,7 @@ export const de: Partial<Record<Key, Message>> = {
   "awards.reward.item": "{name} ({rarity})",
   "awards.reward.crate": "eine Bonuskiste für deinen neuen Titel",
   "awards.unlocksTheme": "{tier} schaltet das Design {theme} frei",
+  "awards.unlocksSkin": "{tier} schaltet den Figur-Stil {skin} frei",
   "awards.locker.avatar": "Avatar für Freunde",
   "awards.locker.levelOnly": "{name} gehört dir ab Level {level}.",
 };
@@ -387,6 +391,7 @@ export const it: Partial<Record<Key, Message>> = {
   "awards.reward.item": "{name} ({rarity})",
   "awards.reward.crate": "una cassa bonus per il tuo nuovo titolo",
   "awards.unlocksTheme": "{tier} sblocca il tema {theme}",
+  "awards.unlocksSkin": "{tier} sblocca l’aspetto {skin}",
   "awards.locker.avatar": "Avatar per Amici",
   "awards.locker.levelOnly": "{name} è tuo al livello {level}.",
 };
@@ -455,6 +460,7 @@ export const ja: Partial<Record<Key, Message>> = {
   "awards.reward.item": "{name}（{rarity}）",
   "awards.reward.crate": "新しい称号のボーナスクレート",
   "awards.unlocksTheme": "{tier}でテーマ「{theme}」を解除",
+  "awards.unlocksSkin": "{tier}でスキン「{skin}」を解除",
   "awards.locker.avatar": "友達のアバター",
   "awards.locker.levelOnly": "{name}はレベル{level}で手に入ります。",
 };
@@ -557,6 +563,7 @@ export const pt: Partial<Record<Key, Message>> = {
   "awards.reward.item": "{name} ({rarity})",
   "awards.reward.crate": "uma caixa bônus pelo seu novo título",
   "awards.unlocksTheme": "{tier} desbloqueia o tema {theme}",
+  "awards.unlocksSkin": "{tier} desbloqueia o visual {skin}",
   "awards.locker.avatar": "Avatar em Amigos",
   "awards.locker.levelOnly": "{name} é seu no nível {level}.",
 };
@@ -647,6 +654,7 @@ export const ko: Partial<Record<Key, Message>> = {
   "awards.reward.item": "{name} ({rarity})",
   "awards.reward.crate": "새 칭호 기념 보너스 상자",
   "awards.unlocksTheme": "{tier} 달성 시 {theme} 테마 잠금 해제",
+  "awards.unlocksSkin": "{tier} 달성 시 {skin} 스킨 잠금 해제",
   "awards.locker.avatar": "친구 아바타",
   "awards.locker.levelOnly": "{name}은(는) 레벨 {level}에 받을 수 있어요.",
 };
@@ -748,6 +756,7 @@ export const tr: Partial<Record<Key, Message>> = {
   "awards.reward.item": "{name} ({rarity})",
   "awards.reward.crate": "yeni unvanın için bonus sandık",
   "awards.unlocksTheme": "{tier}, {theme} temasını açar",
+  "awards.unlocksSkin": "{tier}, {skin} görünümünü açar",
   "awards.locker.avatar": "Arkadaşlar avatarı",
   "awards.locker.levelOnly": "{name}, {level}. seviyede senin olur.",
 };
@@ -872,6 +881,7 @@ export const pl: Partial<Record<Key, Message>> = {
   "awards.reward.item": "{name} ({rarity})",
   "awards.reward.crate": "dodatkowa skrzynka za nowy tytuł",
   "awards.unlocksTheme": "{tier} odblokowuje motyw {theme}",
+  "awards.unlocksSkin": "{tier} odblokowuje skórkę {skin}",
   "awards.locker.avatar": "Awatar w Znajomych",
   "awards.locker.levelOnly": "{name} będzie Twoje na poziomie {level}.",
 };

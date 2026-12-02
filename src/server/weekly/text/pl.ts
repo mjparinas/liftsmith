@@ -694,6 +694,7 @@ export const emails: Record<string, Words> = {
       "Ciemny, jasny albo jak w telefonie.",
       "Zdobywaj motywy i akcenty za osiągnięcia.",
       "Na telefonach ikona aplikacji w kolorach twojego motywu.",
+      "Wybierz skórkę dla sylwetki 3D: Klasyczny cyjan, Hybrydowa skóra i jedenaście kolejnych za odznaki.",
       "Dziesięć języków, jeśli chcesz, niezależnie od języka telefonu.",
     ],
     dyk: "Przy jasnym motywie wyglądu zdobyty motyw zmienia tylko kolor akcentu.",
