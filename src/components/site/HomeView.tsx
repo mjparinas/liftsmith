@@ -380,8 +380,6 @@ export function HomeView({ lang }: { lang: SiteLang }) {
                     { href: localPath(lang, "/tools/workout-generator/"), label: t.chrome.links.generator },
                     { href: localPath(lang, "/tools/plate-calculator/"), label: t.chrome.links.plates },
                     { href: localPath(lang, "/tools/one-rep-max-calculator/"), label: t.chrome.links.oneRm },
-                    { href: localPath(lang, "/programs/"), label: t.chrome.links.programs },
-                    { href: localPath(lang, "/muscles/"), label: t.chrome.links.muscles },
                   ].map((l) => (
                     <li key={l.href}>
                       <Link href={l.href} className="inline-flex min-h-11 items-center text-accent underline-offset-4 hover:underline">
