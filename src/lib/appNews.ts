@@ -46,6 +46,12 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.45.1",
+    day: "2026-12-02",
+    headline: "Wear OS workout screen shows a scrollbar when you scroll",
+    changes: [{ id: "wearScrollbar", kind: "fixed", icon: "watch", gate: "native" }],
+  },
+  {
     version: "0.45.0",
     day: "2026-12-01",
     headline:

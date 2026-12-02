@@ -75,7 +75,7 @@ CONSTANCIA
 • Amigos si los quieres: publica un entrenamiento para los seguidores que apruebes.
 
 EN TU MUÑECA
-• Una app para Wear OS muestra la serie, el peso y las repeticiones o la cuenta atrás del descanso, lee el pulso del reloj y registra la serie con un toque.
+• Wear OS: serie, peso y repeticiones o cuenta atrás del descanso, pulso, registrar con un toque, más un tile y una complicación de Wear OS para la decisión de hoy.
 
 TUS DATOS, EN TU TELÉFONO
 • Funciona sin conexión. No necesitas cuenta.
@@ -156,7 +156,7 @@ RESTER RÉGULIER
 • Des amis si vous le souhaitez : publiez une séance pour les abonnés que vous acceptez.
 
 À VOTRE POIGNET
-• Une appli Wear OS affiche la série, la charge et les répétitions ou le compte à rebours du repos, lit la fréquence cardiaque de la montre et enregistre la série d’un geste.
+• Wear OS : série, charge et reps ou compte à rebours du repos, pouls, Log set d’un geste, plus tuile Wear OS et complication pour l’appel du jour.
 
 VOS DONNÉES, SUR VOTRE TÉLÉPHONE
 • Fonctionne entièrement hors ligne. Aucun compte nécessaire.
@@ -237,7 +237,7 @@ DRANBLEIBEN
 • Freunde, wenn du willst: Teile ein Training mit Followern, die du bestätigst.
 
 AM HANDGELENK
-• Eine Wear-OS-App zeigt Satz, Gewicht und Wiederholungen oder den Pausen-Countdown, liest die Herzfrequenz der Uhr und trägt den Satz mit einem Tipp ein.
+• Wear OS: Satz, Gewicht und Wiederholungen oder Pausen-Countdown, Herzfrequenz, Satz per Tipp, plus Wear-OS-Kachel und Complication für den heutigen Aufruf.
 
 DEINE DATEN, AUF DEINEM HANDY
 • Funktioniert komplett offline. Kein Konto nötig.
@@ -318,7 +318,7 @@ COSTANZA
 • Amici, se vuoi: pubblica un allenamento per i follower che approvi.
 
 AL POLSO
-• Un’app per Wear OS mostra la serie, il carico e le ripetizioni o il conto alla rovescia del riposo, legge la frequenza cardiaca dall’orologio e registra la serie con un tocco.
+• Wear OS: serie, carico e ripetizioni o conto alla rovescia del riposo, frequenza cardiaca, Log set con un tocco, più un tile Wear OS e una complicazione per la chiamata di oggi.
 
 I TUOI DATI, SUL TUO TELEFONO
 • Funziona completamente offline. Nessun account necessario.
@@ -404,7 +404,7 @@ Liftsmith は、ジムにある器具、筋肉ごとの回復具合、トレー�
 • フレンド機能もお好みで：承認したフォロワーにワークアウトを投稿できます。
 
 手首でも
-• Wear OS アプリでセット、重量、レップまたは休憩のカウントダウンを表示。ウォッチで心拍数を測り、ワンタップでセットを記録できます。
+• Wear OS：セット、重量、レップまたは休憩のカウントダウン、心拍数、ワンタップ記録。さらに今日のコール用の Wear OS タイルとコンプリケーション。
 
 データはあなたのスマホに
 • 完全にオフラインで使えます。アカウントは不要です。
@@ -488,7 +488,7 @@ MANTENHA A CONSTÂNCIA
 • Amigos, se você quiser: publique um treino para seguidores que você aprovar.
 
 NO SEU PULSO
-• Um app para Wear OS mostra a série, o peso e as reps ou a contagem do descanso, lê a frequência cardíaca do relógio e registra a série com um toque.
+• Wear OS: série, peso e reps ou contagem do descanso, frequência cardíaca, Log set com um toque, mais um tile Wear OS e uma complicação para a chamada de hoje.
 
 SEUS DADOS, NO SEU CELULAR
 • Funciona totalmente offline. Não precisa de conta.
@@ -576,7 +576,7 @@ Liftsmith는 헬스장에 있는 장비, 근육별 회복 상태, 트레이닝 �
 • 원한다면 친구 기능도: 내가 승인한 팔로워에게 운동을 공유해요.
 
 손목 위에서
-• Wear OS 앱이 세트, 무게, 반복 또는 휴식 카운트다운을 보여 주고, 워치로 심박수를 측정하며, 탭 한 번으로 세트를 기록해요.
+• Wear OS: 세트·무게·반복 또는 휴식 카운트다운, 심박수, 탭 한 번으로 기록, 그리고 오늘의 콜용 Wear OS 타일과 컴플리케이션.
 
 내 데이터는 내 휴대폰에
 • 완전히 오프라인으로 작동해요. 계정이 필요 없어요.
@@ -661,7 +661,7 @@ REGULARNOŚĆ
 • Znajomi, jeśli chcesz: publikuj treningi dla obserwujących, których zaakceptujesz.
 
 NA NADGARSTKU
-• Aplikacja na Wear OS pokazuje serię, ciężar i powtórzenia albo odliczanie przerwy, odczytuje tętno z zegarka i zapisuje serię jednym stuknięciem.
+• Wear OS: seria, ciężar i powtórzenia albo odliczanie przerwy, tętno, zapis jednym stuknięciem, plus kafelek Wear OS i komplikacja na dzisiejsze wezwanie.
 
 TWOJE DANE, TWÓJ TELEFON
 • Działa w pełni offline. Konto nie jest potrzebne.
@@ -745,7 +745,7 @@ TOPARLANMA VE İLERLEME
 • İstersen arkadaşlar: onayladığın takipçiler için antrenman paylaş.
 
 BİLEĞİNDE
-• Wear OS uygulaması seti, ağırlığı ve tekrarları ya da dinlenme geri sayımını gösterir, nabzı saatten okur ve seti tek dokunuşla kaydeder.
+• Wear OS: set, ağırlık ve tekrarlar veya dinlenme geri sayımı, nabız, tek dokunuşla kayıt, artı bugünün çağrısı için Wear OS kutucuğu ve komplikasyon.
 
 VERİLERİN, TELEFONUNDA
 • Tamamen çevrimdışı çalışır. Hesap gerekmez.
