@@ -119,7 +119,10 @@ export const PL_GUIDES: ToolGuides = {
     [
       "Jak sprawdzić szacowaną strefę względem wysiłku",
       "Maksimum z wieku to punkt startu. Przy spokojnym marszu lub rowerze porównaj tętno z tym, jak łatwo mówisz. Test mówienia CDC opisuje umiarkowany wysiłek jako tempo, przy którym da się rozmawiać, ale śpiew byłby trudny. Daj sobie czas na ustabilizowanie tempa przed porównaniem ze strefą.",
-      { href: "https://www.cdc.gov/physical-activity-basics/adding-adults/what-counts.html", label: "Wskazówki CDC o intensywności ćwiczeń" },
+      {
+        href: "https://www.cdc.gov/physical-activity-basics/adding-adults/what-counts.html",
+        label: "Wskazówki CDC o intensywności ćwiczeń",
+      },
     ],
   ],
   "interval-timer": [

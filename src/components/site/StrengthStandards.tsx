@@ -140,13 +140,9 @@ export function StrengthStandards({ t = STANDARDS_EN }: { t?: StandardsUi }) {
         </div>
       </div>
       <div className="card p-5" aria-live="polite">
-        <p className="text-sm text-muted">
-          {e1rm > 0 ? fill(t.e1rm, { weight: show(e1rm) }) : fill(t.e1rm, { weight: t.noE1rm })}
-        </p>
+        <p className="text-sm text-muted">{e1rm > 0 ? fill(t.e1rm, { weight: show(e1rm) }) : fill(t.e1rm, { weight: t.noE1rm })}</p>
         <p className="display mt-1 text-5xl font-extrabold">{e1rm > 0 ? `${s.percentile}%` : "–"}</p>
-        <p className="mt-1 font-semibold">
-          {e1rm > 0 ? fill(t.standing, { n: String(s.percentile) }) : t.enterSet}
-        </p>
+        <p className="mt-1 font-semibold">{e1rm > 0 ? fill(t.standing, { n: String(s.percentile) }) : t.enterSet}</p>
         <table className="mt-5 w-full text-left tabular-nums">
           <caption className="pb-2 text-left text-sm text-muted">{t.tableCaption}</caption>
           <tbody>

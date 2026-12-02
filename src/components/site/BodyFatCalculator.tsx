@@ -100,9 +100,7 @@ export function BodyFatCalculator({ t = BODYFAT_EN }: { t?: BodyFatUi }) {
         <p className="display text-5xl font-extrabold">{pct !== null ? `${fmtNum(pct)}%` : "–"}</p>
         <p className="font-semibold">{cat ? t.labels[cat] : t.check}</p>
         <table className="num mt-4 w-full text-sm">
-          <caption className="sr-only">
-            Body fat categories for {sex === "female" ? t.women : t.men}
-          </caption>
+          <caption className="sr-only">Body fat categories for {sex === "female" ? t.women : t.men}</caption>
           <tbody className="divide-y divide-line">
             {FAT_CATEGORIES[sex].map(([c, from], i, all) => (
               <tr key={c} className={c === cat ? "font-semibold text-ink" : "text-muted"}>

@@ -101,8 +101,7 @@ const standardsPage: ToolPageText = {
 
 const bodyFatPage: ToolPageText = {
   title: "Vücut yağı hesaplayıcı: mezura yöntemi",
-  description:
-    "Bel, boyun, kalça ve boydan ABD Donanması yöntemiyle vücut yağı yüzdesini tahmin et; cm veya inç, yaygın kategorilerle.",
+  description: "Bel, boyun, kalça ve boydan ABD Donanması yöntemiyle vücut yağı yüzdesini tahmin et; cm veya inç, yaygın kategorilerle.",
   name: "Vücut yağı hesaplayıcı",
   intro: "Mezura ve boydan vücut yağı yüzdesi, ABD Donanması yöntemiyle; tartı, kumpas veya tarama gerekmez.",
   sticky: "Kaldırışlarla yağı takip et",
@@ -128,10 +127,7 @@ const bodyFatPage: ToolPageText = {
       "Sağlıklı vücut yağı yüzdesi?",
       "American Council on Exercise: erkekte ortalama ~18–24, kadında 25–31; fit 14–17 ve 21–24; sporcular daha düşük. Esansiyel yağ erkekte ~2–5, kadında 10–13.",
     ],
-    [
-      "Ne sıklıkla ölçmeli?",
-      "Haftada bir veya iki, aynı saat ve yemekten önce. Günlük değişimlerin çoğu sudur.",
-    ],
+    ["Ne sıklıkla ölçmeli?", "Haftada bir veya iki, aynı saat ve yemekten önce. Günlük değişimlerin çoğu sudur."],
   ],
   more: {
     heading: "Formül",
@@ -148,8 +144,7 @@ const bodyFatPage: ToolPageText = {
 
 const ffmiPage: ToolPageText = {
   title: "FFMI hesaplayıcı: yağsız kütle indeksi",
-  description:
-    "Kilo, boy ve vücut yağından FFMI hesapla; 1,8 m'ye normalize, kadın-erkek bantları ve sonraki banta kalan yağsız kütle.",
+  description: "Kilo, boy ve vücut yağından FFMI hesapla; 1,8 m'ye normalize, kadın-erkek bantları ve sonraki banta kalan yağsız kütle.",
   name: "FFMI hesaplayıcı",
   intro: "Yağsız kütle indeksi: boyuna göre ne kadar kas taşıyorsun — BMI bunu söylemez — ve sonraki banta ne kadar yağsız kütle kaldı.",
   sticky: "Yağsız kütlenin büyümesini izle",
@@ -175,10 +170,7 @@ const ffmiPage: ToolPageText = {
       "Normalize FFMI ne?",
       "Uzun olan daha fazla yağsız kütle taşır; normalize değere 6,1 × (1,8 − boy m) eklenir. Farklı boyları kıyaslamayı kolaylaştırır.",
     ],
-    [
-      "Neden BMI değil FFMI?",
-      "BMI kas ile yağı ayırt etmez; kaslılar çoğu kez fazla kilolu görünür. FFMI sadece yağsız kütleyi sayar.",
-    ],
+    ["Neden BMI değil FFMI?", "BMI kas ile yağı ayırt etmez; kaslılar çoğu kez fazla kilolu görünür. FFMI sadece yağsız kütleyi sayar."],
   ],
   more: {
     heading: "Nasıl hesaplanır",
@@ -195,8 +187,7 @@ const ffmiPage: ToolPageText = {
 
 const hrPage: ToolPageText = {
   title: "Nabız zonu hesaplayıcı: beş zon",
-  description:
-    "Yaştan maksimum nabız ve beş antrenman zonu; maksimumun yüzdesi veya dinlenme nabzın varsa nabız rezervi.",
+  description: "Yaştan maksimum nabız ve beş antrenman zonu; maksimumun yüzdesi veya dinlenme nabzın varsa nabız rezervi.",
   name: "Nabız zonu hesaplayıcı",
   intro: "Yaş veya kendi maksimumundan maksimum nabız ve beş zon; dinlenme nabzın varsa rezerv yöntemi de.",
   sticky: "Her sette nabız",
@@ -245,7 +236,8 @@ const intervalPage: ToolPageText = {
   description:
     "EMOM, Tabata ve kendi iş–dinlenme turların için ücretsiz çevrimiçi zamanlayıcı; geri sayım, her değişimden önce ses, kayıt yok.",
   name: "Interval zamanlayıcı",
-  intro: "EMOM, Tabata veya kendi iş–dinlenme turların; beş saniye geri sayım ve her değişimden önce ses. Arka plandaki sekmede bile zaman tutar.",
+  intro:
+    "EMOM, Tabata veya kendi iş–dinlenme turların; beş saniye geri sayım ve her değişimden önce ses. Arka plandaki sekmede bile zaman tutar.",
   sticky: "Kendiliğinden başlayan zamanlayıcı",
   mid: {
     title: "Kendiliğinden başlayan dinlenme",
@@ -261,10 +253,7 @@ const intervalPage: ToolPageText = {
       "EMOM nedir?",
       "Every minute on the minute: her dakikanın başında set yaparsın, kalan süre dinlenme. Hızlı set daha uzun dinlenme. On tur on dakika.",
     ],
-    [
-      "Tabata antrenmanı?",
-      "20 saniye sert iş, 10 saniye dinlenme; sekiz tur, dört dakika. Izumi Tabata'nın 1996 interval çalışmasından.",
-    ],
+    ["Tabata antrenmanı?", "20 saniye sert iş, 10 saniye dinlenme; sekiz tur, dört dakika. Izumi Tabata'nın 1996 interval çalışmasından."],
     [
       "Sekme değişince devam eder mi?",
       "Evet. Başlangıç saatinden konumu hesaplar; arka plan veya uyuyan ekran bozmaz. Sesler tarayıcıya göre dönene kadar bekleyebilir.",
@@ -328,8 +317,7 @@ export const TR_EXTRA: ExtraTools = {
       maxAria: "tek tekrar maksimum",
       show: "Göster",
       pct: "Maksimumun %'si",
-      captionWeight:
-        "{unit} cinsinden ağırlık, her set için en yakın {step}'e yuvarlanır (satırlar: tekrar; sütunlar: RPE, altında RIR).",
+      captionWeight: "{unit} cinsinden ağırlık, her set için en yakın {step}'e yuvarlanır (satırlar: tekrar; sütunlar: RPE, altında RIR).",
       captionPct: "Her set için maksimumunun payı (satırlar: tekrar; sütunlar: RPE, altında RIR).",
       reps: "Tekrar",
       rir: "RIR",

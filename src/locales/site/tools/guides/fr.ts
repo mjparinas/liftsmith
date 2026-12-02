@@ -119,7 +119,10 @@ export const FR_GUIDES: ToolGuides = {
     [
       "Comment vérifier une zone estimée par rapport à votre effort",
       "Le maximum basé sur l’âge vous donne un point de départ. Lors d’une marche ou d’un vélo en régime stable, comparez votre fréquence cardiaque à la facilité avec laquelle vous pouvez parler. Le test de la parole des CDC décrit un effort modéré comme un rythme auquel vous pouvez tenir une conversation, mais chanter serait difficile. Laissez-vous le temps de vous installer dans un rythme avant de le comparer à une zone.",
-      { href: "https://www.cdc.gov/physical-activity-basics/adding-adults/what-counts.html", label: "Conseils des CDC sur l’intensité de l’exercice" },
+      {
+        href: "https://www.cdc.gov/physical-activity-basics/adding-adults/what-counts.html",
+        label: "Conseils des CDC sur l’intensité de l’exercice",
+      },
     ],
   ],
   "interval-timer": [

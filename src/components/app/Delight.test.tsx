@@ -14,8 +14,8 @@ import { useApp } from "@/lib/store";
 import { makeSet } from "@/test/factories";
 
 import { App } from "./App";
-import { finishOnboarding } from "./onboardTest";
 import { CheckinToasts } from "./CheckinToasts";
+import { finishOnboarding } from "./onboardTest";
 
 vi.mock("canvas-confetti", () => ({ default: () => {} }));
 

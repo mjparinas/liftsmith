@@ -10,8 +10,8 @@ import { useApp } from "@/lib/store";
 import * as voice from "@/lib/voice";
 
 import { App } from "../App";
-import { cancelTimer, sessionTimer, SetTimerClock, SetTimerStart, startTimer, takeTimer, useTimerRun, type Held } from "./SetTimer";
 import { finishOnboarding } from "../onboardTest";
+import { cancelTimer, sessionTimer, SetTimerClock, SetTimerStart, startTimer, takeTimer, useTimerRun, type Held } from "./SetTimer";
 
 vi.mock("canvas-confetti", () => ({ default: () => {} }));
 

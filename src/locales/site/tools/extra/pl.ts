@@ -128,10 +128,7 @@ const bodyFatPage: ToolPageText = {
       "Jaki procent jest zdrowy?",
       "American Council on Exercise: średnio ok. 18–24% u mężczyzn i 25–31% u kobiet, forma 14–17% i 21–24%, sportowcy niżej. Tłuszcz niezbędny ok. 2–5% (M) i 10–13% (K).",
     ],
-    [
-      "Jak często mierzyć?",
-      "Co tydzień lub dwa, o tej samej porze i przed jedzeniem. Dzień do dnia to głównie woda.",
-    ],
+    ["Jak często mierzyć?", "Co tydzień lub dwa, o tej samej porze i przed jedzeniem. Dzień do dnia to głównie woda."],
   ],
   more: {
     heading: "Wzór",
@@ -151,8 +148,7 @@ const ffmiPage: ToolPageText = {
   description:
     "Oblicz FFMI z masy, wzrostu i tkanki tłuszczowej, znormalizowany do 1,8 m, z pasami dla płci i ile masy beztłuszczowej do następnego pasu.",
   name: "Kalkulator FFMI",
-  intro:
-    "Indeks masy beztłuszczowej: ile mięśnia na wzrost — czego BMI nie pokaże — i ile masy beztłuszczowej do następnego pasu.",
+  intro: "Indeks masy beztłuszczowej: ile mięśnia na wzrost — czego BMI nie pokaże — i ile masy beztłuszczowej do następnego pasu.",
   sticky: "Obserwuj wzrost masy beztłuszczowej",
   mid: {
     title: "Twój FFMI z własnych ważeń",
@@ -196,11 +192,9 @@ const ffmiPage: ToolPageText = {
 
 const hrPage: ToolPageText = {
   title: "Kalkulator stref tętna: pięć stref",
-  description:
-    "Oblicz maksymalne tętno z wieku i pięć stref treningowych — jako % maksimum albo rezerwy tętna ze spoczynkowym.",
+  description: "Oblicz maksymalne tętno z wieku i pięć stref treningowych — jako % maksimum albo rezerwy tętna ze spoczynkowym.",
   name: "Kalkulator stref tętna",
-  intro:
-    "Maksymalne tętno i pięć stref z wieku lub własnego maksimum, z rezerwą tętna, jeśli znasz spoczynkowe.",
+  intro: "Maksymalne tętno i pięć stref z wieku lub własnego maksimum, z rezerwą tętna, jeśli znasz spoczynkowe.",
   sticky: "Tętno przy każdej serii",
   mid: {
     title: "Tętno na żywo podczas treningu",
@@ -331,8 +325,7 @@ export const PL_EXTRA: ExtraTools = {
       maxAria: "1RM",
       show: "Pokaż",
       pct: "% maksimum",
-      captionWeight:
-        "Ciężar w {unit}, zaokrąglony do {step} w każdej serii (wiersze: powtórzenia; kolumny: RPE, pod spodem RIR).",
+      captionWeight: "Ciężar w {unit}, zaokrąglony do {step} w każdej serii (wiersze: powtórzenia; kolumny: RPE, pod spodem RIR).",
       captionPct: "Udział twojego 1RM w każdej serii (wiersze: powtórzenia; kolumny: RPE, pod spodem RIR).",
       reps: "Powt.",
       rir: "RIR",
@@ -487,7 +480,7 @@ export const PL_EXTRA: ExtraTools = {
       tmLine: "Training max {weight} {unit}",
       weeks: ["Tydz. 1: piątki", "Tydz. 2: trójki", "Tydz. 3: 5, 3, 1", "Tydz. 4: tydzień lekki"],
       caption: "{name}: cztery tygodnie serii głównych",
-      bump: '„+” to tyle czystych powtórzeń, ile dasz radę. Co cztery tygodnie +2,5 kg (5 lb) na wycisk i press, +5 kg (10 lb) na przysiad i martwy.',
+      bump: "„+” to tyle czystych powtórzeń, ile dasz radę. Co cztery tygodnie +2,5 kg (5 lb) na wycisk i press, +5 kg (10 lb) na przysiad i martwy.",
     },
   },
 };

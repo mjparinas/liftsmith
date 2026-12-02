@@ -119,7 +119,10 @@ export const DE_GUIDES: ToolGuides = {
     [
       "So prüfst du eine geschätzte Zone gegen deine Anstrengung",
       "Das altersbasierte Maximum gibt dir einen Startpunkt. Bei einem ruhigen Spaziergang oder Radfahren vergleiche deine Herzfrequenz damit, wie leicht du sprechen kannst. Der Talk-Test der CDC beschreibt moderate Anstrengung als Tempo, bei dem du ein Gespräch halten kannst, Singen aber schwer wäre. Gib dir Zeit, dich in ein Tempo einzupendeln, bevor du es mit einer Zone vergleichst.",
-      { href: "https://www.cdc.gov/physical-activity-basics/adding-adults/what-counts.html", label: "CDC-Leitfaden zur Trainingsintensität" },
+      {
+        href: "https://www.cdc.gov/physical-activity-basics/adding-adults/what-counts.html",
+        label: "CDC-Leitfaden zur Trainingsintensität",
+      },
     ],
   ],
   "interval-timer": [

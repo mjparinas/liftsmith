@@ -8,8 +8,7 @@ const rpePage: ToolPageText = {
   description:
     "Tabla de RPE y RIR: escribe tu repetición máxima y mira el peso para 1 a 12 repeticiones entre RPE 6,5 y 10, o el porcentaje de tu máximo en cada caso.",
   name: "Tabla de RPE",
-  intro:
-    "¿Cuánto debería pesar una serie de 5 a RPE 8? Escribe tu repetición máxima y léelo en la tabla, o cambia a porcentajes.",
+  intro: "¿Cuánto debería pesar una serie de 5 a RPE 8? Escribe tu repetición máxima y léelo en la tabla, o cambia a porcentajes.",
   sticky: "El peso de cada serie, calculado",
   mid: {
     title: "Olvídate de la tabla en el gimnasio",
@@ -106,7 +105,8 @@ const bodyFatPage: ToolPageText = {
   description:
     "Estima tu porcentaje de grasa corporal con cintura, cuello, caderas y altura con el método de la Marina de EE. UU., en centímetros o pulgadas, con las categorías habituales.",
   name: "Calculadora de grasa corporal",
-  intro: "Tu porcentaje de grasa corporal con cinta métrica y altura, con el método de la Marina de EE. UU.: sin báscula, plicómetro ni escáner.",
+  intro:
+    "Tu porcentaje de grasa corporal con cinta métrica y altura, con el método de la Marina de EE. UU.: sin báscula, plicómetro ni escáner.",
   sticky: "Sigue la grasa corporal con tus levantamientos",
   mid: {
     title: "Tus medidas convertidas en tendencia",
@@ -446,8 +446,7 @@ export const ES_EXTRA: ExtraTools = {
       reserve: "Reserva cardiaca",
       resting: "Frecuencia en reposo (lpm)",
       zone: "Zona {n} · {name}",
-      underZone2:
-        "Entre series pesadas, empieza la siguiente cuando vuelvas por debajo de unos {bpm} lpm, el tope de la zona 2.",
+      underZone2: "Entre series pesadas, empieza la siguiente cuando vuelvas por debajo de unos {bpm} lpm, el tope de la zona 2.",
       zones: [
         ["Recuperación", "Calentamientos, vuelta a la calma y caminar entre series."],
         ["Resistencia", "Cardio fácil con el que podrías hablar, base para recuperarte entre series."],
@@ -491,7 +490,7 @@ export const ES_EXTRA: ExtraTools = {
       tmLine: "Máximo de entrenamiento {weight} {unit}",
       weeks: ["Semana 1: series de 5", "Semana 2: series de 3", "Semana 3: 5, 3 y 1", "Semana 4: semana ligera"],
       caption: "{name}: cuatro semanas de series principales",
-      bump: 'El «+» significa tantas repeticiones limpias como puedas. Suma 2,5 kg (5 lb) al máximo de entrenamiento de press y banca y 5 kg (10 lb) a sentadilla y peso muerto tras cada cuatro semanas.',
+      bump: "El «+» significa tantas repeticiones limpias como puedas. Suma 2,5 kg (5 lb) al máximo de entrenamiento de press y banca y 5 kg (10 lb) a sentadilla y peso muerto tras cada cuatro semanas.",
     },
   },
 };

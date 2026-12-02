@@ -119,7 +119,10 @@ export const ES_GUIDES: ToolGuides = {
     [
       "Cómo comprobar una zona estimada con tu esfuerzo",
       "El máximo basado en la edad te da un punto de partida. En un paseo o pedaleo constante, compara tu frecuencia cardíaca con la facilidad para hablar. La prueba del habla de los CDC describe el esfuerzo moderado como un ritmo en el que puedes mantener una conversación, pero cantar sería difícil. Date tiempo para asentar el ritmo antes de compararlo con una zona.",
-      { href: "https://www.cdc.gov/physical-activity-basics/adding-adults/what-counts.html", label: "Guía de los CDC sobre la intensidad del ejercicio" },
+      {
+        href: "https://www.cdc.gov/physical-activity-basics/adding-adults/what-counts.html",
+        label: "Guía de los CDC sobre la intensidad del ejercicio",
+      },
     ],
   ],
   "interval-timer": [

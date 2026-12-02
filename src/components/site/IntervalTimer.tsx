@@ -69,11 +69,7 @@ export function IntervalTimer({ t = INTERVAL_EN }: { t?: IntervalUi }) {
         if (next.phase === "work") sound.restEnd();
         else if (next.phase === "rest") sound.log();
         else if (next.phase === "done") sound.fanfare();
-        setSaid(
-          next.phase === "work"
-            ? fill(t.workRound, { round: String(next.round), of: String(plan.rounds) })
-            : t.phases[next.phase],
-        );
+        setSaid(next.phase === "work" ? fill(t.workRound, { round: String(next.round), of: String(plan.rounds) }) : t.phases[next.phase]);
       } else if (next.left > 0 && next.left <= 3000 && count.current !== Math.ceil(next.left / 1000)) {
         count.current = Math.ceil(next.left / 1000);
         sound.countdown();
@@ -149,9 +145,7 @@ export function IntervalTimer({ t = INTERVAL_EN }: { t?: IntervalUi }) {
         <div role="timer" aria-label="Interval timer">
           <p className="font-semibold text-muted">{st ? t.phases[st.phase] : t.waiting}</p>
           <p className="display text-7xl font-extrabold">{clock(st ? st.left : plan.work * 1000)}</p>
-          <p className="num text-muted">
-            {fill(t.roundOf, { round: String(Math.max(1, st?.round ?? 1)), of: String(plan.rounds) })}
-          </p>
+          <p className="num text-muted">{fill(t.roundOf, { round: String(Math.max(1, st?.round ?? 1)), of: String(plan.rounds) })}</p>
         </div>
         <p className="sr-only" aria-live="polite">
           {said}
