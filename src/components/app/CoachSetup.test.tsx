@@ -130,7 +130,7 @@ describe("a coach signing up from the coaches page", () => {
     while (!useApp.getState().profile.onboarded) {
       steps.push(screen.getAllByRole("heading")[0]!.textContent);
       const next =
-        screen.queryByRole("button", { name: "Continue" }) ?? screen.getByRole("button", { name: /Start training|Save|Finish|Done/ });
+        screen.queryByRole("button", { name: /^Continue$/ }) ?? screen.getByRole("button", { name: /Start training|Save|Finish|Done/ });
       await u.click(next);
       if (steps.length > 6) throw new Error(`stuck: ${steps.join(" / ")}`);
     }

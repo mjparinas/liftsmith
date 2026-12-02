@@ -11,6 +11,7 @@ import * as voice from "@/lib/voice";
 
 import { App } from "../App";
 import { cancelTimer, sessionTimer, SetTimerClock, SetTimerStart, startTimer, takeTimer, useTimerRun, type Held } from "./SetTimer";
+import { finishOnboarding } from "../onboardTest";
 
 vi.mock("canvas-confetti", () => ({ default: () => {} }));
 
@@ -126,11 +127,7 @@ describe("the set timer in a workout", () => {
     render(<App />);
     await user.click(await screen.findByRole("button", { name: "Get started" }));
     await screen.findByText("What are you training for?");
-    await user.click(screen.getByRole("button", { name: "Continue" }));
-    await user.click(screen.getByRole("button", { name: /Commercial gym/ }));
-    for (let i = 0; i < 2; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
-    await user.click(screen.getByRole("button", { name: "Start training" }));
-    await screen.findByText("Today's workout");
+    await finishOnboarding(user, /Commercial gym/);
     const p = useApp.getState().preview!;
     const hold = {
       ...p.items[0]!,

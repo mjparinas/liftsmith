@@ -117,9 +117,7 @@ export function SaveStep({ draft }: { draft?: SetupDraft }) {
           <AccountPanel />
         </div>
       )}
-      {account && (
-        <p className="mt-4 text-sm text-muted">{t("save.synced", { email: account.email ?? "" })}</p>
-      )}
+      {account && <p className="mt-4 text-sm text-muted">{t("save.synced", { email: account.email ?? "" })}</p>}
       <button
         type="button"
         className="press mt-4 min-h-11 text-sm font-semibold text-accent"

@@ -92,6 +92,8 @@ export const es: Partial<Record<Key, Message>> = {
   "account.leadIn":
     "Tus entrenamientos, gimnasios y ajustes se sincronizan con tu cuenta cuando tienes conexión, así están seguros y en cada dispositivo donde inicies sesión.",
   "account.signIn": "Iniciar sesión",
+  "account.signInOrCreate": "Iniciar sesión o crear cuenta",
+  "account.newHere": "¿Nuevo aquí? Cualquier opción de abajo crea tu cuenta.",
   "account.yours": "Tu cuenta",
   "account.apple": "Continuar con Apple",
   "account.google": "Continuar con Google",
@@ -171,6 +173,8 @@ export const fr: Partial<Record<Key, Message>> = {
   "account.leadIn":
     "Vos séances, salles et réglages se synchronisent avec votre compte dès que vous êtes en ligne : ils sont en sécurité et sur chaque appareil où vous vous connectez.",
   "account.signIn": "Se connecter",
+  "account.signInOrCreate": "Se connecter ou créer un compte",
+  "account.newHere": "Nouveau ici ? Toute option ci-dessous crée votre compte.",
   "account.yours": "Votre compte",
   "account.apple": "Continuer avec Apple",
   "account.google": "Continuer avec Google",
@@ -253,6 +257,8 @@ export const de: Partial<Record<Key, Message>> = {
   "account.leadIn":
     "Deine Trainings, Studios und Einstellungen werden mit deinem Konto synchronisiert, sobald du online bist. So sind sie sicher und auf jedem Gerät, auf dem du angemeldet bist.",
   "account.signIn": "Anmelden",
+  "account.signInOrCreate": "Anmelden oder Konto erstellen",
+  "account.newHere": "Neu hier? Jede Option unten erstellt dein Konto.",
   "account.yours": "Dein Konto",
   "account.apple": "Weiter mit Apple",
   "account.google": "Weiter mit Google",
@@ -335,6 +341,8 @@ export const it: Partial<Record<Key, Message>> = {
   "account.leadIn":
     "Allenamenti, palestre e impostazioni si sincronizzano con il tuo account quando sei online, così sono al sicuro e su ogni dispositivo in cui accedi.",
   "account.signIn": "Accedi",
+  "account.signInOrCreate": "Accedi o crea un account",
+  "account.newHere": "Nuovo qui? Qualsiasi opzione sotto crea il tuo account.",
   "account.yours": "Il tuo account",
   "account.apple": "Continua con Apple",
   "account.google": "Continua con Google",
@@ -414,6 +422,8 @@ export const ja: Partial<Record<Key, Message>> = {
   "account.leadIn":
     "オンラインのときはワークアウト、ジム、設定がアカウントに同期されるので、安全に保存され、サインインしたすべての端末で使えます。",
   "account.signIn": "サインイン",
+  "account.signInOrCreate": "サインインまたはアカウント作成",
+  "account.newHere": "初めてですか？下のどれでもアカウントが作成されます。",
   "account.yours": "あなたのアカウント",
   "account.apple": "Apple で続ける",
   "account.google": "Google で続ける",
@@ -490,6 +500,8 @@ export const pt: Partial<Record<Key, Message>> = {
   "account.leadIn":
     "Seus treinos, academias e ajustes sincronizam com sua conta sempre que você está online, então ficam seguros e em todo dispositivo em que você entrar.",
   "account.signIn": "Entrar",
+  "account.signInOrCreate": "Entrar ou criar conta",
+  "account.newHere": "Novo por aqui? Qualquer opção abaixo cria sua conta.",
   "account.yours": "Sua conta",
   "account.apple": "Continuar com a Apple",
   "account.google": "Continuar com o Google",
@@ -570,6 +582,8 @@ export const ko: Partial<Record<Key, Message>> = {
     "로그인하면 운동 기록을 백업하고 휴대폰, 태블릿, 웹 등 모든 기기에서 쓸 수 있어요. 선택 사항이며, 모든 데이터는 이 기기에도 그대로 남아요.",
   "account.leadIn": "온라인일 때마다 운동, 헬스장, 설정이 계정에 동기화돼서 안전하게 보관되고 로그인한 모든 기기에서 볼 수 있어요.",
   "account.signIn": "로그인",
+  "account.signInOrCreate": "로그인 또는 계정 만들기",
+  "account.newHere": "처음인가요? 아래 어느 옵션이든 계정이 만들어져요.",
   "account.yours": "내 계정",
   "account.apple": "Apple로 계속하기",
   "account.google": "Google로 계속하기",
@@ -645,6 +659,8 @@ export const tr: Partial<Record<Key, Message>> = {
   "account.leadIn":
     "Antrenmanların, salonların ve ayarların internete bağlı olduğun her an hesabınla eşitlenir; böylece güvende kalır ve giriş yaptığın her cihazda olur.",
   "account.signIn": "Giriş yap",
+  "account.signInOrCreate": "Giriş yap veya hesap oluştur",
+  "account.newHere": "Yeni misin? Aşağıdaki seçeneklerden biri hesabını oluşturur.",
   "account.yours": "Hesabın",
   "account.apple": "Apple ile devam et",
   "account.google": "Google ile devam et",
@@ -726,6 +742,8 @@ export const pl: Partial<Record<Key, Message>> = {
   "account.leadIn":
     "Twoje treningi, siłownie i ustawienia synchronizują się z kontem, gdy masz internet, więc są bezpieczne i dostępne na każdym urządzeniu, na którym się zalogujesz.",
   "account.signIn": "Zaloguj się",
+  "account.signInOrCreate": "Zaloguj się lub utwórz konto",
+  "account.newHere": "Nowy tutaj? Każda opcja poniżej tworzy twoje konto.",
   "account.yours": "Twoje konto",
   "account.apple": "Kontynuuj z Apple",
   "account.google": "Kontynuuj z Google",

@@ -204,7 +204,9 @@ export function FeaturesExplorer({
     const active = list.querySelector<HTMLAnchorElement>(`a[href="#${CSS.escape(activeId)}"]`);
     if (!active) return;
     const left = active.offsetLeft - list.clientWidth / 2 + active.clientWidth / 2;
-    list.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+    // jsdom has no Element.scrollTo (seoPages / siteLanguages tests).
+    if (typeof list.scrollTo === "function") list.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+    else list.scrollLeft = Math.max(0, left);
   }, [activeId]);
 
   const totalCount = useMemo(() => groups.reduce((n, g) => n + g.features.length, 0), [groups]);
@@ -292,7 +294,7 @@ export function FeaturesExplorer({
             >
               {tier === "all" && <CheckTiny />}
               <span>{c.filterAll}</span>
-              <span className="num text-faint">{totalCount}</span>
+              <span className={`num ${tier === "all" ? "text-muted" : "text-faint"}`}>{totalCount}</span>
             </button>
             {TIER_ORDER.map((k) => {
               const on = tier === k;
@@ -308,7 +310,7 @@ export function FeaturesExplorer({
                 >
                   {on ? <CheckTiny /> : <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ background: TINT[k] }} />}
                   <span>{tiers[k]}</span>
-                  <span className="num text-faint">{tierCounts[k]}</span>
+                  <span className={`num ${on ? "text-muted" : "text-faint"}`}>{tierCounts[k]}</span>
                 </button>
               );
             })}
