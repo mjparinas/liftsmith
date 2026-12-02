@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.figureAnatomy.title": "Clearer 3D figures",
+  "wn.c.figureAnatomy.body":
+    "The male and female how-to figures now have a real neck and smoother joints, correct shading on both sides, and subtle muscle shape — and matte skin looks natural instead of muddy brown.",
   "wn.c.lifterSkins.title": "Lifter skins",
   "wn.c.lifterSkins.body":
     "Change the look of the 3D lifter in Settings › Look and feel: start with Classic cyan or Hybrid flesh, and unlock eleven more hologram and hybrid skins through badges.",
@@ -240,6 +243,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.figureAnatomy.title": "Figuras 3D más claras",
+  "wn.c.figureAnatomy.body":
+    "Las figuras de cómo hacerlo, masculina y femenina, ahora tienen un cuello de verdad y articulaciones más suaves, sombreado correcto en ambos lados y una forma muscular sutil; la piel mate se ve natural en vez de marrón turbio.",
   "wn.c.lifterSkins.title": "Aspectos de la figura",
   "wn.c.lifterSkins.body":
     "Cambia el aspecto de la figura 3D en Ajustes › Apariencia: empieza con Cian clásico o Piel híbrida y desbloquea once aspectos holográficos e híbridos más con tus insignias.",
@@ -485,6 +491,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.figureAnatomy.title": "Figurines 3D plus nettes",
+  "wn.c.figureAnatomy.body":
+    "Les figurines homme et femme du mode d’emploi ont maintenant un vrai cou et des articulations plus fluides, un ombrage correct des deux côtés et une silhouette musculaire légère — et la peau mate a l’air naturelle au lieu d’un brun terne.",
   "wn.c.lifterSkins.title": "Apparences du mannequin",
   "wn.c.lifterSkins.body":
     "Changez le style du mannequin 3D dans Réglages › Apparence : commencez avec Cyan classique ou Peau hybride, et débloquez onze autres apparences hologrammes et hybrides avec vos badges.",
@@ -734,6 +743,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.figureAnatomy.title": "Klarere 3D-Figuren",
+  "wn.c.figureAnatomy.body":
+    "Die männliche und weibliche Anleitungsfigur haben jetzt einen echten Hals und weichere Gelenke, korrekte Schattierung auf beiden Seiten und eine dezente Muskelkontur — und matte Haut wirkt natürlich statt schmutzig braun.",
   "wn.c.lifterSkins.title": "Figur-Stile",
   "wn.c.lifterSkins.body":
     "Ändere das Aussehen der 3D-Figur unter Einstellungen › Aussehen: starte mit Klassisches Cyan oder Hybrid-Haut und schalte elf weitere Hologramm- und Hybrid-Stile über Abzeichen frei.",
@@ -978,6 +990,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.figureAnatomy.title": "Figure 3D più chiare",
+  "wn.c.figureAnatomy.body":
+    "Le figure come fare, maschile e femminile, ora hanno un collo vero e articolazioni più morbide, ombreggiatura corretta su entrambi i lati e una forma muscolare sottile — e la pelle opaca sembra naturale invece di marrone sporco.",
   "wn.c.lifterSkins.title": "Aspetti della figura",
   "wn.c.lifterSkins.body":
     "Cambia lo stile della figura 3D in Impostazioni › Aspetto: inizia con Ciano classico o Pelle ibrida e sblocca altri undici aspetti ologramma e ibridi con i tuoi badge.",
@@ -1223,6 +1238,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.figureAnatomy.title": "3Dフィギュアがよりはっきり",
+  "wn.c.figureAnatomy.body":
+    "男性・女性のやり方フィギュアに、きちんとした首となめらかな関節、左右どちらも正しい影、さりげない筋肉の形が入りました。マットの肌も濁った茶色ではなく自然な色になります。",
   "wn.c.lifterSkins.title": "フィギュアのスキン",
   "wn.c.lifterSkins.body":
     "設定 › 外観で3Dフィギュアの見た目を変更できます。クラシックシアンとハイブリッドスキンから選べ、バッジでさらに11種類のホログラムとハイブリッドのスキンをアンロックできます。",
@@ -1456,6 +1474,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.figureAnatomy.title": "Figuras 3D mais nítidas",
+  "wn.c.figureAnatomy.body":
+    "As figuras de como fazer, masculina e feminina, agora têm um pescoço de verdade e articulações mais suaves, sombreamento correto dos dois lados e uma forma muscular sutil — e a pele fosca fica natural em vez de marrom turvo.",
   "wn.c.lifterSkins.title": "Visuais da figura",
   "wn.c.lifterSkins.body":
     "Mude o visual da figura 3D em Configurações › Aparência: comece com Ciano clássico ou Pele híbrida e desbloqueie mais onze visuais holográficos e híbridos com as suas conquistas.",
@@ -1695,6 +1716,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.figureAnatomy.title": "더 선명한 3D 피규어",
+  "wn.c.figureAnatomy.body":
+    "남녀 하는 법 피규어에 진짜 목과 더 부드러운 관절, 양쪽 모두 올바른 음영, 은은한 근육 윤곽이 들어갔어요. 무광 피부도 탁한 갈색이 아니라 자연스럽게 보여요.",
   "wn.c.lifterSkins.title": "피규어 스킨",
   "wn.c.lifterSkins.body":
     "설정 › 화면에서 3D 피규어 스타일을 바꿀 수 있어요. 클래식 시안과 하이브리드 스킨 중 선택하고, 배지로 11가지 홀로그램 및 하이브리드 스킨을 더 잠금 해제하세요.",
@@ -1920,6 +1944,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.figureAnatomy.title": "Wyraźniejsze figury 3D",
+  "wn.c.figureAnatomy.body":
+    "Męska i damska figura jak wykonać mają teraz prawdziwą szyję i płynniejsze stawy, poprawne cieniowanie po obu stronach oraz subtelną rzeźbę mięśni — a matowa skóra wygląda naturalnie zamiast błotnistego brązu.",
   "wn.c.lifterSkins.title": "Skórki sylwetki",
   "wn.c.lifterSkins.body":
     "Zmień wygląd sylwetki 3D w Ustawienia › Wygląd: zacznij od Klasycznego cyjanu lub Hybrydowej skóry i odblokuj jedenaście kolejnych skórek hologramowych i hybrydowych za odznaki.",
@@ -2158,6 +2185,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.figureAnatomy.title": "Daha net 3B figürler",
+  "wn.c.figureAnatomy.body":
+    "Erkek ve kadın nasıl yapılır figürlerinde artık gerçek bir boyun ve daha yumuşak eklemler, her iki tarafta doğru gölgeleme ve hafif kas şekli var — mat ten de bulanık kahverengi yerine doğal görünüyor.",
   "wn.c.lifterSkins.title": "Figür görünümleri",
   "wn.c.lifterSkins.body":
     "Ayarlar › Görünüm bölümünden 3B figürün stilini değiştir: Klasik camgöbeği veya Hibrit ten ile başla, rozetlerle on bir hologram ve hibrit görünümün daha kilidini aç.",
