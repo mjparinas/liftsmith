@@ -8,7 +8,6 @@ import { DEMO_LIFTS, HERO_PROGRAM } from "@/components/site/heroProgram";
 import { Screenshot } from "@/components/site/Screenshot";
 import { LangRoot, SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { StoreBadges } from "@/components/site/StoreBadges";
-import { visibleQuotes } from "@/content/testimonials";
 import { appJsonLd, appOffers } from "@/lib/appSchema";
 import { BRAND } from "@/lib/brand";
 import { faqJsonLd } from "@/lib/faqs";
@@ -134,8 +133,6 @@ export function HomeView({ lang }: { lang: SiteLang }) {
   const guideNames = exerciseNames(lang, HOME_GUIDES);
   const labels = muscleLabels(lang);
   const features = FEATURE_SHOTS.map((shot) => ({ ...h.features.items[shot.index]!, ...shot }));
-  // Real quotes only on the homepage — samples stay out of the social-proof frame (critique P2).
-  const quotes = visibleQuotes().filter((q) => !q.sample);
   const url = `${SITE_URL}${localPath(lang, "/")}`;
   const faqs = filledFaqs(t.faqs, vars);
   const jsonLd = [
@@ -391,31 +388,6 @@ export function HomeView({ lang }: { lang: SiteLang }) {
                   ))}
                 </ul>
               </nav>
-            </div>
-          </div>
-        </section>
-
-        {/* Until real quotes exist: a beta ask, not a fake review wall */}
-        <section aria-labelledby="quotes" className="border-t border-line bg-surface/40">
-          <div className="mx-auto max-w-6xl px-4 py-20">
-            <h2 id="quotes" className="text-3xl font-bold tracking-tight sm:text-4xl">
-              {h.quotes.title}
-            </h2>
-            <p className="mt-3 max-w-2xl text-muted">{fill(h.quotes.lookingRest, vars)}</p>
-            {quotes.length > 0 ? (
-              <ul className="mt-10 grid gap-4 md:grid-cols-3">
-                {quotes.map((q, i) => (
-                  <li key={i} className="rounded-2xl border border-line bg-surface p-6">
-                    <blockquote className="text-lg">&ldquo;{q.quote}&rdquo;</blockquote>
-                    <p className="mt-4 text-sm">
-                      <b>{q.name}</b> <span className="text-muted">· {q.about}</span>
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-            <div className="mt-8">
-              <Cta cta="beta">{h.quotes.cta}</Cta>
             </div>
           </div>
         </section>

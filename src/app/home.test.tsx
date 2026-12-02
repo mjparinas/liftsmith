@@ -78,12 +78,9 @@ describe("home page", () => {
     expect(pricing.textContent).not.toMatch(/lifetime/i);
   });
 
-  it("asks for first lifters instead of showing sample reviews", () => {
+  it("does not show an empty testimonial section", () => {
     render(<Home />);
-    const quotes = screen.getByRole("heading", { name: "We're looking for our first lifters." }).closest("section")!;
-    expect(within(quotes).queryAllByText("Sample quote, not a real user")).toHaveLength(0);
-    expect(within(quotes).queryAllByRole("listitem")).toHaveLength(0);
-    expect(within(quotes).getByRole("link", { name: "Start free in the browser" }).getAttribute("href")).toMatch(/^\/app\/?$/);
+    expect(screen.queryByRole("heading", { name: "We're looking for our first lifters." })).toBeNull();
   });
 
   it("answers the FAQ, also as structured data", () => {
