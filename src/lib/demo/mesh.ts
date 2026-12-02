@@ -26,7 +26,7 @@ import {
 // are ellipsoids. Grid sizes are fixed so index buffers are built once and only positions change.
 // Shared by the three.js renderer and the 2D canvas drawing used when WebGL is missing.
 
-const CAP = 3;
+const CAP = 4;
 export interface Part {
   name: string;
   kind: "torso" | "head" | "hair" | "limb" | "hand" | "foot";
@@ -41,18 +41,18 @@ export interface Part {
 // Ring/longitude counts sized for smooth lighting on the matte PBR shader; the hologram still
 // reads cleanly at this density (Melvin lab, 2026-11-30).
 export const PARTS: Part[] = [
-  { name: "torso", kind: "torso", NT: 32, M: 36 },
-  { name: "head", kind: "head", NT: 16, M: 28 },
-  { name: "hair", kind: "hair", NT: 10, M: 10 },
+  { name: "torso", kind: "torso", NT: 38, M: 36 },
+  { name: "head", kind: "head", NT: 20, M: 28 },
+  { name: "hair", kind: "hair", NT: 14, M: 14 },
 ];
 for (const s of ["L", "R"] as Side[]) {
   PARTS.push(
-    { name: "thigh" + s, kind: "limb", base: "thigh", a: "hip" + s, b: "knee" + s, side: s, NT: 22, M: 24 },
-    { name: "shin" + s, kind: "limb", base: "shin", a: "knee" + s, b: "ankle" + s, side: s, NT: 20, M: 22 },
-    { name: "upper" + s, kind: "limb", base: "upper", a: "sh" + s, b: "elbow" + s, side: s, NT: 18, M: 22 },
-    { name: "fore" + s, kind: "limb", base: "fore", a: "elbow" + s, b: "hand" + s, side: s, NT: 16, M: 18 },
-    { name: "hand" + s, kind: "hand", side: s, NT: 10, M: 14 },
-    { name: "foot" + s, kind: "foot", side: s, NT: 12, M: 12 },
+    { name: "thigh" + s, kind: "limb", base: "thigh", a: "hip" + s, b: "knee" + s, side: s, NT: 24, M: 24 },
+    { name: "shin" + s, kind: "limb", base: "shin", a: "knee" + s, b: "ankle" + s, side: s, NT: 22, M: 22 },
+    { name: "upper" + s, kind: "limb", base: "upper", a: "sh" + s, b: "elbow" + s, side: s, NT: 20, M: 22 },
+    { name: "fore" + s, kind: "limb", base: "fore", a: "elbow" + s, b: "hand" + s, side: s, NT: 18, M: 18 },
+    { name: "hand" + s, kind: "hand", side: s, NT: 12, M: 16 },
+    { name: "foot" + s, kind: "foot", side: s, NT: 14, M: 14 },
   );
 }
 
@@ -62,13 +62,16 @@ export function partIndices(P: Part) {
     diags: number[] = [],
     tris: number[] = [];
   const id = (i: number, j: number) => i * P.M + (j % P.M);
+  // Right-side limbs and hair use a right-handed local frame, so reverse their winding to keep outward normals.
+  const flip = P.side === "R" || P.kind === "hair";
   for (let i = 0; i < P.NT; i++)
     for (let j = 0; j < P.M; j++) {
       lines.push(id(i, j), id(i, j + 1));
       if (i < P.NT - 1) {
         lines.push(id(i, j), id(i + 1, j));
         diags.push((i + j) % 2 ? id(i, j) : id(i, j + 1), (i + j) % 2 ? id(i + 1, j + 1) : id(i + 1, j));
-        tris.push(id(i, j), id(i + 1, j), id(i + 1, j + 1), id(i, j), id(i + 1, j + 1), id(i, j + 1));
+        if (flip) tris.push(id(i, j), id(i + 1, j + 1), id(i + 1, j), id(i, j), id(i, j + 1), id(i + 1, j + 1));
+        else tris.push(id(i, j), id(i + 1, j), id(i + 1, j + 1), id(i, j), id(i + 1, j + 1), id(i, j + 1));
       }
     }
   return { lines, diags, tris };
@@ -79,7 +82,7 @@ function capRings(NT: number, e0: number, e1: number) {
   const NB = NT - 2 * CAP;
   for (let c = 0; c < CAP; c++) {
     const ph = ((c / CAP) * Math.PI) / 2;
-    rings.push([0, Math.sin(ph), -e0 * Math.cos(ph)]);
+    rings.push([0, Math.max(0.01, Math.sin(ph)), -e0 * Math.cos(ph)]);
   }
   for (let i = 0; i < NB; i++) {
     const t = i / (NB - 1);
@@ -87,7 +90,7 @@ function capRings(NT: number, e0: number, e1: number) {
   }
   for (let c = CAP - 1; c >= 0; c--) {
     const ph = ((c / CAP) * Math.PI) / 2;
-    rings.push([1, Math.sin(ph), 1 + e1 * Math.cos(ph)]);
+    rings.push([1, Math.max(0.01, Math.sin(ph)), 1 + e1 * Math.cos(ph)]);
   }
   return rings;
 }
@@ -107,17 +110,87 @@ export function boneFrame(a: Vec, b: Vec, kind: "limb" | "torso", sideSign: numb
 }
 
 const FOOT_SIDE = [
-  [0, 0.045, 0.04],
-  [0.35, 0.05, 0.03],
-  [0.7, 0.03, 0.022],
-  [1, 0.018, 0.018],
+  [0, 0.048, 0.036],
+  [0.2, 0.056, 0.032],
+  [0.48, 0.044, 0.025],
+  [0.78, 0.026, 0.019],
+  [1, 0.017, 0.016],
 ];
 const FOOT_FRONT = [
-  [0, 0.036, 0.036],
-  [0.4, 0.046, 0.042],
-  [0.75, 0.048, 0.045],
-  [1, 0.04, 0.038],
+  [0, 0.034, 0.034],
+  [0.28, 0.041, 0.037],
+  [0.65, 0.047, 0.043],
+  [0.88, 0.044, 0.041],
+  [1, 0.034, 0.032],
 ];
+
+const gauss = (x: number, c: number, w: number) => {
+  const d = (x - c) / w;
+  return Math.exp(-d * d);
+};
+const band = (t: number, a: number, b: number) => (t <= a || t >= b ? 0 : Math.sin(((t - a) / (b - a)) * Math.PI));
+
+/** Subtle anatomical surface contour factor for the torso, driven by `B.def` (scales with body fat via bodyShape.ts). */
+function torsoSculpt(t: number, ca: number, sa: number, B: Body): number {
+  const d = clamp(B.def / 0.3, 0, 1.5);
+  const frontA = Math.atan2(Math.abs(sa), ca); // 0 front .. PI back
+  const backA = Math.PI - frontA;
+  let k = 1;
+  // Pectorals & sternum valley (front upper chest)
+  const pecEnv = band(t, 0.62, 0.9);
+  if (pecEnv > 0 && ca > 0) {
+    const fem = B.hair ? 0.72 : 1;
+    k -= 0.08 * (0.42 + 0.58 * d) * pecEnv * gauss(frontA, 0, 0.24);
+    k += 0.082 * (0.35 + 0.65 * d) * fem * pecEnv * gauss(frontA, 0.58, 0.34);
+    k -= 0.038 * d * fem * gauss(t, 0.65, 0.032) * gauss(frontA, 0.52, 0.42);
+  }
+  // Abdominal wall, linea alba & obliques (front mid torso)
+  const abEnv = band(t, 0.24, 0.62);
+  if (abEnv > 0 && ca > -0.1) {
+    k -= 0.036 * d * abEnv * gauss(frontA, 0, 0.14);
+    k += 0.038 * d * abEnv * gauss(frontA, 0.26, 0.17);
+    k -= 0.034 * d * abEnv * gauss(frontA, 0.54, 0.16);
+    k += 0.032 * d * abEnv * gauss(frontA, 0.98, 0.26);
+  }
+  // Spinal furrow, scapulae & erectors (back torso)
+  const backEnv = band(t, 0.18, 0.94);
+  if (backEnv > 0 && ca < 0.1) {
+    k -= 0.098 * (0.48 + 0.52 * d) * backEnv * gauss(backA, 0, 0.22);
+    k += 0.062 * (0.42 + 0.58 * d) * backEnv * gauss(backA, 0.58, 0.34);
+  }
+  // Dual-lobe glutes & gluteal cleft (lower back pelvis)
+  const gluteEnv = band(t, -0.03, 0.22);
+  if (gluteEnv > 0 && ca < 0) {
+    k -= 0.13 * (0.68 + 0.32 * d) * gluteEnv * gauss(backA, 0, 0.21);
+    k += 0.036 * (0.6 + 0.4 * d) * gluteEnv * gauss(backA, 0.56, 0.34);
+  }
+  return k;
+}
+
+/** Subtle anatomical surface contour factor for limbs (quads, calves, arms), driven by `B.def`. */
+function limbSculpt(base: Part["base"], tw: number, ca: number, sa: number, B: Body): number {
+  const d = clamp(B.def / 0.3, 0, 1.5);
+  if (d < 0.05) return 1;
+  const frontA = Math.atan2(Math.abs(sa), ca);
+  const backA = Math.PI - frontA;
+  let k = 1;
+  if (base === "thigh") {
+    const qEnv = band(tw, 0.14, 0.88);
+    k += 0.042 * d * qEnv * gauss(frontA, 0.15, 0.42);
+    k -= 0.03 * d * qEnv * gauss(backA, 0.72, 0.22);
+  } else if (base === "shin") {
+    const cEnv = band(tw, 0.14, 0.54);
+    k -= 0.048 * d * cEnv * gauss(backA, 0, 0.21);
+    k += 0.035 * d * cEnv * gauss(backA, 0.54, 0.28);
+    k += 0.03 * d * band(tw, 0.1, 0.86) * gauss(frontA, 0, 0.24);
+  } else if (base === "upper") {
+    const aEnv = band(tw, 0.3, 0.84);
+    k -= 0.038 * d * aEnv * gauss(Math.abs(ca), 0, 0.24);
+    k += 0.032 * d * aEnv * gauss(frontA, 0, 0.42);
+    k += 0.032 * d * aEnv * gauss(backA, 0, 0.42);
+  }
+  return k;
+}
 
 /** Fill one part's vertex grid for a pose; meta (t along, angle around) is filled when given. */
 export function evalPart(P: Part, J: Joints, B: Body, pos: Float32Array, meta?: Float32Array) {
@@ -151,112 +224,147 @@ export function evalPart(P: Part, J: Joints, B: Body, pos: Float32Array, meta?: 
       const fd = norm(sub(toe, heel));
       let fu = sub(sub(ank, heel), mul(fd, dot(sub(ank, heel), fd)));
       fu = len(fu) < 1e-4 ? V(0, 1) : norm(fu);
-      a = add(heel, add(mul(fd, 0.02), mul(fu, 0.04)));
-      b = add(toe, mul(fu, 0.017));
-      sideT = FOOT_SIDE;
+      a = add(heel, add(mul(fd, 0.025), mul(fu, 0.036)));
+      b = add(toe, mul(fu, 0.016));
+      sideT = FOOT_SIDE.map((r) => r.map((v, i) => (i ? v * B.s : v)));
       frontT = FOOT_FRONT.map((r) => r.map((v, i) => (i ? v * B.s : v)));
     }
     const L = len(sub(b, a)) || 1e-3;
     const F = boneFrame(a, b, "limb", sg);
     const w0 = (sideT[0][1] + sideT[0][2]) / 2,
       w1 = (sideT[sideT.length - 1][1] + sideT[sideT.length - 1][2]) / 2;
-    const topCap = P.base === "thigh" ? 0.22 : P.base === "upper" ? 0.8 : 0.5;
-    const rings = capRings(NT, Math.min(0.5, (topCap * w0) / L), Math.min(0.5, (0.5 * w1) / L));
-    for (const [tw, sc0, tr] of rings) {
-      const sc = P.base === "thigh" && tw < 0.22 ? sc0 * lerp(0.8, 1, tw / 0.22) : sc0;
+    const topCap = P.base === "thigh" ? 0.62 : P.base === "upper" ? 0.44 : P.kind === "foot" ? 0.5 : 0.65;
+    const botCap = P.kind === "foot" ? 0.45 : 0.65;
+    const rings = capRings(NT, Math.min(0.5, (topCap * w0) / L), Math.min(0.5, (botCap * w1) / L));
+    for (const [tw, sc, tr] of rings) {
       const c = add(a, mul(sub(b, a), tr));
       for (let m = 0; m < M; m++) {
         const ang = (m / M) * Math.PI * 2;
-        const rf = (Math.cos(ang) >= 0 ? interp(sideT, tw, 1) : interp(sideT, tw, 2)) * sc;
-        const ro = (Math.sin(ang) >= 0 ? interp(frontT, tw, 1) : interp(frontT, tw, 2)) * sc;
+        const ca = Math.cos(ang),
+          sa = Math.sin(ang);
+        const scL = P.kind === "limb" ? limbSculpt(P.base, tw, ca, sa, B) : 1;
+        const rf = (ca >= 0 ? interp(sideT, tw, 1) : interp(sideT, tw, 2)) * sc * scL;
+        const ro = (sa >= 0 ? interp(frontT, tw, 1) : interp(frontT, tw, 2)) * sc * scL;
         put(section(c, F, ang, rf, ro), tr, ang);
       }
     }
   } else if (P.kind === "torso") {
-    // Tube from the hips up into the neck. Neck: hemispherical tip into the head. Pelvis: pinch
-    // shut in place at the hip plane (Barbie crotch — flat seam, no stump hanging between the legs).
-    // tNeck past 1.2 so a slender cylinder clears the trap shelf before the tip meets the head.
+    // Tube from the pelvis up through the trap shelf and slender neck into the head base.
+    // Explicit rings across 0.93..1.23 sample the trap-to-neck transition cleanly (no shoulder-to-chin cone).
     const F = boneFrame(J.hipC, J.shC, "torso", 1);
     const L = len(sub(J.shC, J.hipC)) || 1e-3;
-    const tCrotch = -0.04,
-      tShaft0 = 0.02,
-      tShaft1 = 1,
-      tNeck = 1.26;
+    const tNeck = 1.24;
     const wNeck = (interp(B.torsoSide, tNeck, 1) + interp(B.torsoSide, tNeck, 2)) / 2;
-    const eNeck = Math.min(0.1, (0.55 * wNeck) / L);
-    const CAP_BOT = CAP;
-    const NB = NT - CAP_BOT - CAP;
+    const eNeck = Math.min(0.08, (0.65 * wNeck) / L);
     const rings: { t: number; sc: number; tr: number }[] = [];
-    for (let c = 0; c < CAP_BOT; c++) {
-      const u = c / Math.max(1, CAP_BOT - 1);
-      const tr = lerp(tCrotch, tShaft0, u);
-      rings.push({ t: tr, sc: Math.sin((u * Math.PI) / 2), tr });
-    }
+    // Smooth rounded pelvis floor closing at -0.048 (no guillotine shelf, no hanging stump).
+    const bot: [number, number][] = [
+      [-0.048, 0.01],
+      [-0.036, 0.56],
+      [-0.016, 0.86],
+      [0.015, 0.98],
+    ];
+    for (const [tr, sc] of bot) rings.push({ t: tr, sc, tr });
+    const neckSteps = [0.93, 0.96, 0.99, 1.02, 1.05, 1.09, 1.13, 1.18, 1.23];
+    const topCapN = 3;
+    const NB = NT - bot.length - neckSteps.length - topCapN;
     for (let i = 0; i < NB; i++) {
       const u = NB <= 1 ? 0 : i / (NB - 1);
-      const tr = lerp(tShaft0, tShaft1, u);
+      const tr = lerp(0.05, 0.9, u);
       rings.push({ t: tr, sc: 1, tr });
     }
-    for (let c = CAP - 1; c >= 0; c--) {
-      const ph = ((c / CAP) * Math.PI) / 2;
-      rings.push({ t: tNeck, sc: Math.sin(ph), tr: tNeck + eNeck * Math.cos(ph) });
+    for (const tr of neckSteps) rings.push({ t: tr, sc: 1, tr });
+    for (let c = topCapN - 1; c >= 0; c--) {
+      const ph = ((c / topCapN) * Math.PI) / 2;
+      rings.push({ t: tNeck, sc: Math.max(0.01, Math.sin(ph)), tr: tNeck + eNeck * Math.cos(ph) });
     }
     for (const { t, sc, tr } of rings) {
       const c = add(J.hipC, mul(sub(J.shC, J.hipC), tr));
-      // Squash the crotch tip front/back so the closed seam reads flat, not like a round bump.
-      const flat = tr < tShaft0 ? lerp(0.15, 1, clamp((tr - tCrotch) / (tShaft0 - tCrotch), 0, 1)) : 1;
+      const flat = tr < 0.02 ? lerp(0.42, 1, clamp((tr + 0.048) / 0.068, 0, 1)) : 1;
+      // Subtle anatomical super-ellipse on the chest/back so the torso isn't a pure barrel cylinder.
+      const torsoBand = clamp((t - 0.15) / 0.25, 0, 1) * clamp((0.98 - t) / 0.12, 0, 1);
       for (let m = 0; m < M; m++) {
         const ang = (m / M) * Math.PI * 2;
-        const side = Math.cos(ang) >= 0 ? interp(B.torsoSide, t, 1) : interp(B.torsoSide, t, 2);
-        const rf = side * sc * (Math.cos(ang) >= 0 ? flat : lerp(flat, 1, 0.4));
-        const ro = interp(B.torsoFront, t, 1) * sc * lerp(flat, 1, 0.55);
+        const ca = Math.cos(ang),
+          sa = Math.sin(ang);
+        const sq = (1 + 0.045 * torsoBand * Math.sin(2 * ang) ** 2) * torsoSculpt(t, ca, sa, B);
+        const side = ca >= 0 ? interp(B.torsoSide, t, 1) : interp(B.torsoSide, t, 2);
+        const rf = side * sc * sq * (ca >= 0 ? flat : lerp(flat, 1, 0.55));
+        const ro = interp(B.torsoFront, t, 1) * sc * sq * lerp(flat, 1, 0.65);
         put(section(c, F, ang, rf, ro), t, ang);
       }
     }
-  } else if (P.kind === "head" || P.kind === "hand") {
-    let c: Vec, up: Vec, fw: Vec, rx: number, ry: number, rz: number;
-    if (P.kind === "head") {
-      c = J.head;
-      up = J.headDir;
-      fw = norm([up[1], -up[0], 0]);
-      rx = B.head[0] * 1.1;
-      ry = B.head[1];
-      rz = B.head[0] * 0.96;
-    } else {
-      const s = P.side!;
-      const d = norm(sub(j["hand" + s], j["elbow" + s]));
-      c = add(j["hand" + s], mul(d, 0.02));
-      up = d;
-      fw = cross(d, [0, 0, 1]);
-      fw = len(fw) < 0.1 ? [1, 0, 0] : norm(fw);
-      ry = B.hand * 1.35;
-      rx = B.hand * 0.8;
-      rz = B.hand;
-    }
-    const sd = norm(cross(fw, up));
+  } else if (P.kind === "head") {
+    const c = J.head,
+      up = J.headDir,
+      fw = norm([up[1], -up[0], 0]),
+      sd = norm(cross(fw, up));
+    const rx = B.head[0] * 1.06,
+      ry = B.head[1],
+      rz = B.head[0] * 0.94;
+    const jawR = clamp(B.jaw / rz, 0.58, 0.94);
+    const chinR = clamp(B.chin / rz, 0.34, 0.72);
     for (let i = 0; i < NT; i++) {
       const lat = -Math.PI / 2 + (Math.PI * i) / (NT - 1);
+      const cl = Math.max(0.01, Math.cos(lat)),
+        sl = Math.sin(lat);
+      const low = lat < 0 ? -lat / (Math.PI / 2) : 0; // 0 at eye line, 1 at chin bottom
+      const zTaper = low < 0.5 ? lerp(1, jawR, low * 2) : lerp(jawR, chinR, (low - 0.5) * 2);
       for (let m = 0; m < M; m++) {
         const lon = (m / M) * Math.PI * 2;
-        let fx = Math.cos(lat) * Math.cos(lon) * rx;
-        const sy = Math.sin(lat) * ry,
-          sz = Math.cos(lat) * Math.sin(lon) * rz;
-        if (P.kind === "head" && lat < 0 && Math.cos(lon) > 0) fx *= 1 + 0.18 * Math.sin(-lat) * Math.cos(lon); // jaw
+        const clo = Math.cos(lon),
+          slo = Math.sin(lon);
+        let fx = cl * clo * rx;
+        const sy = sl * ry;
+        // Narrow jaw/chin toward the front; keep the cranium full above the brow.
+        const frontW = clamp((clo + 0.35) / 1.1, 0, 1);
+        const sz = cl * slo * rz * lerp(1, zTaper, frontW * 0.85);
+        // Subtle occiput fullness at back of skull, gentle chin projection, and tucked base behind jaw.
+        if (clo < 0 && lat > -0.25) fx *= 1 + 0.06 * -clo * (1 - Math.abs(sl));
+        if (low > 0 && clo > 0) fx *= 1 + 0.1 * Math.sin(low * Math.PI) * clo;
+        if (low > 0.25 && clo < 0) fx *= 1 - 0.22 * ((low - 0.25) / 0.75) * -clo;
         put(add(c, add(mul(fw, fx), add(mul(up, sy), mul(sd, sz)))), i / (NT - 1), lon);
       }
     }
+  } else if (P.kind === "hand") {
+    // Athletic cupped hand oriented in the forearm's frame: broad across knuckles (F.f), thin palm-to-back (F.o).
+    const s = P.side!,
+      sg = s === "L" ? -1 : 1;
+    const F = boneFrame(j["elbow" + s], j["hand" + s], "limb", sg);
+    const hl = B.hand * 1.62;
+    const c = add(j["hand" + s], mul(F.u, B.hand * 0.92));
+    for (let i = 0; i < NT; i++) {
+      const lat = -Math.PI / 2 + (Math.PI * i) / (NT - 1);
+      const u = i / (NT - 1); // 0 wrist, 0.5 knuckles, 1 fingertips
+      const cl = Math.max(0.01, Math.pow(Math.max(0, Math.cos(lat)), 0.78)),
+        sl = Math.sin(lat);
+      const wScale = u < 0.45 ? lerp(0.74, 1.18, u / 0.45) : lerp(1.18, 0.96, (u - 0.45) / 0.55);
+      const tScale = lerp(0.64, 0.46, u);
+      for (let m = 0; m < M; m++) {
+        const lon = (m / M) * Math.PI * 2;
+        const clo = Math.cos(lon),
+          slo = Math.sin(lon);
+        const thumb = clo > 0 ? 1 + 0.12 * Math.sin(clamp((u - 0.12) / 0.55, 0, 1) * Math.PI) * clo : 1;
+        const rf = cl * clo * B.hand * wScale * thumb;
+        const ro = cl * slo * B.hand * tScale;
+        const ru = sl * hl;
+        put(add(c, add(mul(F.u, ru), add(mul(F.f, rf), mul(F.o, ro)))), u, lon);
+      }
+    }
   } else {
-    // hair: a tapered ponytail tube behind the head (zero radius on bodies without hair)
+    // hair: a sleek athletic ponytail rooted inside the back of the cranium (zero air gap; zero radius on bodies without hair)
     const c = J.head,
       up = J.headDir,
       fw = norm([up[1], -up[0], 0]);
     const H = (u: number, v: number) => add(c, add(mul(fw, u), mul(up, v)));
     const ctrl = [
-      [-0.06, 0.075, 0.03],
-      [-0.12, 0.045, 0.036],
-      [-0.155, -0.05, 0.03],
-      [-0.15, -0.17, 0.02],
-      [-0.13, -0.22, 0.004],
+      [-0.052, 0.052, 0.018],
+      [-0.095, 0.05, 0.032],
+      [-0.128, 0.008, 0.04],
+      [-0.136, -0.068, 0.036],
+      [-0.128, -0.142, 0.024],
+      [-0.114, -0.198, 0.011],
+      [-0.104, -0.222, 0.002],
     ];
     for (let i = 0; i < NT; i++) {
       const s = (i / (NT - 1)) * (ctrl.length - 1),
@@ -271,7 +379,7 @@ export function evalPart(P: Part, J: Joints, B: Body, pos: Float32Array, meta?: 
         n2 = norm(cross(tan, n1));
       for (let m = 0; m < M; m++) {
         const ang = (m / M) * Math.PI * 2;
-        put(add(p, add(mul(n1, Math.cos(ang) * r), mul(n2, Math.sin(ang) * r))), 0, 0);
+        put(add(p, add(mul(n1, Math.cos(ang) * r * 1.2), mul(n2, Math.sin(ang) * r))), 0, 0);
       }
     }
   }

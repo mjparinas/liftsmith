@@ -130,27 +130,28 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
         return (diff * (1.0 - F) + spec) * lcol * inten;
       }
       void main(){
-        vec3 n0 = normalize(vN); vec3 v = normalize(vV);
+        vec3 n0 = normalize(gl_FrontFacing ? vN : -vN); vec3 v = normalize(vV);
         float pore = fbm(vP * 55.0);
         float nX = fbm(vP * 55.0 + vec3(0.07, 0.0, 0.0)) - pore;
         float nY = fbm(vP * 55.0 + vec3(0.0, 0.07, 0.0)) - pore;
-        vec3 n = normalize(n0 + 0.12 * (nX * vec3(1.0, 0.0, 0.0) + nY * vec3(0.0, 1.0, 0.0)));
-        float melanin = 0.92 + 0.16 * (fbm(vP * 3.4) - 0.5);
-        float flush = 0.04 * fbm(vP * 8.0);
-        vec3 albedo = uSkin * melanin + vec3(0.12, 0.03, 0.02) * flush;
+        vec3 n = normalize(n0 + 0.07 * (nX * vec3(1.0, 0.0, 0.0) + nY * vec3(0.0, 1.0, 0.0)));
+        float melanin = 0.96 + 0.08 * (fbm(vP * 3.4) - 0.5);
+        float flush = 0.03 * fbm(vP * 8.0);
+        vec3 albedo = uSkin * melanin + vec3(0.10, 0.025, 0.015) * flush;
         float m = clamp(max(max(vC.r, vC.g), vC.b), 0.0, 1.0);
-        albedo = mix(albedo, mix(albedo, vC, 0.7) + vC * 0.12, m);
-        float rough = clamp(uRough + 0.08 * (pore - 0.5) - 0.05 * m, 0.18, 0.95);
-        vec3 L1 = normalize(vec3(0.45, 0.85, 0.35));
-        vec3 L2 = normalize(vec3(-0.55, 0.25, -0.65));
-        vec3 L3 = normalize(vec3(-0.15, 0.35, 0.9));
-        vec3 col = albedo * 0.08;
-        col += light(n, v, L1, albedo, rough, uLight, 1.35, 0.45);
-        col += light(n, v, L2, albedo, rough, uFill, 0.45, 0.55);
-        col += light(n, v, L3, albedo, min(1.0, rough + 0.15), uRimCol, 0.35, 0.2);
-        col += uRimCol * 0.08 * pow(vRim, 2.6);
-        col = col / (col + vec3(1.0));
-        col = pow(col, vec3(0.95));
+        albedo = mix(albedo, mix(albedo, vC, 0.72) + vC * 0.14, m);
+        float rough = clamp(uRough + 0.06 * (pore - 0.5) - 0.05 * m, 0.22, 0.92);
+        vec3 L1 = normalize(vec3(0.45, 0.78, 0.55));
+        vec3 L2 = normalize(vec3(-0.65, 0.30, 0.35));
+        vec3 L3 = normalize(vec3(-0.20, 0.45, -0.85));
+        vec3 hemi = mix(vec3(0.07, 0.08, 0.11), vec3(0.18, 0.20, 0.24), n.y * 0.5 + 0.5);
+        vec3 col = albedo * hemi;
+        col += light(n, v, L1, albedo, rough, uLight, 2.2, 0.45);
+        col += light(n, v, L2, albedo, rough, uFill, 0.75, 0.6);
+        col += light(n, v, L3, albedo, min(1.0, rough + 0.12), uRimCol, 0.85, 0.25);
+        col += uRimCol * 0.10 * pow(vRim, 2.8);
+        col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
+        col = pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2));
         gl_FragColor = vec4(col, 1.0);
       }`;
   const makeMatte = (tone: Color, rough: number) =>
@@ -171,7 +172,7 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
       }),
     );
   const matteMat = makeMatte(cSkin, 0.48);
-  const matteHairMat = makeMatte(cHair, 0.78);
+  const matteHairMat = makeMatte(cHair, 0.58);
   // Translucent flesh over hologram DNA (option C): soft skin fill + cyan rim, wire stays on.
   const hybridFrag = `uniform float uOp; uniform vec3 uSkin; uniform vec3 uHolo; varying vec3 vC; varying float vRim; varying vec3 vN; varying vec3 vV; varying vec3 vP;
       float hash(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
@@ -183,7 +184,7 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
                        mix(hash(i + vec3(0.0, 1.0, 1.0)), hash(i + vec3(1.0, 1.0, 1.0)), f.x), f.y), f.z);
       }
       void main(){
-        vec3 n = normalize(vN); vec3 L = normalize(vec3(0.35, 0.85, 0.45));
+        vec3 n = normalize(gl_FrontFacing ? vN : -vN); vec3 L = normalize(vec3(0.35, 0.85, 0.45));
         float wrap = max(0.0, (dot(n, L) + 0.4) / 1.4);
         float m = clamp(max(max(vC.r, vC.g), vC.b), 0.0, 1.0);
         float grain = 0.94 + 0.12 * (vnoise(vP * 28.0) - 0.5);
