@@ -30,6 +30,15 @@ function PlayLogo() {
   );
 }
 
+function BrowserLogo() {
+  return (
+    <svg viewBox="0 0 24 24" width="25" height="25" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.8">
+      <rect x="3" y="4" width="18" height="16" rx="2.5" />
+      <path d="M3 9h18M7 6.5h.01M10 6.5h.01M13 6.5h.01" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 function Badge({
   href,
   store,
@@ -58,7 +67,8 @@ function Badge({
       </span>
     </>
   );
-  const cls = "inline-flex h-[52px] min-w-[164px] items-center gap-2.5 rounded-[10px] border border-[#a6a6a6] bg-black px-3.5 text-white";
+  const cls =
+    "inline-flex h-[52px] w-[164px] flex-none items-center gap-2.5 rounded-[10px] border border-[#a6a6a6] bg-black px-3.5 text-white";
   if (href)
     return (
       <a href={href} className={`press ${cls}`} data-cta={cta} rel="noopener">
@@ -95,7 +105,6 @@ export function StoreBadges({
   lang?: SiteLang;
 }) {
   const t = siteText(lang).chrome.badges;
-  const soon = !STORE_LINKS.googlePlay || !STORE_LINKS.appStore;
   // A creator's code rides through the Play install as its referrer (src/lib/creator.ts).
   const play = STORE_LINKS.googlePlay && code ? playLinkWithCode(STORE_LINKS.googlePlay, code) : STORE_LINKS.googlePlay;
   return (
@@ -120,14 +129,18 @@ export function StoreBadges({
         soon={t.soon}
         comingSoon={t.comingSoon}
       />
-      {webLink && soon && (
+      {webLink && (
         <Link
           href={APP_PATH}
           prefetch={false}
-          className="text-sm font-semibold text-accent underline-offset-4 hover:underline"
+          className="web-badge press inline-flex h-[52px] w-[164px] flex-none items-center gap-2 rounded-[10px] border border-[#a6a6a6] bg-black px-3 text-white hover:border-white"
           data-cta={`open-app-${place}`}
         >
-          {t.web}
+          <BrowserLogo />
+          <span className="flex flex-col leading-none">
+            <span className="whitespace-nowrap text-[0.5625rem] font-medium tracking-wide">{t.webSmall}</span>
+            <span className="mt-0.5 whitespace-nowrap text-[1.125rem] font-semibold tracking-tight">{t.webBig}</span>
+          </span>
         </Link>
       )}
     </div>

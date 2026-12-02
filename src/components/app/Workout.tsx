@@ -678,7 +678,7 @@ export function Workout() {
     >
       <PrMoment />
       <CheerRain sessionId={active.sessionId} startedAt={active.startedAt} />
-      <header className="flex items-center justify-between pt-1">
+      <header className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pt-1">
         <button
           type="button"
           onClick={() => go("today")}
@@ -687,13 +687,13 @@ export function Workout() {
           <Icon name="chevronLeft" size={20} />
           {t("nav.back.today")}
         </button>
-        <div className="flex flex-col items-center leading-tight">
+        <div className="flex min-w-0 flex-col items-center leading-tight">
           <span className="display text-lg">{clock(elapsed)}</span>
           <span className="num text-[0.6875rem] font-medium text-muted">
             {t("workout.setsDone", { done: setsLogged, total: totalSets })}
           </span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 flex-1 basis-0 flex-wrap items-center justify-end gap-2">
           {bpm ? (
             <span className="num flex min-h-9 items-center gap-1 rounded-full border border-heart/40 bg-surface px-2.5 text-sm font-bold text-heart">
               <span className="animate-beat inline-flex" style={beatStyle(bpm)}>
@@ -707,7 +707,7 @@ export function Workout() {
               onClick={connectHr}
               disabled={hrBusy}
               aria-busy={hrBusy}
-              className="press inline-flex min-h-11 items-center gap-1 rounded-full border border-line px-3 text-sm text-muted"
+              className="press inline-flex min-h-11 min-w-0 max-w-full items-center gap-1 rounded-full border border-line px-3 text-center text-sm text-muted whitespace-normal"
             >
               <Icon name="heart" size={14} className="text-heart" />
               {hr.status === "connecting" ? t("hr.connecting") : hr.status === "reconnecting" ? t("hr.reconnecting") : t("hr.connect")}

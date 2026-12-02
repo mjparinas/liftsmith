@@ -44,6 +44,8 @@ describe("home page", () => {
     expect(within(guides).getByRole("link", { name: "One-arm dumbbell row" })).toBeInTheDocument();
     const tools = screen.getByRole("navigation", { name: "Free tools" });
     expect(within(tools).getByRole("link", { name: "Plate calculator" }).getAttribute("href")).toMatch(/^\/tools\/plate-calculator\/?$/);
+    expect(within(tools).queryByRole("link", { name: "Workout programs" })).toBeNull();
+    expect(within(tools).queryByRole("link", { name: "Exercises by muscle" })).toBeNull();
   });
 
   it("has counted calls to action into the app, each with its own name", () => {

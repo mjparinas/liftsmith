@@ -8,7 +8,7 @@ Melvin, 2026-11-19: "Can you add similar whats new button for the latest changes
 - **The sheet** (`WhatsNew.tsx`, `WhatsNewSheet`): a tinted header card with the release day, the version and a summary ("6 new · 7 better · 2 fixed"), then the changes grouped under **New**, **Better** and **Fixed** chips (mint, blue and violet tints), each a card with an icon, a bold title and one or two plain sentences, and a **Let's go** button that closes it. Same kinds as the website's `/whats-new/` page.
 - **Once after an update**, a small note at the top of **Today** (in the page like the update note, not over it): "What's new in Liftsmith", the summary, **See all** and ✕. Either one, or opening the sheet from Settings, marks the release seen, so it never comes back for that release. It never shows during a workout or on another screen.
 - **A lifter with no workouts never gets the note**: a first setup marks the current release seen (`Onboarding.tsx`), and so does Today with no finished workouts (`autoAction` in `appNews.ts`). Everything is new to them; announcing it would be noise.
-- **Seen is per device** (`liftsmith.whatsNew` in localStorage, the newest release day seen). It doesn't sync: a second phone shows the note once too, which is harmless, and the `liftsmith.` prefix is already wiped on sign out.
+- **Seen is per device** (`liftsmith.whatsNew` in localStorage, the newest release's version and day seen). It doesn't sync: a second phone shows the note once too, which is harmless, and the `liftsmith.` prefix is already wiped on sign out. The version is part of the marker so a same-day promotion with new changes is not mistaken for the release already seen.
 
 ## Respecting unlocks
 
