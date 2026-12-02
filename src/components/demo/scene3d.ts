@@ -919,7 +919,7 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
     draw(f) {
       ensureParts(f);
       const { s, J } = f;
-      const skin: DemoSkin = s.skin ?? "holo";
+      const skin: DemoSkin = s.skin ?? "hybrid";
       const family = demoSkinFamily(skin);
       if (skin !== skinFor) {
         skinFor = skin;
