@@ -1,18 +1,21 @@
-// The public features page (/features/ and /es/features/ …): the newest features, every feature by group, and the table
-// of what Liftsmith works with. The structure comes from src/content/features.ts, the words from
-// src/locales/site/features/ (English is features.ts itself).
+// The public features page (/features/ and /es/features/ …): hero with real product screens, filterable catalog by
+// group with real app screens per chapter, newest features, and the table of what Liftsmith works with. The structure
+// comes from src/content/features.ts, the words from src/locales/site/features/ (English is features.ts itself).
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { ALL_FEATURES, newestFeatures, type SiteFeature, type Support, type Tier } from "@/content/features";
+import { ALL_FEATURES, newestFeatures, type Support, type Tier } from "@/content/features";
 import { landingPath, LANDINGS } from "@/content/landings";
 import { BRAND } from "@/lib/brand";
 import { pageMeta } from "@/lib/pageMeta";
 import { fill, localPath, type SiteLang } from "@/lib/siteLang";
+import { siteText } from "@/locales/site";
 import { connectionGroupsIn, featureGroupsIn, featuresText, type FeaturesText } from "@/locales/site/features";
 
-import { Crumbs, CtaBanner, CtaInline, SitePage } from "./SiteChrome";
+import { FeaturesExplorer, TierChip } from "./FeaturesExplorer";
+import { Screenshot } from "./Screenshot";
+import { Crumbs, CtaBanner, CtaButton, SitePage } from "./SiteChrome";
 
 const PATH = "/features/";
 
@@ -33,74 +36,113 @@ function withLink(line: string, key: string, link: ReactNode) {
   );
 }
 
-// Each plan's chip is a tint from the palette; the label says the plan in words.
-const TINT: Record<Tier, string> = {
+const HERO_TIER_TINT: Record<Tier, string> = {
   free: "var(--color-mint)",
   both: "var(--color-cyan)",
   pro: "var(--color-violet)",
   lab: "var(--color-ember)",
 };
 
-function TierChip({ tier, t }: { tier: Tier; t: FeaturesText }) {
+function CheckIcon() {
   return (
-    <span
-      className="inline-block rounded-full border px-2.5 py-0.5 text-xs font-bold whitespace-nowrap text-ink"
-      style={{
-        borderColor: `color-mix(in srgb, ${TINT[tier]} 50%, transparent)`,
-        background: `color-mix(in srgb, ${TINT[tier]} 16%, transparent)`,
-      }}
+    <svg
+      viewBox="0 0 16 16"
+      width="15"
+      height="15"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      className="shrink-0 text-good"
     >
-      {t.tiers[tier]}
-    </span>
+      <path d="M3.2 8.4 6.5 11.6 12.8 4.8" />
+    </svg>
   );
 }
-
-const anchor = (f: SiteFeature) => `f-${f.id}`;
-
-function FeatureCard({ f, t }: { f: SiteFeature; t: FeaturesText }) {
-  return (
-    <li id={anchor(f)} className="card scroll-mt-20 p-5">
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <h3 className="text-lg font-semibold">
-          {f.landing ? (
-            <Link href={`/features/${f.landing}/`} className="hover:text-accent hover:underline">
-              {f.name}
-            </Link>
-          ) : (
-            f.name
-          )}
-        </h3>
-        <TierChip tier={f.tier} t={t} />
-      </div>
-      <p className="mt-2 leading-relaxed text-muted">{f.body}</p>
-      {f.proPart && <p className="mt-2 text-sm text-muted">{f.proPart}</p>}
-      <p className="mt-3 text-xs text-muted">
-        {t.where[f.where ?? "all"]}
-        {f.note && <span className="block">{f.note}</span>}
-      </p>
-    </li>
-  );
-}
-
-const MARK: Record<Support, string> = { yes: "✓", no: "–", soon: "…", investigating: "…", chrome: "✓", health: "✓" };
 
 function SupportCell({ s, t }: { s: Support; t: FeaturesText }) {
+  const label = t.support[s];
+  if (s === "no") {
+    return (
+      <td className="px-2 py-3.5 text-sm text-faint md:px-3 md:whitespace-nowrap">
+        <span aria-hidden className="mr-1.5">
+          –
+        </span>
+        {label}
+      </td>
+    );
+  }
+  if (s === "soon" || s === "investigating") {
+    return (
+      <td className="px-2 py-3.5 text-sm md:px-3 md:whitespace-nowrap">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-raised/70 px-2.5 py-0.5 text-xs font-medium text-muted">
+          <span aria-hidden className={`size-1.5 rounded-full ${s === "soon" ? "bg-cyan" : "bg-faint"}`} />
+          {label}
+        </span>
+      </td>
+    );
+  }
   return (
-    <td
-      className={`px-2 py-3 text-sm md:px-3 md:whitespace-nowrap ${s === "no" ? "text-muted" : s === "soon" || s === "investigating" ? "text-muted italic" : "text-ink"}`}
-    >
-      <span aria-hidden className="mr-1">
-        {MARK[s]}
+    <td className="px-2 py-3.5 text-sm text-ink md:px-3 md:whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 font-medium">
+        <CheckIcon />
+        <span>{label}</span>
       </span>
-      {t.support[s]}
     </td>
+  );
+}
+
+function HeroScreens({ alt }: { alt: string }) {
+  return (
+    <div className="relative mx-auto w-full max-w-[420px] pt-2 lg:max-w-none" role="img" aria-label={alt}>
+      <div className="relative mx-auto flex items-end justify-center overflow-hidden pb-3 pt-4">
+        {/* Left flanking screen: Today */}
+        <div className="-mr-10 w-[132px] translate-y-3 -rotate-6 opacity-80 sm:-mr-12 sm:w-[164px] lg:w-[172px]">
+          <div className="rounded-[1.6rem] border border-line/80 bg-bg p-1 shadow-[0_18px_40px_-20px_rgb(0_0_0/0.8)]">
+            <Screenshot
+              src="/screens/today.webp"
+              alt=""
+              sizes="(min-width: 1024px) 172px, 140px"
+              priority
+              className="h-auto w-full rounded-[1.3rem]"
+            />
+          </div>
+        </div>
+        {/* Center foreground screen: Active workout */}
+        <div className="relative z-10 w-[166px] sm:w-[206px] lg:w-[218px]">
+          <div className="rounded-[2rem] border border-line bg-bg p-1.5 shadow-[0_28px_60px_-24px_rgb(0_0_0/0.9)]">
+            <Screenshot
+              src="/screens/workout.webp"
+              alt=""
+              sizes="(min-width: 1024px) 218px, 180px"
+              priority
+              className="h-auto w-full rounded-[1.55rem]"
+            />
+          </div>
+        </div>
+        {/* Right flanking screen: 3D muscle recovery map */}
+        <div className="-ml-10 w-[132px] translate-y-3 rotate-6 opacity-80 sm:-ml-12 sm:w-[164px] lg:w-[172px]">
+          <div className="rounded-[1.6rem] border border-line/80 bg-bg p-1 shadow-[0_18px_40px_-20px_rgb(0_0_0/0.8)]">
+            <Screenshot
+              src="/articles/app/muscles.webp"
+              alt=""
+              sizes="(min-width: 1024px) 172px, 140px"
+              priority
+              className="h-auto w-full rounded-[1.3rem]"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
 /** The whole page in one language, header and footer included. */
 export function FeaturesPage({ lang = "en" }: { lang?: SiteLang }) {
   return (
-    <SitePage kind="features-index" lang={lang} path={PATH}>
+    <SitePage kind="features-index" lang={lang} path={PATH} wide>
       <FeaturesView lang={lang} />
     </SitePage>
   );
@@ -109,115 +151,113 @@ export function FeaturesPage({ lang = "en" }: { lang?: SiteLang }) {
 export function FeaturesView({ lang = "en" }: { lang?: SiteLang }) {
   const t = featuresText(lang);
   const c = t.chrome;
+  const site = siteText(lang).chrome;
   const name = BRAND.name;
   const groups = featureGroupsIn(lang);
-  const newest = newestFeatures(3, groups);
+  const newest = newestFeatures(3, groups).map(({ group, features }) => ({
+    groupId: group.id,
+    groupTitle: group.title,
+    features,
+  }));
   const link = "text-accent underline underline-offset-2";
+
+  const tierTotals: { tier: Tier; count: number }[] = (["free", "both", "pro", "lab"] as const).map((tier) => ({
+    tier,
+    count: ALL_FEATURES.filter((f) => f.tier === tier).length,
+  }));
+
   return (
     <>
-      <Crumbs items={[{ label: c.crumb }]} lang={lang} />
-      <h1 className="mt-3 text-3xl font-extrabold tracking-tight md:text-5xl">{fill(c.h1, { name })}</h1>
-      <p className="mt-3 max-w-2xl text-lg text-muted">
-        {withLink(
-          fill(c.intro, { name, count: ALL_FEATURES.length }),
-          "pricing",
-          <Link href={localPath(lang, "/pricing/")} className={link}>
-            {c.pricing}
-          </Link>,
-        )}
-      </p>
-
-      <nav aria-label={c.onThisPage} className="mt-6">
-        <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 text-sm whitespace-nowrap md:mx-0 md:flex-wrap md:px-0">
-          {[{ id: "newest", title: c.newestNav }, { id: "works-with", title: c.worksWithNav }, ...groups].map((g) => (
-            <li key={g.id}>
+      {/* Hero: product depth + immediate real-app proof */}
+      <section className="relative pb-10 lg:pb-12">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 -top-16 h-[420px] bg-[radial-gradient(ellipse_48%_58%_at_68%_42%,color-mix(in_srgb,var(--color-accent)_11%,transparent),transparent_72%)]"
+        />
+        <div className="relative grid items-center gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
+          <div>
+            <Crumbs items={[{ label: c.crumb }]} lang={lang} />
+            <h1 className="mt-4 text-4xl leading-[1.06] font-extrabold tracking-tight text-balance md:text-5xl">{fill(c.h1, { name })}</h1>
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
+              {withLink(
+                fill(c.intro, { name, count: ALL_FEATURES.length }),
+                "pricing",
+                <Link href={localPath(lang, "/pricing/")} className={link}>
+                  {c.pricing}
+                </Link>,
+              )}
+            </p>
+            <ul className="num mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
+              {tierTotals.map(({ tier, count }) => (
+                <li key={tier} className="inline-flex items-center gap-2">
+                  <span aria-hidden className="size-2 rounded-full" style={{ background: HERO_TIER_TINT[tier] }} />
+                  <span className="font-semibold text-ink">{count}</span>
+                  <span>{t.tiers[tier]}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-7 flex flex-wrap items-center gap-4">
+              <CtaButton cta="features-hero" big>
+                {site.startFree}
+              </CtaButton>
               <a
-                href={`#${g.id}`}
-                className="press inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-4 hover:border-accent/60"
+                href="#works-with"
+                className="inline-flex min-h-12 items-center gap-1.5 px-2 text-sm font-semibold text-muted transition-colors hover:text-ink"
               >
-                {g.title}
+                <span>{c.jumpTable}</span>
+                <svg
+                  viewBox="0 0 16 16"
+                  width="14"
+                  height="14"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden
+                >
+                  <path d="M8 3.5v9M4 8.5l4 4 4-4" />
+                </svg>
               </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <section id="newest" aria-labelledby="newest-h" className="mt-12 scroll-mt-20">
-        <h2 id="newest-h" className="text-2xl font-bold tracking-tight md:text-3xl">
-          {c.newestH}
-        </h2>
-        <p className="mt-2 text-muted">
-          {withLink(
-            c.newestIntro,
-            "whatsNew",
-            <Link href="/whats-new/" className={link}>
-              {c.whatsNew}
-            </Link>,
-          )}
-        </p>
-        <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {newest.map(({ group, features }) => (
-            <div key={group.id} className="card p-5">
-              <h3 className="text-sm font-semibold text-muted">
-                <a href={`#${group.id}`} className="hover:text-accent hover:underline">
-                  {group.title}
-                </a>
-              </h3>
-              <ul className="mt-2 flex flex-col gap-2">
-                {features.map((f) => (
-                  <li key={f.id} className="flex flex-wrap items-center gap-2">
-                    <a href={`#${anchor(f)}`} className="font-semibold hover:text-accent hover:underline">
-                      {f.name}
-                    </a>
-                    <TierChip tier={f.tier} t={t} />
-                  </li>
-                ))}
-              </ul>
             </div>
-          ))}
+          </div>
+
+          <HeroScreens alt={fill(c.heroShotAlt, { name })} />
         </div>
       </section>
 
-      {groups.map((g, i) => (
-        <section key={g.id} id={g.id} aria-labelledby={`${g.id}-h`} className="mt-14 scroll-mt-20">
-          <h2 id={`${g.id}-h`} className="text-2xl font-bold tracking-tight md:text-3xl">
-            {g.title}
-          </h2>
-          <p className="mt-2 max-w-2xl text-muted">{g.intro}</p>
-          <ul className="mt-4 grid gap-4 md:grid-cols-2">
-            {g.features.map((f) => (
-              <FeatureCard key={f.id} f={f} t={t} />
-            ))}
-          </ul>
-          {i === 2 && <CtaInline cta="features-mid" title={c.midTitle} body={c.midBody} button={c.midButton} />}
-        </section>
-      ))}
+      <FeaturesExplorer groups={groups} newest={newest} chrome={c} tiers={t.tiers} where={t.where} brandName={name} />
 
-      <section id="works-with" aria-labelledby="works-with-h" className="mt-14 scroll-mt-20">
-        <h2 id="works-with-h" className="text-2xl font-bold tracking-tight md:text-3xl">
+      <section id="works-with" aria-labelledby="works-with-h" className="mt-16 scroll-mt-48 border-t border-line/70 pt-14">
+        <h2 id="works-with-h" className="text-2xl font-extrabold tracking-tight md:text-3xl">
           {fill(c.worksH, { name })}
         </h2>
-        <p className="mt-2 max-w-2xl text-muted">{fill(c.worksIntro, { name })}</p>
-        <div className="mt-4 overflow-x-auto rounded-2xl border border-line" role="region" aria-label={c.tableLabel} tabIndex={0}>
-          <table className="w-full border-collapse text-left md:min-w-[44rem]">
-            <thead className="bg-surface text-sm">
+        <p className="mt-2.5 max-w-2xl text-muted">{fill(c.worksIntro, { name })}</p>
+        <div
+          className="mt-6 overflow-x-auto rounded-2xl border border-line bg-surface/40"
+          role="region"
+          aria-label={c.tableLabel}
+          tabIndex={0}
+        >
+          <table className="w-full border-collapse text-left md:min-w-[46rem]">
+            <thead className="bg-surface text-xs tracking-wide text-muted uppercase">
               <tr>
-                <th scope="col" className="px-3 py-3 font-semibold">
+                <th scope="col" className="px-4 py-3.5 font-semibold">
                   {c.cols.connection}
                 </th>
-                <th scope="col" className="hidden px-3 py-3 font-semibold md:table-cell">
+                <th scope="col" className="hidden px-4 py-3.5 font-semibold md:table-cell">
                   {c.cols.does}
                 </th>
-                <th scope="col" className="px-3 py-3 font-semibold">
+                <th scope="col" className="px-3 py-3.5 font-semibold">
                   {c.cols.android}
                 </th>
-                <th scope="col" className="px-3 py-3 font-semibold">
+                <th scope="col" className="px-3 py-3.5 font-semibold">
                   {c.cols.iphone}
                 </th>
-                <th scope="col" className="px-3 py-3 font-semibold">
+                <th scope="col" className="px-3 py-3.5 font-semibold">
                   {c.cols.web}
                 </th>
-                <th scope="col" className="px-3 py-3 font-semibold">
+                <th scope="col" className="px-4 py-3.5 font-semibold">
                   {c.cols.plan}
                 </th>
               </tr>
@@ -228,14 +268,14 @@ export function FeaturesView({ lang = "en" }: { lang?: SiteLang }) {
                   <th
                     scope="colgroup"
                     colSpan={6}
-                    className="bg-surface/50 px-3 pt-4 pb-2 text-xs font-bold tracking-wide text-muted uppercase"
+                    className="bg-raised/45 px-4 pt-4 pb-2 text-xs font-bold tracking-wider text-muted uppercase"
                   >
                     {g.title}
                   </th>
                 </tr>
                 {g.rows.map((row) => (
-                  <tr key={row.id} id={`c-${row.id}`} className="border-t border-line/60 align-top">
-                    <th scope="row" className="px-3 py-3 font-semibold">
+                  <tr key={row.id} id={`c-${row.id}`} className="border-t border-line/60 align-top transition-colors hover:bg-surface/65">
+                    <th scope="row" className="px-4 py-3.5 font-semibold text-ink">
                       {row.name}
                       <span className="mt-1 block text-sm font-normal text-muted md:hidden">{row.does}</span>
                       {row.link && (
@@ -244,12 +284,12 @@ export function FeaturesView({ lang = "en" }: { lang?: SiteLang }) {
                         </Link>
                       )}
                     </th>
-                    <td className="hidden px-3 py-3 text-sm text-muted md:table-cell">{row.does}</td>
+                    <td className="hidden px-4 py-3.5 text-sm leading-relaxed text-muted md:table-cell">{row.does}</td>
                     <SupportCell s={row.android} t={t} />
                     <SupportCell s={row.ios} t={t} />
                     <SupportCell s={row.web} t={t} />
-                    <td className="px-3 py-3">
-                      <TierChip tier={row.tier} t={t} />
+                    <td className="px-4 py-3.5">
+                      <TierChip tier={row.tier} label={t.tiers[row.tier]} />
                     </td>
                   </tr>
                 ))}
@@ -257,12 +297,12 @@ export function FeaturesView({ lang = "en" }: { lang?: SiteLang }) {
             ))}
           </table>
         </div>
-        <p className="mt-3 text-sm text-muted">{fill(c.footnote, { name })}</p>
+        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">{fill(c.footnote, { name })}</p>
       </section>
 
       {/* The one-page-per-feature pages are English for now, so only the English page lists them. */}
       {lang === "en" && (
-        <p className="mt-10 text-muted">
+        <p className="mt-10 text-sm leading-relaxed text-muted">
           One page per feature:{" "}
           {LANDINGS.filter((l) => l.group === "features").map((l, i, all) => (
             <span key={l.slug}>

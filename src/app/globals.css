@@ -531,6 +531,8 @@ div[lang="pl"], div[lang="tr"] { hyphens: auto; overflow-wrap: anywhere; }
 }
 
 .num { font-variant-numeric: tabular-nums; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
 
 /* Display numbers: tight, heavy, tabular. */
 .display { font-variant-numeric: tabular-nums; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }

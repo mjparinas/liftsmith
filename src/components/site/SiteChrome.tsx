@@ -408,17 +408,23 @@ export function SitePage({
   sticky,
   lang = "en",
   path,
+  wide,
 }: {
   kind: string;
   children: ReactNode;
   sticky?: string | false;
   lang?: SiteLang;
   path?: string;
+  wide?: boolean;
 }) {
   return (
     <LangRoot lang={lang}>
       <SiteHeader lang={lang} quietStart={sticky === false} />
-      <main className={`mx-auto max-w-5xl px-4 pt-8 ${sticky === false ? "pb-16" : "pb-28 md:pb-16"}`}>{children}</main>
+      <main
+        className={`mx-auto ${wide ? "max-w-6xl" : "max-w-5xl"} px-4 pt-8 ${sticky === false ? "pb-16" : "pb-28 md:pb-16"}`}
+      >
+        {children}
+      </main>
       <SiteFooter lang={lang} path={path} />
       {sticky !== false && (
         <>
