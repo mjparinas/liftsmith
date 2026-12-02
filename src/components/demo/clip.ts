@@ -38,10 +38,9 @@ export async function figureClip(o: {
   zoom?: number;
 }): Promise<FigureClip | null> {
   const mode = detectMode();
-  if (mode === "none") return null;
+  if (mode !== "3d") return null;
   const canvas = document.createElement("canvas");
-  const scene: Scene =
-    mode === "3d" ? (await import("./scene3d")).createScene3D(canvas) : (await import("./scene2d")).createScene2D(canvas);
+  const scene: Scene = (await import("./scene3d")).createScene3D(canvas);
   const motion = motionFor(o.exerciseId);
   const body = BODIES[o.body];
   const place = placement(motion, body);

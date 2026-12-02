@@ -2,7 +2,7 @@
 // llvmpipe, Windows' Basic Render Driver) when the GPU is missing or blocklisted: low-end phones, virtual
 // machines, and the test phone PageSpeed Insights uses. There every frame of the hologram becomes a long task on
 // the main thread (seconds of blocking time on the home page), so the demos treat software WebGL as no WebGL
-// and use the 2D figure or a still picture instead.
+// and use a pre-rendered 3D still picture instead.
 
 export type WebGLSupport = "gpu" | "software" | "none";
 
