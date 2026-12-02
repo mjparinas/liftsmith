@@ -314,8 +314,13 @@ export const tr: SiteText = {
     description:
       "{name} ile başlamak ücretsiz ve asla reklam yok. Pro ayda {monthly} ya da yılda {annual}; {days} günlük ücretsiz deneme ve yıllık planda aile paylaşımı var.",
     h1: "Fiyatlar",
-    intro:
-      "Hesap ve kart olmadan ücretsiz başla. {name} her antrenmanını senin için planlasın istediğinde Pro'ya geç. Hiçbir planda asla reklam yok.",
+    intro: "Antrenmanlarını ücretsiz kaydet. Pro, her antrenmanı sana göre uyarlar. İki planda da reklam yok.",
+    freeAdaptive: "Hesap veya kart gerekmeden haftada bir uyarlanabilir antrenman.",
+    savings: "Aylık plana göre {discount} tasarruf",
+    webTrial: "Web denemesi için hesap ve kart gerekir. Denemeye uygunsan ve süre dolmadan iptal edersen ücret alınmaz.",
+    proof: "Pro’nun senin için neleri ayarladığını gör",
+    proofCaption: "Ekipmanına, ayırabildiğin zamana ve toparlanma durumuna uygun bir antrenman yap.",
+    coachesJump: "Antrenörler için",
     included: "Dahil",
     notIncluded: "Dahil değil",
     compare: "Ücretsiz ve Pro, yan yana",
@@ -376,7 +381,7 @@ export const tr: SiteText = {
     },
     {
       q: "Ücretsiz deneme nasıl işliyor?",
-      a: "Yeni kullanıcılar Pro'yu 14 gün ücretsiz deneyebilir. Mağaza deneme bitmeden sana hatırlatır; o zamana kadar iptal edersen hiçbir şey ödemezsin. Etmezsen seçtiğin plan deneme bittiğinde başlar.",
+      a: "Uygunsan Pro’yu {days} gün ücretsiz deneyebilirsin. Web’de hesap ve kart gerekir. Deneme bitmeden web uygulamasında Aboneliği yönet bölümünden veya abone olduğun mağazadan iptal et. İptal etmezsen seçtiğin planın ücreti alınır.",
     },
     {
       q: "Ailem Pro'yu paylaşabilir mi?",
@@ -384,7 +389,7 @@ export const tr: SiteText = {
     },
     {
       q: "Nasıl para iadesi alırım?",
-      a: "Pro, Google Play veya App Store üzerinden satın alınır, bu yüzden iadeler onlar üzerinden yapılır: Google Play'in sipariş geçmişi ya da Apple'ın Sorun Bildir sayfası. Yardımcı olamazlarsa bize yaz, elimizden geleni yaparız.",
+      a: "Web’de ödeme yaptıysan iade istemek için bize yaz. Mağaza alışverişleri için Google Play sipariş geçmişini veya Apple’ın «Sorun Bildir» sayfasını kullan.",
     },
     {
       q: "Pro satın aldım ama görünmüyor.",
@@ -417,12 +422,13 @@ export const tr: SiteText = {
         "Bluetooth nabız",
         "3D egzersiz gösterimleri",
         "Kamerayla tekrar sayma",
-        "Antrenman ortasında planı değiştirme",
+        "Zamanın kısıtlıysa antrenmanı kısalt",
+        "Ekipman doluysa hareketi değiştir",
       ],
       [
         "Sabit programlar (5×5, 3×5, antrenman maksimumu dalgaları ve daha fazlası)",
         "Kendi programların",
-        "Spor salonundan, vaktinden ve toparlanmandan planlanan antrenmanlar",
+        "Salonuna, zamanına ve toparlanma durumuna uyarlanan antrenmanlar",
         "RIR blokları ve deload ile otomatik ağırlık ve tekrar",
         "Push/pull/legs ve üst/alt vücut bölünmeleri",
         "Uyku, HRV ve dinlenik nabızdan hazırlık",
@@ -445,6 +451,7 @@ export const tr: SiteText = {
     ],
     never: "Asla",
     annualPlan: "Yıllık plan",
+    onceAWeek: "Haftada bir",
   },
   coaches: {
     title: "{name} ile danışanlarına koçluk yap: raporlar, programlar ve notlar",

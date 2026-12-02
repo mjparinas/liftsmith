@@ -308,8 +308,14 @@ export const es: SiteText = {
     description:
       "{name} es gratis para empezar, sin anuncios nunca. Pro cuesta {monthly} al mes o {annual} al año, con una prueba gratuita de {days} días y uso compartido en familia en el plan anual.",
     h1: "Precios",
-    intro:
-      "Empieza gratis, sin cuenta y sin tarjeta. Pásate a Pro cuando quieras que {name} planifique cada entrenamiento por ti. Sin anuncios en ningún plan, nunca.",
+    intro: "Registra tus entrenamientos gratis. Con Pro, cada entrenamiento se adapta a ti. Ningún plan tiene anuncios.",
+    freeAdaptive: "Un entrenamiento adaptativo a la semana, sin cuenta ni tarjeta.",
+    savings: "Ahorra un {discount} frente al plan mensual",
+    webTrial:
+      "La prueba en la web requiere una cuenta y una tarjeta. Si cumples los requisitos y cancelas antes de que termine, no se te cobrará.",
+    proof: "Mira qué ajusta Pro por ti",
+    proofCaption: "Entrena con un plan que se adapta a tu equipo, al tiempo que tienes y a tu recuperación.",
+    coachesJump: "Para entrenadores",
     included: "Incluido",
     notIncluded: "No incluido",
     compare: "Gratis y Pro, lado a lado",
@@ -364,7 +370,7 @@ export const es: SiteText = {
     },
     {
       q: "¿Cómo funciona la prueba gratuita?",
-      a: "Si eres nuevo, puedes probar Pro gratis durante {days} días. La tienda te avisa antes de que termine y, si cancelas antes, no pagas nada. Si no cancelas, el plan que elegiste empieza al acabar la prueba.",
+      a: "Si cumples los requisitos, puedes probar Pro gratis durante {days} días. En la web necesitas una cuenta y una tarjeta. Cancela antes de que termine la prueba desde Gestionar suscripción en la app web o desde la tienda donde te suscribiste. Si no cancelas, se cobrará el plan que elegiste.",
     },
     {
       q: "¿Puede compartir Pro mi familia?",
@@ -372,7 +378,7 @@ export const es: SiteText = {
     },
     {
       q: "¿Cómo pido un reembolso?",
-      a: "Pro se compra a través de Google Play o del App Store, así que los reembolsos se gestionan con ellos: el historial de pedidos de Google Play o la página «Notificar un problema» de Apple. Si no pueden ayudarte, escríbenos y haremos lo que podamos.",
+      a: "Si pagaste en la web, escríbenos para pedir un reembolso. Para compras en la tienda, ve al historial de pedidos de Google Play o a la página «Notificar un problema» de Apple.",
     },
     {
       q: "He comprado Pro pero no aparece.",
@@ -405,12 +411,13 @@ export const es: SiteText = {
         "Frecuencia cardiaca por Bluetooth",
         "Demos de ejercicios en 3D",
         "Conteo de repeticiones con la cámara",
-        "Cambiar el plan a mitad del entrenamiento",
+        "Acorta el entrenamiento si tienes poco tiempo",
+        "Cambia de ejercicio si el equipo está ocupado",
       ],
       [
         "Programas fijos (5×5, 3×5, oleadas de máximo de entrenamiento y más)",
         "Tus propias rutinas",
-        "Entrenamientos planificados según tu gimnasio, tu tiempo y tu recuperación",
+        "Entrenamientos adaptativos según tu gimnasio, tu tiempo y tu recuperación",
         "Pesos y repeticiones automáticos con bloques de RIR y descargas",
         "Divisiones empuje/tirón/pierna y torso/pierna",
         "Preparación según el sueño, la VFC y la frecuencia cardiaca en reposo",
@@ -433,6 +440,7 @@ export const es: SiteText = {
     ],
     never: "Nunca",
     annualPlan: "Plan anual",
+    onceAWeek: "Una vez por semana",
   },
   coaches: {
     title: "Entrena a tus clientes con {name}: informes, rutinas y notas",

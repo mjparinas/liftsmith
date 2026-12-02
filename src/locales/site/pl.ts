@@ -314,8 +314,14 @@ export const pl: SiteText = {
     description:
       "{name} na start jest darmowy i nigdy nie ma reklam. Pro kosztuje {monthly} miesięcznie lub {annual} rocznie, z {days}-dniowym darmowym okresem próbnym i udostępnianiem rodzinie w planie rocznym.",
     h1: "Cennik",
-    intro:
-      "Zacznij za darmo, bez konta i bez karty. Przejdź na Pro, gdy chcesz, by {name} planował za ciebie każdy trening. Bez reklam w żadnym planie, nigdy.",
+    intro: "Zapisuj treningi za darmo. Z Pro każdy trening dopasowuje się do Ciebie. Oba plany są bez reklam.",
+    freeAdaptive: "Jeden trening adaptacyjny tygodniowo, bez konta i karty.",
+    savings: "Oszczędzasz {discount} względem planu miesięcznego",
+    webTrial:
+      "Do okresu próbnego w przeglądarce potrzebujesz konta i karty. Jeśli przysługuje Ci okres próbny i anulujesz go przed końcem, nie poniesiesz kosztów.",
+    proof: "Zobacz, co dostosowuje Pro",
+    proofCaption: "Trenuj z planem dopasowanym do sprzętu, dostępnego czasu i regeneracji.",
+    coachesJump: "Dla trenerów",
     included: "W cenie",
     notIncluded: "Brak",
     compare: "Darmowy i Pro obok siebie",
@@ -376,7 +382,7 @@ export const pl: SiteText = {
     },
     {
       q: "Jak działa darmowy okres próbny?",
-      a: "Nowi użytkownicy mogą wypróbować Pro za darmo przez 14 dni. Sklep przypomni ci przed końcem, a jeśli zrezygnujesz wcześniej, nic nie zapłacisz. Jeśli nie, wybrany plan zacznie się po zakończeniu okresu próbnego.",
+      a: "Jeśli przysługuje Ci okres próbny, możesz wypróbować Pro za darmo przez {days} dni. W przeglądarce potrzebujesz konta i karty. Anuluj przed końcem okresu próbnego w sekcji Zarządzaj subskrypcją w aplikacji webowej lub w sklepie, w którym kupiono subskrypcję. W przeciwnym razie zapłacisz za wybrany plan.",
     },
     {
       q: "Czy moja rodzina może korzystać z Pro?",
@@ -384,7 +390,7 @@ export const pl: SiteText = {
     },
     {
       q: "Jak dostać zwrot pieniędzy?",
-      a: "Pro kupuje się przez Google Play lub App Store, więc zwroty idą przez nich: historia zamówień w Google Play albo strona Zgłoś problem w Apple. Jeśli nie pomogą, napisz do nas, a zrobimy, co się da.",
+      a: "Jeśli płatność była w przeglądarce, napisz do nas w sprawie zwrotu. W przypadku zakupu w sklepie skorzystaj z historii zamówień Google Play lub strony «Zgłoś problem» Apple.",
     },
     {
       q: "Kupiłem Pro, ale go nie widać.",
@@ -417,12 +423,13 @@ export const pl: SiteText = {
         "Tętno przez Bluetooth",
         "Pokazy ćwiczeń 3D",
         "Liczenie powtórzeń kamerą",
-        "Zmiana planu w trakcie treningu",
+        "Skróć trening, gdy brakuje Ci czasu",
+        "Zmień ćwiczenie, gdy sprzęt jest zajęty",
       ],
       [
         "Stałe plany (5×5, 3×5, fale z maksem treningowym i więcej)",
         "Własne rutyny",
-        "Treningi planowane pod twoją siłownię, czas i regenerację",
+        "Treningi adaptacyjne dopasowane do siłowni, czasu i regeneracji",
         "Automatyczne ciężary i powtórzenia z blokami RIR i deloadami",
         "Podziały push/pull/nogi i góra/dół",
         "Gotowość ze snu, HRV i tętna spoczynkowego",
@@ -445,6 +452,7 @@ export const pl: SiteText = {
     ],
     never: "Nigdy",
     annualPlan: "Plan roczny",
+    onceAWeek: "Raz w tygodniu",
   },
   coaches: {
     title: "Prowadź podopiecznych w {name}: raporty, rutyny i notatki",

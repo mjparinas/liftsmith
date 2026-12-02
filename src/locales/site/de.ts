@@ -296,8 +296,14 @@ export const de: SiteText = {
     description:
       "{name} ist kostenlos zum Start, ohne Werbung, niemals. Pro kostet {monthly} pro Monat oder {annual} pro Jahr, mit {days} Tagen gratis zum Testen und Familienfreigabe im Jahrestarif.",
     h1: "Preise",
-    intro:
-      "Starte kostenlos, ohne Konto und ohne Karte. Hol dir Pro, wenn {name} jedes Workout für dich planen soll. Keine Werbung, in keinem Tarif, niemals.",
+    intro: "Protokolliere deine Workouts kostenlos. Mit Pro passt sich jedes Workout an dich an. Beide Tarife sind werbefrei.",
+    freeAdaptive: "Ein adaptives Workout pro Woche, ohne Konto oder Karte.",
+    savings: "{discount} günstiger als bei monatlicher Zahlung",
+    webTrial:
+      "Für die Testphase im Web brauchst du ein Konto und eine Zahlungskarte. Wenn du berechtigt bist und rechtzeitig kündigst, zahlst du nichts.",
+    proof: "So passt Pro dein Training an",
+    proofCaption: "Dein Workout richtet sich nach deiner Ausrüstung, der verfügbaren Zeit und deiner Erholung.",
+    coachesJump: "Für Trainer",
     included: "Enthalten",
     notIncluded: "Nicht enthalten",
     compare: "Kostenlos und Pro im Vergleich",
@@ -352,7 +358,7 @@ export const de: SiteText = {
     },
     {
       q: "Wie funktioniert der kostenlose Test?",
-      a: "Neue Nutzerinnen und Nutzer können Pro {days} Tage kostenlos testen. Der Store erinnert dich vor dem Ende, und wenn du vorher kündigst, zahlst du nichts. Sonst beginnt der gewählte Tarif, wenn der Test endet.",
+      a: "Wenn du berechtigt bist, kannst du Pro {days} Tage kostenlos testen. Im Web brauchst du ein Konto und eine Zahlungskarte. Kündige vor Ablauf der Testphase unter Abo verwalten in der Web-App oder in dem Store, in dem du das Abo abgeschlossen hast. Andernfalls wird dir der gewählte Tarif berechnet.",
     },
     {
       q: "Kann meine Familie Pro teilen?",
@@ -360,7 +366,7 @@ export const de: SiteText = {
     },
     {
       q: "Wie bekomme ich eine Erstattung?",
-      a: "Pro wird über Google Play oder den App Store gekauft, daher laufen Erstattungen über sie: den Bestellverlauf bei Google Play oder die Seite „Problem melden“ bei Apple. Wenn sie nicht helfen können, schreib uns, und wir tun, was wir können.",
+      a: "Wenn du im Web bezahlt hast, schreib uns, um eine Rückerstattung zu beantragen. Bei Käufen im Store nutze den Bestellverlauf von Google Play oder Apples Seite «Problem melden».",
     },
     {
       q: "Ich habe Pro gekauft, aber es wird nicht angezeigt.",
@@ -393,12 +399,13 @@ export const de: SiteText = {
         "Bluetooth-Herzfrequenz",
         "3D-Übungsdemos",
         "Wiederholungen per Kamera zählen",
-        "Plan mitten im Workout ändern",
+        "Workout bei Zeitmangel verkürzen",
+        "Übungen tauschen, wenn Geräte belegt sind",
       ],
       [
         "Feste Programme (5×5, 3×5, Trainingsmaximum-Wellen und mehr)",
         "Eigene Routinen",
-        "Workouts nach Studio, Zeit und Erholung geplant",
+        "Adaptive Workouts für dein Studio, deine Zeit und deine Erholung",
         "Automatische Gewichte und Wiederholungen mit RIR-Blöcken und Deloads",
         "Push/Pull/Beine- und Oberkörper/Unterkörper-Splits",
         "Bereitschaft aus Schlaf, HRV und Ruhepuls",
@@ -421,6 +428,7 @@ export const de: SiteText = {
     ],
     never: "Nie",
     annualPlan: "Jahrestarif",
+    onceAWeek: "Einmal pro Woche",
   },
   coaches: {
     title: "Coache deine Kunden mit {name}: Berichte, Routinen und Notizen",

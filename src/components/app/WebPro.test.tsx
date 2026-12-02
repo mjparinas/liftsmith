@@ -2,7 +2,7 @@
 // Pro on the web (Stripe): the paywall shows the server's prices in the app's language, asks a signed-out lifter to
 // sign in before paying, sends a signed-in one to Stripe Checkout with the plan, and never sells a second plan to an
 // account that already has Pro.
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
@@ -17,6 +17,7 @@ const PRICES = [
 ];
 const calls: { url: string; body: unknown; auth: string | null }[] = [];
 let checkout: { status: number; body: unknown } = { status: 200, body: { url: "https://checkout.stripe.com/c/pay/cs_test_1" } };
+let signedInTrialDays: number | null = 14;
 const assign = vi.fn();
 
 const account = (over: Partial<Account> = {}): Account => ({
@@ -34,7 +35,9 @@ beforeAll(() => {
     vi.fn(async (url: string, init: RequestInit = {}) => {
       const auth = new Headers(init.headers).get("authorization");
       calls.push({ url, body: init.body ? JSON.parse(String(init.body)) : undefined, auth });
-      if (url.startsWith("/api/billing/stripe/?")) return new Response(JSON.stringify({ live: true, prices: PRICES, trialDays: 14 }));
+      if (url.startsWith("/api/billing/stripe/?")) {
+        return new Response(JSON.stringify({ live: true, prices: PRICES, trialDays: auth ? signedInTrialDays : 14 }));
+      }
       if (url === "/api/billing/stripe/") return new Response(JSON.stringify(checkout.body), { status: checkout.status });
       if (url === "/api/account/") return new Response(JSON.stringify({ account: { pro: true, proVia: "play" } }));
       return new Response("{}", { status: 404 });
@@ -47,6 +50,7 @@ afterEach(() => {
   cleanup();
   calls.length = 0;
   assign.mockClear();
+  signedInTrialDays = 14;
 });
 
 describe("Prices on the web", () => {
@@ -89,6 +93,27 @@ describe("The web paywall", () => {
     expect(screen.getByText(/Paid by card through Stripe/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /Start 14-day free trial.*yearly/i }));
     expect(await screen.findByText("Sign in first, so Pro is saved to your account.")).toBeInTheDocument();
+    expect(assign).not.toHaveBeenCalled();
+  });
+
+  it("keeps visitors from pricing on the plans after sign-in and waits for their own trial eligibility", async () => {
+    const user = userEvent.setup();
+    localStorage.removeItem("liftsmith.account");
+    useAccount.setState({ account: null });
+    await startBilling();
+    await loadWebOffers();
+    render(<Plans from="pricing" />);
+    await user.click(screen.getByRole("button", { name: /Start 14-day free trial.*yearly/i }));
+    expect(await screen.findByRole("dialog", { name: "Sign in" })).toBeInTheDocument();
+
+    signedInTrialDays = null;
+    act(() => {
+      localStorage.setItem("liftsmith.account", JSON.stringify(account()));
+      useAccount.setState({ account: account() });
+    });
+    expect(screen.queryByRole("button", { name: /Start 14-day free trial/ })).not.toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: /Subscribe.*yearly/i })).toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(assign).not.toHaveBeenCalled();
   });
 
