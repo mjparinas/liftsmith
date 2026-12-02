@@ -82,6 +82,8 @@ export const ja: SiteText = {
       soon: "近日",
       comingSoon: "{store}：近日公開",
       web: "iPhoneアプリは近日公開です。今すぐブラウザで使えます →",
+      webSmall: "パソコン＋スマホ",
+      webBig: "Webブラウザ",
     },
   },
   home: {

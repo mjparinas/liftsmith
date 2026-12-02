@@ -87,6 +87,8 @@ export const pt: SiteText = {
       soon: "Em breve",
       comingSoon: "{store}: em breve",
       web: "O app para iPhone chega em breve. Use no navegador hoje mesmo →",
+      webSmall: "DESKTOP + CELULAR",
+      webBig: "Navegador web",
     },
   },
   home: {

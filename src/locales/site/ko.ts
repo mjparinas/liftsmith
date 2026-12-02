@@ -87,6 +87,8 @@ export const ko: SiteText = {
       soon: "곧 출시",
       comingSoon: "{store}: 곧 출시",
       web: "iPhone 앱은 곧 출시돼요. 지금은 브라우저에서 사용하세요 →",
+      webSmall: "데스크톱 + 모바일",
+      webBig: "웹 브라우저",
     },
   },
   home: {

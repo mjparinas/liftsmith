@@ -88,6 +88,8 @@ export const fr: SiteText = {
       soon: "Bientôt",
       comingSoon: "{store} : bientôt disponible",
       web: "L’app iPhone arrive bientôt. Utilisez-la dès aujourd’hui dans votre navigateur →",
+      webSmall: "ORDINATEUR + MOBILE",
+      webBig: "Navigateur web",
     },
   },
   home: {
