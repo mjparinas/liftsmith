@@ -6,6 +6,8 @@ import { ArticleView, relatedTo } from "@/components/site/ArticleView";
 import { SitePage } from "@/components/site/SiteChrome";
 import { ARTICLES } from "@/content/articles";
 import { LANDINGS } from "@/content/landings";
+import { TOOL_PAGES } from "@/lib/seo";
+import { toolPreviewSrc } from "@/lib/toolPreviews";
 
 import AppAlternativesPage from "./alternatives/[slug]/page";
 import AppLandingPage from "./apps/[slug]/page";
@@ -29,6 +31,7 @@ import HrZonesPage from "./tools/heart-rate-zone-calculator/page";
 import IntervalPage from "./tools/interval-timer/page";
 import MacroPage from "./tools/macro-calculator/page";
 import OneRmPage from "./tools/one-rep-max-calculator/page";
+import ToolsIndex from "./tools/page";
 import PlatePage from "./tools/plate-calculator/page";
 import RpePage from "./tools/rpe-chart/page";
 import StrengthStandardsPage from "./tools/strength-standards/page";
@@ -193,5 +196,17 @@ describe("SEO pages", () => {
   it("loads a barbell on the plate calculator", () => {
     render(<PlatePage />);
     expect(screen.getByText(/Each side: 25 \+ 15$/)).toBeInTheDocument();
+  });
+
+  it("shows a real UI preview image for every tool on /tools/", () => {
+    const { container } = render(<ToolsIndex />);
+    expectCtas();
+    const imgs = [...container.querySelectorAll("main ul img")];
+    expect(imgs.map((img) => img.getAttribute("src"))).toEqual(TOOL_PAGES.map((t) => toolPreviewSrc(t.path)));
+    for (const img of imgs) {
+      expect(img.getAttribute("width")).toBe("800");
+      expect(img.getAttribute("height")).toBe("500");
+      expect(img.getAttribute("alt")).toBe("");
+    }
   });
 });
