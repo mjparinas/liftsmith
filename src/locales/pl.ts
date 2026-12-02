@@ -127,6 +127,7 @@ import * as settings from "./text/settings";
 import * as setup from "./text/setup";
 import * as share from "./text/share";
 import * as sig from "./text/sig";
+import * as skin from "./text/skin";
 import * as social from "./text/social";
 import * as ssn from "./text/ssn";
 import * as stats from "./text/stats";
@@ -282,6 +283,7 @@ export const pl: Partial<Record<MessageKey, Message>> = {
   ...setup.pl,
   ...share.pl,
   ...sig.pl,
+  ...skin.pl,
   ...social.pl,
   ...str.pl,
   ...stats.pl,

@@ -8,6 +8,7 @@ import { BRAND } from "@/lib/brand";
 import { coachCode, playCoachSignupUrl, playCoachUrl } from "@/lib/coachInvite";
 import { t } from "@/lib/i18n";
 import { calm, isNative } from "@/lib/juice";
+import { PRO_PRICING_HASH } from "@/lib/site";
 import { useApp } from "@/lib/store";
 import { syncNow } from "@/lib/sync";
 import { readSync } from "@/lib/syncOutbox";
@@ -141,14 +142,15 @@ export function Welcome({
           onCoach(c);
         }}
       />
-      <Sheet open={signIn} onClose={() => setSignIn(false)} title={t("account.signIn")}>
+      <Sheet open={signIn} onClose={() => setSignIn(false)} title={t("account.signInOrCreate")}>
         {restoring === "busy" ? (
           <p role="status" className="py-6 text-center text-muted">
             {t("setup.welcome.restoring")}
           </p>
         ) : (
           <>
-            <p className="mb-4 text-sm text-muted">{t("account.lead")}</p>
+            <p className="mb-2 text-sm text-muted">{t("account.lead")}</p>
+            <p className="mb-4 text-sm text-muted">{t("account.newHere")}</p>
             {restoring === "failed" && (
               <p role="alert" className="mb-3 text-sm text-warn">
                 {t("account.syncError")}
@@ -229,8 +231,8 @@ function useRestore(open: boolean, close: () => void, onStart: (signedIn?: boole
       if (!app.profile.onboarded && app.events.length > 0 && app.gyms.length > 0) app.setProfile({ onboarded: true });
       setState("idle");
       last.current.close();
-      if (useApp.getState().profile.onboarded) go("today");
-      else last.current.onStart(true);
+      if (!useApp.getState().profile.onboarded) last.current.onStart(true);
+      else if (location.hash !== PRO_PRICING_HASH) go("today");
     };
     const synced = () => !readSync().lastError && !!useAccount.getState().account;
     // Only a sign-in made while the sheet is open counts: a device already signed in restores through App's own sync.

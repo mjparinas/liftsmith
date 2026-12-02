@@ -30,6 +30,15 @@ export const es: FeaturesText = {
       "«Muy pronto» significa que está hecho y espera su ficha en la tienda. «En estudio» significa que trabajamos en ello pero aún no podemos prometerlo, porque depende de la aprobación de la otra empresa. Los servicios de fitness se conectan con una cuenta gratuita de {name}. Labs son experimentos de Pro que activas en Ajustes › Labs. Los nombres de productos son marcas de sus dueños.",
     endTitle: "Empieza gratis, sin cuenta",
     endBody: "Tu primer entrenamiento queda planificado en menos de un minuto. Sin anuncios, nunca.",
+    filterAll: "Todas",
+    searchPlaceholder: "Filtrar funciones…",
+    searchLabel: "Filtrar funciones",
+    clearFilter: "Limpiar filtro",
+    showingCount: "{shown} de {total}",
+    noMatches: "Ninguna función coincide con ese filtro.",
+    jumpTable: "Con qué funciona",
+    screenAlt: "Pantalla de {title} en {name}",
+    heroShotAlt: "Pantallas de entrenamiento, hoy y recuperación muscular 3D en {name}",
   },
   tiers: { free: "Gratis", pro: "Pro", both: "Gratis + Pro", lab: "Labs (Pro)" },
   where: { all: "Android, iPhone y web", phones: "Apps de Android y iPhone" },
@@ -600,6 +609,10 @@ export const es: FeaturesText = {
     "lift-mastery": {
       name: "Dominio del ejercicio y desbloqueos",
       body: "Cada ejercicio gana hasta cuatro estrellas de dominio con las series que registras: 25, 100, 300 y 1000. La página del ejercicio y la pantalla del entrenamiento muestran tus estrellas y las series que faltan para la siguiente. Las estrellas y las series de cada grupo muscular desbloquean colores para la figura 3D y títulos para tu perfil de Amigos que nombran tu ejercicio. Los récords personales y los clubes de discos desbloquean marcos para tus tarjetas para compartir.",
+    },
+    "lifter-skins": {
+      name: "Aspectos de la figura",
+      body: "Cambia el aspecto de la figura 3D en Ajustes › Apariencia. Elige entre Cian clásico y Piel híbrida desde el primer día y desbloquea once aspectos holográficos e híbridos más con tus insignias.",
     },
     locker: {
       name: "Temas, colores e iconos de la app",

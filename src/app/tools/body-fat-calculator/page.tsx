@@ -10,12 +10,14 @@ export const metadata: Metadata = pageMeta({
   description:
     "Estimate your body fat percentage from your waist, neck, hips and height with the US Navy method, in centimetres or inches, with the usual categories.",
   path: "/tools/body-fat-calculator/",
+  translated: true,
 });
 
 export default function BodyFatPage() {
   return (
     <ToolPage
       slug="body-fat-calculator"
+      translated
       name="Body fat calculator"
       intro="Your body fat percentage from a tape measure and your height, with the US Navy method: no scale, calipers or scan needed."
       sticky="Track body fat with your lifts"

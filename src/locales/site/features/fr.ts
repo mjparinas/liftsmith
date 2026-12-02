@@ -31,6 +31,15 @@ export const fr: FeaturesText = {
       "« Bientôt » signifie que c’est prêt et attend sa fiche sur la boutique. « À l’étude » signifie que nous y travaillons sans pouvoir le promettre, car cela dépend de l’accord de l’autre entreprise. Les services de fitness se connectent via un compte {name} gratuit. Les Labs sont des expériences de Pro à activer dans Réglages › Labs. Les noms de produits sont des marques de leurs propriétaires.",
     endTitle: "Commencez gratuitement, sans compte",
     endBody: "Votre première séance est planifiée en moins d’une minute. Jamais de pub.",
+    filterAll: "Toutes",
+    searchPlaceholder: "Filtrer les fonctionnalités…",
+    searchLabel: "Filtrer les fonctionnalités",
+    clearFilter: "Effacer le filtre",
+    showingCount: "{shown} sur {total}",
+    noMatches: "Aucune fonctionnalité ne correspond à ce filtre.",
+    jumpTable: "Compatibilité",
+    screenAlt: "Écran {title} dans {name}",
+    heroShotAlt: "Écrans de séance, d’aujourd’hui et de récupération musculaire 3D dans {name}",
   },
   tiers: { free: "Gratuit", pro: "Pro", both: "Gratuit + Pro", lab: "Labs (Pro)" },
   where: { all: "Android, iPhone et Web", phones: "Applis Android et iPhone" },
@@ -605,6 +614,10 @@ export const fr: FeaturesText = {
     "lift-mastery": {
       name: "Maîtrise des exercices et déblocages",
       body: "Chaque exercice gagne jusqu'à quatre étoiles de maîtrise grâce aux séries enregistrées : 25, 100, 300 et 1 000. La page de l'exercice et l'écran d'entraînement montrent vos étoiles et les séries qui restent avant la suivante. Les étoiles et les séries de chaque famille de muscles débloquent des couleurs pour la figurine 3D et des titres pour votre profil Amis qui nomment votre exercice. Les records personnels et les clubs de disques débloquent des cadres pour vos cartes à partager.",
+    },
+    "lifter-skins": {
+      name: "Apparences du mannequin",
+      body: "Changez le style du mannequin 3D dans Réglages › Apparence. Alternez entre Cyan classique et Peau hybride dès le premier jour et débloquez onze autres apparences hologrammes et hybrides grâce aux badges.",
     },
     locker: {
       name: "Thèmes, couleurs et icônes d’appli",

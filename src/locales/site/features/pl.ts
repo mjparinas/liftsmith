@@ -37,6 +37,15 @@ export const pl: FeaturesText = {
       "„Wkrótce” oznacza, że funkcja jest gotowa i czeka na wpis w sklepie. „Sprawdzamy” oznacza, że nad nią pracujemy, ale nie możemy jeszcze niczego obiecać, bo zależy od zgody drugiej firmy. Usługi fitness łączą się przez darmowe konto {name}. Laboratorium to eksperymenty w Pro, które włączasz w Ustawienia › Laboratorium. Nazwy produktów są znakami towarowymi ich właścicieli.",
     endTitle: "Zacznij za darmo, bez konta",
     endBody: "Twój pierwszy trening będzie zaplanowany w niecałą minutę. Bez reklam, nigdy.",
+    filterAll: "Wszystkie",
+    searchPlaceholder: "Filtruj funkcje…",
+    searchLabel: "Filtruj funkcje",
+    clearFilter: "Wyczyść filtr",
+    showingCount: "{shown} z {total}",
+    noMatches: "Żadna funkcja nie pasuje do tego filtra.",
+    jumpTable: "Z czym współpracuje",
+    screenAlt: "Ekran {title} w {name}",
+    heroShotAlt: "Ekrany treningu, dziś i mapy regeneracji 3D w {name}",
   },
   tiers: {
     free: "Darmowy",
@@ -666,6 +675,10 @@ export const pl: FeaturesText = {
     "lift-mastery": {
       name: "Opanowanie ćwiczeń i odblokowania",
       body: "Każde ćwiczenie zdobywa do czterech gwiazdek opanowania za zapisane serie: 25, 100, 300 i 1000. Strona ćwiczenia i ekran treningu pokazują twoje gwiazdki i serie do następnej. Gwiazdki i serie dla każdej grupy mięśni odblokowują kolory figury 3D i tytuły do profilu w Znajomych z nazwą twojego ćwiczenia. Rekordy osobiste i kluby talerzy odblokowują ramki kart do udostępniania.",
+    },
+    "lifter-skins": {
+      name: "Skórki sylwetki",
+      body: "Zmień wygląd sylwetki 3D w Ustawienia › Wygląd. Wybieraj od pierwszego dnia między Klasycznym cyjanem a Hybrydową skórą i odblokuj jedenaście kolejnych skórek hologramowych i hybrydowych dzięki odznakom.",
     },
     locker: {
       name: "Motywy, akcenty i ikony aplikacji",

@@ -37,6 +37,15 @@ export const pt: FeaturesText = {
       "“Em breve” quer dizer que já está pronto e aguardando a página na loja. “Em análise” quer dizer que estamos trabalhando nisso, mas ainda não podemos prometer, porque depende da aprovação da outra empresa. Os serviços de fitness se conectam por uma conta grátis do {name}. Os Labs são experimentos do Pro que você ativa em Ajustes › Labs. Os nomes de produtos são marcas registradas de seus donos.",
     endTitle: "Comece grátis, sem conta",
     endBody: "Seu primeiro treino fica pronto em menos de um minuto. Sem anúncios, nunca.",
+    filterAll: "Todos",
+    searchPlaceholder: "Filtrar recursos…",
+    searchLabel: "Filtrar recursos",
+    clearFilter: "Limpar filtro",
+    showingCount: "{shown} de {total}",
+    noMatches: "Nenhum recurso corresponde a esse filtro.",
+    jumpTable: "Com o que funciona",
+    screenAlt: "Tela {title} no {name}",
+    heroShotAlt: "Telas de treino, hoje e mapa 3D de recuperação muscular no {name}",
   },
   tiers: {
     free: "Grátis",
@@ -666,6 +675,10 @@ export const pt: FeaturesText = {
     "lift-mastery": {
       name: "Domínio do exercício e desbloqueios",
       body: "Cada exercício ganha até quatro estrelas de domínio com as séries que você registra: 25, 100, 300 e 1.000. A página do exercício e a tela do treino mostram suas estrelas e as séries que faltam para a próxima. As estrelas e as séries de cada grupo muscular desbloqueiam cores para a figura 3D e títulos para o seu perfil de Amigos com o nome do seu exercício. Recordes pessoais e clubes de anilhas desbloqueiam molduras para os seus cards de compartilhamento.",
+    },
+    "lifter-skins": {
+      name: "Visuais da figura",
+      body: "Mude o visual da figura 3D em Configurações › Aparência. Alterne entre Ciano clássico e Pele híbrida desde o primeiro dia e desbloqueie mais onze visuais holográficos e híbridos com suas conquistas.",
     },
     locker: {
       name: "Temas, cores de destaque e ícones do app",

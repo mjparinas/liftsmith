@@ -6,8 +6,10 @@ import { useState } from "react";
 
 import { BumpField } from "@/components/app/ui";
 import { weightForReps } from "@/lib/onerm";
+import { fill } from "@/lib/siteLang";
 import type { Unit } from "@/lib/types";
 import { fmtNum } from "@/lib/units";
+import type { RpeUi } from "@/locales/site/tools/types";
 
 import { chip } from "./chip";
 
@@ -18,7 +20,19 @@ export const REPS = [1, 2, 3, 4, 5, 6, 8, 10, 12] as const;
 /** Share of the one-rep max for a set of `reps` at an RPE. */
 export const rpePct = (reps: number, rpe: number) => weightForReps(100, reps, 10 - rpe) / 100;
 
-export function RpeChart() {
+/** The calculator's words in English; translated pages pass their own (src/locales/site/tools/). */
+export const RPE_EN: RpeUi = {
+  max: "Your one-rep max ({unit})",
+  maxAria: "one-rep max",
+  show: "Show",
+  pct: "% of max",
+  captionWeight: "Weight in {unit}, rounded to the nearest {step} for each set (rows: reps; columns: RPE, with reps in reserve under it).",
+  captionPct: "Share of your one-rep max for each set (rows: reps; columns: RPE, with reps in reserve under it).",
+  reps: "Reps",
+  rir: "RIR",
+};
+
+export function RpeChart({ t = RPE_EN }: { t?: RpeUi }) {
   const [unit, setUnit] = useState<Unit>("kg");
   const [max, setMax] = useState("140");
   const [pct, setPct] = useState(false);
@@ -29,11 +43,11 @@ export function RpeChart() {
       <div className="card flex flex-wrap items-end gap-6 p-5">
         <div>
           <label htmlFor="max" className="font-semibold">
-            Your one-rep max ({unit})
+            {fill(t.max, { unit })}
           </label>
           <BumpField
             id="max"
-            label="one-rep max"
+            label={t.maxAria}
             className="mt-2"
             size="lg"
             value={max}
@@ -44,7 +58,7 @@ export function RpeChart() {
             max={unit === "kg" ? 500 : 1100}
           />
         </div>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Show">
+        <div className="flex flex-wrap gap-2" role="group" aria-label={t.show}>
           {(["kg", "lb"] as const).map((u) => (
             <button
               key={u}
@@ -63,25 +77,26 @@ export function RpeChart() {
             </button>
           ))}
           <button type="button" aria-pressed={pct} className={chip(pct)} onClick={() => setPct(true)}>
-            % of max
+            {t.pct}
           </button>
         </div>
       </div>
       <div className="card overflow-x-auto p-2" aria-live="polite" role="region" aria-label="RPE chart" tabIndex={0}>
         <table className="w-full min-w-[34rem] text-right tabular-nums">
           <caption className="p-3 text-left text-sm text-muted">
-            {pct ? "Share of your one-rep max" : `Weight in ${unit}, rounded to the nearest ${unit === "kg" ? "2.5" : "5"}`} for each set
-            (rows: reps; columns: RPE, with reps in reserve under it).
+            {pct ? t.captionPct : fill(t.captionWeight, { unit, step: unit === "kg" ? "2.5" : "5" })}
           </caption>
           <thead>
             <tr className="text-sm">
               <th scope="col" className="p-2 text-left">
-                Reps
+                {t.reps}
               </th>
               {RPES.map((r) => (
                 <th key={r} scope="col" className="p-2">
                   RPE {fmtNum(r)}
-                  <span className="block text-xs font-normal text-muted">{fmtNum(10 - r)} RIR</span>
+                  <span className="block text-xs font-normal text-muted">
+                    {fmtNum(10 - r)} {t.rir}
+                  </span>
                 </th>
               ))}
             </tr>

@@ -159,6 +159,12 @@ export interface SiteText {
     description: string;
     h1: string;
     intro: string;
+    freeAdaptive: string;
+    savings: string;
+    webTrial: string;
+    proof: string;
+    proofCaption: string;
+    coachesJump: string;
     included: string;
     notIncluded: string;
     compare: string;
@@ -217,5 +223,6 @@ export interface SiteText {
     rows: string[][];
     never: string;
     annualPlan: string;
+    onceAWeek: string;
   };
 }

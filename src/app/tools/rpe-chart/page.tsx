@@ -10,12 +10,14 @@ export const metadata: Metadata = pageMeta({
   description:
     "An RPE and RIR chart: enter your one-rep max and see the weight for 1 to 12 reps at RPE 6.5 to 10, or the percentage of your max for each.",
   path: "/tools/rpe-chart/",
+  translated: true,
 });
 
 export default function RpePage() {
   return (
     <ToolPage
       slug="rpe-chart"
+      translated
       name="RPE chart"
       intro="How heavy should a set of 5 at RPE 8 be? Enter your one-rep max and read the weight off the chart, or switch to percentages."
       sticky="Every set's weight, worked out"

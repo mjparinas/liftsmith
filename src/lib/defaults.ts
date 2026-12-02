@@ -99,6 +99,18 @@ export function switchGymUnit(gym: Gym, unit: Unit): Gym {
   };
 }
 
+/**
+ * Pounds for United States English locales, kilograms for everyone else (same rule as
+ * publicProfile.unitFrom). Used to seed first-run setup; defaultProfile stays kg so tests and
+ * server-side fixtures stay stable.
+ */
+export function unitFromLocale(
+  tags: readonly string[] = typeof navigator !== "undefined" ? (navigator.languages ?? [navigator.language]) : ["en"],
+): Unit {
+  const first = (tags[0] ?? "en").trim().toLowerCase();
+  return first === "en-us" || first.startsWith("en-us-") ? "lb" : "kg";
+}
+
 export function defaultProfile(now = Date.now()): Profile {
   const d = new Date(now);
   d.setHours(0, 0, 0, 0);

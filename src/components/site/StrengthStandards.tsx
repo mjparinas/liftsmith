@@ -8,14 +8,47 @@ import { useState } from "react";
 import { BumpField } from "@/components/app/ui";
 import { EXERCISE_BY_ID } from "@/lib/exercises";
 import { estimate } from "@/lib/onerm";
+import { fill } from "@/lib/siteLang";
 import { liftStanding } from "@/lib/strength";
 import type { Unit } from "@/lib/types";
 import { fmtNum, fromKg, toKg } from "@/lib/units";
+import type { StandardsUi } from "@/locales/site/tools/types";
 
 import { chip } from "./chip";
 import { WARMUP_LIFTS } from "./WarmupCalculator";
 
-export function StrengthStandards() {
+/** The calculator's words in English; translated pages pass their own (src/locales/site/tools/). */
+export const STANDARDS_EN: StandardsUi = {
+  unitsSex: "Units and sex",
+  man: "Man",
+  woman: "Woman",
+  lift: "Lift",
+  lifts: {
+    "back-squat": "Squat",
+    "bench-press": "Bench",
+    deadlift: "Deadlift",
+    "overhead-press": "Press",
+    "barbell-row": "Row",
+  },
+  bw: "Body weight ({unit})",
+  bwAria: "body weight",
+  age: "Age",
+  ageAria: "age",
+  weight: "Weight lifted ({unit})",
+  weightAria: "weight lifted",
+  reps: "Reps (to failure)",
+  repsAria: "reps",
+  e1rm: "Estimated one-rep max {weight}",
+  noE1rm: "–",
+  standing: "Stronger than about {n}% of trained lifters like you",
+  enterSet: "Enter a set to see where you stand",
+  tableCaption: "Estimated one-rep max at each percentile, for your body weight, age and sex",
+  typical: "50th (typical intermediate)",
+  nth: "{n}th",
+  note: "An estimate from typical standards, not a ranking of real people. It compares like with like: the same body weight, and adjusted for age and sex.",
+};
+
+export function StrengthStandards({ t = STANDARDS_EN }: { t?: StandardsUi }) {
   const [unit, setUnit] = useState<Unit>("kg");
   const [sex, setSex] = useState<"male" | "female">("male");
   const [lift, setLift] = useState("bench-press");
@@ -35,7 +68,7 @@ export function StrengthStandards() {
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2 [&>*]:min-w-0">
       <div className="card space-y-5 p-5">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Units and sex">
+        <div className="flex flex-wrap gap-2" role="group" aria-label={t.unitsSex}>
           {(["kg", "lb"] as const).map((u) => (
             <button key={u} type="button" aria-pressed={unit === u} className={chip(unit === u)} onClick={() => switchUnit(u)}>
               {u}
@@ -43,18 +76,18 @@ export function StrengthStandards() {
           ))}
           {(["male", "female"] as const).map((x) => (
             <button key={x} type="button" aria-pressed={sex === x} className={chip(sex === x)} onClick={() => setSex(x)}>
-              {x === "male" ? "Man" : "Woman"}
+              {x === "male" ? t.man : t.woman}
             </button>
           ))}
         </div>
         <div>
           <span className="font-semibold" id="lift-l">
-            Lift
+            {t.lift}
           </span>
           <div className="mt-2 flex flex-wrap gap-2" role="group" aria-labelledby="lift-l">
-            {WARMUP_LIFTS.map(([id, label]) => (
+            {WARMUP_LIFTS.map(([id]) => (
               <button key={id} type="button" aria-pressed={lift === id} className={chip(lift === id)} onClick={() => setLift(id)}>
-                {label}
+                {t.lifts[id] ?? id}
               </button>
             ))}
           </div>
@@ -62,11 +95,11 @@ export function StrengthStandards() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <label htmlFor="bw" className="font-semibold">
-              Body weight ({unit})
+              {fill(t.bw, { unit })}
             </label>
             <BumpField
               id="bw"
-              label="body weight"
+              label={t.bwAria}
               className="mt-2"
               value={bw}
               onChange={setBw}
@@ -78,17 +111,17 @@ export function StrengthStandards() {
           </div>
           <div>
             <label htmlFor="age" className="font-semibold">
-              Age
+              {t.age}
             </label>
-            <BumpField id="age" label="age" className="mt-2" value={age} onChange={setAge} step={1} start={30} min={14} max={90} />
+            <BumpField id="age" label={t.ageAria} className="mt-2" value={age} onChange={setAge} step={1} start={30} min={14} max={90} />
           </div>
           <div>
             <label htmlFor="weight" className="font-semibold">
-              Weight lifted ({unit})
+              {fill(t.weight, { unit })}
             </label>
             <BumpField
               id="weight"
-              label="weight lifted"
+              label={t.weightAria}
               className="mt-2"
               value={weight}
               onChange={setWeight}
@@ -100,37 +133,30 @@ export function StrengthStandards() {
           </div>
           <div>
             <label htmlFor="reps" className="font-semibold">
-              Reps (to failure)
+              {t.reps}
             </label>
-            <BumpField id="reps" label="reps" className="mt-2" value={reps} onChange={setReps} step={1} start={5} min={1} max={20} />
+            <BumpField id="reps" label={t.repsAria} className="mt-2" value={reps} onChange={setReps} step={1} start={5} min={1} max={20} />
           </div>
         </div>
       </div>
       <div className="card p-5" aria-live="polite">
-        <p className="text-sm text-muted">Estimated one-rep max {e1rm > 0 ? show(e1rm) : "–"}</p>
+        <p className="text-sm text-muted">{e1rm > 0 ? fill(t.e1rm, { weight: show(e1rm) }) : fill(t.e1rm, { weight: t.noE1rm })}</p>
         <p className="display mt-1 text-5xl font-extrabold">{e1rm > 0 ? `${s.percentile}%` : "–"}</p>
-        <p className="mt-1 font-semibold">
-          {e1rm > 0 ? `Stronger than about ${s.percentile}% of trained lifters like you` : "Enter a set to see where you stand"}
-        </p>
+        <p className="mt-1 font-semibold">{e1rm > 0 ? fill(t.standing, { n: String(s.percentile) }) : t.enterSet}</p>
         <table className="mt-5 w-full text-left tabular-nums">
-          <caption className="pb-2 text-left text-sm text-muted">
-            Estimated one-rep max at each percentile, for your body weight, age and sex
-          </caption>
+          <caption className="pb-2 text-left text-sm text-muted">{t.tableCaption}</caption>
           <tbody>
             {s.steps.map((x) => (
               <tr key={x.pct} className="border-t border-line">
                 <th scope="row" className="py-2 font-normal text-muted">
-                  {x.pct === 50 ? "50th (typical intermediate)" : `${x.pct}th`}
+                  {x.pct === 50 ? t.typical : fill(t.nth, { n: String(x.pct) })}
                 </th>
                 <td className="py-2 text-right font-semibold">{show(x.e1rm)}</td>
               </tr>
             ))}
           </tbody>
         </table>
-        <p className="mt-4 text-sm text-muted">
-          An estimate from typical standards, not a ranking of real people. It compares like with like: the same body weight, and adjusted
-          for age and sex.
-        </p>
+        <p className="mt-4 text-sm text-muted">{t.note}</p>
       </div>
     </div>
   );

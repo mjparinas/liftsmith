@@ -5,20 +5,44 @@
 import { useState } from "react";
 
 import { ffmi, FFMI_BANDS, FFMI_CUTS, ffmiBand, leanToNextBand, type FfmiBand, type Sex } from "@/lib/calculators";
+import { fill } from "@/lib/siteLang";
 import { fmtNum, LB } from "@/lib/units";
+import type { FfmiUi } from "@/locales/site/tools/types";
 
 import { Choice, NumBox } from "./NumBox";
 
-export const FFMI_LABEL: Record<FfmiBand, string> = {
-  below: "Below average",
-  average: "Average",
-  above: "Above average",
-  excellent: "Excellent",
-  superior: "Superior",
-  rare: "Rare without drugs",
+/** The calculator's words in English; translated pages pass their own (src/locales/site/tools/). */
+export const FFMI_EN: FfmiUi = {
+  units: "Units",
+  metric: "Metric",
+  imperial: "Imperial",
+  sex: "Sex",
+  female: "Female",
+  male: "Male",
+  weightKg: "Weight (kg)",
+  weightLb: "Weight (lb)",
+  heightCm: "Height (cm)",
+  heightIn: "Height (inches)",
+  fat: "Body fat (%)",
+  lean: "Lean mass {lean}.",
+  before: "Before the height adjustment: {n}.",
+  next: "About {lean} more lean mass reaches {band}.",
+  women: "women",
+  men: "men",
+  under: "under {n}",
+  range: "{from}–{to}",
+  andUp: "{n} and up",
+  labels: {
+    below: "Below average",
+    average: "Average",
+    above: "Above average",
+    excellent: "Excellent",
+    superior: "Superior",
+    rare: "Rare without drugs",
+  },
 };
 
-export function FfmiCalculator() {
+export function FfmiCalculator({ t = FFMI_EN }: { t?: FfmiUi }) {
   const [metric, setMetric] = useState(true);
   const [sex, setSex] = useState<Sex>("male");
   const [kg, setKg] = useState(80);
@@ -33,34 +57,34 @@ export function FfmiCalculator() {
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2 [&>*]:min-w-0">
       <div className="card space-y-5 p-5">
         <Choice
-          label="Units"
+          label={t.units}
           value={metric ? "m" : "i"}
           options={[
-            ["m", "Metric"],
-            ["i", "Imperial"],
+            ["m", t.metric],
+            ["i", t.imperial],
           ]}
           onChange={(v) => setMetric(v === "m")}
         />
         <Choice
-          label="Sex"
+          label={t.sex}
           value={sex}
           options={[
-            ["female", "Female"],
-            ["male", "Male"],
+            ["female", t.female],
+            ["male", t.male],
           ]}
           onChange={setSex}
         />
         {metric ? (
           <>
-            <NumBox key="kg" id="weight" label="Weight (kg)" value={kg} onChange={setKg} step={0.5} min={25} max={350} />
-            <NumBox key="cm" id="height" label="Height (cm)" value={cm} onChange={setCm} step={1} min={100} max={250} />
+            <NumBox key="kg" id="weight" label={t.weightKg} value={kg} onChange={setKg} step={0.5} min={25} max={350} />
+            <NumBox key="cm" id="height" label={t.heightCm} value={cm} onChange={setCm} step={1} min={100} max={250} />
           </>
         ) : (
           <>
             <NumBox
               key="lb"
               id="weight"
-              label="Weight (lb)"
+              label={t.weightLb}
               value={Math.round(kg / LB)}
               onChange={(v) => setKg(v * LB)}
               step={1}
@@ -70,7 +94,7 @@ export function FfmiCalculator() {
             <NumBox
               key="in"
               id="height"
-              label="Height (inches)"
+              label={t.heightIn}
               value={Math.round(cm / 2.54)}
               onChange={(v) => setCm(v * 2.54)}
               step={1}
@@ -79,31 +103,31 @@ export function FfmiCalculator() {
             />
           </>
         )}
-        <NumBox id="fat" label="Body fat (%)" value={fat} onChange={setFat} step={0.5} min={3} max={60} />
+        <NumBox id="fat" label={t.fat} value={fat} onChange={setFat} step={0.5} min={3} max={60} />
       </div>
       <div className="card p-5" aria-live="polite">
         <p className="display text-5xl font-extrabold">{f ? fmtNum(Math.round(f.normalized * 10) / 10) : "–"}</p>
-        <p className="font-semibold">FFMI{band ? ` · ${FFMI_LABEL[band]}` : ""}</p>
+        <p className="font-semibold">FFMI{band ? ` · ${t.labels[band]}` : ""}</p>
         {f && (
           <p className="mt-1 text-sm text-muted">
-            Lean mass {w(f.leanKg)}. Before the height adjustment: {fmtNum(Math.round(f.ffmi * 10) / 10)}.
+            {fill(t.lean, { lean: w(f.leanKg) })} {fill(t.before, { n: fmtNum(Math.round(f.ffmi * 10) / 10) })}
           </p>
         )}
-        {next && (
-          <p className="mt-3 text-sm">
-            About {w(next.kg)} more lean mass reaches {FFMI_LABEL[next.band].toLowerCase()}.
-          </p>
-        )}
+        {next && <p className="mt-3 text-sm">{fill(t.next, { lean: w(next.kg), band: t.labels[next.band].toLowerCase() })}</p>}
         <table className="num mt-4 w-full text-sm">
-          <caption className="sr-only">FFMI bands for {sex === "female" ? "women" : "men"}</caption>
+          <caption className="sr-only">FFMI bands for {sex === "female" ? t.women : t.men}</caption>
           <tbody className="divide-y divide-line">
             {FFMI_BANDS.map((b, i) => (
               <tr key={b} className={b === band ? "font-semibold text-ink" : "text-muted"}>
                 <th scope="row" className="py-1.5 text-left font-medium">
-                  {FFMI_LABEL[b]}
+                  {t.labels[b as FfmiBand]}
                 </th>
                 <td className="py-1.5 text-right">
-                  {i === 0 ? `under ${cuts[0]}` : cuts[i] !== undefined ? `${cuts[i - 1]}–${cuts[i]}` : `${cuts[i - 1]} and up`}
+                  {i === 0
+                    ? fill(t.under, { n: String(cuts[0]) })
+                    : cuts[i] !== undefined
+                      ? fill(t.range, { from: String(cuts[i - 1]), to: String(cuts[i]) })
+                      : fill(t.andUp, { n: String(cuts[i - 1]) })}
                 </td>
               </tr>
             ))}

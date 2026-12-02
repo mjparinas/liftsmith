@@ -10,6 +10,7 @@ import { useApp } from "@/lib/store";
 import { makeWorkout } from "@/test/factories";
 
 import { App } from "./App";
+import { finishOnboarding } from "./onboardTest";
 
 vi.mock("canvas-confetti", () => ({ default: () => {} }));
 
@@ -31,11 +32,7 @@ async function onboard(user: ReturnType<typeof userEvent.setup>) {
   render(<App />);
   await user.click(await screen.findByRole("button", { name: "Get started" }));
   await screen.findByText("What are you training for?");
-  await user.click(screen.getByRole("button", { name: "Continue" }));
-  await user.click(screen.getByRole("button", { name: /Commercial gym/ }));
-  for (let i = 0; i < 3; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
-  await user.click(screen.getByRole("button", { name: "Save" }));
-  await screen.findByText("Today's workout");
+  await finishOnboarding(user, /Commercial gym/);
 }
 
 /** A finished workout earlier today: two squat sets and one leg press set. */

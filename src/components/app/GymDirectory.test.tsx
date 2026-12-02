@@ -11,6 +11,7 @@ import { encodeGym, kitOf } from "@/lib/gymShare";
 import { useApp } from "@/lib/store";
 
 import { App } from "./App";
+import { finishOnboarding } from "./onboardTest";
 
 vi.mock("canvas-confetti", () => ({ default: () => {} }));
 
@@ -122,14 +123,18 @@ async function onboard(user: ReturnType<typeof userEvent.setup>, pickNearby = fa
   render(<App />);
   await user.click(await screen.findByRole("button", { name: "Get started" }));
   await screen.findByText("What are you training for?");
-  await user.click(screen.getByRole("button", { name: "Continue" }));
   if (pickNearby) {
+    await user.click(screen.getByRole("button", { name: /^Continue$/ }));
     await user.click(screen.getByRole("button", { name: "Find gyms near you" }));
     await user.click(await screen.findByRole("button", { name: /Harbour Barbell/ }));
-  } else await user.click(screen.getByRole("button", { name: /Commercial gym/ }));
-  for (let i = 0; i < 3; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
-  await user.click(screen.getByRole("button", { name: "Save" }));
-  await screen.findByText("Today's workout");
+    await user.click(screen.getByRole("button", { name: /^Continue$/ }));
+    const daysContinue = screen.queryByRole("button", { name: /^Continue$/ });
+    if (daysContinue) await user.click(daysContinue);
+    await user.click(screen.getByRole("button", { name: "Start training" }));
+    await screen.findByText("Today's workout");
+  } else {
+    await finishOnboarding(user);
+  }
 }
 
 describe("gyms near you", () => {

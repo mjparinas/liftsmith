@@ -3,9 +3,11 @@ import Link from "next/link";
 
 import { Crumbs, CtaBanner, JsonLd, SitePage } from "@/components/site/SiteChrome";
 import { TdeeCalculator } from "@/components/site/TdeeCalculator";
+import { ToolGuideBlocks } from "@/components/site/ToolPage";
 import { BRAND } from "@/lib/brand";
 import { pageMeta } from "@/lib/pageMeta";
 import { APP_PATH, SITE_URL } from "@/lib/site";
+import { toolGuide } from "@/locales/site/tools/guides";
 
 export const metadata: Metadata = pageMeta({
   title: "TDEE calculator: calories a day to maintain, cut or bulk",
@@ -56,6 +58,7 @@ const jsonLd = [
 ];
 
 export default function TdeePage() {
+  const guide = toolGuide("en", "tdee-calculator");
   return (
     <SitePage kind="tool" sticky="Calories that follow your weigh-ins" path="/tools/tdee-calculator/">
       <JsonLd data={jsonLd} />
@@ -83,6 +86,7 @@ export default function TdeePage() {
           Open {BRAND.name}
         </Link>
       </section>
+      {guide ? <ToolGuideBlocks guide={guide} /> : null}
       <section className="mt-10">
         <h2 className="text-2xl font-bold">Questions</h2>
         <dl className="mt-4 space-y-5">

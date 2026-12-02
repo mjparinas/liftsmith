@@ -10,12 +10,14 @@ export const metadata: Metadata = pageMeta({
   description:
     "A free online interval timer for EMOM, Tabata and your own work and rest rounds, with a count-in, sounds before every change and no sign-up.",
   path: "/tools/interval-timer/",
+  translated: true,
 });
 
 export default function IntervalPage() {
   return (
     <ToolPage
       slug="interval-timer"
+      translated
       name="Interval timer"
       intro="EMOM, Tabata or your own work and rest rounds, with a five-second count-in and a sound before every change. It keeps time even in a background tab."
       sticky="The timer that starts itself"

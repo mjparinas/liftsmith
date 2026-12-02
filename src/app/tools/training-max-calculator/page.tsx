@@ -10,12 +10,14 @@ export const metadata: Metadata = pageMeta({
   description:
     "Work out your training max and every main set for four-week waves on the squat, bench, deadlift and press: fives, threes, five-three-one and a light week.",
   path: "/tools/training-max-calculator/",
+  translated: true,
 });
 
 export default function TrainingMaxPage() {
   return (
     <ToolPage
       slug="training-max-calculator"
+      translated
       name="Training max calculator"
       intro="Your training max and every main set for four-week waves on the squat, bench press, deadlift and overhead press, rounded to plates you can load."
       sticky="Waves that move themselves"

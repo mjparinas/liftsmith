@@ -430,7 +430,8 @@ export function startLoop(
         differs("view") ||
         differs("selected") ||
         differs("hatch") ||
-        differs("maxDpr")
+        differs("maxDpr") ||
+        differs("skin")
       ) {
         changed = true;
       }

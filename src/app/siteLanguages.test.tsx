@@ -122,6 +122,10 @@ describe("translated pages", () => {
     for (const lang of SITE_LANGS) {
       const { container } = render(<PricingView lang={lang} />);
       expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(SITE_TEXT[lang].pricing.h1);
+      expect(
+        SITE_TEXT[lang].plans.rows.map((group) => group.length),
+        lang,
+      ).toEqual(PLAN_TABLE.map((group) => group.rows.length));
       expect(container.querySelectorAll("tbody th[scope=row]").length, lang).toBe(rows);
       expect(container.textContent, lang).not.toMatch(/\{\w+\}/);
       cleanup();

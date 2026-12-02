@@ -47,7 +47,7 @@ export { navFor, type NavLink } from "./nav";
 
 export const NAV: readonly NavLink[] = navFor("en");
 
-export function SiteHeader({ lang = "en" }: { lang?: SiteLang }) {
+export function SiteHeader({ lang = "en", quietStart = false }: { lang?: SiteLang; quietStart?: boolean }) {
   const t = siteText(lang).chrome;
   const nav = navFor(lang);
   return (
@@ -70,7 +70,7 @@ export function SiteHeader({ lang = "en" }: { lang?: SiteLang }) {
             href={APP_PATH}
             prefetch={false}
             data-cta="header"
-            className="press btn-primary inline-flex min-h-11 items-center whitespace-nowrap rounded-xl px-3 sm:ml-1 sm:px-4"
+            className={`press inline-flex min-h-11 items-center whitespace-nowrap rounded-xl px-3 sm:ml-1 sm:px-4 ${quietStart ? "hover:bg-surface" : "btn-primary"}`}
           >
             {t.startFree}
           </Link>
@@ -408,20 +408,28 @@ export function SitePage({
   sticky,
   lang = "en",
   path,
+  wide,
 }: {
   kind: string;
   children: ReactNode;
-  sticky?: string;
+  sticky?: string | false;
   lang?: SiteLang;
   path?: string;
+  wide?: boolean;
 }) {
   return (
     <LangRoot lang={lang}>
-      <SiteHeader lang={lang} />
-      <main className="mx-auto max-w-5xl px-4 pt-8 pb-28 md:pb-16">{children}</main>
+      <SiteHeader lang={lang} quietStart={sticky === false} />
+      <main className={`mx-auto ${wide ? "max-w-6xl" : "max-w-5xl"} px-4 pt-8 ${sticky === false ? "pb-16" : "pb-28 md:pb-16"}`}>
+        {children}
+      </main>
       <SiteFooter lang={lang} path={path} />
-      <div className="h-16 md:hidden" aria-hidden />
-      <StickyCta cta={`sticky-${kind}`} text={sticky} lang={lang} />
+      {sticky !== false && (
+        <>
+          <div className="h-16 md:hidden" aria-hidden />
+          <StickyCta cta={`sticky-${kind}`} text={sticky} lang={lang} />
+        </>
+      )}
     </LangRoot>
   );
 }

@@ -19,8 +19,10 @@ export const PRO_FEATURES = [
   "Advanced stats: one-rep max trends, sets per muscle",
 ];
 
+export type PlanValue = boolean | "Never" | "Annual plan" | "Once a week";
+
 /** The pricing page's side-by-side table: one row per feature, with what each plan gets. */
-export const PLAN_TABLE: { group: string; rows: { feature: string; free: boolean | string; pro: boolean | string }[] }[] = [
+export const PLAN_TABLE: { group: string; rows: { feature: string; free: PlanValue; pro: PlanValue }[] }[] = [
   {
     group: "In the gym",
     rows: [
@@ -30,7 +32,8 @@ export const PLAN_TABLE: { group: string; rows: { feature: string; free: boolean
       { feature: "Bluetooth heart rate", free: true, pro: true },
       { feature: "3D exercise demos", free: true, pro: true },
       { feature: "Camera rep counting", free: false, pro: true },
-      { feature: "Change the plan mid-workout", free: false, pro: true },
+      { feature: "Shorten a workout when you're pressed for time", free: true, pro: true },
+      { feature: "Swap exercises when equipment is taken", free: false, pro: true },
     ],
   },
   {
@@ -38,7 +41,7 @@ export const PLAN_TABLE: { group: string; rows: { feature: string; free: boolean
     rows: [
       { feature: "Fixed programs (5×5, 3×5, training max waves and more)", free: true, pro: true },
       { feature: "Your own routines", free: true, pro: true },
-      { feature: "Workouts planned from your gym, time and recovery", free: false, pro: true },
+      { feature: "Adaptive workouts from your gym, time and recovery", free: "Once a week", pro: true },
       { feature: "Automatic weights and reps with RIR blocks and deloads", free: false, pro: true },
       { feature: "Push/pull/legs and upper/lower splits", free: false, pro: true },
       { feature: "Readiness from sleep, HRV and resting heart rate", free: false, pro: true },

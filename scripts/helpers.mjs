@@ -51,13 +51,17 @@ export function watchErrors(page, errors) {
 
 /** Runs the setup wizard; with `all` (the default) it then shows everything, see `showEverything`. */
 export async function onboard(page, gym = /Commercial gym/, { all = true } = {}) {
+  // Exact /^Continue$/ so "Continue with Apple/email" on the save step never matches (Playwright substring).
   await page.getByRole("button", { name: "Get started" }).click();
-  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByRole("button", { name: /^Continue$/ }).click();
   await page.getByRole("button", { name: gym }).click();
-  await page.getByRole("button", { name: "Continue" }).click();
-  await page.getByRole("button", { name: "Continue" }).click();
-  await page.getByRole("button", { name: "Continue" }).click();
-  await page.getByRole("button", { name: "Save" }).click();
+  const kg = page.getByRole("button", { name: /^Kilograms$/ });
+  if ((await kg.count()) && (await kg.getAttribute("aria-pressed")) !== "true") await kg.click();
+  await page.getByRole("button", { name: /^Continue$/ }).click();
+  // Days → save (signed-in setup skips save and shows Start training on days).
+  const daysContinue = page.getByRole("button", { name: /^Continue$/ });
+  if (await daysContinue.count()) await daysContinue.click();
+  await page.getByRole("button", { name: "Start training" }).click();
   await page.getByText("Today's workout").waitFor();
   if (all) await showEverything(page);
 }

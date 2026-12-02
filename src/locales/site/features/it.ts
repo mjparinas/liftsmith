@@ -31,6 +31,15 @@ export const it: FeaturesText = {
       "«In arrivo» significa che è pronto e aspetta la sua scheda nello store. «In valutazione» significa che ci stiamo lavorando ma non possiamo ancora prometterlo, perché dipende dall’approvazione dell’altra azienda. I servizi fitness si collegano con un account {name} gratuito. I Labs sono esperimenti di Pro che attivi in Impostazioni › Labs. I nomi dei prodotti sono marchi dei rispettivi proprietari.",
     endTitle: "Inizia gratis, senza account",
     endBody: "Il tuo primo allenamento è pronto in meno di un minuto. Niente pubblicità, mai.",
+    filterAll: "Tutte",
+    searchPlaceholder: "Filtra funzioni…",
+    searchLabel: "Filtra funzioni",
+    clearFilter: "Azzera filtro",
+    showingCount: "{shown} di {total}",
+    noMatches: "Nessuna funzione corrisponde a questo filtro.",
+    jumpTable: "Con cosa funziona",
+    screenAlt: "Schermata {title} in {name}",
+    heroShotAlt: "Schermate di allenamento, oggi e recupero muscolare 3D in {name}",
   },
   tiers: { free: "Gratis", pro: "Pro", both: "Gratis + Pro", lab: "Labs (Pro)" },
   where: { all: "Android, iPhone e web", phones: "App Android e iPhone" },
@@ -598,6 +607,10 @@ export const it: FeaturesText = {
     "lift-mastery": {
       name: "Padronanza degli esercizi e sblocchi",
       body: "Ogni esercizio guadagna fino a quattro stelle di padronanza con le serie che registri: 25, 100, 300 e 1.000. La pagina dell'esercizio e la schermata dell'allenamento mostrano le tue stelle e le serie che mancano alla prossima. Le stelle e le serie di ogni gruppo muscolare sbloccano colori per la figura 3D e titoli per il tuo profilo Amici che nominano il tuo esercizio. I record personali e i club dei dischi sbloccano cornici per le tue card da condividere.",
+    },
+    "lifter-skins": {
+      name: "Aspetti della figura",
+      body: "Cambia lo stile della figura 3D in Impostazioni › Aspetto. Scegli tra Ciano classico e Pelle ibrida fin dal primo giorno e sblocca altri undici aspetti ologramma e ibridi con i badge.",
     },
     locker: {
       name: "Temi, colori e icone dell’app",

@@ -2,11 +2,18 @@
 // the same placeholders as the English calculators, links that exist, and pages in the sitemap with hreflang.
 import { describe, expect, it } from "vitest";
 
+import { BODYFAT_EN } from "@/components/site/BodyFatCalculator";
 import { DOTS_EN } from "@/components/site/DotsCalculator";
+import { FFMI_EN } from "@/components/site/FfmiCalculator";
+import { HRZONE_EN } from "@/components/site/HeartRateZoneCalculator";
+import { INTERVAL_EN } from "@/components/site/IntervalTimer";
 import { MACRO_EN } from "@/components/site/MacroCalculator";
 import { ONERM_EN } from "@/components/site/OneRmCalculator";
 import { PLATE_EN } from "@/components/site/PlateCalculator";
+import { RPE_EN } from "@/components/site/RpeChart";
+import { STANDARDS_EN } from "@/components/site/StrengthStandards";
 import { TDEE_EN } from "@/components/site/TdeeCalculator";
+import { TRAINMAX_EN } from "@/components/site/TrainingMaxCalculator";
 import { WARMUP_EN } from "@/components/site/WarmupCalculator";
 import { WILKS_EN } from "@/components/site/WilksCalculator";
 import { siteRoutes } from "@/lib/seo";
@@ -25,6 +32,13 @@ const EN: ToolUi = {
   "wilks-calculator": WILKS_EN,
   "dots-calculator": DOTS_EN,
   "workout-generator": GEN_EN,
+  "rpe-chart": RPE_EN,
+  "strength-standards": STANDARDS_EN,
+  "body-fat-calculator": BODYFAT_EN,
+  "ffmi-calculator": FFMI_EN,
+  "heart-rate-zone-calculator": HRZONE_EN,
+  "interval-timer": INTERVAL_EN,
+  "training-max-calculator": TRAINMAX_EN,
 };
 const LANGS = Object.keys(LOCAL_TOOLS) as (keyof typeof LOCAL_TOOLS)[];
 const holes = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();

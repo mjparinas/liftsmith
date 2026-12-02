@@ -9,6 +9,7 @@ import { useApp } from "@/lib/store";
 import { activeThirty } from "@/lib/thirtyDay";
 
 import { App } from "./App";
+import { finishOnboarding } from "./onboardTest";
 
 vi.mock("canvas-confetti", () => ({ default: () => {} }));
 
@@ -31,11 +32,7 @@ async function setUp(user: ReturnType<typeof userEvent.setup>) {
   render(<App />);
   await user.click(await screen.findByRole("button", { name: "Get started" }));
   await screen.findByText("What are you training for?");
-  await user.click(screen.getByRole("button", { name: "Continue" }));
-  await user.click(screen.getByRole("button", { name: /Commercial gym/ }));
-  for (let i = 0; i < 3; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
-  await user.click(screen.getByRole("button", { name: "Save" }));
-  await screen.findByText("Today's workout");
+  await finishOnboarding(user, /Commercial gym/);
 }
 
 const open = (hash: string) =>

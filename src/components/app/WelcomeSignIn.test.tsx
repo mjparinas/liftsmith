@@ -9,6 +9,7 @@ import { defaultProfile, makeGym } from "@/lib/defaults";
 import { useApp } from "@/lib/store";
 
 import { App } from "./App";
+import { finishOnboarding } from "./onboardTest";
 
 vi.mock("canvas-confetti", () => ({ default: () => {} }));
 
@@ -74,7 +75,7 @@ describe("signing in from the welcome screen", () => {
     await waitFor(() => expect(buttonOptions?.locale).toMatch(/^en/));
     gis!({ credential: "id-token" });
     expect(await screen.findByText("Today's workout")).toBeInTheDocument();
-    expect(screen.queryByRole("dialog", { name: "Sign in" })).toBeNull();
+    expect(screen.queryByRole("dialog", { name: "Sign in or create account" })).toBeNull();
     expect(useApp.getState().profile.onboarded).toBe(true);
   });
 
@@ -86,7 +87,7 @@ describe("signing in from the welcome screen", () => {
     ]);
     location.hash = "#/account";
     render(<App />);
-    expect(await screen.findByRole("dialog", { name: "Sign in" })).toBeInTheDocument();
+    expect(await screen.findByRole("dialog", { name: "Sign in or create account" })).toBeInTheDocument();
     await waitFor(() => expect(gis).not.toBeNull());
     gis!({ credential: "id-token" });
     expect(await screen.findByText("Today's workout")).toBeInTheDocument();
@@ -102,7 +103,7 @@ describe("signing in from the welcome screen", () => {
     gis!({ credential: "id-token" });
     expect(await screen.findByText("What are you training for?")).toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent("no training saved on this account yet");
-    expect(screen.queryByRole("dialog", { name: "Sign in" })).toBeNull();
+    expect(screen.queryByRole("dialog", { name: "Sign in or create account" })).toBeNull();
   });
 
   it("opens straight on sign-in from the website's Sign in link", async () => {
@@ -110,15 +111,12 @@ describe("signing in from the welcome screen", () => {
     location.hash = "#/account";
     render(<App />);
     const user = userEvent.setup();
-    expect(await screen.findByRole("dialog", { name: "Sign in" })).toBeInTheDocument();
+    expect(await screen.findByRole("dialog", { name: "Sign in or create account" })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Close" }));
     // Setting up without signing in still ends on Today, not on the Account screen.
     await user.click(screen.getByRole("button", { name: "Get started" }));
     await screen.findByText("What are you training for?");
-    await user.click(screen.getByRole("button", { name: "Continue" }));
-    await user.click(screen.getByRole("button", { name: /Commercial gym/ }));
-    for (let i = 0; i < 3; i++) await user.click(screen.getByRole("button", { name: "Continue" }));
-    await user.click(screen.getByRole("button", { name: "Save" }));
+    await finishOnboarding(user);
     expect(await screen.findByText("Today's workout")).toBeInTheDocument();
     expect(location.hash).not.toContain("account");
   });

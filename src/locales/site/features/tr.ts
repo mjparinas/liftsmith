@@ -37,6 +37,15 @@ export const tr: FeaturesText = {
       "“Yakında”, hazır olduğu ve mağaza sayfasını beklediği anlamına gelir. “İnceleniyor”, üzerinde çalıştığımız ama diğer şirketin onayına bağlı olduğu için henüz söz veremediğimiz anlamına gelir. Fitness servisleri ücretsiz bir {name} hesabıyla bağlanır. Laboratuvar, Ayarlar › Laboratuvar'dan açtığın Pro deneyleridir. Ürün adları sahiplerinin ticari markalarıdır.",
     endTitle: "Ücretsiz başla, hesap gerekmez",
     endBody: "İlk antrenmanın bir dakikadan kısa sürede planlanır. Asla reklam yok.",
+    filterAll: "Tümü",
+    searchPlaceholder: "Özelliklerde ara…",
+    searchLabel: "Özelliklerde ara",
+    clearFilter: "Filtreyi temizle",
+    showingCount: "{shown} / {total}",
+    noMatches: "Bu filtreye uyan özellik yok.",
+    jumpTable: "Uyumlu olanlar",
+    screenAlt: "{name} içinde {title} ekranı",
+    heroShotAlt: "{name} antrenman, bugün ve 3D kas toparlanma ekranları",
   },
   tiers: {
     free: "Ücretsiz",
@@ -666,6 +675,10 @@ export const tr: FeaturesText = {
     "lift-mastery": {
       name: "Hareket ustalığı ve kilit açmalar",
       body: "Kaydettiğin setlerle her hareket dört ustalık yıldızına kadar kazanır: 25, 100, 300 ve 1.000. Hareket sayfası ve antrenman ekranı yıldızlarını ve bir sonrakine kalan setleri gösterir. Yıldızlar ve her kas grubu için yaptığın setler 3B figür renklerini ve hareketinin adını taşıyan Arkadaşlar profili unvanlarını açar. Kişisel rekorlar ve plaka kulüpleri paylaşım kartları için çerçeveleri açar.",
+    },
+    "lifter-skins": {
+      name: "Figür görünümleri",
+      body: "Ayarlar › Görünüm bölümünde 3B figürün stilini değiştir. İlk günden itibaren Klasik camgöbeği ve Hibrit ten arasında seçim yap, başarı rozetleriyle on bir hologram ve hibrit görünümün daha kilidini aç.",
     },
     locker: {
       name: "Temalar, vurgu renkleri ve uygulama simgeleri",

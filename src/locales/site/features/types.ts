@@ -44,6 +44,15 @@ export interface FeaturesChrome {
   footnote: string;
   endTitle: string;
   endBody: string;
+  filterAll: string;
+  searchPlaceholder: string;
+  searchLabel: string;
+  clearFilter: string;
+  showingCount: string;
+  noMatches: string;
+  jumpTable: string;
+  screenAlt: string;
+  heroShotAlt: string;
 }
 
 export interface FeaturesText {

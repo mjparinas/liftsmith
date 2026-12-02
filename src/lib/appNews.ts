@@ -46,6 +46,17 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.45.0",
+    day: "2026-12-01",
+    headline:
+      "Faster setup with three focused questions and a first-workout preview, lifter skins in Settings › Look and feel, and clearer male and female 3D figures",
+    changes: [
+      { id: "setupStreamline", kind: "better", icon: "sparkle" },
+      { id: "lifterSkins", kind: "new", icon: "sparkle" },
+      { id: "figureAnatomy", kind: "fixed", icon: "people" },
+    ],
+  },
+  {
     version: "0.43.1",
     day: "2026-11-30",
     headline:

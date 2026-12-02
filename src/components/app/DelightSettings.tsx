@@ -1,15 +1,18 @@
 "use client";
 
 // Settings for the delightful extras, in two places: Settings › Workout has the voice coach, ghost mode
-// and plate memory (part "workout"); Settings › Look and feel has earned themes and app icons (part "look").
-import { useEffect, useMemo, useState } from "react";
+// and plate memory (part "workout"); Settings › Look and feel has earned themes, lifter skins and app icons (part "look").
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 
+import { setFigureColour, setFigureSkin } from "@/components/demo/colours";
+import { bodyFor, LiftDemo } from "@/components/demo/LiftDemo";
 import { SECTION_LABEL } from "@/components/titles";
 import { useLight } from "@/lib/appearance";
 import { can } from "@/lib/entitlements";
 import { inSentence, t } from "@/lib/i18n";
-import { haptic } from "@/lib/juice";
+import { calm, haptic } from "@/lib/juice";
 import { amyWarm } from "@/lib/piperAmy";
+import { activeSkin, LIFTER_SKINS, skinUnlocked, type LifterSkin } from "@/lib/skins";
 import { useApp } from "@/lib/store";
 import { APP_ICONS, appIconSupported, setAppIcon, THEMES, themeShown, unlockContext, unlocked } from "@/lib/themes";
 import type { DelightPrefs } from "@/lib/types";
@@ -17,8 +20,17 @@ import { useNow } from "@/lib/useNow";
 import { listSystemVoices, say, setVoicePrefs, voiceSupported, type VoiceEngine } from "@/lib/voice";
 
 import { Icon } from "./icons";
+import { useMyShape } from "./myShape";
 import { go } from "./router";
 import { Chip, ProTag, Section, SwitchRow } from "./ui";
+
+/** Dual-colour circle preview for a lifter skin (flesh/tint + glowing rim for hybrids, dark stage + rim for holograms). */
+export function skinSwatchStyle(sk: LifterSkin): CSSProperties {
+  const p = sk.preset;
+  return p.family === "hybrid"
+    ? { background: p.skin, borderColor: p.holo }
+    : { background: `radial-gradient(circle at 35% 35%, ${p.ember}55 0%, #0b1a2a 72%)`, borderColor: p.holo };
+}
 
 function Toggle({ label, on, set, hint }: { label: string; on: boolean; set: (v: boolean) => void; hint?: string }) {
   return <SwitchRow label={label} hint={hint} on={on} onChange={set} />;
@@ -31,6 +43,8 @@ export function DelightSettings({ part }: { part: "workout" | "look" }) {
   const d = profile.delight ?? {};
   const put = (p: Partial<DelightPrefs>) => setProfile({ delight: { ...d, ...p } });
   const ctx = useMemo(() => unlockContext(events, stats, profile, now), [events, stats, profile, now]);
+  const curSkin = activeSkin(d.skin, ctx);
+  const shape = useMyShape();
   const [iconNote, setIconNote] = useState<string | null>(null);
   const [sysVoices, setSysVoices] = useState<{ id: string; name: string; lang: string }[]>([]);
   const engine: VoiceEngine = d.voiceEngine === "amy" ? "amy" : "system";
@@ -164,6 +178,53 @@ export function DelightSettings({ part }: { part: "workout" | "look" }) {
                     <span className="block text-xs" style={{ color: "#a3afbf" }}>
                       {th.how}
                     </span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+      <section id="skins" className="mt-6 scroll-mt-4">
+        <h2 className={`mb-2 px-1 ${SECTION_LABEL}`}>{t("delight.skins")}</h2>
+        <LiftDemo
+          exerciseId="back-squat"
+          body={bodyFor(profile.sex)}
+          shape={shape}
+          skin={curSkin.id}
+          fps={30}
+          still={calm()}
+          className="mb-3 h-52"
+        />
+        <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] gap-2">
+          {LIFTER_SKINS.map((sk) => {
+            const open = skinUnlocked(sk, ctx);
+            const on = curSkin.id === sk.id;
+            return (
+              <li key={sk.id}>
+                <button
+                  type="button"
+                  disabled={!open}
+                  aria-pressed={on}
+                  onClick={() => {
+                    haptic("tick");
+                    const resetFig = sk.id === "holo" && !!profile.cosmetics?.figure && profile.cosmetics.figure !== "fig-holo";
+                    setFigureSkin(sk.id);
+                    if (resetFig) setFigureColour(undefined);
+                    setProfile({
+                      delight: { ...d, skin: sk.id, seenSkins: [...new Set([...(d.seenSkins ?? []), sk.id])] },
+                      ...(resetFig ? { cosmetics: { ...profile.cosmetics, figure: "fig-holo" } } : {}),
+                    });
+                  }}
+                  className={`press flex w-full items-center gap-3 rounded-2xl border bg-surface p-3 text-left ${on ? "border-accent bg-accent/10" : "border-line"} ${open ? "" : "opacity-60"}`}
+                >
+                  <span className="h-9 w-9 shrink-0 rounded-full border-4" style={skinSwatchStyle(sk)} aria-hidden />
+                  <span className="min-w-0">
+                    <span className="block font-semibold text-ink">
+                      {!open && <Icon name="lock" size={14} className="mr-1 inline-block align-[-2px]" />}
+                      {sk.name}
+                    </span>
+                    <span className="block text-xs text-muted">{sk.how}</span>
                   </span>
                 </button>
               </li>

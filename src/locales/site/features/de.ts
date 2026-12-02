@@ -31,6 +31,15 @@ export const de: FeaturesText = {
       "„Bald verfügbar“ heißt, es ist fertig und wartet auf seinen Store-Eintrag. „In Prüfung“ heißt, wir arbeiten daran, können es aber noch nicht versprechen, weil es von der Zustimmung des anderen Unternehmens abhängt. Fitnessdienste verbindest du über ein kostenloses {name}-Konto. Labs sind Experimente in Pro, die du unter Einstellungen › Labs einschaltest. Produktnamen sind Marken ihrer Inhaber.",
     endTitle: "Kostenlos starten, ohne Konto",
     endBody: "Dein erstes Training ist in unter einer Minute geplant. Keine Werbung, niemals.",
+    filterAll: "Alle",
+    searchPlaceholder: "Funktionen filtern…",
+    searchLabel: "Funktionen filtern",
+    clearFilter: "Filter zurücksetzen",
+    showingCount: "{shown} von {total}",
+    noMatches: "Keine Funktion passt zu diesem Filter.",
+    jumpTable: "Womit es arbeitet",
+    screenAlt: "Ansicht {title} in {name}",
+    heroShotAlt: "Training, Heute und 3D-Erholungskarte in {name}",
   },
   tiers: { free: "Kostenlos", pro: "Pro", both: "Kostenlos + Pro", lab: "Labs (Pro)" },
   where: { all: "Android, iPhone und Web", phones: "Android- und iPhone-App" },
@@ -604,6 +613,10 @@ export const de: FeaturesText = {
     "lift-mastery": {
       name: "Übungs-Meisterschaft und Freischaltungen",
       body: "Jede Übung bringt bis zu vier Meisterschaftssterne für die Sätze, die du einträgst: 25, 100, 300 und 1.000. Die Übungsseite und der Trainingsbildschirm zeigen deine Sterne und die Sätze bis zum nächsten. Sterne und die Sätze jeder Muskelgruppe schalten Farben für die 3D-Figur frei und Titel für dein Freunde-Profil, die deine Übung nennen. Bestleistungen und Scheibenclubs schalten Rahmen für deine Teilen-Karten frei.",
+    },
+    "lifter-skins": {
+      name: "Figur-Stile",
+      body: "Ändere das Aussehen der 3D-Figur unter Einstellungen › Aussehen. Wähle von Anfang an zwischen Klassisches Cyan und Hybrid-Haut und schalte elf weitere Hologramm- und Hybrid-Stile über Abzeichen frei.",
     },
     locker: {
       name: "Designs, Akzentfarben und App-Symbole",
