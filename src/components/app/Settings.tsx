@@ -78,6 +78,7 @@ const GROUP_ICON: Record<Group, IconName> = {
 const LEGACY: Record<string, [Group, string]> = {
   saving: ["data", "saving"],
   themes: ["look", "themes"],
+  skins: ["look", "skins"],
   accessibility: ["look", "accessibility"],
   // Your stats (BodyStats.tsx): every screen that needs age, sex or height links here.
   stats: ["body", "stats"],

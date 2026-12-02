@@ -46,7 +46,7 @@ import {
 } from "@/lib/demo/rig";
 import { PLATE_FILL } from "@/lib/plates";
 
-import { DEMO_COLOURS, demoSkinFamily, demoSkinPreset, figureColour, type DemoSkin } from "./colours";
+import { DEMO_COLOURS, demoSkinFamily, demoSkinPreset, figureColour, figureSkin, type DemoSkin } from "./colours";
 import type { Frame, Scene } from "./engine";
 
 // The hologram in WebGL: a rim-glow shell plus additive wireframe per body part, target muscles
@@ -919,7 +919,8 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
     draw(f) {
       ensureParts(f);
       const { s, J } = f;
-      const skin: DemoSkin = s.skin ?? "holo";
+      // Painted muscles (the recovery map) keep the neutral glass shell so recovery bands stay clear and colour-blind safe.
+      const skin: DemoSkin = s.paint ? "holo" : (s.skin ?? figureSkin());
       const family = demoSkinFamily(skin);
       if (skin !== skinFor) {
         skinFor = skin;

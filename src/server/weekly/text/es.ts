@@ -695,6 +695,7 @@ export const emails: Record<string, Words> = {
       "Oscuro, claro o igual que el teléfono.",
       "Gana temas y acentos con tus logros.",
       "En los teléfonos, un icono de la app con los colores de tu tema.",
+      "Elige un aspecto para la figura 3D: Cian clásico, Piel híbrida y once más que se desbloquean con insignias.",
       "Diez idiomas, distintos al de tu teléfono si quieres.",
     ],
     dyk: "Con el aspecto en claro, un tema solo cambia el color de acento.",

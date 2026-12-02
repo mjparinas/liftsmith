@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.lifterSkins.title": "Lifter skins",
+  "wn.c.lifterSkins.body":
+    "Change the look of the 3D lifter in Settings › Look and feel: start with Classic cyan or Hybrid flesh, and unlock eleven more hologram and hybrid skins through badges.",
   "wn.c.classicLifts.title": "More of the classic lifts",
   "wn.c.classicLifts.body":
     "Adaptive workouts now lean harder toward traditional barbell compounds — bench press, back squat, deadlift, overhead press and the other classics — when your gym and recovery allow them.",
@@ -237,6 +240,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.lifterSkins.title": "Aspectos de la figura",
+  "wn.c.lifterSkins.body":
+    "Cambia el aspecto de la figura 3D en Ajustes › Apariencia: empieza con Cian clásico o Piel híbrida y desbloquea once aspectos holográficos e híbridos más con tus insignias.",
   "wn.c.classicLifts.title": "Más de los clásicos",
   "wn.c.classicLifts.body":
     "Los entrenamientos adaptativos se inclinan más por los compuestos con barra tradicionales — press de banca, sentadilla trasera, peso muerto, press militar y el resto de clásicos — cuando tu gimnasio y tu recuperación lo permiten.",
@@ -479,6 +485,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.lifterSkins.title": "Apparences du mannequin",
+  "wn.c.lifterSkins.body":
+    "Changez le style du mannequin 3D dans Réglages › Apparence : commencez avec Cyan classique ou Peau hybride, et débloquez onze autres apparences hologrammes et hybrides avec vos badges.",
   "wn.c.classicLifts.title": "Plus de mouvements classiques",
   "wn.c.classicLifts.body":
     "Les séances adaptatives privilégient davantage les composés à la barre traditionnels — développé couché, squat arrière, soulevé de terre, développé militaire et les autres classiques — quand ta salle et ta récupération le permettent.",
@@ -725,6 +734,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.lifterSkins.title": "Figur-Stile",
+  "wn.c.lifterSkins.body":
+    "Ändere das Aussehen der 3D-Figur unter Einstellungen › Aussehen: starte mit Klassisches Cyan oder Hybrid-Haut und schalte elf weitere Hologramm- und Hybrid-Stile über Abzeichen frei.",
   "wn.c.classicLifts.title": "Mehr klassische Übungen",
   "wn.c.classicLifts.body":
     "Adaptive Workouts setzen stärker auf die klassischen Langhantel-Grundübungen — Bankdrücken, Kniebeuge, Kreuzheben, Schulterdrücken und die anderen Klassiker — wenn dein Studio und deine Erholung es zulassen.",
@@ -966,6 +978,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.lifterSkins.title": "Aspetti della figura",
+  "wn.c.lifterSkins.body":
+    "Cambia lo stile della figura 3D in Impostazioni › Aspetto: inizia con Ciano classico o Pelle ibrida e sblocca altri undici aspetti ologramma e ibridi con i tuoi badge.",
   "wn.c.classicLifts.title": "Più alzate classiche",
   "wn.c.classicLifts.body":
     "Gli allenamenti adattivi preferiscono di più i classici con il bilanciere — panca piana, squat, stacco, military press e gli altri — quando la palestra e il recupero lo permettono.",
@@ -1208,6 +1223,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.lifterSkins.title": "フィギュアのスキン",
+  "wn.c.lifterSkins.body":
+    "設定 › 外観で3Dフィギュアの見た目を変更できます。クラシックシアンとハイブリッドスキンから選べ、バッジでさらに11種類のホログラムとハイブリッドのスキンをアンロックできます。",
   "wn.c.classicLifts.title": "定番の種目がもっと出る",
   "wn.c.classicLifts.body":
     "アダプティブのワークアウトが、ジムと回復が許すときはベンチプレス、バックスクワット、デッドリフト、オーバーヘッドプレスなど、定番のバーベル種目をより優先するようになりました。",
@@ -1438,6 +1456,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.lifterSkins.title": "Visuais da figura",
+  "wn.c.lifterSkins.body":
+    "Mude o visual da figura 3D em Configurações › Aparência: comece com Ciano clássico ou Pele híbrida e desbloqueie mais onze visuais holográficos e híbridos com as suas conquistas.",
   "wn.c.classicLifts.title": "Mais dos clássicos",
   "wn.c.classicLifts.body":
     "Os treinos adaptativos agora priorizam mais os compostos clássicos com barra — supino, agachamento, levantamento terra, desenvolvimento militar e os outros — quando a academia e a recuperação permitem.",
@@ -1674,6 +1695,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.lifterSkins.title": "피규어 스킨",
+  "wn.c.lifterSkins.body":
+    "설정 › 화면에서 3D 피규어 스타일을 바꿀 수 있어요. 클래식 시안과 하이브리드 스킨 중 선택하고, 배지로 11가지 홀로그램 및 하이브리드 스킨을 더 잠금 해제하세요.",
   "wn.c.classicLifts.title": "클래식 리프트가 더 자주",
   "wn.c.classicLifts.body":
     "적응형 운동이 헬스장과 회복이 허용할 때 벤치프레스, 백스쿼트, 데드리프트, 오버헤드 프레스 같은 전통적인 바벨 복합 운동을 더 자주 고릅니다.",
@@ -1896,6 +1920,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.lifterSkins.title": "Skórki sylwetki",
+  "wn.c.lifterSkins.body":
+    "Zmień wygląd sylwetki 3D w Ustawienia › Wygląd: zacznij od Klasycznego cyjanu lub Hybrydowej skóry i odblokuj jedenaście kolejnych skórek hologramowych i hybrydowych za odznaki.",
   "wn.c.classicLifts.title": "Więcej klasycznych ćwiczeń",
   "wn.c.classicLifts.body":
     "Treningi adaptacyjne częściej wybierają klasyczne ćwiczenia ze sztangą — wyciskanie na ławce, przysiad, martwy ciąg, wyciskanie nad głowę i inne klasyki — gdy siłownia i regeneracja na to pozwalają.",
@@ -2131,6 +2158,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.lifterSkins.title": "Figür görünümleri",
+  "wn.c.lifterSkins.body":
+    "Ayarlar › Görünüm bölümünden 3B figürün stilini değiştir: Klasik camgöbeği veya Hibrit ten ile başla, rozetlerle on bir hologram ve hibrit görünümün daha kilidini aç.",
   "wn.c.classicLifts.title": "Daha çok klasik hareket",
   "wn.c.classicLifts.body":
     "Uyarlamalı antrenmanlar artık spor salonun ve toparlanman izin verdiğinde bench press, back squat, deadlift, overhead press ve diğer klasik barbell bileşikleri daha sık seçiyor.",

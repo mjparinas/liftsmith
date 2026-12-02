@@ -1111,6 +1111,13 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         tier: "free",
         added: "2026-11-27",
       },
+      {
+        id: "lifter-skins",
+        name: "Lifter skins",
+        body: "Change the look of the 3D lifter in Settings › Look and feel. Switch between Classic cyan and Hybrid flesh from day one, and unlock eleven more hologram and hybrid skins—including Magenta, Lime, Gold, Violet and Sunset holograms, Candy, Mint and Glass hybrids, Matrix, Plasma and Watercolour—through achievement badges.",
+        tier: "free",
+        added: "2026-12-01",
+      },
     ],
   },
   {

@@ -667,6 +667,10 @@ export const pt: FeaturesText = {
       name: "Domínio do exercício e desbloqueios",
       body: "Cada exercício ganha até quatro estrelas de domínio com as séries que você registra: 25, 100, 300 e 1.000. A página do exercício e a tela do treino mostram suas estrelas e as séries que faltam para a próxima. As estrelas e as séries de cada grupo muscular desbloqueiam cores para a figura 3D e títulos para o seu perfil de Amigos com o nome do seu exercício. Recordes pessoais e clubes de anilhas desbloqueiam molduras para os seus cards de compartilhamento.",
     },
+    "lifter-skins": {
+      name: "Visuais da figura",
+      body: "Mude o visual da figura 3D em Configurações › Aparência. Alterne entre Ciano clássico e Pele híbrida desde o primeiro dia e desbloqueie mais onze visuais holográficos e híbridos com suas conquistas.",
+    },
     locker: {
       name: "Temas, cores de destaque e ícones do app",
       body: "Ganhe temas e cores de destaque e, nos celulares, um ícone do app nas cores do seu tema.",

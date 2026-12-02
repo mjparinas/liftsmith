@@ -147,7 +147,12 @@ function Crate({
             className="py-2"
             disabled={equipped}
             onClick={() => {
-              setProfile({ cosmetics: { ...profile.cosmetics, [item.kind]: value } });
+              setProfile({
+                cosmetics: { ...profile.cosmetics, [item.kind]: value },
+                ...(item.kind === "figure" && profile.delight?.skin && profile.delight.skin !== "holo"
+                  ? { delight: { ...profile.delight, skin: "holo" } }
+                  : {}),
+              });
               if (item.kind === "accent") applyAccent(item.value);
               if (item.kind === "sound") sound.preview(item.value as TimerSound);
             }}

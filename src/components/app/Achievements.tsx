@@ -26,6 +26,7 @@ import { mastered } from "@/lib/mastery";
 import { DROP_ODDS, kitName, kitOfReward, seasonsOn, stillOpen } from "@/lib/seasons";
 import { badgeShare, levelShare } from "@/lib/shareCards";
 import { frameStops } from "@/lib/shareImage";
+import { skinsForBadge } from "@/lib/skins";
 import { useApp } from "@/lib/store";
 import { themesForBadge } from "@/lib/themes";
 import { LIFT_TITLES, type TitleId } from "@/lib/titles";
@@ -157,6 +158,12 @@ export function AchievementRow({ a, onShare, lit }: { a: Achievement; onShare?: 
           themesForBadge(a.id).map(({ tier, theme }) => (
             <p key={theme.id} className="text-xs" style={{ color: TIER_COLOUR[tier] }}>
               {t("awards.unlocksTheme", { tier: TIER_LABEL[tier], theme: theme.name })}
+            </p>
+          ))}
+        {!a.hidden &&
+          skinsForBadge(a.id).map(({ tier, skin }) => (
+            <p key={skin.id} className="text-xs" style={{ color: TIER_COLOUR[tier] }}>
+              {t("awards.unlocksSkin", { tier: TIER_LABEL[tier], skin: skin.name })}
             </p>
           ))}
         {!a.hidden && (
@@ -348,7 +355,12 @@ function Locker({ g }: { g: Game }) {
   const eq = profile.cosmetics ?? {};
   const equip = (c: Cosmetic, value: string) => {
     const next = { ...eq, [c.kind]: value };
-    setProfile({ cosmetics: next });
+    setProfile({
+      cosmetics: next,
+      ...(c.kind === "figure" && profile.delight?.skin && profile.delight.skin !== "holo"
+        ? { delight: { ...profile.delight, skin: "holo" } }
+        : {}),
+    });
     if (c.kind === "accent") applyAccent(c.value);
     if (c.kind === "sound") sound.preview(c.value as TimerSound);
   };

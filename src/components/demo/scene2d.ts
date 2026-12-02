@@ -3,7 +3,7 @@ import { partIndices, placeVec } from "@/lib/demo/mesh";
 import { anchorAt, bandPath, bandRibbon, feetLoad, poleSegments, ropePoints, type Joints, type Prop, type Vec } from "@/lib/demo/rig";
 import { PLATE_FILL } from "@/lib/plates";
 
-import { DEMO_COLOURS, figureColour } from "./colours";
+import { DEMO_COLOURS, demoSkinPreset, figureColour, figureSkin } from "./colours";
 import type { Scene } from "./engine";
 
 // The same hologram drawn with the 2D canvas, for phones without WebGL (Melvin, 2026-11-09: 3D
@@ -11,11 +11,11 @@ import type { Scene } from "./engine";
 // draws its rings and lines additively, so it looks like the 3D figure without the glowing shell.
 
 const hex = (h: string) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
-const EMBER = hex(DEMO_COLOURS.ember);
 const BINS = 5;
-const binColour = (b: number, a: number) => {
+const mixColour = (baseHex: string, emberHex: string, b: number, a: number) => {
   const w = b / (BINS - 1);
-  const c = hex(figureColour()).map((v, i) => Math.round(v + (EMBER[i]! - v) * w));
+  const ember = hex(emberHex);
+  const c = hex(baseHex).map((v, i) => Math.round(v + (ember[i]! - v) * w));
   return `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 };
 
@@ -69,6 +69,12 @@ export function createScene2D(canvas: HTMLCanvasElement): Scene {
         ctx.lineTo(q[0], q[1]);
       };
 
+      const skin = s.skin ?? figureSkin();
+      const preset = demoSkinPreset(skin);
+      const ringHex = skin === "holo" ? figureColour() : preset.holo;
+      const bodyHex = skin === "holo" ? figureColour() : preset.family === "hybrid" ? preset.skin : preset.holo;
+      const emberHex = preset.ember;
+
       // floor rings
       ctx.lineWidth = 1;
       for (const [r, op] of [
@@ -77,7 +83,7 @@ export function createScene2D(canvas: HTMLCanvasElement): Scene {
         [0.9, 0.18],
         [1.25, 0.09],
       ]) {
-        ctx.strokeStyle = binColour(0, op);
+        ctx.strokeStyle = mixColour(ringHex, emberHex, 0, op);
         ctx.beginPath();
         for (let i = 0; i <= 48; i++) {
           const a = (i / 48) * Math.PI * 2;
@@ -116,7 +122,7 @@ export function createScene2D(canvas: HTMLCanvasElement): Scene {
       }
       ctx.lineWidth = 0.8;
       paths.forEach((p, b) => {
-        ctx.strokeStyle = binColour(b, s.skeleton ? 0.22 : b ? 0.6 : 0.34);
+        ctx.strokeStyle = mixColour(bodyHex, emberHex, b, s.skeleton ? 0.22 : b ? 0.6 : 0.34);
         ctx.stroke(p);
       });
 

@@ -3,6 +3,7 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
+import { figureSkin, setFigureSkin } from "@/components/demo/colours";
 import { trainingDays } from "@/lib/calendar";
 import { useApp } from "@/lib/store";
 
@@ -13,7 +14,10 @@ beforeEach(async () => {
   useApp.getState().setProfile({ onboarded: true, goal: "muscle", daysPerWeek: 3 });
   location.hash = "#/settings";
 });
-afterEach(() => cleanup());
+afterEach(() => {
+  cleanup();
+  setFigureSkin(undefined);
+});
 
 const open = (hash: string) =>
   act(() => {
@@ -106,5 +110,30 @@ describe("Settings, grouped (2026-11-10)", () => {
     render(<Settings />);
     fireEvent.click(screen.getByRole("button", { name: /Log a weigh-in/ }));
     expect(location.hash).toBe("#/progress/bodyweight");
+  });
+
+  it("lets the lifter switch between Classic cyan and Hybrid flesh, and shows locked skins in Look and feel", async () => {
+    const user = userEvent.setup();
+    open("#/settings/skins");
+    render(<Settings />);
+    expect(screen.getByRole("heading", { level: 1, name: "Look and feel" })).toBeTruthy();
+    const cyan = screen.getByRole("button", { name: /Classic cyan/ });
+    const hybrid = screen.getByRole("button", { name: /Hybrid flesh/ });
+    const matrix = screen.getByRole("button", { name: /Matrix/ });
+    expect(cyan).toHaveAttribute("aria-pressed", "true");
+    expect(hybrid).toHaveAttribute("aria-pressed", "false");
+    expect(matrix).toBeDisabled();
+
+    await user.click(hybrid);
+    expect(useApp.getState().profile.delight?.skin).toBe("hybrid");
+    expect(figureSkin()).toBe("hybrid");
+    expect(hybrid).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("finds Lifter skin through Settings search", async () => {
+    const user = userEvent.setup();
+    render(<Settings />);
+    await user.type(screen.getByRole("searchbox", { name: "Search settings" }), "hybrid flesh");
+    expect(screen.getByRole("button", { name: /Lifter skin.*Look and feel/ })).toBeTruthy();
   });
 });
