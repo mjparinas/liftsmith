@@ -2,7 +2,19 @@ import { describe, expect, it } from "vitest";
 
 import { EXERCISES } from "../exercises";
 import { MUSCLES } from "../types";
-import { bounds, evalPart, jointsAt, PARTS, partWeights, placement, placeVec, REGIONS, SKEL_MAX, skeletonSegments } from "./mesh";
+import {
+  bounds,
+  evalPart,
+  jointsAt,
+  partIndices,
+  PARTS,
+  partWeights,
+  placement,
+  placeVec,
+  REGIONS,
+  SKEL_MAX,
+  skeletonSegments,
+} from "./mesh";
 import { missingMotions, motionFor, targetsFor } from "./motions";
 import { BODIES, cycleLength, ik, interp, len, sample, solve, sub, V, type BodyKey, type Vec } from "./rig";
 
@@ -141,6 +153,62 @@ describe("exercise demos", () => {
       expect(neck, bk).toBeLessThan(0.045);
       expect(neck / trap, bk).toBeLessThan(0.4);
       expect(B.neck, bk).toBeGreaterThanOrEqual(0.1);
+    }
+  });
+
+  it("samples torso mesh rings across the neck rather than bridging shoulders straight to the head", () => {
+    const torso = PARTS.find((p) => p.name === "torso")!;
+    for (const bk of BODY_KEYS) {
+      const B = BODIES[bk];
+      const J = jointsAt(motionFor(null), B, 0);
+      const pos = new Float32Array(torso.NT * torso.M * 3);
+      const meta = new Float32Array(torso.NT * torso.M * 2);
+      evalPart(torso, J, B, pos, meta);
+      let neckRings = 0;
+      for (let i = 0; i < torso.NT; i++) {
+        const t = meta[i * torso.M * 2]!;
+        if (t >= 1.04 && t <= 1.22) neckRings++;
+      }
+      expect(neckRings, bk).toBeGreaterThanOrEqual(4);
+    }
+  });
+
+  it("winds every body part outward on both left and right sides", () => {
+    const B = BODIES.female;
+    const J = jointsAt(motionFor(null), B, 0);
+    for (const P of PARTS) {
+      const pos = new Float32Array(P.NT * P.M * 3);
+      evalPart(P, J, B, pos);
+      const n = P.NT * P.M;
+      let cx = 0,
+        cy = 0,
+        cz = 0;
+      for (let i = 0; i < n; i++) {
+        cx += pos[i * 3]!;
+        cy += pos[i * 3 + 1]!;
+        cz += pos[i * 3 + 2]!;
+      }
+      cx /= n;
+      cy /= n;
+      cz /= n;
+      const { tris } = partIndices(P);
+      let vol6 = 0;
+      for (let i = 0; i < tris.length; i += 3) {
+        const a = tris[i]! * 3,
+          b = tris[i + 1]! * 3,
+          c = tris[i + 2]! * 3;
+        const ax = pos[a]! - cx,
+          ay = pos[a + 1]! - cy,
+          az = pos[a + 2]! - cz;
+        const bx = pos[b]! - cx,
+          by = pos[b + 1]! - cy,
+          bz = pos[b + 2]! - cz;
+        const dx = pos[c]! - cx,
+          dy = pos[c + 1]! - cy,
+          dz = pos[c + 2]! - cz;
+        vol6 += ax * (by * dz - bz * dy) + ay * (bz * dx - bx * dz) + az * (bx * dy - by * dx);
+      }
+      expect(vol6, P.name).toBeGreaterThan(0);
     }
   });
 
