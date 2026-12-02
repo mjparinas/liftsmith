@@ -21,7 +21,7 @@ import { PainSelect } from "../Injuries";
 import { PlateBar, type PlateFinish } from "../Plates";
 import { HUE } from "../theme";
 import { Button, Ring } from "../ui";
-import { GhostLine, PlateChange, RestExtra, useGhost } from "../WorkoutExtras";
+import { GhostLine, PlateChange, useGhost } from "../WorkoutExtras";
 import { AlmostThere, RestPrShare } from "../WorkoutJuice";
 import { HrReadyLine, TipCard } from "./Polish";
 
@@ -143,7 +143,6 @@ export function RestCard({
         <PlateChange ex={ex} gym={gym} kg={active.weight} sessionId={active.sessionId} />
         {profile.delight?.formCheck !== false && !ex.custom && <FormCheckLine ex={ex} setsDone={doneSets} />}
       </div>
-      <RestExtra left={left} gym={gym} />
       <TipCard active={active} setsLogged={setsLogged} />
     </section>
   );

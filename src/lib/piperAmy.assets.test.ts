@@ -19,7 +19,8 @@ describe("Piper Amy assets", () => {
       "phonemize/piper_phonemize.mjs",
       "phonemize/piper_phonemize.wasm",
       "phonemize/piper_phonemize.data",
-      "onnx/ort-wasm-simd.wasm",
+      "onnx/ort-wasm-simd-threaded.mjs",
+      "onnx/ort-wasm-simd-threaded.wasm",
       "ATTRIBUTION.txt",
     ]) {
       const path = join(root, rel);

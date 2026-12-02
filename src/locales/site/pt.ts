@@ -87,6 +87,8 @@ export const pt: SiteText = {
       soon: "Em breve",
       comingSoon: "{store}: em breve",
       web: "O app para iPhone chega em breve. Use no navegador hoje mesmo →",
+      webSmall: "DESKTOP + CELULAR",
+      webBig: "Navegador web",
     },
   },
   home: {
@@ -282,7 +284,7 @@ export const pt: SiteText = {
       perYear: "por ano",
       perMonth: "por mês",
       priceNote: "Cerca de {perMonth} por mês, ou {monthly} no plano mensal",
-      trialCta: "Começar meu teste grátis de {days} dias no navegador",
+      trialCta: "Experimentar o Pro grátis por {days} dias",
       coachLead: "Tem alunos?",
       coachRest: "Seus alunos treinam grátis, e com o Pro você vê os treinos deles, envia rotinas e deixa notas.",
       coachCta: "Liftsmith para coaches",

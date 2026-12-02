@@ -77,6 +77,12 @@ jobs:
         if: env.HAS_KEY == 'true'
       - uses: ./.github/actions/setup
         if: env.HAS_KEY == 'true'
+      - name: Generate Play release notes
+        if: env.HAS_KEY == 'true'
+        env:
+          VERSION_NAME: ${{ needs.web.outputs.version }}
+          PLAY_NOTES_DIRECTORY: ${{ runner.temp }}/play-whatsnew
+        run: node --experimental-strip-types --no-warnings scripts/play-notes.mjs
       - uses: actions/download-artifact@v8
         if: env.HAS_KEY == 'true'
         with:
@@ -128,8 +134,9 @@ jobs:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           packageName: com.getliftsmith.app
           releaseFiles: android/app/build/outputs/bundle/release/app-release.aab
-          track: internal
+          tracks: internal
           status: completed
+          whatsNewDirectory: ${{ runner.temp }}/play-whatsnew
       # The Wear OS app goes to Play's Wear OS internal track (Wear OS opted in again 2026-11-26). If Play refuses
       # it, the phone release still stands (docs/decisions/watch-apps.md).
       - name: Upload the Wear OS app to Play (Wear OS internal)
@@ -140,8 +147,9 @@ jobs:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           packageName: com.getliftsmith.app
           releaseFiles: android/wear/build/outputs/bundle/release/wear-release.aab
-          track: wear:internal
+          tracks: wear:internal
           status: completed
+          whatsNewDirectory: ${{ runner.temp }}/play-whatsnew
 
   ios:
     name: iOS · TestFlight

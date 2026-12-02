@@ -135,7 +135,7 @@ export function SiteFooter({ lang = "en", path }: { lang?: SiteLang; path?: stri
           <p className="mt-2 max-w-sm text-sm text-muted">
             {t.tagline} {t.footerBlurb}
           </p>
-          <StoreBadges className="mt-4" webLink={false} place="footer" lang={lang} />
+          <StoreBadges className="mt-4" place="footer" lang={lang} />
         </div>
         {col(t.cols.product, [
           { href: APP_PATH, label: l.openApp },
@@ -328,7 +328,7 @@ export function CtaBanner({
         <CtaButton cta={cta} big href={href}>
           {button ?? t.button}
         </CtaButton>
-        <StoreBadges webLink={false} place={`${cta}-badges`} lang={lang} />
+        <StoreBadges place={`${cta}-badges`} lang={lang} />
       </div>
     </section>
   );

@@ -34,10 +34,13 @@ import { stretchMotion } from "@/lib/demo/stretchMotions";
 import type { Loading } from "@/lib/plates";
 import type { Muscle, Unit } from "@/lib/types";
 
+import type { DemoSkin } from "./colours";
+
 // The demo loop shared by the WebGL scene and the 2D canvas drawing: time, reps, the camera, drag to
 // rotate, and the mesh buffers. Scenes only draw what this hands them.
 
 export type View = "orbit" | "front" | "back" | "three" | "side";
+export type { DemoSkin };
 export const VIEW_YAW: Record<Exclude<View, "orbit">, number> = { side: 0, three: 50, front: 90, back: -90 };
 
 export interface DemoSettings {
@@ -49,6 +52,11 @@ export interface DemoSettings {
   skeleton: boolean;
   muscles: boolean;
   path: boolean;
+  /**
+   * Surface style: cyan hologram (default), opaque lit skin (`matte`, ship target B), or translucent flesh
+   * over the hologram wire (`hybrid`, compare C).
+   */
+  skin?: DemoSkin;
   speed: number;
   playing: boolean;
   /** Play this many reps, then hold the last frame. */
@@ -110,6 +118,8 @@ export interface MeshBuf {
 
 export interface Frame {
   J: Joints;
+  /** Pose progress through the rep (0 start, 1 the far end); drives weight-stack rise. */
+  d: number;
   effort: number;
   cam: Camera;
   s: DemoSettings;
@@ -329,6 +339,7 @@ export function startLoop(
       lastTurn = place.yaw(smp.d);
       scene.draw({
         J,
+        d: smp.d,
         effort: smp.effort,
         cam: { yaw, pitch, target: frameBox.centre, distance, aspect },
         s,

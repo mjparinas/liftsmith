@@ -87,6 +87,8 @@ export const ko: SiteText = {
       soon: "곧 출시",
       comingSoon: "{store}: 곧 출시",
       web: "iPhone 앱은 곧 출시돼요. 지금은 브라우저에서 사용하세요 →",
+      webSmall: "데스크톱 + 모바일",
+      webBig: "웹 브라우저",
     },
   },
   home: {
@@ -282,7 +284,7 @@ export const ko: SiteText = {
       perYear: "/년",
       perMonth: "/월",
       priceNote: "월 약 {perMonth}, 또는 월간 요금제 {monthly}",
-      trialCta: "브라우저에서 {days}일 무료 체험 시작",
+      trialCta: "{days}일 동안 Pro 무료로 사용해 보기",
       coachLead: "회원을 코칭하시나요?",
       coachRest: "회원은 무료로 운동하고, 코치는 Pro로 회원의 운동을 보고, 루틴을 보내고, 노트를 남길 수 있어요.",
       coachCta: "코치를 위한 Liftsmith",

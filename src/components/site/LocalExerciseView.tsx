@@ -20,7 +20,7 @@ import { fill } from "@/lib/siteLang";
 import { EXAMPLE, hasStartTable, startTable, type StartCell } from "@/lib/startTable";
 import type { Exercise } from "@/lib/types";
 import { EXERCISE_TEXT, type GuideLang } from "@/locales/site/exercise";
-import { equipmentLabels, exerciseWords, muscleLabels } from "@/locales/site/fromApp";
+import { equipmentLabels, exerciseWords, gripLabel, muscleLabels } from "@/locales/site/fromApp";
 
 /** A lift's name inside a sentence: lower-case first letter, except in German (nouns) and Japanese. */
 export function inName(lang: GuideLang, name: string): string {
@@ -54,6 +54,7 @@ export function LocalExerciseView({ lang, slug }: { lang: GuideLang; slug: strin
   const words = exerciseWords(lang, e);
   const muscle = muscleLabels(lang);
   const gear = equipmentLabels(lang);
+  const grip = gripLabel(lang, e);
   const needs = (x: Exercise) => (x.needs.length ? x.needs.map((n) => gear[n]).join(", ") : t.noEquipment);
   const card = (x: Exercise, body?: string) => ({ href: hrefFor(lang, x.id), title: exerciseWords(lang, x).name, meta: needs(x), body });
   const alts = alternativesTo(e.id, 6);
@@ -118,6 +119,7 @@ export function LocalExerciseView({ lang, slug }: { lang: GuideLang; slug: strin
       <div className="mt-8 grid gap-8 lg:grid-cols-[1.1fr_1fr]">
         <div>
           <ExerciseDemo id={e.id} labels={muscle} />
+          {grip && <p className="mt-3 text-sm font-medium text-accent">{grip}</p>}
           <p className="mt-2 text-xs text-muted">{t.dragHint}</p>
         </div>
         <div>

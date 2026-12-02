@@ -7,7 +7,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { LATEST, SEEN_KEY } from "@/lib/appNews";
+import { LATEST, releaseKey, SEEN_KEY } from "@/lib/appNews";
 import { useAppUpdate } from "@/lib/appUpdate";
 import { useApp } from "@/lib/store";
 
@@ -51,7 +51,7 @@ describe("What's new", () => {
     expect(sheet.textContent).toMatch(/\d+ new · \d+ better · \d+ fixed/);
     await user.click(screen.getByRole("button", { name: "Let's go" }));
     expect(screen.queryByTestId("whats-new")).toBeNull();
-    expect(localStorage.getItem(SEEN_KEY)).toBe(LATEST.day);
+    expect(localStorage.getItem(SEEN_KEY)).toBe(releaseKey(LATEST));
   });
 
   it("on the phones, Check for updates becomes Install when the store has a newer version", async () => {
@@ -106,6 +106,6 @@ describe("What's new", () => {
   it("never notes it to a lifter with no workouts, and marks it seen", () => {
     render(<WhatsNewNote />);
     expect(screen.queryByTestId("whats-new-note")).toBeNull();
-    expect(localStorage.getItem(SEEN_KEY)).toBe(LATEST.day);
+    expect(localStorage.getItem(SEEN_KEY)).toBe(releaseKey(LATEST));
   });
 });

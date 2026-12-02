@@ -107,7 +107,7 @@ const MAX: SocialProfile = {
 };
 
 describe("workout extras", () => {
-  it("shows only the plates to change, ghost mode and same as last time, and a breathing guide on rest", async () => {
+  it("shows only the plates to change, ghost mode and same as last time on rest", async () => {
     const user = userEvent.setup();
     await onboard(user);
     const first = barbellFirst();
@@ -115,19 +115,11 @@ describe("workout extras", () => {
     await user.click(screen.getByRole("button", { name: "Start workout" }));
     await skipWarmups(user);
     await user.click(screen.getByRole("button", { name: /Log set/ }));
-    // Resting: the next set is the same weight, so no plates change.
+    // Resting: the next set is the same weight, so no plates change. No breathe / plate-math extras.
     expect(await screen.findByText("Same plates: no change")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Breathe" }));
-    expect(screen.getByText("Breathe in through the nose")).toBeInTheDocument();
-    expect(screen.getByText("Box breathing · 4-4-4-4")).toBeInTheDocument();
-    expect(useApp.getState().profile.delight?.restExtra).toBe("breathe");
-    // No "Neither" button: tapping the guide that's on hides it, and tapping it again brings it back.
-    expect(screen.queryByRole("button", { name: "Neither" })).not.toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Breathe", pressed: true }));
-    expect(screen.queryByText("Breathe in through the nose")).not.toBeInTheDocument();
-    expect(useApp.getState().profile.delight?.restExtra).toBe("off");
-    await user.click(screen.getByRole("button", { name: "Breathe", pressed: false }));
-    expect(screen.getByText("Breathe in through the nose")).toBeInTheDocument();
+    expect(screen.queryByRole("group", { name: "While you rest" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Breathe" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Plate math" })).toBeNull();
     await user.click(screen.getByRole("button", { name: "Skip rest" }));
     // A heavier next set: only the change is shown.
     await user.click(screen.getByRole("button", { name: "More weight" }));
@@ -285,12 +277,8 @@ describe("Today and Progress extras", () => {
     location.hash = "#/settings/workout";
     await user.click(await screen.findByRole("switch", { name: "Ghost mode" }));
     expect(useApp.getState().profile.delight?.ghost).toBe(false);
-    // The breathing guide's pattern: box breathing by default, or the lifter's own with steppers.
-    await user.click(screen.getByRole("button", { name: "Breathing guide" }));
-    expect(screen.getByRole("button", { name: /Box breathing/ })).toHaveAttribute("aria-pressed", "true");
-    await user.click(screen.getByRole("button", { name: /Your own/ }));
-    await user.click(screen.getByRole("button", { name: "Longer: Breathe out" }));
-    await user.click(screen.getByRole("button", { name: "Shorter: Hold, empty" }));
-    expect(useApp.getState().profile.delight).toMatchObject({ breath: "custom", breathCustom: { in: 4, hold: 4, out: 5, holdOut: 3 } });
+    expect(screen.queryByRole("button", { name: "Breathing guide" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Plate math" })).toBeNull();
+    expect(screen.queryByText("While you rest")).toBeNull();
   });
 });

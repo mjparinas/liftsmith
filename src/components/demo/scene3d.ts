@@ -23,30 +23,47 @@ import {
   TorusGeometry,
   Vector3,
   WebGLRenderer,
-  type BufferGeometry as Geo,
-  type Material,
+  type Object3D,
 } from "three";
 
 import { barDiscs, loadingKey, poleDiscs, trapDiscs, type DemoDisc } from "@/lib/demo/barPlates";
 import { partIndices, REGIONS } from "@/lib/demo/mesh";
 import {
   anchorAt,
+  bandPath,
+  bandRibbon,
   feetLoad,
   POLE_SEGMENTS,
   poleSegments,
   ropePoints,
+  ropeTube,
   type Anchor,
+  type BandProp,
   type PoleProp,
   type Prop,
   type RopeProp,
   type Vec,
 } from "@/lib/demo/rig";
+import { PLATE_FILL } from "@/lib/plates";
 
-import { DEMO_COLOURS, figureColour } from "./colours";
+import { DEMO_COLOURS, demoSkinFamily, demoSkinPreset, figureColour, type DemoSkin } from "./colours";
 import type { Frame, Scene } from "./engine";
 
 // The hologram in WebGL: a rim-glow shell plus additive wireframe per body part, target muscles
 // painted as vertex colours that pulse with effort, an x-ray skeleton, the bar and props as edges.
+// `skin` picks a lab preset (family + palette): opaque lit flesh (`matte`), translucent flesh over
+// the wire (`hybrid`), or classic rim + wire (`holo`).
+
+const shellVert = `attribute vec3 aColor; varying vec3 vC; varying float vRim; varying vec3 vN; varying vec3 vV; varying vec3 vP;
+void main(){
+  vec4 wp = modelMatrix * vec4(position, 1.0);
+  vec4 mv = modelViewMatrix * vec4(position, 1.0);
+  vec3 n = normalize(normalMatrix * normal);
+  vec3 v = normalize(-mv.xyz);
+  vRim = 1.0 - abs(dot(n, v));
+  vC = aColor; vN = n; vV = v; vP = wp.xyz;
+  gl_Position = projectionMatrix * mv;
+}`;
 
 export function createScene3D(canvas: HTMLCanvasElement): Scene {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "low-power" });
@@ -58,15 +75,15 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
   // on the recovery map, the parts that aren't a muscle are a dim neutral, so no band (Fresh green, the
   // colour-blind set's blue) can be mistaken for the hologram's own cyan
   const cBase = new Color(DEMO_COLOURS.steel).multiplyScalar(0.4);
+  const cSkin = new Color(DEMO_COLOURS.skin);
+  const cHair = new Color(DEMO_COLOURS.hair);
   const disposables: { dispose(): void }[] = [];
   const keep = <T extends { dispose(): void }>(x: T) => (disposables.push(x), x);
 
   const shellMat = keep(
     new ShaderMaterial({
       uniforms: { uOp: { value: 1 } },
-      vertexShader: `attribute vec3 aColor; varying vec3 vC; varying float vRim;
-      void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vec3 n = normalize(normalMatrix * normal); vec3 v = normalize(-mv.xyz);
-        vRim = 1.0 - abs(dot(n, v)); vC = aColor; gl_Position = projectionMatrix * mv; }`,
+      vertexShader: shellVert,
       fragmentShader: `uniform float uOp; varying vec3 vC; varying float vRim;
       void main(){ float a = uOp * (0.035 + 0.75 * pow(vRim, 2.6)); gl_FragColor = vec4(vC, a); }`,
       transparent: true,
@@ -75,6 +92,125 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
       side: DoubleSide,
     }),
   );
+  // Procedural PBR-ish flesh (lab option 2): no UV textures — triplanar noise for pores/albedo,
+  // GGX-ish specular, key/fill/rim lights, and a soft SSS wrap. Closest the tube mesh can get
+  // without a GLB. Hair uses a higher roughness via uRough.
+  const matteFrag = `uniform vec3 uSkin; uniform vec3 uLight; uniform vec3 uFill; uniform vec3 uRimCol; uniform float uRough;
+      varying vec3 vC; varying float vRim; varying vec3 vN; varying vec3 vV; varying vec3 vP;
+      float hash(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+      float vnoise(vec3 p){
+        vec3 i = floor(p); vec3 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(mix(hash(i), hash(i + vec3(1.0, 0.0, 0.0)), f.x),
+                       mix(hash(i + vec3(0.0, 1.0, 0.0)), hash(i + vec3(1.0, 1.0, 0.0)), f.x), f.y),
+                  mix(mix(hash(i + vec3(0.0, 0.0, 1.0)), hash(i + vec3(1.0, 0.0, 1.0)), f.x),
+                       mix(hash(i + vec3(0.0, 1.0, 1.0)), hash(i + vec3(1.0, 1.0, 1.0)), f.x), f.y), f.z);
+      }
+      float fbm(vec3 p){ return 0.55 * vnoise(p) + 0.3 * vnoise(p * 2.13) + 0.15 * vnoise(p * 4.27); }
+      float D_GGX(float NoH, float r){ float a = r * r; float a2 = a * a; float d = NoH * NoH * (a2 - 1.0) + 1.0; return a2 / (3.14159 * d * d); }
+      float G_Schlick(float NoV, float NoL, float r){
+        float k = (r + 1.0) * (r + 1.0) / 8.0;
+        return (NoV / (NoV * (1.0 - k) + k)) * (NoL / (NoL * (1.0 - k) + k));
+      }
+      vec3 F_Schlick(float VoH, vec3 F0){ return F0 + (1.0 - F0) * pow(1.0 - VoH, 5.0); }
+      vec3 light(vec3 n, vec3 v, vec3 L, vec3 albedo, float rough, vec3 lcol, float inten, float wrapAmt){
+        vec3 h = normalize(L + v);
+        float wrap = max(0.0, (dot(n, L) + wrapAmt) / (1.0 + wrapAmt));
+        float NoL = max(0.02, dot(n, L));
+        float NoV = max(0.02, dot(n, v));
+        float NoH = max(0.0, dot(n, h));
+        float VoH = max(0.0, dot(v, h));
+        vec3 F0 = vec3(0.04);
+        vec3 F = F_Schlick(VoH, F0);
+        float D = D_GGX(NoH, rough);
+        float G = G_Schlick(NoV, NoL, rough);
+        vec3 spec = (D * G * F) / max(0.001, 4.0 * NoV * NoL);
+        vec3 diff = albedo / 3.14159 * wrap;
+        float sss = pow(max(0.0, 1.0 - abs(dot(n, v))), 2.4) * (0.35 + 0.65 * wrap);
+        diff += albedo * vec3(1.2, 0.45, 0.28) * 0.22 * sss;
+        return (diff * (1.0 - F) + spec) * lcol * inten;
+      }
+      void main(){
+        vec3 n0 = normalize(vN); vec3 v = normalize(vV);
+        float pore = fbm(vP * 55.0);
+        float nX = fbm(vP * 55.0 + vec3(0.07, 0.0, 0.0)) - pore;
+        float nY = fbm(vP * 55.0 + vec3(0.0, 0.07, 0.0)) - pore;
+        vec3 n = normalize(n0 + 0.12 * (nX * vec3(1.0, 0.0, 0.0) + nY * vec3(0.0, 1.0, 0.0)));
+        float melanin = 0.92 + 0.16 * (fbm(vP * 3.4) - 0.5);
+        float flush = 0.04 * fbm(vP * 8.0);
+        vec3 albedo = uSkin * melanin + vec3(0.12, 0.03, 0.02) * flush;
+        float m = clamp(max(max(vC.r, vC.g), vC.b), 0.0, 1.0);
+        albedo = mix(albedo, mix(albedo, vC, 0.7) + vC * 0.12, m);
+        float rough = clamp(uRough + 0.08 * (pore - 0.5) - 0.05 * m, 0.18, 0.95);
+        vec3 L1 = normalize(vec3(0.45, 0.85, 0.35));
+        vec3 L2 = normalize(vec3(-0.55, 0.25, -0.65));
+        vec3 L3 = normalize(vec3(-0.15, 0.35, 0.9));
+        vec3 col = albedo * 0.08;
+        col += light(n, v, L1, albedo, rough, uLight, 1.35, 0.45);
+        col += light(n, v, L2, albedo, rough, uFill, 0.45, 0.55);
+        col += light(n, v, L3, albedo, min(1.0, rough + 0.15), uRimCol, 0.35, 0.2);
+        col += uRimCol * 0.08 * pow(vRim, 2.6);
+        col = col / (col + vec3(1.0));
+        col = pow(col, vec3(0.95));
+        gl_FragColor = vec4(col, 1.0);
+      }`;
+  const makeMatte = (tone: Color, rough: number) =>
+    keep(
+      new ShaderMaterial({
+        uniforms: {
+          uSkin: { value: tone.clone() },
+          uLight: { value: new Color(1.08, 0.98, 0.9) },
+          uFill: { value: new Color(0.55, 0.68, 0.95) },
+          uRimCol: { value: new Color(0.65, 0.82, 1.05) },
+          uRough: { value: rough },
+        },
+        vertexShader: shellVert,
+        fragmentShader: matteFrag,
+        transparent: false,
+        depthWrite: true,
+        side: DoubleSide,
+      }),
+    );
+  const matteMat = makeMatte(cSkin, 0.48);
+  const matteHairMat = makeMatte(cHair, 0.78);
+  // Translucent flesh over hologram DNA (option C): soft skin fill + cyan rim, wire stays on.
+  const hybridFrag = `uniform float uOp; uniform vec3 uSkin; uniform vec3 uHolo; varying vec3 vC; varying float vRim; varying vec3 vN; varying vec3 vV; varying vec3 vP;
+      float hash(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+      float vnoise(vec3 p){
+        vec3 i = floor(p); vec3 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(mix(hash(i), hash(i + vec3(1.0, 0.0, 0.0)), f.x),
+                       mix(hash(i + vec3(0.0, 1.0, 0.0)), hash(i + vec3(1.0, 1.0, 0.0)), f.x), f.y),
+                  mix(mix(hash(i + vec3(0.0, 0.0, 1.0)), hash(i + vec3(1.0, 0.0, 1.0)), f.x),
+                       mix(hash(i + vec3(0.0, 1.0, 1.0)), hash(i + vec3(1.0, 1.0, 1.0)), f.x), f.y), f.z);
+      }
+      void main(){
+        vec3 n = normalize(vN); vec3 L = normalize(vec3(0.35, 0.85, 0.45));
+        float wrap = max(0.0, (dot(n, L) + 0.4) / 1.4);
+        float m = clamp(max(max(vC.r, vC.g), vC.b), 0.0, 1.0);
+        float grain = 0.94 + 0.12 * (vnoise(vP * 28.0) - 0.5);
+        vec3 flesh = uSkin * (0.32 + 0.58 * wrap) * grain;
+        flesh = mix(flesh, mix(flesh, vC, 0.65), m);
+        vec3 rim = mix(uHolo, vC, m * 0.5);
+        float a = uOp * (0.28 + 0.42 * wrap + 0.45 * pow(vRim, 2.2));
+        gl_FragColor = vec4(mix(flesh, rim, 0.22 + 0.45 * pow(vRim, 2.0)), a);
+      }`;
+  const makeHybrid = (tone: Color) =>
+    keep(
+      new ShaderMaterial({
+        uniforms: {
+          uOp: { value: 1 },
+          uSkin: { value: tone.clone() },
+          uHolo: { value: cHolo.clone() },
+        },
+        vertexShader: shellVert,
+        fragmentShader: hybridFrag,
+        transparent: true,
+        depthWrite: false,
+        blending: AdditiveBlending,
+        side: DoubleSide,
+      }),
+    );
+  const hybridMat = makeHybrid(cSkin);
+  const hybridHairMat = makeHybrid(cHair);
   const wireMat = keep(
     new LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.55, blending: AdditiveBlending, depthWrite: false }),
   );
@@ -90,12 +226,37 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
       depthWrite: false,
     }),
   );
+  // Per-hue plate materials (same hexes as the plate calculator / `--plate-*` tokens).
+  const plateMats = new Map<string, MeshBasicMaterial>();
+  const plateMatFor = (hex: string) => {
+    let mat = plateMats.get(hex);
+    if (!mat) {
+      mat = keep(
+        new MeshBasicMaterial({
+          color: new Color(hex),
+          side: DoubleSide,
+          depthWrite: true,
+        }),
+      );
+      plateMats.set(hex, mat);
+    }
+    return mat;
+  };
   const propMat = keep(
     new LineBasicMaterial({
       color: new Color(DEMO_COLOURS.steel),
       transparent: true,
       opacity: 0.32,
       blending: AdditiveBlending,
+      depthWrite: false,
+    }),
+  );
+  /** Filled-looking silver lines for handles, trap frames and landmine poles (Melvin, 2026-12-01). */
+  const silverLineMat = keep(
+    new LineBasicMaterial({
+      color: new Color(PLATE_FILL.silver),
+      transparent: true,
+      opacity: 0.95,
       depthWrite: false,
     }),
   );
@@ -151,7 +312,17 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
   }
   const parts = new Map<
     string,
-    { pos: BufferAttribute; col: BufferAttribute; colD: BufferAttribute; gS: BufferGeometry; objs: (Mesh | LineSegments)[]; inner: Inner }
+    {
+      pos: BufferAttribute;
+      col: BufferAttribute;
+      colD: BufferAttribute;
+      gS: BufferGeometry;
+      shell: Mesh;
+      wire: LineSegments;
+      diag: LineSegments;
+      objs: (Mesh | LineSegments)[];
+      inner: Inner;
+    }
   >();
   const ensureParts = (f: Frame) => {
     if (parts.size) return;
@@ -176,7 +347,10 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
       gS.setAttribute("position", pos);
       gS.setAttribute("aColor", col);
       gS.setIndex(tris);
-      const objs = [new Mesh(gS, shellMat), new LineSegments(gW, wireMat), new LineSegments(gD, diagMat)];
+      const shell = new Mesh(gS, shellMat);
+      const wire = new LineSegments(gW, wireMat);
+      const diag = new LineSegments(gD, diagMat);
+      const objs = [shell, wire, diag];
       const iPos = new BufferAttribute(new Float32Array(n * 3), 3);
       iPos.setUsage(DynamicDrawUsage);
       const iCol = new BufferAttribute(new Float32Array(n * 3), 3);
@@ -202,9 +376,51 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
         o.frustumCulled = false;
         fig.add(o);
       }
-      parts.set(m.P.name, { pos, col, colD, gS, objs, inner });
+      parts.set(m.P.name, { pos, col, colD, gS, shell, wire, diag, objs, inner });
     }
   };
+
+  const applySkin = (skin: DemoSkin) => {
+    const preset = demoSkinPreset(skin);
+    const family = preset.family;
+    cHolo.set(preset.holo);
+    cEmber.set(preset.ember).multiplyScalar(1.35);
+    cSkin.set(preset.skin);
+    cHair.set(preset.hair);
+    matteMat.uniforms.uSkin.value.copy(cSkin);
+    matteHairMat.uniforms.uSkin.value.copy(cHair);
+    matteMat.uniforms.uLight.value.set(preset.light ?? "#fff2e0");
+    matteHairMat.uniforms.uLight.value.set(preset.light ?? "#fff2e0");
+    matteMat.uniforms.uFill.value.set(preset.fill ?? "#8cadf2");
+    matteHairMat.uniforms.uFill.value.set(preset.fill ?? "#8cadf2");
+    matteMat.uniforms.uRimCol.value.set(preset.rim ?? "#a6d1ff");
+    matteHairMat.uniforms.uRimCol.value.set(preset.rim ?? "#a6d1ff");
+    hybridMat.uniforms.uSkin.value.copy(cSkin);
+    hybridHairMat.uniforms.uSkin.value.copy(cHair);
+    hybridMat.uniforms.uHolo.value.copy(cHolo);
+    hybridHairMat.uniforms.uHolo.value.copy(cHolo);
+    for (const [name, p] of parts) {
+      const hair = name === "hair";
+      if (family === "matte") {
+        p.shell.material = hair ? matteHairMat : matteMat;
+        p.wire.visible = false;
+        p.diag.visible = false;
+        p.shell.renderOrder = 0;
+      } else if (family === "hybrid") {
+        p.shell.material = hair ? hybridHairMat : hybridMat;
+        p.wire.visible = !hair;
+        p.diag.visible = !hair;
+        p.shell.renderOrder = 1;
+      } else {
+        p.shell.material = shellMat;
+        p.wire.visible = true;
+        p.diag.visible = true;
+        p.shell.renderOrder = 0;
+      }
+    }
+    if (family === "holo" && skin === "holo") cHolo.set(figureColour());
+  };
+  let skinFor: DemoSkin = "holo";
 
   // skeleton
   const skelPos = new BufferAttribute(new Float32Array(1400 * 6), 3);
@@ -220,10 +436,14 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
   fig.add(skel);
 
   // loads
-  const edges = (g: Geo, mat: Material = steelMat) => {
-    const e = new LineSegments(keep(new EdgesGeometry(keep(g), 1)), mat);
-    return e;
+  /** Dispose geometries under a rebuilt sleeve child (mesh + edge lines). */
+  const disposeLoadChild = (o: Object3D) => {
+    o.traverse((x) => {
+      const g = (x as Mesh | LineSegments).geometry;
+      if (g) g.dispose();
+    });
   };
+  /** Bar shaft / collar as steel edges only. */
   const cylZ = (r: number, w: number, seg: number, z: number, track = true) => {
     const g = new CylinderGeometry(r, r, w, seg, 1);
     g.rotateX(Math.PI / 2);
@@ -234,24 +454,57 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
     e.position.z = z;
     return e;
   };
+  /** Solid silver shaft (Olympic / ez bar) so the bar reads on the dark stage. */
+  const silverShaftZ = (r: number, w: number, seg: number, z: number) => {
+    const g = keep(new CylinderGeometry(r, r, w, seg, 1));
+    g.rotateX(Math.PI / 2);
+    const shaft = new Group();
+    shaft.position.z = z;
+    const mesh = new Mesh(g, plateMatFor(PLATE_FILL.silver));
+    mesh.renderOrder = 2;
+    shaft.add(mesh);
+    shaft.add(new LineSegments(keep(new EdgesGeometry(g, 18)), steelMat));
+    return shaft;
+  };
+  /**
+   * A weight plate: calculator-coloured fill with a thin steel rim so it still reads on the hologram stage.
+   * `track` keeps geometries for the figure lifetime (dumbbell heads); sleeve rebuilds dispose themselves.
+   */
+  const plateZ = (r: number, w: number, seg: number, z: number, color: string, track = true) => {
+    const g = new CylinderGeometry(r, r, w, seg, 1);
+    g.rotateX(Math.PI / 2);
+    const eg = new EdgesGeometry(g, 18);
+    if (track) {
+      keep(g);
+      keep(eg);
+    }
+    const disc = new Group();
+    disc.position.z = z;
+    const mesh = new Mesh(g, plateMatFor(color));
+    mesh.renderOrder = 2;
+    disc.add(mesh);
+    disc.add(new LineSegments(eg, steelMat));
+    return disc;
+  };
   /** Clear rebuilt plate discs without touching the shaft (and hex frame on a trap bar). */
   const clearPlates = (plates: Group) => {
     for (const c of [...plates.children]) {
       plates.remove(c);
-      const geo = (c as LineSegments).geometry;
-      if (geo) geo.dispose();
+      disposeLoadChild(c);
     }
   };
   const fillSleeve = (plates: Group, discs: readonly DemoDisc[], oneEnd: boolean, collarZ: number) => {
     const sides = oneEnd ? [1] : [-1, 1];
     for (const sg of sides) {
-      for (const d of discs) plates.add(cylZ(d.r, d.w, 36, sg * d.z, false));
-      plates.add(cylZ(0.03, 0.04, 12, sg * (collarZ - 0.03), false));
+      for (const d of discs) plates.add(plateZ(d.r, d.w, 36, sg * d.z, d.color, false));
+      // Silver collar next to the plates (Melvin, 2026-12-01).
+      plates.add(plateZ(0.03, 0.04, 12, sg * (collarZ - 0.03), PLATE_FILL.silver, false));
     }
   };
   const makeBarbell = (small: boolean) => {
     const g = new Group();
-    g.add(cylZ(0.014, small ? 1.5 : 2.1, 8, 0));
+    // Olympic / training bar: solid silver shaft (Melvin, 2026-12-01).
+    g.add(silverShaftZ(0.014, small ? 1.5 : 2.1, 12, 0));
     const plates = new Group();
     g.add(plates);
     return { bar: g, plates };
@@ -265,6 +518,7 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
   const trapbar = new Group();
   const trapPlates = new Group();
   {
+    // Hex frame + sleeves in solid silver (Melvin, 2026-12-01).
     const hex: Vec[] = [
       [0.32, 0, 0],
       [0.16, 0, 0.3],
@@ -274,9 +528,9 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
       [0.16, 0, -0.3],
     ];
     const g = keep(new BufferGeometry().setFromPoints([...hex, hex[0]].map((p) => new Vector3(...p))));
-    trapbar.add(new Line(g, steelMat));
-    trapbar.add(cylZ(0.014, 0.6, 8, 0));
-    for (const sg of [-1, 1]) trapbar.add(cylZ(0.016, 0.5, 8, sg * 0.55));
+    trapbar.add(new Line(g, silverLineMat));
+    trapbar.add(silverShaftZ(0.014, 0.6, 8, 0));
+    for (const sg of [-1, 1]) trapbar.add(silverShaftZ(0.016, 0.5, 8, sg * 0.55));
     trapbar.add(trapPlates);
   }
   let barLoadKey = "\0";
@@ -295,96 +549,185 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
   const withPoleLoad = (props: Prop[], f: Frame): Prop[] => {
     const discs = poleDiscs(f.s.loading, f.s.unit);
     if (discs === null) return props;
-    return props.map((p) => (p.kind === "pole" ? { ...p, plates: discs, plate: undefined } : p));
+    // machine levers set plate: 0 — never paint the lifter's bar plates on them
+    return props.map((p) => (p.kind === "pole" && p.plate !== 0 ? { ...p, plates: discs, plate: undefined } : p));
   };
   const makeDumbbell = () => {
     const g = new Group();
-    g.add(cylZ(0.014, 0.3, 6, 0));
-    for (const sg of [-1, 1]) g.add(cylZ(0.07, 0.05, 12, sg * 0.1));
+    // Silver handle, black heads (Melvin, 2026-12-01).
+    g.add(silverShaftZ(0.02, 0.3, 12, 0));
+    for (const sg of [-1, 1]) g.add(plateZ(0.07, 0.05, 12, sg * 0.1, PLATE_FILL.black));
     return g;
   };
+  // Purple kettlebell, higher subdiv so the bell reads round (Melvin, 2026-12-01) — every load:"kettlebell" motion.
   const makeKettlebell = () => {
     const g = new Group();
-    const b = edges(new IcosahedronGeometry(0.09, 1));
-    b.position.y = -0.1;
-    g.add(b);
-    const h = edges(new TorusGeometry(0.055, 0.008, 4, 14));
-    h.position.y = -0.02;
-    g.add(h);
+    const bellG = keep(new IcosahedronGeometry(0.09, 3));
+    const bell = new Mesh(bellG, plateMatFor(DEMO_COLOURS.kettlebell));
+    bell.position.y = -0.1;
+    bell.renderOrder = 2;
+    g.add(bell);
+    // Coarse edges only — full subdiv edges would look like a wire cage.
+    const bellRim = new LineSegments(keep(new EdgesGeometry(keep(new IcosahedronGeometry(0.09, 1)), 18)), steelMat);
+    bellRim.position.y = -0.1;
+    g.add(bellRim);
+    const handleG = keep(new TorusGeometry(0.055, 0.01, 8, 20));
+    const handle = new Mesh(handleG, plateMatFor(DEMO_COLOURS.kettlebell));
+    handle.position.y = -0.02;
+    handle.renderOrder = 2;
+    g.add(handle);
+    const handleRim = new LineSegments(keep(new EdgesGeometry(handleG, 18)), steelMat);
+    handleRim.position.y = -0.02;
+    g.add(handleRim);
     return g;
   };
   const bells = [makeDumbbell(), makeDumbbell()];
   const kbs = [makeKettlebell(), makeKettlebell()];
+  // Ab wheel: red tire (stands out on the dark stage) with a steel axle — shared by every
+  // load:"wheel" motion (ab-wheel, standing/side rollout, and the ring cousins that reuse it).
   const wheel = new Group();
   {
-    const w = edges(new TorusGeometry(0.09, 0.025, 6, 24));
-    wheel.add(w);
+    const tireG = keep(new TorusGeometry(0.09, 0.028, 8, 28));
+    const tire = new Mesh(tireG, plateMatFor(DEMO_COLOURS.wheel));
+    tire.renderOrder = 2;
+    wheel.add(tire);
+    const rim = keep(new EdgesGeometry(tireG, 18));
+    wheel.add(new LineSegments(rim, steelMat));
     wheel.add(cylZ(0.012, 0.36, 6, 0));
   }
-  // a medicine ball held in both hands
-  const ball = edges(new IcosahedronGeometry(0.12, 1));
+  // Medicine ball: solid blue, higher subdiv so it reads round (Melvin, 2026-12-01).
+  const ball = new Group();
+  {
+    const ballG = keep(new IcosahedronGeometry(0.12, 3));
+    const mesh = new Mesh(ballG, plateMatFor(DEMO_COLOURS.ball));
+    mesh.renderOrder = 2;
+    ball.add(mesh);
+    // Coarse edges only — full subdiv edges would look like a wire cage.
+    ball.add(new LineSegments(keep(new EdgesGeometry(keep(new IcosahedronGeometry(0.12, 1)), 18)), steelMat));
+  }
   const handleGeo = keep(new BufferGeometry());
   handleGeo.setAttribute("position", new BufferAttribute(new Float32Array(6), 3));
-  const handle = new LineSegments(handleGeo, steelMat);
+  const handle = new LineSegments(handleGeo, silverLineMat);
   handle.frustumCulled = false;
   for (const o of [barbell, smallBar, trapbar, ...bells, ...kbs, wheel, ball, handle]) {
     o.visible = false;
     fig.add(o);
   }
-
   // props and cables (rebuilt when the exercise changes)
   const propGroup = new Group();
   fig.add(propGroup);
-  let cables: { line: LineSegments; from: Anchor; to: Anchor }[] = [];
-  let followers: { obj: LineSegments; at: Vec; follow: Anchor }[] = [];
-  let ropes: { line: LineSegments; p: RopeProp }[] = [];
+  let cables: { line: LineSegments; from: Anchor; to: Anchor; riseTo: number }[] = [];
+  let followers: { obj: Object3D; at: Vec; follow: Anchor }[] = [];
+  let risers: { obj: Object3D; at: Vec; rise: number }[] = [];
+  let ropes: { mesh: Mesh; geo: BufferGeometry; p: RopeProp }[] = [];
   let poles: { line: LineSegments; p: PoleProp }[] = [];
+  let bands: { mesh: Mesh; geo: BufferGeometry; p: BandProp }[] = [];
   const ROPE_N = 32;
+  /** Battle-rope tube radius in metres (reads as a real rope, not a flat ribbon; Melvin, 2026-12-01). */
+  const ROPE_RADIUS = 0.022;
+  const ROPE_RADIAL = 8;
   const buildProps = (props: Prop[]) => {
     for (const c of [...propGroup.children]) {
       propGroup.remove(c);
-      (c as LineSegments).geometry?.dispose();
+      disposeLoadChild(c);
     }
     cables = [];
     followers = [];
+    risers = [];
     ropes = [];
     poles = [];
+    bands = [];
     for (const p of props) {
       if (p.kind === "box") {
-        const e = new LineSegments(new EdgesGeometry(new BoxGeometry(p.size[0], p.size[1], p.size[2]), 1), p.steel ? steelMat : propMat);
-        e.position.set(...p.at);
-        e.rotation.z = ((p.tilt ?? 0) * Math.PI) / 180;
-        propGroup.add(e);
-        if (p.follow) followers.push({ obj: e, at: p.at, follow: p.follow });
+        const g = new BoxGeometry(p.size[0], p.size[1], p.size[2]);
+        const eg = new EdgesGeometry(g, 1);
+        let obj: Object3D;
+        if (p.color) {
+          const filled = new Group();
+          const mesh = new Mesh(g, plateMatFor(p.color));
+          mesh.renderOrder = 2;
+          filled.add(mesh);
+          filled.add(new LineSegments(eg, steelMat));
+          obj = filled;
+        } else if (p.steel) {
+          // Bright steel fill + edges so weight-stack plates read like the bars.
+          const filled = new Group();
+          const mesh = new Mesh(g, plateMatFor(DEMO_COLOURS.steel));
+          mesh.renderOrder = 2;
+          filled.add(mesh);
+          filled.add(new LineSegments(eg, steelMat));
+          obj = filled;
+        } else {
+          g.dispose();
+          obj = new LineSegments(eg, propMat);
+        }
+        obj.position.set(...p.at);
+        obj.rotation.z = ((p.tilt ?? 0) * Math.PI) / 180;
+        propGroup.add(obj);
+        if (p.follow) followers.push({ obj, at: p.at, follow: p.follow });
+        if (p.rise) risers.push({ obj, at: p.at, rise: p.rise });
       } else if (p.kind === "rail") {
-        const g = new CylinderGeometry(0.016, 0.016, p.length, 8, 1, true);
+        // Bars / pull-up bars / uprights: silver fill by default (Melvin, 2026-12-01).
+        const color = p.color ?? PLATE_FILL.silver;
+        const g = new CylinderGeometry(0.02, 0.02, p.length, 12, 1, false);
         if (p.axis === "x") g.rotateZ(Math.PI / 2);
         else if (p.axis !== "y") g.rotateX(Math.PI / 2);
-        const e = new LineSegments(new EdgesGeometry(g, 1), steelMat);
-        g.dispose();
+        const mesh = new Mesh(g, plateMatFor(color));
+        mesh.position.set(...p.at);
+        mesh.renderOrder = 2;
+        propGroup.add(mesh);
+        const rim = new EdgesGeometry(g, 18);
+        const e = new LineSegments(rim, steelMat);
         e.position.set(...p.at);
         propGroup.add(e);
       } else if (p.kind === "rope") {
+        // Cylindrical tube along the wave path (Melvin, 2026-12-01).
+        const { pos, idx } = ropeTube(
+          Array.from({ length: ROPE_N + 1 }, () => [0, 0, 0] as Vec),
+          ROPE_RADIUS,
+          ROPE_RADIAL,
+        );
         const g = new BufferGeometry();
-        g.setAttribute("position", new BufferAttribute(new Float32Array(ROPE_N * 6), 3));
-        const line = new LineSegments(g, steelMat);
-        line.frustumCulled = false;
-        propGroup.add(line);
-        ropes.push({ line, p });
+        const posAttr = new BufferAttribute(pos, 3);
+        posAttr.setUsage(DynamicDrawUsage);
+        g.setAttribute("position", posAttr);
+        g.setIndex(new BufferAttribute(idx, 1));
+        const mesh = new Mesh(g, plateMatFor(DEMO_COLOURS.rope));
+        mesh.renderOrder = 2;
+        mesh.frustumCulled = false;
+        propGroup.add(mesh);
+        ropes.push({ mesh, geo: g, p });
       } else if (p.kind === "pole") {
         const g = new BufferGeometry();
         g.setAttribute("position", new BufferAttribute(new Float32Array(POLE_SEGMENTS * 6), 3));
-        const line = new LineSegments(g, steelMat);
+        const line = new LineSegments(g, silverLineMat);
         line.frustumCulled = false;
         propGroup.add(line);
         poles.push({ line, p });
+      } else if (p.kind === "band") {
+        // Filled green strip (not a steel cable line) so a stood-on band reads as rubber.
+        const n = Math.max(2, (p.through.length - 1) * 3 + 1);
+        const { pos, idx } = bandRibbon(
+          Array.from({ length: n }, () => [0, 0, 0] as Vec),
+          p.width ?? 0.07,
+        );
+        const g = new BufferGeometry();
+        const posAttr = new BufferAttribute(pos, 3);
+        posAttr.setUsage(DynamicDrawUsage);
+        g.setAttribute("position", posAttr);
+        g.setIndex(new BufferAttribute(idx, 1));
+        const mesh = new Mesh(g, plateMatFor(p.color ?? DEMO_COLOURS.band));
+        mesh.renderOrder = 2;
+        mesh.frustumCulled = false;
+        propGroup.add(mesh);
+        bands.push({ mesh, geo: g, p });
       } else {
         const g = new BufferGeometry();
         g.setAttribute("position", new BufferAttribute(new Float32Array(6), 3));
         const line = new LineSegments(g, steelMat);
         line.frustumCulled = false;
         propGroup.add(line);
-        cables.push({ line, from: p.from, to: p.to });
+        cables.push({ line, from: p.from, to: p.to, riseTo: p.riseTo ?? 0 });
       }
     }
   };
@@ -576,6 +919,14 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
     draw(f) {
       ensureParts(f);
       const { s, J } = f;
+      const skin: DemoSkin = s.skin ?? "holo";
+      const family = demoSkinFamily(skin);
+      if (skin !== skinFor) {
+        skinFor = skin;
+        applySkin(skin);
+      } else if (family === "holo" && skin === "holo") {
+        cHolo.set(figureColour());
+      }
       if (f.changed) {
         rebuildBars(f);
         buildProps(withPoleLoad(f.motion.props?.(f.body) ?? [], f));
@@ -599,12 +950,33 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
         paintFor = s.paint;
         paintCols = REGIONS.map((r) => (s.paint?.[r.id] ? new Color(s.paint[r.id]) : null));
       }
-      diagMat.opacity = s.paint ? 0.7 : 0.16;
+      diagMat.opacity = family === "hybrid" ? (s.paint ? 0.35 : 0.08) : s.paint ? 0.7 : 0.16;
+      wireMat.opacity = family === "hybrid" ? (s.skeleton ? 0.18 : 0.28) : s.skeleton ? 0.32 : 0.55;
+      hybridMat.uniforms.uOp.value = s.skeleton ? 0.55 : 1;
+      hybridHairMat.uniforms.uOp.value = s.skeleton ? 0.55 : 1;
       for (const m of f.meshes) {
         const p = parts.get(m.P.name)!;
         const vis = m.P.kind !== "hair" || !!f.body.hair;
-        for (const o of p.objs) o.visible = vis;
-        if (!vis) continue;
+        p.shell.visible = vis;
+        // wire/diag follow the skin style; matte hides them, hybrid keeps a faint wire
+        if (!vis) {
+          p.wire.visible = false;
+          p.diag.visible = false;
+        } else if (family === "matte") {
+          p.wire.visible = false;
+          p.diag.visible = false;
+        } else if (family === "hybrid") {
+          p.wire.visible = m.P.kind !== "hair";
+          p.diag.visible = m.P.kind !== "hair";
+        } else {
+          p.wire.visible = true;
+          p.diag.visible = true;
+        }
+        if (!vis) {
+          p.inner.glow.visible = false;
+          p.inner.core.visible = false;
+          continue;
+        }
         p.pos.needsUpdate = true;
         p.gS.computeVertexNormals();
         const c = p.col.array as Float32Array,
@@ -629,6 +1001,17 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
             d[k * 3] = c[k * 3] * 0.4;
             d[k * 3 + 1] = c[k * 3 + 1] * 0.4;
             d[k * 3 + 2] = c[k * 3 + 2] * 0.4;
+          }
+        } else if (family === "matte" || family === "hybrid") {
+          // aColor is the muscle tint weight for the skin shaders (0 = bare flesh)
+          for (let k = 0; k < m.weights.length; k++) {
+            const w = Math.min(1, m.weights[k] * pulse * 1.5);
+            c[k * 3] = cEmber.r * w;
+            c[k * 3 + 1] = cEmber.g * w;
+            c[k * 3 + 2] = cEmber.b * w;
+            d[k * 3] = cHolo.r * (0.25 + 0.55 * w);
+            d[k * 3 + 1] = cHolo.g * (0.25 + 0.55 * w);
+            d[k * 3 + 2] = cHolo.b * (0.25 + 0.55 * w);
           }
         } else {
           for (let k = 0; k < m.weights.length; k++) {
@@ -661,7 +1044,7 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
       const set = (objs: Group[], on: boolean) =>
         objs.forEach((o, i) => {
           o.visible = on && (hold === "each" || (hold === "R" && i === 1) || ((hold === "centre" || hold === "feet") && i === 0));
-          place(o, feet ? feet.at : hold === "centre" ? mid : hands[i]);
+          place(o, feet ? feet.at : hold === "centre" ? mid : hands[i]!);
           if (o !== bells[i]) return;
           if (feet) o.quaternion.setFromUnitVectors(Z_AXIS, new Vector3(...feet.dir));
           else o.rotation.set(hold === "centre" ? Math.PI / 2 : 0, 0, 0);
@@ -682,17 +1065,25 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
       for (const c of cables) {
         const a = c.line.geometry.attributes.position.array as Float32Array;
         a.set(anchorAt(J, c.from), 0);
-        a.set(anchorAt(J, c.to), 3);
+        const to = anchorAt(J, c.to);
+        a.set(c.riseTo ? [to[0], to[1] + c.riseTo * f.d, to[2]] : to, 3);
         c.line.geometry.attributes.position.needsUpdate = true;
       }
+      for (const b of bands) {
+        const { pos, idx } = bandRibbon(bandPath(b.p, J), b.p.width ?? 0.07);
+        const attr = b.geo.getAttribute("position") as BufferAttribute;
+        (attr.array as Float32Array).set(pos);
+        attr.needsUpdate = true;
+        // Path length is stable for a given prop; only rewrite indices if the buffer grew.
+        if ((b.geo.getIndex()?.array.length ?? 0) !== idx.length) b.geo.setIndex(new BufferAttribute(idx, 1));
+        b.geo.computeVertexNormals();
+      }
       for (const r of ropes) {
-        const a = r.line.geometry.attributes.position.array as Float32Array;
-        const pts = ropePoints(r.p, J, ROPE_N);
-        for (let i = 0; i < ROPE_N; i++) {
-          a.set(pts[i]!, i * 6);
-          a.set(pts[i + 1]!, i * 6 + 3);
-        }
-        r.line.geometry.attributes.position.needsUpdate = true;
+        const { pos } = ropeTube(ropePoints(r.p, J, ROPE_N), ROPE_RADIUS, ROPE_RADIAL);
+        const attr = r.geo.getAttribute("position") as BufferAttribute;
+        (attr.array as Float32Array).set(pos);
+        attr.needsUpdate = true;
+        r.geo.computeVertexNormals();
       }
       for (const pl of poles) {
         const a = pl.line.geometry.attributes.position.array as Float32Array;
@@ -705,6 +1096,9 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
       for (const fl of followers) {
         const p = anchorAt(J, fl.follow);
         fl.obj.position.set(p[0] + fl.at[0], p[1] + fl.at[1], p[2] + fl.at[2]);
+      }
+      for (const r of risers) {
+        r.obj.position.set(r.at[0], r.at[1] + r.rise * f.d, r.at[2]);
       }
       heart.visible = !!f.heart;
       if (f.heart) {
@@ -721,7 +1115,7 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
         skelPos.needsUpdate = true;
       }
       shellMat.uniforms.uOp.value = s.skeleton ? 0.6 : 1;
-      wireMat.opacity = s.skeleton ? 0.32 : 0.55;
+      if (family === "holo") wireMat.opacity = s.skeleton ? 0.32 : 0.55;
       pathLine.visible = s.path;
       // camera
       const { yaw, pitch, target, distance } = f.cam;

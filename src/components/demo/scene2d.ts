@@ -1,6 +1,7 @@
 import { barDiscs, poleDiscs, trapDiscs } from "@/lib/demo/barPlates";
 import { partIndices, placeVec } from "@/lib/demo/mesh";
-import { anchorAt, feetLoad, poleSegments, ropePoints, type Joints, type Prop, type Vec } from "@/lib/demo/rig";
+import { anchorAt, bandPath, bandRibbon, feetLoad, poleSegments, ropePoints, type Joints, type Prop, type Vec } from "@/lib/demo/rig";
+import { PLATE_FILL } from "@/lib/plates";
 
 import { DEMO_COLOURS, figureColour } from "./colours";
 import type { Scene } from "./engine";
@@ -14,7 +15,7 @@ const EMBER = hex(DEMO_COLOURS.ember);
 const BINS = 5;
 const binColour = (b: number, a: number) => {
   const w = b / (BINS - 1);
-  const c = hex(figureColour()).map((v, i) => Math.round(v + (EMBER[i] - v) * w));
+  const c = hex(figureColour()).map((v, i) => Math.round(v + (EMBER[i]! - v) * w));
   return `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 };
 
@@ -148,7 +149,20 @@ export function createScene2D(canvas: HTMLCanvasElement): Scene {
       if ((load === "barbell" || load === "trapbar") && J.bar) {
         const b = J.bar;
         const small = (f.motion.plates ?? 1) < 1;
-        line([b[0], b[1], small ? -0.75 : -1.05], [b[0], b[1], small ? 0.75 : 1.05]);
+        // Olympic bar shaft in silver; trap frame stays in the steel pass below.
+        if (load === "barbell") {
+          ctx.stroke();
+          ctx.strokeStyle = PLATE_FILL.silver;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          line([b[0], b[1], small ? -0.75 : -1.05], [b[0], b[1], small ? 0.75 : 1.05]);
+          ctx.stroke();
+          ctx.strokeStyle = "rgba(212,224,234,0.8)";
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+        } else {
+          line([b[0], b[1], small ? -0.75 : -1.05], [b[0], b[1], small ? 0.75 : 1.05]);
+        }
         const discs = load === "trapbar" ? trapDiscs(f.s.loading, f.s.unit) : barDiscs(f.s.loading, f.s.unit, small);
         const sides = f.s.loading?.oneEnd ? [1] : [-1, 1];
         for (const sg of sides) for (const d of discs) ring([b[0], b[1], sg * d.z], d.r, "z");
@@ -159,7 +173,15 @@ export function createScene2D(canvas: HTMLCanvasElement): Scene {
         // one dumbbell squeezed between the feet, its handle along the shins
         const { at: c, dir: u } = feetLoad(J);
         const along = (k: number): Vec => [c[0] + u[0] * k, c[1] + u[1] * k, c[2] + u[2] * k];
+        ctx.stroke();
+        ctx.strokeStyle = PLATE_FILL.silver;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
         line(along(-0.15), along(0.15));
+        ctx.stroke();
+        ctx.strokeStyle = PLATE_FILL.black;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
         // each head is a ring square to the handle: across it in z, and along x-y at right angles to it
         const n = Math.hypot(u[0], u[1]) || 1;
         const v: Vec = [-u[1] / n, u[0] / n, 0];
@@ -172,28 +194,133 @@ export function createScene2D(canvas: HTMLCanvasElement): Scene {
             else ctx.moveTo(q[0], q[1]);
           }
         }
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(212,224,234,0.8)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
       } else if (load === "dumbbell" || load === "kettlebell") {
         const at = hold === "centre" ? [mid] : hold === "R" ? [J.handR] : hands;
         for (const h of at) {
           if (load === "dumbbell") {
+            // Silver handle bar; black heads (Melvin, 2026-12-01).
+            ctx.stroke();
+            ctx.strokeStyle = PLATE_FILL.silver;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
             line([h[0], h[1], h[2] - 0.15], [h[0], h[1], h[2] + 0.15]);
+            ctx.stroke();
+            ctx.strokeStyle = PLATE_FILL.black;
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
             ring([h[0], h[1], h[2] - 0.1], 0.07, "z");
             ring([h[0], h[1], h[2] + 0.1], 0.07, "z");
-          } else ring([h[0], h[1] - 0.1, h[2]], 0.09, "z");
+            ctx.stroke();
+            ctx.strokeStyle = "rgba(212,224,234,0.8)";
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+          } else {
+            // Purple kettlebell outline (matches the 3D fill; Melvin, 2026-12-01).
+            ctx.stroke();
+            ctx.strokeStyle = DEMO_COLOURS.kettlebell;
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ring([h[0], h[1] - 0.1, h[2]], 0.09, "z");
+            ctx.stroke();
+            ctx.strokeStyle = "rgba(212,224,234,0.8)";
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+          }
         }
       }
       if (load === "handle") line(J.handL, J.handR);
-      if (load === "ball") {
-        ring(mid, 0.12, "z");
-        ring(mid, 0.12, "y");
-      }
-      if (load === "wheel") ring([mid[0], 0.1, mid[2]], 0.09, "z");
       const discs = poleDiscs(f.s.loading, f.s.unit);
+      const colouredRails: Extract<Prop, { kind: "rail" }>[] = [];
+      const bandProps: Extract<Prop, { kind: "band" }>[] = [];
+      const ropeProps: Extract<Prop, { kind: "rope" }>[] = [];
       for (const p of f.motion.props?.(f.body) ?? []) {
-        const prop = discs !== null && p.kind === "pole" ? { ...p, plates: discs, plate: undefined } : p;
-        drawProp(prop, J, line);
+        // machine levers set plate: 0 — never paint the lifter's bar plates on them
+        const prop = discs !== null && p.kind === "pole" && p.plate !== 0 ? { ...p, plates: discs, plate: undefined } : p;
+        if (prop.kind === "rail" && prop.color) colouredRails.push(prop);
+        else if (prop.kind === "band") bandProps.push(prop);
+        else if (prop.kind === "rope") ropeProps.push(prop);
+        else drawProp(prop, J, line, f.d);
       }
       ctx.stroke();
+
+      // Coloured rails (e.g. silver archer pull-up bar) drawn after the steel pass.
+      for (const p of colouredRails) {
+        ctx.strokeStyle = p.color!;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        drawProp(p, J, line, f.d);
+        ctx.stroke();
+      }
+
+      // Filled green resistance bands (mini-band loops, stood-on bands).
+      for (const p of bandProps) {
+        const path = bandPath(p, J);
+        const { pos } = bandRibbon(path, p.width ?? 0.05);
+        const n = path.length;
+        ctx.beginPath();
+        for (let i = 0; i < n; i++) {
+          const q = proj(world([pos[i * 6]!, pos[i * 6 + 1]!, pos[i * 6 + 2]!]));
+          if (i) ctx.lineTo(q[0], q[1]);
+          else ctx.moveTo(q[0], q[1]);
+        }
+        for (let i = n - 1; i >= 0; i--) {
+          const q = proj(world([pos[i * 6 + 3]!, pos[i * 6 + 4]!, pos[i * 6 + 5]!]));
+          ctx.lineTo(q[0], q[1]);
+        }
+        ctx.closePath();
+        ctx.fillStyle = p.color ?? DEMO_COLOURS.band;
+        ctx.globalAlpha = 0.85;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+
+      // Round stroke along the rope path (matches the 3D tube; Melvin, 2026-12-01).
+      for (const p of ropeProps) {
+        const path = ropePoints(p, J);
+        ctx.strokeStyle = DEMO_COLOURS.rope;
+        ctx.lineWidth = 7;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        for (let i = 0; i < path.length; i++) {
+          const q = proj(world(path[i]!));
+          if (i) ctx.lineTo(q[0], q[1]);
+          else ctx.moveTo(q[0], q[1]);
+        }
+        ctx.stroke();
+        ctx.lineCap = "butt";
+        ctx.lineJoin = "miter";
+        ctx.lineWidth = 1.2;
+      }
+
+      // Medicine ball in blue (every load:"ball" exercise, including ball burpee via gear).
+      if (load === "ball") {
+        ctx.strokeStyle = DEMO_COLOURS.ball;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ring(mid, 0.12, "z");
+        ring(mid, 0.12, "y");
+        ctx.stroke();
+      }
+
+      // Ab wheel tire in red so it stands out (every load:"wheel" exercise shares this prop).
+      if (load === "wheel") {
+        const c: Vec = [mid[0], 0.1, mid[2]];
+        ctx.strokeStyle = DEMO_COLOURS.wheel;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ring(c, 0.09, "z");
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(212,224,234,0.85)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        line([c[0], c[1], c[2] - 0.18], [c[0], c[1], c[2] + 0.18]);
+        ctx.stroke();
+      }
 
       if (f.heart) {
         const c = f.heart.at,
@@ -232,16 +359,17 @@ export function createScene2D(canvas: HTMLCanvasElement): Scene {
   };
 }
 
-function drawProp(p: Prop, J: Joints, line: (a: Vec, b: Vec) => void) {
+function drawProp(p: Prop, J: Joints, line: (a: Vec, b: Vec) => void, d = 0) {
   if (p.kind === "box") {
     const [sx, sy, sz] = [p.size[0] / 2, p.size[1] / 2, p.size[2] / 2];
     const t = ((p.tilt ?? 0) * Math.PI) / 180,
       c = Math.cos(t),
       s = Math.sin(t);
     const o = p.follow ? anchorAt(J, p.follow) : [0, 0, 0];
+    const lift = (p.rise ?? 0) * d;
     const pt = (x: number, y: number, z: number): Vec => [
       o[0] + p.at[0] + x * c - y * s,
-      o[1] + p.at[1] + x * s + y * c,
+      o[1] + p.at[1] + lift + x * s + y * c,
       o[2] + p.at[2] + z,
     ];
     const v = [-1, 1];
@@ -260,10 +388,11 @@ function drawProp(p: Prop, J: Joints, line: (a: Vec, b: Vec) => void) {
     );
   } else if (p.kind === "pole") {
     for (const [u, v] of poleSegments(p, J)) line(u, v);
-  } else if (p.kind === "rope") {
-    const pts = ropePoints(p, J);
-    for (let i = 1; i < pts.length; i++) line(pts[i - 1]!, pts[i]!);
-  } else line(anchorAt(J, p.from), anchorAt(J, p.to));
+  } else if (p.kind === "cable") {
+    const to = anchorAt(J, p.to);
+    line(anchorAt(J, p.from), p.riseTo ? [to[0], to[1] + p.riseTo * d, to[2]] : to);
+  }
+  // band and rope props are filled separately as thick ribbons
 }
 
 const cross3 = (a: Vec, b: Vec): Vec => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];

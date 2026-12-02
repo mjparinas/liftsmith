@@ -77,4 +77,9 @@ describe("autoAction", () => {
   it("only marks it seen for a lifter with no workouts", () => {
     expect(autoAction(null, "2026-11-19", 0)).toBe("mark");
   });
+
+  it("shows a same-day release when its version changes", () => {
+    expect(autoAction("0.43.0:2026-11-30", "0.43.1:2026-11-30", 4)).toBe("show");
+    expect(autoAction("0.43.1:2026-11-30", "0.43.1:2026-11-30", 4)).toBe("none");
+  });
 });

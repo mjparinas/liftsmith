@@ -75,6 +75,8 @@ export const en: SiteText = {
       soon: "Soon",
       comingSoon: "{store}: coming soon",
       web: "iPhone app coming soon. Use it in your browser today →",
+      webSmall: "DESKTOP + MOBILE",
+      webBig: "Web browser",
     },
   },
   home: {
@@ -240,7 +242,7 @@ export const en: SiteText = {
       perYear: "a year",
       perMonth: "a month",
       priceNote: "About {perMonth} a month, or {monthly} a month",
-      trialCta: "Start my {days}-day free trial in the browser",
+      trialCta: "Try Pro free for {days} days",
       coachLead: "Coach clients?",
       coachRest: "Your clients train free, and you see their workouts, send routines and leave notes with Pro.",
       coachCta: "Liftsmith for coaches",

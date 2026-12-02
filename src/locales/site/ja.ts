@@ -82,6 +82,8 @@ export const ja: SiteText = {
       soon: "近日",
       comingSoon: "{store}：近日公開",
       web: "iPhoneアプリは近日公開です。今すぐブラウザで使えます →",
+      webSmall: "パソコン＋スマホ",
+      webBig: "Webブラウザ",
     },
   },
   home: {
@@ -250,7 +252,7 @@ export const ja: SiteText = {
       perYear: "/年",
       perMonth: "/月",
       priceNote: "月あたり約{perMonth}、または月額{monthly}",
-      trialCta: "ブラウザで{days}日間の無料体験を始める",
+      trialCta: "{days}日間無料でProを試す",
       coachLead: "クライアントを指導していますか？",
       coachRest: "クライアントは無料でトレーニングでき、Pro ならワークアウトの確認、ルーティンの送信、メモの共有ができます。",
       coachCta: "コーチ向け Liftsmith",

@@ -40,7 +40,28 @@ describe("barPlates", () => {
     expect(discs).toHaveLength(2);
     expect(discs[0]!.r).toBeGreaterThan(discs[1]!.r - 1e-9); // same size here
     expect(discs[0]!.z).toBeLessThan(discs[1]!.z); // heaviest nearer the collar
+    expect(discs[0]!.color).toBe("#2f6fdb"); // 45 lb = blue, same as the plate calculator
     expect(loadingKey(loading, "lb")).toBe("lb:0:45,45");
+  });
+
+  it("colours decorative discs like competition plates (red, blue, yellow)", () => {
+    expect(DECORATIVE.map((d) => d.color)).toEqual(["#d33b3b", "#2f6fdb", "#e7b416"]);
+  });
+
+  // Melvin, 2026-12-01: plates on the curl bar (and every sleeve) had visible gaps between them.
+  it("stacks plates flush with no gap between faces", () => {
+    const flush = (discs: readonly { z: number; w: number }[]) => {
+      for (let i = 1; i < discs.length; i++) {
+        const prevOuter = discs[i - 1]!.z + discs[i - 1]!.w / 2;
+        const nextInner = discs[i]!.z - discs[i]!.w / 2;
+        expect(nextInner).toBeCloseTo(prevOuter, 6);
+      }
+    };
+    flush(DECORATIVE);
+    flush(DECORATIVE_SMALL);
+    flush(DECORATIVE_TRAP);
+    flush(sleeveStack([45, 25, 10], "lb", 0.5));
+    flush(barDiscs(loadBar(95, 45, LB), "lb", true));
   });
 
   it("draws an empty bar as collars only (no discs)", () => {
@@ -64,8 +85,12 @@ describe("barPlates", () => {
     expect(loading.oneEnd).toBe(true);
     expect(loading.perSide).toEqual([45, 45]);
     const size = discSize(45, "lb");
-    expect(poleDiscs(loading, "lb")).toEqual([size, size]);
+    expect(poleDiscs(loading, "lb")).toEqual([
+      { r: size.r, w: size.w },
+      { r: size.r, w: size.w },
+    ]);
     expect(poleRadii(loading, "lb")).toEqual([size.r, size.r]);
+    expect(size.color).toBe("#2f6fdb");
     expect(poleDiscs({ ...loading, perSide: [] }, "lb")).toEqual([]);
   });
 

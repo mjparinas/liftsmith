@@ -235,9 +235,10 @@ export const tr: FeaturesText = {
       note: "Web: yalnızca Chrome.",
     },
     breathing: {
-      name: "Dinlenmede kutu nefesi",
-      body: "Dinlenme ekranında hazır ayarlı ya da kendi düzenine göre bir nefes rehberi.",
+      name: "Kutu nefesi",
+      body: "Araçlar’da bir nefes rehberi: kutu nefesi, hazır kalıplar veya kendi ritmin.",
     },
+
     "voice-coach": {
       name: "Sesli koç",
       body: "Antrenman sırasında, örneğin dinlenme bittiğinde sesli söyler; telefona bakmana gerek kalmaz.",
