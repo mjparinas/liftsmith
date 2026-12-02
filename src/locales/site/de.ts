@@ -95,13 +95,6 @@ export const de: SiteText = {
     cta: "Kostenlos im Browser starten",
     demosButton: "3D-Demo ausprobieren",
     checks: ["Kostenlos starten", "Keine Werbung, niemals", "Funktioniert offline", "{days} Tage Pro testen"],
-    glance: "Auf einen Blick",
-    facts: [
-      { value: "{n}", label: "Übungen mit Hinweisen" },
-      { value: "15–90", label: "Minuten pro Workout" },
-      { value: "1 Tippen", label: "pro eingetragenem Satz" },
-      { value: "0", label: "Werbung, niemals" },
-    ],
     how: {
       eyebrow: "So funktioniert’s",
       title: "Drei Schritte, dann wird nur noch trainiert",
