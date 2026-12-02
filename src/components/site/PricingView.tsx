@@ -36,18 +36,11 @@ function Mark({ value, words }: { value: PlanValue; words: { yes: string; no: st
   );
 }
 
-function List({ items }: { items: string[] }) {
+function PhoneFrame({ src, alt, sizes }: { src: string; alt: string; sizes: string }) {
   return (
-    <ul className="mt-5 flex-1 space-y-2.5">
-      {items.map((x) => (
-        <li key={x} className="flex gap-2.5">
-          <span aria-hidden className="font-bold text-good">
-            ✓
-          </span>
-          {x}
-        </li>
-      ))}
-    </ul>
+    <div className="mx-auto w-full max-w-[236px] rounded-[2rem] border border-line bg-bg p-1.5 shadow-[0_20px_48px_-22px_rgb(0_0_0/0.8)]">
+      <Screenshot src={src} alt={alt} sizes={sizes} className="h-auto w-full rounded-[1.55rem]" />
+    </div>
   );
 }
 
@@ -64,32 +57,38 @@ function CoachPlans({ lang }: { lang: SiteLang }) {
   ];
   return (
     <Section title={c.title} id="coaches">
-      <p className="leading-relaxed text-muted">{c.intro}</p>
-      <div className="mt-5 grid gap-4 md:grid-cols-3">
-        {tiers.map((x) => (
-          <section key={x.name} aria-label={x.name} className="card flex flex-col p-5">
-            <h3 className="text-lg font-semibold">{x.name}</h3>
-            <p className="mt-1 font-semibold">{x.clients}</p>
-            {x.price ? (
-              <p className="mt-3">
-                <span className="display text-3xl">{usd(lang, x.price.annual)}</span> <span className="text-muted">{card.perYear}</span>
-                <span className="mt-0.5 block text-sm text-muted">{fill(c.orMonthly, { monthly: usd(lang, x.price.monthly) })}</span>
-              </p>
-            ) : (
-              <p className="mt-3 text-muted">{c.inPro}</p>
-            )}
-          </section>
-        ))}
+      <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_236px]">
+        <div className="flex flex-col">
+          <p className="leading-relaxed text-muted">{c.intro}</p>
+          <div className="mt-5 grid gap-4 sm:grid-cols-3">
+            {tiers.map((x) => (
+              <section key={x.name} aria-label={x.name} className="card flex flex-col p-5">
+                <h3 className="text-lg font-semibold">{x.name}</h3>
+                <p className="mt-1 font-semibold">{x.clients}</p>
+                {x.price ? (
+                  <p className="mt-3">
+                    <span className="display text-3xl lg:text-2xl">{usd(lang, x.price.annual)}</span>{" "}
+                    <span className="text-muted">{card.perYear}</span>
+                    <span className="mt-0.5 block text-sm text-muted">{fill(c.orMonthly, { monthly: usd(lang, x.price.monthly) })}</span>
+                  </p>
+                ) : (
+                  <p className="mt-3 text-muted">{c.inPro}</p>
+                )}
+              </section>
+            ))}
+          </div>
+          <p className="mt-4 text-sm text-muted">{fill(c.free, vars)}</p>
+          <Link
+            href={localPath(lang, "/coaches/")}
+            prefetch={false}
+            data-cta="pricing-coaches"
+            className="mt-3 self-start font-semibold text-accent underline"
+          >
+            {c.cta}
+          </Link>
+        </div>
+        <PhoneFrame src="/articles/app/coaching.webp" alt={c.alt} sizes="(min-width: 1024px) 236px, 236px" />
       </div>
-      <p className="mt-4 text-sm text-muted">{fill(c.free, vars)}</p>
-      <Link
-        href={localPath(lang, "/coaches/")}
-        prefetch={false}
-        data-cta="pricing-coaches"
-        className="mt-3 self-start font-semibold text-accent underline"
-      >
-        {c.cta}
-      </Link>
     </Section>
   );
 }
@@ -108,6 +107,11 @@ export function PricingView({ lang }: { lang: SiteLang }) {
     no: p.notIncluded,
     labels: { Never: plans.never, "Annual plan": plans.annualPlan, "Once a week": plans.onceAWeek },
   };
+  const proShots = [
+    { src: "/screens/today.webp", label: plans.pro[3]!, alt: t.home.features.items[0]?.alt ?? t.hero.alt },
+    { src: "/screens/recovery.webp", label: plans.pro[4]!, alt: t.home.features.items[3]?.alt ?? plans.pro[4]! },
+    { src: "/screens/progress.webp", label: plans.pro[5]!, alt: t.home.features.items[4]?.alt ?? plans.pro[5]! },
+  ];
   const pageUrl = `${SITE_URL}${localPath(lang, "/pricing/")}`;
   const app = appJsonLd({ url: pageUrl, description: fill(p.description, vars), lang, offers: appOffers(pageUrl, true) });
   return (
@@ -165,23 +169,24 @@ export function PricingView({ lang }: { lang: SiteLang }) {
       </div>
 
       <div className="mt-10 flex flex-col gap-10">
-        <section
-          aria-labelledby="pro-proof"
-          className="card grid items-center gap-6 p-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,14rem)] sm:p-8"
-        >
-          <div>
-            <h2 id="pro-proof" className="text-2xl font-bold tracking-tight">
-              {p.proof}
-            </h2>
-            <p className="mt-2 text-muted">{p.proofCaption}</p>
-            <List items={plans.pro.slice(3)} />
+        <section aria-labelledby="pro-proof" className="scroll-mt-20">
+          <h2 id="pro-proof" className="text-2xl font-bold tracking-tight">
+            {p.proof}
+          </h2>
+          <p className="mt-2 max-w-prose text-muted">{p.proofCaption}</p>
+          <div className="mt-6 grid gap-8 sm:grid-cols-3 sm:gap-6">
+            {proShots.map((shot) => (
+              <figure key={shot.src} className="flex flex-col items-center">
+                <PhoneFrame src={shot.src} alt={shot.alt} sizes="(min-width: 640px) 236px, 236px" />
+                <figcaption className="mt-3.5 flex w-full max-w-[236px] items-start gap-2 text-sm leading-snug font-medium text-ink">
+                  <span aria-hidden className="font-bold text-good">
+                    ✓
+                  </span>
+                  <span>{shot.label}</span>
+                </figcaption>
+              </figure>
+            ))}
           </div>
-          <Screenshot
-            src="/screens/today.webp"
-            alt={t.hero.alt}
-            sizes="(min-width: 640px) 224px, 176px"
-            className="mx-auto w-44 rounded-xl border border-line sm:w-full"
-          />
         </section>
 
         <Section title={p.compare} id="compare">

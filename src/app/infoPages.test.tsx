@@ -123,6 +123,17 @@ describe("info pages", () => {
     expect(document.querySelector('[data-cta="pricing-page-pro"]')?.getAttribute("href")).toMatch(/^\/app\/?#\/pro\/pricing$/);
     expect(screen.getByRole("row", { name: /Adaptive workouts from your gym, time and recovery/ })).toHaveTextContent("Once a week");
     expect(within(screen.getByRole("main")).getByRole("link", { name: "For coaches" })).toHaveAttribute("href", "#coaches");
+    const shots = [...document.querySelectorAll("main img")].map((img) => ({
+      src: img.getAttribute("src"),
+      alt: img.getAttribute("alt"),
+    }));
+    expect(shots.map((s) => s.src)).toEqual([
+      "/screens/today.webp",
+      "/screens/recovery.webp",
+      "/screens/progress.webp",
+      "/articles/app/coaching.webp",
+    ]);
+    for (const s of shots) expect(s.alt?.trim().length).toBeGreaterThan(0);
   });
 
   it("lists what's new newest first, one entry per day", () => {

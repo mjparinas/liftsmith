@@ -186,6 +186,7 @@ export interface SiteText {
       orMonthly: string;
       free: string;
       cta: string;
+      alt: string;
     };
   };
   /** The page for coaches (/coaches/, CoachesView): trainer mode, what clients share, and what it costs. */

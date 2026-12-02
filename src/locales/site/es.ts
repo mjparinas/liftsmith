@@ -337,6 +337,7 @@ export const es: SiteText = {
       orMonthly: "o {monthly} al mes",
       free: "Tus clientes siempre entrenan gratis. Los entrenadores de secundaria que confirman un correo del centro tienen Pro gratis. Con Coach y Coach Plus {name} no se queda nada de lo que te pagan tus clientes de entrenamiento personal (un 2 % con Pro).",
       cta: "Liftsmith para entrenadores",
+      alt: "La pantalla de entrenamiento personal: lista de clientes, mensajes, agenda, seguimientos, programas y un código de invitación",
     },
   },
   faqs: [
