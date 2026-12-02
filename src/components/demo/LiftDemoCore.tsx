@@ -71,8 +71,8 @@ export interface LiftDemoProps {
   /** Gym unit paired with `loading`. */
   unit?: Unit | null;
   /**
-   * Surface style for the 3D figure: cyan hologram (default), opaque lit skin (`matte`), or translucent
-   * flesh over the hologram wire (`hybrid`). Used by the lab skin preview; the live site stays on holo.
+   * Surface style for the 3D figure: translucent flesh over the hologram wire (`hybrid`, the default),
+   * opaque lit skin (`matte`), or the cyan hologram (`holo`).
    */
   skin?: DemoSkin;
   className?: string;
