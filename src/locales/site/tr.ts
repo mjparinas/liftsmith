@@ -283,7 +283,7 @@ export const tr: SiteText = {
       perYear: "yıllık",
       perMonth: "aylık",
       priceNote: "Ayda yaklaşık {perMonth} ya da aylık planla ayda {monthly}",
-      trialCta: "Tarayıcıda {days} günlük ücretsiz denememi başlat",
+      trialCta: "{days} gün Pro'yu ücretsiz dene",
       coachLead: "Danışanlarına koçluk mu yapıyorsun?",
       coachRest: "Danışanların ücretsiz antrenman yapar; sen Pro ile antrenmanlarını görür, program gönderir ve not bırakırsın.",
       coachCta: "Koçlar için Liftsmith",
