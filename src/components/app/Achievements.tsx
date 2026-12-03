@@ -40,7 +40,7 @@ import { Avatar } from "./AvatarFace";
 import { Icon, type IconName } from "./icons";
 import { MasteryList } from "./Mastery";
 import { MonthCard } from "./MonthChallenge";
-import { go, useRoute } from "./router";
+import { useRoute } from "./router";
 import { SeasonCard } from "./SeasonCard";
 import { ShareSheet, useShareContext } from "./ShareSheet";
 import { HUE } from "./theme";
@@ -154,18 +154,7 @@ export function AchievementRow({ a, onShare, lit }: { a: Achievement; onShare?: 
           )}
         </div>
         <p className="truncate text-sm text-muted">{a.next ? a.next.detail : a.detail}</p>
-        {!a.hidden &&
-          themesForBadge(a.id).map(({ tier, theme }) => (
-            <p key={theme.id} className="text-xs" style={{ color: TIER_COLOUR[tier] }}>
-              {t("awards.unlocksTheme", { tier: TIER_LABEL[tier], theme: theme.name })}
-            </p>
-          ))}
-        {!a.hidden &&
-          skinsForBadge(a.id).map(({ tier, skin }) => (
-            <p key={skin.id} className="text-xs" style={{ color: TIER_COLOUR[tier] }}>
-              {t("awards.unlocksSkin", { tier: TIER_LABEL[tier], skin: skin.name })}
-            </p>
-          ))}
+        {nextUnlockLines(a)}
         {!a.hidden && (
           <div className="mt-1.5 flex items-center gap-2">
             <div className="flex-1">
@@ -225,6 +214,30 @@ export function StreakCard({ g }: { g: Game }) {
       </p>
       <p className="mt-1 text-xs text-faint">{t("awards.best", { count: s.best })}</p>
     </div>
+  );
+}
+
+/** Theme / skin teasers only for the next tier — later unlocks wait until they're next. */
+function nextUnlockLines(a: Achievement) {
+  if (a.hidden || !a.next) return null;
+  const tier = a.next.tier;
+  return (
+    <>
+      {themesForBadge(a.id)
+        .filter((x) => x.tier === tier)
+        .map(({ theme }) => (
+          <p key={theme.id} className="text-xs" style={{ color: TIER_COLOUR[tier] }}>
+            {t("awards.unlocksTheme", { tier: TIER_LABEL[tier], theme: theme.name })}
+          </p>
+        ))}
+      {skinsForBadge(a.id)
+        .filter((x) => x.tier === tier)
+        .map(({ skin }) => (
+          <p key={skin.id} className="text-xs" style={{ color: TIER_COLOUR[tier] }}>
+            {t("awards.unlocksSkin", { tier: TIER_LABEL[tier], skin: skin.name })}
+          </p>
+        ))}
+    </>
   );
 }
 
@@ -451,18 +464,12 @@ function Locker({ g }: { g: Game }) {
   );
 }
 
-const FILTERS: ("next" | "all" | "earned" | Category)[] = [
-  "next",
-  "all",
-  "earned",
-  "consistency",
-  "strength",
-  "volume",
-  "records",
-  "explore",
-  "smart",
-  "secret",
-];
+/** Views always on the first row; categories sit behind Browse by. */
+const VIEWS = ["next", "all", "earned"] as const;
+type View = (typeof VIEWS)[number];
+const CATEGORIES: readonly Category[] = ["consistency", "strength", "volume", "records", "explore", "smart", "secret"];
+type Filter = View | Category;
+const isCategory = (f: Filter): f is Category => (CATEGORIES as readonly string[]).includes(f);
 
 /**
  * `#/achievements/<id>` (Today's "Almost there" row) scrolls to that badge and lights its row for a moment.
@@ -492,11 +499,21 @@ export function Achievements() {
   const g = useGame();
   const { arg } = useRoute();
   // Highlights (earned plus the closest few) keeps the screen short; a link to one badge opens on All so it's there.
-  const [filter, setFilter] = useState<(typeof FILTERS)[number]>(arg ? "all" : "next");
+  const [filter, setFilter] = useState<Filter>(arg ? "all" : "next");
+  // Categories stay behind Browse by until the lifter opens them (or lands on a category).
+  const [browseOpen, setBrowseOpen] = useState(false);
   const quests = useUnlocked("quests");
   const seasons = useUnlocked("seasons");
   const more = useUnlocked("more");
   const focus = useFocusBadge();
+  const pickView = (v: View) => {
+    setFilter(v);
+    setBrowseOpen(false);
+  };
+  const pickCategory = (c: Category) => {
+    setFilter(c);
+    setBrowseOpen(true);
+  };
   const list = g.achievements.filter((a) =>
     filter === "all" || filter === "next" ? true : filter === "earned" ? a.level > 0 : a.category === filter,
   );
@@ -512,14 +529,12 @@ export function Achievements() {
   const shared = g.achievements.find((a) => a.tier && sharing === `badge-${a.id}-${a.tier}`);
   const shareItems =
     sharing === "level" ? [levelShare(g, stats.sessions.length, ctx)] : shared?.tier ? [badgeShare(shared, shared.tier, ctx)] : [];
+  const showBrowse = browseOpen || isCategory(filter);
   return (
     // Desktop layout: the level card runs across, the rest flows into two columns (.desk-cols).
     <div className="desk-cols pb-2">
-      <ScreenHeader
-        className="desk-span"
-        back={{ label: `‹ ${t("progress.title")}`, onClick: () => go("stats") }}
-        title={t("awards.title")}
-      />
+      {/* Peer tab: no Progress back link — the tab bar / sidebar is the way in and out (Friends pattern). */}
+      <ScreenHeader className="desk-span" title={t("awards.title")} />
       <ShareSheet open={!!shareItems.length} onClose={() => setSharing(null)} items={shareItems} />
       <div className="card-tint desk-span mt-4 p-4" style={{ "--tint": HUE.violet } as CSSProperties}>
         <div className="flex items-center justify-between gap-2">
@@ -580,19 +595,30 @@ export function Achievements() {
         <StreakCard g={g} />
       </Section>
       <Section title={t("awards.badges")} info="badges">
-        {/* Wrap rather than squeeze long category names. */}
-        <div className="-mx-1 mb-3 flex flex-wrap gap-2 px-1 pb-1">
-          {FILTERS.map((f) => (
-            <Chip key={f} active={filter === f} onClick={() => setFilter(f)}>
-              {f === "next"
-                ? t("awards.highlights")
-                : f === "all"
-                  ? t("awards.all")
-                  : f === "earned"
-                    ? t("awards.earned")
-                    : CATEGORY_LABEL[f]}
+        {/* Highlights / All / Earned first; categories behind Browse by so a phone isn't three rows of chips. */}
+        <div className="-mx-1 mb-3 space-y-2 px-1 pb-1">
+          <div className="flex flex-wrap gap-2" role="group" aria-label={t("awards.views")}>
+            {VIEWS.map((f) => (
+              <Chip key={f} active={filter === f} onClick={() => pickView(f)}>
+                {f === "next" ? t("awards.highlights") : f === "all" ? t("awards.all") : t("awards.earned")}
+              </Chip>
+            ))}
+            <Chip
+              active={showBrowse}
+              onClick={() => (showBrowse && !isCategory(filter) ? setBrowseOpen(false) : setBrowseOpen(true))}
+            >
+              {t("awards.browse")}
             </Chip>
-          ))}
+          </div>
+          {showBrowse && (
+            <div className="flex flex-wrap gap-2" role="group" aria-label={t("awards.browse")}>
+              {CATEGORIES.map((c) => (
+                <Chip key={c} active={filter === c} onClick={() => pickCategory(c)}>
+                  {CATEGORY_LABEL[c]}
+                </Chip>
+              ))}
+            </div>
+          )}
         </div>
         <ul className="card divide-y divide-line">
           {sorted
@@ -609,7 +635,7 @@ export function Achievements() {
             <li>
               <button
                 type="button"
-                onClick={() => setFilter("secret")}
+                onClick={() => pickCategory("secret")}
                 className="press flex w-full items-center gap-3 px-4 py-3 text-left"
               >
                 <Badge a={{ icon: "❔", tier: null, hidden: true, name: "" }} />
@@ -624,7 +650,7 @@ export function Achievements() {
             <li>
               <button
                 type="button"
-                onClick={() => setFilter("all")}
+                onClick={() => pickView("all")}
                 className="press flex min-h-11 w-full items-center justify-between gap-3 px-4 py-3 text-left font-medium text-accent"
               >
                 {t("awards.showAll", { total: g.badges.total })}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T22:30:00Z",
+  "generatedAt": "2026-12-03T00:47:00Z",
   "title": "Design System: Liftsmith",
   "extensions": {
     "colorMeta": {
@@ -50,90 +50,105 @@
         "role": "primary",
         "displayName": "Trust Cobalt",
         "canonical": "#4c8dff",
+        "cssVar": "--color-accent",
         "tonalRamp": ["#06122a", "#0a2a5c", "#1d4fc4", "#2f6fdb", "#4c8dff", "#5b9cff", "#7fb0ff", "#c5dbff"]
       },
       "primary-light": {
         "role": "primary",
         "displayName": "Trust Cobalt (Light)",
         "canonical": "#1d4fc4",
+        "cssVar": "--color-accent (light theme)",
         "tonalRamp": ["#06122a", "#0a2a5c", "#143a9a", "#1d4fc4", "#2f6fdb", "#4c8dff", "#7fb0ff", "#c5dbff"]
       },
       "accent-2": {
         "role": "secondary",
         "displayName": "Accent Violet Soft",
         "canonical": "#8b7bff",
+        "cssVar": "--color-accent-2",
         "tonalRamp": ["#2a1f6b", "#3a2a9a", "#4a3fc9", "#5f3fc4", "#8b7bff", "#a78bfa", "#c9b8ff", "#ebe4ff"]
       },
       "accent-ink": {
         "role": "neutral",
         "displayName": "Accent Ink",
         "canonical": "#06122a",
+        "cssVar": "--color-accent-ink",
         "tonalRamp": ["#02060e", "#06122a", "#0a1a3a", "#102448", "#1d4fc4", "#4c8dff", "#94a1b2", "#eef2f7"]
       },
       "btn-ink": {
         "role": "neutral",
         "displayName": "Button Ink",
         "canonical": "#06122a",
+        "cssVar": "--btn-ink (dark); #ffffff on light",
         "tonalRamp": ["#02060e", "#06122a", "#0a1a3a", "#102448", "#1d4fc4", "#4c8dff", "#94a1b2", "#eef2f7"]
       },
       "forge-violet": {
         "role": "secondary",
         "displayName": "Forge Violet",
         "canonical": "#a78bfa",
+        "cssVar": "--color-violet",
         "tonalRamp": ["#2a1f6b", "#3d2a8a", "#5f3fc4", "#7a5ce0", "#a78bfa", "#c9b8ff", "#ddd3ff", "#f3efff"]
       },
       "rest-cyan": {
         "role": "secondary",
         "displayName": "Rest Cyan",
         "canonical": "#38d6e8",
+        "cssVar": "--color-cyan",
         "tonalRamp": ["#0b3a42", "#0b6f80", "#1299ad", "#38d6e8", "#5cc8ff", "#7fdff0", "#b6f0f8", "#e5fafc"]
       },
       "ember": {
         "role": "secondary",
         "displayName": "Ember",
         "canonical": "#ff8a3d",
+        "cssVar": "--color-ember",
         "tonalRamp": ["#4a1f00", "#b24a00", "#d96512", "#ff8a3d", "#ff9f5c", "#ffb88a", "#ffd4b8", "#fff0e6"]
       },
       "done-mint": {
         "role": "secondary",
         "displayName": "Done Mint",
         "canonical": "#34d399",
+        "cssVar": "--color-mint / --color-good",
         "tonalRamp": ["#0a3a2a", "#0a7350", "#12a06e", "#34d399", "#5ee0b0", "#8aebc8", "#c4f5e3", "#e8fbf4"]
       },
       "warn": {
         "role": "tertiary",
         "displayName": "Warn Amber",
         "canonical": "#f5b544",
+        "cssVar": "--color-warn",
         "tonalRamp": ["#4a3200", "#8a5100", "#b36b00", "#f5b544", "#f7c56a", "#fad690", "#fce8c0", "#fff8ea"]
       },
       "bad": {
         "role": "tertiary",
         "displayName": "Bad Coral",
         "canonical": "#f0605d",
+        "cssVar": "--color-bad",
         "tonalRamp": ["#4a1010", "#a82222", "#c4262b", "#f0605d", "#f47f7c", "#f8a5a3", "#fcd0cf", "#ffecec"]
       },
       "gold": {
         "role": "tertiary",
         "displayName": "Gold",
         "canonical": "#f2c14e",
+        "cssVar": "--color-gold / --tier-gold",
         "tonalRamp": ["#3a2e00", "#775600", "#a88400", "#f2c14e", "#f5ce70", "#f8db96", "#fcecc4", "#fff9e8"]
       },
       "grad-a": {
         "role": "primary",
         "displayName": "Gradient Start",
         "canonical": "#5b9cff",
+        "cssVar": "--grad-a",
         "tonalRamp": ["#0a2a5c", "#1d4fc4", "#2f6fdb", "#4c8dff", "#5b9cff", "#7fb0ff", "#a8c9ff", "#d6e6ff"]
       },
       "grad-b": {
         "role": "primary",
         "displayName": "Gradient Mid",
         "canonical": "#7f8bff",
+        "cssVar": "--grad-b",
         "tonalRamp": ["#2a1f6b", "#3a45c8", "#5a3dc6", "#7f8bff", "#9b86ff", "#b3a6ff", "#d0c8ff", "#ebe6ff"]
       },
       "grad-c": {
         "role": "primary",
         "displayName": "Gradient End",
         "canonical": "#9b86ff",
+        "cssVar": "--grad-c",
         "tonalRamp": ["#2a1f6b", "#5a3dc6", "#7f8bff", "#9b86ff", "#b3a6ff", "#c9b8ff", "#ddd3ff", "#f3efff"]
       },
       "light-bg": {
@@ -168,72 +183,158 @@
       }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Weights, reps, timers — extrabold tabular figures." },
-      "screen-title": { "displayName": "Screen title", "purpose": "Every screen h1 via ScreenHeader." },
-      "sheet-title": { "displayName": "Sheet title", "purpose": "Sheets and dialogs." },
-      "card-title": { "displayName": "Card title", "purpose": "In-card headings." },
-      "body": { "displayName": "Body", "purpose": "Default UI copy; rem-based for a11y scaling." },
-      "label": { "displayName": "Section label", "purpose": "Small-caps muted labels above card groups." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "Weights, reps, timers — .display / .num tabular extrabold (-0.03em).",
+        "source": "globals.css .display"
+      },
+      "screen-title": {
+        "displayName": "Screen title",
+        "purpose": "Every screen h1 via ScreenHeader / SCREEN_TITLE (1.75rem / 800).",
+        "source": "src/components/titles.ts"
+      },
+      "sheet-title": {
+        "displayName": "Sheet title",
+        "purpose": "Sheets and dialogs via SHEET_TITLE (1.25rem / 800).",
+        "source": "src/components/titles.ts"
+      },
+      "card-title": {
+        "displayName": "Card title",
+        "purpose": "In-card headings via CARD_TITLE (1.125rem / 700).",
+        "source": "src/components/titles.ts"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default UI copy; rem-based for a11y text scaling.",
+        "source": "--font-sans"
+      },
+      "label": {
+        "displayName": "Section label",
+        "purpose": "Small-caps muted labels via SECTION_LABEL / Section.",
+        "source": "src/components/titles.ts"
+      }
     },
     "shadows": [
       {
         "name": "card-lift",
         "value": "inset 0 1px 0 var(--sheen-edge), 0 8px 24px -16px var(--shadow)",
-        "purpose": "Default raised glass card."
+        "purpose": "Default raised glass .card."
       },
       {
         "name": "card-tint-lift",
-        "value": "inset 0 1px 0 var(--sheen-edge), 0 12px 32px -18px color-mix(in srgb, var(--tint) 50%, transparent)",
-        "purpose": "Hero / tinted cards."
+        "value": "inset 0 1px 0 var(--sheen-edge), 0 12px 32px -18px color-mix(in srgb, var(--tint, var(--color-accent)) 50%, transparent)",
+        "purpose": "Hero / tinted .card-tint (set --tint)."
       },
       {
         "name": "primary-glow",
         "value": "inset 0 1px 0 rgb(255 255 255 / 0.35), 0 10px 28px -10px color-mix(in srgb, var(--grad-a) 65%, transparent)",
-        "purpose": "Primary gradient button."
-      },
-      {
-        "name": "toast-float",
-        "value": "0 8px 24px var(--shadow)",
-        "purpose": "Transient toasts."
+        "purpose": "Primary gradient .btn-primary."
       },
       {
         "name": "primary-glow-pressed",
         "value": "inset 0 1px 0 rgb(255 255 255 / 0.25), 0 4px 14px -8px color-mix(in srgb, var(--grad-a) 60%, transparent)",
         "purpose": "Primary button while pressed."
+      },
+      {
+        "name": "toast-float",
+        "value": "0 8px 24px var(--shadow)",
+        "purpose": "Transient .toast pills."
+      },
+      {
+        "name": "aurora-glow",
+        "value": "radial-gradient(60% 70% at 15% 0%, var(--glow-a), transparent 70%), radial-gradient(50% 60% at 95% 5%, var(--glow-b), transparent 70%)",
+        "purpose": "Screen-top .aurora wash (not a box-shadow)."
+      },
+      {
+        "name": "picked-row",
+        "value": "inset 4px 0 0 var(--color-accent)",
+        "purpose": "Selected list row (.picked-row) with accent wash."
+      },
+      {
+        "name": "chip-active-ring",
+        "value": "0 0 0 3px rgb(76 141 255 / 0.12)",
+        "purpose": "Active filter chip without a hue override."
+      },
+      {
+        "name": "tab-active-glow",
+        "value": "0 0 18px -4px rgb(76 141 255 / 0.6)",
+        "purpose": "Active tab icon pill on the phone tab bar."
       }
     ],
     "motion": [
       {
         "name": "ease-bounce",
-        "value": "cubic-bezier(0.34, 1.56, 0.64, 1) (linear() spring where supported)",
-        "purpose": "Press release spring; real linear() spring where supported."
+        "value": "linear(0, 0.13 4%, 0.5 10%, 0.92 17%, 1.1 23%, 1.14 27%, 1.11 32%, 1.02 41%, 0.98 48%, 0.975 53%, 0.99 62%, 1.005 72%, 1) where supported; else cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "purpose": "Press release + switch thumb spring (--ease-bounce)."
       },
       {
         "name": "ease-spring",
         "value": "cubic-bezier(0.34, 1.56, 0.64, 1)",
-        "purpose": "Spring curve for burst / pop keyframes (--animate-bump 700ms)."
+        "purpose": "Pop / nudge / bump overshoot (--ease-spring)."
       },
       {
         "name": "ease-out-expo",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Rise / burst entrances."
+        "purpose": "Rise / burst / plate-off entrances (--ease-out-expo)."
       },
       {
         "name": "press",
-        "value": "transform 70ms ease-out in, 460ms bounce out",
-        "purpose": "Tactile squash on press; primary stretches."
+        "value": "transform 70ms ease-out in, 460ms var(--ease-bounce) out; primary scale(1.02, 0.9); card scale(0.98)",
+        "purpose": "Tactile .press squash; never mid-set decoration."
       },
       {
         "name": "rise",
-        "value": "rise 360ms var(--ease-out-expo)",
-        "purpose": "List stagger entrances (never mid-set)."
+        "value": "rise 360ms var(--ease-out-expo) both; stagger delays 40–240ms",
+        "purpose": "List entrances (.stagger); never during a set."
+      },
+      {
+        "name": "pop",
+        "value": "pop 380ms var(--ease-spring)",
+        "purpose": "Short attention pop (--animate-pop)."
+      },
+      {
+        "name": "fade",
+        "value": "fade 220ms ease-out both",
+        "purpose": "Screen fade-in (--animate-fade)."
+      },
+      {
+        "name": "nudge",
+        "value": "nudge 260ms var(--ease-spring)",
+        "purpose": "Changed number bump (--animate-nudge)."
+      },
+      {
+        "name": "burst",
+        "value": "burst 520ms var(--ease-out-expo) forwards",
+        "purpose": "Log-set / crate particle burst (--animate-burst)."
+      },
+      {
+        "name": "spring-in",
+        "value": "spring-in 620ms var(--ease-bounce) both",
+        "purpose": "Empty states and mascot entrance (--animate-spring-in)."
+      },
+      {
+        "name": "shimmer",
+        "value": "shimmer 2.8s linear infinite",
+        "purpose": "Skeleton placeholders (--animate-shimmer)."
+      },
+      {
+        "name": "beat",
+        "value": "beat 1s ease-in-out infinite",
+        "purpose": "Live heart-rate pulse (--animate-beat)."
+      },
+      {
+        "name": "plate",
+        "value": "plate-off 700ms expo 250ms delay; plate-on 520ms bounce",
+        "purpose": "Rest-card plate memory swap."
       }
     ],
     "breakpoints": [
-      { "name": "phone", "value": "360px" },
-      { "name": "desktop-layout", "value": "wide window + pointer (data-layout=desktop)" },
-      { "name": "desk-btn-max", "value": "25rem" },
-      { "name": "desk-col-max", "value": "42rem" }
+      { "name": "phone", "value": "360px (a11y keyboard run floor)" },
+      { "name": "desktop-layout", "value": "wide window + pointer → data-layout=desktop (desk: variant)" },
+      { "name": "desk-btn-max", "value": "25rem (.side-page .btn.w-full / .desk-fit)" },
+      { "name": "desk-col-max", "value": "42rem (.desk-col)" },
+      { "name": "desk-cols", "value": "column-count: 2; gap 1.5rem (.desk-cols)" },
+      { "name": "nav-clearance", "value": "padding-bottom: calc(var(--nav-h) + 1.5rem) (.clear-nav)" }
     ]
   },
   "components": [
@@ -241,65 +342,81 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "One primary per screen — blue→violet gradient with dark ink.",
+      "description": "One primary per screen — blue→violet gradient with dark ink (white on light).",
       "html": "<button class=\"ds-btn-primary\" type=\"button\">Start workout</button>",
-      "css": ".ds-btn-primary { font-family: Inter, Roboto, system-ui, sans-serif; font-weight: 600; font-size: 1rem; padding: 12px 20px; border: none; border-radius: 1rem; cursor: pointer; color: #06122a; background: linear-gradient(135deg, #5b9cff 0%, #7f8bff 55%, #9b86ff 100%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 10px 28px -10px rgb(91 156 255 / 0.65); transition: transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 200ms ease; } .ds-btn-primary:hover { filter: brightness(1.04); } .ds-btn-primary:active { transform: scale(1.02, 0.9); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 4px 14px -8px rgb(91 156 255 / 0.6); } .ds-btn-primary:focus-visible { outline: 3px solid #4c8dff; outline-offset: 2px; }"
+      "css": ".ds-btn-primary { font-family: Inter, Roboto, system-ui, sans-serif; font-weight: 600; font-size: 1rem; padding: 12px 20px; border: none; border-radius: 1rem; cursor: pointer; color: var(--btn-ink, #06122a); background: linear-gradient(135deg, var(--grad-a, #5b9cff) 0%, var(--grad-b, #7f8bff) 55%, var(--grad-c, #9b86ff) 100%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 10px 28px -10px color-mix(in srgb, var(--grad-a, #5b9cff) 65%, transparent); transition: transform 460ms var(--ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1)), box-shadow 200ms ease; } .ds-btn-primary:hover { filter: brightness(1.04); } .ds-btn-primary:active { transform: scale(1.02, 0.9); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 4px 14px -8px color-mix(in srgb, var(--grad-a, #5b9cff) 60%, transparent); } .ds-btn-primary:focus-visible { outline: 3px solid var(--color-accent, #4c8dff); outline-offset: 2px; }"
     },
     {
       "name": "Ghost Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Secondary raised control with hairline border.",
+      "description": "Secondary raised control with hairline border (Button kind=ghost).",
       "html": "<button class=\"ds-btn-ghost\" type=\"button\">Swap exercise</button>",
-      "css": ".ds-btn-ghost { font-family: Inter, Roboto, system-ui, sans-serif; font-weight: 600; font-size: 1rem; padding: 12px 20px; border-radius: 1rem; cursor: pointer; color: #eef2f7; background: #18202b; border: 1px solid #232d3a; transition: border-color 150ms ease, transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1); } .ds-btn-ghost:hover { border-color: rgb(76 141 255 / 0.4); } .ds-btn-ghost:active { transform: scale(0.95); } .ds-btn-ghost:focus-visible { outline: 3px solid #4c8dff; outline-offset: 2px; }"
+      "css": ".ds-btn-ghost { font-family: Inter, Roboto, system-ui, sans-serif; font-weight: 600; font-size: 1rem; padding: 12px 20px; border-radius: 1rem; cursor: pointer; color: var(--color-ink, #eef2f7); background: var(--color-raised, #18202b); border: 1px solid var(--color-line, #232d3a); transition: border-color 150ms ease, transform 460ms var(--ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1)); } .ds-btn-ghost:hover { border-color: color-mix(in srgb, var(--color-accent, #4c8dff) 40%, transparent); } .ds-btn-ghost:active { transform: scale(0.95); } .ds-btn-ghost:focus-visible { outline: 3px solid var(--color-accent, #4c8dff); outline-offset: 2px; }"
     },
     {
       "name": "Card",
       "kind": "card",
       "refersTo": "card",
-      "description": "Raised glass tile — hairline, top sheen, soft lift.",
+      "description": "Raised glass tile — hairline, top sheen, soft lift (.card).",
       "html": "<article class=\"ds-card\"><h3 class=\"ds-card-title\">Today's workout</h3><p class=\"ds-card-body\">Push · 48 min · plates matched to your gym</p></article>",
-      "css": ".ds-card { background: linear-gradient(180deg, rgb(255 255 255 / 0.03), transparent 40%), #10151d; border: 1px solid #232d3a; border-radius: 20px; padding: 16px; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 8px 24px -16px rgb(0 0 0 / 0.6); color: #eef2f7; font-family: Inter, Roboto, system-ui, sans-serif; } .ds-card-title { margin: 0 0 6px; font-size: 1.125rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.375; } .ds-card-body { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: #94a1b2; }"
+      "css": ".ds-card { background: linear-gradient(180deg, var(--sheen, rgb(255 255 255 / 0.03)), transparent 40%), var(--color-surface, #10151d); border: 1px solid var(--color-line, #232d3a); border-radius: 20px; padding: 16px; box-shadow: inset 0 1px 0 var(--sheen-edge, rgb(255 255 255 / 0.05)), 0 8px 24px -16px var(--shadow, rgb(0 0 0 / 0.6)); color: var(--color-ink, #eef2f7); font-family: Inter, Roboto, system-ui, sans-serif; } .ds-card-title { margin: 0 0 6px; font-size: 1.125rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.375; } .ds-card-body { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: var(--color-muted, #94a1b2); }"
+    },
+    {
+      "name": "Tinted Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Hero card with --tint hue wash (.card-tint) — level, readiness, season.",
+      "html": "<article class=\"ds-card-tint\" style=\"--tint:#a78bfa\"><p class=\"ds-card-kicker\">Level 12 · Builder</p><p class=\"ds-card-body\">240 XP to Level 13</p></article>",
+      "css": ".ds-card-tint { --tint: var(--color-accent, #4c8dff); background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--tint) 18%, transparent), transparent 60%), linear-gradient(180deg, var(--sheen, rgb(255 255 255 / 0.03)), transparent 40%), var(--color-surface, #10151d); border: 1px solid color-mix(in srgb, var(--tint) 28%, var(--color-line, #232d3a)); border-radius: 20px; padding: 16px; box-shadow: inset 0 1px 0 var(--sheen-edge, rgb(255 255 255 / 0.05)), 0 12px 32px -18px color-mix(in srgb, var(--tint) 50%, transparent); color: var(--color-ink, #eef2f7); font-family: Inter, Roboto, system-ui, sans-serif; } .ds-card-kicker { margin: 0 0 6px; font-weight: 700; } .ds-card-body { margin: 0; font-size: 0.875rem; color: var(--color-muted, #94a1b2); }"
     },
     {
       "name": "Pick Chip",
       "kind": "chip",
       "refersTo": "chip",
-      "description": "Filter / feel chip; selected state adds accent wash and tick cue.",
-      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" type=\"button\">Okay</button><button class=\"ds-chip ds-chip-active\" type=\"button\"><span class=\"ds-chip-tick\" aria-hidden=\"true\"></span>Great</button></div>",
-      "css": ".ds-chips { display: flex; gap: 8px; font-family: Inter, Roboto, system-ui, sans-serif; } .ds-chip { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid #232d3a; background: #18202b; color: #eef2f7; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background 150ms ease, border-color 150ms ease; } .ds-chip:hover { border-color: rgb(76 141 255 / 0.4); } .ds-chip:focus-visible { outline: 3px solid #4c8dff; outline-offset: 2px; } .ds-chip-active { background: color-mix(in srgb, #4c8dff 22%, transparent); border-color: #4c8dff; } .ds-chip-tick { width: 8px; height: 8px; border-radius: 999px; background: #4c8dff; box-shadow: inset 0 0 0 1.5px #06122a; }"
+      "description": "Filter / feel chip; active adds accent wash, soft ring, and a check (not colour alone).",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" type=\"button\">Okay</button><button class=\"ds-chip ds-chip-active\" type=\"button\" aria-pressed=\"true\"><svg class=\"ds-chip-check\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M5 12l5 5L20 7\"/></svg>Great</button></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 8px; font-family: Inter, Roboto, system-ui, sans-serif; } .ds-chip { display: inline-flex; align-items: center; gap: 4px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--color-line, #232d3a); background: var(--color-surface, #10151d); color: var(--color-muted, #94a1b2); font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: background 150ms ease, border-color 150ms ease, transform 460ms var(--ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1)); } .ds-chip:hover { border-color: color-mix(in srgb, var(--color-accent, #4c8dff) 40%, transparent); } .ds-chip:active { transform: scale(0.95); } .ds-chip:focus-visible { outline: 3px solid var(--color-accent, #4c8dff); outline-offset: 2px; } .ds-chip-active { font-weight: 500; color: var(--color-ink, #eef2f7); background: color-mix(in srgb, var(--color-accent, #4c8dff) 15%, transparent); border-color: color-mix(in srgb, var(--color-accent, #4c8dff) 70%, transparent); box-shadow: 0 0 0 3px rgb(76 141 255 / 0.12); } .ds-chip-check { color: var(--color-accent, #4c8dff); flex-shrink: 0; margin-left: -4px; }"
     },
     {
       "name": "Number Field",
       "kind": "input",
       "refersTo": "input",
-      "description": "Bump-style numeric field: minus, value, plus — gym-floor default.",
+      "description": "BumpField: − / value / + with 44px targets — gym-floor default.",
       "html": "<div class=\"ds-bump\" role=\"group\" aria-label=\"Weight\"><button class=\"ds-bump-btn\" type=\"button\" aria-label=\"Decrease\">−</button><input class=\"ds-bump-input\" type=\"text\" inputmode=\"decimal\" value=\"100\" aria-label=\"Weight\" /><button class=\"ds-bump-btn\" type=\"button\" aria-label=\"Increase\">+</button></div>",
-      "css": ".ds-bump { display: inline-flex; align-items: center; gap: 8px; font-family: Inter, Roboto, system-ui, sans-serif; } .ds-bump-btn { width: 44px; height: 44px; border-radius: 1rem; border: 1px solid #232d3a; background: #18202b; color: #eef2f7; font-size: 1.25rem; font-weight: 600; cursor: pointer; transition: transform 70ms ease-out, border-color 150ms ease; } .ds-bump-btn:hover { border-color: rgb(76 141 255 / 0.4); } .ds-bump-btn:active { transform: scale(0.95); } .ds-bump-btn:focus-visible { outline: 3px solid #4c8dff; outline-offset: 2px; } .ds-bump-input { width: 5.5rem; height: 44px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 800; font-size: 1.25rem; letter-spacing: -0.03em; color: #eef2f7; background: #18202b; border: 1px solid #232d3a; border-radius: 1rem; } .ds-bump-input:focus { outline: 3px solid #4c8dff; outline-offset: 2px; border-color: #4c8dff; }"
+      "css": ".ds-bump { display: inline-flex; align-items: center; gap: 8px; font-family: Inter, Roboto, system-ui, sans-serif; } .ds-bump-btn { width: 44px; height: 44px; border-radius: 1rem; border: 1px solid var(--color-line, #232d3a); background: var(--color-raised, #18202b); color: var(--color-ink, #eef2f7); font-size: 1.25rem; font-weight: 600; cursor: pointer; transition: transform 70ms ease-out, border-color 150ms ease; } .ds-bump-btn:hover { border-color: color-mix(in srgb, var(--color-accent, #4c8dff) 40%, transparent); } .ds-bump-btn:active { transform: scale(0.95); } .ds-bump-btn:focus-visible { outline: 3px solid var(--color-accent, #4c8dff); outline-offset: 2px; } .ds-bump-input { width: 5.5rem; height: 44px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 800; font-size: 1.25rem; letter-spacing: -0.03em; color: var(--color-ink, #eef2f7); background: var(--color-raised, #18202b); border: 1px solid var(--color-line, #232d3a); border-radius: 1rem; } .ds-bump-input:focus { outline: 3px solid var(--color-accent, #4c8dff); outline-offset: 2px; border-color: var(--color-accent, #4c8dff); }"
     },
     {
       "name": "Switch",
       "kind": "custom",
       "refersTo": "chip",
-      "description": "On/off switch — thumb springs across; never On/Off chip pairs.",
+      "description": "On/off switch — gradient track when on, spring thumb; never On/Off chip pairs.",
       "html": "<button class=\"ds-switch\" type=\"button\" role=\"switch\" aria-checked=\"true\" aria-label=\"Sounds\"><span class=\"ds-switch-thumb\"></span></button>",
-      "css": ".ds-switch { position: relative; width: 52px; height: 32px; padding: 0; border: none; border-radius: 999px; background: #4c8dff; cursor: pointer; transition: background 150ms ease; } .ds-switch:focus-visible { outline: 3px solid #4c8dff; outline-offset: 2px; } .ds-switch-thumb { position: absolute; top: 4px; left: 24px; width: 24px; height: 24px; border-radius: 999px; background: #ffffff; box-shadow: 0 2px 6px rgb(0 0 0 / 0.35); transition: left 200ms cubic-bezier(0.34, 1.56, 0.64, 1); } .ds-switch[aria-checked=\"false\"] { background: #232d3a; } .ds-switch[aria-checked=\"false\"] .ds-switch-thumb { left: 4px; }"
+      "css": ".ds-switch { position: relative; width: 56px; height: 32px; padding: 0; border: 1px solid transparent; border-radius: 999px; background: linear-gradient(135deg, var(--grad-a, #5b9cff), var(--grad-c, #9b86ff)); cursor: pointer; transition: background 200ms ease, border-color 200ms ease; } .ds-switch:focus-visible { outline: 3px solid var(--color-accent, #4c8dff); outline-offset: 2px; } .ds-switch-thumb { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 999px; background: #ffffff; box-shadow: 0 2px 6px rgb(0 0 0 / 0.35); transform: translateX(24px); transition: transform 460ms var(--ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1)), width 460ms var(--ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1)); } .ds-switch:active .ds-switch-thumb { width: 28px; } .ds-switch[aria-checked=\"false\"] { background: var(--color-raised, #18202b); border-color: var(--color-line, #232d3a); } .ds-switch[aria-checked=\"false\"] .ds-switch-thumb { transform: translateX(0); }"
     },
     {
       "name": "Tab Bar",
       "kind": "nav",
       "refersTo": "chip",
-      "description": "Five-tab phone navigation with accent active state.",
-      "html": "<nav class=\"ds-tabbar\" aria-label=\"Main\"><button class=\"ds-tab ds-tab-active\" type=\"button\">Today</button><button class=\"ds-tab\" type=\"button\">Body</button><button class=\"ds-tab\" type=\"button\">Progress</button><button class=\"ds-tab\" type=\"button\">Friends</button><button class=\"ds-tab\" type=\"button\">Awards</button></nav>",
-      "css": ".ds-tabbar { display: flex; gap: 4px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)); background: #10151d; border-top: 1px solid #232d3a; font-family: Inter, Roboto, system-ui, sans-serif; } .ds-tab { flex: 1; min-height: 44px; border: none; border-radius: 12px; background: transparent; color: #94a1b2; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.02em; cursor: pointer; } .ds-tab:hover { color: #eef2f7; } .ds-tab:focus-visible { outline: 3px solid #4c8dff; outline-offset: 2px; } .ds-tab-active { color: #4c8dff; background: color-mix(in srgb, #4c8dff 14%, transparent); }"
+      "description": "Phone bottom nav (3–5 tabs): frosted bar, active icon pill with cobalt glow.",
+      "html": "<nav class=\"ds-tabbar\" aria-label=\"Main\"><button class=\"ds-tab ds-tab-active\" type=\"button\" aria-current=\"page\"><span class=\"ds-tab-icon\" aria-hidden=\"true\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\"><path d=\"M13 2L4 14h7l-1 8 10-14h-7l1-6z\"/></svg></span>Today</button><button class=\"ds-tab\" type=\"button\"><span class=\"ds-tab-icon\" aria-hidden=\"true\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M20.8 7.2a5 5 0 0 0-7.1 0L12 8.9l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 23l8.8-8.7a5 5 0 0 0 0-7.1z\"/></svg></span>Body</button><button class=\"ds-tab\" type=\"button\"><span class=\"ds-tab-icon\" aria-hidden=\"true\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 19V5M10 19V9M16 19v-6M22 19V7\"/></svg></span>Progress</button></nav>",
+      "css": ".ds-tabbar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)); background: color-mix(in srgb, var(--color-bg, #080b10) 92%, transparent); border-top: 1px solid color-mix(in srgb, var(--color-line, #232d3a) 70%, transparent); backdrop-filter: blur(24px); font-family: Inter, Roboto, system-ui, sans-serif; } .ds-tab { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 44px; padding: 6px 0; border: none; background: transparent; color: var(--color-faint, #808c9d); font-size: 0.6875rem; font-weight: 500; cursor: pointer; } .ds-tab:focus-visible { outline: 3px solid var(--color-accent, #4c8dff); outline-offset: 2px; } .ds-tab-icon { display: grid; place-items: center; width: 48px; height: 32px; border-radius: 999px; } .ds-tab-active { color: var(--color-ink, #eef2f7); } .ds-tab-active .ds-tab-icon { color: var(--color-accent, #4c8dff); background: color-mix(in srgb, var(--color-accent, #4c8dff) 18%, transparent); box-shadow: 0 0 18px -4px rgb(76 141 255 / 0.6); }"
     },
     {
       "name": "Section Label",
       "kind": "custom",
       "refersTo": "label",
-      "description": "Small-caps muted label above a card group.",
+      "description": "Small-caps muted label above a card group (Section / SECTION_LABEL).",
       "html": "<div class=\"ds-section\"><p class=\"ds-section-label\">This week</p><article class=\"ds-card\"><p class=\"ds-card-body\">3 of 4 sessions done</p></article></div>",
-      "css": ".ds-section { display: flex; flex-direction: column; gap: 8px; font-family: Inter, Roboto, system-ui, sans-serif; } .ds-section-label { margin: 0; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #94a1b2; } .ds-card { background: linear-gradient(180deg, rgb(255 255 255 / 0.03), transparent 40%), #10151d; border: 1px solid #232d3a; border-radius: 20px; padding: 16px; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 8px 24px -16px rgb(0 0 0 / 0.6); color: #eef2f7; } .ds-card-body { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: #94a1b2; }"
+      "css": ".ds-section { display: flex; flex-direction: column; gap: 8px; font-family: Inter, Roboto, system-ui, sans-serif; } .ds-section-label { margin: 0; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted, #94a1b2); } .ds-card { background: linear-gradient(180deg, var(--sheen, rgb(255 255 255 / 0.03)), transparent 40%), var(--color-surface, #10151d); border: 1px solid var(--color-line, #232d3a); border-radius: 20px; padding: 16px; box-shadow: inset 0 1px 0 var(--sheen-edge, rgb(255 255 255 / 0.05)), 0 8px 24px -16px var(--shadow, rgb(0 0 0 / 0.6)); color: var(--color-ink, #eef2f7); } .ds-card-body { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: var(--color-muted, #94a1b2); }"
+    },
+    {
+      "name": "Empty State",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Quiet empty: tinted icon tile (or mascot), title, one help line, optional action.",
+      "html": "<div class=\"ds-empty\"><div class=\"ds-empty-mark\" aria-hidden=\"true\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M6 4h12v16l-6-3-6 3V4z\"/></svg></div><p class=\"ds-empty-title\">No routines yet</p><p class=\"ds-empty-body\">Save a plan from Programs to start here.</p></div>",
+      "css": ".ds-empty { display: flex; flex-direction: column; align-items: center; padding: 32px 24px; text-align: center; font-family: Inter, Roboto, system-ui, sans-serif; color: var(--color-ink, #eef2f7); } .ds-empty-mark { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 1rem; color: var(--color-accent, #4c8dff); background: color-mix(in srgb, var(--color-accent, #4c8dff) 16%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-accent, #4c8dff) 30%, transparent), 0 10px 30px -12px var(--color-accent, #4c8dff); animation: ds-spring-in 620ms cubic-bezier(0.34, 1.56, 0.64, 1) both; } .ds-empty-title { margin: 12px 0 0; font-weight: 600; } .ds-empty-body { margin: 4px 0 0; max-width: 30ch; font-size: 0.875rem; color: var(--color-muted, #94a1b2); } @keyframes ds-spring-in { from { transform: scale(0.7) translateY(8px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }"
     }
   ],
   "narrative": {
@@ -318,11 +435,11 @@
       { "name": "The Token Rule", "body": "Every colour is a CSS variable in globals.css with dark and light values; never hard-code a hex in a component.", "section": "colors" },
       { "name": "The One Title Scale Rule", "body": "Never invent heading sizes by hand — use ScreenHeader, Section, Sheet, or the shared title classes.", "section": "typography" },
       { "name": "The Tabular Numbers Rule", "body": "Any weight, rep, timer, or readiness figure uses tabular numerals.", "section": "typography" },
-      { "name": "The No Touching Cards Rule", "body": "Two bordered rounded surfaces never sit closer than a visible gap (CI e2e-gaps.mjs).", "section": "colors" },
+      { "name": "The No Touching Cards Rule", "body": "Two bordered rounded surfaces never sit closer than a visible gap (CI e2e-gaps.mjs).", "section": "layout" },
       { "name": "The One Primary Rule", "body": "Exactly one primary action per screen.", "section": "colors" },
       { "name": "The Soft Glass Rule", "body": "Prefer hairline + sheen + short shadow over large multi-layer drop shadows.", "section": "elevation" },
       { "name": "The Calm Motion Rule", "body": "Springs and bursts are short; Lean mode and prefers-reduced-motion cut them. Nothing moves during a set except what the lifter just touched.", "section": "elevation" },
-      { "name": "The Glass Tile Rule", "body": "Cards are rounded rectangles with sheen — not floating opaque blobs or hard Material cards.", "section": "colors" }
+      { "name": "The Glass Tile Rule", "body": "Cards are rounded rectangles with sheen — not floating opaque blobs or hard Material cards.", "section": "shapes" }
     ],
     "dos": [
       "Do use CSS tokens from globals.css for every colour, including status and CVD variants.",

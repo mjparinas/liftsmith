@@ -46,6 +46,12 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.45.2",
+    day: "2026-12-03",
+    headline: "Awards is easier to scan: Browse by for categories, quieter next-tier unlocks",
+    changes: [{ id: "awardsUsability", kind: "better", icon: "trophy", unlock: "awards" }],
+  },
+  {
     version: "0.45.1",
     day: "2026-12-02",
     headline: "Wear OS workout screen shows a scrollbar when you scroll",
