@@ -36,6 +36,7 @@ import { Icon } from "./icons";
 import { go } from "./router";
 import { RoutinesSheet } from "./Routines";
 import { ShareSheet } from "./ShareSheet";
+import { StatsShareSheet } from "./StatsShare";
 import { HUE } from "./theme";
 import { Badge, Button, InlineSwitch, Section, Sheet, Skeleton } from "./ui";
 
@@ -469,26 +470,43 @@ export function DoneMoments() {
 
 // --- Progress ---------------------------------------------------------------------------------
 
-/** The month or year recap and the private body photos, side by side (Progress). */
+/** The month or year recap, body photos, and Share my training (Progress). */
 export function RecapAndPhotos() {
   const now = useNow(3600_000);
+  const { stats } = useApp();
   const p = suggestedPeriod(now);
+  const [shareOpen, setShareOpen] = useState(false);
+  const canShare = stats.sessions.length > 0;
   return (
-    <div className="desk-span mt-3 grid grid-cols-2 gap-3">
-      <button
-        type="button"
-        onClick={() => go("recap", p.kind === "year" ? `y${new Date(p.start).getFullYear()}` : `m${p.start}`)}
-        className="press card p-4 text-left"
-      >
-        <Badge icon={p.kind === "year" ? "trophy" : "calendar"} tint="var(--color-violet)" />
-        <span className="mt-2 block font-semibold">{p.kind === "year" ? tr("x.year") : tr("x.month")}</span>
-        <span className="block text-xs text-muted">{tr("x.highlights")}</span>
-      </button>
-      <button type="button" onClick={() => go("photos")} className="press card p-4 text-left">
-        <Badge icon="camera" tint="var(--color-cyan)" />
-        <span className="mt-2 block font-semibold">{tr("x.photos")}</span>
-        <span className="block text-xs text-muted">{tr("x.private")}</span>
-      </button>
+    <div className="desk-span mt-3 space-y-3">
+      <div className="grid grid-cols-2 gap-3">
+        <button
+          type="button"
+          onClick={() => go("recap", p.kind === "year" ? `y${new Date(p.start).getFullYear()}` : `m${p.start}`)}
+          className="press card p-4 text-left"
+        >
+          <Badge icon={p.kind === "year" ? "trophy" : "calendar"} tint="var(--color-violet)" />
+          <span className="mt-2 block font-semibold">{p.kind === "year" ? tr("x.year") : tr("x.month")}</span>
+          <span className="block text-xs text-muted">{tr("x.highlights")}</span>
+        </button>
+        <button type="button" onClick={() => go("photos")} className="press card p-4 text-left">
+          <Badge icon="camera" tint="var(--color-cyan)" />
+          <span className="mt-2 block font-semibold">{tr("x.photos")}</span>
+          <span className="block text-xs text-muted">{tr("x.private")}</span>
+        </button>
+      </div>
+      {/* Peer destination with the recap and photos: same card language, so it isn't a lone ghost
+          button under the tiles (Progress UX, 2026-12-02). */}
+      {canShare && (
+        <button type="button" onClick={() => setShareOpen(true)} className="press card flex w-full items-center gap-3 p-4 text-left">
+          <Badge icon="share" tint="var(--color-accent)" />
+          <span className="min-w-0">
+            <span className="block font-semibold">{tr("card.shot.open")}</span>
+            <span className="block text-xs text-muted">{tr("x.shareHint")}</span>
+          </span>
+        </button>
+      )}
+      <StatsShareSheet open={shareOpen} onClose={() => setShareOpen(false)} from="progress" />
     </div>
   );
 }
@@ -504,7 +522,7 @@ export function StrengthCard() {
   const ms = (Object.entries(r.muscles) as [Muscle, number][]).sort((a, b) => b[1] - a[1]);
   const tw = twins(r);
   return (
-    <Section title={tr("x.score")}>
+    <Section title={tr("x.score")} icon="medal">
       <div className="card p-4">
         <div className="flex items-center gap-4">
           <div className="grid h-20 w-20 shrink-0 place-items-center rounded-full border-4 border-accent">
