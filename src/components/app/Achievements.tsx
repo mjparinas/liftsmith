@@ -603,10 +603,7 @@ export function Achievements() {
                 {f === "next" ? t("awards.highlights") : f === "all" ? t("awards.all") : t("awards.earned")}
               </Chip>
             ))}
-            <Chip
-              active={showBrowse}
-              onClick={() => (showBrowse && !isCategory(filter) ? setBrowseOpen(false) : setBrowseOpen(true))}
-            >
+            <Chip active={showBrowse} onClick={() => (showBrowse && !isCategory(filter) ? setBrowseOpen(false) : setBrowseOpen(true))}>
               {t("awards.browse")}
             </Chip>
           </div>

@@ -700,6 +700,8 @@ describe("game layer", () => {
     useApp.getState().setProfile({ reveal: { ...useApp.getState().profile.reveal, all: true } });
     expect((await screen.findByRole("list", { name: "Weekly quests" })).children).toHaveLength(3);
     expect(screen.getByText(/Bronze league/)).toBeInTheDocument();
+    // Categories (Secret included) sit behind Browse by until opened.
+    await user.click(screen.getByRole("button", { name: "Browse by" }));
     await user.click(screen.getByRole("button", { name: "Secret" }));
     expect(screen.getAllByText("Secret achievement").length).toBeGreaterThan(5);
   });
