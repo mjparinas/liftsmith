@@ -35,8 +35,7 @@ export function skinSwatchStyle(sk: LifterSkin): CSSProperties {
 /** Shared theme / skin picker grid: equal-width columns, tiles stretch to one height. */
 const PICK_GRID = "grid grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] items-stretch gap-2";
 /** Fixed min height so short unlock lines match the longest two-line titles and hows. */
-const PICK_TILE =
-  "press flex h-full min-h-[7.75rem] w-full items-center gap-3 rounded-2xl border p-3 text-left";
+const PICK_TILE = "press flex h-full min-h-[7.75rem] w-full items-center gap-3 rounded-2xl border p-3 text-left";
 
 function Toggle({ label, on, set, hint }: { label: string; on: boolean; set: (v: boolean) => void; hint?: string }) {
   return <SwitchRow label={label} hint={hint} on={on} onChange={set} />;
