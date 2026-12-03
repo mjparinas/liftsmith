@@ -7,6 +7,9 @@ export const en = {
   "wn.c.friendsDistill.title": "A clearer Friends tab",
   "wn.c.friendsDistill.body":
     "Friends opens on your feed. Activity and People sit in the header with their counts, Board and Clubs stay as chips, and workout cards show a shorter summary so you can cheer sooner.",
+  "wn.c.todayWhyMuscles.title": "Why these muscles, without the map",
+  "wn.c.todayWhyMuscles.body":
+    "Today’s Why these muscles is just the reason in words, with See recovery on Body for the full map. The map still shows under Recovering now after a workout.",
   "wn.c.wearScrollbar.title": "Wear OS scrollbar",
   "wn.c.wearScrollbar.body":
     "When today's workout on your Wear OS watch is taller than the screen, a scrollbar shows while you scroll so you can see there's more below.",
@@ -255,6 +258,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.friendsDistill.title": 'Una pestaña Amigos más clara',
   "wn.c.friendsDistill.body":
     'Amigos abre en tu inicio. Actividad y Personas están en la cabecera con sus contadores, Clasificación y Clubs siguen como chips, y las tarjetas de entrenos muestran un resumen más corto para que puedas animar antes.',
+  "wn.c.todayWhyMuscles.title": "Por qué estos músculos, sin el mapa",
+  "wn.c.todayWhyMuscles.body":
+    "En Hoy, Por qué estos músculos es solo la razón en palabras, con Ver la recuperación en Cuerpo para el mapa completo. El mapa sigue apareciendo en Recuperándose ahora después de un entrenamiento.",
   "wn.c.wearScrollbar.title": "Barra de desplazamiento en Wear OS",
   "wn.c.wearScrollbar.body":
     "Cuando el entrenamiento de hoy en tu reloj Wear OS es más alto que la pantalla, aparece una barra de desplazamiento al desplazarte para que veas que hay más abajo.",
@@ -512,6 +518,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.friendsDistill.title": 'Un onglet Amis plus clair',
   "wn.c.friendsDistill.body":
     'Amis s’ouvre sur ton fil. Activité et Personnes sont dans l’en-tête avec leurs compteurs, Classement et Clubs restent en puces, et les cartes d’entraînement montrent un résumé plus court pour encourager plus vite.',
+  "wn.c.todayWhyMuscles.title": "Pourquoi ces muscles, sans la carte",
+  "wn.c.todayWhyMuscles.body":
+    "Sur Aujourd’hui, Pourquoi ces muscles n’est plus que la raison en mots, avec Voir la récupération dans Corps pour la carte complète. La carte s’affiche encore sous En récupération après une séance.",
   "wn.c.wearScrollbar.title": "Barre de défilement Wear OS",
   "wn.c.wearScrollbar.body":
     "Quand la séance du jour sur votre montre Wear OS dépasse l’écran, une barre de défilement apparaît quand vous faites défiler, pour montrer qu’il y a plus en dessous.",
@@ -773,6 +782,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.friendsDistill.title": 'Klarerer Freunde-Tab',
   "wn.c.friendsDistill.body":
     'Freunde öffnet sich mit dem Feed. Aktivität und Personen sitzen in der Kopfzeile mit ihren Zählern, Rangliste und Clubs bleiben Chips, und Trainingskarten zeigen eine kürzere Zusammenfassung, damit du schneller anfeuern kannst.',
+  "wn.c.todayWhyMuscles.title": "Warum diese Muskeln, ohne die Karte",
+  "wn.c.todayWhyMuscles.body":
+    "Unter Heute ist Warum diese Muskeln nur noch die Begründung in Worten, mit Erholung unter Körper ansehen für die volle Karte. Die Karte erscheint weiterhin unter Erholt sich gerade nach dem Training.",
   "wn.c.wearScrollbar.title": "Scrollleiste auf Wear OS",
   "wn.c.wearScrollbar.body":
     "Wenn das heutige Training auf deiner Wear-OS-Uhr höher ist als der Bildschirm, erscheint beim Scrollen eine Leiste, damit du siehst, dass darunter noch mehr kommt.",
@@ -1029,6 +1041,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.friendsDistill.title": 'Scheda Amici più chiara',
   "wn.c.friendsDistill.body":
     'Amici si apre sul feed. Attività e Persone stanno nell’intestazione con i contatori, Classifica e Club restano chip, e le schede allenamento mostrano un riassunto più corto così puoi fare il tifo prima.',
+  "wn.c.todayWhyMuscles.title": "Perché questi muscoli, senza la mappa",
+  "wn.c.todayWhyMuscles.body":
+    "In Oggi, Perché questi muscoli è solo il motivo a parole, con Vedi il recupero in Corpo per la mappa completa. La mappa resta sotto In recupero dopo un allenamento.",
   "wn.c.wearScrollbar.title": "Barra di scorrimento su Wear OS",
   "wn.c.wearScrollbar.body":
     "Quando l'allenamento di oggi sul tuo orologio Wear OS è più alto dello schermo, mentre scorri compare una barra così vedi che c'è altro sotto.",
@@ -1286,6 +1301,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.friendsDistill.title": 'わかりやすい友達タブ',
   "wn.c.friendsDistill.body":
     '友達はフィードから開きます。アクティビティと人は件数つきでヘッダーに、ボードとクラブはチップのまま。ワークアウトカードは短めの要約なので、すぐに応援できます。',
+  "wn.c.todayWhyMuscles.title": "この筋肉を選んだ理由は文章だけに",
+  "wn.c.todayWhyMuscles.body":
+    "今日の「この筋肉を選んだ理由」は文章だけの説明になり、体で回復を見るから地図全体を開けます。マップはワークアウト後の「回復中」にもそのまま出ます。",
   "wn.c.wearScrollbar.title": "Wear OSのスクロールバー",
   "wn.c.wearScrollbar.body":
     "Wear OSウォッチの今日のワークアウトが画面より長いとき、スクロールするとバーが出て、下に続きがあることがわかります。",
@@ -1531,6 +1549,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.friendsDistill.title": 'Aba Amigos mais clara',
   "wn.c.friendsDistill.body":
     'Amigos abre no feed. Atividade e Pessoas ficam no topo com as contagens, Placar e Clubs seguem como chips, e os cards de treino mostram um resumo mais curto para você torcer mais cedo.',
+  "wn.c.todayWhyMuscles.title": "Por que esses músculos, sem o mapa",
+  "wn.c.todayWhyMuscles.body":
+    "Em Hoje, Por que esses músculos é só o motivo em palavras, com Ver a recuperação em Corpo para o mapa completo. O mapa ainda aparece em Recuperando agora depois de um treino.",
   "wn.c.wearScrollbar.title": "Barra de rolagem no Wear OS",
   "wn.c.wearScrollbar.body":
     "Quando o treino de hoje no seu relógio Wear OS é mais alto que a tela, uma barra aparece ao rolar para você ver que há mais abaixo.",
@@ -1782,6 +1803,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.friendsDistill.title": '더 깔끔한 친구 탭',
   "wn.c.friendsDistill.body":
     '친구는 피드로 열립니다. 활동과 사람은 숫자와 함께 헤더에 있고, 보드와 클럽은 칩으로 남으며, 운동 카드는 더 짧은 요약을 보여 더 빨리 응원할 수 있어요.',
+  "wn.c.todayWhyMuscles.title": "이 근육을 고른 이유, 지도 없이",
+  "wn.c.todayWhyMuscles.body":
+    "오늘의 ‘이 근육을 고른 이유’는 이제 글로만 이유를 말하고, 몸에서 회복 보기로 전체 맵을 엽니다. 맵은 운동 후 ‘회복 중’에도 그대로 보여요.",
   "wn.c.wearScrollbar.title": "Wear OS 스크롤바",
   "wn.c.wearScrollbar.body": "Wear OS 워치의 오늘 운동이 화면보다 길면, 스크롤할 때 막대가 나타나 아래에 더 있다는 걸 알 수 있어요.",
   "wn.c.figureAnatomy.title": "더 선명한 3D 피규어",
@@ -2018,6 +2042,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.friendsDistill.title": 'Czytelniejsza zakładka Znajomi',
   "wn.c.friendsDistill.body":
     'Znajomi otwierają się na feedzie. Aktywność i Osoby są w nagłówku z licznikami, Tablica i Kluby zostają chipami, a karty treningów mają krótsze podsumowanie, żeby szybciej dopingować.',
+  "wn.c.todayWhyMuscles.title": "Dlaczego te mięśnie, bez mapy",
+  "wn.c.todayWhyMuscles.body":
+    "Na Dziś sekcja Dlaczego te mięśnie to tylko powód słowami, a Zobacz regenerację w Ciało otwiera pełną mapę. Mapa nadal jest w Teraz się regeneruje po treningu.",
   "wn.c.wearScrollbar.title": "Pasek przewijania na Wear OS",
   "wn.c.wearScrollbar.body":
     "Gdy dzisiejszy trening na zegarku Wear OS jest wyższy niż ekran, podczas przewijania pojawia się pasek, żeby było widać, że poniżej jest więcej.",
@@ -2268,6 +2295,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.friendsDistill.title": 'Daha net Arkadaşlar sekmesi',
   "wn.c.friendsDistill.body":
     'Arkadaşlar akışla açılır. Etkinlik ve Kişiler sayılarıyla üstte, Pano ve Kulüpler çip olarak kalır; antrenman kartları daha kısa özet gösterir, böylece daha çabuk destek olabilirsin.',
+  "wn.c.todayWhyMuscles.title": "Neden bu kaslar, haritasız",
+  "wn.c.todayWhyMuscles.body":
+    "Bugün’de Neden bu kaslar artık yalnızca sözlerle gerekçe; tam harita için Vücut’ta toparlanmayı gör. Harita antrenmandan sonra Şu an toparlanıyor altında duruyor.",
   "wn.c.wearScrollbar.title": "Wear OS kaydırma çubuğu",
   "wn.c.wearScrollbar.body":
     "Wear OS saatindeki bugünün antrenmanı ekrandan uzunsa, kaydırırken bir çubuk çıkar; altında daha fazlası olduğunu görürsün.",
