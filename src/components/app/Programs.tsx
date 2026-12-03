@@ -16,6 +16,7 @@ import { EQUIPMENT_LABEL, MUSCLE_LABEL, MUSCLES } from "@/lib/types";
 import { useNow } from "@/lib/useNow";
 
 import { ProgramCard } from "./CoachProgram";
+import { Icon, type IconName } from "./icons";
 import { go } from "./router";
 import { Button, ProTag, ScreenHeader, Section, Sheet } from "./ui";
 
@@ -23,6 +24,27 @@ import { Button, ProTag, ScreenHeader, Section, Sheet } from "./ui";
 // or a split the adaptive engine fills in. Program details (summary, steps, credit) are still English.
 
 const level = (l: ProgramInfo["level"]) => t(`prog.level.${l}`);
+
+/**
+ * A destination on this screen (coaches' programs, routine library): same shape as Settings'
+ * NavRow — title, a line of what's there, chevron — so it reads as navigation, not a primary action.
+ */
+function DestRow({ title, sub, icon, onClick }: { title: string; sub?: string; icon: IconName; onClick: () => void }) {
+  return (
+    <button type="button" onClick={onClick} className="press card flex w-full items-center gap-3 px-4 py-3 text-left">
+      <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-raised text-accent">
+        <Icon name={icon} size={20} />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="font-semibold">{title}</span>
+        {sub && <span className="mt-0.5 block text-sm text-muted">{sub}</span>}
+      </span>
+      <span aria-hidden className="text-faint">
+        ›
+      </span>
+    </button>
+  );
+}
 
 export function Programs() {
   const { profile, gyms, events, setProfile } = useApp();
@@ -193,9 +215,7 @@ function FromCoaches() {
           ))}
         </ul>
       )}
-      <Button kind="ghost" icon="layers" className="w-full" onClick={() => go("program")}>
-        {t("cpg.browse")}
-      </Button>
+      <DestRow title={t("cpg.title")} sub={owned.length > 0 ? undefined : t("cpg.introApp")} icon="layers" onClick={() => go("program")} />
     </Section>
   );
 }
@@ -203,11 +223,8 @@ function FromCoaches() {
 /** The public routine library (docs/decisions/routine-library.md): routines lifters published, to search and save. */
 function FromLifters() {
   return (
-    <Section title={t("rl.fromLifters")} icon="search">
-      <p className="mb-3 px-1 text-sm text-muted">{t("rl.introShort")}</p>
-      <Button kind="ghost" icon="search" className="w-full" onClick={() => go("library")}>
-        {t("rl.browse")}
-      </Button>
+    <Section title={t("rl.fromLifters")} icon="layers">
+      <DestRow title={t("rl.title")} sub={t("rl.introShort")} icon="search" onClick={() => go("library")} />
     </Section>
   );
 }
