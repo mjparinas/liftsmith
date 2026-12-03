@@ -30,8 +30,7 @@ import { useNow } from "@/lib/useNow";
 import { StatsNeeded } from "./BodyStats";
 import { ago } from "./format";
 import { ShareStat } from "./ShareStat";
-import { HUE } from "./theme";
-import { Bump as BumpButton, Chip, EmptyState, Section, Sheet, type BumpStep } from "./ui";
+import { Bump as BumpButton, Chip, Section, Sheet, type BumpStep } from "./ui";
 
 const conf = (c: OneRm["confidence"]) => t(`orm.conf.${c}`);
 const liftName = (k: DotsLift) => t(`dots.lift.${k}`);
@@ -78,33 +77,34 @@ export function OneRmSection() {
         ) : undefined
       }
     >
-      <ul className="card divide-y divide-line">
-        {shown.map((r) => (
-          <li key={r.exerciseId} className="flex items-center pr-3">
-            <button
-              type="button"
-              onClick={() => setOpen(r.exerciseId)}
-              aria-haspopup="dialog"
-              className="press flex min-w-0 flex-1 items-center justify-between gap-3 py-3 pr-1 pl-4 text-left"
-            >
-              <div className="min-w-0">
-                <div className="truncate font-medium">{exercise(r.exerciseId).name}</div>
-                <div className="num text-sm text-muted">
-                  {kgTo(r.e1rm, unit)} {unit} <span className="text-faint">· ±{kgTo((r.high - r.low) / 2, unit)}</span>
+      {list.length ? (
+        <ul className="card divide-y divide-line">
+          {shown.map((r) => (
+            <li key={r.exerciseId} className="flex items-center pr-3">
+              <button
+                type="button"
+                onClick={() => setOpen(r.exerciseId)}
+                aria-haspopup="dialog"
+                className="press flex min-w-0 flex-1 items-center justify-between gap-3 py-3 pr-1 pl-4 text-left"
+              >
+                <div className="min-w-0">
+                  <div className="truncate font-medium">{exercise(r.exerciseId).name}</div>
+                  <div className="num text-sm text-muted">
+                    {kgTo(r.e1rm, unit)} {unit} <span className="text-faint">· ±{kgTo((r.high - r.low) / 2, unit)}</span>
+                  </div>
                 </div>
-              </div>
-              {/* The trend line is an advanced stat (Pro); the estimate and its calculator stay free. */}
-              {pro && <Trend points={r.trend.map((p) => p.e1rm)} />}
-            </button>
-            <ShareStat label={t("card.pick.max", { name: exercise(r.exerciseId).name })} items={(ctx) => [maxShare(r, null, ctx)]} />
-          </li>
-        ))}
-        {!list.length && (
-          <li>
-            <EmptyState icon="progress" tint={HUE.cyan} title={t("orm.emptyTitle")} body={t("orm.emptyBody")} />
-          </li>
-        )}
-      </ul>
+                {/* The trend line is an advanced stat (Pro); the estimate and its calculator stay free. */}
+                {pro && <Trend points={r.trend.map((p) => p.e1rm)} />}
+              </button>
+              <ShareStat label={t("card.pick.max", { name: exercise(r.exerciseId).name })} items={(ctx) => [maxShare(r, null, ctx)]} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="text-sm text-muted" role="status">
+          {t("orm.emptyBody")}
+        </p>
+      )}
       {open && <OneRmSheet exerciseId={open} choices={list.map((l) => l.exerciseId)} onPick={setOpen} onClose={() => setOpen(null)} />}
     </Section>
   );

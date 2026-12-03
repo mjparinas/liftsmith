@@ -149,6 +149,7 @@ export function IntervalTool() {
 
   return (
     <ToolScreen title={t("calc.itv.title")} blurb={t("calc.itv.blurb")}>
+      {/* Kind + ring + Start first so Start stays above the tab bar on phone; plan details wait below. */}
       <Section title={t("calc.itv.kind")}>
         <div className="flex flex-wrap gap-2" role="group" aria-label={t("calc.itv.kind")}>
           {INTERVAL_MODES.map((m) => (
@@ -159,6 +160,41 @@ export function IntervalTool() {
         </div>
         <p className="mt-2 text-sm text-muted">{t(`calc.itv.about.${mode}`)}</p>
       </Section>
+
+      <div className="mt-7 flex flex-col items-center">
+        <Ring value={run ? (st.length ? 1 - st.left / st.length : 1) : 0} colour={phaseColour} size={200}>
+          <div className="text-center" role="timer" aria-label={t("calc.itv.title")}>
+            <div className="text-sm font-semibold text-muted">{!run ? t("calc.itv.idle") : t(`calc.itv.phase.${st.phase}`)}</div>
+            <div className="display num text-5xl" data-testid="interval-clock">
+              {clock(run ? st.left : plan.work * 1000)}
+            </div>
+            <div className="num text-sm text-muted">
+              {t("calc.itv.round", { round: num(Math.max(1, st.round)), rounds: num(plan.rounds) })}
+            </div>
+          </div>
+        </Ring>
+        <p className="sr-only" aria-live="polite">
+          {said}
+        </p>
+        <div className="mt-5 grid w-full grid-cols-2 gap-3">
+          {!run ? (
+            <Button className="col-span-2" icon="play" onClick={start}>
+              {t("calc.itv.start")}
+            </Button>
+          ) : st.phase === "done" ? (
+            <Button className="col-span-2" onClick={reset}>
+              {t("calc.itv.again")}
+            </Button>
+          ) : (
+            <>
+              <Button onClick={run.pausedAt ? resume : pause}>{run.pausedAt ? t("calc.itv.resume") : t("calc.itv.pause")}</Button>
+              <Button kind="ghost" onClick={reset}>
+                {t("calc.itv.reset")}
+              </Button>
+            </>
+          )}
+        </div>
+      </div>
 
       {editing && (
         <Section title={t("calc.itv.plan")}>
@@ -205,41 +241,6 @@ export function IntervalTool() {
           </div>
         </Section>
       )}
-
-      <div className="mt-7 flex flex-col items-center">
-        <Ring value={run ? (st.length ? 1 - st.left / st.length : 1) : 0} colour={phaseColour} size={240}>
-          <div className="text-center" role="timer" aria-label={t("calc.itv.title")}>
-            <div className="text-sm font-semibold text-muted">{!run ? t("calc.itv.idle") : t(`calc.itv.phase.${st.phase}`)}</div>
-            <div className="display num text-6xl" data-testid="interval-clock">
-              {clock(run ? st.left : plan.work * 1000)}
-            </div>
-            <div className="num text-sm text-muted">
-              {t("calc.itv.round", { round: num(Math.max(1, st.round)), rounds: num(plan.rounds) })}
-            </div>
-          </div>
-        </Ring>
-        <p className="sr-only" aria-live="polite">
-          {said}
-        </p>
-        <div className="mt-5 grid w-full grid-cols-2 gap-3">
-          {!run ? (
-            <Button className="col-span-2" icon="play" onClick={start}>
-              {t("calc.itv.start")}
-            </Button>
-          ) : st.phase === "done" ? (
-            <Button className="col-span-2" onClick={reset}>
-              {t("calc.itv.again")}
-            </Button>
-          ) : (
-            <>
-              <Button onClick={run.pausedAt ? resume : pause}>{run.pausedAt ? t("calc.itv.resume") : t("calc.itv.pause")}</Button>
-              <Button kind="ghost" onClick={reset}>
-                {t("calc.itv.reset")}
-              </Button>
-            </>
-          )}
-        </div>
-      </div>
     </ToolScreen>
   );
 }

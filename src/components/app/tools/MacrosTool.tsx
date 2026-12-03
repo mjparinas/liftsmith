@@ -7,7 +7,7 @@ import { useEffect, useMemo } from "react";
 import { track } from "@/lib/analytics";
 import { goalCalories, MACRO_GOALS, macros, PROTEIN_PER_KG } from "@/lib/calculators";
 import { foodTargets } from "@/lib/foodTargets";
-import { list, num, t } from "@/lib/i18n";
+import { num, t } from "@/lib/i18n";
 import { useApp } from "@/lib/store";
 import { currentKg } from "@/lib/tdee";
 import { useCoachNotes } from "@/lib/trainer";
@@ -84,9 +84,10 @@ export function MacrosTool() {
       </Section>
 
       <Section title={t("calc.mac.day")} icon="flame">
+        {/* StatsNeeded is the one empty path; don't stack a second "missing" card under it. */}
         <StatsNeeded need={["sex", "age", "height"]} />
         {r ? (
-          <div className="card p-4" aria-live="polite">
+          <div className="card mt-3 p-4" aria-live="polite">
             <div className="num text-4xl font-extrabold" data-testid="macros-kcal">
               {num(m.kcal)} <span className="text-lg font-semibold text-muted">{t("calc.mac.kcal")}</span>
             </div>
@@ -119,9 +120,7 @@ export function MacrosTool() {
               ))}
             </ul>
           </div>
-        ) : (
-          <p className="card p-4 text-muted">{t("tdee.missing", { items: list(cur.missing.map((x) => t(`tdee.missing.${x}`))) })}</p>
-        )}
+        ) : null}
         {r && (
           <>
             <Advice>{t("calc.mac.advice", { g: num(m.protein), meals: num(Math.max(3, Math.round(m.protein / 40))) })}</Advice>
