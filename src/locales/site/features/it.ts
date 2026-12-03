@@ -326,7 +326,7 @@ export const it: FeaturesText = {
     },
     "just-one-lift": {
       name: "Solo 1 esercizio e spinte per la costanza",
-      body: "Nei giorni con poca energia inizia con 1 esercizio (~10 min) per salvare la settimana e apri il resto in un tocco quando sei caldo. Fissa la prossima sessione nel riepilogo e ricevi promemoria per stelle di padronanza vicine e finestre di picco.",
+      body: "Nei giorni con poca energia inizia con 1 esercizio (~10 min) per salvare la settimana e apri il resto in un tocco quando sei caldo. Fissa la prossima sessione nel riepilogo e ricevi promemoria per stelle di padronanza vicine e finestre di picco. Quando la settimana o la serie è a rischio, il promemoria stesso ha il pulsante Solo 1 esercizio.",
     },
     "plan-my-week": {
       name: "Pianifica la tua settimana",

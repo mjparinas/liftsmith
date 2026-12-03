@@ -385,7 +385,7 @@ export const pt: FeaturesText = {
     },
     "just-one-lift": {
       name: "Só 1 exercício e impulsos de hábito",
-      body: "Em dias sem energia, comece com 1 exercício (~10 min) para manter a semana e abra o resto em um toque quando aquecer. Confirme seu próximo treino no resumo e receba lembretes de estrelas de domínio próximas e janelas de pico.",
+      body: "Em dias sem energia, comece com 1 exercício (~10 min) para manter a semana e abra o resto em um toque quando aquecer. Confirme seu próximo treino no resumo e receba lembretes de estrelas de domínio próximas e janelas de pico. Quando sua semana ou sequência está em risco, o próprio lembrete traz o botão Só 1 exercício.",
     },
     "plan-my-week": {
       name: "Planeje sua semana",

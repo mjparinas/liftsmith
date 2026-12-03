@@ -225,6 +225,12 @@ export interface Message {
   route: string;
   /** Streak warnings and milestones: the weeks in a row and, for a warning, this week's workouts and goal (the email's streak card). */
   streak?: { weeks: number; done?: number; goal?: number };
+  /**
+   * Push only: the notification carries a "Just 1 lift" button that opens straight into a one-lift workout (habits.ts
+   * makeOneLiftPlan). Set on streak warnings (a reminder that says it, or the warning itself) and comebacks after a
+   * week or more without a workout: the moments starting is hardest.
+   */
+  quick?: true;
 }
 
 const DAY = 86_400_000;
@@ -379,14 +385,34 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
     const planned = plannedWeek(day) ? sessionOn(day) : undefined;
     const isDay = trainsOn(day);
     const candidates: Message[] = [];
-    const add = (kind: MessageKind, at: number, title: string, body: string, route = "today", tag = "", streak?: Message["streak"]) => {
+    let streakLine: string | null = null;
+    let streakDone = 0;
+    const add = (
+      kind: MessageKind,
+      at: number,
+      title: string,
+      body: string,
+      route = "today",
+      tag = "",
+      streak?: Message["streak"],
+      comeback = false,
+    ) => {
+      // Just 1 lift on the notification: streak warnings (alone or folded into the day's reminder) and comebacks.
+      const quick = !email && (kind === "streak" || (kind === "reminder" && streakLine !== null && body === streakLine) || comeback);
       if (at >= from && at < to && on(kind))
-        candidates.push({ key: `${kind}:${key}${tag}`, kind, at, title, body, route, ...(streak ? { streak } : {}) });
+        candidates.push({
+          key: `${kind}:${key}${tag}`,
+          kind,
+          at,
+          title,
+          body,
+          route,
+          ...(streak ? { streak } : {}),
+          ...(quick ? { quick: true as const } : {}),
+        });
     };
 
     // Streak: this week's goal is reachable only if every day left has a workout.
-    let streakLine: string | null = null;
-    let streakDone = 0;
     if (monday === weekStartIn(from, tz, first) && input.streakWeeks >= 1) {
       const done = input.weekStart === monday ? input.weekDays : 0;
       const target = goal + (input.earnBack && input.weekStart === monday ? 1 : 0);
@@ -558,6 +584,10 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
             : firstPlan
               ? say(lang, "rmd.firstWaitingPlan", { list: listOf(lang, firstPlan.names), minutes: firstPlan.minutes })
               : say(lang, "rmd.firstWaitingBody"),
+        "today",
+        "",
+        undefined,
+        !!input.firstWorkoutAt,
       );
     }
 

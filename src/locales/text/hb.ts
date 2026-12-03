@@ -5,6 +5,7 @@ import type { Message } from "@/lib/i18n";
 
 export const en = {
   "hb.one.title": "Short on energy? Just 1 lift",
+  "hb.one.notif": "Just 1 lift",
   "hb.one.body": "Do {name} ({sets} sets, about {min} min) to keep your week moving. You can unfold the rest once you're warmed up.",
   "hb.one.cta": "Start {name} ({min} min)",
   "hb.one.doneTitle": "First lift done",
@@ -44,6 +45,7 @@ type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
   "hb.one.title": "¿Con poca energía? Solo 1 ejercicio",
+  "hb.one.notif": "Solo 1 ejercicio",
   "hb.one.body": "Haz {name} ({sets} series, unos {min} min) para mantener tu semana. Si entras en calor, puedes seguir con el resto.",
   "hb.one.cta": "Empezar {name} ({min} min)",
   "hb.one.doneTitle": "Primer ejercicio hecho",
@@ -81,6 +83,7 @@ export const es: Partial<Record<Key, Message>> = {
 
 export const fr: Partial<Record<Key, Message>> = {
   "hb.one.title": "Peu d'énergie ? Juste 1 exercice",
+  "hb.one.notif": "Juste 1 exercice",
   "hb.one.body": "Fais {name} ({sets} séries, environ {min} min) pour garder le rythme. Tu pourras dérouler la suite une fois échauffé.",
   "hb.one.cta": "Lancer {name} ({min} min)",
   "hb.one.doneTitle": "Premier exercice terminé",
@@ -118,6 +121,7 @@ export const fr: Partial<Record<Key, Message>> = {
 
 export const de: Partial<Record<Key, Message>> = {
   "hb.one.title": "Wenig Energie? Nur 1 Übung",
+  "hb.one.notif": "Nur 1 Übung",
   "hb.one.body":
     "Mach {name} ({sets} Sätze, ca. {min} Min.), um im Rhythmus zu bleiben. Wenn du warm bist, kannst du einfach weitermachen.",
   "hb.one.cta": "{name} starten ({min} Min.)",
@@ -156,6 +160,7 @@ export const de: Partial<Record<Key, Message>> = {
 
 export const it: Partial<Record<Key, Message>> = {
   "hb.one.title": "Poca energia? Solo 1 esercizio",
+  "hb.one.notif": "Solo 1 esercizio",
   "hb.one.body": "Fai {name} ({sets} serie, circa {min} min) per tenere viva la settimana. Se ti scaldi, puoi continuare con il resto.",
   "hb.one.cta": "Inizia {name} ({min} min)",
   "hb.one.doneTitle": "Primo esercizio fatto",
@@ -193,6 +198,7 @@ export const it: Partial<Record<Key, Message>> = {
 
 export const pt: Partial<Record<Key, Message>> = {
   "hb.one.title": "Sem muita energia? Só 1 exercício",
+  "hb.one.notif": "Só 1 exercício",
   "hb.one.body": "Faça {name} ({sets} séries, cerca de {min} min) para manter a semana ativa. Se aquecer, dá para continuar o resto.",
   "hb.one.cta": "Começar {name} ({min} min)",
   "hb.one.doneTitle": "Primeiro exercício concluído",
@@ -230,6 +236,7 @@ export const pt: Partial<Record<Key, Message>> = {
 
 export const pl: Partial<Record<Key, Message>> = {
   "hb.one.title": "Mało energii? Tylko 1 ćwiczenie",
+  "hb.one.notif": "Tylko 1 ćwiczenie",
   "hb.one.body": "Zrób {name} ({sets} serie, ok. {min} min), żeby utrzymać tydzień. Jak się rozgrzejesz, możesz rozwinąć resztę planu.",
   "hb.one.cta": "Zacznij {name} ({min} min)",
   "hb.one.doneTitle": "Pierwsze ćwiczenie zrobione",
@@ -276,6 +283,7 @@ export const pl: Partial<Record<Key, Message>> = {
 
 export const tr: Partial<Record<Key, Message>> = {
   "hb.one.title": "Enerjin düşük mü? Sadece 1 hareket",
+  "hb.one.notif": "Sadece 1 hareket",
   "hb.one.body": "Haftanı korumak için {name} ({sets} set, yakl. {min} dk) yap. Isınınca kalanını açabilirsin.",
   "hb.one.cta": "{name} başlat ({min} dk)",
   "hb.one.doneTitle": "İlk hareket tamam",
@@ -313,6 +321,7 @@ export const tr: Partial<Record<Key, Message>> = {
 
 export const ja: Partial<Record<Key, Message>> = {
   "hb.one.title": "気が乗らない？まずは1種目だけ",
+  "hb.one.notif": "1種目だけ",
   "hb.one.body": "{name}（{sets}セット・約{min}分）だけで今週をつなげよう。体が温まったら残りを続けられます。",
   "hb.one.cta": "{name}を始める（{min}分）",
   "hb.one.doneTitle": "1種目完了",
@@ -350,6 +359,7 @@ export const ja: Partial<Record<Key, Message>> = {
 
 export const ko: Partial<Record<Key, Message>> = {
   "hb.one.title": "에너지가 부족한가요? 딱 1종목만",
+  "hb.one.notif": "딱 1종목만",
   "hb.one.body": "{name}({sets}세트, 약 {min}분)만 해도 이번 주 흐름이 이어집니다. 몸이 풀리면 나머지도 바로 이어갈 수 있어요.",
   "hb.one.cta": "{name} 시작 ({min}분)",
   "hb.one.doneTitle": "첫 종목 완료",

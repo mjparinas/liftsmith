@@ -166,6 +166,36 @@ describe("push plan", () => {
     expect(msgs[0]).toMatchObject({ kind: "reminder", body: "One workout today keeps your 1-week streak." });
   });
 
+  it("puts Just 1 lift on streak warnings and comebacks, never on a plain reminder or by email", () => {
+    // A streak warning on its own, and folded into a training day's reminder.
+    const fri = addDays(MON, 4, TZ);
+    const warn = plan(input({ days: [], weekDays: 0, streakWeeks: 5 }), fri, addDays(MON, 7, TZ), "push");
+    expect(warn.filter((m) => m.kind === "streak").every((m) => m.quick)).toBe(true);
+    const sun = addDays(MON, 6, TZ);
+    expect(plan(input({ days: [0], weekDays: 2, streakWeeks: 1 }), sun, addDays(MON, 7, TZ), "push")[0]).toMatchObject({
+      kind: "reminder",
+      quick: true,
+    });
+    // An ordinary training-day reminder and the missed-day nudge stay plain.
+    const week = plan(input({ lastWorkoutAt: at(0, 18), weekDays: 1 }), at(0, 19), addDays(MON, 6, TZ), "push");
+    expect(week.some((m) => m.quick)).toBe(false);
+    // Comebacks after a week or more get it; the first workout's check-ins don't.
+    const last = at(-40, 18);
+    const back = plan(input({ lastWorkoutAt: last, days: [] }), last + 60_000, MON, "push");
+    expect(back.length).toBe(4);
+    expect(back.every((m) => m.quick)).toBe(true);
+    const never = plan(
+      input({ lastWorkoutAt: undefined, firstWorkoutAt: undefined, startedAt: addDays(MON, -1, TZ), days: [] }),
+      MON,
+      addDays(MON, 31, TZ),
+      "push",
+    );
+    expect(never.some((m) => m.kind === "missed")).toBe(true);
+    expect(never.some((m) => m.quick)).toBe(false);
+    // Email has no buttons.
+    expect(plan(input({ lastWorkoutAt: last, days: [] }), last + 60_000, MON, "email").some((m) => m.quick)).toBe(false);
+  });
+
   it("sends at most one message a day", () => {
     const msgs = plan(input({ lastWorkoutAt: at(-40, 18), streakWeeks: 3 }), addDays(MON, -40, TZ), addDays(MON, 14, TZ), "push");
     const days = msgs.map((m) => dayStart(m.at, TZ));

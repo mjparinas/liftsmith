@@ -385,7 +385,7 @@ export const tr: FeaturesText = {
     },
     "just-one-lift": {
       name: "Sadece 1 hareket ve akıllı alışkanlık destekleri",
-      body: "Enerjinin düşük olduğu günlerde 1 ana hareketle (~10 dk) başla, ısınınca tek dokunuşla kalanını aç. Özet ekranında sonraki antrenmana söz ver; yakın ustalık yıldızları ve zirve tazelik pencereleri için bildirim al.",
+      body: "Enerjinin düşük olduğu günlerde 1 ana hareketle (~10 dk) başla, ısınınca tek dokunuşla kalanını aç. Özet ekranında sonraki antrenmana söz ver; yakın ustalık yıldızları ve zirve tazelik pencereleri için bildirim al. Haftan ya da serin risk altındaysa hatırlatıcının kendisinde Sadece 1 hareket düğmesi olur.",
     },
     "plan-my-week": {
       name: "Haftanı planla",

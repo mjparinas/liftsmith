@@ -91,7 +91,7 @@ export const emails: Record<string, Words> = {
       "Antrenman sırasında “Az vakit”, ana hareketleri kaybetmeden kalan kısmı kısaltır.",
       "Takvimin, bir sonraki toplantından önce bitmesi için antrenmanı kısaltabilir.",
       "Pro: sehpa ya da kafes dolu mu? Plan anında etrafından dolaşır.",
-      'Enerjin düşük mü? "Sadece 1 hareket" (~10 dk) ile başla, ısınınca tek dokunuşla kalanını aç.',
+      'Enerjin düşük mü? "Sadece 1 hareket" (~10 dk) ile başla, ısınınca tek dokunuşla kalanını aç. Haftan risk altındaysa hatırlatıcıda da aynı düğme olur.',
     ],
     dyk: "Varsayılan antrenman süresi “Son kullanılan” olabilir; böylece kaydırıcı bıraktığın yerde kalır.",
   },
