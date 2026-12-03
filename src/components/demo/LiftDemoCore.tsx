@@ -426,7 +426,8 @@ function Glass<T extends string>({
   onPick: (v: T) => void;
 }) {
   return (
-    <div className={`inline-flex overflow-hidden rounded-xl ${GLASS}`} role="group" aria-label={label}>
+    // pointer-events-auto: the view picker's row lets taps through to the figure around it, never on its buttons
+    <div className={`pointer-events-auto inline-flex overflow-hidden rounded-xl ${GLASS}`} role="group" aria-label={label}>
       {options.map(([v, name, shown], i) => (
         <button
           key={v}

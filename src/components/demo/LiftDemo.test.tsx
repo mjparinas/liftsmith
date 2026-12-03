@@ -31,6 +31,19 @@ describe("LiftDemo", () => {
     expect(works.compareDocumentPosition(skeleton) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
   });
 
+  it("keeps every control tappable: none sits inside a pointer-events-none layer it doesn't switch back on", () => {
+    render(<LiftDemo exerciseId="deadlift" controls bodyToggle />);
+    const buttons = screen.getAllByRole("button");
+    expect(buttons.map((b) => b.getAttribute("aria-label"))).toEqual(
+      expect.arrayContaining(["Orbit", "Front", "3/4", "Side", "Skeleton", "Male"]),
+    );
+    for (const b of buttons) {
+      let el: Element | null = b;
+      while (el && !/\bpointer-events-(none|auto)\b/.test(el.className)) el = el.parentElement;
+      expect(el?.className ?? "", b.getAttribute("aria-label") ?? "").not.toMatch(/\bpointer-events-none\b/);
+    }
+  });
+
   it("shows no body toggle or body label in the app; the figure follows the body it's given", () => {
     const { rerender } = render(<LiftDemo exerciseId="push-up" controls />);
     expect(screen.queryByRole("button", { name: "Female" })).toBeNull();
