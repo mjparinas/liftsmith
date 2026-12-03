@@ -58,9 +58,13 @@ export function Tools({ arg }: { arg?: string }) {
   return <ToolsHub />;
 }
 
+/** Hub groups: rack tools first (plates / warm-up / intervals), then numbers, body, recover. */
+type HubSection = "floor" | "numbers" | "body" | "recover";
+
 /** One row on the Tools hub: where it goes, its icon and tint, and a line that's the lifter's own number when there is one. */
 interface ToolEntry {
   arg: string;
+  section: HubSection;
   icon: IconName;
   tint: string;
   title: () => string;
@@ -78,33 +82,18 @@ interface HubCtx {
   hrMax?: number;
 }
 
-// The order lifters reach for them: calories and food, strength numbers, body, then the timer and stretching.
+const SECTIONS: { id: HubSection; title: () => string }[] = [
+  { id: "floor", title: () => t("tools.section.floor") },
+  { id: "numbers", title: () => t("tools.section.numbers") },
+  { id: "body", title: () => t("tools.section.body") },
+  { id: "recover", title: () => t("tools.section.recover") },
+];
+
+// Rack assistant first: on the floor, then numbers, body composition, then recover / habits.
 const TOOLS: ToolEntry[] = [
   {
-    arg: "tdee",
-    icon: "flame",
-    tint: HUE.ember,
-    title: () => t("tdee.title"),
-    line: ({ tdee }) => (tdee.result ? t("tdee.hubValue", { kcal: kcal(tdee.result.tdee) }) : t("tdee.hub")),
-  },
-  {
-    arg: "macros",
-    icon: "leaf",
-    tint: HUE.mint,
-    title: () => t("calc.mac.title"),
-    line: () => t("calc.mac.hub"),
-    screen: MacrosTool,
-  },
-  {
-    arg: "onerm",
-    icon: "target",
-    tint: HUE.accent,
-    title: () => t("calc.orm.title"),
-    line: ({ maxes }) => (maxes ? t("calc.orm.hubValue", { count: maxes }) : t("calc.orm.hub")),
-    screen: OneRmTool,
-  },
-  {
     arg: "plates",
+    section: "floor",
     icon: "dumbbell",
     tint: HUE.accent,
     title: () => t("tools.plate.title"),
@@ -113,6 +102,7 @@ const TOOLS: ToolEntry[] = [
   },
   {
     arg: "warmup",
+    section: "floor",
     icon: "layers",
     tint: HUE.accent,
     title: () => t("tools.warm.title"),
@@ -120,39 +110,8 @@ const TOOLS: ToolEntry[] = [
     screen: WarmupTool,
   },
   {
-    arg: "strength",
-    icon: "trophy",
-    tint: HUE.gold,
-    title: () => t("calc.str.title"),
-    line: ({ dots: d }) => (d !== null ? t("calc.str.hubValue", { score: fmtNum(Math.round(d)), band: dotsBand(d) }) : t("calc.str.hub")),
-    screen: StrengthTool,
-  },
-  {
-    arg: "bodyfat",
-    icon: "layers",
-    tint: HUE.violet,
-    title: () => t("calc.bf.title"),
-    line: () => t("calc.bf.hub"),
-    screen: BodyFatTool,
-  },
-  {
-    arg: "ffmi",
-    icon: "dumbbell",
-    tint: HUE.violet,
-    title: () => t("calc.ffmi.title"),
-    line: ({ ffmi: f }) => (f !== null ? t("calc.ffmi.hubValue", { value: fmtNum(Math.round(f * 10) / 10) }) : t("calc.ffmi.hub")),
-    screen: FfmiTool,
-  },
-  {
-    arg: "hrzones",
-    icon: "heart",
-    tint: HUE.ember,
-    title: () => t("calc.hr.title"),
-    line: ({ hrMax }) => (hrMax ? t("calc.hr.hubValue", { bpm: num(hrMax) }) : t("calc.hr.hub")),
-    screen: HrZonesTool,
-  },
-  {
     arg: "intervals",
+    section: "floor",
     icon: "clock",
     tint: HUE.cyan,
     title: () => t("calc.itv.title"),
@@ -160,7 +119,70 @@ const TOOLS: ToolEntry[] = [
     screen: IntervalTool,
   },
   {
+    arg: "onerm",
+    section: "numbers",
+    icon: "target",
+    tint: HUE.accent,
+    title: () => t("calc.orm.title"),
+    line: ({ maxes }) => (maxes ? t("calc.orm.hubValue", { count: maxes }) : t("calc.orm.hub")),
+    screen: OneRmTool,
+  },
+  {
+    arg: "strength",
+    section: "numbers",
+    icon: "trophy",
+    tint: HUE.gold,
+    title: () => t("calc.str.title"),
+    line: ({ dots: d }) => (d !== null ? t("calc.str.hubValue", { score: fmtNum(Math.round(d)), band: dotsBand(d) }) : t("calc.str.hub")),
+    screen: StrengthTool,
+  },
+  {
+    arg: "tdee",
+    section: "numbers",
+    icon: "flame",
+    tint: HUE.ember,
+    title: () => t("tdee.title"),
+    line: ({ tdee }) => (tdee.result ? t("tdee.hubValue", { kcal: kcal(tdee.result.tdee) }) : t("tdee.hub")),
+  },
+  {
+    arg: "macros",
+    section: "numbers",
+    icon: "leaf",
+    tint: HUE.mint,
+    title: () => t("calc.mac.title"),
+    line: () => t("calc.mac.hub"),
+    screen: MacrosTool,
+  },
+  {
+    arg: "bodyfat",
+    section: "body",
+    icon: "sides",
+    tint: HUE.violet,
+    title: () => t("calc.bf.title"),
+    line: () => t("calc.bf.hub"),
+    screen: BodyFatTool,
+  },
+  {
+    arg: "ffmi",
+    section: "body",
+    icon: "chart",
+    tint: HUE.violet,
+    title: () => t("calc.ffmi.title"),
+    line: ({ ffmi: f }) => (f !== null ? t("calc.ffmi.hubValue", { value: fmtNum(Math.round(f * 10) / 10) }) : t("calc.ffmi.hub")),
+    screen: FfmiTool,
+  },
+  {
+    arg: "hrzones",
+    section: "body",
+    icon: "heart",
+    tint: HUE.ember,
+    title: () => t("calc.hr.title"),
+    line: ({ hrMax }) => (hrMax ? t("calc.hr.hubValue", { bpm: num(hrMax) }) : t("calc.hr.hub")),
+    screen: HrZonesTool,
+  },
+  {
     arg: "breathing",
+    section: "recover",
     icon: "wind",
     tint: HUE.cyan,
     title: () => t("tools.breath.title"),
@@ -169,6 +191,7 @@ const TOOLS: ToolEntry[] = [
   },
   {
     arg: "stretch",
+    section: "recover",
     icon: "stretch",
     tint: HUE.cyan,
     title: () => t("str.hub"),
@@ -177,6 +200,7 @@ const TOOLS: ToolEntry[] = [
   },
   {
     arg: "challenge",
+    section: "recover",
     icon: "calendar",
     tint: HUE.ember,
     title: () => t("c30.title"),
@@ -184,6 +208,30 @@ const TOOLS: ToolEntry[] = [
     go: () => go("challenge"),
   },
 ];
+
+function ToolRow({ x, ctx }: { x: ToolEntry; ctx: HubCtx }) {
+  return (
+    <button
+      type="button"
+      onClick={x.go ?? (() => go("tools", x.arg))}
+      className="press card flex w-full items-center gap-4 p-4 text-left"
+    >
+      <span
+        className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl"
+        style={{ background: `color-mix(in srgb, ${x.tint} 15%, transparent)`, color: x.tint }}
+      >
+        <Icon name={x.icon} size={22} />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-semibold">{x.title()}</span>
+        <span className="block text-sm text-muted">{x.line(ctx)}</span>
+      </span>
+      <span className="text-accent" aria-hidden>
+        ›
+      </span>
+    </button>
+  );
+}
 
 function ToolsHub() {
   const { events, stats, profile } = useApp();
@@ -203,34 +251,23 @@ function ToolsHub() {
     };
   }, [events, stats.sessions, profile, now]);
   return (
-    <div className="pb-2">
+    <div className="pb-2 desk-col [&>section:first-of-type]:!mt-4">
       {/* On desktop Tools is in the sidebar, a screen of its own, so it has nothing to go back to. */}
       <ScreenHeader back={desktop ? undefined : { label: t("tools.back"), onClick: () => go("stats") }} title={t("tools.title")} />
-      <ul className="mt-4 space-y-3">
-        {TOOLS.map((x) => (
-          <li key={x.arg}>
-            <button
-              type="button"
-              onClick={x.go ?? (() => go("tools", x.arg))}
-              className="press card flex w-full items-center gap-4 p-4 text-left"
-            >
-              <span
-                className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl"
-                style={{ background: `color-mix(in srgb, ${x.tint} 15%, transparent)`, color: x.tint }}
-              >
-                <Icon name={x.icon} size={22} />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block font-semibold">{x.title()}</span>
-                <span className="block text-sm text-muted">{x.line(ctx)}</span>
-              </span>
-              <span className="text-accent" aria-hidden>
-                ›
-              </span>
-            </button>
-          </li>
-        ))}
-      </ul>
+      {SECTIONS.map((sec) => {
+        const items = TOOLS.filter((x) => x.section === sec.id);
+        return (
+          <Section key={sec.id} title={sec.title()}>
+            <ul className="space-y-3">
+              {items.map((x) => (
+                <li key={x.arg}>
+                  <ToolRow x={x} ctx={ctx} />
+                </li>
+              ))}
+            </ul>
+          </Section>
+        );
+      })}
     </div>
   );
 }
@@ -293,7 +330,7 @@ function TdeeScreen() {
   const useFat = fat !== undefined && profile.tdee?.useBodyFat !== false;
 
   return (
-    <div className="pb-2">
+    <div className="pb-2 desk-col">
       <ScreenHeader back={{ label: t("tools.backTools"), onClick: () => go("tools") }} title={t("tdee.title")} />
       <p className="mt-1 text-sm text-muted">{t("tdee.blurb")}</p>
 

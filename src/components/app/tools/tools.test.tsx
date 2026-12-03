@@ -36,21 +36,31 @@ afterEach(() => {
 });
 
 describe("Tools hub", () => {
-  it("lists every tool, each opening its own screen", async () => {
+  it("lists every tool in rack-first sections, each opening its own screen", async () => {
     const user = userEvent.setup();
     render(<Tools />);
+    for (const name of ["On the floor", "Numbers", "Body", "Recover"])
+      expect(screen.getByRole("heading", { name })).toBeInTheDocument();
     for (const name of [
-      "TDEE calculator",
-      "Macros",
+      "Plate calculator",
+      "Warm-up calculator",
+      "Interval timer",
       "One-rep max",
       "Strength score",
+      "TDEE calculator",
+      "Macros",
       "Body fat",
       "FFMI",
       "Heart rate zones",
-      "Interval timer",
       "Breathing",
     ])
       expect(screen.getByRole("button", { name: new RegExp(name) })).toBeInTheDocument();
+    // Gym-floor tools lead the list before desk calculators.
+    const buttons = screen.getAllByRole("button").map((b) => b.textContent ?? "");
+    const plate = buttons.findIndex((t) => /Plate calculator/.test(t));
+    const tdee = buttons.findIndex((t) => /TDEE calculator/.test(t));
+    expect(plate).toBeGreaterThanOrEqual(0);
+    expect(tdee).toBeGreaterThan(plate);
     // Max heart rate from age 30 (Tanaka): 208 − 21 = 187.
     expect(screen.getByText("Max 187 bpm")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /Interval timer/ }));

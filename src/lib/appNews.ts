@@ -46,6 +46,12 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.45.2",
+    day: "2026-12-03",
+    headline: "Tools opens as a rack assistant: on-the-floor tools first, clearer sections, Interval Start stays on screen",
+    changes: [{ id: "toolsLayout", kind: "better", icon: "dumbbell" }],
+  },
+  {
     version: "0.45.1",
     day: "2026-12-02",
     headline: "Wear OS workout screen shows a scrollbar when you scroll",

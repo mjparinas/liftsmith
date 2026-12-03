@@ -16,10 +16,11 @@ export function OneRmTool() {
   useEffect(() => track("feature", { name: "tool_onerm" }), []);
   return (
     <ToolScreen title={t("calc.orm.title")} blurb={t("calc.orm.blurb")}>
-      <OneRmSection />
-      <div className="card mt-7 px-4 pb-4">
+      {/* Calculator first: empty trends must not own the first screen. */}
+      <div className="card mt-4 px-4 pb-4">
         <SetCalculator unit={unit} />
       </div>
+      <OneRmSection />
     </ToolScreen>
   );
 }

@@ -64,10 +64,11 @@ describe("One-rep max calculator", () => {
     expect(within(dialog).getByRole("img", { name: /Preview: Barbell bench press/ })).toBeInTheDocument();
   });
 
-  it("shows an empty state with no data", () => {
+  it("shows a quiet empty line with no data", () => {
     seed([]);
     render(<OneRmSection />);
-    expect(screen.getByText("Trends appear here")).toBeInTheDocument();
+    expect(screen.getByText(/Log a few weighted sets/)).toBeInTheDocument();
+    expect(screen.queryByText("Trends appear here")).toBeNull();
   });
 });
 

@@ -12,8 +12,8 @@ import { WARMUP_REST, warmupFor } from "@/lib/warmup";
 
 import { plateText } from "../format";
 import { Icon } from "../icons";
-import { go } from "../router";
-import { BumpField, ScreenHeader } from "../ui";
+import { BumpField } from "../ui";
+import { ToolScreen } from "./shared";
 
 // Tools › Warm-up calculator (Melvin, 2026-11-11: table stakes). The warm-up sets up to a barbell working
 // weight, the same ramp the workout plans (warmup.ts: the empty bar, then about 50%, 70% and 85% for heavy
@@ -36,9 +36,7 @@ export function WarmupTool() {
   const sets = gym && ex && workKg > 0 ? warmupFor(ex, workKg, gym, new Set()) : [];
   const show = (kg: number) => fmtNum(Math.round(fromKg(kg, unit) * 100) / 100);
   return (
-    <div className="pb-2">
-      <ScreenHeader back={{ label: t("tools.backTools"), onClick: () => go("tools") }} title={t("tools.warm.title")} info="warmup" />
-      <p className="mt-1 text-sm text-muted">{t("tools.warm.intro")}</p>
+    <ToolScreen title={t("tools.warm.title")} blurb={t("tools.warm.intro")} info="warmup">
       <div className="card mt-4 p-4">
         <label htmlFor="warm-want" className="text-sm font-semibold">
           {t("tools.warm.target", { unit })}
@@ -84,6 +82,6 @@ export function WarmupTool() {
           <p className="mt-3 text-xs text-faint">{t("tools.warm.note", { sec: WARMUP_REST })}</p>
         </section>
       )}
-    </div>
+    </ToolScreen>
   );
 }
