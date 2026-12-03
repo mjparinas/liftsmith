@@ -9,13 +9,13 @@ import { haptic, oops } from "@/lib/juice";
 import { useApp } from "@/lib/store";
 
 import { go } from "./router";
-import { Button, Section } from "./ui";
+import { Button, Chip } from "./ui";
 
-// "Gyms you train at" for a coach (docs/decisions/gyms.md "Round 3"): pick one of your own gyms that is a real gym, add
-// a line about yourself, and the gym's page lists you with "Train with me", which opens the usual "Share my workouts"
-// screen. An official gym's owner approves you first. Tapping a listed gym's name opens its page (#/gymplace/<id>).
+// Gyms where you coach (docs/decisions/gyms.md "Round 3"): pick one of your own gyms that is a real gym, add a line
+// about yourself, and the gym's page lists you with "Train with me", which opens the usual "Share my workouts" screen.
+// An official gym's owner approves you first. Tapping a listed gym's name opens its page (#/gymplace/<id>).
 
-const input = "card w-full px-4 py-3";
+const input = "w-full rounded-2xl border border-line bg-raised px-4 py-3";
 
 export function CoachGyms() {
   const gyms = useApp((s) => s.gyms);
@@ -37,6 +37,7 @@ export function CoachGyms() {
   }, [tries]);
   const reload = () => setTries((n) => n + 1);
   const listed = new Set((mine ?? []).map((x) => x.place));
+  const available = real.filter((g) => !listed.has(g.placeId!));
   const add = async (place: string) => {
     const r = await listAsTrainer(place, bio.trim());
     if ("error" in r) {
@@ -62,9 +63,12 @@ export function CoachGyms() {
     reload();
   };
   return (
-    <Section title={t("gym.coach.title")} icon="gym">
-      <p className="mb-2 text-sm text-muted">{t("gym.coach.note")}</p>
-      <label htmlFor="cg-bio" className="mb-1 block text-sm text-muted">
+    <section className="card mt-3 p-4" aria-labelledby="trn-gyms">
+      <p id="trn-gyms" className="font-semibold">
+        {t("gym.coach.title")}
+      </p>
+      <p className="mt-1 text-sm text-muted">{t("gym.coach.note")}</p>
+      <label htmlFor="cg-bio" className="mt-3 block text-sm font-medium">
         {t("gym.coach.bio")}
       </label>
       <textarea
@@ -74,12 +78,12 @@ export function CoachGyms() {
         placeholder={t("gym.coach.bioPlaceholder")}
         value={bio}
         onChange={(e) => setBio(e.target.value)}
-        className={input}
+        className={`${input} mt-1.5`}
       />
       {mine && mine.length > 0 && (
-        <ul className="card mt-3 divide-y divide-line">
+        <ul className="mt-3 divide-y divide-line overflow-hidden rounded-2xl border border-line">
           {mine.map((x) => (
-            <li key={x.place} className="flex flex-wrap items-center gap-3 px-4 py-3">
+            <li key={x.place} className="flex flex-wrap items-center gap-2 px-3 py-2.5">
               <button
                 type="button"
                 onClick={() => go("gymplace", x.place)}
@@ -112,15 +116,18 @@ export function CoachGyms() {
           ))}
         </ul>
       )}
-      {real.filter((g) => !listed.has(g.placeId!)).length > 0 ? (
-        <div className="mt-3 grid gap-2">
-          {real
-            .filter((g) => !listed.has(g.placeId!))
-            .map((g) => (
-              <Button key={g.id} kind="ghost" icon="plus" className="w-full" onClick={() => void add(g.placeId!)}>
-                {t("gym.coach.add", { name: g.name })}
-              </Button>
+      {available.length > 0 ? (
+        <div className="mt-3">
+          <p className="text-sm font-medium" id="trn-gyms-add">
+            {t("gym.coach.add")}
+          </p>
+          <div className="mt-1.5 flex flex-wrap gap-2" role="group" aria-labelledby="trn-gyms-add">
+            {available.map((g) => (
+              <Chip key={g.id} onClick={() => void add(g.placeId!)}>
+                {g.name}
+              </Chip>
             ))}
+          </div>
         </div>
       ) : (
         !real.length && (
@@ -137,6 +144,6 @@ export function CoachGyms() {
           {status}
         </p>
       )}
-    </Section>
+    </section>
   );
 }

@@ -17,7 +17,7 @@ import { MUSCLE_LABEL, MUSCLES, type Muscle } from "@/lib/types";
 import { useNow } from "@/lib/useNow";
 
 import { HealthTwin } from "./HealthTwin";
-import { RecoveryMap } from "./RecoveryMap";
+import { Advice, RecoveryMap } from "./RecoveryMap";
 import { BODY_VIEWS, go, replaceRoute, setBodyView, type BodyView } from "./router";
 import { Button, EmptyState, ScreenHeader, Section } from "./ui";
 
@@ -91,8 +91,10 @@ function Muscles() {
     );
   }
   return (
-    // Desktop layout: the map on the left stays in view while the muscle list scrolls beside it.
-    <div className="desk:grid desk:grid-cols-2 desk:items-start desk:gap-x-6">
+    // Desktop: sticky map on the left; advice, weekly sets and outside workouts stay in the right
+    // column so full-width rows never scroll under the figure (desktop-layout.md). On a phone the
+    // same column sits under the map, so scroll-to-top still lands on the advice.
+    <div className="desk:grid desk:grid-cols-2 desk:items-start desk:gap-x-6 desk:gap-y-0">
       {/* The "i" sits beside the paragraph rather than in its flow, so it never drops onto a line of its own. */}
       <div className="mt-3 flex items-start text-muted desk:col-span-2">
         <p className="min-w-0 flex-1">
@@ -100,57 +102,60 @@ function Muscles() {
         </p>
         <Info term="recovery" className="-mr-3 mt-0 shrink-0" />
       </div>
-      <div className="card mt-4 p-4 desk:sticky desk:top-6">
-        <RecoveryMap rec={rec} chips={false} selected={picked} onSelect={setPicked} />
+      <div className="card relative z-10 mt-4 bg-surface p-4 desk:sticky desk:top-6 desk:self-start">
+        <RecoveryMap rec={rec} chips={false} advice={false} selected={picked} onSelect={setPicked} />
       </div>
-      <Section title={t("recovery.muscles", { goal: wk.setsPerMuscle })} icon="target">
-        <ul className="card divide-y divide-line/70 overflow-hidden">
-          {list.map((m) => {
-            const b = bandOf(rec[m]);
-            const pct = Math.min(100, (done[m] / wk.setsPerMuscle) * 100);
-            return (
-              <li key={m}>
-                <button
-                  type="button"
-                  aria-pressed={picked === m}
-                  onClick={() => {
-                    setPicked(picked === m ? null : m);
-                    // On a phone the map sits above the list, so scroll up to show the muscle's advice. On the
-                    // desktop layout the map is pinned beside the list and already in view, so keep the place
-                    // (Melvin, 2026-11-14).
-                    if (!isDesktop()) window.scrollTo?.({ top: 0, behavior: "smooth" });
-                  }}
-                  className={`press flex w-full flex-wrap items-center gap-x-3 gap-y-1.5 px-4 py-3 text-left ${picked === m ? "picked-row" : ""}`}
-                >
-                  <span title={b.label} className="flex">
-                    <Swatch band={b.band} colour={b.colour} />
-                    <span className="sr-only">{b.label},</span>
-                  </span>
-                  {/* Recovery goes with the colour mark and the name; the bar is only this week's sets. */}
-                  <span className="flex w-28 shrink-0 flex-col">
-                    <span className={picked === m ? "font-bold text-ink" : "font-medium"}>{MUSCLE_LABEL[m]}</span>
-                    <span className="num text-xs text-muted">{t("recovery.pct", { pct: rec[m] })}</span>
-                  </span>
-                  <div
-                    className="h-2 min-w-20 flex-1 overflow-hidden rounded-full bg-raised"
-                    aria-hidden
-                    title={t("recovery.setsOf", { done: Math.round(done[m]), goal: wk.setsPerMuscle })}
+      <div className="min-w-0">
+        <div aria-live="polite">{picked && <Advice muscle={picked} rec={rec} onClose={() => setPicked(null)} />}</div>
+        <Section title={t("recovery.muscles", { goal: wk.setsPerMuscle })} icon="target">
+          <ul className="card divide-y divide-line/70 overflow-hidden">
+            {list.map((m) => {
+              const b = bandOf(rec[m]);
+              const pct = Math.min(100, (done[m] / wk.setsPerMuscle) * 100);
+              return (
+                <li key={m}>
+                  <button
+                    type="button"
+                    aria-pressed={picked === m}
+                    onClick={() => {
+                      setPicked(picked === m ? null : m);
+                      // On a phone the map sits above the list, so scroll up to show the muscle's advice. On the
+                      // desktop layout the map is pinned beside the list and already in view, so keep the place
+                      // (Melvin, 2026-11-14).
+                      if (!isDesktop()) window.scrollTo?.({ top: 0, behavior: "smooth" });
+                    }}
+                    className={`press flex w-full flex-wrap items-center gap-x-3 gap-y-1.5 px-4 py-3 text-left ${picked === m ? "picked-row" : ""}`}
                   >
+                    <span title={b.label} className="flex">
+                      <Swatch band={b.band} colour={b.colour} />
+                      <span className="sr-only">{b.label},</span>
+                    </span>
+                    {/* Recovery goes with the colour mark and the name; the bar is only this week's sets. */}
+                    <span className="flex w-28 shrink-0 flex-col">
+                      <span className={picked === m ? "font-bold text-ink" : "font-medium"}>{MUSCLE_LABEL[m]}</span>
+                      <span className="num text-xs text-muted">{t("recovery.pct", { pct: rec[m] })}</span>
+                    </span>
                     <div
-                      className={`h-full rounded-full ${pct >= 100 ? "bg-mint" : "bg-gradient-to-r from-accent to-accent-2"}`}
-                      style={{ width: `${pct}%`, transition: "width 600ms var(--ease-out-expo)" }}
-                    />
-                  </div>
-                  <span className="num ml-auto min-w-20 shrink-0 whitespace-nowrap text-right text-sm text-muted">
-                    {t("recovery.setsShort", { done: Math.round(done[m]), goal: wk.setsPerMuscle })}
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </Section>
-      <OutsideList />
+                      className="h-2 min-w-20 flex-1 overflow-hidden rounded-full bg-raised"
+                      aria-hidden
+                      title={t("recovery.setsOf", { done: Math.round(done[m]), goal: wk.setsPerMuscle })}
+                    >
+                      <div
+                        className={`h-full rounded-full ${pct >= 100 ? "bg-mint" : "bg-gradient-to-r from-accent to-accent-2"}`}
+                        style={{ width: `${pct}%`, transition: "width 600ms var(--ease-out-expo)" }}
+                      />
+                    </div>
+                    <span className="num ml-auto min-w-20 shrink-0 whitespace-nowrap text-right text-sm text-muted">
+                      {t("recovery.setsShort", { done: Math.round(done[m]), goal: wk.setsPerMuscle })}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </Section>
+        <OutsideList />
+      </div>
     </div>
   );
 }
@@ -173,24 +178,23 @@ function OutsideList() {
   const now = useNow();
   const list = recentOutside(events, now);
   if (!list.length) return null;
+  // Stays in the right column under the muscle list, so it never runs under the sticky figure.
   return (
-    <div className="desk:col-span-2">
-      <Section title={t("conn.outside.list")} icon="bolt">
-        <ul className="card divide-y divide-line/70 overflow-hidden">
-          {list.map((e) => (
-            <li key={e.id} className="flex flex-wrap items-baseline justify-between gap-x-3 px-4 py-3">
-              <span className="min-w-0">
-                <span className="font-medium">
-                  {t("conn.outside.line", { what: outsideName(e.kind), minutes: Math.round(e.seconds / 60) })}
-                </span>
-                {e.source && <span className="block text-xs text-muted">{e.source}</span>}
+    <Section title={t("conn.outside.list")} icon="bolt">
+      <ul className="card divide-y divide-line/70 overflow-hidden">
+        {list.map((e) => (
+          <li key={e.id} className="flex flex-wrap items-baseline justify-between gap-x-3 px-4 py-3">
+            <span className="min-w-0">
+              <span className="font-medium">
+                {t("conn.outside.line", { what: outsideName(e.kind), minutes: Math.round(e.seconds / 60) })}
               </span>
-              <span className="text-sm text-muted">{relative(-daysAgo(e.at, now), "day")}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-2 text-sm text-muted">{t("conn.outside.listNote")}</p>
-      </Section>
-    </div>
+              {e.source && <span className="block text-xs text-muted">{e.source}</span>}
+            </span>
+            <span className="text-sm text-muted">{relative(-daysAgo(e.at, now), "day")}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-sm text-muted">{t("conn.outside.listNote")}</p>
+    </Section>
   );
 }

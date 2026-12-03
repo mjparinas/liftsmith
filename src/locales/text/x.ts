@@ -39,6 +39,7 @@ export const en = {
   "x.highlights": "Highlights to share",
   "x.photos": "Body and photos",
   "x.private": "Private, on this phone",
+  "x.shareHint": "Cards ready to share",
   "x.score": "Strength score",
   "x.scoreBody":
     "Your current estimated maxes (from the last 6 months) against a typical intermediate lifter of your body weight. 50 is typical.",
@@ -95,6 +96,7 @@ export const es: Partial<Record<Key, Message>> = {
   "x.highlights": "Lo mejor para compartir",
   "x.photos": "Cuerpo y fotos",
   "x.private": "Privado, en este teléfono",
+  "x.shareHint": "Tarjetas listas para compartir",
   "x.score": "Puntuación de fuerza",
   "x.scoreBody":
     "Tus máximos estimados actuales (de los últimos 6 meses) frente a un atleta intermedio típico de tu peso corporal. 50 es lo típico.",
@@ -149,6 +151,7 @@ export const fr: Partial<Record<Key, Message>> = {
   "x.highlights": "Les temps forts à partager",
   "x.photos": "Corps et photos",
   "x.private": "Privé, sur ce téléphone",
+  "x.shareHint": "Cartes prêtes à partager",
   "x.score": "Score de force",
   "x.scoreBody":
     "Vos max estimés actuels (sur les 6 derniers mois) comparés à un sportif intermédiaire typique de votre poids. 50 est la moyenne.",
@@ -203,6 +206,7 @@ export const de: Partial<Record<Key, Message>> = {
   "x.highlights": "Highlights zum Teilen",
   "x.photos": "Körper und Fotos",
   "x.private": "Privat, auf diesem Telefon",
+  "x.shareHint": "Karten bereit zum Teilen",
   "x.score": "Kraftwert",
   "x.scoreBody":
     "Deine aktuellen geschätzten Maxima (aus den letzten 6 Monaten) im Vergleich zu einem typischen Lifter der Mittelstufe mit deinem Körpergewicht. 50 ist typisch.",
@@ -257,6 +261,7 @@ export const it: Partial<Record<Key, Message>> = {
   "x.highlights": "Momenti da condividere",
   "x.photos": "Corpo e foto",
   "x.private": "Private, su questo telefono",
+  "x.shareHint": "Schede pronte da condividere",
   "x.score": "Punteggio di forza",
   "x.scoreBody":
     "I tuoi massimali stimati attuali (degli ultimi 6 mesi) rispetto a un atleta intermedio tipico del tuo peso corporeo. 50 è la norma.",
@@ -311,6 +316,7 @@ export const ja: Partial<Record<Key, Message>> = {
   "x.highlights": "シェアしたいハイライト",
   "x.photos": "体と写真",
   "x.private": "非公開、この端末のみ",
+  "x.shareHint": "すぐにシェアできるカード",
   "x.score": "筋力スコア",
   "x.scoreBody": "現在の推定最大重量（直近6か月）を、同じ体重の標準的な中級者と比べた値です。50が平均です。",
   "x.scoreBodyAge": "現在の推定最大重量（直近6か月）を、同じ体重の標準的な中級者と比べ、年齢で補正した値です。50が平均です。",
@@ -366,6 +372,7 @@ export const pt: Partial<Record<Key, Message>> = {
   "x.highlights": "Destaques para compartilhar",
   "x.photos": "Corpo e fotos",
   "x.private": "Privado, neste celular",
+  "x.shareHint": "Cards prontos para compartilhar",
   "x.score": "Pontuação de força",
   "x.scoreBody":
     "Suas cargas máximas estimadas atuais (dos últimos 6 meses) comparadas com um praticante intermediário típico do seu peso corporal. 50 é o típico.",
@@ -422,6 +429,7 @@ export const ko: Partial<Record<Key, Message>> = {
   "x.highlights": "공유할 하이라이트",
   "x.photos": "몸과 사진",
   "x.private": "비공개, 이 휴대폰에만",
+  "x.shareHint": "바로 공유할 카드",
   "x.score": "근력 점수",
   "x.scoreBody": "현재 추정 최대치(최근 6개월)를 같은 체중의 일반적인 중급자와 비교해요. 50이 평균이에요.",
   "x.scoreBodyAge": "현재 추정 최대치(최근 6개월)를 같은 체중의 일반적인 중급자와 나이를 보정해 비교해요. 50이 평균이에요.",
@@ -477,6 +485,7 @@ export const tr: Partial<Record<Key, Message>> = {
   "x.highlights": "Paylaşılacak öne çıkanlar",
   "x.photos": "Vücut ve fotoğraflar",
   "x.private": "Gizli, bu telefonda",
+  "x.shareHint": "Paylaşmaya hazır kartlar",
   "x.score": "Güç puanı",
   "x.scoreBody":
     "Güncel tahmini maksimumların (son 6 aydan), senin vücut ağırlığındaki tipik orta seviye bir sporcuyla karşılaştırılır. 50 tipiktir.",
@@ -536,6 +545,7 @@ export const pl: Partial<Record<Key, Message>> = {
   "x.highlights": "Najlepsze momenty do udostępnienia",
   "x.photos": "Ciało i zdjęcia",
   "x.private": "Prywatne, na tym telefonie",
+  "x.shareHint": "Karty gotowe do udostępnienia",
   "x.score": "Wynik siłowy",
   "x.scoreBody":
     "Twoje obecne szacowane maksima (z ostatnich 6 miesięcy) na tle typowej osoby średnio zaawansowanej o twojej masie ciała. 50 to typowy wynik.",

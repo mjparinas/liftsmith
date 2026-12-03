@@ -209,7 +209,6 @@ export function Today() {
   const reorder = useReorder(moveExercise, { min: 0, max: (preview?.items.length ?? 1) - 1 });
   const now = useNow();
   const assignment = useCoachNotes(() => scheduleOn(calendarDayKey(now)));
-  const rec = useMemo(() => recovery(events, now), [events, now]);
   const g = useGame();
   const member = useProMember();
   const streak = g.streak;
@@ -803,27 +802,32 @@ export function Today() {
                 )}
                 {!(split?.noLift && !active) && (
                   <Section title={t("td.whyMuscles")} icon="recovery">
+                    {/*
+                      Plan why in words only (Melvin, 2026-12-02): the recovery map lived here and again on
+                      Body › Muscles; Today keeps the reason, Body keeps the figure. Recovering now after a
+                      workout still shows the map with today's muscles lit.
+                    */}
                     <div className="card p-4">
-                      <RecoveryMap rec={rec} focus={focus} compact chips={false} />
-                      {preview.program && !preview.routineId ? (
-                        <p className="mt-3 text-sm text-muted">
-                          {t(fixed ? "td.programDay" : "td.programDayAdaptive", {
-                            day: preview.program.dayName ?? "",
-                            program: programName(preview.program.id) ?? "",
-                            sets: preview.week.setsPerMuscle,
-                            note: preview.program.note ?? "",
-                          })}
-                        </p>
-                      ) : (
-                        <p className="mt-3 text-sm text-muted">
-                          {preview.routineId
-                            ? t("td.routineWorks", { muscles: list(focus.slice(0, 4).map((m) => inSentence(MUSCLE_LABEL[m], true))) })
+                      <p className="text-sm text-muted">
+                        {preview.program && !preview.routineId
+                          ? t(fixed ? "td.programDay" : "td.programDayAdaptive", {
+                              day: preview.program.dayName ?? "",
+                              program: programName(preview.program.id) ?? "",
+                              sets: preview.week.setsPerMuscle,
+                              note: preview.program.note ?? "",
+                            })
+                          : preview.routineId
+                            ? t("td.routineWorks", {
+                                muscles: list(focus.slice(0, 4).map((m) => inSentence(MUSCLE_LABEL[m], true))),
+                              })
                             : t("td.targets", {
                                 muscles: list(focus.slice(0, 4).map((m) => inSentence(MUSCLE_LABEL[m], true))),
                                 sets: preview.week.setsPerMuscle,
                               })}
-                        </p>
-                      )}
+                      </p>
+                      <Button kind="ghost" icon="recovery" className="mt-3" onClick={() => go("recovery", "muscles")}>
+                        {t("td.seeRecovery")}
+                      </Button>
                     </div>
                   </Section>
                 )}

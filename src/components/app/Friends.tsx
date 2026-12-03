@@ -88,7 +88,7 @@ import { useApp } from "@/lib/store";
 import { isTeen } from "@/lib/teen";
 import { parseTitle } from "@/lib/titles";
 import { titleLine } from "@/lib/titleText";
-import { MUSCLE_LABEL, MUSCLES, type Muscle, type Unit } from "@/lib/types";
+import { type Unit } from "@/lib/types";
 import { fmtNum, fromKg } from "@/lib/units";
 import { useNow } from "@/lib/useNow";
 import type { MessageKey } from "@/locales/en";
@@ -108,7 +108,7 @@ import { PostDetailSheet } from "./PostDetail";
 import { go, goBack } from "./router";
 import { ScanToFollow } from "./ScanToFollow";
 import { ShareSheet, useShareContext } from "./ShareSheet";
-import { Bump, Button, Chip, EmptyState, ScreenHeader, Section, Sheet, Skeleton, SwitchRow } from "./ui";
+import { Bump, Button, Chip, CountDot, EmptyState, ScreenHeader, Section, Sheet, Skeleton, SwitchRow } from "./ui";
 import { useShareInvite } from "./useShareInvite";
 import { useUnlocked } from "./useUnlocked";
 
@@ -164,8 +164,6 @@ function Note({ text }: { text: string | null }) {
     </p>
   );
 }
-
-const MUSCLE_SET = new Set<string>(MUSCLES);
 
 /** One exercise's best set, in the reader's own units and language. */
 function bestSet(e: FeedPost["body"]["exercises"][number], unit: Unit): string {
@@ -393,7 +391,10 @@ function PostCard({ post, onChange, onOpen }: { post: FeedPost; onChange: (p: Fe
       setNote(socialError(e));
     }
   };
-  const muscles = b.muscles.filter((m): m is Muscle => MUSCLE_SET.has(m));
+  const preview = b.exercises.slice(0, 3);
+  const moreExercises = b.exercises.length - preview.length;
+  const vol =
+    b.volume !== null ? `${fmtNum(Math.round(fromKg(b.volume, unit)))} ${unit}` : null;
   return (
     <article className="card p-4" aria-label={t("friends.post.label", { name: post.name })}>
       <header className="flex items-center gap-3">
@@ -423,19 +424,20 @@ function PostCard({ post, onChange, onOpen }: { post: FeedPost; onChange: (p: Fe
         </p>
       )}
       {post.caption && <p className="mt-3 whitespace-pre-wrap break-words">{post.caption}</p>}
-      <p className="mt-3 text-lg font-bold">{b.prs ? t("friends.post.prs", { count: b.prs }) : t("friends.post.workout")}</p>
-      <dl className="mt-2 grid grid-cols-3 gap-2 text-center">
-        {[
-          [t("done.time"), clock(b.seconds)],
-          [t("done.sets"), fmtNum(b.sets)],
-          ...(b.volume !== null ? [[t("done.volume"), `${fmtNum(Math.round(fromKg(b.volume, unit)))} ${unit}`]] : []),
-        ].map(([k, v]) => (
-          <div key={k} className="rounded-xl bg-raised px-2 py-2">
-            <dt className="text-xs uppercase tracking-wider text-faint">{k}</dt>
-            <dd className="num font-bold">{v}</dd>
-          </div>
-        ))}
-      </dl>
+      <div className="mt-3">
+        <p className="font-bold">{b.prs ? t("friends.post.prs", { count: b.prs }) : t("friends.post.workout")}</p>
+        <p className="mt-0.5 text-sm text-muted">
+          <span className="num">{clock(b.seconds)}</span>
+          {" · "}
+          <span className="num">{fmtNum(b.sets)}</span> {t("friends.board.sets")}
+          {vol && (
+            <>
+              {" · "}
+              <span className="num">{vol}</span>
+            </>
+          )}
+        </p>
+      </div>
       <button
         type="button"
         onClick={() => setDetail(true)}
@@ -444,7 +446,7 @@ function PostCard({ post, onChange, onOpen }: { post: FeedPost; onChange: (p: Fe
         {/* Named by its words (so a voice command matching what's on screen works), led by what it opens. */}
         <span className="sr-only">{t("social.post.open", { name: post.name })}: </span>
         <ul className="space-y-1 text-sm">
-          {b.exercises.slice(0, 5).map((e) => (
+          {preview.map((e) => (
             <li key={e.id} className="flex justify-between gap-3">
               <span className="min-w-0 truncate">
                 {e.sets} × {EXERCISE_BY_ID.get(e.id)?.name ?? (e.name || e.id)}
@@ -452,11 +454,10 @@ function PostCard({ post, onChange, onOpen }: { post: FeedPost; onChange: (p: Fe
               <span className="num shrink-0 text-muted">{bestSet(e, unit)}</span>
             </li>
           ))}
-          {b.exercises.length > 5 && <li className="text-muted">{t("friends.post.moreExercises", { count: b.exercises.length - 5 })}</li>}
+          {moreExercises > 0 && <li className="text-muted">{t("friends.post.moreExercises", { count: moreExercises })}</li>}
         </ul>
         <span className="mt-1 block text-sm font-medium text-accent">{t("social.post.see")}</span>
       </button>
-      {muscles.length > 0 && <p className="mt-2 text-xs text-muted">{fmtList(muscles.map((m) => MUSCLE_LABEL[m]))}</p>}
       <div className="mt-3 flex items-center gap-2 border-t border-line pt-2">
         <button
           type="button"
@@ -1321,14 +1322,14 @@ function Activity({ onPeople, onBoard }: { onPeople: () => void; onBoard: () => 
                         ? go("routine", i.code)
                         : go("person", i.handle)
                 }
-                className="press flex w-full items-center gap-3 px-4 py-3 text-left"
+                className="press flex min-h-11 w-full items-center gap-3 px-4 py-3 text-left"
               >
                 <Avatar name={i.name} avatar={i.avatar} size={36} />
                 <span className="min-w-0 flex-1">
                   <span className="block break-words text-sm">{line(i)}</span>
                   <span className="block text-xs text-muted">{ago(i.at)}</span>
                 </span>
-                <Icon name="chevronRight" size={18} className="text-faint" />
+                <Icon name="chevronRight" size={18} className="shrink-0 text-faint" />
               </button>
             </li>
           ))}
@@ -1433,6 +1434,7 @@ function People() {
   const changed = () => setVersion((v) => v + 1);
   const [note, setNote] = useState<string | null>(null);
   const [scan, setScan] = useState(false);
+  const [manage, setManage] = useState(false);
   const handle = me?.profile?.handle ?? "";
   const find = (e: FormEvent) => {
     e.preventDefault();
@@ -1476,17 +1478,34 @@ function People() {
       <Button kind="ghost" icon="camera" className="mt-2 w-full" onClick={() => setScan(true)}>
         {t("social.scan.title")}
       </Button>
-      {scan && <ScanToFollow onClose={() => setScan(false)} />}
       <Button kind="ghost" icon="share" className="mt-2 w-full" onClick={() => void share()}>
         {t("friends.shareMe", { handle })}
       </Button>
+      {scan && <ScanToFollow onClose={() => setScan(false)} />}
       <Note text={note} />
       <PeopleList list="requests" reload={version} onChanged={changed} />
       <Suggestions reload={version} onFollowed={changed} />
       <PeopleList list="following" reload={version} onChanged={changed} />
       <PeopleList list="followers" reload={version} onChanged={changed} />
-      <PeopleList list="muted" reload={version} onChanged={changed} />
-      <PeopleList list="blocked" reload={version} onChanged={changed} />
+      <button
+        type="button"
+        aria-expanded={manage}
+        onClick={() => {
+          haptic("select");
+          sound.tick();
+          setManage((v) => !v);
+        }}
+        className="press mt-4 flex min-h-11 w-full items-center justify-between gap-2 rounded-xl px-1 text-left text-sm font-medium text-muted hover:text-ink"
+      >
+        {t("friends.people.manage")}
+        <Icon name={manage ? "chevronUp" : "chevronDown"} size={18} />
+      </button>
+      {manage && (
+        <>
+          <PeopleList list="muted" reload={version} onChanged={changed} />
+          <PeopleList list="blocked" reload={version} onChanged={changed} />
+        </>
+      )}
     </>
   );
 }
@@ -1551,7 +1570,7 @@ function Board({ onPeople }: { onPeople: () => void }) {
         : t("friends.board.chase", { gap: metricText(metric, nudge.gap, unit), what, name: nudge.name });
   return (
     <>
-      <div className="flex flex-wrap gap-2" role="group" aria-label={t("friends.board.week")}>
+      <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t("friends.board.week")}>
         <Chip active={week === 0} onClick={() => setWeek(0)}>
           {t("friends.board.thisWeek")}
         </Chip>
@@ -1559,26 +1578,22 @@ function Board({ onPeople }: { onPeople: () => void }) {
           {t("friends.board.lastWeek")}
         </Chip>
       </div>
-      <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={t("friends.board.by")}>
+      <div className="no-scrollbar -mx-1 mt-3 flex gap-1 overflow-x-auto px-1 pb-1" role="group" aria-label={t("friends.board.by")}>
         {BOARD_METRICS.map((m) => (
           <Chip key={m} active={metric === m} onClick={() => setMetric(m)}>
             {t(METRIC_LABEL[m])}
           </Chip>
         ))}
       </div>
-      {nudgeText && (
-        <p className="card card-tint mt-4 p-4 text-sm font-medium" style={{ "--tint": "var(--color-ember)" } as CSSProperties}>
-          {nudgeText}
-        </p>
-      )}
+      {nudgeText && <p className="mt-3 px-1 text-sm font-medium text-ink">{nudgeText}</p>}
       <ol className="card mt-3 divide-y divide-line" aria-label={t("friends.board.title")}>
         {ranked.map((r) => (
-          <li key={r.handle} className={`flex items-center gap-3 px-4 py-2.5 ${r.me ? "bg-accent/10" : ""}`}>
+          <li key={r.handle} className={`flex items-center gap-3 px-4 ${r.me ? "bg-accent/10" : ""}`}>
             <span className="num w-6 shrink-0 text-center font-bold text-muted">{r.place}</span>
             <button
               type="button"
               onClick={() => go("person", r.handle)}
-              className="press flex min-h-11 min-w-0 flex-1 items-center gap-3 text-left"
+              className="press flex min-h-11 min-w-0 flex-1 items-center gap-3 py-2.5 text-left"
             >
               <Avatar name={r.name} avatar={r.avatar} size={36} />
               <span className="min-w-0 truncate font-medium">{r.me ? t("friends.board.you", { name: r.name }) : r.name}</span>
@@ -2574,6 +2589,8 @@ function useSocialLoaded(home = false) {
 
 const TABS = ["feed", "board", "clubs", "activity", "people"] as const;
 type Tab = (typeof TABS)[number];
+/** Primary destinations stay as chips; Activity and People live in the header so the feed isn't buried under five pills. */
+const PRIMARY_TABS = ["feed", "board", "clubs"] as const;
 
 /**
  * Said at the top of Friends while the server can't be reached (Melvin, 2026-11-13): the tab still shows what it
@@ -2599,19 +2616,54 @@ export function Friends({ tab: start }: { tab?: string } = {}) {
   const [view, setView] = useState<"following" | "discover">("following");
   const [settings, setSettings] = useState(false);
   const desktop = useDesktop();
+  const headerIcon = (on: boolean) =>
+    `press relative grid h-11 w-11 shrink-0 place-items-center rounded-full border ${
+      on ? "border-accent/70 bg-accent/15 text-ink shadow-[0_0_0_3px_rgb(76_141_255/0.12)]" : "border-line bg-surface text-muted hover:text-ink"
+    }`;
+  const openTab = (next: Tab) => {
+    haptic("select");
+    sound.tick();
+    setTab(next);
+  };
   const header = (
     <>
       <div className="flex items-end justify-between gap-2">
         <ScreenHeader title={t("friends.title")} />
         {me?.profile && (
-          <button
-            type="button"
-            aria-label={t("friends.settings")}
-            onClick={() => setSettings(true)}
-            className="press grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line bg-surface text-muted hover:text-ink"
-          >
-            <Icon name="settings" size={18} />
-          </button>
+          <div className="mb-0.5 flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              aria-label={me.unread ? t("friends.tab.activityN", { n: fmtNum(me.unread) }) : t("friends.tab.activity")}
+              aria-pressed={tab === "activity"}
+              onClick={() => openTab("activity")}
+              className={headerIcon(tab === "activity")}
+            >
+              <Icon name="bell" size={18} />
+              <CountDot n={me.unread ?? 0} className="absolute -right-1 -top-1" />
+            </button>
+            <button
+              type="button"
+              aria-label={me.requests ? t("friends.tab.peopleN", { n: fmtNum(me.requests) }) : t("friends.tab.people")}
+              aria-pressed={tab === "people"}
+              onClick={() => openTab("people")}
+              className={headerIcon(tab === "people")}
+            >
+              <Icon name="people" size={18} />
+              <CountDot n={me.requests ?? 0} className="absolute -right-1 -top-1" />
+            </button>
+            <button
+              type="button"
+              aria-label={t("friends.settings")}
+              onClick={() => {
+                haptic("select");
+                sound.tick();
+                setSettings(true);
+              }}
+              className={headerIcon(false)}
+            >
+              <Icon name="settings" size={18} />
+            </button>
+          </div>
         )}
       </div>
       {account && <OfflineNote />}
@@ -2664,21 +2716,11 @@ export function Friends({ tab: start }: { tab?: string } = {}) {
         me.suspended && <p className="card mt-3 border-bad/40 p-3 text-sm text-bad">{t("friends.err.suspended")}</p>
       )}
       <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={t("friends.title")}>
-        <Chip active={tab === "feed"} onClick={() => setTab("feed")}>
-          {t("friends.tab.feed")}
-        </Chip>
-        <Chip active={tab === "board"} onClick={() => setTab("board")}>
-          {t("friends.tab.board")}
-        </Chip>
-        <Chip active={tab === "clubs"} onClick={() => setTab("clubs")}>
-          {t("friends.tab.clubs")}
-        </Chip>
-        <Chip active={tab === "activity"} onClick={() => setTab("activity")}>
-          {me.unread ? t("friends.tab.activityN", { n: fmtNum(me.unread) }) : t("friends.tab.activity")}
-        </Chip>
-        <Chip active={tab === "people"} onClick={() => setTab("people")}>
-          {me.requests ? t("friends.tab.peopleN", { n: fmtNum(me.requests) }) : t("friends.tab.people")}
-        </Chip>
+        {PRIMARY_TABS.map((id) => (
+          <Chip key={id} active={tab === id} onClick={() => setTab(id)}>
+            {t(`friends.tab.${id}`)}
+          </Chip>
+        ))}
       </div>
       <div className="mt-4">
         {tab === "feed" && (
@@ -2686,14 +2728,20 @@ export function Friends({ tab: start }: { tab?: string } = {}) {
           // the big screen shows both at once (this was the /me/ dashboard's Friends tab, 2026-11-12).
           <div className={desktop ? "grid grid-cols-3 gap-6" : undefined}>
             <section className={desktop ? "col-span-2 min-w-0" : undefined} aria-label={t("friends.tab.feed")}>
-              {/* Following (people the lifter follows) or Discover (public workouts from anyone else; gap list 3, item 6). */}
-              <div className="mb-3 flex gap-2" role="group" aria-label={t("social.discover.show")}>
-                <Chip active={view === "following"} onClick={() => setView("following")}>
-                  {t("social.discover.following")}
-                </Chip>
-                <Chip active={view === "discover"} onClick={() => setView("discover")}>
-                  {t("social.discover.title")}
-                </Chip>
+              {/* Following by default; Discover is one quiet control so it doesn't steal the first viewport. */}
+              <div className="mb-3 flex justify-end">
+                <button
+                  type="button"
+                  aria-pressed={view === "discover"}
+                  onClick={() => {
+                    haptic("select");
+                    sound.tick();
+                    setView((v) => (v === "following" ? "discover" : "following"));
+                  }}
+                  className="press inline-flex min-h-11 items-center rounded-xl px-3 text-sm font-medium text-accent"
+                >
+                  {view === "following" ? t("social.discover.title") : t("social.discover.following")}
+                </button>
               </div>
               {view === "following" && <TrainingNow />}
               {view === "following" && (
