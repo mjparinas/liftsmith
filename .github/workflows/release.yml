@@ -126,9 +126,15 @@ jobs:
             android/app/build/outputs/bundle/release/app-release.aab
             android/wear/build/outputs/bundle/release/wear-release.aab
           retention-days: 30
+      # Play rejects edits without `changesNotSentForReview: true` whenever the app has a pending review block,
+      # rejection or unsent changes in Play Console ("Changes cannot be sent for review automatically"), and rejects
+      # `changesNotSentForReview: true` once those clear ("The query parameter changesNotSentForReview must not be
+      # set"). Try the default first; if Play refuses it, retry with `changesNotSentForReview: true` so internal
+      # builds still land without flip-flopping this workflow (docs/decisions/open-items.md).
       - name: Upload to Play (internal)
         id: play_phone
         if: env.HAS_KEY == 'true' && env.HAS_PLAY == 'true'
+        continue-on-error: true
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
@@ -137,10 +143,25 @@ jobs:
           tracks: internal
           status: completed
           whatsNewDirectory: ${{ runner.temp }}/play-whatsnew
+      - name: Upload to Play (internal, without auto-review)
+        id: play_phone_manual
+        if: env.HAS_KEY == 'true' && env.HAS_PLAY == 'true' && steps.play_phone.outcome == 'failure'
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.getliftsmith.app
+          releaseFiles: android/app/build/outputs/bundle/release/app-release.aab
+          tracks: internal
+          status: completed
+          whatsNewDirectory: ${{ runner.temp }}/play-whatsnew
+          changesNotSentForReview: true
+      - name: Note manual Play review required
+        if: env.HAS_KEY == 'true' && env.HAS_PLAY == 'true' && steps.play_phone_manual.outcome == 'success'
+        run: echo "::notice::Play refused auto-review, so this release was committed with changesNotSentForReview=true. Check Google Play Console › Publishing overview for any pending review block or changes to send."
       # The Wear OS app goes to Play's Wear OS internal track (Wear OS opted in again 2026-11-26). If Play refuses
       # it, the phone release still stands (docs/decisions/watch-apps.md).
       - name: Upload the Wear OS app to Play (Wear OS internal)
-        if: env.HAS_KEY == 'true' && env.HAS_PLAY == 'true' && steps.play_phone.outcome == 'success'
+        if: env.HAS_KEY == 'true' && env.HAS_PLAY == 'true' && (steps.play_phone.outcome == 'success' || steps.play_phone_manual.outcome == 'success')
         continue-on-error: true
         uses: r0adkll/upload-google-play@v1
         with:
@@ -150,6 +171,7 @@ jobs:
           tracks: wear:internal
           status: completed
           whatsNewDirectory: ${{ runner.temp }}/play-whatsnew
+          changesNotSentForReview: ${{ steps.play_phone.outcome == 'failure' }}
 
   ios:
     name: iOS · TestFlight
