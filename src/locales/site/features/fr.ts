@@ -333,7 +333,7 @@ export const fr: FeaturesText = {
     },
     "just-one-lift": {
       name: "Juste 1 exercice et coups de pouce d'habitude",
-      body: "Les jours de fatigue, démarre par 1 exercice principal (~10 min) pour garder le rythme et déroule la suite en un geste une fois échauffé. Bloque ta prochaine séance sur le résumé et reçois des rappels pour tes étoiles de maîtrise proches et tes pics de fraîcheur.",
+      body: "Les jours de fatigue, démarre par 1 exercice principal (~10 min) pour garder le rythme et déroule la suite en un geste une fois échauffé. Bloque ta prochaine séance sur le résumé et reçois des rappels pour tes étoiles de maîtrise proches et tes pics de fraîcheur. Quand ta semaine ou ta série est en jeu, le rappel lui-même a un bouton Juste 1 exercice.",
     },
     "plan-my-week": {
       name: "Planifie ta semaine",

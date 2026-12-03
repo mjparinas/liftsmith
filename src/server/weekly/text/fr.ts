@@ -92,7 +92,7 @@ export const emails: Record<string, Words> = {
       "« Peu de temps » pendant la séance raccourcit ce qui reste sans perdre les exercices principaux.",
       "Votre agenda peut raccourcir une séance pour finir avant votre prochain rendez-vous.",
       "Pro : banc ou rack occupé ? Le plan s'adapte sur-le-champ.",
-      "Peu d'énergie ? Lance « Juste 1 exercice » (~10 min) et déroule la suite en un geste une fois échauffé.",
+      "Peu d'énergie ? Lance « Juste 1 exercice » (~10 min) et déroule la suite en un geste une fois échauffé. Le rappel a le même bouton quand ta semaine est en jeu.",
     ],
     dyk: "La durée par défaut peut être « Dernière utilisée », pour que le curseur reste où vous l'avez laissé.",
   },

@@ -46,6 +46,16 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.47.0",
+    day: "2026-12-04",
+    headline:
+      "Just 1 lift right on the reminder when your week or streak is at risk, and Awards is easier to scan: Browse by for categories, quieter next-tier unlocks",
+    changes: [
+      { id: "oneLiftNotif", kind: "new", icon: "bell", gate: "native" },
+      { id: "awardsUsability", kind: "better", icon: "trophy", unlock: "awards" },
+    ],
+  },
+  {
     version: "0.46.2",
     day: "2026-12-03",
     headline:

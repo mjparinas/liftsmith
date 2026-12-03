@@ -33,6 +33,7 @@ import { applyLayout, useDesktop } from "@/lib/layout";
 import { setLiteDemos } from "@/lib/liteDemos";
 import { lockNativeZoom } from "@/lib/nativeZoom";
 import { watchNet } from "@/lib/net";
+import { useOneLiftQueue } from "@/lib/oneLiftQueue";
 import { onPushTap, onPushWhileOpen } from "@/lib/push";
 import { onReminderTap, provideNextPlan, refreshReminders, startDefaultEmail } from "@/lib/reminders";
 import { startFlags } from "@/lib/remoteFlags";
@@ -410,7 +411,11 @@ export function App() {
       if (s.events !== prev.events || s.profile !== prev.profile) refresh();
     });
     document.addEventListener("visibilitychange", refresh);
-    const offTap = onReminderTap((r) => go(parse(`#/${r}`).route));
+    const offTap = onReminderTap((r, oneLift) => {
+      // Just 1 lift on the notification: Today starts it once the plan is ready (oneLiftQueue.ts).
+      if (oneLift) useOneLiftQueue.getState().queue();
+      go(oneLift ? "today" : parse(`#/${r}`).route);
+    });
     // Friends pushes carry the whole hash (#/friends, #/routine/<code>).
     const offPush = onPushTap((h) => {
       const r = parse(h);

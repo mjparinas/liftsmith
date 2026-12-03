@@ -385,7 +385,7 @@ export const pl: FeaturesText = {
     },
     "just-one-lift": {
       name: "Tylko 1 ćwiczenie i mądre impulsy nawyku",
-      body: "W dni bez energii zacznij od 1 głównego ćwiczenia (~10 min), a po rozgrzewce rozwiń resztę jednym stuknięciem. Zaklep kolejny trening na podsumowaniu i dostawaj przypomnienia o bliskich gwiazdkach mistrzostwa i szczycie regeneracji.",
+      body: "W dni bez energii zacznij od 1 głównego ćwiczenia (~10 min), a po rozgrzewce rozwiń resztę jednym stuknięciem. Zaklep kolejny trening na podsumowaniu i dostawaj przypomnienia o bliskich gwiazdkach mistrzostwa i szczycie regeneracji. Gdy tydzień albo seria są zagrożone, samo przypomnienie ma przycisk Tylko 1 ćwiczenie.",
     },
     "plan-my-week": {
       name: "Zaplanuj tydzień",
