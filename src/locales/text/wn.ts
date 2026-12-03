@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.toolsLayout.title": "Tools, rack-first",
+  "wn.c.toolsLayout.body":
+    "Tools now groups On the floor, Numbers, Body and Recover, with plates, warm-up and the interval timer first. Interval Start stays above the tab bar, and one-rep max leads with the calculator.",
   "wn.c.friendsDistill.title": "A clearer Friends tab",
   "wn.c.friendsDistill.body":
     "Friends opens on your feed. Activity and People sit in the header with their counts, Board and Clubs stay as chips, and workout cards show a shorter summary so you can cheer sooner.",
@@ -255,9 +258,12 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
-  "wn.c.friendsDistill.title": 'Una pestaña Amigos más clara',
+  "wn.c.toolsLayout.title": "Herramientas, primero el rack",
+  "wn.c.toolsLayout.body":
+    "Herramientas ahora agrupa En el suelo, Números, Cuerpo y Recuperar, con discos, calentamiento y el temporizador de intervalos primero. Start del intervalo se queda encima de la barra, y el máximo de una rep empieza por la calculadora.",
+  "wn.c.friendsDistill.title": "Una pestaña Amigos más clara",
   "wn.c.friendsDistill.body":
-    'Amigos abre en tu inicio. Actividad y Personas están en la cabecera con sus contadores, Clasificación y Clubs siguen como chips, y las tarjetas de entrenos muestran un resumen más corto para que puedas animar antes.',
+    "Amigos abre en tu inicio. Actividad y Personas están en la cabecera con sus contadores, Clasificación y Clubs siguen como chips, y las tarjetas de entrenos muestran un resumen más corto para que puedas animar antes.",
   "wn.c.todayWhyMuscles.title": "Por qué estos músculos, sin el mapa",
   "wn.c.todayWhyMuscles.body":
     "En Hoy, Por qué estos músculos es solo la razón en palabras, con Ver la recuperación en Cuerpo para el mapa completo. El mapa sigue apareciendo en Recuperándose ahora después de un entrenamiento.",
@@ -515,9 +521,12 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
-  "wn.c.friendsDistill.title": 'Un onglet Amis plus clair',
+  "wn.c.toolsLayout.title": "Outils, rack d’abord",
+  "wn.c.toolsLayout.body":
+    "Outils regroupe maintenant Sur le plateau, Chiffres, Corps et Récupérer, avec disques, échauffement et le timer d’intervalles en premier. Start de l’intervalle reste au-dessus de la barre d’onglets, et le 1RM commence par le calculateur.",
+  "wn.c.friendsDistill.title": "Un onglet Amis plus clair",
   "wn.c.friendsDistill.body":
-    'Amis s’ouvre sur ton fil. Activité et Personnes sont dans l’en-tête avec leurs compteurs, Classement et Clubs restent en puces, et les cartes d’entraînement montrent un résumé plus court pour encourager plus vite.',
+    "Amis s’ouvre sur ton fil. Activité et Personnes sont dans l’en-tête avec leurs compteurs, Classement et Clubs restent en puces, et les cartes d’entraînement montrent un résumé plus court pour encourager plus vite.",
   "wn.c.todayWhyMuscles.title": "Pourquoi ces muscles, sans la carte",
   "wn.c.todayWhyMuscles.body":
     "Sur Aujourd’hui, Pourquoi ces muscles n’est plus que la raison en mots, avec Voir la récupération dans Corps pour la carte complète. La carte s’affiche encore sous En récupération après une séance.",
@@ -779,9 +788,12 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
-  "wn.c.friendsDistill.title": 'Klarerer Freunde-Tab',
+  "wn.c.toolsLayout.title": "Tools, Rack zuerst",
+  "wn.c.toolsLayout.body":
+    "Tools gruppiert jetzt Im Training, Zahlen, Körper und Erholen — mit Scheiben, Aufwärmen und dem Intervalltimer zuerst. Interval-Start bleibt über der Tab-Leiste, und der 1RM-Rechner führt.",
+  "wn.c.friendsDistill.title": "Klarerer Freunde-Tab",
   "wn.c.friendsDistill.body":
-    'Freunde öffnet sich mit dem Feed. Aktivität und Personen sitzen in der Kopfzeile mit ihren Zählern, Rangliste und Clubs bleiben Chips, und Trainingskarten zeigen eine kürzere Zusammenfassung, damit du schneller anfeuern kannst.',
+    "Freunde öffnet sich mit dem Feed. Aktivität und Personen sitzen in der Kopfzeile mit ihren Zählern, Rangliste und Clubs bleiben Chips, und Trainingskarten zeigen eine kürzere Zusammenfassung, damit du schneller anfeuern kannst.",
   "wn.c.todayWhyMuscles.title": "Warum diese Muskeln, ohne die Karte",
   "wn.c.todayWhyMuscles.body":
     "Unter Heute ist Warum diese Muskeln nur noch die Begründung in Worten, mit Erholung unter Körper ansehen für die volle Karte. Die Karte erscheint weiterhin unter Erholt sich gerade nach dem Training.",
@@ -1038,9 +1050,12 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
-  "wn.c.friendsDistill.title": 'Scheda Amici più chiara',
+  "wn.c.toolsLayout.title": "Strumenti, prima il rack",
+  "wn.c.toolsLayout.body":
+    "Strumenti ora raggruppa In palestra, Numeri, Corpo e Recupero, con dischi, riscaldamento e timer a intervalli per primi. Start dell'intervallo resta sopra la barra, e il massimale inizia dal calcolatore.",
+  "wn.c.friendsDistill.title": "Scheda Amici più chiara",
   "wn.c.friendsDistill.body":
-    'Amici si apre sul feed. Attività e Persone stanno nell’intestazione con i contatori, Classifica e Club restano chip, e le schede allenamento mostrano un riassunto più corto così puoi fare il tifo prima.',
+    "Amici si apre sul feed. Attività e Persone stanno nell’intestazione con i contatori, Classifica e Club restano chip, e le schede allenamento mostrano un riassunto più corto così puoi fare il tifo prima.",
   "wn.c.todayWhyMuscles.title": "Perché questi muscoli, senza la mappa",
   "wn.c.todayWhyMuscles.body":
     "In Oggi, Perché questi muscoli è solo il motivo a parole, con Vedi il recupero in Corpo per la mappa completa. La mappa resta sotto In recupero dopo un allenamento.",
@@ -1298,9 +1313,12 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
-  "wn.c.friendsDistill.title": 'わかりやすい友達タブ',
+  "wn.c.toolsLayout.title": "ツールはラック優先",
+  "wn.c.toolsLayout.body":
+    "ツールは「フロアで」「数字」「体」「回復」に分かれ、プレート・ウォームアップ・インターバルが先頭です。インターバルの開始はタブバーの上に残り、1RMは計算機から始まります。",
+  "wn.c.friendsDistill.title": "わかりやすい友達タブ",
   "wn.c.friendsDistill.body":
-    '友達はフィードから開きます。アクティビティと人は件数つきでヘッダーに、ボードとクラブはチップのまま。ワークアウトカードは短めの要約なので、すぐに応援できます。',
+    "友達はフィードから開きます。アクティビティと人は件数つきでヘッダーに、ボードとクラブはチップのまま。ワークアウトカードは短めの要約なので、すぐに応援できます。",
   "wn.c.todayWhyMuscles.title": "この筋肉を選んだ理由は文章だけに",
   "wn.c.todayWhyMuscles.body":
     "今日の「この筋肉を選んだ理由」は文章だけの説明になり、体で回復を見るから地図全体を開けます。マップはワークアウト後の「回復中」にもそのまま出ます。",
@@ -1546,9 +1564,12 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
-  "wn.c.friendsDistill.title": 'Aba Amigos mais clara',
+  "wn.c.toolsLayout.title": "Ferramentas, rack primeiro",
+  "wn.c.toolsLayout.body":
+    "Ferramentas agora agrupa No chão, Números, Corpo e Recuperar, com anilhas, aquecimento e o timer de intervalos primeiro. O Start do intervalo fica acima da barra, e o 1RM começa pela calculadora.",
+  "wn.c.friendsDistill.title": "Aba Amigos mais clara",
   "wn.c.friendsDistill.body":
-    'Amigos abre no feed. Atividade e Pessoas ficam no topo com as contagens, Placar e Clubs seguem como chips, e os cards de treino mostram um resumo mais curto para você torcer mais cedo.',
+    "Amigos abre no feed. Atividade e Pessoas ficam no topo com as contagens, Placar e Clubs seguem como chips, e os cards de treino mostram um resumo mais curto para você torcer mais cedo.",
   "wn.c.todayWhyMuscles.title": "Por que esses músculos, sem o mapa",
   "wn.c.todayWhyMuscles.body":
     "Em Hoje, Por que esses músculos é só o motivo em palavras, com Ver a recuperação em Corpo para o mapa completo. O mapa ainda aparece em Recuperando agora depois de um treino.",
@@ -1800,9 +1821,12 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
-  "wn.c.friendsDistill.title": '더 깔끔한 친구 탭',
+  "wn.c.toolsLayout.title": "도구, 랙 먼저",
+  "wn.c.toolsLayout.body":
+    "도구가 플로어에서·숫자·신체·회복으로 나뉘고, 원판·워밍업·인터벌 타이머가 맨 앞이에요. 인터벌 시작은 탭 바 위에 남고, 1RM은 계산기로 시작해요.",
+  "wn.c.friendsDistill.title": "더 깔끔한 친구 탭",
   "wn.c.friendsDistill.body":
-    '친구는 피드로 열립니다. 활동과 사람은 숫자와 함께 헤더에 있고, 보드와 클럽은 칩으로 남으며, 운동 카드는 더 짧은 요약을 보여 더 빨리 응원할 수 있어요.',
+    "친구는 피드로 열립니다. 활동과 사람은 숫자와 함께 헤더에 있고, 보드와 클럽은 칩으로 남으며, 운동 카드는 더 짧은 요약을 보여 더 빨리 응원할 수 있어요.",
   "wn.c.todayWhyMuscles.title": "이 근육을 고른 이유, 지도 없이",
   "wn.c.todayWhyMuscles.body":
     "오늘의 ‘이 근육을 고른 이유’는 이제 글로만 이유를 말하고, 몸에서 회복 보기로 전체 맵을 엽니다. 맵은 운동 후 ‘회복 중’에도 그대로 보여요.",
@@ -2039,9 +2063,12 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
-  "wn.c.friendsDistill.title": 'Czytelniejsza zakładka Znajomi',
+  "wn.c.toolsLayout.title": "Narzędzia, najpierw stojak",
+  "wn.c.toolsLayout.body":
+    "Narzędzia grupują teraz Na sali, Liczby, Ciało i Regeneracja — z talerzami, rozgrzewką i timerem interwałów na początku. Start interwału zostaje nad paskiem, a 1RM zaczyna od kalkulatora.",
+  "wn.c.friendsDistill.title": "Czytelniejsza zakładka Znajomi",
   "wn.c.friendsDistill.body":
-    'Znajomi otwierają się na feedzie. Aktywność i Osoby są w nagłówku z licznikami, Tablica i Kluby zostają chipami, a karty treningów mają krótsze podsumowanie, żeby szybciej dopingować.',
+    "Znajomi otwierają się na feedzie. Aktywność i Osoby są w nagłówku z licznikami, Tablica i Kluby zostają chipami, a karty treningów mają krótsze podsumowanie, żeby szybciej dopingować.",
   "wn.c.todayWhyMuscles.title": "Dlaczego te mięśnie, bez mapy",
   "wn.c.todayWhyMuscles.body":
     "Na Dziś sekcja Dlaczego te mięśnie to tylko powód słowami, a Zobacz regenerację w Ciało otwiera pełną mapę. Mapa nadal jest w Teraz się regeneruje po treningu.",
@@ -2292,9 +2319,12 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
-  "wn.c.friendsDistill.title": 'Daha net Arkadaşlar sekmesi',
+  "wn.c.toolsLayout.title": "Araçlar, önce rack",
+  "wn.c.toolsLayout.body":
+    "Araçlar artık Salonda, Sayılar, Vücut ve Toparlan diye gruplanıyor; plaka, ısınma ve aralıklı zamanlayıcı önde. Aralıklı Start sekme çubuğunun üstünde kalıyor, 1RM hesaplayıcıyla başlıyor.",
+  "wn.c.friendsDistill.title": "Daha net Arkadaşlar sekmesi",
   "wn.c.friendsDistill.body":
-    'Arkadaşlar akışla açılır. Etkinlik ve Kişiler sayılarıyla üstte, Pano ve Kulüpler çip olarak kalır; antrenman kartları daha kısa özet gösterir, böylece daha çabuk destek olabilirsin.',
+    "Arkadaşlar akışla açılır. Etkinlik ve Kişiler sayılarıyla üstte, Pano ve Kulüpler çip olarak kalır; antrenman kartları daha kısa özet gösterir, böylece daha çabuk destek olabilirsin.",
   "wn.c.todayWhyMuscles.title": "Neden bu kaslar, haritasız",
   "wn.c.todayWhyMuscles.body":
     "Bugün’de Neden bu kaslar artık yalnızca sözlerle gerekçe; tam harita için Vücut’ta toparlanmayı gör. Harita antrenmandan sonra Şu an toparlanıyor altında duruyor.",

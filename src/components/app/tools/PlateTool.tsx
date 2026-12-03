@@ -11,7 +11,8 @@ import { fmtNum } from "@/lib/units";
 
 import { PlateBar } from "../Plates";
 import { go } from "../router";
-import { BumpField, Button, Chip, EmptyState, ScreenHeader } from "../ui";
+import { BumpField, Button, Chip, EmptyState } from "../ui";
+import { ToolScreen } from "./shared";
 
 // Tools › Plate calculator (Melvin, 2026-11-11: table stakes). Which plates go on each side for a weight,
 // from the active gym's own bars and plates, in the gym's unit so 45 lb and 20 kg plates stay exact. Works
@@ -28,11 +29,9 @@ export function PlateTool() {
   useEffect(() => {
     track("feature", { name: "plate_tool" });
   }, []);
-  const back = { label: t("tools.backTools"), onClick: () => go("tools") };
   if (!gym || !bar || !gym.plates.some((p) => p.count >= 2)) {
     return (
-      <div>
-        <ScreenHeader back={back} title={t("tools.plate.title")} />
+      <ToolScreen title={t("tools.plate.title")} blurb={t("tools.plate.hub")}>
         <div className="card mt-4">
           <EmptyState
             icon="gym"
@@ -45,7 +44,7 @@ export function PlateTool() {
             }
           />
         </div>
-      </div>
+      </ToolScreen>
     );
   }
   const n = Number(want);
@@ -53,9 +52,7 @@ export function PlateTool() {
   const loading = loadBar(Math.max(bar.weight, target), bar.weight, gym.plates);
   const near = loading.exact ? null : nearestLoads(target, bar.weight, gym.plates);
   return (
-    <div className="pb-2">
-      <ScreenHeader back={back} title={t("tools.plate.title")} />
-      <p className="mt-1 text-sm text-muted">{t("tools.plate.intro", { gym: gym.name })}</p>
+    <ToolScreen title={t("tools.plate.title")} blurb={t("tools.plate.intro", { gym: gym.name })}>
       <div className="card mt-4 p-4">
         <label htmlFor="plate-want" className="text-sm font-semibold">
           {t("tools.plate.target", { unit })}
@@ -100,6 +97,6 @@ export function PlateTool() {
           </p>
         )}
       </section>
-    </div>
+    </ToolScreen>
   );
 }

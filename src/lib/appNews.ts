@@ -46,11 +46,12 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.46.1",
+    version: "0.46.2",
     day: "2026-12-03",
     headline:
-      "A clearer Friends tab, and Why these muscles on Today is the reason in words, with a link to Body for the recovery map",
+      "Tools opens as a rack assistant with on-the-floor tools first, a clearer Friends tab, and Why these muscles on Today in words with a link to Body for the recovery map",
     changes: [
+      { id: "toolsLayout", kind: "better", icon: "dumbbell" },
       { id: "friendsDistill", kind: "better", icon: "people", unlock: "friends" },
       { id: "todayWhyMuscles", kind: "better", icon: "recovery" },
     ],
