@@ -211,11 +211,7 @@ const TOOLS: ToolEntry[] = [
 
 function ToolRow({ x, ctx }: { x: ToolEntry; ctx: HubCtx }) {
   return (
-    <button
-      type="button"
-      onClick={x.go ?? (() => go("tools", x.arg))}
-      className="press card flex w-full items-center gap-4 p-4 text-left"
-    >
+    <button type="button" onClick={x.go ?? (() => go("tools", x.arg))} className="press card flex w-full items-center gap-4 p-4 text-left">
       <span
         className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl"
         style={{ background: `color-mix(in srgb, ${x.tint} 15%, transparent)`, color: x.tint }}

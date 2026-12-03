@@ -10,17 +10,7 @@ import { t } from "@/lib/i18n";
 import { go } from "../router";
 import { ScreenHeader } from "../ui";
 
-export function ToolScreen({
-  title,
-  blurb,
-  info,
-  children,
-}: {
-  title: string;
-  blurb: string;
-  info?: Term;
-  children: ReactNode;
-}) {
+export function ToolScreen({ title, blurb, info, children }: { title: string; blurb: string; info?: Term; children: ReactNode }) {
   return (
     <div className="pb-2 desk-col">
       <ScreenHeader back={{ label: t("tools.backTools"), onClick: () => go("tools") }} title={title} info={info} />

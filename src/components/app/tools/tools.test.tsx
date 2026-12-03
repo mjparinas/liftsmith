@@ -39,8 +39,7 @@ describe("Tools hub", () => {
   it("lists every tool in rack-first sections, each opening its own screen", async () => {
     const user = userEvent.setup();
     render(<Tools />);
-    for (const name of ["On the floor", "Numbers", "Body", "Recover"])
-      expect(screen.getByRole("heading", { name })).toBeInTheDocument();
+    for (const name of ["On the floor", "Numbers", "Body", "Recover"]) expect(screen.getByRole("heading", { name })).toBeInTheDocument();
     for (const name of [
       "Plate calculator",
       "Warm-up calculator",
