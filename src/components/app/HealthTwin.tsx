@@ -17,7 +17,7 @@ import { fitnessAge, strengthWeek, type FitnessAge } from "@/lib/fitnessAge";
 import type { Term } from "@/lib/glossary";
 import { askHealth, healthAvailable, openHealthPermissions, type HealthRead } from "@/lib/health";
 import { date, inSentence, list, t } from "@/lib/i18n";
-import { isNative } from "@/lib/juice";
+import { haptic, isNative } from "@/lib/juice";
 import { CALL_TEXT, readiness } from "@/lib/readiness";
 import { useApp } from "@/lib/store";
 import { scoreBand, strength } from "@/lib/strength";
@@ -179,72 +179,89 @@ export function HealthTwin() {
           <Info term="healthTwin" />
         </p>
 
-        {r && (
-          <section
-            className="card card-tint mt-4 p-4"
-            style={
-              {
-                "--tint": r.call === "push" ? "var(--color-ember)" : r.call === "recover" ? "var(--color-cyan)" : "var(--color-accent)",
-              } as React.CSSProperties
-            }
-            aria-label={t("twin.today", { call: CALL_TEXT[r.call].label })}
-            data-testid="twin-verdict"
-          >
-            <h2 className={CARD_TITLE}>{t("twin.today", { call: CALL_TEXT[r.call].label })}</h2>
-            <p className="mt-1 text-sm text-muted">
-              {(watch.length
-                ? watch.slice(0, 2).map((m) => `${m.label}: ${inSentence(m.chip, true)}`)
-                : r.signals.slice(0, 2).map((s) => s.text)
-              ).join(". ") || CALL_TEXT[r.call].blurb}
-            </p>
-            {proCall && <p className="mt-2 text-sm text-ink">{t("twin.proWould", { call: inSentence(CALL_TEXT[proCall].label, true) })}</p>}
-            <div className="mt-3 flex flex-wrap gap-2">
-              <Button onClick={() => go("today")} icon="today">
-                {t("twin.plan")}
-              </Button>
+        {/* One column rhythm: call → note → full-width figure → shape switch, same width as every card. */}
+        <div className="mt-4 flex flex-col gap-4">
+          {r && (
+            <section
+              className="card card-tint p-4"
+              style={
+                {
+                  "--tint": r.call === "push" ? "var(--color-ember)" : r.call === "recover" ? "var(--color-cyan)" : "var(--color-accent)",
+                } as React.CSSProperties
+              }
+              aria-label={t("twin.today", { call: CALL_TEXT[r.call].label })}
+              data-testid="twin-verdict"
+            >
+              <h2 className={CARD_TITLE}>{t("twin.today", { call: CALL_TEXT[r.call].label })}</h2>
+              <p className="mt-1 text-sm text-muted">
+                {(watch.length
+                  ? watch.slice(0, 2).map((m) => `${m.label}: ${inSentence(m.chip, true)}`)
+                  : r.signals.slice(0, 2).map((s) => s.text)
+                ).join(". ") || CALL_TEXT[r.call].blurb}
+              </p>
               {proCall && (
-                <Button kind="ghost" onClick={() => go("pro", "twin")}>
-                  {t("twin.seePro")}
-                </Button>
+                <p className="mt-2 text-sm text-ink">{t("twin.proWould", { call: inSentence(CALL_TEXT[proCall].label, true) })}</p>
               )}
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Button onClick={() => go("today")} icon="today">
+                  {t("twin.plan")}
+                </Button>
+                {proCall && (
+                  <Button kind="ghost" onClick={() => go("pro", "twin")}>
+                    {t("twin.seePro")}
+                  </Button>
+                )}
+              </div>
+            </section>
+          )}
+
+          {canHealth && !hasHealth && (
+            <section className="card p-4" data-testid="twin-connect">
+              <p className="text-sm text-muted">{t("twin.connect.body")}</p>
+              <HealthConnect store={store} empty={!hasHealth} />
+            </section>
+          )}
+          {!native && <p className="text-sm text-muted">{t("twin.web")}</p>}
+
+          <div className="keep-colours relative h-[26rem] w-full" data-testid="twin-figure">
+            <LiftDemo
+              className="h-full"
+              body={bodyFor(profile.sex)}
+              shape={shape}
+              view="front"
+              bpm={rhr?.value ? Math.round(rhr.value) : null}
+              label={t("body.health")}
+            />
+            <span className="sr-only">{t("twin.figure", { summary })}</span>
+            {/* Corners keep the figure clear; Energy sits bottom-right so it clears the feet and the heart readout. */}
+            <Pin m={by.get("sleep")} className="left-3 top-8" onOpen={setOpen} />
+            <Pin m={by.get("hrv")?.display ? by.get("hrv") : rhr} className="right-3 top-16" onOpen={setOpen} />
+            <Pin
+              m={comp && by.get("bodyFat")?.display ? by.get("bodyFat") : by.get("bmi")}
+              className="left-3 top-[13.25rem]"
+              onOpen={setOpen}
+            />
+            <Pin m={by.get("weight")} className="right-3 top-[15rem]" onOpen={setOpen} />
+            <Pin m={by.get("tdee")} className="bottom-3 right-3" onOpen={setOpen} />
+          </div>
+
+          {teen && (
+            // SwitchRow carries its own mt-3; cancel it so this column's gap owns the rhythm.
+            <div className="-mt-3">
+              <SwitchRow
+                label={t("team.bodyComp.label")}
+                hint={t("team.bodyComp.hint")}
+                on={!!profile.bodyComp}
+                onChange={(v) => setProfile({ bodyComp: v })}
+              />
             </div>
-          </section>
-        )}
-
-        {canHealth && !hasHealth && (
-          <section className="card mt-3 p-4" data-testid="twin-connect">
-            <p className="text-sm text-muted">{t("twin.connect.body")}</p>
-            <HealthConnect store={store} empty={!hasHealth} />
-          </section>
-        )}
-        {!native && <p className="mt-3 text-sm text-faint">{t("twin.web")}</p>}
-
-        <div className="keep-colours relative mx-auto mt-4 h-[24rem] max-w-[420px]">
-          <LiftDemo
-            className="h-full"
-            body={bodyFor(profile.sex)}
-            shape={shape}
-            view="front"
-            bpm={rhr?.value ? Math.round(rhr.value) : null}
-            label={t("body.health")}
-          />
-          <span className="sr-only">{t("twin.figure", { summary })}</span>
-          <Pin m={by.get("sleep")} className="left-2 top-9" onOpen={setOpen} />
-          <Pin m={by.get("hrv")?.display ? by.get("hrv") : rhr} className="right-2 top-20" onOpen={setOpen} />
-          <Pin m={comp && by.get("bodyFat")?.display ? by.get("bodyFat") : by.get("bmi")} className="left-2 top-48" onOpen={setOpen} />
-          <Pin m={by.get("weight")} className="right-2 top-60" onOpen={setOpen} />
-          <Pin m={by.get("tdee")} className="bottom-8 left-1/2 -translate-x-1/2" onOpen={setOpen} />
+          )}
+          {comp && (
+            <div className="-mt-3">
+              <ShapeSwitch />
+            </div>
+          )}
         </div>
-
-        {teen && (
-          <SwitchRow
-            label={t("team.bodyComp.label")}
-            hint={t("team.bodyComp.hint")}
-            on={!!profile.bodyComp}
-            onChange={(v) => setProfile({ bodyComp: v })}
-          />
-        )}
-        {comp && <ShapeSwitch />}
       </div>
 
       <div className="desk:[&>section:first-child]:mt-1">
@@ -258,7 +275,7 @@ export function HealthTwin() {
         <Section title={t("twin.group.heart")} icon="heart">
           <Tiles ids={HEART} by={by} onOpen={setOpen} />
         </Section>
-        <p className="mt-4 text-xs text-faint">{t("twin.notMedical")}</p>
+        <p className="mt-4 text-xs text-muted">{t("twin.notMedical")}</p>
       </div>
 
       <Sheet open={!!current} onClose={() => setOpen(null)} title={current?.label ?? ""}>
@@ -376,15 +393,18 @@ function Pin({ m, className, onOpen }: { m?: TwinMetric; className: string; onOp
   return (
     <button
       type="button"
-      onClick={() => onOpen(m.id)}
-      className={`press absolute z-10 max-w-[9.5rem] rounded-xl border border-line bg-surface/90 px-2.5 py-1.5 text-left backdrop-blur ${className}`}
+      onClick={() => {
+        haptic("tick");
+        onOpen(m.id);
+      }}
+      className={`press absolute z-10 min-h-11 max-w-[10.5rem] rounded-xl border border-line bg-surface/90 px-3 py-2 text-left shadow-[inset_0_1px_0_var(--sheen-edge)] backdrop-blur ${className}`}
     >
-      <span className="block truncate text-[0.6875rem] uppercase tracking-wider text-muted">
+      <span className={`block truncate ${SECTION_LABEL}`}>
         {m.label}
         <span className="sr-only">:</span>
       </span>
-      <span className="num block text-sm font-bold text-ink">{m.display}</span>
-      <span className={`block truncate text-[0.6875rem] ${TONE[m.status].text}`} style={bmiChip(m, false)}>
+      <span className="num block text-sm font-bold tabular-nums text-ink">{m.display}</span>
+      <span className={`block truncate text-xs font-semibold ${TONE[m.status].text}`} style={bmiChip(m, false)}>
         {m.chip}
       </span>
     </button>
@@ -393,7 +413,7 @@ function Pin({ m, className, onOpen }: { m?: TwinMetric; className: string; onOp
 
 function Tiles({ ids, by, onOpen }: { ids: TwinId[]; by: Map<TwinId, TwinMetric>; onOpen: (id: TwinId) => void }) {
   return (
-    <ul className="space-y-2">
+    <ul className="space-y-3">
       {ids
         .map((id) => by.get(id))
         .filter((m): m is TwinMetric => !!m)
@@ -401,14 +421,17 @@ function Tiles({ ids, by, onOpen }: { ids: TwinId[]; by: Map<TwinId, TwinMetric>
           <li key={m.id}>
             <button
               type="button"
-              onClick={() => onOpen(m.id)}
+              onClick={() => {
+                haptic("tick");
+                onOpen(m.id);
+              }}
               data-testid={`twin-${m.id}`}
               className="press card block w-full p-3.5 text-left"
             >
               <span className="flex flex-wrap items-start gap-x-3 gap-y-1">
                 <span className="min-w-0 flex-1">
-                  <span className="block text-xs font-semibold uppercase tracking-wider text-muted">{m.label}</span>
-                  <span className="num display block text-xl">{m.display || "—"}</span>
+                  <span className={`block ${SECTION_LABEL}`}>{m.label}</span>
+                  <span className="num display mt-0.5 block text-xl">{m.display || "—"}</span>
                 </span>
                 <span
                   className={`shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${TONE[m.status].pill}`}
@@ -417,7 +440,7 @@ function Tiles({ ids, by, onOpen }: { ids: TwinId[]; by: Map<TwinId, TwinMetric>
                   {m.chip}
                 </span>
               </span>
-              <span className="mt-1 block text-sm text-muted">{m.why}</span>
+              <span className="mt-1.5 block text-sm text-muted">{m.why}</span>
               {m.did && <span className="mt-1 block text-sm text-ink">{m.did}</span>}
             </button>
           </li>

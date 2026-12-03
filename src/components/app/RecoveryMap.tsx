@@ -50,6 +50,8 @@ export function RecoveryMap({
   focus,
   compact,
   chips = true,
+  /** When false, the parent shows Advice (Body › Muscles keeps it in the scrolling column). */
+  advice = true,
   selected: selectedProp,
   onSelect,
 }: {
@@ -59,6 +61,7 @@ export function RecoveryMap({
   compact?: boolean;
   /** List the muscles by band under the figure (the Recovery screen has its own list). */
   chips?: boolean;
+  advice?: boolean;
   selected?: Muscle | null;
   onSelect?: (m: Muscle | null) => void;
 }) {
@@ -110,7 +113,7 @@ export function RecoveryMap({
         </ul>
       )}
       {chips && !selected && <p className="mt-2 text-sm text-faint">{t("map.pick")}</p>}
-      <div aria-live="polite">{selected && <Advice muscle={selected} rec={rec} onClose={() => select(null)} />}</div>
+      {advice && <div aria-live="polite">{selected && <Advice muscle={selected} rec={rec} onClose={() => select(null)} />}</div>}
     </div>
   );
 }

@@ -250,10 +250,10 @@ Melvin, 2026-11-19, after the first worldwide import: "i want to do a pass on ai
 - **Runs on the server**: its own job table (`gym_ai_fix_jobs`, one running at a time, a lease like the import's), worked by `runFixWorker` beside the import worker in `/api/cron/gym-imports/` (every five minutes, and handed over to a fresh invocation when its time is up), so it never blocks an import or the daily refresh. POST actions `fixStart`, `fixStop`, `fixClose`, `fixUndo`, `fixApply`, `fixDismiss` on `/api/admin/gym-places/`, audited as `gyms.aiFixStart`, `gyms.aiFixStop`, `gyms.aiFixUndo`, `gyms.aiFixApply` and `gyms.aiFixDismiss`; GET `?fix=1`.
 - **Reads stay small**: the next gyms and the latest changes walk their indexes (`dbIndexes.test.ts`), and the total is counted once, when the pass starts.
 
-## Gyms you train at open their page (2026-11-16)
+## Gyms where you coach open their page (2026-11-16)
 
-Melvin, 2026-11-16: "i should be able to click on the gym name and it should open" (Coaching › Setup › Gyms you train
-at). Each listed gym's name and status line is one button that opens the gym's page in the app (`#/gymplace/<id>`,
+Melvin, 2026-11-16: "i should be able to click on the gym name and it should open" (Coaching › Setup › Gyms where you
+coach). Each listed gym's name and status line is one button that opens the gym's page in the app (`#/gymplace/<id>`,
 `CoachGyms.tsx`), with a › to show it goes somewhere; Save and Remove stay beside it. Pure web code, so Android, iOS and
 the web app get it together.
 
