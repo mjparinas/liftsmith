@@ -15,8 +15,8 @@ import { useApp } from "@/lib/store";
 import { EQUIPMENT_LABEL, MUSCLE_LABEL, MUSCLES } from "@/lib/types";
 import { useNow } from "@/lib/useNow";
 
-import { Icon, type IconName } from "./icons";
 import { ProgramCard } from "./CoachProgram";
+import { Icon, type IconName } from "./icons";
 import { go } from "./router";
 import { Button, ProTag, ScreenHeader, Section, Sheet } from "./ui";
 
@@ -215,12 +215,7 @@ function FromCoaches() {
           ))}
         </ul>
       )}
-      <DestRow
-        title={t("cpg.title")}
-        sub={owned.length > 0 ? undefined : t("cpg.introApp")}
-        icon="layers"
-        onClick={() => go("program")}
-      />
+      <DestRow title={t("cpg.title")} sub={owned.length > 0 ? undefined : t("cpg.introApp")} icon="layers" onClick={() => go("program")} />
     </Section>
   );
 }
