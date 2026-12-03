@@ -393,8 +393,7 @@ function PostCard({ post, onChange, onOpen }: { post: FeedPost; onChange: (p: Fe
   };
   const preview = b.exercises.slice(0, 3);
   const moreExercises = b.exercises.length - preview.length;
-  const vol =
-    b.volume !== null ? `${fmtNum(Math.round(fromKg(b.volume, unit)))} ${unit}` : null;
+  const vol = b.volume !== null ? `${fmtNum(Math.round(fromKg(b.volume, unit)))} ${unit}` : null;
   return (
     <article className="card p-4" aria-label={t("friends.post.label", { name: post.name })}>
       <header className="flex items-center gap-3">
@@ -2618,7 +2617,9 @@ export function Friends({ tab: start }: { tab?: string } = {}) {
   const desktop = useDesktop();
   const headerIcon = (on: boolean) =>
     `press relative grid h-11 w-11 shrink-0 place-items-center rounded-full border ${
-      on ? "border-accent/70 bg-accent/15 text-ink shadow-[0_0_0_3px_rgb(76_141_255/0.12)]" : "border-line bg-surface text-muted hover:text-ink"
+      on
+        ? "border-accent/70 bg-accent/15 text-ink shadow-[0_0_0_3px_rgb(76_141_255/0.12)]"
+        : "border-line bg-surface text-muted hover:text-ink"
     }`;
   const openTab = (next: Tab) => {
     haptic("select");

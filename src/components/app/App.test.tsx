@@ -208,6 +208,7 @@ describe("first run to finished workout", () => {
     expect(set.type === "set" && set.reps).toBe(before.reps + 1);
   });
 
+  // Hold waits alone take ~1.8s; under a busy CI shard onboard + start can push past 20s.
   it("one-handed controls dock the bumps beside Log set, and holding a bump keeps stepping", async () => {
     const user = userEvent.setup();
     await onboard(user);
@@ -230,7 +231,7 @@ describe("first run to finished workout", () => {
     expect(held).toBeGreaterThanOrEqual(start + 4);
     await act(() => new Promise((r) => setTimeout(r, 500)));
     expect(useApp.getState().active!.reps).toBe(held); // stops on release
-  });
+  }, 40_000);
 
   it("big numbers: bigger weight and reps and a taller Log set during a set, the extras back during rest", async () => {
     const user = userEvent.setup();
