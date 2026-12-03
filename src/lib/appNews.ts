@@ -46,6 +46,12 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.46.0",
+    day: "2026-12-03",
+    headline: "Why these muscles on Today is the reason in words, with a link to Body for the recovery map",
+    changes: [{ id: "todayWhyMuscles", kind: "better", icon: "recovery" }],
+  },
+  {
     version: "0.45.1",
     day: "2026-12-02",
     headline: "Wear OS workout screen shows a scrollbar when you scroll",
