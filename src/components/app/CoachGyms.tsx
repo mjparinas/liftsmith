@@ -91,9 +91,7 @@ export function CoachGyms() {
               >
                 <span className="min-w-0 flex-1">
                   <span className="block font-semibold">{x.name}</span>
-                  <span className="block text-sm text-muted">
-                    {x.status === "pending" ? t("gym.coach.waiting") : t("gym.coach.shown")}
-                  </span>
+                  <span className="block text-sm text-muted">{x.status === "pending" ? t("gym.coach.waiting") : t("gym.coach.shown")}</span>
                 </span>
                 <span aria-hidden className="text-muted">
                   ›

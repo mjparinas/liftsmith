@@ -199,7 +199,9 @@ export function HealthTwin() {
                   : r.signals.slice(0, 2).map((s) => s.text)
                 ).join(". ") || CALL_TEXT[r.call].blurb}
               </p>
-              {proCall && <p className="mt-2 text-sm text-ink">{t("twin.proWould", { call: inSentence(CALL_TEXT[proCall].label, true) })}</p>}
+              {proCall && (
+                <p className="mt-2 text-sm text-ink">{t("twin.proWould", { call: inSentence(CALL_TEXT[proCall].label, true) })}</p>
+              )}
               <div className="mt-3 flex flex-wrap gap-2">
                 <Button onClick={() => go("today")} icon="today">
                   {t("twin.plan")}
@@ -234,7 +236,11 @@ export function HealthTwin() {
             {/* Corners keep the figure clear; Energy sits bottom-right so it clears the feet and the heart readout. */}
             <Pin m={by.get("sleep")} className="left-3 top-8" onOpen={setOpen} />
             <Pin m={by.get("hrv")?.display ? by.get("hrv") : rhr} className="right-3 top-16" onOpen={setOpen} />
-            <Pin m={comp && by.get("bodyFat")?.display ? by.get("bodyFat") : by.get("bmi")} className="left-3 top-[13.25rem]" onOpen={setOpen} />
+            <Pin
+              m={comp && by.get("bodyFat")?.display ? by.get("bodyFat") : by.get("bmi")}
+              className="left-3 top-[13.25rem]"
+              onOpen={setOpen}
+            />
             <Pin m={by.get("weight")} className="right-3 top-[15rem]" onOpen={setOpen} />
             <Pin m={by.get("tdee")} className="bottom-3 right-3" onOpen={setOpen} />
           </div>
