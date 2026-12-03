@@ -4,15 +4,16 @@
 // − / + box. Each tool is its own file in this folder, opened at #/tools/<arg> (Tools.tsx lists them).
 import type { ReactNode } from "react";
 
+import type { Term } from "@/lib/glossary";
 import { t } from "@/lib/i18n";
 
 import { go } from "../router";
 import { ScreenHeader } from "../ui";
 
-export function ToolScreen({ title, blurb, children }: { title: string; blurb: string; children: ReactNode }) {
+export function ToolScreen({ title, blurb, info, children }: { title: string; blurb: string; info?: Term; children: ReactNode }) {
   return (
-    <div className="pb-2">
-      <ScreenHeader back={{ label: t("tools.backTools"), onClick: () => go("tools") }} title={title} />
+    <div className="pb-2 desk-col">
+      <ScreenHeader back={{ label: t("tools.backTools"), onClick: () => go("tools") }} title={title} info={info} />
       <p className="mt-1 text-sm text-muted">{blurb}</p>
       {children}
     </div>
