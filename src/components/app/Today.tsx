@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 
 import { Info } from "@/components/Info";
 import { SCREEN_TITLE } from "@/components/titles";
+import { track } from "@/lib/analytics";
 import { useProMember } from "@/lib/billing";
 import { busyTimes, fitLength, freeMinutes, type Busy } from "@/lib/calendar";
 import { scheduleOn } from "@/lib/coachSchedule";
@@ -21,6 +22,7 @@ import { clockTime, inSentence, list, t } from "@/lib/i18n";
 import { activeInjuries, PART_LABEL } from "@/lib/injury";
 import { haptic, sound } from "@/lib/juice";
 import { useDesktop } from "@/lib/layout";
+import { queueStep, useOneLiftQueue } from "@/lib/oneLiftQueue";
 import { bodyMode } from "@/lib/pregnancy";
 import { quoteIndexOfDay, QUOTES } from "@/lib/quotes";
 import { dayKey } from "@/lib/random";
@@ -252,6 +254,27 @@ export function Today() {
     if (!shouldOfferOneLift({ now, profile, events, stats, preview, streak, readiness, days: planWeekdays(profile, now) })) return null;
     return preview ? makeOneLiftPlan(preview) : null;
   }, [active, resting, now, profile, events, stats, preview, streak, readiness]);
+
+  // Just 1 lift from a reminder's button: start it once today's plan is ready (oneLiftQueue.ts).
+  const queuedAt = useOneLiftQueue((q) => q.at);
+  useEffect(() => {
+    const step = queueStep({
+      at: queuedAt,
+      now: Date.now(),
+      active: !!active,
+      trainedToday: !!last && new Date(last.start).toDateString() === new Date().toDateString(),
+      ready: !!preview,
+      splits: !!preview && !!makeOneLiftPlan(preview),
+    });
+    if (!step || step === "wait") return;
+    useOneLiftQueue.getState().clear();
+    if (step === "open") go("workout");
+    else if (step === "start" && startOneLift()) {
+      track("feature", { name: "one_lift_notif" });
+      if (partNow(useApp.getState().active) === "warm") go("stretch", "warmup");
+      else go("workout");
+    }
+  }, [queuedAt, active, last, preview, startOneLift]);
 
   // Beside the plan on the desktop, between the call and the plan on a phone (see the columns below).
   const sideCards = (

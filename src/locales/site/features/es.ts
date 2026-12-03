@@ -325,7 +325,7 @@ export const es: FeaturesText = {
     },
     "just-one-lift": {
       name: "Solo 1 ejercicio y empujones de hábito",
-      body: "En días con poca energía o tarde, empieza con 1 ejercicio (~10 min) para mantener tu semana y despliega el resto en un toque si entras en calor. Reserva tu próxima sesión al terminar y recibe avisos de estrellas de dominio cercanas, ventanas de frescura y tu ritmo.",
+      body: "En días con poca energía o tarde, empieza con 1 ejercicio (~10 min) para mantener tu semana y despliega el resto en un toque si entras en calor. Reserva tu próxima sesión al terminar y recibe avisos de estrellas de dominio cercanas, ventanas de frescura y tu ritmo. Si tu semana o tu racha están en riesgo, el propio recordatorio trae el botón Solo 1 ejercicio.",
     },
     "plan-my-week": {
       name: "Planifica tu semana",

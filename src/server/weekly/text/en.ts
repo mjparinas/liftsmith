@@ -112,7 +112,7 @@ export const emails: Record<string, Words> = {
       '"Short on time" during a workout trims what\'s left without losing the main lifts.',
       "Your calendar can shorten a workout to fit before your next meeting.",
       "Pro: bench or rack taken? The plan works around it on the spot.",
-      'Low on energy? Tap "Just 1 lift" to do one main exercise (~10 min) and unfold the rest in one tap if you warm up.',
+      'Low on energy? Tap "Just 1 lift" to do one main exercise (~10 min) and unfold the rest in one tap if you warm up. The reminder has the same button when your week is at risk.',
     ],
     dyk: 'The default workout length can be "Last used", so the slider stays where you left it.',
   },

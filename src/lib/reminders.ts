@@ -247,6 +247,7 @@ export async function schedulePush(profile: Profile, stats: Stats, now = Date.no
       }).catch(() => {});
       channelMade = true;
     }
+    if (msgs.some((m) => m.quick)) await registerQuickAction();
     await LocalNotifications.schedule({
       notifications: msgs.map((m) => ({
         id: notificationId(m.key),
@@ -257,6 +258,7 @@ export async function schedulePush(profile: Profile, stats: Stats, now = Date.no
         isExactNotification: false,
         schedule: { at: new Date(m.at), allowWhileIdle: true },
         extra: { liftsmith: true, route: m.route, kind: m.kind },
+        ...(m.quick ? { actionTypeId: QUICK_TYPE } : {}),
       })),
     });
     return msgs;
@@ -265,12 +267,32 @@ export async function schedulePush(profile: Profile, stats: Stats, now = Date.no
   }
 }
 
-/** Taps on a reminder open the screen it points to. Returns an unsubscribe function. */
-export function onReminderTap(cb: (route: string) => void): () => void {
+// Just 1 lift on the notification (habit hooks, Melvin 2026-12-02): streak warnings and comebacks (`Message.quick`)
+// carry a button that opens the app straight into a one-lift workout. One action type, registered with the button's
+// words in the app's language each time reminders are scheduled. The plugin draws it on both phones: Android opens the
+// activity, iOS needs `foreground` to do the same. Nothing else registers action types (iOS keeps one set).
+export const QUICK_TYPE = "ls-quick";
+export const QUICK_ACTION = "one-lift";
+
+async function registerQuickAction(): Promise<void> {
+  await LocalNotifications.registerActionTypes({
+    types: [{ id: QUICK_TYPE, actions: [{ id: QUICK_ACTION, title: t("hb.one.notif"), foreground: true }] }],
+  }).catch(() => {});
+}
+
+/** What a tap on a reminder asks for: the screen it points to, and whether it was the Just 1 lift button. */
+export function reminderTap(a: { actionId?: string; notification: { extra?: unknown } }): { route: string; oneLift: boolean } | null {
+  const extra = a.notification.extra as { liftsmith?: boolean; route?: string } | undefined;
+  if (!extra?.liftsmith || !extra.route) return null;
+  return { route: extra.route, oneLift: a.actionId === QUICK_ACTION };
+}
+
+/** Taps on a reminder open the screen it points to (and say if it was Just 1 lift). Returns an unsubscribe function. */
+export function onReminderTap(cb: (route: string, oneLift: boolean) => void): () => void {
   if (!pushSupported()) return () => {};
   const h = LocalNotifications.addListener("localNotificationActionPerformed", (a) => {
-    const extra = a.notification.extra as { liftsmith?: boolean; route?: string } | undefined;
-    if (extra?.liftsmith && extra.route) cb(extra.route);
+    const tap = reminderTap(a);
+    if (tap) cb(tap.route, tap.oneLift);
   });
   return () => void h.then((x) => x.remove()).catch(() => {});
 }

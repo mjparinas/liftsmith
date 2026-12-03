@@ -10,6 +10,9 @@ export const en = {
   "wn.c.wearScrollbar.title": "Wear OS scrollbar",
   "wn.c.wearScrollbar.body":
     "When today's workout on your Wear OS watch is taller than the screen, a scrollbar shows while you scroll so you can see there's more below.",
+  "wn.c.oneLiftNotif.title": "Just 1 lift on the reminder",
+  "wn.c.oneLiftNotif.body":
+    "When your week or streak is at risk, or you're coming back after a week off, the reminder has a Just 1 lift button. One tap opens a short one-lift workout, and you can keep going once you're warmed up.",
   "wn.c.awardsUsability.title": "Awards is easier to scan",
   "wn.c.awardsUsability.body":
     "Highlights, All and Earned stay up front; categories sit behind Browse by. Theme unlocks show only for your next badge tier, and Awards no longer sends you back through Progress.",
@@ -261,6 +264,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.wearScrollbar.title": "Barra de desplazamiento en Wear OS",
   "wn.c.wearScrollbar.body":
     "Cuando el entrenamiento de hoy en tu reloj Wear OS es más alto que la pantalla, aparece una barra de desplazamiento al desplazarte para que veas que hay más abajo.",
+  "wn.c.oneLiftNotif.title": "Solo 1 ejercicio en el recordatorio",
+  "wn.c.oneLiftNotif.body":
+    "Si tu semana o tu racha están en riesgo, o vuelves tras una semana sin entrenar, el recordatorio trae el botón Solo 1 ejercicio. Un toque abre un entrenamiento corto de un ejercicio, y puedes seguir cuando entres en calor.",
   "wn.c.awardsUsability.title": "Premios más fáciles de recorrer",
   "wn.c.awardsUsability.body":
     "Destacadas, Todas y Conseguidas van delante; las categorías quedan detrás de Por tipo. Los desbloqueos de tema solo aparecen en el siguiente nivel, y Premios ya no te manda de vuelta por Progreso.",
@@ -521,6 +527,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.wearScrollbar.title": "Barre de défilement Wear OS",
   "wn.c.wearScrollbar.body":
     "Quand la séance du jour sur votre montre Wear OS dépasse l’écran, une barre de défilement apparaît quand vous faites défiler, pour montrer qu’il y a plus en dessous.",
+  "wn.c.oneLiftNotif.title": "Juste 1 exercice dans le rappel",
+  "wn.c.oneLiftNotif.body":
+    "Quand ta semaine ou ta série est en jeu, ou que tu reviens après une semaine sans t'entraîner, le rappel a un bouton Juste 1 exercice. Un toucher ouvre une courte séance d'un exercice, et tu peux continuer une fois échauffé.",
   "wn.c.awardsUsability.title": "Récompenses plus faciles à parcourir",
   "wn.c.awardsUsability.body":
     "À la une, Tous et Obtenus restent devant ; les catégories sont derrière Par type. Les thèmes n’apparaissent que pour le prochain palier, et Récompenses ne repasse plus par Progrès.",
@@ -785,6 +794,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.wearScrollbar.title": "Scrollleiste auf Wear OS",
   "wn.c.wearScrollbar.body":
     "Wenn das heutige Training auf deiner Wear-OS-Uhr höher ist als der Bildschirm, erscheint beim Scrollen eine Leiste, damit du siehst, dass darunter noch mehr kommt.",
+  "wn.c.oneLiftNotif.title": "Nur 1 Übung direkt in der Erinnerung",
+  "wn.c.oneLiftNotif.body":
+    "Wenn deine Woche oder deine Serie auf der Kippe steht oder du nach einer Woche Pause zurückkommst, hat die Erinnerung eine Taste Nur 1 Übung. Ein Tippen öffnet ein kurzes Training mit einer Übung, und aufgewärmt kannst du weitermachen.",
   "wn.c.awardsUsability.title": "Auszeichnungen leichter zu scannen",
   "wn.c.awardsUsability.body":
     "Highlights, Alle und Verdient bleiben vorn; Kategorien sitzen hinter Nach Art. Theme-Freischaltungen nur für die nächste Stufe, und Auszeichnungen führt nicht mehr über Fortschritt zurück.",
@@ -1044,6 +1056,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.wearScrollbar.title": "Barra di scorrimento su Wear OS",
   "wn.c.wearScrollbar.body":
     "Quando l'allenamento di oggi sul tuo orologio Wear OS è più alto dello schermo, mentre scorri compare una barra così vedi che c'è altro sotto.",
+  "wn.c.oneLiftNotif.title": "Solo 1 esercizio nel promemoria",
+  "wn.c.oneLiftNotif.body":
+    "Quando la settimana o la serie è a rischio, o torni dopo una settimana di pausa, il promemoria ha il pulsante Solo 1 esercizio. Un tocco apre un breve allenamento con un esercizio, e una volta caldo puoi continuare.",
   "wn.c.awardsUsability.title": "Premi più facili da scorrere",
   "wn.c.awardsUsability.body":
     "In evidenza, Tutti e Ottenuti restano davanti; le categorie stanno dietro Per tipo. Gli sblocchi tema solo per il prossimo livello, e Premi non passa più da Progressi.",
@@ -1304,6 +1319,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.wearScrollbar.title": "Wear OSのスクロールバー",
   "wn.c.wearScrollbar.body":
     "Wear OSウォッチの今日のワークアウトが画面より長いとき、スクロールするとバーが出て、下に続きがあることがわかります。",
+  "wn.c.oneLiftNotif.title": "リマインダーから1種目だけ",
+  "wn.c.oneLiftNotif.body":
+    "今週の目標や連続記録が危ないときや、1週間ぶりに戻るとき、リマインダーに「1種目だけ」ボタンが付きます。タップすると1種目の短いワークアウトが始まり、体が温まったら続けられます。",
   "wn.c.awardsUsability.title": "アワードが見やすく",
   "wn.c.awardsUsability.body":
     "注目・すべて・獲得済みを先に置き、種類は「種類から」の奥に。テーマ解除は次のティアだけ表示し、アワードから進捗へ戻るリンクもなくしました。",
@@ -1552,6 +1570,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.wearScrollbar.title": "Barra de rolagem no Wear OS",
   "wn.c.wearScrollbar.body":
     "Quando o treino de hoje no seu relógio Wear OS é mais alto que a tela, uma barra aparece ao rolar para você ver que há mais abaixo.",
+  "wn.c.oneLiftNotif.title": "Só 1 exercício no lembrete",
+  "wn.c.oneLiftNotif.body":
+    "Quando sua semana ou sequência está em risco, ou você volta depois de uma semana parado, o lembrete traz o botão Só 1 exercício. Um toque abre um treino curto de um exercício, e dá para continuar depois de aquecer.",
   "wn.c.awardsUsability.title": "Prêmios mais fáceis de percorrer",
   "wn.c.awardsUsability.body":
     "Destaques, Todas e Conquistadas ficam na frente; as categorias ficam atrás de Por tipo. Desbloqueios de tema só no próximo nível, e Prêmios não volta mais por Progresso.",
@@ -1805,6 +1826,9 @@ export const ko: Partial<Record<Key, Message>> = {
     "오늘의 ‘이 근육을 고른 이유’는 이제 글로만 이유를 말하고, 몸에서 회복 보기로 전체 맵을 엽니다. 맵은 운동 후 ‘회복 중’에도 그대로 보여요.",
   "wn.c.wearScrollbar.title": "Wear OS 스크롤바",
   "wn.c.wearScrollbar.body": "Wear OS 워치의 오늘 운동이 화면보다 길면, 스크롤할 때 막대가 나타나 아래에 더 있다는 걸 알 수 있어요.",
+  "wn.c.oneLiftNotif.title": "리마인더에서 바로 딱 1종목만",
+  "wn.c.oneLiftNotif.body":
+    "이번 주 목표나 연속 기록이 위태롭거나 일주일 쉬고 돌아올 때, 리마인더에 딱 1종목만 버튼이 붙습니다. 한 번 탭하면 한 종목짜리 짧은 운동이 시작되고, 몸이 풀리면 이어서 할 수 있어요.",
   "wn.c.awardsUsability.title": "어워드를 더 쉽게 훑기",
   "wn.c.awardsUsability.body":
     "하이라이트·전체·획득은 앞에 두고, 유형은 「유형별」 뒤에 둡니다. 테마 해금은 다음 단계만 보이고, 어워드에서 진행으로 돌아가는 링크는 없앴어요.",
@@ -2045,6 +2069,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.wearScrollbar.title": "Pasek przewijania na Wear OS",
   "wn.c.wearScrollbar.body":
     "Gdy dzisiejszy trening na zegarku Wear OS jest wyższy niż ekran, podczas przewijania pojawia się pasek, żeby było widać, że poniżej jest więcej.",
+  "wn.c.oneLiftNotif.title": "Tylko 1 ćwiczenie w przypomnieniu",
+  "wn.c.oneLiftNotif.body":
+    "Gdy tydzień albo seria są zagrożone lub wracasz po tygodniu przerwy, przypomnienie ma przycisk Tylko 1 ćwiczenie. Jedno dotknięcie otwiera krótki trening z jednym ćwiczeniem, a po rozgrzewce możesz iść dalej.",
   "wn.c.awardsUsability.title": "Nagrody łatwiej przeglądać",
   "wn.c.awardsUsability.body":
     "Wyróżnione, Wszystkie i Zdobyte zostają z przodu; kategorie są za Według typu. Odblokowania motywów tylko dla następnego poziomu, a Nagrody nie wracają już przez Postępy.",
@@ -2298,6 +2325,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.wearScrollbar.title": "Wear OS kaydırma çubuğu",
   "wn.c.wearScrollbar.body":
     "Wear OS saatindeki bugünün antrenmanı ekrandan uzunsa, kaydırırken bir çubuk çıkar; altında daha fazlası olduğunu görürsün.",
+  "wn.c.oneLiftNotif.title": "Hatırlatıcıda Sadece 1 hareket",
+  "wn.c.oneLiftNotif.body":
+    "Haftan ya da serin risk altındaysa veya bir hafta aradan sonra dönüyorsan, hatırlatıcıda Sadece 1 hareket düğmesi olur. Tek dokunuş tek hareketlik kısa bir antrenman açar, ısınınca devam edebilirsin.",
   "wn.c.awardsUsability.title": "Ödüller taranması daha kolay",
   "wn.c.awardsUsability.body":
     "Öne çıkanlar, Tümü ve Kazanıldı önde kalır; kategoriler Türe göre'nin arkasında. Tema açılışları yalnızca sonraki kademede, Ödüller artık İlerleme üzerinden geri göndermiyor.",

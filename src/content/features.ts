@@ -81,7 +81,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       {
         id: "just-one-lift",
         name: "Just 1 lift and smart habit nudges",
-        body: "On low-energy or late days, start a 10-minute single-lift session to keep your week going and unfold the rest in one tap once you're warmed up. Lock in your next workout on the summary screen, and get reminders for close mastery stars, peak freshness windows and your weekly rhythm.",
+        body: "On low-energy or late days, start a 10-minute single-lift session to keep your week going and unfold the rest in one tap once you're warmed up. Lock in your next workout on the summary screen, and get reminders for close mastery stars, peak freshness windows and your weekly rhythm. When your week or streak is at risk, the reminder itself has a Just 1 lift button.",
         tier: "free",
         added: "2026-11-28",
       },
