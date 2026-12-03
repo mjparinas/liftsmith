@@ -32,6 +32,11 @@ export function skinSwatchStyle(sk: LifterSkin): CSSProperties {
     : { background: `radial-gradient(circle at 35% 35%, ${p.ember}55 0%, #0b1a2a 72%)`, borderColor: p.holo };
 }
 
+/** Shared theme / skin picker grid: equal-width columns, tiles stretch to one height. */
+const PICK_GRID = "grid grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] items-stretch gap-2";
+/** Fixed min height so short unlock lines match the longest two-line titles and hows. */
+const PICK_TILE = "press flex h-full min-h-[7.75rem] w-full items-center gap-3 rounded-2xl border p-3 text-left";
+
 function Toggle({ label, on, set, hint }: { label: string; on: boolean; set: (v: boolean) => void; hint?: string }) {
   return <SwitchRow label={label} hint={hint} on={on} onChange={set} />;
 }
@@ -148,12 +153,12 @@ export function DelightSettings({ part }: { part: "workout" | "look" }) {
       <section id="themes" className="mt-6 scroll-mt-4">
         <h2 className={`mb-2 px-1 ${SECTION_LABEL}`}>{t("delight.themes")}</h2>
         {light && <p className="mb-2 px-1 text-sm text-muted">{t("delight.lightNote")}</p>}
-        <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] gap-2">
+        <ul className={PICK_GRID}>
           {THEMES.filter((th) => themeShown(th, ctx)).map((th) => {
             const open = unlocked(th, ctx);
             const on = (d.theme ?? "midnight") === th.id;
             return (
-              <li key={th.id}>
+              <li key={th.id} className="min-h-0">
                 <button
                   type="button"
                   disabled={!open}
@@ -162,7 +167,7 @@ export function DelightSettings({ part }: { part: "workout" | "look" }) {
                     haptic("tick");
                     put({ theme: th.id, seenThemes: [...new Set([...(d.seenThemes ?? []), th.id])] });
                   }}
-                  className={`press flex w-full items-center gap-3 rounded-2xl border p-3 text-left ${on ? "border-accent" : "border-line"} ${open ? "" : "opacity-60"}`}
+                  className={`${PICK_TILE} ${on ? "border-accent" : "border-line"} ${open ? "" : "opacity-60"}`}
                   style={{ background: th.palette.surface }}
                 >
                   <span
@@ -171,11 +176,11 @@ export function DelightSettings({ part }: { part: "workout" | "look" }) {
                     aria-hidden
                   />
                   <span className="min-w-0">
-                    <span className="block font-semibold" style={{ color: "#e8edf3" }}>
+                    <span className="block line-clamp-2 font-semibold" style={{ color: "#e8edf3" }}>
                       {!open && <Icon name="lock" size={14} className="mr-1 inline-block align-[-2px]" />}
                       {th.name}
                     </span>
-                    <span className="block text-xs" style={{ color: "#a3afbf" }}>
+                    <span className="block line-clamp-2 text-xs" style={{ color: "#a3afbf" }}>
                       {th.how}
                     </span>
                   </span>
@@ -196,12 +201,12 @@ export function DelightSettings({ part }: { part: "workout" | "look" }) {
           still={calm()}
           className="mb-3 h-52"
         />
-        <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] gap-2">
+        <ul className={PICK_GRID}>
           {LIFTER_SKINS.map((sk) => {
             const open = skinUnlocked(sk, ctx);
             const on = curSkin.id === sk.id;
             return (
-              <li key={sk.id}>
+              <li key={sk.id} className="min-h-0">
                 <button
                   type="button"
                   disabled={!open}
@@ -216,15 +221,15 @@ export function DelightSettings({ part }: { part: "workout" | "look" }) {
                       ...(resetFig ? { cosmetics: { ...profile.cosmetics, figure: "fig-holo" } } : {}),
                     });
                   }}
-                  className={`press flex w-full items-center gap-3 rounded-2xl border bg-surface p-3 text-left ${on ? "border-accent bg-accent/10" : "border-line"} ${open ? "" : "opacity-60"}`}
+                  className={`${PICK_TILE} bg-surface ${on ? "border-accent bg-accent/10" : "border-line"} ${open ? "" : "opacity-60"}`}
                 >
                   <span className="h-9 w-9 shrink-0 rounded-full border-4" style={skinSwatchStyle(sk)} aria-hidden />
                   <span className="min-w-0">
-                    <span className="block font-semibold text-ink">
+                    <span className="block line-clamp-2 font-semibold text-ink">
                       {!open && <Icon name="lock" size={14} className="mr-1 inline-block align-[-2px]" />}
                       {sk.name}
                     </span>
-                    <span className="block text-xs text-muted">{sk.how}</span>
+                    <span className="block line-clamp-2 text-xs text-muted">{sk.how}</span>
                   </span>
                 </button>
               </li>
