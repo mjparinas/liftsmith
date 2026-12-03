@@ -4,9 +4,15 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.todayWhyMuscles.title": "Why these muscles, without the map",
+  "wn.c.todayWhyMuscles.body":
+    "Today’s Why these muscles is just the reason in words, with See recovery on Body for the full map. The map still shows under Recovering now after a workout.",
   "wn.c.wearScrollbar.title": "Wear OS scrollbar",
   "wn.c.wearScrollbar.body":
     "When today's workout on your Wear OS watch is taller than the screen, a scrollbar shows while you scroll so you can see there's more below.",
+  "wn.c.awardsUsability.title": "Awards is easier to scan",
+  "wn.c.awardsUsability.body":
+    "Highlights, All and Earned stay up front; categories sit behind Browse by. Theme unlocks show only for your next badge tier, and Awards no longer sends you back through Progress.",
   "wn.c.figureAnatomy.title": "Clearer 3D figures",
   "wn.c.figureAnatomy.body":
     "The male and female how-to figures now have a real neck and smoother joints, correct shading on both sides, and subtle muscle shape — and matte skin looks natural instead of muddy brown.",
@@ -249,9 +255,15 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.todayWhyMuscles.title": "Por qué estos músculos, sin el mapa",
+  "wn.c.todayWhyMuscles.body":
+    "En Hoy, Por qué estos músculos es solo la razón en palabras, con Ver la recuperación en Cuerpo para el mapa completo. El mapa sigue apareciendo en Recuperándose ahora después de un entrenamiento.",
   "wn.c.wearScrollbar.title": "Barra de desplazamiento en Wear OS",
   "wn.c.wearScrollbar.body":
     "Cuando el entrenamiento de hoy en tu reloj Wear OS es más alto que la pantalla, aparece una barra de desplazamiento al desplazarte para que veas que hay más abajo.",
+  "wn.c.awardsUsability.title": "Premios más fáciles de recorrer",
+  "wn.c.awardsUsability.body":
+    "Destacadas, Todas y Conseguidas van delante; las categorías quedan detrás de Por tipo. Los desbloqueos de tema solo aparecen en el siguiente nivel, y Premios ya no te manda de vuelta por Progreso.",
   "wn.c.figureAnatomy.title": "Figuras 3D más claras",
   "wn.c.figureAnatomy.body":
     "Las figuras de cómo hacerlo, masculina y femenina, ahora tienen un cuello de verdad y articulaciones más suaves, sombreado correcto en ambos lados y una forma muscular sutil; la piel mate se ve natural en vez de marrón turbio.",
@@ -503,9 +515,15 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.todayWhyMuscles.title": "Pourquoi ces muscles, sans la carte",
+  "wn.c.todayWhyMuscles.body":
+    "Sur Aujourd’hui, Pourquoi ces muscles n’est plus que la raison en mots, avec Voir la récupération dans Corps pour la carte complète. La carte s’affiche encore sous En récupération après une séance.",
   "wn.c.wearScrollbar.title": "Barre de défilement Wear OS",
   "wn.c.wearScrollbar.body":
     "Quand la séance du jour sur votre montre Wear OS dépasse l’écran, une barre de défilement apparaît quand vous faites défiler, pour montrer qu’il y a plus en dessous.",
+  "wn.c.awardsUsability.title": "Récompenses plus faciles à parcourir",
+  "wn.c.awardsUsability.body":
+    "À la une, Tous et Obtenus restent devant ; les catégories sont derrière Par type. Les thèmes n’apparaissent que pour le prochain palier, et Récompenses ne repasse plus par Progrès.",
   "wn.c.figureAnatomy.title": "Figurines 3D plus nettes",
   "wn.c.figureAnatomy.body":
     "Les figurines homme et femme du mode d’emploi ont maintenant un vrai cou et des articulations plus fluides, un ombrage correct des deux côtés et une silhouette musculaire légère — et la peau mate a l’air naturelle au lieu d’un brun terne.",
@@ -761,9 +779,15 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.todayWhyMuscles.title": "Warum diese Muskeln, ohne die Karte",
+  "wn.c.todayWhyMuscles.body":
+    "Unter Heute ist Warum diese Muskeln nur noch die Begründung in Worten, mit Erholung unter Körper ansehen für die volle Karte. Die Karte erscheint weiterhin unter Erholt sich gerade nach dem Training.",
   "wn.c.wearScrollbar.title": "Scrollleiste auf Wear OS",
   "wn.c.wearScrollbar.body":
     "Wenn das heutige Training auf deiner Wear-OS-Uhr höher ist als der Bildschirm, erscheint beim Scrollen eine Leiste, damit du siehst, dass darunter noch mehr kommt.",
+  "wn.c.awardsUsability.title": "Auszeichnungen leichter zu scannen",
+  "wn.c.awardsUsability.body":
+    "Highlights, Alle und Verdient bleiben vorn; Kategorien sitzen hinter Nach Art. Theme-Freischaltungen nur für die nächste Stufe, und Auszeichnungen führt nicht mehr über Fortschritt zurück.",
   "wn.c.figureAnatomy.title": "Klarere 3D-Figuren",
   "wn.c.figureAnatomy.body":
     "Die männliche und weibliche Anleitungsfigur haben jetzt einen echten Hals und weichere Gelenke, korrekte Schattierung auf beiden Seiten und eine dezente Muskelkontur — und matte Haut wirkt natürlich statt schmutzig braun.",
@@ -1014,9 +1038,15 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.todayWhyMuscles.title": "Perché questi muscoli, senza la mappa",
+  "wn.c.todayWhyMuscles.body":
+    "In Oggi, Perché questi muscoli è solo il motivo a parole, con Vedi il recupero in Corpo per la mappa completa. La mappa resta sotto In recupero dopo un allenamento.",
   "wn.c.wearScrollbar.title": "Barra di scorrimento su Wear OS",
   "wn.c.wearScrollbar.body":
     "Quando l'allenamento di oggi sul tuo orologio Wear OS è più alto dello schermo, mentre scorri compare una barra così vedi che c'è altro sotto.",
+  "wn.c.awardsUsability.title": "Premi più facili da scorrere",
+  "wn.c.awardsUsability.body":
+    "In evidenza, Tutti e Ottenuti restano davanti; le categorie stanno dietro Per tipo. Gli sblocchi tema solo per il prossimo livello, e Premi non passa più da Progressi.",
   "wn.c.figureAnatomy.title": "Figure 3D più chiare",
   "wn.c.figureAnatomy.body":
     "Le figure come fare, maschile e femminile, ora hanno un collo vero e articolazioni più morbide, ombreggiatura corretta su entrambi i lati e una forma muscolare sottile — e la pelle opaca sembra naturale invece di marrone sporco.",
@@ -1268,9 +1298,15 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.todayWhyMuscles.title": "この筋肉を選んだ理由は文章だけに",
+  "wn.c.todayWhyMuscles.body":
+    "今日の「この筋肉を選んだ理由」は文章だけの説明になり、体で回復を見るから地図全体を開けます。マップはワークアウト後の「回復中」にもそのまま出ます。",
   "wn.c.wearScrollbar.title": "Wear OSのスクロールバー",
   "wn.c.wearScrollbar.body":
     "Wear OSウォッチの今日のワークアウトが画面より長いとき、スクロールするとバーが出て、下に続きがあることがわかります。",
+  "wn.c.awardsUsability.title": "アワードが見やすく",
+  "wn.c.awardsUsability.body":
+    "注目・すべて・獲得済みを先に置き、種類は「種類から」の奥に。テーマ解除は次のティアだけ表示し、アワードから進捗へ戻るリンクもなくしました。",
   "wn.c.figureAnatomy.title": "3Dフィギュアがよりはっきり",
   "wn.c.figureAnatomy.body":
     "男性・女性のやり方フィギュアに、きちんとした首となめらかな関節、左右どちらも正しい影、さりげない筋肉の形が入りました。マットの肌も濁った茶色ではなく自然な色になります。",
@@ -1510,9 +1546,15 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.todayWhyMuscles.title": "Por que esses músculos, sem o mapa",
+  "wn.c.todayWhyMuscles.body":
+    "Em Hoje, Por que esses músculos é só o motivo em palavras, com Ver a recuperação em Corpo para o mapa completo. O mapa ainda aparece em Recuperando agora depois de um treino.",
   "wn.c.wearScrollbar.title": "Barra de rolagem no Wear OS",
   "wn.c.wearScrollbar.body":
     "Quando o treino de hoje no seu relógio Wear OS é mais alto que a tela, uma barra aparece ao rolar para você ver que há mais abaixo.",
+  "wn.c.awardsUsability.title": "Prêmios mais fáceis de percorrer",
+  "wn.c.awardsUsability.body":
+    "Destaques, Todas e Conquistadas ficam na frente; as categorias ficam atrás de Por tipo. Desbloqueios de tema só no próximo nível, e Prêmios não volta mais por Progresso.",
   "wn.c.figureAnatomy.title": "Figuras 3D mais nítidas",
   "wn.c.figureAnatomy.body":
     "As figuras de como fazer, masculina e feminina, agora têm um pescoço de verdade e articulações mais suaves, sombreamento correto dos dois lados e uma forma muscular sutil — e a pele fosca fica natural em vez de marrom turvo.",
@@ -1758,8 +1800,14 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.todayWhyMuscles.title": "이 근육을 고른 이유, 지도 없이",
+  "wn.c.todayWhyMuscles.body":
+    "오늘의 ‘이 근육을 고른 이유’는 이제 글로만 이유를 말하고, 몸에서 회복 보기로 전체 맵을 엽니다. 맵은 운동 후 ‘회복 중’에도 그대로 보여요.",
   "wn.c.wearScrollbar.title": "Wear OS 스크롤바",
   "wn.c.wearScrollbar.body": "Wear OS 워치의 오늘 운동이 화면보다 길면, 스크롤할 때 막대가 나타나 아래에 더 있다는 걸 알 수 있어요.",
+  "wn.c.awardsUsability.title": "어워드를 더 쉽게 훑기",
+  "wn.c.awardsUsability.body":
+    "하이라이트·전체·획득은 앞에 두고, 유형은 「유형별」 뒤에 둡니다. 테마 해금은 다음 단계만 보이고, 어워드에서 진행으로 돌아가는 링크는 없앴어요.",
   "wn.c.figureAnatomy.title": "더 선명한 3D 피규어",
   "wn.c.figureAnatomy.body":
     "남녀 하는 법 피규어에 진짜 목과 더 부드러운 관절, 양쪽 모두 올바른 음영, 은은한 근육 윤곽이 들어갔어요. 무광 피부도 탁한 갈색이 아니라 자연스럽게 보여요.",
@@ -1991,9 +2039,15 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.todayWhyMuscles.title": "Dlaczego te mięśnie, bez mapy",
+  "wn.c.todayWhyMuscles.body":
+    "Na Dziś sekcja Dlaczego te mięśnie to tylko powód słowami, a Zobacz regenerację w Ciało otwiera pełną mapę. Mapa nadal jest w Teraz się regeneruje po treningu.",
   "wn.c.wearScrollbar.title": "Pasek przewijania na Wear OS",
   "wn.c.wearScrollbar.body":
     "Gdy dzisiejszy trening na zegarku Wear OS jest wyższy niż ekran, podczas przewijania pojawia się pasek, żeby było widać, że poniżej jest więcej.",
+  "wn.c.awardsUsability.title": "Nagrody łatwiej przeglądać",
+  "wn.c.awardsUsability.body":
+    "Wyróżnione, Wszystkie i Zdobyte zostają z przodu; kategorie są za Według typu. Odblokowania motywów tylko dla następnego poziomu, a Nagrody nie wracają już przez Postępy.",
   "wn.c.figureAnatomy.title": "Wyraźniejsze figury 3D",
   "wn.c.figureAnatomy.body":
     "Męska i damska figura jak wykonać mają teraz prawdziwą szyję i płynniejsze stawy, poprawne cieniowanie po obu stronach oraz subtelną rzeźbę mięśni — a matowa skóra wygląda naturalnie zamiast błotnistego brązu.",
@@ -2238,9 +2292,15 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.todayWhyMuscles.title": "Neden bu kaslar, haritasız",
+  "wn.c.todayWhyMuscles.body":
+    "Bugün’de Neden bu kaslar artık yalnızca sözlerle gerekçe; tam harita için Vücut’ta toparlanmayı gör. Harita antrenmandan sonra Şu an toparlanıyor altında duruyor.",
   "wn.c.wearScrollbar.title": "Wear OS kaydırma çubuğu",
   "wn.c.wearScrollbar.body":
     "Wear OS saatindeki bugünün antrenmanı ekrandan uzunsa, kaydırırken bir çubuk çıkar; altında daha fazlası olduğunu görürsün.",
+  "wn.c.awardsUsability.title": "Ödüller taranması daha kolay",
+  "wn.c.awardsUsability.body":
+    "Öne çıkanlar, Tümü ve Kazanıldı önde kalır; kategoriler Türe göre'nin arkasında. Tema açılışları yalnızca sonraki kademede, Ödüller artık İlerleme üzerinden geri göndermiyor.",
   "wn.c.figureAnatomy.title": "Daha net 3B figürler",
   "wn.c.figureAnatomy.body":
     "Erkek ve kadın nasıl yapılır figürlerinde artık gerçek bir boyun ve daha yumuşak eklemler, her iki tarafta doğru gölgeleme ve hafif kas şekli var — mat ten de bulanık kahverengi yerine doğal görünüyor.",

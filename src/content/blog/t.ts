@@ -56,7 +56,7 @@ export const BLOG_T: Article[] = [
       ],
       [
         "How do I list myself as a trainer at a gym?",
-        "In Coaching, under Gyms you train at, pick a gym you added from Find gyms near you. An official gym's owner approves you first.",
+        "In Coaching, under Gyms where you coach, pick a gym you added from Find gyms near you. An official gym's owner approves you first.",
       ],
     ],
   },

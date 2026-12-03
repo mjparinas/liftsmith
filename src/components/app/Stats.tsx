@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 import { can } from "@/lib/entitlements";
 import { exercise } from "@/lib/exercises";
@@ -23,7 +23,6 @@ import { OneRmSection } from "./OneRepMax";
 import { ProStats } from "./ProStats";
 import { go, useRoute } from "./router";
 import { ShareStat } from "./ShareStat";
-import { StatsShareSheet } from "./StatsShare";
 import { HUE } from "./theme";
 import { Button, EmptyState, ScreenHeader, Section, StatTile } from "./ui";
 import { WeighInForm } from "./WeighIn";
@@ -93,10 +92,14 @@ export function Stats() {
           <StatTile key={k} label={label} value={v} icon={icon} tint={hue} />
         ))}
       </div>
-      {stats.sessions.length > 0 && <ShareTraining />}
       <RecapAndPhotos />
+      {/* Strength score and body weight sit as a pair so desktop columns share a title baseline and
+          phones read body metrics together (Progress UX, 2026-12-02). */}
       <div id="strength-score" className="scroll-mt-14">
         <StrengthCard />
+      </div>
+      <div id="bodyweight" className="scroll-mt-14">
+        <BodyweightCard />
       </div>
 
       <GoalsCard />
@@ -139,10 +142,6 @@ export function Stats() {
       </Section>
 
       <OneRmSection />
-
-      <div id="bodyweight" className="scroll-mt-14">
-        <BodyweightCard />
-      </div>
 
       <Section
         title={t("progress.prs")}
@@ -189,7 +188,16 @@ export function Stats() {
         </ul>
       </Section>
 
-      <Section title={t("progress.history")} icon="calendar">
+      <Section
+        title={t("progress.history")}
+        icon="calendar"
+        right={
+          // Trained without the phone? Beside History, not a lone ghost under the calendar (Progress UX, 2026-12-02).
+          <button type="button" onClick={() => go("log")} className="press min-h-11 text-sm text-accent">
+            {t("past.title")} ›
+          </button>
+        }
+      >
         {stats.sessions.length ? (
           <HistoryCalendar />
         ) : (
@@ -207,10 +215,6 @@ export function Stats() {
             />
           </div>
         )}
-        {/* Trained without the phone? Add it after the fact (LogPast.tsx; moved here from the /me/ dashboard). */}
-        <Button kind="ghost" className="mt-3 w-full" icon="plus" onClick={() => go("log")}>
-          {t("past.title")}
-        </Button>
       </Section>
       {/* The calculators (TDEE, DOTS and the rest) are one tap away; on desktop the sidebar has Tools. */}
       <Button kind="ghost" className="mt-3 w-full desk:hidden" icon="bolt" onClick={() => go("tools")}>
@@ -253,18 +257,5 @@ function BodyweightCard() {
         <WeighInForm id="progress" className="mt-3" />
       </div>
     </Section>
-  );
-}
-
-/** "Share my training": the screenshot share sheet's cards, one tap away on every platform (StatsShare.tsx). */
-function ShareTraining() {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="desk-span mt-3">
-      <Button kind="ghost" icon="share" className="w-full" onClick={() => setOpen(true)}>
-        {t("card.shot.open")}
-      </Button>
-      <StatsShareSheet open={open} onClose={() => setOpen(false)} from="progress" />
-    </div>
   );
 }

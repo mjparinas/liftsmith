@@ -382,13 +382,15 @@ export function Section({
 }) {
   return (
     <section className="mt-7">
-      <div className="mb-2.5 flex flex-wrap items-end justify-between gap-x-2 px-1">
-        <h2 className={`flex items-center gap-1.5 ${SECTION_LABEL}`}>
-          {icon && <Icon name={icon} size={14} className="text-accent" />}
+      {/* items-center + nowrap: title and the right action share one row (Progress › Personal records /
+          History, and every other Section with a right control). */}
+      <div className="mb-2.5 flex flex-nowrap items-center justify-between gap-x-2 px-1">
+        <h2 className={`flex min-w-0 items-center gap-1.5 ${SECTION_LABEL}`}>
+          {icon && <Icon name={icon} size={14} className="shrink-0 text-accent" />}
           {title}
           {info && <Info term={info} />}
         </h2>
-        {right}
+        {right != null && <div className="shrink-0">{right}</div>}
       </div>
       {children}
     </section>
