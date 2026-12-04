@@ -49,6 +49,12 @@ The 00:05 UTC run on 2026-11-15 failed with "ReferenceError: addDays is not defi
 
 **Weeks follow the lifter's first day** (Melvin, 2026-11-15, number audit): the plan input carries `firstDay` (0 Sunday, 1 Monday; older apps send none and keep Monday). The streak warning, the weekly email (the first morning of the week), the weekly recap (the last evening of the week: Sunday, or Saturday for Sunday weeks) and the week's totals all use it, so an email counts the same week as the app. Weights in emails and on public profile pages round like the app (`weightIn` in `unitMath.ts`: up to two decimals, the exact pound), so a 100 kg set reads 220.46 lb everywhere.
 
+## One plan per address, from the freshest device (2026-12-04)
+
+Melvin got "Keep your streak: 0 of 3 workouts done this week" on a Friday after training twice. Each device a lifter signs in on keeps its own email subscription (an id in its localStorage), and each reports the planner's numbers (days trained this week, the last workout, the streak) only while the app runs there. A browser or phone that wasn't opened that week still held last week's numbers, and the daily job planned every subscription on its own, so the stale one sent a streak warning the up-to-date one never would (and two up-to-date devices could each send the same email).
+
+Now one address gets one plan (`freshest` and `schedule` in `src/server/reminders.ts`): the confirmed subscription whose numbers know the newest workout plans, ties go to the oldest subscription so the choice doesn't flip between devices that are both current, and the others' scheduled emails are cancelled. `confirmedTo(email)` reads the siblings through the `reminder_subs_email` index.
+
 ## App icon badge (2026-11-19)
 
 Melvin, 2026-11-19: "add app icon notifications", then "on the today page … make it clear where the notifications are coming from. Like a red dot or something. With messages counts".

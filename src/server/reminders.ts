@@ -79,6 +79,8 @@ export interface Store {
   put(s: Sub): Promise<void>;
   remove(id: string): Promise<void>;
   confirmed(): Promise<Sub[]>;
+  /** The confirmed subscriptions to one address: one per device the lifter signed in on (schedule() plans only the freshest). */
+  confirmedTo(email: string): Promise<Sub[]>;
   sends(subId: string, since: number): Promise<Send[]>;
   putSend(s: Send): Promise<void>;
   removeSends(subId: string): Promise<void>;
@@ -464,8 +466,27 @@ export async function unsubscribe(id: string, token: string, store: Store, mail:
 export async function runDaily(store: Store, mail: Mailer, env: Env, now: number): Promise<{ subs: number; scheduled: number }> {
   let scheduled = 0;
   const subs = await store.confirmed();
-  for (const sub of subs) scheduled += await schedule(sub, store, mail, env, now);
+  const byEmail = new Map<string, Sub[]>();
+  for (const s of subs) byEmail.set(s.email, [...(byEmail.get(s.email) ?? []), s]);
+  for (const sub of subs) scheduled += await schedule(sub, store, mail, env, now, byEmail.get(sub.email));
   return { subs: subs.length, scheduled };
+}
+
+/**
+ * Each device a lifter signs in on keeps its own subscription, and each reports the planner's numbers only while the
+ * app runs there. A phone left in a drawer, or a browser opened once, still holds last week's numbers, and planned on
+ * its own it emailed "0 of 3 workouts done this week" to someone who had trained twice. So one address gets one plan:
+ * the subscription that knows the newest workout, and among equals the oldest, so the choice doesn't flip back and
+ * forth between devices that are both up to date.
+ */
+export function freshest(subs: readonly Sub[]): Sub | undefined {
+  return [...subs].sort(
+    (a, b) =>
+      (b.plan.lastWorkoutAt ?? 0) - (a.plan.lastWorkoutAt ?? 0) ||
+      b.plan.weekStart - a.plan.weekStart ||
+      a.createdAt - b.createdAt ||
+      a.id.localeCompare(b.id),
+  )[0];
 }
 
 // --- Scheduling ---
@@ -524,8 +545,16 @@ async function cancelScheduled(sub: Sub, store: Store, mail: Mailer, now: number
  * Brings one subscription's scheduled emails in line with its plan for the next day: cancels any that
  * no longer apply (say, a workout was logged) and schedules new ones within the caps.
  */
-export async function schedule(sub: Sub, store: Store, mail: Mailer, env: Env, now: number): Promise<number> {
+export async function schedule(sub: Sub, store: Store, mail: Mailer, env: Env, now: number, siblings?: readonly Sub[]): Promise<number> {
   if (sub.status !== "confirmed") return 0;
+  // Another device's subscription to the same address knows more: it plans, and anything this one scheduled goes.
+  const all = siblings ?? (await store.confirmedTo(sub.email));
+  const lead = freshest([sub, ...all.filter((s) => s.id !== sub.id)]);
+  if (lead && lead.id !== sub.id) {
+    await cancelScheduled(sub, store, mail, now, () => true);
+    return 0;
+  }
+  for (const other of all) if (other.id !== sub.id) await cancelScheduled(other, store, mail, now, () => true);
   const tz = sub.plan.tz;
   const msgs = plan({ ...sub.plan, kinds: sub.kinds }, now, now + WINDOW, "email").filter(
     // No promotional email to under-18s (Pro offers; the tour below).
@@ -666,6 +695,9 @@ export function memoryStore(): Store & {
     },
     async confirmed() {
       return [...subs.values()].filter((s) => s.status === "confirmed").map((s) => structuredClone(s));
+    },
+    async confirmedTo(email) {
+      return [...subs.values()].filter((s) => s.status === "confirmed" && s.email === email).map((s) => structuredClone(s));
     },
     async sends(subId, since) {
       return all.filter((s) => s.subId === subId && s.sendAt >= since).map((s) => ({ ...s }));
