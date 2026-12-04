@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import { Swatch } from "@/components/BodyMap";
 import { Info } from "@/components/Info";
-import { blockWeek, weekStart } from "@/lib/block";
+import { blockWeek, muscleSets, weekStart } from "@/lib/block";
 import { can } from "@/lib/entitlements";
 import { weeklySets } from "@/lib/generator";
 import { relative, t } from "@/lib/i18n";
@@ -107,11 +107,13 @@ function Muscles() {
       </div>
       <div className="min-w-0">
         <div aria-live="polite">{picked && <Advice muscle={picked} rec={rec} onClose={() => setPicked(null)} />}</div>
-        <Section title={t("recovery.muscles", { goal: wk.setsPerMuscle })} icon="target">
+        <Section title={t("recovery.muscles")} icon="target">
           <ul className="card divide-y divide-line/70 overflow-hidden">
             {list.map((m) => {
               const b = bandOf(rec[m]);
-              const pct = Math.min(100, (done[m] / wk.setsPerMuscle) * 100);
+              // Each muscle has its own goal: the big muscles the week's number, the small ones a share (block.ts).
+              const goal = muscleSets(wk.setsPerMuscle, m);
+              const pct = Math.min(100, (done[m] / goal) * 100);
               return (
                 <li key={m}>
                   <button
@@ -138,7 +140,7 @@ function Muscles() {
                     <div
                       className="h-2 min-w-20 flex-1 overflow-hidden rounded-full bg-raised"
                       aria-hidden
-                      title={t("recovery.setsOf", { done: Math.round(done[m]), goal: wk.setsPerMuscle })}
+                      title={t("recovery.setsOf", { done: Math.round(done[m]), goal })}
                     >
                       <div
                         className={`h-full rounded-full ${pct >= 100 ? "bg-mint" : "bg-gradient-to-r from-accent to-accent-2"}`}
@@ -146,7 +148,7 @@ function Muscles() {
                       />
                     </div>
                     <span className="num ml-auto min-w-20 shrink-0 whitespace-nowrap text-right text-sm text-muted">
-                      {t("recovery.setsShort", { done: Math.round(done[m]), goal: wk.setsPerMuscle })}
+                      {t("recovery.setsShort", { done: Math.round(done[m]), goal })}
                     </span>
                   </button>
                 </li>

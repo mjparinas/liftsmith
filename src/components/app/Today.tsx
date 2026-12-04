@@ -836,7 +836,6 @@ export function Today() {
                           ? t(fixed ? "td.programDay" : "td.programDayAdaptive", {
                               day: preview.program.dayName ?? "",
                               program: programName(preview.program.id) ?? "",
-                              sets: preview.week.setsPerMuscle,
                               note: preview.program.note ?? "",
                             })
                           : preview.routineId
@@ -845,7 +844,6 @@ export function Today() {
                               })
                             : t("td.targets", {
                                 muscles: list(focus.slice(0, 4).map((m) => inSentence(MUSCLE_LABEL[m], true))),
-                                sets: preview.week.setsPerMuscle,
                               })}
                       </p>
                       <Button kind="ghost" icon="recovery" className="mt-3" onClick={() => go("recovery", "muscles")}>

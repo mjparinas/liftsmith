@@ -1,4 +1,4 @@
-import { blockWeek } from "./block";
+import { blockWeek, muscleSets } from "./block";
 import { estimate, weightForReps } from "./e1rm";
 import { exercise, EXERCISE_BY_ID } from "./exercises";
 import { alternatives, restFor, type Plan } from "./generator";
@@ -147,7 +147,7 @@ function diagnose(
     else if (x?.secondary.includes(muscle)) musc += 0.5;
   }
   const perWeek = musc / weeks;
-  const want = blockWeek(profile, now).setsPerMuscle;
+  const want = muscleSets(blockWeek(profile, now).setsPerMuscle, muscle);
   if (perWeek < want * 0.7)
     causes.push({
       kind: "volume",

@@ -1,10 +1,42 @@
 import { weekOf } from "./derive";
 import { t } from "./i18n";
-import type { Experience, Profile } from "./types";
+import type { Experience, Muscle, Profile } from "./types";
 
 // Periodized blocks: a few build weeks with reps in reserve stepping down, then a deload week.
 
 const WEEK = 7 * 24 * 3600_000;
+
+/**
+ * How much of the week's set target each muscle aims for (Melvin, 2026-12-03, after a critique of the adaptive
+ * plan: "big muscles more weekly sets than small ones"). The week's number (`setsPerMuscle`) is the big muscles';
+ * arms and the side and rear delts aim for about two thirds of it, and the muscles that every press, row, squat
+ * and carry already works (front delts, core, calves, traps, lower back) for half, forearms and adductors less.
+ */
+export const SET_SHARE: Record<Muscle, number> = {
+  chest: 1,
+  lats: 1,
+  upperBack: 1,
+  quads: 1,
+  hamstrings: 1,
+  glutes: 1,
+  biceps: 0.7,
+  triceps: 0.7,
+  sideDelts: 0.7,
+  rearDelts: 0.6,
+  frontDelts: 0.5,
+  abs: 0.6,
+  obliques: 0.5,
+  calves: 0.6,
+  traps: 0.5,
+  lowerBack: 0.5,
+  forearms: 0.4,
+  adductors: 0.4,
+};
+
+/** One muscle's set target for a week whose big-muscle target is `setsPerMuscle`; never under two. */
+export function muscleSets(setsPerMuscle: number, m: Muscle): number {
+  return Math.max(2, Math.round(setsPerMuscle * SET_SHARE[m]));
+}
 
 export interface BlockWeek {
   /** 0-based week within the block. */
