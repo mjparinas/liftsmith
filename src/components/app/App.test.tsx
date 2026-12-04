@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { setBillingLive } from "@/lib/billing";
 import { exercise } from "@/lib/exercises";
+import { HOLD_DELAY, repeatGap } from "@/lib/holdRepeat";
 import { PRO_PRICING_HASH } from "@/lib/site";
 import { useApp } from "@/lib/store";
 import { makeSet } from "@/test/factories";
@@ -208,7 +209,6 @@ describe("first run to finished workout", () => {
     expect(set.type === "set" && set.reps).toBe(before.reps + 1);
   });
 
-  // Hold waits alone take ~1.8s; under a busy CI shard onboard + start can push past 20s.
   it("one-handed controls dock the bumps beside Log set, and holding a bump keeps stepping", async () => {
     const user = userEvent.setup();
     await onboard(user);
@@ -224,14 +224,27 @@ describe("first run to finished workout", () => {
     const start = useApp.getState().active!.reps;
     fireEvent.click(more); // keyboard or screen reader: one step
     expect(useApp.getState().active!.reps).toBe(start + 1);
-    fireEvent.pointerDown(more, { button: 0 });
-    await act(() => new Promise((r) => setTimeout(r, 1300)));
-    fireEvent.pointerUp(more);
-    const held = useApp.getState().active!.reps;
-    expect(held).toBeGreaterThanOrEqual(start + 4);
-    await act(() => new Promise((r) => setTimeout(r, 500)));
-    expect(useApp.getState().active!.reps).toBe(held); // stops on release
-  }, 40_000);
+    // Flush each repeat separately so the next step sees the updated reps.
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    try {
+      fireEvent.pointerDown(more, { button: 0 });
+      act(() => {
+        vi.advanceTimersByTime(HOLD_DELAY);
+      });
+      expect(useApp.getState().active!.reps).toBe(start + 2);
+      act(() => {
+        vi.advanceTimersByTime(repeatGap(1));
+      });
+      expect(useApp.getState().active!.reps).toBe(start + 3);
+      fireEvent.pointerUp(more);
+      act(() => {
+        vi.advanceTimersByTime(repeatGap(2));
+      });
+      expect(useApp.getState().active!.reps).toBe(start + 3);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 
   it("big numbers: bigger weight and reps and a taller Log set during a set, the extras back during rest", async () => {
     const user = userEvent.setup();
