@@ -1,10 +1,10 @@
 import { autoPair } from "./autoSuperset";
-import { blockWeek, weekStart, type BlockWeek } from "./block";
+import { blockWeek, muscleSets, weekStart, type BlockWeek } from "./block";
 import { available, englishName, EXERCISE_BY_ID, EXERCISES, LADDER_ONLY } from "./exercises";
 import { t } from "./i18n";
 import { activeInjuries, effectFor, lighten, skippedIds, type Injury } from "./injury";
 import { stepLoad } from "./loads";
-import { BASE_FRESH, draw, pickWeights, type SwapCache } from "./pickWeights";
+import { BASE_FRESH, draw, isFresh, pickWeights, popularity, type SwapCache } from "./pickWeights";
 import { bodyMode, modeAvoids, modeSkipped, modeTarget, type BodyMode } from "./pregnancy";
 import { target, TIMED, type Target } from "./progression";
 import { dayKey, hash, rng } from "./random";
@@ -12,7 +12,17 @@ import type { Call } from "./readiness";
 import { recovery } from "./recovery";
 import { groupedSeconds } from "./superset";
 import { PRIORITY_VOLUME } from "./training";
-import { MUSCLES, type AppEvent, type Exercise, type Gym, type ItemPart, type Muscle, type Profile } from "./types";
+import {
+  LARGE_MUSCLES,
+  MUSCLES,
+  type AppEvent,
+  type Exercise,
+  type Gym,
+  type ItemPart,
+  type Muscle,
+  type Pattern,
+  type Profile,
+} from "./types";
 import { WARMUP_REST, warmupFor, warmupsOn, withWarmups, type WarmupSet } from "./warmup";
 
 // Builds today's workout: only exercises this gym can do, aimed at the muscles that are both
@@ -53,6 +63,10 @@ export interface PlanItem {
   fresh?: boolean;
   /** Swapped in because this exercise's equipment was taken ("Machine taken", takenSwap.ts): the one it stands in for. */
   takenFrom?: string;
+  /** Picked first because its area had no direct work for this many days (`overdue`); shown as the reason. */
+  overdue?: number;
+  /** A lift off the usual list, picked on purpose to change things up (`changeUpDue`); shown in its reason. */
+  changeUp?: boolean;
 }
 
 export interface SetTarget {
@@ -221,8 +235,72 @@ export function directGap(events: readonly AppEvent[], now: number): Record<Musc
 }
 
 /**
- * Muscles worth training today, best first: recovered enough (55%, or 40% on a split day, where only the
- * day's muscles count), then scored by recovery, how much of this week's set target is left, muscle tier,
+ * The areas of the body that get direct work at least once every two weeks, whatever recovery and the week's
+ * set targets say (Melvin, 2026-12-03: "within a two-week period, the whole body is worked out"). One exercise
+ * for any muscle of an area covers it. Legs are four areas, not one (Melvin, the same day: "split that up into
+ * more categories like calves, thighs and glutes"), so a squat alone doesn't tick off the hamstrings or calves.
+ * Rear delts and the lower back are areas of their own too (Melvin, the same day: "can we split out rear delts,
+ * lower back"): presses and lateral raises covered "shoulders" without touching the rear delts, and only
+ * deadlifts, good mornings and back extensions train the lower back directly.
+ */
+export const COVER_GROUPS: readonly (readonly Muscle[])[] = [
+  ["chest"],
+  ["lats", "upperBack"],
+  ["frontDelts", "sideDelts"],
+  ["rearDelts"],
+  ["biceps"],
+  ["triceps"],
+  ["quads"],
+  ["hamstrings"],
+  ["glutes"],
+  ["calves"],
+  ["abs", "obliques"],
+  ["lowerBack"],
+];
+const COVER_OF = new Map<Muscle, readonly Muscle[]>(COVER_GROUPS.flatMap((g) => g.map((m) => [m, g] as const)));
+/**
+ * Days without direct work after which an area goes first in the next workout. Under 14 so that a lifter who
+ * trains once or twice a week still gets to it inside two weeks.
+ */
+export const DUE_DAYS = 9;
+
+const dayStart = (ms: number): number => new Date(ms).setHours(0, 0, 0, 0);
+
+/**
+ * The muscles whose area (COVER_GROUPS) is due: calendar days since the area last had a direct (primary) set,
+ * for every muscle of an area at DUE_DAYS or more. An area never trained counts from the lifter's first lifting
+ * set, so nothing is due before there's history. Ignores cardio and rehab parts, like `directGap`.
+ */
+export function overdue(events: readonly AppEvent[], now: number): Partial<Record<Muscle, number>> {
+  const last = new Map<readonly Muscle[], number>();
+  let first = Infinity;
+  for (const e of events) {
+    if (e.type !== "set" || e.at > now || e.partId === "rehab") continue;
+    const ex = EXERCISE_BY_ID.get(e.exerciseId);
+    if (!ex || ex.pattern === "cardio") continue;
+    if (e.at < first) first = e.at;
+    for (const m of ex.primary) {
+      const g = COVER_OF.get(m);
+      if (g && e.at > (last.get(g) ?? -Infinity)) last.set(g, e.at);
+    }
+  }
+  const out: Partial<Record<Muscle, number>> = {};
+  if (first === Infinity) return out;
+  for (const g of COVER_GROUPS) {
+    const days = Math.round((dayStart(now) - dayStart(last.get(g) ?? first)) / 86400_000);
+    if (days >= DUE_DAYS) for (const m of g) out[m] = days;
+  }
+  return out;
+}
+
+const DELTS: ReadonlySet<Muscle> = new Set(["frontDelts", "sideDelts", "rearDelts"]);
+const ARMS: ReadonlySet<Muscle> = new Set(["biceps", "triceps"]);
+
+/**
+ * Muscles worth training today, best first: muscles of an area that is due (`overdue`) lead, longest wait
+ * first, whatever their recovery; then those recovered enough (READY, or 40% on a split day, where only the
+ * day's muscles count), then scored by recovery, how much of the muscle's own set target for the week is left
+ * (`muscleSets`), muscle tier (`TIER`),
  * how many recent sessions went by without direct work, and priority, plus a little seeded noise so ties
  * don't always break the same way.
  */
@@ -234,17 +312,19 @@ export function rankMuscles(
   day: ReadonlySet<Muscle> | null,
   random: () => number,
   gap?: Readonly<Record<Muscle, number>>,
+  due?: Readonly<Partial<Record<Muscle, number>>>,
 ): Muscle[] {
-  return MUSCLES.filter((m) => (day ? day.has(m) && rec[m] >= 40 : rec[m] >= 55))
+  return MUSCLES.filter((m) => (!day || day.has(m)) && (due?.[m] !== undefined || rec[m] >= (day ? 40 : READY)))
     .map((m) => {
       // Priority muscles (Settings) aim for a third more sets this week and rank ahead.
-      const goal = setsPerMuscle * (prio.has(m) ? PRIORITY_VOLUME : 1);
-      const left = Math.max(0, goal - done[m]) / setsPerMuscle;
-      const tier = BIG_MUSCLES.has(m) ? 1.25 : MINOR_MUSCLES.has(m) ? 0.6 : SUPPORTING_MUSCLES.has(m) ? 0.75 : 1;
+      const own = muscleSets(setsPerMuscle, m);
+      const goal = own * (prio.has(m) ? PRIORITY_VOLUME : 1);
+      const left = Math.max(0, goal - done[m]) / own;
+      const tier = TIER[m];
       const stale = 1 + GAP_STEP * Math.min(GAP_CAP, Math.max(0, gap?.[m] ?? 0));
-      return { m, score: (rec[m] / 100) * (0.25 + left) * tier * stale * (prio.has(m) ? 1.5 : 1) + random() * 0.05 };
+      return { m, wait: due?.[m] ?? 0, score: (rec[m] / 100) * (0.25 + left) * tier * stale * (prio.has(m) ? 1.5 : 1) + random() * 0.05 };
     })
-    .sort((a, b) => b.score - a.score)
+    .sort((a, b) => b.wait - a.wait || b.score - a.score)
     .map((x) => x.m);
 }
 
@@ -269,20 +349,137 @@ export function preferLoaded(cands: readonly Exercise[], keep: (id: string) => b
   return cands.filter((c) => keep(c.id) || !(LOADED_TWINS.get(c.id) ?? []).some((id) => ids.has(id)));
 }
 
+/**
+ * Chest is the one big muscle of the upper-body push, while legs have three big muscles and the back two, each
+ * with a turn of its own; a little more weight keeps chest from being the area a short workout runs out of room for.
+ */
+export const CHEST_TIER = 1.35;
+/**
+ * Biceps and triceps rank just under the big muscles and ahead of the shoulders (Melvin, 2026-12-03: "increase
+ * the probability" of them). Presses and rows count half a set toward them and tire them a little, so at the
+ * plain weight of 1 they were in a third of workouts; at 1.2 it's about two in five. From 1.25 they pass the big
+ * muscles and a first workout becomes chest, curls and pushdowns.
+ */
+export const ARM_TIER = 1.2;
 const BIG_MUSCLES: ReadonlySet<Muscle> = new Set(["chest", "lats", "upperBack", "quads", "hamstrings", "glutes"]);
-const SUPPORTING_MUSCLES: ReadonlySet<Muscle> = new Set(["abs", "obliques", "calves", "traps", "lowerBack"]);
-const MINOR_MUSCLES: ReadonlySet<Muscle> = new Set(["forearms", "adductors"]);
+/**
+ * How far ahead a muscle starts in the day's ranking. Glutes and front delts sit a step below their neighbours
+ * (Melvin, 2026-12-03, after a critique of the plan): every squat, deadlift and lunge is glute work and every
+ * press is front delt work, so with a turn of their own as well the glutes had twice the quads' weekly sets.
+ */
+export const TIER: Record<Muscle, number> = {
+  chest: CHEST_TIER,
+  lats: 1.25,
+  upperBack: 1.25,
+  quads: 1.25,
+  hamstrings: 1.25,
+  glutes: 1,
+  biceps: ARM_TIER,
+  triceps: ARM_TIER,
+  sideDelts: 1,
+  rearDelts: 1,
+  frontDelts: 0.75,
+  abs: 0.75,
+  obliques: 0.75,
+  calves: 0.75,
+  traps: 0.75,
+  lowerBack: 0.75,
+  forearms: 0.6,
+  adductors: 0.6,
+};
+
+/** Recovery (recovery.ts) a muscle needs before the adaptive plan trains it again; 40% on a split day. */
+export const READY = 55;
+
+/**
+ * Hours a muscle rests after direct work before the adaptive plan gives it another lift: about two days for the
+ * large muscles and one for the small (Melvin, 2026-12-03, after a critique of the plan). recovery.ts fades
+ * fatigue over 72 and 48 hours, but three or four sets left a muscle above the READY gate the next morning, so
+ * a big muscle had direct work on back-to-back days in over half of them. Under 48 so a Monday evening workout
+ * doesn't block Wednesday morning. A split day and an area that is due are exempt. (Counting a loaded compound's
+ * sets for more and raising the gate to 70% were tried with this rule in place and changed nothing measurable,
+ * so the recovery map is as it was.)
+ */
+export const REST_HOURS = { large: 40, small: 18 };
+
+/** When each muscle last had a direct (primary) set, rehab and cardio aside. */
+export function lastDirect(events: readonly AppEvent[], now: number): Map<Muscle, number> {
+  const out = new Map<Muscle, number>();
+  for (const e of events) {
+    if (e.type !== "set" || e.at > now || e.partId === "rehab") continue;
+    const ex = EXERCISE_BY_ID.get(e.exerciseId);
+    if (!ex || ex.pattern === "cardio") continue;
+    for (const m of ex.primary) if (e.at > (out.get(m) ?? -Infinity)) out.set(m, e.at);
+  }
+  return out;
+}
+
+/** The movements a full-body workout holds one compound lift of, so it never has two deadlifts or two rows. */
+const MOVES: ReadonlySet<Pattern> = new Set<Pattern>(["squat", "hinge", "lunge", "hpush", "vpush", "hpull", "vpull"]);
+
+/**
+ * Bodyweight lifts that are standard strength work in any gym, so they aren't picked less often the way push-ups
+ * and other bodyweight moves are (Melvin, 2026-12-03: "good point on pull-ups, chin-ups, dips, hanging leg
+ * raises and back extensions are penalised the same as push-ups").
+ */
+export const BODYWEIGHT_CLASSICS: ReadonlySet<string> = new Set(["pull-up", "chin-up", "dip", "hanging-leg-raise", "back-extension"]);
+
+/** How often last time's main lift for a big muscle comes back, by the Exercise variety setting (`anchor` in generate). */
+export const ANCHOR_KEEP = { consistent: 0.9, balanced: 0.75, variable: 0.5 } as const;
+/** How much likelier a lift is drawn for each further area that is due and that it also trains. */
+export const COVER_BONUS = 1;
+/** Lifting days that go by after a change-up before the next one may come, by the Exercise variety setting. */
+export const CHANGE_GAP = { consistent: 6, balanced: 3, variable: 2 } as const;
+/** Once that many have gone by, the chance a workout gets its change-up. */
+export const CHANGE_ODDS = 0.5;
+
+/**
+ * Whether today may hold a change-up (one lift off the usual list): not for a lifter in their first weeks, and
+ * only when none of the last `gap` lifting days had a lift that isn't a staple, a common variation or the
+ * lifter's own choice. Unusual lifts used to be drawn by pure chance, so one could open the workout, two could
+ * land together, or none for months.
+ */
+export function changeUpDue(events: readonly AppEvent[], now: number, gap: number, usual: (id: string) => boolean): boolean {
+  const days = new Map<string, boolean>();
+  for (let i = events.length - 1; i >= 0 && days.size <= gap; i--) {
+    const e = events[i]!;
+    if (e.type !== "set" || e.at > now || e.partId === "rehab") continue;
+    const ex = EXERCISE_BY_ID.get(e.exerciseId);
+    if (!ex || ex.pattern === "cardio") continue;
+    const key = dayKey(e.at);
+    if (!days.has(key) && days.size === gap) break;
+    days.set(key, (days.get(key) ?? false) || !usual(e.exerciseId));
+  }
+  return days.size >= gap && ![...days.values()].some(Boolean);
+}
+
+/**
+ * A gym with weights to lift. Dumbbells or a barbell are enough (a dumbbells-only gym used to count as bare, so
+ * push-ups stood in for the dumbbell bench press).
+ */
+export function stocked(gym: Pick<Gym, "equipment">): boolean {
+  return gym.equipment.length > 4 || gym.equipment.includes("dumbbells") || gym.equipment.includes("barbell");
+}
+
+/**
+ * Given a choice, the plan prefers a weighted exercise to a bodyweight one (Melvin, 2026-12-03): in a gym with
+ * weights a bodyweight move is drawn, and kept from last time, this much as often. Not when the lifter chose it
+ * (a favourite, or swapped into it), and not in a gym without weights, where there is no choice.
+ */
+export const BODYWEIGHT_SHARE = 0.2;
+
+/** A bodyweight move the plan picks less often: in a gym with weights, not the lifter's own choice, not a classic. */
+export function light(ex: Exercise, gym: Pick<Gym, "equipment">, own = false): boolean {
+  return ex.load === "bodyweight" && !own && !BODYWEIGHT_CLASSICS.has(ex.id) && stocked(gym);
+}
 
 /**
  * How strongly the day's draw leans to one candidate: big compounds first in round one (barbell most),
- * free weights over bodyweight in a full gym, then the lifter's own pick weight (pickWeights.ts).
+ * weighted lifts over bodyweight ones in a gym with weights unless the lifter chose the move (`own`), then the
+ * lifter's own pick weight (pickWeights.ts).
  */
-export function drawWeight(ex: Exercise, compoundFirst: boolean, gym: Gym, pickWeight: number): number {
-  return (
-    (compoundFirst && ex.compound ? (ex.load === "barbell" ? 4 : 3) : 1) *
-    (ex.load === "bodyweight" && gym.equipment.length > 4 ? 0.5 : 1) *
-    pickWeight
-  );
+export function drawWeight(ex: Exercise, compoundFirst: boolean, gym: Gym, pickWeight: number, own = false): number {
+  return (compoundFirst && ex.compound ? (ex.load === "barbell" ? 4 : 3) : 1) * (light(ex, gym, own) ? BODYWEIGHT_SHARE : 1) * pickWeight;
 }
 
 /**
@@ -305,7 +502,8 @@ export function addLeftoverSets(
 ): number {
   let total = opts.total;
   if (opts.deload || opts.call === "recover") return total;
-  for (const item of [...items].sort((a, b) => Number(opts.prio.has(b.focus)) - Number(opts.prio.has(a.focus)))) {
+  const first = (i: PlanItem): number => Number(opts.prio.has(i.focus)) * 2 + Number(BIG_MUSCLES.has(i.focus));
+  for (const item of [...items].sort((a, b) => first(b) - first(a))) {
     if (opts.fixed(item.exerciseId) || item.injuryPct) continue;
     const ex = EXERCISE_BY_ID.get(item.exerciseId)!;
     const extra = setSeconds(ex, item.target.reps) + item.restSec;
@@ -368,39 +566,134 @@ export function generate({
   // Muscles ranked by how ready they are, how much of this week's target is left, and how long since
   // they last had direct work. A split day trains its muscles unless they're actually fatigued (40%),
   // not only when fresh.
-  const ranked = rankMuscles(rec, done, week.setsPerMuscle, prio, day, random, directGap(events, now));
+  // An area with no direct work for DUE_DAYS goes first, so the whole body is trained inside two weeks.
+  const due = overdue(events, now);
+  const worked = lastDirect(events, now);
+  /** Rested long enough since its last direct work (REST_HOURS); always on a split day or when its area is due. */
+  const rested = (m: Muscle): boolean =>
+    !!day ||
+    due[m] !== undefined ||
+    now - (worked.get(m) ?? -Infinity) >= (LARGE_MUSCLES.has(m) ? REST_HOURS.large : REST_HOURS.small) * 3600_000;
+  const ranked = rankMuscles(rec, done, week.setsPerMuscle, prio, day, random, directGap(events, now), due).filter(rested);
 
   const items: PlanItem[] = [];
   const used = new Set<string>();
   let total = 0;
   const warmed = new Set<Muscle>();
 
-  const pick = (m: Muscle, compoundFirst: boolean): Exercise | undefined => {
-    const cands = preferLoaded(
-      pool.filter((e) => e.primary.includes(m) && !used.has(e.id) && e.primary.every((p) => rec[p] >= 40)),
-      (id) => favs.has(id) || prefs.taste(id).into > 0,
-      used,
+  /** A move the lifter chose: a favourite, or one they swapped into. */
+  const own = (id: string): boolean => favs.has(id) || prefs.taste(id).into > 0;
+
+  /** A lift off the usual list: not a staple, a common variation or the lifter's own choice. */
+  const odd = (id: string): boolean => popularity(id) === "niche" && !own(id);
+  // At most one change-up a workout, never among its first two lifts, and only every few workouts (changeUpDue).
+  const changeUp =
+    !day &&
+    !isFresh(events, profile.experience, now) &&
+    changeUpDue(events, now, CHANGE_GAP[profile.variability], (id) => !odd(id)) &&
+    random() < CHANGE_ODDS;
+  let changed = false;
+  /** The areas that are due and that nothing picked so far trains. */
+  const open = (): (readonly Muscle[])[] =>
+    COVER_GROUPS.filter(
+      (g) => due[g[0]!] !== undefined && !items.some((i) => EXERCISE_BY_ID.get(i.exerciseId)!.primary.some((p) => g.includes(p))),
     );
+
+  const pick = (m: Muscle, compoundFirst: boolean, tried: ReadonlySet<string>): Exercise | undefined => {
+    const fits = pool.filter(
+      (e) =>
+        e.primary.includes(m) &&
+        !used.has(e.id) &&
+        !tried.has(e.id) &&
+        // A second draw, after a lift didn't fit, is among loaded lifts only: a retry isn't a way into push-ups.
+        (!tried.size || !light(e, gym, own(e.id))) &&
+        e.primary.every((p) => (rec[p] >= 40 && rested(p)) || due[p] !== undefined),
+    );
+    // One compound lift per movement, so a workout never has two deadlifts or two rows. A split day trains few
+    // muscles and needs its bench press and its incline press; an area that is due still gets its lift.
+    const moves = new Set(
+      items.map((i) => EXERCISE_BY_ID.get(i.exerciseId)!).flatMap((e) => (e.compound && MOVES.has(e.pattern) ? [e.pattern] : [])),
+    );
+    const apart = day ? fits : fits.filter((e) => !(e.compound && moves.has(e.pattern)));
+    let cands = preferLoaded(apart.length || due[m] === undefined ? apart : fits, own, used);
+    // The change-up takes one slot from the third lift on; everywhere else the usual lifts, when there are any.
+    const unusual = cands.filter((c) => odd(c.id));
+    const fresh = changeUp && !changed && items.length >= 2 && unusual.length > 0;
+    const usual = cands.filter((c) => !odd(c.id));
+    // A muscle with nothing usual left to do today waits: an odd lift isn't a fallback, unless the area is due or
+    // this gym has nothing usual for the muscle at all (a bodyweight gym's pulling work).
+    if (!fresh && !usual.length && due[m] === undefined && pool.some((e) => e.primary.includes(m) && !odd(e.id))) return undefined;
+    cands = fresh ? unusual : usual.length ? usual : cands;
+    // A big muscle's first lift of the day is a compound (a press, not a fly) whenever one is on offer.
+    if (compoundFirst && BIG_MUSCLES.has(m)) {
+      const heavy = cands.filter((c) => c.compound || own(c.id));
+      if (heavy.length) cands = heavy;
+      // Chest's first lift is a weighted press when the gym has one: the dip is a classic, but it was standing
+      // in for the bench press ("I rarely see chest with weights").
+      const loaded = cands.filter((c) => c.load !== "bodyweight" || own(c.id));
+      if (m === "chest" && loaded.length && stocked(gym)) cands = loaded;
+    }
+    // Arms get their direct work from curls and extensions. Their compounds (dips, chin-ups, close-grip presses)
+    // are a big muscle's lift: as an arm's first lift they would count as the day's chest or back work and keep
+    // the press or the row out of the workout.
+    if (compoundFirst && ARMS.has(m)) {
+      const direct = cands.filter((c) => own(c.id) || !c.primary.some((p) => BIG_MUSCLES.has(p)));
+      if (direct.length) cands = direct;
+    }
     if (!cands.length) return undefined;
-    const prev = (recent.get(m) ?? []).map((id) => cands.find((c) => c.id === id)).find(Boolean);
-    // A favourite that fits beats keeping last time's exercise, unless last time's was a favourite too.
-    const favHere = cands.some((c) => favs.has(c.id));
-    // Last time's pick is kept only when it's at least a common lift for this lifter, so one unusual pick
-    // doesn't stick (usability audit, 2026-11-13), and less often after it was swapped away.
-    const keep = KEEP[profile.variability] * Math.min(1, prev ? prefs.taste(prev.id).factor : 0);
-    if (prev && (!favHere || favs.has(prev.id)) && random() < keep && prefs.weight(prev.id) >= BASE_FRESH.common) return prev;
+    const big = compoundFirst && !ARMS.has(m);
+    // A lift that also trains another area that is due is likelier, so one deadlift settles hamstrings, glutes
+    // and lower back instead of three small lifts taking a short workout.
+    const others = compoundFirst ? open().filter((g) => !g.includes(m)) : [];
+    // Only for a staple or the lifter's own lift, so it's a deadlift or a row that gains, not an odd combination.
+    const extra = (e: Exercise): number =>
+      popularity(e.id) === "staple" || own(e.id) ? others.filter((g) => e.primary.some((p) => g.includes(p))).length : 0;
+    if (!fresh) {
+      const last = recent.get(m) ?? [];
+      const kept = (e: Exercise): number => Math.min(1, prefs.taste(e.id).factor) * (light(e, gym, own(e.id)) ? BODYWEIGHT_SHARE : 1);
+      // Anchor lifts: the staple compound this muscle had last comes back most of the time, so the main lifts
+      // recur week after week and their progress shows. A lift the lifter keeps swapping away is no anchor.
+      const anchor = big
+        ? last
+            .map((id) =>
+              cands.find((c) => c.id === id && c.compound && (popularity(id) === "staple" || own(id)) && prefs.taste(id).factor >= 1),
+            )
+            .find(Boolean)
+        : undefined;
+      if (
+        anchor &&
+        (!cands.some((c) => favs.has(c.id)) || favs.has(anchor.id)) &&
+        random() < ANCHOR_KEEP[profile.variability] * kept(anchor)
+      )
+        return anchor;
+      const prev = last.map((id) => cands.find((c) => c.id === id)).find(Boolean);
+      // A favourite that fits beats keeping last time's exercise, unless last time's was a favourite too.
+      const favHere = cands.some((c) => favs.has(c.id));
+      // Last time's pick is kept only when it's at least a common lift for this lifter, so one unusual pick
+      // doesn't stick (usability audit, 2026-11-13), and less often after it was swapped away.
+      // A bodyweight move is kept from last time as rarely as it is drawn, so push-ups don't stand in for
+      // weighted chest work week after week.
+      const keep = prev ? KEEP[profile.variability] * kept(prev) : 0;
+      if (prev && (!favHere || favs.has(prev.id)) && random() < keep && prefs.weight(prev.id) >= BASE_FRESH.common) return prev;
+    }
     // A draw in proportion to each exercise's weight (drawWeight).
-    const weighted = cands.map((c) => ({ item: c, w: drawWeight(c, compoundFirst, gym, prefs.weight(c.id)) }));
+    const weighted = cands.map((c) => ({
+      item: c,
+      w: drawWeight(c, big, gym, fresh ? 1 : prefs.weight(c.id), own(c.id)) * (1 + COVER_BONUS * extra(c)),
+    }));
     return draw(weighted, random());
   };
 
-  const tryAdd = (m: Muscle, compoundFirst: boolean): void => {
-    const ex = pick(m, compoundFirst);
-    if (!ex) return;
+  /** Adds an exercise for `m` if one fits the time left; false when the one picked doesn't. */
+  const add = (m: Muscle, compoundFirst: boolean, waited: number | undefined, tried: Set<string>): boolean => {
+    const ex = pick(m, compoundFirst, tried);
+    if (!ex) return true;
+    tried.add(ex.id);
     const t = injuredTarget(ex, target(ex, events, profile, gym, now), hurt, gym, mode);
     // The lifter's set count (for this exercise, then for every exercise) replaces the automatic one.
     const chosen = training?.exercises?.[ex.id]?.sets ?? training?.sets;
-    const baseSets = chosen ?? (ex.compound && items.length < 2 && minutes >= 45 ? 4 : 3);
+    // A big muscle's compound lift gets a fourth set from 45 minutes: big muscles take more weekly sets than small.
+    const baseSets = chosen ?? (ex.compound && BIG_MUSCLES.has(m) && minutes >= 45 ? 4 : 3);
     let sets = Math.min(mode?.maxSets ?? Infinity, week.deload ? Math.max(2, Math.round(baseSets * week.volume)) : baseSets);
     const warmup = warmups ? warmupFor(ex, t.target.weight, gym, warmed) : [];
     const restSec = restFor(ex, profile.goal, training);
@@ -413,32 +706,54 @@ export function generate({
       injuryPct: t.injuryPct,
       ...(t.mode ? { mode: t.mode } : {}),
       warmup: warmup.length ? warmup : undefined,
+      ...(waited !== undefined ? { overdue: waited } : {}),
+      ...(odd(ex.id) && changeUp && !changed && items.length >= 2 ? { changeUp: true } : {}),
     });
     let item = build(sets);
     let cost = itemSeconds(item) + (items.length ? restSec : 0);
-    // When a high-ranked isolation muscle (arms, shoulders, calves) barely misses the time left,
-    // fit 2 sets instead of skipping it and filling the remaining minutes with quick bodyweight core work.
-    if (total + cost > room && chosen === undefined && !ex.compound && ex.pattern !== "core" && ex.pattern !== "carry" && sets > 2) {
-      while (sets > 2 && total + cost > room) {
+    // When a lift barely misses the time left, fit fewer sets (two of an isolation lift, three of a compound,
+    // whose warm-ups aren't worth two sets) instead of skipping it and filling the remaining minutes with quick
+    // bodyweight or core work.
+    const least = ex.compound ? 3 : 2;
+    if (total + cost > room && chosen === undefined && ex.pattern !== "core" && ex.pattern !== "carry") {
+      while (sets > least && total + cost > room) {
         sets -= 1;
         item = build(sets);
         cost = itemSeconds(item) + (items.length ? restSec : 0);
       }
     }
-    if (total + cost > room) return;
+    if (total + cost > room) return false;
     total += cost;
+    if (item.changeUp) changed = true;
     for (const p of ex.primary) warmed.add(p);
     used.add(ex.id);
     items.push(item);
+    return true;
+  };
+
+  /**
+   * A lift that doesn't fit gets two more draws for the same muscle before the muscle is passed over, so a
+   * short workout's last slot goes to a quicker loaded lift more often than to whatever was cheap.
+   */
+  const tryAdd = (m: Muscle, compoundFirst: boolean, waited?: number): void => {
+    const tried = new Set<string>();
+    for (let n = 0; n < 3 && !add(m, compoundFirst, waited, tried); n++);
   };
 
   // Round one: one exercise per ranked muscle, compounds favoured. Round two: second exercises.
   for (const round of [true, false]) {
     for (const m of ranked) {
       if (room - total < 240) break;
-      const covered = items.some((i) => EXERCISE_BY_ID.get(i.exerciseId)!.primary.includes(m));
+      // A due area needs one exercise for any of its muscles, and a muscle that a lift already in the plan trains
+      // as a main muscle (glutes after a squat) has had its first lift: both wait for round two.
+      const area: readonly Muscle[] = round && due[m] !== undefined ? COVER_OF.get(m)! : [m];
+      const covered = items.some((i) => EXERCISE_BY_ID.get(i.exerciseId)!.primary.some((p) => area.includes(p)));
       if (round && covered) continue;
-      tryAdd(m, round);
+      // The shoulder is three muscles, each with a turn of its own: one of them leads in round one, so
+      // shoulders don't take three of a workout's first picks while chest, a single muscle, gets one.
+      // A delt that is due (the rear delts are an area of their own) still gets its turn.
+      if (round && DELTS.has(m) && due[m] === undefined && items.some((i) => DELTS.has(i.focus))) continue;
+      tryAdd(m, round, round ? due[m] : undefined);
     }
   }
 
@@ -448,6 +763,9 @@ export function generate({
   if (!pairs) addLeftoverSets(items, { prio, fixed, deload: week.deload, call, budget, total, cap: mode?.maxSets });
 
   items.sort((a, b) => order(EXERCISE_BY_ID.get(a.exerciseId)!, EXERCISE_BY_ID.get(b.exerciseId)!));
+  // The change-up never opens the workout: it comes third at the earliest.
+  const at = items.findIndex((i) => i.changeUp);
+  if (at >= 0 && at < 2 && items.length > 2) items.splice(2, 0, ...items.splice(at, 1));
   applyCall(items, call, challenge && call === "push" && !week.deload, gym);
   // Sorting and the day's call change which lift comes first and its weight, so the warm-ups are
   // worked out again in the final order. If that tips the plan over the time asked for, extra
@@ -477,7 +795,8 @@ export function fitPaired(items: readonly PlanItem[], budget: number, opts: Para
   let paired = autoPair(kept, opts);
   // A small overrun comes off as sets; a bigger one costs an exercise, so the rest keep three or more sets.
   while (kept.length > 2 && (planSeconds(paired) > budget * 1.05 || planSeconds(trimToFit(paired, budget)) > budget)) {
-    const alone = paired.findLast((i) => !i.group) ?? paired.at(-1)!;
+    // An exercise picked because its area was due (`overdue`) is the last to go.
+    const alone = paired.findLast((i) => !i.group && !i.overdue) ?? paired.findLast((i) => !i.overdue) ?? paired.at(-1)!;
     kept = kept.filter((i) => i.exerciseId !== alone.exerciseId);
     paired = autoPair(kept, opts);
   }

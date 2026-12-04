@@ -127,11 +127,13 @@ describe("the lifter's priorities, favourites and variety", () => {
 });
 
 describe("set counts", () => {
-  it("gives the first two compound lifts a fourth set from 45 minutes", () => {
+  it("gives a big muscle's compound lift a fourth set from 45 minutes", () => {
     // On an easy day there are no extra sets from leftover time, so the counts show the base: 4 − 1 and 3 − 1.
+    const big = new Set(["chest", "lats", "upperBack", "quads", "hamstrings", "glutes"]);
+    const heavy = (i: Plan["items"][number]) => EXERCISE_BY_ID.get(i.exerciseId)!.compound && big.has(i.focus);
     const at45 = generate({ gym, profile, events: [], minutes: 45, now: NOW, call: "recover" });
-    expect(at45.items.slice(0, 2).map((i) => i.sets)).toEqual([3, 3]);
-    expect(at45.items.slice(2).every((i) => i.sets === 2)).toBe(true);
+    expect(at45.items.some(heavy)).toBe(true);
+    for (const i of at45.items) expect(i.sets, i.exerciseId).toBe(heavy(i) ? 3 : 2);
     const at44 = generate({ gym, profile, events: [], minutes: 44, now: NOW, call: "recover" });
     expect(at44.items.every((i) => i.sets === 2)).toBe(true);
   });
