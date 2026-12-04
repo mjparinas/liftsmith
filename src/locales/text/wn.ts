@@ -16,6 +16,8 @@ export const en = {
   "wn.c.wearScrollbar.title": "Wear OS scrollbar",
   "wn.c.wearScrollbar.body":
     "When today's workout on your Wear OS watch is taller than the screen, a scrollbar shows while you scroll so you can see there's more below.",
+  "wn.c.demoViews.title": "Figure view buttons work again",
+  "wn.c.demoViews.body": "Orbit, Front, 3/4 and Side under the 3D figure turn it again when you tap them.",
   "wn.c.oneLiftNotif.title": "Just 1 lift on the reminder",
   "wn.c.oneLiftNotif.body":
     "When your week or streak is at risk, or you're coming back after a week off, the reminder has a Just 1 lift button. One tap opens a short one-lift workout, and you can keep going once you're warmed up.",
@@ -276,6 +278,8 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.wearScrollbar.title": "Barra de desplazamiento en Wear OS",
   "wn.c.wearScrollbar.body":
     "Cuando el entrenamiento de hoy en tu reloj Wear OS es más alto que la pantalla, aparece una barra de desplazamiento al desplazarte para que veas que hay más abajo.",
+  "wn.c.demoViews.title": "Los botones de vista de la figura vuelven a funcionar",
+  "wn.c.demoViews.body": "Órbita, Frente, 3/4 y Lado bajo la figura 3D vuelven a girarla al tocarlos.",
   "wn.c.oneLiftNotif.title": "Solo 1 ejercicio en el recordatorio",
   "wn.c.oneLiftNotif.body":
     "Si tu semana o tu racha están en riesgo, o vuelves tras una semana sin entrenar, el recordatorio trae el botón Solo 1 ejercicio. Un toque abre un entrenamiento corto de un ejercicio, y puedes seguir cuando entres en calor.",
@@ -545,6 +549,8 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.wearScrollbar.title": "Barre de défilement Wear OS",
   "wn.c.wearScrollbar.body":
     "Quand la séance du jour sur votre montre Wear OS dépasse l’écran, une barre de défilement apparaît quand vous faites défiler, pour montrer qu’il y a plus en dessous.",
+  "wn.c.demoViews.title": "Les boutons de vue de la figure fonctionnent à nouveau",
+  "wn.c.demoViews.body": "Orbite, Face, 3/4 et Profil sous la figure 3D la font de nouveau tourner quand vous les touchez.",
   "wn.c.oneLiftNotif.title": "Juste 1 exercice dans le rappel",
   "wn.c.oneLiftNotif.body":
     "Quand ta semaine ou ta série est en jeu, ou que tu reviens après une semaine sans t'entraîner, le rappel a un bouton Juste 1 exercice. Un toucher ouvre une courte séance d'un exercice, et tu peux continuer une fois échauffé.",
@@ -818,6 +824,8 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.wearScrollbar.title": "Scrollleiste auf Wear OS",
   "wn.c.wearScrollbar.body":
     "Wenn das heutige Training auf deiner Wear-OS-Uhr höher ist als der Bildschirm, erscheint beim Scrollen eine Leiste, damit du siehst, dass darunter noch mehr kommt.",
+  "wn.c.demoViews.title": "Die Ansichtstasten der Figur funktionieren wieder",
+  "wn.c.demoViews.body": "Orbit, Vorne, 3/4 und Seite unter der 3D-Figur drehen sie wieder, wenn du sie antippst.",
   "wn.c.oneLiftNotif.title": "Nur 1 Übung direkt in der Erinnerung",
   "wn.c.oneLiftNotif.body":
     "Wenn deine Woche oder deine Serie auf der Kippe steht oder du nach einer Woche Pause zurückkommst, hat die Erinnerung eine Taste Nur 1 Übung. Ein Tippen öffnet ein kurzes Training mit einer Übung, und aufgewärmt kannst du weitermachen.",
@@ -1086,6 +1094,8 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.wearScrollbar.title": "Barra di scorrimento su Wear OS",
   "wn.c.wearScrollbar.body":
     "Quando l'allenamento di oggi sul tuo orologio Wear OS è più alto dello schermo, mentre scorri compare una barra così vedi che c'è altro sotto.",
+  "wn.c.demoViews.title": "I pulsanti di vista della figura funzionano di nuovo",
+  "wn.c.demoViews.body": "Orbita, Fronte, 3/4 e Lato sotto la figura 3D tornano a ruotarla quando li tocchi.",
   "wn.c.oneLiftNotif.title": "Solo 1 esercizio nel promemoria",
   "wn.c.oneLiftNotif.body":
     "Quando la settimana o la serie è a rischio, o torni dopo una settimana di pausa, il promemoria ha il pulsante Solo 1 esercizio. Un tocco apre un breve allenamento con un esercizio, e una volta caldo puoi continuare.",
@@ -1355,6 +1365,8 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.wearScrollbar.title": "Wear OSのスクロールバー",
   "wn.c.wearScrollbar.body":
     "Wear OSウォッチの今日のワークアウトが画面より長いとき、スクロールするとバーが出て、下に続きがあることがわかります。",
+  "wn.c.demoViews.title": "フィギュアの視点ボタンが再び使えるように",
+  "wn.c.demoViews.body": "3Dフィギュアの下にある軌道・正面・3/4・横をタップすると、また向きが変わります。",
   "wn.c.oneLiftNotif.title": "リマインダーから1種目だけ",
   "wn.c.oneLiftNotif.body":
     "今週の目標や連続記録が危ないときや、1週間ぶりに戻るとき、リマインダーに「1種目だけ」ボタンが付きます。タップすると1種目の短いワークアウトが始まり、体が温まったら続けられます。",
@@ -1612,6 +1624,8 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.wearScrollbar.title": "Barra de rolagem no Wear OS",
   "wn.c.wearScrollbar.body":
     "Quando o treino de hoje no seu relógio Wear OS é mais alto que a tela, uma barra aparece ao rolar para você ver que há mais abaixo.",
+  "wn.c.demoViews.title": "Os botões de visão da figura voltaram a funcionar",
+  "wn.c.demoViews.body": "Órbita, Frente, 3/4 e Lado abaixo da figura 3D voltam a girá-la quando você toca neles.",
   "wn.c.oneLiftNotif.title": "Só 1 exercício no lembrete",
   "wn.c.oneLiftNotif.body":
     "Quando sua semana ou sequência está em risco, ou você volta depois de uma semana parado, o lembrete traz o botão Só 1 exercício. Um toque abre um treino curto de um exercício, e dá para continuar depois de aquecer.",
@@ -1874,6 +1888,8 @@ export const ko: Partial<Record<Key, Message>> = {
     "오늘의 ‘이 근육을 고른 이유’는 이제 글로만 이유를 말하고, 몸에서 회복 보기로 전체 맵을 엽니다. 맵은 운동 후 ‘회복 중’에도 그대로 보여요.",
   "wn.c.wearScrollbar.title": "Wear OS 스크롤바",
   "wn.c.wearScrollbar.body": "Wear OS 워치의 오늘 운동이 화면보다 길면, 스크롤할 때 막대가 나타나 아래에 더 있다는 걸 알 수 있어요.",
+  "wn.c.demoViews.title": "피규어 시점 버튼이 다시 작동해요",
+  "wn.c.demoViews.body": "3D 피규어 아래의 궤도, 정면, 3/4, 측면을 탭하면 다시 방향이 바뀌어요.",
   "wn.c.oneLiftNotif.title": "리마인더에서 바로 딱 1종목만",
   "wn.c.oneLiftNotif.body":
     "이번 주 목표나 연속 기록이 위태롭거나 일주일 쉬고 돌아올 때, 리마인더에 딱 1종목만 버튼이 붙습니다. 한 번 탭하면 한 종목짜리 짧은 운동이 시작되고, 몸이 풀리면 이어서 할 수 있어요.",
@@ -2123,6 +2139,8 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.wearScrollbar.title": "Pasek przewijania na Wear OS",
   "wn.c.wearScrollbar.body":
     "Gdy dzisiejszy trening na zegarku Wear OS jest wyższy niż ekran, podczas przewijania pojawia się pasek, żeby było widać, że poniżej jest więcej.",
+  "wn.c.demoViews.title": "Przyciski widoku postaci znów działają",
+  "wn.c.demoViews.body": "Orbita, Przód, 3/4 i Bok pod postacią 3D znów ją obracają po dotknięciu.",
   "wn.c.oneLiftNotif.title": "Tylko 1 ćwiczenie w przypomnieniu",
   "wn.c.oneLiftNotif.body":
     "Gdy tydzień albo seria są zagrożone lub wracasz po tygodniu przerwy, przypomnienie ma przycisk Tylko 1 ćwiczenie. Jedno dotknięcie otwiera krótki trening z jednym ćwiczeniem, a po rozgrzewce możesz iść dalej.",
@@ -2385,6 +2403,8 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.wearScrollbar.title": "Wear OS kaydırma çubuğu",
   "wn.c.wearScrollbar.body":
     "Wear OS saatindeki bugünün antrenmanı ekrandan uzunsa, kaydırırken bir çubuk çıkar; altında daha fazlası olduğunu görürsün.",
+  "wn.c.demoViews.title": "Figürün görünüm düğmeleri yeniden çalışıyor",
+  "wn.c.demoViews.body": "3B figürün altındaki Yörünge, Ön, 3/4 ve Yan düğmelerine dokununca figür yeniden dönüyor.",
   "wn.c.oneLiftNotif.title": "Hatırlatıcıda Sadece 1 hareket",
   "wn.c.oneLiftNotif.body":
     "Haftan ya da serin risk altındaysa veya bir hafta aradan sonra dönüyorsan, hatırlatıcıda Sadece 1 hareket düğmesi olur. Tek dokunuş tek hareketlik kısa bir antrenman açar, ısınınca devam edebilirsin.",
