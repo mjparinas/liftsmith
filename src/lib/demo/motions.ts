@@ -20,6 +20,7 @@ import {
   V,
   WALL_FILL,
   type Anchor,
+  type BellGrip,
   type Body,
   type Hold,
   type Load,
@@ -42,8 +43,10 @@ export interface Motion {
   pose: (B: Body, d: number) => Pose;
   load: Load;
   hold?: Hold;
-  /** Dumbbells always run front to back (palms facing in, arms out wide), not along the arm. */
-  bellsFore?: boolean;
+  /** How the dumbbells sit in the hands when it isn't the usual way (`BellGrip`). */
+  bells?: BellGrip;
+  /** Kettlebells held bottoms up, the bell balanced above the fist. */
+  bottomsUp?: boolean;
   stance?: number;
   grip?: number;
   props?: (B: Body) => Prop[];
@@ -118,7 +121,8 @@ const seatProps =
   };
 
 // ---------- squats ----------
-type SquatHold = "back" | "front" | "goblet" | "arms" | "hips";
+/** "sides": a dumbbell in each hand (or one), arms long at the sides. */
+type SquatHold = "back" | "front" | "goblet" | "arms" | "hips" | "sides";
 function squat(o: { hold: SquatHold; load?: Load; depth?: number; box?: boolean; smith?: boolean; holdKind?: Hold }): Motion {
   const depth = o.depth ?? 1;
   // Barbell back/front: outside the shoulders so hands don't merge into the arms, but inside
@@ -156,6 +160,7 @@ function squat(o: { hold: SquatHold; load?: Load; depth?: number; box?: boolean;
       }
       if (o.hold === "hips")
         return { hip, sh, hand: V(hip[0] + 0.02, hip[1] + 0.06, B.hipW + 0.13), elbowPole: V(-0.4, 0, 1), headBlend: 0.6 };
+      if (o.hold === "sides") return { hip, sh, hand: hangHands(B, sh), elbowPole: V(-1, 0, 0.3), headBlend: 0.7 };
       const hand = V(sh[0] + reach(B) * 0.9, sh[1] - 0.06, 0.16);
       return { hip, sh, hand, elbowPole: V(0, -1, 0.3), headBlend: 0.7 };
     },
@@ -631,8 +636,8 @@ function overhead(o: { load: Load; seated?: boolean; machine?: boolean; behind?:
         const headBack = -0.045 * Math.sin(Math.PI * clamp(s * 1.3, 0, 1));
         return { hip, sh, ankle, kneePole, bar: hand, hand, elbowPole: V(0.6, -1, 0), headBlend: 1, headBack };
       }
-      // dumbbells and handles: from ear height out wide to overhead
-      const z = lerp(B.shW + 0.12, B.shW - 0.03, s);
+      // dumbbells and handles: from ear height out wide to overhead; dumbbells start wide enough that the forearms stand upright under them
+      const z = o.load === "dumbbell" ? lerp(B.shW + 0.23, B.shW - 0.03, s * s) : lerp(B.shW + 0.12, B.shW - 0.03, s);
       const y = lerp(sh[1] + 0.06, sh[1] + Math.sqrt(Math.max(0.01, r * r - (z - B.shW) ** 2)) * 0.98, s);
       return { hip, sh, ankle, kneePole, hand: fitHand(V(sh[0] + 0.04, y, z), z), elbowPole: V(0, -1, 1), headBlend: 1 };
     },
@@ -669,7 +674,8 @@ function benchPress(o: { load: Load; incline?: number; grip?: number; close?: bo
         elbowPole: V(0, -1, o.close ? 0.4 : 0.6),
       };
       if (o.load === "barbell") return { ...pose, bar: p, hand: p };
-      const z = lerp(0.15, 0.27, d);
+      // out wide at the chest, the forearms upright under the dumbbells, and in over the shoulders at the top
+      const z = lerp(0.15, 0.42, Math.sqrt(d));
       return { ...pose, hand: V(p[0], p[1], z) };
     },
     props: (B) => {
@@ -733,19 +739,23 @@ function onMachine(m: Motion, pivot: (B: Body, p: Pose, sgn: number) => Vec, o: 
 
 /** Arms sweeping through an arc: `plane` "front" sweeps in front of the chest, "down" opens the arms out to the sides. */
 function fly(o: {
-  posture: "supine" | "seated" | "standing" | "bent" | "facePad" | "seatedBent";
+  /** "inclineChest": chest down on an incline bench, the arms hanging (incline Y, T and reverse flys). */
+  posture: "supine" | "seated" | "standing" | "bent" | "facePad" | "seatedBent" | "inclineChest";
   from: number;
   to: number;
   load: Load;
   first: "lower" | "lift";
   cable?: "high" | "low" | "side";
   oneArm?: boolean;
+  /** Standing or seated raises: 0 straight out to the side (lateral raise), 90 straight ahead (front raise). */
+  plane?: number;
 }): Motion {
+  const pl = rad(o.plane ?? 0);
   return {
     phases: o.first === "lower" ? TEMPO.lowerFirst("Open · 2s", "Squeeze · 1s", "Top", "Stretch") : TEMPO.liftFirst(),
     load: o.cable ? "none" : o.load,
     hold: o.oneArm ? "R" : undefined,
-    bellsFore: o.posture === "bent" || o.posture === "seatedBent",
+    bells: o.posture === "bent" || o.posture === "seatedBent" || o.posture === "inclineChest" ? "over" : undefined,
     stance: o.posture === "standing" ? 0.14 : 0.25,
     pose(B, d) {
       let hip: Vec,
@@ -766,6 +776,13 @@ function fly(o: {
         // sitting on the end of a bench, chest down over the thighs
         lean = 62;
         ({ hip, sh, ankle, kneePole } = seated(B, 0.45, lean));
+      } else if (o.posture === "inclineChest") {
+        // the chest-supported row's bench and stance
+        lean = 60;
+        hip = V(0, 0.68);
+        sh = torsoAt(B, hip, lean);
+        ankle = V(-0.45, ANKLE_H, 0.16);
+        kneePole = V(1, 0, 0.2);
       } else if (o.posture === "bent") {
         lean = 72;
         const shX = MIDFOOT + 0.05;
@@ -782,6 +799,12 @@ function fly(o: {
       const hands = (sgn: number): Vec => {
         const s = side(B, sgn, sh);
         if (o.posture === "supine") return add(s, V(0.03, r * Math.cos(phi), sgn * r * Math.sin(phi)));
+        if (o.posture === "inclineChest") {
+          // from hanging straight down, out to the side (plane 0) or up past the head in line with the body (90)
+          const head = V(Math.sin(rad(lean)), Math.cos(rad(lean)), 0);
+          const out = add(mul(V(0, 0, sgn), Math.cos(pl)), mul(head, Math.sin(pl)));
+          return add(s, mul(norm(add(mul(V(0, -1, 0), Math.cos(phi)), mul(out, Math.sin(phi)))), r));
+        }
         if (
           o.posture === "bent" ||
           o.posture === "seatedBent" ||
@@ -789,7 +812,7 @@ function fly(o: {
           o.cable === "side" ||
           (o.posture === "standing" && o.load !== "handle")
         )
-          return add(s, V(0.04, -r * Math.cos(phi), sgn * r * Math.sin(phi)));
+          return add(s, V(0.04 + r * Math.sin(phi) * Math.sin(pl), -r * Math.cos(phi), sgn * r * Math.sin(phi) * Math.cos(pl)));
         // horizontal arc in front of the chest (pec deck, reverse pec deck, cable fly, pull-aparts)
         const drop = o.cable === "high" ? -0.1 * (1 - Math.sin(phi)) : -0.03;
         return add(s, V(r * Math.cos(phi), drop, sgn * r * Math.sin(phi) - sgn * B.shW * Math.cos(phi) * 0.8));
@@ -800,17 +823,20 @@ function fly(o: {
       return {
         hip,
         sh,
+        bar: o.load === "barbell" ? V((L[0] + R[0]) / 2, (L[1] + R[1]) / 2) : undefined,
         ankle,
         kneePole,
         hand: per(L, R),
         elbowPole: o.posture === "supine" ? V(0, -1, 0.4) : V(-0.6, -1, 0.5),
-        headBlend: o.posture === "bent" || o.posture === "seatedBent" ? 0.3 : 0.8,
+        foot: o.posture === "inclineChest" ? 20 : undefined,
+        headBlend: o.posture === "bent" || o.posture === "seatedBent" || o.posture === "inclineChest" ? 0.3 : 0.8,
       };
     },
     props: (B) => {
       const p: Prop[] = [];
       if (o.posture === "supine") p.push(bench(-0.55, 0.5, 0.45, 0.3));
       if (o.posture === "seatedBent") p.push(bench(-0.35, 0.2, 0.45, 0.34));
+      if (o.posture === "inclineChest") p.push(torsoPad(B, V(0, 0.68), 60, "front"), bench(-0.25, 0.2, 0.6, 0.3));
       if (o.posture === "seated" || o.posture === "facePad")
         p.push(...seatProps(o.posture === "facePad" ? 10 : -8, o.posture !== "facePad")(B));
       if (o.posture === "facePad") p.push(pad(V(0.3, 1.1), 0.6, 90 - 10, 0.3));
@@ -1054,6 +1080,23 @@ function dip(o: { bench?: boolean }): Motion {
   };
 }
 
+/** One dumbbell locked out overhead in the right hand, the left hand on the hip, over any lower-body move. */
+function oneArmOverhead(base: Motion): Motion {
+  return {
+    ...base,
+    load: "dumbbell",
+    hold: "R",
+    pose(B, d) {
+      const p = base.pose(B, d);
+      return {
+        ...p,
+        hand: per(V(p.hip[0] + 0.02, p.hip[1] + 0.06, -(B.hipW + 0.13)), V(p.sh[0] + 0.01, p.sh[1] + reach(B) * 0.97, B.shW + 0.04)),
+        elbowPole: per(V(-0.4, 0, -1), V(0.3, -1, 1)),
+      };
+    },
+  };
+}
+
 // ---------- rows and pulls ----------
 function bentRow(o: { load: Load; lean?: number; oneArm?: boolean; hold?: Hold; grip?: number }): Motion {
   const lean = o.lean ?? 48;
@@ -1093,6 +1136,7 @@ function oneArmBenchRow(): Motion {
     phases: TEMPO.liftFirst("Row to the hip · 1s", "Lower · 2s", "Stretch", "Squeeze"),
     load: "dumbbell",
     hold: "R",
+    bells: "fore",
     pose(B, d) {
       const hip = V(-0.12, 0.88);
       const lean = 78;
@@ -1882,6 +1926,63 @@ function kneeMachine(o: { extend: boolean }): Motion {
         rail(V(back, 0.75, 0.4), 1.5, "y"),
         rail(V(back, 1.45, 0), 0.8, "z"),
         { kind: "box", at: V(back - 0.18, 0.55, 0), size: V(0.22, 1.1, 0.34), color: WALL_FILL },
+      ];
+    },
+  };
+}
+
+/**
+ * Lying leg curl: face down, knees just past the end of the pad, the shins curling toward the glutes. "dumbbell":
+ * on a flat bench with one dumbbell squeezed between the feet; "machine": on the leg curl machine, the roller on
+ * the heels; "band": on the floor, a band from a low anchor behind the feet to the ankles. All three played a
+ * seated leg curl machine (Melvin, 2026-12-03).
+ */
+function lyingLegCurl(kind: "dumbbell" | "machine" | "band"): Motion {
+  const top = kind === "band" ? 0 : 0.45;
+  // the machine's pad lifts the hips a little, so the knees sit just below them on its bend
+  const hipLift = kind === "machine" ? 0.05 : 0;
+  return {
+    phases: TEMPO.liftFirst("Curl · 1s", "Lower · 2s", "Straight", "Squeeze"),
+    load: kind === "dumbbell" ? "dumbbell" : "none",
+    hold: kind === "dumbbell" ? "feet" : undefined,
+    stance: 0.1,
+    pose(B, d) {
+      const hip = V(0, top + 0.11 + hipLift);
+      // on the floor the chest props up on the forearms, elbows under the shoulders
+      const lean = kind === "band" ? (Math.acos(Math.min(1, (B.upper * 0.95 + 0.03 - hip[1]) / B.torso)) * 180) / Math.PI : 92;
+      const sh = torsoAt(B, hip, lean);
+      const knee = V(hip[0] - B.thigh * 0.99, top + 0.07);
+      // the shin from pointing straight back to past upright
+      const deg = lerp(4, kind === "band" ? 95 : 100, d);
+      const a = rad(deg);
+      const ankle = add(knee, V(-Math.cos(a) * B.shin * 0.98, Math.sin(a) * B.shin * 0.98));
+      // on the floor the forearms lie flat ahead; on a bench or the machine the hands hold its front
+      const hand = kind === "band" ? V(sh[0] + B.fore * 0.9, 0.04, B.shW + 0.02) : V(sh[0] + 0.12, top - 0.04, B.shW + 0.08);
+      return {
+        hip,
+        sh,
+        ankle: V(ankle[0], ankle[1], kind === "dumbbell" ? 0.07 : 0.11),
+        foot: 80 - deg,
+        kneePole: V(0, -1, 0.1),
+        hand,
+        elbowPole: kind === "band" ? V(0, -1, 0.2) : V(0.2, 1, 1),
+        headBlend: 0.3,
+      };
+    },
+    props: (B) => {
+      const knee = V(-B.thigh * 0.99, top + 0.07, 0);
+      if (kind === "dumbbell") return [bench(knee[0] + 0.08, B.torso + 0.35, top, 0.32)];
+      if (kind === "band") return [{ kind: "band", through: [V(knee[0] - B.shin - 0.45, 0.05, 0), "ankles"], width: 0.04 }];
+      return [
+        // the thigh pad and the chest pad, with the roller riding on the heels and the lever from the knee pivot
+        { kind: "box", at: V((knee[0] + 0.08) / 2, top / 2), size: V(-knee[0] - 0.08, top, 0.36), color: WALL_FILL },
+        { kind: "box", at: V((B.torso + 0.35) / 2, (top - 0.03) / 2), size: V(B.torso + 0.35, top - 0.03, 0.36), color: WALL_FILL },
+        { kind: "box", at: V(-0.05, 0, 0), size: V(0.1, 0.1, 0.42), color: WALL_FILL, follow: "ankles" },
+        { kind: "pole", from: knee, to: "ankles", past: 0.06, plate: 0 },
+        rail(V(knee[0] - 0.05, top / 2, 0.3), top, "y"),
+        // handles under the front of the pad, where the hands hold on
+        rail(V(B.torso + 0.12, top - 0.14, B.shW + 0.08), 0.2, "y"),
+        rail(V(B.torso + 0.12, top - 0.14, -(B.shW + 0.08)), 0.2, "y"),
       ];
     },
   };
@@ -7083,7 +7184,7 @@ const MOTIONS: Record<string, () => Motion> = {
   "bodyweight-squat": () => squat({ hold: "arms" }),
   "bulgarian-split-squat": () => lunge({ rear: "bench", hands: "dumbbells", lean: 12 }),
   "bw-split-squat": () => lunge({ rear: "box", hands: "hips", lean: 8 }),
-  "walking-lunge": () => walkingLunge({ hands: "hips" }),
+  "walking-lunge": () => walkingLunge({ hands: "dumbbells" }),
   "reverse-lunge": () => lunge({ step: "back", hands: "hips" }),
   // Program ladder steps and lifts (programs.ts). Close cousins of existing motions until each gets its own.
   "split-squat": () => lunge({ rear: "floor", hands: "hips" }),
@@ -7102,7 +7203,7 @@ const MOTIONS: Record<string, () => Motion> = {
   "db-rdl": () => rdl({ load: "dumbbell" }),
   "kb-swing": kbSwing,
   "single-leg-rdl": () => rdl({ load: "none", single: true }),
-  "lying-leg-curl": () => kneeMachine({ extend: false }),
+  "lying-leg-curl": () => lyingLegCurl("machine"),
   "nordic-curl": nordic,
   "glute-bridge": () => bridge({}),
   "hip-thrust": () => bridge({ bench: true, bar: true }),
@@ -7207,7 +7308,7 @@ const MOTIONS: Record<string, () => Motion> = {
   "machine-row": () => chestSupportedRow({ load: "handle" }),
   "cable-face-pull-rope": facePull,
   "cable-rear-delt-fly": () => fly({ posture: "standing", from: 10, to: 86, load: "handle", first: "lift", cable: "side" }),
-  "cable-front-raise": () => fly({ posture: "standing", from: 8, to: 84, load: "handle", first: "lift", cable: "low" }),
+  "cable-front-raise": () => fly({ posture: "standing", from: 8, to: 84, load: "handle", first: "lift", cable: "low", plane: 90 }),
   "cable-upright-row": () => uprightRow({ load: "handle", cable: true }),
   "cable-overhead-extension": () => overheadExtension({ hold: "cable" }),
   "rope-pushdown": () => pushdown({}),
@@ -7272,10 +7373,10 @@ const MOTIONS: Record<string, () => Motion> = {
   "db-squeeze-press": () => benchPress({ load: "dumbbell" }),
   "db-pullover": () => pullover({ load: "dumbbell" }),
   "db-arnold-press": () => overhead({ load: "dumbbell", seated: true }),
-  "db-front-raise": () => fly({ posture: "standing", from: 8, to: 84, load: "dumbbell", first: "lift" }),
+  "db-front-raise": () => fly({ posture: "standing", from: 8, to: 84, load: "dumbbell", first: "lift", plane: 90 }),
   "db-upright-row": () => uprightRow({ load: "dumbbell" }),
   "db-shrug": shrug,
-  "db-y-raise": () => fly({ posture: "facePad", from: 12, to: 88, load: "dumbbell", first: "lift" }),
+  "db-y-raise": () => fly({ posture: "inclineChest", from: 5, to: 88, load: "dumbbell", first: "lift", plane: 60 }),
   "db-chest-supported-row": chestSupportedRow,
   "db-renegade-row": renegadeRow,
   "db-concentration-curl": () => curl({ load: "dumbbell", posture: "seatedThighs" }),
@@ -7295,10 +7396,10 @@ const MOTIONS: Record<string, () => Motion> = {
   "db-snatch": () => kbFlow({ to: "overhead", load: "dumbbell" }),
   "db-thruster": () => thruster({ load: "dumbbell" }),
   "db-farmers-walk-heavy": () => carry({ hold: "each", load: "dumbbell" }),
-  "db-reverse-fly-incline": () => fly({ posture: "facePad", from: 12, to: 88, load: "dumbbell", first: "lift" }),
+  "db-reverse-fly-incline": () => fly({ posture: "inclineChest", from: 5, to: 88, load: "dumbbell", first: "lift" }),
   "db-tate-press": () => overheadExtension({ lying: true }),
   "db-woodchop": () => woodchop({ load: "dumbbell" }),
-  "db-overhead-squat-single": () => squat({ hold: "arms" }),
+  "db-overhead-squat-single": () => oneArmOverhead(squat({ hold: "arms" })),
   "treadmill-run": () => run({}),
   "outdoor-run": () => run({}),
   "brisk-walk": () => run({ lift: 0.2, lean: 2 }),
@@ -7343,8 +7444,8 @@ const MOTIONS: Record<string, () => Motion> = {
   "db-seated-lateral-raise": () => fly({ posture: "seated", from: 8, to: 84, load: "dumbbell", first: "lift" }),
   "lean-away-lateral-raise": () => fly({ posture: "standing", from: 8, to: 84, load: "dumbbell", first: "lift", oneArm: true }),
   "cable-y-raise": () => fly({ posture: "standing", from: 8, to: 88, load: "handle", first: "lift", cable: "low" }),
-  "band-front-raise": () => fly({ posture: "standing", from: 8, to: 84, load: "none", first: "lift", cable: "low" }),
-  "db-two-hand-front-raise": () => fly({ posture: "standing", from: 8, to: 84, load: "dumbbell", first: "lift" }),
+  "band-front-raise": () => fly({ posture: "standing", from: 8, to: 84, load: "none", first: "lift", cable: "low", plane: 90 }),
+  "db-two-hand-front-raise": () => fly({ posture: "standing", from: 8, to: 84, load: "dumbbell", first: "lift", plane: 90 }),
   "db-rotation-press": () => uprightRow({ load: "dumbbell" }),
   "kb-arnold-press": () => overhead({ load: "kettlebell" }),
   "half-kneeling-landmine-press": () => kneel(overhead({ load: "barbell" }), "half"),
@@ -7353,7 +7454,7 @@ const MOTIONS: Record<string, () => Motion> = {
   "db-single-arm-press": () => overhead({ load: "dumbbell" }),
   "band-upright-row": () => uprightRow({ load: "handle", cable: true }),
   "band-rear-delt-fly": () => fly({ posture: "bent", from: 5, to: 80, load: "none", first: "lift" }),
-  "incline-y-raise": () => fly({ posture: "facePad", from: 12, to: 88, load: "dumbbell", first: "lift" }),
+  "incline-y-raise": () => fly({ posture: "inclineChest", from: 5, to: 88, load: "dumbbell", first: "lift", plane: 60 }),
   "prone-t-raise": superman,
   "wall-slide": () => ({ ...overhead({ load: "none" }), props: () => [{ kind: "box", at: V(-0.2, 1.2), size: V(0.08, 2.4, 1.6) }] }),
   "kb-bent-press": windmill,
@@ -7429,7 +7530,7 @@ const MOTIONS: Record<string, () => Motion> = {
   "goblet-box-squat": () => squat({ hold: "goblet", load: "dumbbell", holdKind: "centre", box: true, depth: 0.9 }),
   "tempo-squat": () => squat({ hold: "back" }),
   "pin-squat": () => squat({ hold: "back" }),
-  "db-squat": () => squat({ hold: "arms", load: "dumbbell", holdKind: "each" }),
+  "db-squat": () => squat({ hold: "sides", load: "dumbbell", holdKind: "each" }),
   "db-split-squat": () => lunge({ rear: "floor", hands: "dumbbells" }),
   "front-foot-elevated-split-squat": () => frontFootUp(lunge({ rear: "floor", hands: "dumbbells" }), 0.12),
   "barbell-split-squat": () => lunge({ rear: "floor", hands: "hips" }),
@@ -7457,8 +7558,8 @@ const MOTIONS: Record<string, () => Motion> = {
   "seated-good-morning": seatedGoodMorning,
   "slider-leg-curl": () => bridgeWalkout({ slide: true }),
   "cable-standing-leg-curl": () => cableLeg({ move: "curl" }),
-  "band-leg-curl": () => kneeMachine({ extend: false }),
-  "db-lying-leg-curl": () => kneeMachine({ extend: false }),
+  "band-leg-curl": () => lyingLegCurl("band"),
+  "db-lying-leg-curl": () => lyingLegCurl("dumbbell"),
   "single-leg-curl": () => kneeMachine({ extend: false }),
   "frog-pump": () => bridge({}),
   "staggered-hip-thrust": () => bridge({ bench: true, bar: true }),
@@ -7546,7 +7647,7 @@ const MOTIONS: Record<string, () => Motion> = {
   "kb-half-kneeling-press": () => kneel(overhead({ load: "kettlebell" }), "half"),
   "kb-waiter-carry": () => carry({ hold: "R", load: "kettlebell", at: "overhead" }),
   "db-push-press": () => overhead({ load: "dumbbell" }),
-  "db-scaption": () => fly({ posture: "standing", from: 8, to: 84, load: "dumbbell", first: "lift" }),
+  "db-scaption": () => fly({ posture: "standing", from: 8, to: 84, load: "dumbbell", first: "lift", plane: 35 }),
   "cable-single-rear-delt": () =>
     fly({ posture: "standing", from: 10, to: 86, load: "handle", first: "lift", cable: "side", oneArm: true }),
   "chest-supported-rear-delt-row": chestSupportedRow,
@@ -7563,7 +7664,7 @@ const MOTIONS: Record<string, () => Motion> = {
   "db-external-rotation": () => sideLyingArm("rotate"),
   "prone-w-raise": superman,
   "prone-y-raise": superman,
-  "incline-t-raise": () => fly({ posture: "facePad", from: 12, to: 88, load: "dumbbell", first: "lift" }),
+  "incline-t-raise": () => fly({ posture: "inclineChest", from: 5, to: 88, load: "dumbbell", first: "lift" }),
   "single-arm-pec-deck": () =>
     onMachine(fly({ posture: "seated", from: 82, to: 10, load: "handle", first: "lift" }), (B, p, sgn) =>
       V(p.sh[0] + 0.05, p.sh[1] - 0.05, sgn * (B.shW + 0.3)),
@@ -7774,7 +7875,7 @@ const MOTIONS: Record<string, () => Motion> = {
   "split-jerk": () => jerk({ split: true }),
   "kb-clean-and-press": () => cleanAndPress({}),
   "kb-overhead-lunge": () => lunge({ step: "back", hands: "hips" }),
-  "db-overhead-lunge": () => lunge({ step: "walk", hands: "hips" }),
+  "db-overhead-lunge": () => oneArmOverhead(lunge({ step: "walk", hands: "hips" })),
   "ring-muscle-up": () => muscleUp({ rings: true }),
   "tuck-front-lever": tuckFrontLever,
   "skin-the-cat": skinTheCat,
@@ -7816,7 +7917,10 @@ const MOTIONS: Record<string, () => Motion> = {
   "db-half-kneeling-press": () => kneel(overhead({ load: "dumbbell" }), "half"),
   "landmine-single-arm-push-press": () => overhead({ load: "barbell" }),
   "tall-kneeling-landmine-press": () => kneel(overhead({ load: "barbell" })),
-  "barbell-front-raise": () => fly({ posture: "standing", from: 8, to: 84, load: "barbell", first: "lift" }),
+  "barbell-front-raise": () => ({
+    ...fly({ posture: "standing", from: 8, to: 84, load: "barbell", first: "lift", plane: 90 }),
+    plates: 0.55,
+  }),
   "db-chest-circle": () => fly({ posture: "supine", from: 80, to: 0, load: "dumbbell", first: "lower" }),
   "db-lateral-raise-hold": () => fly({ posture: "standing", from: 8, to: 84, load: "dumbbell", first: "lift" }),
   "db-partial-lateral-raise": () => fly({ posture: "standing", from: 8, to: 50, load: "dumbbell", first: "lift" }),
@@ -8000,7 +8104,7 @@ const MOTIONS: Record<string, () => Motion> = {
   "db-offset-squat": () => squat({ hold: "goblet", load: "dumbbell" }),
   "kb-front-rack-reverse-lunge": () => lunge({ step: "back", hands: "hips" }),
   "barbell-hack-squat": deadlift,
-  "db-suitcase-squat": () => squat({ hold: "hips", load: "dumbbell" }),
+  "db-suitcase-squat": () => squat({ hold: "sides", load: "dumbbell", holdKind: "R" }),
   "tempo-split-squat": () => lunge({ hands: "hips" }),
   "one-and-a-half-squat": () => oneAndAHalf(squat({ hold: "back", load: "barbell" })),
   "tempo-rdl": () => rdl({ load: "barbell" }),
@@ -8057,6 +8161,94 @@ function bandApart(B: Body, d: number): Pose {
 
 const cache = new Map<string, Motion>();
 /** The motion for an exercise id; a relaxed standing pose when there is none (or no id). */
+/**
+ * Dumbbell grips that aren't the usual overhand or underhand one (`BellGrip`; Melvin, 2026-12-03: an audit of every
+ * dumbbell demo after the rear delt fly and the one-arm row held theirs a quarter turn off).
+ */
+const BELL_GRIPS: Partial<Record<string, BellGrip>> = {
+  ...Object.fromEntries(
+    [
+      // at the sides, palms in
+      "farmers-carry",
+      "db-farmers-walk-heavy",
+      "db-farmers-hold",
+      "db-farmers-march",
+      "suitcase-hold",
+      "db-suitcase-carry",
+      "db-suitcase-deadlift",
+      "shrug",
+      "db-shrug",
+      "db-shrug-hold",
+      "bulgarian-split-squat",
+      "db-split-squat",
+      "front-foot-elevated-split-squat",
+      "db-reverse-lunge",
+      "deficit-reverse-lunge",
+      "db-curtsy-lunge",
+      "db-skater-squat",
+      "db-suitcase-lunge",
+      "db-reverse-lunge-press",
+      "walking-lunge",
+      "db-walking-lunge",
+      "db-step-up",
+      "db-step-up-knee-drive",
+      "db-lateral-step-up",
+      "db-calf-raise",
+      "single-leg-db-calf-raise",
+      "db-side-bend",
+      "db-squat",
+      "db-suitcase-squat",
+      // rows, palms in
+      "db-bent-over-row",
+      "db-alternating-bent-over-row",
+      "db-dead-stop-row",
+      "chest-supported-row",
+      "db-chest-supported-row",
+      "one-arm-incline-row",
+      "db-renegade-row",
+      "bird-dog-row",
+      // neutral-grip presses
+      "db-neutral-press",
+      "db-incline-neutral-press",
+      "db-squeeze-press",
+      "db-crush-press",
+      "db-close-press",
+      // lateral raises, palms down at the top
+      "lateral-raise",
+      "lean-away-lateral-raise",
+      "db-seated-lateral-raise",
+      "db-overhead-lateral-raise",
+      "db-lateral-raise-hold",
+      "db-partial-lateral-raise",
+      "side-lying-lateral-raise",
+      // chest flys, palms facing
+      "db-fly",
+      "db-incline-fly",
+      "db-decline-fly",
+      "db-floor-fly",
+      "db-chest-circle",
+      // lying extensions, palms facing
+      "db-skull-crusher",
+      "db-incline-skull-crusher",
+      "db-floor-skull-crusher",
+    ].map((id) => [id, "fore"]),
+  ),
+  "incline-t-raise": "thumbs",
+  ...Object.fromEntries(
+    [
+      "hammer-curl",
+      "db-cross-body-curl",
+      "pinwheel-curl",
+      "incline-hammer-curl",
+      "hammer-curl-to-press",
+      "db-kickback",
+      "db-scaption",
+      "db-y-raise",
+      "incline-y-raise",
+    ].map((id) => [id, "neutral"]),
+  ),
+};
+
 export function motionFor(id?: string | null): Motion {
   const key = id && MOTIONS[id] ? id : "__stand";
   let m = cache.get(key);
@@ -8068,6 +8260,9 @@ export function motionFor(id?: string | null): Motion {
       // (equipmentMotion.ts), so a swap to a cousin never looks like nothing happened
       const e = EXERCISES.find((x) => x.id === key);
       m = withGear(key, withVariant(key, { ...base, phases: tempoPhases(key, base.phases) }, e?.pattern));
+      const bells = BELL_GRIPS[key];
+      if (bells) m = { ...m, bells };
+      if (/(^|-)bottoms-up-/.test(key)) m = { ...m, bottomsUp: true };
     }
     cache.set(key, m);
   }

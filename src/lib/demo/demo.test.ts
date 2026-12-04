@@ -16,7 +16,24 @@ import {
   skeletonSegments,
 } from "./mesh";
 import { missingMotions, motionFor, targetsFor } from "./motions";
-import { BODIES, cycleLength, ik, interp, len, sample, solve, sub, V, type BodyKey, type Vec } from "./rig";
+import {
+  bandPath,
+  bandRibbon,
+  bellAxis,
+  BODIES,
+  cycleLength,
+  ik,
+  interp,
+  kbFrame,
+  len,
+  sample,
+  solve,
+  sub,
+  V,
+  type BandProp,
+  type BodyKey,
+  type Vec,
+} from "./rig";
 
 const BODY_KEYS: BodyKey[] = ["male", "female"];
 const PHASES = [0, 0.25, 0.5, 0.75, 1];
@@ -292,5 +309,140 @@ describe("exercise demos", () => {
     expect(glutes(F) / F.s).toBeLessThanOrEqual(glutes(M));
     // the hip joints sit no wider apart than the male figure's
     expect(F.hipW).toBeLessThanOrEqual(M.hipW);
+  });
+  it("holds every dumbbell square to the forearm, turned the way the lift is gripped", () => {
+    // Melvin, 2026-12-03: the rear delt fly, the one-arm row and others held theirs a quarter turn off
+    const dot = (a: Vec, b: Vec) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const axisAt = (id: string, B: (typeof BODIES)[BodyKey], d: number) => {
+      const m = motionFor(id);
+      const J = jointsAt(m, B, d);
+      const fore = sub(J.handR, J.elbowR);
+      return { a: bellAxis(m.bells, J.elbowR, J.handR), fore: fore.map((v) => v / len(fore)) as Vec };
+    };
+    for (const key of BODY_KEYS) {
+      const B = BODIES[key];
+      for (const e of EXERCISES) {
+        const m = motionFor(e.id);
+        if (m.load !== "dumbbell" || m.hold === "centre" || m.hold === "feet") continue;
+        for (const d of [0, 0.1, 0.25, 0.5, 0.75, 0.9, 1]) {
+          const { a, fore } = axisAt(e.id, B, d);
+          expect(len(a), e.id).toBeCloseTo(1, 6);
+          expect(Math.abs(dot(a, fore)), e.id).toBeLessThan(1e-6);
+        }
+      }
+      const main = (id: string, d: number) => {
+        const { a } = axisAt(id, B, d);
+        return ["x", "y", "z"][[0, 1, 2].reduce((i, j) => (Math.abs(a[j]!) > Math.abs(a[i]!) ? j : i), 0)];
+      };
+      // at the sides and in a one-arm row, palms in: front to back
+      for (const id of ["farmers-carry", "db-split-squat", "shrug", "db-suitcase-carry", "db-row", "db-bent-over-row", "db-squat"])
+        for (const d of PHASES) expect(main(id, d), id).toBe("x");
+      // lateral raises: front to back at the bottom and with the arms out; front raises: side to side the whole way
+      for (const d of [0, 1]) expect(main("lateral-raise", d)).toBe("x");
+      for (const d of [0, 1]) expect(main("db-front-raise", d)).toBe("z");
+      // chest flys palms facing, presses side to side, neutral presses front to back
+      for (const d of [0, 1]) expect(main("db-fly", d)).toBe("x");
+      for (const d of PHASES) expect(main("db-bench-press", d)).toBe("z");
+      for (const d of PHASES) expect(main("db-neutral-press", d)).toBe("x");
+      // hammer curl: front to back hanging, upright with the forearm level; a plain curl stays side to side
+      expect(main("hammer-curl", 0)).toBe("x");
+      expect(main("hammer-curl", 0.5)).toBe("y");
+      for (const d of PHASES) expect(main("db-curl", d)).toBe("z");
+      // front raises go straight ahead, lateral raises straight out to the side
+      for (const id of ["db-front-raise", "barbell-front-raise", "cable-front-raise"]) {
+        const top = jointsAt(motionFor(id), B, 1);
+        expect(top.handR[0] - top.shR[0], id).toBeGreaterThan(0.4);
+        expect(Math.abs(top.handR[2] - top.shR[2]), id).toBeLessThan(0.1);
+      }
+      expect(jointsAt(motionFor("barbell-front-raise"), B, 1).bar, "a barbell to see").toBeDefined();
+      const lat = jointsAt(motionFor("lateral-raise"), B, 1);
+      expect(lat.handR[2] - lat.shR[2]).toBeGreaterThan(0.4);
+      // dumbbells at the sides, never pressed to the hips, and "overhead" means overhead
+      for (const id of ["walking-lunge", "db-squat", "db-suitcase-squat"]) {
+        const J = jointsAt(motionFor(id), B, 0);
+        expect(J.shR[1] - J.handR[1], id).toBeGreaterThan(0.45);
+      }
+      for (const id of ["db-overhead-lunge", "db-overhead-squat-single"]) {
+        const J = jointsAt(motionFor(id), B, 0.5);
+        expect(motionFor(id).hold, id).toBe("R");
+        expect(J.handR[1] - J.shR[1], id).toBeGreaterThan(0.45);
+      }
+      // incline raises lie chest down on the bench, arms hanging to start
+      for (const id of ["db-reverse-fly-incline", "incline-t-raise", "incline-y-raise", "db-y-raise"]) {
+        const J = jointsAt(motionFor(id), B, 0);
+        expect(J.shC[0] - J.hipC[0], id).toBeGreaterThan(0.3);
+        expect(J.shR[1] - J.handR[1], id).toBeGreaterThan(0.4);
+      }
+      const y = jointsAt(motionFor("incline-y-raise"), B, 1);
+      expect(y.handR[1] - y.shR[1], "the Y reaches up past the head").toBeGreaterThan(0.2);
+      // the dumbbell leg curl lies face down with the dumbbell between the feet
+      const curl = motionFor("db-lying-leg-curl");
+      expect(curl.hold).toBe("feet");
+      expect(curl.load).toBe("dumbbell");
+      const lie = jointsAt(curl, B, 0);
+      expect(Math.abs(lie.shC[1] - lie.hipC[1])).toBeLessThan(0.05);
+      const curled = jointsAt(curl, B, 1);
+      expect(curled.ankleR[1] - curled.kneeR[1]).toBeGreaterThan(0.3);
+      // all three lying leg curls lie face down; the T raise turns thumbs up; lying extensions are palms facing
+      for (const id of ["lying-leg-curl", "band-leg-curl"]) {
+        const J = jointsAt(motionFor(id), B, 0);
+        expect(J.shC[0] - J.hipC[0], id).toBeGreaterThan(Math.abs(J.shC[1] - J.hipC[1]));
+      }
+      expect(main("incline-t-raise", 0)).toBe("x");
+      expect(main("incline-t-raise", 1)).toBe("y");
+      // arms up, the handle along the body; lowered behind the head, upright
+      expect(main("db-skull-crusher", 0)).toBe("x");
+      expect(main("db-skull-crusher", 1)).toBe("y");
+      // kettlebells: down in a goblet hold, in line with the arms at the top of a swing, beside the forearm when
+      // pressed, above the fist bottoms up
+      const kb = (id: string, d: number, right = true) => {
+        const m = motionFor(id);
+        return kbFrame(jointsAt(m, B, d), m.hold ?? "each", right, m.bells, m.bottomsUp);
+      };
+      for (const d of PHASES) expect(kb("kb-goblet-squat", d).bell[1]).toBeLessThan(-0.99);
+      const swingTop = [0, 0.25, 0.5, 0.75, 1].map((d) => kb("kb-swing", d).bell).reduce((a, b) => (b[0] > a[0] ? b : a));
+      expect(swingTop[0], "the bell out in front at the top of a swing").toBeGreaterThan(0.8);
+      const pressed = jointsAt(motionFor("kb-press"), B, 0);
+      const k = kbFrame(pressed, motionFor("kb-press").hold ?? "each", true);
+      expect(k.bell[1], "never above a pressed fist").toBeLessThan(0);
+      expect(motionFor("kb-bottoms-up-press").bottomsUp).toBe(true);
+      for (const d of PHASES) {
+        const f = kb("kb-bottoms-up-press", d);
+        expect(f.bell[1]).toBeGreaterThan(0);
+        expect(Math.abs(dot(f.bar, f.bell))).toBeLessThan(1e-6);
+      }
+      // bent-over rear delt fly: the handles in one line while the arms hang, upright with the arms out wide
+      expect(motionFor("rear-delt-fly").bells).toBe("over");
+      expect(main("rear-delt-fly", 0)).toBe("z");
+      expect(main("rear-delt-fly", 1)).toBe("y");
+    }
+  });
+});
+
+describe("bands", () => {
+  // The renderer used to size each band's buffer from its anchors alone, so a band wrapped behind the back
+  // (band chest press) wrote past the end on every frame and the figure never drew (2026-12-03). It now takes
+  // the path's own size once; this keeps that to once per demo by holding every band's path length steady.
+  it("keeps each band's path one length through the rep, longer than its anchors when wrapped", () => {
+    const B = BODIES.male;
+    let wrapped = 0;
+    for (const e of EXERCISES) {
+      const m = motionFor(e.id);
+      const bands = (m.props?.(B) ?? []).filter((p): p is BandProp => p.kind === "band");
+      for (const p of bands) {
+        const sizes = new Set([0, 0.25, 0.5, 0.75, 1].map((d) => bandRibbon(bandPath(p, jointsAt(m, B, d)), 0.07).pos.length));
+        expect(sizes.size, e.id).toBe(1);
+        if (p.wrap === "back") {
+          wrapped++;
+          expect([...sizes][0]! / 3, e.id).toBeGreaterThan(Math.max(2, (p.through.length - 1) * 3 + 1));
+        }
+      }
+    }
+    expect(
+      motionFor("band-chest-press")
+        .props?.(B)
+        .some((p) => p.kind === "band" && p.wrap === "back"),
+    ).toBe(true);
+    expect(wrapped).toBeGreaterThan(0);
   });
 });
