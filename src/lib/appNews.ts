@@ -46,7 +46,7 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.47.2",
+    version: "0.47.3",
     day: "2026-12-04",
     headline:
       "Just 1 lift right on the reminder when your week or streak is at risk, and Awards is easier to scan: Browse by for categories, quieter next-tier unlocks, and the 3D figure's view buttons work again and it holds dumbbells and kettlebells the way the lift is gripped",
