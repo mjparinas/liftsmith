@@ -25,6 +25,7 @@ const SCHEMA = [
   )`,
   `CREATE INDEX IF NOT EXISTS reminder_subs_status ON reminder_subs (status)`,
   `CREATE INDEX IF NOT EXISTS reminder_subs_account ON reminder_subs (account_id)`,
+  `CREATE INDEX IF NOT EXISTS reminder_subs_email ON reminder_subs (email)`,
   `CREATE TABLE IF NOT EXISTS reminder_sends (
     sub_id TEXT NOT NULL,
     key TEXT NOT NULL,
@@ -124,6 +125,10 @@ export function dbStore(): Store {
     async confirmed() {
       await init();
       return (await query("SELECT * FROM reminder_subs WHERE status = 'confirmed'")).map(toSub);
+    },
+    async confirmedTo(email) {
+      await init();
+      return (await query("SELECT * FROM reminder_subs WHERE email = ? AND status = 'confirmed'", [email])).map(toSub);
     },
     async sends(subId, since) {
       await init();

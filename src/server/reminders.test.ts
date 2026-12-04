@@ -383,6 +383,58 @@ describe("scheduling", () => {
   });
 });
 
+describe("one address on several devices", () => {
+  const me = { accountId: "acc1", email: "lifter@example.com" };
+  const PHONE = { id: "c".repeat(32), token: "d".repeat(64) };
+  const BROWSER = { id: "e".repeat(32), token: "f".repeat(64) };
+  const wed = addDays(MON, 2, TZ);
+  const thu = addDays(MON, 3, TZ);
+  // Trained Monday and Wednesday on the phone; the browser was last opened the Sunday before, after a full week.
+  const phone = body({ ...PHONE, weekDays: 2, weekStart: MON, lastWorkoutAt: atTime(wed, "18:00", TZ), streakWeeks: 1 });
+  const browser = body({
+    ...BROWSER,
+    weekDays: 3,
+    weekStart: addDays(MON, -7, TZ),
+    lastWorkoutAt: atTime(addDays(MON, -3, TZ), "18:00", TZ),
+    streakWeeks: 1,
+  });
+
+  it("plans from the device that knows the newest workout, never from one left behind last week", async () => {
+    const store = memoryStore();
+    const f = fakeMail();
+    await subscribe(ok(browser), store, f.mail, env, addDays(MON, -1, TZ), me);
+    await subscribe(ok(phone), store, f.mail, env, atTime(wed, "19:00", TZ), me);
+    // Thursday 16:05 Eastern, the daily job plans Friday: the phone's 2 of 3 needs no warning yet.
+    await runDaily(store, f.mail, env, atTime(thu, "16:05", TZ));
+    const live = store.all.filter((s) => s.status !== "cancelled" && s.key !== "welcome");
+    expect(live.some((s) => s.kind === "streak")).toBe(false);
+    expect(live.every((s) => s.subId === PHONE.id)).toBe(true);
+  });
+
+  it("cancels what the stale device had already scheduled once a fresher one reports", async () => {
+    const store = memoryStore();
+    const f = fakeMail();
+    // Only the browser so far: from its numbers, Friday morning looks like 0 of 3 with three days left.
+    await subscribe(ok(browser), store, f.mail, env, addDays(MON, -1, TZ), me);
+    await runDaily(store, f.mail, env, atTime(thu, "16:05", TZ));
+    expect(store.all.find((s) => s.subId === BROWSER.id && s.kind === "streak")?.status).toBe("scheduled");
+    // The phone syncs that evening: the browser's warning goes, and the phone has nothing to warn about.
+    await subscribe(ok(phone), store, f.mail, env, atTime(thu, "19:00", TZ), me);
+    expect(store.all.find((s) => s.subId === BROWSER.id && s.kind === "streak")?.status).toBe("cancelled");
+    expect(store.all.some((s) => s.kind === "streak" && s.status !== "cancelled")).toBe(false);
+  });
+
+  it("sends each email once when two devices are both up to date", async () => {
+    const store = memoryStore();
+    const f = fakeMail();
+    await subscribe(ok(body({ ...BROWSER })), store, f.mail, env, MON - 7200_000, me);
+    await subscribe(ok(body({ ...PHONE })), store, f.mail, env, MON - 3600_000, me);
+    await runDaily(store, f.mail, env, MON - 1800_000);
+    const week = store.all.filter((s) => s.key === "reminder:2026-11-09" && s.status !== "cancelled");
+    expect(week.map((s) => s.subId)).toEqual([BROWSER.id]);
+  });
+});
+
 describe("unsubscribe and delete", () => {
   it("one-click unsubscribe stops everything and cancels what's scheduled", async () => {
     const { store, mail, sent, cancelled } = await confirmed();
@@ -437,6 +489,12 @@ describe("database store", () => {
     // Running again changes nothing; deleting removes it all.
     await runDaily(store, f.mail, env, MON - 1800_000);
     expect(await store.sends(ID, 0)).toHaveLength(2);
+    expect((await store.confirmedTo("lifter@example.com")).map((s) => s.id)).toEqual([ID]);
+    const { query } = await import("./db");
+    const plan = await query<{ detail: string }>(
+      "EXPLAIN QUERY PLAN SELECT * FROM reminder_subs WHERE email = 'x' AND status = 'confirmed'",
+    );
+    expect(plan.map((r) => r.detail).join(" ")).toContain("USING INDEX reminder_subs_email");
     await remove(ID, TOKEN, store, f.mail, MON);
     expect(await store.get(ID)).toBeNull();
     expect(await store.sends(ID, 0)).toEqual([]);
