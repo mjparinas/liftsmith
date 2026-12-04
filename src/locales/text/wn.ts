@@ -16,6 +16,11 @@ export const en = {
   "wn.c.wearScrollbar.title": "Wear OS scrollbar",
   "wn.c.wearScrollbar.body":
     "When today's workout on your Wear OS watch is taller than the screen, a scrollbar shows while you scroll so you can see there's more below.",
+  "wn.c.demoViews.title": "Figure view buttons work again",
+  "wn.c.demoViews.body": "Orbit, Front, 3/4 and Side under the 3D figure turn it again when you tap them.",
+  "wn.c.demoGrips.title": "Grips in the 3D figure",
+  "wn.c.demoGrips.body":
+    "Dumbbells and kettlebells in the how-to figure now sit the way you hold them: palms in on rows and hammer curls, overhand on rear delt flys, thumbs up on T raises. The machine lying leg curl and the band chest press show the right setup.",
   "wn.c.oneLiftNotif.title": "Just 1 lift on the reminder",
   "wn.c.oneLiftNotif.body":
     "When your week or streak is at risk, or you're coming back after a week off, the reminder has a Just 1 lift button. One tap opens a short one-lift workout, and you can keep going once you're warmed up.",
@@ -276,6 +281,11 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.wearScrollbar.title": "Barra de desplazamiento en Wear OS",
   "wn.c.wearScrollbar.body":
     "Cuando el entrenamiento de hoy en tu reloj Wear OS es más alto que la pantalla, aparece una barra de desplazamiento al desplazarte para que veas que hay más abajo.",
+  "wn.c.demoViews.title": "Los botones de vista de la figura vuelven a funcionar",
+  "wn.c.demoViews.body": "Órbita, Frente, 3/4 y Lado bajo la figura 3D vuelven a girarla al tocarlos.",
+  "wn.c.demoGrips.title": "Agarres en la figura 3D",
+  "wn.c.demoGrips.body":
+    "Las mancuernas y pesas rusas de la figura ahora se ven como las sujetas: palmas hacia dentro en remos y curls martillo, agarre prono en aperturas posteriores, pulgares arriba en elevaciones en T. El curl femoral tumbado en máquina y el press de pecho con banda muestran la posición correcta.",
   "wn.c.oneLiftNotif.title": "Solo 1 ejercicio en el recordatorio",
   "wn.c.oneLiftNotif.body":
     "Si tu semana o tu racha están en riesgo, o vuelves tras una semana sin entrenar, el recordatorio trae el botón Solo 1 ejercicio. Un toque abre un entrenamiento corto de un ejercicio, y puedes seguir cuando entres en calor.",
@@ -545,6 +555,11 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.wearScrollbar.title": "Barre de défilement Wear OS",
   "wn.c.wearScrollbar.body":
     "Quand la séance du jour sur votre montre Wear OS dépasse l’écran, une barre de défilement apparaît quand vous faites défiler, pour montrer qu’il y a plus en dessous.",
+  "wn.c.demoViews.title": "Les boutons de vue de la figure fonctionnent à nouveau",
+  "wn.c.demoViews.body": "Orbite, Face, 3/4 et Profil sous la figure 3D la font de nouveau tourner quand vous les touchez.",
+  "wn.c.demoGrips.title": "Prises de la figure 3D",
+  "wn.c.demoGrips.body":
+    "Les haltères et kettlebells de la figure sont maintenant tenus comme vous les tenez : paumes vers l'intérieur pour les rowings et curls marteau, prise en pronation pour les oiseaux, pouces vers le haut pour les élévations en T. Le leg curl allongé à la machine et le développé couché à l'élastique montrent la bonne installation.",
   "wn.c.oneLiftNotif.title": "Juste 1 exercice dans le rappel",
   "wn.c.oneLiftNotif.body":
     "Quand ta semaine ou ta série est en jeu, ou que tu reviens après une semaine sans t'entraîner, le rappel a un bouton Juste 1 exercice. Un toucher ouvre une courte séance d'un exercice, et tu peux continuer une fois échauffé.",
@@ -818,6 +833,11 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.wearScrollbar.title": "Scrollleiste auf Wear OS",
   "wn.c.wearScrollbar.body":
     "Wenn das heutige Training auf deiner Wear-OS-Uhr höher ist als der Bildschirm, erscheint beim Scrollen eine Leiste, damit du siehst, dass darunter noch mehr kommt.",
+  "wn.c.demoViews.title": "Die Ansichtstasten der Figur funktionieren wieder",
+  "wn.c.demoViews.body": "Orbit, Vorne, 3/4 und Seite unter der 3D-Figur drehen sie wieder, wenn du sie antippst.",
+  "wn.c.demoGrips.title": "Griffe der 3D-Figur",
+  "wn.c.demoGrips.body":
+    "Kurzhanteln und Kettlebells in der Figur liegen jetzt so in der Hand wie bei dir: Handflächen nach innen bei Rudern und Hammercurls, Obergriff bei Reverse Flys, Daumen nach oben bei T-Raises. Beinbeuger liegend an der Maschine und Bankdrücken mit Band zeigen den richtigen Aufbau.",
   "wn.c.oneLiftNotif.title": "Nur 1 Übung direkt in der Erinnerung",
   "wn.c.oneLiftNotif.body":
     "Wenn deine Woche oder deine Serie auf der Kippe steht oder du nach einer Woche Pause zurückkommst, hat die Erinnerung eine Taste Nur 1 Übung. Ein Tippen öffnet ein kurzes Training mit einer Übung, und aufgewärmt kannst du weitermachen.",
@@ -1086,6 +1106,11 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.wearScrollbar.title": "Barra di scorrimento su Wear OS",
   "wn.c.wearScrollbar.body":
     "Quando l'allenamento di oggi sul tuo orologio Wear OS è più alto dello schermo, mentre scorri compare una barra così vedi che c'è altro sotto.",
+  "wn.c.demoViews.title": "I pulsanti di vista della figura funzionano di nuovo",
+  "wn.c.demoViews.body": "Orbita, Fronte, 3/4 e Lato sotto la figura 3D tornano a ruotarla quando li tocchi.",
+  "wn.c.demoGrips.title": "Prese della figura 3D",
+  "wn.c.demoGrips.body":
+    "Manubri e kettlebell nella figura ora sono impugnati come li tieni tu: palmi verso l'interno nei rematori e negli hammer curl, presa prona nelle alzate posteriori, pollici in su nelle T raise. Il leg curl sdraiato alla macchina e la distensione al petto con elastico mostrano la posizione giusta.",
   "wn.c.oneLiftNotif.title": "Solo 1 esercizio nel promemoria",
   "wn.c.oneLiftNotif.body":
     "Quando la settimana o la serie è a rischio, o torni dopo una settimana di pausa, il promemoria ha il pulsante Solo 1 esercizio. Un tocco apre un breve allenamento con un esercizio, e una volta caldo puoi continuare.",
@@ -1355,6 +1380,11 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.wearScrollbar.title": "Wear OSのスクロールバー",
   "wn.c.wearScrollbar.body":
     "Wear OSウォッチの今日のワークアウトが画面より長いとき、スクロールするとバーが出て、下に続きがあることがわかります。",
+  "wn.c.demoViews.title": "フィギュアの視点ボタンが再び使えるように",
+  "wn.c.demoViews.body": "3Dフィギュアの下にある軌道・正面・3/4・横をタップすると、また向きが変わります。",
+  "wn.c.demoGrips.title": "3Dフィギュアの握り方",
+  "wn.c.demoGrips.body":
+    "フィギュアのダンベルとケトルベルが実際の握り方どおりになりました。ロウとハンマーカールは手のひらを内向き、リアデルトフライは順手、Tレイズは親指を上に。マシンのライイングレッグカールとバンドチェストプレスも正しいセットアップで表示されます。",
   "wn.c.oneLiftNotif.title": "リマインダーから1種目だけ",
   "wn.c.oneLiftNotif.body":
     "今週の目標や連続記録が危ないときや、1週間ぶりに戻るとき、リマインダーに「1種目だけ」ボタンが付きます。タップすると1種目の短いワークアウトが始まり、体が温まったら続けられます。",
@@ -1612,6 +1642,11 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.wearScrollbar.title": "Barra de rolagem no Wear OS",
   "wn.c.wearScrollbar.body":
     "Quando o treino de hoje no seu relógio Wear OS é mais alto que a tela, uma barra aparece ao rolar para você ver que há mais abaixo.",
+  "wn.c.demoViews.title": "Os botões de visão da figura voltaram a funcionar",
+  "wn.c.demoViews.body": "Órbita, Frente, 3/4 e Lado abaixo da figura 3D voltam a girá-la quando você toca neles.",
+  "wn.c.demoGrips.title": "Pegadas da figura 3D",
+  "wn.c.demoGrips.body":
+    "Halteres e kettlebells na figura agora ficam do jeito que você segura: palmas para dentro nas remadas e roscas martelo, pegada pronada no crucifixo inverso, polegares para cima na elevação em T. A mesa flexora na máquina e o supino com elástico mostram a posição certa.",
   "wn.c.oneLiftNotif.title": "Só 1 exercício no lembrete",
   "wn.c.oneLiftNotif.body":
     "Quando sua semana ou sequência está em risco, ou você volta depois de uma semana parado, o lembrete traz o botão Só 1 exercício. Um toque abre um treino curto de um exercício, e dá para continuar depois de aquecer.",
@@ -1874,6 +1909,11 @@ export const ko: Partial<Record<Key, Message>> = {
     "오늘의 ‘이 근육을 고른 이유’는 이제 글로만 이유를 말하고, 몸에서 회복 보기로 전체 맵을 엽니다. 맵은 운동 후 ‘회복 중’에도 그대로 보여요.",
   "wn.c.wearScrollbar.title": "Wear OS 스크롤바",
   "wn.c.wearScrollbar.body": "Wear OS 워치의 오늘 운동이 화면보다 길면, 스크롤할 때 막대가 나타나 아래에 더 있다는 걸 알 수 있어요.",
+  "wn.c.demoViews.title": "피규어 시점 버튼이 다시 작동해요",
+  "wn.c.demoViews.body": "3D 피규어 아래의 궤도, 정면, 3/4, 측면을 탭하면 다시 방향이 바뀌어요.",
+  "wn.c.demoGrips.title": "3D 피규어의 그립",
+  "wn.c.demoGrips.body":
+    "피규어의 덤벨과 케틀벨이 실제로 잡는 방식대로 보입니다. 로우와 해머 컬은 손바닥이 안쪽, 리어 델트 플라이는 오버핸드, T 레이즈는 엄지가 위로. 머신 라잉 레그 컬과 밴드 체스트 프레스도 올바른 자세로 보입니다.",
   "wn.c.oneLiftNotif.title": "리마인더에서 바로 딱 1종목만",
   "wn.c.oneLiftNotif.body":
     "이번 주 목표나 연속 기록이 위태롭거나 일주일 쉬고 돌아올 때, 리마인더에 딱 1종목만 버튼이 붙습니다. 한 번 탭하면 한 종목짜리 짧은 운동이 시작되고, 몸이 풀리면 이어서 할 수 있어요.",
@@ -2123,6 +2163,11 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.wearScrollbar.title": "Pasek przewijania na Wear OS",
   "wn.c.wearScrollbar.body":
     "Gdy dzisiejszy trening na zegarku Wear OS jest wyższy niż ekran, podczas przewijania pojawia się pasek, żeby było widać, że poniżej jest więcej.",
+  "wn.c.demoViews.title": "Przyciski widoku postaci znów działają",
+  "wn.c.demoViews.body": "Orbita, Przód, 3/4 i Bok pod postacią 3D znów ją obracają po dotknięciu.",
+  "wn.c.demoGrips.title": "Chwyty postaci 3D",
+  "wn.c.demoGrips.body":
+    "Hantle i kettlebelle w postaci są teraz trzymane tak jak przez ciebie: dłonie do środka przy wiosłowaniu i uginaniu młotkowym, nachwyt przy odwrotnych rozpiętkach, kciuki w górę przy unoszeniu w T. Uginanie nóg leżąc na maszynie i wyciskanie z gumą pokazują właściwe ustawienie.",
   "wn.c.oneLiftNotif.title": "Tylko 1 ćwiczenie w przypomnieniu",
   "wn.c.oneLiftNotif.body":
     "Gdy tydzień albo seria są zagrożone lub wracasz po tygodniu przerwy, przypomnienie ma przycisk Tylko 1 ćwiczenie. Jedno dotknięcie otwiera krótki trening z jednym ćwiczeniem, a po rozgrzewce możesz iść dalej.",
@@ -2385,6 +2430,11 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.wearScrollbar.title": "Wear OS kaydırma çubuğu",
   "wn.c.wearScrollbar.body":
     "Wear OS saatindeki bugünün antrenmanı ekrandan uzunsa, kaydırırken bir çubuk çıkar; altında daha fazlası olduğunu görürsün.",
+  "wn.c.demoViews.title": "Figürün görünüm düğmeleri yeniden çalışıyor",
+  "wn.c.demoViews.body": "3B figürün altındaki Yörünge, Ön, 3/4 ve Yan düğmelerine dokununca figür yeniden dönüyor.",
+  "wn.c.demoGrips.title": "3D figürde tutuşlar",
+  "wn.c.demoGrips.body":
+    "Figürdeki dambıl ve kettlebell'ler artık senin tuttuğun gibi duruyor: row ve hammer curl'de avuç içleri içe dönük, arka omuz açışında üstten tutuş, T kaldırışta başparmaklar yukarı. Makinede yüzüstü leg curl ve lastikle göğüs presi doğru kurulumla gösteriliyor.",
   "wn.c.oneLiftNotif.title": "Hatırlatıcıda Sadece 1 hareket",
   "wn.c.oneLiftNotif.body":
     "Haftan ya da serin risk altındaysa veya bir hafta aradan sonra dönüyorsan, hatırlatıcıda Sadece 1 hareket düğmesi olur. Tek dokunuş tek hareketlik kısa bir antrenman açar, ısınınca devam edebilirsin.",

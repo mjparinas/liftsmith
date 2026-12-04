@@ -1,4 +1,4 @@
-import { blockWeek, weekStart } from "./block";
+import { blockWeek, muscleSets, weekStart } from "./block";
 import { derive, type Stats } from "./derive";
 import { estimate } from "./e1rm";
 import { can } from "./entitlements";
@@ -295,7 +295,7 @@ export function insights({ events, profile, now, streak, coachTargets, stats }: 
       );
       const lagging = BIG.filter((m) => !priorities.has(m))
         .map((m) => ({ m, avg: (a[m] + b[m]) / 2 }))
-        .filter((x) => x.avg < week.setsPerMuscle * 0.5)
+        .filter((x) => x.avg < muscleSets(week.setsPerMuscle, x.m) * 0.5)
         .sort((x, y) => x.avg - y.avg);
       if (lagging.length && lagging.length < BIG.length) {
         const { m, avg } = lagging[0];
@@ -303,7 +303,7 @@ export function insights({ events, profile, now, streak, coachTargets, stats }: 
           id: `volume-${m}-${thisWeek}`,
           tone: "info",
           title: t("ins.volume.title", { muscle: MUSCLE_LABEL[m] }),
-          why: t("ins.volume.why", { sets: Math.round(avg), goal: week.setsPerMuscle }),
+          why: t("ins.volume.why", { sets: Math.round(avg), goal: muscleSets(week.setsPerMuscle, m) }),
           advice: t("ins.volume.advice", { muscle: inSentence(MUSCLE_LABEL[m], true) }),
           action: {
             kind: "priority",

@@ -321,6 +321,79 @@ export type PerSide<T> = T | { L: T; R: T };
 export type Load = "barbell" | "trapbar" | "dumbbell" | "kettlebell" | "ball" | "handle" | "wheel" | "none";
 /** Which hands hold the load, or "feet": one dumbbell squeezed between the feet (dumbbell leg curls). */
 export type Hold = "each" | "centre" | "R" | "feet";
+/**
+ * How a dumbbell sits in the hand, as the handle's direction (Melvin, 2026-12-03: several demos held them a quarter
+ * turn off). Every one stays square to the forearm.
+ * - "side" (the default): an overhand or underhand grip, the handle side to side (presses, curls, front raises,
+ *   wide rows, dumbbells in front of the thighs).
+ * - "fore": palms in, the handle front to back (at the sides for carries, lunges and shrugs, rows, neutral-grip
+ *   presses, lateral raises and chest flys).
+ * - "neutral": palms in, turning with the forearm, so the handle stands upright once the forearm points forward or
+ *   back (hammer curls, kickbacks, thumbs-up raises).
+ * - "over": bent over or face down, overhand while the arms hang, the handles in one line, and upright once the
+ *   arms are out wide (rear delt flies, reverse flys).
+ * - "thumbs": palms in while the arms hang, turning thumbs up as they go out to the side (T raises).
+ */
+export type BellGrip = "side" | "fore" | "neutral" | "over" | "thumbs";
+
+/** `t` with its part along the unit `f` taken out, as a unit vector; null when little is left. */
+function square(t: Vec, f: Vec): Vec | null {
+  const k = t[0] * f[0] + t[1] * f[1] + t[2] * f[2];
+  const v: Vec = [t[0] - k * f[0], t[1] - k * f[1], t[2] - k * f[2]];
+  const n = Math.hypot(v[0], v[1], v[2]);
+  return n < 0.25 ? null : [v[0] / n, v[1] / n, v[2] / n];
+}
+
+/** Which way a dumbbell's handle points for a hand at `hand` on a forearm from `elbow`. Always a unit vector. */
+export function bellAxis(grip: BellGrip | undefined, elbow: Vec, hand: Vec): Vec {
+  const d: Vec = [hand[0] - elbow[0], hand[1] - elbow[1], hand[2] - elbow[2]];
+  const l = Math.hypot(d[0], d[1], d[2]) || 1;
+  const f: Vec = [d[0] / l, d[1] / l, d[2] / l];
+  const side = (): Vec => square([0, 0, 1], f) ?? square([1, 0, 0], f)!;
+  const fore = (): Vec => square([1, 0, 0], f) ?? square([0, 0, 1], f)!;
+  if (grip === "over") {
+    // forearm × front: side to side under a hanging arm, upright beside one held out wide
+    const n = Math.hypot(f[1], f[2]);
+    return n < 0.25 ? side() : [0, f[2] / n, -f[1] / n];
+  }
+  if (grip === "neutral") {
+    // forearm × side to side: front to back under a hanging arm, upright when it points forward or back
+    const n = Math.hypot(f[0], f[1]);
+    return n < 0.25 ? fore() : [f[1] / n, -f[0] / n, 0];
+  }
+  if (grip === "thumbs") {
+    const t = Math.min(1, Math.abs(f[2]));
+    return square([1 - t, t, 0], f) ?? fore();
+  }
+  return grip === "fore" ? fore() : side();
+}
+
+/**
+ * How a kettlebell sits: `bar` is the way its handle runs, `bell` the way the bell hangs from the hand (Melvin,
+ * 2026-12-03, after the dumbbell audit; it used to hang straight down whatever the arm did). Held in both hands the
+ * handle runs side to side; in one hand it follows the dumbbell grips, palms in unless the lift says otherwise.
+ * The bell hangs down, swings out in line with a long arm below shoulder height (swings, cleans on the way up),
+ * and rests on the outside of the forearm once the forearm points up (racked, pressed, locked out), unless it's
+ * held bottoms up.
+ */
+export function kbFrame(J: Joints, hold: Hold, right: boolean, grip?: BellGrip, bottomsUp?: boolean): { bar: Vec; bell: Vec } {
+  const both = hold === "centre";
+  const hand = both ? lerpV(J.handL, J.handR, 0.5) : right ? J.handR : J.handL;
+  const elbow = both ? lerpV(J.elbowL, J.elbowR, 0.5) : right ? J.elbowR : J.elbowL;
+  const sh = both ? J.shC : right ? J.shR : J.shL;
+  const arm = len(sub(elbow, sh)) + len(sub(hand, elbow));
+  const a = sub(hand, sh);
+  const al = len(a) || 1;
+  const f = norm(sub(hand, elbow));
+  let bell: Vec = [0, -1, 0];
+  // bottoms up: the bell balanced above the fist, in line with the forearm
+  if (bottomsUp && !both) bell = f;
+  else if (!both && f[1] > 0.3) bell = norm(add(mul(f, -1), [0, 0, 0.8 * (hand[2] >= J.shC[2] ? 1 : -1)]));
+  else if (al > 0.8 * arm && a[1] <= 0.3 * al) bell = mul(a, 1 / al);
+  const want = both ? ([0, 0, 1] as Vec) : bellAxis(grip ?? "fore", elbow, hand);
+  const bar = square(want, bell) ?? square([1, 0, 0], bell) ?? square([0, 0, 1], bell)!;
+  return { bar, bell };
+}
 
 /** A joint name, the midpoint of the hands ("hands"), a point just off the upper back ("upperBack", where a band wraps), a low rear anchor ("lowBack"), or a fixed point. */
 export type Anchor =

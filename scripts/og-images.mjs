@@ -23,12 +23,18 @@ const browser = await chromium.launch({
   // SwiftShader gives headless Chromium WebGL; the flag below makes the site treat it as a GPU.
   args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
 });
-const page = await browser.newPage();
-await page.addInitScript(() => {
-  window.__liftsmithForceWebGL = true;
-});
-await page.goto(`${server.url}/stills/`);
-await page.waitForFunction(() => window.__still && window.__ogCards, null, { timeout: 30_000 });
+/** The stills page in a new tab. A tab that draws hundreds of 3D scenes runs out of memory and closes, so the figure
+ * loop below starts a fresh one every so often and again when one dies (a full run crashed at 2026-12-03). */
+async function openStills() {
+  const p = await browser.newPage();
+  await p.addInitScript(() => {
+    window.__liftsmithForceWebGL = true;
+  });
+  await p.goto(`${server.url}/stills/`);
+  await p.waitForFunction(() => window.__still && window.__ogCards, null, { timeout: 30_000 });
+  return p;
+}
+let page = await openStills();
 // --missing draws only cards and stills that don't exist yet (after adding pages), so the others stay as they are.
 const missing = process.argv.includes("--missing");
 // An article's card is also its preview at the top of the post, as WebP beside the JPEG (src/lib/articleImages.ts).
@@ -50,7 +56,19 @@ const exerciseIds = cards
   .map((c) => c.exercise)
   .filter((id) => !missing || !fs.existsSync(path.join(STILLS, `${id}.webp`)));
 for (const [i, id] of [...new Set([...exerciseIds, ...ids, ...articleFigs])].entries()) {
-  const url = await page.evaluate(([id, body]) => window.__still(id, body, 900), [id, i % 2 ? "female" : "male"]);
+  if (i > 0 && i % 100 === 0) {
+    await page.close();
+    page = await openStills();
+  }
+  const draw = () => page.evaluate(([id, body]) => window.__still(id, body, 900), [id, i % 2 ? "female" : "male"]);
+  let url;
+  try {
+    url = await draw();
+  } catch {
+    await page.close().catch(() => {});
+    page = await openStills();
+    url = await draw();
+  }
   if (!url) throw new Error(`No figure for ${id}`);
   figures.set(id, Buffer.from(url.split(",")[1], "base64"));
 }

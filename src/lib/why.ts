@@ -1,4 +1,4 @@
-import { weekStart, type BlockWeek } from "./block";
+import { muscleSets, weekStart, type BlockWeek } from "./block";
 import { EXERCISE_BY_ID } from "./exercises";
 import { weeklySets, type Plan, type PlanItem } from "./generator";
 import { inSentence, list, t } from "./i18n";
@@ -58,10 +58,15 @@ export function itemWhy(item: PlanItem, ctx: WhyContext, pair?: string): ItemWhy
   let pick: string | undefined;
   if (!ctx.chosen && ex) {
     const m = item.focus;
-    const goal = Math.round(ctx.week.setsPerMuscle * (prio.has(m) ? PRIORITY_VOLUME : 1));
+    const goal = Math.round(muscleSets(ctx.week.setsPerMuscle, m) * (prio.has(m) ? PRIORITY_VOLUME : 1));
     const done = Math.round(ctx.done[m]);
-    pick = t(prio.has(m) ? "why.pickPriority" : "why.pick", { muscle: MUSCLE_LABEL[m], pct: Math.round(ctx.rec[m]), done, goal });
+    // Picked first because its area had gone without direct work (generator.ts `overdue`): that is the reason.
+    pick = item.overdue
+      ? t("why.pickDue", { muscle: MUSCLE_LABEL[m], days: item.overdue })
+      : t(prio.has(m) ? "why.pickPriority" : "why.pick", { muscle: MUSCLE_LABEL[m], pct: Math.round(ctx.rec[m]), done, goal });
     if (training?.favourites?.includes(ex.id)) pick = t("why.favourite", { pick });
+    // One lift off the usual list every few workouts, on purpose (generator.ts `changeUpDue`).
+    else if (item.changeUp) pick = t("why.changeUp", { pick });
   }
 
   let sets: string | undefined;

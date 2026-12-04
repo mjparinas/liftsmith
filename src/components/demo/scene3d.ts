@@ -15,6 +15,7 @@ import {
   LineBasicMaterial,
   LineDashedMaterial,
   LineSegments,
+  Matrix4,
   Mesh,
   MeshBasicMaterial,
   PerspectiveCamera,
@@ -32,7 +33,9 @@ import {
   anchorAt,
   bandPath,
   bandRibbon,
+  bellAxis,
   feetLoad,
+  kbFrame,
   POLE_SEGMENTS,
   poleSegments,
   ropePoints,
@@ -911,6 +914,11 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
 
   const place = (o: { position: Vector3 }, p: Vec) => o.position.set(p[0], p[1], p[2]);
   const Z_AXIS = new Vector3(0, 0, 1);
+  const bellDir = new Vector3();
+  const kbX = new Vector3(),
+    kbY = new Vector3(),
+    kbZ = new Vector3(),
+    kbBasis = new Matrix4();
 
   return {
     resize(w, h, dpr) {
@@ -1049,16 +1057,20 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
         objs.forEach((o, i) => {
           o.visible = on && (hold === "each" || (hold === "R" && i === 1) || ((hold === "centre" || hold === "feet") && i === 0));
           place(o, feet ? feet.at : hold === "centre" ? mid : hands[i]!);
+          if (o === kbs[i]) {
+            // handle along local x, bell down local y: turn both onto the lift's (kbFrame)
+            const k = kbFrame(J, hold, i === 1, f.motion.bells, f.motion.bottomsUp);
+            kbX.set(...k.bar);
+            kbY.set(-k.bell[0], -k.bell[1], -k.bell[2]);
+            kbZ.crossVectors(kbX, kbY);
+            o.quaternion.setFromRotationMatrix(kbBasis.makeBasis(kbX, kbY, kbZ));
+            return;
+          }
           if (o !== bells[i]) return;
           if (feet) o.quaternion.setFromUnitVectors(Z_AXIS, new Vector3(...feet.dir));
-          else {
-            // Arms out to the side (lateral raise, rear-delt fly): the dumbbell's handle runs front to back, across the forearm.
-            const e = i === 0 ? J.elbowL : J.elbowR;
-            const h = hands[i]!;
-            const fz = Math.abs(h[2] - e[2]) / (Math.hypot(h[0] - e[0], h[1] - e[1], h[2] - e[2]) || 1);
-            const out = hold === "centre" ? 0 : f.motion.bellsFore ? 1 : Math.min(1, Math.max(0, (fz - 0.55) / 0.3));
-            o.rotation.set(hold === "centre" ? Math.PI / 2 : 0, (Math.PI / 2) * out, 0);
-          }
+          else if (hold === "centre") o.rotation.set(Math.PI / 2, 0, 0);
+          // one dumbbell in both hands stands upright; otherwise the grip decides
+          else o.quaternion.setFromUnitVectors(Z_AXIS, bellDir.set(...bellAxis(f.motion.bells, i === 0 ? J.elbowL : J.elbowR, hands[i]!)));
         });
       set(bells, load === "dumbbell");
       set(kbs, load === "kettlebell");
@@ -1083,8 +1095,16 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
       for (const b of bands) {
         const { pos, idx } = bandRibbon(bandPath(b.p, J), b.p.width ?? 0.07);
         const attr = b.geo.getAttribute("position") as BufferAttribute;
-        (attr.array as Float32Array).set(pos);
-        attr.needsUpdate = true;
+        if (attr.array.length !== pos.length) {
+          // a band wrapped behind the back has more points than its through anchors (the band chest press threw
+          // on every frame writing past the end; 2026-12-03), so the buffer takes the path's own size
+          const fresh = new BufferAttribute(pos, 3);
+          fresh.setUsage(DynamicDrawUsage);
+          b.geo.setAttribute("position", fresh);
+        } else {
+          (attr.array as Float32Array).set(pos);
+          attr.needsUpdate = true;
+        }
         // Path length is stable for a given prop; only rewrite indices if the buffer grew.
         if ((b.geo.getIndex()?.array.length ?? 0) !== idx.length) b.geo.setIndex(new BufferAttribute(idx, 1));
         b.geo.computeVertexNormals();

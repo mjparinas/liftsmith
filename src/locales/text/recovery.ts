@@ -6,7 +6,7 @@ import type { Message } from "@/lib/i18n";
 export const en = {
   "recovery.title": "Recovery",
   "recovery.lead": "Colours and marks show how recovered each muscle is from your recent sets.",
-  "recovery.muscles": "Muscles · this week vs {goal}-set goal",
+  "recovery.muscles": "Muscles · sets this week vs each muscle’s goal",
   "recovery.setsOf": "{done} of {goal} sets this week",
   "recovery.pct": "{pct}% recovered",
   "recovery.setsShort": "{done}/{goal} sets",
@@ -19,7 +19,7 @@ type Key = keyof typeof en;
 export const es: Partial<Record<Key, Message>> = {
   "recovery.title": "Recuperación",
   "recovery.lead": "Los colores y las marcas muestran cuánto se ha recuperado cada músculo de tus series recientes.",
-  "recovery.muscles": "Músculos · esta semana frente al objetivo de {goal} series",
+  "recovery.muscles": "Músculos · series de esta semana frente al objetivo de cada músculo",
   "recovery.setsOf": "{done} de {goal} series esta semana",
   "recovery.pct": "{pct}% recuperado",
   "recovery.setsShort": "{done}/{goal} series",
@@ -30,7 +30,7 @@ export const es: Partial<Record<Key, Message>> = {
 export const fr: Partial<Record<Key, Message>> = {
   "recovery.title": "Récupération",
   "recovery.lead": "Les couleurs et les motifs montrent la récupération de chaque muscle après vos séries récentes.",
-  "recovery.muscles": "Muscles · cette semaine face à l’objectif de {goal} séries",
+  "recovery.muscles": "Muscles · séries de la semaine face à l’objectif de chaque muscle",
   "recovery.setsOf": "{done} séries sur {goal} cette semaine",
   "recovery.pct": "{pct} % récupéré",
   "recovery.setsShort": "{done}/{goal} séries",
@@ -41,7 +41,7 @@ export const fr: Partial<Record<Key, Message>> = {
 export const de: Partial<Record<Key, Message>> = {
   "recovery.title": "Erholung",
   "recovery.lead": "Farben und Markierungen zeigen, wie gut sich jeder Muskel von deinen letzten Sätzen erholt hat.",
-  "recovery.muscles": "Muskeln · diese Woche vs. Ziel von {goal} Sätzen",
+  "recovery.muscles": "Muskeln · Sätze diese Woche vs. Ziel je Muskel",
   "recovery.setsOf": "{done} von {goal} Sätzen diese Woche",
   "recovery.pct": "{pct} % erholt",
   "recovery.setsShort": "{done}/{goal} Sätze",
@@ -52,7 +52,7 @@ export const de: Partial<Record<Key, Message>> = {
 export const it: Partial<Record<Key, Message>> = {
   "recovery.title": "Recupero",
   "recovery.lead": "Colori e segni mostrano quanto ogni muscolo si è ripreso dalle ultime serie.",
-  "recovery.muscles": "Muscoli · questa settimana vs obiettivo di {goal} serie",
+  "recovery.muscles": "Muscoli · serie di questa settimana vs obiettivo di ogni muscolo",
   "recovery.setsOf": "{done} di {goal} serie questa settimana",
   "recovery.pct": "{pct}% recuperato",
   "recovery.setsShort": "{done}/{goal} serie",
@@ -63,7 +63,7 @@ export const it: Partial<Record<Key, Message>> = {
 export const ja: Partial<Record<Key, Message>> = {
   "recovery.title": "回復",
   "recovery.lead": "色と模様で、最近のセットから各筋肉がどれだけ回復したかを示します。",
-  "recovery.muscles": "筋肉 · 今週の実績と目標{goal}セット",
+  "recovery.muscles": "筋肉 · 今週のセット数と筋肉ごとの目標",
   "recovery.setsOf": "今週 {done}/{goal}セット",
   "recovery.pct": "回復 {pct}%",
   "recovery.setsShort": "{done}/{goal}セット",
@@ -74,7 +74,7 @@ export const ja: Partial<Record<Key, Message>> = {
 export const pt: Partial<Record<Key, Message>> = {
   "recovery.title": "Recuperação",
   "recovery.lead": "Cores e marcas mostram o quanto cada músculo já se recuperou das suas séries recentes.",
-  "recovery.muscles": "Músculos · esta semana vs meta de {goal} séries",
+  "recovery.muscles": "Músculos · séries desta semana vs meta de cada músculo",
   "recovery.setsOf": "{done} de {goal} séries nesta semana",
   "recovery.pct": "{pct}% recuperado",
   "recovery.setsShort": "{done}/{goal} séries",
@@ -85,7 +85,7 @@ export const pt: Partial<Record<Key, Message>> = {
 export const ko: Partial<Record<Key, Message>> = {
   "recovery.title": "회복",
   "recovery.lead": "색과 표시로 최근 세트 이후 각 근육이 얼마나 회복됐는지 보여 줘요.",
-  "recovery.muscles": "근육 · 이번 주 vs {goal}세트 목표",
+  "recovery.muscles": "근육 · 이번 주 세트 vs 근육별 목표",
   "recovery.setsOf": "이번 주 {goal}세트 중 {done}세트",
   "recovery.pct": "{pct}% 회복",
   "recovery.setsShort": "{done}/{goal}세트",
@@ -96,7 +96,7 @@ export const ko: Partial<Record<Key, Message>> = {
 export const tr: Partial<Record<Key, Message>> = {
   "recovery.title": "Toparlanma",
   "recovery.lead": "Renkler ve işaretler, son setlerinden sonra her kasın ne kadar toparlandığını gösterir.",
-  "recovery.muscles": "Kaslar · bu hafta, {goal} setlik hedefe göre",
+  "recovery.muscles": "Kaslar · bu haftanın setleri, her kasın hedefine göre",
   "recovery.setsOf": "Bu hafta {goal} setten {done}",
   "recovery.pct": "%{pct} toparlandı",
   "recovery.setsShort": "{done}/{goal} set",
@@ -107,7 +107,7 @@ export const tr: Partial<Record<Key, Message>> = {
 export const pl: Partial<Record<Key, Message>> = {
   "recovery.title": "Regeneracja",
   "recovery.lead": "Kolory i oznaczenia pokazują, jak bardzo każdy mięsień zregenerował się po ostatnich seriach.",
-  "recovery.muscles": "Mięśnie · ten tydzień vs cel {goal} serii",
+  "recovery.muscles": "Mięśnie · serie w tym tygodniu vs cel każdego mięśnia",
   "recovery.setsOf": "{done} z {goal} serii w tym tygodniu",
   "recovery.pct": "Regeneracja {pct}%",
   "recovery.setsShort": "{done}/{goal} serii",
