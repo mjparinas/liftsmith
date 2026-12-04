@@ -2,28 +2,41 @@ import { describe, expect, it } from "vitest";
 
 import { DAY, makeProfile, makeSet, makeSets, makeTestGym, NOW } from "@/test/factories";
 
+import { muscleSets } from "./block";
 import { EXERCISE_BY_ID, LADDER_ONLY } from "./exercises";
 import {
   addLeftoverSets,
   applyCall,
+  BODYWEIGHT_CLASSICS,
+  BODYWEIGHT_SHARE,
+  changeUpDue,
+  COVER_GROUPS,
   directGap,
   drawWeight,
+  DUE_DAYS,
   GAP_CAP,
   generate,
+  lastDirect,
+  light,
   LOADED_TWINS,
   orderRank,
+  overdue,
   planSeconds,
   preferLoaded,
   rankMuscles,
   recentFor,
+  REST_HOURS,
   setSeconds,
+  stocked,
   trimToFit,
   weeklySets,
   type PlanItem,
 } from "./generator";
 import { t } from "./i18n";
+import { popularity } from "./pickWeights";
 import { recovery } from "./recovery";
-import { MUSCLES, type AppEvent, type Exercise, type Muscle, type WarmupEvent } from "./types";
+import { MUSCLE_LABEL, MUSCLES, type AppEvent, type Exercise, type Muscle, type WarmupEvent } from "./types";
+import { itemWhy, whyContext } from "./why";
 
 // The parts of the daily plan that ride on its seeded draw (mutation run round 4, 2026-11-13). Each one is
 // now a plain function, so the weights, the muscle ranking, the extra sets and the trim are tested with
@@ -54,13 +67,24 @@ describe("drawWeight", () => {
     expect(drawWeight(ex("bench-press"), false, gym, 1)).toBe(1);
   });
 
-  it("halves bodyweight work in a gym with more than four kinds of equipment", () => {
-    const small = { ...gym, equipment: gym.equipment.slice(0, 4) };
-    const five = { ...gym, equipment: gym.equipment.slice(0, 5) };
-    expect(drawWeight(ex("plank"), false, gym, 1)).toBe(0.5);
-    expect(drawWeight(ex("plank"), false, five, 1)).toBe(0.5);
+  it("prefers weighted lifts to bodyweight ones in a gym with weights: dumbbells, a barbell, or more than four kinds of equipment", () => {
+    const small: typeof gym = { ...gym, equipment: ["bench", "pullupBar", "bands", "box"] };
+    const five: typeof gym = { ...gym, equipment: ["bench", "pullupBar", "bands", "box", "rings"] };
+    expect(stocked(small)).toBe(false);
+    expect(stocked(five)).toBe(true);
+    expect(stocked({ equipment: ["dumbbells"] })).toBe(true);
+    expect(stocked({ equipment: ["barbell"] })).toBe(true);
+    expect(stocked({ equipment: [] })).toBe(false);
+    // A dumbbells-only gym: push-ups no longer draw level with the dumbbell bench press.
+    expect(drawWeight(ex("push-up"), true, makeTestGym("dumbbells"), 1)).toBeCloseTo(3 * BODYWEIGHT_SHARE);
+    expect(BODYWEIGHT_SHARE).toBe(0.2);
+    expect(drawWeight(ex("plank"), false, gym, 1)).toBe(0.2);
+    expect(drawWeight(ex("plank"), false, five, 1)).toBe(0.2);
     expect(drawWeight(ex("plank"), false, small, 1)).toBe(1);
-    expect(drawWeight(ex("push-up"), true, gym, 1)).toBe(1.5); // compound ×3, bodyweight ×0.5
+    expect(drawWeight(ex("push-up"), true, gym, 1)).toBeCloseTo(0.6); // compound ×3, bodyweight ×0.2
+    // A bodyweight move the lifter chose (a favourite, or swapped into) is drawn like any other.
+    expect(drawWeight(ex("push-up"), true, gym, 1, true)).toBe(3);
+    expect(drawWeight(ex("plank"), false, gym, 1, true)).toBe(1);
     expect(drawWeight(ex("lateral-raise"), false, gym, 1)).toBe(1);
   });
 
@@ -81,15 +105,29 @@ describe("rankMuscles", () => {
     expect(split.sort()).toEqual(["lats", "quads"]);
   });
 
-  it("puts big muscles ahead of arms and shoulders, then core/calves/traps/lower back, and forearms and adductors behind", () => {
+  it("puts chest and the big muscles first, then arms, then glutes and the side and rear delts, the supporting muscles, and forearms and adductors last", () => {
     const order = rankMuscles(all(100), all(0), 10, new Set(), null, zero);
-    expect(order.slice(0, 6).sort()).toEqual(["chest", "glutes", "hamstrings", "lats", "quads", "upperBack"]);
-    expect(order.slice(6, 11).sort()).toEqual(["biceps", "frontDelts", "rearDelts", "sideDelts", "triceps"]);
-    expect(order.slice(11, 16).sort()).toEqual(["abs", "calves", "lowerBack", "obliques", "traps"]);
+    // Chest, the one big muscle of the upper-body push, leads the big muscles when all else is equal.
+    expect(order[0]).toBe("chest");
+    expect(order.slice(1, 5).sort()).toEqual(["hamstrings", "lats", "quads", "upperBack"]);
+    // Biceps and triceps come right after the big muscles (ARM_TIER).
+    expect(order.slice(5, 7).sort()).toEqual(["biceps", "triceps"]);
+    // Glutes get their work from every squat, deadlift and lunge, so they don't lead with the other big muscles.
+    expect(order.slice(7, 10).sort()).toEqual(["glutes", "rearDelts", "sideDelts"]);
+    // Front delts sit with the supporting muscles: every press already works them.
+    expect(order.slice(10, 16).sort()).toEqual(["abs", "calves", "frontDelts", "lowerBack", "obliques", "traps"]);
     expect(order.slice(-2).sort()).toEqual(["adductors", "forearms"]);
-    expect(order.indexOf("biceps")).toBeLessThan(order.indexOf("obliques"));
-    expect(order.indexOf("triceps")).toBeLessThan(order.indexOf("calves"));
-    expect(order.indexOf("biceps")).toBeLessThan(order.indexOf("forearms"));
+  });
+
+  it("measures the sets left against each muscle's own weekly goal", () => {
+    // Ten sets is the big muscles' goal; biceps aim for seven (block.ts SET_SHARE). Seven done: biceps are there, quads aren't.
+    const done = { ...all(0), biceps: 7, quads: 7 };
+    const pair = new Set<Muscle>(["biceps", "triceps"]);
+    expect(rankMuscles(all(100), done, 10, new Set(), pair, zero)).toEqual(["triceps", "biceps"]);
+    expect(muscleSets(10, "quads")).toBe(10);
+    expect(muscleSets(10, "biceps")).toBe(7);
+    expect(muscleSets(10, "frontDelts")).toBe(5);
+    expect(muscleSets(4, "adductors")).toBe(2);
   });
 
   it("boosts muscles that went recent sessions without direct work, capped at GAP_CAP", () => {
@@ -409,7 +447,8 @@ describe("the whole plan", () => {
     for (const [minutes, gapDays, sessions] of [
       [45, 2, 4],
       [45, 3, 5],
-      [30, 2, 5],
+      // Six short workouts: ten days, by which the two-week rule (`overdue`) has put arms first.
+      [30, 2, 6],
     ] as const) {
       const seen = new Set<Muscle>();
       const evs: AppEvent[] = [];
@@ -425,6 +464,192 @@ describe("the whole plan", () => {
       expect(seen.has("chest"), `${minutes}m every ${gapDays}d should train chest`).toBe(true);
       expect(seen.has("biceps"), `${minutes}m every ${gapDays}d should train biceps`).toBe(true);
       expect(seen.has("triceps"), `${minutes}m every ${gapDays}d should train triceps`).toBe(true);
+    }
+  });
+});
+
+describe("overdue", () => {
+  const chestOnly = (daysAgo: number) => makeSets(3, { exerciseId: "bench-press", at: NOW - daysAgo * DAY });
+
+  it("is empty with no lifting history, so a new lifter's first plan isn't reordered", () => {
+    expect(overdue([], NOW)).toEqual({});
+  });
+
+  it("marks every muscle of an area that had no direct set for DUE_DAYS, with the days waited", () => {
+    const events = [...chestOnly(DUE_DAYS), ...makeSets(3, { exerciseId: "lat-pulldown", at: NOW - (DUE_DAYS - 1) * DAY })];
+    const due = overdue(events, NOW);
+    expect(due.chest).toBe(DUE_DAYS);
+    // Lats were trained a day later: one day short, and upper back is covered by the same area.
+    expect(due.lats).toBeUndefined();
+    expect(due.upperBack).toBeUndefined();
+    // Areas never trained count from the lifter's first lifting set.
+    expect(due.biceps).toBe(DUE_DAYS);
+    expect(due.frontDelts).toBe(DUE_DAYS);
+    expect(due.sideDelts).toBe(DUE_DAYS);
+    expect(due.abs).toBe(DUE_DAYS);
+    // Legs are four areas: quads, hamstrings, glutes and calves each wait on their own.
+    expect(due.calves).toBe(DUE_DAYS);
+    expect(due.hamstrings).toBe(DUE_DAYS);
+    // Muscles outside the areas (forearms, traps) are never due.
+    expect(due.forearms).toBeUndefined();
+    expect(due.traps).toBeUndefined();
+  });
+
+  it("counts calendar days, and only primary muscles of lifting sets", () => {
+    // Late one evening to early in the morning nine days on is nine days, not eight and a bit.
+    const evening = new Date(NOW - DUE_DAYS * DAY).setHours(22, 0, 0, 0);
+    const morning = new Date(NOW).setHours(6, 0, 0, 0);
+    expect(overdue([makeSet({ exerciseId: "bench-press", at: evening })], morning).chest).toBe(DUE_DAYS);
+    // The bench press has triceps as a helper: that isn't direct work for them.
+    const recent = [...chestOnly(DUE_DAYS + 3), ...chestOnly(1)];
+    expect(overdue(recent, NOW).chest).toBeUndefined();
+    expect(overdue(recent, NOW).triceps).toBe(DUE_DAYS + 3);
+    // Rehab parts and sets after `now` don't count.
+    const rehab = [
+      ...chestOnly(DUE_DAYS + 3),
+      makeSet({ exerciseId: "bench-press", at: NOW - DAY, partId: "rehab" }),
+      makeSet({ exerciseId: "bench-press", at: NOW + DAY }),
+    ];
+    expect(overdue(rehab, NOW).chest).toBe(DUE_DAYS + 3);
+  });
+
+  it("covers the whole body: chest, back, shoulders, biceps, triceps, abs and the legs in four parts", () => {
+    const flat = COVER_GROUPS.flat();
+    for (const m of [
+      "chest",
+      "lats",
+      "upperBack",
+      "frontDelts",
+      "sideDelts",
+      "rearDelts",
+      "biceps",
+      "triceps",
+      "quads",
+      "hamstrings",
+      "glutes",
+      "calves",
+      "abs",
+    ] as const)
+      expect(flat).toContain(m);
+    // A squat covers quads and glutes, but not the hamstrings or calves.
+    const squat = overdue(
+      [
+        ...makeSets(3, { exerciseId: "bench-press", at: NOW - DUE_DAYS * DAY }),
+        ...makeSets(3, { exerciseId: "back-squat", at: NOW - DAY }),
+      ],
+      NOW,
+    );
+    expect(squat.quads).toBeUndefined();
+    expect(squat.glutes).toBeUndefined();
+    expect(squat.hamstrings).toBe(DUE_DAYS);
+    expect(squat.calves).toBe(DUE_DAYS);
+    expect(new Set(flat).size).toBe(flat.length);
+    expect(DUE_DAYS).toBeLessThan(14);
+  });
+});
+
+describe("rear delts and the lower back as areas of their own", () => {
+  it("are due when presses and squats were the only shoulder and leg work", () => {
+    const events = [
+      ...makeSets(3, { exerciseId: "bench-press", at: NOW - 12 * DAY }),
+      ...makeSets(3, { exerciseId: "overhead-press", at: NOW - 3 * DAY }),
+      ...makeSets(3, { exerciseId: "back-squat", at: NOW - 3 * DAY }),
+    ];
+    const due = overdue(events, NOW);
+    expect(COVER_GROUPS).toHaveLength(12);
+    expect(due.frontDelts).toBeUndefined();
+    expect(due.sideDelts).toBeUndefined();
+    expect(due.rearDelts).toBe(12);
+    expect(due.lowerBack).toBe(12);
+    // A rear delt lift or a deadlift settles them.
+    const after = overdue(
+      [...events, makeSet({ exerciseId: "rear-delt-fly", at: NOW - DAY }), makeSet({ exerciseId: "deadlift", at: NOW - DAY })],
+      NOW,
+    );
+    expect(after.rearDelts).toBeUndefined();
+    expect(after.lowerBack).toBeUndefined();
+  });
+
+  it("gives due rear delts their turn even when another delt already leads", () => {
+    const events = [
+      ...makeSets(3, { exerciseId: "rear-delt-fly", at: NOW - 12 * DAY }),
+      ...[
+        "bench-press",
+        "barbell-row",
+        "overhead-press",
+        "back-squat",
+        "romanian-deadlift",
+        "deadlift",
+        "barbell-curl",
+        "cable-pushdown",
+        "calf-raise",
+        "crunch",
+      ].flatMap((exerciseId) => makeSets(3, { exerciseId, at: NOW - 4 * DAY })),
+    ];
+    const plan = generate({ gym, profile: makeProfile(), events, minutes: 60, now: NOW });
+    const rear = plan.items.find((i) => ex(i.exerciseId).primary.includes("rearDelts"));
+    expect(rear?.overdue).toBe(12);
+  });
+});
+
+describe("rankMuscles with areas that are due", () => {
+  it("puts a due muscle first, longest wait first, whatever its recovery", () => {
+    const rec = { ...all(100), biceps: 30, chest: 50 };
+    const order = rankMuscles(rec, all(0), 10, new Set(), null, zero, undefined, { biceps: 9, chest: 12 });
+    expect(order.slice(0, 2)).toEqual(["chest", "biceps"]);
+    // Without the wait, both are too tired to be picked at all.
+    const plain = rankMuscles(rec, all(0), 10, new Set(), null, zero);
+    expect(plain).not.toContain("biceps");
+    expect(plain).not.toContain("chest");
+  });
+
+  it("still leaves a due muscle out of a split day that doesn't train it", () => {
+    const legs = new Set<Muscle>(["quads", "hamstrings"]);
+    expect(rankMuscles(all(100), all(0), 10, new Set(), legs, zero, undefined, { chest: 12, quads: 9 })).toEqual(["quads", "hamstrings"]);
+  });
+});
+
+describe("the two-week rule in the whole plan", () => {
+  it("starts with the area that waited, marks it and says so", () => {
+    // Legs and back three days ago, chest last trained twelve days ago.
+    const events = [
+      ...makeSets(4, { exerciseId: "bench-press", at: NOW - 12 * DAY }),
+      ...makeSets(4, { exerciseId: "back-squat", at: NOW - 12 * DAY }),
+      ...makeSets(4, { exerciseId: "barbell-row", at: NOW - 12 * DAY }),
+      ...makeSets(4, { exerciseId: "romanian-deadlift", at: NOW - 12 * DAY }),
+      ...makeSets(4, { exerciseId: "back-squat", at: NOW - 3 * DAY }),
+      ...makeSets(4, { exerciseId: "barbell-row", at: NOW - 3 * DAY }),
+      ...makeSets(4, { exerciseId: "romanian-deadlift", at: NOW - 3 * DAY }),
+    ];
+    const plan = generate({ gym, profile: makeProfile(), events, minutes: 45, now: NOW });
+    const chest = plan.items.find((i) => ex(i.exerciseId).primary.includes("chest"));
+    expect(chest?.overdue).toBe(12);
+    const waited = plan.items.filter((i) => i.overdue);
+    // One exercise per area that waited: the front and side delts are one area, the rear delts another.
+    const delts = waited.filter((i) => ["frontDelts", "sideDelts"].includes(i.focus));
+    expect(delts.length).toBeLessThanOrEqual(1);
+    const ctx = whyContext(plan, events, makeProfile(), NOW);
+    expect(itemWhy(chest!, ctx).pick).toBe(t("why.pickDue", { muscle: MUSCLE_LABEL.chest, days: 12 }));
+    // Nothing waited in the areas trained three days ago.
+    for (const i of plan.items) if (ex(i.exerciseId).primary.includes("quads")) expect(i.overdue).toBeUndefined();
+  });
+
+  it("trains every area at least once every two weeks, even on two short workouts a week", () => {
+    for (const preset of ["commercial", "dumbbells"] as const) {
+      const g = makeTestGym(preset);
+      const evs: AppEvent[] = [];
+      const last = new Map<readonly Muscle[], number>();
+      for (let day = 0; day < 56; day++) {
+        if (day % 7 !== 0 && day % 7 !== 3) continue;
+        const now = NOW + day * DAY;
+        const plan = generate({ gym: g, profile: makeProfile({ minutes: 30 }), events: evs, minutes: 30, now });
+        for (const it of plan.items) {
+          for (const area of COVER_GROUPS) if (ex(it.exerciseId).primary.some((m) => area.includes(m))) last.set(area, day);
+          evs.push(...makeSets(it.sets, { sessionId: `two-${preset}-${day}`, exerciseId: it.exerciseId, at: now + 60_000 }));
+        }
+        for (const area of COVER_GROUPS)
+          expect(day - (last.get(area) ?? 0), `${preset}, day ${day}: ${area.join("/")}`).toBeLessThanOrEqual(14);
+      }
     }
   });
 });
@@ -472,5 +697,227 @@ describe("preferLoaded", () => {
           expect(twins.filter((id) => id.startsWith("db-"))).toEqual([]);
         }
       }
+  });
+});
+
+// The critique round (Melvin, 2026-12-03: "do them all"): one compound per movement, rest between direct work,
+// bodyweight classics, anchor lifts, the budgeted change-up and sets by muscle size.
+const HOUR = 3600_000;
+const MOVE_PATTERNS = new Set(["squat", "hinge", "lunge", "hpush", "vpush", "hpull", "vpull"]);
+/** A lifter some months in (so the change-up and anchors apply), who then follows the plan on the given days. */
+function followed(preset: "commercial" | "dumbbells", every: number, days: number, minutes = 60) {
+  const g = makeTestGym(preset);
+  const profile = makeProfile({ activeGymId: g.id, minutes });
+  const evs: AppEvent[] = [makeSet({ at: NOW - 120 * DAY })];
+  const plans: ReturnType<typeof generate>[] = [];
+  for (let day = 0; day < days; day += every) {
+    const now = NOW + day * DAY;
+    const plan = generate({ gym: g, profile, events: evs, minutes, now });
+    plans.push(plan);
+    for (const it of plan.items)
+      evs.push(...makeSets(it.sets, { sessionId: `f-${preset}-${day}`, exerciseId: it.exerciseId, at: now + 60_000 }));
+  }
+  return { plans, events: evs, profile };
+}
+
+describe("bodyweight classics", () => {
+  it("are pull-ups, chin-ups, dips, hanging leg raises and back extensions, all bodyweight lifts", () => {
+    expect([...BODYWEIGHT_CLASSICS].sort()).toEqual(["back-extension", "chin-up", "dip", "hanging-leg-raise", "pull-up"]);
+    for (const id of BODYWEIGHT_CLASSICS) expect(ex(id).load).toBe("bodyweight");
+  });
+
+  it("aren't picked less often in a gym with weights, the way push-ups are", () => {
+    expect(light(ex("push-up"), gym)).toBe(true);
+    for (const id of BODYWEIGHT_CLASSICS) expect(light(ex(id), gym), id).toBe(false);
+    expect(light(ex("push-up"), gym, true)).toBe(false); // the lifter's own pick
+    expect(light(ex("push-up"), { equipment: ["pullupBar"] })).toBe(false); // nothing to load in this gym
+    expect(light(ex("bench-press"), gym)).toBe(false);
+    expect(drawWeight(ex("pull-up"), true, gym, 1)).toBe(3);
+    expect(drawWeight(ex("push-up"), true, gym, 1)).toBeCloseTo(3 * BODYWEIGHT_SHARE);
+  });
+
+  it("never stand in for chest's weighted press in a gym with weights", () => {
+    for (const preset of ["commercial", "dumbbells"] as const) {
+      for (const plan of followed(preset, 2, 60).plans) {
+        const chest = plan.items.filter((i) => i.focus === "chest");
+        if (chest.length)
+          expect(
+            chest.some((i) => ex(i.exerciseId).load !== "bodyweight"),
+            preset,
+          ).toBe(true);
+      }
+    }
+  });
+});
+
+describe("lastDirect", () => {
+  it("is each muscle's newest set as a main muscle, leaving out rehab, cardio and sets still to come", () => {
+    const events = [
+      makeSet({ exerciseId: "bench-press", at: NOW - 3 * DAY }),
+      makeSet({ exerciseId: "bench-press", at: NOW - DAY }),
+      makeSet({ exerciseId: "bench-press", at: NOW - 2 * DAY }),
+      makeSet({ exerciseId: "back-squat", at: NOW - HOUR, partId: "rehab" }),
+      makeSet({ exerciseId: "barbell-row", at: NOW + HOUR }),
+    ];
+    const last = lastDirect(events, NOW);
+    expect(last.get("chest")).toBe(NOW - DAY);
+    // Triceps help the bench press: a helper muscle isn't direct work.
+    expect(ex("bench-press").secondary).toContain("triceps");
+    expect(last.has("triceps")).toBe(false);
+    expect(last.has("quads")).toBe(false);
+    expect(last.has("lats")).toBe(false);
+  });
+});
+
+describe("rest between direct work", () => {
+  const plan = (hoursAgo: number, id: string) =>
+    generate({ gym, profile: makeProfile(), events: [makeSet({ exerciseId: id, at: NOW - hoursAgo * HOUR })], minutes: 60, now: NOW });
+  const trains = (p: ReturnType<typeof generate>, m: Muscle) => p.items.some((i) => ex(i.exerciseId).primary.includes(m));
+
+  it("keeps a big muscle out for 40 hours after its last direct set, however fresh the recovery map says it is", () => {
+    // One set leaves chest far above the 55% gate, so only the rest rule can leave it out.
+    const events = [makeSet({ exerciseId: "bench-press", at: NOW - 30 * HOUR })];
+    expect(recovery(events, NOW).chest).toBeGreaterThan(55);
+    expect(REST_HOURS).toEqual({ large: 40, small: 18 });
+    // Every hour up to the 40th: a different gym each time, so a different draw.
+    for (let h = 0; h < 10; h++) {
+      const g = makeTestGym("commercial", "kg", { id: `rest-${h}` });
+      const p = generate({ gym: g, profile: makeProfile({ activeGymId: g.id }), events, minutes: 60, now: NOW + h * HOUR - 1 });
+      expect(trains(p, "chest"), `hour ${30 + h}`).toBe(false);
+    }
+    let after = 0;
+    for (let d = 0; d < 10; d++) {
+      const p = generate({ gym, profile: makeProfile(), events, minutes: 60, now: NOW + 11 * HOUR + d * DAY });
+      if (trains(p, "chest")) after++;
+    }
+    expect(after).toBeGreaterThan(0);
+  });
+
+  it("gives a small muscle 18 hours", () => {
+    expect(trains(plan(12, "barbell-curl"), "biceps")).toBe(false);
+  });
+
+  it("never trains the same big muscle on back-to-back days when the plan is followed daily", () => {
+    const { plans } = followed("commercial", 1, 28);
+    const BIG: Muscle[] = ["chest", "lats", "upperBack", "quads", "hamstrings", "glutes"];
+    for (let i = 1; i < plans.length; i++) {
+      for (const m of BIG) {
+        const direct = (p: ReturnType<typeof generate>) => p.items.some((it) => !it.overdue && ex(it.exerciseId).primary.includes(m));
+        expect(direct(plans[i - 1]!) && direct(plans[i]!), `day ${i}: ${m}`).toBe(false);
+      }
+    }
+  });
+});
+
+describe("one compound lift per movement", () => {
+  it("never plans two squats, two rows or two deadlifts in a full-body workout", () => {
+    for (const preset of ["commercial", "dumbbells"] as const) {
+      for (const minutes of [30, 60, 90]) {
+        for (const plan of followed(preset, 2, 40, minutes).plans) {
+          const moves = plan.items
+            .filter((i) => !i.overdue)
+            .map((i) => ex(i.exerciseId))
+            .filter((e) => e.compound && MOVE_PATTERNS.has(e.pattern))
+            .map((e) => e.pattern);
+          expect(new Set(moves).size, `${preset} ${minutes}: ${plan.items.map((i) => i.exerciseId).join(", ")}`).toBe(moves.length);
+        }
+      }
+    }
+  });
+});
+
+describe("changeUpDue", () => {
+  const usual = (id: string) => id !== "db-fly";
+  const day = (n: number, id = "bench-press") => makeSets(3, { exerciseId: id, at: NOW - n * DAY });
+
+  it("is true once the last lifting days, as many as the gap, held only usual lifts", () => {
+    expect(changeUpDue([...day(3), ...day(2), ...day(1)], NOW, 3, usual)).toBe(true);
+    expect(changeUpDue([...day(2), ...day(1)], NOW, 3, usual)).toBe(false); // not enough lifting days yet
+    expect(changeUpDue([], NOW, 3, usual)).toBe(false);
+  });
+
+  it("waits after an unusual lift until the gap has passed", () => {
+    expect(changeUpDue([...day(3), ...day(2, "db-fly"), ...day(1)], NOW, 3, usual)).toBe(false);
+    expect(changeUpDue([...day(4, "db-fly"), ...day(3), ...day(2), ...day(1)], NOW, 3, usual)).toBe(true);
+    // Days after `now` don't count.
+    expect(changeUpDue([...day(3), ...day(2), ...day(1), ...day(-1, "db-fly")], NOW, 3, usual)).toBe(true);
+  });
+});
+
+describe("the change-up", () => {
+  it("is at most one unusual lift a workout, never one of the first two, and says so", () => {
+    let flagged = 0;
+    for (const preset of ["commercial", "dumbbells"] as const) {
+      const { plans, events, profile } = followed(preset, 2, 120);
+      plans.forEach((plan, n) => {
+        const odd = plan.items.filter((i) => popularity(i.exerciseId) === "niche" && !i.overdue);
+        expect(odd.length, `${preset} ${n}`).toBeLessThanOrEqual(1);
+        const ups = plan.items.filter((i) => i.changeUp);
+        expect(ups.length).toBeLessThanOrEqual(1);
+        for (const up of ups) {
+          flagged++;
+          expect(popularity(up.exerciseId)).toBe("niche");
+          expect(plan.items.indexOf(up)).toBeGreaterThanOrEqual(2);
+          const why = itemWhy(up, whyContext(plan, events, profile, NOW + n * 2 * DAY)).pick;
+          expect(why).toContain(t("why.changeUp", { pick: "" }));
+        }
+      });
+    }
+    expect(flagged).toBeGreaterThan(0);
+  });
+
+  it("never comes in a new lifter's first weeks", () => {
+    const g = makeTestGym("commercial");
+    for (let d = 0; d < 30; d++) {
+      const p = generate({ gym: g, profile: makeProfile({ activeGymId: g.id }), events: [], minutes: 60, now: NOW + d * DAY });
+      expect(p.items.some((i) => i.changeUp)).toBe(false);
+    }
+  });
+});
+
+describe("anchor lifts", () => {
+  it("bring the staple compound a muscle had last time back most of the time", () => {
+    const { plans } = followed("commercial", 2, 160);
+    const last = new Map<Muscle, string>();
+    let same = 0;
+    let turns = 0;
+    for (const plan of plans) {
+      const first = new Map<Muscle, string>();
+      // The first compound lift each big muscle leads in a workout.
+      for (const i of plan.items)
+        if (ex(i.exerciseId).compound && !i.overdue && !i.changeUp && !first.has(i.focus)) first.set(i.focus, i.exerciseId);
+      for (const m of ["chest", "quads", "lats", "upperBack", "hamstrings"] as const) {
+        const now = first.get(m);
+        if (!now) continue;
+        if (last.has(m)) {
+          turns++;
+          if (last.get(m) === now) same++;
+        }
+        last.set(m, now);
+      }
+    }
+    expect(turns).toBeGreaterThan(60);
+    // About 80% with anchors; keeping last time's pick alone gives about half.
+    expect(same / turns).toBeGreaterThan(0.7);
+  });
+});
+
+describe("sets by muscle size", () => {
+  it("gives small muscles a share of the week's sets, never under two", () => {
+    expect(muscleSets(12, "chest")).toBe(12);
+    expect(muscleSets(12, "quads")).toBe(12);
+    expect(muscleSets(12, "biceps")).toBe(8);
+    expect(muscleSets(12, "frontDelts")).toBe(6);
+    expect(muscleSets(12, "forearms")).toBe(5);
+    expect(muscleSets(3, "forearms")).toBe(2);
+    for (const m of MUSCLES) expect(muscleSets(16, m)).toBeLessThanOrEqual(16);
+  });
+
+  it("gives the one extra set there's time for to a big muscle before a small one, whatever the order", () => {
+    const opts = { prio: new Set<Muscle>(), fixed: () => false, deload: false, call: "normal" as const, total: 0 };
+    const items = [item("barbell-curl"), item("bench-press")];
+    const one = Math.max(...items.map((i) => setSeconds(ex(i.exerciseId), i.target.reps) + i.restSec));
+    addLeftoverSets(items, { ...opts, budget: one + 1 });
+    expect(items.map((i) => i.sets)).toEqual([3, 4]);
   });
 });

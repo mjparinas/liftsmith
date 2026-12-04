@@ -6,7 +6,7 @@ import { BodyMap, Legend, Swatch } from "@/components/BodyMap";
 import { DEMO_COLOURS, STAGE_BANDS } from "@/components/demo/colours";
 import type { DemoSettings, Loop, View } from "@/components/demo/engine";
 import { bodyFor, detectMode } from "@/components/demo/LiftDemo";
-import { blockWeek, weekStart } from "@/lib/block";
+import { blockWeek, muscleSets, weekStart } from "@/lib/block";
 import { weeklySets } from "@/lib/generator";
 import { inSentence, list, t } from "@/lib/i18n";
 import { calm } from "@/lib/juice";
@@ -122,7 +122,7 @@ export function RecoveryMap({
 export function Advice({ muscle, rec, onClose }: { muscle: Muscle; rec: Record<Muscle, number>; onClose: () => void }) {
   const { events, profile, setProfile } = useApp();
   const now = useNow();
-  const goal = blockWeek(profile, now).setsPerMuscle;
+  const goal = muscleSets(blockWeek(profile, now).setsPerMuscle, muscle);
   const done = weeklySets(events, weekStart(profile, now))[muscle];
   const a = muscleAdvice({ muscle, events, now, rec, done, goal, priorities: profile.training?.priorities });
   const b = bandOf(a.pct);
