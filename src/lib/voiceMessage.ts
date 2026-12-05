@@ -28,13 +28,7 @@ export function baseAudioType(type: string): "audio/webm" | "audio/mp4" | "audio
 
 /** Best MediaRecorder mime the phone supports for a short voice clip. */
 export function voiceRecorderType(supported: (t: string) => boolean): string {
-  const types = [
-    "audio/webm;codecs=opus",
-    "audio/webm",
-    "audio/mp4",
-    "audio/ogg;codecs=opus",
-    "audio/ogg",
-  ];
+  const types = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus", "audio/ogg"];
   return types.find((x) => supported(x)) ?? "";
 }
 

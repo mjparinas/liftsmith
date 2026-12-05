@@ -1232,13 +1232,13 @@ export const emails: Record<string, Words> = {
     dyk: "When this week's goal slips out of reach, Today tells you next week can still earn it back.",
   },
   "chat-gifs": {
-    title: 'Send a GIF in chat',
-    intro: 'Coach chat and club chat now have a GIF tray powered by Giphy, so you can react without typing.',
+    title: "Send a GIF in chat",
+    intro: "Coach chat and club chat now have a GIF tray powered by Giphy, so you can react without typing.",
     points: [
-      'In coach chat, open the smile button and tap GIFs beside Emoji and Stickers.',
+      "In coach chat, open the smile button and tap GIFs beside Emoji and Stickers.",
       "In a club's Chat, tap the image button beside the message box.",
-      'Search or pick a trending GIF; one tap sends it. Only G and PG rated GIFs show up.',
-      'Anyone in the thread can send one — coaches, clients and club members alike.',
+      "Search or pick a trending GIF; one tap sends it. Only G and PG rated GIFs show up.",
+      "Anyone in the thread can send one — coaches, clients and club members alike.",
     ],
     dyk: "GIFs are stored as a structured message, not a link, so club chat's no-links filter still holds.",
   },

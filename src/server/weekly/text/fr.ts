@@ -1222,15 +1222,15 @@ export const emails: Record<string, Words> = {
     dyk: "Quand l’objectif de la semaine devient hors de portée, Aujourd’hui vous dit que la semaine prochaine peut encore la rattraper.",
   },
   "chat-gifs": {
-    title: 'Envoyez un GIF dans le chat',
-    intro: 'Le chat coach et le chat du club ont maintenant un tiroir de GIF via Giphy, pour réagir sans taper.',
+    title: "Envoyez un GIF dans le chat",
+    intro: "Le chat coach et le chat du club ont maintenant un tiroir de GIF via Giphy, pour réagir sans taper.",
     points: [
       "Dans le chat coach, ouvrez le bouton sourire et touchez GIF à côté d'Emoji et Autocollants.",
       "Dans le Chat d'un club, touchez le bouton image à côté de la zone de message.",
       "Cherchez ou choisissez un GIF tendance ; un toucher l'envoie. Seuls les GIF classés G ou PG apparaissent.",
-      'Toute personne du fil peut en envoyer un — coachs, clients et membres du club.',
+      "Toute personne du fil peut en envoyer un — coachs, clients et membres du club.",
     ],
-    dyk: 'Les GIF sont stockés comme un message structuré, pas comme un lien, donc le filtre sans liens du chat du club tient toujours.',
+    dyk: "Les GIF sont stockés comme un message structuré, pas comme un lien, donc le filtre sans liens du chat du club tient toujours.",
   },
 
   "coach-voice-messages": {

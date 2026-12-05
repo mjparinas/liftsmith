@@ -28,7 +28,8 @@ export const en = {
   "pro.ft.adaptiveSplits": "Push/pull/legs and upper/lower splits",
   "pro.fb.adaptiveSplits": "Adaptive splits that plan every day for you.",
   "pro.ft.planLibrary": "Official Plans library",
-  "pro.fb.planLibrary": "Hundreds of ready-made workouts and multi-week programs, ranked for you. Like the ones you want — they stay at the top.",
+  "pro.fb.planLibrary":
+    "Hundreds of ready-made workouts and multi-week programs, ranked for you. Like the ones you want — they stay at the top.",
   "pro.ft.advancedStats": "Advanced stats",
   "pro.fb.advancedStats":
     "One-rep max trends, weekly sets per muscle against your target, and which way each lift is heading, in the app and on the web dashboard.",
@@ -141,7 +142,8 @@ export const es: Partial<Record<Key, Message>> = {
   "pro.ft.adaptiveSplits": "Rutinas divididas empuje/tirón/piernas y torso/pierna",
   "pro.fb.adaptiveSplits": "Divisiones adaptativas que planifican cada día por ti.",
   "pro.ft.planLibrary": "Biblioteca de planes oficiales",
-  "pro.fb.planLibrary": "Cientos de entrenamientos y programas de varias semanas, ordenados para ti. Marca con Me gusta los que quieras: se quedan arriba.",
+  "pro.fb.planLibrary":
+    "Cientos de entrenamientos y programas de varias semanas, ordenados para ti. Marca con Me gusta los que quieras: se quedan arriba.",
   "pro.ft.advancedStats": "Estadísticas avanzadas",
   "pro.fb.advancedStats":
     "Tendencias del máximo a una repetición, series semanales por músculo frente a tu objetivo y hacia dónde va cada ejercicio, en la app y en el panel web.",
@@ -255,7 +257,8 @@ export const fr: Partial<Record<Key, Message>> = {
   "pro.ft.adaptiveSplits": "Programmes push/pull/jambes et haut/bas du corps",
   "pro.fb.adaptiveSplits": "Des programmes adaptatifs qui planifient chaque jour pour vous.",
   "pro.ft.planLibrary": "Bibliothèque de programmes officiels",
-  "pro.fb.planLibrary": "Des centaines de séances et programmes sur plusieurs semaines, classés pour vous. Aimez ceux que vous voulez — ils restent en haut.",
+  "pro.fb.planLibrary":
+    "Des centaines de séances et programmes sur plusieurs semaines, classés pour vous. Aimez ceux que vous voulez — ils restent en haut.",
   "pro.ft.advancedStats": "Statistiques avancées",
   "pro.fb.advancedStats":
     "Évolution du max sur une répétition, séries par muscle et par semaine face à votre objectif, et la direction de chaque exercice, dans l’app et sur le tableau de bord web.",
@@ -488,7 +491,8 @@ export const it: Partial<Record<Key, Message>> = {
   "pro.ft.adaptiveSplits": "Divisioni spinta/tirata/gambe e parte alta/parte bassa",
   "pro.fb.adaptiveSplits": "Divisioni adattive che pianificano ogni giorno per te.",
   "pro.ft.planLibrary": "Libreria di piani ufficiali",
-  "pro.fb.planLibrary": "Centinaia di allenamenti e programmi di più settimane, ordinati per te. Metti Mi piace a quelli che vuoi: restano in alto.",
+  "pro.fb.planLibrary":
+    "Centinaia di allenamenti e programmi di più settimane, ordinati per te. Metti Mi piace a quelli che vuoi: restano in alto.",
   "pro.ft.advancedStats": "Statistiche avanzate",
   "pro.fb.advancedStats":
     "Andamento del massimale, serie settimanali per muscolo rispetto al tuo obiettivo e la direzione di ogni esercizio, nell’app e nella dashboard web.",

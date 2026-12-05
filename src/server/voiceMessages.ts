@@ -110,10 +110,10 @@ export async function startVoice(
 export async function presignVoice(fromId: string, pathname: unknown, now = Date.now()): Promise<PresignedUpload | null> {
   const s = privateBlobStore();
   if (!s || typeof pathname !== "string") return null;
-  const [row] = await query<VoiceRow>(
-    "SELECT * FROM coach_messages WHERE from_id = ? AND voice_ready = 0 AND voice_path = ?",
-    [fromId, pathname],
-  );
+  const [row] = await query<VoiceRow>("SELECT * FROM coach_messages WHERE from_id = ? AND voice_ready = 0 AND voice_path = ?", [
+    fromId,
+    pathname,
+  ]);
   const until = row ? Number(row.at) + VOICE_LIMITS.uploadMs : 0;
   if (!row || until <= now) return null;
   return s.presignUpload(String(row.voice_path), uploadCap(Number(row.voice_bytes)), Object.keys(VOICE_TYPES), until);
@@ -146,18 +146,11 @@ export interface VoiceMessage {
 }
 
 /** Upload done: check size, show the message, push the other side. */
-export async function finishVoice(
-  fromId: string,
-  id: unknown,
-  now = Date.now(),
-): Promise<VoiceMessage | { error: FinishVoiceError }> {
+export async function finishVoice(fromId: string, id: unknown, now = Date.now()): Promise<VoiceMessage | { error: FinishVoiceError }> {
   const s = privateBlobStore();
   if (!s) return { error: "off" };
   if (typeof id !== "string") return { error: "unknown" };
-  const [r] = await query<VoiceRow>("SELECT * FROM coach_messages WHERE id = ? AND from_id = ? AND voice_path IS NOT NULL", [
-    id,
-    fromId,
-  ]);
+  const [r] = await query<VoiceRow>("SELECT * FROM coach_messages WHERE id = ? AND from_id = ? AND voice_path IS NOT NULL", [id, fromId]);
   if (!r) return { error: "unknown" };
   if (Number(r.voice_ready) === 1) {
     return { id: String(r.id), from: fromId, text: "", at: Number(r.at), voice: { secs: Number(r.voice_secs) } };
@@ -188,11 +181,7 @@ async function ownReady(accountId: string, id: unknown): Promise<VoiceRow | null
 }
 
 /** A one-hour signed link to play a voice message both sides of the link may open. */
-export async function openVoice(
-  accountId: string,
-  id: unknown,
-  now = Date.now(),
-): Promise<{ url: string; secs: number } | null> {
+export async function openVoice(accountId: string, id: unknown, now = Date.now()): Promise<{ url: string; secs: number } | null> {
   const s = privateBlobStore();
   const r = await ownReady(accountId, id);
   if (!s || !r || !r.voice_path) return null;

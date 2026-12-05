@@ -1,11 +1,8 @@
-import type { OfficialPlan, PlanSearch, RankedPlan } from "./types";
 import { OFFICIAL_PLANS } from "./catalogue";
+import type { OfficialPlan, PlanSearch, RankedPlan } from "./types";
 
 function norm(s: string): string {
-  return s
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "");
+  return s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
 }
 
 function fitsGym(p: OfficialPlan, have: readonly string[] | null): boolean {
@@ -64,8 +61,7 @@ export function rankOfficialPlans(search: PlanSearch, plans: readonly OfficialPl
       }
 
       if (search.profileGoal) {
-        const g =
-          search.profileGoal === "strength" ? "strength" : search.profileGoal === "muscle" ? "muscle" : "fitness";
+        const g = search.profileGoal === "strength" ? "strength" : search.profileGoal === "muscle" ? "muscle" : "fitness";
         if (p.goal === g) {
           score += 10;
           matchWhy ??= "Matches your goal";

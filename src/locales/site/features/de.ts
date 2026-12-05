@@ -451,9 +451,9 @@ export const de: FeaturesText = {
       note: "Ab 18 Jahren. Mitteilungen gibt es auf Android und dem iPhone; die Web-App zeigt neue Nachrichten, solange der Chat offen ist.",
     },
     "chat-gifs": {
-      name: 'GIFs im Chat',
-      body: 'Durchsuche Giphy und sende ein GIF im Coach-Chat oder Club-Chat. Jeder im Thread kann eines senden; es erscheinen nur GIFs mit Freigabe G oder PG.',
-      note: 'Club-Chat ist für Lifter ab 18. Coach-Chat funktioniert für verknüpfte Coaches und Klienten, auch Schulteams.',
+      name: "GIFs im Chat",
+      body: "Durchsuche Giphy und sende ein GIF im Coach-Chat oder Club-Chat. Jeder im Thread kann eines senden; es erscheinen nur GIFs mit Freigabe G oder PG.",
+      note: "Club-Chat ist für Lifter ab 18. Coach-Chat funktioniert für verknüpfte Coaches und Klienten, auch Schulteams.",
     },
     "coach-voice-messages": {
       name: "Sprachnachrichten im Coach-Chat",

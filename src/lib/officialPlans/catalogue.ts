@@ -1,4 +1,3 @@
-import type { OfficialPlan, PlanFocus, PlanLevel } from "./types";
 import {
   BACK_ARMS,
   BUSY_FULL,
@@ -25,6 +24,7 @@ import {
   UPPER_B,
   workout,
 } from "./builders";
+import type { OfficialPlan, PlanFocus, PlanLevel } from "./types";
 
 // ~200 first-party plans. Titles are descriptive Liftsmith names (never trademarked program titles).
 // Famous methodologies appear only in aka for search matching.
@@ -67,8 +67,22 @@ add(
     focus: ["fullBody", "barbell", "strength"],
     popularity: 97,
     days: [
-      { name: "Workout A", items: [{ exerciseId: "back-squat", sets: 5 }, { exerciseId: "bench-press", sets: 5 }, { exerciseId: "barbell-row", sets: 5 }] },
-      { name: "Workout B", items: [{ exerciseId: "back-squat", sets: 5 }, { exerciseId: "overhead-press", sets: 5 }, { exerciseId: "deadlift", sets: 1 }] },
+      {
+        name: "Workout A",
+        items: [
+          { exerciseId: "back-squat", sets: 5 },
+          { exerciseId: "bench-press", sets: 5 },
+          { exerciseId: "barbell-row", sets: 5 },
+        ],
+      },
+      {
+        name: "Workout B",
+        items: [
+          { exerciseId: "back-squat", sets: 5 },
+          { exerciseId: "overhead-press", sets: 5 },
+          { exerciseId: "deadlift", sets: 1 },
+        ],
+      },
     ],
     daysPerWeek: 3,
     weeks: 12,
@@ -212,13 +226,61 @@ add(
 
 // Free single workouts
 const freeWorkouts: [string, string, string, typeof PUSH_DAY, PlanFocus[], number, string[]][] = [
-  ["push-day-free", "Push day", "Chest, shoulders and triceps in one session.", PUSH_DAY, ["push", "chest", "shoulders", "arms", "hypertrophy"], 91, ["push workout"]],
-  ["pull-day-free", "Pull day", "Back, hinge and biceps in one session.", PULL_DAY, ["pull", "back", "arms", "hypertrophy"], 90, ["pull workout"]],
+  [
+    "push-day-free",
+    "Push day",
+    "Chest, shoulders and triceps in one session.",
+    PUSH_DAY,
+    ["push", "chest", "shoulders", "arms", "hypertrophy"],
+    91,
+    ["push workout"],
+  ],
+  [
+    "pull-day-free",
+    "Pull day",
+    "Back, hinge and biceps in one session.",
+    PULL_DAY,
+    ["pull", "back", "arms", "hypertrophy"],
+    90,
+    ["pull workout"],
+  ],
   ["legs-day-free", "Legs day", "Squat, hinge, lunges and calves.", LEGS_DAY, ["legs", "glutes", "hypertrophy"], 89, ["leg day"]],
-  ["full-body-express", "Express full body", "Four compounds when you have about half an hour.", BUSY_FULL, ["fullBody", "busy", "dumbbell"], 86, ["quick workout", "30 minute workout"]],
-  ["glute-focus-free", "Glute focus session", "Hip thrusts, hinges and split squats.", GLUTE_DAY, ["glutes", "legs", "hypertrophy"], 93, ["glute workout", "booty workout"]],
-  ["machine-full-session", "Machine full body session", "One trip through the machine circuit.", FULL_MACHINE, ["fullBody", "machine"], 80, []],
-  ["home-bodyweight-session", "Home bodyweight session", "No barbell needed.", HOME_BW, ["fullBody", "bodyweight", "home"], 82, ["home workout"]],
+  [
+    "full-body-express",
+    "Express full body",
+    "Four compounds when you have about half an hour.",
+    BUSY_FULL,
+    ["fullBody", "busy", "dumbbell"],
+    86,
+    ["quick workout", "30 minute workout"],
+  ],
+  [
+    "glute-focus-free",
+    "Glute focus session",
+    "Hip thrusts, hinges and split squats.",
+    GLUTE_DAY,
+    ["glutes", "legs", "hypertrophy"],
+    93,
+    ["glute workout", "booty workout"],
+  ],
+  [
+    "machine-full-session",
+    "Machine full body session",
+    "One trip through the machine circuit.",
+    FULL_MACHINE,
+    ["fullBody", "machine"],
+    80,
+    [],
+  ],
+  [
+    "home-bodyweight-session",
+    "Home bodyweight session",
+    "No barbell needed.",
+    HOME_BW,
+    ["fullBody", "bodyweight", "home"],
+    82,
+    ["home workout"],
+  ],
 ];
 
 for (const [id, title, about, d, focus, pop, aka] of freeWorkouts) {
@@ -429,9 +491,30 @@ const proPrograms: {
     focus: ["olympic", "strength"],
     popularity: 60,
     days: [
-      { name: "Pulls and squat", items: [{ exerciseId: "deadlift", sets: 4 }, { exerciseId: "front-squat", sets: 4 }, { exerciseId: "overhead-press", sets: 3 }] },
-      { name: "Power and pull", items: [{ exerciseId: "power-clean", sets: 5 }, { exerciseId: "back-squat", sets: 4 }, { exerciseId: "barbell-row", sets: 3 }] },
-      { name: "Strength", items: [{ exerciseId: "front-squat", sets: 5 }, { exerciseId: "overhead-press", sets: 4 }, { exerciseId: "romanian-deadlift", sets: 3 }] },
+      {
+        name: "Pulls and squat",
+        items: [
+          { exerciseId: "deadlift", sets: 4 },
+          { exerciseId: "front-squat", sets: 4 },
+          { exerciseId: "overhead-press", sets: 3 },
+        ],
+      },
+      {
+        name: "Power and pull",
+        items: [
+          { exerciseId: "power-clean", sets: 5 },
+          { exerciseId: "back-squat", sets: 4 },
+          { exerciseId: "barbell-row", sets: 3 },
+        ],
+      },
+      {
+        name: "Strength",
+        items: [
+          { exerciseId: "front-squat", sets: 5 },
+          { exerciseId: "overhead-press", sets: 4 },
+          { exerciseId: "romanian-deadlift", sets: 3 },
+        ],
+      },
     ],
     daysPerWeek: 3,
     weeks: 8,

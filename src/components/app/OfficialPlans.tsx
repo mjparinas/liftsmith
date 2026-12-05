@@ -35,9 +35,32 @@ export function OfficialPlans({ arg }: { arg?: string }) {
 
 const backPrograms = { label: t("prog.title"), onClick: () => go("programs") };
 
-function ageYears(birthYear: number | undefined, now = Date.now()): number | undefined {
+function ageYears(birthYear: number | undefined, now: number): number | undefined {
   if (!birthYear) return undefined;
   return new Date(now).getFullYear() - birthYear;
+}
+
+/** Save each plan day as a routine. Lives outside the component so Date.now / randomUUID stay off the render path. */
+function savePlanDays(
+  p: OfficialPlan,
+  saveShared: (r: {
+    id: string;
+    name: string;
+    items: { exerciseId: string; sets: number }[];
+    createdAt: number;
+    updatedAt: number;
+  }) => void,
+) {
+  const at = Date.now();
+  for (const d of p.days) {
+    saveShared({
+      id: crypto.randomUUID(),
+      name: p.days.length === 1 ? p.title : `${p.title} · ${d.name}`,
+      items: d.items.map((i) => ({ exerciseId: i.exerciseId, sets: i.sets })),
+      createdAt: at,
+      updatedAt: at,
+    });
+  }
 }
 
 function facts(p: OfficialPlan): string {
@@ -59,13 +82,15 @@ function PlanCard({ p, onOpen, onToggleLike }: { p: RankedPlan; onOpen: () => vo
         <button type="button" onClick={onOpen} className="press min-w-0 flex-1 text-left">
           <span className="flex flex-wrap items-center gap-1.5">
             <span className="font-semibold break-words">{p.title}</span>
-            {p.liked && (
-              <span className="rounded-full bg-ember/15 px-2 py-0.5 text-xs font-semibold text-ember">{t("opl.liked")}</span>
-            )}
+            {p.liked && <span className="rounded-full bg-ember/15 px-2 py-0.5 text-xs font-semibold text-ember">{t("opl.liked")}</span>}
             {p.matchWhy && !p.liked && (
-              <span className="rounded-full bg-accent/15 px-2 py-0.5 text-xs font-semibold text-accent">{t("opl.matches", { why: p.matchWhy })}</span>
+              <span className="rounded-full bg-accent/15 px-2 py-0.5 text-xs font-semibold text-accent">
+                {t("opl.matches", { why: p.matchWhy })}
+              </span>
             )}
-            {locked ? <ProTag /> : p.tier === "free" ? (
+            {locked ? (
+              <ProTag />
+            ) : p.tier === "free" ? (
               <span className="rounded-full bg-raised px-2 py-0.5 text-xs font-semibold text-muted">{t("opl.free")}</span>
             ) : null}
           </span>
@@ -100,6 +125,8 @@ function PlanBrowse() {
   const [level, setLevel] = useState<PlanLevel | null>(null);
   const [fits, setFits] = useState(true);
   const [sort, setSort] = useState<PlanSort>("forYou");
+  // Clock once on mount so ranking age stays pure during render (react-hooks/purity).
+  const [now] = useState(() => Date.now());
 
   const list = useMemo(
     () =>
@@ -113,12 +140,12 @@ function PlanBrowse() {
         experience: profile.experience,
         profileGoal: profile.goal,
         sex: profile.sex,
-        age: ageYears(profile.birthYear),
+        age: ageYears(profile.birthYear, now),
         priorities: profile.training?.priorities,
         daysPerWeek: profile.daysPerWeek,
         minutes: profile.minutes,
       }),
-    [text, goal, level, fits, gym, sort, profile],
+    [text, goal, level, fits, gym, sort, profile, now],
   );
 
   const toggle = (id: string) => {
@@ -204,7 +231,12 @@ function PlanDetail({ id }: { id: string }) {
     return (
       <div className="pb-2">
         <ScreenHeader back={back} title={t("opl.title")} />
-        <EmptyState icon="layers" title={t("opl.gone")} body={t("opl.goneBody")} action={<Button onClick={() => go("plans")}>{t("opl.back")}</Button>} />
+        <EmptyState
+          icon="layers"
+          title={t("opl.gone")}
+          body={t("opl.goneBody")}
+          action={<Button onClick={() => go("plans")}>{t("opl.back")}</Button>}
+        />
       </div>
     );
   }
@@ -212,16 +244,7 @@ function PlanDetail({ id }: { id: string }) {
   const allowed = canOpenPlan(p);
   const saveAll = () => {
     if (!allowed) return go("pro", "plans");
-    const now = Date.now();
-    for (const d of p.days) {
-      saveShared({
-        id: crypto.randomUUID(),
-        name: p.days.length === 1 ? p.title : `${p.title} · ${d.name}`,
-        items: d.items.map((i) => ({ exerciseId: i.exerciseId, sets: i.sets })),
-        createdAt: now,
-        updatedAt: now,
-      });
-    }
+    savePlanDays(p, saveShared);
     sound.pop();
     haptic("success");
     setSaved(true);
@@ -267,9 +290,7 @@ function PlanDetail({ id }: { id: string }) {
       <Button className="mt-4 w-full" onClick={saveAll}>
         {!allowed ? t("opl.unlock") : saved ? t("opl.saved") : p.kind === "workout" ? t("opl.saveDay") : t("opl.saveAll")}
       </Button>
-      {!allowed && !can("planLibrary") && (
-        <p className="mt-2 text-center text-xs text-faint">{t("opl.unlock")}</p>
-      )}
+      {!allowed && !can("planLibrary") && <p className="mt-2 text-center text-xs text-faint">{t("opl.unlock")}</p>}
       <Sheet open={openDay !== null} onClose={() => setOpenDay(null)} title={openDay !== null ? p.days[openDay]!.name : ""}>
         {openDay !== null && (
           <ul className="space-y-2 text-sm">

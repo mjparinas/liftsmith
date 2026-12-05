@@ -445,9 +445,9 @@ export const it: FeaturesText = {
       note: "Per chi ha almeno 18 anni. Le notifiche sono su Android e iPhone; l’app web mostra i nuovi messaggi mentre la chat è aperta.",
     },
     "chat-gifs": {
-      name: 'GIF in chat',
-      body: 'Cerca su Giphy e invia una GIF nella chat con il coach o nella chat del club. Chiunque nel thread può inviarne una; compaiono solo GIF classificate G o PG.',
-      note: 'La chat del club è per chi ha 18 anni o più. La chat con il coach funziona per coach e clienti collegati, inclusi i team scolastici.',
+      name: "GIF in chat",
+      body: "Cerca su Giphy e invia una GIF nella chat con il coach o nella chat del club. Chiunque nel thread può inviarne una; compaiono solo GIF classificate G o PG.",
+      note: "La chat del club è per chi ha 18 anni o più. La chat con il coach funziona per coach e clienti collegati, inclusi i team scolastici.",
     },
     "coach-voice-messages": {
       name: "Messaggi vocali nella chat con il coach",

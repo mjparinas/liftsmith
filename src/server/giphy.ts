@@ -60,8 +60,7 @@ export function fromGiphy(item: GiphyItem | undefined | null): ChatGif | null {
   if (!GIF_RATINGS.has(rating)) return null;
   const images = item.images;
   const animated = pickUrl(images?.fixed_width) || pickUrl(images?.downsized);
-  const still =
-    pickUrl(images?.fixed_width_still) || pickUrl(images?.original_still) || pickUrl(images?.preview_webp) || animated;
+  const still = pickUrl(images?.fixed_width_still) || pickUrl(images?.original_still) || pickUrl(images?.preview_webp) || animated;
   if (!animated || !still) return null;
   const src = images?.fixed_width ?? images?.downsized;
   const w = Math.max(1, Math.min(2000, Number(src?.width) || 200));

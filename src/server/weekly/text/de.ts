@@ -1217,15 +1217,15 @@ export const emails: Record<string, Words> = {
     dyk: "Wenn das Wochenziel nicht mehr zu schaffen ist, sagt dir Heute, dass die nächste Woche sie noch zurückholen kann.",
   },
   "chat-gifs": {
-    title: 'Ein GIF im Chat senden',
-    intro: 'Coach-Chat und Club-Chat haben jetzt ein GIF-Fach über Giphy, damit du ohne Tippen reagieren kannst.',
+    title: "Ein GIF im Chat senden",
+    intro: "Coach-Chat und Club-Chat haben jetzt ein GIF-Fach über Giphy, damit du ohne Tippen reagieren kannst.",
     points: [
-      'Im Coach-Chat öffne den Smile-Button und tippe auf GIFs neben Emoji und Stickern.',
-      'Im Chat eines Clubs tippe auf den Bild-Button neben dem Nachrichtenfeld.',
-      'Suche oder wähle ein Trend-GIF; ein Tipp sendet es. Es erscheinen nur GIFs mit Freigabe G oder PG.',
-      'Jeder im Thread kann eines senden — Coaches, Klienten und Clubmitglieder.',
+      "Im Coach-Chat öffne den Smile-Button und tippe auf GIFs neben Emoji und Stickern.",
+      "Im Chat eines Clubs tippe auf den Bild-Button neben dem Nachrichtenfeld.",
+      "Suche oder wähle ein Trend-GIF; ein Tipp sendet es. Es erscheinen nur GIFs mit Freigabe G oder PG.",
+      "Jeder im Thread kann eines senden — Coaches, Klienten und Clubmitglieder.",
     ],
-    dyk: 'GIFs werden als strukturierte Nachricht gespeichert, nicht als Link, deshalb gilt der Keine-Links-Filter im Club-Chat weiter.',
+    dyk: "GIFs werden als strukturierte Nachricht gespeichert, nicht als Link, deshalb gilt der Keine-Links-Filter im Club-Chat weiter.",
   },
 
   "coach-voice-messages": {

@@ -505,9 +505,9 @@ export const pl: FeaturesText = {
       note: "Dla osób, które mają co najmniej 18 lat. Powiadomienia działają na Androidzie i iPhonie; aplikacja webowa pokazuje nowe wiadomości, gdy czat jest otwarty.",
     },
     "chat-gifs": {
-      name: 'GIF-y na czacie',
-      body: 'Szukaj na Giphy i wyślij GIF na czacie z trenerem lub w czacie klubu. Każdy w wątku może wysłać; pojawiają się tylko GIF-y z kategorią G lub PG.',
-      note: 'Czat klubu jest dla osób 18+. Czat z trenerem działa dla powiązanych trenerów i klientów, w tym drużyn szkolnych.',
+      name: "GIF-y na czacie",
+      body: "Szukaj na Giphy i wyślij GIF na czacie z trenerem lub w czacie klubu. Każdy w wątku może wysłać; pojawiają się tylko GIF-y z kategorią G lub PG.",
+      note: "Czat klubu jest dla osób 18+. Czat z trenerem działa dla powiązanych trenerów i klientów, w tym drużyn szkolnych.",
     },
     "coach-voice-messages": {
       name: "Wiadomości głosowe na czacie z trenerem",

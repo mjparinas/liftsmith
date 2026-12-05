@@ -507,7 +507,7 @@ export const tr: FeaturesText = {
     "chat-gifs": {
       name: "Sohbette GIF'ler",
       body: "Giphy'de ara ve antrenör sohbetinde veya kulüp sohbetinde GIF gönder. Konuşmadaki herkes gönderebilir; yalnızca G veya PG sınıflı GIF'ler görünür.",
-      note: 'Kulüp sohbeti 18 yaş ve üzeri içindir. Antrenör sohbeti bağlantılı antrenör ve danışanlar (okul takımları dahil) için çalışır.',
+      note: "Kulüp sohbeti 18 yaş ve üzeri içindir. Antrenör sohbeti bağlantılı antrenör ve danışanlar (okul takımları dahil) için çalışır.",
     },
     "coach-voice-messages": {
       name: "Antrenör sohbetinde sesli mesajlar",

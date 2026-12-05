@@ -19,10 +19,10 @@ import { cleanEmail, type SendMail } from "./accounts";
 import { cleanCode, COACH_LIMITS, nameOf, newCode, unlink } from "./coach";
 import { batch, query, rateLimit, run } from "./db";
 import { dropPairVideos } from "./formVideos";
-import { dropPairVoices } from "./voiceMessages";
 import { notifyPlain } from "./push";
 import { codeMail } from "./reminderEmails";
 import { teamChatDeletes, teamChatUnread } from "./teamChat";
+import { dropPairVoices } from "./voiceMessages";
 
 const DAY = 86_400_000;
 

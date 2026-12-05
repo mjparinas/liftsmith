@@ -78,10 +78,10 @@ function preview(p: LivePerson, me: string, now: number): string {
   const body = m.voice
     ? t("chat.voiceSent")
     : m.gif
-    ? t("chat.gifSent")
-    : m.sticker
-      ? t("trn.stickerSent", { sticker: t(`trn.stk.${m.sticker}`) })
-      : m.text.replace(/\s+/g, " ");
+      ? t("chat.gifSent")
+      : m.sticker
+        ? t("trn.stickerSent", { sticker: t(`trn.stk.${m.sticker}`) })
+        : m.text.replace(/\s+/g, " ");
   return m.from === me ? t("trn.youSaid", { text: body }) : body;
 }
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { baseAudioType, voiceProblem, voiceRecorderType, voiceStamp, VOICE_MAX } from "./voiceMessage";
+import { baseAudioType, VOICE_MAX, voiceProblem, voiceRecorderType, voiceStamp } from "./voiceMessage";
 
 describe("voiceMessage helpers", () => {
   it("keeps supported audio types and drops codecs", () => {

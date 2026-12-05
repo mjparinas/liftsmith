@@ -2,8 +2,8 @@
 // Plan titles, about and Best for lines stay English in the catalogue in v1; this file is the chrome around them.
 // Placeholders: {name} the plan, {days} days a week, {weeks} weeks, {n} a number, {app} the app's name,
 // {forWhom} who it's for, {about} the plan summary, {equipment} a list of kit.
-import type { SiteLang } from "@/lib/siteLang";
 import type { PlanLevel } from "@/lib/officialPlans";
+import type { SiteLang } from "@/lib/siteLang";
 
 export interface PlanText {
   plans: string;
@@ -379,8 +379,7 @@ export const PLAN_TEXT: Record<SiteLang, PlanText> = {
     },
     index: {
       title: "Liftsmith公式ワークアウトプラン",
-      description:
-        "約200のワークアウトと複数週プログラム。アプリで検索、いいねで上に固定、対象者も表示。無料スターター棚。残りはPro。",
+      description: "約200のワークアウトと複数週プログラム。アプリで検索、いいねで上に固定、対象者も表示。無料スターター棚。残りはPro。",
       h1: "公式プラン",
       intro: "Liftsmithのワークアウトと複数週プログラム。各ページに全日を掲載。アプリでいいね・保存・トレーニング。",
       free: "無料スターター棚",
@@ -492,8 +491,7 @@ export const PLAN_TEXT: Record<SiteLang, PlanText> = {
     },
     index: {
       title: "Liftsmith 공식 워크아웃 플랜",
-      description:
-        "약 200개의 워크아웃과 여러 주 프로그램. 앱에서 검색, 좋아요로 상단 고정, 대상 표시. 무료 스타터 선반; 나머지는 Pro.",
+      description: "약 200개의 워크아웃과 여러 주 프로그램. 앱에서 검색, 좋아요로 상단 고정, 대상 표시. 무료 스타터 선반; 나머지는 Pro.",
       h1: "공식 플랜",
       intro: "Liftsmith의 워크아웃과 여러 주 프로그램. 각 페이지에 모든 날이 있습니다. 앱에서 좋아요·저장·운동하세요.",
       free: "무료 스타터 선반",

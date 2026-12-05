@@ -86,29 +86,13 @@ export const LOWER_B: PlanDay = day("Lower B", [
   lift("standing-calf-raise", 3),
 ]);
 
-export const FULL_A_BB: PlanDay = day("Workout A", [
-  lift("back-squat", 3),
-  lift("bench-press", 3),
-  lift("barbell-row", 3),
-]);
+export const FULL_A_BB: PlanDay = day("Workout A", [lift("back-squat", 3), lift("bench-press", 3), lift("barbell-row", 3)]);
 
-export const FULL_B_BB: PlanDay = day("Workout B", [
-  lift("back-squat", 3),
-  lift("overhead-press", 3),
-  lift("deadlift", 1),
-]);
+export const FULL_B_BB: PlanDay = day("Workout B", [lift("back-squat", 3), lift("overhead-press", 3), lift("deadlift", 1)]);
 
-export const FULL_A_DB: PlanDay = day("Workout A", [
-  lift("goblet-squat", 3),
-  lift("db-bench-press", 3),
-  lift("db-row", 3),
-]);
+export const FULL_A_DB: PlanDay = day("Workout A", [lift("goblet-squat", 3), lift("db-bench-press", 3), lift("db-row", 3)]);
 
-export const FULL_B_DB: PlanDay = day("Workout B", [
-  lift("db-rdl", 3),
-  lift("db-shoulder-press", 3),
-  lift("db-reverse-lunge", 3),
-]);
+export const FULL_B_DB: PlanDay = day("Workout B", [lift("db-rdl", 3), lift("db-shoulder-press", 3), lift("db-reverse-lunge", 3)]);
 
 export const FULL_MACHINE: PlanDay = day("Full body", [
   lift("leg-press", 3),

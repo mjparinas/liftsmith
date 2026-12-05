@@ -33,9 +33,9 @@ export const en = {
   "wn.c.officialPlans.title": "Official Plans library",
   "wn.c.officialPlans.body":
     "Browse about two hundred ready-made workouts and multi-week programs from Liftsmith. Search, sort For you, Popular or New, like favourites so they stay on top, and see who each plan is best for. A free starter shelf is open to everyone; Pro unlocks the rest.",
-  "wn.c.chatGifs.title": 'GIFs in chat',
+  "wn.c.chatGifs.title": "GIFs in chat",
   "wn.c.chatGifs.body":
-    'Send a Giphy GIF in coach chat or club chat. Search or pick a trending one; only G and PG show up. Anyone in the thread can send.',
+    "Send a Giphy GIF in coach chat or club chat. Search or pick a trending one; only G and PG show up. Anyone in the thread can send.",
   "wn.c.oneLiftNotif.title": "Just 1 lift on the reminder",
   "wn.c.oneLiftNotif.body":
     "When your week or streak is at risk, or you're coming back after a week off, the reminder has a Just 1 lift button. One tap opens a short one-lift workout, and you can keep going once you're warmed up.",
@@ -313,9 +313,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.officialPlans.title": "Biblioteca de planes oficiales",
   "wn.c.officialPlans.body":
     "Explora unos doscientos entrenamientos y programas de varias semanas de Liftsmith. Busca, ordena Para ti, Populares o Nuevos, marca favoritos para que se queden arriba y mira para quién es cada plan. Una estantería inicial es gratis; Pro desbloquea el resto.",
-  "wn.c.chatGifs.title": 'GIFs en el chat',
+  "wn.c.chatGifs.title": "GIFs en el chat",
   "wn.c.chatGifs.body":
-    'Envía un GIF de Giphy en el chat con el entrenador o en el del club. Busca o elige uno en tendencia; solo aparecen G y PG. Cualquiera en el hilo puede enviar.',
+    "Envía un GIF de Giphy en el chat con el entrenador o en el del club. Busca o elige uno en tendencia; solo aparecen G y PG. Cualquiera en el hilo puede enviar.",
   "wn.c.oneLiftNotif.title": "Solo 1 ejercicio en el recordatorio",
   "wn.c.oneLiftNotif.body":
     "Si tu semana o tu racha están en riesgo, o vuelves tras una semana sin entrenar, el recordatorio trae el botón Solo 1 ejercicio. Un toque abre un entrenamiento corto de un ejercicio, y puedes seguir cuando entres en calor.",
@@ -602,9 +602,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.officialPlans.title": "Bibliothèque de programmes officiels",
   "wn.c.officialPlans.body":
     "Parcourez environ deux cents séances et programmes sur plusieurs semaines de Liftsmith. Cherchez, triez Pour vous, Populaires ou Nouveaux, aimez vos favoris pour les garder en haut, et voyez à qui chaque plan convient. Une étagère de démarrage est gratuite ; Pro débloque le reste.",
-  "wn.c.chatGifs.title": 'GIF dans le chat',
+  "wn.c.chatGifs.title": "GIF dans le chat",
   "wn.c.chatGifs.body":
-    'Envoyez un GIF Giphy dans le chat coach ou le chat du club. Cherchez ou choisissez un GIF tendance ; seuls G et PG apparaissent. Toute personne du fil peut en envoyer.',
+    "Envoyez un GIF Giphy dans le chat coach ou le chat du club. Cherchez ou choisissez un GIF tendance ; seuls G et PG apparaissent. Toute personne du fil peut en envoyer.",
   "wn.c.oneLiftNotif.title": "Juste 1 exercice dans le rappel",
   "wn.c.oneLiftNotif.body":
     "Quand ta semaine ou ta série est en jeu, ou que tu reviens après une semaine sans t'entraîner, le rappel a un bouton Juste 1 exercice. Un toucher ouvre une courte séance d'un exercice, et tu peux continuer une fois échauffé.",
@@ -895,9 +895,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.officialPlans.title": "Offizielle Pläne",
   "wn.c.officialPlans.body":
     "Durchstöbere etwa zweihundert fertige Workouts und Mehrwochenprogramme von Liftsmith. Suche, sortiere Für dich, Beliebt oder Neu, like Favoriten, damit sie oben bleiben, und sieh, für wen jeder Plan passt. Ein Starter-Regal ist gratis; Pro schaltet den Rest frei.",
-  "wn.c.chatGifs.title": 'GIFs im Chat',
+  "wn.c.chatGifs.title": "GIFs im Chat",
   "wn.c.chatGifs.body":
-    'Sende ein Giphy-GIF im Coach-Chat oder Club-Chat. Suche oder wähle ein Trend-GIF; nur G und PG erscheinen. Jeder im Thread kann senden.',
+    "Sende ein Giphy-GIF im Coach-Chat oder Club-Chat. Suche oder wähle ein Trend-GIF; nur G und PG erscheinen. Jeder im Thread kann senden.",
   "wn.c.oneLiftNotif.title": "Nur 1 Übung direkt in der Erinnerung",
   "wn.c.oneLiftNotif.body":
     "Wenn deine Woche oder deine Serie auf der Kippe steht oder du nach einer Woche Pause zurückkommst, hat die Erinnerung eine Taste Nur 1 Übung. Ein Tippen öffnet ein kurzes Training mit einer Übung, und aufgewärmt kannst du weitermachen.",
@@ -1183,9 +1183,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.officialPlans.title": "Libreria di piani ufficiali",
   "wn.c.officialPlans.body":
     "Sfoglia circa duecento allenamenti e programmi di più settimane di Liftsmith. Cerca, ordina Per te, Popolari o Nuovi, metti Mi piace ai preferiti così restano in alto e vedi a chi si adatta ogni piano. Uno scaffale iniziale è gratis; Pro sblocca il resto.",
-  "wn.c.chatGifs.title": 'GIF in chat',
+  "wn.c.chatGifs.title": "GIF in chat",
   "wn.c.chatGifs.body":
-    'Invia una GIF di Giphy nella chat con il coach o del club. Cerca o scegli una di tendenza; compaiono solo G e PG. Chiunque nel thread può inviare.',
+    "Invia una GIF di Giphy nella chat con il coach o del club. Cerca o scegli una di tendenza; compaiono solo G e PG. Chiunque nel thread può inviare.",
   "wn.c.oneLiftNotif.title": "Solo 1 esercizio nel promemoria",
   "wn.c.oneLiftNotif.body":
     "Quando la settimana o la serie è a rischio, o torni dopo una settimana di pausa, il promemoria ha il pulsante Solo 1 esercizio. Un tocco apre un breve allenamento con un esercizio, e una volta caldo puoi continuare.",
@@ -1472,9 +1472,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.officialPlans.title": "公式プランライブラリ",
   "wn.c.officialPlans.body":
     "Liftsmithのワークアウトと複数週プログラムを約200件。検索、あなた向け／人気／新着で並べ替え、いいねで上に固定、対象者も表示。無料のスターター棚があり、Proで残りが開きます。",
-  "wn.c.chatGifs.title": 'チャットのGIF',
+  "wn.c.chatGifs.title": "チャットのGIF",
   "wn.c.chatGifs.body":
-    'コーチチャットやクラブチャットでGiphyのGIFを送れます。検索するかトレンドから選べます。表示はGとPGのみ。スレッドにいる人なら誰でも送れます。',
+    "コーチチャットやクラブチャットでGiphyのGIFを送れます。検索するかトレンドから選べます。表示はGとPGのみ。スレッドにいる人なら誰でも送れます。",
   "wn.c.oneLiftNotif.title": "リマインダーから1種目だけ",
   "wn.c.oneLiftNotif.body":
     "今週の目標や連続記録が危ないときや、1週間ぶりに戻るとき、リマインダーに「1種目だけ」ボタンが付きます。タップすると1種目の短いワークアウトが始まり、体が温まったら続けられます。",
@@ -1749,9 +1749,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.officialPlans.title": "Biblioteca de planos oficiais",
   "wn.c.officialPlans.body":
     "Explore cerca de duzentos treinos e programas de várias semanas do Liftsmith. Pesquise, ordene Para você, Populares ou Novos, curta favoritos para ficarem no topo e veja para quem cada plano serve. Uma prateleira inicial é grátis; Pro destrava o resto.",
-  "wn.c.chatGifs.title": 'GIFs no chat',
+  "wn.c.chatGifs.title": "GIFs no chat",
   "wn.c.chatGifs.body":
-    'Envie um GIF do Giphy no chat com o coach ou no do clube. Pesquise ou escolha um em alta; só aparecem G e PG. Quem estiver no fio pode enviar.',
+    "Envie um GIF do Giphy no chat com o coach ou no do clube. Pesquise ou escolha um em alta; só aparecem G e PG. Quem estiver no fio pode enviar.",
   "wn.c.oneLiftNotif.title": "Só 1 exercício no lembrete",
   "wn.c.oneLiftNotif.body":
     "Quando sua semana ou sequência está em risco, ou você volta depois de uma semana parado, o lembrete traz o botão Só 1 exercício. Um toque abre um treino curto de um exercício, e dá para continuar depois de aquecer.",
@@ -2031,9 +2031,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.officialPlans.title": "공식 플랜 라이브러리",
   "wn.c.officialPlans.body":
     "Liftsmith의 워크아웃과 여러 주 프로그램 약 200개. 검색, 추천/인기/신규 정렬, 좋아요로 상단 고정, 대상도 표시. 무료 스타터 선반이 있고 Pro로 나머지가 열립니다.",
-  "wn.c.chatGifs.title": '채팅 GIF',
+  "wn.c.chatGifs.title": "채팅 GIF",
   "wn.c.chatGifs.body":
-    '코치 채팅이나 클럽 채팅에서 Giphy GIF를 보내세요. 검색하거나 트렌드를 고르면 되고, G와 PG만 표시됩니다. 스레드에 있는 누구나 보낼 수 있습니다.',
+    "코치 채팅이나 클럽 채팅에서 Giphy GIF를 보내세요. 검색하거나 트렌드를 고르면 되고, G와 PG만 표시됩니다. 스레드에 있는 누구나 보낼 수 있습니다.",
   "wn.c.oneLiftNotif.title": "리마인더에서 바로 딱 1종목만",
   "wn.c.oneLiftNotif.body":
     "이번 주 목표나 연속 기록이 위태롭거나 일주일 쉬고 돌아올 때, 리마인더에 딱 1종목만 버튼이 붙습니다. 한 번 탭하면 한 종목짜리 짧은 운동이 시작되고, 몸이 풀리면 이어서 할 수 있어요.",
@@ -2300,9 +2300,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.officialPlans.title": "Biblioteka oficjalnych planów",
   "wn.c.officialPlans.body":
     "Przeglądaj około dwustu gotowych treningów i programów wielotygodniowych Liftsmith. Szukaj, sortuj Dla Ciebie, Popularne lub Nowe, polub ulubione, by zostały na górze, i zobacz, dla kogo jest każdy plan. Półka startowa jest darmowa; Pro odblokowuje resztę.",
-  "wn.c.chatGifs.title": 'GIF-y na czacie',
+  "wn.c.chatGifs.title": "GIF-y na czacie",
   "wn.c.chatGifs.body":
-    'Wyślij GIF z Giphy na czacie z trenerem lub w czacie klubu. Szukaj lub wybierz popularny; pojawiają się tylko G i PG. Każdy w wątku może wysłać.',
+    "Wyślij GIF z Giphy na czacie z trenerem lub w czacie klubu. Szukaj lub wybierz popularny; pojawiają się tylko G i PG. Każdy w wątku może wysłać.",
   "wn.c.oneLiftNotif.title": "Tylko 1 ćwiczenie w przypomnieniu",
   "wn.c.oneLiftNotif.body":
     "Gdy tydzień albo seria są zagrożone lub wracasz po tygodniu przerwy, przypomnienie ma przycisk Tylko 1 ćwiczenie. Jedno dotknięcie otwiera krótki trening z jednym ćwiczeniem, a po rozgrzewce możesz iść dalej.",
