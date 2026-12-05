@@ -74,7 +74,7 @@ export function PlateBar({
   const collar = 118; // x where the left sleeve's collar sits
   let x = collar;
   const left = plates.map((w) => {
-    const s = plateStyle(w, unit);
+    const s = plateStyle(w, unit, !!loading.bumper);
     x -= s.width + 1.5;
     return { w, s, x };
   });

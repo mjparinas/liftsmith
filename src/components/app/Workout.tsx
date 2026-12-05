@@ -25,7 +25,7 @@ import { barFor, stepLoad } from "@/lib/loads";
 import { machineSupported } from "@/lib/machine";
 import { meanFullSpeed } from "@/lib/partMetrics";
 import { pickWeights } from "@/lib/pickWeights";
-import { loadBar } from "@/lib/plates";
+import { loadBar, withBumpers } from "@/lib/plates";
 import { bodyMode } from "@/lib/pregnancy";
 import { target, TIMED } from "@/lib/progression";
 import { barSpeed, type BarSpeedReadout } from "@/lib/reps/barSpeed";
@@ -664,7 +664,7 @@ export function Workout() {
         : null;
   const barbell = ex?.load === "barbell";
   const bar = ex && barbell ? barFor(ex, gym) : null;
-  const loading = ex && bar ? loadBar(fromKg(active.weight, unit), bar.weight, gym.plates, ex.oneEnd) : null;
+  const loading = ex && bar ? withBumpers(loadBar(fromKg(active.weight, unit), bar.weight, gym.plates, ex.oneEnd), gym.bumper) : null;
   const finish = (COSMETICS.find((c) => c.id === profile.cosmetics?.plates)?.value ?? "classic") as PlateFinish;
 
   return (

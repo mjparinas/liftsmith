@@ -172,6 +172,10 @@ export const de: FeaturesText = {
       name: "Scheibenrechner",
       body: "Zeigt, welche Scheiben auf jede Seite kommen, berechnet für die Scheiben deines Studios, jede Größe in ihrer eigenen Farbe.",
     },
+    bumperPlates: {
+      name: "Bumper Plates",
+      body: "Sag der App, dass dein Studio Bumper Plates hat, und die Scheiben auf der Stange, in der Scheibengrafik und an der 3D-Figur sind alle gleich groß in olympischen Farben, schwerere dicker.",
+    },
     warmups: {
       name: "Aufwärmsätze",
       body: "Steigernde Sätze für jede schwere Übung, damit du bereit bei deinem Arbeitsgewicht ankommst.",
