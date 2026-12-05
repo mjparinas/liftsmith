@@ -91,6 +91,8 @@ describe("Pro features without Pro", () => {
     expect(rows[0]).toHaveTextContent("You tapped this");
     expect(within(list).getByText("Labs")).toBeInTheDocument();
     expect(within(list).getByText(/Free, always/)).toBeInTheDocument();
+    expect(within(list).getByText(/history with no limit/i)).toBeInTheDocument();
+    expect(within(list).getByText(/CSV export/i)).toBeInTheDocument();
   });
 
   it("turns today into a bonus day of adaptive workouts from the streak flame, once a day (an easter egg)", async () => {
