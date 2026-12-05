@@ -457,7 +457,7 @@ export const emails: Record<string, Words> = {
     intro: "Pequenas coisas que fazem o app parecer seu.",
     points: [
       "Escolha um idioma diferente do celular: são dez.",
-      "Quilos ou libras, e cada academia pode usar a sua unidade para as anilhas.",
+      "Quilos ou libras em cada academia, e anilhas bumper se ela tiver: todas as anilhas grandes ficam do mesmo tamanho.",
       "A frase do dia em Hoje pode ser desativada.",
       "Refaça a configuração em Ajustes se seu objetivo, sua experiência ou sua academia mudaram.",
       "A variedade de exercícios define com que frequência o plano muda os exercícios.",

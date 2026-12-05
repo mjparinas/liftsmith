@@ -16,6 +16,16 @@ describe("gym links", () => {
     });
   });
 
+  it("carries bumper plates, and leaves an iron-plate link as it was", () => {
+    const iron = makeTestGym("commercial", "kg");
+    const bumper = { ...iron, bumper: true };
+    expect(decodeGym(encodeGym(kitOf(bumper)))?.bumper).toBe(true);
+    expect(decodeGym(encodeGym(kitOf(iron)))).not.toHaveProperty("bumper");
+    expect(encodeGym(kitOf({ ...iron, bumper: false }))).toBe(encodeGym(kitOf(iron)));
+    expect(sameKit(iron, kitOf(bumper))).toBe(false);
+    expect(sameKit(bumper, decodeGym(encodeGym(kitOf(bumper)))!)).toBe(true);
+  });
+
   it("never carries the gym's place or machine settings", () => {
     const gym = makeTestGym("commercial", "lb", {
       place: { lat: 49.283, lon: -123.121, radiusM: 300 },

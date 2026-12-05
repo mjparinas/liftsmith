@@ -7,7 +7,9 @@ export const en = {
   "wn.c.pushNotify.title": "Clearer push notifications",
   "wn.c.pushNotify.body":
     "Workout reminders and Friends alerts now show a short title and rotate a few friendly lines, so the lock screen is easier to read at a glance.",
-  "wn.c.hrSmooth.title": "Smooth heart rate line",
+  "wn.c.bumperPlates.title": "Bumper plates",
+  "wn.c.bumperPlates.body":
+    "Turn on Bumper plates for your gym in Gyms and equipment, and the plates on the bar, in the plate graphic and the 3D figure, are all one size in Olympic colours, thicker as they get heavier.",  "wn.c.hrSmooth.title": "Smooth heart rate line",
   "wn.c.hrSmooth.body":
     "The heart rate line beside the 3D figure now glides between readings, so it moves in real time instead of stepping once a second.",
   "wn.c.lifetimePro.title": "Lifetime Pro on the web",
@@ -45,6 +47,9 @@ export const en = {
     "When today's workout on your Wear OS watch is taller than the screen, a scrollbar shows while you scroll so you can see there's more below.",
   "wn.c.demoViews.title": "Figure view buttons work again",
   "wn.c.demoViews.body": "Orbit, Front, 3/4 and Side under the 3D figure turn it again when you tap them.",
+  "wn.c.demoFlicker.title": "The 3D figure stays steady",
+  "wn.c.demoFlicker.body":
+    "On some Android phones the exercise figure on the workout screen flickered blank or white. It now stays on screen.",
   "wn.c.demoGrips.title": "Grips in the 3D figure",
   "wn.c.demoGrips.body":
     "Dumbbells and kettlebells in the how-to figure now sit the way you hold them: palms in on rows and hammer curls, overhand on rear delt flys, thumbs up on T raises. The machine lying leg curl and the band chest press show the right setup.",
@@ -308,7 +313,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.pushNotify.title": "Notificaciones push más claras",
   "wn.c.pushNotify.body":
     "Los recordatorios de entrenamiento y las alertas de Amigos muestran un título breve y rotan varias líneas amables, para leer la pantalla de bloqueo de un vistazo.",
-  "wn.c.hrSmooth.title": "Línea de frecuencia cardiaca fluida",
+  "wn.c.bumperPlates.title": "Discos bumper",
+  "wn.c.bumperPlates.body":
+    "Activa Discos bumper para tu gimnasio en Gimnasios y equipo, y los discos de la barra, en el dibujo de discos y en la figura 3D, tienen todos el mismo tamaño en colores olímpicos, más gruesos cuanto más pesan.",  "wn.c.hrSmooth.title": "Línea de frecuencia cardiaca fluida",
   "wn.c.hrSmooth.body":
     "La línea de frecuencia cardiaca junto a la figura 3D ahora se desliza entre lecturas, así que se mueve en tiempo real en lugar de saltar una vez por segundo.",
   "wn.c.lifetimePro.title": "Pro de por vida en la web",
@@ -347,6 +354,9 @@ export const es: Partial<Record<Key, Message>> = {
     "Cuando el entrenamiento de hoy en tu reloj Wear OS es más alto que la pantalla, aparece una barra de desplazamiento al desplazarte para que veas que hay más abajo.",
   "wn.c.demoViews.title": "Los botones de vista de la figura vuelven a funcionar",
   "wn.c.demoViews.body": "Órbita, Frente, 3/4 y Lado bajo la figura 3D vuelven a girarla al tocarlos.",
+  "wn.c.demoFlicker.title": "La figura 3D se ve estable",
+  "wn.c.demoFlicker.body":
+    "En algunos teléfonos Android, la figura del ejercicio en la pantalla de entrenamiento parpadeaba en blanco o desaparecía. Ahora se queda en pantalla.",
   "wn.c.demoGrips.title": "Agarres en la figura 3D",
   "wn.c.demoGrips.body":
     "Las mancuernas y pesas rusas de la figura ahora se ven como las sujetas: palmas hacia dentro en remos y curls martillo, agarre prono en aperturas posteriores, pulgares arriba en elevaciones en T. El curl femoral tumbado en máquina y el press de pecho con banda muestran la posición correcta.",
@@ -619,7 +629,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.pushNotify.title": "Notifications push plus claires",
   "wn.c.pushNotify.body":
     "Les rappels d’entraînement et les alertes Amis ont un court titre et alternent quelques phrases amicales, pour lire l’écran verrouillé d’un coup d’œil.",
-  "wn.c.hrSmooth.title": "Courbe de fréquence cardiaque fluide",
+  "wn.c.bumperPlates.title": "Disques bumper",
+  "wn.c.bumperPlates.body":
+    "Activez Disques bumper pour votre salle dans Salles et matériel : sur la barre, dans le schéma des disques et sur la figure 3D, les disques ont tous la même taille aux couleurs olympiques, plus épais quand ils sont plus lourds.",  "wn.c.hrSmooth.title": "Courbe de fréquence cardiaque fluide",
   "wn.c.hrSmooth.body":
     "La courbe de fréquence cardiaque à côté de la figure 3D glisse maintenant entre les mesures : elle bouge en temps réel au lieu d’avancer par à-coups chaque seconde.",
   "wn.c.lifetimePro.title": "Pro à vie sur le web",
@@ -658,6 +670,9 @@ export const fr: Partial<Record<Key, Message>> = {
     "Quand la séance du jour sur votre montre Wear OS dépasse l’écran, une barre de défilement apparaît quand vous faites défiler, pour montrer qu’il y a plus en dessous.",
   "wn.c.demoViews.title": "Les boutons de vue de la figure fonctionnent à nouveau",
   "wn.c.demoViews.body": "Orbite, Face, 3/4 et Profil sous la figure 3D la font de nouveau tourner quand vous les touchez.",
+  "wn.c.demoFlicker.title": "La figure 3D reste stable",
+  "wn.c.demoFlicker.body":
+    "Sur certains téléphones Android, la figure de l’exercice sur l’écran de séance clignotait en blanc ou disparaissait. Elle reste maintenant affichée.",
   "wn.c.demoGrips.title": "Prises de la figure 3D",
   "wn.c.demoGrips.body":
     "Les haltères et kettlebells de la figure sont maintenant tenus comme vous les tenez : paumes vers l'intérieur pour les rowings et curls marteau, prise en pronation pour les oiseaux, pouces vers le haut pour les élévations en T. Le leg curl allongé à la machine et le développé couché à l'élastique montrent la bonne installation.",
@@ -934,7 +949,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.pushNotify.title": "Klarere Push-Benachrichtigungen",
   "wn.c.pushNotify.body":
     "Trainingserinnerungen und Freunde-Hinweise haben jetzt eine kurze Überschrift und wechseln freundliche Texte, damit du den Sperrbildschirm schneller erfasst.",
-  "wn.c.hrSmooth.title": "Flüssige Herzfrequenzlinie",
+  "wn.c.bumperPlates.title": "Bumper Plates",
+  "wn.c.bumperPlates.body":
+    "Schalte Bumper Plates für dein Studio unter Studios und Ausrüstung ein: Die Scheiben auf der Stange, in der Scheibengrafik und an der 3D-Figur sind dann alle gleich groß in olympischen Farben und werden mit dem Gewicht dicker.",  "wn.c.hrSmooth.title": "Flüssige Herzfrequenzlinie",
   "wn.c.hrSmooth.body":
     "Die Herzfrequenzlinie neben der 3D-Figur gleitet jetzt zwischen den Messwerten und bewegt sich in Echtzeit, statt jede Sekunde zu springen.",
   "wn.c.lifetimePro.title": "Lebenslanges Pro im Web",
@@ -973,6 +990,9 @@ export const de: Partial<Record<Key, Message>> = {
     "Wenn das heutige Training auf deiner Wear-OS-Uhr höher ist als der Bildschirm, erscheint beim Scrollen eine Leiste, damit du siehst, dass darunter noch mehr kommt.",
   "wn.c.demoViews.title": "Die Ansichtstasten der Figur funktionieren wieder",
   "wn.c.demoViews.body": "Orbit, Vorne, 3/4 und Seite unter der 3D-Figur drehen sie wieder, wenn du sie antippst.",
+  "wn.c.demoFlicker.title": "Die 3D-Figur bleibt ruhig",
+  "wn.c.demoFlicker.body":
+    "Auf manchen Android-Handys flackerte die Übungsfigur im Trainingsbildschirm leer oder weiß. Jetzt bleibt sie zu sehen.",
   "wn.c.demoGrips.title": "Griffe der 3D-Figur",
   "wn.c.demoGrips.body":
     "Kurzhanteln und Kettlebells in der Figur liegen jetzt so in der Hand wie bei dir: Handflächen nach innen bei Rudern und Hammercurls, Obergriff bei Reverse Flys, Daumen nach oben bei T-Raises. Beinbeuger liegend an der Maschine und Bankdrücken mit Band zeigen den richtigen Aufbau.",
@@ -1244,7 +1264,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.pushNotify.title": "Notifiche push più chiare",
   "wn.c.pushNotify.body":
     "Promemoria di allenamento e avvisi Amici hanno un titolo breve e alternano righe amichevoli, così leggi la schermata di blocco in un attimo.",
-  "wn.c.hrSmooth.title": "Linea della frequenza cardiaca fluida",
+  "wn.c.bumperPlates.title": "Dischi bumper",
+  "wn.c.bumperPlates.body":
+    "Attiva Dischi bumper per la tua palestra in Palestre e attrezzatura: sul bilanciere, nel disegno dei dischi e nella figura 3D i dischi hanno tutti la stessa misura nei colori olimpici, più spessi quando pesano di più.",  "wn.c.hrSmooth.title": "Linea della frequenza cardiaca fluida",
   "wn.c.hrSmooth.body":
     "La linea della frequenza cardiaca accanto alla figura 3D ora scorre tra una lettura e l’altra, quindi si muove in tempo reale invece di avanzare a scatti ogni secondo.",
   "wn.c.lifetimePro.title": "Pro a vita sul web",
@@ -1282,6 +1304,9 @@ export const it: Partial<Record<Key, Message>> = {
     "Quando l'allenamento di oggi sul tuo orologio Wear OS è più alto dello schermo, mentre scorri compare una barra così vedi che c'è altro sotto.",
   "wn.c.demoViews.title": "I pulsanti di vista della figura funzionano di nuovo",
   "wn.c.demoViews.body": "Orbita, Fronte, 3/4 e Lato sotto la figura 3D tornano a ruotarla quando li tocchi.",
+  "wn.c.demoFlicker.title": "La figura 3D resta stabile",
+  "wn.c.demoFlicker.body":
+    "Su alcuni telefoni Android la figura dell'esercizio nella schermata di allenamento sfarfallava, vuota o bianca. Ora resta sullo schermo.",
   "wn.c.demoGrips.title": "Prese della figura 3D",
   "wn.c.demoGrips.body":
     "Manubri e kettlebell nella figura ora sono impugnati come li tieni tu: palmi verso l'interno nei rematori e negli hammer curl, presa prona nelle alzate posteriori, pollici in su nelle T raise. Il leg curl sdraiato alla macchina e la distensione al petto con elastico mostrano la posizione giusta.",
@@ -1554,7 +1579,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.pushNotify.title": "プッシュ通知が分かりやすく",
   "wn.c.pushNotify.body":
     "ワークアウトのリマインダーとフレンドのアラートに短いタイトルが付き、数通りのやさしい文が順に変わるので、ロック画面をひと目で読めます。",
-  "wn.c.hrSmooth.title": "心拍数のラインがなめらかに",
+  "wn.c.bumperPlates.title": "バンパープレート",
+  "wn.c.bumperPlates.body":
+    "ジムと器具でジムのバンパープレートをオンにすると、バー、プレート図、3Dフィギュアのプレートがすべて同じ大きさのオリンピックカラーになり、重いほど厚く表示されます。",  "wn.c.hrSmooth.title": "心拍数のラインがなめらかに",
   "wn.c.hrSmooth.body":
     "3Dフィギュアの横の心拍数ラインが測定値の間をなめらかにつなぐようになり、1秒ごとにカクつかずリアルタイムで動きます。",
   "wn.c.lifetimePro.title": "ウェブの買い切り Pro",
@@ -1592,6 +1619,9 @@ export const ja: Partial<Record<Key, Message>> = {
     "Wear OSウォッチの今日のワークアウトが画面より長いとき、スクロールするとバーが出て、下に続きがあることがわかります。",
   "wn.c.demoViews.title": "フィギュアの視点ボタンが再び使えるように",
   "wn.c.demoViews.body": "3Dフィギュアの下にある軌道・正面・3/4・横をタップすると、また向きが変わります。",
+  "wn.c.demoFlicker.title": "3Dフィギュアがちらつかなくなりました",
+  "wn.c.demoFlicker.body":
+    "一部のAndroidスマートフォンで、ワークアウト画面の種目フィギュアが消えたり白く点滅したりしていました。今は表示されたままです。",
   "wn.c.demoGrips.title": "3Dフィギュアの握り方",
   "wn.c.demoGrips.body":
     "フィギュアのダンベルとケトルベルが実際の握り方どおりになりました。ロウとハンマーカールは手のひらを内向き、リアデルトフライは順手、Tレイズは親指を上に。マシンのライイングレッグカールとバンドチェストプレスも正しいセットアップで表示されます。",
@@ -1852,7 +1882,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.pushNotify.title": "Notificações push mais claras",
   "wn.c.pushNotify.body":
     "Lembretes de treino e alertas de Amigos passam a ter um título curto e frases amigáveis que alternam, para ler o ecrã de bloqueio de relance.",
-  "wn.c.hrSmooth.title": "Linha de frequência cardíaca suave",
+  "wn.c.bumperPlates.title": "Anilhas bumper",
+  "wn.c.bumperPlates.body":
+    "Ative Anilhas bumper para a sua academia em Academias e equipamentos: na barra, no desenho das anilhas e na figura 3D, as anilhas ficam todas do mesmo tamanho nas cores olímpicas, mais grossas conforme o peso.",  "wn.c.hrSmooth.title": "Linha de frequência cardíaca suave",
   "wn.c.hrSmooth.body":
     "A linha de frequência cardíaca ao lado da figura 3D agora desliza entre as leituras, então se move em tempo real em vez de pular a cada segundo.",
   "wn.c.lifetimePro.title": "Pro vitalício na web",
@@ -1890,6 +1922,9 @@ export const pt: Partial<Record<Key, Message>> = {
     "Quando o treino de hoje no seu relógio Wear OS é mais alto que a tela, uma barra aparece ao rolar para você ver que há mais abaixo.",
   "wn.c.demoViews.title": "Os botões de visão da figura voltaram a funcionar",
   "wn.c.demoViews.body": "Órbita, Frente, 3/4 e Lado abaixo da figura 3D voltam a girá-la quando você toca neles.",
+  "wn.c.demoFlicker.title": "A figura 3D fica estável",
+  "wn.c.demoFlicker.body":
+    "Em alguns celulares Android, a figura do exercício na tela de treino piscava em branco ou sumia. Agora ela fica na tela.",
   "wn.c.demoGrips.title": "Pegadas da figura 3D",
   "wn.c.demoGrips.body":
     "Halteres e kettlebells na figura agora ficam do jeito que você segura: palmas para dentro nas remadas e roscas martelo, pegada pronada no crucifixo inverso, polegares para cima na elevação em T. A mesa flexora na máquina e o supino com elástico mostram a posição certa.",
@@ -2156,7 +2191,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.pushNotify.title": "더 읽기 쉬운 푸시 알림",
   "wn.c.pushNotify.body":
     "운동 알림과 친구 알림에 짧은 제목이 붙고, 친근한 문구가 세 가지씩 돌아가며 바뀌어 잠금 화면을 한눈에 볼 수 있어요.",
-  "wn.c.hrSmooth.title": "부드러운 심박수 그래프",
+  "wn.c.bumperPlates.title": "범퍼 플레이트",
+  "wn.c.bumperPlates.body":
+    "헬스장 및 장비에서 범퍼 플레이트를 켜면 바, 원판 그림, 3D 모델의 원판이 모두 같은 크기의 올림픽 색상으로 보이고, 무거울수록 두꺼워져요.",  "wn.c.hrSmooth.title": "부드러운 심박수 그래프",
   "wn.c.hrSmooth.body": "3D 피규어 옆의 심박수 선이 이제 측정값 사이를 부드럽게 이어 가므로 1초마다 끊기지 않고 실시간으로 움직입니다.",
   "wn.c.lifetimePro.title": "웹에서 평생 Pro",
   "wn.c.lifetimePro.body":
@@ -2192,6 +2229,8 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.wearScrollbar.body": "Wear OS 워치의 오늘 운동이 화면보다 길면, 스크롤할 때 막대가 나타나 아래에 더 있다는 걸 알 수 있어요.",
   "wn.c.demoViews.title": "피규어 시점 버튼이 다시 작동해요",
   "wn.c.demoViews.body": "3D 피규어 아래의 궤도, 정면, 3/4, 측면을 탭하면 다시 방향이 바뀌어요.",
+  "wn.c.demoFlicker.title": "3D 피규어가 더 이상 깜빡이지 않아요",
+  "wn.c.demoFlicker.body": "일부 Android 휴대폰에서 운동 화면의 피규어가 사라지거나 하얗게 깜빡였어요. 이제 화면에 그대로 보여요.",
   "wn.c.demoGrips.title": "3D 피규어의 그립",
   "wn.c.demoGrips.body":
     "피규어의 덤벨과 케틀벨이 실제로 잡는 방식대로 보입니다. 로우와 해머 컬은 손바닥이 안쪽, 리어 델트 플라이는 오버핸드, T 레이즈는 엄지가 위로. 머신 라잉 레그 컬과 밴드 체스트 프레스도 올바른 자세로 보입니다.",
@@ -2444,7 +2483,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.pushNotify.title": "Jaśniejsze powiadomienia push",
   "wn.c.pushNotify.body":
     "Przypomnienia o treningu i alerty od znajomych mają krótki tytuł i kilka przyjaznych wersji tekstu, więc ekran blokady czytasz od razu.",
-  "wn.c.hrSmooth.title": "Płynna linia tętna",
+  "wn.c.bumperPlates.title": "Talerze bumperowe",
+  "wn.c.bumperPlates.body":
+    "Włącz Talerze bumperowe dla swojej siłowni w Siłownie i sprzęt, a talerze na sztandze, na rysunku i na figurze 3D będą tej samej wielkości w kolorach olimpijskich, grubsze, im więcej ważą.",  "wn.c.hrSmooth.title": "Płynna linia tętna",
   "wn.c.hrSmooth.body":
     "Linia tętna obok figury 3D płynnie przechodzi teraz między odczytami, więc porusza się na żywo zamiast skakać co sekundę.",
   "wn.c.lifetimePro.title": "Dożywotnie Pro w sieci",
@@ -2482,6 +2523,9 @@ export const pl: Partial<Record<Key, Message>> = {
     "Gdy dzisiejszy trening na zegarku Wear OS jest wyższy niż ekran, podczas przewijania pojawia się pasek, żeby było widać, że poniżej jest więcej.",
   "wn.c.demoViews.title": "Przyciski widoku postaci znów działają",
   "wn.c.demoViews.body": "Orbita, Przód, 3/4 i Bok pod postacią 3D znów ją obracają po dotknięciu.",
+  "wn.c.demoFlicker.title": "Postać 3D już nie miga",
+  "wn.c.demoFlicker.body":
+    "Na niektórych telefonach z Androidem postać ćwiczenia na ekranie treningu znikała lub migała na biało. Teraz zostaje na ekranie.",
   "wn.c.demoGrips.title": "Chwyty postaci 3D",
   "wn.c.demoGrips.body":
     "Hantle i kettlebelle w postaci są teraz trzymane tak jak przez ciebie: dłonie do środka przy wiosłowaniu i uginaniu młotkowym, nachwyt przy odwrotnych rozpiętkach, kciuki w górę przy unoszeniu w T. Uginanie nóg leżąc na maszynie i wyciskanie z gumą pokazują właściwe ustawienie.",
@@ -2747,7 +2791,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.pushNotify.title": "Daha net push bildirimleri",
   "wn.c.pushNotify.body":
     "Antrenman hatırlatmaları ve Arkadaş uyarıları artık kısa bir başlık ve dönen dostça metinler gösteriyor; kilit ekranını bir bakışta okuyabilirsin.",
-  "wn.c.hrSmooth.title": "Akıcı nabız çizgisi",
+  "wn.c.bumperPlates.title": "Bumper plakalar",
+  "wn.c.bumperPlates.body":
+    "Salonlar ve ekipman bölümünde salonun için Bumper plakaları aç; çubuktaki, plaka çizimindeki ve 3D figürdeki plakaların hepsi olimpik renklerde aynı boyda olur, ağırlaştıkça kalınlaşır.",  "wn.c.hrSmooth.title": "Akıcı nabız çizgisi",
   "wn.c.hrSmooth.body":
     "3D figürün yanındaki nabız çizgisi artık ölçümler arasında akıcı şekilde ilerliyor; her saniye sıçramak yerine gerçek zamanlı hareket ediyor.",
   "wn.c.lifetimePro.title": "Web’de ömür boyu Pro",
@@ -2785,6 +2831,9 @@ export const tr: Partial<Record<Key, Message>> = {
     "Wear OS saatindeki bugünün antrenmanı ekrandan uzunsa, kaydırırken bir çubuk çıkar; altında daha fazlası olduğunu görürsün.",
   "wn.c.demoViews.title": "Figürün görünüm düğmeleri yeniden çalışıyor",
   "wn.c.demoViews.body": "3B figürün altındaki Yörünge, Ön, 3/4 ve Yan düğmelerine dokununca figür yeniden dönüyor.",
+  "wn.c.demoFlicker.title": "3B figür artık titremiyor",
+  "wn.c.demoFlicker.body":
+    "Bazı Android telefonlarda antrenman ekranındaki egzersiz figürü kayboluyor ya da beyaz yanıp sönüyordu. Artık ekranda kalıyor.",
   "wn.c.demoGrips.title": "3D figürde tutuşlar",
   "wn.c.demoGrips.body":
     "Figürdeki dambıl ve kettlebell'ler artık senin tuttuğun gibi duruyor: row ve hammer curl'de avuç içleri içe dönük, arka omuz açışında üstten tutuş, T kaldırışta başparmaklar yukarı. Makinede yüzüstü leg curl ve lastikle göğüs presi doğru kurulumla gösteriliyor.",
