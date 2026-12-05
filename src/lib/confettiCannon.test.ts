@@ -14,7 +14,7 @@ describe("confetti", () => {
     await confetti();
     await confetti(true);
     expect(create).toHaveBeenCalledTimes(1);
-    expect(create.mock.calls[0]![1]).toMatchObject({ useWorker: false, resize: true });
+    expect(create).toHaveBeenCalledWith(undefined, expect.objectContaining({ useWorker: false, resize: true }));
     const cannon = create.mock.results[0]!.value as ReturnType<typeof vi.fn>;
     expect(cannon).toHaveBeenCalled();
   });
