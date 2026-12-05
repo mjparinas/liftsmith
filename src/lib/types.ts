@@ -268,7 +268,7 @@ export interface Profile {
    */
   pro?: {
     offeredAt: number;
-    plan?: "annual" | "monthly";
+    plan?: "annual" | "monthly" | "lifetime";
     trialStartedAt?: number;
     trialDays?: number;
     declinedAt?: number;
@@ -429,6 +429,11 @@ export interface Profile {
   delight?: DelightPrefs;
   /** Saved routines, newest first (routines.ts). */
   routines?: Routine[];
+  /**
+   * Official Plans the lifter liked (`officialPlans/`). Liked ids float to the top of `#/plans`.
+   * Synced with the profile.
+   */
+  likedPlans?: string[];
   /**
    * Connected apps (connections.ts): whether finished workouts go to Strava once it's connected (missing
    * means yes).

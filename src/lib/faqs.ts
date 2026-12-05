@@ -5,7 +5,7 @@ import { BRAND } from "./brand";
 import { REPLY_TIME } from "./contact";
 import { FLAGS } from "./flags";
 import { CONTACT_EMAIL } from "./site";
-import { PRICES } from "./trial";
+import { LIFETIME_PRICE, PRICES } from "./trial";
 
 const TRIAL_DAYS = FLAGS.trialDays.default;
 const name = BRAND.name;
@@ -129,23 +129,27 @@ export const HELP: HelpTopic[] = [
     faqs: [
       {
         q: "What does Pro cost?",
-        a: `${PRICES.monthly.price} a month or ${PRICES.annual.price} a year (${PRICES.annual.note?.toLowerCase()}), in US dollars. The store shows the price in your own currency before you pay.`,
+        a: `${PRICES.monthly.price} a month or ${PRICES.annual.price} a year (${PRICES.annual.note?.toLowerCase()}), in US dollars. On the website you can also buy personal Pro once for ${LIFETIME_PRICE.price}: Pro for the life of the Liftsmith service, not a Coach plan. The store shows the price in your own currency before you pay.`,
+      },
+      {
+        q: "What does lifetime Pro mean?",
+        a: `Lifetime is personal Pro for as long as Liftsmith offers Pro — not a promise the service runs forever, and not Coach. Your workouts and a free export stay yours on the free plan even if Pro or the service ends. Buy it on the website (${LIFETIME_PRICE.price} once). If you have an open subscription, cancel it after you buy so you aren't billed twice.`,
       },
       {
         q: "How does the free trial work?",
-        a: `Eligible lifters can try Pro free for ${TRIAL_DAYS} days. On the web, you'll need an account and a card. To avoid a charge, cancel before the trial ends in Manage subscription in the web app, or in the store where you signed up. Otherwise, the plan you picked starts when the trial ends.`,
+        a: `Eligible lifters can try Pro free for ${TRIAL_DAYS} days on a monthly or yearly plan. Lifetime has no trial. On the web, you'll need an account and a card. To avoid a charge, cancel before the trial ends in Manage subscription in the web app, or in the store where you signed up. Otherwise, the plan you picked starts when the trial ends.`,
       },
       {
         q: "Can my family share Pro?",
-        a: "Yes, on the annual plan, through Google Play's or Apple's own family sharing. The monthly plan is for one person.",
+        a: "Yes, on the annual plan, through Google Play's or Apple's own family sharing. The monthly plan and lifetime are for one person.",
       },
       {
         q: "How do I get a refund?",
-        a: "If you paid on the web, contact us to request a refund. For store purchases, use Google Play's order history or Apple's Report a Problem page.",
+        a: "If you paid on the web (subscription or lifetime), contact us to request a refund. A full refund of lifetime removes Pro from that account. For store purchases, use Google Play's order history or Apple's Report a Problem page.",
       },
       {
         q: "I bought Pro but it isn't showing.",
-        a: "Open Settings › Liftsmith Pro and tap Restore purchases, signed in to the same Google or Apple account you paid with. If it still doesn't show, write to us with the store's order number.",
+        a: "Open Settings › Liftsmith Pro and tap Restore purchases, signed in to the same Google or Apple account you paid with (or your Liftsmith account on the web). If it still doesn't show, write to us with the store's order number or your Stripe receipt.",
       },
     ],
   },

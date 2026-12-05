@@ -1214,6 +1214,31 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Quando l’obiettivo di questa settimana non è più raggiungibile, Oggi ti dice che la prossima settimana può ancora recuperarla.",
   },
+  "chat-gifs": {
+    title: "Invia una GIF in chat",
+    intro: "La chat con il coach e la chat del club hanno ora un cassetto GIF con Giphy, per reagire senza scrivere.",
+    points: [
+      "Nella chat con il coach, apri il pulsante sorriso e tocca GIF accanto a Emoji e Sticker.",
+      "Nella Chat di un club, tocca il pulsante immagine accanto al riquadro del messaggio.",
+      "Cerca o scegli una GIF di tendenza; un tocco la invia. Compaiono solo GIF classificate G o PG.",
+      "Chiunque nel thread può inviarne una — coach, clienti e membri del club.",
+    ],
+    dyk: "Le GIF sono salvate come messaggio strutturato, non come link, così il filtro senza link della chat del club resta valido.",
+  },
+
+  "coach-voice-messages": {
+    title: "Invia un messaggio vocale al tuo coach",
+    intro:
+      "La chat con il coach ora ha un microfono accanto a Invia: tieni premuto per registrare, rilascia per inviare, fino a un minuto.",
+    points: [
+      "Apri la chat con il coach o un cliente e tieni premuto il microfono.",
+      "Rilascia per inviare; tocca Annulla durante la registrazione per scartarla.",
+      "Tocca play su una bolla vocale per ascoltare. I clip restano tra voi due.",
+      "La chat del club e della squadra restano testo per ora.",
+    ],
+    dyk: "I clip vocali usano lo stesso archivio privato dei video di forma, mai un link pubblico.",
+  },
+
   "keep-it-simple": {
     title: "Meno gioco in schermo? Tienilo semplice",
     intro: "Puoi nascondere XP, missioni, lega, casse e stagioni da Oggi e Fatto senza perdere ciò che hai già guadagnato.",
@@ -1235,5 +1260,52 @@ export const emails: Record<string, Words> = {
       "Registra serie resta un tap. Niente di nuovo durante una serie: i numeri successivi sono pronti a fine recupero.",
     ],
     dyk: "Se hai già spostato il peso da solo e hai chiuso le rip., quel peso resta. Un mancato duro alleggerisce comunque le serie successive.",
+  },
+  "forge-score": {
+    title: "Il tuo Forge Score, un numero da citare",
+    intro:
+      "Progressi mette in evidenza il Forge Score: quanto sei forte per la tua taglia, con gli stessi massimali stimati del resto dell’app.",
+    points: [
+      "Il Forge Score va da 0 a 100. Cinquanta è un intermedio tipico del tuo peso corporeo.",
+      "Sotto il numero, Alza indica l’esercizio che frena il punteggio. Toccalo per aprirlo.",
+      "Condividi il numero con il piccolo pulsante accanto alla fascia, con il tuo invito sulla card.",
+      "Le barre per muscolo e i gemelli di forza restano gratis, e il punteggio usa l’ultima pesata come DOTS.",
+    ],
+    dyk: "La correzione per età del Forge Score è sulla stessa card: attivala quando l’anno di nascita è in I tuoi dati.",
+  },
+  "official-plans": {
+    title: "Two hundred plans, ranked for you",
+    intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",
+    points: [
+      "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
+      "Search by words like PPL, glutes or full body. Sort For you, Popular or New, and turn on Fits my gym.",
+      "Each card says who it is best for. Tap the star to like a plan; liked ones always float to the top.",
+      "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
+    ],
+    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
+  },
+  "lifetime-pro": {
+    title: "Pro per la durata del servizio",
+    intro:
+      "Sul sito Liftsmith puoi comprare il Pro personale una volta. Dura finché offriamo Pro, e i tuoi allenamenti restano esportabili sul piano gratis.",
+    points: [
+      "Apri Liftsmith Pro sul web e scegli A vita. È solo Pro personale — non un piano Coach.",
+      "Paghi una volta. Niente si rinnova. Dopo l’acquisto annulla eventuali abbonamenti mensili o annuali aperti per non pagare due volte.",
+      "Lo formuliamo come Pro per la durata del servizio, non proprietà eterna: se il servizio chiude, il diario gratis e l’esportazione restano tuoi.",
+      "Gli acquisti a vita su Play e App Store arriveranno dopo; finché non ci sono, compra sul sito da connesso.",
+    ],
+    dyk: "A vita non include Coach né Coach Plus. Quelli restano abbonamenti mensili o annuali.",
+  },
+  "ai-assistant": {
+    title: "Chiedi al tuo assistente IA del tuo allenamento",
+    intro:
+      "Collega il tuo assistente IA al tuo account Liftsmith e potrà rispondere alle domande sui tuoi allenamenti con gli stessi numeri dell’app.",
+    points: [
+      "Chiedi com’è andato un esercizio questo mese, qual è l’allenamento di oggi e perché, o quali muscoli sono indietro con le serie questa settimana.",
+      "Può solo leggere. Niente di ciò che fa cambia i tuoi allenamenti, il tuo piano o le tue impostazioni.",
+      "Scegli tu cosa vede: di base il tuo allenamento, e grasso corporeo, recupero o infortuni solo se li attivi. Ciclo, foto, cibo e messaggi non vengono mai condivisi.",
+      "Aggiungi Liftsmith nel tuo assistente, accedi e tocca Consenti. Impostazioni › App collegate mostra ogni assistente e quando ha letto l’ultima volta, e Scollega lo chiude.",
+    ],
+    dyk: "Il tuo assistente può anche spiegarti meglio una nota del coach o una settimana di scarico, con i tuoi numeri.",
   },
 };

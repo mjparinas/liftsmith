@@ -312,13 +312,18 @@ export const pl: SiteText = {
   pricing: {
     title: "Cennik {name}: plan darmowy, Pro od {perMonth} miesięcznie",
     description:
-      "{name} na start jest darmowy i nigdy nie ma reklam. Pro kosztuje {monthly} miesięcznie lub {annual} rocznie, z {days}-dniowym darmowym okresem próbnym i udostępnianiem rodzinie w planie rocznym.",
+      "{name} na start jest darmowy i nigdy nie ma reklam. Pro kosztuje {monthly} miesięcznie lub {annual} rocznie, z {days}-dniowym darmowym okresem próbnym i udostępnianiem rodzinie w planie rocznym, albo {lifetime} raz za osobiste Pro na czas działania usługi.",
     h1: "Cennik",
     intro: "Zapisuj treningi za darmo. Z Pro każdy trening dopasowuje się do Ciebie. Oba plany są bez reklam.",
     freeAdaptive: "Jeden trening adaptacyjny tygodniowo, bez konta i karty.",
     savings: "Oszczędzasz {discount} względem planu miesięcznego",
     webTrial:
       "Do okresu próbnego w przeglądarce potrzebujesz konta i karty. Jeśli przysługuje Ci okres próbny i anulujesz go przed końcem, nie poniesiesz kosztów.",
+    lifetimeTitle: "Dożywotni",
+    lifetimeOnce: "raz",
+    lifetimeNote:
+      "Osobiste Pro na czas działania usługi {name} — to nie plan Coach. Twoje treningi i darmowy eksport zostają twoje, jeśli usługa się skończy. Sprzedawane na stronie.",
+    lifetimeCta: "Kup dożywotni w sieci",
     proof: "Zobacz, co dostosowuje Pro",
     proofCaption: "Trenuj z planem dopasowanym do sprzętu, dostępnego czasu i regeneracji.",
     coachesJump: "Dla trenerów",
@@ -379,23 +384,27 @@ export const pl: SiteText = {
   billing: [
     {
       q: "Ile kosztuje Pro?",
-      a: "6,99 USD miesięcznie lub 39,99 USD rocznie (około 3,33 USD miesięcznie), w dolarach amerykańskich. Sklep pokazuje cenę w twojej walucie, zanim zapłacisz.",
+      a: "{monthly} miesięcznie lub {annual} rocznie (około {perMonth} miesięcznie), w dolarach amerykańskich. Na stronie możesz też kupić osobiste Pro raz za {lifetime}: Pro na czas usługi, nie plan Coach. Sklep pokazuje cenę w twojej walucie przed płatnością.",
     },
     {
-      q: "Jak działa darmowy okres próbny?",
-      a: "Jeśli przysługuje Ci okres próbny, możesz wypróbować Pro za darmo przez {days} dni. W przeglądarce potrzebujesz konta i karty. Anuluj przed końcem okresu próbnego w sekcji Zarządzaj subskrypcją w aplikacji webowej lub w sklepie, w którym kupiono subskrypcję. W przeciwnym razie zapłacisz za wybrany plan.",
+      q: "Co oznacza dożywotnie Pro?",
+      a: "Dożywotni to osobiste Pro, dopóki {name} oferuje Pro — to nie obietnica, że usługa będzie działać wiecznie, i to nie Coach. Twoje treningi i darmowy eksport zostają twoje na darmowym planie. Kup na stronie ({lifetime} raz). Jeśli masz otwartą subskrypcję, anuluj ją po zakupie, żeby nie płacić dwa razy.",
     },
     {
-      q: "Czy moja rodzina może korzystać z Pro?",
-      a: "Tak, w planie rocznym, przez udostępnianie rodzinie w Google Play lub Apple. Plan miesięczny jest dla jednej osoby.",
+      q: "Jak działa bezpłatny okres próbny?",
+      a: "Jeśli się kwalifikujesz, możesz wypróbować Pro za darmo przez {days} dni na planie miesięcznym lub rocznym. Dożywotni nie ma okresu próbnego. W sieci potrzebujesz konta i karty. Anuluj przed końcem okresu próbnego w Zarządzaj subskrypcją w aplikacji web lub w sklepie, w którym się zapisałeś. W przeciwnym razie zaczyna się wybrany plan.",
     },
     {
-      q: "Jak dostać zwrot pieniędzy?",
-      a: "Jeśli płatność była w przeglądarce, napisz do nas w sprawie zwrotu. W przypadku zakupu w sklepie skorzystaj z historii zamówień Google Play lub strony «Zgłoś problem» Apple.",
+      q: "Czy rodzina może dzielić Pro?",
+      a: "Tak, na planie rocznym przez udostępnianie rodzinne Google Play lub Apple. Miesięczny i dożywotni są dla jednej osoby.",
     },
     {
-      q: "Kupiłem Pro, ale go nie widać.",
-      a: "Otwórz Ustawienia › Liftsmith Pro i dotknij Przywróć zakupy, będąc zalogowanym na to samo konto Google lub Apple, z którego płaciłeś. Jeśli nadal go nie widać, napisz do nas z numerem zamówienia ze sklepu.",
+      q: "Jak dostać zwrot?",
+      a: "Jeśli płaciłeś w sieci (subskrypcja lub dożywotni), napisz do nas o zwrot. Pełny zwrot dożywotniego usuwa Pro z tego konta. Przy zakupach w sklepie użyj historii zamówień Google Play lub Zgłoś problem Apple.",
+    },
+    {
+      q: "Kupiłem Pro, ale się nie pokazuje.",
+      a: "Otwórz Ustawienia › {name} Pro i stuknij Przywróć zakupy, na tym samym koncie Google lub Apple (albo koncie {name} w sieci). Jeśli nadal nie widać, napisz z numerem zamówienia ze sklepu lub potwierdzeniem Stripe.",
     },
   ],
   plans: {

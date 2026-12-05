@@ -1210,6 +1210,31 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Bu haftanın hedefi elden kaçınca Bugün ekranı, gelecek haftanın onu hâlâ geri kazandırabileceğini söyler.",
   },
+  "chat-gifs": {
+    title: "Sohbette GIF gönder",
+    intro: "Antrenör sohbeti ve kulüp sohbetinde artık Giphy ile GIF tepsisi var; yazmadan tepki verebilirsin.",
+    points: [
+      "Antrenör sohbetinde gülümseme düğmesini açıp Emoji ve Çıkartmaların yanındaki GIF'lere dokun.",
+      "Bir kulübün Sohbetinde, mesaj kutusunun yanındaki görsel düğmesine dokun.",
+      "Ara veya trend bir GIF seç; bir dokunuş gönderir. Yalnızca G veya PG sınıflı GIF'ler görünür.",
+      "Konuşmadaki herkes gönderebilir — antrenörler, danışanlar ve kulüp üyeleri.",
+    ],
+    dyk: "GIF'ler bağlantı değil yapılandırılmış mesaj olarak saklanır, böylece kulüp sohbetinin bağlantı yasağı filtresi geçerli kalır.",
+  },
+
+  "coach-voice-messages": {
+    title: "Antrenörüne sesli mesaj gönder",
+    intro:
+      "Antrenör sohbetinde Gönder'in yanında artık bir mikrofon var: kaydetmek için basılı tut, göndermek için bırak, en fazla bir dakika.",
+    points: [
+      "Antrenörün veya bir danışanın sohbetini aç ve mikrofon düğmesini basılı tut.",
+      "Göndermek için bırak; kayıt sırasında İptal'e dokunarak sil.",
+      "Dinlemek için ses balonundaki oynata dokun. Klipler ikiniz arasında kalır.",
+      "Kulüp ve takım sohbeti şimdilik metin olarak kalıyor.",
+    ],
+    dyk: "Ses klipleri form videolarıyla aynı özel depolamayı kullanır, asla genel bir bağlantı olmaz.",
+  },
+
   "keep-it-simple": {
     title: "Ekranda daha az oyun? Basit tut",
     intro: "Bugün ve Bitti’den XP, görevler, lig, sandıklar ve sezonları gizleyebilirsin; kazandıklarını kaybetmezsin.",
@@ -1231,5 +1256,50 @@ export const emails: Record<string, Words> = {
       "Seti kaydet hâlâ bir dokunuş. Set sırasında yeni bir şey yok — dinlenme bitince sonraki sayılar hazır.",
     ],
     dyk: "Ağırlığı kendin oynatıp tekrarları tuttuysan o ağırlık kalır. Sert bir kaçırma yine sonraki setleri hafifletir.",
+  },
+  "forge-score": {
+    title: "Forge Score’un, alıntılanacak tek sayı",
+    intro: "İlerleme artık Forge Score’u öne çıkarıyor: boyutuna göre gücün, uygulamanın geri kalanıyla aynı tahmini maksimumlardan.",
+    points: [
+      "Forge Score 0 ile 100 arası. Elli, vücut ağırlığındaki tipik orta seviye sporcudur.",
+      "Sayının altında Geliştir, puanı geri çeken hareketi adlandırır. Açmak için dokun.",
+      "Bantın yanındaki küçük paylaş düğmesiyle sayıyı paylaş; kartta davetin olur.",
+      "Kas çubukları ve güç ikizleri ücretsiz kalır; puan, DOTS gibi son tartımını kullanır.",
+    ],
+    dyk: "Forge Score yaş ayarı aynı kartta: doğum yılın Senin verilerin’de olunca aç.",
+  },
+  "official-plans": {
+    title: "Two hundred plans, ranked for you",
+    intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",
+    points: [
+      "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
+      "Search by words like PPL, glutes or full body. Sort For you, Popular or New, and turn on Fits my gym.",
+      "Each card says who it is best for. Tap the star to like a plan; liked ones always float to the top.",
+      "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
+    ],
+    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
+  },
+  "lifetime-pro": {
+    title: "Hizmet sürdükçe Pro",
+    intro:
+      "Liftsmith sitesinde kişisel Pro’yu bir kez satın alabilirsiniz. Pro sunduğumuz sürece sürer ve antrenmanlarınız ücretsiz planda dışa aktarılabilir kalır.",
+    points: [
+      "Web’de Liftsmith Pro’yu açıp Ömür boyu’yu seçin. Yalnızca kişisel Pro’dur — Coach planı değil.",
+      "Bir kez ödersiniz. Yenilenmez. İki kez ödememek için satın aldıktan sonra açık aylık veya yıllık abonelikleri iptal edin.",
+      "Sonsuza dek sahiplik değil, hizmet sürdükçe Pro diye yazarız: hizmet kapanırsa ücretsiz kayıt ve dışa aktarma sizin kalır.",
+      "Play ve App Store ömür boyu alışlar sonra gelir; o zamana kadar sitede oturum açıp satın alın.",
+    ],
+    dyk: "Ömür boyu Coach veya Coach Plus içermez. Bunlar aylık veya yıllık abonelik olarak kalır.",
+  },
+  "ai-assistant": {
+    title: "Antrenmanını yapay zekâ asistanına sor",
+    intro: "Kendi yapay zekâ asistanını Liftsmith hesabına bağla; antrenmanlarınla ilgili soruları uygulamayla aynı sayılarla yanıtlasın.",
+    points: [
+      "Bir hareketin bu ay nasıl gittiğini, bugünkü antrenmanı ve nedenini ya da bu hafta hangi kasların seti eksik olduğunu sor.",
+      "Yalnızca okuyabilir. Yaptığı hiçbir şey antrenmanlarını, planını ya da ayarlarını değiştirmez.",
+      "Neyi göreceğini sen seçersin: varsayılan olarak antrenmanın; vücut yağı, toparlanma ya da sakatlıklar yalnızca sen açarsan. Döngü kayıtları, fotoğraflar, beslenme ve mesajlar asla paylaşılmaz.",
+      "Asistanında Liftsmith'i ekle, giriş yap ve İzin ver'e dokun. Ayarlar › Bağlı uygulamalar her asistanı ve en son ne zaman okuduğunu gösterir; Bağlantıyı kes ile bağlantıyı bitirirsin.",
+    ],
+    dyk: "Asistanın bir koç notunu ya da deload haftasını da kendi sayılarınla daha ayrıntılı açıklayabilir.",
   },
 };

@@ -56,6 +56,11 @@ export function socialError(e: unknown): string {
     "caption.words": "friends.err.words",
     "message.link": "friends.err.link",
     "message.words": "friends.err.words",
+    "message.empty": "friends.err.failed",
+    "gif.off": "chat.gifOff",
+    "gif.rated": "chat.gifRated",
+    "gif.bad": "chat.gifFailed",
+    "gif.gone": "chat.gifFailed",
     "crew.link": "friends.err.link",
     "crew.words": "friends.err.words",
     "crew.when": "crew.err.when",
@@ -278,7 +283,7 @@ export function profileChanges(
   p: SocialProfile,
   avatar: string,
   lifts: readonly ShowcaseLift[],
-  stats: { level: number; streak: number } | null = null,
+  stats: { level: number; streak: number; forgeScore: number | null } | null = null,
   title: string | null = null,
 ): Record<string, unknown> | null {
   const out: Record<string, unknown> = {};
@@ -287,6 +292,9 @@ export function profileChanges(
   if (!sameLifts(p.lifts, lifts)) out.lifts = lifts;
   if (stats && stats.level !== (p.level ?? 0)) out.level = stats.level;
   if (stats && stats.streak !== (p.streak ?? 0)) out.streak = stats.streak;
+  // −1 on the server means none / hidden; only send while the lifter opted in.
+  const wantForge = p.showForge && stats?.forgeScore !== null && stats?.forgeScore !== undefined ? stats.forgeScore : -1;
+  if (wantForge !== (p.forgeScore ?? -1)) out.forgeScore = wantForge;
   return Object.keys(out).length ? out : null;
 }
 

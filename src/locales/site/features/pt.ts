@@ -296,8 +296,13 @@ export const pt: FeaturesText = {
     },
     bests: {
       name: "Recordes pessoais e histórico",
-      body: "Cada recorde, 1RM estimado, pontuação de força e treino passado, sem limite de histórico.",
+      body: "Cada recorde, máximo estimado, Forge Score e treino passado, sem limite de histórico.",
     },
+    "forge-score": {
+      name: "Forge Score",
+      body: "Um número de força relativa a partir dos teus máximos estimados (50 é típico para o teu tamanho), uma linha Melhora para o exercício em atraso e um cartão para partilhar.",
+    },
+
     "calendar-history": {
       name: "Calendário de treinos",
       body: "Um calendário mensal dos treinos passados em Progresso, com o nome de cada dia.",
@@ -401,6 +406,12 @@ export const pt: FeaturesText = {
       body: "Busque rotinas que outras pessoas publicaram por objetivo, palavras e o que a sua academia tem, salve uma com um toque e avalie com estrelas. Publique a sua pelo editor, com ou sem seu nome, e ela ganha uma página própria no site. Só os exercícios e as séries são publicados, nunca suas cargas ou anotações.",
       note: "Publicar exige uma conta e 18 anos. Qualquer pessoa pode navegar.",
     },
+    "official-plans": {
+      name: "Biblioteca de planos oficiais",
+      body: "Cerca de duzentos treinos e programas de várias semanas da Liftsmith: pesquise, curta (ficam no topo) e salve. Ordenados pela sua experiência, objetivo e preferências. Uma prateleira grátis para começar; o resto é Pro.",
+      proPart: "O Pro libera o catálogo completo além dos planos grátis.",
+      note: "Os programas fixos clássicos com progressão própria continuam grátis em Programas clássicos.",
+    },
     "thirty-day": {
       name: "Desafios de 30 dias",
       body: "Doze desafios de 30 dias, de agachamento, flexão e prancha a barra fixa e burpee, cada um em três níveis: um exercício por dia, um pouco mais a cada dia, com um descanso a cada quatro dias. Hoje mostra o número do dia com um Feito de um toque, e um dia perdido espera por você. Cada desafio tem uma página no site com um calendário para imprimir.",
@@ -498,6 +509,18 @@ export const pt: FeaturesText = {
       body: "Converse com seu clube entre os treinos, marque um horário e um lugar para treinar junto e veja quem vai. Quem vai recebe um lembrete uma hora antes, e ao postar seu treino depois você aparece como quem treinou, com os amigos que treinaram com você marcados.",
       note: "Para maiores de 18 anos. As notificações são no Android e no iPhone; o app web mostra as mensagens novas enquanto o chat está aberto.",
     },
+    "chat-gifs": {
+      name: "GIFs no chat",
+      body: "Pesquise no Giphy e envie um GIF no chat com o coach ou no chat do clube. Quem estiver no fio pode enviar; só aparecem GIFs classificados G ou PG.",
+      note: "O chat do clube é para maiores de 18. O chat com o coach funciona para coaches e clientes ligados, inclusive equipas escolares.",
+    },
+    "coach-voice-messages": {
+      name: "Mensagens de voz no chat com o coach",
+      body: "Segure o microfone ao lado de Enviar para gravar uma mensagem de voz curta para o coach ou cliente, até um minuto. Solte para enviar; toque em reproduzir no fio para ouvir. O chat do clube e da equipa continua só texto por agora.",
+      proPart: "Ser cliente é grátis; treinar clientes é Pro.",
+      note: "É preciso o microfone. Os clips de voz ficam entre si e esse coach ou cliente ligado.",
+    },
+
     "campus-clubs": {
       name: "Pro para quem lidera um clube ativo",
       body: "Lidere um clube em que 5 ou mais membros, você incluído, terminem cada um um treino nos últimos 14 dias, e o Pro fica grátis para você enquanto isso continuar.",
@@ -745,6 +768,11 @@ export const pt: FeaturesText = {
       name: "Conexões com serviços de fitness",
       body: "O Oura envia sono, VFC, frequência cardíaca em repouso e passos, com uma conta grátis. Estamos analisando Strava, WHOOP, Withings, Polar e Concept2.",
     },
+    "ai-assistant": {
+      name: "Conecte um assistente de IA",
+      body: "Conecte o Claude ou outro assistente de IA à sua conta e pergunte sobre seu treino: como foi seu supino neste mês, o treino de hoje e o porquê, quais músculos estão com poucas séries nesta semana. Ele só pode ler, nunca muda nada e recebe os mesmos números do app. Você escolhe se ele também vê gordura corporal, recuperação ou lesões, e desconecta quando quiser em Ajustes › Apps conectados.",
+      note: "Você adiciona o Liftsmith no seu assistente e autoriza no site do Liftsmith. Precisa de uma conta; não é para menores de 18 anos.",
+    },
     "health-save": {
       name: "Treinos salvos no seu app de saúde",
       body: "Cada treino concluído é salvo no Health Connect ou no Apple Saúde como treino de força, com calorias e frequência cardíaca.",
@@ -912,6 +940,7 @@ export const pt: FeaturesText = {
     bluetooth: "Equipamentos Bluetooth (Labs)",
     services: "Serviços de fitness (precisa de conta grátis)",
     music: "Música e caixas de som",
+    ai: "Assistentes de IA",
     other: "Calendários e outros apps",
   },
   connections: {
@@ -1007,6 +1036,10 @@ export const pt: FeaturesText = {
       name: "Strong, Hevy, Fitbod, StrongLifts, JEFIT, FitNotes",
       does: "Seu histórico de treinos importado do arquivo de exportação deles",
       link: "Como migrar",
+    },
+    claude: {
+      name: "Claude (web, computador e celular)",
+      does: "Lê seu treino para responder às suas perguntas; só leitura, e você escolhe o que ele vê",
     },
   },
 };

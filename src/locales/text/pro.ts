@@ -18,7 +18,7 @@ export const en = {
   "pro.unlocks": "What Pro unlocks",
   "pro.youAsked": "You tapped this",
   "pro.free":
-    "Free, always: the workout logger, plate math, rest timer and lock-screen notification, every fixed program (5×5, 3×5, dumbbell full body and more), one adaptive workout a week, your own routines, your full history with no limit, CSV export and a backup file, “Short on time”, the health twin, Health Connect and Apple Health, “why this weight”, and coach's notes.",
+    "Free, always: the workout logger, plate math, rest timer and lock-screen notification, every fixed program (5×5, 3×5, dumbbell full body and more), a starter shelf of Official Plans, one adaptive workout a week, your own routines, your full history with no limit, CSV export and a backup file, “Short on time”, the health twin, Health Connect and Apple Health, “why this weight”, and coach's notes.",
   "pro.ft.adaptive": "Adaptive workouts",
   "pro.fb.adaptive": "Each day planned from your recovery, equipment and training block, with deloads and progression built in.",
   "pro.ft.healthReadiness": "Push or easy-day calls from your health data",
@@ -27,6 +27,9 @@ export const en = {
   "pro.fb.recoveryMap": "See which muscles are ready and which need another day, on a 3D body.",
   "pro.ft.adaptiveSplits": "Push/pull/legs and upper/lower splits",
   "pro.fb.adaptiveSplits": "Adaptive splits that plan every day for you.",
+  "pro.ft.planLibrary": "Official Plans library",
+  "pro.fb.planLibrary":
+    "Hundreds of ready-made workouts and multi-week programs, ranked for you. Like the ones you want — they stay at the top.",
   "pro.ft.advancedStats": "Advanced stats",
   "pro.fb.advancedStats":
     "One-rep max trends, weekly sets per muscle against your target, and which way each lift is heading, in the app and on the web dashboard.",
@@ -41,13 +44,22 @@ export const en = {
   "pro.locked": "{what}, a Pro feature: see Pro",
   "pro.yearly": "Yearly",
   "pro.monthly": "Monthly",
+  "pro.lifetime": "Lifetime",
   "pro.perYear": "a year",
   "pro.perMonth": "a month",
+  "pro.perOnce": "once",
   "pro.startTrial": "Start {days}-day free trial · {plan}",
   "pro.subscribe": "Subscribe · {plan}",
+  "pro.buyLifetime": "Buy · {plan}",
   "pro.aboutMonth": "About {price} a month",
   "pro.trialTerms": "Free for {days} days, then {price} {per}. Cancel any time.",
   "pro.terms": "{price} {per}. Cancel any time.",
+  "pro.lifetimeTerms":
+    "{price} once. Personal Pro for the life of the Liftsmith service — not a Coach plan. Cancel any open subscription after you buy so you aren't billed twice.",
+  "pro.lifetime.note":
+    "Lifetime means Pro while Liftsmith offers Pro. Your workouts and a free export stay yours even if the service closes. The free logger never needs Pro.",
+  "pro.status.lifetime":
+    "Pro comes with your account as a one-time purchase on the Liftsmith website: personal Pro for the life of the service. Nothing renews. Export stays free.",
   "pro.restore": "Restore purchases",
   "pro.restoreNone": "No Pro subscription was found for this store account.",
   "pro.error": "The purchase didn't go through. You weren't charged. Try again in a moment.",
@@ -105,6 +117,9 @@ export const en = {
   "pro.ft.voiceAmy": "Amy voice coach",
   "pro.fb.voiceAmy":
     "A clear English voice built into the app for spoken cues between sets. Your phone's text-to-speech stays free, and Amy falls back to it if anything goes wrong.",
+  "pro.ft.assistantLink": "Connect an AI assistant",
+  "pro.fb.assistantLink":
+    "Ask your own AI assistant about your workouts, lifts and weekly sets. It can only read, never changes anything, and you choose what it sees.",
   "pro.status.school":
     "Pro comes with your account because you coach a high school team with a confirmed school address. There is nothing to buy or manage.",
   "pro.status.team": "Pro comes with your account because you're on a high school team. There is nothing to buy or manage.",
@@ -138,6 +153,9 @@ export const es: Partial<Record<Key, Message>> = {
   "pro.fb.recoveryMap": "Mira qué músculos están listos y cuáles necesitan otro día, en un cuerpo en 3D.",
   "pro.ft.adaptiveSplits": "Rutinas divididas empuje/tirón/piernas y torso/pierna",
   "pro.fb.adaptiveSplits": "Divisiones adaptativas que planifican cada día por ti.",
+  "pro.ft.planLibrary": "Biblioteca de planes oficiales",
+  "pro.fb.planLibrary":
+    "Cientos de entrenamientos y programas de varias semanas, ordenados para ti. Marca con Me gusta los que quieras: se quedan arriba.",
   "pro.ft.advancedStats": "Estadísticas avanzadas",
   "pro.fb.advancedStats":
     "Tendencias del máximo a una repetición, series semanales por músculo frente a tu objetivo y hacia dónde va cada ejercicio, en la app y en el panel web.",
@@ -152,6 +170,15 @@ export const es: Partial<Record<Key, Message>> = {
   "pro.locked": "{what}, función Pro: ver Pro",
   "pro.yearly": "Anual",
   "pro.monthly": "Mensual",
+  "pro.lifetime": "De por vida",
+  "pro.perOnce": "una vez",
+  "pro.buyLifetime": "Comprar · {plan}",
+  "pro.lifetimeTerms":
+    "{price} una vez. Pro personal mientras exista el servicio Liftsmith — no es un plan Coach. Cancela cualquier suscripción abierta después de comprar para no pagar dos veces.",
+  "pro.lifetime.note":
+    "De por vida significa Pro mientras Liftsmith ofrezca Pro. Tus entrenamientos y una exportación gratis siguen siendo tuyos si el servicio cierra. El registrador gratis nunca necesita Pro.",
+  "pro.status.lifetime":
+    "Pro viene con tu cuenta como compra única en la web de Liftsmith: Pro personal mientras exista el servicio. No se renueva. La exportación sigue gratis.",
   "pro.perYear": "al año",
   "pro.perMonth": "al mes",
   "pro.startTrial": "Empezar la prueba gratis de {days} días · {plan}",
@@ -218,6 +245,9 @@ export const es: Partial<Record<Key, Message>> = {
   "pro.ft.voiceAmy": "Amy como voz del entrenador",
   "pro.fb.voiceAmy":
     "Una voz inglesa clara incluida en la app para las indicaciones entre series. El texto a voz del teléfono sigue siendo gratis, y Amy vuelve a él si algo falla.",
+  "pro.ft.assistantLink": "Conecta un asistente de IA",
+  "pro.fb.assistantLink":
+    "Pregunta a tu propio asistente de IA por tus entrenamientos, ejercicios y series de la semana. Solo puede leer, nunca cambia nada, y tú eliges qué ve.",
   "pro.status.school":
     "Pro viene con tu cuenta porque entrenas a un equipo de secundaria con una dirección escolar confirmada. No hay nada que comprar ni gestionar.",
   "pro.status.team": "Pro viene con tu cuenta porque estás en un equipo de secundaria. No hay nada que comprar ni gestionar.",
@@ -250,6 +280,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "pro.fb.recoveryMap": "Voyez quels muscles sont prêts et lesquels ont besoin d’un jour de plus, sur un corps en 3D.",
   "pro.ft.adaptiveSplits": "Programmes push/pull/jambes et haut/bas du corps",
   "pro.fb.adaptiveSplits": "Des programmes adaptatifs qui planifient chaque jour pour vous.",
+  "pro.ft.planLibrary": "Bibliothèque de programmes officiels",
+  "pro.fb.planLibrary":
+    "Des centaines de séances et programmes sur plusieurs semaines, classés pour vous. Aimez ceux que vous voulez — ils restent en haut.",
   "pro.ft.advancedStats": "Statistiques avancées",
   "pro.fb.advancedStats":
     "Évolution du max sur une répétition, séries par muscle et par semaine face à votre objectif, et la direction de chaque exercice, dans l’app et sur le tableau de bord web.",
@@ -264,6 +297,15 @@ export const fr: Partial<Record<Key, Message>> = {
   "pro.locked": "{what}, fonction Pro : voir Pro",
   "pro.yearly": "Annuel",
   "pro.monthly": "Mensuel",
+  "pro.lifetime": "À vie",
+  "pro.perOnce": "une fois",
+  "pro.buyLifetime": "Acheter · {plan}",
+  "pro.lifetimeTerms":
+    "{price} une fois. Pro personnel pour la durée du service Liftsmith — pas un forfait Coach. Annulez tout abonnement ouvert après l’achat pour ne pas payer deux fois.",
+  "pro.lifetime.note":
+    "À vie signifie Pro tant que Liftsmith propose Pro. Vos séances et un export gratuit restent à vous si le service ferme. Le journal gratuit n’a jamais besoin de Pro.",
+  "pro.status.lifetime":
+    "Pro vient avec votre compte via un achat unique sur le site Liftsmith : Pro personnel pour la durée du service. Rien ne se renouvelle. L’export reste gratuit.",
   "pro.perYear": "par an",
   "pro.perMonth": "par mois",
   "pro.startTrial": "Commencer l’essai gratuit de {days} jours · {plan}",
@@ -334,6 +376,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "pro.ft.voiceAmy": "Voix Amy pour le coach",
   "pro.fb.voiceAmy":
     "Une voix anglaise claire intégrée à l’app pour les indications entre les séries. La synthèse du téléphone reste gratuite, et Amy y revient si quelque chose échoue.",
+  "pro.ft.assistantLink": "Connecter un assistant IA",
+  "pro.fb.assistantLink":
+    "Interrogez votre propre assistant IA sur vos séances, vos exercices et vos séries de la semaine. Il peut seulement lire, ne modifie jamais rien, et vous choisissez ce qu’il voit.",
   "pro.status.school":
     "Pro est inclus avec votre compte parce que vous entraînez une équipe d’école secondaire avec une adresse scolaire confirmée. Il n’y a rien à acheter ni à gérer.",
   "pro.status.team":
@@ -366,6 +411,8 @@ export const de: Partial<Record<Key, Message>> = {
   "pro.fb.recoveryMap": "Sieh auf einem 3D-Körper, welche Muskeln bereit sind und welche noch einen Tag brauchen.",
   "pro.ft.adaptiveSplits": "Push/Pull/Beine und Oberkörper/Unterkörper-Splits",
   "pro.fb.adaptiveSplits": "Adaptive Splits, die jeden Tag für dich planen.",
+  "pro.ft.planLibrary": "Offizielle Pläne",
+  "pro.fb.planLibrary": "Hunderte fertige Workouts und Mehrwochenprogramme, für dich sortiert. Like die, die du willst — sie bleiben oben.",
   "pro.ft.advancedStats": "Erweiterte Statistiken",
   "pro.fb.advancedStats":
     "Verlauf des Einwiederholungsmaximums, wöchentliche Sätze pro Muskel im Vergleich zu deinem Ziel und wohin jede Übung geht, in der App und im Web-Dashboard.",
@@ -381,6 +428,15 @@ export const de: Partial<Record<Key, Message>> = {
   "pro.locked": "{what}, eine Pro-Funktion: Pro ansehen",
   "pro.yearly": "Jährlich",
   "pro.monthly": "Monatlich",
+  "pro.lifetime": "Lebenslang",
+  "pro.perOnce": "einmal",
+  "pro.buyLifetime": "Kaufen · {plan}",
+  "pro.lifetimeTerms":
+    "{price} einmalig. Persönliches Pro für die Laufzeit des Liftsmith-Dienstes — kein Coach-Plan. Kündige nach dem Kauf offene Abos, damit du nicht doppelt zahlst.",
+  "pro.lifetime.note":
+    "Lebenslang heißt Pro, solange Liftsmith Pro anbietet. Deine Workouts und ein kostenloser Export bleiben deine, auch wenn der Dienst endet. Der kostenlose Logger braucht nie Pro.",
+  "pro.status.lifetime":
+    "Pro kommt mit deinem Konto als einmaliger Kauf auf der Liftsmith-Website: persönliches Pro für die Laufzeit des Dienstes. Nichts verlängert sich. Export bleibt kostenlos.",
   "pro.perYear": "pro Jahr",
   "pro.perMonth": "pro Monat",
   "pro.startTrial": "{days} Tage kostenlos testen · {plan}",
@@ -448,6 +504,9 @@ export const de: Partial<Record<Key, Message>> = {
   "pro.ft.voiceAmy": "Amy als Sprachcoach",
   "pro.fb.voiceAmy":
     "Eine klare englische Stimme in der App für Ansagen zwischen den Sätzen. Die Telefon-Sprachausgabe bleibt kostenlos, und Amy fällt darauf zurück, wenn etwas schiefgeht.",
+  "pro.ft.assistantLink": "KI-Assistenten verbinden",
+  "pro.fb.assistantLink":
+    "Frag deinen eigenen KI-Assistenten nach deinen Trainings, Übungen und Wochensätzen. Er kann nur lesen, ändert nie etwas, und du bestimmst, was er sieht.",
   "pro.status.school":
     "Pro ist in deinem Konto enthalten, weil du ein Schulteam mit bestätigter Schuladresse trainierst. Du musst nichts kaufen oder verwalten.",
   "pro.status.team": "Pro ist in deinem Konto enthalten, weil du in einem Schulteam bist. Du musst nichts kaufen oder verwalten.",
@@ -479,6 +538,9 @@ export const it: Partial<Record<Key, Message>> = {
   "pro.fb.recoveryMap": "Guarda su un corpo 3D quali muscoli sono pronti e quali hanno bisogno di un altro giorno.",
   "pro.ft.adaptiveSplits": "Divisioni spinta/tirata/gambe e parte alta/parte bassa",
   "pro.fb.adaptiveSplits": "Divisioni adattive che pianificano ogni giorno per te.",
+  "pro.ft.planLibrary": "Libreria di piani ufficiali",
+  "pro.fb.planLibrary":
+    "Centinaia di allenamenti e programmi di più settimane, ordinati per te. Metti Mi piace a quelli che vuoi: restano in alto.",
   "pro.ft.advancedStats": "Statistiche avanzate",
   "pro.fb.advancedStats":
     "Andamento del massimale, serie settimanali per muscolo rispetto al tuo obiettivo e la direzione di ogni esercizio, nell’app e nella dashboard web.",
@@ -493,6 +555,15 @@ export const it: Partial<Record<Key, Message>> = {
   "pro.locked": "{what}, una funzione Pro: scopri Pro",
   "pro.yearly": "Annuale",
   "pro.monthly": "Mensile",
+  "pro.lifetime": "A vita",
+  "pro.perOnce": "una volta",
+  "pro.buyLifetime": "Compra · {plan}",
+  "pro.lifetimeTerms":
+    "{price} una volta. Pro personale per la durata del servizio Liftsmith — non un piano Coach. Dopo l’acquisto annulla eventuali abbonamenti aperti per non pagare due volte.",
+  "pro.lifetime.note":
+    "A vita significa Pro finché Liftsmith offre Pro. I tuoi allenamenti e un’esportazione gratuita restano tuoi anche se il servizio chiude. Il diario gratuito non richiede mai Pro.",
+  "pro.status.lifetime":
+    "Pro arriva con il tuo account come acquisto una tantum sul sito Liftsmith: Pro personale per la durata del servizio. Niente si rinnova. L’esportazione resta gratis.",
   "pro.perYear": "all’anno",
   "pro.perMonth": "al mese",
   "pro.startTrial": "Inizia la prova gratuita di {days} giorni · {plan}",
@@ -559,6 +630,9 @@ export const it: Partial<Record<Key, Message>> = {
   "pro.ft.voiceAmy": "Voce Amy per il coach",
   "pro.fb.voiceAmy":
     "Una voce inglese chiara inclusa nell’app per i suggerimenti tra le serie. La sintesi del telefono resta gratis, e Amy ci torna se qualcosa non va.",
+  "pro.ft.assistantLink": "Collega un assistente IA",
+  "pro.fb.assistantLink":
+    "Chiedi al tuo assistente IA dei tuoi allenamenti, degli esercizi e delle serie della settimana. Può solo leggere, non cambia mai nulla, e scegli tu cosa vede.",
   "pro.status.school":
     "Pro è incluso nel tuo account perché alleni una squadra delle superiori con un indirizzo scolastico confermato. Non c’è nulla da comprare o gestire.",
   "pro.status.team": "Pro è incluso nel tuo account perché fai parte di una squadra delle superiori. Non c’è nulla da comprare o gestire.",
@@ -588,6 +662,8 @@ export const ja: Partial<Record<Key, Message>> = {
   "pro.fb.recoveryMap": "どの筋肉が準備OKで、どこにもう1日休みが必要かを3Dの体で確認できます。",
   "pro.ft.adaptiveSplits": "プッシュ／プル／レッグと上半身／下半身の分割法",
   "pro.fb.adaptiveSplits": "毎日のメニューを自動で組むアダプティブな分割法です。",
+  "pro.ft.planLibrary": "公式プランライブラリ",
+  "pro.fb.planLibrary": "すぐに使えるワークアウトと複数週プログラム。いいねしたプランはリストの上に残ります。",
   "pro.ft.advancedStats": "詳細な統計",
   "pro.fb.advancedStats": "1RM の推移、目標に対する部位別の週間セット数、各種目の伸び具合を、アプリとウェブダッシュボードで。",
   "pro.ft.plateauDetective": "停滞ディテクティブ",
@@ -601,6 +677,15 @@ export const ja: Partial<Record<Key, Message>> = {
   "pro.locked": "{what}（Pro の機能）：Pro を見る",
   "pro.yearly": "年額",
   "pro.monthly": "月額",
+  "pro.lifetime": "買い切り",
+  "pro.perOnce": "一回",
+  "pro.buyLifetime": "購入 · {plan}",
+  "pro.lifetimeTerms":
+    "{price}の一回払い。Liftsmith の Pro 提供期間中の個人向け Pro（Coach プランではありません）。二重課金を避けるため、購入後は開いている定期購読を解約してください。",
+  "pro.lifetime.note":
+    "買い切りは、Liftsmith が Pro を提供している間の Pro です。サービスが終わってもワークアウトと無料エクスポートはあなたのものです。無料の記録機能に Pro は不要です。",
+  "pro.status.lifetime":
+    "Pro はこのアカウントに、Liftsmith サイトでの一回購入として付いています。サービス提供期間中の個人向け Pro で、更新はありません。エクスポートは無料のままです。",
   "pro.perYear": "／年",
   "pro.perMonth": "／月",
   "pro.startTrial": "{days}日間の無料お試しを開始 · {plan}",
@@ -669,6 +754,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "pro.ft.voiceAmy": "Amyボイスコーチ",
   "pro.fb.voiceAmy":
     "セット間の音声ガイド用にアプリへ内蔵した明瞭な英語ボイス。端末の音声読み上げは無料のまま、Amyが使えないときはそちらに戻ります。",
+  "pro.ft.assistantLink": "AIアシスタントと連携",
+  "pro.fb.assistantLink":
+    "自分のAIアシスタントに、ワークアウトや種目、今週のセット数について質問できます。読み取り専用で何も変更せず、見せる内容はあなたが選べます。",
   "pro.status.school": "学校のアドレスを確認した高校のコーチなので、アカウントに Pro が含まれます。購入や管理は不要です。",
   "pro.status.team": "高校のチームに参加しているので、アカウントに Pro が含まれます。購入や管理は不要です。",
 };
@@ -700,6 +788,8 @@ export const pt: Partial<Record<Key, Message>> = {
   "pro.fb.recoveryMap": "Veja quais músculos estão prontos e quais precisam de mais um dia, num corpo em 3D.",
   "pro.ft.adaptiveSplits": "Divisões empurrar/puxar/pernas e superior/inferior",
   "pro.fb.adaptiveSplits": "Divisões adaptativas que planejam cada dia para você.",
+  "pro.ft.planLibrary": "Biblioteca de planos oficiais",
+  "pro.fb.planLibrary": "Centenas de treinos e programas de várias semanas, ordenados para você. Curta os que quiser — eles ficam no topo.",
   "pro.ft.advancedStats": "Estatísticas avançadas",
   "pro.fb.advancedStats":
     "Tendências de 1RM, séries semanais por músculo comparadas à sua meta e para onde cada exercício está indo, no app e no painel web.",
@@ -715,6 +805,15 @@ export const pt: Partial<Record<Key, Message>> = {
   "pro.locked": "{what}, um recurso Pro: ver o Pro",
   "pro.yearly": "Anual",
   "pro.monthly": "Mensal",
+  "pro.lifetime": "Vitalício",
+  "pro.perOnce": "uma vez",
+  "pro.buyLifetime": "Comprar · {plan}",
+  "pro.lifetimeTerms":
+    "{price} uma vez. Pro pessoal enquanto o serviço Liftsmith existir — não é um plano Coach. Cancele qualquer assinatura aberta depois de comprar para não pagar duas vezes.",
+  "pro.lifetime.note":
+    "Vitalício significa Pro enquanto o Liftsmith oferecer Pro. Seus treinos e uma exportação grátis continuam seus se o serviço fechar. O diário grátis nunca precisa de Pro.",
+  "pro.status.lifetime":
+    "O Pro vem com a sua conta como compra única no site do Liftsmith: Pro pessoal enquanto o serviço existir. Nada se renova. A exportação continua grátis.",
   "pro.perYear": "por ano",
   "pro.perMonth": "por mês",
   "pro.startTrial": "Começar teste grátis de {days} dias · {plan}",
@@ -779,6 +878,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "pro.ft.voiceAmy": "Voz Amy no coach",
   "pro.fb.voiceAmy":
     "Uma voz inglesa clara na app para as indicações entre séries. A síntese do telemóvel continua grátis, e a Amy volta a ela se algo falhar.",
+  "pro.ft.assistantLink": "Conecte um assistente de IA",
+  "pro.fb.assistantLink":
+    "Pergunte ao seu próprio assistente de IA sobre seus treinos, exercícios e séries da semana. Ele só pode ler, nunca muda nada, e você escolhe o que ele vê.",
   "pro.status.school":
     "O Pro vem com a sua conta porque você treina uma equipe de ensino médio com um endereço escolar confirmado. Não há nada para comprar ou gerenciar.",
   "pro.status.team":
@@ -808,6 +910,8 @@ export const ko: Partial<Record<Key, Message>> = {
   "pro.fb.recoveryMap": "어떤 근육이 준비됐고 어떤 근육이 하루 더 쉬어야 하는지 3D 몸으로 확인하세요.",
   "pro.ft.adaptiveSplits": "밀기/당기기/하체, 상체/하체 분할",
   "pro.fb.adaptiveSplits": "매일을 대신 계획해 주는 적응형 분할.",
+  "pro.ft.planLibrary": "공식 플랜 라이브러리",
+  "pro.fb.planLibrary": "바로 쓸 수 있는 운동과 여러 주 프로그램. 좋아요한 플랜은 목록 위에 유지됩니다.",
   "pro.ft.advancedStats": "고급 통계",
   "pro.fb.advancedStats": "1RM 추세, 목표 대비 주간 근육별 세트 수, 각 종목의 흐름을 앱과 웹 대시보드에서 볼 수 있어요.",
   "pro.ft.plateauDetective": "정체기 탐정",
@@ -821,6 +925,15 @@ export const ko: Partial<Record<Key, Message>> = {
   "pro.locked": "{what}, Pro 기능: Pro 보기",
   "pro.yearly": "연간",
   "pro.monthly": "월간",
+  "pro.lifetime": "평생",
+  "pro.perOnce": "한 번",
+  "pro.buyLifetime": "구매 · {plan}",
+  "pro.lifetimeTerms":
+    "{price} 한 번. Liftsmith 서비스가 Pro를 제공하는 동안의 개인 Pro입니다(Coach 요금제 아님). 두 번 결제되지 않도록 구매 후 열려 있는 구독을 취소하세요.",
+  "pro.lifetime.note":
+    "평생은 Liftsmith가 Pro를 제공하는 동안의 Pro를 뜻합니다. 서비스가 끝나도 운동 기록과 무료 내보내기는 당신의 것입니다. 무료 기록에는 Pro가 필요 없습니다.",
+  "pro.status.lifetime":
+    "Pro는 Liftsmith 웹사이트에서 한 번 구매해 계정에 들어 있습니다. 서비스 기간 동안의 개인 Pro이며 갱신이 없습니다. 내보내기는 계속 무료입니다.",
   "pro.perYear": "1년",
   "pro.perMonth": "1개월",
   "pro.startTrial": "{days}일 무료 체험 시작 · {plan}",
@@ -885,6 +998,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "pro.ft.voiceAmy": "Amy 음성 코치",
   "pro.fb.voiceAmy":
     "세트 사이 안내를 위한 앱 내장 또렷한 영어 음성. 휴대폰 음성은 무료로 그대로이고, Amy를 쓸 수 없으면 그쪽으로 돌아갑니다.",
+  "pro.ft.assistantLink": "AI 어시스턴트 연결",
+  "pro.fb.assistantLink":
+    "내 AI 어시스턴트에게 운동, 종목, 이번 주 세트 수를 물어보세요. 읽기만 할 수 있고 아무것도 바꾸지 않으며, 무엇을 볼지는 직접 정해요.",
   "pro.status.school": "확인된 학교 주소로 고등학교 팀을 코칭하고 있어서 Pro가 계정에 포함돼 있어요. 구매하거나 관리할 건 없어요.",
   "pro.status.team": "고등학교 팀 소속이라 Pro가 계정에 포함돼 있어요. 구매하거나 관리할 건 없어요.",
 };
@@ -915,6 +1031,8 @@ export const tr: Partial<Record<Key, Message>> = {
   "pro.fb.recoveryMap": "Hangi kasların hazır olduğunu, hangilerinin bir gün daha istediğini 3B bir vücutta gör.",
   "pro.ft.adaptiveSplits": "İtiş/çekiş/bacak ve üst/alt bölünmeleri",
   "pro.fb.adaptiveSplits": "Her günü senin için planlayan uyarlanabilir bölünmeler.",
+  "pro.ft.planLibrary": "Resmi plan kitaplığı",
+  "pro.fb.planLibrary": "Yüzlerce hazır antrenman ve çok haftalık program. Beğendiklerin listenin üstünde kalır.",
   "pro.ft.advancedStats": "Gelişmiş istatistikler",
   "pro.fb.advancedStats":
     "1RM eğilimleri, kas başına haftalık setlerin hedefe göre durumu ve her hareketin gidişatı; uygulamada ve web panelinde.",
@@ -929,6 +1047,15 @@ export const tr: Partial<Record<Key, Message>> = {
   "pro.locked": "{what}, bir Pro özelliği: Pro'ya bak",
   "pro.yearly": "Yıllık",
   "pro.monthly": "Aylık",
+  "pro.lifetime": "Ömür boyu",
+  "pro.perOnce": "bir kez",
+  "pro.buyLifetime": "Satın al · {plan}",
+  "pro.lifetimeTerms":
+    "{price} bir kez. Liftsmith hizmeti sürdükçe kişisel Pro — Coach planı değil. İki kez ödeme yapmamak için satın aldıktan sonra açık abonelikleri iptal edin.",
+  "pro.lifetime.note":
+    "Ömür boyu, Liftsmith Pro sunduğu sürece Pro demektir. Hizmet kapansa da antrenmanlarınız ve ücretsiz dışa aktarma sizin kalır. Ücretsiz kayıt hiç Pro gerektirmez.",
+  "pro.status.lifetime":
+    "Pro, Liftsmith sitesinden tek seferlik satın alma ile hesabınıza geldi: hizmet sürdükçe kişisel Pro. Yenilenmez. Dışa aktarma ücretsiz kalır.",
   "pro.perYear": "yıllık",
   "pro.perMonth": "aylık",
   "pro.startTrial": "{days} günlük ücretsiz denemeyi başlat · {plan}",
@@ -995,6 +1122,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "pro.ft.voiceAmy": "Amy sesli koç",
   "pro.fb.voiceAmy":
     "Setler arasındaki ipuçları için uygulamaya gömülü net bir İngilizce ses. Telefon metin okuma ücretsiz kalır; Amy yüklenemezse ona döner.",
+  "pro.ft.assistantLink": "Yapay zekâ asistanı bağla",
+  "pro.fb.assistantLink":
+    "Kendi yapay zekâ asistanına antrenmanlarını, hareketlerini ve haftalık setlerini sor. Yalnızca okuyabilir, hiçbir şeyi değiştirmez; neyi göreceğini sen seçersin.",
   "pro.status.school":
     "Onaylanmış bir okul adresiyle bir lise takımına koçluk yaptığın için Pro hesabınla birlikte gelir. Satın alacak ya da yönetecek bir şey yok.",
   "pro.status.team": "Bir lise takımında olduğun için Pro hesabınla birlikte gelir. Satın alacak ya da yönetecek bir şey yok.",
@@ -1025,6 +1155,8 @@ export const pl: Partial<Record<Key, Message>> = {
   "pro.fb.recoveryMap": "Zobacz na modelu 3D, które mięśnie są gotowe, a które potrzebują jeszcze dnia.",
   "pro.ft.adaptiveSplits": "Podziały push/pull/nogi i góra/dół",
   "pro.fb.adaptiveSplits": "Adaptacyjne podziały, które planują za ciebie każdy dzień.",
+  "pro.ft.planLibrary": "Biblioteka oficjalnych planów",
+  "pro.fb.planLibrary": "Setki gotowych treningów i programów wielotygodniowych. Polubione zostają na górze listy.",
   "pro.ft.advancedStats": "Zaawansowane statystyki",
   "pro.fb.advancedStats":
     "Trendy 1RM, tygodniowe serie na mięsień względem celu i kierunek, w którym zmierza każde ćwiczenie, w aplikacji i w panelu w przeglądarce.",
@@ -1040,6 +1172,15 @@ export const pl: Partial<Record<Key, Message>> = {
   "pro.locked": "{what}, funkcja Pro: zobacz Pro",
   "pro.yearly": "Rocznie",
   "pro.monthly": "Miesięcznie",
+  "pro.lifetime": "Dożywotni",
+  "pro.perOnce": "raz",
+  "pro.buyLifetime": "Kup · {plan}",
+  "pro.lifetimeTerms":
+    "{price} raz. Osobiste Pro na czas działania usługi Liftsmith — to nie plan Coach. Po zakupie anuluj otwarte subskrypcje, żeby nie płacić dwa razy.",
+  "pro.lifetime.note":
+    "Dożywotni oznacza Pro, dopóki Liftsmith oferuje Pro. Twoje treningi i darmowy eksport zostają twoje, nawet jeśli usługa się skończy. Darmowy dziennik nigdy nie wymaga Pro.",
+  "pro.status.lifetime":
+    "Pro jest w twoim koncie jako jednorazowy zakup na stronie Liftsmith: osobiste Pro na czas usługi. Nic się nie odnawia. Eksport zostaje darmowy.",
   "pro.perYear": "na rok",
   "pro.perMonth": "na miesiąc",
   "pro.startTrial": "Zacznij {days}-dniowy darmowy okres próbny · {plan}",
@@ -1107,6 +1248,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "pro.ft.voiceAmy": "Głos Amy w trenerze",
   "pro.fb.voiceAmy":
     "Wyraźny angielski głos w aplikacji do podpowiedzi między seriami. Synteza telefonu zostaje darmowa, a Amy wraca do niej, gdy coś pójdzie nie tak.",
+  "pro.ft.assistantLink": "Połącz asystenta AI",
+  "pro.fb.assistantLink":
+    "Pytaj własnego asystenta AI o treningi, ćwiczenia i serie w tym tygodniu. Może tylko czytać, niczego nie zmienia, a ty wybierasz, co widzi.",
   "pro.status.school":
     "Pro masz w ramach konta, bo trenujesz szkolną drużynę z potwierdzonym adresem szkoły. Nie musisz niczego kupować ani niczym zarządzać.",
   "pro.status.team": "Pro masz w ramach konta, bo jesteś w szkolnej drużynie. Nie musisz niczego kupować ani niczym zarządzać.",

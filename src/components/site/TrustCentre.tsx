@@ -9,7 +9,7 @@ import { BRAND } from "@/lib/brand";
 import { CONTACT_EMAIL } from "@/lib/site";
 
 /** The day this page's claims were last checked against the code. */
-export const TRUST_UPDATED = "19 November 2026";
+export const TRUST_UPDATED = "4 December 2026";
 
 export interface Control {
   title: string;
@@ -148,6 +148,11 @@ export const DATA_FLOWS: DataFlow[] = [
     when: "Only if you connect that service",
   },
   { service: "Sonos", gets: "Play, pause, skip and volume for your speaker", when: "Only if you connect Sonos in Labs" },
+  {
+    service: "Your AI assistant (such as Claude)",
+    gets: "The training data you allow it to read, each time you ask it. It can't change anything",
+    when: "Only if you connect one with Pro and tap Allow",
+  },
   {
     service: "Anthropic (Claude)",
     gets: "An email you sent us, or a reported post, for one suggestion. Never your training",

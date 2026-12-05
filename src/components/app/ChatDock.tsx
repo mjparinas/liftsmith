@@ -75,7 +75,13 @@ function preview(p: LivePerson, me: string, now: number): string {
   if (p.typing) return t("trn.typingShort");
   const m = p.last;
   if (!m) return presenceText(p.presence, now);
-  const body = m.sticker ? t("trn.stickerSent", { sticker: t(`trn.stk.${m.sticker}`) }) : m.text.replace(/\s+/g, " ");
+  const body = m.voice
+    ? t("chat.voiceSent")
+    : m.gif
+      ? t("chat.gifSent")
+      : m.sticker
+        ? t("trn.stickerSent", { sticker: t(`trn.stk.${m.sticker}`) })
+        : m.text.replace(/\s+/g, " ");
   return m.from === me ? t("trn.youSaid", { text: body }) : body;
 }
 

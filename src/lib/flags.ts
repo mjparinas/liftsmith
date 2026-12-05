@@ -253,6 +253,18 @@ export const FLAGS = {
     label: "AI daily cap (US$)",
     description: "The most the admin AI helpers may spend in a day (midnight to midnight Pacific). Once reached, they stop until tomorrow.",
   },
+  /**
+   * The AI assistant connection (MCP, src/server/assistantAuth.ts, docs/decisions/ai-assistant.md; Melvin, 2026-12-04):
+   * off, no new assistant can connect and every connected one is refused until it's back on. Links are kept. Admin only.
+   */
+  assistantLink: {
+    adminOnly: true,
+    default: true,
+    options: [true, false] as const,
+    label: "AI assistant connection",
+    description:
+      "Lifters with Pro connect an AI assistant (Claude) that reads their training through MCP, read-only. Off: no new connections, and connected assistants are refused until it's back on.",
+  },
   /** Labs: Sonos speakers controlled from the workout, and music that follows it (src/lib/sonos.ts, docs/decisions/sonos.md). */
   labSonos: {
     default: false,

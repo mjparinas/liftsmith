@@ -46,8 +46,10 @@ export const ROUTES = [
   "community",
   "season",
   "library",
+  "plans",
   "teamsession",
   "challenge",
+  "assistant",
 ] as const;
 export type Route = (typeof ROUTES)[number];
 
@@ -63,6 +65,7 @@ export const URL_NAMES: Partial<Record<Route, string>> = {
   stretch: "stretching",
   training: "workout-preferences",
   teamsession: "team-session",
+  assistant: "assistant-consent",
 };
 // The Body tab's two views have their own addresses (#/muscles, #/health); the old #/recovery opens the view the
 // tab would open. The route stays "recovery", with the view as its argument.

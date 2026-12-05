@@ -15,12 +15,12 @@ import { haptic, oops } from "@/lib/juice";
 import { anniversaryLook, doneMoments, fmtTonnage, todayMoments, type AnniversaryLook, type LiftSet, type Moment } from "@/lib/moments";
 import { suggestedPeriod } from "@/lib/recap";
 import { nextSeasonal, seasonalChallenges } from "@/lib/seasonal";
-import { anniversaryShare } from "@/lib/shareCards";
+import { anniversaryShare, forgeScoreShare } from "@/lib/shareCards";
 import { newlyUnlockedSkins } from "@/lib/skins";
 import { social, socialError, useSocial } from "@/lib/social";
 import type { PersonRow } from "@/lib/socialTypes";
 import { useApp } from "@/lib/store";
-import { scoreBand, strength, twins } from "@/lib/strength";
+import { scoreBand, scoreFocus, strength, twins } from "@/lib/strength";
 import { isTeen } from "@/lib/teen";
 import { newlyUnlocked, unlockContext } from "@/lib/themes";
 import { MUSCLE_LABEL, type Muscle } from "@/lib/types";
@@ -36,6 +36,7 @@ import { Icon } from "./icons";
 import { go } from "./router";
 import { RoutinesSheet } from "./Routines";
 import { ShareSheet } from "./ShareSheet";
+import { ShareStat } from "./ShareStat";
 import { StatsShareSheet } from "./StatsShare";
 import { HUE } from "./theme";
 import { Badge, Button, InlineSwitch, Section, Sheet, Skeleton } from "./ui";
@@ -511,7 +512,7 @@ export function RecapAndPhotos() {
   );
 }
 
-/** Strength score by muscle, adjustable for age, plus strength twins on the big lifts. */
+/** Forge Score by muscle, adjustable for age, plus strength twins on the big lifts. */
 export function StrengthCard() {
   const { events, profile, setProfile } = useApp();
   const now = useNow(3600_000);
@@ -521,6 +522,8 @@ export function StrengthCard() {
   if (r.overall === null) return null;
   const ms = (Object.entries(r.muscles) as [Muscle, number][]).sort((a, b) => b[1] - a[1]);
   const tw = twins(r);
+  const focus = scoreFocus(r);
+  const band = scoreBand(r.overall);
   return (
     <Section title={tr("x.score")} icon="medal">
       <div className="card p-4">
@@ -528,11 +531,33 @@ export function StrengthCard() {
           <div className="grid h-20 w-20 shrink-0 place-items-center rounded-full border-4 border-accent">
             <span className="num text-3xl font-bold">{r.overall}</span>
           </div>
-          <div>
-            <p className="font-semibold">{scoreBand(r.overall)}</p>
+          <div className="min-w-0 flex-1">
+            <div className="flex items-start justify-between gap-2">
+              <p className="font-semibold">{band}</p>
+              <ShareStat label={tr("x.score")} items={(ctx) => [forgeScoreShare(r.overall!, band, ctx)]} />
+            </div>
             <p className="text-sm text-muted">{tr(r.adjusted.age ? "x.scoreBodyAge" : "x.scoreBody")}</p>
           </div>
         </div>
+        {focus && (
+          <button
+            type="button"
+            onClick={() => go("exercise", focus.exerciseId)}
+            className="press mt-4 flex w-full items-center gap-3 rounded-xl border border-line bg-raised/40 p-3 text-left"
+            data-testid="forge-focus"
+          >
+            <Badge icon="target" tint="var(--color-accent)" />
+            <span className="min-w-0">
+              <span className="block font-semibold">{tr("x.focus", { name: focus.name })}</span>
+              <span className="block text-xs text-muted">
+                {focus.gap > 0 ? tr("x.focusBody", { gap: focus.gap }) : tr("x.focusBodyLow")}
+              </span>
+            </span>
+            <span className="shrink-0 text-accent" aria-hidden>
+              ›
+            </span>
+          </button>
+        )}
         <ul className="mt-4 space-y-2">
           {ms.slice(0, 8).map(([m, v]) => (
             <li key={m} className="flex items-center gap-3 text-sm">

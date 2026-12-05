@@ -2,7 +2,9 @@
 
 Exploration for Melvin, 2026-12-04. Branch `strength-score-exploration`. Not a ship: decision-ready maths and UX, plus a tiny pure-function spike.
 
-**Verdict up front:** Liftsmith already has the number. `strength()` in [`src/lib/strength.ts`](../../src/lib/strength.ts) returns a free 0–100 overall (50 = typical intermediate for body weight), shown mid-Progress as “Strength score” and beside fitness age. Rivals (Gravl, Boostcamp, Caliber) lead with a similar idea. The gap is **lead placement, shareability, and a clear “bring up X” action** — not inventing a second scoring system that fights XP/level or DOTS.
+**Verdict up front:** Liftsmith already has the number. `strength()` in [`src/lib/strength.ts`](../../src/lib/strength.ts) returns a free 0–100 overall (50 = typical intermediate for body weight), shown mid-Progress. Rivals (Gravl, Boostcamp, Caliber) lead with a similar idea. The gap was **naming, shareability, and a clear “bring up X” action** — not inventing a second scoring system that fights XP/level or DOTS.
+
+**Approved (Melvin, 2026-12-04):** Candidate A, branded **Forge Score** (not “Lift Score”). Free number + focus + muscle bars + twins; no Boostcamp-style Pro gate on Balance. Ship: `currentKg`, `scoreFocus` row, ShareStat, rename in catalogues.
 
 ---
 
@@ -163,11 +165,23 @@ All three reuse `oneRm()` / `estimate()`. None should replace XP.
 
 **Ship Candidate A as the one quotable number** — do not add B beside it.
 
-### Naming
+### Naming (decided)
 
-Keep **“Strength score”** (already in all ten languages as `x.score`). It is generic English, not a rival trademark. Avoid “Gravl score”, “Boostcamp score”, “Caliber”, “Strength Balance” as a product name. Optional kicker later: “Relative to your size” under the number (already in `x.scoreBody`).
+**Forge Score** (`x.score`). Fits the smith / forge / anvil brand better than “Lift Score”. Avoid rival product names (“Strength Balance”, etc.). Share kicker: “Relative strength” (`card.kicker.forge`). Tools › Strength (DOTS) stays separate.
 
-If Melvin wants a brandier share title later, candidates that stay original: **“Relative strength”**, **“Forge rating”** — only as share-card chrome, not a second metric.
+### What Boostcamp’s “Pro history + Balance” means
+
+Boostcamp’s **score number is free**. Pro unlocks three *views* of the same maths:
+
+| View | What it is |
+| --- | --- |
+| **Level** | Deeper level / band breakdown for the score |
+| **Max** | Max-oriented detail around the tracked lifts |
+| **Balance** | Map of the five movement categories so you see which pattern holds the total back |
+
+They do **not** publish a separate paid “history” product name on that page; score-over-time / weekly deltas are more a **Gravl** Score-page pattern. In the research note, “Pro history+balance” was shorthand for *gate the deep analytics (balance radar + trend), keep the headline number free*.
+
+**Liftsmith choice:** keep Forge Score **number, Bring up row, muscle bars and twins free** (insights stay free). A later score-history chart could still join advanced stats / Pro if Melvin wants — not in this change.
 
 ### What “approve A” means in product (still not this branch’s ship)
 
@@ -197,18 +211,27 @@ Without a focus line, the score fails “what should I do?” and is only share/
 
 ## 5. Short recommendation
 
-**Approve Candidate A:** the existing strength score is the quotable figure. Next build (separate change) should (1) use `currentKg`, (2) surface `scoreFocus` + ShareStat, (3) optionally a post-workout Today chip — not a new DOTS-composite headline and not a second XP system.
+**Shipped on this branch (uncommitted):** Candidate A as **Forge Score** — `currentKg`, `scoreFocus` + ShareStat, rename, Today chip after a finished workout, Friends opt-in, What’s new / weekly tip / features page. No DOTS-composite headline. No second XP system.
 
-Candidate C is the natural standards upgrade once real-lifter medians are stable. Candidate B only if Melvin wants to **retire** the current 0–100 muscle score in favour of a five-pattern DOTS blend.
+Candidate B only if Melvin wants to **retire** Forge Score’s muscle blend for a five-pattern DOTS score.
 
 ---
 
-## Open questions (Melvin only)
+## Decisions (Melvin, 2026-12-04 / 12-05)
 
-1. **Pro gate:** keep overall + focus free (recommended), or free number / Pro history+balance like Boostcamp?
-2. **Today chip:** yes after a workout, or Progress + share only (stricter action-over-stats)?
-3. **Bodyweight classics:** should weighted pull-ups / dips eventually count (needs a standard), or stay out like Caliber bodyweight plans?
-4. **Mandatory lifts:** keep “any loaded lift” (A), or require ≥3 of 5 patterns before showing a total (more Boostcamp-like, harsher on beginners)?
-5. **Live standards (C):** worth the offline/cache work this quarter, or park until `/strength-standards/` cells are denser?
-6. **Naming on share cards:** keep “Strength score” or a brandier share title?
-7. **Friends profile:** show the number on public/Friends profiles (adults only), or keep it private to Progress/share?
+1. ~~**Pro gate**~~ → free number + focus + bars.
+2. ~~**Today chip**~~ → **yes**, after a finished workout (on Today’s done state).
+3. ~~**Bodyweight classics**~~ → **not in v1** (Melvin: recommendation fine). Unloaded pull-ups stay out; **weighted** pull-ups / chin-ups / dips later once they have catalogue `start` standards (or live medians). Until then only exercises with `start > 0` score.
+4. ~~**Mandatory lifts**~~ → **keep any loaded lift** (Melvin: recommendation fine). No minimum movement-pattern gate. Optional later: soft “thin coverage” hint without hiding the number.
+5. ~~**Live standards (Candidate C)**~~ → **parked** (Melvin, 2026-12-05: park for now as recommended; note it). Today Forge Score uses catalogue intermediates (`Exercise.start` → `standardMax`). C would use live medians from `/strength-standards/` for squat / bench / deadlift / OHP when cells are dense enough (`MIN_CELL`), catalogue fallback otherwise — **not this change**.
+6. ~~**Naming**~~ → Forge Score.
+7. ~~**Friends profile**~~ → **show Forge Score when the lifter allows it** — Friends settings › Privacy toggle (**off by default**, opt-in), same audience as posts / best lifts; under-18s stay off public pages with the rest of Friends privacy.
+
+### Parked follow-ups (not this change)
+
+| Item | When to reopen |
+| --- | --- |
+| **Live standards (Candidate C)** | `/strength-standards/` cells dense enough for the four lifts; fall back to catalogue when thin or offline |
+| **Weighted pull-ups / chin-ups / dips** | Catalogue `start` (or live medians) exist for those loaded BW classics |
+| Soft “thin coverage” hint | Optional polish; never hide the overall number |
+| Score-history chart | Optional; could join advanced stats / Pro later |

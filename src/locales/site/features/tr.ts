@@ -296,8 +296,13 @@ export const tr: FeaturesText = {
     },
     bests: {
       name: "Kişisel rekorlar ve geçmiş",
-      body: "Her rekor, tahmini 1RM, güç puanı ve geçmiş antrenman; geçmişte sınır yok.",
+      body: "Her rekor, tahmini maksimum, Forge Score ve geçmiş antrenman; geçmiş sınırı yok.",
     },
+    "forge-score": {
+      name: "Forge Score",
+      body: "Tahmini maksimumlarından tek bir göreli güç sayısı (boyutuna göre 50 tipiktir), geride kalan hareket için geliştir satırı ve paylaşım kartı.",
+    },
+
     "calendar-history": {
       name: "Antrenman takvimi",
       body: "İlerleme ekranında geçmiş antrenmanların aylık takvimi, her gün adıyla.",
@@ -401,6 +406,12 @@ export const tr: FeaturesText = {
       body: "Başkalarının yayımladığı rutinleri hedefe, kelimelere ve salonundaki ekipmana göre ara, tek dokunuşla kaydet ve yıldızla puanla. Kendi rutinini düzenleyicisinden, adınla ya da adsız yayımla; web sitesinde kendi sayfası olur. Yalnızca hareketler ve setler paylaşılır, ağırlıkların ya da notların asla.",
       note: "Yayımlamak için hesap ve 18 yaş gerekir. Herkes göz atabilir.",
     },
+    "official-plans": {
+      name: "Resmi plan kitaplığı",
+      body: "Yaklaşık iki yüz Liftsmith antrenmanı ve çok haftalık program: ara, beğen (üstte kalır) ve kaydet. Deneyim, hedef ve tercihlerine göre sıralanır. Ücretsiz bir başlangıç rafı; gerisi Pro.",
+      proPart: "Pro, ücretsiz başlangıçların ötesindeki tüm kataloğu açar.",
+      note: "Kendi ilerlemesi olan klasik sabit programlar ücretsiz kalır.",
+    },
     "thirty-day": {
       name: "30 günlük meydan okumalar",
       body: "Squat, şınav ve plank'tan barfiks ve burpee'ye on iki 30 günlük meydan okuma, her biri üç seviyede: günde bir hareket, her gün biraz daha fazla, her dördüncü gün dinlenme. Bugün ekranı günün sayısını tek dokunuşla Tamam ile gösterir, kaçırdığın gün de seni bekler. Her meydan okumanın sitede yazdırılabilir takvimli bir sayfası var.",
@@ -498,6 +509,18 @@ export const tr: FeaturesText = {
       body: "Antrenmanlar arasında kulübünle konuş, birlikte çalışmak için bir saat ve yer paylaş, kimlerin geldiğini gör. Katılan herkes bir saat önce hatırlatma alır; sonra antrenmanını paylaşınca antrenman yapmış görünürsün ve birlikte çalıştığın arkadaşların etiketlenir.",
       note: "18 yaş ve üzeri içindir. Bildirimler Android ve iPhone'da; web uygulaması sohbet açıkken yeni mesajları gösterir.",
     },
+    "chat-gifs": {
+      name: "Sohbette GIF'ler",
+      body: "Giphy'de ara ve antrenör sohbetinde veya kulüp sohbetinde GIF gönder. Konuşmadaki herkes gönderebilir; yalnızca G veya PG sınıflı GIF'ler görünür.",
+      note: "Kulüp sohbeti 18 yaş ve üzeri içindir. Antrenör sohbeti bağlantılı antrenör ve danışanlar (okul takımları dahil) için çalışır.",
+    },
+    "coach-voice-messages": {
+      name: "Antrenör sohbetinde sesli mesajlar",
+      body: "Gönder'in yanındaki mikrofonu basılı tutarak antrenörüne veya danışanına kısa bir sesli mesaj kaydet, en fazla bir dakika. Göndermek için bırak; dinlemek için konuşmada oynata dokun. Kulüp ve takım sohbeti şimdilik metin olarak kalıyor.",
+      proPart: "Danışan olmak ücretsiz; danışan koçluğu Pro.",
+      note: "Mikrofon gerekir. Ses klipleri seninle o bağlı antrenör veya danışan arasında kalır.",
+    },
+
     "campus-clubs": {
       name: "Aktif kulüp liderleri için Pro",
       body: "Sen dahil 5 veya daha fazla üyenin son 14 günde birer antrenman bitirdiği bir kulübü yönetirken Pro senin için ücretsiz kalır.",
@@ -745,6 +768,11 @@ export const tr: FeaturesText = {
       name: "Fitness servisi bağlantıları",
       body: "Oura, ücretsiz bir hesapla uyku, HRV, dinlenik nabız ve adımları gönderir. Strava, WHOOP, Withings, Polar ve Concept2'yi inceliyoruz.",
     },
+    "ai-assistant": {
+      name: "Yapay zekâ asistanı bağla",
+      body: "Claude'u ya da başka bir yapay zekâ asistanını hesabına bağla ve antrenmanını sor: bu ay bench press'in nasıl gitti, bugünkü antrenman ve nedeni, bu hafta hangi kasların seti eksik. Yalnızca okuyabilir, hiçbir şeyi değiştirmez ve uygulamayla aynı sayıları alır. Vücut yağını, toparlanmayı ya da sakatlıkları da görüp görmeyeceğini sen seçersin; bağlantıyı istediğin zaman Ayarlar › Bağlı uygulamalar'dan kesersin.",
+      note: "Liftsmith'i asistanına ekler, Liftsmith web sitesinde izin verirsin. Hesap gerekir; 18 yaşından küçükler için değil.",
+    },
     "health-save": {
       name: "Antrenmanlar sağlık uygulamana kaydedilir",
       body: "Biten her antrenman Health Connect'e ya da Apple Sağlık'a kalori ve nabızla birlikte kuvvet antrenmanı olarak kaydedilir.",
@@ -912,6 +940,7 @@ export const tr: FeaturesText = {
     bluetooth: "Bluetooth cihazlar (Laboratuvar)",
     services: "Fitness servisleri (ücretsiz hesap gerekir)",
     music: "Müzik ve hoparlörler",
+    ai: "Yapay zekâ asistanları",
     other: "Takvimler ve diğer uygulamalar",
   },
   connections: {
@@ -1007,6 +1036,10 @@ export const tr: FeaturesText = {
       name: "Strong, Hevy, Fitbod, StrongLifts, JEFIT, FitNotes",
       does: "Antrenman geçmişin onların dışa aktarma dosyasından içe aktarılır",
       link: "Nasıl geçilir",
+    },
+    claude: {
+      name: "Claude (web, masaüstü ve mobil)",
+      does: "Sorularını yanıtlamak için antrenmanını okur; yalnızca okur ve neyi göreceğini sen seçersin",
     },
   },
 };

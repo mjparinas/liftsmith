@@ -144,6 +144,26 @@ export function prShare(p: Pr, previous: Pr | null, ctx: ShareContext): Shareabl
  * on each stat). The number is the one the screen shows (oneRm, built on estimate()), and the heaviest set rides
  * along as a tile when there is one. Without weights the card says how many workouts the lift has had instead.
  */
+/** Forge Score on Progress: the overall 0–100 relative-strength number and its band. */
+export function forgeScoreShare(overall: number, band: string, ctx: ShareContext): Shareable {
+  return {
+    id: "forge-score",
+    kind: "stats",
+    label: t("card.pick.forge"),
+    file: "liftsmith-forge-score",
+    card: (o) => ({
+      kicker: t("card.kicker.forge"),
+      headline: t("x.score"),
+      big: { value: String(overall), label: band },
+      tiles: [],
+      lines: [],
+      footer: footer(ctx.game),
+      accent: ctx.accent,
+      name: o.name,
+    }),
+  };
+}
+
 export function maxShare(
   m: { exerciseId: string; e1rm: number; sessions: number; basis?: { weight: number; reps: number; at: number } },
   heaviest: { weight: number } | null,

@@ -1231,6 +1231,29 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "When this week's goal slips out of reach, Today tells you next week can still earn it back.",
   },
+  "chat-gifs": {
+    title: "Send a GIF in chat",
+    intro: "Coach chat and club chat now have a GIF tray powered by Giphy, so you can react without typing.",
+    points: [
+      "In coach chat, open the smile button and tap GIFs beside Emoji and Stickers.",
+      "In a club's Chat, tap the image button beside the message box.",
+      "Search or pick a trending GIF; one tap sends it. Only G and PG rated GIFs show up.",
+      "Anyone in the thread can send one — coaches, clients and club members alike.",
+    ],
+    dyk: "GIFs are stored as a structured message, not a link, so club chat's no-links filter still holds.",
+  },
+  "coach-voice-messages": {
+    title: "Send a voice message to your coach",
+    intro: "Coach chat now has a mic beside Send: hold to record, release to send, up to a minute.",
+    points: [
+      "Open the chat with your coach or a client and hold the mic button.",
+      "Release to send; tap Cancel while recording to drop it.",
+      "Tap play on a voice bubble to listen. Clips stay between you two.",
+      "Club and team chat stay text for now.",
+    ],
+    dyk: "Voice clips use the same private storage as form videos, never a public link.",
+  },
+
   "keep-it-simple": {
     title: "Want less game chrome? Keep it simple",
     intro: "You can hide XP, quests, the league, crates and seasons from Today and Done without losing what you've earned.",
@@ -1252,5 +1275,51 @@ export const emails: Record<string, Words> = {
       "Log set is still one tap. Nothing new during a set — the next numbers are ready when rest ends.",
     ],
     dyk: "If you already nudged the weight yourself, an effort rating won't overwrite it. A hard miss still eases the next sets.",
+  },
+  "forge-score": {
+    title: "Your Forge Score, one number to quote",
+    intro: "Progress now leads with Forge Score: how much you lift for your size, from the same estimated maxes as the rest of the app.",
+    points: [
+      "Forge Score is 0 to 100. Fifty is a typical intermediate lifter of your body weight.",
+      "Under the number, Bring up names the lift that holds the score back. Tap it to open that exercise.",
+      "Share the number with the small share button beside the band, with your invite on the card.",
+      "Muscle bars and the twins card stay free, and the score uses your latest weigh-in like DOTS does.",
+    ],
+    dyk: "Age adjustment for Forge Score lives on the same card: turn it on once your birth year is in Your stats.",
+  },
+  "official-plans": {
+    title: "Two hundred plans, ranked for you",
+    intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",
+    points: [
+      "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
+      "Search by words like PPL, glutes or full body. Sort For you, Popular or New, and turn on Fits my gym.",
+      "Each card says who it is best for. Tap the star to like a plan; liked ones always float to the top.",
+      "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
+    ],
+    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
+  },
+  "lifetime-pro": {
+    title: "Pro for the life of the service",
+    intro:
+      "On the Liftsmith website you can buy personal Pro once. It lasts while we offer Pro, and your workouts stay exportable on the free plan.",
+    points: [
+      "Open Liftsmith Pro on the web and pick Lifetime. It is personal Pro only — not a Coach plan.",
+      "You pay once. Nothing renews. Cancel any open monthly or yearly subscription after you buy so you aren't billed twice.",
+      "We word it as Pro for the life of the service, not forever ownership: if the service closes, the free logger and export stay yours.",
+      "Play and App Store lifetime buys come later; until then, buy on the website while signed in.",
+    ],
+    dyk: "Lifetime does not include Coach or Coach Plus. Those stay monthly or yearly subscriptions.",
+  },
+  "ai-assistant": {
+    title: "Ask your AI assistant about your training",
+    intro:
+      "Connect your own AI assistant to your Liftsmith account, and it can answer questions about your workouts with the same numbers as the app.",
+    points: [
+      "Ask how a lift has gone this month, what today's workout is and why, or which muscles are short of sets this week.",
+      "It can only read. Nothing it does changes your workouts, your plan or your settings.",
+      "You choose what it sees: your training by default, and body fat, recovery or injuries only if you switch them on. Cycle logs, photos, food and messages are never shared.",
+      "Add Liftsmith in your assistant, sign in and tap Allow. Settings › Connected apps lists each assistant with when it last read, and Disconnect ends it.",
+    ],
+    dyk: "Your assistant can also explain a coach's note or a deload in more detail, using your own numbers.",
   },
 };

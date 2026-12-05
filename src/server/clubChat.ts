@@ -2,8 +2,9 @@
 // "Club chat and crew sessions"). A club already had a weekly board, a crew goal and a feed of posts; this adds a
 // conversation between workouts and a way to meet up:
 //
-// - **Chat**: members of a club write short messages to everyone in it. Words go through the comment filter (no links,
-//   no blocked words), people blocked either way or muted are left out, a suspended writer's messages disappear, and
+// - **Chat**: members of a club write short messages to everyone in it, or send a Giphy GIF (g/pg only; Melvin
+//   2026-12-04). Words go through the comment filter (no links, no blocked words); a GIF is a structured field, never
+//   a link in the body. People blocked either way or muted are left out, a suspended writer's messages disappear, and
 //   anyone can report a message (three reports hide it until staff look; Admin › Reports). The writer or the club's
 //   starter can delete one. A push goes to members who haven't opened the chat since, at most once an hour per club,
 //   and never for an official gym's club (a whole gym is too many people to buzz).
@@ -15,9 +16,11 @@
 // Under 18s get neither (`crewMinor`): both are ways for people who don't follow each other to talk and meet in person.
 import { randomBytes } from "node:crypto";
 
+import { gifPushText, parseGif, type ChatGif } from "@/lib/gifs";
 import { AVATAR_IDS, SOCIAL_LIMITS, type ClubMessage, type CrewSession } from "@/lib/socialTypes";
 
 import { batch, query, rateLimit, run, type Row } from "./db";
+import { resolveGif } from "./giphy";
 import { checkText } from "./moderation";
 import { notifyPlain } from "./push";
 import { isMinor } from "./teams";
@@ -82,15 +85,17 @@ const isResult = (x: unknown): x is Result => !!x && typeof x === "object" && "c
 
 function toMessage(viewer: string, owner: string, r: Row): ClubMessage {
   const mine = s(r.account_id) === viewer;
+  const gif = parseGif(r.gif);
   return {
     id: s(r.id),
     handle: s(r.handle),
     name: s(r.name),
     avatar: avatarOf(r.avatar),
     at: n(r.created_at),
-    body: s(r.body),
+    body: gif ? "" : s(r.body),
     mine,
     canDelete: mine || owner === viewer,
+    ...(gif ? { gif } : {}),
   };
 }
 
@@ -107,7 +112,7 @@ export async function clubChat(accountId: string, b: Record<string, unknown>, no
   const older = Number.isFinite(before) && before > 0;
   const newer = !older && Number.isFinite(after) && after > 0;
   const rows = await query(
-    `SELECT m.id AS id, m.account_id AS account_id, m.created_at AS created_at, m.body AS body,
+    `SELECT m.id AS id, m.account_id AS account_id, m.created_at AS created_at, m.body AS body, m.gif AS gif,
        sp.handle AS handle, sp.name AS name, sp.avatar AS avatar
      FROM club_messages m JOIN social_profiles sp ON sp.account_id = m.account_id
      WHERE m.club_id = ?1 AND m.hidden = 0 AND m.created_at ${newer ? "> ?3" : "< ?3"} AND ${SHOWN("?2")}
@@ -123,26 +128,44 @@ export async function clubChat(accountId: string, b: Record<string, unknown>, no
   return ok({ messages, more: !newer && rows.length === CHAT_PAGE });
 }
 
-/** Sends a message to the club's chat. Pushes go to members who'd want one (`pushChat`). */
+/** Sends a message to the club's chat. Pushes go to members who'd want one (`pushChat`). A GIF is the whole message. */
 export async function clubSay(accountId: string, b: Record<string, unknown>, now = Date.now()): Promise<Result> {
   const m = await member(accountId, s(b.id), now, true);
   if (isResult(m)) return m;
-  const text = checkText(b.text, SOCIAL_LIMITS.clubMessage);
+  let gif: ChatGif | null = null;
+  if (b.gif != null && b.gif !== "") {
+    const resolved = await resolveGif(typeof b.gif === "object" && b.gif && "id" in b.gif ? (b.gif as { id: unknown }).id : b.gif);
+    if ("error" in resolved) {
+      const code = resolved.error === "off" ? 503 : resolved.error === "gone" ? 404 : 400;
+      return fail(code, `gif.${resolved.error}`);
+    }
+    gif = resolved;
+  }
+  const text = gif ? ({ ok: true, text: "" } as const) : checkText(b.text, SOCIAL_LIMITS.clubMessage);
   if (!text.ok) return fail(400, `message.${text.error}`);
   if (!(await rateLimit(`social:clubSay:${accountId}`, CHAT_DAILY.say, DAY, now))) return fail(429, "slow");
   const id = newId();
   const clubId = s(m.club.id);
+  const gifJson = gif ? JSON.stringify(gif) : null;
   await batch([
     {
-      sql: "INSERT INTO club_messages (id, club_id, account_id, created_at, body, hidden) VALUES (?, ?, ?, ?, ?, 0)",
-      args: [id, clubId, accountId, now, text.text],
+      sql: "INSERT INTO club_messages (id, club_id, account_id, created_at, body, hidden, gif) VALUES (?, ?, ?, ?, ?, 0, ?)",
+      args: [id, clubId, accountId, now, text.text, gifJson],
     },
     { sql: "UPDATE club_members SET read_at = ? WHERE club_id = ? AND account_id = ?", args: [now, clubId, accountId] },
   ]);
+  const pushBody = gif ? gifPushText(gif) : text.text;
   // A shadow-banned writer's message is kept (they see it) but tells nobody.
-  if (n(m.me.suspended) === 0) await pushChat(m.club, accountId, s(m.me.my_name), text.text, now);
+  if (n(m.me.suspended) === 0) await pushChat(m.club, accountId, s(m.me.my_name), pushBody, now);
   return ok({
-    message: toMessage(accountId, s(m.club.owner_id), { id, account_id: accountId, created_at: now, body: text.text, ...meRow(m.me) }),
+    message: toMessage(accountId, s(m.club.owner_id), {
+      id,
+      account_id: accountId,
+      created_at: now,
+      body: text.text,
+      gif: gifJson,
+      ...meRow(m.me),
+    }),
   });
 }
 

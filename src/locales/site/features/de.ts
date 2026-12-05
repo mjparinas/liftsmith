@@ -246,8 +246,13 @@ export const de: FeaturesText = {
     },
     bests: {
       name: "Bestleistungen und Verlauf",
-      body: "Jede Bestleistung, jedes geschätzte Einwiederholungsmaximum, dein Kraftwert und jedes vergangene Training, ohne Grenze beim Verlauf.",
+      body: "Jeder Bestwert, geschätztes Maximum, Forge Score und vergangenes Training, ohne Limit beim Verlauf.",
     },
+    "forge-score": {
+      name: "Forge Score",
+      body: "Eine relative Kraftzahl aus deinen geschätzten Maxima (50 ist typisch für deine Größe), eine Nachziehen-Zeile für die schwächste Übung und eine Share-Karte.",
+    },
+
     "calendar-history": {
       name: "Trainingskalender",
       body: "Ein Monatskalender vergangener Trainings unter Fortschritt, jeder Tag mit Namen.",
@@ -348,6 +353,12 @@ export const de: FeaturesText = {
       body: "Durchsuche Routinen, die andere veröffentlicht haben, nach Ziel, Stichwort und dem, was dein Studio hat, speichere eine mit einem Tippen und bewerte sie mit Sternen. Veröffentliche deine eigene aus ihrem Editor, mit oder ohne deinen Namen, und sie bekommt eine eigene Seite auf der Website. Nur Übungen und Sätze gehen raus, nie deine Gewichte oder Notizen.",
       note: "Zum Veröffentlichen brauchst du ein Konto und musst 18 sein. Stöbern kann jeder.",
     },
+    "official-plans": {
+      name: "Offizielle Pläne",
+      body: "Etwa zweihundert Liftsmith-Workouts und Mehrwochenprogramme zum Suchen, Liken (bleiben oben) und Speichern. Sortiert nach Erfahrung, Ziel und Vorlieben. Eine kostenlose Startauswahl; der Rest ist Pro.",
+      proPart: "Pro schaltet den ganzen Katalog jenseits der Gratis-Starter frei.",
+      note: "Klassische Festprogramme mit eigener Progression bleiben unter Klassische Programme kostenlos.",
+    },
     "thirty-day": {
       name: "30-Tage-Challenges",
       body: "Zwölf 30-Tage-Challenges, von Kniebeugen, Liegestützen und Plank bis zu Klimmzügen und Burpees, jede in drei Stufen: eine Übung am Tag, jeden Tag ein bisschen mehr, mit einem Ruhetag an jedem vierten Tag. Heute zeigt die Zahl des Tages mit einem Tipp auf Geschafft, und ein verpasster Tag wartet auf dich. Jede Challenge hat eine Seite auf der Website mit einem Kalender zum Ausdrucken.",
@@ -444,6 +455,18 @@ export const de: FeaturesText = {
       body: "Schreib mit deinem Club zwischen den Trainings, schlag eine Zeit und einen Ort für ein gemeinsames Training vor und sieh, wer dabei ist. Alle, die dabei sind, bekommen eine Stunde vorher eine Erinnerung, und wer danach sein Training postet, steht als trainiert da, mit den Freunden markiert, die mittrainiert haben.",
       note: "Ab 18 Jahren. Mitteilungen gibt es auf Android und dem iPhone; die Web-App zeigt neue Nachrichten, solange der Chat offen ist.",
     },
+    "chat-gifs": {
+      name: "GIFs im Chat",
+      body: "Durchsuche Giphy und sende ein GIF im Coach-Chat oder Club-Chat. Jeder im Thread kann eines senden; es erscheinen nur GIFs mit Freigabe G oder PG.",
+      note: "Club-Chat ist für Lifter ab 18. Coach-Chat funktioniert für verknüpfte Coaches und Klienten, auch Schulteams.",
+    },
+    "coach-voice-messages": {
+      name: "Sprachnachrichten im Coach-Chat",
+      body: "Halte das Mikro neben Senden, um eine kurze Sprachnachricht für deinen Coach oder Klienten aufzunehmen, bis zu einer Minute. Loslassen zum Senden; tippe Play im Thread zum Anhören. Club- und Team-Chat bleiben vorerst Text.",
+      proPart: "Klient zu sein ist kostenlos; Klienten zu coachen ist Pro.",
+      note: "Das Mikrofon wird gebraucht. Sprachclips bleiben zwischen dir und diesem verknüpften Coach oder Klienten.",
+    },
+
     "campus-clubs": {
       name: "Pro für aktive Club-Leitungen",
       body: "Leite einen Club, in dem 5 oder mehr Mitglieder, du eingeschlossen, in den letzten 14 Tagen je ein Training beendet haben, und Pro ist für dich kostenlos, solange das so bleibt.",
@@ -683,6 +706,11 @@ export const de: FeaturesText = {
       name: "Verbindungen zu Fitnessdiensten",
       body: "Oura liefert Schlaf, HRV, Ruhepuls und Schritte, über ein kostenloses Konto. Strava, Garmin Connect, WHOOP, Withings, Polar und Concept2 prüfen wir gerade.",
     },
+    "ai-assistant": {
+      name: "KI-Assistenten verbinden",
+      body: "Verbinde Claude oder einen anderen KI-Assistenten mit deinem Konto und frag ihn nach deinem Training: wie dein Bankdrücken diesen Monat lief, das heutige Training und warum, welchen Muskeln diese Woche Sätze fehlen. Er kann nur lesen, ändert nie etwas und bekommt dieselben Zahlen wie die App. Du bestimmst, ob er auch Körperfett, Erholung oder Verletzungen sieht, und trennst ihn jederzeit unter Einstellungen › Verbundene Apps.",
+      note: "Du fügst Liftsmith in deinem Assistenten hinzu und erlaubst es auf der Liftsmith-Website. Braucht ein Konto; nicht für unter 18-Jährige.",
+    },
     "health-save": {
       name: "Trainings in deiner Gesundheits-App",
       body: "Jedes beendete Training wird als Krafttraining in Health Connect oder Apple Health gespeichert, mit Kalorien und Puls.",
@@ -855,6 +883,7 @@ export const de: FeaturesText = {
     bluetooth: "Bluetooth-Geräte (Labs)",
     services: "Fitnessdienste (kostenloses Konto nötig)",
     music: "Musik und Lautsprecher",
+    ai: "KI-Assistenten",
     other: "Kalender und andere Apps",
   },
   connections: {
@@ -906,5 +935,9 @@ export const de: FeaturesText = {
     },
     ics: { name: "Jeder Kalender (.ics-Datei)", does: "Trainingstage als Kalenderdatei" },
     import: { does: "Dein Trainingsverlauf, importiert aus ihrer Exportdatei", link: "So wechselst du" },
+    claude: {
+      name: "Claude (Web, Desktop und Handy)",
+      does: "Liest dein Training, um deine Fragen dazu zu beantworten; nur lesend, und du bestimmst, was er sieht",
+    },
   },
 };

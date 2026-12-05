@@ -239,8 +239,13 @@ export const es: FeaturesText = {
     },
     bests: {
       name: "Récords personales e historial",
-      body: "Cada récord, repetición máxima estimada, puntuación de fuerza y entrenamiento pasado, sin límite de historial.",
+      body: "Cada récord, repetición máxima estimada, Forge Score y entrenamiento pasado, sin límite de historial.",
     },
+    "forge-score": {
+      name: "Forge Score",
+      body: "Un número de fuerza relativa a partir de tus máximos estimados (50 es típico para tu tamaño), una fila Sube para el ejercicio que va atrás y una tarjeta para compartir.",
+    },
+
     "calendar-history": {
       name: "Calendario de entrenamientos",
       body: "Un calendario mensual de entrenamientos pasados en Progreso, con el nombre de cada día.",
@@ -341,6 +346,12 @@ export const es: FeaturesText = {
       body: "Busca rutinas que otros publicaron por objetivo, palabras y lo que tiene tu gimnasio, guarda una con un toque y puntúala con estrellas. Publica la tuya desde su editor, con o sin tu nombre, y tendrá su propia página en la web. Solo salen los ejercicios y las series, nunca tus pesos ni tus notas.",
       note: "Para publicar necesitas una cuenta y tener 18 años. Cualquiera puede explorar.",
     },
+    "official-plans": {
+      name: "Biblioteca de planes oficiales",
+      body: "Unos doscientos entrenamientos y programas de varias semanas de Liftsmith: búscalos, márcalos con Me gusta (se quedan arriba) y guárdalos. Ordenados según tu experiencia, objetivo y preferencias. Una estantería gratis para empezar; el resto es Pro.",
+      proPart: "Pro abre el catálogo completo más allá de los planes gratis.",
+      note: "Los programas fijos clásicos con su propia progresión siguen siendo gratis en Programas clásicos.",
+    },
     "thirty-day": {
       name: "Retos de 30 días",
       body: "Doce retos de 30 días, de sentadillas, flexiones y plancha a dominadas y burpees, cada uno en tres niveles: un ejercicio al día, un poco más cada día, con un día de descanso cada cuatro. Hoy muestra la cifra del día con un Hecho de un toque, y un día perdido te espera. Cada reto tiene una página en la web con un calendario para imprimir.",
@@ -440,6 +451,18 @@ export const es: FeaturesText = {
       body: "Habla con tu club entre entrenamientos, propón una hora y un sitio para entrenar juntos y mira quién se apunta. Quien se apunte recibe un recordatorio una hora antes, y al publicar tu entrenamiento después apareces como que entrenaste, con los amigos que entrenaron contigo etiquetados.",
       note: "Para mayores de 18 años. Las notificaciones son para Android y iPhone; la app web muestra los mensajes nuevos mientras el chat está abierto.",
     },
+    "chat-gifs": {
+      name: "GIFs en el chat",
+      body: "Busca en Giphy y envía un GIF en el chat con tu entrenador o en el chat del club. Cualquiera en el hilo puede enviar uno; solo aparecen GIFs con clasificación G o PG.",
+      note: "El chat del club es para mayores de 18. El chat con el entrenador funciona para entrenadores y clientes vinculados, incluidos equipos escolares.",
+    },
+    "coach-voice-messages": {
+      name: "Mensajes de voz en el chat con el entrenador",
+      body: "Mantén pulsado el micrófono junto a Enviar para grabar un mensaje de voz corto para tu entrenador o cliente, hasta un minuto. Suelta para enviar; toca reproducir en el hilo para escuchar. El chat del club y del equipo siguen siendo texto por ahora.",
+      proPart: "Ser cliente es gratis; entrenar a clientes es Pro.",
+      note: "Hace falta el micrófono. Los clips de voz se quedan entre tú y ese entrenador o cliente vinculado.",
+    },
+
     "campus-clubs": {
       name: "Pro para quien lleva un club activo",
       body: "Dirige un club en el que 5 o más miembros, tú incluido, terminen cada uno un entrenamiento en los últimos 14 días, y Pro es gratis para ti mientras siga siendo así.",
@@ -679,6 +702,11 @@ export const es: FeaturesText = {
       name: "Conexiones con servicios de fitness",
       body: "Oura envía sueño, VFC, pulso en reposo y pasos, con una cuenta gratuita. Estamos estudiando Strava, Garmin Connect, WHOOP, Withings, Polar y Concept2.",
     },
+    "ai-assistant": {
+      name: "Conecta un asistente de IA",
+      body: "Conecta Claude u otro asistente de IA a tu cuenta y pregúntale por tu entrenamiento: cómo te fue el press de banca este mes, el entrenamiento de hoy y por qué, qué músculos van cortos de series esta semana. Solo puede leer, nunca cambia nada, y recibe los mismos números que la app. Tú eliges si también ve la grasa corporal, la recuperación o las lesiones, y lo desconectas cuando quieras en Ajustes › Apps conectadas.",
+      note: "Añades Liftsmith en tu asistente y le das permiso en la web de Liftsmith. Necesita una cuenta; no es para menores de 18.",
+    },
     "health-save": {
       name: "Entrenamientos guardados en tu app de salud",
       body: "Cada entrenamiento terminado se guarda en Health Connect o Apple Salud como entrenamiento de fuerza, con calorías y pulso.",
@@ -851,6 +879,7 @@ export const es: FeaturesText = {
     bluetooth: "Equipos Bluetooth (Labs)",
     services: "Servicios de fitness (necesitan una cuenta gratuita)",
     music: "Música y altavoces",
+    ai: "Asistentes de IA",
     other: "Calendarios y otras apps",
   },
   connections: {
@@ -903,5 +932,9 @@ export const es: FeaturesText = {
     },
     ics: { name: "Cualquier calendario (archivo .ics)", does: "Días de entrenamiento como archivo de calendario" },
     import: { does: "Tu historial de entrenamientos importado desde su archivo de exportación", link: "Cómo cambiarte" },
+    claude: {
+      name: "Claude (web, escritorio y móvil)",
+      does: "Lee tu entrenamiento para responder a tus preguntas; solo lectura, y tú eliges qué ve",
+    },
   },
 };

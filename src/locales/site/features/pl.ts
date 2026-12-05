@@ -296,8 +296,13 @@ export const pl: FeaturesText = {
     },
     bests: {
       name: "Rekordy życiowe i historia",
-      body: "Każdy rekord, szacowany 1RM, wynik siłowy i dawny trening, bez limitu historii.",
+      body: "Każdy rekord, szacowane maksimum, Forge Score i przeszły trening, bez limitu historii.",
     },
+    "forge-score": {
+      name: "Forge Score",
+      body: "Jedna liczba siły względnej z szacowanych maksimów (50 jest typowe dla twojej masy), wiersz Podciągnij dla odstającego ćwiczenia i karta do udostępnienia.",
+    },
+
     "calendar-history": {
       name: "Kalendarz treningów",
       body: "Miesięczny kalendarz dawnych treningów na ekranie Postępy, z nazwą każdego dnia.",
@@ -401,6 +406,12 @@ export const pl: FeaturesText = {
       body: "Szukaj rutyn opublikowanych przez innych według celu, słów i sprzętu na twojej siłowni, zapisz jedną jednym dotknięciem i oceń ją gwiazdkami. Opublikuj własną z jej edytora, z imieniem lub bez, a dostanie własną stronę w serwisie. Wychodzą tylko ćwiczenia i serie, nigdy twoje ciężary ani notatki.",
       note: "Publikowanie wymaga konta i ukończonych 18 lat. Przeglądać może każdy.",
     },
+    "official-plans": {
+      name: "Biblioteka oficjalnych planów",
+      body: "Około dwustu treningów i programów wielotygodniowych Liftsmith: szukaj, lub (zostają na górze) i zapisuj. Sortowane według doświadczenia, celu i preferencji. Darmowa półka na start; reszta to Pro.",
+      proPart: "Pro odblokowuje cały katalog poza darmowymi startowymi.",
+      note: "Klasyczne stałe programy z własną progresją nadal są darmowe.",
+    },
     "thirty-day": {
       name: "Wyzwania 30-dniowe",
       body: "Dwanaście 30-dniowych wyzwań, od przysiadów, pompek i deski po podciąganie i burpees, każde na trzech poziomach: jedno ćwiczenie dziennie, każdego dnia trochę więcej, z odpoczynkiem co czwarty dzień. Ekran Dziś pokazuje liczbę dnia z przyciskiem Zrobione, a opuszczony dzień na ciebie czeka. Każde wyzwanie ma stronę w serwisie z kalendarzem do druku.",
@@ -498,6 +509,18 @@ export const pl: FeaturesText = {
       body: "Rozmawiaj z klubem między treningami, podaj godzinę i miejsce na wspólny trening i zobacz, kto idzie. Każdy, kto idzie, dostaje przypomnienie godzinę wcześniej, a gdy potem opublikujesz trening, pojawisz się jako po treningu, z oznaczonymi znajomymi, z którymi ćwiczysz.",
       note: "Dla osób, które mają co najmniej 18 lat. Powiadomienia działają na Androidzie i iPhonie; aplikacja webowa pokazuje nowe wiadomości, gdy czat jest otwarty.",
     },
+    "chat-gifs": {
+      name: "GIF-y na czacie",
+      body: "Szukaj na Giphy i wyślij GIF na czacie z trenerem lub w czacie klubu. Każdy w wątku może wysłać; pojawiają się tylko GIF-y z kategorią G lub PG.",
+      note: "Czat klubu jest dla osób 18+. Czat z trenerem działa dla powiązanych trenerów i klientów, w tym drużyn szkolnych.",
+    },
+    "coach-voice-messages": {
+      name: "Wiadomości głosowe na czacie z trenerem",
+      body: "Przytrzymaj mikrofon obok Wyślij, by nagrać krótką wiadomość głosową do trenera lub klienta, do minuty. Puść, by wysłać; stuknij odtwarzanie w wątku, by posłuchać. Czat klubu i drużyny na razie zostaje tekstem.",
+      proPart: "Bycie klientem jest darmowe; trenowanie klientów to Pro.",
+      note: "Potrzebny jest mikrofon. Klipy głosowe zostają między tobą a tym powiązanym trenerem lub klientem.",
+    },
+
     "campus-clubs": {
       name: "Pro dla liderów aktywnego klubu",
       body: "Prowadź klub, w którym 5 lub więcej członków, razem z Tobą, skończyło trening w ostatnich 14 dniach, a Pro jest dla Ciebie za darmo, dopóki tak zostaje.",
@@ -745,6 +768,11 @@ export const pl: FeaturesText = {
       name: "Połączenia z usługami fitness",
       body: "Oura przesyła sen, HRV, tętno spoczynkowe i kroki, przez darmowe konto. Sprawdzamy Stravę, WHOOP, Withings, Polar i Concept2.",
     },
+    "ai-assistant": {
+      name: "Połącz asystenta AI",
+      body: "Połącz Claude'a lub innego asystenta AI ze swoim kontem i pytaj go o trening: jak w tym miesiącu szło ci wyciskanie na ławce, dzisiejszy trening i dlaczego taki, którym mięśniom brakuje serii w tym tygodniu. Może tylko czytać, niczego nie zmienia i dostaje te same liczby co aplikacja. Sam wybierasz, czy widzi też tkankę tłuszczową, regenerację lub kontuzje, i odłączasz go kiedy chcesz w Ustawienia › Połączone aplikacje.",
+      note: "Dodajesz Liftsmith w swoim asystencie i zezwalasz na to na stronie Liftsmith. Wymaga konta; nie dla osób poniżej 18 lat.",
+    },
     "health-save": {
       name: "Treningi zapisywane w aplikacji zdrowotnej",
       body: "Każdy ukończony trening trafia do Health Connect albo Apple Zdrowie jako trening siłowy, z kaloriami i tętnem.",
@@ -912,6 +940,7 @@ export const pl: FeaturesText = {
     bluetooth: "Sprzęt Bluetooth (Laboratorium)",
     services: "Usługi fitness (wymagają darmowego konta)",
     music: "Muzyka i głośniki",
+    ai: "Asystenci AI",
     other: "Kalendarze i inne aplikacje",
   },
   connections: {
@@ -1007,6 +1036,10 @@ export const pl: FeaturesText = {
       name: "Strong, Hevy, Fitbod, StrongLifts, JEFIT, FitNotes",
       does: "Twoja historia treningów zaimportowana z ich pliku eksportu",
       link: "Jak się przenieść",
+    },
+    claude: {
+      name: "Claude (web, komputer i telefon)",
+      does: "Czyta twój trening, żeby odpowiadać na pytania o niego; tylko do odczytu, a ty wybierasz, co widzi",
     },
   },
 };

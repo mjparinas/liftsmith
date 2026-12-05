@@ -20,6 +20,8 @@ Also still due on that form / Data safety when those releases reach production: 
 
 After launch, not blocking it:
 
+- **Lifetime Pro on the web (Melvin, 2026-12-04)** ([Money](money.md) "Lifetime Pro on the web"): code is in; sales stay hidden until Melvin (1) creates a one-time USD $129.99 price on the Liftsmith Pro product (lookup `pro_lifetime`, tax code `txcd_10103000`), (2) sets `STRIPE_PRICE_LIFETIME` in Vercel Production and Preview, (3) adds `checkout.session.completed` to the live "Liftsmith Pro on the web" webhook if missing, and (4) buys once in the sandbox. Play / App Store lifetime IAPs wait for a later change. After a web lifetime buy, a phone store sub still has to be cancelled in that store (we only cancel open web subscriptions).
+
 - **Play Data safety, gym listings** (2026-11-12, [Gym sharing](gym-sharing.md)): in App content › Data safety, add App functionality to Location › Approximate location's purposes, because a listed gym's area (about 1 km) is kept with the account. Do it before the release that carries gym listings reaches production.
 
 - **Cheers: drop the 30-second check where push works** — **Done** (2026-11-22, [Friends](friends.md) "Training now and cheers"): Android with a registered push token skips the 30-second `cheers` read; open, after each set and cheer pushes still load cheers. iPhone keeps the timer until APNs is set; the web keeps it (no push). Watch the `/api/social/` request rate on the admin System tab as usage grows.

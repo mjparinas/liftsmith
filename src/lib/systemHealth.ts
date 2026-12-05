@@ -165,6 +165,7 @@ export const SETTING_GROUPS = [
   "Payments",
   "Connected apps",
   "Push notifications",
+  "Chat",
   "Gyms",
   "Search and monitoring",
 ] as const;
@@ -389,6 +390,13 @@ export const SETTINGS: Setting[] = [
     what: "With any of the four missing, the web app sells nothing and stays unlocked.",
   },
   {
+    names: ["STRIPE_PRICE_LIFETIME"],
+    label: "Stripe lifetime Pro (one-time personal Pro on the web)",
+    group: "Payments",
+    need: "optional",
+    what: "One-time personal Pro ($129.99). Without it the web paywall hides lifetime. Needs the Stripe price and checkout.session.completed on the webhook.",
+  },
+  {
     names: ["STRIPE_PRICE_COACH_MONTHLY", "STRIPE_PRICE_COACH_ANNUAL", "STRIPE_PRICE_COACH_PLUS_MONTHLY", "STRIPE_PRICE_COACH_PLUS_ANNUAL"],
     label: "Stripe coach plans (Coach and Coach Plus on the web)",
     group: "Payments",
@@ -460,6 +468,13 @@ export const SETTINGS: Setting[] = [
     what: "Set to 1 to send to development builds instead of the App Store app.",
   },
   // Gyms
+  {
+    names: ["GIPHY_API_KEY"],
+    label: "Giphy",
+    group: "Chat",
+    need: "optional",
+    what: "GIF search and send in coach chat and club chat. Without it the GIF tray says GIFs are off; stickers and text still work.",
+  },
   {
     names: ["MAPBOX_TOKEN"],
     label: "Mapbox",
@@ -566,6 +581,8 @@ export const NOT_SETTINGS: string[] = [
   "GITHUB_REPOSITORY",
   "NEXT_PUBLIC_COMMIT_SHA",
   "NEXT_PUBLIC_APP_VERSION",
+  // Temporarily swapped while deriving a lifter's week maths for an AI assistant (assistantData.ts inZone).
+  "TZ",
   // Built into the apps by release.yml from the GitHub secrets on BUILD_SECRETS.
   "NEXT_PUBLIC_REVENUECAT_ANDROID_KEY",
   "NEXT_PUBLIC_REVENUECAT_IOS_KEY",

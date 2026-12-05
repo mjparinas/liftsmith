@@ -32,7 +32,8 @@ export const TOPIC_LABEL: Record<Topic, string> = {
 
 /** What Liftsmith does for each topic. Only features that ship. */
 export const OURS: Record<Topic, string> = {
-  price: "Free plan. Pro is $6.99 a month or $39.99 a year, with a 14-day free trial.",
+  price:
+    "Free plan. Pro is $6.99 a month or $39.99 a year, with a 14-day free trial, or $129.99 once for personal Pro for the life of the service on the website.",
   free: "The workout logger, plates, rest timer and lock-screen workout, plus every fixed program (5×5, 3×5 and more), free with no limit on workouts or routines.",
   plans:
     "Pro plans every workout: exercises from your gym's equipment, sets, reps and weights, moved forward each session, with a short reason for each.",

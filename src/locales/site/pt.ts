@@ -311,13 +311,18 @@ export const pt: SiteText = {
   pricing: {
     title: "Preços do {name}: plano grátis e Pro a partir de {perMonth} por mês",
     description:
-      "O {name} é grátis para começar e nunca tem anúncios. O Pro custa {monthly} por mês ou {annual} por ano, com {days} dias de teste grátis e compartilhamento familiar no plano anual.",
+      "O {name} é grátis para começar e nunca tem anúncios. O Pro custa {monthly} por mês ou {annual} por ano, com {days} dias de teste grátis e compartilhamento familiar no plano anual, ou {lifetime} uma vez pelo Pro pessoal enquanto o serviço existir.",
     h1: "Preços",
     intro: "Registre seus treinos de graça. Com o Pro, cada treino se adapta a você. Nenhum plano tem anúncios.",
     freeAdaptive: "Um treino adaptativo por semana, sem conta ou cartão.",
     savings: "Economize {discount} em relação ao plano mensal",
     webTrial:
       "O teste no navegador exige uma conta e um cartão. Se você tiver direito ao teste e cancelar antes do fim, não haverá cobrança.",
+    lifetimeTitle: "Vitalício",
+    lifetimeOnce: "uma vez",
+    lifetimeNote:
+      "Pro pessoal enquanto o serviço {name} existir — não é um plano Coach. Seus treinos e uma exportação grátis continuam seus se o serviço fechar. Vendido no site.",
+    lifetimeCta: "Comprar vitalício na web",
     proof: "Veja o que o Pro ajusta para você",
     proofCaption: "Treine com um plano que leva em conta seu equipamento, seu tempo livre e sua recuperação.",
     coachesJump: "Para treinadores",
@@ -378,23 +383,27 @@ export const pt: SiteText = {
   billing: [
     {
       q: "Quanto custa o Pro?",
-      a: "US$ 6,99 por mês ou US$ 39,99 por ano (cerca de US$ 3,33 por mês), em dólares americanos. A loja mostra o preço na sua moeda antes de você pagar.",
+      a: "{monthly} por mês ou {annual} por ano (cerca de {perMonth} por mês), em dólares americanos. No site você também pode comprar o Pro pessoal uma vez por {lifetime}: Pro enquanto o serviço existir, não um plano Coach. A loja mostra o preço na sua moeda antes de pagar.",
     },
     {
-      q: "Como funciona o teste grátis?",
-      a: "Se você tiver direito ao teste, pode experimentar o Pro de graça por {days} dias. No navegador, é preciso ter uma conta e um cartão. Cancele antes do fim em Gerenciar assinatura no app web ou na loja em que você assinou. Caso contrário, o valor do plano escolhido será cobrado.",
+      q: "O que significa Pro vitalício?",
+      a: "Vitalício é Pro pessoal enquanto {name} oferecer Pro — não é promessa de que o serviço dure para sempre, e não é Coach. Seus treinos e uma exportação grátis continuam seus no plano grátis. Compre no site ({lifetime} uma vez). Se tiver uma assinatura aberta, cancele depois de comprar para não pagar duas vezes.",
     },
     {
-      q: "Minha família pode compartilhar o Pro?",
-      a: "Sim, no plano anual, pelo compartilhamento familiar do próprio Google Play ou da Apple. O plano mensal é para uma pessoa.",
+      q: "Como funciona o teste gratuito?",
+      a: "Se for elegível, pode experimentar o Pro grátis por {days} dias num plano mensal ou anual. O vitalício não tem teste. Na web precisa de uma conta e um cartão. Cancele antes do fim do teste em Gerir assinatura na app web ou na loja onde se inscreveu. Caso contrário, o plano escolhido começa.",
     },
     {
-      q: "Como consigo um reembolso?",
-      a: "Se você pagou no navegador, fale com a gente para pedir um reembolso. Para compras na loja, use o histórico de pedidos do Google Play ou a página «Relatar um problema» da Apple.",
+      q: "A minha família pode partilhar o Pro?",
+      a: "Sim, no plano anual, através da partilha familiar do Google Play ou da Apple. O mensal e o vitalício são para uma pessoa.",
     },
     {
-      q: "Comprei o Pro, mas ele não aparece.",
-      a: "Abra Ajustes › Liftsmith Pro e toque em Restaurar compras, conectado à mesma conta Google ou Apple que você usou para pagar. Se ainda não aparecer, escreva para nós com o número do pedido da loja.",
+      q: "Como peço um reembolso?",
+      a: "Se pagou na web (assinatura ou vitalício), escreva-nos para pedir reembolso. Um reembolso total do vitalício remove o Pro dessa conta. Para compras na loja, use o histórico do Google Play ou Reportar um problema da Apple.",
+    },
+    {
+      q: "Comprei o Pro mas não aparece.",
+      a: "Abra Definições › {name} Pro e toque em Restaurar compras, com a mesma conta Google ou Apple (ou a sua conta {name} na web). Se ainda não aparecer, escreva-nos com o número da encomenda ou o recibo Stripe.",
     },
   ],
   plans: {

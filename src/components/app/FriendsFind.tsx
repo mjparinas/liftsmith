@@ -141,12 +141,13 @@ export function ProfileStats({ person }: { person: PersonCard }) {
   const trained = person.trained ?? [];
   const level = person.level ?? 0;
   const streak = person.streak ?? 0;
+  const forge = person.forgeScore;
   const weeks = trainingCalendar(trained, now);
   const usual = usualDaysLine(trained);
   const self = person.relation === "self";
   return (
     <>
-      {(level > 0 || streak > 0) && (
+      {(level > 0 || streak > 0 || (forge !== null && forge !== undefined && forge >= 0)) && (
         <div className="mt-3 flex flex-wrap gap-2">
           {level > 0 && (
             <span className="card inline-flex items-center gap-1.5 px-3 py-1.5 text-sm">
@@ -158,6 +159,12 @@ export function ProfileStats({ person }: { person: PersonCard }) {
             <span className="card inline-flex items-center gap-1.5 px-3 py-1.5 text-sm">
               <Icon name="flame" size={16} className="text-ember" />
               {t("social.streak", { count: streak })}
+            </span>
+          )}
+          {forge !== null && forge !== undefined && forge >= 0 && (
+            <span className="card inline-flex items-center gap-1.5 px-3 py-1.5 text-sm" data-testid="person-forge">
+              <Icon name="medal" size={16} className="text-accent" />
+              {t("friends.forgeChip", { score: fmtNum(forge) })}
             </span>
           )}
         </div>

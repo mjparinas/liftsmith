@@ -4,6 +4,21 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.lifetimePro.title": "Lifetime Pro on the web",
+  "wn.c.lifetimePro.body":
+    "On the website, buy personal Pro once for the life of the Liftsmith service. Your workouts and a free export stay yours even if Pro ends. Not a Coach plan — cancel any open subscription after you buy so you aren't billed twice.",
+  "wn.c.forgeScore.title": "Forge Score",
+  "wn.c.forgeScore.body":
+    "Progress leads with Forge Score: how strong you are for your size (50 is typical), from the same estimated maxes as the rest of the app. Share it, and see it on Today after you finish a workout.",
+  "wn.c.forgeFocus.title": "Bring up the lift that holds you back",
+  "wn.c.forgeFocus.body": "Under Forge Score, Bring up names the lagging lift and opens it. Muscle bars and strength twins stay free.",
+  "wn.c.forgeFriends.title": "Forge Score on your Friends profile",
+  "wn.c.forgeFriends.body":
+    "Friends settings › Privacy has Show my Forge Score (off to start). Turn it on and people who can see your posts see the number, including your public page.",
+
+  "wn.c.coachVoice.title": "Voice messages in coach chat",
+  "wn.c.coachVoice.body":
+    "Hold the mic beside Send to record a short voice message for your coach or client, up to a minute. Release to send; tap play in the thread to listen.",
   "wn.c.keepItSimple.title": "Keep it simple",
   "wn.c.keepItSimple.body":
     "Settings › Look and feel can hide XP, quests, the league, crates, seasons and mastery stars from Today, Done and the workout screen. Your training still earns them, and Awards stays in the tab bar. Lean mode only turns off confetti and motion.",
@@ -27,6 +42,12 @@ export const en = {
   "wn.c.demoGrips.title": "Grips in the 3D figure",
   "wn.c.demoGrips.body":
     "Dumbbells and kettlebells in the how-to figure now sit the way you hold them: palms in on rows and hammer curls, overhand on rear delt flys, thumbs up on T raises. The machine lying leg curl and the band chest press show the right setup.",
+  "wn.c.officialPlans.title": "Official Plans library",
+  "wn.c.officialPlans.body":
+    "Browse about two hundred ready-made workouts and multi-week programs from Liftsmith. Search, sort For you, Popular or New, like favourites so they stay on top, and see who each plan is best for. A free starter shelf is open to everyone; Pro unlocks the rest.",
+  "wn.c.chatGifs.title": "GIFs in chat",
+  "wn.c.chatGifs.body":
+    "Send a Giphy GIF in coach chat or club chat. Search or pick a trending one; only G and PG show up. Anyone in the thread can send.",
   "wn.c.oneLiftNotif.title": "Just 1 lift on the reminder",
   "wn.c.oneLiftNotif.body":
     "When your week or streak is at risk, or you're coming back after a week off, the reminder has a Just 1 lift button. One tap opens a short one-lift workout, and you can keep going once you're warmed up.",
@@ -194,6 +215,9 @@ export const en = {
   "wn.c.voiceAmy.title": "Amy for the voice coach",
   "wn.c.voiceAmy.body":
     "Pro unlocks Amy, a clear English voice built into the app. Pick Amy or your phone's text-to-speech in Settings › Workout; Amy falls back to the phone voice if she can't load.",
+  "wn.c.aiAssistant.title": "Connect an AI assistant",
+  "wn.c.aiAssistant.body":
+    "Ask your own AI assistant about your workouts, lifts and weekly sets, with the same numbers as the app. It can only read, you choose what it sees, and Settings › Connected apps shows it and disconnects it.",
   "wn.c.checkUpdates.title": "Check for updates in Settings",
   "wn.c.checkUpdates.body": "On Android and iPhone, Settings › Version lets you check for a newer app and install it when one is ready.",
   "wn.c.coachRoles.title": "Tools that match how you coach",
@@ -275,6 +299,22 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.lifetimePro.title": "Pro de por vida en la web",
+  "wn.c.lifetimePro.body":
+    "En la web, compra Pro personal una vez mientras exista el servicio Liftsmith. Tus entrenamientos y una exportación gratis siguen siendo tuyos si Pro termina. No es un plan Coach: cancela cualquier suscripción abierta después de comprar para no pagar dos veces.",
+  "wn.c.forgeScore.title": "Forge Score",
+  "wn.c.forgeScore.body":
+    "Progreso destaca el Forge Score: lo fuerte que eres para tu tamaño (50 es típico), con los mismos máximos estimados. Compártelo y míralo en Hoy al terminar un entrenamiento.",
+  "wn.c.forgeFocus.title": "Sube el ejercicio que te frena",
+  "wn.c.forgeFocus.body":
+    "Bajo el Forge Score, Sube nombra el levantamiento retrasado y lo abre. Las barras por músculo y los gemelos de fuerza siguen gratis.",
+  "wn.c.forgeFriends.title": "Forge Score en tu perfil de Amigos",
+  "wn.c.forgeFriends.body":
+    "Amigos › Privacidad tiene Mostrar mi Forge Score (apagado al empezar). Actívalo y quienes ven tus publicaciones ven el número, incluida tu página pública.",
+
+  "wn.c.coachVoice.title": "Mensajes de voz en el chat con el entrenador",
+  "wn.c.coachVoice.body":
+    "Mantén pulsado el micrófono junto a Enviar para grabar un mensaje de voz corto para tu entrenador o cliente, hasta un minuto. Suelta para enviar; toca reproducir en el hilo para escuchar.",
   "wn.c.keepItSimple.title": "Mantenerlo simple",
   "wn.c.keepItSimple.body":
     "Ajustes › Aspecto puede ocultar XP, misiones, la liga, cofres, temporadas y estrellas de dominio en Hoy, Listo y la pantalla de entrenamiento. Tu entrenamiento sigue sumándolos, y Premios sigue en la barra. El modo sobrio solo apaga confeti y movimiento.",
@@ -298,6 +338,12 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "Agarres en la figura 3D",
   "wn.c.demoGrips.body":
     "Las mancuernas y pesas rusas de la figura ahora se ven como las sujetas: palmas hacia dentro en remos y curls martillo, agarre prono en aperturas posteriores, pulgares arriba en elevaciones en T. El curl femoral tumbado en máquina y el press de pecho con banda muestran la posición correcta.",
+  "wn.c.officialPlans.title": "Biblioteca de planes oficiales",
+  "wn.c.officialPlans.body":
+    "Explora unos doscientos entrenamientos y programas de varias semanas de Liftsmith. Busca, ordena Para ti, Populares o Nuevos, marca favoritos para que se queden arriba y mira para quién es cada plan. Una estantería inicial es gratis; Pro desbloquea el resto.",
+  "wn.c.chatGifs.title": "GIFs en el chat",
+  "wn.c.chatGifs.body":
+    "Envía un GIF de Giphy en el chat con el entrenador o en el del club. Busca o elige uno en tendencia; solo aparecen G y PG. Cualquiera en el hilo puede enviar.",
   "wn.c.oneLiftNotif.title": "Solo 1 ejercicio en el recordatorio",
   "wn.c.oneLiftNotif.body":
     "Si tu semana o tu racha están en riesgo, o vuelves tras una semana sin entrenar, el recordatorio trae el botón Solo 1 ejercicio. Un toque abre un entrenamiento corto de un ejercicio, y puedes seguir cuando entres en calor.",
@@ -475,6 +521,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.voiceAmy.title": "Amy para el entrenador por voz",
   "wn.c.voiceAmy.body":
     "Pro desbloquea Amy, una voz inglesa clara incluida en la app. Elige Amy o el texto a voz del teléfono en Ajustes › Entrenamiento; Amy vuelve a la voz del teléfono si no puede cargar.",
+  "wn.c.aiAssistant.title": "Conecta un asistente de IA",
+  "wn.c.aiAssistant.body":
+    "Pregunta a tu propio asistente de IA por tus entrenamientos, ejercicios y series semanales, con los mismos números que la app. Solo puede leer, tú eliges qué ve, y en Ajustes › Apps conectadas lo ves y lo desconectas.",
   "wn.c.checkUpdates.title": "Buscar actualizaciones en Ajustes",
   "wn.c.checkUpdates.body": "En Android e iPhone, Ajustes › Versión te deja buscar una app más nueva e instalarla cuando esté lista.",
   "wn.c.coachRoles.title": "Herramientas según cómo entrenas",
@@ -555,6 +604,22 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.lifetimePro.title": "Pro à vie sur le web",
+  "wn.c.lifetimePro.body":
+    "Sur le site, achetez le Pro personnel une fois pour la durée du service Liftsmith. Vos séances et un export gratuit restent à vous même si Pro s’arrête. Ce n’est pas un forfait Coach — annulez tout abonnement ouvert après l’achat pour ne pas payer deux fois.",
+  "wn.c.forgeScore.title": "Forge Score",
+  "wn.c.forgeScore.body":
+    "Progrès met en avant le Forge Score : votre force pour votre taille (50 est typique), à partir des mêmes max estimés. Partagez-le, et voyez-le sur Aujourd’hui après une séance.",
+  "wn.c.forgeFocus.title": "Faites monter le mouvement en retard",
+  "wn.c.forgeFocus.body":
+    "Sous le Forge Score, Faites monter nomme le mouvement en retard et l’ouvre. Les barres et les jumeaux restent gratuits.",
+  "wn.c.forgeFriends.title": "Forge Score sur votre profil Amis",
+  "wn.c.forgeFriends.body":
+    "Amis › Confidentialité a Afficher mon Forge Score (désactivé au départ). Activez-le et ceux qui voient vos publications voient le chiffre, page publique comprise.",
+
+  "wn.c.coachVoice.title": "Messages vocaux dans le chat coach",
+  "wn.c.coachVoice.body":
+    "Maintenez le micro à côté d'Envoyer pour enregistrer un court message vocal pour votre coach ou client, jusqu'à une minute. Relâchez pour envoyer ; touchez lecture dans le fil pour écouter.",
   "wn.c.keepItSimple.title": "Garder simple",
   "wn.c.keepItSimple.body":
     "Réglages › Apparence peut masquer XP, quêtes, ligue, caisses, saisons et étoiles de maîtrise sur Aujourd’hui, Terminé et l’écran d’entraînement. L’entraînement continue de les gagner, et Récompenses reste dans la barre. Le mode sobre ne coupe que confettis et mouvement.",
@@ -578,6 +643,12 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "Prises de la figure 3D",
   "wn.c.demoGrips.body":
     "Les haltères et kettlebells de la figure sont maintenant tenus comme vous les tenez : paumes vers l'intérieur pour les rowings et curls marteau, prise en pronation pour les oiseaux, pouces vers le haut pour les élévations en T. Le leg curl allongé à la machine et le développé couché à l'élastique montrent la bonne installation.",
+  "wn.c.officialPlans.title": "Bibliothèque de programmes officiels",
+  "wn.c.officialPlans.body":
+    "Parcourez environ deux cents séances et programmes sur plusieurs semaines de Liftsmith. Cherchez, triez Pour vous, Populaires ou Nouveaux, aimez vos favoris pour les garder en haut, et voyez à qui chaque plan convient. Une étagère de démarrage est gratuite ; Pro débloque le reste.",
+  "wn.c.chatGifs.title": "GIF dans le chat",
+  "wn.c.chatGifs.body":
+    "Envoyez un GIF Giphy dans le chat coach ou le chat du club. Cherchez ou choisissez un GIF tendance ; seuls G et PG apparaissent. Toute personne du fil peut en envoyer.",
   "wn.c.oneLiftNotif.title": "Juste 1 exercice dans le rappel",
   "wn.c.oneLiftNotif.body":
     "Quand ta semaine ou ta série est en jeu, ou que tu reviens après une semaine sans t'entraîner, le rappel a un bouton Juste 1 exercice. Un toucher ouvre une courte séance d'un exercice, et tu peux continuer une fois échauffé.",
@@ -758,6 +829,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.voiceAmy.title": "Amy pour le coach vocal",
   "wn.c.voiceAmy.body":
     "Pro débloque Amy, une voix anglaise claire intégrée à l’app. Choisissez Amy ou la synthèse du téléphone dans Réglages › Entraînement ; Amy revient à la voix du téléphone si elle ne charge pas.",
+  "wn.c.aiAssistant.title": "Connecter un assistant IA",
+  "wn.c.aiAssistant.body":
+    "Interrogez votre propre assistant IA sur vos séances, vos exercices et vos séries de la semaine, avec les mêmes chiffres que l’app. Il peut seulement lire, vous choisissez ce qu’il voit, et Réglages › Apps connectées l’affiche et le déconnecte.",
   "wn.c.checkUpdates.title": "Chercher les mises à jour dans Réglages",
   "wn.c.checkUpdates.body":
     "Sur Android et iPhone, Réglages › Version permet de chercher une app plus récente et de l'installer quand elle est prête.",
@@ -839,6 +913,22 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.lifetimePro.title": "Lebenslanges Pro im Web",
+  "wn.c.lifetimePro.body":
+    "Auf der Website kaufst du persönliches Pro einmalig für die Laufzeit des Liftsmith-Dienstes. Deine Workouts und ein kostenloser Export bleiben deine, auch wenn Pro endet. Kein Coach-Plan — kündige nach dem Kauf offene Abos, damit du nicht doppelt zahlst.",
+  "wn.c.forgeScore.title": "Forge Score",
+  "wn.c.forgeScore.body":
+    "Fortschritt zeigt den Forge Score: wie stark du für deine Größe bist (50 ist typisch), aus denselben geschätzten Maxima. Teile ihn, und sieh ihn auf Heute nach dem Training.",
+  "wn.c.forgeFocus.title": "Die Übung nachziehen, die dich hält",
+  "wn.c.forgeFocus.body":
+    "Unter dem Forge Score nennt Nachziehen die schwächste Übung und öffnet sie. Muskelbalken und Kraft-Zwillinge bleiben gratis.",
+  "wn.c.forgeFriends.title": "Forge Score auf deinem Freunde-Profil",
+  "wn.c.forgeFriends.body":
+    "Freunde › Datenschutz hat Meinen Forge Score zeigen (startet aus). Schalte es ein, und wer deine Posts sieht, sieht die Zahl – inklusive öffentlicher Seite.",
+
+  "wn.c.coachVoice.title": "Sprachnachrichten im Coach-Chat",
+  "wn.c.coachVoice.body":
+    "Halte das Mikro neben Senden, um eine kurze Sprachnachricht für deinen Coach oder Klienten aufzunehmen, bis zu einer Minute. Loslassen zum Senden; tippe Play im Thread zum Anhören.",
   "wn.c.keepItSimple.title": "Einfach halten",
   "wn.c.keepItSimple.body":
     "Unter Einstellungen › Erscheinungsbild kannst du XP, Quests, Liga, Kisten, Saisons und Meisterschaftssterne auf Heute, Fertig und dem Trainingsbildschirm ausblenden. Dein Training sammelt sie weiter, und Auszeichnungen bleibt in der Leiste. Schlank-Modus schaltet nur Konfetti und Bewegung aus.",
@@ -862,6 +952,12 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "Griffe der 3D-Figur",
   "wn.c.demoGrips.body":
     "Kurzhanteln und Kettlebells in der Figur liegen jetzt so in der Hand wie bei dir: Handflächen nach innen bei Rudern und Hammercurls, Obergriff bei Reverse Flys, Daumen nach oben bei T-Raises. Beinbeuger liegend an der Maschine und Bankdrücken mit Band zeigen den richtigen Aufbau.",
+  "wn.c.officialPlans.title": "Offizielle Pläne",
+  "wn.c.officialPlans.body":
+    "Durchstöbere etwa zweihundert fertige Workouts und Mehrwochenprogramme von Liftsmith. Suche, sortiere Für dich, Beliebt oder Neu, like Favoriten, damit sie oben bleiben, und sieh, für wen jeder Plan passt. Ein Starter-Regal ist gratis; Pro schaltet den Rest frei.",
+  "wn.c.chatGifs.title": "GIFs im Chat",
+  "wn.c.chatGifs.body":
+    "Sende ein Giphy-GIF im Coach-Chat oder Club-Chat. Suche oder wähle ein Trend-GIF; nur G und PG erscheinen. Jeder im Thread kann senden.",
   "wn.c.oneLiftNotif.title": "Nur 1 Übung direkt in der Erinnerung",
   "wn.c.oneLiftNotif.body":
     "Wenn deine Woche oder deine Serie auf der Kippe steht oder du nach einer Woche Pause zurückkommst, hat die Erinnerung eine Taste Nur 1 Übung. Ein Tippen öffnet ein kurzes Training mit einer Übung, und aufgewärmt kannst du weitermachen.",
@@ -1038,6 +1134,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.voiceAmy.title": "Amy für den Sprachcoach",
   "wn.c.voiceAmy.body":
     "Pro schaltet Amy frei, eine klare englische Stimme in der App. Wähle Amy oder die Telefon-Sprachausgabe unter Einstellungen › Training; Amy fällt auf die Telefonstimme zurück, wenn sie nicht lädt.",
+  "wn.c.aiAssistant.title": "KI-Assistenten verbinden",
+  "wn.c.aiAssistant.body":
+    "Frag deinen eigenen KI-Assistenten nach deinen Trainings, Übungen und Wochensätzen, mit denselben Zahlen wie die App. Er kann nur lesen, du bestimmst, was er sieht, und unter Einstellungen › Verbundene Apps siehst und trennst du ihn.",
   "wn.c.checkUpdates.title": "In den Einstellungen nach Updates suchen",
   "wn.c.checkUpdates.body":
     "Auf Android und iPhone kannst du unter Einstellungen › Version nach einer neueren App suchen und sie installieren, wenn eine bereit ist.",
@@ -1118,6 +1217,21 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.lifetimePro.title": "Pro a vita sul web",
+  "wn.c.lifetimePro.body":
+    "Sul sito, compra il Pro personale una volta per la durata del servizio Liftsmith. I tuoi allenamenti e un’esportazione gratuita restano tuoi anche se Pro finisce. Non è un piano Coach: dopo l’acquisto annulla eventuali abbonamenti aperti per non pagare due volte.",
+  "wn.c.forgeScore.title": "Forge Score",
+  "wn.c.forgeScore.body":
+    "Progressi mette in evidenza il Forge Score: quanto sei forte per la tua taglia (50 è tipico), con gli stessi massimali stimati. Condividilo e vedilo su Oggi a fine allenamento.",
+  "wn.c.forgeFocus.title": "Alza l’esercizio che ti frena",
+  "wn.c.forgeFocus.body": "Sotto il Forge Score, Alza indica l’esercizio in ritardo e lo apre. Barre e gemelli restano gratis.",
+  "wn.c.forgeFriends.title": "Forge Score sul profilo Amici",
+  "wn.c.forgeFriends.body":
+    "Amici › Privacy ha Mostra il mio Forge Score (parte spento). Attivalo e chi vede i tuoi post vede il numero, pagina pubblica inclusa.",
+
+  "wn.c.coachVoice.title": "Messaggi vocali nella chat con il coach",
+  "wn.c.coachVoice.body":
+    "Tieni premuto il microfono accanto a Invia per registrare un breve messaggio vocale per il coach o il cliente, fino a un minuto. Rilascia per inviare; tocca play nel thread per ascoltare.",
   "wn.c.keepItSimple.title": "Tienilo semplice",
   "wn.c.keepItSimple.body":
     "Impostazioni › Aspetto può nascondere XP, missioni, lega, casse, stagioni e stelle di padronanza da Oggi, Fatto e lo schermo allenamento. L’allenamento continua a guadagnarli e Premi resta nella barra. La modalità essenziale spegne solo coriandoli e movimento.",
@@ -1141,6 +1255,12 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "Prese della figura 3D",
   "wn.c.demoGrips.body":
     "Manubri e kettlebell nella figura ora sono impugnati come li tieni tu: palmi verso l'interno nei rematori e negli hammer curl, presa prona nelle alzate posteriori, pollici in su nelle T raise. Il leg curl sdraiato alla macchina e la distensione al petto con elastico mostrano la posizione giusta.",
+  "wn.c.officialPlans.title": "Libreria di piani ufficiali",
+  "wn.c.officialPlans.body":
+    "Sfoglia circa duecento allenamenti e programmi di più settimane di Liftsmith. Cerca, ordina Per te, Popolari o Nuovi, metti Mi piace ai preferiti così restano in alto e vedi a chi si adatta ogni piano. Uno scaffale iniziale è gratis; Pro sblocca il resto.",
+  "wn.c.chatGifs.title": "GIF in chat",
+  "wn.c.chatGifs.body":
+    "Invia una GIF di Giphy nella chat con il coach o del club. Cerca o scegli una di tendenza; compaiono solo G e PG. Chiunque nel thread può inviare.",
   "wn.c.oneLiftNotif.title": "Solo 1 esercizio nel promemoria",
   "wn.c.oneLiftNotif.body":
     "Quando la settimana o la serie è a rischio, o torni dopo una settimana di pausa, il promemoria ha il pulsante Solo 1 esercizio. Un tocco apre un breve allenamento con un esercizio, e una volta caldo puoi continuare.",
@@ -1318,6 +1438,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.voiceAmy.title": "Amy per il coach vocale",
   "wn.c.voiceAmy.body":
     "Pro sblocca Amy, una voce inglese chiara inclusa nell’app. Scegli Amy o la sintesi del telefono in Impostazioni › Allenamento; Amy torna alla voce del telefono se non si carica.",
+  "wn.c.aiAssistant.title": "Collega un assistente IA",
+  "wn.c.aiAssistant.body":
+    "Chiedi al tuo assistente IA dei tuoi allenamenti, esercizi e serie della settimana, con gli stessi numeri dell’app. Può solo leggere, scegli tu cosa vede, e in Impostazioni › App collegate lo vedi e lo scolleghi.",
   "wn.c.checkUpdates.title": "Cerca aggiornamenti in Impostazioni",
   "wn.c.checkUpdates.body":
     "Su Android e iPhone, Impostazioni › Versione ti permette di cercare un'app più recente e installarla quando è pronta.",
@@ -1398,6 +1521,21 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.lifetimePro.title": "ウェブの買い切り Pro",
+  "wn.c.lifetimePro.body":
+    "ウェブサイトで、Liftsmith のサービス提供期間中の個人向け Pro を一回購入できます。Pro が終わってもワークアウトと無料エクスポートはあなたのものです。Coach プランではありません。二重課金を避けるため、購入後は開いている定期購読を解約してください。",
+  "wn.c.forgeScore.title": "Forge Score",
+  "wn.c.forgeScore.body":
+    "進捗の先頭が Forge Score。体格に対する強さ（50が目安）を、同じ推定最大重量から。共有でき、ワークアウト後の今日にも出ます。",
+  "wn.c.forgeFocus.title": "遅れている種目を上げる",
+  "wn.c.forgeFocus.body": "Forge Score の下の「上げる」は遅れている種目を開き、筋肉バーとツインは無料のままです。",
+  "wn.c.forgeFriends.title": "友達プロフィールの Forge Score",
+  "wn.c.forgeFriends.body":
+    "友達 › プライバシーに「Forge Scoreを表示」（最初はオフ）。オンにすると投稿を見られる人に数字が出ます（公開ページも含む）。",
+
+  "wn.c.coachVoice.title": "コーチチャットのボイスメッセージ",
+  "wn.c.coachVoice.body":
+    "送信の横のマイクを長押しして、コーチやクライアントへの短いボイスメッセージを録音します（最大1分）。離すと送信。スレッドの再生で聞けます。",
   "wn.c.keepItSimple.title": "シンプルにする",
   "wn.c.keepItSimple.body":
     "設定 › 見た目で、今日・完了・ワークアウト画面からXP、クエスト、リーグ、クレート、シーズン、習熟の星を隠せます。トレーニングは引き続き獲得し、実績タブはそのまま。リーンモードは紙吹雪と動きだけを止めます。",
@@ -1421,6 +1559,12 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "3Dフィギュアの握り方",
   "wn.c.demoGrips.body":
     "フィギュアのダンベルとケトルベルが実際の握り方どおりになりました。ロウとハンマーカールは手のひらを内向き、リアデルトフライは順手、Tレイズは親指を上に。マシンのライイングレッグカールとバンドチェストプレスも正しいセットアップで表示されます。",
+  "wn.c.officialPlans.title": "公式プランライブラリ",
+  "wn.c.officialPlans.body":
+    "Liftsmithのワークアウトと複数週プログラムを約200件。検索、あなた向け／人気／新着で並べ替え、いいねで上に固定、対象者も表示。無料のスターター棚があり、Proで残りが開きます。",
+  "wn.c.chatGifs.title": "チャットのGIF",
+  "wn.c.chatGifs.body":
+    "コーチチャットやクラブチャットでGiphyのGIFを送れます。検索するかトレンドから選べます。表示はGとPGのみ。スレッドにいる人なら誰でも送れます。",
   "wn.c.oneLiftNotif.title": "リマインダーから1種目だけ",
   "wn.c.oneLiftNotif.body":
     "今週の目標や連続記録が危ないときや、1週間ぶりに戻るとき、リマインダーに「1種目だけ」ボタンが付きます。タップすると1種目の短いワークアウトが始まり、体が温まったら続けられます。",
@@ -1588,6 +1732,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.voiceAmy.title": "音声コーチのAmy",
   "wn.c.voiceAmy.body":
     "ProでAmyが使えます。アプリ内蔵の明瞭な英語ボイスです。設定 › ワークアウトでAmyか端末の音声を選べ、Amyが使えないときは端末の声に戻ります。",
+  "wn.c.aiAssistant.title": "AIアシスタントと連携",
+  "wn.c.aiAssistant.body":
+    "自分のAIアシスタントに、ワークアウトや種目、今週のセット数をアプリと同じ数字で質問できます。読み取り専用で、見せる内容はあなたが選べます。設定 › 連携アプリで確認と連携解除ができます。",
   "wn.c.checkUpdates.title": "設定でアップデートを確認",
   "wn.c.checkUpdates.body": "AndroidとiPhoneでは、設定 › バージョンから新しいアプリを確認し、準備ができたらインストールできます。",
   "wn.c.coachRoles.title": "役割に合うツール",
@@ -1666,6 +1813,21 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.lifetimePro.title": "Pro vitalício na web",
+  "wn.c.lifetimePro.body":
+    "No site, compre o Pro pessoal uma vez enquanto o serviço Liftsmith existir. Seus treinos e uma exportação grátis continuam seus mesmo se o Pro acabar. Não é um plano Coach — cancele qualquer assinatura aberta depois de comprar para não pagar duas vezes.",
+  "wn.c.forgeScore.title": "Forge Score",
+  "wn.c.forgeScore.body":
+    "Progresso destaca o Forge Score: a força para o teu tamanho (50 é típico), com os mesmos máximos estimados. Partilha-o e vê-o em Hoje depois de treinares.",
+  "wn.c.forgeFocus.title": "Melhora o exercício que te atrasa",
+  "wn.c.forgeFocus.body": "Debaixo do Forge Score, Melhora nomeia o exercício em atraso e abre-o. Barras e gémeos continuam grátis.",
+  "wn.c.forgeFriends.title": "Forge Score no perfil de Amigos",
+  "wn.c.forgeFriends.body":
+    "Amigos › Privacidade tem Mostrar o meu Forge Score (começa desligado). Liga-o e quem vê as tuas publicações vê o número, página pública incluída.",
+
+  "wn.c.coachVoice.title": "Mensagens de voz no chat com o coach",
+  "wn.c.coachVoice.body":
+    "Segure o microfone ao lado de Enviar para gravar uma mensagem de voz curta para o coach ou cliente, até um minuto. Solte para enviar; toque em reproduzir no fio para ouvir.",
   "wn.c.keepItSimple.title": "Manter simples",
   "wn.c.keepItSimple.body":
     "Definições › Aspeto pode esconder XP, missões, liga, caixas, temporadas e estrelas de domínio em Hoje, Concluído e na tela do treino. O treino continua a ganhá-los, e Prémios fica na barra. O modo enxuto só desliga confetes e movimento.",
@@ -1689,6 +1851,12 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "Pegadas da figura 3D",
   "wn.c.demoGrips.body":
     "Halteres e kettlebells na figura agora ficam do jeito que você segura: palmas para dentro nas remadas e roscas martelo, pegada pronada no crucifixo inverso, polegares para cima na elevação em T. A mesa flexora na máquina e o supino com elástico mostram a posição certa.",
+  "wn.c.officialPlans.title": "Biblioteca de planos oficiais",
+  "wn.c.officialPlans.body":
+    "Explore cerca de duzentos treinos e programas de várias semanas do Liftsmith. Pesquise, ordene Para você, Populares ou Novos, curta favoritos para ficarem no topo e veja para quem cada plano serve. Uma prateleira inicial é grátis; Pro destrava o resto.",
+  "wn.c.chatGifs.title": "GIFs no chat",
+  "wn.c.chatGifs.body":
+    "Envie um GIF do Giphy no chat com o coach ou no do clube. Pesquise ou escolha um em alta; só aparecem G e PG. Quem estiver no fio pode enviar.",
   "wn.c.oneLiftNotif.title": "Só 1 exercício no lembrete",
   "wn.c.oneLiftNotif.body":
     "Quando sua semana ou sequência está em risco, ou você volta depois de uma semana parado, o lembrete traz o botão Só 1 exercício. Um toque abre um treino curto de um exercício, e dá para continuar depois de aquecer.",
@@ -1861,6 +2029,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.voiceAmy.title": "Amy no coach por voz",
   "wn.c.voiceAmy.body":
     "O Pro liberta a Amy, uma voz inglesa clara na app. Escolha Amy ou a síntese do telemóvel em Definições › Treino; a Amy volta à voz do telemóvel se não carregar.",
+  "wn.c.aiAssistant.title": "Conecte um assistente de IA",
+  "wn.c.aiAssistant.body":
+    "Pergunte ao seu próprio assistente de IA sobre seus treinos, exercícios e séries da semana, com os mesmos números do app. Ele só pode ler, você escolhe o que ele vê, e em Ajustes › Apps conectados você o vê e desconecta.",
   "wn.c.checkUpdates.title": "Verificar atualizações em Ajustes",
   "wn.c.checkUpdates.body":
     "No Android e no iPhone, Ajustes › Versão deixa você procurar um app mais novo e instalá-lo quando estiver pronto.",
@@ -1940,6 +2111,21 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.lifetimePro.title": "웹에서 평생 Pro",
+  "wn.c.lifetimePro.body":
+    "웹사이트에서 Liftsmith 서비스 기간 동안의 개인 Pro를 한 번 구매하세요. Pro가 끝나도 운동 기록과 무료 내보내기는 당신의 것입니다. Coach 요금제가 아닙니다. 두 번 결제되지 않도록 구매 후 열려 있는 구독을 취소하세요.",
+  "wn.c.forgeScore.title": "Forge Score",
+  "wn.c.forgeScore.body":
+    "진행에 Forge Score가 앞장서요. 체격 대비 근력(50이 보통)을 같은 추정 최대치로. 공유하고, 운동 후 오늘에도 보여요.",
+  "wn.c.forgeFocus.title": "뒤처진 운동 끌어올리기",
+  "wn.c.forgeFocus.body": "Forge Score 아래 ‘끌어올리기’가 뒤처진 운동을 열고, 근육 막대와 트윈은 무료예요.",
+  "wn.c.forgeFriends.title": "친구 프로필의 Forge Score",
+  "wn.c.forgeFriends.body":
+    "친구 › 개인정보에 Forge Score 보이기(처음엔 꺼짐). 켜면 게시물을 볼 수 있는 사람에게 숫자가 보여요(공개 페이지 포함).",
+
+  "wn.c.coachVoice.title": "코치 채팅 음성 메시지",
+  "wn.c.coachVoice.body":
+    "보내기 옆 마이크를 길게 눌러 코치나 클라이언트에게 짧은 음성 메시지를 녹음하세요(최대 1분). 놓으면 전송되고, 스레드에서 재생을 탭해 들으세요.",
   "wn.c.keepItSimple.title": "단순하게",
   "wn.c.keepItSimple.body":
     "설정 › 모양에서 오늘·완료·운동 화면의 XP, 퀘스트, 리그, 상자, 시즌, 숙련 별을 숨길 수 있어요. 운동은 계속 쌓이고 업적 탭은 그대로입니다. 간결 모드는 색종이와 움직임만 끕니다.",
@@ -1962,6 +2148,12 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "3D 피규어의 그립",
   "wn.c.demoGrips.body":
     "피규어의 덤벨과 케틀벨이 실제로 잡는 방식대로 보입니다. 로우와 해머 컬은 손바닥이 안쪽, 리어 델트 플라이는 오버핸드, T 레이즈는 엄지가 위로. 머신 라잉 레그 컬과 밴드 체스트 프레스도 올바른 자세로 보입니다.",
+  "wn.c.officialPlans.title": "공식 플랜 라이브러리",
+  "wn.c.officialPlans.body":
+    "Liftsmith의 워크아웃과 여러 주 프로그램 약 200개. 검색, 추천/인기/신규 정렬, 좋아요로 상단 고정, 대상도 표시. 무료 스타터 선반이 있고 Pro로 나머지가 열립니다.",
+  "wn.c.chatGifs.title": "채팅 GIF",
+  "wn.c.chatGifs.body":
+    "코치 채팅이나 클럽 채팅에서 Giphy GIF를 보내세요. 검색하거나 트렌드를 고르면 되고, G와 PG만 표시됩니다. 스레드에 있는 누구나 보낼 수 있습니다.",
   "wn.c.oneLiftNotif.title": "리마인더에서 바로 딱 1종목만",
   "wn.c.oneLiftNotif.body":
     "이번 주 목표나 연속 기록이 위태롭거나 일주일 쉬고 돌아올 때, 리마인더에 딱 1종목만 버튼이 붙습니다. 한 번 탭하면 한 종목짜리 짧은 운동이 시작되고, 몸이 풀리면 이어서 할 수 있어요.",
@@ -2123,6 +2315,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.voiceAmy.title": "음성 코치 Amy",
   "wn.c.voiceAmy.body":
     "Pro로 Amy를 쓸 수 있어요. 앱에 들어 있는 또렷한 영어 음성이에요. 설정 › 운동에서 Amy 또는 휴대폰 음성을 고르고, Amy를 쓸 수 없으면 휴대폰 음성으로 돌아가요.",
+  "wn.c.aiAssistant.title": "AI 어시스턴트 연결",
+  "wn.c.aiAssistant.body":
+    "내 AI 어시스턴트에게 운동, 종목, 이번 주 세트 수를 앱과 같은 숫자로 물어보세요. 읽기만 할 수 있고 무엇을 볼지는 직접 정하며, 설정 › 연결된 앱에서 확인하고 연결을 끊을 수 있어요.",
   "wn.c.checkUpdates.title": "설정에서 업데이트 확인",
   "wn.c.checkUpdates.body": "Android와 iPhone에서는 설정 › 버전에서 새 앱이 있는지 확인하고, 준비되면 설치할 수 있어요.",
   "wn.c.coachRoles.title": "코칭 방식에 맞는 도구",
@@ -2199,6 +2394,21 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.lifetimePro.title": "Dożywotnie Pro w sieci",
+  "wn.c.lifetimePro.body":
+    "Na stronie kup osobiste Pro raz na czas działania usługi Liftsmith. Twoje treningi i darmowy eksport zostają twoje, nawet jeśli Pro się skończy. To nie plan Coach — po zakupie anuluj otwarte subskrypcje, żeby nie płacić dwa razy.",
+  "wn.c.forgeScore.title": "Forge Score",
+  "wn.c.forgeScore.body":
+    "Postępy wyróżniają Forge Score: siłę względem masy (50 jest typowe), z tych samych szacowanych maksimów. Udostępnij go i zobacz na Dziś po treningu.",
+  "wn.c.forgeFocus.title": "Podciągnij ćwiczenie, które cię trzyma",
+  "wn.c.forgeFocus.body": "Pod Forge Score Podciągnij wskazuje odstające ćwiczenie i je otwiera. Paski i bliźniaki zostają darmowe.",
+  "wn.c.forgeFriends.title": "Forge Score na profilu Znajomych",
+  "wn.c.forgeFriends.body":
+    "Znajomi › Prywatność ma Pokaż mój Forge Score (na start wyłączony). Włącz, a osoby widzące twoje posty zobaczą liczbę, także na stronie publicznej.",
+
+  "wn.c.coachVoice.title": "Wiadomości głosowe na czacie z trenerem",
+  "wn.c.coachVoice.body":
+    "Przytrzymaj mikrofon obok Wyślij, by nagrać krótką wiadomość głosową do trenera lub klienta, do minuty. Puść, by wysłać; stuknij odtwarzanie w wątku, by posłuchać.",
   "wn.c.keepItSimple.title": "Trzymaj prosto",
   "wn.c.keepItSimple.body":
     "Ustawienia › Wygląd mogą ukryć XP, misje, ligę, skrzynie, sezony i gwiazdki mistrzostwa na Dziś, Gotowe i ekranie treningu. Trening nadal je zbiera, a Nagrody zostają na pasku. Tryb oszczędny wyłącza tylko konfetti i ruch.",
@@ -2222,6 +2432,12 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "Chwyty postaci 3D",
   "wn.c.demoGrips.body":
     "Hantle i kettlebelle w postaci są teraz trzymane tak jak przez ciebie: dłonie do środka przy wiosłowaniu i uginaniu młotkowym, nachwyt przy odwrotnych rozpiętkach, kciuki w górę przy unoszeniu w T. Uginanie nóg leżąc na maszynie i wyciskanie z gumą pokazują właściwe ustawienie.",
+  "wn.c.officialPlans.title": "Biblioteka oficjalnych planów",
+  "wn.c.officialPlans.body":
+    "Przeglądaj około dwustu gotowych treningów i programów wielotygodniowych Liftsmith. Szukaj, sortuj Dla Ciebie, Popularne lub Nowe, polub ulubione, by zostały na górze, i zobacz, dla kogo jest każdy plan. Półka startowa jest darmowa; Pro odblokowuje resztę.",
+  "wn.c.chatGifs.title": "GIF-y na czacie",
+  "wn.c.chatGifs.body":
+    "Wyślij GIF z Giphy na czacie z trenerem lub w czacie klubu. Szukaj lub wybierz popularny; pojawiają się tylko G i PG. Każdy w wątku może wysłać.",
   "wn.c.oneLiftNotif.title": "Tylko 1 ćwiczenie w przypomnieniu",
   "wn.c.oneLiftNotif.body":
     "Gdy tydzień albo seria są zagrożone lub wracasz po tygodniu przerwy, przypomnienie ma przycisk Tylko 1 ćwiczenie. Jedno dotknięcie otwiera krótki trening z jednym ćwiczeniem, a po rozgrzewce możesz iść dalej.",
@@ -2393,6 +2609,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.voiceAmy.title": "Amy w trenerze głosowym",
   "wn.c.voiceAmy.body":
     "Pro odblokowuje Amy, wyraźny angielski głos w aplikacji. Wybierz Amy lub syntezę telefonu w Ustawieniach › Trening; Amy wraca do głosu telefonu, gdy nie załaduje się.",
+  "wn.c.aiAssistant.title": "Połącz asystenta AI",
+  "wn.c.aiAssistant.body":
+    "Pytaj własnego asystenta AI o treningi, ćwiczenia i serie w tym tygodniu, na tych samych liczbach co aplikacja. Może tylko czytać, ty wybierasz, co widzi, a w Ustawieniach › Połączone aplikacje widzisz go i odłączasz.",
   "wn.c.checkUpdates.title": "Sprawdzanie aktualizacji w Ustawieniach",
   "wn.c.checkUpdates.body":
     "Na Androidzie i iPhonie w Ustawienia › Wersja możesz sprawdzić nowszą aplikację i zainstalować ją, gdy będzie gotowa.",
@@ -2472,6 +2691,21 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.lifetimePro.title": "Web’de ömür boyu Pro",
+  "wn.c.lifetimePro.body":
+    "Sitede kişisel Pro’yu Liftsmith hizmeti sürdükçe bir kez satın alın. Pro bitse de antrenmanlarınız ve ücretsiz dışa aktarma sizin kalır. Coach planı değil — iki kez ödememek için satın aldıktan sonra açık abonelikleri iptal edin.",
+  "wn.c.forgeScore.title": "Forge Score",
+  "wn.c.forgeScore.body":
+    "İlerleme Forge Score’u öne çıkarır: boyutuna göre gücün (50 tipiktir), aynı tahmini maksimumlardan. Paylaş ve antrenmandan sonra Bugün’de gör.",
+  "wn.c.forgeFocus.title": "Geride kalan hareketi geliştir",
+  "wn.c.forgeFocus.body": "Forge Score’un altında Geliştir, geride kalan hareketi açar. Kas çubukları ve ikizler ücretsiz kalır.",
+  "wn.c.forgeFriends.title": "Arkadaşlar profilinde Forge Score",
+  "wn.c.forgeFriends.body":
+    "Arkadaşlar › Gizlilik’te Forge Score’umu göster (başta kapalı). Açınca gönderilerini görenler sayıyı görür, herkese açık sayfa dahil.",
+
+  "wn.c.coachVoice.title": "Antrenör sohbetinde sesli mesajlar",
+  "wn.c.coachVoice.body":
+    "Gönder'in yanındaki mikrofonu basılı tutarak antrenörüne veya danışanına kısa bir sesli mesaj kaydet, en fazla bir dakika. Göndermek için bırak; dinlemek için konuşmada oynata dokun.",
   "wn.c.keepItSimple.title": "Basit tut",
   "wn.c.keepItSimple.body":
     "Ayarlar › Görünüm, Bugün, Bitti ve antrenman ekranından XP, görevler, lig, sandıklar, sezonlar ve ustalık yıldızlarını gizleyebilir. Antrenman kazanmaya devam eder; Ödüller sekmesi kalır. Sade mod yalnızca konfetiyi ve hareketi kapatır.",
@@ -2495,6 +2729,12 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "3D figürde tutuşlar",
   "wn.c.demoGrips.body":
     "Figürdeki dambıl ve kettlebell'ler artık senin tuttuğun gibi duruyor: row ve hammer curl'de avuç içleri içe dönük, arka omuz açışında üstten tutuş, T kaldırışta başparmaklar yukarı. Makinede yüzüstü leg curl ve lastikle göğüs presi doğru kurulumla gösteriliyor.",
+  "wn.c.officialPlans.title": "Resmi plan kitaplığı",
+  "wn.c.officialPlans.body":
+    "Liftsmith’ten yaklaşık iki yüz hazır antrenman ve çok haftalık program. Ara; Senin için, Popüler veya Yeni sırala; favorileri beğenerek üstte tut; her planın kime uygun olduğunu gör. Ücretsiz başlangıç rafı herkese açık; Pro kalanını açar.",
+  "wn.c.chatGifs.title": "Sohbette GIF'ler",
+  "wn.c.chatGifs.body":
+    "Antrenör sohbetinde veya kulüp sohbetinde Giphy GIF'i gönder. Ara veya trend seç; yalnızca G ve PG görünür. Konuşmadaki herkes gönderebilir.",
   "wn.c.oneLiftNotif.title": "Hatırlatıcıda Sadece 1 hareket",
   "wn.c.oneLiftNotif.body":
     "Haftan ya da serin risk altındaysa veya bir hafta aradan sonra dönüyorsan, hatırlatıcıda Sadece 1 hareket düğmesi olur. Tek dokunuş tek hareketlik kısa bir antrenman açar, ısınınca devam edebilirsin.",
@@ -2668,6 +2908,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.voiceAmy.title": "Sesli koç için Amy",
   "wn.c.voiceAmy.body":
     "Pro, uygulamaya gömülü net İngilizce ses Amy’yi açar. Ayarlar › Antrenman’da Amy veya telefon metin okumayı seç; Amy yüklenemezse telefon sesine döner.",
+  "wn.c.aiAssistant.title": "Yapay zekâ asistanı bağla",
+  "wn.c.aiAssistant.body":
+    "Kendi yapay zekâ asistanına antrenmanlarını, hareketlerini ve haftalık setlerini uygulamayla aynı sayılarla sor. Yalnızca okuyabilir, neyi göreceğini sen seçersin; Ayarlar › Bağlı uygulamalar’da onu görür ve bağlantısını kesersin.",
   "wn.c.checkUpdates.title": "Ayarlar'da güncelleme denetle",
   "wn.c.checkUpdates.body":
     "Android ve iPhone'da Ayarlar › Sürüm, daha yeni bir uygulama olup olmadığını denetlemeni ve hazır olduğunda yüklemeni sağlar.",

@@ -11,6 +11,7 @@ import { hasPro } from "./billing";
 // Programs (Melvin, 2026-11-09): every fixed program (classic 5x5, novice 3x5, 5x5 plus arms,
 // ramping 5x5, tiered, training max waves, bodyweight skills) is free; the adaptive splits
 // (push/pull/legs, upper/lower) are Pro.
+// Official Plans shelf (2026-12-04): ~30 free starter plans; the rest of the ~200 catalogue is Pro (`planLibrary`).
 // Coaching (Melvin picked them, 2026-11-09): "why this weight", workout remix links, what to buy next and
 // machine settings are free; changing the plan mid-workout, the plateau detective and the goal-date
 // planner are Pro.
@@ -26,12 +27,15 @@ import { hasPro } from "./billing";
 // week (freeAdaptive.ts) and a free program that fits their gym (freeProgramFor in programs.ts).
 // Trainer mode out of Labs (Melvin picked it, 2026-11-12; docs/decisions/trainer-mode.md): coaching clients is its own
 // Pro feature; being someone's client stays free for everyone.
+// Connect an AI assistant (Melvin, 2026-12-04; docs/decisions/ai-assistant.md): the lifter's own assistant reads their
+// training through the read-only MCP server; needs an account and an adult, and pauses (link kept) without Pro.
 // One line per feature, so two changes adding one don't touch the same line. Every feature listed is Pro.
 export const PRO_FEATURES = [
   "adaptive",
   "recoveryMap",
   "advancedStats",
   "adaptiveSplits",
+  "planLibrary",
   "replan",
   "plateauDetective",
   "goalPlanner",
@@ -40,6 +44,7 @@ export const PRO_FEATURES = [
   "cloudConnections",
   "coaching",
   "voiceAmy",
+  "assistantLink",
 ] as const;
 export type Feature = (typeof PRO_FEATURES)[number];
 const PRO: ReadonlySet<Feature> = new Set(PRO_FEATURES);

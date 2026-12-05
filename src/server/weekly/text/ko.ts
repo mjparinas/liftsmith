@@ -1206,6 +1206,30 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "이번 주 목표가 어려워지면 오늘 화면이 다음 주에 아직 되찾을 수 있다고 알려 줘요.",
   },
+  "chat-gifs": {
+    title: "채팅에서 GIF 보내기",
+    intro: "코치 채팅과 클럽 채팅에 Giphy GIF 트레이가 생겼습니다. 타이핑 없이 반응할 수 있어요.",
+    points: [
+      "코치 채팅에서 웃는 얼굴 버튼을 열고 이모지·스티커 옆의 GIF를 탭하세요.",
+      "클럽 채팅에서는 메시지 상자 옆의 이미지 버튼을 탭하세요.",
+      "검색하거나 트렌드 GIF를 고르면 한 번 탭으로 보내집니다. G 또는 PG만 표시됩니다.",
+      "스레드에 있는 누구나 보낼 수 있습니다 — 코치, 클라이언트, 클럽 멤버 모두.",
+    ],
+    dyk: "GIF는 링크가 아니라 구조화된 메시지로 저장되므로 클럽 채팅의 링크 금지 필터는 그대로입니다.",
+  },
+
+  "coach-voice-messages": {
+    title: "코치에게 음성 메시지 보내기",
+    intro: "코치 채팅의 보내기 옆에 마이크가 생겼습니다. 길게 눌러 녹음하고 놓으면 전송합니다. 최대 1분입니다.",
+    points: [
+      "코치나 클라이언트와의 채팅을 열고 마이크 버튼을 길게 누르세요.",
+      "놓으면 전송됩니다. 녹음 중 취소를 탭하면 버립니다.",
+      "음성 말풍선의 재생을 탭해 들으세요. 클립은 둘 사이에만 남습니다.",
+      "클럽·팀 채팅은 당분간 텍스트만입니다.",
+    ],
+    dyk: "음성 클립은 폼 영상과 같은 비공개 저장소를 쓰며 공개 링크가 되지 않습니다.",
+  },
+
   "keep-it-simple": {
     title: "게임 표시를 줄일까요? 단순하게",
     intro: "오늘과 완료에서 XP, 퀘스트, 리그, 상자, 시즌을 숨겨도 이미 모은 것은 잃지 않습니다.",
@@ -1227,5 +1251,50 @@ export const emails: Record<string, Words> = {
       "세트 기록은 여전히 한 번 탭입니다. 세트 중 새 조작은 없고, 휴식이 끝나면 다음 숫자가 준비됩니다.",
     ],
     dyk: "이미 무게를 직접 올리고 횟수를 채웠다면 그 무게는 유지됩니다. 크게 모자라면 다음 세트는 여전히 가벼워집니다.",
+  },
+  "forge-score": {
+    title: "인용할 수 있는 숫자, Forge Score",
+    intro: "진행에 Forge Score가 앞세워졌어요. 체격 대비 근력을 앱 나머지와 같은 추정 최대치로 냅니다.",
+    points: [
+      "Forge Score는 0부터 100. 50은 같은 체중의 일반적인 중급자예요.",
+      "숫자 아래 ‘끌어올리기’는 점수를 가로막는 운동이에요. 탭하면 그 운동이 열려요.",
+      "등급 옆 작은 공유 버튼으로 숫자를 보낼 수 있고, 카드에 초대 링크가 들어가요.",
+      "근육 막대와 스트렝스 트윈은 무료이고, 점수의 체중은 DOTS처럼 최신 체중을 써요.",
+    ],
+    dyk: "Forge Score 나이 보정은 같은 카드에 있어요. 출생 연도를 ‘내 정보’에 넣으면 켤 수 있어요.",
+  },
+  "official-plans": {
+    title: "Two hundred plans, ranked for you",
+    intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",
+    points: [
+      "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
+      "Search by words like PPL, glutes or full body. Sort For you, Popular or New, and turn on Fits my gym.",
+      "Each card says who it is best for. Tap the star to like a plan; liked ones always float to the top.",
+      "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
+    ],
+    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
+  },
+  "lifetime-pro": {
+    title: "서비스 기간 동안의 Pro",
+    intro:
+      "Liftsmith 웹사이트에서 개인 Pro를 한 번 살 수 있습니다. Pro를 제공하는 동안 유지되며, 무료 플랜에서도 운동을 내보낼 수 있습니다.",
+    points: [
+      "웹에서 Liftsmith Pro를 열고 평생을 고르세요. 개인 Pro만 해당하며 Coach 요금제가 아닙니다.",
+      "한 번만 결제합니다. 갱신이 없습니다. 두 번 결제되지 않도록 구매 후 열려 있는 월간·연간 구독을 취소하세요.",
+      "영원히 소유한다는 뜻이 아니라 서비스 기간의 Pro로 적습니다. 서비스가 끝나도 무료 기록과 내보내기는 당신의 것입니다.",
+      "Play와 App Store 평생 구매는 나중에 옵니다. 그때까지는 웹에 로그인한 뒤 구매하세요.",
+    ],
+    dyk: "평생에는 Coach나 Coach Plus가 포함되지 않습니다. 그 요금제는 월간 또는 연간 구독으로 남습니다.",
+  },
+  "ai-assistant": {
+    title: "AI 어시스턴트에게 운동을 물어보세요",
+    intro: "내 AI 어시스턴트를 Liftsmith 계정에 연결하면, 앱과 같은 숫자로 운동에 관한 질문에 답해 줘요.",
+    points: [
+      "이번 달 종목은 어땠는지, 오늘 운동은 무엇이고 왜인지, 이번 주 세트가 부족한 근육은 어디인지 물어보세요.",
+      "읽기만 할 수 있어요. 어시스턴트가 무엇을 해도 운동, 계획, 설정은 바뀌지 않아요.",
+      "무엇을 볼지는 직접 정해요. 기본은 운동 기록이고, 체지방, 회복, 부상은 켰을 때만 보여 줘요. 생리 주기 기록, 사진, 식단, 메시지는 절대 공유되지 않아요.",
+      "어시스턴트에서 Liftsmith를 추가하고 로그인한 뒤 허용을 누르세요. 설정 › 연결된 앱에서 어시스턴트마다 마지막으로 읽은 때를 보고, 연결 해제로 끝낼 수 있어요.",
+    ],
+    dyk: "코치 노트나 디로드도 내 숫자로 어시스턴트가 더 자세히 설명해 줄 수 있어요.",
   },
 };

@@ -101,6 +101,7 @@ import { rateLimit } from "@/server/db";
 import { dropPairVideos, videosWaiting } from "@/server/formVideos";
 import { saveToken } from "@/server/push";
 import { teamChatWaiting } from "@/server/teamChat";
+import { dropPairVoices } from "@/server/voiceMessages";
 
 export const OPTIONS = preflight;
 
@@ -223,6 +224,7 @@ export async function POST(req: Request) {
         status?: unknown;
         until?: unknown;
         sticker?: unknown;
+        gif?: unknown;
         programId?: unknown;
         scope?: unknown;
         date?: unknown;
@@ -314,8 +316,11 @@ export async function POST(req: Request) {
       return reply(req, 200, { checkin: r });
     }
     case "send": {
-      const r = await sendMessage(s.accountId, body.id, body.text, Date.now(), undefined, body.sticker);
-      if ("error" in r) return reply(req, r.error === "slow" ? 429 : r.error === "empty" ? 400 : 404, r);
+      const r = await sendMessage(s.accountId, body.id, body.text, Date.now(), undefined, body.sticker, body.gif);
+      if ("error" in r) {
+        const status = r.error === "slow" ? 429 : r.error === "notLinked" ? 404 : r.error === "off" ? 503 : 400;
+        return reply(req, status, r);
+      }
       return reply(req, 200, { message: r });
     }
     case "status": {
@@ -426,8 +431,9 @@ export async function POST(req: Request) {
       // A monthly plan between them ends first, so nobody keeps paying (coachPay.ts).
       await endPair(s.accountId, body.id).catch(() => null);
       await endPair(body.id, s.accountId).catch(() => null);
-      // Form videos between them, files and all (formVideos.ts).
+      // Form videos and voice messages between them, files and all (formVideos.ts, voiceMessages.ts).
       await dropPairVideos(s.accountId, body.id).catch(() => null);
+      await dropPairVoices(s.accountId, body.id).catch(() => null);
       await unlink(s.accountId, body.id);
       return reply(req, 200, { ok: true });
     default:
