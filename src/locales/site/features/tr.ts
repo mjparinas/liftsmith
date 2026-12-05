@@ -136,8 +136,8 @@ export const tr: FeaturesText = {
       proPart: "Ücretsiz kullanıcılar ücretsiz programlarının yanında haftada bir uyarlanmış antrenman alır; Pro her günü planlar.",
     },
     "mid-workout-adjust": {
-      name: 'Antrenman ortasında uyum sağlayan setler',
-      body: 'Aynı hareketin sonraki setleri — ve sonraki hareket — bu seansın nasıl gittiğine göre ayarlanır: sert bir kaçırma veya zor efor sonrası bir kademe daha hafif, güç kaldıysa bir tekrar veya daha ağır, hedefin altında her zaman kısa bir neden. Set sırasında ekstra dokunuş yok.',
+      name: "Antrenman ortasında uyum sağlayan setler",
+      body: "Aynı hareketin sonraki setleri — ve sonraki hareket — bu seansın nasıl gittiğine göre ayarlanır: sert bir kaçırma veya zor efor sonrası bir kademe daha hafif, güç kaldıysa bir tekrar veya daha ağır, hedefin altında her zaman kısa bir neden. Set sırasında ekstra dokunuş yok.",
     },
     "auto-supersets": {
       name: "Otomatik süper setler",

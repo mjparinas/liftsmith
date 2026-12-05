@@ -91,8 +91,8 @@ export const it: FeaturesText = {
       proPart: "Senza Pro hai un allenamento adattivo a settimana accanto al programma gratuito; Pro pianifica ogni giorno.",
     },
     "mid-workout-adjust": {
-      name: 'Serie che si adattano a metà allenamento',
-      body: 'Le serie successive dello stesso esercizio — e il prossimo — si adeguano a come sta andando questa sessione: uno scatto più leggero dopo un grosso mancato o uno sforzo duro, una rip. o più carico se c’era margine, sempre con un breve perché sotto il target. Nessun tocco in più durante una serie.',
+      name: "Serie che si adattano a metà allenamento",
+      body: "Le serie successive dello stesso esercizio — e il prossimo — si adeguano a come sta andando questa sessione: uno scatto più leggero dopo un grosso mancato o uno sforzo duro, una rip. o più carico se c’era margine, sempre con un breve perché sotto il target. Nessun tocco in più durante una serie.",
     },
     "auto-supersets": {
       name: "Superserie automatiche",

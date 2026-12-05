@@ -90,8 +90,8 @@ export const es: FeaturesText = {
       proPart: "Sin Pro tienes un entrenamiento adaptativo a la semana junto a tu programa gratuito; Pro planifica todos los días.",
     },
     "mid-workout-adjust": {
-      name: 'Series que se adaptan a mitad del entrenamiento',
-      body: 'Las series siguientes del mismo ejercicio — y el siguiente — se ajustan según cómo va esta sesión: un escalón más ligero tras un fallo duro o un esfuerzo duro, una repetición o más peso si te sobró, siempre con un porqué breve bajo el objetivo. Sin toques de más durante la serie.',
+      name: "Series que se adaptan a mitad del entrenamiento",
+      body: "Las series siguientes del mismo ejercicio — y el siguiente — se ajustan según cómo va esta sesión: un escalón más ligero tras un fallo duro o un esfuerzo duro, una repetición o más peso si te sobró, siempre con un porqué breve bajo el objetivo. Sin toques de más durante la serie.",
     },
     "auto-supersets": {
       name: "Superseries automáticas",

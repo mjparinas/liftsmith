@@ -136,8 +136,8 @@ export const pl: FeaturesText = {
       proPart: "W wersji darmowej masz jeden adaptacyjny trening tygodniowo obok darmowego programu; Pro planuje każdy dzień.",
     },
     "mid-workout-adjust": {
-      name: 'Serie, które dostosowują się w trakcie treningu',
-      body: 'Kolejne serie tego samego ćwiczenia — i następne ćwiczenie — dopasowują się do tego, jak idzie ta sesja: o stopień lżej po wyraźnym braku lub ciężkim wysiłku, powtórzenie lub więcej ciężaru gdy zostało siły, zawsze z krótkim powodem pod celem. Bez dodatkowego tapnięcia w trakcie serii.',
+      name: "Serie, które dostosowują się w trakcie treningu",
+      body: "Kolejne serie tego samego ćwiczenia — i następne ćwiczenie — dopasowują się do tego, jak idzie ta sesja: o stopień lżej po wyraźnym braku lub ciężkim wysiłku, powtórzenie lub więcej ciężaru gdy zostało siły, zawsze z krótkim powodem pod celem. Bez dodatkowego tapnięcia w trakcie serii.",
     },
     "auto-supersets": {
       name: "Automatyczne superserie",

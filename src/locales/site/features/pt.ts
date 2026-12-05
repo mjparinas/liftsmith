@@ -136,8 +136,8 @@ export const pt: FeaturesText = {
       proPart: "Quem usa o plano grátis ganha um treino adaptativo por semana junto do programa grátis; o Pro planeja todos os dias.",
     },
     "mid-workout-adjust": {
-      name: 'Séries que se adaptam no meio do treino',
-      body: 'As séries seguintes do mesmo exercício — e o próximo — ajustam-se ao que está a acontecer nesta sessão: um degrau mais leve depois de um miss forte ou esforço duro, uma rep ou mais peso quando sobrou força, sempre com um porquê curto sob o alvo. Sem toque a mais durante a série.',
+      name: "Séries que se adaptam no meio do treino",
+      body: "As séries seguintes do mesmo exercício — e o próximo — ajustam-se ao que está a acontecer nesta sessão: um degrau mais leve depois de um miss forte ou esforço duro, uma rep ou mais peso quando sobrou força, sempre com um porquê curto sob o alvo. Sem toque a mais durante a série.",
     },
     "auto-supersets": {
       name: "Supersets automáticos",
