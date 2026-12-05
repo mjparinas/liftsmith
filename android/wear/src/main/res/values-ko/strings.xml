@@ -33,4 +33,7 @@
     <string name="finish_again">한 번 더 탭하면 완료</string>
     <string name="on_watch">휴대폰 없이: 워치에 저장</string>
     <string name="saved_for_phone">워치에 저장했어요. 휴대폰이 가까이 오면 보내져요.</string>
+    <string name="workout_done">운동 완료</string>
+    <string name="done_summary">%1$d세트 · %2$d분</string>
+    <string name="week_goal">이번 주</string>
 </resources>

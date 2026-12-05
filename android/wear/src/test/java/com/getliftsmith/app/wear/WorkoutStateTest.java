@@ -150,6 +150,26 @@ public class WorkoutStateTest {
     }
 
     @Test
+    public void ongoingStatusShowsRestSetLabelOrProgress() {
+        WorkoutState rest = WorkoutState.parse("{\"setLabel\":\"Set 1 of 4\",\"restUntil\":" + (NOW + 65_000) + ",\"done\":1,\"total\":12}");
+        assertEquals("1:05", rest.ongoingStatus(NOW));
+        WorkoutState lifting = WorkoutState.parse("{\"setLabel\":\"Set 2 of 4\",\"done\":3,\"total\":12}");
+        assertEquals("Set 2 of 4", lifting.ongoingStatus(NOW));
+        WorkoutState bare = WorkoutState.parse("{\"done\":3,\"total\":12}");
+        assertEquals("3/12", bare.ongoingStatus(NOW));
+    }
+
+    @Test
+    public void readsPersonalBestMoment() {
+        WorkoutState s = WorkoutState.parse(
+            "{\"pr\":{\"id\":\"p1\",\"t\":\"New best\",\"l\":[\"Squat\",\"140 kg × 3\"]},\"sessionId\":\"s1\"}"
+        );
+        assertNotNull(s.pr);
+        assertEquals("p1", s.pr.id);
+        assertEquals("Squat", s.pr.line1);
+    }
+
+    @Test
     public void machineTakenComesWithItsPickAndWhy() {
         WorkoutState none = WorkoutState.parse("{\"title\":\"Lat pulldown\"}");
         assertEquals("", none.taken);

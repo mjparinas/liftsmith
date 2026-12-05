@@ -234,6 +234,16 @@ struct WatchRun: Codable, Equatable {
         return "\(it.w[Self.nearest(it.kg, kg)]) × \(r)"
     }
 
+    /// "Workout done" on the wrist after Finish (watchCelebrate.ts watchDone), with sets and minutes only.
+    func doneMoment(now: Double) -> WatchMoment? {
+        guard sets.last != nil else { return nil }
+        let end = max(start, sets.last![1])
+        let minutes = max(1, Int(((min(now, end + 120_000) - start) / 60_000).rounded()))
+        let title = String(localized: "Workout done")
+        let line = String(format: String(localized: "%lld sets · %lld min"), sets.count, minutes)
+        return WatchMoment(id: id, title: title, lines: [line])
+    }
+
     /// What the phone saves (src/lib/watchWorkout.ts parseWatchResult), or nil when no set was logged.
     func result(now: Double) -> String? {
         guard let last = sets.last?[1] else { return nil }

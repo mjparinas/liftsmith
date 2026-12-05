@@ -1318,4 +1318,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Seu assistente também pode explicar melhor uma nota do coach ou uma semana de deload, com os seus próprios números.",
   },
+  "watch-celebrate": {
+    title: "Recordes pessoais e Treino concluído no pulso",
+    intro:
+      "Seus apps no Wear OS, Apple Watch e Garmin agora celebram os levantamentos que importam, sem pedir um toque extra durante uma série.",
+    points: [
+      "Registre um novo recorde pessoal e o relógio mostra por alguns segundos com vibração no pulso; o descanso segue como de costume.",
+      "Ao terminar, Treino concluído resume séries, minutos e recordes antes do relógio voltar ao repouso.",
+      "No Wear OS, uma atividade em curso no mostrador mostra a série ou a contagem do descanso, e uma complicação pode mostrar o objetivo semanal.",
+      "Apple Watch traz Toque duplo para Registrar série ou +30 s, Sempre ligado mantém a série legível com o pulso baixo, e os textos seguem o seu idioma.",
+      "Garmin mostra os mesmos momentos; o telefone continua a guardar o treino, sem duplicar no Garmin Connect.",
+    ],
+    dyk: "Uma vibração ao chegar à academia foi considerada e recusada: a celebração fica nas séries que você registra.",
+  },
 };

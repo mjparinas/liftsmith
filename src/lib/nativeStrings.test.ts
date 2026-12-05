@@ -11,7 +11,13 @@ import { MSG_LANGS } from "./messageText";
 const IOS = join(__dirname, "../../ios/App");
 // Every app language besides English (src/lib/i18n.ts LANGS); English is the keys themselves.
 const OTHERS = LANGS.filter((l) => l !== "en");
-const FILES = ["App/{l}.lproj/Localizable.strings", "App/{l}.lproj/AppShortcuts.strings", "LiftsmithWidgets/{l}.lproj/Localizable.strings"];
+const FILES = [
+  "App/{l}.lproj/Localizable.strings",
+  "App/{l}.lproj/AppShortcuts.strings",
+  "LiftsmithWidgets/{l}.lproj/Localizable.strings",
+  "LiftsmithWatch/{l}.lproj/Localizable.strings",
+  "LiftsmithWatchWidgets/{l}.lproj/Localizable.strings",
+];
 
 function keys(path: string): string[] {
   return [...readFileSync(join(IOS, path), "utf8").matchAll(/^"((?:[^"\\]|\\.)*)" = "(?:[^"\\]|\\.)*";$/gm)].map((m) => m[1]!);
@@ -63,7 +69,7 @@ describe("app languages", () => {
 
 describe("Garmin watch app", () => {
   // garmin/ (Connect IQ): English in resources/, every other app language in resources-<Garmin code>/, all
-  // listed in the manifest, each with the same strings as English (the app name stays English).
+  // listed in the manifest, each with the same strings as English. AppName is the brand in every locale.
   const GARMIN = join(__dirname, "../../garmin");
   const CODES: Record<string, string> = {
     es: "spa",
@@ -81,7 +87,8 @@ describe("Garmin watch app", () => {
   it("has every app language, with every string", () => {
     expect(Object.keys(CODES).sort()).toEqual([...OTHERS].sort());
     const manifest = readFileSync(join(GARMIN, "manifest.xml"), "utf8");
-    const english = ids("resources/strings/strings.xml").filter((k) => k !== "AppName");
+    const english = ids("resources/strings/strings.xml");
+    expect(english).toContain("AppName");
     expect(english.length).toBeGreaterThan(0);
     for (const [l, code] of Object.entries(CODES)) {
       expect(manifest, l).toContain(`<iq:language>${code}</iq:language>`);
