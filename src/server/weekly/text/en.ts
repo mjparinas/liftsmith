@@ -1276,6 +1276,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "If you already nudged the weight yourself, an effort rating won't overwrite it. A hard miss still eases the next sets.",
   },
+  "forge-score": {
+    title: "Your Forge Score, one number to quote",
+    intro: "Progress now leads with Forge Score: how much you lift for your size, from the same estimated maxes as the rest of the app.",
+    points: [
+      "Forge Score is 0 to 100. Fifty is a typical intermediate lifter of your body weight.",
+      "Under the number, Bring up names the lift that holds the score back. Tap it to open that exercise.",
+      "Share the number with the small share button beside the band, with your invite on the card.",
+      "Muscle bars and the twins card stay free, and the score uses your latest weigh-in like DOTS does.",
+    ],
+    dyk: "Age adjustment for Forge Score lives on the same card: turn it on once your birth year is in Your stats.",
+  },
   "official-plans": {
     title: "Two hundred plans, ranked for you",
     intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",

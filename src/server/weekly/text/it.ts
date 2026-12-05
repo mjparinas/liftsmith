@@ -1261,6 +1261,18 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Se hai già spostato il peso da solo e hai chiuso le rip., quel peso resta. Un mancato duro alleggerisce comunque le serie successive.",
   },
+  "forge-score": {
+    title: "Il tuo Forge Score, un numero da citare",
+    intro:
+      "Progressi mette in evidenza il Forge Score: quanto sei forte per la tua taglia, con gli stessi massimali stimati del resto dell’app.",
+    points: [
+      "Il Forge Score va da 0 a 100. Cinquanta è un intermedio tipico del tuo peso corporeo.",
+      "Sotto il numero, Alza indica l’esercizio che frena il punteggio. Toccalo per aprirlo.",
+      "Condividi il numero con il piccolo pulsante accanto alla fascia, con il tuo invito sulla card.",
+      "Le barre per muscolo e i gemelli di forza restano gratis, e il punteggio usa l’ultima pesata come DOTS.",
+    ],
+    dyk: "La correzione per età del Forge Score è sulla stessa card: attivala quando l’anno di nascita è in I tuoi dati.",
+  },
   "official-plans": {
     title: "Two hundred plans, ranked for you",
     intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",

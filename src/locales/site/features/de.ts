@@ -246,8 +246,13 @@ export const de: FeaturesText = {
     },
     bests: {
       name: "Bestleistungen und Verlauf",
-      body: "Jede Bestleistung, jedes geschätzte Einwiederholungsmaximum, dein Kraftwert und jedes vergangene Training, ohne Grenze beim Verlauf.",
+      body: "Jeder Bestwert, geschätztes Maximum, Forge Score und vergangenes Training, ohne Limit beim Verlauf.",
     },
+    "forge-score": {
+      name: "Forge Score",
+      body: "Eine relative Kraftzahl aus deinen geschätzten Maxima (50 ist typisch für deine Größe), eine Nachziehen-Zeile für die schwächste Übung und eine Share-Karte.",
+    },
+
     "calendar-history": {
       name: "Trainingskalender",
       body: "Ein Monatskalender vergangener Trainings unter Fortschritt, jeder Tag mit Namen.",

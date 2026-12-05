@@ -30,6 +30,7 @@ import { CALL_TEXT, todayFeel, type Call } from "@/lib/readiness";
 import { recovery } from "@/lib/recovery";
 import { hasOtherParts } from "@/lib/sessionSplit";
 import { partNow, useApp } from "@/lib/store";
+import { scoreBand, scoreFocus, strength } from "@/lib/strength";
 import { linkedToNext, supersetLabel } from "@/lib/superset";
 import { toast } from "@/lib/toast";
 import { coachWaiting, useCoachNotes } from "@/lib/trainer";
@@ -921,6 +922,8 @@ function DoneToday({ session, onAgain }: { session: SessionSummary; onAgain: () 
   const worked = useMemo(() => [...new Set(session.exercises.flatMap((id) => EXERCISE_BY_ID.get(id)?.primary ?? []))], [session.exercises]);
   // The cool-down only makes sense soon after the workout.
   const warm = now - (session.start + session.seconds * 1000) < 3 * 3600_000;
+  const forge = useMemo(() => strength(events, profile, now, { adjustAge: profile.delight?.ageAdjust !== false }), [events, profile, now]);
+  const focus = forge.overall !== null ? scoreFocus(forge) : null;
   return (
     <>
       <section
@@ -936,6 +939,28 @@ function DoneToday({ session, onAgain }: { session: SessionSummary; onAgain: () 
           <p className="mt-1 text-sm text-muted">{t("today.doneRest")}</p>
         </div>
       </section>
+      {forge.overall !== null && (
+        <button
+          type="button"
+          onClick={() => go("stats", "strength")}
+          className="press card mt-3 flex w-full items-center gap-3 p-4 text-left"
+          data-testid="today-forge"
+        >
+          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border-2 border-accent">
+            <span className="num text-lg font-bold">{forge.overall}</span>
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold">{t("x.score")}</span>
+            <span className="block text-sm text-muted">
+              {scoreBand(forge.overall)}
+              {focus ? ` · ${t("x.focus", { name: focus.name })}` : ""}
+            </span>
+          </span>
+          <span className="shrink-0 text-accent" aria-hidden>
+            ›
+          </span>
+        </button>
+      )}
       <NextUpCard sessionId={session.sessionId} />
       {warm && <CoolDownCard />}
       <Button kind="ghost" icon="play" className="mt-4 w-full" onClick={onAgain}>

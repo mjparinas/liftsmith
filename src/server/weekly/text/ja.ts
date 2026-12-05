@@ -1255,6 +1255,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "自分で重量を上げて回数を達成した場合、その重量は残ります。大きく届かなければ、次のセットはやはり軽くなります。",
   },
+  "forge-score": {
+    title: "引用できる一つの数字、Forge Score",
+    intro: "進捗に Forge Score が目立つようになりました。体格に対する強さを、アプリと同じ推定最大重量から出します。",
+    points: [
+      "Forge Score は 0 から 100。50 は同じ体重の標準的な中級者です。",
+      "数字の下の「上げる」はスコアを押さえている種目。タップでその種目を開きます。",
+      "帯の横の小さな共有ボタンで数字を送れます。カードに招待リンクが入ります。",
+      "筋肉バーとストレングストウィンは無料のまま。スコアの体重は DOTS と同じ最新の計量です。",
+    ],
+    dyk: "Forge Score の年齢補正は同じカードにあります。生年を「あなたのデータ」に入れると使えます。",
+  },
   "official-plans": {
     title: "Two hundred plans, ranked for you",
     intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",
