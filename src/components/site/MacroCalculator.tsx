@@ -3,10 +3,10 @@
 // The public macro calculator (/tools/macro-calculator/ and /<lang>/tools/macro-calculator/): TDEE from the app's
 // engine (tdee.ts), then calories for the goal and protein, fat and carbs (calculators.ts), each with its reason.
 // Nothing is stored or sent.
-import { goalCalories, macros, PROTEIN_PER_KG, type MacroGoal } from "@/lib/calculators";
-import { macroToolQuery } from "@/lib/toolQuery";
+import { goalCalories, macros, PROTEIN_PER_KG } from "@/lib/calculators";
 import { fill } from "@/lib/siteLang";
-import { ACTIVITIES, ACTIVITY, calcTdee, type Activity, type Sex } from "@/lib/tdee";
+import { ACTIVITIES, ACTIVITY, calcTdee, type Activity } from "@/lib/tdee";
+import { macroToolQuery } from "@/lib/toolQuery";
 import { fmtNum, LB } from "@/lib/units";
 import type { MacroUi } from "@/locales/site/tools/types";
 

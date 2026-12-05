@@ -1,14 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  dotsToolQuery,
-  oneRmToolQuery,
-  plateToolQuery,
-  stripUtm,
-  tdeeToolQuery,
-  type ToolQuerySpec,
-  warmupToolQuery,
-} from "./toolQuery";
+import { dotsToolQuery, oneRmToolQuery, plateToolQuery, stripUtm, tdeeToolQuery, warmupToolQuery, type ToolQuerySpec } from "./toolQuery";
 
 function params<T>(spec: ToolQuerySpec<T>, state: T) {
   const out = new URLSearchParams();

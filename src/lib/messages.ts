@@ -563,9 +563,7 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
           "rehab",
           atTime(day, time, tz),
           psay("rmd.rehab", { name: r.name }, `rehab:${key}`),
-          r.perWeek !== undefined
-            ? say(lang, "rmd.rehabWeek", { done, want: r.perWeek })
-            : psay("rmd.rehabBody", {}, `rehab:${key}`),
+          r.perWeek !== undefined ? say(lang, "rmd.rehabWeek", { done, want: r.perWeek }) : psay("rmd.rehabBody", {}, `rehab:${key}`),
         );
     }
 

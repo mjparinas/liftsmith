@@ -4,9 +4,8 @@
 // from the app's own one-rep max estimate (onerm.ts). Nothing is stored or sent.
 import { BumpField } from "@/components/app/ui";
 import { weightForReps } from "@/lib/onerm";
-import { rpeToolQuery } from "@/lib/toolQuery";
 import { fill } from "@/lib/siteLang";
-import type { Unit } from "@/lib/types";
+import { rpeToolQuery } from "@/lib/toolQuery";
 import { fmtNum } from "@/lib/units";
 import type { RpeUi } from "@/locales/site/tools/types";
 

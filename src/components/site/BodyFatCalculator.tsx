@@ -2,9 +2,9 @@
 
 // The public body fat calculator (/tools/body-fat-calculator/): the US Navy tape-measure method
 // (calculators.ts navyBodyFat), the same one the app's Tools › Body fat uses. Nothing is stored or sent.
-import { FAT_CATEGORIES, fatCategory, navyBodyFat, type FatCategory, type Sex } from "@/lib/calculators";
-import { bodyFatToolQuery } from "@/lib/toolQuery";
+import { FAT_CATEGORIES, fatCategory, navyBodyFat, type FatCategory } from "@/lib/calculators";
 import { fill } from "@/lib/siteLang";
+import { bodyFatToolQuery } from "@/lib/toolQuery";
 import { fmtNum } from "@/lib/units";
 import type { BodyFatUi } from "@/locales/site/tools/types";
 

@@ -4,9 +4,8 @@
 // the same weeks as the app's Training max waves program (calculators.ts waves, programs.ts WAVES).
 // Nothing is stored or sent.
 import { WAVE_WEEKS, waves } from "@/lib/calculators";
-import { trainingMaxToolQuery } from "@/lib/toolQuery";
 import { fill } from "@/lib/siteLang";
-import type { Unit } from "@/lib/types";
+import { trainingMaxToolQuery } from "@/lib/toolQuery";
 import { fmtNum } from "@/lib/units";
 import type { TrainingMaxUi } from "@/locales/site/tools/types";
 

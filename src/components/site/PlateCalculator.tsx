@@ -5,8 +5,8 @@
 import { BumpField } from "@/components/app/ui";
 import { PlateBar } from "@/components/PlateBar";
 import { loadBar, nearestLoads } from "@/lib/plates";
-import { plateToolQuery } from "@/lib/toolQuery";
 import { fill } from "@/lib/siteLang";
+import { plateToolQuery } from "@/lib/toolQuery";
 import type { Unit } from "@/lib/types";
 import { fmtNum } from "@/lib/units";
 import type { PlateUi } from "@/locales/site/tools/types";

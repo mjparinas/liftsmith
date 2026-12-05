@@ -3,8 +3,8 @@
 // The public heart rate zone calculator (/tools/heart-rate-zone-calculator/): maximum heart rate from age
 // (Tanaka) or the lifter's own, and zones as a share of max or of heart rate reserve (calculators.ts hrZones).
 import { hrZones, tanakaMax } from "@/lib/calculators";
-import { hrZoneToolQuery } from "@/lib/toolQuery";
 import { fill } from "@/lib/siteLang";
+import { hrZoneToolQuery } from "@/lib/toolQuery";
 import type { HrZoneUi } from "@/locales/site/tools/types";
 
 import { Choice, NumBox } from "./NumBox";
@@ -55,7 +55,11 @@ export function HeartRateZoneCalculator({ t = HRZONE_EN }: { t?: HrZoneUi }) {
           <p className="mt-1 text-sm text-muted">
             {ownMax === null ? fill(t.estimated, { age: String(age), max: String(max) }) : t.own}{" "}
             {ownMax !== null && (
-              <button type="button" className="press min-h-11 text-accent underline underline-offset-2" onClick={() => setSt({ ownMax: null })}>
+              <button
+                type="button"
+                className="press min-h-11 text-accent underline underline-offset-2"
+                onClick={() => setSt({ ownMax: null })}
+              >
                 {t.useEstimate}
               </button>
             )}

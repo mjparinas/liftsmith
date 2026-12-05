@@ -16,11 +16,7 @@ const noSubscribe = () => () => {};
 const browserLang = (): SiteLang => langOfPath(window.location.pathname) ?? readSiteLang() ?? "en";
 
 export function NotFoundView() {
-  const lang = useSyncExternalStore<SiteLang>(
-    noSubscribe,
-    browserLang,
-    () => "en",
-  );
+  const lang = useSyncExternalStore<SiteLang>(noSubscribe, browserLang, () => "en");
   const w = NOT_FOUND[lang];
   // Programs have a page in every language; the tools index and the exercise library are English.
   const places: { href: string; words: [string, string]; cta: string }[] = [
@@ -61,7 +57,7 @@ export function NotFoundView() {
         </p>
       </div>
       <div className="mx-auto w-full max-w-sm">
-        <LiftDemoCore exerciseId="shrug" fps={30} maxDpr={1.5} />
+        <LiftDemoCore exerciseId="shrug" labels={{}} fps={30} maxDpr={1.5} />
       </div>
     </div>
   );

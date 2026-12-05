@@ -9,7 +9,9 @@ describe("reminder emails in the lifter's language", () => {
     const m = welcomeMail(footer);
     expect(m.subject).toBe("Welcome to Liftsmith");
     expect(m.text).toContain("Unsubscribe from all Liftsmith emails: https://example.com/u");
-    expect(m.html).toContain('<a href="https://example.com/u" class="e-faint" style="color:#808c9d">Unsubscribe from all Liftsmith emails</a>');
+    expect(m.html).toContain(
+      '<a href="https://example.com/u" class="e-faint" style="color:#808c9d">Unsubscribe from all Liftsmith emails</a>',
+    );
   });
 
   it("Spanish and French for every part of the email", () => {
@@ -122,13 +124,17 @@ describe("the light variant, for mail apps that honour prefers-color-scheme", ()
 
   it("every class the sheet styles is on an element of some email, and the other way round", () => {
     const html = [
-      messageMail({ title: "T", body: "B https://example.com/x", kind: "streak", streak: { weeks: 2, done: 1, goal: 3 } }, footer, "en").html,
+      messageMail({ title: "T", body: "B https://example.com/x", kind: "streak", streak: { weeks: 2, done: 1, goal: 3 } }, footer, "en")
+        .html,
       codeMail({ subject: "S", title: "T", intro: "I", code: "123456", note: "N", ignore: "G" }).html,
-      plainMail({ subject: "S", lines: ["See https://example.com/a", "- one"], why: "W", cta: { label: "Go", url: "https://example.com" } }).html,
+      plainMail({ subject: "S", lines: ["See https://example.com/a", "- one"], why: "W", cta: { label: "Go", url: "https://example.com" } })
+        .html,
       page("T", "B", { action: "/x", fields: {}, button: "Go" }),
     ].join("");
     const styled = new Set([...LIGHT_SHEET.matchAll(/\.(e-[a-z-]+)\{/g)].map((m) => m[1]!));
-    const used = new Set([...html.replace(LIGHT_SHEET, "").matchAll(/class="([^"]+)"/g)].flatMap((m) => m[1]!.split(" ")).filter((c) => c.startsWith("e-")));
+    const used = new Set(
+      [...html.replace(LIGHT_SHEET, "").matchAll(/class="([^"]+)"/g)].flatMap((m) => m[1]!.split(" ")).filter((c) => c.startsWith("e-")),
+    );
     // The weekly tips' kicker, points, Did you know and screenshot aren't in the emails above.
     for (const c of used) expect(styled, c).toContain(c);
     for (const c of styled) if (!["e-violet", "e-cyan", "e-cyan-edge", "e-soft", "e-shot"].includes(c)) expect(used, c).toContain(c);

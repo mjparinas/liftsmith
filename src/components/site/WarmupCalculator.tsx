@@ -3,11 +3,11 @@
 // The public warm-up calculator (/tools/warm-up-calculator/): the app's own warm-up ramp (warmup.ts) for a
 // barbell lift, with the plates for each side of every set. Nothing is stored or sent.
 import { BumpField } from "@/components/app/ui";
-import { warmupToolQuery } from "@/lib/toolQuery";
 import { makeGym } from "@/lib/defaults";
 import { EXERCISE_BY_ID } from "@/lib/exercises";
 import { loadBar } from "@/lib/plates";
 import { fill } from "@/lib/siteLang";
+import { warmupToolQuery } from "@/lib/toolQuery";
 import type { Unit } from "@/lib/types";
 import { fmtNum, fromKg, toKg } from "@/lib/units";
 import { WARMUP_REST, warmupFor } from "@/lib/warmup";

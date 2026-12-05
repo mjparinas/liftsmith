@@ -5,20 +5,10 @@
 // before each change and a chime when work starts, from the app's sound set (juice.ts). Nothing is stored or sent.
 import { useEffect, useRef, useState } from "react";
 
-import {
-  changed,
-  clampPlan,
-  INTERVAL_MODES,
-  PRESETS,
-  stateAt,
-  totalSeconds,
-  type IntervalMode,
-  type IntervalPlan,
-  type IntervalState,
-} from "@/lib/intervals";
+import { changed, clampPlan, INTERVAL_MODES, stateAt, totalSeconds, type IntervalPlan, type IntervalState } from "@/lib/intervals";
 import { sound } from "@/lib/juice";
-import { intervalToolQuery } from "@/lib/toolQuery";
 import { fill } from "@/lib/siteLang";
+import { intervalToolQuery } from "@/lib/toolQuery";
 import type { IntervalUi } from "@/locales/site/tools/types";
 
 import { Choice, NumBox } from "./NumBox";
@@ -82,8 +72,7 @@ export function IntervalTimer({ t = INTERVAL_EN }: { t?: IntervalUi }) {
     return () => clearInterval(id);
   }, [running, run, plan, t]);
 
-  const set = (patch: Partial<IntervalPlan>) =>
-    setTool({ plans: { ...plans, [mode]: clampPlan({ ...plans[mode], ...patch }) } });
+  const set = (patch: Partial<IntervalPlan>) => setTool({ plans: { ...plans, [mode]: clampPlan({ ...plans[mode], ...patch }) } });
   const start = () => {
     const at = Date.now();
     prev.current = stateAt(plan, 0);

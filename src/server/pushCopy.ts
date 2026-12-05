@@ -1,3 +1,5 @@
+import { isMsgLang, type MsgLang } from "@/lib/messageText";
+import { variantIndex } from "@/lib/pushVariant";
 import * as text from "@/locales/text/push";
 import {
   pushExtrasDe,
@@ -12,12 +14,11 @@ import {
   pushExtrasTr,
 } from "@/locales/text/pushExtras";
 
-import { variantIndex } from "@/lib/pushVariant";
-import { isMsgLang, type MsgLang } from "@/lib/messageText";
+/** Catalogue keys span push.ts and the generated extras (titles + .vN / .titleN). */
+type Key = string;
+type Catalog = Record<string, unknown>;
 
-type Key = keyof typeof text.en;
-
-const CATALOG: Record<MsgLang, Partial<Record<Key, unknown>>> = {
+const CATALOG: Record<MsgLang, Catalog> = {
   en: { ...text.en, ...pushExtrasEn },
   es: { ...text.es, ...pushExtrasEs },
   fr: { ...text.fr, ...pushExtrasFr },
@@ -30,9 +31,9 @@ const CATALOG: Record<MsgLang, Partial<Record<Key, unknown>>> = {
   tr: { ...text.tr, ...pushExtrasTr },
 };
 
-const NO_VARIANT = new Set<Key>(["push.channel", "push.someone"]);
+const NO_VARIANT = new Set<string>(["push.channel", "push.someone"]);
 
-const TITLE_FALLBACK: Partial<Record<string, Key>> = {
+const TITLE_FALLBACK: Partial<Record<string, string>> = {
   follow: "push.title.friends",
   request: "push.title.friends",
   accept: "push.title.friends",
@@ -105,12 +106,7 @@ export function pushLine(lang: MsgLang, key: Key, vars: Record<string, string> =
   return line(lang, key, vars);
 }
 
-export function pushAlert(
-  lang: MsgLang,
-  kind: string,
-  seed: string,
-  vars: Record<string, string>,
-): { title: string; body: string } {
+export function pushAlert(lang: MsgLang, kind: string, seed: string, vars: Record<string, string>): { title: string; body: string } {
   const base = `push.${kind}` as Key;
   if (NO_VARIANT.has(base)) {
     return { title: "", body: line(lang, base, vars) };

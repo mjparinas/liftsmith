@@ -156,7 +156,10 @@ function codeBox(code: string): string {
 
 /** Web addresses in already-escaped text as links in the brand blue. */
 const linkify = (html: string) =>
-  html.replace(/https?:\/\/[^\s<]+[^\s<.,;:)]/g, (u) => `<a href="${u}" class="e-link" style="color:${C.blue};word-break:break-all">${u}</a>`);
+  html.replace(
+    /https?:\/\/[^\s<]+[^\s<.,;:)]/g,
+    (u) => `<a href="${u}" class="e-link" style="color:${C.blue};word-break:break-all">${u}</a>`,
+  );
 
 /** The main button: the app's blue-to-violet primary with dark ink, full width like the app's. Outlook gets the flat blue. */
 export function button(cta: { label: string; url: string }): string {

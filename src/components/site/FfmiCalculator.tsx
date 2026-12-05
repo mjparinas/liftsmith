@@ -2,9 +2,9 @@
 
 // The public FFMI calculator (/tools/ffmi-calculator/): fat-free mass index and its height-normalized form
 // (calculators.ts ffmi), with the same bands as the app. Nothing is stored or sent.
-import { ffmi, FFMI_BANDS, FFMI_CUTS, ffmiBand, leanToNextBand, type FfmiBand, type Sex } from "@/lib/calculators";
-import { ffmiToolQuery } from "@/lib/toolQuery";
+import { ffmi, FFMI_BANDS, FFMI_CUTS, ffmiBand, leanToNextBand, type FfmiBand } from "@/lib/calculators";
 import { fill } from "@/lib/siteLang";
+import { ffmiToolQuery } from "@/lib/toolQuery";
 import { fmtNum, LB } from "@/lib/units";
 import type { FfmiUi } from "@/locales/site/tools/types";
 

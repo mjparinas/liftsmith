@@ -1,9 +1,8 @@
 // Shareable calculator URLs on /tools/: inputs in the query string, defaults omitted (docs/decisions/public-pages-and-seo.md).
+import type { MacroGoal, Sex } from "@/lib/calculators";
+import { clampPlan, PRESETS, type IntervalMode, type IntervalPlan } from "@/lib/intervals";
 import type { Activity } from "@/lib/tdee";
-import type { Sex, MacroGoal } from "@/lib/calculators";
 import type { Unit } from "@/lib/types";
-import type { IntervalMode, IntervalPlan } from "@/lib/intervals";
-import { PRESETS, clampPlan } from "@/lib/intervals";
 
 export interface ToolQuerySpec<T> {
   defaults: T;
@@ -304,10 +303,7 @@ export const standardsToolQuery: ToolQuerySpec<StandardsState> = {
   defaults: STANDARDS_KG,
   parse(p) {
     const unit = u(p, "u");
-    const d =
-      unit === "kg"
-        ? STANDARDS_KG
-        : { ...STANDARDS_KG, unit: "lb" as const, bw: "175", weight: "185" };
+    const d = unit === "kg" ? STANDARDS_KG : { ...STANDARDS_KG, unit: "lb" as const, bw: "175", weight: "185" };
     return {
       unit,
       sex: sexOf(p, "sx", "male") as "male" | "female",
@@ -319,10 +315,7 @@ export const standardsToolQuery: ToolQuerySpec<StandardsState> = {
     };
   },
   serialize(s, out) {
-    const d =
-      s.unit === "kg"
-        ? STANDARDS_KG
-        : { ...STANDARDS_KG, unit: "lb" as const, bw: "175", weight: "185" };
+    const d = s.unit === "kg" ? STANDARDS_KG : { ...STANDARDS_KG, unit: "lb" as const, bw: "175", weight: "185" };
     setU(out, "u", s.unit, "kg");
     setSex(out, "sx", s.sex, "male");
     setStr(out, "l", s.lift, "bench-press");

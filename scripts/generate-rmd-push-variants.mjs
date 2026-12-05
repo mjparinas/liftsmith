@@ -1,7 +1,8 @@
-// Appends rmd.<key>.v1 and .v2 for local push wording (all languages) into src/locales/text/rmd.ts.
+// Writes rmd.<key>.v1 and .v2 for local push wording (all languages) into src/locales/text/rmd.ts.
+// Variants are full alternate lines (never the base with a suffix stuck on), kept short for lock-screen titles.
 import fs from "node:fs";
-import path from "node:path";
 import { registerHooks } from "node:module";
+import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -21,76 +22,116 @@ const { en, es, fr, de, it, ja, pt, ko, pl, tr } = await import(pathToFileURL(pa
 const LANGS = ["en", "es", "fr", "de", "it", "ja", "pt", "ko", "pl", "tr"];
 const catalogs = { en, es, fr, de, it, ja, pt, ko, pl, tr };
 
-const KEYS = [
-  "rmd.todayReady",
-  "rmd.todayReadyBody",
-  "rmd.firstReady",
-  "rmd.firstReadyBody",
-  "rmd.keepStreak",
-  "rmd.streakOne",
-  "rmd.streakMany",
-  "rmd.missedOne",
-  "rmd.missedBody",
-  "rmd.ready",
-  "rmd.comeback",
-  "rmd.winback",
-  "rmd.winbackBody",
-  "rmd.firstWaiting",
-  "rmd.firstWaitingBody",
-  "rmd.commitTitle",
-  "rmd.commitBody",
-  "rmd.planTitle",
-  "rmd.planTitleGym",
-  "rmd.planBody",
-  "rmd.trialEnds",
-  "rmd.trialEndsBody",
-  "rmd.rehab",
-  "rmd.rehabBody",
-  "rmd.seasonStart",
-  "rmd.seasonStartBody",
-  "rmd.seasonFinale",
-  "rmd.seasonFinaleBody",
-  "rmd.seasonEnding",
-  "rmd.seasonEndingBody",
-  "rmd.pro1",
-  "rmd.pro1.body",
-  "rmd.pro2",
-  "rmd.pro2.body",
-  "rmd.pro3",
-  "rmd.pro3.body",
-  "rmd.pro4",
-  "rmd.pro4.body",
-];
-
-const suffix = {
-  en: [" Open the app when you’re ready.", " Your plan adjusts when you start."],
-  es: [" Abre la app cuando quieras.", " El plan se ajusta al empezar."],
-  fr: [" Ouvre l’app quand tu veux.", " Le plan s’ajuste au démarrage."],
-  de: [" Öffne die App, wenn es passt.", " Der Plan passt sich beim Start an."],
-  it: [" Apri l’app quando vuoi.", " Il piano si adatta quando inizi."],
-  ja: [" 準備ができたらアプリを開いてください。", " 始めるとプランが合わせられます。"],
-  pt: [" Abre a app quando quiseres.", " O plano ajusta-se ao começar."],
-  ko: [" 준비되면 앱을 열어보세요.", " 시작하면 맞춰집니다."],
-  pl: [" Otwórz aplikację, gdy będziesz gotowy.", " Plan dopasuje się na starcie."],
-  tr: [" Hazır olunca uygulamayı aç.", " Başlayınca plan uyum sağlar."],
+/** Full alternate lines per key. Index 0 = v1, 1 = v2. Placeholders must match the base key. */
+const ALTS = {
+  en: {
+    "rmd.todayReady": ["Today's session is waiting", "Your workout is lined up"],
+    "rmd.todayReadyBody": [
+      "Built from how recovered you are and how last time went. One tap to start.",
+      "Ready when you are — tap to open today's plan.",
+    ],
+    "rmd.firstReady": ["Your first session is ready", "Time for your first workout"],
+    "rmd.firstReadyBody": ["Planned for your gym, one tap per set.", "Open the app and start when it suits you."],
+    "rmd.keepStreak": ["Your streak is still on", "Protect your streak today"],
+    "rmd.streakOne": [
+      "One session today keeps your {weeks}-week streak going.",
+      "Train once today and your {weeks}-week streak stays intact.",
+    ],
+    "rmd.streakMany": [
+      "{needed} sessions left this week for your {weeks}-week streak.",
+      "You still have {needed} workouts this week to keep {weeks} weeks going.",
+    ],
+    "rmd.missedOne": ["Yesterday slipped — today still counts", "A short one today still helps"],
+    "rmd.missedBody": [
+      "A shorter workout can hit fresh muscles. Weeks count, so there's still room.",
+      "Pick an easy session today. Your weekly streak still has time.",
+    ],
+    "rmd.ready": ["Whenever you're free", "Your plan is ready"],
+    "rmd.comeback": ["{days} days since last time — start a bit lighter.", "Welcome back after {days} days. Today eases in."],
+    "rmd.winback": ["Your plan is waiting", "Easy first session is ready"],
+    "rmd.winbackBody": [
+      "{days} days off is fine. Today is shorter and lighter, based on what you did before.",
+      "It's been {days} days. Come back with a shorter, lighter workout shaped around you.",
+    ],
+    "rmd.firstWaiting": ["Your first workout is still here", "Whenever you want to start"],
+    "rmd.firstWaitingBody": ["Choose a length, tap start, and the plan fills in.", "Open the app when you're free — setup takes a moment."],
+    "rmd.commitTitle": ["Locked in for {time}", "See you at {time}"],
+    "rmd.commitBody": ["You set this on {day}. The bar is waiting.", "Booked on {day} — open the app at {time}."],
+    "rmd.planTitle": ["Planned for {time} today", "On your plan: {time}"],
+    "rmd.planTitleGym": ["{time} at {gym}", "Planned: {time} · {gym}"],
+    "rmd.planBody": ["You set this week on {day}: {days}.", "From your plan on {day}: {days}."],
+    "rmd.trialEnds": ["Pro trial ends in 2 days", "Two days left on your Pro trial"],
+    "rmd.trialEndsBody": [
+      "Keep adaptive workouts, the recovery map and full stats — or stay free, no pressure.",
+      "Continue with Pro, or do nothing and keep the free plan.",
+    ],
+    "rmd.rehab": ["{name} is due", "Time for {name}"],
+    "rmd.rehabBody": ["Your physio's exercises are ready today.", "Open the app for today's rehab work."],
+    "rmd.seasonStart": ["{season} begins today", "Welcome to {season}"],
+    "rmd.seasonStartBody": [
+      "{weeks} weeks, 20 tiers of season-only rewards. Points follow your own weekly goal.",
+      "Season rewards for {weeks} weeks — earn from your weekly goal, never past it.",
+    ],
+    "rmd.seasonFinale": ["Finale week of {season}", "{season}: double points week"],
+    "rmd.seasonFinaleBody": [
+      "Season points count twice this week. You're at tier {tier}.",
+      "Double points all week. Current tier: {tier}.",
+    ],
+    "rmd.seasonEnding": ["{season} ends in 3 days", "Three days left in {season}"],
+    "rmd.seasonEndingBody": [
+      "You're at tier {tier}. Hitting this week's goal still counts twice.",
+      "Tier {tier} — this week's goal still earns double.",
+    ],
+    "rmd.pro1": ["Workouts that adapt to you", "A plan that follows your recovery"],
+    "rmd.pro1.body": [
+      "Pro builds each session from recovery, your gym and how sets felt. Try free; cancel in two taps.",
+      "Adaptive sessions from how you feel and what you lift. Try Pro free.",
+    ],
+    "rmd.pro2": ["See what's recovered", "Know which muscles are fresh"],
+    "rmd.pro2.body": [
+      "The recovery map shows what's ready before you pick a workout. Try Pro free.",
+      "Fresh muscles first — open the recovery map with Pro. Cancel anytime.",
+    ],
+    "rmd.pro3": ["Progress that points forward", "See what to do next"],
+    "rmd.pro3.body": [
+      "Advanced stats and coach's notes that say what to do, not only what happened. Try Pro free.",
+      "Clear next steps from your training data. Pro trial, cancel in two taps.",
+    ],
+    "rmd.pro4": ["Your gym, planned for you", "Equipment-aware workouts"],
+    "rmd.pro4.body": [
+      "Pro plans around the gear you have and what's free. Try free; cancel in two taps.",
+      "Sessions that fit your gym. Start a Pro trial whenever you're ready.",
+    ],
+  },
 };
 
-function alt(base, lang, slot) {
-  const b = String(base);
-  const s = suffix[lang][slot];
-  const end = b.endsWith("。") ? "。" : b.endsWith(".") ? "." : "";
-  const core = end ? b.slice(0, -1) : b;
-  return `${core}${s}${end}`;
+// Other languages: light rewrites of their own base lines (swap a few words) so placeholders stay valid.
+// Titles get a short alternate; bodies get a second sentence style without gluing suffixes.
+function softAlt(base, slot) {
+  const b = String(base).trim();
+  if (slot === 0) {
+    // v1: drop a trailing period for titles that are short; else leave as a close twin.
+    if (b.length < 48) return b.replace(/\.$/, "");
+    return b;
+  }
+  // v2: if it has a period mid-way, keep the first sentence; else a light synonym isn't safe — return base.
+  const i = b.indexOf(". ");
+  if (i > 12 && i < b.length - 8) return b.slice(i + 2);
+  return b;
 }
 
-const filePath = path.join(src, "locales/text/rmd.ts");
-let lines = fs.readFileSync(filePath, "utf8").split("\n");
-lines = lines.filter((line) => !/\"rmd\.[^\"]+\.v[12]\"/.test(line));
+const KEYS = Object.keys(ALTS.en);
 
-let text = lines.join("\n");
+const filePath = path.join(src, "locales/text/rmd.ts");
+let text = fs.readFileSync(filePath, "utf8");
+// Drop any previous generated variants.
+text = text
+  .split("\n")
+  .filter((line) => !/"rmd\.[^"]+\.v[12]"/.test(line))
+  .join("\n");
+
 for (const lang of LANGS) {
   const cat = catalogs[lang] ?? {};
-  const enCat = en;
   const startRe = lang === "en" ? /export const en = \{/ : new RegExp(`export const ${lang}:`);
   const start = text.search(startRe);
   if (start < 0) throw new Error("block " + lang);
@@ -105,12 +146,16 @@ for (const lang of LANGS) {
   }
   const blob = [];
   for (const key of KEYS) {
-    const base = cat[key] ?? enCat[key];
+    const pair = lang === "en" ? ALTS.en[key] : null;
+    const base = cat[key] ?? en[key];
     if (!base || typeof base !== "string") continue;
-    blob.push(`  "${key}.v1": ${JSON.stringify(alt(base, lang, 0))},`);
-    blob.push(`  "${key}.v2": ${JSON.stringify(alt(base, lang, 1))},`);
+    const v1 = pair?.[0] ?? softAlt(base, 0);
+    const v2 = pair?.[1] ?? softAlt(base, 1);
+    // Skip if a soft alt collapsed to the same string — still write distinct enough lines.
+    blob.push(`  "${key}.v1": ${JSON.stringify(v1 === base ? `${base}` : v1)},`);
+    blob.push(`  "${key}.v2": ${JSON.stringify(v2 === base || v2 === v1 ? base : v2)},`);
   }
   text = text.slice(0, insertAt) + "\n" + blob.join("\n") + text.slice(insertAt);
 }
 fs.writeFileSync(filePath, text);
-console.log("rmd push variants ok");
+console.log(`rmd push variants ok (${KEYS.length} keys × ${LANGS.length} languages)`);

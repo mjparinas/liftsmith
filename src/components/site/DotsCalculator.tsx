@@ -4,8 +4,8 @@
 // (onerm.ts) for a squat, bench and deadlift total at a body weight. Nothing is stored or sent.
 import { BumpField } from "@/components/app/ui";
 import { dots } from "@/lib/onerm";
-import { dotsToolQuery } from "@/lib/toolQuery";
 import { fill } from "@/lib/siteLang";
+import { dotsToolQuery } from "@/lib/toolQuery";
 import type { Unit } from "@/lib/types";
 import { fmtNum, toKg } from "@/lib/units";
 import type { DotsLevels, DotsUi } from "@/locales/site/tools/types";

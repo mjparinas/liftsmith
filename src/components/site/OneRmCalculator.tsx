@@ -4,9 +4,8 @@
 // with reps in reserve counted, a reps-to-weight table and every formula's answer. Nothing is stored or sent.
 import { BumpField } from "@/components/app/ui";
 import { allFormulas, estimate, MAX_RTF, repTable } from "@/lib/onerm";
-import { oneRmToolQuery } from "@/lib/toolQuery";
 import { fill } from "@/lib/siteLang";
-import type { Unit } from "@/lib/types";
+import { oneRmToolQuery } from "@/lib/toolQuery";
 import { fmtNum, LB } from "@/lib/units";
 import type { OneRmUi } from "@/locales/site/tools/types";
 

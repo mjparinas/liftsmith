@@ -1,6 +1,7 @@
 // Deterministic pick for push notification title/body variants (no Math.random in production paths).
 import * as rmd from "@/locales/text/rmd";
-import { say, type MsgLang, type MsgKey } from "./messageText";
+
+import { say, type MsgKey, type MsgLang } from "./messageText";
 
 export const VARIANT_COUNT = 3;
 

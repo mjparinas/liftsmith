@@ -2,10 +2,10 @@
 
 // The public Wilks and IPF GL calculator (/tools/wilks-calculator/): the app's own formulas (calculators.ts,
 // DOTS from onerm.ts) for a squat, bench and deadlift total at a body weight. Nothing is stored or sent.
-import { ipfGl, nextDotsLevel, totalFor, wilks, type GlEvent, type Sex } from "@/lib/calculators";
-import { wilksToolQuery } from "@/lib/toolQuery";
+import { ipfGl, nextDotsLevel, totalFor, wilks, type GlEvent } from "@/lib/calculators";
 import { dots } from "@/lib/onerm";
 import { fill } from "@/lib/siteLang";
+import { wilksToolQuery } from "@/lib/toolQuery";
 import type { Unit } from "@/lib/types";
 import { fmtNum, fromKg, toKg } from "@/lib/units";
 import type { WilksUi } from "@/locales/site/tools/types";

@@ -1,7 +1,7 @@
 // Writes src/locales/text/pushExtras.ts — title/body variants for remote pushes (all ten languages).
 import fs from "node:fs";
-import path from "node:path";
 import { registerHooks } from "node:module";
+import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -114,22 +114,37 @@ function cat(key) {
   return "friends";
 }
 
+/** Full alternate bodies — never the base with a tacked-on clause. */
 function altBodies(lang, base) {
   const b = String(base);
-  const suffix = {
-    en: " Open the app to see it.",
-    es: " Ábrelo en la app.",
-    fr: " Ouvre l’app.",
-    de: " In der App öffnen.",
-    it: " Apri nell’app.",
-    ja: " アプリで開いてください。",
-    pt: " Abre no app.",
-    ko: " 앱에서 열어보세요.",
-    pl: " Otwórz w aplikacji.",
-    tr: " Uygulamada aç.",
-  }[lang];
-  const v1 = b.endsWith(".") || b.endsWith("。") ? `${b.slice(0, -1)}${suffix}` : `${b}${suffix}`;
-  return [v1, b];
+  if (lang === "en") {
+    const rules = [
+      [/^(.+) started following you\.$/, "$1 follows you now."],
+      [/^(.+) asked to follow you\.$/, "$1 wants to follow you."],
+      [/^(.+) accepted your follow request\.$/, "$1 said yes to your follow request."],
+      [/^(.+) liked your workout\.$/, "$1 liked today’s session."],
+      [/^(.+) commented: (“.+”)$/, "$1 left a comment: $2"],
+      [/^(.+) sent you a workout: (.+)$/, "$1 shared a workout: $2"],
+      [/^(.+) challenged you: (.+)$/, "$1 sent a challenge: $2"],
+      [/^(.+) tagged you as a training partner\.$/, "$1 tagged you as a partner."],
+      [/^(.+) mentioned you: (“.+”)$/, "$1 mentioned you: $2"],
+      [/^(.+) replied: (“.+”)$/, "$1 replied: $2"],
+      [/^(.+) cheered your workout\.$/, "$1 cheered your session."],
+      [/^(.+) posted a workout\.$/, "$1 finished a workout."],
+    ];
+    for (const [re, rep] of rules) {
+      if (re.test(b)) {
+        const v1 = b.replace(re, rep);
+        const v2 = b.replace(/[.。]$/, "");
+        return [v1, v2 === b || v2 === v1 ? v1 : v2];
+      }
+    }
+  }
+  // Other languages (and unmatched English): a snappier line without the final stop, plus a soft twin.
+  const trim = b.replace(/[.。!！?？]$/, "");
+  const v1 = trim && trim !== b ? trim : b;
+  const v2 = b.includes(": ") ? b.slice(b.indexOf(": ") + 2) : b;
+  return [v1, v2 && v2 !== v1 ? v2 : v1];
 }
 
 const extras = {};

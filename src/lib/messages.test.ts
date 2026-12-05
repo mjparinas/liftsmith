@@ -77,7 +77,7 @@ describe("push plan", () => {
     const reminders = msgs.filter((m) => m.kind === "reminder");
     expect(reminders.map((m) => parts(m.at, TZ).wd)).toEqual([3, 5]); // trained Monday already
     expect(reminders.every((m) => parts(m.at, TZ).h === 18)).toBe(true);
-    expect(reminders[0].title).toContain("Today's workout is ready");
+    expect(reminders[0].title).toMatch(/Today's (workout is ready|session is waiting)|Your workout is lined up/);
   });
 
   it("uses a weekday's learned time ahead of the picked one, and a locked-in session ahead of both", () => {
@@ -112,7 +112,7 @@ describe("push plan", () => {
       addDays(MON, 1, TZ),
       "push",
     );
-    expect(msgs[0].title).toContain("Your first workout is ready");
+    expect(msgs[0].title).toMatch(/Your first (workout|session) is ready|Time for your first workout/);
   });
 
   it("nudges the morning after a missed training day, unless that day is a training day too", () => {
@@ -128,8 +128,8 @@ describe("push plan", () => {
     const last = at(-40, 18);
     const msgs = plan(input({ lastWorkoutAt: last, days: [] }), last + 60_000, addDays(MON, 0, TZ), "push");
     expect(msgs.map((m) => Math.round((dayStart(m.at, TZ) - dayStart(last, TZ)) / DAY))).toEqual([7, 14, 21, 30]);
-    expect(msgs[0].title).toContain("Ready when you are");
-    expect(msgs[1].title).toContain("Your plan is still here");
+    expect(msgs[0].title).toMatch(/Ready when you are|Whenever you're free|Your plan is ready/);
+    expect(msgs[1].title).toMatch(/Your plan is still here|Your plan is waiting|Easy first session is ready/);
     expect(msgs[2].body).toContain("It's been 21 days.");
   });
 
@@ -140,7 +140,8 @@ describe("push plan", () => {
     const msgs = plan(base, fri, addDays(MON, 7, TZ), "push");
     const streak = msgs.filter((m) => m.kind === "streak");
     expect(streak.length).toBeGreaterThanOrEqual(1);
-    expect(streak[0].body).toContain("3 workouts left this week to keep your 5-week streak");
+    expect(streak[0].body).toMatch(/3 (workouts|sessions) left this week/);
+    expect(streak[0].body).toContain("5-week");
     expect(parts(streak[0].at, TZ)).toMatchObject({ wd: 5, h: 9 });
     expect(streak[0].streak).toEqual({ weeks: 5, done: 0, goal: 3 });
     expect(plan({ ...base, streakWeeks: 0 }, fri, addDays(MON, 7, TZ), "push").filter((m) => m.kind === "streak")).toEqual([]);
@@ -164,7 +165,7 @@ describe("push plan", () => {
     const msgs = plan(input({ days: [0], weekDays: 2, streakWeeks: 1 }), sun, addDays(MON, 7, TZ), "push");
     expect(msgs).toHaveLength(1);
     expect(msgs[0].kind).toBe("reminder");
-    expect(msgs[0].body).toContain("One workout today keeps your 1-week streak");
+    expect(msgs[0].body).toMatch(/One (workout|session) today keeps your 1-week streak|Train once today and your 1-week streak/);
   });
 
   it("puts Just 1 lift on streak warnings and comebacks, never on a plain reminder or by email", () => {
@@ -353,8 +354,8 @@ describe("language", () => {
   it("writes each message in the lifter's language, English when none is given", () => {
     const from = MON,
       to = addDays(MON, 1, TZ);
-    expect(plan(input(), from, to, "push")[0]!.title).toContain("Today's workout is ready");
-    expect(plan(input({ lang: "es" }), from, to, "push")[0]!.title).toContain("El entrenamiento de hoy está listo");
+    expect(plan(input(), from, to, "push")[0]!.title).toMatch(/Today's (workout is ready|session is waiting)|Your workout is lined up/);
+    expect(plan(input({ lang: "es" }), from, to, "push")[0]!.title).toMatch(/entrenamiento de hoy/i);
     const week = plan(input({ lang: "fr", weekStart: addDays(MON, -7, TZ), weekDays: 1 }), from, to, "email")[0]!;
     expect(week.title).toBe("Votre semaine d’entraînement");
     expect(week.body).toContain("lundi, mercredi, vendredi à 18:00");
@@ -373,8 +374,8 @@ describe("rehab reminders (2026-11-15)", () => {
     // Never done: due every non-training day (Tue, Thu, Sat, Sun) the plan can't see done.
     expect(msgs.map((m) => parts(m.at, TZ).wd)).toEqual([2, 4, 6, 0]);
     expect(msgs[0]).toMatchObject({ route: "today" });
-    expect(msgs[0]!.title).toContain("Time for Knee rehab");
-    expect(msgs[0]!.body).toContain("Your physio's exercises are due today");
+    expect(msgs[0]!.title).toMatch(/Time for Knee rehab|Knee rehab is due/);
+    expect(msgs[0]!.body).toMatch(/physio's exercises (are due|are ready) today|rehab work/);
     expect(parts(msgs[0]!.at, TZ).h).toBe(18);
   });
 
@@ -419,15 +420,15 @@ describe("training seasons (2026-11-18)", () => {
   it("says when a season starts, when its finale week begins and three days before it ends", () => {
     const start = on(addDays(MON, 7, TZ), 1);
     expect(start).toMatchObject([{ route: "season" }]);
-    expect(start[0]!.title).toContain("Season 1: Ember starts today");
+    expect(start[0]!.title).toMatch(/Season 1: Ember (starts|begins) today|Welcome to Season 1: Ember/);
     expect(start[0]!.body).toContain("10 weeks");
     expect(parts(start[0]!.at, TZ).h).toBe(9);
     const finale = on(addDays(MON, 70, TZ), 1)[0]!;
-    expect(finale.title).toContain("Finale week: Season 1: Ember");
-    expect(finale.body).toContain("tier 7");
+    expect(finale.title).toMatch(/Finale week.*Season 1: Ember|Season 1: Ember: double points/);
+    expect(finale.body).toMatch(/tier 7/i);
     const ending = on(addDays(MON, 71, TZ), 6);
     expect(ending.map((m) => dayStart(m.at, TZ))).toEqual([addDays(MON, 74, TZ)]);
-    expect(ending[0]!.title).toContain("3 days left in Season 1: Ember");
+    expect(ending[0]!.title).toMatch(/(3|Three) days left in Season 1: Ember|Season 1: Ember ends in 3 days/);
     // Nothing on the other days.
     expect(on(addDays(MON, 8, TZ), 60)).toEqual([]);
   });
@@ -443,10 +444,11 @@ describe("training seasons (2026-11-18)", () => {
     // The season starts on a Monday, a training day, and the weekly email's day.
     const push = plan(input({ season }), addDays(MON, 7, TZ), addDays(MON, 8, TZ), "push");
     expect(push.map((m) => m.kind)).toEqual(["reminder"]);
-    expect(push[0]!.body).toContain("Season 1: Ember starts today");
+    expect(push[0]!.body).toMatch(/Season 1: Ember (starts|begins) today|Welcome to Season 1: Ember/);
     expect(push[0]!.body).toContain("10 weeks");
     const email = plan(input({ season }), addDays(MON, 7, TZ), addDays(MON, 8, TZ), "email");
     expect(email.map((m) => m.kind)).toEqual(["reminder"]);
+    // Email keeps the base line (no rotating variants).
     expect(email[0]!.body).toContain("Season 1: Ember starts today.");
   });
 });

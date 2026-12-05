@@ -4,11 +4,11 @@
 // (strength.ts), adjusted for body weight, age and sex, with the estimated max at each percentile.
 // Nothing is stored or sent.
 import { BumpField } from "@/components/app/ui";
-import { standardsToolQuery } from "@/lib/toolQuery";
 import { EXERCISE_BY_ID } from "@/lib/exercises";
 import { estimate } from "@/lib/onerm";
 import { fill } from "@/lib/siteLang";
 import { liftStanding } from "@/lib/strength";
+import { standardsToolQuery } from "@/lib/toolQuery";
 import type { Unit } from "@/lib/types";
 import { fmtNum, fromKg, toKg } from "@/lib/units";
 import type { StandardsUi } from "@/locales/site/tools/types";
@@ -104,7 +104,17 @@ export function StrengthStandards({ t = STANDARDS_EN }: { t?: StandardsUi }) {
             <label htmlFor="age" className="font-semibold">
               {t.age}
             </label>
-            <BumpField id="age" label={t.ageAria} className="mt-2" value={age} onChange={(v) => setSt({ age: v })} step={1} start={30} min={14} max={90} />
+            <BumpField
+              id="age"
+              label={t.ageAria}
+              className="mt-2"
+              value={age}
+              onChange={(v) => setSt({ age: v })}
+              step={1}
+              start={30}
+              min={14}
+              max={90}
+            />
           </div>
           <div>
             <label htmlFor="weight" className="font-semibold">
@@ -126,7 +136,17 @@ export function StrengthStandards({ t = STANDARDS_EN }: { t?: StandardsUi }) {
             <label htmlFor="reps" className="font-semibold">
               {t.reps}
             </label>
-            <BumpField id="reps" label={t.repsAria} className="mt-2" value={reps} onChange={(v) => setSt({ reps: v })} step={1} start={5} min={1} max={20} />
+            <BumpField
+              id="reps"
+              label={t.repsAria}
+              className="mt-2"
+              value={reps}
+              onChange={(v) => setSt({ reps: v })}
+              step={1}
+              start={5}
+              min={1}
+              max={20}
+            />
           </div>
         </div>
       </div>
