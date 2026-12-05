@@ -165,6 +165,10 @@ export const es: FeaturesText = {
       name: "Cálculo de discos",
       body: "Muestra qué discos van en cada lado, calculado con los discos que tiene tu gimnasio, cada tamaño en su color.",
     },
+    bumperPlates: {
+      name: "Discos bumper",
+      body: "Indica que tu gimnasio tiene discos bumper y los discos de la barra, en el dibujo de discos y en la figura 3D, tienen todos el mismo tamaño en colores olímpicos, más gruesos cuanto más pesan.",
+    },
     warmups: {
       name: "Series de calentamiento",
       body: "Series de aproximación calculadas para cada ejercicio pesado, para que llegues listo a tu peso de trabajo.",

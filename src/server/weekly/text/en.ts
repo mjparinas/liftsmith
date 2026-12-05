@@ -477,7 +477,7 @@ export const emails: Record<string, Words> = {
     intro: "Little things that make the app feel like yours.",
     points: [
       "Pick a language other than your phone's: there are ten.",
-      "Kilograms or pounds, and each gym can use its own for its plates.",
+      "Kilograms or pounds for each gym, and bumper plates if it has them: every full-size plate then shows as one size.",
       "The daily quote on Today can be switched off.",
       "Run setup again from Settings if your goal, experience or gym has changed.",
       "Exercise variety sets how often the plan changes exercises.",

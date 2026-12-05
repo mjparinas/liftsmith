@@ -457,7 +457,7 @@ export const emails: Record<string, Words> = {
     intro: "Kleinigkeiten, durch die sich die App wie deine anfühlt.",
     points: [
       "Wähl eine andere Sprache als die deines Handys: Es gibt zehn.",
-      "Kilogramm oder Pfund, und jedes Studio kann seine eigene Einheit für seine Scheiben nutzen.",
+      "Kilogramm oder Pfund für jedes Studio, und Bumper Plates, wenn es welche hat: dann sind alle großen Scheiben gleich groß.",
       "Das Tageszitat auf Heute lässt sich abschalten.",
       "Starte die Einrichtung über Einstellungen neu, wenn sich dein Ziel, deine Erfahrung oder dein Studio geändert hat.",
       "Die Übungsvielfalt legt fest, wie oft der Plan Übungen wechselt.",

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { loadBar } from "@/lib/plates";
+import { loadBar, plateStyle, withBumpers } from "@/lib/plates";
 
 import {
   barDiscs,
@@ -23,6 +23,44 @@ const LB = [
   { weight: 5, count: 4 },
   { weight: 2.5, count: 2 },
 ];
+
+describe("bumper plates", () => {
+  const KG = [
+    { weight: 25, count: 2 },
+    { weight: 20, count: 2 },
+    { weight: 15, count: 2 },
+    { weight: 10, count: 2 },
+    { weight: 5, count: 2 },
+    { weight: 2.5, count: 2 },
+  ];
+  it("draws every full-size plate the same diameter, thicker as it gets heavier", () => {
+    const discs = barDiscs(withBumpers(loadBar(175, 20, KG), true), "kg", false);
+    const full = discs.slice(0, 5);
+    expect(new Set(full.map((d) => d.r)).size).toBe(1);
+    for (let i = 1; i < full.length; i++) expect(full[i]!.w).toBeLessThan(full[i - 1]!.w);
+    // the 2.5 kg change plate stays small
+    expect(discs[5]!.r).toBeLessThan(full[0]!.r);
+  });
+  it("keeps the Olympic colours", () => {
+    const discs = barDiscs(withBumpers(loadBar(120, 20, KG), true), "kg", false);
+    expect(discs.map((d) => d.color)).toEqual(barDiscs(loadBar(120, 20, KG), "kg", false).map((d) => d.color));
+  });
+  it("makes 10 lb the lightest full-size plate in pounds", () => {
+    expect(discSize(10, "lb", 1, true).r).toBe(discSize(45, "lb", 1, true).r);
+    expect(discSize(5, "lb", 1, true).r).toBeLessThan(discSize(10, "lb", 1, true).r);
+    expect(discSize(10, "lb", 1, false).r).toBeLessThan(discSize(45, "lb", 1, false).r);
+  });
+  it("redraws when the gym switches to bumpers", () => {
+    const iron = loadBar(100, 20, KG);
+    expect(loadingKey(withBumpers(iron, true), "kg")).not.toBe(loadingKey(iron, "kg"));
+    expect(withBumpers(iron, false)).toBe(iron);
+  });
+  it("draws the 2D plate graphic the same way", () => {
+    expect(plateStyle(10, "kg", true).height).toBe(plateStyle(25, "kg", true).height);
+    expect(plateStyle(10, "kg", true).width).toBeLessThan(plateStyle(25, "kg", true).width);
+    expect(plateStyle(10, "kg").height).toBeLessThan(plateStyle(25, "kg").height);
+  });
+});
 
 describe("barPlates", () => {
   it("keeps a decorative stack when no loading is passed", () => {

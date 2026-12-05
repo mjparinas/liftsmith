@@ -214,6 +214,10 @@ export const pt: FeaturesText = {
       name: "Cálculo de anilhas",
       body: "Mostra quais anilhas vão em cada lado, calculado com as anilhas que a sua academia tem, cada tamanho com sua própria cor.",
     },
+    bumperPlates: {
+      name: "Anilhas bumper",
+      body: "Diga que a sua academia tem anilhas bumper e as anilhas da barra, do desenho e da figura 3D ficam todas do mesmo tamanho nas cores olímpicas, mais grossas conforme o peso.",
+    },
     warmups: {
       name: "Séries de aquecimento",
       body: "Séries progressivas calculadas para cada exercício pesado, para você chegar pronto ao peso de trabalho.",
