@@ -456,7 +456,7 @@ export const emails: Record<string, Words> = {
     intro: "Uygulamayı senin gibi hissettiren küçük şeyler.",
     points: [
       "Telefonununkinden farklı bir dil seç: tam on dil var.",
-      "Kilogram ya da pound; her salon kendi plakaları için kendi birimini kullanabilir.",
+      "Her salon için kilogram ya da pound, varsa bumper plakalar: o zaman bütün büyük plakalar aynı boyda görünür.",
       "Bugün ekranındaki günlük alıntı kapatılabilir.",
       "Hedefin, deneyimin ya da salonun değiştiyse kurulumu Ayarlar'dan yeniden çalıştır.",
       "Egzersiz çeşitliliği, planın egzersizleri ne sıklıkla değiştireceğini belirler.",

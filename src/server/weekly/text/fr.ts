@@ -458,7 +458,7 @@ export const emails: Record<string, Words> = {
     intro: "De petites choses qui rendent l'app vraiment vôtre.",
     points: [
       "Choisissez une autre langue que celle du téléphone : il y en a dix.",
-      "Kilos ou livres, et chaque salle peut utiliser les siens pour ses disques.",
+      "Kilos ou livres pour chaque salle, et disques bumper si elle en a : tous les grands disques ont alors la même taille.",
       "La citation du jour sur Aujourd'hui peut être désactivée.",
       "Refaites la configuration depuis Réglages si votre objectif, votre niveau ou votre salle a changé.",
       "La variété des exercices règle la fréquence à laquelle le plan change d'exercices.",

@@ -46,7 +46,7 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.53.2",
+    version: "0.54.2",
     day: "2026-12-08",
     headline: "Friendlier empty and offline screens, an Up late greeting, and a little more feel around the edges",
     changes: [
@@ -56,10 +56,15 @@ export const RELEASES: readonly AppRelease[] = [
     ],
   },
   {
-    version: "0.53.1",
+    version: "0.54.1",
     day: "2026-12-07",
-    headline: "The heart rate line on the workout screen moves smoothly in real time",
-    changes: [{ id: "hrSmooth", kind: "better", icon: "heart" }],
+    headline:
+      "Bumper plates: tell Liftsmith your gym has them and every bar shows same-size plates in Olympic colours; a heart rate line that moves smoothly in real time; and the workout's 3D figure no longer flickers on Android",
+    changes: [
+      { id: "bumperPlates", kind: "new", icon: "dumbbell" },
+      { id: "hrSmooth", kind: "better", icon: "heart" },
+      { id: "demoFlicker", kind: "fixed", icon: "dumbbell" },
+    ],
   },
   {
     version: "0.53.0",
