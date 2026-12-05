@@ -1231,4 +1231,26 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "When this week's goal slips out of reach, Today tells you next week can still earn it back.",
   },
+  "keep-it-simple": {
+    title: "Want less game chrome? Keep it simple",
+    intro: "You can hide XP, quests, the league, crates and seasons from Today and Done without losing what you've earned.",
+    points: [
+      "Turn on Keep it simple in Settings › Look and feel.",
+      "Today and Done show your weekly goal and streak; the game layer waits on the Awards tab.",
+      "Your training still earns XP, badges, crates and season points in the background.",
+      "Lean mode still only turns off confetti and motion. Training seasons folds under Keep it simple.",
+    ],
+    dyk: "Friends stay a separate choice: leave Friends or mute someone if you want less social competition.",
+  },
+  "mid-workout-adjust": {
+    title: "Later sets learn from earlier ones",
+    intro: "In the same workout, the next sets of an exercise — and the next lift — adapt from how the ones you just logged went.",
+    points: [
+      "Miss by two or more reps and the rest of that exercise drops a step, with the planned reps back on the card.",
+      "Crush a set at the planned weight and you get one more rep, or a step heavier at the top of your range.",
+      "Rate how the set felt during rest and an untouched next set re-aims; a hard last lift can ease the next exercise too.",
+      "Log set is still one tap. Nothing new during a set — the next numbers are ready when rest ends.",
+    ],
+    dyk: "If you already nudged the weight yourself, an effort rating won't overwrite it. A hard miss still eases the next sets.",
+  },
 };

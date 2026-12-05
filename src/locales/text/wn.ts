@@ -4,6 +4,12 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.keepItSimple.title": "Keep it simple",
+  "wn.c.keepItSimple.body":
+    "Settings › Look and feel can hide XP, quests, the league, crates, seasons and mastery stars from Today, Done and the workout screen. Your training still earns them, and Awards stays in the tab bar. Lean mode only turns off confetti and motion.",
+  "wn.c.midWorkoutAdjust.title": "Sets that adapt mid-workout",
+  "wn.c.midWorkoutAdjust.body":
+    "Later sets of the same exercise — and the next lift — adjust from how this session is going: lighter after a hard miss or tough effort rating, a rep or weight up when you had plenty left, with a short why under the target.",
   "wn.c.toolsLayout.title": "Tools, rack-first",
   "wn.c.toolsLayout.body":
     "Tools now groups On the floor, Numbers, Body and Recover, with plates, warm-up and the interval timer first. Interval Start stays above the tab bar, and one-rep max leads with the calculator.",
@@ -269,6 +275,12 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.keepItSimple.title": "Mantenerlo simple",
+  "wn.c.keepItSimple.body":
+    "Ajustes › Aspecto puede ocultar XP, misiones, la liga, cofres, temporadas y estrellas de dominio en Hoy, Listo y la pantalla de entrenamiento. Tu entrenamiento sigue sumándolos, y Premios sigue en la barra. El modo sobrio solo apaga confeti y movimiento.",
+  "wn.c.midWorkoutAdjust.title": "Series que se adaptan a mitad del entrenamiento",
+  "wn.c.midWorkoutAdjust.body":
+    "Las series siguientes del mismo ejercicio se ajustan según cómo te fueron las anteriores en esta sesión: un escalón más ligero tras un fallo duro, una repetición más si te sobró, con un porqué breve bajo el objetivo.",
   "wn.c.toolsLayout.title": "Herramientas, primero el rack",
   "wn.c.toolsLayout.body":
     "Herramientas ahora agrupa En el suelo, Números, Cuerpo y Recuperar, con discos, calentamiento y el temporizador de intervalos primero. Start del intervalo se queda encima de la barra, y el máximo de una rep empieza por la calculadora.",
@@ -543,6 +555,12 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.keepItSimple.title": "Garder simple",
+  "wn.c.keepItSimple.body":
+    "Réglages › Apparence peut masquer XP, quêtes, ligue, caisses, saisons et étoiles de maîtrise sur Aujourd’hui, Terminé et l’écran d’entraînement. L’entraînement continue de les gagner, et Récompenses reste dans la barre. Le mode sobre ne coupe que confettis et mouvement.",
+  "wn.c.midWorkoutAdjust.title": "Des séries qui s’adaptent en plein entraînement",
+  "wn.c.midWorkoutAdjust.body":
+    "Les séries suivantes du même exercice s’ajustent selon comment les précédentes se sont passées dans cette séance : un cran plus léger après un gros raté, une rep de plus quand il en restait, avec un court pourquoi sous la cible.",
   "wn.c.toolsLayout.title": "Outils, rack d’abord",
   "wn.c.toolsLayout.body":
     "Outils regroupe maintenant Sur le plateau, Chiffres, Corps et Récupérer, avec disques, échauffement et le timer d’intervalles en premier. Start de l’intervalle reste au-dessus de la barre d’onglets, et le 1RM commence par le calculateur.",
@@ -821,6 +839,12 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.keepItSimple.title": "Einfach halten",
+  "wn.c.keepItSimple.body":
+    "Unter Einstellungen › Erscheinungsbild kannst du XP, Quests, Liga, Kisten, Saisons und Meisterschaftssterne auf Heute, Fertig und dem Trainingsbildschirm ausblenden. Dein Training sammelt sie weiter, und Auszeichnungen bleibt in der Leiste. Schlank-Modus schaltet nur Konfetti und Bewegung aus.",
+  "wn.c.midWorkoutAdjust.title": "Sätze, die sich mitten im Training anpassen",
+  "wn.c.midWorkoutAdjust.body":
+    "Spätere Sätze derselben Übung passen sich daran an, wie frühere in dieser Einheit liefen: eine Stufe leichter nach einem klaren Verfehlen, eine Wdh. mehr wenn noch Luft war, mit kurzem Warum unter dem Ziel.",
   "wn.c.toolsLayout.title": "Tools, Rack zuerst",
   "wn.c.toolsLayout.body":
     "Tools gruppiert jetzt Im Training, Zahlen, Körper und Erholen — mit Scheiben, Aufwärmen und dem Intervalltimer zuerst. Interval-Start bleibt über der Tab-Leiste, und der 1RM-Rechner führt.",
@@ -1094,6 +1118,12 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.keepItSimple.title": "Tienilo semplice",
+  "wn.c.keepItSimple.body":
+    "Impostazioni › Aspetto può nascondere XP, missioni, lega, casse, stagioni e stelle di padronanza da Oggi, Fatto e lo schermo allenamento. L’allenamento continua a guadagnarli e Premi resta nella barra. La modalità essenziale spegne solo coriandoli e movimento.",
+  "wn.c.midWorkoutAdjust.title": "Serie che si adattano a metà allenamento",
+  "wn.c.midWorkoutAdjust.body":
+    "Le serie successive dello stesso esercizio si adeguano a come sono andate quelle precedenti in questa sessione: uno scatto più leggero dopo un grosso mancato, una rip. in più se c’era margine, con un breve perché sotto il target.",
   "wn.c.toolsLayout.title": "Strumenti, prima il rack",
   "wn.c.toolsLayout.body":
     "Strumenti ora raggruppa In palestra, Numeri, Corpo e Recupero, con dischi, riscaldamento e timer a intervalli per primi. Start dell'intervallo resta sopra la barra, e il massimale inizia dal calcolatore.",
@@ -1368,6 +1398,12 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.keepItSimple.title": "シンプルにする",
+  "wn.c.keepItSimple.body":
+    "設定 › 見た目で、今日・完了・ワークアウト画面からXP、クエスト、リーグ、クレート、シーズン、習熟の星を隠せます。トレーニングは引き続き獲得し、実績タブはそのまま。リーンモードは紙吹雪と動きだけを止めます。",
+  "wn.c.midWorkoutAdjust.title": "トレーニング中にセットが変わる",
+  "wn.c.midWorkoutAdjust.body":
+    "同じ種目のあとのセットは、このセッションの前のセットの結果に合わせて調整されます。大きく届かなければ一段軽く、余裕があれば同じ重量で1回増やし、目標の下に短い理由がつきます。",
   "wn.c.toolsLayout.title": "ツールはラック優先",
   "wn.c.toolsLayout.body":
     "ツールは「フロアで」「数字」「体」「回復」に分かれ、プレート・ウォームアップ・インターバルが先頭です。インターバルの開始はタブバーの上に残り、1RMは計算機から始まります。",
@@ -1630,6 +1666,12 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.keepItSimple.title": "Manter simples",
+  "wn.c.keepItSimple.body":
+    "Definições › Aspeto pode esconder XP, missões, liga, caixas, temporadas e estrelas de domínio em Hoje, Concluído e na tela do treino. O treino continua a ganhá-los, e Prémios fica na barra. O modo enxuto só desliga confetes e movimento.",
+  "wn.c.midWorkoutAdjust.title": "Séries que se adaptam no meio do treino",
+  "wn.c.midWorkoutAdjust.body":
+    "As séries seguintes do mesmo exercício ajustam-se ao que aconteceu nas anteriores nesta sessão: um degrau mais leve depois de um miss forte, mais uma rep quando sobrou força, com um porquê curto sob o alvo.",
   "wn.c.toolsLayout.title": "Ferramentas, rack primeiro",
   "wn.c.toolsLayout.body":
     "Ferramentas agora agrupa No chão, Números, Corpo e Recuperar, com anilhas, aquecimento e o timer de intervalos primeiro. O Start do intervalo fica acima da barra, e o 1RM começa pela calculadora.",
@@ -1898,6 +1940,12 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.keepItSimple.title": "단순하게",
+  "wn.c.keepItSimple.body":
+    "설정 › 모양에서 오늘·완료·운동 화면의 XP, 퀘스트, 리그, 상자, 시즌, 숙련 별을 숨길 수 있어요. 운동은 계속 쌓이고 업적 탭은 그대로입니다. 간결 모드는 색종이와 움직임만 끕니다.",
+  "wn.c.midWorkoutAdjust.title": "운동 중에 세트가 맞춰짐",
+  "wn.c.midWorkoutAdjust.body":
+    "같은 운동의 다음 세트는 이번 세션 앞 세트가 어떻게 됐는지에 맞춰 바뀝니다. 크게 모자라면 한 단계 가볍게, 여유가 있으면 같은 무게로 한 번 더, 목표 아래에 짧은 이유를 보여 줍니다.",
   "wn.c.toolsLayout.title": "도구, 랙 먼저",
   "wn.c.toolsLayout.body":
     "도구가 플로어에서·숫자·신체·회복으로 나뉘고, 원판·워밍업·인터벌 타이머가 맨 앞이에요. 인터벌 시작은 탭 바 위에 남고, 1RM은 계산기로 시작해요.",
@@ -2151,6 +2199,12 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.keepItSimple.title": "Trzymaj prosto",
+  "wn.c.keepItSimple.body":
+    "Ustawienia › Wygląd mogą ukryć XP, misje, ligę, skrzynie, sezony i gwiazdki mistrzostwa na Dziś, Gotowe i ekranie treningu. Trening nadal je zbiera, a Nagrody zostają na pasku. Tryb oszczędny wyłącza tylko konfetti i ruch.",
+  "wn.c.midWorkoutAdjust.title": "Serie, które dostosowują się w trakcie treningu",
+  "wn.c.midWorkoutAdjust.body":
+    "Kolejne serie tego samego ćwiczenia dopasowują się do tego, jak poszły wcześniejsze w tej sesji: o stopień lżej po wyraźnym braku, jedno powtórzenie więcej gdy zostało siły, z krótkim powodem pod celem.",
   "wn.c.toolsLayout.title": "Narzędzia, najpierw stojak",
   "wn.c.toolsLayout.body":
     "Narzędzia grupują teraz Na sali, Liczby, Ciało i Regeneracja — z talerzami, rozgrzewką i timerem interwałów na początku. Start interwału zostaje nad paskiem, a 1RM zaczyna od kalkulatora.",
@@ -2418,6 +2472,12 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.keepItSimple.title": "Basit tut",
+  "wn.c.keepItSimple.body":
+    "Ayarlar › Görünüm, Bugün, Bitti ve antrenman ekranından XP, görevler, lig, sandıklar, sezonlar ve ustalık yıldızlarını gizleyebilir. Antrenman kazanmaya devam eder; Ödüller sekmesi kalır. Sade mod yalnızca konfetiyi ve hareketi kapatır.",
+  "wn.c.midWorkoutAdjust.title": "Antrenman ortasında uyum sağlayan setler",
+  "wn.c.midWorkoutAdjust.body":
+    "Aynı hareketin sonraki setleri, bu seanstaki önceki setlerin nasıl gittiğine göre ayarlanır: sert bir kaçırmadan sonra bir kademe daha hafif, güç kaldıysa bir tekrar daha, hedefin altında kısa bir nedenle.",
   "wn.c.toolsLayout.title": "Araçlar, önce rack",
   "wn.c.toolsLayout.body":
     "Araçlar artık Salonda, Sayılar, Vücut ve Toparlan diye gruplanıyor; plaka, ısınma ve aralıklı zamanlayıcı önde. Aralıklı Start sekme çubuğunun üstünde kalıyor, 1RM hesaplayıcıyla başlıyor.",

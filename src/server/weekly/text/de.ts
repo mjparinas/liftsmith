@@ -1216,4 +1216,27 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Wenn das Wochenziel nicht mehr zu schaffen ist, sagt dir Heute, dass die nächste Woche sie noch zurückholen kann.",
   },
+  "keep-it-simple": {
+    title: "Weniger Spiel auf dem Bildschirm? Einfach halten",
+    intro:
+      "Du kannst XP, Quests, Liga, Kisten und Saisons auf Heute und Fertig ausblenden, ohne das zu verlieren, was du schon verdient hast.",
+    points: [
+      "Schalte Einfach halten unter Einstellungen › Erscheinungsbild ein.",
+      "Heute und Fertig zeigen dein Wochenziel und die Serie; die Spielebene wartet im Tab Auszeichnungen.",
+      "Dein Training sammelt XP, Abzeichen, Kisten und Saisonpunkte weiter im Hintergrund.",
+      "Schlank-Modus schaltet nur Konfetti und Bewegung aus. Trainingssaisons gehören zu Einfach halten.",
+    ],
+    dyk: "Freunde bleibt separat: Verlasse Freunde oder schalte jemanden stumm, wenn du weniger sozialen Wettbewerb willst.",
+  },
+  "mid-workout-adjust": {
+    title: "Spätere Sätze lernen von früheren",
+    intro: "Im selben Workout passen sich die nächsten Sätze einer Übung daran an, wie die gerade geloggten liefen.",
+    points: [
+      "Verfehlst du um zwei oder mehr Wiederholungen, sinkt der Rest dieser Übung eine Stufe, und die geplanten Wdh. stehen wieder auf der Karte.",
+      "Crushst du einen Satz um zwei oder mehr beim geplanten Gewicht, behält der nächste dieses Gewicht mit einer Wdh. mehr.",
+      "Ein kurzes Warum steht unter dem Ziel, damit du siehst, warum Gewicht oder Wdh. sich geändert haben.",
+      "Satz eintragen bleibt ein Tipp. Nichts Neues während eines Satzes — die nächsten Zahlen sind bereit, wenn die Pause endet.",
+    ],
+    dyk: "Wenn du das Gewicht selbst angehoben und die Wdh. getroffen hast, bleibt dieses Gewicht. Ein harter Fehlversuch erleichtert trotzdem die nächsten Sätze.",
+  },
 };
