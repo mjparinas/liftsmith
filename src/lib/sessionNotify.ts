@@ -33,6 +33,11 @@ export interface SessionState {
   /** Working sets logged so far and planned in the whole workout, for the progress bar on both platforms. */
   done?: number;
   total?: number;
+  /**
+   * Working sets planned for each exercise, in the workout's order, so the progress bar is cut into one segment per
+   * exercise (Android 16's progress-style notification and the iOS Live Activity). They add up to `total`.
+   */
+  segs?: number[];
   /** The workout's id: the watch apps open themselves once per workout (watch-apps.md). */
   sessionId?: string;
   /** Labs, watch rep counting: the Wear OS or Apple Watch app streams its motion for this set (watchMotion.ts). */
@@ -156,6 +161,17 @@ export interface TakenAheadStep extends Omit<AheadStep, "rest" | "end"> {
   ahead: AheadStep[];
 }
 
+/**
+ * The final "Workout done" state of the Android notification and the iOS Live Activity, shown for a few minutes after
+ * Finish (sessionDone.ts builds it): a title, up to three labelled numbers (time, sets, volume) and the new bests line.
+ * Whole words from the app's catalogues, so it follows the app's language.
+ */
+export interface SessionSummaryCard {
+  title: string;
+  tiles: { k: string; v: string }[];
+  bests?: string;
+}
+
 /** The status bar chip while lifting: "2/4" for set 2 of 4, "W1/2" for a warm-up. Numbers only, so it fits the
  *  chip's 96 dp (Android shows the text only when it fits) in every language. */
 export function chipText(warming: boolean, n: number, total: number): string {
@@ -171,7 +187,7 @@ export type SessionAction = "log" | "add30" | "start" | "adjust" | "rate" | "tak
 type Handle = ListenerHandle;
 type Plugin = {
   update(s: SessionState): Promise<void>;
-  stop(): Promise<void>;
+  stop(o?: { summary?: SessionSummaryCard }): Promise<void>;
   requestPermission(): Promise<{ granted: boolean }>;
   addListener(event: "action", cb: (e: { action: SessionAction; at?: number; data?: unknown }) => void): Handle | Promise<Handle>;
   addListener(event: "heartRate", cb: (e: { bpm: number }) => void): Handle | Promise<Handle>;
@@ -284,7 +300,34 @@ export function onWatchMotion(cb: (batch: unknown) => void): () => void {
   return unlisten(p.addListener("watchMotion", cb));
 }
 
+let held = false;
+
+/**
+ * Runs `run` (Finish ending the workout) with the plain stop held back: the app-wide watcher (workoutWatch.ts) stops
+ * the live notification the moment a workout ends, which would take it down before `finishSession` can leave its
+ * final "Workout done" state. The caller must call `finishSession` or `stopSession` afterwards.
+ */
+export function holdStop<T>(run: () => T): T {
+  held = true;
+  try {
+    return run();
+  } finally {
+    held = false;
+  }
+}
+
+/**
+ * Finish: the notification and Live Activity end on a "Workout done" state that stays a few minutes (SUMMARY_MINUTES
+ * on each platform), then goes by itself. Without a summary, or on the web, it's a plain stop.
+ */
+export async function finishSession(summary?: SessionSummaryCard) {
+  const p = plugin();
+  if (p && isNative() && summary) return p.stop({ summary });
+  return stopSession();
+}
+
 export async function stopSession() {
+  if (held) return;
   const p = plugin();
   if (p && isNative()) return p.stop();
   const reg = typeof navigator !== "undefined" ? await navigator.serviceWorker?.getRegistration() : undefined;

@@ -1,7 +1,8 @@
 import { queueStrava, stravaWorkout } from "./connections";
 import { saveWorkout } from "./health";
 import { cardioActivity } from "./partExtras";
-import { stopSession } from "./sessionNotify";
+import { sessionSummary } from "./sessionDone";
+import { finishSession, holdStop } from "./sessionNotify";
 import { useApp } from "./store";
 
 /**
@@ -13,7 +14,8 @@ export function endWorkout(opts: { skip?: boolean } = {}): boolean {
   const s = useApp.getState();
   const active = s.active;
   if (!active) return false;
-  const ev = s.finish({ skip: opts.skip });
+  // The watcher's own stop waits (holdStop), so the notification can end on its "Workout done" state below.
+  const ev = holdStop(() => s.finish({ skip: opts.skip }));
   if (ev?.type === "sessionEnd") {
     const { events, profile } = useApp.getState();
     // The same title and sets Strava gets, as the workout's title and notes in Health Connect or Apple Health.
@@ -35,7 +37,10 @@ export function endWorkout(opts: { skip?: boolean } = {}): boolean {
       })),
     });
     queueStrava(ev.sessionId);
+    const { stats } = useApp.getState();
+    void finishSession(sessionSummary(stats, ev.sessionId, profile.unit));
+    return true;
   }
-  void stopSession();
+  void finishSession();
   return true;
 }

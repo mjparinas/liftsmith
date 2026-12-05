@@ -472,6 +472,7 @@ export function Workout() {
       chip: f.chip,
       done: f.done,
       total: f.total,
+      segs: f.segs,
       sessionId: active.sessionId,
       motion: watchMotion || undefined,
       motionRest: (restWatch && watchMotion) || undefined,

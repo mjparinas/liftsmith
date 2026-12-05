@@ -149,6 +149,8 @@
 		B6F0102A0000000000000002 /* NowPlayingPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayingPlugin.swift; sourceTree = "<group>"; };
 		A1F5E0010000000000000009 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		A1F5E0010000000000000003 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
+		A1F5E0010000000000000011 /* LiftsmithWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LiftsmithWidgets.entitlements; sourceTree = "<group>"; };
+		A1F5E0010000000000000012 /* LiftsmithWatchWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LiftsmithWatchWidgets.entitlements; sourceTree = "<group>"; };
 		BB05485F3EDA6B8DD896565A /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		BDD91A4289DEE7952063697C /* LiftsmithWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LiftsmithWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		C992B603812DF1ADEFEF429F /* WorkoutActivity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WorkoutActivity.swift; sourceTree = "<group>"; };
@@ -321,6 +323,7 @@
 				5A1E0C3F9B7D4E21A6C80F12 /* RecoveryWeekWidgets.swift */,
 				6C0C4919AFED1985F321A64F /* WorkoutLiveActivity.swift */,
 				EEE098FD721703D4835ADEA3 /* StartWorkoutControl.swift */,
+				A1F5E0010000000000000011 /* LiftsmithWidgets.entitlements */,
 				BB05485F3EDA6B8DD896565A /* Info.plist */,
 				C1A0B0040000000000000002 /* Localizable.strings */,
 			);
@@ -376,6 +379,7 @@
 			children = (
 				E7A1C0DE0000000000000103 /* LiftsmithWatchWidgets.swift */,
 				E7A1C0DE0000000000000100 /* WatchToday.swift */,
+				A1F5E0010000000000000012 /* LiftsmithWatchWidgets.entitlements */,
 				E7A1C0DE0000000000000105 /* Info.plist */,
 			);
 			path = LiftsmithWatchWidgets;
@@ -744,6 +748,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = "";
 				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = LiftsmithWidgets/LiftsmithWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = LiftsmithWidgets/Info.plist;
@@ -925,6 +930,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = "";
 				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = LiftsmithWidgets/LiftsmithWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = LiftsmithWidgets/Info.plist;
@@ -996,6 +1002,7 @@
 		E7A1C0DE000000000000010E /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = LiftsmithWatchWidgets/LiftsmithWatchWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = LiftsmithWatchWidgets/Info.plist;
@@ -1019,6 +1026,7 @@
 		E7A1C0DE000000000000010F /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = LiftsmithWatchWidgets/LiftsmithWatchWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = LiftsmithWatchWidgets/Info.plist;

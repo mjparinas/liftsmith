@@ -16,6 +16,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // The plugin takes these over when it loads (WorkoutSessionPlugin.load).
         WatchLink.shared.onAction = { a, data in DispatchQueue.main.async { WorkoutTaps.tapped(a, data: data) } }
         WatchLink.shared.start()
+        // Live Activity Log set / +30 s (iOS 17+ LiveActivityIntent): runs in the app process without opening the
+        // screen. The widget extension never sets this, so its buttons only compile there.
+        if #available(iOS 17.0, *) {
+            LiveTaps.handler = { action in await WorkoutTaps.live(action) }
+        }
         return true
     }
 
