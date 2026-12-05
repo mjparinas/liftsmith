@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMeta({
 
 // Keep in step with docs/PRIVACY_LABELS.md (Play Data safety and App Store privacy answers),
 // ios/App/App/PrivacyInfo.xcprivacy and public/privacypolicy.html (Health Connect rationale).
-const UPDATED = "19 November 2026";
+const UPDATED = "4 December 2026";
 
 export default function Privacy() {
   return (
@@ -99,7 +99,7 @@ export default function Privacy() {
           turn on Count workouts from other apps, it also reads the workouts other apps saved (type, time, length, distance, calories and
           the app that recorded them) to count them in your recovery and tomorrow&apos;s plan; turning it off removes them. These readings
           stay on your phone and are never part of usage stats. If you sign in to sync, they&apos;re copied to your own account so your
-          other devices have them, and nowhere else.{" "}
+          other devices have them, and nowhere else, unless you connect an AI assistant and allow it to read them (below).{" "}
           <a className="text-accent underline" href="/privacypolicy.html">
             More about health data
           </a>
@@ -111,8 +111,8 @@ export default function Privacy() {
             Health Connect Permissions policy
           </a>
           , including the Limited Use requirements. Information from Apple Health is used the same way: only for the features above
-          (including syncing it to your own account when you sign in), never transferred to anyone else, never used for advertising, credit
-          or lending decisions, and never read by people.
+          (including syncing it to your own account when you sign in, and sending what you allow to an AI assistant you connect, when you
+          ask it), never transferred to anyone else, never used for advertising, credit or lending decisions, and never read by people.
         </p>
 
         <h2 className="mt-8 text-xl font-semibold">Accounts and sync</h2>
@@ -122,11 +122,11 @@ export default function Privacy() {
           workouts and sets, notes, body weight, gyms, routines and settings, and, if you use them, health readings from Health Connect or
           Apple Health, injuries, cycle logs and pregnancy or postpartum dates. Progress photos are never uploaded; they go into a backup
           file only if you switch that on. This copy is used to give it back to you on your devices and, unless you say no, to count your
-          best big lifts in strength standards (below). It&apos;s never part of usage stats, never used for advertising, never shared, and
-          never read by people unless you ask us for help with it. Sign-in with Google or Apple gives us only your account id there and your
-          email (Apple can give a private relay address instead). Signing out of a device first saves anything not yet synced to your
-          account, then erases that device&apos;s copy, photos included (it offers a backup file first). Delete your account in Settings ›
-          Account and sync, which deletes your account and our copy at once.
+          best big lifts in strength standards (below). It&apos;s never part of usage stats, never used for advertising, never shared
+          (except with an AI assistant you connect yourself, below), and never read by people unless you ask us for help with it. Sign-in
+          with Google or Apple gives us only your account id there and your email (Apple can give a private relay address instead). Signing
+          out of a device first saves anything not yet synced to your account, then erases that device&apos;s copy, photos included (it
+          offers a backup file first). Delete your account in Settings › Account and sync, which deletes your account and our copy at once.
         </p>
 
         <h2 className="mt-8 text-xl font-semibold">Strength standards</h2>
@@ -253,6 +253,28 @@ export default function Privacy() {
           kept. The music controls on Today and the workout screen read what your music app is playing (on Android, once you allow
           notification access; on iPhone, Apple Music once you allow it) only to show it and to play, pause and skip it; this stays on your
           phone and is never sent to us.
+        </p>
+
+        <h2 className="mt-8 text-xl font-semibold">AI assistants you connect</h2>
+        <p className="mt-2">
+          Connecting an AI assistant (such as Claude) is optional, needs Pro and an account, and isn&apos;t offered to anyone under 18. You
+          add {BRAND.name} in your assistant, sign in to {BRAND.name} on our website, see the assistant&apos;s name and website and what it
+          may read, and tap Allow. From then on, each time you ask it about your training, the assistant asks our server and we send it, at
+          your request: your workouts and sets, exercise history, estimated one-rep maxes and bests, weekly sets per muscle against your
+          target, your streak and weekly goal, your training block week and deload, coach&apos;s notes, body weight, and today&apos;s plan
+          with its reasons (while an assistant is connected, your phone sends us today&apos;s plan so it can be read). Only if you switch
+          them on when you allow it: body fat and tape measurements; recovery readings (sleep, heart rate variability, resting heart rate
+          and your readiness check-in); and injuries and pain ratings. It&apos;s never sent cycle logs, pregnancy or postpartum dates,
+          progress photos, food, messages with a coach or in a club, anything about your friends or other people, or your email address. The
+          assistant can only read: nothing it does changes your account.
+        </p>
+        <p className="mt-2">
+          What we send goes to the company that runs the assistant (for Claude, that&apos;s Anthropic) and is handled under that
+          company&apos;s own terms and privacy policy, not ours. We keep, with your account, the assistant&apos;s name and website, what you
+          allowed it to read, when it last read, and one-way codes (hashes) of the keys it uses, never the keys themselves; a key lasts an
+          hour and can be renewed for up to 60 days. Settings › Connected apps lists every assistant you&apos;ve connected, with what it can
+          read and when it last read, and Disconnect there stops it at once. Signing out of a device leaves the connection in place;
+          deleting or resetting your account removes it.
         </p>
 
         <h2 className="mt-8 text-xl font-semibold">Reminders</h2>

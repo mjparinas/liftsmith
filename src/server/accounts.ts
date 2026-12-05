@@ -6,6 +6,7 @@ import { createHash, createPrivateKey, randomBytes, randomInt, sign } from "node
 
 import { accessFor, type Access } from "./access";
 import { seesAdminRow } from "./adminAuth";
+import { assistantDeletes, isAssistantToken } from "./assistantAuth";
 import { coachCleanup } from "./coach";
 import { forgetCoachPay } from "./coachPay";
 import { programCleanup } from "./coachPrograms";
@@ -267,7 +268,8 @@ export async function verifyEmail(email: string, code: string, platform: Platfor
 export async function sessionOf(req: Request, now = Date.now()): Promise<{ accountId: string; session: string } | null> {
   const auth = req.headers.get("authorization") ?? "";
   const t = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
-  if (!t || t.length > 200) return null;
+  // An AI assistant's token (assistantAuth.ts) is never an app session, even if one somehow matched.
+  if (!t || t.length > 200 || isAssistantToken(t)) return null;
   const h = hash(t);
   const rows = await query<{ account_id: string; expires_at: number; last_seen: number }>(
     "SELECT account_id, expires_at, last_seen FROM account_sessions WHERE token_hash = ?",
@@ -334,6 +336,8 @@ export async function deleteAccount(accountId: string, revoke: (refresh: string)
     ...classDeletes(accountId),
     ...posterDeletes(accountId),
     ...communityCleanup(accountId),
+    // Connected AI assistants (assistantAuth.ts): their links, tokens, and the plan and summaries kept for them.
+    ...assistantDeletes(accountId),
     { sql: "DELETE FROM accounts WHERE id = ?", args: [accountId] },
   ]);
 }
@@ -362,6 +366,8 @@ export async function resetAccount(accountId: string): Promise<void> {
     ...socialDeletes(accountId).filter((x) => !(keepProfile && x.sql.startsWith("DELETE FROM social_profiles"))),
     ...coachCleanup(accountId),
     ...gymDeletes(accountId),
+    // Connected AI assistants end too: they were connected to the data that's gone (assistantAuth.ts).
+    ...assistantDeletes(accountId),
   ]);
 }
 

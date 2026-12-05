@@ -1268,4 +1268,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
   },
+  "ai-assistant": {
+    title: "Antrenmanını yapay zekâ asistanına sor",
+    intro: "Kendi yapay zekâ asistanını Liftsmith hesabına bağla; antrenmanlarınla ilgili soruları uygulamayla aynı sayılarla yanıtlasın.",
+    points: [
+      "Bir hareketin bu ay nasıl gittiğini, bugünkü antrenmanı ve nedenini ya da bu hafta hangi kasların seti eksik olduğunu sor.",
+      "Yalnızca okuyabilir. Yaptığı hiçbir şey antrenmanlarını, planını ya da ayarlarını değiştirmez.",
+      "Neyi göreceğini sen seçersin: varsayılan olarak antrenmanın; vücut yağı, toparlanma ya da sakatlıklar yalnızca sen açarsan. Döngü kayıtları, fotoğraflar, beslenme ve mesajlar asla paylaşılmaz.",
+      "Asistanında Liftsmith'i ekle, giriş yap ve İzin ver'e dokun. Ayarlar › Bağlı uygulamalar her asistanı ve en son ne zaman okuduğunu gösterir; Bağlantıyı kes ile bağlantıyı bitirirsin.",
+    ],
+    dyk: "Asistanın bir koç notunu ya da deload haftasını da kendi sayılarınla daha ayrıntılı açıklayabilir.",
+  },
 };

@@ -6,6 +6,7 @@
 // Samsung Health comes in through Health Connect (a line on the Android card says how); bar speed is a camera lab.
 import { useEffect, useRef, useState } from "react";
 
+import { assistantLinks, disconnectAssistant, MCP_URL, type LinkInfo } from "@/lib/assistant";
 import { platform, useAccount } from "@/lib/auth";
 import { CLOUD, type Cloud, type CloudStatus } from "@/lib/cloud";
 import {
@@ -33,10 +34,12 @@ import {
   type HealthPerm,
 } from "@/lib/health";
 import { connectHeartRate, HrError, hrMessage, hrSupported, savedHr, saveHr, type HrConnection } from "@/lib/heartRate";
-import { relative, t } from "@/lib/i18n";
+import { list, relative, t } from "@/lib/i18n";
 import { haptic, oops } from "@/lib/juice";
 import { labOn } from "@/lib/labs";
+import { copyText } from "@/lib/shareLinks";
 import { useApp } from "@/lib/store";
+import { isTeen } from "@/lib/teen";
 import type { MessageKey } from "@/locales/en";
 
 import { go, useRoute } from "./router";
@@ -443,6 +446,99 @@ function CloudCards() {
   );
 }
 
+// --- AI assistants (docs/decisions/ai-assistant.md) ---
+
+/**
+ * Claude or another AI assistant reading the lifter's training through MCP, read-only. Connecting starts in the
+ * assistant (it opens the consent screen), so this card gives the address to add there and lists what's connected,
+ * with what each reads, when it last read, and Disconnect. Pro; never offered to under-18s (the section hides).
+ */
+function AssistantCard() {
+  const account = useAccount((s) => s.account);
+  const pro = can("assistantLink");
+  const [links, setLinks] = useState<LinkInfo[] | null>(null);
+  const [copied, setCopied] = useState(false);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (!account) return;
+    let live = true;
+    assistantLinks()
+      .then((l) => live && setLinks(l))
+      .catch(() => live && setFailed(true));
+    return () => {
+      live = false;
+    };
+  }, [account]);
+
+  const drop = async (id: string) => {
+    setBusy(id);
+    try {
+      await disconnectAssistant(id);
+      setLinks((l) => (l ?? []).filter((x) => x.id !== id));
+      haptic("tick");
+    } catch {
+      oops();
+      setFailed(true);
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const copy = async () => {
+    if (await copyText(MCP_URL)) {
+      haptic("tick");
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
+  return (
+    <div className="card px-4 py-3">
+      <p className="text-sm text-muted">{t("conn.ai.what")}</p>
+      {!account ? (
+        <p className="mt-2 text-sm text-muted">{t("conn.ai.signIn")}</p>
+      ) : !pro ? (
+        <Button
+          className="mt-3 w-full"
+          onClick={() => go("pro", "assistantLink")}
+          label={t("pro.locked", { what: t("pro.ft.assistantLink") })}
+        >
+          {t("conn.ai.getPro")} <ProTag className="ml-1" />
+        </Button>
+      ) : (
+        <>
+          <p className="mt-2 text-sm text-muted">{t("conn.ai.how")}</p>
+          <div className="mt-2 flex items-center gap-2">
+            <code className="min-w-0 flex-1 break-all rounded-lg bg-raised px-3 py-2 text-sm">{MCP_URL}</code>
+            <Button kind="ghost" onClick={() => void copy()} icon={copied ? "check" : "link"}>
+              {copied ? t("conn.ai.copied") : t("conn.ai.copy")}
+            </Button>
+          </div>
+        </>
+      )}
+      {failed && (
+        <p className="mt-2 text-sm text-warn" role="alert">
+          {t("conn.failed")}
+        </p>
+      )}
+      {account && links && links.length === 0 && pro && <Status on={false}>{t("conn.ai.none")}</Status>}
+      {links?.map((l) => (
+        <div key={l.id} className="mt-3 border-t border-line/70 pt-3">
+          <p className="font-semibold">{l.name}</p>
+          <Status on={pro}>
+            {pro ? (l.lastUsed ? t("conn.ai.lastRead", { when: ago(l.lastUsed) }) : t("conn.ai.neverRead")) : t("conn.ai.paused")}
+          </Status>
+          <p className="mt-1 text-sm text-muted">{t("conn.ai.reads", { what: list(l.scopes.map((s) => t(`conn.ai.part.${s}`))) })}</p>
+          <Button kind="ghost" className="mt-2 w-full" disabled={busy === l.id} onClick={() => void drop(l.id)}>
+            {t("conn.disconnect")}
+          </Button>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 // --- Garmin watch ---
 
 function GarminCard() {
@@ -522,6 +618,8 @@ export function Connections() {
   // #/connections/hr (the health twin's "Pair a monitor") lands on the heart rate monitor. Pairing itself
   // stays one tap there: the phone's Bluetooth picker only opens from a tap.
   const { arg } = useRoute();
+  // Connecting an AI assistant is for adults only (docs/decisions/ai-assistant.md): an under-18 never sees it.
+  const teen = useApp((s) => isTeen(s.profile));
   useEffect(() => {
     if (arg === "hr") document.getElementById("conn-hr")?.scrollIntoView?.({ block: "start" });
   }, [arg]);
@@ -546,6 +644,11 @@ export function Connections() {
       <Section title={t("conn.cloud.title")} icon="link">
         <CloudCards />
       </Section>
+      {!teen && (
+        <Section title={t("conn.ai.title")} icon="chat">
+          <AssistantCard />
+        </Section>
+      )}
     </div>
   );
 }

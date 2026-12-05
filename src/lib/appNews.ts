@@ -46,10 +46,14 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.50.0",
+    version: "0.51.0",
     day: "2026-12-05",
-    headline: "Browse about two hundred Liftsmith plans: search, like favourites to the top, and a Best for line on every card",
-    changes: [{ id: "officialPlans", kind: "new", icon: "layers" }],
+    headline:
+      "Connect your own AI assistant to ask about your training, and browse about two hundred Liftsmith plans with likes and a Best for line on every card",
+    changes: [
+      { id: "aiAssistant", kind: "new", icon: "chat", gate: "adult" },
+      { id: "officialPlans", kind: "new", icon: "layers" },
+    ],
   },
   {
     version: "0.49.0",

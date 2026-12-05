@@ -1272,4 +1272,16 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
   },
+  "ai-assistant": {
+    title: "Chiedi al tuo assistente IA del tuo allenamento",
+    intro:
+      "Collega il tuo assistente IA al tuo account Liftsmith e potrà rispondere alle domande sui tuoi allenamenti con gli stessi numeri dell’app.",
+    points: [
+      "Chiedi com’è andato un esercizio questo mese, qual è l’allenamento di oggi e perché, o quali muscoli sono indietro con le serie questa settimana.",
+      "Può solo leggere. Niente di ciò che fa cambia i tuoi allenamenti, il tuo piano o le tue impostazioni.",
+      "Scegli tu cosa vede: di base il tuo allenamento, e grasso corporeo, recupero o infortuni solo se li attivi. Ciclo, foto, cibo e messaggi non vengono mai condivisi.",
+      "Aggiungi Liftsmith nel tuo assistente, accedi e tocca Consenti. Impostazioni › App collegate mostra ogni assistente e quando ha letto l’ultima volta, e Scollega lo chiude.",
+    ],
+    dyk: "Il tuo assistente può anche spiegarti meglio una nota del coach o una settimana di scarico, con i tuoi numeri.",
+  },
 };
