@@ -493,6 +493,12 @@ function TrainingGroup() {
             sub={t("settings.change")}
             onClick={() => go("programs")}
           />
+          <NavRow title={t("opl.browse")} sub={t("opl.introShort")} icon="layers" onClick={() => go("plans")} />
+        </Section>
+      )}
+      {desktop && (
+        <Section title={t("settings.program")}>
+          <NavRow title={t("opl.browse")} sub={t("opl.introShort")} icon="layers" onClick={() => go("plans")} />
         </Section>
       )}
       <Row<Goal>
@@ -666,10 +672,16 @@ function LookGroup() {
       />
       <DelightSettings part="look" />
       <SwitchRow label={t("settings.quote")} on={profile.quotes !== false} onChange={(v) => setProfile({ quotes: v })} />
+      <SwitchRow
+        label={t("settings.simple")}
+        hint={t("settings.simple.note")}
+        on={!!profile.delight?.simple}
+        onChange={(simple) => setProfile({ delight: { ...profile.delight, simple } })}
+      />
       {seasons && (
         <SwitchRow
           label={t("ssn.setting")}
-          hint={t("ssn.settingHint")}
+          hint={profile.delight?.simple ? t("settings.simple.seasonsHint") : t("ssn.settingHint")}
           on={profile.delight?.seasons !== false}
           onChange={(v) => setProfile({ delight: { ...profile.delight, seasons: v } })}
         />

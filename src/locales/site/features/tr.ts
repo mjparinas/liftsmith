@@ -135,6 +135,10 @@ export const tr: FeaturesText = {
       body: "Salonunda yapılabilen ve kaslarının hazır olduğu egzersizleri seçer, sonra her ağırlığı ve tekrarı son antrenmanlarına göre belirler.",
       proPart: "Ücretsiz kullanıcılar ücretsiz programlarının yanında haftada bir uyarlanmış antrenman alır; Pro her günü planlar.",
     },
+    "mid-workout-adjust": {
+      name: "Antrenman ortasında uyum sağlayan setler",
+      body: "Aynı hareketin sonraki setleri — ve sonraki hareket — bu seansın nasıl gittiğine göre ayarlanır: sert bir kaçırma veya zor efor sonrası bir kademe daha hafif, güç kaldıysa bir tekrar veya daha ağır, hedefin altında her zaman kısa bir neden. Set sırasında ekstra dokunuş yok.",
+    },
     "auto-supersets": {
       name: "Otomatik süper setler",
       body: "Süper setleri aç, uyarlanabilir plan aynı kasları çalıştırmayan egzersizleri, örneğin bir press ve bir row'u eşleştirsin ve her turdan sonra daha kısa dinlenme versin, böylece süreye daha fazlası sığsın. Ağır squat ve deadlift'ler tek başına kalır, ısınma setlerini de kapatabilirsin.",
@@ -397,6 +401,12 @@ export const tr: FeaturesText = {
       body: "Başkalarının yayımladığı rutinleri hedefe, kelimelere ve salonundaki ekipmana göre ara, tek dokunuşla kaydet ve yıldızla puanla. Kendi rutinini düzenleyicisinden, adınla ya da adsız yayımla; web sitesinde kendi sayfası olur. Yalnızca hareketler ve setler paylaşılır, ağırlıkların ya da notların asla.",
       note: "Yayımlamak için hesap ve 18 yaş gerekir. Herkes göz atabilir.",
     },
+    "official-plans": {
+      name: "Resmi plan kitaplığı",
+      body: "Yaklaşık iki yüz Liftsmith antrenmanı ve çok haftalık program: ara, beğen (üstte kalır) ve kaydet. Deneyim, hedef ve tercihlerine göre sıralanır. Ücretsiz bir başlangıç rafı; gerisi Pro.",
+      proPart: "Pro, ücretsiz başlangıçların ötesindeki tüm kataloğu açar.",
+      note: "Kendi ilerlemesi olan klasik sabit programlar ücretsiz kalır.",
+    },
     "thirty-day": {
       name: "30 günlük meydan okumalar",
       body: "Squat, şınav ve plank'tan barfiks ve burpee'ye on iki 30 günlük meydan okuma, her biri üç seviyede: günde bir hareket, her gün biraz daha fazla, her dördüncü gün dinlenme. Bugün ekranı günün sayısını tek dokunuşla Tamam ile gösterir, kaçırdığın gün de seni bekler. Her meydan okumanın sitede yazdırılabilir takvimli bir sayfası var.",
@@ -494,6 +504,18 @@ export const tr: FeaturesText = {
       body: "Antrenmanlar arasında kulübünle konuş, birlikte çalışmak için bir saat ve yer paylaş, kimlerin geldiğini gör. Katılan herkes bir saat önce hatırlatma alır; sonra antrenmanını paylaşınca antrenman yapmış görünürsün ve birlikte çalıştığın arkadaşların etiketlenir.",
       note: "18 yaş ve üzeri içindir. Bildirimler Android ve iPhone'da; web uygulaması sohbet açıkken yeni mesajları gösterir.",
     },
+    "chat-gifs": {
+      name: "Sohbette GIF'ler",
+      body: "Giphy'de ara ve antrenör sohbetinde veya kulüp sohbetinde GIF gönder. Konuşmadaki herkes gönderebilir; yalnızca G veya PG sınıflı GIF'ler görünür.",
+      note: "Kulüp sohbeti 18 yaş ve üzeri içindir. Antrenör sohbeti bağlantılı antrenör ve danışanlar (okul takımları dahil) için çalışır.",
+    },
+    "coach-voice-messages": {
+      name: "Antrenör sohbetinde sesli mesajlar",
+      body: "Gönder'in yanındaki mikrofonu basılı tutarak antrenörüne veya danışanına kısa bir sesli mesaj kaydet, en fazla bir dakika. Göndermek için bırak; dinlemek için konuşmada oynata dokun. Kulüp ve takım sohbeti şimdilik metin olarak kalıyor.",
+      proPart: "Danışan olmak ücretsiz; danışan koçluğu Pro.",
+      note: "Mikrofon gerekir. Ses klipleri seninle o bağlı antrenör veya danışan arasında kalır.",
+    },
+
     "campus-clubs": {
       name: "Aktif kulüp liderleri için Pro",
       body: "Sen dahil 5 veya daha fazla üyenin son 14 günde birer antrenman bitirdiği bir kulübü yönetirken Pro senin için ücretsiz kalır.",
@@ -813,6 +835,10 @@ export const tr: FeaturesText = {
     lean: {
       name: "Sade mod, sesler ve titreşim",
       body: "Animasyonları ve konfetiyi, sesleri ya da titreşimi kapat; her biri tek bir anahtarla.",
+    },
+    "keep-it-simple": {
+      name: "Basit tut",
+      body: "Ayarlar › Görünüm’deki bir anahtar Bugün, Bitti ve antrenman ekranından XP, görevler, lig, sandıklar, sezonlar ve ustalık yıldızlarını gizler. Antrenmanın arka planda kazanmaya devam eder; Ödüller sekmesi kalır. Sade mod yalnızca konfetiyi ve hareketi kapatır; antrenman sezonları bu ana anahtarın altındadır.",
     },
     "lite-demos": {
       name: "3D figürler için pil tasarrufu",

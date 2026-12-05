@@ -143,6 +143,10 @@ const theStore = () => store ?? (blobConfigured() ? vercelStore : null);
 export function setVideoStore(s: VideoStore | null) {
   store = s;
 }
+/** The private Blob store used by form videos and coach voice messages, or null when neither env is set. */
+export function privateBlobStore(): VideoStore | null {
+  return theStore();
+}
 
 export interface VideoNote {
   id: string;

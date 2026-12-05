@@ -135,6 +135,10 @@ export const pl: FeaturesText = {
       body: "Wybiera ćwiczenia, które da się zrobić na twojej siłowni i na które twoje mięśnie są gotowe, a potem ustala każdy ciężar i liczbę powtórzeń na podstawie ostatnich treningów.",
       proPart: "W wersji darmowej masz jeden adaptacyjny trening tygodniowo obok darmowego programu; Pro planuje każdy dzień.",
     },
+    "mid-workout-adjust": {
+      name: "Serie, które dostosowują się w trakcie treningu",
+      body: "Kolejne serie tego samego ćwiczenia — i następne ćwiczenie — dopasowują się do tego, jak idzie ta sesja: o stopień lżej po wyraźnym braku lub ciężkim wysiłku, powtórzenie lub więcej ciężaru gdy zostało siły, zawsze z krótkim powodem pod celem. Bez dodatkowego tapnięcia w trakcie serii.",
+    },
     "auto-supersets": {
       name: "Automatyczne superserie",
       body: "Włącz superserie, a plan adaptacyjny połączy ćwiczenia, które nie angażują tych samych mięśni, jak wyciskanie i wiosłowanie, z krótszą przerwą po każdej rundzie, więc w twoim czasie zmieści się więcej. Ciężkie przysiady i martwe ciągi zostają osobno, a serie rozgrzewkowe możesz też wyłączyć.",
@@ -397,6 +401,12 @@ export const pl: FeaturesText = {
       body: "Szukaj rutyn opublikowanych przez innych według celu, słów i sprzętu na twojej siłowni, zapisz jedną jednym dotknięciem i oceń ją gwiazdkami. Opublikuj własną z jej edytora, z imieniem lub bez, a dostanie własną stronę w serwisie. Wychodzą tylko ćwiczenia i serie, nigdy twoje ciężary ani notatki.",
       note: "Publikowanie wymaga konta i ukończonych 18 lat. Przeglądać może każdy.",
     },
+    "official-plans": {
+      name: "Biblioteka oficjalnych planów",
+      body: "Około dwustu treningów i programów wielotygodniowych Liftsmith: szukaj, lub (zostają na górze) i zapisuj. Sortowane według doświadczenia, celu i preferencji. Darmowa półka na start; reszta to Pro.",
+      proPart: "Pro odblokowuje cały katalog poza darmowymi startowymi.",
+      note: "Klasyczne stałe programy z własną progresją nadal są darmowe.",
+    },
     "thirty-day": {
       name: "Wyzwania 30-dniowe",
       body: "Dwanaście 30-dniowych wyzwań, od przysiadów, pompek i deski po podciąganie i burpees, każde na trzech poziomach: jedno ćwiczenie dziennie, każdego dnia trochę więcej, z odpoczynkiem co czwarty dzień. Ekran Dziś pokazuje liczbę dnia z przyciskiem Zrobione, a opuszczony dzień na ciebie czeka. Każde wyzwanie ma stronę w serwisie z kalendarzem do druku.",
@@ -494,6 +504,18 @@ export const pl: FeaturesText = {
       body: "Rozmawiaj z klubem między treningami, podaj godzinę i miejsce na wspólny trening i zobacz, kto idzie. Każdy, kto idzie, dostaje przypomnienie godzinę wcześniej, a gdy potem opublikujesz trening, pojawisz się jako po treningu, z oznaczonymi znajomymi, z którymi ćwiczysz.",
       note: "Dla osób, które mają co najmniej 18 lat. Powiadomienia działają na Androidzie i iPhonie; aplikacja webowa pokazuje nowe wiadomości, gdy czat jest otwarty.",
     },
+    "chat-gifs": {
+      name: "GIF-y na czacie",
+      body: "Szukaj na Giphy i wyślij GIF na czacie z trenerem lub w czacie klubu. Każdy w wątku może wysłać; pojawiają się tylko GIF-y z kategorią G lub PG.",
+      note: "Czat klubu jest dla osób 18+. Czat z trenerem działa dla powiązanych trenerów i klientów, w tym drużyn szkolnych.",
+    },
+    "coach-voice-messages": {
+      name: "Wiadomości głosowe na czacie z trenerem",
+      body: "Przytrzymaj mikrofon obok Wyślij, by nagrać krótką wiadomość głosową do trenera lub klienta, do minuty. Puść, by wysłać; stuknij odtwarzanie w wątku, by posłuchać. Czat klubu i drużyny na razie zostaje tekstem.",
+      proPart: "Bycie klientem jest darmowe; trenowanie klientów to Pro.",
+      note: "Potrzebny jest mikrofon. Klipy głosowe zostają między tobą a tym powiązanym trenerem lub klientem.",
+    },
+
     "campus-clubs": {
       name: "Pro dla liderów aktywnego klubu",
       body: "Prowadź klub, w którym 5 lub więcej członków, razem z Tobą, skończyło trening w ostatnich 14 dniach, a Pro jest dla Ciebie za darmo, dopóki tak zostaje.",
@@ -813,6 +835,10 @@ export const pl: FeaturesText = {
     lean: {
       name: "Tryb oszczędny, dźwięki i wibracje",
       body: "Wyłącz animacje i konfetti, dźwięki albo wibracje, każde jednym przełącznikiem.",
+    },
+    "keep-it-simple": {
+      name: "Trzymaj prosto",
+      body: "Jeden przełącznik w Ustawienia › Wygląd ukrywa XP, misje, ligę, skrzynie, sezony i gwiazdki mistrzostwa na Dziś, Gotowe i ekranie treningu. Trening nadal je zbiera w tle, a Nagrody zostają na pasku. Tryb oszczędny wyłącza tylko konfetti i ruch; sezony treningowe podlegają temu głównemu przełącznikowi.",
     },
     "lite-demos": {
       name: "Oszczędzanie baterii w postaciach 3D",

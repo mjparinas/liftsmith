@@ -46,18 +46,28 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.48.0",
-    day: "2026-12-05",
+    version: "0.51.0",
+    day: "2026-12-06",
     headline:
       "Buy personal Pro once on the website for the life of the service, with free export always — subscriptions stay for monthly and yearly",
     changes: [{ id: "lifetimePro", kind: "new", icon: "sparkle" }],
   },
   {
-    version: "0.47.4",
+    version: "0.50.0",
+    day: "2026-12-05",
+    headline: "Browse about two hundred Liftsmith plans: search, like favourites to the top, and a Best for line on every card",
+    changes: [{ id: "officialPlans", kind: "new", icon: "layers" }],
+  },
+  {
+    version: "0.49.0",
     day: "2026-12-04",
     headline:
-      "Just 1 lift right on the reminder when your week or streak is at risk, and Awards is easier to scan: Browse by for categories, quieter next-tier unlocks, and the 3D figure's view buttons work again and it holds dumbbells and kettlebells the way the lift is gripped",
+      "Voice messages and GIFs in coach chat, Keep it simple for game chrome, later sets adapt mid-workout, Just 1 lift on the streak reminder, Awards is easier to scan, and the 3D figure's view buttons and grips are fixed",
     changes: [
+      { id: "coachVoice", kind: "new", icon: "mic" },
+      { id: "chatGifs", kind: "new", icon: "image" },
+      { id: "keepItSimple", kind: "new", icon: "settings" },
+      { id: "midWorkoutAdjust", kind: "new", icon: "sparkle" },
       { id: "oneLiftNotif", kind: "new", icon: "bell", gate: "native" },
       { id: "awardsUsability", kind: "better", icon: "trophy", unlock: "awards" },
       { id: "demoViews", kind: "fixed", icon: "compass" },

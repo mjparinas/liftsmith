@@ -1216,6 +1216,64 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Wenn das Wochenziel nicht mehr zu schaffen ist, sagt dir Heute, dass die nächste Woche sie noch zurückholen kann.",
   },
+  "chat-gifs": {
+    title: "Ein GIF im Chat senden",
+    intro: "Coach-Chat und Club-Chat haben jetzt ein GIF-Fach über Giphy, damit du ohne Tippen reagieren kannst.",
+    points: [
+      "Im Coach-Chat öffne den Smile-Button und tippe auf GIFs neben Emoji und Stickern.",
+      "Im Chat eines Clubs tippe auf den Bild-Button neben dem Nachrichtenfeld.",
+      "Suche oder wähle ein Trend-GIF; ein Tipp sendet es. Es erscheinen nur GIFs mit Freigabe G oder PG.",
+      "Jeder im Thread kann eines senden — Coaches, Klienten und Clubmitglieder.",
+    ],
+    dyk: "GIFs werden als strukturierte Nachricht gespeichert, nicht als Link, deshalb gilt der Keine-Links-Filter im Club-Chat weiter.",
+  },
+
+  "coach-voice-messages": {
+    title: "Sende eine Sprachnachricht an deinen Coach",
+    intro: "Im Coach-Chat gibt es jetzt ein Mikro neben Senden: gedrückt halten zum Aufnehmen, loslassen zum Senden, bis zu einer Minute.",
+    points: [
+      "Öffne den Chat mit deinem Coach oder einem Klienten und halte den Mikro-Button.",
+      "Loslassen zum Senden; tippe während der Aufnahme auf Abbrechen, um sie zu verwerfen.",
+      "Tippe Play auf einer Sprachblase zum Anhören. Clips bleiben zwischen euch beiden.",
+      "Club- und Team-Chat bleiben vorerst Text.",
+    ],
+    dyk: "Sprachclips nutzen denselben privaten Speicher wie Formvideos, nie einen öffentlichen Link.",
+  },
+
+  "keep-it-simple": {
+    title: "Weniger Spiel auf dem Bildschirm? Einfach halten",
+    intro:
+      "Du kannst XP, Quests, Liga, Kisten und Saisons auf Heute und Fertig ausblenden, ohne das zu verlieren, was du schon verdient hast.",
+    points: [
+      "Schalte Einfach halten unter Einstellungen › Erscheinungsbild ein.",
+      "Heute und Fertig zeigen dein Wochenziel und die Serie; die Spielebene wartet im Tab Auszeichnungen.",
+      "Dein Training sammelt XP, Abzeichen, Kisten und Saisonpunkte weiter im Hintergrund.",
+      "Schlank-Modus schaltet nur Konfetti und Bewegung aus. Trainingssaisons gehören zu Einfach halten.",
+    ],
+    dyk: "Freunde bleibt separat: Verlasse Freunde oder schalte jemanden stumm, wenn du weniger sozialen Wettbewerb willst.",
+  },
+  "mid-workout-adjust": {
+    title: "Spätere Sätze lernen von früheren",
+    intro: "Im selben Workout passen sich die nächsten Sätze einer Übung daran an, wie die gerade geloggten liefen.",
+    points: [
+      "Verfehlst du um zwei oder mehr Wiederholungen, sinkt der Rest dieser Übung eine Stufe, und die geplanten Wdh. stehen wieder auf der Karte.",
+      "Crushst du einen Satz um zwei oder mehr beim geplanten Gewicht, behält der nächste dieses Gewicht mit einer Wdh. mehr.",
+      "Ein kurzes Warum steht unter dem Ziel, damit du siehst, warum Gewicht oder Wdh. sich geändert haben.",
+      "Satz eintragen bleibt ein Tipp. Nichts Neues während eines Satzes — die nächsten Zahlen sind bereit, wenn die Pause endet.",
+    ],
+    dyk: "Wenn du das Gewicht selbst angehoben und die Wdh. getroffen hast, bleibt dieses Gewicht. Ein harter Fehlversuch erleichtert trotzdem die nächsten Sätze.",
+  },
+  "official-plans": {
+    title: "Two hundred plans, ranked for you",
+    intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",
+    points: [
+      "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
+      "Search by words like PPL, glutes or full body. Sort For you, Popular or New, and turn on Fits my gym.",
+      "Each card says who it is best for. Tap the star to like a plan; liked ones always float to the top.",
+      "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
+    ],
+    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
+  },
   "lifetime-pro": {
     title: "Pro für die Laufzeit des Dienstes",
     intro: "Auf der Liftsmith-Website kannst du persönliches Pro einmal kaufen. Es gilt, solange wir Pro anbieten, und deine Workouts bleiben auf dem kostenlosen Plan exportierbar.",

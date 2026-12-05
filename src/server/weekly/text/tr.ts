@@ -1210,6 +1210,64 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Bu haftanın hedefi elden kaçınca Bugün ekranı, gelecek haftanın onu hâlâ geri kazandırabileceğini söyler.",
   },
+  "chat-gifs": {
+    title: "Sohbette GIF gönder",
+    intro: "Antrenör sohbeti ve kulüp sohbetinde artık Giphy ile GIF tepsisi var; yazmadan tepki verebilirsin.",
+    points: [
+      "Antrenör sohbetinde gülümseme düğmesini açıp Emoji ve Çıkartmaların yanındaki GIF'lere dokun.",
+      "Bir kulübün Sohbetinde, mesaj kutusunun yanındaki görsel düğmesine dokun.",
+      "Ara veya trend bir GIF seç; bir dokunuş gönderir. Yalnızca G veya PG sınıflı GIF'ler görünür.",
+      "Konuşmadaki herkes gönderebilir — antrenörler, danışanlar ve kulüp üyeleri.",
+    ],
+    dyk: "GIF'ler bağlantı değil yapılandırılmış mesaj olarak saklanır, böylece kulüp sohbetinin bağlantı yasağı filtresi geçerli kalır.",
+  },
+
+  "coach-voice-messages": {
+    title: "Antrenörüne sesli mesaj gönder",
+    intro:
+      "Antrenör sohbetinde Gönder'in yanında artık bir mikrofon var: kaydetmek için basılı tut, göndermek için bırak, en fazla bir dakika.",
+    points: [
+      "Antrenörün veya bir danışanın sohbetini aç ve mikrofon düğmesini basılı tut.",
+      "Göndermek için bırak; kayıt sırasında İptal'e dokunarak sil.",
+      "Dinlemek için ses balonundaki oynata dokun. Klipler ikiniz arasında kalır.",
+      "Kulüp ve takım sohbeti şimdilik metin olarak kalıyor.",
+    ],
+    dyk: "Ses klipleri form videolarıyla aynı özel depolamayı kullanır, asla genel bir bağlantı olmaz.",
+  },
+
+  "keep-it-simple": {
+    title: "Ekranda daha az oyun? Basit tut",
+    intro: "Bugün ve Bitti’den XP, görevler, lig, sandıklar ve sezonları gizleyebilirsin; kazandıklarını kaybetmezsin.",
+    points: [
+      "Ayarlar › Görünüm’de Basit tut’u aç.",
+      "Bugün ve Bitti haftalık hedefini ve seriyi gösterir; oyun katmanı Ödüller sekmesinde bekler.",
+      "Antrenman arka planda XP, rozet, sandık ve sezon puanı kazanmaya devam eder.",
+      "Sade mod yalnızca konfeti ve hareketi kapatır. Antrenman sezonları Basit tut’un altındadır.",
+    ],
+    dyk: "Arkadaşlar ayrı bir seçim: sosyal rekabeti azaltmak için Arkadaşlar’dan çık veya birini sessize al.",
+  },
+  "mid-workout-adjust": {
+    title: "Sonraki setler öncekilerden öğrenir",
+    intro: "Aynı antrenmanda bir hareketin sonraki setleri, az önce kaydettiğin setlerin nasıl gittiğine göre uyum sağlar.",
+    points: [
+      "İki veya daha fazla tekrar kaçırırsan o hareketin kalanı bir kademe düşer ve kartta planlanan tekrarlar geri gelir.",
+      "Planlanan ağırlıkta iki veya daha fazla fazla yaparsan sonraki set aynı ağırlığı bir tekrar fazla tutar.",
+      "Hedefin altında kısa bir neden durur, böylece ağırlık veya tekrarın neden değiştiğini görürsün.",
+      "Seti kaydet hâlâ bir dokunuş. Set sırasında yeni bir şey yok — dinlenme bitince sonraki sayılar hazır.",
+    ],
+    dyk: "Ağırlığı kendin oynatıp tekrarları tuttuysan o ağırlık kalır. Sert bir kaçırma yine sonraki setleri hafifletir.",
+  },
+  "official-plans": {
+    title: "Two hundred plans, ranked for you",
+    intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",
+    points: [
+      "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
+      "Search by words like PPL, glutes or full body. Sort For you, Popular or New, and turn on Fits my gym.",
+      "Each card says who it is best for. Tap the star to like a plan; liked ones always float to the top.",
+      "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
+    ],
+    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
+  },
   "lifetime-pro": {
     title: "Hizmet sürdükçe Pro",
     intro: "Liftsmith sitesinde kişisel Pro’yu bir kez satın alabilirsiniz. Pro sunduğumuz sürece sürer ve antrenmanlarınız ücretsiz planda dışa aktarılabilir kalır.",

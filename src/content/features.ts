@@ -115,6 +115,13 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         added: "2026-11-13",
       },
       {
+        id: "mid-workout-adjust",
+        name: "Sets that adapt mid-workout",
+        body: "Later sets of the same exercise — and the next lift — adjust from how this session is going: a step lighter after a hard miss or tough effort rating, a rep or weight up when you had plenty left, always with a short why under the target. No extra tap during a set.",
+        tier: "free",
+        added: "2026-12-04",
+      },
+      {
         id: "auto-supersets",
         name: "Automatic supersets",
         body: "Turn on supersets and the adaptive plan pairs exercises that don't share muscles, like a press and a row, with a shorter rest after each round, so more fits in your time. Heavy squats and deadlifts stay on their own, and you can switch warm-up sets off too.",
@@ -559,6 +566,16 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         added: "2026-11-19",
       },
       {
+        id: "official-plans",
+        name: "Official Plans library",
+        body: "About two hundred Liftsmith workouts and multi-week programs you can search, like (liked ones stay at the top) and save. Ranked for your experience, goal and preferences — for example glute-focused plans surface more often when that fits you. A free starter shelf; the rest is Pro.",
+        tier: "both",
+        pro: "planLibrary",
+        proPart: "Pro unlocks the full catalogue beyond the free starters.",
+        note: "Classic fixed programs with their own progression engines stay free under Classic programs.",
+        added: "2026-12-05",
+      },
+      {
         id: "thirty-day",
         name: "30-day challenges",
         body: "Twelve 30-day challenges, from squats, push-ups and planks to pull-ups and burpees, each at three levels: one move a day, a little more each day, with a rest day every fourth day. Today shows the day's number with a one-tap Done, and a missed day waits for you. Every challenge has a page on the website with a calendar to print.",
@@ -750,10 +767,18 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       {
         id: "club-chat",
         name: "Club chat and crew sessions",
-        body: "Talk with your club between workouts, post a time and place to train together, and see who's in. Everyone in gets a reminder an hour before, and posting your workout afterwards marks you trained and tags the friends you trained with.",
+        body: "Talk with your club between workouts, send a GIF, post a time and place to train together, and see who's in. Everyone in gets a reminder an hour before, and posting your workout afterwards marks you trained and tags the friends you trained with.",
         tier: "free",
-        note: "For lifters 18 and over. Notifications are on Android and iPhone; the web app shows new messages while the chat is open.",
+        note: "For lifters 18 and over. Notifications are on Android and iPhone; the web app shows new messages while the chat is open. GIFs are rated G or PG.",
         added: "2026-11-17",
+      },
+      {
+        id: "chat-gifs",
+        name: "GIFs in chat",
+        body: "Search Giphy and send a GIF in coach chat or club chat. Anyone in the thread can send one; only G and PG rated GIFs show up.",
+        tier: "free",
+        note: "Club chat is for lifters 18 and over. Coach chat works for linked coaches and clients, including school teams.",
+        added: "2026-12-04",
       },
       {
         id: "campus-clubs",
@@ -965,11 +990,21 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       {
         id: "coach-chat-dock",
         name: "Chat dock, statuses and stickers",
-        body: "On a computer, coach chat sits in a dock at the bottom right, like a messenger: everyone you can message, up to two chat windows that fold away, a sound and a count in the tab when a message comes in. Both sides set a status (online, with a client, training, away, do not disturb, on vacation or appear offline), see when the other is typing and when they've seen your message, and send emoji and gym stickers, on the phone too.",
+        body: "On a computer, coach chat sits in a dock at the bottom right, like a messenger: everyone you can message, up to two chat windows that fold away, a sound and a count in the tab when a message comes in. Both sides set a status (online, with a client, training, away, do not disturb, on vacation or appear offline), see when the other is typing and when they've seen your message, and send emoji, gym stickers and GIFs, on the phone too.",
         tier: "both",
         proPart: "Being a client is free; coaching clients is Pro.",
         pro: "coaching",
         added: "2026-11-15",
+      },
+      {
+        id: "coach-voice-messages",
+        name: "Voice messages in coach chat",
+        body: "Hold the mic beside Send to record a short voice message for your coach or client, up to a minute. Release to send; tap play in the thread to listen. Club and team chat stay text for now.",
+        tier: "both",
+        proPart: "Being a client is free; coaching clients is Pro.",
+        pro: "coaching",
+        note: "Needs the microphone. Voice clips stay between you and that linked coach or client.",
+        added: "2026-12-04",
       },
       {
         id: "coach-programs",
@@ -1367,6 +1402,13 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         body: "Turn off motion and confetti, sounds or vibration, each with one switch.",
         tier: "free",
         added: LAUNCH,
+      },
+      {
+        id: "keep-it-simple",
+        name: "Keep it simple",
+        body: "One switch in Settings › Look and feel hides XP, quests, the league, crates, seasons and mastery stars from Today, Done and the workout screen. Your training still earns them in the background, and Awards stays in the tab bar. Lean mode only turns off confetti and motion; Training seasons folds under this master switch.",
+        tier: "free",
+        added: "2026-12-04",
       },
       {
         id: "lite-demos",

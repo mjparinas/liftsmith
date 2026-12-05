@@ -25,6 +25,7 @@ import * as callText from "./text/callText";
 import * as card from "./text/card";
 import * as category from "./text/category";
 import * as cause from "./text/cause";
+import * as chat from "./text/chat";
 import * as chk from "./text/chk";
 import * as cmty from "./text/cmty";
 import * as coach from "./text/coach";
@@ -90,6 +91,7 @@ import * as nav from "./text/nav";
 import * as note from "./text/note";
 import * as notes from "./text/notes";
 import * as now from "./text/now";
+import * as opl from "./text/opl";
 import * as orm from "./text/orm";
 import * as part from "./text/part";
 import * as past from "./text/past";
@@ -187,6 +189,7 @@ export const es: Partial<Record<MessageKey, Message>> = {
   ...gen.es,
   ...category.es,
   ...cause.es,
+  ...chat.es,
   ...chk.es,
   ...coach.es,
   ...cmty.es,
@@ -248,6 +251,7 @@ export const es: Partial<Record<MessageKey, Message>> = {
   ...notes.es,
   ...now.es,
   ...orm.es,
+  ...opl.es,
   ...part.es,
   ...past.es,
   ...cpg.es,

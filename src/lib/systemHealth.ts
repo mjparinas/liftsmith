@@ -165,6 +165,7 @@ export const SETTING_GROUPS = [
   "Payments",
   "Connected apps",
   "Push notifications",
+  "Chat",
   "Gyms",
   "Search and monitoring",
 ] as const;
@@ -467,6 +468,13 @@ export const SETTINGS: Setting[] = [
     what: "Set to 1 to send to development builds instead of the App Store app.",
   },
   // Gyms
+  {
+    names: ["GIPHY_API_KEY"],
+    label: "Giphy",
+    group: "Chat",
+    need: "optional",
+    what: "GIF search and send in coach chat and club chat. Without it the GIF tray says GIFs are off; stickers and text still work.",
+  },
   {
     names: ["MAPBOX_TOKEN"],
     label: "Mapbox",

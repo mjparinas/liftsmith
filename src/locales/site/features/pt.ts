@@ -135,6 +135,10 @@ export const pt: FeaturesText = {
       body: "Escolhe exercícios que a sua academia permite e para os quais seus músculos estão prontos, e define cada peso e cada rep a partir dos seus últimos treinos.",
       proPart: "Quem usa o plano grátis ganha um treino adaptativo por semana junto do programa grátis; o Pro planeja todos os dias.",
     },
+    "mid-workout-adjust": {
+      name: "Séries que se adaptam no meio do treino",
+      body: "As séries seguintes do mesmo exercício — e o próximo — ajustam-se ao que está a acontecer nesta sessão: um degrau mais leve depois de um miss forte ou esforço duro, uma rep ou mais peso quando sobrou força, sempre com um porquê curto sob o alvo. Sem toque a mais durante a série.",
+    },
     "auto-supersets": {
       name: "Supersets automáticos",
       body: "Ative os supersets e o plano adaptativo junta exercícios que não usam os mesmos músculos, como um supino e uma remada, com descanso menor depois de cada rodada, para caber mais no seu tempo. Agachamentos e levantamentos terra pesados ficam sozinhos, e você também pode desligar as séries de aquecimento.",
@@ -397,6 +401,12 @@ export const pt: FeaturesText = {
       body: "Busque rotinas que outras pessoas publicaram por objetivo, palavras e o que a sua academia tem, salve uma com um toque e avalie com estrelas. Publique a sua pelo editor, com ou sem seu nome, e ela ganha uma página própria no site. Só os exercícios e as séries são publicados, nunca suas cargas ou anotações.",
       note: "Publicar exige uma conta e 18 anos. Qualquer pessoa pode navegar.",
     },
+    "official-plans": {
+      name: "Biblioteca de planos oficiais",
+      body: "Cerca de duzentos treinos e programas de várias semanas da Liftsmith: pesquise, curta (ficam no topo) e salve. Ordenados pela sua experiência, objetivo e preferências. Uma prateleira grátis para começar; o resto é Pro.",
+      proPart: "O Pro libera o catálogo completo além dos planos grátis.",
+      note: "Os programas fixos clássicos com progressão própria continuam grátis em Programas clássicos.",
+    },
     "thirty-day": {
       name: "Desafios de 30 dias",
       body: "Doze desafios de 30 dias, de agachamento, flexão e prancha a barra fixa e burpee, cada um em três níveis: um exercício por dia, um pouco mais a cada dia, com um descanso a cada quatro dias. Hoje mostra o número do dia com um Feito de um toque, e um dia perdido espera por você. Cada desafio tem uma página no site com um calendário para imprimir.",
@@ -494,6 +504,18 @@ export const pt: FeaturesText = {
       body: "Converse com seu clube entre os treinos, marque um horário e um lugar para treinar junto e veja quem vai. Quem vai recebe um lembrete uma hora antes, e ao postar seu treino depois você aparece como quem treinou, com os amigos que treinaram com você marcados.",
       note: "Para maiores de 18 anos. As notificações são no Android e no iPhone; o app web mostra as mensagens novas enquanto o chat está aberto.",
     },
+    "chat-gifs": {
+      name: "GIFs no chat",
+      body: "Pesquise no Giphy e envie um GIF no chat com o coach ou no chat do clube. Quem estiver no fio pode enviar; só aparecem GIFs classificados G ou PG.",
+      note: "O chat do clube é para maiores de 18. O chat com o coach funciona para coaches e clientes ligados, inclusive equipas escolares.",
+    },
+    "coach-voice-messages": {
+      name: "Mensagens de voz no chat com o coach",
+      body: "Segure o microfone ao lado de Enviar para gravar uma mensagem de voz curta para o coach ou cliente, até um minuto. Solte para enviar; toque em reproduzir no fio para ouvir. O chat do clube e da equipa continua só texto por agora.",
+      proPart: "Ser cliente é grátis; treinar clientes é Pro.",
+      note: "É preciso o microfone. Os clips de voz ficam entre si e esse coach ou cliente ligado.",
+    },
+
     "campus-clubs": {
       name: "Pro para quem lidera um clube ativo",
       body: "Lidere um clube em que 5 ou mais membros, você incluído, terminem cada um um treino nos últimos 14 dias, e o Pro fica grátis para você enquanto isso continuar.",
@@ -813,6 +835,10 @@ export const pt: FeaturesText = {
     lean: {
       name: "Modo enxuto, sons e vibração",
       body: "Desligue animações e confete, sons ou vibração, cada um com uma chave.",
+    },
+    "keep-it-simple": {
+      name: "Manter simples",
+      body: "Um interruptor em Definições › Aspeto esconde XP, missões, liga, caixas, temporadas e estrelas de domínio em Hoje, Concluído e na tela do treino. O treino continua a ganhá-los em segundo plano, e Prémios fica na barra. O modo enxuto só desliga confetes e movimento; as temporadas ficam sob este interruptor principal.",
     },
     "lite-demos": {
       name: "Economia de bateria nas figuras 3D",

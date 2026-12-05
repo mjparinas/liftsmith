@@ -46,6 +46,7 @@ export const ROUTES = [
   "community",
   "season",
   "library",
+  "plans",
   "teamsession",
   "challenge",
 ] as const;

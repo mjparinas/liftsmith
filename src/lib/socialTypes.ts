@@ -1,5 +1,6 @@
 // Shapes shared by the Friends feed's app side (src/lib/social.ts) and server (src/server/social.ts).
 // Decision record: docs/decisions/friends.md.
+import type { ChatGif } from "./gifs";
 
 /** One exercise in a posted workout. Weights are kilograms; the reader's own unit is used to show them. */
 export interface PostExercise {
@@ -456,6 +457,7 @@ export interface ClubDetail extends ClubSummary {
 /**
  * A message in a club's chat (Melvin, 2026-11-17: community gap 1). Members only; under 18s don't get the chat. Words go
  * through the same filter as comments, no links, and anyone can report one (three reports hide it until staff look).
+ * A GIF (src/lib/gifs.ts) is the whole message with an empty body.
  */
 export interface ClubMessage {
   id: string;
@@ -467,6 +469,8 @@ export interface ClubMessage {
   mine: boolean;
   /** The writer, or the club's starter. */
   canDelete: boolean;
+  /** A Giphy GIF instead of words. */
+  gif?: ChatGif;
 }
 
 /**

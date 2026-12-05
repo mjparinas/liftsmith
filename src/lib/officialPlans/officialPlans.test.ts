@@ -1,0 +1,103 @@
+import { describe, expect, it } from "vitest";
+
+import { EXERCISE_BY_ID } from "../exercises";
+import { canOpenPlan } from "./access";
+import { FREE_PLAN_COUNT, OFFICIAL_PLANS, PRO_PLAN_COUNT } from "./catalogue";
+import { toggleLikedPlan } from "./likes";
+import { rankOfficialPlans } from "./rank";
+
+describe("official plans catalogue", () => {
+  it("has at least 200 plans and a free starter shelf", () => {
+    expect(OFFICIAL_PLANS.length).toBeGreaterThanOrEqual(200);
+    expect(FREE_PLAN_COUNT).toBeGreaterThanOrEqual(15);
+    expect(PRO_PLAN_COUNT).toBeGreaterThan(FREE_PLAN_COUNT);
+  });
+
+  it("never uses trademarked titles", () => {
+    for (const p of OFFICIAL_PLANS) {
+      expect(p.title).not.toMatch(/starting strength|5\/3\/1|stronglifts|madcow|gzcl|ice cream|nsuns/i);
+    }
+  });
+
+  it("only references real exercises", () => {
+    for (const p of OFFICIAL_PLANS) {
+      expect(p.days.length).toBeGreaterThan(0);
+      for (const d of p.days) {
+        for (const item of d.items) {
+          expect(EXERCISE_BY_ID.has(item.exerciseId), `${p.id} → ${item.exerciseId}`).toBe(true);
+          expect(item.sets).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+
+  it("has unique ids", () => {
+    expect(new Set(OFFICIAL_PLANS.map((p) => p.id)).size).toBe(OFFICIAL_PLANS.length);
+  });
+});
+
+describe("rankOfficialPlans", () => {
+  it("floats liked plans to the top", () => {
+    const likedId = OFFICIAL_PLANS.find((p) => p.tier === "free")!.id;
+    const ranked = rankOfficialPlans({
+      q: "",
+      goal: null,
+      level: null,
+      have: null,
+      sort: "popular",
+      liked: [likedId],
+    });
+    expect(ranked[0]!.id).toBe(likedId);
+    expect(ranked[0]!.liked).toBe(true);
+  });
+
+  it("boosts glute plans for female profiles and chest/arms for male", () => {
+    const female = rankOfficialPlans({
+      q: "",
+      goal: null,
+      level: null,
+      have: null,
+      sort: "forYou",
+      liked: [],
+      sex: "female",
+    });
+    const male = rankOfficialPlans({
+      q: "",
+      goal: null,
+      level: null,
+      have: null,
+      sort: "forYou",
+      liked: [],
+      sex: "male",
+    });
+    const fTop = female.slice(0, 15).filter((p) => p.focus.includes("glutes")).length;
+    const mTop = male.slice(0, 15).filter((p) => p.focus.includes("chest") || p.focus.includes("arms")).length;
+    expect(fTop).toBeGreaterThan(0);
+    expect(mTop).toBeGreaterThan(0);
+  });
+
+  it("matches search aliases without putting them in the title", () => {
+    const hits = rankOfficialPlans({
+      q: "starting strength",
+      goal: null,
+      level: null,
+      have: null,
+      sort: "popular",
+      liked: [],
+    });
+    expect(hits.some((p) => p.id === "beginner-barbell-full")).toBe(true);
+  });
+});
+
+describe("likes and access", () => {
+  it("toggles liked plan ids", () => {
+    expect(toggleLikedPlan({}, "a")).toEqual(["a"]);
+    expect(toggleLikedPlan({ likedPlans: ["a"] }, "a")).toEqual([]);
+  });
+
+  it("keeps free plans open without Pro", () => {
+    expect(canOpenPlan({ tier: "free" }, false)).toBe(true);
+    expect(canOpenPlan({ tier: "pro" }, false)).toBe(false);
+    expect(canOpenPlan({ tier: "pro" }, true)).toBe(true);
+  });
+});

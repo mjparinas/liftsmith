@@ -90,6 +90,10 @@ export const it: FeaturesText = {
       body: "Sceglie esercizi che la tua palestra permette e per cui i tuoi muscoli sono pronti, poi fissa ogni peso e ripetizione in base ai tuoi ultimi allenamenti.",
       proPart: "Senza Pro hai un allenamento adattivo a settimana accanto al programma gratuito; Pro pianifica ogni giorno.",
     },
+    "mid-workout-adjust": {
+      name: "Serie che si adattano a metà allenamento",
+      body: "Le serie successive dello stesso esercizio — e il prossimo — si adeguano a come sta andando questa sessione: uno scatto più leggero dopo un grosso mancato o uno sforzo duro, una rip. o più carico se c’era margine, sempre con un breve perché sotto il target. Nessun tocco in più durante una serie.",
+    },
     "auto-supersets": {
       name: "Superserie automatiche",
       body: "Attiva le superserie e il piano adattivo abbina esercizi che non usano gli stessi muscoli, come una spinta e un rematore, con un recupero più breve dopo ogni giro, così nel tuo tempo ci sta di più. Squat e stacchi pesanti restano da soli, e puoi anche togliere le serie di riscaldamento.",
@@ -338,6 +342,12 @@ export const it: FeaturesText = {
       body: "Cerca le routine pubblicate da altri per obiettivo, parole e attrezzatura della tua palestra, salvane una con un tocco e valutala con le stelle. Pubblica la tua dal suo editor, con o senza il tuo nome, e avrà una sua pagina sul sito. Escono solo esercizi e serie, mai i tuoi carichi o le tue note.",
       note: "Per pubblicare servono un account e 18 anni. Chiunque può sfogliare.",
     },
+    "official-plans": {
+      name: "Libreria di piani ufficiali",
+      body: "Circa duecento allenamenti e programmi di più settimane Liftsmith da cercare, mettere tra i preferiti (restano in alto) e salvare. Ordinati per esperienza, obiettivo e preferenze. Uno scaffale gratis per iniziare; il resto è Pro.",
+      proPart: "Pro sblocca l’intero catalogo oltre i piani gratis.",
+      note: "I programmi fissi classici con la loro progressione restano gratis in Programmi classici.",
+    },
     "thirty-day": {
       name: "Sfide di 30 giorni",
       body: "Dodici sfide di 30 giorni, da squat, piegamenti e plank a trazioni e burpee, ognuna su tre livelli: un esercizio al giorno, un po’ di più ogni giorno, con un giorno di riposo ogni quattro. Oggi mostra il numero del giorno con un Fatto a un tocco, e un giorno saltato ti aspetta. Ogni sfida ha una pagina sul sito con un calendario da stampare.",
@@ -434,6 +444,18 @@ export const it: FeaturesText = {
       body: "Parla con il tuo club tra un allenamento e l’altro, proponi un orario e un posto per allenarvi insieme e guarda chi c’è. Chi partecipa riceve un promemoria un’ora prima, e pubblicando l’allenamento dopo risulti allenato, con gli amici che erano con te taggati.",
       note: "Per chi ha almeno 18 anni. Le notifiche sono su Android e iPhone; l’app web mostra i nuovi messaggi mentre la chat è aperta.",
     },
+    "chat-gifs": {
+      name: "GIF in chat",
+      body: "Cerca su Giphy e invia una GIF nella chat con il coach o nella chat del club. Chiunque nel thread può inviarne una; compaiono solo GIF classificate G o PG.",
+      note: "La chat del club è per chi ha 18 anni o più. La chat con il coach funziona per coach e clienti collegati, inclusi i team scolastici.",
+    },
+    "coach-voice-messages": {
+      name: "Messaggi vocali nella chat con il coach",
+      body: "Tieni premuto il microfono accanto a Invia per registrare un breve messaggio vocale per il coach o il cliente, fino a un minuto. Rilascia per inviare; tocca play nel thread per ascoltare. La chat del club e della squadra restano testo per ora.",
+      proPart: "Essere cliente è gratis; allenare clienti è Pro.",
+      note: "Serve il microfono. I clip vocali restano tra te e quel coach o cliente collegato.",
+    },
+
     "campus-clubs": {
       name: "Pro per chi guida un club attivo",
       body: "Guida un club in cui 5 o più membri, tu compreso, finiscono ciascuno un allenamento negli ultimi 14 giorni, e Pro è gratis per te finché resta così.",
@@ -745,6 +767,10 @@ export const it: FeaturesText = {
     lean: {
       name: "Modalità essenziale, suoni e vibrazione",
       body: "Spegni animazioni e coriandoli, suoni o vibrazione, ognuno con un interruttore.",
+    },
+    "keep-it-simple": {
+      name: "Tienilo semplice",
+      body: "Un interruttore in Impostazioni › Aspetto nasconde XP, missioni, lega, casse, stagioni e stelle di padronanza da Oggi, Fatto e lo schermo allenamento. L’allenamento continua a guadagnarli in sottofondo e Premi resta nella barra. La modalità essenziale spegne solo coriandoli e movimento; le stagioni dipendono da questo interruttore principale.",
     },
     "lite-demos": {
       name: "Risparmio batteria per le figure 3D",

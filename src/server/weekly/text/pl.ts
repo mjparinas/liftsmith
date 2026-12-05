@@ -1212,6 +1212,63 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Gdy cel tego tygodnia staje się nieosiągalny, ekran Dziś mówi, że przyszły tydzień wciąż może go odrobić.",
   },
+  "chat-gifs": {
+    title: "Wyślij GIF na czacie",
+    intro: "Czat z trenerem i czat klubu mają teraz tacę GIF-ów z Giphy, żeby reagować bez pisania.",
+    points: [
+      "Na czacie z trenerem otwórz przycisk uśmiechu i stuknij GIF-y obok Emoji i Naklejek.",
+      "Na czacie klubu stuknij przycisk obrazu obok pola wiadomości.",
+      "Szukaj lub wybierz popularny GIF; jedno stuknięcie wysyła. Pojawiają się tylko GIF-y G lub PG.",
+      "Każdy w wątku może wysłać — trenerzy, klienci i członkowie klubu.",
+    ],
+    dyk: "GIF-y są zapisane jako ustrukturyzowana wiadomość, nie jako link, więc filtr bez linków na czacie klubu nadal działa.",
+  },
+
+  "coach-voice-messages": {
+    title: "Wyślij wiadomość głosową do trenera",
+    intro: "Czat z trenerem ma teraz mikrofon obok Wyślij: przytrzymaj, by nagrać, puść, by wysłać, do minuty.",
+    points: [
+      "Otwórz czat z trenerem lub klientem i przytrzymaj przycisk mikrofonu.",
+      "Puść, by wysłać; stuknij Anuluj podczas nagrywania, by odrzucić.",
+      "Stuknij odtwarzanie na bańce głosowej, by posłuchać. Klipy zostają między wami.",
+      "Czat klubu i drużyny na razie zostaje tekstem.",
+    ],
+    dyk: "Klipy głosowe używają tej samej prywatnej pamięci co filmy formy, nigdy publicznego linku.",
+  },
+
+  "keep-it-simple": {
+    title: "Mniej gry na ekranie? Trzymaj prosto",
+    intro: "Możesz ukryć XP, misje, ligę, skrzynie i sezony na Dziś i Gotowe, nie tracąc tego, co już zdobyłeś.",
+    points: [
+      "Włącz Trzymaj prosto w Ustawienia › Wygląd.",
+      "Dziś i Gotowe pokazują cel tygodnia i serię; warstwa gry czeka w zakładce Nagrody.",
+      "Trening nadal zbiera XP, odznaki, skrzynie i punkty sezonu w tle.",
+      "Tryb oszczędny wyłącza tylko konfetti i ruch. Sezony zależą od Trzymaj prosto.",
+    ],
+    dyk: "Przyjaciele to osobny wybór: wyjdź z Przyjaciół lub wycisz kogoś, jeśli chcesz mniej społecznej rywalizacji.",
+  },
+  "mid-workout-adjust": {
+    title: "Kolejne serie uczą się z wcześniejszych",
+    intro: "W tym samym treningu kolejne serie ćwiczenia dostosowują się do tego, jak poszły te, które właśnie zapisałeś.",
+    points: [
+      "Brak dwóch lub więcej powtórzeń i reszta tego ćwiczenia spada o stopień, a na karcie wracają zaplanowane powtórzenia.",
+      "Dwa lub więcej ponad plan przy zaplanowanym ciężarze i następna seria trzyma ten ciężar z jednym powtórzeniem więcej.",
+      "Krótki powód zostaje pod celem, żebyś widział, dlaczego zmienił się ciężar lub powtórzenia.",
+      "Zapisz serię to nadal jeden tap. Nic nowego w trakcie serii — kolejne liczby są gotowe, gdy skończy się przerwa.",
+    ],
+    dyk: "Jeśli sam podniosłeś ciężar i trafiłeś powtórzenia, ten ciężar zostaje. Mocny brak i tak ułatwia kolejne serie.",
+  },
+  "official-plans": {
+    title: "Two hundred plans, ranked for you",
+    intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",
+    points: [
+      "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
+      "Search by words like PPL, glutes or full body. Sort For you, Popular or New, and turn on Fits my gym.",
+      "Each card says who it is best for. Tap the star to like a plan; liked ones always float to the top.",
+      "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
+    ],
+    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
+  },
   "lifetime-pro": {
     title: "Pro na czas działania usługi",
     intro: "Na stronie Liftsmith możesz kupić osobiste Pro raz. Trwa, dopóki oferujemy Pro, a twoje treningi zostają eksportowalne na darmowym planie.",

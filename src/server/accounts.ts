@@ -31,6 +31,7 @@ import { socialDeletes } from "./social";
 import { forgetStripe } from "./stripe";
 import { teamDeletes } from "./teams";
 import { sessionDeletes } from "./teamSessions";
+import { dropVoicesOf } from "./voiceMessages";
 
 export const SESSION_MS = 365 * 86_400_000;
 /** How often use pushes the expiry forward again (sliding renewal on every platform: web, Android and iOS). */
@@ -304,8 +305,9 @@ export async function deleteAccount(accountId: string, revoke: (refresh: string)
   await forgetStripe(accountId).catch(() => null);
   // Monthly coaching plans this account pays or is paid end now (coachPay.ts).
   await forgetCoachPay(accountId).catch(() => null);
-  // Form videos it sent or was sent: the files in Vercel Blob as well as the rows (formVideos.ts).
+  // Form videos and coach voice messages: the files in Vercel Blob as well as the rows.
   await dropVideosOf(accountId).catch(() => null);
+  await dropVoicesOf(accountId).catch(() => null);
   await batch([
     { sql: "DELETE FROM account_installs WHERE account_id = ?", args: [accountId] },
     { sql: "DELETE FROM sync_events WHERE account_id = ?", args: [accountId] },
@@ -350,6 +352,7 @@ export async function resetAccount(accountId: string): Promise<void> {
   const [p] = await query("SELECT suspended FROM social_profiles WHERE account_id = ?", [accountId]);
   const keepProfile = Number(p?.suspended ?? 0) !== 0;
   await dropVideosOf(accountId).catch(() => null);
+  await dropVoicesOf(accountId).catch(() => null);
   await batch([
     { sql: "DELETE FROM sync_events WHERE account_id = ?", args: [accountId] },
     { sql: "DELETE FROM sync_usage WHERE account_id = ?", args: [accountId] },

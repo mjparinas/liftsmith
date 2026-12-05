@@ -71,6 +71,7 @@ beforeEach(() => {
   vi.stubGlobal("fetch", async (url: string, init: RequestInit = {}) => {
     const body = init.body ? (JSON.parse(String(init.body)) as Record<string, unknown>) : undefined;
     calls.push({ url, body });
+    if (url === "/api/coach/voice/" || url.startsWith("/api/coach/voice/?")) return Response.json({ send: "ok" });
     if (url.startsWith("/api/coach/?chat=")) return Response.json(url.includes("after=") ? { ...thread, messages: [] } : thread);
     if (url === "/api/coach/?live=1") return Response.json(live);
     if (body?.action === "send")
@@ -108,11 +109,22 @@ describe("a chat thread", () => {
     expect(screen.getByRole("note")).toHaveTextContent(/On vacation, back .*Sam will see your message when they're back\./);
   });
 
+  it("shows a voice bubble and the hold-to-record mic when voice is on", async () => {
+    thread = {
+      ...thread,
+      messages: [{ id: "v1", from: "k1", text: "", at: NOW - 20_000, voice: { secs: 12 } }],
+      typing: false,
+    };
+    render(<ChatThread id="k1" />);
+    expect(await screen.findByTestId("chat-voice-bubble")).toHaveAttribute("aria-label", "Play voice message, 0:12");
+    expect(screen.getByTestId("chat-voice")).toHaveAttribute("aria-label", "Hold to record");
+  });
+
   it("puts an emoji in the box and sends a sticker on its own", async () => {
     const u = userEvent.setup();
     render(<ChatThread id="k1" />);
     await screen.findByText("Heavy but good");
-    await u.click(screen.getByRole("button", { name: "Emoji and stickers" }));
+    await u.click(screen.getByRole("button", { name: "Emoji, stickers and GIFs" }));
     await u.click(screen.getByRole("button", { name: "💪" }));
     expect(screen.getByLabelText("Write a message")).toHaveValue("💪");
     await u.click(screen.getByRole("button", { name: "Stickers", pressed: false }));
