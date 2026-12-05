@@ -1215,6 +1215,52 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Quando a meta desta semana fica fora de alcance, Hoje avisa que a próxima semana ainda pode recuperá-la.",
   },
+  "chat-gifs": {
+    title: "Envie um GIF no chat",
+    intro: "O chat com o coach e o chat do clube agora têm uma bandeja de GIFs com Giphy, para reagir sem escrever.",
+    points: [
+      "No chat com o coach, abra o botão de sorriso e toque em GIFs ao lado de Emoji e Figurinhas.",
+      "No Chat de um clube, toque no botão de imagem ao lado da caixa de mensagem.",
+      "Pesquise ou escolha um GIF em alta; um toque envia. Só aparecem GIFs classificados G ou PG.",
+      "Quem estiver no fio pode enviar — coaches, clientes e membros do clube.",
+    ],
+    dyk: "Os GIFs são guardados como mensagem estruturada, não como link, por isso o filtro sem links do chat do clube continua a valer.",
+  },
+
+  "coach-voice-messages": {
+    title: "Envie uma mensagem de voz ao seu coach",
+    intro: "O chat com o coach agora tem um microfone ao lado de Enviar: segure para gravar, solte para enviar, até um minuto.",
+    points: [
+      "Abra o chat com o coach ou um cliente e segure o botão do microfone.",
+      "Solte para enviar; toque em Cancelar enquanto grava para descartar.",
+      "Toque em reproduzir numa bolha de voz para ouvir. Os clips ficam entre vocês dois.",
+      "O chat do clube e da equipa continua só texto por agora.",
+    ],
+    dyk: "Os clips de voz usam o mesmo armazenamento privado dos vídeos de forma, nunca um link público.",
+  },
+
+  "keep-it-simple": {
+    title: "Menos jogo no ecrã? Manter simples",
+    intro: "Podes esconder XP, missões, liga, caixas e temporadas de Hoje e Concluído sem perder o que já ganhaste.",
+    points: [
+      "Liga Manter simples em Definições › Aspeto.",
+      "Hoje e Concluído mostram o objetivo da semana e a sequência; a camada de jogo espera no separador Prémios.",
+      "O treino continua a ganhar XP, distintivos, caixas e pontos de temporada em segundo plano.",
+      "O modo enxuto só desliga confetes e movimento. As temporadas ficam sob Manter simples.",
+    ],
+    dyk: "Amigos é outra escolha: sai de Amigos ou silencia alguém se quiseres menos competição social.",
+  },
+  "mid-workout-adjust": {
+    title: "As séries seguintes aprendem com as anteriores",
+    intro: "No mesmo treino, as próximas séries de um exercício agora se adaptam ao que acabou de acontecer nas que você registrou.",
+    points: [
+      "Falhe por duas ou mais reps e o resto daquele exercício desce um degrau, com as reps planejadas de volta no cartão.",
+      "Esmague uma série por duas ou mais no peso planejado e a próxima mantém esse peso com mais uma rep.",
+      "Um porquê curto fica sob o alvo, para você ver por que o peso ou as reps mudaram.",
+      "Registrar série continua sendo um toque. Nada novo durante a série — os próximos números ficam prontos quando o descanso acaba.",
+    ],
+    dyk: "Se você já ajustou o peso e acertou as reps, esse peso fica. Um miss forte ainda alivia as séries seguintes.",
+  },
   "forge-score": {
     title: "O teu Forge Score, um número para citar",
     intro: "Progresso agora destaca o Forge Score: a força relativa ao teu tamanho, com os mesmos máximos estimados do resto da app.",
@@ -1225,5 +1271,5 @@ export const emails: Record<string, Words> = {
       "As barras por músculo e os gémeos de força continuam grátis, e a pontuação usa a última pesagem como o DOTS.",
     ],
     dyk: "O ajuste de idade do Forge Score está no mesmo cartão: liga-o quando o ano de nascimento estiver em Os teus dados.",
-  }
+  },
 };

@@ -1221,6 +1221,53 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Quand l’objectif de la semaine devient hors de portée, Aujourd’hui vous dit que la semaine prochaine peut encore la rattraper.",
   },
+  "chat-gifs": {
+    title: "Envoyez un GIF dans le chat",
+    intro: "Le chat coach et le chat du club ont maintenant un tiroir de GIF via Giphy, pour réagir sans taper.",
+    points: [
+      "Dans le chat coach, ouvrez le bouton sourire et touchez GIF à côté d'Emoji et Autocollants.",
+      "Dans le Chat d'un club, touchez le bouton image à côté de la zone de message.",
+      "Cherchez ou choisissez un GIF tendance ; un toucher l'envoie. Seuls les GIF classés G ou PG apparaissent.",
+      "Toute personne du fil peut en envoyer un — coachs, clients et membres du club.",
+    ],
+    dyk: "Les GIF sont stockés comme un message structuré, pas comme un lien, donc le filtre sans liens du chat du club tient toujours.",
+  },
+
+  "coach-voice-messages": {
+    title: "Envoyez un message vocal à votre coach",
+    intro: "Le chat coach a maintenant un micro à côté d'Envoyer : maintenez pour enregistrer, relâchez pour envoyer, jusqu'à une minute.",
+    points: [
+      "Ouvrez le chat avec votre coach ou un client et maintenez le bouton micro.",
+      "Relâchez pour envoyer ; touchez Annuler pendant l'enregistrement pour l'abandonner.",
+      "Touchez lecture sur une bulle vocale pour écouter. Les clips restent entre vous deux.",
+      "Le chat du club et d'équipe restent du texte pour l'instant.",
+    ],
+    dyk: "Les clips vocaux utilisent le même stockage privé que les vidéos de forme, jamais un lien public.",
+  },
+
+  "keep-it-simple": {
+    title: "Moins de jeu à l’écran ? Garder simple",
+    intro: "Vous pouvez masquer XP, quêtes, ligue, caisses et saisons sur Aujourd’hui et Terminé sans perdre ce que vous avez gagné.",
+    points: [
+      "Activez Garder simple dans Réglages › Apparence.",
+      "Aujourd’hui et Terminé montrent votre objectif de la semaine et la série ; la couche jeu attend dans l’onglet Récompenses.",
+      "Votre entraînement continue de gagner XP, badges, caisses et points de saison en arrière-plan.",
+      "Le mode sobre ne coupe que confettis et mouvement. Les saisons dépendent de Garder simple.",
+    ],
+    dyk: "Amis reste un choix à part : quittez Amis ou mettez quelqu’un en sourdine pour moins de compétition sociale.",
+  },
+  "mid-workout-adjust": {
+    title: "Les séries suivantes apprennent des précédentes",
+    intro:
+      "Dans le même entraînement, les séries suivantes d’un exercice s’adaptent à comment se sont passées celles que tu viens d’enregistrer.",
+    points: [
+      "Rate de deux reps ou plus et le reste de cet exercice baisse d’un cran, avec les reps prévues de retour sur la carte.",
+      "Écrase une série de deux ou plus au poids prévu et la suivante garde ce poids avec une rep de plus.",
+      "Un court pourquoi reste sous la cible, pour voir pourquoi le poids ou les reps ont bougé.",
+      "Enregistrer la série reste un tap. Rien de nouveau pendant une série — les prochains chiffres sont prêts à la fin du repos.",
+    ],
+    dyk: "Si tu as déjà changé le poids toi-même et touché les reps, ce poids reste. Un gros raté allège quand même les séries suivantes.",
+  },
   "forge-score": {
     title: "Votre Forge Score, un chiffre à citer",
     intro: "Progrès met en avant le Forge Score : votre force pour votre taille, à partir des mêmes max estimés que le reste de l’app.",
@@ -1231,5 +1278,5 @@ export const emails: Record<string, Words> = {
       "Les barres par muscle et les jumeaux de force restent gratuits, et le score utilise votre dernière pesée comme DOTS.",
     ],
     dyk: "L’ajustement selon l’âge du Forge Score est sur la même carte : activez-le une fois votre année de naissance dans Vos infos.",
-  }
+  },
 };

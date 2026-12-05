@@ -93,6 +93,10 @@ export const de: FeaturesText = {
       body: "Wählt Übungen, die dein Studio hergibt und für die deine Muskeln bereit sind, und legt jedes Gewicht und jede Wiederholung anhand deiner letzten Trainings fest.",
       proPart: "Ohne Pro bekommst du ein adaptives Training pro Woche neben deinem kostenlosen Programm; Pro plant jeden Tag.",
     },
+    "mid-workout-adjust": {
+      name: "Sätze, die sich mitten im Training anpassen",
+      body: "Spätere Sätze derselben Übung — und die nächste — passen sich daran an, wie diese Einheit läuft: eine Stufe leichter nach einem klaren Verfehlen oder hartem Effort, eine Wdh. oder mehr Gewicht wenn noch Luft war, immer mit kurzem Warum unter dem Ziel. Kein Extra-Tipp während eines Satzes.",
+    },
     "auto-supersets": {
       name: "Automatische Supersätze",
       body: "Schalte Supersätze ein und der adaptive Plan verbindet Übungen ohne gemeinsame Muskeln, etwa Drücken und Rudern, mit kürzerer Pause nach jeder Runde, damit mehr in deine Zeit passt. Schwere Kniebeugen und Kreuzheben bleiben einzeln, und Aufwärmsätze kannst du auch ausschalten.",
@@ -445,6 +449,18 @@ export const de: FeaturesText = {
       body: "Schreib mit deinem Club zwischen den Trainings, schlag eine Zeit und einen Ort für ein gemeinsames Training vor und sieh, wer dabei ist. Alle, die dabei sind, bekommen eine Stunde vorher eine Erinnerung, und wer danach sein Training postet, steht als trainiert da, mit den Freunden markiert, die mittrainiert haben.",
       note: "Ab 18 Jahren. Mitteilungen gibt es auf Android und dem iPhone; die Web-App zeigt neue Nachrichten, solange der Chat offen ist.",
     },
+    "chat-gifs": {
+      name: "GIFs im Chat",
+      body: "Durchsuche Giphy und sende ein GIF im Coach-Chat oder Club-Chat. Jeder im Thread kann eines senden; es erscheinen nur GIFs mit Freigabe G oder PG.",
+      note: "Club-Chat ist für Lifter ab 18. Coach-Chat funktioniert für verknüpfte Coaches und Klienten, auch Schulteams.",
+    },
+    "coach-voice-messages": {
+      name: "Sprachnachrichten im Coach-Chat",
+      body: "Halte das Mikro neben Senden, um eine kurze Sprachnachricht für deinen Coach oder Klienten aufzunehmen, bis zu einer Minute. Loslassen zum Senden; tippe Play im Thread zum Anhören. Club- und Team-Chat bleiben vorerst Text.",
+      proPart: "Klient zu sein ist kostenlos; Klienten zu coachen ist Pro.",
+      note: "Das Mikrofon wird gebraucht. Sprachclips bleiben zwischen dir und diesem verknüpften Coach oder Klienten.",
+    },
+
     "campus-clubs": {
       name: "Pro für aktive Club-Leitungen",
       body: "Leite einen Club, in dem 5 oder mehr Mitglieder, du eingeschlossen, in den letzten 14 Tagen je ein Training beendet haben, und Pro ist für dich kostenlos, solange das so bleibt.",
@@ -756,6 +772,10 @@ export const de: FeaturesText = {
     lean: {
       name: "Schlichter Modus, Töne und Vibration",
       body: "Schalte Animationen und Konfetti, Töne oder Vibration ab, jeweils mit einem Schalter.",
+    },
+    "keep-it-simple": {
+      name: "Einfach halten",
+      body: "Ein Schalter unter Einstellungen › Erscheinungsbild blendet XP, Quests, Liga, Kisten, Saisons und Meisterschaftssterne auf Heute, Fertig und dem Trainingsbildschirm aus. Dein Training sammelt sie weiter im Hintergrund, und Auszeichnungen bleibt in der Leiste. Schlank-Modus schaltet nur Konfetti und Bewegung aus; Trainingssaisons gehören zu diesem Hauptschalter.",
     },
     "lite-demos": {
       name: "Akkusparen bei 3D-Figuren",

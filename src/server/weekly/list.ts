@@ -214,6 +214,15 @@ export const WEEKLY: WeeklyEmail[] = [
   // New, 2026-11-29: earn a missed week back with one workout past the goal (docs/decisions/engagement-and-juice.md
   // "Earn the week back").
   L("earn-week-back", "free", "achievements", { fresh: "2026-11-29" }),
+  // New, 2026-12-04: GIFs in coach chat and club chat via Giphy (docs/decisions/trainer-mode.md "Chat GIFs").
+  L("chat-gifs", "free", "friends", { fresh: "2026-12-04", shot: false }),
+  // New, 2026-12-04: hold-to-record voice messages in coach 1:1 chat (docs/decisions/trainer-mode.md "Voice messages").
+  L("coach-voice-messages", "free", "trainer/messages", { fresh: "2026-12-04", shot: false }),
+  // New, 2026-12-04: Keep it simple hides game chrome, keeps earning (docs/decisions/engagement-and-juice.md).
+  L("keep-it-simple", "free", "settings/look", { fresh: "2026-12-04", shot: false }),
+  // New, 2026-12-04: later sets of the same exercise adapt from earlier ones this session
+  // (docs/decisions/mid-workout-adjustment.md).
+  L("mid-workout-adjust", "free", "workout", { fresh: "2026-12-04" }),
   // New, 2026-12-04: Forge Score on Progress — relative strength number, Bring up row, share
   // (docs/decisions/stats-and-recovery-map.md "Forge Score").
   L("forge-score", "free", "stats", { fresh: "2026-12-04", shot: false }),

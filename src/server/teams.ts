@@ -22,6 +22,7 @@ import { dropPairVideos } from "./formVideos";
 import { notifyPlain } from "./push";
 import { codeMail } from "./reminderEmails";
 import { teamChatDeletes, teamChatUnread } from "./teamChat";
+import { dropPairVoices } from "./voiceMessages";
 
 const DAY = 86_400_000;
 
@@ -333,6 +334,7 @@ async function unlinkUnlessOtherTeam(coachId: string, athleteId: string): Promis
   );
   if (n(still?.n) > 0) return;
   await dropPairVideos(coachId, athleteId).catch(() => null);
+  await dropPairVoices(coachId, athleteId).catch(() => null);
   await unlink(coachId, athleteId);
 }
 

@@ -1214,6 +1214,53 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Quando l’obiettivo di questa settimana non è più raggiungibile, Oggi ti dice che la prossima settimana può ancora recuperarla.",
   },
+  "chat-gifs": {
+    title: "Invia una GIF in chat",
+    intro: "La chat con il coach e la chat del club hanno ora un cassetto GIF con Giphy, per reagire senza scrivere.",
+    points: [
+      "Nella chat con il coach, apri il pulsante sorriso e tocca GIF accanto a Emoji e Sticker.",
+      "Nella Chat di un club, tocca il pulsante immagine accanto al riquadro del messaggio.",
+      "Cerca o scegli una GIF di tendenza; un tocco la invia. Compaiono solo GIF classificate G o PG.",
+      "Chiunque nel thread può inviarne una — coach, clienti e membri del club.",
+    ],
+    dyk: "Le GIF sono salvate come messaggio strutturato, non come link, così il filtro senza link della chat del club resta valido.",
+  },
+
+  "coach-voice-messages": {
+    title: "Invia un messaggio vocale al tuo coach",
+    intro:
+      "La chat con il coach ora ha un microfono accanto a Invia: tieni premuto per registrare, rilascia per inviare, fino a un minuto.",
+    points: [
+      "Apri la chat con il coach o un cliente e tieni premuto il microfono.",
+      "Rilascia per inviare; tocca Annulla durante la registrazione per scartarla.",
+      "Tocca play su una bolla vocale per ascoltare. I clip restano tra voi due.",
+      "La chat del club e della squadra restano testo per ora.",
+    ],
+    dyk: "I clip vocali usano lo stesso archivio privato dei video di forma, mai un link pubblico.",
+  },
+
+  "keep-it-simple": {
+    title: "Meno gioco in schermo? Tienilo semplice",
+    intro: "Puoi nascondere XP, missioni, lega, casse e stagioni da Oggi e Fatto senza perdere ciò che hai già guadagnato.",
+    points: [
+      "Attiva Tienilo semplice in Impostazioni › Aspetto.",
+      "Oggi e Fatto mostrano l’obiettivo settimanale e la serie; il livello gioco aspetta nella scheda Premi.",
+      "L’allenamento continua a guadagnare XP, badge, casse e punti stagione in sottofondo.",
+      "La modalità essenziale spegne solo coriandoli e movimento. Le stagioni dipendono da Tienilo semplice.",
+    ],
+    dyk: "Amici resta una scelta a parte: esci da Amici o silenzia qualcuno se vuoi meno competizione sociale.",
+  },
+  "mid-workout-adjust": {
+    title: "Le serie successive imparano dalle precedenti",
+    intro: "Nello stesso allenamento, le serie successive di un esercizio si adeguano a come sono andate quelle che hai appena registrato.",
+    points: [
+      "Se manchi di due o più ripetizioni, il resto di quell’esercizio scende di uno scatto e le rip. previste tornano sulla scheda.",
+      "Se schiacci una serie di due o più al peso previsto, la successiva tiene quel peso con una rip. in più.",
+      "Un breve perché resta sotto il target, così vedi perché peso o rip. sono cambiati.",
+      "Registra serie resta un tap. Niente di nuovo durante una serie: i numeri successivi sono pronti a fine recupero.",
+    ],
+    dyk: "Se hai già spostato il peso da solo e hai chiuso le rip., quel peso resta. Un mancato duro alleggerisce comunque le serie successive.",
+  },
   "forge-score": {
     title: "Il tuo Forge Score, un numero da citare",
     intro: "Progressi mette in evidenza il Forge Score: quanto sei forte per la tua taglia, con gli stessi massimali stimati del resto dell’app.",
@@ -1224,5 +1271,5 @@ export const emails: Record<string, Words> = {
       "Le barre per muscolo e i gemelli di forza restano gratis, e il punteggio usa l’ultima pesata come DOTS.",
     ],
     dyk: "La correzione per età del Forge Score è sulla stessa card: attivala quando l’anno di nascita è in I tuoi dati.",
-  }
+  },
 };

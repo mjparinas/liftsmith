@@ -1212,6 +1212,52 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Gdy cel tego tygodnia staje się nieosiągalny, ekran Dziś mówi, że przyszły tydzień wciąż może go odrobić.",
   },
+  "chat-gifs": {
+    title: "Wyślij GIF na czacie",
+    intro: "Czat z trenerem i czat klubu mają teraz tacę GIF-ów z Giphy, żeby reagować bez pisania.",
+    points: [
+      "Na czacie z trenerem otwórz przycisk uśmiechu i stuknij GIF-y obok Emoji i Naklejek.",
+      "Na czacie klubu stuknij przycisk obrazu obok pola wiadomości.",
+      "Szukaj lub wybierz popularny GIF; jedno stuknięcie wysyła. Pojawiają się tylko GIF-y G lub PG.",
+      "Każdy w wątku może wysłać — trenerzy, klienci i członkowie klubu.",
+    ],
+    dyk: "GIF-y są zapisane jako ustrukturyzowana wiadomość, nie jako link, więc filtr bez linków na czacie klubu nadal działa.",
+  },
+
+  "coach-voice-messages": {
+    title: "Wyślij wiadomość głosową do trenera",
+    intro: "Czat z trenerem ma teraz mikrofon obok Wyślij: przytrzymaj, by nagrać, puść, by wysłać, do minuty.",
+    points: [
+      "Otwórz czat z trenerem lub klientem i przytrzymaj przycisk mikrofonu.",
+      "Puść, by wysłać; stuknij Anuluj podczas nagrywania, by odrzucić.",
+      "Stuknij odtwarzanie na bańce głosowej, by posłuchać. Klipy zostają między wami.",
+      "Czat klubu i drużyny na razie zostaje tekstem.",
+    ],
+    dyk: "Klipy głosowe używają tej samej prywatnej pamięci co filmy formy, nigdy publicznego linku.",
+  },
+
+  "keep-it-simple": {
+    title: "Mniej gry na ekranie? Trzymaj prosto",
+    intro: "Możesz ukryć XP, misje, ligę, skrzynie i sezony na Dziś i Gotowe, nie tracąc tego, co już zdobyłeś.",
+    points: [
+      "Włącz Trzymaj prosto w Ustawienia › Wygląd.",
+      "Dziś i Gotowe pokazują cel tygodnia i serię; warstwa gry czeka w zakładce Nagrody.",
+      "Trening nadal zbiera XP, odznaki, skrzynie i punkty sezonu w tle.",
+      "Tryb oszczędny wyłącza tylko konfetti i ruch. Sezony zależą od Trzymaj prosto.",
+    ],
+    dyk: "Przyjaciele to osobny wybór: wyjdź z Przyjaciół lub wycisz kogoś, jeśli chcesz mniej społecznej rywalizacji.",
+  },
+  "mid-workout-adjust": {
+    title: "Kolejne serie uczą się z wcześniejszych",
+    intro: "W tym samym treningu kolejne serie ćwiczenia dostosowują się do tego, jak poszły te, które właśnie zapisałeś.",
+    points: [
+      "Brak dwóch lub więcej powtórzeń i reszta tego ćwiczenia spada o stopień, a na karcie wracają zaplanowane powtórzenia.",
+      "Dwa lub więcej ponad plan przy zaplanowanym ciężarze i następna seria trzyma ten ciężar z jednym powtórzeniem więcej.",
+      "Krótki powód zostaje pod celem, żebyś widział, dlaczego zmienił się ciężar lub powtórzenia.",
+      "Zapisz serię to nadal jeden tap. Nic nowego w trakcie serii — kolejne liczby są gotowe, gdy skończy się przerwa.",
+    ],
+    dyk: "Jeśli sam podniosłeś ciężar i trafiłeś powtórzenia, ten ciężar zostaje. Mocny brak i tak ułatwia kolejne serie.",
+  },
   "forge-score": {
     title: "Twój Forge Score, jedna liczba do cytowania",
     intro: "Postępy wyróżniają teraz Forge Score: siłę względną do twojej masy, z tych samych szacowanych maksimów co reszta aplikacji.",
@@ -1222,5 +1268,5 @@ export const emails: Record<string, Words> = {
       "Paski mięśni i bliźniaki siły zostają darmowe, a wynik bierze ostatnie ważenie jak DOTS.",
     ],
     dyk: "Korekta wieku Forge Score jest na tej samej karcie: włącz ją, gdy rok urodzenia jest w Twoich danych.",
-  }
+  },
 };

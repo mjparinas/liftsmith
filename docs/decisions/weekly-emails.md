@@ -915,6 +915,7 @@ Did you know? Team links now work when an athlete signs in after opening them, s
 **New, 2026-11-26.** "Labs: log sets without touching the screen" (`labs-hands-off`) gets a point for hands-free watch sets (`labWatchAuto`, [Watch apps](watch-apps.md) "Hands-free watch sets"), in every language. It extends that email rather than adding one, so the screenshot stays as it is.
 
 **New, 2026-11-26.** "Your workout on your wrist" (`watches`) gets a point for changing the weight and reps on the watch and answering how an exercise felt ([Watch apps](watch-apps.md) "Adjust and rate a set"), in every language. It extends that email rather than adding one, so its picture stays as it is.
+
 **New, 2026-11-26.** "Your workout on your wrist" (`watches`) adds Machine taken to its Log set point (the email already has five points) ([Watch apps](watch-apps.md) "Machine taken"), in every language. It extends that email rather than adding one, so the screenshot stays as it is.
 
 **New, 2026-11-26.** "Today's workout on your watch face" (`watch-today`): the Wear OS tile and complication, the Apple Watch complication and the Garmin glance with today's call ([Watch apps](watch-apps.md) "Today on the watch face"), with a screenshot of Today, in every language.
@@ -926,6 +927,7 @@ Did you know? Team links now work when an athlete signs in after opening them, s
 **New, 2026-11-27.** "Put your gym on your own website" (`gym-widgets`, gym owners): the class schedule, equipment and badge widgets for the gym's own site, where to find them and how to paste the code ([Gyms](gyms.md) "Website widgets"), in every language, without a screenshot like the other role emails.
 
 **New, 2026-11-27.** "Share the numbers you're proudest of" (`share-stats`): the small share button beside every estimated max, heaviest set, best for a rep count and recent personal best ([Sharing](sharing.md) "Share one stat"), with a screenshot of Progress at New bests, in every language.
+
 **New, 2026-11-27.** "One move a day for 30 days" (`thirty-day`): the twelve 30-day challenges, Tools › 30-day challenges, the one-tap Done on Today, a missed day that waits and the printable calendar on the website ([30-day challenges](thirty-day-challenges.md)), with a screenshot of the challenge list, in every language.
 
 **New, 2026-11-27.** "Print a workout on one page" (`printable-plans`): the printable page and free PDF of every program, public routines on one page and Print routine in the app with the next weights and a QR code ([Printable plans](printable-plans.md)). Its picture is the dumbbell full body's sheet as it prints (`art: "print"`, drawn by `node scripts/program-pdfs.mjs --email`), in every language.
@@ -937,5 +939,15 @@ Did you know? Team links now work when an athlete signs in after opening them, s
 **New, 2026-11-29.** "Plan your week, and hear it back" (`plan-my-week`): Plan my week on Today, the days, 15-minute times and gym, reminders that quote the plan, and the week on Today ([Plan my week](week-plan.md)), in every language. Its screenshot is the Plan my week sheet, opened from Today's card.
 
 **New, 2026-11-29.** "Missed a week? Earn it back" (`earn-week-back`): one workout past the goal the week after saves a missed week, which keeps the streak without adding to it, how Today and Awards count it, and that a freeze goes first and it works once every four weeks ([Engagement and juice](engagement-and-juice.md) "Earn the week back"), with a screenshot of the streak card on Awards, in every language.
+
+**New, 2026-12-04.** "Want less game chrome? Keep it simple" (`keep-it-simple`): Settings › Look and feel hides XP, quests, league, crates and seasons from Today and Done while progress still accrues; Awards stays; Lean stays motion-only ([Engagement and juice](engagement-and-juice.md) "Keep it simple"), in every language, without a screenshot (`shot: false`).
+
 **Extended, 2026-11-29.** "Training on the road" (`travel`) gets a fifth point: back after a break, Today says clean slate and the first week back is easier on its own ([Fresh starts](fresh-starts.md)), in every language. Coming back from a trip is when it matters most, so it extends that email rather than adding one.
+
+**New, 2026-12-04.** "Send a GIF in chat" (`chat-gifs`): Giphy GIFs (G/PG only) in coach chat and club chat, anyone in the thread ([Trainer mode](trainer-mode.md) "Chat GIFs", [Friends](friends.md)), in every language, without a screenshot (needs a signed-in chat).
+
+**New, 2026-12-04.** "Send a voice message to your coach" (`coach-voice-messages`): hold-to-record voice clips in coach 1:1 chat ([Trainer mode](trainer-mode.md) "Voice messages in coach chat"), in every language, without a screenshot (needs a signed-in chat and the microphone).
+
+**New, 2026-12-04.** "Later sets learn from earlier ones" (`mid-workout-adjust`): later sets of the same exercise adapt from how earlier ones in this workout went, with a why under the target and no extra tap during a set ([Mid-workout set adjustment](mid-workout-adjustment.md)), in every language. Screenshot: regenerate with `ONLY=mid-workout-adjust` after `npm run build:static` (stand-in from set-types until then).
+
 **New, 2026-12-04.** "Your Forge Score, one number to quote" (`forge-score`): Progress's relative-strength number (50 is typical for your size), Bring up for the lagging lift, share, and free muscle bars ([Stats and recovery map](stats-and-recovery-map.md) "Forge Score"), in every language (no screenshot; opens `#/stats/strength`).

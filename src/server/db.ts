@@ -1776,6 +1776,14 @@ const COLUMNS: [table: string, column: string, def: string][] = [
   ["coach_shares", "cycle", "INTEGER NOT NULL DEFAULT 0"],
   // Coach chat stickers (2026-11-15, src/lib/stickers.ts): a message may be one sticker, by id, with empty text.
   ["coach_messages", "sticker", "TEXT"],
+  // Chat GIFs from Giphy (2026-12-04, src/lib/gifs.ts): JSON ChatGif, mutually exclusive with sticker/text.
+  ["coach_messages", "gif", "TEXT"],
+  ["club_messages", "gif", "TEXT"],
+  // Coach voice messages (2026-12-04, voiceMessages.ts): private Blob path; ready=0 stays hidden until finish.
+  ["coach_messages", "voice_path", "TEXT"],
+  ["coach_messages", "voice_secs", "REAL NOT NULL DEFAULT 0"],
+  ["coach_messages", "voice_bytes", "INTEGER NOT NULL DEFAULT 0"],
+  ["coach_messages", "voice_ready", "INTEGER NOT NULL DEFAULT 0"],
   // Moderation (2026-11-14, docs/decisions/moderation.md). `suspended` is 0 (fine), 1 (suspended or banned) or 2
   // (shadow banned); a suspension ends at `suspended_until` (0 for a ban). `boards_off` keeps the lifter off other
   // people's leaderboards. `notice` is what the lifter is told ('', 'warn', 'suspend' or 'ban') and why.
