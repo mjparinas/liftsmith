@@ -49,18 +49,13 @@ export const RELEASES: readonly AppRelease[] = [
     version: "0.51.0",
     day: "2026-12-05",
     headline:
-      "Forge Score: one relative-strength number to quote, with Bring up, share, a Today chip after you train, and an optional Friends profile toggle",
+      "Forge Score: one relative-strength number to quote, with Bring up, share and Friends toggle; and about two hundred Official Plans to browse, like and rank For you",
     changes: [
       { id: "forgeScore", kind: "new", icon: "medal" },
       { id: "forgeFocus", kind: "better", icon: "target" },
       { id: "forgeFriends", kind: "new", icon: "people", unlock: "friends", gate: "adult" },
+      { id: "officialPlans", kind: "new", icon: "layers" },
     ],
-  },
-  {
-    version: "0.50.0",
-    day: "2026-12-05",
-    headline: "Browse about two hundred Liftsmith plans: search, like favourites to the top, and a Best for line on every card",
-    changes: [{ id: "officialPlans", kind: "new", icon: "layers" }],
   },
   {
     version: "0.49.0",
