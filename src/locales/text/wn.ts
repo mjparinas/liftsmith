@@ -212,6 +212,9 @@ export const en = {
   "wn.c.voiceAmy.title": "Amy for the voice coach",
   "wn.c.voiceAmy.body":
     "Pro unlocks Amy, a clear English voice built into the app. Pick Amy or your phone's text-to-speech in Settings › Workout; Amy falls back to the phone voice if she can't load.",
+  "wn.c.aiAssistant.title": "Connect an AI assistant",
+  "wn.c.aiAssistant.body":
+    "Ask your own AI assistant about your workouts, lifts and weekly sets, with the same numbers as the app. It can only read, you choose what it sees, and Settings › Connected apps shows it and disconnects it.",
   "wn.c.checkUpdates.title": "Check for updates in Settings",
   "wn.c.checkUpdates.body": "On Android and iPhone, Settings › Version lets you check for a newer app and install it when one is ready.",
   "wn.c.coachRoles.title": "Tools that match how you coach",
@@ -512,6 +515,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.voiceAmy.title": "Amy para el entrenador por voz",
   "wn.c.voiceAmy.body":
     "Pro desbloquea Amy, una voz inglesa clara incluida en la app. Elige Amy o el texto a voz del teléfono en Ajustes › Entrenamiento; Amy vuelve a la voz del teléfono si no puede cargar.",
+  "wn.c.aiAssistant.title": "Conecta un asistente de IA",
+  "wn.c.aiAssistant.body":
+    "Pregunta a tu propio asistente de IA por tus entrenamientos, ejercicios y series semanales, con los mismos números que la app. Solo puede leer, tú eliges qué ve, y en Ajustes › Apps conectadas lo ves y lo desconectas.",
   "wn.c.checkUpdates.title": "Buscar actualizaciones en Ajustes",
   "wn.c.checkUpdates.body": "En Android e iPhone, Ajustes › Versión te deja buscar una app más nueva e instalarla cuando esté lista.",
   "wn.c.coachRoles.title": "Herramientas según cómo entrenas",
@@ -814,6 +820,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.voiceAmy.title": "Amy pour le coach vocal",
   "wn.c.voiceAmy.body":
     "Pro débloque Amy, une voix anglaise claire intégrée à l’app. Choisissez Amy ou la synthèse du téléphone dans Réglages › Entraînement ; Amy revient à la voix du téléphone si elle ne charge pas.",
+  "wn.c.aiAssistant.title": "Connecter un assistant IA",
+  "wn.c.aiAssistant.body":
+    "Interrogez votre propre assistant IA sur vos séances, vos exercices et vos séries de la semaine, avec les mêmes chiffres que l’app. Il peut seulement lire, vous choisissez ce qu’il voit, et Réglages › Apps connectées l’affiche et le déconnecte.",
   "wn.c.checkUpdates.title": "Chercher les mises à jour dans Réglages",
   "wn.c.checkUpdates.body":
     "Sur Android et iPhone, Réglages › Version permet de chercher une app plus récente et de l'installer quand elle est prête.",
@@ -1113,6 +1122,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.voiceAmy.title": "Amy für den Sprachcoach",
   "wn.c.voiceAmy.body":
     "Pro schaltet Amy frei, eine klare englische Stimme in der App. Wähle Amy oder die Telefon-Sprachausgabe unter Einstellungen › Training; Amy fällt auf die Telefonstimme zurück, wenn sie nicht lädt.",
+  "wn.c.aiAssistant.title": "KI-Assistenten verbinden",
+  "wn.c.aiAssistant.body":
+    "Frag deinen eigenen KI-Assistenten nach deinen Trainings, Übungen und Wochensätzen, mit denselben Zahlen wie die App. Er kann nur lesen, du bestimmst, was er sieht, und unter Einstellungen › Verbundene Apps siehst und trennst du ihn.",
   "wn.c.checkUpdates.title": "In den Einstellungen nach Updates suchen",
   "wn.c.checkUpdates.body":
     "Auf Android und iPhone kannst du unter Einstellungen › Version nach einer neueren App suchen und sie installieren, wenn eine bereit ist.",
@@ -1411,6 +1423,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.voiceAmy.title": "Amy per il coach vocale",
   "wn.c.voiceAmy.body":
     "Pro sblocca Amy, una voce inglese chiara inclusa nell’app. Scegli Amy o la sintesi del telefono in Impostazioni › Allenamento; Amy torna alla voce del telefono se non si carica.",
+  "wn.c.aiAssistant.title": "Collega un assistente IA",
+  "wn.c.aiAssistant.body":
+    "Chiedi al tuo assistente IA dei tuoi allenamenti, esercizi e serie della settimana, con gli stessi numeri dell’app. Può solo leggere, scegli tu cosa vede, e in Impostazioni › App collegate lo vedi e lo scolleghi.",
   "wn.c.checkUpdates.title": "Cerca aggiornamenti in Impostazioni",
   "wn.c.checkUpdates.body":
     "Su Android e iPhone, Impostazioni › Versione ti permette di cercare un'app più recente e installarla quando è pronta.",
@@ -1699,6 +1714,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.voiceAmy.title": "音声コーチのAmy",
   "wn.c.voiceAmy.body":
     "ProでAmyが使えます。アプリ内蔵の明瞭な英語ボイスです。設定 › ワークアウトでAmyか端末の音声を選べ、Amyが使えないときは端末の声に戻ります。",
+  "wn.c.aiAssistant.title": "AIアシスタントと連携",
+  "wn.c.aiAssistant.body":
+    "自分のAIアシスタントに、ワークアウトや種目、今週のセット数をアプリと同じ数字で質問できます。読み取り専用で、見せる内容はあなたが選べます。設定 › 連携アプリで確認と連携解除ができます。",
   "wn.c.checkUpdates.title": "設定でアップデートを確認",
   "wn.c.checkUpdates.body": "AndroidとiPhoneでは、設定 › バージョンから新しいアプリを確認し、準備ができたらインストールできます。",
   "wn.c.coachRoles.title": "役割に合うツール",
@@ -1990,6 +2008,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.voiceAmy.title": "Amy no coach por voz",
   "wn.c.voiceAmy.body":
     "O Pro liberta a Amy, uma voz inglesa clara na app. Escolha Amy ou a síntese do telemóvel em Definições › Treino; a Amy volta à voz do telemóvel se não carregar.",
+  "wn.c.aiAssistant.title": "Conecte um assistente de IA",
+  "wn.c.aiAssistant.body":
+    "Pergunte ao seu próprio assistente de IA sobre seus treinos, exercícios e séries da semana, com os mesmos números do app. Ele só pode ler, você escolhe o que ele vê, e em Ajustes › Apps conectados você o vê e desconecta.",
   "wn.c.checkUpdates.title": "Verificar atualizações em Ajustes",
   "wn.c.checkUpdates.body":
     "No Android e no iPhone, Ajustes › Versão deixa você procurar um app mais novo e instalá-lo quando estiver pronto.",
@@ -2270,6 +2291,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.voiceAmy.title": "음성 코치 Amy",
   "wn.c.voiceAmy.body":
     "Pro로 Amy를 쓸 수 있어요. 앱에 들어 있는 또렷한 영어 음성이에요. 설정 › 운동에서 Amy 또는 휴대폰 음성을 고르고, Amy를 쓸 수 없으면 휴대폰 음성으로 돌아가요.",
+  "wn.c.aiAssistant.title": "AI 어시스턴트 연결",
+  "wn.c.aiAssistant.body":
+    "내 AI 어시스턴트에게 운동, 종목, 이번 주 세트 수를 앱과 같은 숫자로 물어보세요. 읽기만 할 수 있고 무엇을 볼지는 직접 정하며, 설정 › 연결된 앱에서 확인하고 연결을 끊을 수 있어요.",
   "wn.c.checkUpdates.title": "설정에서 업데이트 확인",
   "wn.c.checkUpdates.body": "Android와 iPhone에서는 설정 › 버전에서 새 앱이 있는지 확인하고, 준비되면 설치할 수 있어요.",
   "wn.c.coachRoles.title": "코칭 방식에 맞는 도구",
@@ -2558,6 +2582,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.voiceAmy.title": "Amy w trenerze głosowym",
   "wn.c.voiceAmy.body":
     "Pro odblokowuje Amy, wyraźny angielski głos w aplikacji. Wybierz Amy lub syntezę telefonu w Ustawieniach › Trening; Amy wraca do głosu telefonu, gdy nie załaduje się.",
+  "wn.c.aiAssistant.title": "Połącz asystenta AI",
+  "wn.c.aiAssistant.body":
+    "Pytaj własnego asystenta AI o treningi, ćwiczenia i serie w tym tygodniu, na tych samych liczbach co aplikacja. Może tylko czytać, ty wybierasz, co widzi, a w Ustawieniach › Połączone aplikacje widzisz go i odłączasz.",
   "wn.c.checkUpdates.title": "Sprawdzanie aktualizacji w Ustawieniach",
   "wn.c.checkUpdates.body":
     "Na Androidzie i iPhonie w Ustawienia › Wersja możesz sprawdzić nowszą aplikację i zainstalować ją, gdy będzie gotowa.",
@@ -2851,6 +2878,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.voiceAmy.title": "Sesli koç için Amy",
   "wn.c.voiceAmy.body":
     "Pro, uygulamaya gömülü net İngilizce ses Amy’yi açar. Ayarlar › Antrenman’da Amy veya telefon metin okumayı seç; Amy yüklenemezse telefon sesine döner.",
+  "wn.c.aiAssistant.title": "Yapay zekâ asistanı bağla",
+  "wn.c.aiAssistant.body":
+    "Kendi yapay zekâ asistanına antrenmanlarını, hareketlerini ve haftalık setlerini uygulamayla aynı sayılarla sor. Yalnızca okuyabilir, neyi göreceğini sen seçersin; Ayarlar › Bağlı uygulamalar’da onu görür ve bağlantısını kesersin.",
   "wn.c.checkUpdates.title": "Ayarlar'da güncelleme denetle",
   "wn.c.checkUpdates.body":
     "Android ve iPhone'da Ayarlar › Sürüm, daha yeni bir uygulama olup olmadığını denetlemeni ve hazır olduğunda yüklemeni sağlar.",

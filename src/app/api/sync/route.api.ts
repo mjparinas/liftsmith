@@ -3,6 +3,7 @@
 import { linkInstall } from "@/server/access";
 import { preflight, readJson, reply, signedIn } from "@/server/accountHttp";
 import { accountAccess } from "@/server/accounts";
+import { hasLink } from "@/server/assistantAuth";
 import { alertPain, alertTrained } from "@/server/coach";
 import { rateLimit } from "@/server/db";
 import { settleReferral } from "@/server/earnedPro";
@@ -38,7 +39,16 @@ export async function POST(req: Request) {
     if (c.body.events.some((e) => (e as { type?: unknown }).type === "pain"))
       await alertPain(s.accountId, c.body.events as { type?: unknown; at?: unknown; score?: unknown }[]).catch(() => undefined);
     const a = await accountAccess(s.accountId);
-    return reply(req, 200, { ...out, pro: a.pro, proVia: a.proVia, sub: a.sub, ...(a.staff ? { staff: true } : {}) });
+    // An AI assistant is connected (assistantAuth.ts): the app then sends today's plan (assistantPlan.ts).
+    const assistant = await hasLink(s.accountId).catch(() => false);
+    return reply(req, 200, {
+      ...out,
+      pro: a.pro,
+      proVia: a.proVia,
+      sub: a.sub,
+      ...(a.staff ? { staff: true } : {}),
+      ...(assistant ? { assistant: true } : {}),
+    });
   } catch (e) {
     // The client shows its own "storage full" line for this error (account.syncFull).
     if (e instanceof SyncFull) return reply(req, 413, { error: "full" });

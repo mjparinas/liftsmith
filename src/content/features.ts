@@ -1268,6 +1268,15 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         added: "2026-11-10",
       },
       {
+        id: "ai-assistant",
+        name: "Connect an AI assistant",
+        body: "Connect Claude or another AI assistant to your account and ask it about your training: how your bench went this month, today's workout and why, which muscles are short of sets this week. It can only read, never change anything, and it gets the same numbers as the app. You choose whether it also sees body fat, recovery or injuries, and disconnect it any time in Settings › Connected apps.",
+        tier: "pro",
+        pro: "assistantLink",
+        note: "You add Liftsmith in your assistant and allow it on the Liftsmith website. Needs an account; not for lifters under 18.",
+        added: "2026-12-04",
+      },
+      {
         id: "health-save",
         name: "Workouts saved to your health app",
         body: "Each finished workout is saved to Health Connect or Apple Health as a strength workout, with calories and heart rate.",
@@ -1851,6 +1860,21 @@ export const CONNECTION_GROUPS: ConnectionGroup[] = [
         ios: "yes",
         web: "yes",
         tier: "lab",
+      },
+    ],
+  },
+  {
+    id: "ai",
+    title: "AI assistants",
+    rows: [
+      {
+        id: "claude",
+        name: "Claude (web, desktop and mobile)",
+        does: "Reads your training to answer your questions about it; read-only, and you choose what it sees",
+        android: "yes",
+        ios: "yes",
+        web: "yes",
+        tier: "pro",
       },
     ],
   },

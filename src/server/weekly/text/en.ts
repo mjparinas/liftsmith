@@ -1298,4 +1298,16 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
   },
+  "ai-assistant": {
+    title: "Ask your AI assistant about your training",
+    intro:
+      "Connect your own AI assistant to your Liftsmith account, and it can answer questions about your workouts with the same numbers as the app.",
+    points: [
+      "Ask how a lift has gone this month, what today's workout is and why, or which muscles are short of sets this week.",
+      "It can only read. Nothing it does changes your workouts, your plan or your settings.",
+      "You choose what it sees: your training by default, and body fat, recovery or injuries only if you switch them on. Cycle logs, photos, food and messages are never shared.",
+      "Add Liftsmith in your assistant, sign in and tap Allow. Settings › Connected apps lists each assistant with when it last read, and Disconnect ends it.",
+    ],
+    dyk: "Your assistant can also explain a coach's note or a deload in more detail, using your own numbers.",
+  },
 };

@@ -104,6 +104,9 @@ const nextConfig: NextConfig = {
           { source: "/community/roadmap/", destination: "/api/community/page/?view=roadmap" },
           { source: "/community/changelog/", destination: "/api/community/page/?view=changelog" },
           { source: "/community/:p/", destination: "/api/community/page/?p=:p" },
+          // How an AI assistant learns to sign in to the MCP endpoint (src/server/assistantAuth.ts, docs/decisions/ai-assistant.md).
+          { source: "/.well-known/oauth-protected-resource/:path*", destination: "/api/assistant/meta/?doc=resource" },
+          { source: "/.well-known/oauth-authorization-server/:path*", destination: "/api/assistant/meta/?doc=server" },
         ],
       }),
   // Security headers on every response from the website (AGENTS.md "Security"). Not in the static export.

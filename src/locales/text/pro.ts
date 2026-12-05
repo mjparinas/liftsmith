@@ -108,6 +108,9 @@ export const en = {
   "pro.ft.voiceAmy": "Amy voice coach",
   "pro.fb.voiceAmy":
     "A clear English voice built into the app for spoken cues between sets. Your phone's text-to-speech stays free, and Amy falls back to it if anything goes wrong.",
+  "pro.ft.assistantLink": "Connect an AI assistant",
+  "pro.fb.assistantLink":
+    "Ask your own AI assistant about your workouts, lifts and weekly sets. It can only read, never changes anything, and you choose what it sees.",
   "pro.status.school":
     "Pro comes with your account because you coach a high school team with a confirmed school address. There is nothing to buy or manage.",
   "pro.status.team": "Pro comes with your account because you're on a high school team. There is nothing to buy or manage.",
@@ -224,6 +227,9 @@ export const es: Partial<Record<Key, Message>> = {
   "pro.ft.voiceAmy": "Amy como voz del entrenador",
   "pro.fb.voiceAmy":
     "Una voz inglesa clara incluida en la app para las indicaciones entre series. El texto a voz del teléfono sigue siendo gratis, y Amy vuelve a él si algo falla.",
+  "pro.ft.assistantLink": "Conecta un asistente de IA",
+  "pro.fb.assistantLink":
+    "Pregunta a tu propio asistente de IA por tus entrenamientos, ejercicios y series de la semana. Solo puede leer, nunca cambia nada, y tú eliges qué ve.",
   "pro.status.school":
     "Pro viene con tu cuenta porque entrenas a un equipo de secundaria con una dirección escolar confirmada. No hay nada que comprar ni gestionar.",
   "pro.status.team": "Pro viene con tu cuenta porque estás en un equipo de secundaria. No hay nada que comprar ni gestionar.",
@@ -343,6 +349,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "pro.ft.voiceAmy": "Voix Amy pour le coach",
   "pro.fb.voiceAmy":
     "Une voix anglaise claire intégrée à l’app pour les indications entre les séries. La synthèse du téléphone reste gratuite, et Amy y revient si quelque chose échoue.",
+  "pro.ft.assistantLink": "Connecter un assistant IA",
+  "pro.fb.assistantLink":
+    "Interrogez votre propre assistant IA sur vos séances, vos exercices et vos séries de la semaine. Il peut seulement lire, ne modifie jamais rien, et vous choisissez ce qu’il voit.",
   "pro.status.school":
     "Pro est inclus avec votre compte parce que vous entraînez une équipe d’école secondaire avec une adresse scolaire confirmée. Il n’y a rien à acheter ni à gérer.",
   "pro.status.team":
@@ -459,6 +468,9 @@ export const de: Partial<Record<Key, Message>> = {
   "pro.ft.voiceAmy": "Amy als Sprachcoach",
   "pro.fb.voiceAmy":
     "Eine klare englische Stimme in der App für Ansagen zwischen den Sätzen. Die Telefon-Sprachausgabe bleibt kostenlos, und Amy fällt darauf zurück, wenn etwas schiefgeht.",
+  "pro.ft.assistantLink": "KI-Assistenten verbinden",
+  "pro.fb.assistantLink":
+    "Frag deinen eigenen KI-Assistenten nach deinen Trainings, Übungen und Wochensätzen. Er kann nur lesen, ändert nie etwas, und du bestimmst, was er sieht.",
   "pro.status.school":
     "Pro ist in deinem Konto enthalten, weil du ein Schulteam mit bestätigter Schuladresse trainierst. Du musst nichts kaufen oder verwalten.",
   "pro.status.team": "Pro ist in deinem Konto enthalten, weil du in einem Schulteam bist. Du musst nichts kaufen oder verwalten.",
@@ -573,6 +585,9 @@ export const it: Partial<Record<Key, Message>> = {
   "pro.ft.voiceAmy": "Voce Amy per il coach",
   "pro.fb.voiceAmy":
     "Una voce inglese chiara inclusa nell’app per i suggerimenti tra le serie. La sintesi del telefono resta gratis, e Amy ci torna se qualcosa non va.",
+  "pro.ft.assistantLink": "Collega un assistente IA",
+  "pro.fb.assistantLink":
+    "Chiedi al tuo assistente IA dei tuoi allenamenti, degli esercizi e delle serie della settimana. Può solo leggere, non cambia mai nulla, e scegli tu cosa vede.",
   "pro.status.school":
     "Pro è incluso nel tuo account perché alleni una squadra delle superiori con un indirizzo scolastico confermato. Non c’è nulla da comprare o gestire.",
   "pro.status.team": "Pro è incluso nel tuo account perché fai parte di una squadra delle superiori. Non c’è nulla da comprare o gestire.",
@@ -685,6 +700,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "pro.ft.voiceAmy": "Amyボイスコーチ",
   "pro.fb.voiceAmy":
     "セット間の音声ガイド用にアプリへ内蔵した明瞭な英語ボイス。端末の音声読み上げは無料のまま、Amyが使えないときはそちらに戻ります。",
+  "pro.ft.assistantLink": "AIアシスタントと連携",
+  "pro.fb.assistantLink":
+    "自分のAIアシスタントに、ワークアウトや種目、今週のセット数について質問できます。読み取り専用で何も変更せず、見せる内容はあなたが選べます。",
   "pro.status.school": "学校のアドレスを確認した高校のコーチなので、アカウントに Pro が含まれます。購入や管理は不要です。",
   "pro.status.team": "高校のチームに参加しているので、アカウントに Pro が含まれます。購入や管理は不要です。",
 };
@@ -797,6 +815,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "pro.ft.voiceAmy": "Voz Amy no coach",
   "pro.fb.voiceAmy":
     "Uma voz inglesa clara na app para as indicações entre séries. A síntese do telemóvel continua grátis, e a Amy volta a ela se algo falhar.",
+  "pro.ft.assistantLink": "Conecte um assistente de IA",
+  "pro.fb.assistantLink":
+    "Pergunte ao seu próprio assistente de IA sobre seus treinos, exercícios e séries da semana. Ele só pode ler, nunca muda nada, e você escolhe o que ele vê.",
   "pro.status.school":
     "O Pro vem com a sua conta porque você treina uma equipe de ensino médio com um endereço escolar confirmado. Não há nada para comprar ou gerenciar.",
   "pro.status.team":
@@ -905,6 +926,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "pro.ft.voiceAmy": "Amy 음성 코치",
   "pro.fb.voiceAmy":
     "세트 사이 안내를 위한 앱 내장 또렷한 영어 음성. 휴대폰 음성은 무료로 그대로이고, Amy를 쓸 수 없으면 그쪽으로 돌아갑니다.",
+  "pro.ft.assistantLink": "AI 어시스턴트 연결",
+  "pro.fb.assistantLink":
+    "내 AI 어시스턴트에게 운동, 종목, 이번 주 세트 수를 물어보세요. 읽기만 할 수 있고 아무것도 바꾸지 않으며, 무엇을 볼지는 직접 정해요.",
   "pro.status.school": "확인된 학교 주소로 고등학교 팀을 코칭하고 있어서 Pro가 계정에 포함돼 있어요. 구매하거나 관리할 건 없어요.",
   "pro.status.team": "고등학교 팀 소속이라 Pro가 계정에 포함돼 있어요. 구매하거나 관리할 건 없어요.",
 };
@@ -1017,6 +1041,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "pro.ft.voiceAmy": "Amy sesli koç",
   "pro.fb.voiceAmy":
     "Setler arasındaki ipuçları için uygulamaya gömülü net bir İngilizce ses. Telefon metin okuma ücretsiz kalır; Amy yüklenemezse ona döner.",
+  "pro.ft.assistantLink": "Yapay zekâ asistanı bağla",
+  "pro.fb.assistantLink":
+    "Kendi yapay zekâ asistanına antrenmanlarını, hareketlerini ve haftalık setlerini sor. Yalnızca okuyabilir, hiçbir şeyi değiştirmez; neyi göreceğini sen seçersin.",
   "pro.status.school":
     "Onaylanmış bir okul adresiyle bir lise takımına koçluk yaptığın için Pro hesabınla birlikte gelir. Satın alacak ya da yönetecek bir şey yok.",
   "pro.status.team": "Bir lise takımında olduğun için Pro hesabınla birlikte gelir. Satın alacak ya da yönetecek bir şey yok.",
@@ -1131,6 +1158,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "pro.ft.voiceAmy": "Głos Amy w trenerze",
   "pro.fb.voiceAmy":
     "Wyraźny angielski głos w aplikacji do podpowiedzi między seriami. Synteza telefonu zostaje darmowa, a Amy wraca do niej, gdy coś pójdzie nie tak.",
+  "pro.ft.assistantLink": "Połącz asystenta AI",
+  "pro.fb.assistantLink":
+    "Pytaj własnego asystenta AI o treningi, ćwiczenia i serie w tym tygodniu. Może tylko czytać, niczego nie zmienia, a ty wybierasz, co widzi.",
   "pro.status.school":
     "Pro masz w ramach konta, bo trenujesz szkolną drużynę z potwierdzonym adresem szkoły. Nie musisz niczego kupować ani niczym zarządzać.",
   "pro.status.team": "Pro masz w ramach konta, bo jesteś w szkolnej drużynie. Nie musisz niczego kupować ani niczym zarządzać.",

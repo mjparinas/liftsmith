@@ -59,6 +59,10 @@ Part of the decision record. [AGENTS.md](../../AGENTS.md) has the rules that app
 
 Sonos uses the same server flow (provider `sonos`, `SONOS_CLIENT_ID` / `SONOS_CLIENT_SECRET`, scope `playback-control-all`, Basic auth on the token call like Polar, no revoke) but sends commands rather than data. Its card shows only while the `labSonos` lab is on. Everything else is in [Sonos](sonos.md).
 
+## AI assistants (2026-12-04)
+
+- **Connect an AI assistant** (Pro, `assistantLink`; Melvin approved it 2026-12-04): Settings › Connected apps › **AI assistants** lists every assistant the lifter has connected, with what it can read and when it last read, and a Disconnect button. The connection runs the other way from the services above: the lifter adds Liftsmith in their assistant (Claude first, through a custom connector; any assistant that supports MCP with OAuth client ID metadata documents), signs in on our website and taps Allow, and the assistant then reads their training through our **read-only** MCP server at `/api/mcp/`. Nothing it does writes to the account. Needs an account and Pro (losing Pro pauses it, link kept), never offered to under-18s, up to five per account, and its own admin kill switch (flag `assistantLink`). What it can read by default, the three opt-ins, what is never shared, tokens, rate limits and why are in [AI assistant](ai-assistant.md).
+
 ## Keys Melvin creates (set in Vercel, Production and Preview)
 
 Checklist (also on [Open items](open-items.md) and [Growth](growth.md) "Still for Melvin"). Oura is done. The rest are still to create.

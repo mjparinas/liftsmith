@@ -768,6 +768,11 @@ export const tr: FeaturesText = {
       name: "Fitness servisi bağlantıları",
       body: "Oura, ücretsiz bir hesapla uyku, HRV, dinlenik nabız ve adımları gönderir. Strava, WHOOP, Withings, Polar ve Concept2'yi inceliyoruz.",
     },
+    "ai-assistant": {
+      name: "Yapay zekâ asistanı bağla",
+      body: "Claude'u ya da başka bir yapay zekâ asistanını hesabına bağla ve antrenmanını sor: bu ay bench press'in nasıl gitti, bugünkü antrenman ve nedeni, bu hafta hangi kasların seti eksik. Yalnızca okuyabilir, hiçbir şeyi değiştirmez ve uygulamayla aynı sayıları alır. Vücut yağını, toparlanmayı ya da sakatlıkları da görüp görmeyeceğini sen seçersin; bağlantıyı istediğin zaman Ayarlar › Bağlı uygulamalar'dan kesersin.",
+      note: "Liftsmith'i asistanına ekler, Liftsmith web sitesinde izin verirsin. Hesap gerekir; 18 yaşından küçükler için değil.",
+    },
     "health-save": {
       name: "Antrenmanlar sağlık uygulamana kaydedilir",
       body: "Biten her antrenman Health Connect'e ya da Apple Sağlık'a kalori ve nabızla birlikte kuvvet antrenmanı olarak kaydedilir.",
@@ -935,6 +940,7 @@ export const tr: FeaturesText = {
     bluetooth: "Bluetooth cihazlar (Laboratuvar)",
     services: "Fitness servisleri (ücretsiz hesap gerekir)",
     music: "Müzik ve hoparlörler",
+    ai: "Yapay zekâ asistanları",
     other: "Takvimler ve diğer uygulamalar",
   },
   connections: {
@@ -1030,6 +1036,10 @@ export const tr: FeaturesText = {
       name: "Strong, Hevy, Fitbod, StrongLifts, JEFIT, FitNotes",
       does: "Antrenman geçmişin onların dışa aktarma dosyasından içe aktarılır",
       link: "Nasıl geçilir",
+    },
+    claude: {
+      name: "Claude (web, masaüstü ve mobil)",
+      does: "Sorularını yanıtlamak için antrenmanını okur; yalnızca okur ve neyi göreceğini sen seçersin",
     },
   },
 };

@@ -1632,6 +1632,77 @@ const SCHEMA = [
   "CREATE INDEX IF NOT EXISTS pins_exercise ON pins (exercise)",
   "CREATE INDEX IF NOT EXISTS pins_posted ON pins (posted_at)",
   "CREATE INDEX IF NOT EXISTS pins_updated ON pins (status, updated_at)",
+  // An AI assistant reading the lifter's training through MCP (assistantAuth.ts, docs/decisions/ai-assistant.md).
+  // Sign-in requests waiting for the lifter's Allow, about ten minutes each; the id is in the consent screen's address.
+  `CREATE TABLE IF NOT EXISTS assistant_requests (
+    id TEXT PRIMARY KEY,
+    client_id TEXT NOT NULL,
+    client_name TEXT NOT NULL,
+    redirect_uri TEXT NOT NULL,
+    state TEXT NOT NULL,
+    challenge TEXT NOT NULL,
+    resource TEXT NOT NULL,
+    expires_at INTEGER NOT NULL,
+    used_at INTEGER
+  )`,
+  "CREATE INDEX IF NOT EXISTS assistant_requests_expiry ON assistant_requests (expires_at)",
+  // One row per account and assistant: its name, what it may read (space-separated scopes) and when it last read.
+  `CREATE TABLE IF NOT EXISTS assistant_links (
+    id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL,
+    client_id TEXT NOT NULL,
+    name TEXT NOT NULL,
+    host TEXT NOT NULL,
+    scopes TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    last_used INTEGER,
+    UNIQUE (account_id, client_id)
+  )`,
+  "CREATE INDEX IF NOT EXISTS assistant_links_account ON assistant_links (account_id)",
+  // One-use authorization codes, a few minutes each. Only hashes are stored.
+  `CREATE TABLE IF NOT EXISTS assistant_codes (
+    code_hash TEXT PRIMARY KEY,
+    link_id TEXT NOT NULL,
+    client_id TEXT NOT NULL,
+    redirect_uri TEXT NOT NULL,
+    challenge TEXT NOT NULL,
+    resource TEXT NOT NULL,
+    expires_at INTEGER NOT NULL,
+    used_at INTEGER
+  )`,
+  "CREATE INDEX IF NOT EXISTS assistant_codes_link ON assistant_codes (link_id)",
+  "CREATE INDEX IF NOT EXISTS assistant_codes_expiry ON assistant_codes (expires_at)",
+  // Access (an hour) and refresh (60 days, rotated) tokens. Only hashes are stored; a used refresh token stays until it
+  // expires, so presenting it again is seen as theft and ends the link.
+  `CREATE TABLE IF NOT EXISTS assistant_tokens (
+    token_hash TEXT PRIMARY KEY,
+    link_id TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    resource TEXT NOT NULL,
+    expires_at INTEGER NOT NULL,
+    used_at INTEGER
+  )`,
+  "CREATE INDEX IF NOT EXISTS assistant_tokens_link ON assistant_tokens (link_id)",
+  // The derived summary an assistant reads (assistantSnapshot.ts), per account and set of scopes, rebuilt when new events
+  // arrived and at most every ten minutes, so a chat's questions don't each re-read every workout.
+  `CREATE TABLE IF NOT EXISTS assistant_snapshots (
+    account_id TEXT NOT NULL,
+    scopes TEXT NOT NULL,
+    seq INTEGER NOT NULL,
+    built_at INTEGER NOT NULL,
+    body TEXT NOT NULL,
+    PRIMARY KEY (account_id, scopes)
+  )`,
+  // Today's plan as the phone built it, and the lifter's time zone, kept only while an assistant is connected.
+  `CREATE TABLE IF NOT EXISTS assistant_plans (
+    account_id TEXT PRIMARY KEY,
+    tz TEXT NOT NULL DEFAULT '',
+    day TEXT NOT NULL DEFAULT '',
+    body TEXT,
+    updated_at INTEGER NOT NULL
+  )`,
+  // An account's events by time (assistantData.ts pages workouts by date, and reads a span of days).
+  "CREATE INDEX IF NOT EXISTS sync_events_account_at ON sync_events (account_id, at)",
 ];
 
 /**

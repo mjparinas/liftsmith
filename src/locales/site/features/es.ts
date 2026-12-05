@@ -702,6 +702,11 @@ export const es: FeaturesText = {
       name: "Conexiones con servicios de fitness",
       body: "Oura envía sueño, VFC, pulso en reposo y pasos, con una cuenta gratuita. Estamos estudiando Strava, Garmin Connect, WHOOP, Withings, Polar y Concept2.",
     },
+    "ai-assistant": {
+      name: "Conecta un asistente de IA",
+      body: "Conecta Claude u otro asistente de IA a tu cuenta y pregúntale por tu entrenamiento: cómo te fue el press de banca este mes, el entrenamiento de hoy y por qué, qué músculos van cortos de series esta semana. Solo puede leer, nunca cambia nada, y recibe los mismos números que la app. Tú eliges si también ve la grasa corporal, la recuperación o las lesiones, y lo desconectas cuando quieras en Ajustes › Apps conectadas.",
+      note: "Añades Liftsmith en tu asistente y le das permiso en la web de Liftsmith. Necesita una cuenta; no es para menores de 18.",
+    },
     "health-save": {
       name: "Entrenamientos guardados en tu app de salud",
       body: "Cada entrenamiento terminado se guarda en Health Connect o Apple Salud como entrenamiento de fuerza, con calorías y pulso.",
@@ -874,6 +879,7 @@ export const es: FeaturesText = {
     bluetooth: "Equipos Bluetooth (Labs)",
     services: "Servicios de fitness (necesitan una cuenta gratuita)",
     music: "Música y altavoces",
+    ai: "Asistentes de IA",
     other: "Calendarios y otras apps",
   },
   connections: {
@@ -926,5 +932,9 @@ export const es: FeaturesText = {
     },
     ics: { name: "Cualquier calendario (archivo .ics)", does: "Días de entrenamiento como archivo de calendario" },
     import: { does: "Tu historial de entrenamientos importado desde su archivo de exportación", link: "Cómo cambiarte" },
+    claude: {
+      name: "Claude (web, escritorio y móvil)",
+      does: "Lee tu entrenamiento para responder a tus preguntas; solo lectura, y tú eliges qué ve",
+    },
   },
 };

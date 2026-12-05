@@ -1274,4 +1274,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
   },
+  "ai-assistant": {
+    title: "AI 어시스턴트에게 운동을 물어보세요",
+    intro: "내 AI 어시스턴트를 Liftsmith 계정에 연결하면, 앱과 같은 숫자로 운동에 관한 질문에 답해 줘요.",
+    points: [
+      "이번 달 종목은 어땠는지, 오늘 운동은 무엇이고 왜인지, 이번 주 세트가 부족한 근육은 어디인지 물어보세요.",
+      "읽기만 할 수 있어요. 어시스턴트가 무엇을 해도 운동, 계획, 설정은 바뀌지 않아요.",
+      "무엇을 볼지는 직접 정해요. 기본은 운동 기록이고, 체지방, 회복, 부상은 켰을 때만 보여 줘요. 생리 주기 기록, 사진, 식단, 메시지는 절대 공유되지 않아요.",
+      "어시스턴트에서 Liftsmith를 추가하고 로그인한 뒤 허용을 누르세요. 설정 › 연결된 앱에서 어시스턴트마다 마지막으로 읽은 때를 보고, 연결 해제로 끝낼 수 있어요.",
+    ],
+    dyk: "코치 노트나 디로드도 내 숫자로 어시스턴트가 더 자세히 설명해 줄 수 있어요.",
+  },
 };

@@ -1286,4 +1286,16 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
   },
+  "ai-assistant": {
+    title: "Frag deinen KI-Assistenten nach deinem Training",
+    intro:
+      "Verbinde deinen eigenen KI-Assistenten mit deinem Liftsmith-Konto, und er beantwortet Fragen zu deinen Trainings mit denselben Zahlen wie die App.",
+    points: [
+      "Frag, wie eine Übung diesen Monat lief, was das heutige Training ist und warum, oder welchen Muskeln diese Woche Sätze fehlen.",
+      "Er kann nur lesen. Nichts, was er tut, ändert deine Trainings, deinen Plan oder deine Einstellungen.",
+      "Du bestimmst, was er sieht: standardmäßig dein Training, und Körperfett, Erholung oder Verletzungen nur, wenn du sie einschaltest. Zyklusdaten, Fotos, Ernährung und Nachrichten werden nie geteilt.",
+      "Füge Liftsmith in deinem Assistenten hinzu, melde dich an und tippe auf Erlauben. Einstellungen › Verbundene Apps zeigt jeden Assistenten und wann er zuletzt gelesen hat, und Trennen beendet die Verbindung.",
+    ],
+    dyk: "Dein Assistent kann dir auch eine Coach-Notiz oder eine Deload-Woche genauer erklären, mit deinen eigenen Zahlen.",
+  },
 };

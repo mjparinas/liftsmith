@@ -707,6 +707,11 @@ export const fr: FeaturesText = {
       name: "Connexions aux services de fitness",
       body: "Oura envoie sommeil, VFC, pouls au repos et pas, via un compte gratuit. Nous étudions Strava, Garmin Connect, WHOOP, Withings, Polar et Concept2.",
     },
+    "ai-assistant": {
+      name: "Connecter un assistant IA",
+      body: "Connectez Claude ou un autre assistant IA à votre compte et posez-lui des questions sur votre entraînement : comment a évolué votre développé couché ce mois-ci, la séance du jour et pourquoi, quels muscles manquent de séries cette semaine. Il peut seulement lire, ne modifie jamais rien, et reçoit les mêmes chiffres que l’appli. Vous choisissez s’il voit aussi la masse grasse, la récupération ou les blessures, et vous le déconnectez quand vous voulez dans Réglages › Apps connectées.",
+      note: "Vous ajoutez Liftsmith dans votre assistant et l’autorisez sur le site de Liftsmith. Nécessite un compte ; pas pour les moins de 18 ans.",
+    },
     "health-save": {
       name: "Séances enregistrées dans votre appli santé",
       body: "Chaque séance terminée est enregistrée dans Health Connect ou Apple Santé comme séance de musculation, avec les calories et le pouls.",
@@ -879,6 +884,7 @@ export const fr: FeaturesText = {
     bluetooth: "Matériel Bluetooth (Labs)",
     services: "Services de fitness (compte gratuit requis)",
     music: "Musique et enceintes",
+    ai: "Assistants IA",
     other: "Calendriers et autres applis",
   },
   connections: {
@@ -931,5 +937,9 @@ export const fr: FeaturesText = {
     },
     ics: { name: "N’importe quel calendrier (fichier .ics)", does: "Jours d’entraînement en fichier de calendrier" },
     import: { does: "Votre historique de séances importé depuis leur fichier d’export", link: "Comment changer d’appli" },
+    claude: {
+      name: "Claude (web, ordinateur et mobile)",
+      does: "Lit votre entraînement pour répondre à vos questions ; en lecture seule, et vous choisissez ce qu’il voit",
+    },
   },
 };

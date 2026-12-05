@@ -56,6 +56,7 @@ import type { MessageKey } from "@/locales/en";
 
 import { Account } from "./Account";
 import { Achievements, useGame } from "./Achievements";
+import { AssistantConsent } from "./AssistantConsent";
 import { ChatDock } from "./ChatDock";
 import { CheckinToasts } from "./CheckinToasts";
 import { CoachProgramScreen } from "./CoachProgram";
@@ -515,6 +516,15 @@ export function App() {
   }, [placeId]);
 
   if (!ready || langWaiting) return <TodaySkeleton />;
+  // An AI assistant's sign-in lands here from the browser, often one that has never run the app: the lifter signs in
+  // to their account on this screen, without setting up the app first (docs/decisions/ai-assistant.md).
+  if (!profile.onboarded && route === "assistant")
+    return (
+      <main className="aurora safe-top mx-auto max-w-lg px-5 pb-10">
+        <AssistantConsent id={arg} />
+        <Toaster />
+      </main>
+    );
   if (!profile.onboarded) return <Onboarding />;
 
   const screens: Record<Route, ReactNode> = {
@@ -562,6 +572,7 @@ export function App() {
     plans: <OfficialPlans key={arg ?? ""} arg={arg} />,
     teamsession: <TeamSession key={arg ?? ""} arg={arg} />,
     challenge: <ThirtyDayScreen key={arg ?? ""} arg={arg} />,
+    assistant: <AssistantConsent key={arg ?? ""} id={arg} />,
   };
   const screen = screens[route];
   const showNav = !FULL_SCREEN.has(route);

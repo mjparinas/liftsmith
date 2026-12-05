@@ -592,6 +592,48 @@ const CASES: { name: string; sql: string; uses: string[]; noScan: string[] }[] =
     uses: ["USING COVERING INDEX pins_"],
     noScan: ["pins"],
   },
+  {
+    name: "AI assistant: an account's events in a span of time (assistantData.ts eventsBetween)",
+    sql: "SELECT body FROM sync_events WHERE account_id = ? AND at >= ? AND at < ? AND body IS NOT NULL ORDER BY at",
+    uses: ["sync_events_account_at"],
+    noScan: ["sync_events"],
+  },
+  {
+    name: "AI assistant: an account's links (assistantAuth.ts linksOf)",
+    sql: "SELECT id, name, host, scopes, created_at, last_used FROM assistant_links WHERE account_id = ? ORDER BY created_at",
+    uses: ["assistant_links_account"],
+    noScan: ["assistant_links"],
+  },
+  {
+    name: "AI assistant: a link's tokens (assistantAuth.ts linkDeletes)",
+    sql: "DELETE FROM assistant_tokens WHERE link_id = ?",
+    uses: ["assistant_tokens_link"],
+    noScan: ["assistant_tokens"],
+  },
+  {
+    name: "AI assistant: a link's codes (assistantAuth.ts linkDeletes)",
+    sql: "DELETE FROM assistant_codes WHERE link_id = ?",
+    uses: ["assistant_codes_link"],
+    noScan: ["assistant_codes"],
+  },
+  {
+    name: "AI assistant: an access token and its link (assistantAuth.ts linkOf)",
+    sql: "SELECT t.link_id, l.account_id FROM assistant_tokens t JOIN assistant_links l ON l.id = t.link_id WHERE t.token_hash = ? AND t.kind = 'access'",
+    uses: ["sqlite_autoindex_assistant_tokens_1"],
+    noScan: ["assistant_tokens", "assistant_links"],
+  },
+  {
+    name: "AI assistant: expired consent requests (assistantAuth.ts authorize)",
+    sql: "DELETE FROM assistant_requests WHERE expires_at < ?",
+    uses: ["assistant_requests_expiry"],
+    noScan: ["assistant_requests"],
+  },
+  {
+    name: "AI assistant: expired codes (assistantAuth.ts authorize)",
+    sql: "DELETE FROM assistant_codes WHERE expires_at < ?",
+    uses: ["assistant_codes_expiry"],
+    noScan: ["assistant_codes"],
+  },
 ];
 
 describe("queries on growing tables use an index", () => {

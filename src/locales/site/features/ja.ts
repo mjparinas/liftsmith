@@ -701,6 +701,11 @@ export const ja: FeaturesText = {
       name: "フィットネスサービスとの連携",
       body: "無料アカウントで Oura から睡眠、HRV、安静時心拍数、歩数を取り込めます。Strava、Garmin Connect、WHOOP、Withings、Polar、Concept2 は検討中です。",
     },
+    "ai-assistant": {
+      name: "AIアシスタントと連携",
+      body: "Claude などの AI アシスタントをアカウントにつなぎ、トレーニングについて質問できます。今月のベンチプレスの調子、今日のワークアウトとその理由、今週セット数が足りない筋肉など。読み取り専用で何も変更せず、アプリと同じ数字を受け取ります。体脂肪、回復、ケガも見せるかどうかはあなたが選べ、設定 › 連携アプリからいつでも連携を解除できます。",
+      note: "アシスタント側で Liftsmith を追加し、Liftsmith のウェブサイトで許可します。アカウントが必要です。18歳未満は使えません。",
+    },
     "health-save": {
       name: "ワークアウトをヘルスケアアプリに保存",
       body: "終えたワークアウトは、カロリーと心拍数とともに筋力トレーニングとしてヘルスコネクトまたは Apple ヘルスケアに保存されます。",
@@ -873,6 +878,7 @@ export const ja: FeaturesText = {
     bluetooth: "Bluetooth 機器（Labs）",
     services: "フィットネスサービス（無料アカウントが必要）",
     music: "音楽とスピーカー",
+    ai: "AIアシスタント",
     other: "カレンダーとその他のアプリ",
   },
   connections: {
@@ -926,5 +932,9 @@ export const ja: FeaturesText = {
     },
     ics: { name: "あらゆるカレンダー（.ics ファイル）", does: "トレーニング日をカレンダーファイルで" },
     import: { does: "書き出しファイルからワークアウト履歴を取り込み", link: "乗り換え方法" },
+    claude: {
+      name: "Claude（ウェブ、デスクトップ、モバイル）",
+      does: "トレーニングを読み取って質問に答えます。読み取り専用で、見せる内容はあなたが選べます",
+    },
   },
 };
