@@ -135,6 +135,10 @@ export const pt: FeaturesText = {
       body: "Escolhe exercícios que a sua academia permite e para os quais seus músculos estão prontos, e define cada peso e cada rep a partir dos seus últimos treinos.",
       proPart: "Quem usa o plano grátis ganha um treino adaptativo por semana junto do programa grátis; o Pro planeja todos os dias.",
     },
+    "mid-workout-adjust": {
+      name: "Séries que se adaptam no meio do treino",
+      body: "As séries seguintes do mesmo exercício — e o próximo — ajustam-se ao que está a acontecer nesta sessão: um degrau mais leve depois de um miss forte ou esforço duro, uma rep ou mais peso quando sobrou força, sempre com um porquê curto sob o alvo. Sem toque a mais durante a série.",
+    },
     "auto-supersets": {
       name: "Supersets automáticos",
       body: "Ative os supersets e o plano adaptativo junta exercícios que não usam os mesmos músculos, como um supino e uma remada, com descanso menor depois de cada rodada, para caber mais no seu tempo. Agachamentos e levantamentos terra pesados ficam sozinhos, e você também pode desligar as séries de aquecimento.",
@@ -825,6 +829,10 @@ export const pt: FeaturesText = {
     lean: {
       name: "Modo enxuto, sons e vibração",
       body: "Desligue animações e confete, sons ou vibração, cada um com uma chave.",
+    },
+    "keep-it-simple": {
+      name: "Manter simples",
+      body: "Um interruptor em Definições › Aspeto esconde XP, missões, liga, caixas, temporadas e estrelas de domínio em Hoje, Concluído e na tela do treino. O treino continua a ganhá-los em segundo plano, e Prémios fica na barra. O modo enxuto só desliga confetes e movimento; as temporadas ficam sob este interruptor principal.",
     },
     "lite-demos": {
       name: "Economia de bateria nas figuras 3D",

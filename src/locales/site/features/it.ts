@@ -90,6 +90,10 @@ export const it: FeaturesText = {
       body: "Sceglie esercizi che la tua palestra permette e per cui i tuoi muscoli sono pronti, poi fissa ogni peso e ripetizione in base ai tuoi ultimi allenamenti.",
       proPart: "Senza Pro hai un allenamento adattivo a settimana accanto al programma gratuito; Pro pianifica ogni giorno.",
     },
+    "mid-workout-adjust": {
+      name: "Serie che si adattano a metà allenamento",
+      body: "Le serie successive dello stesso esercizio — e il prossimo — si adeguano a come sta andando questa sessione: uno scatto più leggero dopo un grosso mancato o uno sforzo duro, una rip. o più carico se c’era margine, sempre con un breve perché sotto il target. Nessun tocco in più durante una serie.",
+    },
     "auto-supersets": {
       name: "Superserie automatiche",
       body: "Attiva le superserie e il piano adattivo abbina esercizi che non usano gli stessi muscoli, come una spinta e un rematore, con un recupero più breve dopo ogni giro, così nel tuo tempo ci sta di più. Squat e stacchi pesanti restano da soli, e puoi anche togliere le serie di riscaldamento.",
@@ -757,6 +761,10 @@ export const it: FeaturesText = {
     lean: {
       name: "Modalità essenziale, suoni e vibrazione",
       body: "Spegni animazioni e coriandoli, suoni o vibrazione, ognuno con un interruttore.",
+    },
+    "keep-it-simple": {
+      name: "Tienilo semplice",
+      body: "Un interruttore in Impostazioni › Aspetto nasconde XP, missioni, lega, casse, stagioni e stelle di padronanza da Oggi, Fatto e lo schermo allenamento. L’allenamento continua a guadagnarli in sottofondo e Premi resta nella barra. La modalità essenziale spegne solo coriandoli e movimento; le stagioni dipendono da questo interruttore principale.",
     },
     "lite-demos": {
       name: "Risparmio batteria per le figure 3D",

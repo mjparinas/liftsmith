@@ -115,6 +115,13 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         added: "2026-11-13",
       },
       {
+        id: "mid-workout-adjust",
+        name: "Sets that adapt mid-workout",
+        body: "Later sets of the same exercise — and the next lift — adjust from how this session is going: a step lighter after a hard miss or tough effort rating, a rep or weight up when you had plenty left, always with a short why under the target. No extra tap during a set.",
+        tier: "free",
+        added: "2026-12-04",
+      },
+      {
         id: "auto-supersets",
         name: "Automatic supersets",
         body: "Turn on supersets and the adaptive plan pairs exercises that don't share muscles, like a press and a row, with a shorter rest after each round, so more fits in your time. Heavy squats and deadlifts stay on their own, and you can switch warm-up sets off too.",
@@ -1385,6 +1392,13 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         body: "Turn off motion and confetti, sounds or vibration, each with one switch.",
         tier: "free",
         added: LAUNCH,
+      },
+      {
+        id: "keep-it-simple",
+        name: "Keep it simple",
+        body: "One switch in Settings › Look and feel hides XP, quests, the league, crates, seasons and mastery stars from Today, Done and the workout screen. Your training still earns them in the background, and Awards stays in the tab bar. Lean mode only turns off confetti and motion; Training seasons folds under this master switch.",
+        tier: "free",
+        added: "2026-12-04",
       },
       {
         id: "lite-demos",

@@ -49,10 +49,12 @@ export const RELEASES: readonly AppRelease[] = [
     version: "0.49.0",
     day: "2026-12-04",
     headline:
-      "Voice messages and GIFs in coach chat, Just 1 lift on the reminder when your week or streak is at risk, and Awards is easier to scan",
+      "Voice messages and GIFs in coach chat, Keep it simple for game chrome, later sets adapt mid-workout, Just 1 lift on the streak reminder, Awards is easier to scan, and the 3D figure's view buttons and grips are fixed",
     changes: [
       { id: "coachVoice", kind: "new", icon: "mic" },
       { id: "chatGifs", kind: "new", icon: "image" },
+      { id: "keepItSimple", kind: "new", icon: "settings" },
+      { id: "midWorkoutAdjust", kind: "new", icon: "sparkle" },
       { id: "oneLiftNotif", kind: "new", icon: "bell", gate: "native" },
       { id: "awardsUsability", kind: "better", icon: "trophy", unlock: "awards" },
       { id: "demoViews", kind: "fixed", icon: "compass" },

@@ -1234,4 +1234,26 @@ export const emails: Record<string, Words> = {
     dyk: "Ses klipleri form videolarıyla aynı özel depolamayı kullanır, asla genel bir bağlantı olmaz.",
   },
 
+  "keep-it-simple": {
+    title: "Ekranda daha az oyun? Basit tut",
+    intro: "Bugün ve Bitti’den XP, görevler, lig, sandıklar ve sezonları gizleyebilirsin; kazandıklarını kaybetmezsin.",
+    points: [
+      "Ayarlar › Görünüm’de Basit tut’u aç.",
+      "Bugün ve Bitti haftalık hedefini ve seriyi gösterir; oyun katmanı Ödüller sekmesinde bekler.",
+      "Antrenman arka planda XP, rozet, sandık ve sezon puanı kazanmaya devam eder.",
+      "Sade mod yalnızca konfeti ve hareketi kapatır. Antrenman sezonları Basit tut’un altındadır.",
+    ],
+    dyk: "Arkadaşlar ayrı bir seçim: sosyal rekabeti azaltmak için Arkadaşlar’dan çık veya birini sessize al.",
+  },
+  "mid-workout-adjust": {
+    title: "Sonraki setler öncekilerden öğrenir",
+    intro: "Aynı antrenmanda bir hareketin sonraki setleri, az önce kaydettiğin setlerin nasıl gittiğine göre uyum sağlar.",
+    points: [
+      "İki veya daha fazla tekrar kaçırırsan o hareketin kalanı bir kademe düşer ve kartta planlanan tekrarlar geri gelir.",
+      "Planlanan ağırlıkta iki veya daha fazla fazla yaparsan sonraki set aynı ağırlığı bir tekrar fazla tutar.",
+      "Hedefin altında kısa bir neden durur, böylece ağırlık veya tekrarın neden değiştiğini görürsün.",
+      "Seti kaydet hâlâ bir dokunuş. Set sırasında yeni bir şey yok — dinlenme bitince sonraki sayılar hazır.",
+    ],
+    dyk: "Ağırlığı kendin oynatıp tekrarları tuttuysan o ağırlık kalır. Sert bir kaçırma yine sonraki setleri hafifletir.",
+  },
 };

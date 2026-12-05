@@ -446,7 +446,10 @@ export function Workout() {
     const f = sessionFields(active, events, profile.unit, gym);
     if (!f) return;
     if (ahead.current.key !== key)
-      ahead.current = { key, steps: aheadSteps(active, events, profile.unit, gym, profile.training?.autoRest !== false) };
+      ahead.current = {
+        key,
+        steps: aheadSteps(active, events, profile.unit, gym, profile.training?.autoRest !== false, undefined, profile),
+      };
     // Not on every weight or reps bump: the swap and the sets after it only change when the workout moves on.
     const takenKey = `${active.index}:${ex.id}:${active.restUntil}:${doneSets}:${warmDone}:${active.plan.items.length}`;
     if (takenOffer.current.key !== takenKey)
