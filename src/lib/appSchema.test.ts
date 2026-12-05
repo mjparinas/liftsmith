@@ -26,12 +26,13 @@ describe("app structured data", () => {
     expect(app["@type"]).toBe("MobileApplication");
     expect(app.image.length).toBeGreaterThan(0);
     expect(app.description).toBeTruthy();
-    expect(app.offers).toHaveLength(7);
+    expect(app.offers).toHaveLength(8);
     for (const o of app.offers) {
       expect(o.availability).toBe("https://schema.org/InStock");
       expect(o.url).toBe(url);
       expect(Number(o.price)).not.toBeNaN();
     }
-    expect(appOffers(url).map((o) => o.name)).toEqual(["Free", "Pro monthly", "Pro yearly"]);
+    expect(appOffers(url).map((o) => o.name)).toEqual(["Free", "Pro monthly", "Pro yearly", "Pro lifetime"]);
+    expect(app.offers.find((o) => o.name === "Pro lifetime")?.category).toBe("purchase");
   });
 });
