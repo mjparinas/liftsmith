@@ -722,8 +722,13 @@ export const tr: FeaturesText = {
     },
     "watch-today": {
       name: "Bugünkü antrenman saatinde",
-      body: "Wear OS'ta bir kutucuk ve kadran komplikasyonu, Apple Watch'ta bir komplikasyon ve Garmin'de bir bakış; bugünkü öneriyi, süresini ve hazırlığını “Zorla · 45 dk · Hazırlık 82” gibi gösterir. Wear OS'ta Telefonda başlat onu telefonunda açar.",
+      body: "Wear OS'ta bir kutucuk ve kadran komplikasyonu, Apple Watch'ta bir komplikasyon ve Garmin'de bir bakış; bugünkü öneriyi, süresini ve hazırlığını “Zorla · 45 dk · Hazırlık 82” gibi gösterir. Wear OS'ta Telefonda başlat onu telefonunda açar. Wear OS’te bir hedef ilerleme komplikasyonu haftalık hedefinizi de gösterebilir.",
       note: "Apple Watch iPhone uygulamasını açamaz, bu yüzden komplikasyonu saat uygulamasını açar.",
+    },
+    "watch-celebrate": {
+      name: "Bilekte kutla",
+      body: "Seriyi kaydettikten sonra Wear OS, Apple Watch veya Garmin saatinde yeni bir kişisel rekor birkaç saniye yanıp söner ve bilek titrer. Bitince Antrenman bitti setleri, süreyi ve rekorları özetler, saat boşta kalır. Set sırasında ekstra dokunuş yok.",
+      note: "Wear OS, Apple Watch ve Garmin.",
     },
     "watch-adjust": {
       name: "Saatte seti değiştir ve değerlendir",

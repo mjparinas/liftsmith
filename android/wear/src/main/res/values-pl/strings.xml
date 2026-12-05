@@ -33,4 +33,7 @@
     <string name="finish_again">Dotknij jeszcze raz, aby zakończyć</string>
     <string name="on_watch">Bez telefonu: zapisane na zegarku</string>
     <string name="saved_for_phone">Zapisano na zegarku. Trafi do telefonu, gdy znów będą razem.</string>
+    <string name="workout_done">Trening ukończony</string>
+    <string name="done_summary">%1$d serii · %2$d min</string>
+    <string name="week_goal">Ten tydzień</string>
 </resources>

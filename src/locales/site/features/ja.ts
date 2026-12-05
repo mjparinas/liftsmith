@@ -655,8 +655,13 @@ export const ja: FeaturesText = {
     },
     "watch-today": {
       name: "今日のワークアウトをウォッチに",
-      body: "Wear OSのタイルとウォッチフェイスのコンプリケーション、Apple Watchのコンプリケーション、Garminのグランスに、今日のおすすめ、所要時間、コンディションが「プッシュ · 45分 · コンディション82」のように表示されます。Wear OSでは「スマホで開始」でスマホ側で開けます。",
+      body: "Wear OSのタイルとウォッチフェイスのコンプリケーション、Apple Watchのコンプリケーション、Garminのグランスに、今日のおすすめ、所要時間、コンディションが「プッシュ · 45分 · コンディション82」のように表示されます。Wear OSでは目標進捗コンプリケーションで週間目標も表示できます。Wear OSでは「スマホで開始」でスマホ側で開けます。",
       note: "Apple WatchからはiPhoneアプリを開けないため、コンプリケーションはウォッチアプリを開きます。",
+    },
+    "watch-celebrate": {
+      name: "手首でお祝い",
+      body: "セットを記録すると、Wear OS・Apple Watch・Garminの腕時計に新しい自己ベストが数秒表示され、手首が振動します。終了時はワークアウト完了がセット数・時間・ベストをまとめてから待機に戻ります。セット中の余計なタップはありません。",
+      note: "Wear OS、Apple Watch、Garmin。",
     },
     "watch-adjust": {
       name: "ウォッチでセットを変更・評価",
@@ -899,9 +904,9 @@ export const ja: FeaturesText = {
       name: "Fitbit、Garmin Connect、スマート体重計、Hume Body Pod",
       does: "スマートフォンのヘルスケアアプリに書き込まれたデータ",
     },
-    "wear-os": { name: "Wear OS ウォッチ", does: "手首でワークアウト、心拍数、「セットを記録」と「+30 秒」" },
-    "apple-watch": { does: "手首でワークアウト、心拍数、「セットを記録」と「+30 秒」" },
-    garmin: { name: "Garmin ウォッチ（Connect IQ）", does: "Liftsmith のウォッチアプリで手首でワークアウト" },
+    "wear-os": { name: "Wear OS ウォッチ", does: "手首でワークアウト、心拍数、「セットを記録」と「+30 秒」、自己ベストとワークアウト完了の瞬間" },
+    "apple-watch": { does: "手首でワークアウト、心拍数、「セットを記録」と「+30 秒」、自己ベストとワークアウト完了の瞬間" },
+    garmin: { name: "Garmin ウォッチ（Connect IQ）", does: "Liftsmithのウォッチアプリで手首でワークアウト（お祝いの瞬間も）" },
     "hr-strap": {
       name: "Bluetooth 心拍ベルト",
       does: "セットと休憩中のリアルタイム心拍数（標準の Bluetooth 心拍数に対応したベルトやアームバンド）",

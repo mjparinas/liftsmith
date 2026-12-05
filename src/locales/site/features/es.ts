@@ -656,8 +656,13 @@ export const es: FeaturesText = {
     },
     "watch-today": {
       name: "El entrenamiento de hoy en tu reloj",
-      body: "Un mosaico y una complicación de esfera en Wear OS, una complicación en Apple Watch y un vistazo en Garmin muestran la propuesta de hoy, cuánto dura y cómo estás de preparado, como «Empuje · 45 min · Preparación 82». En Wear OS, Empezar en el móvil lo abre en tu teléfono.",
+      body: "Un mosaico y una complicación de esfera en Wear OS, una complicación en Apple Watch y un vistazo en Garmin muestran la propuesta de hoy, cuánto dura y cómo estás de preparado, como «Empuje · 45 min · Preparación 82». En Wear OS, una complicación de progreso de objetivo también puede mostrar tu meta semanal. En Wear OS, Empezar en el móvil lo abre en tu teléfono.",
       note: "El Apple Watch no puede abrir la app del iPhone, así que su complicación abre la app del reloj.",
+    },
+    "watch-celebrate": {
+      name: "Celebra en la muñeca",
+      body: "Un nuevo récord personal aparece unos segundos en tu reloj Wear OS, Apple Watch o Garmin al registrar la serie, con una vibración en la muñeca. Al terminar, Entrenamiento hecho resume series, tiempo y récords antes de que el reloj vuelva al reposo. Nada extra que tocar durante una serie.",
+      note: "Wear OS, Apple Watch y Garmin.",
     },
     "watch-adjust": {
       name: "Cambia y valora una serie en el reloj",
@@ -899,9 +904,9 @@ export const es: FeaturesText = {
       name: "Fitbit, Garmin Connect, básculas inteligentes, Hume Body Pod",
       does: "Lo que escriban en la app de salud de tu teléfono",
     },
-    "wear-os": { name: "Relojes Wear OS", does: "El entrenamiento en tu muñeca, pulso, Registrar serie y +30 s" },
-    "apple-watch": { does: "El entrenamiento en tu muñeca, pulso, Registrar serie y +30 s" },
-    garmin: { name: "Relojes Garmin (Connect IQ)", does: "El entrenamiento en tu muñeca con la app de reloj de Liftsmith" },
+    "wear-os": { name: "Relojes Wear OS", does: "El entrenamiento en tu muñeca, pulso, Registrar serie y +30 s, momentos de récord personal y Entrenamiento hecho" },
+    "apple-watch": { does: "El entrenamiento en tu muñeca, pulso, Registrar serie y +30 s, momentos de récord personal y Entrenamiento hecho" },
+    garmin: { name: "Relojes Garmin (Connect IQ)", does: "El entrenamiento en tu muñeca con la app de reloj de Liftsmith, con momentos de celebración" },
     "hr-strap": {
       name: "Bandas de pulso Bluetooth",
       does: "Pulso en directo en series y descansos (cualquier banda o brazalete que comparta pulso por Bluetooth estándar)",

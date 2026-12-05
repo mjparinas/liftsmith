@@ -1,4 +1,5 @@
 <strings>
+    <string id="AppName" scope="glance">Liftsmith</string>
     <string id="NoneTitle">Süren antrenman yok</string>
     <string id="NoneBody">Telefonunda bir antrenman başlat, burada görünsün.</string>
     <string id="Rest">Dinlenme</string>
@@ -16,4 +17,6 @@
     <string id="FinishAsk">Bitirip telefon için kaydedilsin mi?</string>
     <string id="SavedForPhone">Saatte kaydedildi. Telefon yeniden yakına gelince ona gider.</string>
     <string id="HintTimer">START: $1$</string>
+    <string id="WorkoutDone">Antrenman tamam</string>
+    <string id="SetsDone">$1$ set</string>
 </strings>

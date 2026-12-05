@@ -46,6 +46,17 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.55.0",
+    day: "2026-12-08",
+    headline:
+      "Celebration and polish on your wrist: personal bests and Workout done on Wear OS, Apple Watch and Garmin, plus ongoing status, weekly goal on the complication, Always On and Double Tap",
+    changes: [
+      { id: "watchCelebrate", kind: "new", icon: "trophy", gate: "native" },
+      { id: "wearOngoing", kind: "better", icon: "watch", gate: "native" },
+      { id: "appleWatchPolish", kind: "better", icon: "watch", gate: "native" },
+    ],
+  },
+  {
     version: "0.54.1",
     day: "2026-12-07",
     headline:

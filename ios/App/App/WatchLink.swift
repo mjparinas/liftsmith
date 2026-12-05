@@ -43,7 +43,8 @@ final class WatchLink: NSObject, WCSessionDelegate {
         var st = state
         st["at"] = Date().timeIntervalSince1970 * 1000
         guard let data = try? JSONSerialization.data(withJSONObject: st), let json = String(data: data, encoding: .utf8) else { return }
-        send(["json": json], on: s)
+        // A summary left from the last workout goes with the first state of the next one.
+        send(context["done"] as? String ?? "" == "" ? ["json": json] : ["json": json, "done": ""], on: s)
         // A workout started on the phone: open the watch app, so heart rate and the rest tap start with it.
         if let id = state["sessionId"] as? String, !id.isEmpty, id != launchedFor {
             launchedFor = id
@@ -54,11 +55,18 @@ final class WatchLink: NSObject, WCSessionDelegate {
         }
     }
 
-    /// The workout ended: the watch goes back to its "start on your phone" screen.
-    func stop() {
+    /// The workout ended: the watch goes back to its "start on your phone" screen, after showing `done` ("Workout
+    /// done" with its summary, WatchMessages.moment) for a moment when there is one. The summary carries when it was
+    /// sent, so a watch that wakes much later doesn't celebrate a workout long over.
+    func stop(done: [String: Any]? = nil) {
         launchedFor = nil
         guard let s = session else { return }
-        send(["json": ""], on: s)
+        var part: [String: Any] = ["json": ""]
+        if var d = done {
+            d["at"] = Date().timeIntervalSince1970 * 1000
+            if let data = try? JSONSerialization.data(withJSONObject: d), let json = String(data: data, encoding: .utf8) { part["done"] = json }
+        }
+        send(part, on: s)
     }
 
     /// Today's call for the complication and the watch's idle screen, from the home-screen widget's snapshot, which
@@ -169,6 +177,23 @@ enum WatchMessages {
         return json
     }
 
+    /// The longest title or line of a moment the watches show; longer ones are cut (Android: MOMENT_CHARS).
+    static let momentChars = 80
+
+    /// A moment for the watches (sessionNotify.ts WatchMoment: a personal best, or "Workout done"): an id, a title and
+    /// at most two lines, or nil when it isn't one. Same rules as Android's WatchMessages.moment.
+    static func moment(_ m: [String: Any]?) -> [String: Any]? {
+        guard let m, let id = m["id"] as? String, !id.isEmpty, id.count <= 120, let t = m["t"] as? String, !t.isEmpty else { return nil }
+        let lines = ((m["l"] as? [Any]) ?? []).prefix(2).map { String(($0 as? String ?? "").prefix(momentChars)) }
+        return ["id": id, "t": String(t.prefix(momentChars)), "l": Array(lines)]
+    }
+
+    /// A moment as the Garmin watch reads it: [id, title, first line, second line] (GarminMessages.java moment).
+    static func garminMoment(_ m: [String: Any]) -> [String] {
+        let l = m["l"] as? [String] ?? []
+        return [m["id"] as? String ?? "", m["t"] as? String ?? "", l.first ?? "", l.count > 1 ? l[1] : ""]
+    }
+
     /// Today's call for the watch, from the widget's snapshot: {day, kind, title, why, stale, call, mins, ready}, all
     /// strings, as JSON; nil for an empty snapshot. Same as Android's WatchMessages.today.
     static func today(_ snapshot: String) -> String? {
@@ -178,7 +203,7 @@ enum WatchMessages {
         var out: [String: String] = [:]
         for k in ["day", "kind", "title", "why", "stale"] { out[k] = s[k] as? String ?? "" }
         let w = s["watch"] as? [String: Any]
-        for k in ["call", "mins", "ready"] { out[k] = w?[k] as? String ?? "" }
+        for k in ["call", "mins", "ready", "wk", "wd", "wg"] { out[k] = w?[k] as? String ?? "" }
         if out["call"]?.isEmpty ?? true { out["call"] = out["title"] }
         guard let json = try? JSONSerialization.data(withJSONObject: out, options: [.sortedKeys]) else { return nil }
         return String(data: json, encoding: .utf8)

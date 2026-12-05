@@ -36,4 +36,7 @@
     <string name="finish_again">Tap again to finish</string>
     <string name="on_watch">Phone-free: kept on the watch</string>
     <string name="saved_for_phone">Saved on the watch. It goes to your phone when they’re together again.</string>
+    <string name="workout_done">Workout done</string>
+    <string name="done_summary">%1$d sets · %2$d min</string>
+    <string name="week_goal">This week</string>
 </resources>
