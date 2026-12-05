@@ -17,7 +17,7 @@ import { useNow } from "@/lib/useNow";
 
 import { go } from "./router";
 import { ShareSheet } from "./ShareSheet";
-import { Button, Chip, ScreenHeader } from "./ui";
+import { Button, Chip, EmptyState, ScreenHeader } from "./ui";
 
 const cap = (s: string) => s.charAt(0).toLocaleUpperCase() + s.slice(1);
 
@@ -219,7 +219,9 @@ export function Recap({ arg }: { arg?: string }) {
         ))}
       </div>
       {r.workouts === 0 ? (
-        <p className="card mt-6 p-5 text-muted">{t("recap.none", { period: r.label })}</p>
+        <div className="card mt-6">
+          <EmptyState icon="calendar" mascot="curious" title={t("recap.noneTitle")} body={t("recap.none", { period: r.label })} />
+        </div>
       ) : (
         <ol className="mt-5 space-y-3">
           {cards.map((c, i) => (

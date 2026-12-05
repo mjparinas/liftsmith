@@ -12,7 +12,7 @@ import { fmtNum } from "@/lib/units";
 
 import { Icon } from "./icons";
 import { OpenNow } from "./OpenNow";
-import { Button, Chip, Skeleton } from "./ui";
+import { Button, Chip, EmptyState, Skeleton } from "./ui";
 
 // Leaflet and its CSS load only once a search has gyms to show, so the screens around it stay as light as before.
 const GymsMap = lazy(() => import("./GymsMap"));
@@ -89,10 +89,9 @@ export function NearbyGyms({
     return (
       <div className="grid gap-2">
         {status}
-        <p className="text-sm text-muted" role="status">
-          {t("gym.near.none")}
-        </p>
-        {add}
+        <div role="status">
+          <EmptyState icon="pin" title={t("gym.near.noneTitle")} body={t("gym.near.none")} action={add || undefined} />
+        </div>
       </div>
     );
   // On the map (map-first, 2026-11-19), each gym is a see-through card in a strip along the map's foot; without a map

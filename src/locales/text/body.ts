@@ -4,6 +4,7 @@ import type { Message } from "@/lib/i18n";
 // then its Spanish and French. A missing translation falls back to English.
 
 export const en = {
+  "body.meas.noneTitle": "No measurements yet",
   "body.title": "Body",
   "body.views": "Body views",
   "body.muscles": "Muscles",
@@ -35,6 +36,7 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "body.meas.noneTitle": "Aún no hay medidas",
   "body.title": "Cuerpo",
   "body.views": "Vistas del cuerpo",
   "body.muscles": "Músculos",
@@ -64,6 +66,7 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "body.meas.noneTitle": "Pas encore de mesures",
   "body.title": "Corps",
   "body.views": "Vues du corps",
   "body.muscles": "Muscles",
@@ -93,6 +96,7 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "body.meas.noneTitle": "Noch keine Maße",
   "body.title": "Körper",
   "body.views": "Körperansichten",
   "body.muscles": "Muskeln",
@@ -122,6 +126,7 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "body.meas.noneTitle": "Ancora nessuna misura",
   "body.title": "Corpo",
   "body.views": "Viste del corpo",
   "body.muscles": "Muscoli",
@@ -151,6 +156,7 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "body.meas.noneTitle": "測定値はまだありません",
   "body.title": "体",
   "body.views": "体のビュー",
   "body.muscles": "筋肉",
@@ -180,6 +186,7 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "body.meas.noneTitle": "Ainda não há medidas",
   "body.title": "Corpo",
   "body.views": "Visualizações do corpo",
   "body.muscles": "Músculos",
@@ -209,6 +216,7 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "body.meas.noneTitle": "아직 측정값이 없어요",
   "body.title": "몸",
   "body.views": "몸 보기",
   "body.muscles": "근육",
@@ -238,6 +246,7 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "body.meas.noneTitle": "Henüz ölçüm yok",
   "body.title": "Vücut",
   "body.views": "Vücut görünümleri",
   "body.muscles": "Kaslar",
@@ -267,6 +276,7 @@ export const tr: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "body.meas.noneTitle": "Brak pomiarów",
   "body.title": "Ciało",
   "body.views": "Widoki ciała",
   "body.muscles": "Mięśnie",

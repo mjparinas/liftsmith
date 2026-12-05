@@ -175,7 +175,7 @@ function FeelCheckIn({ now, hurts }: { now: number; hurts: boolean }) {
 
 /** The greeting, by local time of day, with the lifter's first name when they've given one. */
 export function greeting(hour: number, name: string): string {
-  const part = t(hour < 5 ? "today.evening" : hour < 12 ? "today.morning" : hour < 18 ? "today.afternoon" : "today.evening");
+  const part = t(hour < 5 ? "today.night" : hour < 12 ? "today.morning" : hour < 18 ? "today.afternoon" : "today.evening");
   const first = name.trim().split(/\s+/)[0];
   return first ? t("today.hello", { greeting: part, name: first }) : part;
 }
