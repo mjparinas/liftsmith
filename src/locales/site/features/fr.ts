@@ -94,6 +94,10 @@ export const fr: FeaturesText = {
       body: "Choisit des exercices que votre salle permet et pour lesquels vos muscles sont prêts, puis fixe chaque charge et chaque répétition d’après vos dernières séances.",
       proPart: "Sans Pro, vous avez une séance adaptative par semaine en plus de votre programme gratuit ; Pro planifie chaque jour.",
     },
+    "mid-workout-adjust": {
+      name: 'Des séries qui s’adaptent en plein entraînement',
+      body: 'Les séries suivantes du même exercice — et le prochain — s’ajustent selon comment va cette séance : un cran plus léger après un gros raté ou un effort dur, une rep ou plus de charge quand il en restait, toujours avec un court pourquoi sous la cible. Pas de tap en plus pendant une série.',
+    },
     "auto-supersets": {
       name: "Supersets automatiques",
       body: "Active les supersets et le plan adaptatif associe des exercices qui ne sollicitent pas les mêmes muscles, comme un développé et un rowing, avec un repos plus court après chaque tour, pour en faire plus dans ton temps. Les squats et soulevés de terre lourds restent seuls, et tu peux aussi couper les séries d'échauffement.",

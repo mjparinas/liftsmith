@@ -135,6 +135,10 @@ export const pl: FeaturesText = {
       body: "Wybiera ćwiczenia, które da się zrobić na twojej siłowni i na które twoje mięśnie są gotowe, a potem ustala każdy ciężar i liczbę powtórzeń na podstawie ostatnich treningów.",
       proPart: "W wersji darmowej masz jeden adaptacyjny trening tygodniowo obok darmowego programu; Pro planuje każdy dzień.",
     },
+    "mid-workout-adjust": {
+      name: 'Serie, które dostosowują się w trakcie treningu',
+      body: 'Kolejne serie tego samego ćwiczenia — i następne ćwiczenie — dopasowują się do tego, jak idzie ta sesja: o stopień lżej po wyraźnym braku lub ciężkim wysiłku, powtórzenie lub więcej ciężaru gdy zostało siły, zawsze z krótkim powodem pod celem. Bez dodatkowego tapnięcia w trakcie serii.',
+    },
     "auto-supersets": {
       name: "Automatyczne superserie",
       body: "Włącz superserie, a plan adaptacyjny połączy ćwiczenia, które nie angażują tych samych mięśni, jak wyciskanie i wiosłowanie, z krótszą przerwą po każdej rundzie, więc w twoim czasie zmieści się więcej. Ciężkie przysiady i martwe ciągi zostają osobno, a serie rozgrzewkowe możesz też wyłączyć.",

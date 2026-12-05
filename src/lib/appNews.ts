@@ -46,11 +46,12 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.47.4",
+    version: "0.48.0",
     day: "2026-12-04",
     headline:
-      "Just 1 lift right on the reminder when your week or streak is at risk, and Awards is easier to scan: Browse by for categories, quieter next-tier unlocks, and the 3D figure's view buttons work again and it holds dumbbells and kettlebells the way the lift is gripped",
+      "Later sets adapt mid-workout from earlier ones, Just 1 lift on the reminder when your week or streak is at risk, and Awards is easier to scan",
     changes: [
+      { id: "midWorkoutAdjust", kind: "new", icon: "sparkle" },
       { id: "oneLiftNotif", kind: "new", icon: "bell", gate: "native" },
       { id: "awardsUsability", kind: "better", icon: "trophy", unlock: "awards" },
       { id: "demoViews", kind: "fixed", icon: "compass" },
