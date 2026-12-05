@@ -2,15 +2,17 @@ package com.getliftsmith.app;
 
 import android.app.PendingIntent;
 import android.content.Intent;
+import android.graphics.drawable.Icon;
 import android.net.Uri;
 import android.os.Build;
 import android.service.quicksettings.Tile;
 import android.service.quicksettings.TileService;
 
 /**
- * Quick Settings tile (swipe down twice, edit, drag in "Liftsmith"). It reads "Start workout" and opens today's
- * workout, or "Log set" while one is running and logs the set as planned. iOS counterpart: the App Shortcuts in
- * ShortcutIntents.swift, which can sit in Control Center as a Shortcut control or on the Action button.
+ * Quick Settings tile (swipe down twice, edit, drag in "Liftsmith"). The label and icon follow state: "Start
+ * workout" opens today's workout, or "Log set" while one is running and logs the set as planned. iOS counterpart:
+ * the App Shortcuts in ShortcutIntents.swift, which can sit in Control Center as a Shortcut control or on the
+ * Action button.
  */
 public class WorkoutTileService extends TileService {
 
@@ -20,8 +22,11 @@ public class WorkoutTileService extends TileService {
         if (tile == null) return;
         boolean on = WorkoutService.running;
         tile.setState(on ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE);
-        tile.setLabel(getString(R.string.app_name));
-        if (Build.VERSION.SDK_INT >= 29) tile.setSubtitle(getString(on ? R.string.shortcut_log_short : R.string.shortcut_start_short));
+        tile.setLabel(getString(on ? R.string.shortcut_log_short : R.string.shortcut_start_short));
+        if (Build.VERSION.SDK_INT >= 29) {
+            tile.setSubtitle(getString(R.string.app_name));
+            tile.setIcon(Icon.createWithResource(this, on ? R.drawable.ic_shortcut_log : R.drawable.ic_shortcut_start));
+        }
         tile.setContentDescription(getString(on ? R.string.shortcut_log_long : R.string.shortcut_start_long));
         tile.updateTile();
     }

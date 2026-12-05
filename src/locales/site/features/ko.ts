@@ -721,8 +721,13 @@ export const ko: FeaturesText = {
     },
     "watch-today": {
       name: "오늘의 운동을 워치에",
-      body: "Wear OS 타일과 워치 페이스 컴플리케이션, Apple Watch 컴플리케이션, Garmin 글랜스에 오늘의 추천, 운동 시간, 컨디션이 “푸시 · 45분 · 컨디션 82”처럼 표시돼요. Wear OS에서는 휴대폰에서 시작으로 휴대폰에서 열 수 있어요.",
+      body: "Wear OS 타일과 워치 페이스 컴플리케이션, Apple Watch 컴플리케이션, Garmin 글랜스에 오늘의 추천, 운동 시간, 컨디션이 “푸시 · 45분 · 컨디션 82”처럼 표시돼요. Wear OS에서는 휴대폰에서 시작으로 휴대폰에서 열 수 있어요. Wear OS에서는 목표 진행 컴플리케이션으로 주간 목표도 볼 수 있어요.",
       note: "Apple Watch에서는 iPhone 앱을 열 수 없어서 컴플리케이션이 워치 앱을 열어요.",
+    },
+    "watch-celebrate": {
+      name: "손목에서 축하",
+      body: "세트를 기록하면 Wear OS, Apple Watch, Garmin 시계에 새 개인 최고가 몇 초 동안 뜨고 손목이 진동해요. 끝낼 때 운동 완료가 세트, 시간, 최고 기록을 요약한 뒤 대기 화면으로 돌아가요. 세트 중 추가 탭은 없어요.",
+      note: "Wear OS, Apple Watch, Garmin.",
     },
     "watch-adjust": {
       name: "워치에서 세트 변경과 평가",
@@ -747,11 +752,11 @@ export const ko: FeaturesText = {
     widgets: {
       name: "홈 화면 위젯",
       body: "위젯 3개: 오늘(오늘의 판단, 주간 목표, 코치 노트, 시작 또는 세트 기록), 이번 주(운동한 날, 연속 기록과 이어 가는 방법), 회복(지금 운동할 수 있는 근육과 나머지가 회복되는 시점).",
-      note: "웹 앱은 대신 홈 화면 아이콘에 바로가기가 있어요.",
+      note: "Android 위젯은 라이트/다크를 따릅니다. 웹 앱은 대신 홈 화면 아이콘 바로가기가 있습니다.",
     },
     shortcuts: {
       name: "빠른 설정, Siri, 단축어",
-      body: "Android의 빠른 설정 타일, iPhone의 제어 센터와 Siri로 운동을 시작하세요.",
+      body: "Android 빠른 설정, iPhone 제어 센터와 Siri, 또는 양쪽 홈 화면 아이콘을 길게 눌러 운동을 시작하거나 세트를 기록하세요. iPhone Spotlight와 Android 아이콘 메뉴는 루틴과 최근 운동도 찾습니다.",
     },
     calendar: {
       name: "캘린더",

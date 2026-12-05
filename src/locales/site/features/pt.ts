@@ -722,8 +722,13 @@ export const pt: FeaturesText = {
     },
     "watch-today": {
       name: "O treino de hoje no seu relógio",
-      body: "Um bloco e uma complicação de mostrador no Wear OS, uma complicação no Apple Watch e um glance no Garmin mostram a indicação de hoje, quanto dura e como está sua prontidão, como “Forçar · 45 min · Prontidão 82”. No Wear OS, Começar no celular abre o treino no seu celular.",
+      body: "Um bloco e uma complicação de mostrador no Wear OS, uma complicação no Apple Watch e um glance no Garmin mostram a indicação de hoje, quanto dura e como está sua prontidão, como “Forçar · 45 min · Prontidão 82”. No Wear OS, Começar no celular abre o treino no seu celular. No Wear OS, uma complicação de progresso de objetivo também pode mostrar a sua meta semanal.",
       note: "O Apple Watch não consegue abrir o app do iPhone, então a complicação abre o app do relógio.",
+    },
+    "watch-celebrate": {
+      name: "Celebrar no pulso",
+      body: "Um novo recorde pessoal aparece por alguns segundos no seu relógio Wear OS, Apple Watch ou Garmin depois da série, com vibração no pulso. Ao terminar, Treino concluído resume séries, tempo e recordes antes de o relógio voltar ao repouso. Nada extra para tocar durante uma série.",
+      note: "Wear OS, Apple Watch e Garmin.",
     },
     "watch-adjust": {
       name: "Mude e avalie uma série no relógio",
@@ -748,11 +753,11 @@ export const pt: FeaturesText = {
     widgets: {
       name: "Widgets na tela inicial",
       body: "Três widgets: Hoje (a decisão do dia, sua meta semanal, uma nota do coach e Iniciar ou Registrar série), Esta semana (dias treinados, sua sequência e o que a mantém) e Recuperação (quais músculos estão prontos para treinar e quando os outros vão estar).",
-      note: "No lugar disso, o app web tem atalhos no ícone da tela inicial.",
+      note: "Os widgets seguem o claro e o escuro no Android; a app web tem atalhos no ícone do ecrã inicial em vez disso.",
     },
     shortcuts: {
       name: "Configurações rápidas, Siri e atalhos",
-      body: "Comece um treino por um bloco das Configurações rápidas no Android ou pela Central de Controle e pela Siri no iPhone.",
+      body: "Começa um treino ou regista uma série a partir das Definições rápidas no Android, da Central de Controlo e da Siri no iPhone, ou com um toque longo no ícone em ambos. O Spotlight no iPhone e o menu do ícone no Android também encontram as tuas rotinas e exercícios recentes.",
     },
     calendar: {
       name: "Calendário",

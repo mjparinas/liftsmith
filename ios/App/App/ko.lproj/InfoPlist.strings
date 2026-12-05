@@ -8,3 +8,11 @@
 "NSCalendarsUsageDescription" = "Liftsmith는 운동하는 날을 캘린더에 추가하고, 켜 두었다면 바쁜 시간을 확인해 일정에 맞는 운동을 제안해요. 시간만 확인하고, 일정 내용은 절대 보지 않아요.";
 "NSMicrophoneUsageDescription" = "실험실에서 음성 세트 기록을 켜면, 마이크를 탭했을 때 Liftsmith가 듣고 “100에 8회”처럼 말한 세트를 기록해요. 음성은 이 iPhone에서 인식되며 녹음하거나 전송하지 않아요.";
 "NSSpeechRecognitionUsageDescription" = "Liftsmith는 이 iPhone에서 말한 내용을 기록된 세트로 바꿔요. 음성은 녹음하거나 전송하지 않아요.";
+
+/* Home-screen quick actions (UIApplicationShortcutItems in Info.plist). */
+"Start workout" = "운동 시작";
+"Start today's workout" = "오늘의 운동 시작";
+"Log set" = "세트 기록";
+"Log the current set as planned" = "계획대로 현재 세트 기록";
+"+30 s rest" = "휴식 +30초";
+"Add 30 seconds to the rest timer" = "휴식 타이머에 30초 추가";

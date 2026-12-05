@@ -656,8 +656,13 @@ export const es: FeaturesText = {
     },
     "watch-today": {
       name: "El entrenamiento de hoy en tu reloj",
-      body: "Un mosaico y una complicación de esfera en Wear OS, una complicación en Apple Watch y un vistazo en Garmin muestran la propuesta de hoy, cuánto dura y cómo estás de preparado, como «Empuje · 45 min · Preparación 82». En Wear OS, Empezar en el móvil lo abre en tu teléfono.",
+      body: "Un mosaico y una complicación de esfera en Wear OS, una complicación en Apple Watch y un vistazo en Garmin muestran la propuesta de hoy, cuánto dura y cómo estás de preparado, como «Empuje · 45 min · Preparación 82». En Wear OS, una complicación de progreso de objetivo también puede mostrar tu meta semanal. En Wear OS, Empezar en el móvil lo abre en tu teléfono.",
       note: "El Apple Watch no puede abrir la app del iPhone, así que su complicación abre la app del reloj.",
+    },
+    "watch-celebrate": {
+      name: "Celebra en la muñeca",
+      body: "Un nuevo récord personal aparece unos segundos en tu reloj Wear OS, Apple Watch o Garmin al registrar la serie, con una vibración en la muñeca. Al terminar, Entrenamiento hecho resume series, tiempo y récords antes de que el reloj vuelva al reposo. Nada extra que tocar durante una serie.",
+      note: "Wear OS, Apple Watch y Garmin.",
     },
     "watch-adjust": {
       name: "Cambia y valora una serie en el reloj",
@@ -682,11 +687,11 @@ export const es: FeaturesText = {
     widgets: {
       name: "Widgets en la pantalla de inicio",
       body: "Tres widgets: Hoy (la decisión del día, tu meta semanal, una nota del entrenador y Empezar o Registrar serie), Esta semana (días entrenados, tu racha y qué la mantiene) y Recuperación (qué músculos están listos para entrenar y cuándo lo estará el resto).",
-      note: "La app web tiene accesos directos en su icono de inicio en su lugar.",
+      note: "Los widgets siguen el modo claro y oscuro en Android; la app web tiene accesos directos en su icono de inicio en su lugar.",
     },
     shortcuts: {
       name: "Ajustes rápidos, Siri y atajos",
-      body: "Empieza un entrenamiento desde un botón de Ajustes rápidos en Android o desde el Centro de control y Siri en iPhone.",
+      body: "Empieza un entreno o registra una serie desde Ajustes rápidos en Android, el Centro de control y Siri en iPhone, o manteniendo el icono en ambos. Spotlight en iPhone y el menú del icono en Android también encuentran tus rutinas y ejercicios recientes.",
     },
     calendar: {
       name: "Calendario",
@@ -910,9 +915,9 @@ export const es: FeaturesText = {
       name: "Fitbit, Garmin Connect, básculas inteligentes, Hume Body Pod",
       does: "Lo que escriban en la app de salud de tu teléfono",
     },
-    "wear-os": { name: "Relojes Wear OS", does: "El entrenamiento en tu muñeca, pulso, Registrar serie y +30 s" },
-    "apple-watch": { does: "El entrenamiento en tu muñeca, pulso, Registrar serie y +30 s" },
-    garmin: { name: "Relojes Garmin (Connect IQ)", does: "El entrenamiento en tu muñeca con la app de reloj de Liftsmith" },
+    "wear-os": { name: "Relojes Wear OS", does: "El entrenamiento en tu muñeca, pulso, Registrar serie y +30 s, momentos de récord personal y Entrenamiento hecho" },
+    "apple-watch": { does: "El entrenamiento en tu muñeca, pulso, Registrar serie y +30 s, momentos de récord personal y Entrenamiento hecho" },
+    garmin: { name: "Relojes Garmin (Connect IQ)", does: "El entrenamiento en tu muñeca con la app de reloj de Liftsmith, con momentos de celebración" },
     "hr-strap": {
       name: "Bandas de pulso Bluetooth",
       does: "Pulso en directo en series y descansos (cualquier banda o brazalete que comparta pulso por Bluetooth estándar)",

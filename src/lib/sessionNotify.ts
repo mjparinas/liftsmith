@@ -68,6 +68,21 @@ export interface SessionState {
   adj?: WatchAdj;
   /** After an exercise's last set: how did it feel, answered on the watch (workout/watchAdjust.ts watchAsk). */
   ask?: WatchAsk;
+  /**
+   * A personal best the last set made (workout/watchCelebrate.ts watchPr): the watches show it for a few seconds with
+   * their own haptic, once per `id`. Sent while the rest after that set lasts.
+   */
+  pr?: WatchMoment;
+}
+
+/**
+ * A moment the watches mark (docs/decisions/watch-apps.md "Celebration on the wrist"): a title ("New best", "Workout
+ * done") and one or two lines, already in the app's language. `id` changes with each one, so a watch shows it once.
+ */
+export interface WatchMoment {
+  id: string;
+  t: string;
+  l: string[];
 }
 
 /**
@@ -171,7 +186,7 @@ export type SessionAction = "log" | "add30" | "start" | "adjust" | "rate" | "tak
 type Handle = ListenerHandle;
 type Plugin = {
   update(s: SessionState): Promise<void>;
-  stop(): Promise<void>;
+  stop(o?: { done?: WatchMoment }): Promise<void>;
   requestPermission(): Promise<{ granted: boolean }>;
   addListener(event: "action", cb: (e: { action: SessionAction; at?: number; data?: unknown }) => void): Handle | Promise<Handle>;
   addListener(event: "heartRate", cb: (e: { bpm: number }) => void): Handle | Promise<Handle>;
@@ -285,9 +300,13 @@ export function onWatchMotion(cb: (batch: unknown) => void): () => void {
   return unlisten(p.addListener("watchMotion", cb));
 }
 
-export async function stopSession() {
+/**
+ * Ends the live notification and the watches' workout. `done` is the summary the watches show as it ends ("Workout
+ * done", watchCelebrate.ts watchDone); without it (Discard, a forgotten workout) they go straight back to idle.
+ */
+export async function stopSession(done?: WatchMoment) {
   const p = plugin();
-  if (p && isNative()) return p.stop();
+  if (p && isNative()) return p.stop(done ? { done } : undefined);
   const reg = typeof navigator !== "undefined" ? await navigator.serviceWorker?.getRegistration() : undefined;
   for (const n of (await reg?.getNotifications()) ?? []) n.close();
 }

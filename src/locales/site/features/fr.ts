@@ -661,8 +661,13 @@ export const fr: FeaturesText = {
     },
     "watch-today": {
       name: "La séance du jour sur ta montre",
-      body: "Une tuile et une complication de cadran sur Wear OS, une complication sur Apple Watch et un aperçu sur Garmin affichent le choix du jour, sa durée et ta forme, comme « Pousser · 45 min · Forme 82 ». Sur Wear OS, Démarrer sur le téléphone l'ouvre sur ton téléphone.",
+      body: "Une tuile et une complication de cadran sur Wear OS, une complication sur Apple Watch et un aperçu sur Garmin affichent le choix du jour, sa durée et ta forme, comme « Pousser · 45 min · Forme 82 ». Sur Wear OS, Démarrer sur le téléphone l'ouvre sur ton téléphone. Sur Wear OS, une complication de progression d’objectif peut aussi afficher votre objectif hebdomadaire.",
       note: "L'Apple Watch ne peut pas ouvrir l'app de l'iPhone, donc sa complication ouvre l'app de la montre.",
+    },
+    "watch-celebrate": {
+      name: "Fêter au poignet",
+      body: "Un nouveau record personnel s’affiche quelques secondes sur votre montre Wear OS, Apple Watch ou Garmin après la série, avec une vibration au poignet. À la fin, Séance terminée résume séries, durée et records avant que la montre revienne au repos. Rien de plus à toucher pendant une série.",
+      note: "Wear OS, Apple Watch et Garmin.",
     },
     "watch-adjust": {
       name: "Modifier et noter une série sur la montre",
@@ -687,11 +692,11 @@ export const fr: FeaturesText = {
     widgets: {
       name: "Widgets d’écran d’accueil",
       body: "Trois widgets : Aujourd’hui (la décision du jour, votre objectif de la semaine, une note du coach et Démarrer ou Valider la série), Cette semaine (jours entraînés, votre série et ce qui la garde) et Récupération (les muscles prêts à travailler et quand les autres le seront).",
-      note: "L’appli Web propose à la place des raccourcis sur son icône d’accueil.",
+      note: "Les widgets suivent le clair et le sombre sur Android ; l’app web a des raccourcis sur son icône d’accueil à la place.",
     },
     shortcuts: {
       name: "Réglages rapides, Siri et raccourcis",
-      body: "Lancez une séance depuis une vignette des Réglages rapides sur Android, ou depuis le Centre de contrôle et Siri sur iPhone.",
+      body: "Démarre une séance ou enregistre une série depuis les Réglages rapides sur Android, le Centre de contrôle et Siri sur iPhone, ou un appui long sur l’icône sur les deux. Spotlight sur iPhone et le menu de l’icône sur Android trouvent aussi tes routines et exercices récents.",
     },
     calendar: {
       name: "Calendrier",
@@ -915,9 +920,9 @@ export const fr: FeaturesText = {
       name: "Fitbit, Garmin Connect, balances connectées, Hume Body Pod",
       does: "Tout ce qu’ils écrivent dans l’appli santé de votre téléphone",
     },
-    "wear-os": { name: "Montres Wear OS", does: "La séance au poignet, le pouls, Valider la série et +30 s" },
-    "apple-watch": { does: "La séance au poignet, le pouls, Valider la série et +30 s" },
-    garmin: { name: "Montres Garmin (Connect IQ)", does: "La séance au poignet avec l’appli montre Liftsmith" },
+    "wear-os": { name: "Montres Wear OS", does: "La séance au poignet, le pouls, Valider la série et +30 s, moments de record perso et Séance terminée" },
+    "apple-watch": { does: "La séance au poignet, le pouls, Valider la série et +30 s, moments de record perso et Séance terminée" },
+    garmin: { name: "Montres Garmin (Connect IQ)", does: "La séance au poignet avec l’appli montre Liftsmith, y compris les moments de fête" },
     "hr-strap": {
       name: "Ceintures cardio Bluetooth",
       does: "Pouls en direct pendant les séries et le repos (toute ceinture ou brassard qui partage la fréquence cardiaque Bluetooth standard)",

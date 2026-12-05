@@ -1,4 +1,6 @@
 import AVFoundation
+import CoreHaptics
+import CoreSpotlight
 import StoreKit
 import Capacitor
 import UIKit
@@ -345,5 +347,152 @@ public class PrintPlugin: CAPPlugin, CAPBridgedPlugin, WKNavigationDelegate {
         pending?.reject("Couldn't draw the page")
         pending = nil
         printing = nil
+    }
+}
+
+
+/// Named celebration patterns for personal bests, level-ups, finishing a workout and opening a crate
+/// (src/lib/juice.ts RICH_HAPTICS). Core Haptics on supported phones; answers { played: false } otherwise so
+/// juice falls back to the plain buzz. Android counterpart: RichHapticsPlugin.java.
+@objc(RichHapticsPlugin)
+public class RichHapticsPlugin: CAPPlugin, CAPBridgedPlugin {
+    public let identifier = "RichHapticsPlugin"
+    public let jsName = "RichHaptics"
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "play", returnType: CAPPluginReturnPromise),
+    ]
+
+    private var engine: CHHapticEngine?
+
+    override public func load() {
+        guard CHHapticEngine.capabilitiesForHardware().supportsHaptics else { return }
+        engine = try? CHHapticEngine()
+        try? engine?.start()
+        engine?.stoppedHandler = { [weak self] _ in try? self?.engine?.start() }
+        engine?.resetHandler = { [weak self] in try? self?.engine?.start() }
+    }
+
+    @objc func play(_ call: CAPPluginCall) {
+        let pattern = call.getString("pattern") ?? ""
+        guard CHHapticEngine.capabilitiesForHardware().supportsHaptics,
+              let engine = engine,
+              let events = Self.events(pattern) else {
+            call.resolve(["played": false])
+            return
+        }
+        do {
+            try engine.start()
+            let p = try CHHapticPattern(events: events, parameters: [])
+            try engine.makePlayer(with: p).start(atTime: 0)
+            call.resolve(["played": true])
+        } catch {
+            call.resolve(["played": false])
+        }
+    }
+
+    /// pr: rise into a slam; levelUp: three climbing taps and a swell; finish: long swell; crate: rattle and pop.
+    private static func events(_ pattern: String) -> [CHHapticEvent]? {
+        func transient(_ time: TimeInterval, intensity: Float, sharpness: Float) -> CHHapticEvent {
+            CHHapticEvent(
+                eventType: .hapticTransient,
+                parameters: [
+                    CHHapticEventParameter(parameterID: .hapticIntensity, value: intensity),
+                    CHHapticEventParameter(parameterID: .hapticSharpness, value: sharpness),
+                ],
+                relativeTime: time
+            )
+        }
+        func continuous(_ time: TimeInterval, duration: TimeInterval, intensity: Float, sharpness: Float) -> CHHapticEvent {
+            CHHapticEvent(
+                eventType: .hapticContinuous,
+                parameters: [
+                    CHHapticEventParameter(parameterID: .hapticIntensity, value: intensity),
+                    CHHapticEventParameter(parameterID: .hapticSharpness, value: sharpness),
+                ],
+                relativeTime: time,
+                duration: duration
+            )
+        }
+        switch pattern {
+        case "pr":
+            return [
+                transient(0, intensity: 0.35, sharpness: 0.3),
+                continuous(0.05, duration: 0.12, intensity: 0.7, sharpness: 0.4),
+                transient(0.18, intensity: 1, sharpness: 0.9),
+            ]
+        case "levelUp":
+            return [
+                transient(0, intensity: 0.35, sharpness: 0.4),
+                transient(0.09, intensity: 0.55, sharpness: 0.5),
+                transient(0.18, intensity: 0.8, sharpness: 0.7),
+                continuous(0.26, duration: 0.14, intensity: 1, sharpness: 0.5),
+            ]
+        case "finish":
+            return [
+                continuous(0, duration: 0.28, intensity: 0.85, sharpness: 0.35),
+                transient(0.3, intensity: 0.55, sharpness: 0.2),
+            ]
+        case "crate":
+            return [
+                transient(0, intensity: 0.4, sharpness: 0.8),
+                transient(0.05, intensity: 0.5, sharpness: 0.7),
+                transient(0.1, intensity: 0.55, sharpness: 0.8),
+                transient(0.2, intensity: 1, sharpness: 0.5),
+            ]
+        default:
+            return nil
+        }
+    }
+}
+
+/// Indexes the lifter's routines and recent exercises in Spotlight (src/lib/systemSearch.ts). A result opens the
+/// matching screen through the same app link the Android dynamic shortcuts use. Cleared on sign-out.
+@objc(SystemSearchPlugin)
+public class SystemSearchPlugin: CAPPlugin, CAPBridgedPlugin {
+    public let identifier = "SystemSearchPlugin"
+    public let jsName = "SystemSearch"
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "index", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "clear", returnType: CAPPluginReturnPromise),
+    ]
+
+    private static let domain = "com.getliftsmith.app.search"
+
+    @objc func index(_ call: CAPPluginCall) {
+        let raw = call.getArray("items") ?? []
+        var searchable: [CSSearchableItem] = []
+        for value in raw {
+            guard let item = value as? [String: Any],
+                  let title = item["title"] as? String,
+                  let url = item["url"] as? String,
+                  item["id"] != nil else { continue }
+            let subtitle = item["subtitle"] as? String
+            let attrs = CSSearchableItemAttributeSet(itemContentType: "public.content")
+            attrs.title = title
+            attrs.contentDescription = subtitle
+            attrs.displayName = title
+            if let link = URL(string: url) {
+                attrs.contentURL = link
+            }
+            let entry = CSSearchableItem(uniqueIdentifier: url, domainIdentifier: Self.domain, attributeSet: attrs)
+            searchable.append(entry)
+        }
+        let mirror = searchable
+        CSSearchableIndex.default().deleteSearchableItems(withDomainIdentifiers: [Self.domain]) { _ in
+            guard !mirror.isEmpty else {
+                call.resolve()
+                return
+            }
+            CSSearchableIndex.default().indexSearchableItems(mirror) { error in
+                if let error = error { call.reject(error.localizedDescription) }
+                else { call.resolve() }
+            }
+        }
+    }
+
+    @objc func clear(_ call: CAPPluginCall) {
+        CSSearchableIndex.default().deleteSearchableItems(withDomainIdentifiers: [Self.domain]) { _ in
+            call.resolve()
+        }
     }
 }

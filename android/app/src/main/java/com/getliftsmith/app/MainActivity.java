@@ -6,11 +6,15 @@ import android.view.KeyEvent;
 import android.webkit.WebSettings;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.SystemBarStyle;
+import androidx.core.splashscreen.SplashScreen;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        // Hands the splash theme's icon and background to Android 12+'s splash screen API, then
+        // BridgeActivity switches to AppTheme.NoActionBar (postSplashScreenTheme).
+        SplashScreen.installSplashScreen(this);
         registerPlugin(WorkoutSessionPlugin.class);
         registerPlugin(CalendarPlugin.class);
         registerPlugin(InstallInfoPlugin.class);
@@ -29,6 +33,9 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(ScreenAwakePlugin.class);
         registerPlugin(AppBadgePlugin.class);
         registerPlugin(PrintPlugin.class);
+        registerPlugin(RichHapticsPlugin.class);
+        registerPlugin(SystemBackPlugin.class);
+        registerPlugin(SystemSearchPlugin.class);
         // Edge to edge on every Android version, not only 15+ where it's enforced: the page draws under the
         // status and navigation bars and keeps clear of them with env(safe-area-inset-*) (Capacitor's SystemBars
         // passes the insets through). Transparent bars with light icons to start, as the app opens dark; the

@@ -304,6 +304,12 @@ async function main() {
   for (const f of fs.readdirSync(path.join(XC, "Splash.imageset"))) {
     if (f.endsWith(".png")) await png(splash(p, 2732, 2732), path.join(XC, "Splash.imageset", f), 2732, { opaque: true });
   }
+  // Android 12+ splash screen API icon (styles.xml windowSplashScreenAnimatedIcon → @drawable/ic_splash_icon).
+  // Transparent mark on a square so it sits on liftsmith_bg; density PNGs win over drawable/ic_splash_icon.xml.
+  for (const [dens, scale] of Object.entries(DENSITY)) {
+    const size = Math.round(288 * scale);
+    await png(svg(p, { kind: "mark", scale: FG_SCALE }), path.join(RES, `drawable-${dens}`, "ic_splash_icon.png"), size);
+  }
   await browser.close();
 }
 

@@ -33,6 +33,8 @@ public class WorkoutService extends Service implements SensorEventListener, Watc
     private static final int ID = 1;
     private SensorManager sensors;
     private MotionStream motion;
+    private NotificationCompat.Builder notification;
+    private OngoingActivity ongoing;
 
     /** Started by the screen once heart rate is allowed, because a health service needs that permission. */
     static void start(Context context) {
@@ -51,21 +53,22 @@ public class WorkoutService extends Service implements SensorEventListener, Watc
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         PendingIntent open = PendingIntent.getActivity(this, 0, new Intent(this, WorkoutActivity.class), PendingIntent.FLAG_IMMUTABLE);
-        NotificationCompat.Builder b = new NotificationCompat.Builder(this, CHANNEL)
+        String status = statusLine(WatchHub.state());
+        notification = new NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_workout)
             .setContentTitle(getString(R.string.app_name))
-            .setContentText(getString(R.string.in_progress))
+            .setContentText(status)
             .setCategory(NotificationCompat.CATEGORY_WORKOUT)
             .setOngoing(true)
             .setSilent(true)
             .setContentIntent(open);
-        new OngoingActivity.Builder(this, ID, b)
+        ongoing = new OngoingActivity.Builder(this, ID, notification)
             .setStaticIcon(R.drawable.ic_workout)
             .setTouchIntent(open)
-            .setStatus(new Status.Builder().addTemplate(getString(R.string.in_progress)).build())
-            .build()
-            .apply(this);
-        Notification n = b.build();
+            .setStatus(new Status.Builder().addTemplate(status).build())
+            .build();
+        ongoing.apply(this);
+        Notification n = notification.build();
         int type = Build.VERSION.SDK_INT >= 34 ? ServiceInfo.FOREGROUND_SERVICE_TYPE_HEALTH : 0;
         ServiceCompat.startForeground(this, ID, n, type);
         if (sensors == null) {
@@ -93,7 +96,24 @@ public class WorkoutService extends Service implements SensorEventListener, Watc
     public void changed() {
         WorkoutState s = WatchHub.state();
         if (motion != null) motion.set(s != null && s.streamMotion(System.currentTimeMillis()));
-        if (s == null) stopSelf();
+        if (s == null) {
+            stopSelf();
+            return;
+        }
+        if (ongoing != null && notification != null) {
+            String status = statusLine(s);
+            notification.setContentText(status);
+            ongoing.update(this, new Status.Builder().addTemplate(status).build());
+            NotificationManager nm = getSystemService(NotificationManager.class);
+            if (nm != null) nm.notify(ID, notification.build());
+        }
+    }
+
+    private String statusLine(WorkoutState s) {
+        long now = System.currentTimeMillis();
+        if (s == null) return getString(R.string.in_progress);
+        String line = s.ongoingStatus(now);
+        return line.isEmpty() ? getString(R.string.in_progress) : line;
     }
 
     @Override
