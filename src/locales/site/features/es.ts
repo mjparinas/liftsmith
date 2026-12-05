@@ -89,6 +89,10 @@ export const es: FeaturesText = {
       body: "Elige ejercicios que tu gimnasio permite y para los que tus músculos están listos, y fija cada peso y repetición a partir de tus últimos entrenamientos.",
       proPart: "Sin Pro tienes un entrenamiento adaptativo a la semana junto a tu programa gratuito; Pro planifica todos los días.",
     },
+    "mid-workout-adjust": {
+      name: 'Series que se adaptan a mitad del entrenamiento',
+      body: 'Las series siguientes del mismo ejercicio — y el siguiente — se ajustan según cómo va esta sesión: un escalón más ligero tras un fallo duro o un esfuerzo duro, una repetición o más peso si te sobró, siempre con un porqué breve bajo el objetivo. Sin toques de más durante la serie.',
+    },
     "auto-supersets": {
       name: "Superseries automáticas",
       body: "Activa las superseries y el plan adaptativo junta ejercicios que no comparten músculos, como un press y un remo, con menos descanso tras cada ronda, para que quepa más en tu tiempo. Las sentadillas y los pesos muertos pesados van solos, y también puedes quitar las series de calentamiento.",
