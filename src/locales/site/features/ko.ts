@@ -292,8 +292,13 @@ export const ko: FeaturesText = {
     },
     bests: {
       name: "개인 최고 기록과 기록",
-      body: "모든 최고 기록, 추정 1RM, 근력 점수, 지난 운동을 기간 제한 없이.",
+      body: "모든 최고 기록, 추정 최대치, Forge Score, 지난 운동을 기록 제한 없이.",
     },
+    "forge-score": {
+      name: "Forge Score",
+      body: "추정 최대치로 만든 상대 근력 숫자 하나(체격 기준 50이 보통), 뒤처진 운동을 끌어올리는 줄, 공유 카드.",
+    },
+
     "calendar-history": {
       name: "운동 달력",
       body: "진행 탭에서 지난 운동을 월간 달력으로 보고, 날짜마다 운동 이름이 표시돼요.",

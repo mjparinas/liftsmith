@@ -1210,4 +1210,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Bu haftanın hedefi elden kaçınca Bugün ekranı, gelecek haftanın onu hâlâ geri kazandırabileceğini söyler.",
   },
+  "forge-score": {
+    title: "Forge Score’un, alıntılanacak tek sayı",
+    intro: "İlerleme artık Forge Score’u öne çıkarıyor: boyutuna göre gücün, uygulamanın geri kalanıyla aynı tahmini maksimumlardan.",
+    points: [
+      "Forge Score 0 ile 100 arası. Elli, vücut ağırlığındaki tipik orta seviye sporcudur.",
+      "Sayının altında Geliştir, puanı geri çeken hareketi adlandırır. Açmak için dokun.",
+      "Bantın yanındaki küçük paylaş düğmesiyle sayıyı paylaş; kartta davetin olur.",
+      "Kas çubukları ve güç ikizleri ücretsiz kalır; puan, DOTS gibi son tartımını kullanır.",
+    ],
+    dyk: "Forge Score yaş ayarı aynı kartta: doğum yılın Senin verilerin’de olunca aç.",
+  }
 };

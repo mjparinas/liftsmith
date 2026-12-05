@@ -214,6 +214,9 @@ export const WEEKLY: WeeklyEmail[] = [
   // New, 2026-11-29: earn a missed week back with one workout past the goal (docs/decisions/engagement-and-juice.md
   // "Earn the week back").
   L("earn-week-back", "free", "achievements", { fresh: "2026-11-29" }),
+  // New, 2026-12-04: Forge Score on Progress — relative strength number, Bring up row, share
+  // (docs/decisions/stats-and-recovery-map.md "Forge Score").
+  L("forge-score", "free", "stats", { fresh: "2026-12-04", shot: false }),
 ];
 
 /** Pro's prices, as the emails say them (docs/decisions/money.md). */

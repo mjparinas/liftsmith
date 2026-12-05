@@ -4,6 +4,16 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.forgeScore.title": "Forge Score",
+  "wn.c.forgeScore.body":
+    "Progress leads with Forge Score: how strong you are for your size (50 is typical), from the same estimated maxes as the rest of the app. Share it, and see it on Today after you finish a workout.",
+  "wn.c.forgeFocus.title": "Bring up the lift that holds you back",
+  "wn.c.forgeFocus.body":
+    "Under Forge Score, Bring up names the lagging lift and opens it. Muscle bars and strength twins stay free.",
+  "wn.c.forgeFriends.title": "Forge Score on your Friends profile",
+  "wn.c.forgeFriends.body":
+    "Friends settings › Privacy has Show my Forge Score (off to start). Turn it on and people who can see your posts see the number, including your public page.",
+
   "wn.c.toolsLayout.title": "Tools, rack-first",
   "wn.c.toolsLayout.body":
     "Tools now groups On the floor, Numbers, Body and Recover, with plates, warm-up and the interval timer first. Interval Start stays above the tab bar, and one-rep max leads with the calculator.",
@@ -269,6 +279,16 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.forgeScore.title": "Forge Score",
+  "wn.c.forgeScore.body":
+    "Progreso destaca el Forge Score: lo fuerte que eres para tu tamaño (50 es típico), con los mismos máximos estimados. Compártelo y míralo en Hoy al terminar un entrenamiento.",
+  "wn.c.forgeFocus.title": "Sube el ejercicio que te frena",
+  "wn.c.forgeFocus.body":
+    "Bajo el Forge Score, Sube nombra el levantamiento retrasado y lo abre. Las barras por músculo y los gemelos de fuerza siguen gratis.",
+  "wn.c.forgeFriends.title": "Forge Score en tu perfil de Amigos",
+  "wn.c.forgeFriends.body":
+    "Amigos › Privacidad tiene Mostrar mi Forge Score (apagado al empezar). Actívalo y quienes ven tus publicaciones ven el número, incluida tu página pública.",
+
   "wn.c.toolsLayout.title": "Herramientas, primero el rack",
   "wn.c.toolsLayout.body":
     "Herramientas ahora agrupa En el suelo, Números, Cuerpo y Recuperar, con discos, calentamiento y el temporizador de intervalos primero. Start del intervalo se queda encima de la barra, y el máximo de una rep empieza por la calculadora.",
@@ -543,6 +563,16 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.forgeScore.title": "Forge Score",
+  "wn.c.forgeScore.body":
+    "Progrès met en avant le Forge Score : votre force pour votre taille (50 est typique), à partir des mêmes max estimés. Partagez-le, et voyez-le sur Aujourd’hui après une séance.",
+  "wn.c.forgeFocus.title": "Faites monter le mouvement en retard",
+  "wn.c.forgeFocus.body":
+    "Sous le Forge Score, Faites monter nomme le mouvement en retard et l’ouvre. Les barres et les jumeaux restent gratuits.",
+  "wn.c.forgeFriends.title": "Forge Score sur votre profil Amis",
+  "wn.c.forgeFriends.body":
+    "Amis › Confidentialité a Afficher mon Forge Score (désactivé au départ). Activez-le et ceux qui voient vos publications voient le chiffre, page publique comprise.",
+
   "wn.c.toolsLayout.title": "Outils, rack d’abord",
   "wn.c.toolsLayout.body":
     "Outils regroupe maintenant Sur le plateau, Chiffres, Corps et Récupérer, avec disques, échauffement et le timer d’intervalles en premier. Start de l’intervalle reste au-dessus de la barre d’onglets, et le 1RM commence par le calculateur.",
@@ -821,6 +851,16 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.forgeScore.title": "Forge Score",
+  "wn.c.forgeScore.body":
+    "Fortschritt zeigt den Forge Score: wie stark du für deine Größe bist (50 ist typisch), aus denselben geschätzten Maxima. Teile ihn, und sieh ihn auf Heute nach dem Training.",
+  "wn.c.forgeFocus.title": "Die Übung nachziehen, die dich hält",
+  "wn.c.forgeFocus.body":
+    "Unter dem Forge Score nennt Nachziehen die schwächste Übung und öffnet sie. Muskelbalken und Kraft-Zwillinge bleiben gratis.",
+  "wn.c.forgeFriends.title": "Forge Score auf deinem Freunde-Profil",
+  "wn.c.forgeFriends.body":
+    "Freunde › Datenschutz hat Meinen Forge Score zeigen (startet aus). Schalte es ein, und wer deine Posts sieht, sieht die Zahl – inklusive öffentlicher Seite.",
+
   "wn.c.toolsLayout.title": "Tools, Rack zuerst",
   "wn.c.toolsLayout.body":
     "Tools gruppiert jetzt Im Training, Zahlen, Körper und Erholen — mit Scheiben, Aufwärmen und dem Intervalltimer zuerst. Interval-Start bleibt über der Tab-Leiste, und der 1RM-Rechner führt.",
@@ -1094,6 +1134,16 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.forgeScore.title": "Forge Score",
+  "wn.c.forgeScore.body":
+    "Progressi mette in evidenza il Forge Score: quanto sei forte per la tua taglia (50 è tipico), con gli stessi massimali stimati. Condividilo e vedilo su Oggi a fine allenamento.",
+  "wn.c.forgeFocus.title": "Alza l’esercizio che ti frena",
+  "wn.c.forgeFocus.body":
+    "Sotto il Forge Score, Alza indica l’esercizio in ritardo e lo apre. Barre e gemelli restano gratis.",
+  "wn.c.forgeFriends.title": "Forge Score sul profilo Amici",
+  "wn.c.forgeFriends.body":
+    "Amici › Privacy ha Mostra il mio Forge Score (parte spento). Attivalo e chi vede i tuoi post vede il numero, pagina pubblica inclusa.",
+
   "wn.c.toolsLayout.title": "Strumenti, prima il rack",
   "wn.c.toolsLayout.body":
     "Strumenti ora raggruppa In palestra, Numeri, Corpo e Recupero, con dischi, riscaldamento e timer a intervalli per primi. Start dell'intervallo resta sopra la barra, e il massimale inizia dal calcolatore.",
@@ -1368,6 +1418,16 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.forgeScore.title": "Forge Score",
+  "wn.c.forgeScore.body":
+    "進捗の先頭が Forge Score。体格に対する強さ（50が目安）を、同じ推定最大重量から。共有でき、ワークアウト後の今日にも出ます。",
+  "wn.c.forgeFocus.title": "遅れている種目を上げる",
+  "wn.c.forgeFocus.body":
+    "Forge Score の下の「上げる」は遅れている種目を開き、筋肉バーとツインは無料のままです。",
+  "wn.c.forgeFriends.title": "友達プロフィールの Forge Score",
+  "wn.c.forgeFriends.body":
+    "友達 › プライバシーに「Forge Scoreを表示」（最初はオフ）。オンにすると投稿を見られる人に数字が出ます（公開ページも含む）。",
+
   "wn.c.toolsLayout.title": "ツールはラック優先",
   "wn.c.toolsLayout.body":
     "ツールは「フロアで」「数字」「体」「回復」に分かれ、プレート・ウォームアップ・インターバルが先頭です。インターバルの開始はタブバーの上に残り、1RMは計算機から始まります。",
@@ -1630,6 +1690,16 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.forgeScore.title": "Forge Score",
+  "wn.c.forgeScore.body":
+    "Progresso destaca o Forge Score: a força para o teu tamanho (50 é típico), com os mesmos máximos estimados. Partilha-o e vê-o em Hoje depois de treinares.",
+  "wn.c.forgeFocus.title": "Melhora o exercício que te atrasa",
+  "wn.c.forgeFocus.body":
+    "Debaixo do Forge Score, Melhora nomeia o exercício em atraso e abre-o. Barras e gémeos continuam grátis.",
+  "wn.c.forgeFriends.title": "Forge Score no perfil de Amigos",
+  "wn.c.forgeFriends.body":
+    "Amigos › Privacidade tem Mostrar o meu Forge Score (começa desligado). Liga-o e quem vê as tuas publicações vê o número, página pública incluída.",
+
   "wn.c.toolsLayout.title": "Ferramentas, rack primeiro",
   "wn.c.toolsLayout.body":
     "Ferramentas agora agrupa No chão, Números, Corpo e Recuperar, com anilhas, aquecimento e o timer de intervalos primeiro. O Start do intervalo fica acima da barra, e o 1RM começa pela calculadora.",
@@ -1898,6 +1968,16 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.forgeScore.title": "Forge Score",
+  "wn.c.forgeScore.body":
+    "진행에 Forge Score가 앞장서요. 체격 대비 근력(50이 보통)을 같은 추정 최대치로. 공유하고, 운동 후 오늘에도 보여요.",
+  "wn.c.forgeFocus.title": "뒤처진 운동 끌어올리기",
+  "wn.c.forgeFocus.body":
+    "Forge Score 아래 ‘끌어올리기’가 뒤처진 운동을 열고, 근육 막대와 트윈은 무료예요.",
+  "wn.c.forgeFriends.title": "친구 프로필의 Forge Score",
+  "wn.c.forgeFriends.body":
+    "친구 › 개인정보에 Forge Score 보이기(처음엔 꺼짐). 켜면 게시물을 볼 수 있는 사람에게 숫자가 보여요(공개 페이지 포함).",
+
   "wn.c.toolsLayout.title": "도구, 랙 먼저",
   "wn.c.toolsLayout.body":
     "도구가 플로어에서·숫자·신체·회복으로 나뉘고, 원판·워밍업·인터벌 타이머가 맨 앞이에요. 인터벌 시작은 탭 바 위에 남고, 1RM은 계산기로 시작해요.",
@@ -2151,6 +2231,16 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.forgeScore.title": "Forge Score",
+  "wn.c.forgeScore.body":
+    "Postępy wyróżniają Forge Score: siłę względem masy (50 jest typowe), z tych samych szacowanych maksimów. Udostępnij go i zobacz na Dziś po treningu.",
+  "wn.c.forgeFocus.title": "Podciągnij ćwiczenie, które cię trzyma",
+  "wn.c.forgeFocus.body":
+    "Pod Forge Score Podciągnij wskazuje odstające ćwiczenie i je otwiera. Paski i bliźniaki zostają darmowe.",
+  "wn.c.forgeFriends.title": "Forge Score na profilu Znajomych",
+  "wn.c.forgeFriends.body":
+    "Znajomi › Prywatność ma Pokaż mój Forge Score (na start wyłączony). Włącz, a osoby widzące twoje posty zobaczą liczbę, także na stronie publicznej.",
+
   "wn.c.toolsLayout.title": "Narzędzia, najpierw stojak",
   "wn.c.toolsLayout.body":
     "Narzędzia grupują teraz Na sali, Liczby, Ciało i Regeneracja — z talerzami, rozgrzewką i timerem interwałów na początku. Start interwału zostaje nad paskiem, a 1RM zaczyna od kalkulatora.",
@@ -2418,6 +2508,16 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.forgeScore.title": "Forge Score",
+  "wn.c.forgeScore.body":
+    "İlerleme Forge Score’u öne çıkarır: boyutuna göre gücün (50 tipiktir), aynı tahmini maksimumlardan. Paylaş ve antrenmandan sonra Bugün’de gör.",
+  "wn.c.forgeFocus.title": "Geride kalan hareketi geliştir",
+  "wn.c.forgeFocus.body":
+    "Forge Score’un altında Geliştir, geride kalan hareketi açar. Kas çubukları ve ikizler ücretsiz kalır.",
+  "wn.c.forgeFriends.title": "Arkadaşlar profilinde Forge Score",
+  "wn.c.forgeFriends.body":
+    "Arkadaşlar › Gizlilik’te Forge Score’umu göster (başta kapalı). Açınca gönderilerini görenler sayıyı görür, herkese açık sayfa dahil.",
+
   "wn.c.toolsLayout.title": "Araçlar, önce rack",
   "wn.c.toolsLayout.body":
     "Araçlar artık Salonda, Sayılar, Vücut ve Toparlan diye gruplanıyor; plaka, ısınma ve aralıklı zamanlayıcı önde. Aralıklı Start sekme çubuğunun üstünde kalıyor, 1RM hesaplayıcıyla başlıyor.",

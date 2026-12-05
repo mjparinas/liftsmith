@@ -236,8 +236,13 @@ export const it: FeaturesText = {
     },
     bests: {
       name: "Record personali e cronologia",
-      body: "Ogni record, massimale stimato, punteggio di forza e allenamento passato, senza limiti di cronologia.",
+      body: "Ogni record, massimale stimato, Forge Score e allenamento passato, senza limiti di cronologia.",
     },
+    "forge-score": {
+      name: "Forge Score",
+      body: "Un numero di forza relativa dai tuoi massimali stimati (50 è tipico per la tua taglia), una riga Alza per l’esercizio in ritardo e una card da condividere.",
+    },
+
     "calendar-history": {
       name: "Calendario degli allenamenti",
       body: "Un calendario mensile degli allenamenti passati in Progressi, con il nome di ogni giorno.",

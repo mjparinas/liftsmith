@@ -292,8 +292,13 @@ export const pl: FeaturesText = {
     },
     bests: {
       name: "Rekordy życiowe i historia",
-      body: "Każdy rekord, szacowany 1RM, wynik siłowy i dawny trening, bez limitu historii.",
+      body: "Każdy rekord, szacowane maksimum, Forge Score i przeszły trening, bez limitu historii.",
     },
+    "forge-score": {
+      name: "Forge Score",
+      body: "Jedna liczba siły względnej z szacowanych maksimów (50 jest typowe dla twojej masy), wiersz Podciągnij dla odstającego ćwiczenia i karta do udostępnienia.",
+    },
+
     "calendar-history": {
       name: "Kalendarz treningów",
       body: "Miesięczny kalendarz dawnych treningów na ekranie Postępy, z nazwą każdego dnia.",

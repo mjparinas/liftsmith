@@ -24,7 +24,7 @@ import { fitSize, pairFor, type Photo } from "./photos";
 import { changeText, lastLoadedKg, plateChange } from "./plateMemory";
 import { monthOf, recap, suggestedPeriod, yearOf } from "./recap";
 import { nextSeasonal, SEASONAL, seasonalChallenges } from "./seasonal";
-import { ageFactor, percentileOf, scoreBand, scoreOf, strength, twins } from "./strength";
+import { ageFactor, percentileOf, scoreBand, scoreFocus, scoreOf, strength, twins } from "./strength";
 import { STRETCHES, suggest } from "./stretches";
 import { activeTheme, newlyUnlocked, THEMES, themesForBadge, unlockContext, unlocked } from "./themes";
 import type { AppEvent, SetEvent } from "./types";
@@ -310,6 +310,18 @@ describe("strength score and twins", () => {
     expect(young.muscles.chest).toBeGreaterThan(0);
     expect(twins(young).map((l) => l.exerciseId)).toEqual(["bench-press", "back-squat"]);
     expect(strength([], { bodyweight: 80 }, NOW).overall).toBeNull();
+  });
+  it("picks the lagging twin lift as the score focus", () => {
+    const evs = [
+      set("bench-press", NOW - D, 100, 5),
+      set("back-squat", NOW - D, 60, 5),
+      set("deadlift", NOW - D, 160, 5),
+    ];
+    const r = strength(evs, { bodyweight: 80 }, NOW);
+    const focus = scoreFocus(r)!;
+    expect(focus.exerciseId).toBe("back-squat");
+    expect(focus.gap).toBeGreaterThanOrEqual(10);
+    expect(scoreFocus(strength([], { bodyweight: 80 }, NOW))).toBeNull();
   });
 });
 

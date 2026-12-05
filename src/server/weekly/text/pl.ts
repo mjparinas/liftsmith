@@ -1212,4 +1212,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Gdy cel tego tygodnia staje się nieosiągalny, ekran Dziś mówi, że przyszły tydzień wciąż może go odrobić.",
   },
+  "forge-score": {
+    title: "Twój Forge Score, jedna liczba do cytowania",
+    intro: "Postępy wyróżniają teraz Forge Score: siłę względną do twojej masy, z tych samych szacowanych maksimów co reszta aplikacji.",
+    points: [
+      "Forge Score to 0–100. Pięćdziesiąt to typowy średniozaawansowany przy twojej masie ciała.",
+      "Pod liczbą Podciągnij wskazuje ćwiczenie, które ciągnie wynik w dół. Dotknij, by je otworzyć.",
+      "Udostępnij liczbę małym przyciskiem obok pasma; na karcie jest twoje zaproszenie.",
+      "Paski mięśni i bliźniaki siły zostają darmowe, a wynik bierze ostatnie ważenie jak DOTS.",
+    ],
+    dyk: "Korekta wieku Forge Score jest na tej samej karcie: włącz ją, gdy rok urodzenia jest w Twoich danych.",
+  }
 };

@@ -89,6 +89,8 @@ describe("joining", () => {
       avatar: "",
       audience: "all",
       showLifts: true,
+      showForge: false,
+      forgeScore: -1,
       lifts: [],
       suggest: true,
       live: true,
@@ -377,7 +379,9 @@ describe("captions, audiences, mutes, avatars and best lifts (stage 3)", () => {
     expect((await personOf("acc-c", "alex")).lifts).toEqual([]); // casey doesn't follow
     await call("acc-a", "update", { showLifts: false });
     expect((await personOf("acc-b", "alex")).lifts).toEqual([]);
-    await call("acc-a", "update", { showLifts: true, weights: false });
+    await call("acc-a", "update", { showLifts: true,
+      showForge: false,
+      forgeScore: -1, weights: false });
     expect((await personOf("acc-b", "alex")).lifts).toEqual([]);
     expect((await call("acc-b", "feed")).body.posts).toEqual([]);
   });

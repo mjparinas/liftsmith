@@ -292,8 +292,13 @@ export const tr: FeaturesText = {
     },
     bests: {
       name: "Kişisel rekorlar ve geçmiş",
-      body: "Her rekor, tahmini 1RM, güç puanı ve geçmiş antrenman; geçmişte sınır yok.",
+      body: "Her rekor, tahmini maksimum, Forge Score ve geçmiş antrenman; geçmiş sınırı yok.",
     },
+    "forge-score": {
+      name: "Forge Score",
+      body: "Tahmini maksimumlarından tek bir göreli güç sayısı (boyutuna göre 50 tipiktir), geride kalan hareket için geliştir satırı ve paylaşım kartı.",
+    },
+
     "calendar-history": {
       name: "Antrenman takvimi",
       body: "İlerleme ekranında geçmiş antrenmanların aylık takvimi, her gün adıyla.",

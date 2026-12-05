@@ -16,6 +16,7 @@ import type { SessionSummary } from "@/lib/derive";
 import { EXERCISE_BY_ID } from "@/lib/exercises";
 import { flag } from "@/lib/flags";
 import { badgeForItem, COSMETICS, game, levelForItem } from "@/lib/game";
+import { strength } from "@/lib/strength";
 import { date as fmtDate, list as fmtList, inSentence, t } from "@/lib/i18n";
 import {
   acceptPending,
@@ -892,7 +893,7 @@ function Privacy({
   /** Public profile, offered once joined (undefined while joining, which always starts private). */
   pub?: boolean;
   /** Once joined: who sees new posts and the best lifts switch. */
-  joined?: Pick<SocialProfile, "audience" | "showLifts" | "suggest" | "live" | "cheers">;
+  joined?: Pick<SocialProfile, "audience" | "showLifts" | "showForge" | "suggest" | "live" | "cheers">;
   set: (p: Partial<SocialProfile>) => void;
 }) {
   return (
@@ -923,6 +924,12 @@ function Privacy({
             hint={t(weights ? "friends.showLiftsHint" : "friends.showLiftsNoWeights")}
             on={joined.showLifts && weights}
             onChange={(v) => set({ showLifts: v, ...(v ? { weights: true } : {}) })}
+          />
+          <SwitchRow
+            label={t("friends.showForge")}
+            hint={t("friends.showForgeHint")}
+            on={!!joined.showForge}
+            onChange={(v) => set({ showForge: v })}
           />
           <SwitchRow
             label={t("social.suggestMe")}
@@ -3034,15 +3041,17 @@ export function PersonScreen({ handle }: { handle: string }) {
   );
 }
 
-/** The level and training-week streak for the profile, worked out only once the lifter has joined Friends. */
-function useGameStats(on: boolean): { level: number; streak: number } | null {
+/** Level, streak and Forge Score for the profile, worked out only once the lifter has joined Friends. */
+function useGameStats(on: boolean): { level: number; streak: number; forgeScore: number | null } | null {
   const { events, stats, profile } = useApp();
   const now = useNow();
   const hour = Math.floor(now / 3_600_000);
   return useMemo(() => {
     if (!on) return null;
-    const g = game(events, stats, profile, hour * 3_600_000);
-    return { level: g.level.level, streak: g.streak.weeks };
+    const at = hour * 3_600_000;
+    const g = game(events, stats, profile, at);
+    const forge = strength(events, profile, at, { adjustAge: profile.delight?.ageAdjust !== false }).overall;
+    return { level: g.level.level, streak: g.streak.weeks, forgeScore: forge };
   }, [on, events, stats, profile, hour]);
 }
 

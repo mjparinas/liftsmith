@@ -175,6 +175,8 @@ interface ProfileRow extends Row {
   suggest: number;
   level: number;
   streak: number;
+  show_forge: number;
+  forge_score: number;
   tagline: string;
   home_gym: string;
   title: string;
@@ -241,6 +243,8 @@ const toProfile = (r: ProfileRow, homeGym: HomeGym | null): SocialProfile => ({
   cheers: !!n(r.cheers ?? 1),
   level: n(r.level),
   streak: n(r.streak),
+  showForge: !!n(r.show_forge),
+  forgeScore: n(r.forge_score ?? -1),
 });
 
 /** A level (1 to 50) or a streak in weeks (0 to 520) from the app, or what was there. */
@@ -423,12 +427,17 @@ export async function update(accountId: string, b: Record<string, unknown>): Pro
     else homeGym = s(b.homeGym);
   }
   const open = pub ? 1 : flag(b.open, p.open);
+  const showForge = flag(b.showForge, p.show_forge);
+  // −1 none; 0–100 a score. Turning the switch off clears the stored number.
+  const forgeScore = showForge
+    ? clampInt(b.forgeScore !== undefined ? b.forgeScore : p.forge_score, -1, 100, p.forge_score ?? -1)
+    : -1;
   try {
     const push = (b.push && typeof b.push === "object" ? b.push : {}) as Record<string, unknown>;
     await run(
       `UPDATE social_profiles SET handle = ?, name = ?, open = ?, auto_post = ?, weights = ?, public = ?,
          push_follows = ?, push_comments = ?, push_sent = ?, push_likes = ?, avatar = ?, audience = ?, show_lifts = ?, lifts = ?,
-         suggest = ?, level = ?, streak = ?, live = ?, push_cheers = ?, push_posts = ?, cheers = ?, push_checkins = ?,
+         suggest = ?, level = ?, streak = ?, show_forge = ?, forge_score = ?, live = ?, push_cheers = ?, push_posts = ?, cheers = ?, push_checkins = ?,
          tagline = ?, home_gym = ?, title = ?
        WHERE account_id = ?`,
       [
@@ -449,6 +458,8 @@ export async function update(accountId: string, b: Record<string, unknown>): Pro
         flag(b.suggest, p.suggest ?? 1),
         clampInt(b.level, 0, 50, p.level),
         clampInt(b.streak, 0, 520, p.streak),
+        showForge,
+        forgeScore,
         flag(b.live, p.live),
         flag(push.cheers, p.push_cheers ?? 1),
         flag(push.posts, p.push_posts ?? 1),
@@ -593,6 +604,7 @@ async function card(viewer: string, p: ProfileRow, now = Date.now()): Promise<Pe
     lifts: canSeePosts && n(p.show_lifts) && n(p.weights) ? liftsOf(p) : [],
     level: canSeePosts ? n(p.level) : 0,
     streak: canSeePosts ? n(p.streak) : 0,
+    forgeScore: canSeePosts && n(p.show_forge) && n(p.forge_score) >= 0 ? n(p.forge_score) : null,
     trained: canSeePosts ? await trainedDays(viewer, id, now) : [],
   };
 }

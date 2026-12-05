@@ -46,6 +46,16 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.48.0",
+    day: "2026-12-05",
+    headline: "Forge Score: one relative-strength number to quote, with Bring up, share, a Today chip after you train, and an optional Friends profile toggle",
+    changes: [
+      { id: "forgeScore", kind: "new", icon: "medal" },
+      { id: "forgeFocus", kind: "better", icon: "target" },
+      { id: "forgeFriends", kind: "new", icon: "people", unlock: "friends", gate: "adult" },
+    ],
+  },
+  {
     version: "0.47.4",
     day: "2026-12-04",
     headline:

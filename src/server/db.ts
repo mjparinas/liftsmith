@@ -1679,6 +1679,9 @@ const COLUMNS: [table: string, column: string, def: string][] = [
   ["social_profiles", "suggest", "INTEGER NOT NULL DEFAULT 1"],
   ["social_profiles", "level", "INTEGER NOT NULL DEFAULT 0"],
   ["social_profiles", "streak", "INTEGER NOT NULL DEFAULT 0"],
+  // Forge Score on the profile (Melvin 2026-12-05: opt-in toggle; -1 = none / hidden).
+  ["social_profiles", "show_forge", "INTEGER NOT NULL DEFAULT 0"],
+  ["social_profiles", "forge_score", "INTEGER NOT NULL DEFAULT -1"],
   // Friends gap list 2: a reply's top comment ('' for a comment on the post itself).
   ["post_comments", "reply_to", "TEXT NOT NULL DEFAULT ''"],
   // Friends gap list 2: training now and cheers pushes. Training now was off to start; new profiles turn it on

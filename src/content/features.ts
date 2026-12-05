@@ -406,9 +406,16 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       {
         id: "bests",
         name: "Personal bests and history",
-        body: "Every best, estimated one-rep max, strength score and past workout, with no limit on history.",
+        body: "Every best, estimated one-rep max, Forge Score and past workout, with no limit on history.",
         tier: "free",
         added: LAUNCH,
+      },
+      {
+        id: "forge-score",
+        name: "Forge Score",
+        body: "One relative-strength number from your estimated maxes (50 is typical for your size), a Bring up row for the lagging lift, and a share card.",
+        tier: "free",
+        added: "2026-12-04",
       },
       {
         id: "calendar-history",

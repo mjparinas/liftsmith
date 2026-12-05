@@ -235,8 +235,13 @@ export const es: FeaturesText = {
     },
     bests: {
       name: "Récords personales e historial",
-      body: "Cada récord, repetición máxima estimada, puntuación de fuerza y entrenamiento pasado, sin límite de historial.",
+      body: "Cada récord, repetición máxima estimada, Forge Score y entrenamiento pasado, sin límite de historial.",
     },
+    "forge-score": {
+      name: "Forge Score",
+      body: "Un número de fuerza relativa a partir de tus máximos estimados (50 es típico para tu tamaño), una fila Sube para el ejercicio que va atrás y una tarjeta para compartir.",
+    },
+
     "calendar-history": {
       name: "Calendario de entrenamientos",
       body: "Un calendario mensual de entrenamientos pasados en Progreso, con el nombre de cada día.",

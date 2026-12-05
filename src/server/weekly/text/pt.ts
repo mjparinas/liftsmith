@@ -1215,4 +1215,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Quando a meta desta semana fica fora de alcance, Hoje avisa que a próxima semana ainda pode recuperá-la.",
   },
+  "forge-score": {
+    title: "O teu Forge Score, um número para citar",
+    intro: "Progresso agora destaca o Forge Score: a força relativa ao teu tamanho, com os mesmos máximos estimados do resto da app.",
+    points: [
+      "O Forge Score vai de 0 a 100. Cinquenta é um intermédio típico do teu peso corporal.",
+      "Debaixo do número, Melhora nomeia o exercício que segura a pontuação. Toca para o abrir.",
+      "Partilha o número com o botão pequeno ao lado da faixa, com o teu convite no cartão.",
+      "As barras por músculo e os gémeos de força continuam grátis, e a pontuação usa a última pesagem como o DOTS.",
+    ],
+    dyk: "O ajuste de idade do Forge Score está no mesmo cartão: liga-o quando o ano de nascimento estiver em Os teus dados.",
+  }
 };
