@@ -1320,5 +1320,4 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Gli aggiornamenti solo del battito della Live Activity sono dilazionati così iOS non perde il resto dello stato dell’allenamento.",
   },
-
 };

@@ -1334,5 +1334,4 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Heart-rate-only updates to the Live Activity are paced so iOS does not drop the rest of the workout state.",
   },
-
 };

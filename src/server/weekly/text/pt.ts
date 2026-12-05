@@ -1319,5 +1319,4 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Atualizações só de frequência cardíaca da Live Activity são espaçadas para o iOS não perder o resto do estado do treino.",
   },
-
 };

@@ -1314,5 +1314,4 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Canlı Etkinlik’in yalnızca nabız güncellemeleri aralıklıdır, böylece iOS antrenman durumunun geri kalanını düşürmez.",
   },
-
 };

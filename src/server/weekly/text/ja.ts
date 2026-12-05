@@ -1312,5 +1312,4 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "心拍だけのライブアクティビティ更新は間隔を空け、iOSがワークアウト状態のほかを落とさないようにしています。",
   },
-
 };

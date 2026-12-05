@@ -1319,5 +1319,4 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Las actualizaciones solo de pulso de la Live Activity van espaciadas para que iOS no tire el resto del estado del entrenamiento.",
   },
-
 };

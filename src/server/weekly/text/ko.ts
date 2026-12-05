@@ -1309,5 +1309,4 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "심박만 바뀌는 라이브 액티비티 업데이트는 간격을 두어 iOS가 나머지 운동 상태를 버리지 않게 해요.",
   },
-
 };

@@ -1322,5 +1322,4 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Nur-Herzfrequenz-Updates der Live Activity sind getaktet, damit iOS den Rest des Trainingszustands nicht verwirft.",
   },
-
 };

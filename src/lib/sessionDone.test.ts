@@ -52,7 +52,7 @@ describe("the workout summary the lock screen ends on", () => {
 });
 
 describe("Finish ends the native notification on its summary", () => {
-  const stop = vi.fn(async (_o?: unknown) => {});
+  const stop = vi.fn(async () => {});
   beforeEach(() => {
     stop.mockClear();
     const w = window as unknown as { Capacitor?: { Plugins?: Record<string, unknown> } };

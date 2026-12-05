@@ -1315,5 +1315,4 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Aktualizacje tylko tętna Live Activity są rozłożone w czasie, żeby iOS nie odrzucał reszty stanu treningu.",
   },
-
 };

@@ -1326,5 +1326,4 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Les mises à jour de pouls seules de la Live Activity sont espacées pour qu’iOS ne perde pas le reste de l’état de séance.",
   },
-
 };
