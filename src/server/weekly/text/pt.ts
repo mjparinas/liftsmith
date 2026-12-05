@@ -1295,6 +1295,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "O vitalício não inclui Coach nem Coach Plus. Esses continuam assinaturas mensais ou anuais.",
   },
+  "native-phone-polish": {
+    title: "O teu telefone, um pouco mais teu",
+    intro: "Alguns toques nativos para o Liftsmith se sentir em casa no Android e no iPhone.",
+    points: [
+      "Recordes, subir de nível, terminar um treino e abrir uma caixa têm cada um a sua vibração de celebração.",
+      "No iPhone, o Spotlight encontra as tuas rotinas e exercícios recentes; no Android ficam no menu de pressão longa.",
+      "Os widgets seguem o claro e o escuro, e o mosaico das Definições rápidas mostra Começar treino ou Registrar série.",
+      "Mantém premido o ícone do iPhone para Começar, Registrar série e +30 s — os mesmos atalhos do Android.",
+    ],
+    dyk: "O splash do Android é a marca em azul-marinho, e um deslize para trás a partir de Hoje deixa ver o ecrã inicial.",
+  },
   "ai-assistant": {
     title: "Pergunte ao seu assistente de IA sobre seu treino",
     intro:

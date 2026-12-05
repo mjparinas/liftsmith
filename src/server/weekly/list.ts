@@ -233,6 +233,10 @@ export const WEEKLY: WeeklyEmail[] = [
   L("ai-assistant", "pro", "connections", { fresh: "2026-12-05", shot: false }),
   // New, 2026-12-06: lifetime personal Pro on the website (docs/decisions/money.md "Lifetime Pro on the web").
   L("lifetime-pro", "pro", "pro", { fresh: "2026-12-06", shot: false }),
+  // New, 2026-12-05: native phone polish — rich haptics, Spotlight/dynamic shortcuts, widget light/dark,
+  // iOS home quick actions, Android splash and predictive back (docs/decisions/voice-and-system-shortcuts.md,
+  // engagement-and-juice.md, platform-deltas.md).
+  L("native-phone-polish", "free", "settings/look", { fresh: "2026-12-08", shot: false }),
 ];
 
 /** Pro's prices, as the emails say them (docs/decisions/money.md). */

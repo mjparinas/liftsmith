@@ -77,6 +77,78 @@ describe("haptic vocabulary", () => {
   });
 });
 
+describe("rich celebration haptics", () => {
+  function richNative(play: (a?: unknown) => Promise<unknown>) {
+    const calls = fakeNative();
+    const w = window as unknown as { Capacitor: { Plugins: Record<string, unknown> } };
+    w.Capacitor.Plugins.RichHaptics = {
+      play: (a?: unknown) => {
+        calls.push(["rich", a]);
+        return play(a);
+      },
+    };
+    return calls;
+  }
+
+  it("plays the named pattern through the native plugin", async () => {
+    const calls = richNative(() => Promise.resolve({ played: true }));
+    haptic("pr");
+    haptic("levelUp");
+    haptic("finish");
+    haptic("crate");
+    await vi.runAllTimersAsync();
+    expect(calls).toEqual([
+      ["rich", { pattern: "pr" }],
+      ["rich", { pattern: "levelUp" }],
+      ["rich", { pattern: "finish" }],
+      ["rich", { pattern: "crate" }],
+    ]);
+  });
+
+  it("falls back to the plain buzz when the phone can't play patterns or the plugin fails", async () => {
+    const calls = richNative(() => Promise.resolve({ played: false }));
+    haptic("finish");
+    await vi.runAllTimersAsync();
+    expect(calls).toEqual([
+      ["rich", { pattern: "finish" }],
+      ["notification", { type: "SUCCESS" }],
+    ]);
+    const failing = richNative(() => Promise.reject(new Error("no engine")));
+    haptic("pr");
+    await vi.runAllTimersAsync();
+    expect(failing.slice(1)).toEqual([
+      ["impact", { style: "MEDIUM" }],
+      ["impact", { style: "MEDIUM" }],
+      ["notification", { type: "SUCCESS" }],
+    ]);
+  });
+
+  it("keeps the plain buzz in Lean mode, on an older app without the plugin and on the web", async () => {
+    const calls = richNative(() => Promise.resolve({ played: true }));
+    feel.calm = true;
+    haptic("finish");
+    await vi.runAllTimersAsync();
+    expect(calls).toEqual([["notification", { type: "SUCCESS" }]]);
+    feel.calm = false;
+    const old = fakeNative();
+    haptic("finish");
+    expect(old).toEqual([["notification", { type: "SUCCESS" }]]);
+    vi.unstubAllGlobals();
+    const vibrate = vi.fn();
+    vi.stubGlobal("navigator", { vibrate });
+    haptic("finish");
+    expect(vibrate).toHaveBeenCalledWith([20, 40, 20, 40, 60]);
+  });
+
+  it("stays silent with Vibration off", async () => {
+    const calls = richNative(() => Promise.resolve({ played: true }));
+    feel.haptics = false;
+    haptic("pr");
+    await vi.runAllTimersAsync();
+    expect(calls).toEqual([]);
+  });
+});
+
 describe("new sounds", () => {
   it("never throw without Web Audio", () => {
     expect(() => {

@@ -35,7 +35,7 @@ export function PrMoment() {
       const last = st.events.at(-1);
       if (last?.type !== "set" || last.sessionId !== st.active.sessionId || !isPr(st.events, last)) return;
       setShown(last);
-      haptic("celebrate");
+      haptic("pr");
       sound.pr();
       void confetti(false);
       clearTimeout(timer);

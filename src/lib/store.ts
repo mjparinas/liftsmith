@@ -24,6 +24,7 @@ import { workoutSlice, type Active, type WorkoutSlice } from "./store/workout";
 import { lastWeighInKg } from "./tdee";
 import { minutesForToday } from "./training";
 import type { AppEvent, Gym, Profile, StretchEvent } from "./types";
+import { clearSearch } from "./systemSearch";
 import { clearWidget } from "./widget";
 import { clearPersonalKeys } from "./wipe";
 
@@ -208,6 +209,7 @@ export const useApp = create<State>((set, get) => {
       persistActive(null);
       void stopSession().catch(() => undefined);
       void clearWidget();
+      void clearSearch();
       await eraseAll();
       await erasePhotos();
       forgetBilling();

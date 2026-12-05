@@ -43,13 +43,49 @@ export const juice = {
  * The haptic vocabulary (juice pass, 2026-11-09): `select` a light tick for sliders, steppers, chips
  * and pickers; `tick` a light tap for buttons; `toggle` a medium thud for switches; `tap` medium for
  * Log set; `thud` heavy; `double` a crisp double tap; `success`, `warning` and `error` notifications;
- * `celebrate` a double tap then a success buzz for PRs, level-ups and achievements.
+ * `celebrate` a double tap then a success buzz for badges and other wins. Personal bests, level-ups, the end of a
+ * workout and rare crates have richer patterns of their own (RICH_HAPTICS).
  */
-export type HapticKind = "select" | "tick" | "toggle" | "tap" | "thud" | "double" | "success" | "warning" | "error" | "celebrate";
+export type HapticKind =
+  | "select"
+  | "tick"
+  | "toggle"
+  | "tap"
+  | "thud"
+  | "double"
+  | "success"
+  | "warning"
+  | "error"
+  | "celebrate"
+  | RichHaptic;
+
+/**
+ * The big moments have a pattern of their own on the phones (2026-12-05), played by the native RichHaptics plugin:
+ * Core Haptics on iOS (RichHapticsPlugin in DelightPlugins.swift) and vibration primitives on Android
+ * (RichHapticsPlugin.java). `pr` is a rise into a slam, `levelUp` three climbing taps and a swell, `finish` a long
+ * swell that settles, `crate` a rattle and a pop. Each names the plain buzz it falls back to: on the web, on a phone
+ * that can't play patterns, and in Lean mode, which keeps haptics but not flourishes.
+ */
+export const RICH_HAPTICS = { pr: "celebrate", levelUp: "celebrate", finish: "success", crate: "celebrate" } as const;
+export type RichHaptic = keyof typeof RICH_HAPTICS;
+const isRich = (kind: HapticKind): kind is RichHaptic => kind in RICH_HAPTICS;
 
 /** `force` buzzes even with Vibration off: the rest-over alert has its own setting (training.ts restAlertOf). */
 export function haptic(kind: HapticKind, force = false) {
   if (!feel.haptics && !force) return;
+  if (isRich(kind)) {
+    const plain = RICH_HAPTICS[kind];
+    const rich = cap()?.Plugins?.RichHaptics;
+    if (!rich?.play || !isNative() || feel.calm) return haptic(plain, force);
+    // The plugin answers { played: false } when the phone can't play patterns; then, or on any error, the plain buzz.
+    rich.play({ pattern: kind }).then(
+      (r) => {
+        if (!(r as { played?: boolean } | undefined)?.played) haptic(plain, force);
+      },
+      () => haptic(plain, force),
+    );
+    return;
+  }
   if (kind === "celebrate") {
     // A crisp double tap then a success buzz, for PRs, level-ups and badges.
     haptic("double", force);

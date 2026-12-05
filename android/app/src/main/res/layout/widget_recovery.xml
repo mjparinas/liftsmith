@@ -23,7 +23,7 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:text="@string/widget_recovery_title"
-            android:textColor="#FF34D399"
+            android:textColor="@color/widget_mint"
             android:textSize="13sp"
             android:textStyle="bold" />
 
@@ -34,7 +34,7 @@
             android:layout_marginTop="2dp"
             android:ellipsize="end"
             android:maxLines="2"
-            android:textColor="#FFFFFFFF"
+            android:textColor="@color/widget_ink"
             android:textSize="16sp"
             android:textStyle="bold" />
 
@@ -45,7 +45,7 @@
             android:layout_marginTop="8dp"
             android:ellipsize="end"
             android:maxLines="1"
-            android:textColor="#FFFFB27A"
+            android:textColor="@color/widget_ember_text"
             android:textSize="13sp"
             android:textStyle="bold" />
 
@@ -56,7 +56,7 @@
             android:layout_marginTop="2dp"
             android:ellipsize="end"
             android:maxLines="6"
-            android:textColor="#FFB4BECC"
+            android:textColor="@color/widget_muted"
             android:textSize="13sp" />
     </LinearLayout>
 
@@ -69,7 +69,7 @@
         android:minHeight="48dp"
         android:text="@string/shortcut_start_short"
         android:textAllCaps="false"
-        android:textColor="#FF0A0D12"
+        android:textColor="@color/widget_on_accent"
         android:textSize="15sp"
         android:textStyle="bold" />
 </LinearLayout>

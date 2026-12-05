@@ -1286,6 +1286,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "평생에는 Coach나 Coach Plus가 포함되지 않습니다. 그 요금제는 월간 또는 연간 구독으로 남습니다.",
   },
+  "native-phone-polish": {
+    title: "휴대폰이 조금 더 내 도구처럼",
+    intro: "Android와 iPhone에서 Liftsmith가 더 자연스럽게 느껴지도록 한 네이티브 다듬기입니다.",
+    points: [
+      "개인 최고, 레벨업, 운동 종료, 상자 열기마다 휴대폰에 고유한 축하 진동이 있습니다.",
+      "iPhone에서는 Spotlight가 루틴과 최근 운동을 찾고, Android에서는 아이콘 길게 누르기 메뉴에 있습니다.",
+      "위젯은 라이트/다크를 따르고, 빠른 설정 타일은 운동 시작과 세트 기록을 보여 줍니다.",
+      "iPhone 아이콘을 길게 누르면 시작·세트 기록·휴식 +30초 — Android와 같은 바로가기입니다.",
+    ],
+    dyk: "Android 스플래시는 네이비 마크이고, Today에서 뒤로 스와이프하면 홈 화면이 비칩니다.",
+  },
   "ai-assistant": {
     title: "AI 어시스턴트에게 운동을 물어보세요",
     intro: "내 AI 어시스턴트를 Liftsmith 계정에 연결하면, 앱과 같은 숫자로 운동에 관한 질문에 답해 줘요.",

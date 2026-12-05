@@ -9,6 +9,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.RemoteViews;
@@ -80,7 +81,7 @@ public class WorkoutWidget extends AppWidgetProvider {
         v.setViewVisibility(R.id.widget_info, size == 0 || s == null ? View.GONE : View.VISIBLE);
         if (s != null) {
             v.setTextViewText(R.id.widget_title, stale ? context.getString(R.string.widget_title) : s.optString("title"));
-            v.setInt(R.id.widget_dot, "setColorFilter", colour(stale ? "normal" : s.optString("kind")));
+            tint(context, v, R.id.widget_dot, colour(stale ? "normal" : s.optString("kind")));
             String why = stale ? s.optString("stale") : s.optString("why");
             text(v, R.id.widget_why, why, size >= 1);
             text(v, R.id.widget_goal, stale ? "" : s.optString("goal"), size >= 2);
@@ -106,17 +107,33 @@ public class WorkoutWidget extends AppWidgetProvider {
     static int colour(String kind) {
         switch (kind) {
             case "push":
-                return 0xFFFF8A3D;
+                return R.color.widget_ember;
             case "recover":
             case "rest":
-                return 0xFF38D6E8;
+                return R.color.widget_cyan;
             case "active":
-                return 0xFF34D399;
+                return R.color.widget_mint;
             case "program":
-                return 0xFFA78BFA;
+                return R.color.widget_violet;
             default:
-                return 0xFF4C8DFF;
+                return R.color.widget_accent;
         }
+    }
+
+    /**
+     * Tints a mark with a colour resource, so it follows the phone's light or dark mode (values/colors.xml and
+     * values-night/colors.xml). Android 12+ hands the launcher the resource itself, so the mark changes the moment
+     * the mode does; before that the colour is read now and is right again at the widget's next redraw.
+     */
+    static void tint(Context context, RemoteViews v, int id, int colour) {
+        if (Build.VERSION.SDK_INT >= 31) v.setColor(id, "setColorFilter", colour);
+        else v.setInt(id, "setColorFilter", context.getColor(colour));
+    }
+
+    /** The same for a line of text. */
+    static void ink(Context context, RemoteViews v, int id, int colour) {
+        if (Build.VERSION.SDK_INT >= 31) v.setColor(id, "setTextColor", colour);
+        else v.setTextColor(id, context.getColor(colour));
     }
 
     static JSONObject snapshot(Context context) {

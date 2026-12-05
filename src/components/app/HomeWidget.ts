@@ -3,6 +3,7 @@
 import { useEffect, useMemo } from "react";
 
 import { useApp } from "@/lib/store";
+import { pushSearch, searchItems } from "@/lib/systemSearch";
 import { useNow } from "@/lib/useNow";
 import { pushWidget, recoveryPart, weekPart, widgetSnapshot } from "@/lib/widget";
 
@@ -47,4 +48,15 @@ export function useHomeWidget() {
   useEffect(() => {
     if (snap) void pushWidget(snap);
   }, [snap]);
+  // The phone's own search and the app icon's shortcuts (systemSearch.ts): routines and the exercises done lately.
+  // Sent only when the list changes; a logged set rarely changes it.
+  const routines = profile.routines;
+  const found = useMemo(
+    () => (ready && profile.onboarded ? searchItems(routines ?? [], events) : null),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [ready, profile.onboarded, routines, events, profile.language],
+  );
+  useEffect(() => {
+    if (found) void pushSearch(found);
+  }, [found]);
 }

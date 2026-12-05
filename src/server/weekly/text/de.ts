@@ -1298,6 +1298,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Lebenslang enthält weder Coach noch Coach Plus. Die bleiben Monats- oder Jahresabos.",
   },
+  "native-phone-polish": {
+    title: "Dein Telefon, ein Stück mehr deins",
+    intro: "Ein paar native Details, damit sich Liftsmith auf Android und iPhone zu Hause anfühlt.",
+    points: [
+      "Rekorde, Level-Ups, Trainingsende und das Öffnen einer Kiste haben jeweils ihre eigene Feier-Vibration.",
+      "Auf dem iPhone findet Spotlight deine Routinen und letzten Übungen; auf Android sitzen sie im Langdruck-Menü.",
+      "Widgets folgen Hell und Dunkel, und die Schnelleinstellungen-Kachel zeigt Training starten oder Satz eintragen.",
+      "Langdruck auf dem iPhone-Symbol für Training starten, Satz eintragen und +30 s — wie schon auf Android.",
+    ],
+    dyk: "Androids Splash ist das Markenzeichen auf Marineblau, und Zurück von Heute lässt den Homescreen durchscheinen.",
+  },
   "ai-assistant": {
     title: "Frag deinen KI-Assistenten nach deinem Training",
     intro:

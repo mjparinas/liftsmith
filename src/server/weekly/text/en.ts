@@ -1310,6 +1310,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Lifetime does not include Coach or Coach Plus. Those stay monthly or yearly subscriptions.",
   },
+  "native-phone-polish": {
+    title: "Your phone, a little more yours",
+    intro: "A few native touches that make Liftsmith feel at home on Android and iPhone.",
+    points: [
+      "Personal bests, level-ups, finishing a workout and opening a crate each have their own celebration buzz on your phone.",
+      "On iPhone, Spotlight finds your routines and recent exercises; on Android they sit on the app icon’s long-press menu.",
+      "Home-screen widgets follow light and dark, and the Quick Settings tile shows Start workout or Log set.",
+      "Long-press the iPhone icon for Start workout, Log set and +30 s — the same shortcuts Android already had.",
+    ],
+    dyk: "Android’s splash is the navy mark, and a back swipe from Today peeks at your home screen.",
+  },
   "ai-assistant": {
     title: "Ask your AI assistant about your training",
     intro:
