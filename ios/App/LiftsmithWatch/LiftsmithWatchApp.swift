@@ -73,7 +73,7 @@ struct WorkoutView: View {
 
     /// Today's call with Start on watch when the plan is here, or on the phone otherwise.
     @ViewBuilder
-    private func idle(now: Date) {
+    private func idle(now: Date) -> some View {
         let carried = model.carried
         let today = model.today.flatMap { $0.current(at: now) && !$0.active ? $0 : nil }
         ScrollView {
