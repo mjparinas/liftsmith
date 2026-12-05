@@ -8,8 +8,7 @@ export const en = {
   "wn.c.forgeScore.body":
     "Progress leads with Forge Score: how strong you are for your size (50 is typical), from the same estimated maxes as the rest of the app. Share it, and see it on Today after you finish a workout.",
   "wn.c.forgeFocus.title": "Bring up the lift that holds you back",
-  "wn.c.forgeFocus.body":
-    "Under Forge Score, Bring up names the lagging lift and opens it. Muscle bars and strength twins stay free.",
+  "wn.c.forgeFocus.body": "Under Forge Score, Bring up names the lagging lift and opens it. Muscle bars and strength twins stay free.",
   "wn.c.forgeFriends.title": "Forge Score on your Friends profile",
   "wn.c.forgeFriends.body":
     "Friends settings › Privacy has Show my Forge Score (off to start). Turn it on and people who can see your posts see the number, including your public page.",
@@ -1186,8 +1185,7 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.forgeScore.body":
     "Progressi mette in evidenza il Forge Score: quanto sei forte per la tua taglia (50 è tipico), con gli stessi massimali stimati. Condividilo e vedilo su Oggi a fine allenamento.",
   "wn.c.forgeFocus.title": "Alza l’esercizio che ti frena",
-  "wn.c.forgeFocus.body":
-    "Sotto il Forge Score, Alza indica l’esercizio in ritardo e lo apre. Barre e gemelli restano gratis.",
+  "wn.c.forgeFocus.body": "Sotto il Forge Score, Alza indica l’esercizio in ritardo e lo apre. Barre e gemelli restano gratis.",
   "wn.c.forgeFriends.title": "Forge Score sul profilo Amici",
   "wn.c.forgeFriends.body":
     "Amici › Privacy ha Mostra il mio Forge Score (parte spento). Attivalo e chi vede i tuoi post vede il numero, pagina pubblica inclusa.",
@@ -1482,8 +1480,7 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.forgeScore.body":
     "進捗の先頭が Forge Score。体格に対する強さ（50が目安）を、同じ推定最大重量から。共有でき、ワークアウト後の今日にも出ます。",
   "wn.c.forgeFocus.title": "遅れている種目を上げる",
-  "wn.c.forgeFocus.body":
-    "Forge Score の下の「上げる」は遅れている種目を開き、筋肉バーとツインは無料のままです。",
+  "wn.c.forgeFocus.body": "Forge Score の下の「上げる」は遅れている種目を開き、筋肉バーとツインは無料のままです。",
   "wn.c.forgeFriends.title": "友達プロフィールの Forge Score",
   "wn.c.forgeFriends.body":
     "友達 › プライバシーに「Forge Scoreを表示」（最初はオフ）。オンにすると投稿を見られる人に数字が出ます（公開ページも含む）。",
@@ -1766,8 +1763,7 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.forgeScore.body":
     "Progresso destaca o Forge Score: a força para o teu tamanho (50 é típico), com os mesmos máximos estimados. Partilha-o e vê-o em Hoje depois de treinares.",
   "wn.c.forgeFocus.title": "Melhora o exercício que te atrasa",
-  "wn.c.forgeFocus.body":
-    "Debaixo do Forge Score, Melhora nomeia o exercício em atraso e abre-o. Barras e gémeos continuam grátis.",
+  "wn.c.forgeFocus.body": "Debaixo do Forge Score, Melhora nomeia o exercício em atraso e abre-o. Barras e gémeos continuam grátis.",
   "wn.c.forgeFriends.title": "Forge Score no perfil de Amigos",
   "wn.c.forgeFriends.body":
     "Amigos › Privacidade tem Mostrar o meu Forge Score (começa desligado). Liga-o e quem vê as tuas publicações vê o número, página pública incluída.",
@@ -2056,8 +2052,7 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.forgeScore.body":
     "진행에 Forge Score가 앞장서요. 체격 대비 근력(50이 보통)을 같은 추정 최대치로. 공유하고, 운동 후 오늘에도 보여요.",
   "wn.c.forgeFocus.title": "뒤처진 운동 끌어올리기",
-  "wn.c.forgeFocus.body":
-    "Forge Score 아래 ‘끌어올리기’가 뒤처진 운동을 열고, 근육 막대와 트윈은 무료예요.",
+  "wn.c.forgeFocus.body": "Forge Score 아래 ‘끌어올리기’가 뒤처진 운동을 열고, 근육 막대와 트윈은 무료예요.",
   "wn.c.forgeFriends.title": "친구 프로필의 Forge Score",
   "wn.c.forgeFriends.body":
     "친구 › 개인정보에 Forge Score 보이기(처음엔 꺼짐). 켜면 게시물을 볼 수 있는 사람에게 숫자가 보여요(공개 페이지 포함).",
@@ -2331,8 +2326,7 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.forgeScore.body":
     "Postępy wyróżniają Forge Score: siłę względem masy (50 jest typowe), z tych samych szacowanych maksimów. Udostępnij go i zobacz na Dziś po treningu.",
   "wn.c.forgeFocus.title": "Podciągnij ćwiczenie, które cię trzyma",
-  "wn.c.forgeFocus.body":
-    "Pod Forge Score Podciągnij wskazuje odstające ćwiczenie i je otwiera. Paski i bliźniaki zostają darmowe.",
+  "wn.c.forgeFocus.body": "Pod Forge Score Podciągnij wskazuje odstające ćwiczenie i je otwiera. Paski i bliźniaki zostają darmowe.",
   "wn.c.forgeFriends.title": "Forge Score na profilu Znajomych",
   "wn.c.forgeFriends.body":
     "Znajomi › Prywatność ma Pokaż mój Forge Score (na start wyłączony). Włącz, a osoby widzące twoje posty zobaczą liczbę, także na stronie publicznej.",
@@ -2620,8 +2614,7 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.forgeScore.body":
     "İlerleme Forge Score’u öne çıkarır: boyutuna göre gücün (50 tipiktir), aynı tahmini maksimumlardan. Paylaş ve antrenmandan sonra Bugün’de gör.",
   "wn.c.forgeFocus.title": "Geride kalan hareketi geliştir",
-  "wn.c.forgeFocus.body":
-    "Forge Score’un altında Geliştir, geride kalan hareketi açar. Kas çubukları ve ikizler ücretsiz kalır.",
+  "wn.c.forgeFocus.body": "Forge Score’un altında Geliştir, geride kalan hareketi açar. Kas çubukları ve ikizler ücretsiz kalır.",
   "wn.c.forgeFriends.title": "Arkadaşlar profilinde Forge Score",
   "wn.c.forgeFriends.body":
     "Arkadaşlar › Gizlilik’te Forge Score’umu göster (başta kapalı). Açınca gönderilerini görenler sayıyı görür, herkese açık sayfa dahil.",

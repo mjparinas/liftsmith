@@ -1262,7 +1262,8 @@ export const emails: Record<string, Words> = {
   },
   "forge-score": {
     title: "Tu Forge Score, un número para citar",
-    intro: "Progreso ahora destaca el Forge Score: lo fuerte que eres para tu tamaño, con los mismos máximos estimados del resto de la app.",
+    intro:
+      "Progreso ahora destaca el Forge Score: lo fuerte que eres para tu tamaño, con los mismos máximos estimados del resto de la app.",
     points: [
       "El Forge Score va de 0 a 100. Cincuenta es un intermedio típico de tu peso corporal.",
       "Debajo del número, Sube nombra el ejercicio que frena la puntuación. Tócalo para abrirlo.",

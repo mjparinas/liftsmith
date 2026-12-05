@@ -312,11 +312,7 @@ describe("strength score and twins", () => {
     expect(strength([], { bodyweight: 80 }, NOW).overall).toBeNull();
   });
   it("picks the lagging twin lift as the score focus", () => {
-    const evs = [
-      set("bench-press", NOW - D, 100, 5),
-      set("back-squat", NOW - D, 60, 5),
-      set("deadlift", NOW - D, 160, 5),
-    ];
+    const evs = [set("bench-press", NOW - D, 100, 5), set("back-squat", NOW - D, 60, 5), set("deadlift", NOW - D, 160, 5)];
     const r = strength(evs, { bodyweight: 80 }, NOW);
     const focus = scoreFocus(r)!;
     expect(focus.exerciseId).toBe("back-squat");

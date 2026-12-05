@@ -1265,7 +1265,8 @@ export const emails: Record<string, Words> = {
   },
   "forge-score": {
     title: "Dein Forge Score, eine Zahl zum Zitieren",
-    intro: "Fortschritt zeigt jetzt den Forge Score: wie stark du für deine Größe bist, aus denselben geschätzten Maxima wie der Rest der App.",
+    intro:
+      "Fortschritt zeigt jetzt den Forge Score: wie stark du für deine Größe bist, aus denselben geschätzten Maxima wie der Rest der App.",
     points: [
       "Der Forge Score geht von 0 bis 100. Fünfzig ist ein typischer Intermediate mit deinem Körpergewicht.",
       "Unter der Zahl nennt Nachziehen die Übung, die den Score hält. Tippe, um sie zu öffnen.",

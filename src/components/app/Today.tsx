@@ -29,8 +29,8 @@ import { dayKey } from "@/lib/random";
 import { CALL_TEXT, todayFeel, type Call } from "@/lib/readiness";
 import { recovery } from "@/lib/recovery";
 import { hasOtherParts } from "@/lib/sessionSplit";
-import { scoreBand, scoreFocus, strength } from "@/lib/strength";
 import { partNow, useApp } from "@/lib/store";
+import { scoreBand, scoreFocus, strength } from "@/lib/strength";
 import { linkedToNext, supersetLabel } from "@/lib/superset";
 import { toast } from "@/lib/toast";
 import { coachWaiting, useCoachNotes } from "@/lib/trainer";
@@ -922,10 +922,7 @@ function DoneToday({ session, onAgain }: { session: SessionSummary; onAgain: () 
   const worked = useMemo(() => [...new Set(session.exercises.flatMap((id) => EXERCISE_BY_ID.get(id)?.primary ?? []))], [session.exercises]);
   // The cool-down only makes sense soon after the workout.
   const warm = now - (session.start + session.seconds * 1000) < 3 * 3600_000;
-  const forge = useMemo(
-    () => strength(events, profile, now, { adjustAge: profile.delight?.ageAdjust !== false }),
-    [events, profile, now],
-  );
+  const forge = useMemo(() => strength(events, profile, now, { adjustAge: profile.delight?.ageAdjust !== false }), [events, profile, now]);
   const focus = forge.overall !== null ? scoreFocus(forge) : null;
   return (
     <>

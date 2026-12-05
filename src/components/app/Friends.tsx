@@ -16,7 +16,6 @@ import type { SessionSummary } from "@/lib/derive";
 import { EXERCISE_BY_ID } from "@/lib/exercises";
 import { flag } from "@/lib/flags";
 import { badgeForItem, COSMETICS, game, levelForItem } from "@/lib/game";
-import { strength } from "@/lib/strength";
 import { date as fmtDate, list as fmtList, inSentence, t } from "@/lib/i18n";
 import {
   acceptPending,
@@ -86,6 +85,7 @@ import {
   type SocialProfile,
 } from "@/lib/socialTypes";
 import { useApp } from "@/lib/store";
+import { strength } from "@/lib/strength";
 import { isTeen } from "@/lib/teen";
 import { parseTitle } from "@/lib/titles";
 import { titleLine } from "@/lib/titleText";

@@ -429,9 +429,7 @@ export async function update(accountId: string, b: Record<string, unknown>): Pro
   const open = pub ? 1 : flag(b.open, p.open);
   const showForge = flag(b.showForge, p.show_forge);
   // −1 none; 0–100 a score. Turning the switch off clears the stored number.
-  const forgeScore = showForge
-    ? clampInt(b.forgeScore !== undefined ? b.forgeScore : p.forge_score, -1, 100, p.forge_score ?? -1)
-    : -1;
+  const forgeScore = showForge ? clampInt(b.forgeScore !== undefined ? b.forgeScore : p.forge_score, -1, 100, p.forge_score ?? -1) : -1;
   try {
     const push = (b.push && typeof b.push === "object" ? b.push : {}) as Record<string, unknown>;
     await run(
