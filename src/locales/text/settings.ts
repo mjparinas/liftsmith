@@ -144,6 +144,7 @@ export const es: Partial<Record<Key, Message>> = {
   "settings.simple": "Mantenerlo simple",
   "settings.simple.note":
     "Oculta XP, misiones, la liga, cofres, temporadas y estrellas de dominio en Hoy, Listo y la pantalla de entrenamiento. Tu entrenamiento sigue sumándolos en segundo plano, y Premios sigue en la barra. El modo sobrio solo apaga confeti y movimiento.",
+  "settings.simple.seasonsHint": "Ocultas mientras Mantenerlo simple está activado. Este interruptor se guarda para cuando lo apagues.",
   "settings.liteDemos": "Ahorro de batería en las figuras 3D",
   "settings.liteDemos.note":
     "Dibuja las demostraciones de ejercicios y el mapa de recuperación con menos resolución y fotogramas. Va más fluido en teléfonos antiguos y gasta menos batería.",
@@ -247,6 +248,7 @@ export const fr: Partial<Record<Key, Message>> = {
   "settings.simple": "Garder simple",
   "settings.simple.note":
     "Masque XP, quêtes, ligue, caisses, saisons et étoiles de maîtrise sur Aujourd’hui, Terminé et l’écran d’entraînement. L’entraînement continue de les gagner en arrière-plan, et Récompenses reste dans la barre. Le mode sobre ne coupe que confettis et mouvement.",
+  "settings.simple.seasonsHint": "Masquées tant que Garder simple est activé. Cet interrupteur est conservé pour quand vous le désactivez.",
   "settings.liteDemos": "Économie de batterie pour les figures 3D",
   "settings.liteDemos.note":
     "Affiche les démonstrations d'exercices et la carte de récupération avec une résolution et une fréquence d'images plus basses. Plus fluide sur les téléphones anciens et plus économe en batterie.",
@@ -350,6 +352,7 @@ export const de: Partial<Record<Key, Message>> = {
   "settings.simple": "Einfach halten",
   "settings.simple.note":
     "Blendet XP, Quests, Liga, Kisten, Saisons und Meisterschaftssterne auf Heute, Fertig und dem Trainingsbildschirm aus. Dein Training sammelt sie weiter im Hintergrund, und Auszeichnungen bleibt in der Leiste. Schlank-Modus schaltet nur Konfetti und Bewegung aus.",
+  "settings.simple.seasonsHint": "Ausgeblendet, solange Einfach halten an ist. Dieser Schalter bleibt für danach erhalten.",
   "settings.liteDemos": "Akkusparen bei 3D-Figuren",
   "settings.liteDemos.note":
     "Zeigt die Übungsdemos und die Erholungskarte mit geringerer Auflösung und Bildrate. Läuft auf älteren Handys flüssiger und schont den Akku.",
@@ -450,6 +453,7 @@ export const it: Partial<Record<Key, Message>> = {
   "settings.simple": "Tienilo semplice",
   "settings.simple.note":
     "Nasconde XP, missioni, lega, casse, stagioni e stelle di padronanza da Oggi, Fatto e lo schermo allenamento. L’allenamento continua a guadagnarli in sottofondo e Premi resta nella barra. La modalità essenziale spegne solo coriandoli e movimento.",
+  "settings.simple.seasonsHint": "Nascoste mentre Tienilo semplice è attivo. Questo interruttore resta per quando lo spegni.",
   "settings.liteDemos": "Risparmio batteria per le figure 3D",
   "settings.liteDemos.note":
     "Disegna le dimostrazioni degli esercizi e la mappa del recupero con risoluzione e frequenza dei fotogrammi più basse. Più fluido sui telefoni meno recenti e consuma meno batteria.",
@@ -552,6 +556,7 @@ export const ja: Partial<Record<Key, Message>> = {
   "settings.simple": "シンプルにする",
   "settings.simple.note":
     "今日・完了・ワークアウト画面からXP、クエスト、リーグ、クレート、シーズン、習熟の星を隠します。トレーニングは裏で引き続き獲得し、実績タブはそのまま。リーンモードは紙吹雪と動きだけを止めます。",
+  "settings.simple.seasonsHint": "「シンプルにする」がオンの間は非表示です。オフにしたときのために、このスイッチの設定は残ります。",
   "settings.liteDemos": "3D フィギュアの省電力",
   "settings.liteDemos.note":
     "種目のデモと回復マップを低い解像度とフレームレートで表示します。古い端末でも動きが滑らかになり、バッテリーも長持ちします。",
@@ -654,6 +659,7 @@ export const pt: Partial<Record<Key, Message>> = {
   "settings.simple": "Manter simples",
   "settings.simple.note":
     "Esconde XP, missões, liga, caixas, temporadas e estrelas de domínio em Hoje, Concluído e na tela do treino. O treino continua a ganhá-los em segundo plano, e Prémios fica na barra. O modo enxuto só desliga confetes e movimento.",
+  "settings.simple.seasonsHint": "Ocultas enquanto Manter simples está ligado. Este interruptor fica guardado para quando o desligares.",
   "settings.liteDemos": "Economia de bateria nas figuras 3D",
   "settings.liteDemos.note":
     "Mostra as demonstrações dos exercícios e o mapa de recuperação com resolução e taxa de quadros menores. Mais fluido em celulares antigos e mais leve para a bateria.",
@@ -757,6 +763,7 @@ export const ko: Partial<Record<Key, Message>> = {
   "settings.simple": "단순하게",
   "settings.simple.note":
     "오늘·완료·운동 화면에서 XP, 퀘스트, 리그, 상자, 시즌, 숙련 별을 숨깁니다. 운동은 백그라운드에서 계속 쌓이고 업적 탭은 그대로입니다. 간결 모드는 색종이와 움직임만 끕니다.",
+  "settings.simple.seasonsHint": "단순하게가 켜져 있는 동안 숨겨집니다. 끌 때를 위해 이 스위치 설정은 유지됩니다.",
   "settings.liteDemos": "3D 모델 배터리 절약",
   "settings.liteDemos.note":
     "운동 동작 시범과 회복 맵을 더 낮은 해상도와 프레임으로 그려요. 오래된 휴대폰에서 더 부드럽고 배터리도 덜 써요.",
@@ -860,6 +867,7 @@ export const tr: Partial<Record<Key, Message>> = {
   "settings.simple": "Basit tut",
   "settings.simple.note":
     "Bugün, Bitti ve antrenman ekranından XP, görevler, lig, sandıklar, sezonlar ve ustalık yıldızlarını gizler. Antrenmanın arka planda kazanmaya devam eder; Ödüller sekmesi kalır. Sade mod yalnızca konfetiyi ve hareketi kapatır.",
+  "settings.simple.seasonsHint": "Basit tut açıkken gizlenir. Bu anahtar, kapattığında kullanılmak üzere saklanır.",
   "settings.liteDemos": "3B figürler için pil tasarrufu",
   "settings.liteDemos.note":
     "Egzersiz gösterimlerini ve toparlanma haritasını daha düşük çözünürlük ve kare hızıyla çizer. Eski telefonlarda daha akıcı ve pile daha az yük.",
@@ -971,6 +979,7 @@ export const pl: Partial<Record<Key, Message>> = {
   "settings.simple": "Trzymaj prosto",
   "settings.simple.note":
     "Ukrywa XP, misje, ligę, skrzynie, sezony i gwiazdki mistrzostwa na Dziś, Gotowe i ekranie treningu. Trening nadal je zbiera w tle, a Nagrody zostają na pasku. Tryb oszczędny wyłącza tylko konfetti i ruch.",
+  "settings.simple.seasonsHint": "Ukryte, gdy Trzymaj prosto jest włączone. Ten przełącznik zostaje na później.",
   "settings.liteDemos": "Oszczędzanie baterii dla modeli 3D",
   "settings.liteDemos.note":
     "Rysuje pokazy ćwiczeń i mapę regeneracji w niższej rozdzielczości i z mniejszą liczbą klatek. Płynniej na starszych telefonach i łagodniej dla baterii.",

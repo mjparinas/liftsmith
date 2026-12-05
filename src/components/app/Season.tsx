@@ -140,9 +140,7 @@ export function SeasonScreen() {
                 className="w-full"
                 onClick={() =>
                   setProfile({
-                    delight: simple
-                      ? { ...profile.delight, simple: false, seasons: true }
-                      : { ...profile.delight, seasons: true },
+                    delight: simple ? { ...profile.delight, simple: false, seasons: true } : { ...profile.delight, seasons: true },
                   })
                 }
               >

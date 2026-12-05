@@ -1218,7 +1218,8 @@ export const emails: Record<string, Words> = {
   },
   "keep-it-simple": {
     title: "Weniger Spiel auf dem Bildschirm? Einfach halten",
-    intro: "Du kannst XP, Quests, Liga, Kisten und Saisons auf Heute und Fertig ausblenden, ohne das zu verlieren, was du schon verdient hast.",
+    intro:
+      "Du kannst XP, Quests, Liga, Kisten und Saisons auf Heute und Fertig ausblenden, ohne das zu verlieren, was du schon verdient hast.",
     points: [
       "Schalte Einfach halten unter Einstellungen › Erscheinungsbild ein.",
       "Heute und Fertig zeigen dein Wochenziel und die Serie; die Spielebene wartet im Tab Auszeichnungen.",

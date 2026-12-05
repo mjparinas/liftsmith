@@ -64,9 +64,7 @@ export function useInsights(): Insight[] {
     if (!friends) return own;
     const monday = weekStart(now);
     const mine = stats.sessions.filter((s) => s.start >= monday).length;
-    const extra = friendNotes(friends, { profile, now, mine }).filter(
-      (n) => gameChromeOn(profile) || n.id.startsWith("friend-quiet-"),
-    );
+    const extra = friendNotes(friends, { profile, now, mine }).filter((n) => gameChromeOn(profile) || n.id.startsWith("friend-quiet-"));
     return [...own, ...extra].sort((a, b) => RANK[a.tone] - RANK[b.tone]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [own, friends, stats.sessions, hour, profile.delight?.simple]);
