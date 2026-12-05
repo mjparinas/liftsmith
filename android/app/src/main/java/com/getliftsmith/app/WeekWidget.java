@@ -85,8 +85,8 @@ public class WeekWidget extends AppWidgetProvider {
                 v.setViewVisibility(CELLS[i], View.VISIBLE);
                 boolean today = d.optBoolean("today");
                 v.setTextViewText(LETTERS[i], d.optString("l"));
-                v.setTextColor(LETTERS[i], today ? 0xFFFFFFFF : 0xFF9AA6B7);
-                mark(v, DOTS[i], d.optString("m"));
+                WorkoutWidget.ink(context, v, LETTERS[i], today ? R.color.widget_ink : R.color.widget_faint);
+                mark(context, v, DOTS[i], d.optString("m"));
             }
             // The strip says it in words for screen readers: the title and the line under it.
             v.setContentDescription(R.id.week_strip, w.optString("title") + ". " + w.optString("why"));
@@ -101,23 +101,23 @@ public class WeekWidget extends AppWidgetProvider {
     }
 
     /** Each day's mark has its own shape as well as colour (WCAG 1.4.1): trained and stretch are filled, planned a ring, rest a small dot. */
-    private static void mark(RemoteViews v, int id, String m) {
+    private static void mark(Context context, RemoteViews v, int id, String m) {
         switch (m) {
             case "done":
                 v.setImageViewResource(id, R.drawable.widget_day_done);
-                v.setInt(id, "setColorFilter", 0xFF34D399);
+                WorkoutWidget.tint(context, v, id, R.color.widget_mint);
                 break;
             case "stretch":
                 v.setImageViewResource(id, R.drawable.widget_day_done);
-                v.setInt(id, "setColorFilter", 0xFF38D6E8);
+                WorkoutWidget.tint(context, v, id, R.color.widget_cyan);
                 break;
             case "plan":
                 v.setImageViewResource(id, R.drawable.widget_day_plan);
-                v.setInt(id, "setColorFilter", 0xFF4C8DFF);
+                WorkoutWidget.tint(context, v, id, R.color.widget_accent);
                 break;
             default:
                 v.setImageViewResource(id, R.drawable.widget_day_rest);
-                v.setInt(id, "setColorFilter", 0xFF5B6777);
+                WorkoutWidget.tint(context, v, id, R.color.widget_rest);
         }
     }
 

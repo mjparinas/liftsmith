@@ -4,6 +4,21 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.richHaptics.title": "Celebration buzzes with their own feel",
+  "wn.c.richHaptics.body":
+    "A personal best, a level-up, finishing a workout and opening a crate each have their own haptic pattern on your phone. Lean mode and Vibration off still quiet them.",
+  "wn.c.systemSearch.title": "Find your routines from the phone",
+  "wn.c.systemSearch.body":
+    "On iPhone, Spotlight lists your routines and the exercises you did lately and opens the right screen. On Android, the newest ones sit on the app icon’s long-press menu next to Start workout and Log set.",
+  "wn.c.widgetPolish.title": "Widgets that match light and dark",
+  "wn.c.widgetPolish.body":
+    "Home-screen widgets follow your phone’s light or dark mode, the picker shows a real preview, and the Quick Settings tile’s label and icon switch between Start workout and Log set.",
+  "wn.c.iosQuickActions.title": "Quick actions on the iPhone home screen",
+  "wn.c.iosQuickActions.body":
+    "Long-press the Liftsmith icon for Start workout, Log set and +30 s rest — the same shortcuts Android already had.",
+  "wn.c.androidSplashBack.title": "Cleaner splash and predictive back",
+  "wn.c.androidSplashBack.body":
+    "Android opens on the app’s navy splash with the Liftsmith mark, and a back swipe from Today peeks at your home screen the way other apps do.",
   "wn.c.bumperPlates.title": "Bumper plates",
   "wn.c.bumperPlates.body":
     "Turn on Bumper plates for your gym in Gyms and equipment, and the plates on the bar, in the plate graphic and the 3D figure, are all one size in Olympic colours, thicker as they get heavier.",
@@ -323,6 +338,21 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.richHaptics.title": "Vibraciones de celebración con su propio tacto",
+  "wn.c.richHaptics.body":
+    "Un récord personal, subir de nivel, terminar un entreno y abrir un cofre tienen cada uno su patrón de vibración en el teléfono. El modo Lean y Vibración apagada siguen silenciándolos.",
+  "wn.c.systemSearch.title": "Encuentra tus rutinas desde el teléfono",
+  "wn.c.systemSearch.body":
+    "En iPhone, Spotlight lista tus rutinas y los ejercicios recientes y abre la pantalla correcta. En Android, los más nuevos están en el menú al mantener el icono, junto a Empezar entreno y Registrar serie.",
+  "wn.c.widgetPolish.title": "Widgets que siguen el modo claro y oscuro",
+  "wn.c.widgetPolish.body":
+    "Los widgets de la pantalla de inicio siguen el modo claro u oscuro del teléfono, el selector muestra una vista previa real y el mosaico de Ajustes rápidos cambia entre Empezar entreno y Registrar serie.",
+  "wn.c.iosQuickActions.title": "Accesos rápidos en la pantalla de inicio de iPhone",
+  "wn.c.iosQuickActions.body":
+    "Mantén pulsado el icono de Liftsmith para Empezar entreno, Registrar serie y +30 s de descanso — los mismos atajos que Android ya tenía.",
+  "wn.c.androidSplashBack.title": "Arranque más limpio y retroceso predictivo",
+  "wn.c.androidSplashBack.body":
+    "Android abre con la pantalla de inicio azul marino de la app y la marca de Liftsmith, y un deslizamiento atrás desde Hoy asoma tu pantalla de inicio como en otras apps.",
   "wn.c.bumperPlates.title": "Discos bumper",
   "wn.c.bumperPlates.body":
     "Activa Discos bumper para tu gimnasio en Gimnasios y equipo, y los discos de la barra, en el dibujo de discos y en la figura 3D, tienen todos el mismo tamaño en colores olímpicos, más gruesos cuanto más pesan.",
@@ -652,6 +682,21 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.richHaptics.title": "Des vibrations de célébration qui ont leur propre toucher",
+  "wn.c.richHaptics.body":
+    "Un record personnel, un passage de niveau, la fin d’une séance et l’ouverture d’une caisse ont chacun leur motif haptique sur le téléphone. Le mode Lean et Vibrations désactivées les taisent toujours.",
+  "wn.c.systemSearch.title": "Retrouve tes routines depuis le téléphone",
+  "wn.c.systemSearch.body":
+    "Sur iPhone, Spotlight liste tes routines et les exercices récents et ouvre le bon écran. Sur Android, les plus récents sont dans le menu d’appui long sur l’icône, à côté de Commencer la séance et Enregistrer la série.",
+  "wn.c.widgetPolish.title": "Des widgets qui suivent le mode clair et sombre",
+  "wn.c.widgetPolish.body":
+    "Les widgets d’écran d’accueil suivent le mode clair ou sombre du téléphone, le sélecteur montre un vrai aperçu, et la tuile des Réglages rapides passe de Commencer la séance à Enregistrer la série.",
+  "wn.c.iosQuickActions.title": "Actions rapides sur l’écran d’accueil iPhone",
+  "wn.c.iosQuickActions.body":
+    "Appuie longuement sur l’icône Liftsmith pour Commencer la séance, Enregistrer la série et +30 s de repos — les mêmes raccourcis qu’Android avait déjà.",
+  "wn.c.androidSplashBack.title": "Écran de démarrage plus net et retour prédictif",
+  "wn.c.androidSplashBack.body":
+    "Android s’ouvre sur le fond bleu marine de l’app avec la marque Liftsmith, et un balayage retour depuis Aujourd’hui laisse entrevoir l’écran d’accueil comme les autres apps.",
   "wn.c.bumperPlates.title": "Disques bumper",
   "wn.c.bumperPlates.body":
     "Activez Disques bumper pour votre salle dans Salles et matériel : sur la barre, dans le schéma des disques et sur la figure 3D, les disques ont tous la même taille aux couleurs olympiques, plus épais quand ils sont plus lourds.",
@@ -985,6 +1030,21 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.richHaptics.title": "Feier-Vibrationen mit eigenem Gefühl",
+  "wn.c.richHaptics.body":
+    "Ein persönlicher Rekord, ein Level-Up, das Ende eines Trainings und das Öffnen einer Kiste haben jeweils ihr eigenes Haptikmuster auf dem Telefon. Lean-Modus und Vibration aus dämpfen sie weiterhin.",
+  "wn.c.systemSearch.title": "Finde deine Routinen vom Telefon aus",
+  "wn.c.systemSearch.body":
+    "Auf dem iPhone listet Spotlight deine Routinen und die Übungen von zuletzt und öffnet den richtigen Screen. Auf Android sitzen die neuesten im Langdruck-Menü des App-Symbols neben Training starten und Satz eintragen.",
+  "wn.c.widgetPolish.title": "Widgets für hell und dunkel",
+  "wn.c.widgetPolish.body":
+    "Homescreen-Widgets folgen dem hellen oder dunklen Modus deines Telefons, die Vorschau im Picker zeigt echten Inhalt, und die Schnelleinstellungen-Kachel wechselt zwischen Training starten und Satz eintragen.",
+  "wn.c.iosQuickActions.title": "Schnellaktionen auf dem iPhone-Homescreen",
+  "wn.c.iosQuickActions.body":
+    "Halte das Liftsmith-Symbol für Training starten, Satz eintragen und +30 s Pause — dieselben Kurzbefehle, die Android schon hatte.",
+  "wn.c.androidSplashBack.title": "Sauberer Start und vorausschauendes Zurück",
+  "wn.c.androidSplashBack.body":
+    "Android öffnet mit dem marineblauen Splash der App und dem Liftsmith-Zeichen, und ein Zurück-Wischen von Heute lässt den Homescreen wie bei anderen Apps durchscheinen.",
   "wn.c.bumperPlates.title": "Bumper Plates",
   "wn.c.bumperPlates.body":
     "Schalte Bumper Plates für dein Studio unter Studios und Ausrüstung ein: Die Scheiben auf der Stange, in der Scheibengrafik und an der 3D-Figur sind dann alle gleich groß in olympischen Farben und werden mit dem Gewicht dicker.",
@@ -1313,6 +1373,21 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.richHaptics.title": "Vibrazioni di festa con un tocco proprio",
+  "wn.c.richHaptics.body":
+    "Un record personale, un level-up, la fine di un allenamento e l’apertura di una cassa hanno ciascuno il proprio schema aptico sul telefono. La modalità Lean e Vibrazione spenta li silenziano ancora.",
+  "wn.c.systemSearch.title": "Trova le tue routine dal telefono",
+  "wn.c.systemSearch.body":
+    "Su iPhone, Spotlight elenca le tue routine e gli esercizi recenti e apre la schermata giusta. Su Android, le più nuove stanno nel menu con pressione prolungata sull’icona, accanto a Inizia allenamento e Registra serie.",
+  "wn.c.widgetPolish.title": "Widget che seguono chiaro e scuro",
+  "wn.c.widgetPolish.body":
+    "I widget della schermata Home seguono la modalità chiara o scura del telefono, il selettore mostra un’anteprima reale e il riquadro Impostazioni rapide passa da Inizia allenamento a Registra serie.",
+  "wn.c.iosQuickActions.title": "Azioni rapide sulla Home di iPhone",
+  "wn.c.iosQuickActions.body":
+    "Tieni premuta l’icona Liftsmith per Inizia allenamento, Registra serie e +30 s di riposo — le stesse scorciatoie che Android aveva già.",
+  "wn.c.androidSplashBack.title": "Avvio più pulito e indietro predittivo",
+  "wn.c.androidSplashBack.body":
+    "Android si apre sullo splash blu navy dell’app con il marchio Liftsmith, e uno swipe indietro da Oggi lascia intravedere la Home come le altre app.",
   "wn.c.bumperPlates.title": "Dischi bumper",
   "wn.c.bumperPlates.body":
     "Attiva Dischi bumper per la tua palestra in Palestre e attrezzatura: sul bilanciere, nel disegno dei dischi e nella figura 3D i dischi hanno tutti la stessa misura nei colori olimpici, più spessi quando pesano di più.",
@@ -1641,6 +1716,21 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.richHaptics.title": "祝いのバイブが場面ごとに違う感触に",
+  "wn.c.richHaptics.body":
+    "自己ベスト、レベルアップ、ワークアウト完了、クレートを開けるとき、それぞれ独自の触覚パターンがあります。リーンモードとバイブオフではこれまでどおり静かです。",
+  "wn.c.systemSearch.title": "電話からルーティンを探す",
+  "wn.c.systemSearch.body":
+    "iPhoneではSpotlightにルーティンと最近の種目が出て、正しい画面を開きます。Androidではいちばん新しいものがアプリアイコンの長押しメニューに、ワークアウト開始やセット記録の隣に並びます。",
+  "wn.c.widgetPolish.title": "ライト／ダークに合うウィジェット",
+  "wn.c.widgetPolish.body":
+    "ホーム画面のウィジェットが電話のライト／ダークに合わせ、ピッカーに本物のプレビューが出て、クイック設定タイルのラベルとアイコンがワークアウト開始とセット記録で切り替わります。",
+  "wn.c.iosQuickActions.title": "iPhoneホーム画面のクイックアクション",
+  "wn.c.iosQuickActions.body":
+    "Liftsmithアイコンを長押しすると、ワークアウト開始・セット記録・休憩+30秒が出ます。Androidにあったものと同じショートカットです。",
+  "wn.c.androidSplashBack.title": "すっきりしたスプラッシュと予測バック",
+  "wn.c.androidSplashBack.body":
+    "AndroidはアプリのネイビーのスプラッシュとLiftsmithマークで開き、Todayからのバックスワイプで他のアプリと同じようにホーム画面がのぞきます。",
   "wn.c.bumperPlates.title": "バンパープレート",
   "wn.c.bumperPlates.body":
     "ジムと器具でジムのバンパープレートをオンにすると、バー、プレート図、3Dフィギュアのプレートがすべて同じ大きさのオリンピックカラーになり、重いほど厚く表示されます。",
@@ -1957,6 +2047,21 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.richHaptics.title": "Vibrações de celebração com o seu próprio toque",
+  "wn.c.richHaptics.body":
+    "Um recorde pessoal, subir de nível, terminar um treino e abrir uma caixa têm cada um o seu padrão háptico no telefone. O modo Lean e Vibração desligada continuam a silenciá-los.",
+  "wn.c.systemSearch.title": "Encontra as tuas rotinas a partir do telefone",
+  "wn.c.systemSearch.body":
+    "No iPhone, o Spotlight lista as tuas rotinas e os exercícios recentes e abre o ecrã certo. No Android, as mais novas ficam no menu de pressão longa do ícone, ao lado de Começar treino e Registrar série.",
+  "wn.c.widgetPolish.title": "Widgets que seguem o claro e o escuro",
+  "wn.c.widgetPolish.body":
+    "Os widgets do ecrã inicial seguem o modo claro ou escuro do telefone, o seletor mostra uma pré-visualização real e o mosaico das Definições rápidas muda entre Começar treino e Registrar série.",
+  "wn.c.iosQuickActions.title": "Ações rápidas no ecrã inicial do iPhone",
+  "wn.c.iosQuickActions.body":
+    "Mantém premido o ícone Liftsmith para Começar treino, Registrar série e +30 s de descanso — os mesmos atalhos que o Android já tinha.",
+  "wn.c.androidSplashBack.title": "Arranque mais limpo e voltar preditivo",
+  "wn.c.androidSplashBack.body":
+    "O Android abre no splash azul-marinho da app com a marca Liftsmith, e um deslize para trás a partir de Hoje deixa ver o ecrã inicial como nas outras apps.",
   "wn.c.bumperPlates.title": "Anilhas bumper",
   "wn.c.bumperPlates.body":
     "Ative Anilhas bumper para a sua academia em Academias e equipamentos: na barra, no desenho das anilhas e na figura 3D, as anilhas ficam todas do mesmo tamanho nas cores olímpicas, mais grossas conforme o peso.",
@@ -2279,6 +2384,21 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.richHaptics.title": "축하 진동이 순간마다 다른 감촉으로",
+  "wn.c.richHaptics.body":
+    "개인 최고, 레벨업, 운동 종료, 상자 열기마다 휴대폰에 고유한 햅틱 패턴이 있습니다. 린 모드와 진동 끄기는 여전히 조용히 둡니다.",
+  "wn.c.systemSearch.title": "휴대폰에서 루틴 찾기",
+  "wn.c.systemSearch.body":
+    "iPhone에서는 Spotlight가 루틴과 최근 운동을 보여 주고 맞는 화면을 엽니다. Android에서는 가장 최근 항목이 앱 아이콘 길게 누르기 메뉴에 운동 시작·세트 기록 옆에 있습니다.",
+  "wn.c.widgetPolish.title": "라이트/다크에 맞춘 위젯",
+  "wn.c.widgetPolish.body":
+    "홈 화면 위젯이 휴대폰의 라이트/다크를 따르고, 선택기에 실제 미리보기가 보이며, 빠른 설정 타일의 라벨과 아이콘이 운동 시작과 세트 기록으로 바뀝니다.",
+  "wn.c.iosQuickActions.title": "iPhone 홈 화면 빠른 동작",
+  "wn.c.iosQuickActions.body":
+    "Liftsmith 아이콘을 길게 누르면 운동 시작, 세트 기록, 휴식 +30초가 나옵니다. Android에 이미 있던 것과 같은 바로가기입니다.",
+  "wn.c.androidSplashBack.title": "더 깔끔한 스플래시와 예측 뒤로가기",
+  "wn.c.androidSplashBack.body":
+    "Android는 앱의 네이비 스플래시와 Liftsmith 마크로 열리고, Today에서 뒤로 스와이프하면 다른 앱처럼 홈 화면이 비칩니다.",
   "wn.c.bumperPlates.title": "범퍼 플레이트",
   "wn.c.bumperPlates.body":
     "헬스장 및 장비에서 범퍼 플레이트를 켜면 바, 원판 그림, 3D 모델의 원판이 모두 같은 크기의 올림픽 색상으로 보이고, 무거울수록 두꺼워져요.",
@@ -2584,6 +2704,21 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.richHaptics.title": "Wibracje świętowania z własnym charakterem",
+  "wn.c.richHaptics.body":
+    "Rekord życiowy, awans poziomu, koniec treningu i otwarcie skrzynki mają każde własny wzór haptyczny na telefonie. Tryb Lean i wyłączona wibracja nadal je wyciszają.",
+  "wn.c.systemSearch.title": "Znajdź swoje rutyny z telefonu",
+  "wn.c.systemSearch.body":
+    "Na iPhonie Spotlight pokazuje Twoje rutyny i ostatnie ćwiczenia i otwiera właściwy ekran. Na Androidzie najnowsze są w menu długiego naciśnięcia ikony, obok Rozpocznij trening i Zapisz serię.",
+  "wn.c.widgetPolish.title": "Widżety dopasowane do jasnego i ciemnego",
+  "wn.c.widgetPolish.body":
+    "Widżety na ekranie głównym idą za jasnym lub ciemnym trybem telefonu, podgląd w selektorze pokazuje prawdziwą treść, a kafelek Szybkich ustawień przełącza się między Rozpocznij trening a Zapisz serię.",
+  "wn.c.iosQuickActions.title": "Szybkie akcje na ekranie głównym iPhone’a",
+  "wn.c.iosQuickActions.body":
+    "Przytrzymaj ikonę Liftsmith, by dostać Rozpocznij trening, Zapisz serię i +30 s przerwy — te same skróty, które Android już miał.",
+  "wn.c.androidSplashBack.title": "Czystszy start i przewidywany wstecz",
+  "wn.c.androidSplashBack.body":
+    "Android otwiera się na granatowym splashu aplikacji ze znakiem Liftsmith, a przeciągnięcie wstecz z Dziś pokazuje podgląd ekranu głównego jak w innych aplikacjach.",
   "wn.c.bumperPlates.title": "Talerze bumperowe",
   "wn.c.bumperPlates.body":
     "Włącz Talerze bumperowe dla swojej siłowni w Siłownie i sprzęt, a talerze na sztandze, na rysunku i na figurze 3D będą tej samej wielkości w kolorach olimpijskich, grubsze, im więcej ważą.",
@@ -2904,6 +3039,21 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.richHaptics.title": "Kutlama titreşimleri kendine özgü hisle",
+  "wn.c.richHaptics.body":
+    "Kişisel rekor, seviye atlama, antrenmanı bitirme ve kasa açma telefonunda kendi dokunsal desenine sahip. Sade mod ve Titreşim kapalı bunları yine susturur.",
+  "wn.c.systemSearch.title": "Rutinlerini telefondan bul",
+  "wn.c.systemSearch.body":
+    "iPhone’da Spotlight rutinlerini ve son egzersizlerini listeler ve doğru ekranı açar. Android’de en yeniler, uygulama simgesine uzun basınca Antrenmana başla ve Seti kaydet’in yanında durur.",
+  "wn.c.widgetPolish.title": "Açık ve koyu moda uyan widget’lar",
+  "wn.c.widgetPolish.body":
+    "Ana ekran widget’ları telefonunun açık veya koyu modunu izler, seçicide gerçek bir önizleme görünür ve Hızlı Ayarlar kutucuğunun etiketi ile simgesi Antrenmana başla ile Seti kaydet arasında değişir.",
+  "wn.c.iosQuickActions.title": "iPhone ana ekranında hızlı eylemler",
+  "wn.c.iosQuickActions.body":
+    "Liftsmith simgesine uzun basınca Antrenmana başla, Seti kaydet ve +30 sn dinlenme çıkar — Android’de zaten olan kısayolların aynısı.",
+  "wn.c.androidSplashBack.title": "Daha temiz açılış ve öngörülü geri",
+  "wn.c.androidSplashBack.body":
+    "Android, uygulamanın lacivert açılış ekranı ve Liftsmith markasıyla açılır; Bugün’den geri kaydırınca diğer uygulamalar gibi ana ekranın ucu görünür.",
   "wn.c.bumperPlates.title": "Bumper plakalar",
   "wn.c.bumperPlates.body":
     "Salonlar ve ekipman bölümünde salonun için Bumper plakaları aç; çubuktaki, plaka çizimindeki ve 3D figürdeki plakaların hepsi olimpik renklerde aynı boyda olur, ağırlaştıkça kalınlaşır.",

@@ -695,11 +695,11 @@ export const de: FeaturesText = {
     widgets: {
       name: "Widgets für den Startbildschirm",
       body: "Drei Widgets: Heute (die heutige Ansage, dein Wochenziel, eine Coach-Notiz und Starten oder Satz eintragen), Diese Woche (trainierte Tage, deine Serie und was sie hält) und Erholung (welche Muskeln bereit fürs Training sind und wann der Rest so weit ist).",
-      note: "Die Web-App hat stattdessen Kurzbefehle auf ihrem Startbildschirm-Symbol.",
+      note: "Widgets folgen Hell und Dunkel auf Android; die Web-App hat stattdessen Kurzbefehle auf ihrem Homescreen-Symbol.",
     },
     shortcuts: {
       name: "Schnelleinstellungen, Siri und Kurzbefehle",
-      body: "Starte ein Training über eine Kachel in den Schnelleinstellungen auf Android oder über das Kontrollzentrum und Siri auf dem iPhone.",
+      body: "Starte ein Training oder trage einen Satz über die Schnelleinstellungen auf Android, Kontrollzentrum und Siri auf dem iPhone ein — oder per Langdruck auf das Homescreen-Symbol auf beiden. Spotlight auf dem iPhone und das Symbolmenü auf Android finden auch deine Routinen und letzten Übungen.",
     },
     calendar: {
       name: "Kalender",

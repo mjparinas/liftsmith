@@ -44,7 +44,7 @@ export function PrMoment() {
       if (!m && !isPr(st.events, last)) return;
       setShown(last);
       setMark(m);
-      haptic("celebrate");
+      haptic(m ? "celebrate" : "pr");
       if (m) sound.milestone();
       else sound.pr();
       void confetti(false);

@@ -1292,6 +1292,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Dożywotni nie obejmuje Coach ani Coach Plus. Te zostają subskrypcjami miesięcznymi lub rocznymi.",
   },
+  "native-phone-polish": {
+    title: "Twój telefon, trochę bardziej Twój",
+    intro: "Kilka natywnych detali, dzięki którym Liftsmith czuje się jak u siebie na Androidzie i iPhonie.",
+    points: [
+      "Rekordy, awanse poziomu, koniec treningu i otwarcie skrzynki mają każde własną wibrację świętowania.",
+      "Na iPhonie Spotlight znajduje rutyny i ostatnie ćwiczenia; na Androidzie są w menu długiego naciśnięcia.",
+      "Widżety idą za jasnym i ciemnym trybem, a kafelek Szybkich ustawień pokazuje Rozpocznij trening lub Zapisz serię.",
+      "Przytrzymaj ikonę iPhone’a, by dostać Rozpocznij, Zapisz serię i +30 s — te same skróty co na Androidzie.",
+    ],
+    dyk: "Splash Androida to znak na granacie, a przeciągnięcie wstecz z Dziś pokazuje podgląd ekranu głównego.",
+  },
   "ai-assistant": {
     title: "Pytaj swojego asystenta AI o trening",
     intro: "Połącz własnego asystenta AI z kontem Liftsmith, a odpowie na pytania o twoje treningi tymi samymi liczbami co aplikacja.",

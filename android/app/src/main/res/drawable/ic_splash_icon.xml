@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Centred app mark for the Android 12+ splash screen (styles.xml AppTheme.NoActionBarLaunch).
+     Redrawn by scripts/make-icons.mjs as density PNGs when present; this vector keeps a sharp fallback. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@mipmap/ic_launcher_foreground"
+    android:inset="18%" />

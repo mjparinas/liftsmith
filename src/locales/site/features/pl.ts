@@ -757,11 +757,11 @@ export const pl: FeaturesText = {
     widgets: {
       name: "Widżety na ekranie głównym",
       body: "Trzy widżety: Dziś (decyzja na dziś, cel tygodniowy, notatka trenera oraz Start albo Zapisz serię), Ten tydzień (dni z treningiem, twoja passa i co ją podtrzyma) oraz Regeneracja (które mięśnie są gotowe do treningu i kiedy będą pozostałe).",
-      note: "Aplikacja webowa ma zamiast tego skróty na ikonie ekranu głównego.",
+      note: "Widżety na Androidzie idą za jasnym i ciemnym trybem; aplikacja WWW ma zamiast tego skróty na ikonie ekranu głównego.",
     },
     shortcuts: {
       name: "Szybkie ustawienia, Siri i skróty",
-      body: "Zacznij trening z kafelka Szybkich ustawień na Androidzie albo z Centrum sterowania i Siri na iPhonie.",
+      body: "Zacznij trening lub zapisz serię z Szybkich ustawień na Androidzie, Centrum sterowania i Siri na iPhonie albo długim naciśnięciem ikony na obu. Spotlight na iPhonie i menu ikony na Androidzie znajdą też Twoje rutyny i ostatnie ćwiczenia.",
     },
     calendar: {
       name: "Kalendarz",

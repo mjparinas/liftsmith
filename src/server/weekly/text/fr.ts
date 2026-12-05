@@ -1302,6 +1302,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "À vie n’inclut pas Coach ni Coach Plus. Ceux-ci restent des abonnements mensuels ou annuels.",
   },
+  "native-phone-polish": {
+    title: "Ton téléphone, un peu plus à toi",
+    intro: "Quelques touches natives pour que Liftsmith soit chez lui sur Android et iPhone.",
+    points: [
+      "Records, passages de niveau, fin de séance et ouverture de caisse ont chacun leur vibration de célébration.",
+      "Sur iPhone, Spotlight trouve tes routines et exercices récents ; sur Android ils sont dans le menu d’appui long.",
+      "Les widgets suivent le clair et le sombre, et la tuile des Réglages rapides affiche Commencer ou Enregistrer la série.",
+      "Appui long sur l’icône iPhone pour Commencer, Enregistrer la série et +30 s — comme sur Android.",
+    ],
+    dyk: "Le splash Android est la marque sur fond marine, et un balayage retour depuis Aujourd’hui laisse entrevoir l’accueil.",
+  },
   "ai-assistant": {
     title: "Interrogez votre assistant IA sur votre entraînement",
     intro:

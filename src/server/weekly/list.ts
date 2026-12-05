@@ -235,6 +235,10 @@ export const WEEKLY: WeeklyEmail[] = [
   L("lifetime-pro", "pro", "pro", { fresh: "2026-12-06", shot: false }),
   // New, 2026-12-05: personal bests and Workout done on the wrist (docs/decisions/watch-apps.md "Celebration on the wrist").
   L("watch-celebrate", "free", "today", { fresh: "2026-12-05", shot: false }),
+  // New, 2026-12-05: native phone polish — rich haptics, Spotlight/dynamic shortcuts, widget light/dark,
+  // iOS home quick actions, Android splash and predictive back (docs/decisions/voice-and-system-shortcuts.md,
+  // engagement-and-juice.md, platform-deltas.md).
+  L("native-phone-polish", "free", "settings/look", { fresh: "2026-12-08", shot: false }),
   // New, 2026-12-05: milestone moments on Done and in the PR banner (docs/decisions/delightful-extras.md
   // "Milestone moments"). No picture: the end-of-workout screen varies with what happened.
   L("milestones", "free", "today", { fresh: "2026-12-05", shot: false }),

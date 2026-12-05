@@ -110,7 +110,7 @@ function Crate({
   const reveal = (e: { currentTarget: Element }) => {
     burst(e.currentTarget, { count: rare ? 22 : 14, reach: rare ? 120 : 90 });
     setOpen(true);
-    haptic(rare ? "celebrate" : "tap");
+    haptic(rare ? "crate" : "tap");
     sound.crate(rare);
     if (rare) void confetti(true);
     track("feature", { name: "crate_open", detail: item.rarity });
@@ -311,7 +311,8 @@ export function Done() {
 
   useEffect(() => {
     void confetti(prs.length > 0 || levelUp || big);
-    haptic(prs.length || levelUp || badges.length || big || strong ? "celebrate" : "success");
+    // Rich haptics from native polish; milestones still get the celebration feel.
+    haptic(big || strong ? "celebrate" : levelUp ? "levelUp" : prs.length ? "pr" : badges.length ? "celebrate" : "finish");
     // A milestone has its own sound; otherwise the level-up fanfare or the usual one.
     if (big || strong) sound.milestone();
     else if (levelUp) sound.levelUp();

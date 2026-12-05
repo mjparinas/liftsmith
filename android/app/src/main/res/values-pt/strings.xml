@@ -20,4 +20,11 @@
     <string name="widget_week_description">Sua semana num relance: dias treinados, sua sequência e o que a mantém, com Iniciar</string>
     <string name="widget_recovery_title">Recuperação</string>
     <string name="widget_recovery_description">Quais músculos estão prontos para treinar e quando os outros vão estar, com Iniciar</string>
+    <string name="widget_preview_title">Empurrar · 45 min</string>
+    <string name="widget_preview_why">Estás fresco — manda ver</string>
+    <string name="widget_preview_goal">2 de 4 dias esta semana</string>
+    <string name="widget_preview_week_why">Treina hoje para manter a sequência</string>
+    <string name="widget_preview_ready">Peito, ombros, braços</string>
+    <string name="widget_preview_resting">Ainda a recuperar</string>
+    <string name="widget_preview_resting_line">Pernas · pronto ter 18:00</string>
 </resources>

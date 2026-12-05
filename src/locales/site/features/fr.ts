@@ -696,11 +696,11 @@ export const fr: FeaturesText = {
     widgets: {
       name: "Widgets d’écran d’accueil",
       body: "Trois widgets : Aujourd’hui (la décision du jour, votre objectif de la semaine, une note du coach et Démarrer ou Valider la série), Cette semaine (jours entraînés, votre série et ce qui la garde) et Récupération (les muscles prêts à travailler et quand les autres le seront).",
-      note: "L’appli Web propose à la place des raccourcis sur son icône d’accueil.",
+      note: "Les widgets suivent le clair et le sombre sur Android ; l’app web a des raccourcis sur son icône d’accueil à la place.",
     },
     shortcuts: {
       name: "Réglages rapides, Siri et raccourcis",
-      body: "Lancez une séance depuis une vignette des Réglages rapides sur Android, ou depuis le Centre de contrôle et Siri sur iPhone.",
+      body: "Démarre une séance ou enregistre une série depuis les Réglages rapides sur Android, le Centre de contrôle et Siri sur iPhone, ou un appui long sur l’icône sur les deux. Spotlight sur iPhone et le menu de l’icône sur Android trouvent aussi tes routines et exercices récents.",
     },
     calendar: {
       name: "Calendrier",
