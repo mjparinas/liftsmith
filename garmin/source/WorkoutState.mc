@@ -1,3 +1,4 @@
+import Toybox.Application;
 import Toybox.Lang;
 import Toybox.Time;
 
@@ -9,7 +10,9 @@ import Toybox.Time;
 //! was sent, which a watch whose clock agrees counts to instead, so the message's trip adds no delay. "ay", "ak", "aw", "ai", "ar" and "ars" are the set to adjust and "qe", "q" and "qo" the
 //! "How did it feel?" question (GarminMessages.java, GarminLink.swift; watchAdjust.ts on the phone). "tk", "tn", "td",
 //! "tu", "tl", "tb" and "to" are the set timer START can start here: its set's key, seconds (each side), 2 for each side,
-//! a count-up, the words for START, the phase labels and what time's up says (timerRun.ts watchTimerOffer).
+//! a count-up, the words for START, the phase labels and what time's up says (timerRun.ts watchTimerOffer). A personal
+//! best is "ci" and "cp" ([id, title, line, line]); "Workout done" arrives with "end" and "cd" in the same shape
+//! (GarminMessages.java, sessionNotify.ts WatchMoment).
 (:glance, :background)
 class WorkoutState {
     //! A workout the phone stopped updating this long ago was forgotten (the phone ends those after 3 hours).
@@ -73,18 +76,36 @@ class WorkoutState {
     var answered as String = "";
 
     const REPS_MAX = 100;
+    //! How long a personal-best overlay stays up (the rest after the set carries on underneath).
+    const PR_OVERLAY_SEC = 4;
+    //! "Workout done" and its summary before the idle screen.
+    const DONE_OVERLAY_SEC = 5;
+    const SEEN_CELEBRATE_KEY = "ls_celebrate";
+    const SEEN_CELEBRATE_MAX = 48;
+
+    //! A moment on screen (title and two lines come from the phone, already translated).
+    var overlayTitle as String = "";
+    var overlayLine1 as String = "";
+    var overlayLine2 as String = "";
+    var overlayUntil as Number = 0;
+    private var _celebrateBuzz as Boolean = false;
 
     function initialize() {}
 
     function apply(data) as Void {
-        if (!(data instanceof Dictionary) || data.get("end") != null) {
-            at = 0;
-            restEnds = 0;
-            watchHr = 0;
-            timer = [];
-            adjKey = "";
-            askEx = "";
-            tsKey = "";
+        if (!(data instanceof Dictionary)) {
+            clearWorkout();
+            return;
+        }
+        if (data.get("end") != null) {
+            var cd = data.get("cd");
+            if (cd instanceof Array) {
+                beginOverlay(cd, DONE_OVERLAY_SEC);
+                markSeen(text(cd.size() > 0 ? cd[0] : ""));
+            } else {
+                endOverlay();
+            }
+            clearWorkout();
             return;
         }
         var now = Time.now().value();
@@ -185,6 +206,103 @@ class WorkoutState {
             answered = "";
         }
         at = now;
+        tryPrCelebrate(data.get("ci"), data.get("cp"));
+    }
+
+    //! True while a personal best or "Workout done" overlay should cover the screen.
+    function overlayActive() as Boolean {
+        return overlayUntil > Time.now().value();
+    }
+
+    //! Clears an overlay whose time is up; true when it just ended.
+    function overlayTick() as Boolean {
+        if (overlayUntil > 0 && Time.now().value() >= overlayUntil) {
+            endOverlay();
+            return true;
+        }
+        return false;
+    }
+
+    //! One celebrate buzz per new moment; read once after apply.
+    function consumeCelebrateBuzz() as Boolean {
+        var b = _celebrateBuzz;
+        _celebrateBuzz = false;
+        return b;
+    }
+
+    private function tryPrCelebrate(ci, cp) as Void {
+        if (!(ci instanceof String)) {
+            return;
+        }
+        var id = ci as String;
+        if (id.length() == 0 || seenCelebrate(id)) {
+            return;
+        }
+        if (!(cp instanceof Array) || cp.size() < 2) {
+            return;
+        }
+        if (!text(cp[0]).equals(id)) {
+            return;
+        }
+        beginOverlay(cp, PR_OVERLAY_SEC);
+        markSeen(id);
+    }
+
+    private function beginOverlay(cp as Array, secs as Number) as Void {
+        overlayTitle = text(cp.size() > 1 ? cp[1] : "");
+        overlayLine1 = text(cp.size() > 2 ? cp[2] : "");
+        overlayLine2 = text(cp.size() > 3 ? cp[3] : "");
+        overlayUntil = Time.now().value() + secs;
+        _celebrateBuzz = true;
+    }
+
+    private function endOverlay() as Void {
+        overlayUntil = 0;
+        overlayTitle = "";
+        overlayLine1 = "";
+        overlayLine2 = "";
+    }
+
+    private function clearWorkout() as Void {
+        at = 0;
+        restEnds = 0;
+        watchHr = 0;
+        timer = [];
+        adjKey = "";
+        askEx = "";
+        tsKey = "";
+    }
+
+    private function seenCelebrate(id as String) as Boolean {
+        if (id.length() == 0) {
+            return true;
+        }
+        var s = Application.Storage.getValue(SEEN_CELEBRATE_KEY);
+        if (!(s instanceof Array)) {
+            return false;
+        }
+        for (var i = 0; i < s.size(); i++) {
+            if (id.equals(s[i] as String)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private function markSeen(id as String) as Void {
+        if (id.length() == 0) {
+            return;
+        }
+        var out = [] as Array;
+        var s = Application.Storage.getValue(SEEN_CELEBRATE_KEY);
+        if (s instanceof Array) {
+            out = s;
+        }
+        out.add(id);
+        while (out.size() > SEEN_CELEBRATE_MAX) {
+            out = out.slice(1, null);
+        }
+        Application.Storage.setValue(SEEN_CELEBRATE_KEY, out);
     }
 
     //! The timer started at `start` (seconds), phase by phase, as the phone's timerPhases lays it out.

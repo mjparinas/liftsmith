@@ -10,6 +10,15 @@ export const en = {
   "wn.c.hrSmooth.title": "Smooth heart rate line",
   "wn.c.hrSmooth.body":
     "The heart rate line beside the 3D figure now glides between readings, so it moves in real time instead of stepping once a second.",
+  "wn.c.watchCelebrate.title": "Celebration on your wrist",
+  "wn.c.watchCelebrate.body":
+    "A new personal best flashes on your Wear OS, Apple Watch or Garmin watch for a few seconds after you log it, with a buzz on the wrist. When you finish, Workout done sums up sets, time and bests before the watch goes back to idle. Nothing extra to tap during a set. Your phone still saves the workout; Garmin does not write a second activity to Garmin Connect.",
+  "wn.c.wearOngoing.title": "Wear OS keeps the workout visible",
+  "wn.c.wearOngoing.body":
+    "While you train, an ongoing activity on the watch face shows the set or rest countdown. Today's complication can show weekly goal progress, and ambient mode keeps the rest or set readable with the screen dimmed.",
+  "wn.c.appleWatchPolish.title": "Apple Watch polish",
+  "wn.c.appleWatchPolish.body":
+    "Double Tap logs a set or adds 30 seconds when it fits, Always On keeps the set readable with your wrist down, and idle and complications use your language. Garmin shows the same celebrate moments with the app name in every language.",
   "wn.c.lifetimePro.title": "Lifetime Pro on the web",
   "wn.c.lifetimePro.body":
     "On the website, buy personal Pro once for the life of the Liftsmith service. Your workouts and a free export stay yours even if Pro ends. Not a Coach plan — cancel any open subscription after you buy so you aren't billed twice.",
@@ -314,6 +323,15 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.hrSmooth.title": "Línea de frecuencia cardiaca fluida",
   "wn.c.hrSmooth.body":
     "La línea de frecuencia cardiaca junto a la figura 3D ahora se desliza entre lecturas, así que se mueve en tiempo real en lugar de saltar una vez por segundo.",
+  "wn.c.watchCelebrate.title": "Celebración en la muñeca",
+  "wn.c.watchCelebrate.body":
+    "Un nuevo récord personal aparece unos segundos en tu reloj Wear OS, Apple Watch o Garmin al registrar la serie, con una vibración en la muñeca. Al terminar, Entrenamiento hecho resume series, tiempo y récords antes de que el reloj vuelva al reposo. Nada extra que tocar durante una serie. Tu teléfono sigue guardando el entreno; Garmin no escribe una segunda actividad en Garmin Connect.",
+  "wn.c.wearOngoing.title": "Wear OS mantiene el entreno visible",
+  "wn.c.wearOngoing.body":
+    "Mientras entrenas, una actividad en curso en la esfera muestra la serie o la cuenta atrás del descanso. La complicación de hoy puede mostrar el progreso del objetivo semanal, y el modo ambiente deja el descanso o la serie legibles con la pantalla atenuada.",
+  "wn.c.appleWatchPolish.title": "Mejoras en Apple Watch",
+  "wn.c.appleWatchPolish.body":
+    "Doble toque registra la serie o suma 30 segundos cuando encaja, Siempre activo deja la serie legible con la muñeca abajo, y el reposo y las complicaciones usan tu idioma. Garmin muestra los mismos momentos de celebración con el nombre de la app en cada idioma.",
   "wn.c.lifetimePro.title": "Pro de por vida en la web",
   "wn.c.lifetimePro.body":
     "En la web, compra Pro personal una vez mientras exista el servicio Liftsmith. Tus entrenamientos y una exportación gratis siguen siendo tuyos si Pro termina. No es un plan Coach: cancela cualquier suscripción abierta después de comprar para no pagar dos veces.",
@@ -628,6 +646,15 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.hrSmooth.title": "Courbe de fréquence cardiaque fluide",
   "wn.c.hrSmooth.body":
     "La courbe de fréquence cardiaque à côté de la figure 3D glisse maintenant entre les mesures : elle bouge en temps réel au lieu d’avancer par à-coups chaque seconde.",
+  "wn.c.watchCelebrate.title": "Fête au poignet",
+  "wn.c.watchCelebrate.body":
+    "Un nouveau record personnel s’affiche quelques secondes sur votre montre Wear OS, Apple Watch ou Garmin après la série, avec une vibration au poignet. À la fin, Séance terminée résume séries, durée et records avant que la montre revienne au repos. Rien de plus à toucher pendant une série. Votre téléphone enregistre toujours la séance ; Garmin n’écrit pas une seconde activité dans Garmin Connect.",
+  "wn.c.wearOngoing.title": "Wear OS garde la séance visible",
+  "wn.c.wearOngoing.body":
+    "Pendant l’entraînement, une activité en cours sur le cadran montre la série ou le compte à rebours du repos. La complication du jour peut afficher l’objectif hebdomadaire, et le mode ambiant garde le repos ou la série lisibles avec l’écran atténué.",
+  "wn.c.appleWatchPolish.title": "Peaufinage Apple Watch",
+  "wn.c.appleWatchPolish.body":
+    "Double tap valide la série ou ajoute 30 secondes quand c’est pertinent, Toujours activé garde la série lisible poignet baissé, et le repos et les complications suivent votre langue. Garmin montre les mêmes moments de fête avec le nom de l’app dans chaque langue.",
   "wn.c.lifetimePro.title": "Pro à vie sur le web",
   "wn.c.lifetimePro.body":
     "Sur le site, achetez le Pro personnel une fois pour la durée du service Liftsmith. Vos séances et un export gratuit restent à vous même si Pro s’arrête. Ce n’est pas un forfait Coach — annulez tout abonnement ouvert après l’achat pour ne pas payer deux fois.",
@@ -946,6 +973,15 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.hrSmooth.title": "Flüssige Herzfrequenzlinie",
   "wn.c.hrSmooth.body":
     "Die Herzfrequenzlinie neben der 3D-Figur gleitet jetzt zwischen den Messwerten und bewegt sich in Echtzeit, statt jede Sekunde zu springen.",
+  "wn.c.watchCelebrate.title": "Feier am Handgelenk",
+  "wn.c.watchCelebrate.body":
+    "Ein neuer persönlicher Rekord blinkt ein paar Sekunden auf deiner Wear-OS-, Apple-Watch- oder Garmin-Uhr nach dem Satz, mit Vibration am Handgelenk. Am Ende fasst Training fertig Sätze, Zeit und Rekorde zusammen, bevor die Uhr wieder ruht. Nichts Extra während eines Satzes. Dein Handy speichert das Training weiter; Garmin schreibt keine zweite Aktivität nach Garmin Connect.",
+  "wn.c.wearOngoing.title": "Wear OS hält das Training sichtbar",
+  "wn.c.wearOngoing.body":
+    "Während du trainierst, zeigt eine laufende Aktivität auf dem Zifferblatt den Satz oder die Pausen-Countdown. Die heutige Komplikation kann dein Wochenziel zeigen, und der Umgebungsmodus lässt Pause oder Satz bei gedimmtem Bildschirm lesbar.",
+  "wn.c.appleWatchPolish.title": "Apple-Watch-Feinschliff",
+  "wn.c.appleWatchPolish.body":
+    "Doppeltippen trägt den Satz ein oder addiert 30 Sekunden, Immer aktiv lässt den Satz mit gesenktem Handgelenk lesbar, und Leerlauf sowie Komplikationen nutzen deine Sprache. Garmin zeigt dieselben Feier-Momente mit dem App-Namen in jeder Sprache.",
   "wn.c.lifetimePro.title": "Lebenslanges Pro im Web",
   "wn.c.lifetimePro.body":
     "Auf der Website kaufst du persönliches Pro einmalig für die Laufzeit des Liftsmith-Dienstes. Deine Workouts und ein kostenloser Export bleiben deine, auch wenn Pro endet. Kein Coach-Plan — kündige nach dem Kauf offene Abos, damit du nicht doppelt zahlst.",
@@ -1259,6 +1295,15 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.hrSmooth.title": "Linea della frequenza cardiaca fluida",
   "wn.c.hrSmooth.body":
     "La linea della frequenza cardiaca accanto alla figura 3D ora scorre tra una lettura e l’altra, quindi si muove in tempo reale invece di avanzare a scatti ogni secondo.",
+  "wn.c.watchCelebrate.title": "Celebrazione al polso",
+  "wn.c.watchCelebrate.body":
+    "Un nuovo record personale appare per qualche secondo sul tuo orologio Wear OS, Apple Watch o Garmin dopo la serie, con una vibrazione al polso. Alla fine, Allenamento fatto riassume serie, tempo e record prima che l’orologio torni inattivo. Niente in più da toccare durante una serie. Il telefono salva comunque l’allenamento; Garmin non scrive una seconda attività in Garmin Connect.",
+  "wn.c.wearOngoing.title": "Wear OS tiene l’allenamento visibile",
+  "wn.c.wearOngoing.body":
+    "Mentre ti alleni, un’attività in corso sul quadrante mostra la serie o il conto alla rovescia del riposo. La complicazione di oggi può mostrare l’obiettivo settimanale e la modalità ambiente tiene riposo o serie leggibili con lo schermo attenuato.",
+  "wn.c.appleWatchPolish.title": "Ritocchi Apple Watch",
+  "wn.c.appleWatchPolish.body":
+    "Doppio tocco registra la serie o aggiunge 30 secondi quando serve, Sempre attivo mantiene la serie leggibile col polso giù, e riposo e complicazioni usano la tua lingua. Garmin mostra gli stessi momenti di festa con il nome dell’app in ogni lingua.",
   "wn.c.lifetimePro.title": "Pro a vita sul web",
   "wn.c.lifetimePro.body":
     "Sul sito, compra il Pro personale una volta per la durata del servizio Liftsmith. I tuoi allenamenti e un’esportazione gratuita restano tuoi anche se Pro finisce. Non è un piano Coach: dopo l’acquisto annulla eventuali abbonamenti aperti per non pagare due volte.",
@@ -1572,6 +1617,15 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.hrSmooth.title": "心拍数のラインがなめらかに",
   "wn.c.hrSmooth.body":
     "3Dフィギュアの横の心拍数ラインが測定値の間をなめらかにつなぐようになり、1秒ごとにカクつかずリアルタイムで動きます。",
+  "wn.c.watchCelebrate.title": "手首でお祝い",
+  "wn.c.watchCelebrate.body":
+    "セットを記録すると、Wear OS・Apple Watch・Garminの腕時計に新しい自己ベストが数秒表示され、手首が振動します。終了時はワークアウト完了がセット数・時間・ベストをまとめてから待機に戻ります。セット中の余計なタップはありません。保存はこれまでどおりスマホが行い、GarminはGarmin Connectに二重の活動を書き込みません。",
+  "wn.c.wearOngoing.title": "Wear OSでワークアウトを常に表示",
+  "wn.c.wearOngoing.body":
+    "トレーニング中、文字盤の進行中アクティビティにセットまたは休憩カウントダウンが出ます。今日のコンプリケーションで週間目標の進捗も表示でき、アンビエントモードでは画面を暗くしても休憩やセットが読めます。",
+  "wn.c.appleWatchPolish.title": "Apple Watchの磨き上げ",
+  "wn.c.appleWatchPolish.body":
+    "ダブルタップでセット記録や+30秒、常時表示で手首を下げてもセットが読め、待機画面とコンプリケーションはあなたの言語になります。Garminも同じお祝い表示を各言語のアプリ名で出します。",
   "wn.c.lifetimePro.title": "ウェブの買い切り Pro",
   "wn.c.lifetimePro.body":
     "ウェブサイトで、Liftsmith のサービス提供期間中の個人向け Pro を一回購入できます。Pro が終わってもワークアウトと無料エクスポートはあなたのものです。Coach プランではありません。二重課金を避けるため、購入後は開いている定期購読を解約してください。",
@@ -1873,6 +1927,15 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.hrSmooth.title": "Linha de frequência cardíaca suave",
   "wn.c.hrSmooth.body":
     "A linha de frequência cardíaca ao lado da figura 3D agora desliza entre as leituras, então se move em tempo real em vez de pular a cada segundo.",
+  "wn.c.watchCelebrate.title": "Celebração no pulso",
+  "wn.c.watchCelebrate.body":
+    "Um novo recorde pessoal aparece por alguns segundos no seu relógio Wear OS, Apple Watch ou Garmin depois da série, com vibração no pulso. Ao terminar, Treino concluído resume séries, tempo e recordes antes de o relógio voltar ao repouso. Nada extra para tocar durante uma série. O telefone continua a guardar o treino; a Garmin não escreve uma segunda atividade no Garmin Connect.",
+  "wn.c.wearOngoing.title": "Wear OS mantém o treino visível",
+  "wn.c.wearOngoing.body":
+    "Enquanto treinas, uma atividade em curso no mostrador mostra a série ou a contagem do descanso. A complicação de hoje pode mostrar o objetivo semanal, e o modo ambiente mantém descanso ou série legíveis com o ecrã escurecido.",
+  "wn.c.appleWatchPolish.title": "Polimento no Apple Watch",
+  "wn.c.appleWatchPolish.body":
+    "Toque duplo regista a série ou soma 30 segundos quando faz sentido, Sempre ligado mantém a série legível com o pulso baixo, e o repouso e as complicações usam o seu idioma. A Garmin mostra os mesmos momentos com o nome da app em cada idioma.",
   "wn.c.lifetimePro.title": "Pro vitalício na web",
   "wn.c.lifetimePro.body":
     "No site, compre o Pro pessoal uma vez enquanto o serviço Liftsmith existir. Seus treinos e uma exportação grátis continuam seus mesmo se o Pro acabar. Não é um plano Coach — cancele qualquer assinatura aberta depois de comprar para não pagar duas vezes.",
@@ -2179,6 +2242,15 @@ export const ko: Partial<Record<Key, Message>> = {
     "헬스장 및 장비에서 범퍼 플레이트를 켜면 바, 원판 그림, 3D 모델의 원판이 모두 같은 크기의 올림픽 색상으로 보이고, 무거울수록 두꺼워져요.",
   "wn.c.hrSmooth.title": "부드러운 심박수 그래프",
   "wn.c.hrSmooth.body": "3D 피규어 옆의 심박수 선이 이제 측정값 사이를 부드럽게 이어 가므로 1초마다 끊기지 않고 실시간으로 움직입니다.",
+  "wn.c.watchCelebrate.title": "손목에서 축하",
+  "wn.c.watchCelebrate.body":
+    "세트를 기록하면 Wear OS, Apple Watch, Garmin 시계에 새 개인 최고가 몇 초 동안 뜨고 손목이 진동합니다. 끝내면 운동 완료가 세트, 시간, 최고 기록을 요약한 뒤 대기 화면으로 돌아갑니다. 세트 중 추가 탭은 없습니다. 저장은 폰이 그대로 하며, Garmin은 Garmin Connect에 활동을 한 번 더 쓰지 않습니다.",
+  "wn.c.wearOngoing.title": "Wear OS에서 운동을 계속 보이게",
+  "wn.c.wearOngoing.body":
+    "운동 중에는 워치 페이스의 진행 중 활동에 세트나 휴식 카운트다운이 표시됩니다. 오늘 컴플리케이션으로 주간 목표 진행도를 볼 수 있고, 주변광 모드에서는 화면을 어둡게 해도 휴식이나 세트를 읽을 수 있습니다.",
+  "wn.c.appleWatchPolish.title": "Apple Watch 다듬기",
+  "wn.c.appleWatchPolish.body":
+    "더블 탭으로 세트 기록이나 +30초, 항상 켜기로 손목을 내려도 세트를 읽을 수 있고, 대기 화면과 컴플리케이션이 사용 언어로 나옵니다. Garmin도 같은 축하 순간을 각 언어의 앱 이름으로 보여 줍니다.",
   "wn.c.lifetimePro.title": "웹에서 평생 Pro",
   "wn.c.lifetimePro.body":
     "웹사이트에서 Liftsmith 서비스 기간 동안의 개인 Pro를 한 번 구매하세요. Pro가 끝나도 운동 기록과 무료 내보내기는 당신의 것입니다. Coach 요금제가 아닙니다. 두 번 결제되지 않도록 구매 후 열려 있는 구독을 취소하세요.",
@@ -2470,6 +2542,15 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.hrSmooth.title": "Płynna linia tętna",
   "wn.c.hrSmooth.body":
     "Linia tętna obok figury 3D płynnie przechodzi teraz między odczytami, więc porusza się na żywo zamiast skakać co sekundę.",
+  "wn.c.watchCelebrate.title": "Świętowanie na nadgarstku",
+  "wn.c.watchCelebrate.body":
+    "Nowy rekord osobisty miga kilka sekund na zegarku Wear OS, Apple Watch lub Garmin po zapisaniu serii, z wibracją na nadgarstku. Na koniec Trening zakończony podsumowuje serie, czas i rekordy, zanim zegarek wróci do spoczynku. Bez dodatkowych dotknięć w trakcie serii. Telefon dalej zapisuje trening; Garmin nie tworzy drugiej aktywności w Garmin Connect.",
+  "wn.c.wearOngoing.title": "Wear OS trzyma trening na widoku",
+  "wn.c.wearOngoing.body":
+    "Podczas treningu trwająca aktywność na tarczy pokazuje serię lub odliczanie przerwy. Dzisiejsza komplikacja może pokazać postęp celu tygodniowego, a tryb ambient zostawia przerwę lub serię czytelną przy przyciemnionym ekranie.",
+  "wn.c.appleWatchPolish.title": "Dopracowanie Apple Watch",
+  "wn.c.appleWatchPolish.body":
+    "Podwójne stuknięcie zapisuje serię lub dodaje 30 sekund, Zawsze włączony zostawia serię czytelną z opuszczonym nadgarstkiem, a bezczynność i komplikacje są w twoim języku. Garmin pokazuje te same chwile świętowania z nazwą aplikacji w każdym języku.",
   "wn.c.lifetimePro.title": "Dożywotnie Pro w sieci",
   "wn.c.lifetimePro.body":
     "Na stronie kup osobiste Pro raz na czas działania usługi Liftsmith. Twoje treningi i darmowy eksport zostają twoje, nawet jeśli Pro się skończy. To nie plan Coach — po zakupie anuluj otwarte subskrypcje, żeby nie płacić dwa razy.",
@@ -2776,6 +2857,15 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.hrSmooth.title": "Akıcı nabız çizgisi",
   "wn.c.hrSmooth.body":
     "3D figürün yanındaki nabız çizgisi artık ölçümler arasında akıcı şekilde ilerliyor; her saniye sıçramak yerine gerçek zamanlı hareket ediyor.",
+  "wn.c.watchCelebrate.title": "Bilekte kutlama",
+  "wn.c.watchCelebrate.body":
+    "Seriyi kaydettikten sonra Wear OS, Apple Watch veya Garmin saatinde yeni bir kişisel rekor birkaç saniye yanıp söner ve bilek titrer. Bitince Antrenman bitti setleri, süreyi ve rekorları özetler, saat sonra boşta kalır. Set sırasında ekstra dokunuş yok. Telefon antrenmanı kaydetmeye devam eder; Garmin Garmin Connect’e ikinci bir aktivite yazmaz.",
+  "wn.c.wearOngoing.title": "Wear OS antrenmanı görünür tutar",
+  "wn.c.wearOngoing.body":
+    "Antrenman sırasında kadrandaki devam eden aktivite seti veya dinlenme geri sayımını gösterir. Bugünün komplikasyonu haftalık hedef ilerlemesini gösterebilir; ambient modu ekran karartılmışken de dinlenmeyi veya seti okunur tutar.",
+  "wn.c.appleWatchPolish.title": "Apple Watch cilası",
+  "wn.c.appleWatchPolish.body":
+    "Çift dokunuş seti kaydeder veya uygun olduğunda 30 saniye ekler, Her Zaman Açık bileği aşağıdayken seti okunur tutar; boşta kalma ve komplikasyonlar dilinizdedir. Garmin aynı kutlama anlarını her dilde uygulama adıyla gösterir.",
   "wn.c.lifetimePro.title": "Web’de ömür boyu Pro",
   "wn.c.lifetimePro.body":
     "Sitede kişisel Pro’yu Liftsmith hizmeti sürdükçe bir kez satın alın. Pro bitse de antrenmanlarınız ve ücretsiz dışa aktarma sizin kalır. Coach planı değil — iki kez ödememek için satın aldıktan sonra açık abonelikleri iptal edin.",

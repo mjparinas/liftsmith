@@ -233,6 +233,8 @@ export const WEEKLY: WeeklyEmail[] = [
   L("ai-assistant", "pro", "connections", { fresh: "2026-12-05", shot: false }),
   // New, 2026-12-06: lifetime personal Pro on the website (docs/decisions/money.md "Lifetime Pro on the web").
   L("lifetime-pro", "pro", "pro", { fresh: "2026-12-06", shot: false }),
+  // New, 2026-12-05: personal bests and Workout done on the wrist (docs/decisions/watch-apps.md "Celebration on the wrist").
+  L("watch-celebrate", "free", "today", { fresh: "2026-12-05", shot: false }),
 ];
 
 /** Pro's prices, as the emails say them (docs/decisions/money.md). */

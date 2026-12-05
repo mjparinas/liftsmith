@@ -1186,11 +1186,20 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       {
         id: "watch-today",
         name: "Today's workout on your watch",
-        body: 'A Wear OS tile and watch face complication, an Apple Watch complication and a Garmin glance show today\'s call, how long it takes and how ready you are, like "Push · 45 min · Readiness 82". On Wear OS, Start on phone opens it on your phone.',
+        body: 'A Wear OS tile and watch face complication, an Apple Watch complication and a Garmin glance show today\'s call, how long it takes and how ready you are, like "Push · 45 min · Readiness 82". On Wear OS a goal-progress complication can show your weekly goal too. On Wear OS, Start on phone opens it on your phone.',
         tier: "free",
         where: "phones",
         note: "Apple Watch can't open the iPhone app, so its complication opens the watch app instead.",
         added: "2026-11-26",
+      },
+      {
+        id: "watch-celebrate",
+        name: "Celebrate on your wrist",
+        body: "A new personal best flashes on your Wear OS, Apple Watch or Garmin watch for a few seconds after you log it, with a buzz on the wrist. When you finish, Workout done sums up sets, time and bests before the watch goes back to idle. Nothing extra to tap during a set.",
+        tier: "free",
+        where: "phones",
+        note: "Wear OS, Apple Watch and Garmin.",
+        added: "2026-12-05",
       },
       {
         id: "watch-adjust",
@@ -1708,7 +1717,7 @@ export const CONNECTION_GROUPS: ConnectionGroup[] = [
       {
         id: "wear-os",
         name: "Wear OS watches",
-        does: "The workout on your wrist, heart rate, Log set and +30 s",
+        does: "The workout on your wrist, heart rate, Log set and +30 s, personal-best and Workout done moments",
         android: "yes",
         ios: "no",
         web: "no",
@@ -1717,7 +1726,7 @@ export const CONNECTION_GROUPS: ConnectionGroup[] = [
       {
         id: "apple-watch",
         name: "Apple Watch",
-        does: "The workout on your wrist, heart rate, Log set and +30 s",
+        does: "The workout on your wrist, heart rate, Log set and +30 s, personal-best and Workout done moments",
         android: "no",
         ios: "yes",
         web: "no",
@@ -1726,7 +1735,7 @@ export const CONNECTION_GROUPS: ConnectionGroup[] = [
       {
         id: "garmin",
         name: "Garmin watches (Connect IQ)",
-        does: "The workout on your wrist with the Liftsmith watch app",
+        does: "The workout on your wrist with the Liftsmith watch app, including celebrate moments",
         android: "soon",
         ios: "soon",
         web: "no",

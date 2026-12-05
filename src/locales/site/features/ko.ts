@@ -721,8 +721,13 @@ export const ko: FeaturesText = {
     },
     "watch-today": {
       name: "오늘의 운동을 워치에",
-      body: "Wear OS 타일과 워치 페이스 컴플리케이션, Apple Watch 컴플리케이션, Garmin 글랜스에 오늘의 추천, 운동 시간, 컨디션이 “푸시 · 45분 · 컨디션 82”처럼 표시돼요. Wear OS에서는 휴대폰에서 시작으로 휴대폰에서 열 수 있어요.",
+      body: "Wear OS 타일과 워치 페이스 컴플리케이션, Apple Watch 컴플리케이션, Garmin 글랜스에 오늘의 추천, 운동 시간, 컨디션이 “푸시 · 45분 · 컨디션 82”처럼 표시돼요. Wear OS에서는 휴대폰에서 시작으로 휴대폰에서 열 수 있어요. Wear OS에서는 목표 진행 컴플리케이션으로 주간 목표도 볼 수 있어요.",
       note: "Apple Watch에서는 iPhone 앱을 열 수 없어서 컴플리케이션이 워치 앱을 열어요.",
+    },
+    "watch-celebrate": {
+      name: "손목에서 축하",
+      body: "세트를 기록하면 Wear OS, Apple Watch, Garmin 시계에 새 개인 최고가 몇 초 동안 뜨고 손목이 진동해요. 끝낼 때 운동 완료가 세트, 시간, 최고 기록을 요약한 뒤 대기 화면으로 돌아가요. 세트 중 추가 탭은 없어요.",
+      note: "Wear OS, Apple Watch, Garmin.",
     },
     "watch-adjust": {
       name: "워치에서 세트 변경과 평가",

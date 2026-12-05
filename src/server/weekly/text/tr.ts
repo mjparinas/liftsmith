@@ -1302,4 +1302,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Asistanın bir koç notunu ya da deload haftasını da kendi sayılarınla daha ayrıntılı açıklayabilir.",
   },
+  "watch-celebrate": {
+    title: "Kişisel rekorlar ve Antrenman bitti bilekte",
+    intro:
+      "Wear OS, Apple Watch ve Garmin uygulamaların artık önemli kaldırışları kutluyor; set sırasında ekstra dokunuş istemiyor.",
+    points: [
+      "Yeni bir kişisel rekor kaydettiğinde saatin birkaç saniye gösterip bileği titretir, sonra dinlenme her zamanki gibi sürer.",
+      "Bitirdiğinde Antrenman bitti setleri, dakikaları ve rekorları özetler, saat boşta kalmadan önce.",
+      "Wear OS'ta kadrandaki devam eden aktivite seti veya dinlenme geri sayımını gösterir; bir komplikasyon haftalık hedefini gösterebilir.",
+      "Apple Watch Çift dokunuş ile set kaydı veya +30 sn, Her Zaman Açık bileği aşağıdayken seti okunur tutar; metinler dilinizdedir.",
+      "Garmin aynı anları gösterir; telefon antrenmanı kaydetmeye devam eder, Garmin Connect'e kopya yazılmaz.",
+    ],
+    dyk: "Spor salonuna varınca titreşim düşünüldü ve reddedildi; kutlama kaydettiğin setlerde kalır.",
+  },
 };

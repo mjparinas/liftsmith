@@ -327,8 +327,10 @@ public class WorkoutSessionPlugin: CAPPlugin, CAPBridgedPlugin, UNUserNotificati
     }
 
     @objc func stop(_ call: CAPPluginCall) {
-        WatchLink.shared.stop()
-        GarminLink.shared.stop()
+        // "Workout done" with its summary for the watches (sessionNotify.ts stopSession), or nil for a plain end.
+        let done = WatchMessages.moment(call.getObject("done"))
+        WatchLink.shared.stop(done: done)
+        GarminLink.shared.stop(done: done)
         WorkoutTaps.forget()
         endActivity()
         let center = UNUserNotificationCenter.current()

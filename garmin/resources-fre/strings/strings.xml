@@ -1,4 +1,5 @@
 <strings>
+    <string id="AppName" scope="glance">Liftsmith</string>
     <string id="NoneTitle">Aucune séance en cours</string>
     <string id="NoneBody">Lancez-en une sur votre téléphone et elle s’affichera ici.</string>
     <string id="Rest">Repos</string>
@@ -16,4 +17,6 @@
     <string id="FinishAsk">Terminer et l’enregistrer pour le téléphone ?</string>
     <string id="SavedForPhone">Enregistré sur la montre. Il ira sur le téléphone quand ils seront de nouveau ensemble.</string>
     <string id="HintTimer">START : $1$</string>
+    <string id="WorkoutDone">Séance terminée</string>
+    <string id="SetsDone">$1$ séries</string>
 </strings>
