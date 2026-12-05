@@ -1298,6 +1298,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Lebenslang enthält weder Coach noch Coach Plus. Die bleiben Monats- oder Jahresabos.",
   },
+  "native-phone-polish": {
+    title: "Dein Telefon, ein Stück mehr deins",
+    intro: "Ein paar native Details, damit sich Liftsmith auf Android und iPhone zu Hause anfühlt.",
+    points: [
+      "Rekorde, Level-Ups, Trainingsende und das Öffnen einer Kiste haben jeweils ihre eigene Feier-Vibration.",
+      "Auf dem iPhone findet Spotlight deine Routinen und letzten Übungen; auf Android sitzen sie im Langdruck-Menü.",
+      "Widgets folgen Hell und Dunkel, und die Schnelleinstellungen-Kachel zeigt Training starten oder Satz eintragen.",
+      "Langdruck auf dem iPhone-Symbol für Training starten, Satz eintragen und +30 s — wie schon auf Android.",
+    ],
+    dyk: "Androids Splash ist das Markenzeichen auf Marineblau, und Zurück von Heute lässt den Homescreen durchscheinen.",
+  },
   "ai-assistant": {
     title: "Frag deinen KI-Assistenten nach deinem Training",
     intro:
@@ -1309,5 +1320,18 @@ export const emails: Record<string, Words> = {
       "Füge Liftsmith in deinem Assistenten hinzu, melde dich an und tippe auf Erlauben. Einstellungen › Verbundene Apps zeigt jeden Assistenten und wann er zuletzt gelesen hat, und Trennen beendet die Verbindung.",
     ],
     dyk: "Dein Assistent kann dir auch eine Coach-Notiz oder eine Deload-Woche genauer erklären, mit deinen eigenen Zahlen.",
+  },
+  "watch-celebrate": {
+    title: "Bestleistungen und Training fertig am Handgelenk",
+    intro:
+      "Deine Wear-OS-, Apple-Watch- und Garmin-Apps feiern jetzt die Hebebewegungen, die zählen — ohne einen Extra-Tipp mitten im Satz.",
+    points: [
+      "Trägst du eine neue Bestleistung ein, blinkt sie ein paar Sekunden auf der Uhr mit Vibration am Handgelenk, danach geht die Pause normal weiter.",
+      "Beendest du ein Training, fasst Training fertig Sätze, Minuten und Bestleistungen zusammen, bevor die Uhr wieder ruht.",
+      "Auf Wear OS zeigt eine laufende Aktivität auf dem Zifferblatt den Satz oder die Pausen-Countdown, und eine Komplikation kann dein Wochenziel zeigen.",
+      "Apple Watch bringt Doppeltippen für Satz eintragen oder +30 s, Immer aktiv hält den Satz mit gesenktem Handgelenk lesbar, und die Texte folgen deiner Sprache.",
+      "Garmin zeigt dieselben Momente; dein Handy speichert das Training weiter, also nichts doppelt in Garmin Connect.",
+    ],
+    dyk: "Ein Vibrieren bei Ankunft im Gym wurde erwogen und abgelehnt — die Feier bleibt bei den Sätzen, die du einträgst.",
   },
 };

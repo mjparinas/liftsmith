@@ -38,7 +38,7 @@
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:text="@string/widget_title"
-                android:textColor="#FFFFFFFF"
+                android:textColor="@color/widget_ink"
                 android:textSize="16sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -50,7 +50,7 @@
             android:layout_marginTop="4dp"
             android:ellipsize="end"
             android:maxLines="2"
-            android:textColor="#FFB4BECC"
+            android:textColor="@color/widget_muted"
             android:textSize="13sp" />
 
         <TextView
@@ -60,7 +60,7 @@
             android:layout_marginTop="8dp"
             android:ellipsize="end"
             android:maxLines="2"
-            android:textColor="#FFFFB27A"
+            android:textColor="@color/widget_ember_text"
             android:textSize="13sp" />
 
         <TextView
@@ -70,7 +70,7 @@
             android:layout_marginTop="6dp"
             android:ellipsize="end"
             android:maxLines="2"
-            android:textColor="#FFC9B8FF"
+            android:textColor="@color/widget_violet_text"
             android:textSize="13sp" />
     </LinearLayout>
 
@@ -89,7 +89,7 @@
             android:minHeight="48dp"
             android:text="@string/shortcut_start_short"
             android:textAllCaps="false"
-            android:textColor="#FF0A0D12"
+            android:textColor="@color/widget_on_accent"
             android:textSize="15sp"
             android:textStyle="bold" />
 
@@ -103,7 +103,7 @@
             android:minHeight="48dp"
             android:text="@string/shortcut_log_short"
             android:textAllCaps="false"
-            android:textColor="#FFFFFFFF"
+            android:textColor="@color/widget_ink"
             android:textSize="15sp"
             android:textStyle="bold" />
     </LinearLayout>

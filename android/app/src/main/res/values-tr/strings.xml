@@ -20,4 +20,11 @@
     <string name="widget_week_description">Haftana bir bakışta: antrenman yaptığın günler, serin ve onu neyin sürdürdüğü, Başla ile</string>
     <string name="widget_recovery_title">Toparlanma</string>
     <string name="widget_recovery_description">Hangi kasların antrenmana hazır olduğu ve geri kalanların ne zaman hazır olacağı, Başla ile</string>
+    <string name="widget_preview_title">İtme · 45 dk</string>
+    <string name="widget_preview_why">Dinçsin — hadi</string>
+    <string name="widget_preview_goal">Bu hafta 4 günden 2</string>
+    <string name="widget_preview_week_why">Serini korumak için bugün antrenman yap</string>
+    <string name="widget_preview_ready">Göğüs, omuz, kollar</string>
+    <string name="widget_preview_resting">Hâlâ toparlanıyor</string>
+    <string name="widget_preview_resting_line">Bacaklar · sal 18:00 hazır</string>
 </resources>

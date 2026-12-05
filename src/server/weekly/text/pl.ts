@@ -1292,6 +1292,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Dożywotni nie obejmuje Coach ani Coach Plus. Te zostają subskrypcjami miesięcznymi lub rocznymi.",
   },
+  "native-phone-polish": {
+    title: "Twój telefon, trochę bardziej Twój",
+    intro: "Kilka natywnych detali, dzięki którym Liftsmith czuje się jak u siebie na Androidzie i iPhonie.",
+    points: [
+      "Rekordy, awanse poziomu, koniec treningu i otwarcie skrzynki mają każde własną wibrację świętowania.",
+      "Na iPhonie Spotlight znajduje rutyny i ostatnie ćwiczenia; na Androidzie są w menu długiego naciśnięcia.",
+      "Widżety idą za jasnym i ciemnym trybem, a kafelek Szybkich ustawień pokazuje Rozpocznij trening lub Zapisz serię.",
+      "Przytrzymaj ikonę iPhone’a, by dostać Rozpocznij, Zapisz serię i +30 s — te same skróty co na Androidzie.",
+    ],
+    dyk: "Splash Androida to znak na granacie, a przeciągnięcie wstecz z Dziś pokazuje podgląd ekranu głównego.",
+  },
   "ai-assistant": {
     title: "Pytaj swojego asystenta AI o trening",
     intro: "Połącz własnego asystenta AI z kontem Liftsmith, a odpowie na pytania o twoje treningi tymi samymi liczbami co aplikacja.",
@@ -1302,5 +1313,18 @@ export const emails: Record<string, Words> = {
       "Dodaj Liftsmith w swoim asystencie, zaloguj się i stuknij Zezwól. Ustawienia › Połączone aplikacje pokazują każdego asystenta i kiedy ostatnio czytał, a Odłącz kończy połączenie.",
     ],
     dyk: "Asystent może też dokładniej wyjaśnić notatkę trenera albo tydzień deloadu, na twoich własnych liczbach.",
+  },
+  "watch-celebrate": {
+    title: "Rekordy osobiste i Trening zakończony na nadgarstku",
+    intro:
+      "Twoje aplikacje na Wear OS, Apple Watch i Garmin świętują teraz ciężary, które się liczą — bez dodatkowego stuknięcia w trakcie serii.",
+    points: [
+      "Zapisz nowy rekord osobisty, a zegarek miga go kilka sekund z wibracją na nadgarstku, potem przerwa toczy się jak zwykle.",
+      "Po zakończeniu Trening zakończony podsumowuje serie, minuty i rekordy, zanim zegarek wróci do spoczynku.",
+      "Na Wear OS trwająca aktywność na tarczy pokazuje serię lub odliczanie przerwy, a komplikacja może pokazać cel tygodniowy.",
+      "Apple Watch dodaje Podwójne stuknięcie, aby zapisać serię lub +30 s, Zawsze włączony zostawia serię czytelną z opuszczonym nadgarstkiem, a teksty są w twoim języku.",
+      "Garmin pokazuje te same chwile; telefon dalej zapisuje trening, więc nic nie trafia podwójnie do Garmin Connect.",
+    ],
+    dyk: "Wibracja po przybyciu na siłownię była rozważana i odrzucona — świętowanie zostaje przy seriach, które zapisujesz.",
   },
 };

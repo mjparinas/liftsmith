@@ -154,11 +154,15 @@ final class GarminLink: NSObject, IQAppMessageDelegate, IQUIOverrideDelegate {
     }
 
     /// The workout ended: the watch goes back to "No workout running".
-    func stop() {
+    /// The workout ended, with "Workout done" and its summary under "cd" when there is one; a watch app from before
+    /// it only reads "end".
+    func stop(done: [String: Any]? = nil) {
         launchedFor = nil
         last = nil
         guard started else { return }
-        send(["end": true])
+        var m: [String: Any] = ["end": true]
+        if let done { m["cd"] = WatchMessages.garminMoment(done) }
+        send(m)
     }
 
     private func connected() -> [IQDevice] {
@@ -233,7 +237,7 @@ enum GarminMessages {
                 ke.append([Int((from / 1000).rounded()), to.map { Int(($0 / 1000).rounded()) } ?? -1, p["label"] as? String ?? ""])
             }
         }
-        let base: [String: Any] = [
+        var base: [String: Any] = [
             "k": k,
             "ke": ke,
             // When this was sent and when rest ends, on the phone's clock (watch-apps.md "Same second as the phone").
@@ -252,6 +256,10 @@ enum GarminMessages {
             "x": s["taken"] as? String ?? "",
             "y": s["why"] as? String ?? "",
         ]
+        // A personal best the last set made ("cp": [id, title, line, line], "ci" its id): the watch marks it once.
+        let pr = WatchMessages.moment(s["pr"] as? [String: Any])
+        base["ci"] = pr?["id"] as? String ?? ""
+        if let pr { base["cp"] = WatchMessages.garminMoment(pr) }
         return base.merging(adjust(s, resting: left > 0)) { a, _ in a }.merging(timerOffer(s, resting: left > 0)) { a, _ in a }
     }
 
@@ -289,7 +297,7 @@ enum GarminMessages {
 
     static func worthSending(_ last: [String: Any]?, _ next: [String: Any], since: TimeInterval) -> Bool {
         guard let last else { return true }
-        for k in ["t", "s", "n", "p", "ki", "x", "y", "ay", "qe", "tk"] where last[k] as? String != next[k] as? String { return true }
+        for k in ["t", "s", "n", "p", "ki", "x", "y", "ay", "qe", "tk", "ci"] where last[k] as? String != next[k] as? String { return true }
         if last["ai"] as? Int != next["ai"] as? Int || last["ar"] as? Int != next["ar"] as? Int { return true }
         if last["v"] as? Bool != next["v"] as? Bool || last["w"] as? Bool != next["w"] as? Bool { return true }
         let a = last["r"] as? Int ?? 0, b = next["r"] as? Int ?? 0

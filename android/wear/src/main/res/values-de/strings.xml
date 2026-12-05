@@ -33,4 +33,7 @@
     <string name="finish_again">Zum Beenden noch mal tippen</string>
     <string name="on_watch">Ohne Handy: auf der Uhr gespeichert</string>
     <string name="saved_for_phone">Auf der Uhr gespeichert. Es geht aufs Handy, sobald beide wieder beisammen sind.</string>
+    <string name="workout_done">Training beendet</string>
+    <string name="done_summary">%1$d Sätze · %2$d Min.</string>
+    <string name="week_goal">Diese Woche</string>
 </resources>

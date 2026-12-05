@@ -17,4 +17,6 @@
     <string id="FinishAsk">Finish and save it for your phone?</string>
     <string id="SavedForPhone">Saved on the watch. It goes to your phone when they’re together again.</string>
     <string id="HintTimer">START: $1$</string>
+    <string id="WorkoutDone">Workout done</string>
+    <string id="SetsDone">$1$ sets</string>
 </strings>

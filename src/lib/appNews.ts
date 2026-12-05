@@ -46,15 +46,39 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.54.2",
+    version: "0.56.1",
+    day: "2026-12-09",
+    headline:
+      "Celebration buzzes that feel like the moment, home-screen quick actions and Spotlight search on iPhone, widgets that follow light and dark, a cleaner Android splash with predictive back, and on Android a personal best no longer turns the screen white",
+    changes: [
+      { id: "richHaptics", kind: "better", icon: "sparkle", gate: "native" },
+      { id: "systemSearch", kind: "new", icon: "search", gate: "native" },
+      { id: "widgetPolish", kind: "better", icon: "layers", gate: "native" },
+      { id: "iosQuickActions", kind: "new", icon: "bolt", gate: "native" },
+      { id: "androidSplashBack", kind: "better", icon: "phone", gate: "native" },
+      { id: "prCrash", kind: "fixed", icon: "trophy" },
+    ],
+  },
+  {
+    version: "0.55.0",
+    day: "2026-12-08",
+    headline:
+      "Celebration and polish on your wrist: personal bests and Workout done on Wear OS, Apple Watch and Garmin, plus ongoing status, weekly goal on the complication, Always On and Double Tap",
+    changes: [
+      { id: "watchCelebrate", kind: "new", icon: "trophy", gate: "native" },
+      { id: "wearOngoing", kind: "better", icon: "watch", gate: "native" },
+      { id: "appleWatchPolish", kind: "better", icon: "watch", gate: "native" },
+    ],
+  },
+  {
+    version: "0.54.1",
     day: "2026-12-07",
     headline:
-      "Bumper plates: tell Liftsmith your gym has them and every bar shows same-size plates in Olympic colours; a heart rate line that moves smoothly in real time; and on Android the workout's 3D figure no longer flickers and a personal best no longer turns the screen white",
+      "Bumper plates: tell Liftsmith your gym has them and every bar shows same-size plates in Olympic colours; a heart rate line that moves smoothly in real time; and the workout's 3D figure no longer flickers on Android",
     changes: [
       { id: "bumperPlates", kind: "new", icon: "dumbbell" },
       { id: "hrSmooth", kind: "better", icon: "heart" },
       { id: "demoFlicker", kind: "fixed", icon: "dumbbell" },
-      { id: "prCrash", kind: "fixed", icon: "trophy" },
     ],
   },
   {
