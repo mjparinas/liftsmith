@@ -753,7 +753,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 0.54.1;
+				MARKETING_VERSION = 0.54.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.getliftsmith.app.widgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -887,7 +887,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.54.1;
+				MARKETING_VERSION = 0.54.2;
 				OTHER_SWIFT_FLAGS = "$(inherited) \"-D\" \"COCOAPODS\" \"-DDEBUG\"";
 				PRODUCT_BUNDLE_IDENTIFIER = com.getliftsmith.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -911,7 +911,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.54.1;
+				MARKETING_VERSION = 0.54.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.getliftsmith.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
@@ -934,7 +934,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 0.54.1;
+				MARKETING_VERSION = 0.54.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.getliftsmith.app.widgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -957,7 +957,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.54.1;
+				MARKETING_VERSION = 0.54.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.getliftsmith.app.watchkitapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
@@ -981,7 +981,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.54.1;
+				MARKETING_VERSION = 0.54.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.getliftsmith.app.watchkitapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
@@ -1004,7 +1004,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 0.54.1;
+				MARKETING_VERSION = 0.54.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.getliftsmith.app.watchkitapp.widgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
@@ -1027,7 +1027,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 0.54.1;
+				MARKETING_VERSION = 0.54.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.getliftsmith.app.watchkitapp.widgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;

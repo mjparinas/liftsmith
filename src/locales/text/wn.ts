@@ -48,6 +48,9 @@ export const en = {
   "wn.c.demoFlicker.title": "The 3D figure stays steady",
   "wn.c.demoFlicker.body":
     "On some Android phones the exercise figure on the workout screen flickered blank or white. It now stays on screen.",
+  "wn.c.prCrash.title": "Personal bests celebrate without a white screen",
+  "wn.c.prCrash.body":
+    "On some Android phones a new personal best turned the screen white and the 3D figure kept reloading. The celebration now plays and your workout carries on.",
   "wn.c.demoGrips.title": "Grips in the 3D figure",
   "wn.c.demoGrips.body":
     "Dumbbells and kettlebells in the how-to figure now sit the way you hold them: palms in on rows and hammer curls, overhand on rear delt flys, thumbs up on T raises. The machine lying leg curl and the band chest press show the right setup.",
@@ -353,6 +356,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.demoFlicker.title": "La figura 3D se ve estable",
   "wn.c.demoFlicker.body":
     "En algunos teléfonos Android, la figura del ejercicio en la pantalla de entrenamiento parpadeaba en blanco o desaparecía. Ahora se queda en pantalla.",
+  "wn.c.prCrash.title": "Los récords personales se celebran sin pantalla blanca",
+  "wn.c.prCrash.body":
+    "En algunos teléfonos Android, un nuevo récord personal dejaba la pantalla en blanco y la figura 3D se recargaba una y otra vez. Ahora se ve la celebración y tu entrenamiento sigue.",
   "wn.c.demoGrips.title": "Agarres en la figura 3D",
   "wn.c.demoGrips.body":
     "Las mancuernas y pesas rusas de la figura ahora se ven como las sujetas: palmas hacia dentro en remos y curls martillo, agarre prono en aperturas posteriores, pulgares arriba en elevaciones en T. El curl femoral tumbado en máquina y el press de pecho con banda muestran la posición correcta.",
@@ -667,6 +673,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.demoFlicker.title": "La figure 3D reste stable",
   "wn.c.demoFlicker.body":
     "Sur certains téléphones Android, la figure de l’exercice sur l’écran de séance clignotait en blanc ou disparaissait. Elle reste maintenant affichée.",
+  "wn.c.prCrash.title": "Les records se fêtent sans écran blanc",
+  "wn.c.prCrash.body":
+    "Sur certains téléphones Android, un nouveau record personnel rendait l'écran blanc et la figure 3D se rechargeait sans arrêt. La célébration s'affiche maintenant et ta séance continue.",
   "wn.c.demoGrips.title": "Prises de la figure 3D",
   "wn.c.demoGrips.body":
     "Les haltères et kettlebells de la figure sont maintenant tenus comme vous les tenez : paumes vers l'intérieur pour les rowings et curls marteau, prise en pronation pour les oiseaux, pouces vers le haut pour les élévations en T. Le leg curl allongé à la machine et le développé couché à l'élastique montrent la bonne installation.",
@@ -985,6 +994,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.demoFlicker.title": "Die 3D-Figur bleibt ruhig",
   "wn.c.demoFlicker.body":
     "Auf manchen Android-Handys flackerte die Übungsfigur im Trainingsbildschirm leer oder weiß. Jetzt bleibt sie zu sehen.",
+  "wn.c.prCrash.title": "Bestleistungen ohne weißen Bildschirm",
+  "wn.c.prCrash.body":
+    "Auf einigen Android-Handys wurde der Bildschirm bei einer neuen Bestleistung weiß und die 3D-Figur lud immer wieder neu. Jetzt läuft die Feier und dein Training geht weiter.",
   "wn.c.demoGrips.title": "Griffe der 3D-Figur",
   "wn.c.demoGrips.body":
     "Kurzhanteln und Kettlebells in der Figur liegen jetzt so in der Hand wie bei dir: Handflächen nach innen bei Rudern und Hammercurls, Obergriff bei Reverse Flys, Daumen nach oben bei T-Raises. Beinbeuger liegend an der Maschine und Bankdrücken mit Band zeigen den richtigen Aufbau.",
@@ -1297,6 +1309,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.demoFlicker.title": "La figura 3D resta stabile",
   "wn.c.demoFlicker.body":
     "Su alcuni telefoni Android la figura dell'esercizio nella schermata di allenamento sfarfallava, vuota o bianca. Ora resta sullo schermo.",
+  "wn.c.prCrash.title": "Record personali senza schermo bianco",
+  "wn.c.prCrash.body":
+    "Su alcuni telefoni Android un nuovo record personale rendeva lo schermo bianco e la figura 3D continuava a ricaricarsi. Ora la festa si vede e il tuo allenamento continua.",
   "wn.c.demoGrips.title": "Prese della figura 3D",
   "wn.c.demoGrips.body":
     "Manubri e kettlebell nella figura ora sono impugnati come li tieni tu: palmi verso l'interno nei rematori e negli hammer curl, presa prona nelle alzate posteriori, pollici in su nelle T raise. Il leg curl sdraiato alla macchina e la distensione al petto con elastico mostrano la posizione giusta.",
@@ -1610,6 +1625,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.demoFlicker.title": "3Dフィギュアがちらつかなくなりました",
   "wn.c.demoFlicker.body":
     "一部のAndroidスマートフォンで、ワークアウト画面の種目フィギュアが消えたり白く点滅したりしていました。今は表示されたままです。",
+  "wn.c.prCrash.title": "自己ベストで画面が白くならなくなりました",
+  "wn.c.prCrash.body":
+    "一部のAndroidスマートフォンで、自己ベストを出すと画面が白くなり、3Dフィギュアの読み込みが繰り返されていました。今はお祝いが表示され、そのままワークアウトを続けられます。",
   "wn.c.demoGrips.title": "3Dフィギュアの握り方",
   "wn.c.demoGrips.body":
     "フィギュアのダンベルとケトルベルが実際の握り方どおりになりました。ロウとハンマーカールは手のひらを内向き、リアデルトフライは順手、Tレイズは親指を上に。マシンのライイングレッグカールとバンドチェストプレスも正しいセットアップで表示されます。",
@@ -1911,6 +1929,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.demoFlicker.title": "A figura 3D fica estável",
   "wn.c.demoFlicker.body":
     "Em alguns celulares Android, a figura do exercício na tela de treino piscava em branco ou sumia. Agora ela fica na tela.",
+  "wn.c.prCrash.title": "Recordes pessoais sem tela branca",
+  "wn.c.prCrash.body":
+    "Em alguns celulares Android, um novo recorde pessoal deixava a tela branca e a figura 3D recarregava sem parar. Agora a comemoração aparece e seu treino continua.",
   "wn.c.demoGrips.title": "Pegadas da figura 3D",
   "wn.c.demoGrips.body":
     "Halteres e kettlebells na figura agora ficam do jeito que você segura: palmas para dentro nas remadas e roscas martelo, pegada pronada no crucifixo inverso, polegares para cima na elevação em T. A mesa flexora na máquina e o supino com elástico mostram a posição certa.",
@@ -2215,6 +2236,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.demoViews.body": "3D 피규어 아래의 궤도, 정면, 3/4, 측면을 탭하면 다시 방향이 바뀌어요.",
   "wn.c.demoFlicker.title": "3D 피규어가 더 이상 깜빡이지 않아요",
   "wn.c.demoFlicker.body": "일부 Android 휴대폰에서 운동 화면의 피규어가 사라지거나 하얗게 깜빡였어요. 이제 화면에 그대로 보여요.",
+  "wn.c.prCrash.title": "개인 최고 기록 때 화면이 하얗게 되지 않아요",
+  "wn.c.prCrash.body":
+    "일부 Android 휴대폰에서 개인 최고 기록을 세우면 화면이 하얗게 되고 3D 피규어가 계속 다시 로드됐어요. 이제 축하 화면이 보이고 운동이 그대로 이어져요.",
   "wn.c.demoGrips.title": "3D 피규어의 그립",
   "wn.c.demoGrips.body":
     "피규어의 덤벨과 케틀벨이 실제로 잡는 방식대로 보입니다. 로우와 해머 컬은 손바닥이 안쪽, 리어 델트 플라이는 오버핸드, T 레이즈는 엄지가 위로. 머신 라잉 레그 컬과 밴드 체스트 프레스도 올바른 자세로 보입니다.",
@@ -2508,6 +2532,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.demoFlicker.title": "Postać 3D już nie miga",
   "wn.c.demoFlicker.body":
     "Na niektórych telefonach z Androidem postać ćwiczenia na ekranie treningu znikała lub migała na biało. Teraz zostaje na ekranie.",
+  "wn.c.prCrash.title": "Rekordy bez białego ekranu",
+  "wn.c.prCrash.body":
+    "Na niektórych telefonach z Androidem nowy rekord osobisty zmieniał ekran na biały, a postać 3D ładowała się w kółko. Teraz świętowanie się wyświetla, a trening trwa dalej.",
   "wn.c.demoGrips.title": "Chwyty postaci 3D",
   "wn.c.demoGrips.body":
     "Hantle i kettlebelle w postaci są teraz trzymane tak jak przez ciebie: dłonie do środka przy wiosłowaniu i uginaniu młotkowym, nachwyt przy odwrotnych rozpiętkach, kciuki w górę przy unoszeniu w T. Uginanie nóg leżąc na maszynie i wyciskanie z gumą pokazują właściwe ustawienie.",
@@ -2814,6 +2841,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.demoFlicker.title": "3B figür artık titremiyor",
   "wn.c.demoFlicker.body":
     "Bazı Android telefonlarda antrenman ekranındaki egzersiz figürü kayboluyor ya da beyaz yanıp sönüyordu. Artık ekranda kalıyor.",
+  "wn.c.prCrash.title": "Kişisel rekorlarda beyaz ekran yok",
+  "wn.c.prCrash.body":
+    "Bazı Android telefonlarda yeni bir kişisel rekor ekranı beyaza çeviriyor ve 3B figür sürekli yeniden yükleniyordu. Artık kutlama görünüyor ve antrenman devam ediyor.",
   "wn.c.demoGrips.title": "3D figürde tutuşlar",
   "wn.c.demoGrips.body":
     "Figürdeki dambıl ve kettlebell'ler artık senin tuttuğun gibi duruyor: row ve hammer curl'de avuç içleri içe dönük, arka omuz açışında üstten tutuş, T kaldırışta başparmaklar yukarı. Makinede yüzüstü leg curl ve lastikle göğüs presi doğru kurulumla gösteriliyor.",

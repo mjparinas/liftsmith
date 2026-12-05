@@ -17,6 +17,7 @@ import { useApp } from "@/lib/store";
 import { togglePriority } from "@/lib/training";
 import { MUSCLE_LABEL, MUSCLES, type Muscle } from "@/lib/types";
 import { useNow } from "@/lib/useNow";
+import { noteWebGLLost } from "@/lib/webgl";
 
 import { useMyShape } from "./myShape";
 import { Button } from "./ui";
@@ -252,7 +253,10 @@ function Body3D({
       if (cancelled) return;
       let scene;
       try {
-        scene = createScene3D(canvas);
+        scene = createScene3D(canvas, () => {
+          noteWebGLLost();
+          failRef.current();
+        });
       } catch {
         failRef.current();
         return;

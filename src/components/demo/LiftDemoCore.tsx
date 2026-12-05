@@ -9,7 +9,7 @@ import { EXERCISES } from "@/lib/exercises";
 import { LITE, useLiteDemos } from "@/lib/liteDemos";
 import type { Loading } from "@/lib/plates";
 import type { Muscle, Unit } from "@/lib/types";
-import { probeWebGL } from "@/lib/webgl";
+import { noteWebGLLost, probeWebGL, webglLost } from "@/lib/webgl";
 
 import type { DemoSettings, DemoSkin, Loop, View } from "./engine";
 import { HeartReadout } from "./HeartReadout";
@@ -104,6 +104,7 @@ export function detectMode(): DemoMode {
   if (typeof window === "undefined" || typeof document === "undefined") return "none";
   if (/jsdom/i.test(navigator.userAgent)) return "none";
   if (detected) return detected;
+  if (webglLost()) return (detected = "still");
   detected = probeWebGL() === "gpu" ? "3d" : "still";
   return detected;
 }
@@ -251,7 +252,12 @@ export function LiftDemoCore({
       let scene;
       try {
         const { createScene3D } = await import("./scene3d");
-        scene = createScene3D(canvas);
+        scene = createScene3D(canvas, () => {
+          // The phone's graphics gave out: the still picture from here on, here and in every other figure.
+          noteWebGLLost();
+          detected = "still";
+          if (!cancelled) setFailed(true);
+        });
       } catch {
         detected = "still";
         if (!cancelled) setFailed(true);

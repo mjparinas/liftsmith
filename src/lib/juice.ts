@@ -388,9 +388,27 @@ export const sound = {
 /** The confetti palette follows the design tokens. */
 export const CONFETTI = ["#4c8dff", "#8b7bff", "#38d6e8", "#34d399", "#f2c14e", "#ff8a3d", "#ffffff"];
 
+type Cannon = (o: import("canvas-confetti").Options) => unknown;
+let cannon: Promise<Cannon> | null = null;
+/**
+ * One cannon for the app, drawing on the page itself (`useWorker: false`). The library's default hands its canvas to
+ * a worker as an OffscreenCanvas, and on Android's WebView that, next to the workout's WebGL figure, could take the
+ * graphics process down on a personal best: a white screen and a figure that kept reloading (2026-12-05).
+ */
+export function confettiCannon(): Promise<Cannon> {
+  // Tests mock the library as a bare function; the default cannon stands in there.
+  const made: Promise<Cannon> =
+    cannon ??
+    import("canvas-confetti").then((m): Cannon =>
+      typeof m.default.create === "function" ? m.default.create(undefined, { resize: true, useWorker: false }) : m.default,
+    );
+  cannon = made;
+  return made;
+}
+
 export async function confetti(big = false) {
   if (calm()) return;
-  const { default: c } = await import("canvas-confetti");
+  const c = await confettiCannon();
   const colors = CONFETTI;
   void c({ particleCount: big ? 160 : 70, spread: big ? 100 : 70, origin: { y: 0.7 }, colors, disableForReducedMotion: true });
   if (big) setTimeout(() => void c({ particleCount: 90, angle: 60, spread: 70, origin: { x: 0 }, colors }), 220);
