@@ -4315,7 +4315,9 @@ function uprightRow(o: { load: Load; cable?: boolean }): Motion {
       const hip = V(0.02, standY(B));
       const sh = torsoAt(B, hip, 0);
       const low = V(sh[0] + 0.12, sh[1] - reach(B) * 0.93, 0.11);
-      const high = V(sh[0] + 0.1, sh[1] - 0.06, 0.1);
+      // the hands come up close to the body to the top of the chest, and the elbows lead the whole way: out to the
+      // sides and above the hands, ending about shoulder height (they used to swing forward and over the shoulder)
+      const high = V(sh[0] + 0.13, sh[1] - 0.09, 0.15);
       const hand = lerpV(low, high, d);
       return {
         hip,
@@ -4323,7 +4325,7 @@ function uprightRow(o: { load: Load; cable?: boolean }): Motion {
         shrug: 0.02 * d,
         hand,
         bar: o.load === "barbell" ? V(hand[0], hand[1], 0) : undefined,
-        elbowPole: lerpV(V(-1, 0, 0.6), V(-0.2, 1, 1), d),
+        elbowPole: lerpV(V(-0.3, 0.2, 1), V(0.4, 0.45, 1), d),
         headBlend: 1,
       };
     },

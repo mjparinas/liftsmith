@@ -417,6 +417,31 @@ describe("exercise demos", () => {
       expect(main("rear-delt-fly", 1)).toBe("y");
     }
   });
+
+  // The elbows used to swing forward and over the shoulders with the forearms pointing up, like a front raise
+  // (Melvin, 2026-12-05: "the dumbbell upright row … looks wrong"). They lead: above the hands once the pull starts,
+  // out wider than the shoulders, and about shoulder height at the top, never far in front of the chest.
+  it("leads upright rows with the elbows, high and wide", () => {
+    for (const key of BODY_KEYS) {
+      const B = BODIES[key];
+      for (const id of ["db-upright-row", "barbell-upright-row", "cable-upright-row", "band-upright-row"]) {
+        const m = motionFor(id);
+        for (const d of [0.25, 0.5, 0.75, 1]) {
+          const J = jointsAt(m, B, d);
+          for (const s of ["L", "R"] as const) {
+            const elbow = J[`elbow${s}`];
+            const hand = J[`hand${s}`];
+            const sh = J[`sh${s}`];
+            expect(elbow[1], `${id} ${key} ${d} elbow above hand`).toBeGreaterThan(hand[1]);
+            expect(Math.abs(elbow[2]), `${id} ${key} ${d} elbow out wide`).toBeGreaterThan(Math.abs(sh[2]) + 0.05);
+          }
+        }
+        const top = jointsAt(m, B, 1);
+        expect(Math.abs(top.elbowR[1] - top.shR[1]), `${id} ${key} elbow at shoulder height`).toBeLessThan(0.08);
+        expect(top.elbowR[0] - top.shR[0], `${id} ${key} elbow not out in front`).toBeLessThan(0.28);
+      }
+    }
+  });
 });
 
 describe("bands", () => {
