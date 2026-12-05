@@ -2,16 +2,16 @@
 
 // The public RPE and RIR chart (/tools/rpe-chart/): the weight for every rep count at every effort level,
 // from the app's own one-rep max estimate (onerm.ts). Nothing is stored or sent.
-import { useState } from "react";
-
 import { BumpField } from "@/components/app/ui";
 import { weightForReps } from "@/lib/onerm";
+import { rpeToolQuery } from "@/lib/toolQuery";
 import { fill } from "@/lib/siteLang";
 import type { Unit } from "@/lib/types";
 import { fmtNum } from "@/lib/units";
 import type { RpeUi } from "@/locales/site/tools/types";
 
 import { chip } from "./chip";
+import { useToolQuery } from "./useToolQuery";
 
 /** RPE 10 is no reps left, 9 is one, and so on; half steps mean "maybe one more". */
 export const RPES = [10, 9.5, 9, 8.5, 8, 7.5, 7, 6.5] as const;
@@ -33,9 +33,8 @@ export const RPE_EN: RpeUi = {
 };
 
 export function RpeChart({ t = RPE_EN }: { t?: RpeUi }) {
-  const [unit, setUnit] = useState<Unit>("kg");
-  const [max, setMax] = useState("140");
-  const [pct, setPct] = useState(false);
+  const [s, setS] = useToolQuery(rpeToolQuery);
+  const { unit, max, pct } = s;
   const m = Math.max(0, Number(max) || 0);
   const round = (n: number) => (unit === "kg" ? Math.round(n / 2.5) * 2.5 : Math.round(n / 5) * 5);
   return (
@@ -51,7 +50,7 @@ export function RpeChart({ t = RPE_EN }: { t?: RpeUi }) {
             className="mt-2"
             size="lg"
             value={max}
-            onChange={setMax}
+            onChange={(v) => setS({ max: v })}
             step={unit === "kg" ? 2.5 : 5}
             start={unit === "kg" ? 140 : 315}
             min={0}
@@ -65,18 +64,12 @@ export function RpeChart({ t = RPE_EN }: { t?: RpeUi }) {
               type="button"
               aria-pressed={!pct && unit === u}
               className={chip(!pct && unit === u)}
-              onClick={() => {
-                setPct(false);
-                if (u !== unit) {
-                  setUnit(u);
-                  setMax(u === "kg" ? "140" : "315");
-                }
-              }}
+              onClick={() => setS({ pct: false, unit: u, max: u === unit ? max : u === "kg" ? "140" : "315" })}
             >
               {u}
             </button>
           ))}
-          <button type="button" aria-pressed={pct} className={chip(pct)} onClick={() => setPct(true)}>
+          <button type="button" aria-pressed={pct} className={chip(pct)} onClick={() => setS({ pct: true })}>
             {t.pct}
           </button>
         </div>

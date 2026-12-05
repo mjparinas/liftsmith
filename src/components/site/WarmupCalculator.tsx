@@ -2,9 +2,8 @@
 
 // The public warm-up calculator (/tools/warm-up-calculator/): the app's own warm-up ramp (warmup.ts) for a
 // barbell lift, with the plates for each side of every set. Nothing is stored or sent.
-import { useState } from "react";
-
 import { BumpField } from "@/components/app/ui";
+import { warmupToolQuery } from "@/lib/toolQuery";
 import { makeGym } from "@/lib/defaults";
 import { EXERCISE_BY_ID } from "@/lib/exercises";
 import { loadBar } from "@/lib/plates";
@@ -15,6 +14,7 @@ import { WARMUP_REST, warmupFor } from "@/lib/warmup";
 import type { WarmupUi } from "@/locales/site/tools/types";
 
 import { chip } from "./chip";
+import { useToolQuery } from "./useToolQuery";
 
 /** The barbell lifts the calculator offers, by exercise id. */
 export const WARMUP_LIFTS: [id: string, label: string][] = [
@@ -41,9 +41,8 @@ export const WARMUP_EN: WarmupUi = {
 };
 
 export function WarmupCalculator({ t = WARMUP_EN }: { t?: WarmupUi }) {
-  const [unit, setUnit] = useState<Unit>("kg");
-  const [lift, setLift] = useState("back-squat");
-  const [weight, setWeight] = useState("100");
+  const [s, setS] = useToolQuery(warmupToolQuery);
+  const { unit, lift, weight } = s;
   const gym = makeGym("commercial", unit, "tool");
   const ex = EXERCISE_BY_ID.get(lift)!;
   const work = Math.max(0, Number(weight) || 0);
@@ -51,10 +50,7 @@ export function WarmupCalculator({ t = WARMUP_EN }: { t?: WarmupUi }) {
   const bar = gym.bars.find((b) => b.id === "olympic")?.weight ?? (unit === "kg" ? 20 : 45);
   const sets = warmupFor(ex, kg, gym, new Set());
   const rows = [...sets.map((s) => ({ ...s, warm: true })), { weight: kg, reps: 0, warm: false }];
-  const switchUnit = (u: Unit) => {
-    setUnit(u);
-    setWeight(u === "kg" ? "100" : "225");
-  };
+  const switchUnit = (u: Unit) => setS({ unit: u, weight: u === "kg" ? "100" : "225" });
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2 [&>*]:min-w-0">
       <div className="card space-y-5 p-5">
@@ -71,7 +67,7 @@ export function WarmupCalculator({ t = WARMUP_EN }: { t?: WarmupUi }) {
           </span>
           <div className="mt-2 flex flex-wrap gap-2" role="group" aria-labelledby="lift-l">
             {WARMUP_LIFTS.map(([id]) => (
-              <button key={id} type="button" aria-pressed={lift === id} className={chip(lift === id)} onClick={() => setLift(id)}>
+              <button key={id} type="button" aria-pressed={lift === id} className={chip(lift === id)} onClick={() => setS({ lift: id })}>
                 {t.lifts[id]}
               </button>
             ))}
@@ -87,7 +83,7 @@ export function WarmupCalculator({ t = WARMUP_EN }: { t?: WarmupUi }) {
             className="mt-2"
             size="lg"
             value={weight}
-            onChange={setWeight}
+            onChange={(v) => setS({ weight: v })}
             step={unit === "kg" ? 2.5 : 5}
             start={unit === "kg" ? 100 : 225}
             min={0}

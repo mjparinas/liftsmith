@@ -2,14 +2,14 @@
 
 // The public body fat calculator (/tools/body-fat-calculator/): the US Navy tape-measure method
 // (calculators.ts navyBodyFat), the same one the app's Tools › Body fat uses. Nothing is stored or sent.
-import { useState } from "react";
-
 import { FAT_CATEGORIES, fatCategory, navyBodyFat, type FatCategory, type Sex } from "@/lib/calculators";
+import { bodyFatToolQuery } from "@/lib/toolQuery";
 import { fill } from "@/lib/siteLang";
 import { fmtNum } from "@/lib/units";
 import type { BodyFatUi } from "@/locales/site/tools/types";
 
 import { Choice, NumBox } from "./NumBox";
+import { useToolQuery } from "./useToolQuery";
 
 const IN = 2.54;
 
@@ -41,9 +41,8 @@ export const BODYFAT_EN: BodyFatUi = {
 };
 
 export function BodyFatCalculator({ t = BODYFAT_EN }: { t?: BodyFatUi }) {
-  const [metric, setMetric] = useState(true);
-  const [sex, setSex] = useState<Sex>("male");
-  const [cm, setCm] = useState({ height: 178, waist: 85, neck: 38, hips: 100 });
+  const [st, setSt] = useToolQuery(bodyFatToolQuery);
+  const { metric, sex, cm } = st;
   const pct = navyBodyFat(sex, cm.height, cm.waist, cm.neck, sex === "female" ? cm.hips : undefined);
   const box = (k: keyof typeof cm, label: string) =>
     metric ? (
@@ -52,7 +51,7 @@ export function BodyFatCalculator({ t = BODYFAT_EN }: { t?: BodyFatUi }) {
         id={k}
         label={`${label} (cm)`}
         value={cm[k]}
-        onChange={(v) => setCm((c) => ({ ...c, [k]: v }))}
+        onChange={(v) => setSt({ cm: { ...cm, [k]: v } })}
         step={0.5}
         min={10}
         max={250}
@@ -63,7 +62,7 @@ export function BodyFatCalculator({ t = BODYFAT_EN }: { t?: BodyFatUi }) {
         id={k}
         label={`${label} (inches)`}
         value={Math.round((cm[k] / IN) * 4) / 4}
-        onChange={(v) => setCm((c) => ({ ...c, [k]: v * IN }))}
+        onChange={(v) => setSt({ cm: { ...cm, [k]: v * IN } })}
         step={0.25}
         min={4}
         max={100}
@@ -80,7 +79,7 @@ export function BodyFatCalculator({ t = BODYFAT_EN }: { t?: BodyFatUi }) {
             ["m", t.cm],
             ["i", t.inches],
           ]}
-          onChange={(v) => setMetric(v === "m")}
+          onChange={(v) => setSt({ metric: v === "m" })}
         />
         <Choice
           label={t.sex}
@@ -89,7 +88,7 @@ export function BodyFatCalculator({ t = BODYFAT_EN }: { t?: BodyFatUi }) {
             ["female", t.female],
             ["male", t.male],
           ]}
-          onChange={setSex}
+          onChange={(v) => setSt({ sex: v })}
         />
         {box("height", t.height)}
         {box("waist", t.waist)}

@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.pushNotify.title": "Clearer push notifications",
+  "wn.c.pushNotify.body":
+    "Workout reminders and Friends alerts now show a short title and rotate a few friendly lines, so the lock screen is easier to read at a glance.",
   "wn.c.hrSmooth.title": "Smooth heart rate line",
   "wn.c.hrSmooth.body":
     "The heart rate line beside the 3D figure now glides between readings, so it moves in real time instead of stepping once a second.",
@@ -302,6 +305,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.pushNotify.title": "Notificaciones push más claras",
+  "wn.c.pushNotify.body":
+    "Los recordatorios de entrenamiento y las alertas de Amigos muestran un título breve y rotan varias líneas amables, para leer la pantalla de bloqueo de un vistazo.",
   "wn.c.hrSmooth.title": "Línea de frecuencia cardiaca fluida",
   "wn.c.hrSmooth.body":
     "La línea de frecuencia cardiaca junto a la figura 3D ahora se desliza entre lecturas, así que se mueve en tiempo real en lugar de saltar una vez por segundo.",
@@ -610,6 +616,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.pushNotify.title": "Notifications push plus claires",
+  "wn.c.pushNotify.body":
+    "Les rappels d’entraînement et les alertes Amis ont un court titre et alternent quelques phrases amicales, pour lire l’écran verrouillé d’un coup d’œil.",
   "wn.c.hrSmooth.title": "Courbe de fréquence cardiaque fluide",
   "wn.c.hrSmooth.body":
     "La courbe de fréquence cardiaque à côté de la figure 3D glisse maintenant entre les mesures : elle bouge en temps réel au lieu d’avancer par à-coups chaque seconde.",
@@ -922,6 +931,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.pushNotify.title": "Klarere Push-Benachrichtigungen",
+  "wn.c.pushNotify.body":
+    "Trainingserinnerungen und Freunde-Hinweise haben jetzt eine kurze Überschrift und wechseln freundliche Texte, damit du den Sperrbildschirm schneller erfasst.",
   "wn.c.hrSmooth.title": "Flüssige Herzfrequenzlinie",
   "wn.c.hrSmooth.body":
     "Die Herzfrequenzlinie neben der 3D-Figur gleitet jetzt zwischen den Messwerten und bewegt sich in Echtzeit, statt jede Sekunde zu springen.",
@@ -1229,6 +1241,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.pushNotify.title": "Notifiche push più chiare",
+  "wn.c.pushNotify.body":
+    "Promemoria di allenamento e avvisi Amici hanno un titolo breve e alternano righe amichevoli, così leggi la schermata di blocco in un attimo.",
   "wn.c.hrSmooth.title": "Linea della frequenza cardiaca fluida",
   "wn.c.hrSmooth.body":
     "La linea della frequenza cardiaca accanto alla figura 3D ora scorre tra una lettura e l’altra, quindi si muove in tempo reale invece di avanzare a scatti ogni secondo.",
@@ -1536,6 +1551,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.pushNotify.title": "プッシュ通知が分かりやすく",
+  "wn.c.pushNotify.body":
+    "ワークアウトのリマインダーとフレンドのアラートに短いタイトルが付き、数通りのやさしい文が順に変わるので、ロック画面をひと目で読めます。",
   "wn.c.hrSmooth.title": "心拍数のラインがなめらかに",
   "wn.c.hrSmooth.body":
     "3Dフィギュアの横の心拍数ラインが測定値の間をなめらかにつなぐようになり、1秒ごとにカクつかずリアルタイムで動きます。",
@@ -1831,6 +1849,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.pushNotify.title": "Notificações push mais claras",
+  "wn.c.pushNotify.body":
+    "Lembretes de treino e alertas de Amigos passam a ter um título curto e frases amigáveis que alternam, para ler o ecrã de bloqueio de relance.",
   "wn.c.hrSmooth.title": "Linha de frequência cardíaca suave",
   "wn.c.hrSmooth.body":
     "A linha de frequência cardíaca ao lado da figura 3D agora desliza entre as leituras, então se move em tempo real em vez de pular a cada segundo.",
@@ -2132,6 +2153,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.pushNotify.title": "더 읽기 쉬운 푸시 알림",
+  "wn.c.pushNotify.body":
+    "운동 알림과 친구 알림에 짧은 제목이 붙고, 친근한 문구가 세 가지씩 돌아가며 바뀌어 잠금 화면을 한눈에 볼 수 있어요.",
   "wn.c.hrSmooth.title": "부드러운 심박수 그래프",
   "wn.c.hrSmooth.body": "3D 피규어 옆의 심박수 선이 이제 측정값 사이를 부드럽게 이어 가므로 1초마다 끊기지 않고 실시간으로 움직입니다.",
   "wn.c.lifetimePro.title": "웹에서 평생 Pro",
@@ -2417,6 +2441,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.pushNotify.title": "Jaśniejsze powiadomienia push",
+  "wn.c.pushNotify.body":
+    "Przypomnienia o treningu i alerty od znajomych mają krótki tytuł i kilka przyjaznych wersji tekstu, więc ekran blokady czytasz od razu.",
   "wn.c.hrSmooth.title": "Płynna linia tętna",
   "wn.c.hrSmooth.body":
     "Linia tętna obok figury 3D płynnie przechodzi teraz między odczytami, więc porusza się na żywo zamiast skakać co sekundę.",
@@ -2717,6 +2744,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.pushNotify.title": "Daha net push bildirimleri",
+  "wn.c.pushNotify.body":
+    "Antrenman hatırlatmaları ve Arkadaş uyarıları artık kısa bir başlık ve dönen dostça metinler gösteriyor; kilit ekranını bir bakışta okuyabilirsin.",
   "wn.c.hrSmooth.title": "Akıcı nabız çizgisi",
   "wn.c.hrSmooth.body":
     "3D figürün yanındaki nabız çizgisi artık ölçümler arasında akıcı şekilde ilerliyor; her saniye sıçramak yerine gerçek zamanlı hareket ediyor.",

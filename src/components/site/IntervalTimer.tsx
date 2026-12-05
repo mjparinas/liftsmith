@@ -17,10 +17,12 @@ import {
   type IntervalState,
 } from "@/lib/intervals";
 import { sound } from "@/lib/juice";
+import { intervalToolQuery } from "@/lib/toolQuery";
 import { fill } from "@/lib/siteLang";
 import type { IntervalUi } from "@/locales/site/tools/types";
 
 import { Choice, NumBox } from "./NumBox";
+import { useToolQuery } from "./useToolQuery";
 
 const clock = (ms: number) => {
   const s = Math.ceil(ms / 1000);
@@ -48,8 +50,8 @@ export const INTERVAL_EN: IntervalUi = {
 };
 
 export function IntervalTimer({ t = INTERVAL_EN }: { t?: IntervalUi }) {
-  const [mode, setMode] = useState<IntervalMode>("emom");
-  const [plans, setPlans] = useState(PRESETS);
+  const [tool, setTool] = useToolQuery(intervalToolQuery);
+  const { mode, plans } = tool;
   const [run, setRun] = useState<{ startedAt: number; pausedAt?: number } | null>(null);
   const [now, setNow] = useState(0);
   const [said, setSaid] = useState("");
@@ -80,7 +82,8 @@ export function IntervalTimer({ t = INTERVAL_EN }: { t?: IntervalUi }) {
     return () => clearInterval(id);
   }, [running, run, plan, t]);
 
-  const set = (patch: Partial<IntervalPlan>) => setPlans((p) => ({ ...p, [mode]: clampPlan({ ...p[mode], ...patch }) }));
+  const set = (patch: Partial<IntervalPlan>) =>
+    setTool({ plans: { ...plans, [mode]: clampPlan({ ...plans[mode], ...patch }) } });
   const start = () => {
     const at = Date.now();
     prev.current = stateAt(plan, 0);
@@ -105,7 +108,7 @@ export function IntervalTimer({ t = INTERVAL_EN }: { t?: IntervalUi }) {
           label={t.kind}
           value={mode}
           options={INTERVAL_MODES.map((m) => [m, t.modes[m]] as const)}
-          onChange={(m) => !run && setMode(m)}
+          onChange={(m) => !run && setTool({ mode: m })}
         />
         <NumBox
           key={`${mode}-w`}

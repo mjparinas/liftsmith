@@ -12,6 +12,7 @@ import type { ToolFrameText } from "@/locales/site/tools/types";
 
 import { EmbedCode } from "./EmbedCode";
 import { Crumbs, CtaBanner, CtaInline, JsonLd, SitePage } from "./SiteChrome";
+import { ToolCopyLink } from "./ToolCopyLink";
 
 /** Worked examples under the calculator: how to read a result, with an optional source link. */
 export function ToolGuideBlocks({ guide }: { guide: ToolGuide }) {
@@ -55,7 +56,15 @@ export interface ToolPageProps {
   translated?: boolean;
 }
 
-const FRAME_EN: ToolFrameText = { tools: "Tools", questions: "Questions", more: "More:", and: " and ", englishLinks: "" };
+const FRAME_EN: ToolFrameText = {
+  tools: "Tools",
+  questions: "Questions",
+  more: "More:",
+  and: " and ",
+  englishLinks: "",
+  copyLink: "Copy link",
+  linkCopied: "Link copied",
+};
 
 export function ToolPage(p: ToolPageProps) {
   const short = p.slug.replace(/-calculator$/, "");
@@ -89,7 +98,10 @@ export function ToolPage(p: ToolPageProps) {
       <Crumbs lang={lang} items={[{ href: "/tools/", label: f.tools }, { label: p.name }]} />
       <h1 className="mt-3 text-3xl font-extrabold tracking-tight md:text-5xl">{p.name}</h1>
       <p className="mt-3 max-w-2xl text-lg text-muted">{p.intro}</p>
-      <div className="mt-8">{p.children}</div>
+      <div className="mt-8">
+        {p.slug !== "workout-generator" ? <ToolCopyLink copy={f.copyLink} copied={f.linkCopied} /> : null}
+        {p.children}
+      </div>
       <CtaInline cta={`tool-${short}-mid`} title={p.mid.title} body={p.mid.body} button={p.mid.button} />
       {p.more ? <div className="mt-10 max-w-3xl space-y-4 leading-relaxed">{p.more}</div> : null}
       {guide ? <ToolGuideBlocks guide={guide} /> : null}

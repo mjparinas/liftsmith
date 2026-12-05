@@ -3,15 +3,15 @@
 // The public macro calculator (/tools/macro-calculator/ and /<lang>/tools/macro-calculator/): TDEE from the app's
 // engine (tdee.ts), then calories for the goal and protein, fat and carbs (calculators.ts), each with its reason.
 // Nothing is stored or sent.
-import { useState } from "react";
-
 import { goalCalories, macros, PROTEIN_PER_KG, type MacroGoal } from "@/lib/calculators";
+import { macroToolQuery } from "@/lib/toolQuery";
 import { fill } from "@/lib/siteLang";
 import { ACTIVITIES, ACTIVITY, calcTdee, type Activity, type Sex } from "@/lib/tdee";
 import { fmtNum, LB } from "@/lib/units";
 import type { MacroUi } from "@/locales/site/tools/types";
 
 import { Choice, NumBox } from "./NumBox";
+import { useToolQuery } from "./useToolQuery";
 
 /** The calculator's words in English; translated pages pass their own (src/locales/site/tools/). */
 export const MACRO_EN: MacroUi = {
@@ -55,13 +55,8 @@ export function MacroCalculator({
   /** The activity levels in the page's language (activityWords in fromApp.ts). */
   levels?: Record<Activity, { label: string; detail: string }>;
 }) {
-  const [metric, setMetric] = useState(true);
-  const [sex, setSex] = useState<Sex>("male");
-  const [age, setAge] = useState(30);
-  const [kg, setKg] = useState(80);
-  const [cm, setCm] = useState(178);
-  const [activity, setActivity] = useState<Activity>("moderate");
-  const [goal, setGoal] = useState<MacroGoal>("maintain");
+  const [st, setSt] = useToolQuery(macroToolQuery);
+  const { metric, sex, age, kg, cm, activity, goal } = st;
   const aria = (label: string) => (t === MACRO_EN ? undefined : label);
   const r = calcTdee({ sex, age, kg, cm, activity });
   const kcal = goalCalories(r.tdee, r.bmr, goal);
@@ -90,7 +85,7 @@ export function MacroCalculator({
             ["m", t.metric],
             ["i", t.imperial],
           ]}
-          onChange={(v) => setMetric(v === "m")}
+          onChange={(v) => setSt({ metric: v === "m" })}
         />
         <Choice
           label={t.goal}
@@ -100,7 +95,7 @@ export function MacroCalculator({
             ["maintain", t.maintain],
             ["bulk", t.bulk],
           ]}
-          onChange={setGoal}
+          onChange={(v) => setSt({ goal: v })}
         />
         <Choice
           label={t.sex}
@@ -109,9 +104,9 @@ export function MacroCalculator({
             ["female", t.female],
             ["male", t.male],
           ]}
-          onChange={setSex}
+          onChange={(v) => setSt({ sex: v })}
         />
-        <NumBox id="age" label={t.age} aria={aria(t.age)} value={age} onChange={setAge} step={1} min={13} max={100} />
+        <NumBox id="age" label={t.age} aria={aria(t.age)} value={age} onChange={(v) => setSt({ age: v })} step={1} min={13} max={100} />
         {metric ? (
           <>
             <NumBox
@@ -120,7 +115,7 @@ export function MacroCalculator({
               label={t.weightKg}
               aria={aria(t.weightKg)}
               value={kg}
-              onChange={setKg}
+              onChange={(v) => setSt({ kg: v })}
               step={0.5}
               min={25}
               max={350}
@@ -131,7 +126,7 @@ export function MacroCalculator({
               label={t.heightCm}
               aria={aria(t.heightCm)}
               value={cm}
-              onChange={setCm}
+              onChange={(v) => setSt({ cm: v })}
               step={1}
               min={100}
               max={250}
@@ -145,7 +140,7 @@ export function MacroCalculator({
               label={t.weightLb}
               aria={aria(t.weightLb)}
               value={Math.round(kg / LB)}
-              onChange={(v) => setKg(v * LB)}
+              onChange={(v) => setSt({ kg: v * LB })}
               step={1}
               min={55}
               max={770}
@@ -156,7 +151,7 @@ export function MacroCalculator({
               label={t.heightIn}
               aria={aria(t.heightIn)}
               value={Math.round(cm / 2.54)}
-              onChange={(v) => setCm(v * 2.54)}
+              onChange={(v) => setSt({ cm: v * 2.54 })}
               step={1}
               min={40}
               max={98}
@@ -170,7 +165,7 @@ export function MacroCalculator({
               label={t.activity}
               value={activity}
               options={ACTIVITIES.map((a) => [a, levels[a].label] as const)}
-              onChange={setActivity}
+              onChange={(v) => setSt({ activity: v })}
             />
           </div>
           <p className="mt-1 text-sm text-muted">{levels[activity].detail}</p>

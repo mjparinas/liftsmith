@@ -2,15 +2,16 @@
 
 // The public plate calculator (/tools/plate-calculator/): the app's own plate solver (plates.ts) and bar
 // drawing, with chips and bump buttons instead of typing. Nothing is stored or sent.
-import { useState } from "react";
-
 import { BumpField } from "@/components/app/ui";
 import { PlateBar } from "@/components/PlateBar";
 import { loadBar, nearestLoads } from "@/lib/plates";
+import { plateToolQuery } from "@/lib/toolQuery";
 import { fill } from "@/lib/siteLang";
 import type { Unit } from "@/lib/types";
 import { fmtNum } from "@/lib/units";
 import type { PlateUi } from "@/locales/site/tools/types";
+
+import { useToolQuery } from "./useToolQuery";
 
 const chip = (on: boolean) =>
   `press min-h-11 rounded-full border px-4 text-sm ${on ? "border-accent/70 bg-accent/15 font-medium text-ink" : "border-line bg-surface text-muted"}`;
@@ -34,15 +35,10 @@ export const PLATE_EN: PlateUi = {
 };
 
 export function PlateCalculator({ t = PLATE_EN }: { t?: PlateUi }) {
-  const [unit, setUnit] = useState<Unit>("kg");
-  const [bar, setBar] = useState(20);
-  const [target, setTarget] = useState("100");
-  const [off, setOff] = useState<number[]>([]);
+  const [s, setS] = useToolQuery(plateToolQuery);
+  const { unit, bar, target, off } = s;
   const switchUnit = (u: Unit) => {
-    setUnit(u);
-    setBar(BARS[u][0]);
-    setTarget(u === "kg" ? "100" : "225");
-    setOff([]);
+    setS({ unit: u, bar: BARS[u][0]!, target: u === "kg" ? "100" : "225", off: [] });
   };
   const plates = SIZES[unit].filter((w) => !off.includes(w)).map((weight) => ({ weight, count: 20 }));
   const want = Number(target) || bar;
@@ -68,7 +64,7 @@ export function PlateCalculator({ t = PLATE_EN }: { t?: PlateUi }) {
             className="mt-2"
             size="lg"
             value={target}
-            onChange={setTarget}
+            onChange={(v) => setS({ target: v })}
             step={unit === "kg" ? 2.5 : 5}
             start={unit === "kg" ? 100 : 225}
             min={0}
@@ -81,7 +77,7 @@ export function PlateCalculator({ t = PLATE_EN }: { t?: PlateUi }) {
           </span>
           <div className="mt-2 flex flex-wrap gap-2" role="group" aria-labelledby="bar-l">
             {BARS[unit].map((b) => (
-              <button key={b} type="button" aria-pressed={bar === b} className={chip(bar === b)} onClick={() => setBar(b)}>
+              <button key={b} type="button" aria-pressed={bar === b} className={chip(bar === b)} onClick={() => setS({ bar: b })}>
                 {fmtNum(b)} {unit}
               </button>
             ))}
@@ -100,7 +96,7 @@ export function PlateCalculator({ t = PLATE_EN }: { t?: PlateUi }) {
                   type="button"
                   aria-pressed={on}
                   className={chip(on)}
-                  onClick={() => setOff((o) => (on ? [...o, w] : o.filter((x) => x !== w)))}
+                  onClick={() => setS({ off: on ? [...off, w] : off.filter((x) => x !== w) })}
                 >
                   {on ? "✓ " : ""}
                   {fmtNum(w)}

@@ -467,6 +467,8 @@ export interface ToolFrameText {
   /** Joins the last two reading links. */
   and: string;
   englishLinks: string;
+  copyLink: string;
+  linkCopied: string;
 }
 
 export type LocalTools = { frame: ToolFrameText } & { [S in LocalToolSlug]: { page: ToolPageText; ui: ToolUi[S] } };

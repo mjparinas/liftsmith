@@ -11,10 +11,11 @@
 import { createPrivateKey, createSign, sign as signWith, type KeyObject } from "node:crypto";
 import { connect, type ClientHttp2Session } from "node:http2";
 
-import { isMsgLang, type MsgLang } from "@/lib/messageText";
-import * as text from "@/locales/text/push";
+import { isMsgLang } from "@/lib/messageText";
+import { pushDayKey } from "@/lib/pushVariant";
 
 import { query, run } from "./db";
+import { pushAlert, pushLang, pushLine } from "./pushCopy";
 
 export type PushKind =
   | "follow"
@@ -105,6 +106,8 @@ export type CommunityPushKind =
 export interface PushMessage {
   token: string;
   platform: "android" | "ios";
+  /** Short lock-screen heading; may be empty for legacy channel-only strings. */
+  title: string;
   body: string;
   /** The app screen a tap opens (#/friends, #/routine/<code> or #/trainer…). */
   route: string;
@@ -114,22 +117,6 @@ export interface PushMessage {
 }
 /** Sends one message; "gone" means the token is dead and is deleted. */
 export type PushSender = (m: PushMessage) => Promise<"ok" | "gone" | "error">;
-
-type Key = keyof typeof text.en;
-const CATALOG: Record<MsgLang, Partial<Record<Key, unknown>>> = {
-  en: text.en,
-  es: text.es,
-  fr: text.fr,
-  de: text.de,
-  it: text.it,
-  ja: text.ja,
-  pt: text.pt,
-  ko: text.ko,
-  pl: text.pl,
-  tr: text.tr,
-};
-export const pushText = (lang: MsgLang, key: Key, vars: Record<string, string>) =>
-  String(CATALOG[lang][key] ?? text.en[key]).replace(/\{(\w+)\}/g, (all, k: string) => vars[k] ?? all);
 
 // --- Tokens ---
 
@@ -220,11 +207,14 @@ async function send(
           : "#/friends";
   const short = (s = "") => (s.length > 120 ? `${s.slice(0, 119)}…` : s);
   const badge = await badgeOf(to, tokens);
+  const day = pushDayKey();
+  const vSeed = `${to}:${kind}:${day}`;
+  const fill = { name, text: short(vars.text), workout: vars.workout ?? "" };
   await Promise.all(
     tokens.map(async (t) => {
-      const lang: MsgLang = isMsgLang(t.lang) ? t.lang : "en";
-      const body = pushText(lang, `push.${kind}`, { name, text: short(vars.text), workout: vars.workout ?? "" });
-      const r = await sender({ token: String(t.token), platform: t.platform, body, route, kind, ...withBadge(t, badge) });
+      const lang = pushLang(t.lang);
+      const { title, body } = pushAlert(lang, kind, vSeed, fill);
+      const r = await sender({ token: String(t.token), platform: t.platform, title, body, route, kind, ...withBadge(t, badge) });
       if (r !== "ok") console.warn(`push ${kind} to ${t.platform}: ${r}`);
       if (r === "gone") await run("DELETE FROM push_tokens WHERE token = ?", [t.token]);
     }),
@@ -261,11 +251,18 @@ export async function notifyPlain(
         );
         const short = (s = "") => (s.length > 120 ? `${s.slice(0, 119)}…` : s);
         const badge = await badgeOf(to, tokens);
+        const day = pushDayKey();
+        const vSeed = `${to}:${kind}:${day}`;
         await Promise.all(
           tokens.map(async (t) => {
-            const lang: MsgLang = isMsgLang(t.lang) ? t.lang : "en";
-            const body = pushText(lang, `push.${kind}`, { name: vars.name || pushText(lang, "push.someone", {}), text: short(vars.text) });
-            const r = await sender({ token: String(t.token), platform: t.platform, body, route, kind, ...withBadge(t, badge) });
+            const lang = pushLang(t.lang);
+            const fill = {
+              name: vars.name || pushLine(lang, "push.someone", {}),
+              text: short(vars.text),
+              workout: "",
+            };
+            const { title, body } = pushAlert(lang, kind, vSeed, fill);
+            const r = await sender({ token: String(t.token), platform: t.platform, title, body, route, kind, ...withBadge(t, badge) });
             if (r === "gone") await run("DELETE FROM push_tokens WHERE token = ?", [t.token]);
           }),
         );
@@ -330,7 +327,7 @@ async function sendFcm(m: PushMessage): Promise<"ok" | "gone" | "error"> {
     body: JSON.stringify({
       message: {
         token: m.token,
-        notification: { body: m.body },
+        notification: { title: m.title || undefined, body: m.body },
         data: { route: m.route, kind: m.kind },
         android: {
           priority: "high",
@@ -407,7 +404,7 @@ function sendApns(m: PushMessage): Promise<"ok" | "gone" | "error"> {
     req.end(
       JSON.stringify({
         aps: {
-          alert: { body: m.body },
+          alert: m.title ? { title: m.title, body: m.body } : { body: m.body },
           sound: "default",
           "thread-id": `friends-${m.kind}`,
           // The number on the app icon (iconBadge.ts); left out when the lifter turned it off on this phone.

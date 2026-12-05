@@ -3,9 +3,8 @@
 // The public strength standards tool (/tools/strength-standards/): one lift against the app's own standards
 // (strength.ts), adjusted for body weight, age and sex, with the estimated max at each percentile.
 // Nothing is stored or sent.
-import { useState } from "react";
-
 import { BumpField } from "@/components/app/ui";
+import { standardsToolQuery } from "@/lib/toolQuery";
 import { EXERCISE_BY_ID } from "@/lib/exercises";
 import { estimate } from "@/lib/onerm";
 import { fill } from "@/lib/siteLang";
@@ -15,6 +14,7 @@ import { fmtNum, fromKg, toKg } from "@/lib/units";
 import type { StandardsUi } from "@/locales/site/tools/types";
 
 import { chip } from "./chip";
+import { useToolQuery } from "./useToolQuery";
 import { WARMUP_LIFTS } from "./WarmupCalculator";
 
 /** The calculator's words in English; translated pages pass their own (src/locales/site/tools/). */
@@ -49,21 +49,12 @@ export const STANDARDS_EN: StandardsUi = {
 };
 
 export function StrengthStandards({ t = STANDARDS_EN }: { t?: StandardsUi }) {
-  const [unit, setUnit] = useState<Unit>("kg");
-  const [sex, setSex] = useState<"male" | "female">("male");
-  const [lift, setLift] = useState("bench-press");
-  const [bw, setBw] = useState("80");
-  const [age, setAge] = useState("30");
-  const [weight, setWeight] = useState("80");
-  const [reps, setReps] = useState("5");
-  const switchUnit = (u: Unit) => {
-    setUnit(u);
-    setBw(u === "kg" ? "80" : "175");
-    setWeight(u === "kg" ? "80" : "185");
-  };
+  const [st, setSt] = useToolQuery(standardsToolQuery);
+  const { unit, sex, lift, bw, age, weight, reps } = st;
+  const switchUnit = (u: Unit) => setSt({ unit: u, bw: u === "kg" ? "80" : "175", weight: u === "kg" ? "80" : "185" });
   const ex = EXERCISE_BY_ID.get(lift)!;
   const e1rm = estimate(toKg(Number(weight) || 0, unit), Math.max(1, Math.round(Number(reps) || 1)));
-  const s = liftStanding(ex, e1rm, toKg(Number(bw) || 0, unit), Number(age) || null, sex);
+  const standing = liftStanding(ex, e1rm, toKg(Number(bw) || 0, unit), Number(age) || null, sex);
   const show = (kg: number) => `${fmtNum(Math.round(fromKg(kg, unit)))} ${unit}`;
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2 [&>*]:min-w-0">
@@ -75,7 +66,7 @@ export function StrengthStandards({ t = STANDARDS_EN }: { t?: StandardsUi }) {
             </button>
           ))}
           {(["male", "female"] as const).map((x) => (
-            <button key={x} type="button" aria-pressed={sex === x} className={chip(sex === x)} onClick={() => setSex(x)}>
+            <button key={x} type="button" aria-pressed={sex === x} className={chip(sex === x)} onClick={() => setSt({ sex: x })}>
               {x === "male" ? t.man : t.woman}
             </button>
           ))}
@@ -86,7 +77,7 @@ export function StrengthStandards({ t = STANDARDS_EN }: { t?: StandardsUi }) {
           </span>
           <div className="mt-2 flex flex-wrap gap-2" role="group" aria-labelledby="lift-l">
             {WARMUP_LIFTS.map(([id]) => (
-              <button key={id} type="button" aria-pressed={lift === id} className={chip(lift === id)} onClick={() => setLift(id)}>
+              <button key={id} type="button" aria-pressed={lift === id} className={chip(lift === id)} onClick={() => setSt({ lift: id })}>
                 {t.lifts[id] ?? id}
               </button>
             ))}
@@ -102,7 +93,7 @@ export function StrengthStandards({ t = STANDARDS_EN }: { t?: StandardsUi }) {
               label={t.bwAria}
               className="mt-2"
               value={bw}
-              onChange={setBw}
+              onChange={(v) => setSt({ bw: v })}
               step={unit === "kg" ? 0.5 : 1}
               start={unit === "kg" ? 80 : 175}
               min={0}
@@ -113,7 +104,7 @@ export function StrengthStandards({ t = STANDARDS_EN }: { t?: StandardsUi }) {
             <label htmlFor="age" className="font-semibold">
               {t.age}
             </label>
-            <BumpField id="age" label={t.ageAria} className="mt-2" value={age} onChange={setAge} step={1} start={30} min={14} max={90} />
+            <BumpField id="age" label={t.ageAria} className="mt-2" value={age} onChange={(v) => setSt({ age: v })} step={1} start={30} min={14} max={90} />
           </div>
           <div>
             <label htmlFor="weight" className="font-semibold">
@@ -124,7 +115,7 @@ export function StrengthStandards({ t = STANDARDS_EN }: { t?: StandardsUi }) {
               label={t.weightAria}
               className="mt-2"
               value={weight}
-              onChange={setWeight}
+              onChange={(v) => setSt({ weight: v })}
               step={unit === "kg" ? 2.5 : 5}
               start={unit === "kg" ? 80 : 185}
               min={0}
@@ -135,18 +126,18 @@ export function StrengthStandards({ t = STANDARDS_EN }: { t?: StandardsUi }) {
             <label htmlFor="reps" className="font-semibold">
               {t.reps}
             </label>
-            <BumpField id="reps" label={t.repsAria} className="mt-2" value={reps} onChange={setReps} step={1} start={5} min={1} max={20} />
+            <BumpField id="reps" label={t.repsAria} className="mt-2" value={reps} onChange={(v) => setSt({ reps: v })} step={1} start={5} min={1} max={20} />
           </div>
         </div>
       </div>
       <div className="card p-5" aria-live="polite">
         <p className="text-sm text-muted">{e1rm > 0 ? fill(t.e1rm, { weight: show(e1rm) }) : fill(t.e1rm, { weight: t.noE1rm })}</p>
-        <p className="display mt-1 text-5xl font-extrabold">{e1rm > 0 ? `${s.percentile}%` : "–"}</p>
-        <p className="mt-1 font-semibold">{e1rm > 0 ? fill(t.standing, { n: String(s.percentile) }) : t.enterSet}</p>
+        <p className="display mt-1 text-5xl font-extrabold">{e1rm > 0 ? `${standing.percentile}%` : "–"}</p>
+        <p className="mt-1 font-semibold">{e1rm > 0 ? fill(t.standing, { n: String(standing.percentile) }) : t.enterSet}</p>
         <table className="mt-5 w-full text-left tabular-nums">
           <caption className="pb-2 text-left text-sm text-muted">{t.tableCaption}</caption>
           <tbody>
-            {s.steps.map((x) => (
+            {standing.steps.map((x) => (
               <tr key={x.pct} className="border-t border-line">
                 <th scope="row" className="py-2 font-normal text-muted">
                   {x.pct === 50 ? t.typical : fill(t.nth, { n: String(x.pct) })}

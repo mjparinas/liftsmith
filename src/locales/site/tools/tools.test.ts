@@ -106,7 +106,7 @@ describe("translated tools", () => {
   it("frames every page in every language", () => {
     for (const lang of LANGS) {
       const f = LOCAL_TOOLS[lang].frame;
-      for (const s of [f.tools, f.questions, f.more, f.englishLinks]) expect(s.trim(), lang).not.toBe("");
+      for (const s of [f.tools, f.questions, f.more, f.englishLinks, f.copyLink, f.linkCopied]) expect(s.trim(), lang).not.toBe("");
     }
   });
 });
