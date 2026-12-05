@@ -220,7 +220,10 @@ export function widgetSnapshot(input: WidgetInput): WidgetSnapshot {
   const snap = todaySnapshot(input);
   const n = { done: Math.max(0, input.streak.thisWeek), goal: Math.max(1, input.goal) };
   // The weekly goal rides with today's call to the watches, whatever kind of day it is.
-  return { ...snap, watch: { call: snap.title, mins: "", ready: "", ...snap.watch, wk: t("wdg.weekTitle", n), wd: String(n.done), wg: String(n.goal) } };
+  return {
+    ...snap,
+    watch: { call: snap.title, mins: "", ready: "", ...snap.watch, wk: t("wdg.weekTitle", n), wd: String(n.done), wg: String(n.goal) },
+  };
 }
 
 function todaySnapshot({ plan, readiness, active, streak, goal, notes, now }: WidgetInput): WidgetSnapshot {

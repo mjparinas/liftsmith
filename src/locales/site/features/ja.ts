@@ -908,7 +908,10 @@ export const ja: FeaturesText = {
       name: "Fitbit、Garmin Connect、スマート体重計、Hume Body Pod",
       does: "スマートフォンのヘルスケアアプリに書き込まれたデータ",
     },
-    "wear-os": { name: "Wear OS ウォッチ", does: "手首でワークアウト、心拍数、「セットを記録」と「+30 秒」、自己ベストとワークアウト完了の瞬間" },
+    "wear-os": {
+      name: "Wear OS ウォッチ",
+      does: "手首でワークアウト、心拍数、「セットを記録」と「+30 秒」、自己ベストとワークアウト完了の瞬間",
+    },
     "apple-watch": { does: "手首でワークアウト、心拍数、「セットを記録」と「+30 秒」、自己ベストとワークアウト完了の瞬間" },
     garmin: { name: "Garmin ウォッチ（Connect IQ）", does: "Liftsmithのウォッチアプリで手首でワークアウト（お祝いの瞬間も）" },
     "hr-strap": {

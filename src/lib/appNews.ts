@@ -48,8 +48,7 @@ export const RELEASES: readonly AppRelease[] = [
   {
     version: "0.57.0",
     day: "2026-12-10",
-    headline:
-      "Milestones get their moment: first workout, count and plate clubs, finished blocks, and saves that say so",
+    headline: "Milestones get their moment: first workout, count and plate clubs, finished blocks, and saves that say so",
     changes: [
       { id: "milestones", kind: "new", icon: "flag" },
       { id: "savedSays", kind: "better", icon: "check" },

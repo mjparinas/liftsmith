@@ -911,7 +911,10 @@ export const de: FeaturesText = {
       name: "Fitbit, Garmin Connect, smarte Waagen, Hume Body Pod",
       does: "Alles, was sie in die Gesundheits-App deines Handys schreiben",
     },
-    "wear-os": { name: "Wear-OS-Uhren", does: "Das Training am Handgelenk, Puls, Satz eintragen und +30 s, Momente bei Bestleistung und Training fertig" },
+    "wear-os": {
+      name: "Wear-OS-Uhren",
+      does: "Das Training am Handgelenk, Puls, Satz eintragen und +30 s, Momente bei Bestleistung und Training fertig",
+    },
     "apple-watch": { does: "Das Training am Handgelenk, Puls, Satz eintragen und +30 s, Momente bei Bestleistung und Training fertig" },
     garmin: { name: "Garmin-Uhren (Connect IQ)", does: "Das Training am Handgelenk mit der Liftsmith-Uhren-App, inklusive Feier-Momente" },
     "hr-strap": {
