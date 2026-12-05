@@ -1268,6 +1268,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Si tu as déjà changé le poids toi-même et touché les reps, ce poids reste. Un gros raté allège quand même les séries suivantes.",
   },
+  "forge-score": {
+    title: "Votre Forge Score, un chiffre à citer",
+    intro: "Progrès met en avant le Forge Score : votre force pour votre taille, à partir des mêmes max estimés que le reste de l’app.",
+    points: [
+      "Le Forge Score va de 0 à 100. Cinquante, c’est un intermédiaire typique de votre poids.",
+      "Sous le chiffre, Faites monter nomme le mouvement qui freine le score. Touchez pour l’ouvrir.",
+      "Partagez le chiffre avec le petit bouton à côté de la bande, avec votre invitation sur la carte.",
+      "Les barres par muscle et les jumeaux de force restent gratuits, et le score utilise votre dernière pesée comme DOTS.",
+    ],
+    dyk: "L’ajustement selon l’âge du Forge Score est sur la même carte : activez-le une fois votre année de naissance dans Vos infos.",
+  },
   "official-plans": {
     title: "Two hundred plans, ranked for you",
     intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",

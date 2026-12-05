@@ -68,6 +68,8 @@ export interface PublicProfile {
   homeGym: HomeGym | null;
   /** The best lifts, only while the lifter shows them and shows weights (the same rule as the app's person page). */
   lifts: ShowcaseLift[];
+  /** Forge Score when they opted in (null otherwise). */
+  forgeScore: number | null;
   /** When each workout posted for everyone in the calendar's weeks started (ms). */
   trained: number[];
 }
@@ -89,11 +91,13 @@ export async function publicProfile(handle: string, now = Date.now()): Promise<P
     show_lifts: number;
     weights: number;
     lifts: string;
+    show_forge: number;
+    forge_score: number;
     tagline: string;
     home_gym: string;
     title: string;
   }>(
-    `SELECT account_id, handle, name, avatar, level, streak, show_lifts, weights, lifts, tagline, home_gym, title FROM social_profiles
+    `SELECT account_id, handle, name, avatar, level, streak, show_lifts, weights, lifts, show_forge, forge_score, tagline, home_gym, title FROM social_profiles
      WHERE handle = ? AND public = 1 AND suspended = 0`,
     [h],
   );
@@ -196,6 +200,7 @@ export async function publicProfile(handle: string, now = Date.now()): Promise<P
     level: Number(p.level ?? 0),
     streak: Number(p.streak ?? 0),
     lifts,
+    forgeScore: Number(p.show_forge) && Number(p.forge_score) >= 0 ? Number(p.forge_score) : null,
     trained: days.map((d) => Number(d.at)),
   };
 }

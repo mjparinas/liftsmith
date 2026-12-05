@@ -7,6 +7,15 @@ export const en = {
   "wn.c.lifetimePro.title": "Lifetime Pro on the web",
   "wn.c.lifetimePro.body":
     "On the website, buy personal Pro once for the life of the Liftsmith service. Your workouts and a free export stay yours even if Pro ends. Not a Coach plan — cancel any open subscription after you buy so you aren't billed twice.",
+  "wn.c.forgeScore.title": "Forge Score",
+  "wn.c.forgeScore.body":
+    "Progress leads with Forge Score: how strong you are for your size (50 is typical), from the same estimated maxes as the rest of the app. Share it, and see it on Today after you finish a workout.",
+  "wn.c.forgeFocus.title": "Bring up the lift that holds you back",
+  "wn.c.forgeFocus.body": "Under Forge Score, Bring up names the lagging lift and opens it. Muscle bars and strength twins stay free.",
+  "wn.c.forgeFriends.title": "Forge Score on your Friends profile",
+  "wn.c.forgeFriends.body":
+    "Friends settings › Privacy has Show my Forge Score (off to start). Turn it on and people who can see your posts see the number, including your public page.",
+
   "wn.c.coachVoice.title": "Voice messages in coach chat",
   "wn.c.coachVoice.body":
     "Hold the mic beside Send to record a short voice message for your coach or client, up to a minute. Release to send; tap play in the thread to listen.",
@@ -290,6 +299,16 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.lifetimePro.title": "Pro de por vida en la web",
   "wn.c.lifetimePro.body":
     "En la web, compra Pro personal una vez mientras exista el servicio Liftsmith. Tus entrenamientos y una exportación gratis siguen siendo tuyos si Pro termina. No es un plan Coach: cancela cualquier suscripción abierta después de comprar para no pagar dos veces.",
+  "wn.c.forgeScore.title": "Forge Score",
+  "wn.c.forgeScore.body":
+    "Progreso destaca el Forge Score: lo fuerte que eres para tu tamaño (50 es típico), con los mismos máximos estimados. Compártelo y míralo en Hoy al terminar un entrenamiento.",
+  "wn.c.forgeFocus.title": "Sube el ejercicio que te frena",
+  "wn.c.forgeFocus.body":
+    "Bajo el Forge Score, Sube nombra el levantamiento retrasado y lo abre. Las barras por músculo y los gemelos de fuerza siguen gratis.",
+  "wn.c.forgeFriends.title": "Forge Score en tu perfil de Amigos",
+  "wn.c.forgeFriends.body":
+    "Amigos › Privacidad tiene Mostrar mi Forge Score (apagado al empezar). Actívalo y quienes ven tus publicaciones ven el número, incluida tu página pública.",
+
   "wn.c.coachVoice.title": "Mensajes de voz en el chat con el entrenador",
   "wn.c.coachVoice.body":
     "Mantén pulsado el micrófono junto a Enviar para grabar un mensaje de voz corto para tu entrenador o cliente, hasta un minuto. Suelta para enviar; toca reproducir en el hilo para escuchar.",
@@ -582,6 +601,16 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.lifetimePro.title": "Pro à vie sur le web",
   "wn.c.lifetimePro.body":
     "Sur le site, achetez le Pro personnel une fois pour la durée du service Liftsmith. Vos séances et un export gratuit restent à vous même si Pro s’arrête. Ce n’est pas un forfait Coach — annulez tout abonnement ouvert après l’achat pour ne pas payer deux fois.",
+  "wn.c.forgeScore.title": "Forge Score",
+  "wn.c.forgeScore.body":
+    "Progrès met en avant le Forge Score : votre force pour votre taille (50 est typique), à partir des mêmes max estimés. Partagez-le, et voyez-le sur Aujourd’hui après une séance.",
+  "wn.c.forgeFocus.title": "Faites monter le mouvement en retard",
+  "wn.c.forgeFocus.body":
+    "Sous le Forge Score, Faites monter nomme le mouvement en retard et l’ouvre. Les barres et les jumeaux restent gratuits.",
+  "wn.c.forgeFriends.title": "Forge Score sur votre profil Amis",
+  "wn.c.forgeFriends.body":
+    "Amis › Confidentialité a Afficher mon Forge Score (désactivé au départ). Activez-le et ceux qui voient vos publications voient le chiffre, page publique comprise.",
+
   "wn.c.coachVoice.title": "Messages vocaux dans le chat coach",
   "wn.c.coachVoice.body":
     "Maintenez le micro à côté d'Envoyer pour enregistrer un court message vocal pour votre coach ou client, jusqu'à une minute. Relâchez pour envoyer ; touchez lecture dans le fil pour écouter.",
@@ -878,6 +907,16 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.lifetimePro.title": "Lebenslanges Pro im Web",
   "wn.c.lifetimePro.body":
     "Auf der Website kaufst du persönliches Pro einmalig für die Laufzeit des Liftsmith-Dienstes. Deine Workouts und ein kostenloser Export bleiben deine, auch wenn Pro endet. Kein Coach-Plan — kündige nach dem Kauf offene Abos, damit du nicht doppelt zahlst.",
+  "wn.c.forgeScore.title": "Forge Score",
+  "wn.c.forgeScore.body":
+    "Fortschritt zeigt den Forge Score: wie stark du für deine Größe bist (50 ist typisch), aus denselben geschätzten Maxima. Teile ihn, und sieh ihn auf Heute nach dem Training.",
+  "wn.c.forgeFocus.title": "Die Übung nachziehen, die dich hält",
+  "wn.c.forgeFocus.body":
+    "Unter dem Forge Score nennt Nachziehen die schwächste Übung und öffnet sie. Muskelbalken und Kraft-Zwillinge bleiben gratis.",
+  "wn.c.forgeFriends.title": "Forge Score auf deinem Freunde-Profil",
+  "wn.c.forgeFriends.body":
+    "Freunde › Datenschutz hat Meinen Forge Score zeigen (startet aus). Schalte es ein, und wer deine Posts sieht, sieht die Zahl – inklusive öffentlicher Seite.",
+
   "wn.c.coachVoice.title": "Sprachnachrichten im Coach-Chat",
   "wn.c.coachVoice.body":
     "Halte das Mikro neben Senden, um eine kurze Sprachnachricht für deinen Coach oder Klienten aufzunehmen, bis zu einer Minute. Loslassen zum Senden; tippe Play im Thread zum Anhören.",
@@ -1169,6 +1208,15 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.lifetimePro.title": "Pro a vita sul web",
   "wn.c.lifetimePro.body":
     "Sul sito, compra il Pro personale una volta per la durata del servizio Liftsmith. I tuoi allenamenti e un’esportazione gratuita restano tuoi anche se Pro finisce. Non è un piano Coach: dopo l’acquisto annulla eventuali abbonamenti aperti per non pagare due volte.",
+  "wn.c.forgeScore.title": "Forge Score",
+  "wn.c.forgeScore.body":
+    "Progressi mette in evidenza il Forge Score: quanto sei forte per la tua taglia (50 è tipico), con gli stessi massimali stimati. Condividilo e vedilo su Oggi a fine allenamento.",
+  "wn.c.forgeFocus.title": "Alza l’esercizio che ti frena",
+  "wn.c.forgeFocus.body": "Sotto il Forge Score, Alza indica l’esercizio in ritardo e lo apre. Barre e gemelli restano gratis.",
+  "wn.c.forgeFriends.title": "Forge Score sul profilo Amici",
+  "wn.c.forgeFriends.body":
+    "Amici › Privacy ha Mostra il mio Forge Score (parte spento). Attivalo e chi vede i tuoi post vede il numero, pagina pubblica inclusa.",
+
   "wn.c.coachVoice.title": "Messaggi vocali nella chat con il coach",
   "wn.c.coachVoice.body":
     "Tieni premuto il microfono accanto a Invia per registrare un breve messaggio vocale per il coach o il cliente, fino a un minuto. Rilascia per inviare; tocca play nel thread per ascoltare.",
@@ -1461,6 +1509,15 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.lifetimePro.title": "ウェブの買い切り Pro",
   "wn.c.lifetimePro.body":
     "ウェブサイトで、Liftsmith のサービス提供期間中の個人向け Pro を一回購入できます。Pro が終わってもワークアウトと無料エクスポートはあなたのものです。Coach プランではありません。二重課金を避けるため、購入後は開いている定期購読を解約してください。",
+  "wn.c.forgeScore.title": "Forge Score",
+  "wn.c.forgeScore.body":
+    "進捗の先頭が Forge Score。体格に対する強さ（50が目安）を、同じ推定最大重量から。共有でき、ワークアウト後の今日にも出ます。",
+  "wn.c.forgeFocus.title": "遅れている種目を上げる",
+  "wn.c.forgeFocus.body": "Forge Score の下の「上げる」は遅れている種目を開き、筋肉バーとツインは無料のままです。",
+  "wn.c.forgeFriends.title": "友達プロフィールの Forge Score",
+  "wn.c.forgeFriends.body":
+    "友達 › プライバシーに「Forge Scoreを表示」（最初はオフ）。オンにすると投稿を見られる人に数字が出ます（公開ページも含む）。",
+
   "wn.c.coachVoice.title": "コーチチャットのボイスメッセージ",
   "wn.c.coachVoice.body":
     "送信の横のマイクを長押しして、コーチやクライアントへの短いボイスメッセージを録音します（最大1分）。離すと送信。スレッドの再生で聞けます。",
@@ -1741,6 +1798,15 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.lifetimePro.title": "Pro vitalício na web",
   "wn.c.lifetimePro.body":
     "No site, compre o Pro pessoal uma vez enquanto o serviço Liftsmith existir. Seus treinos e uma exportação grátis continuam seus mesmo se o Pro acabar. Não é um plano Coach — cancele qualquer assinatura aberta depois de comprar para não pagar duas vezes.",
+  "wn.c.forgeScore.title": "Forge Score",
+  "wn.c.forgeScore.body":
+    "Progresso destaca o Forge Score: a força para o teu tamanho (50 é típico), com os mesmos máximos estimados. Partilha-o e vê-o em Hoje depois de treinares.",
+  "wn.c.forgeFocus.title": "Melhora o exercício que te atrasa",
+  "wn.c.forgeFocus.body": "Debaixo do Forge Score, Melhora nomeia o exercício em atraso e abre-o. Barras e gémeos continuam grátis.",
+  "wn.c.forgeFriends.title": "Forge Score no perfil de Amigos",
+  "wn.c.forgeFriends.body":
+    "Amigos › Privacidade tem Mostrar o meu Forge Score (começa desligado). Liga-o e quem vê as tuas publicações vê o número, página pública incluída.",
+
   "wn.c.coachVoice.title": "Mensagens de voz no chat com o coach",
   "wn.c.coachVoice.body":
     "Segure o microfone ao lado de Enviar para gravar uma mensagem de voz curta para o coach ou cliente, até um minuto. Solte para enviar; toque em reproduzir no fio para ouvir.",
@@ -2027,6 +2093,15 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.lifetimePro.title": "웹에서 평생 Pro",
   "wn.c.lifetimePro.body":
     "웹사이트에서 Liftsmith 서비스 기간 동안의 개인 Pro를 한 번 구매하세요. Pro가 끝나도 운동 기록과 무료 내보내기는 당신의 것입니다. Coach 요금제가 아닙니다. 두 번 결제되지 않도록 구매 후 열려 있는 구독을 취소하세요.",
+  "wn.c.forgeScore.title": "Forge Score",
+  "wn.c.forgeScore.body":
+    "진행에 Forge Score가 앞장서요. 체격 대비 근력(50이 보통)을 같은 추정 최대치로. 공유하고, 운동 후 오늘에도 보여요.",
+  "wn.c.forgeFocus.title": "뒤처진 운동 끌어올리기",
+  "wn.c.forgeFocus.body": "Forge Score 아래 ‘끌어올리기’가 뒤처진 운동을 열고, 근육 막대와 트윈은 무료예요.",
+  "wn.c.forgeFriends.title": "친구 프로필의 Forge Score",
+  "wn.c.forgeFriends.body":
+    "친구 › 개인정보에 Forge Score 보이기(처음엔 꺼짐). 켜면 게시물을 볼 수 있는 사람에게 숫자가 보여요(공개 페이지 포함).",
+
   "wn.c.coachVoice.title": "코치 채팅 음성 메시지",
   "wn.c.coachVoice.body":
     "보내기 옆 마이크를 길게 눌러 코치나 클라이언트에게 짧은 음성 메시지를 녹음하세요(최대 1분). 놓으면 전송되고, 스레드에서 재생을 탭해 들으세요.",
@@ -2298,6 +2373,15 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.lifetimePro.title": "Dożywotnie Pro w sieci",
   "wn.c.lifetimePro.body":
     "Na stronie kup osobiste Pro raz na czas działania usługi Liftsmith. Twoje treningi i darmowy eksport zostają twoje, nawet jeśli Pro się skończy. To nie plan Coach — po zakupie anuluj otwarte subskrypcje, żeby nie płacić dwa razy.",
+  "wn.c.forgeScore.title": "Forge Score",
+  "wn.c.forgeScore.body":
+    "Postępy wyróżniają Forge Score: siłę względem masy (50 jest typowe), z tych samych szacowanych maksimów. Udostępnij go i zobacz na Dziś po treningu.",
+  "wn.c.forgeFocus.title": "Podciągnij ćwiczenie, które cię trzyma",
+  "wn.c.forgeFocus.body": "Pod Forge Score Podciągnij wskazuje odstające ćwiczenie i je otwiera. Paski i bliźniaki zostają darmowe.",
+  "wn.c.forgeFriends.title": "Forge Score na profilu Znajomych",
+  "wn.c.forgeFriends.body":
+    "Znajomi › Prywatność ma Pokaż mój Forge Score (na start wyłączony). Włącz, a osoby widzące twoje posty zobaczą liczbę, także na stronie publicznej.",
+
   "wn.c.coachVoice.title": "Wiadomości głosowe na czacie z trenerem",
   "wn.c.coachVoice.body":
     "Przytrzymaj mikrofon obok Wyślij, by nagrać krótką wiadomość głosową do trenera lub klienta, do minuty. Puść, by wysłać; stuknij odtwarzanie w wątku, by posłuchać.",
@@ -2583,6 +2667,15 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.lifetimePro.title": "Web’de ömür boyu Pro",
   "wn.c.lifetimePro.body":
     "Sitede kişisel Pro’yu Liftsmith hizmeti sürdükçe bir kez satın alın. Pro bitse de antrenmanlarınız ve ücretsiz dışa aktarma sizin kalır. Coach planı değil — iki kez ödememek için satın aldıktan sonra açık abonelikleri iptal edin.",
+  "wn.c.forgeScore.title": "Forge Score",
+  "wn.c.forgeScore.body":
+    "İlerleme Forge Score’u öne çıkarır: boyutuna göre gücün (50 tipiktir), aynı tahmini maksimumlardan. Paylaş ve antrenmandan sonra Bugün’de gör.",
+  "wn.c.forgeFocus.title": "Geride kalan hareketi geliştir",
+  "wn.c.forgeFocus.body": "Forge Score’un altında Geliştir, geride kalan hareketi açar. Kas çubukları ve ikizler ücretsiz kalır.",
+  "wn.c.forgeFriends.title": "Arkadaşlar profilinde Forge Score",
+  "wn.c.forgeFriends.body":
+    "Arkadaşlar › Gizlilik’te Forge Score’umu göster (başta kapalı). Açınca gönderilerini görenler sayıyı görür, herkese açık sayfa dahil.",
+
   "wn.c.coachVoice.title": "Antrenör sohbetinde sesli mesajlar",
   "wn.c.coachVoice.body":
     "Gönder'in yanındaki mikrofonu basılı tutarak antrenörüne veya danışanına kısa bir sesli mesaj kaydet, en fazla bir dakika. Göndermek için bırak; dinlemek için konuşmada oynata dokun.",

@@ -19,6 +19,8 @@ const profile = (over: Partial<SocialProfile> = {}): SocialProfile => ({
   avatar: "",
   audience: "all",
   showLifts: true,
+  showForge: false,
+  forgeScore: -1,
   lifts: [],
   suggest: true,
   live: false,

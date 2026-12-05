@@ -1,13 +1,15 @@
 import { EXERCISE_BY_ID } from "./exercises";
 import { t } from "./i18n";
 import { estimate, oneRm } from "./onerm";
+import { currentKg } from "./tdee";
 import { LARGE_MUSCLES, MUSCLES, type AppEvent, type Exercise, type Muscle, type Profile } from "./types";
 
-// Strength score and "strength twins". Each exercise's current estimated one-rep max (onerm.ts) is compared
-// with what a typical intermediate lifter of the same body weight manages (Exercise.start is that
-// lifter's working load as a share of body weight), optionally adjusted for age and sex. It's an
-// estimate from typical standards, not a ranking of real users: that needs accounts and sync, and the
-// copy in the app says so.
+// Forge Score (Progress) and "strength twins". Each exercise's current estimated one-rep max (onerm.ts) is
+// compared with what a typical intermediate lifter of the same body weight manages (Exercise.start is that
+// lifter's working load as a share of body weight), optionally adjusted for age and sex. Body weight is the
+// same currentKg() weigh-in Progress and DOTS use. It's an estimate from typical standards, not a ranking of
+// real users: that needs accounts and sync, and the copy in the app says so. Decision:
+// docs/decisions/stats-and-recovery-map.md "Forge Score"; research docs/research/strength-score-2026-12-04.md.
 
 const DAY = 86400_000;
 /** Only lifts from the last 6 months count, so the score shows current strength. */
@@ -110,7 +112,7 @@ export function strength(
   now: number,
   opts: { adjustAge?: boolean } = {},
 ): StrengthReport {
-  const bw = Math.max(30, profile.bodyweight || 75);
+  const bw = Math.max(30, currentKg(events, profile) || 75);
   const age = opts.adjustAge === false ? null : ageOf(profile, now);
   const af = ageFactor(age);
   // Today's estimated max per lift, from the same estimator as the one-rep max calculator (onerm.ts), so
@@ -161,4 +163,39 @@ export function scoreBand(score: number): string {
   if (score >= 50) return t("sband.intermediate");
   if (score >= 30) return t("sband.novice");
   return t("sband.start");
+}
+
+/**
+ * The lift that most holds the overall score back (spike for docs/research/strength-score-2026-12-04.md).
+ * Prefer a big twin lift when one lags the overall by 10+ points; else the weakest scored lift.
+ * Pure read of StrengthReport — never invents a second estimate.
+ */
+export interface ScoreFocus {
+  exerciseId: string;
+  name: string;
+  score: number;
+  overall: number;
+  /** Points below the overall (0 when this lift is at or above it). */
+  gap: number;
+  muscle: Muscle | null;
+}
+
+export function scoreFocus(report: StrengthReport): ScoreFocus | null {
+  if (report.overall === null || !report.lifts.length) return null;
+  const overall = report.overall;
+  const byId = new Map(report.lifts.map((l) => [l.exerciseId, l]));
+  const twinLag = TWIN_LIFTS.map((id) => byId.get(id))
+    .filter((l): l is LiftScore => !!l && l.score <= overall - 10)
+    .sort((a, b) => a.score - b.score || a.name.localeCompare(b.name))[0];
+  const pick = twinLag ?? [...report.lifts].sort((a, b) => a.score - b.score || a.name.localeCompare(b.name))[0]!;
+  const ex = EXERCISE_BY_ID.get(pick.exerciseId);
+  const muscle = ex?.primary.find((m) => report.muscles[m] !== undefined) ?? ex?.primary[0] ?? null;
+  return {
+    exerciseId: pick.exerciseId,
+    name: pick.name,
+    score: pick.score,
+    overall,
+    gap: Math.max(0, overall - pick.score),
+    muscle,
+  };
 }

@@ -46,17 +46,17 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.51.0",
+    version: "0.52.0",
     day: "2026-12-06",
     headline:
-      "Buy personal Pro once on the website for the life of the service, with free export always — subscriptions stay for monthly and yearly",
-    changes: [{ id: "lifetimePro", kind: "new", icon: "sparkle" }],
-  },
-  {
-    version: "0.50.0",
-    day: "2026-12-05",
-    headline: "Browse about two hundred Liftsmith plans: search, like favourites to the top, and a Best for line on every card",
-    changes: [{ id: "officialPlans", kind: "new", icon: "layers" }],
+      "Buy personal Pro once on the website for the life of the service; Forge Score with Bring up, share and Friends toggle; and about two hundred Official Plans to browse, like and rank For you",
+    changes: [
+      { id: "lifetimePro", kind: "new", icon: "sparkle" },
+      { id: "forgeScore", kind: "new", icon: "medal" },
+      { id: "forgeFocus", kind: "better", icon: "target" },
+      { id: "forgeFriends", kind: "new", icon: "people", unlock: "friends", gate: "adult" },
+      { id: "officialPlans", kind: "new", icon: "layers" },
+    ],
   },
   {
     version: "0.49.0",
