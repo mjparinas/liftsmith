@@ -189,6 +189,11 @@ export interface Gym {
   /** Pin-stack step for machines and cables, in the gym's unit. */
   machineStep: number;
   /**
+   * Bumper plates (Melvin, 2026-12-05): the full-size plates are all one diameter, thicker as they get heavier, in the
+   * Olympic colours. Only how plates are drawn (the plate graphic and the 3D figure's bar); off draws iron plates.
+   */
+  bumper?: boolean;
+  /**
    * Opt-in "pick this gym when I'm here" (Melvin, 2026-11-09). Approximate position only, kept on the
    * device (and in the user's own sync). Rounded to about 100 m when saved.
    */

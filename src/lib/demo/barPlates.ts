@@ -50,12 +50,15 @@ const GAP = 0;
 /** Stable key so the scene rebuilds only when the stack or unit actually changes. */
 export function loadingKey(loading?: Loading | null, unit?: Unit | null): string {
   if (!loading || !unit) return "";
-  return `${unit}:${loading.oneEnd ? 1 : 0}:${loading.perSide.join(",")}`;
+  return `${unit}:${loading.oneEnd ? 1 : 0}:${loading.perSide.join(",")}${loading.bumper ? ":b" : ""}`;
 }
 
-/** Map a plate weight to demo radius and thickness, scaled for small bars. */
-export function discSize(weight: number, unit: Unit, scale = 1): { r: number; w: number; color: string } {
-  const s = plateStyle(weight, unit);
+/**
+ * Map a plate weight to demo radius and thickness, scaled for small bars. With `bumper` (the gym's bumper plates), every
+ * full-size plate has the same radius and its weight shows in thickness (`plateStyle`).
+ */
+export function discSize(weight: number, unit: Unit, scale = 1, bumper = false): { r: number; w: number; color: string } {
+  const s = plateStyle(weight, unit, bumper);
   const t = Math.min(1, Math.max(0, (s.height - 34) / 66));
   const r = (0.12 + t * 0.105) * scale;
   const w = (0.018 + ((s.width - 8) / 6) * 0.032) * (scale < 1 ? 0.6 : 1);
@@ -66,11 +69,11 @@ export function discSize(weight: number, unit: Unit, scale = 1): { r: number; w:
  * Stack plates on one sleeve, heaviest nearest the collar (same order as PlateBar).
  * `collarZ` is where the first plate's inner face starts.
  */
-export function sleeveStack(perSide: readonly number[], unit: Unit, collarZ: number, scale = 1): DemoDisc[] {
+export function sleeveStack(perSide: readonly number[], unit: Unit, collarZ: number, scale = 1, bumper = false): DemoDisc[] {
   const out: DemoDisc[] = [];
   let z = collarZ;
   for (const weight of perSide.slice(0, MAX_DISCS)) {
-    const { r, w, color } = discSize(weight, unit, scale);
+    const { r, w, color } = discSize(weight, unit, scale, bumper);
     z += w / 2;
     out.push({ r, w, z, color });
     z += w / 2 + GAP;
@@ -83,13 +86,13 @@ export function barDiscs(loading: Loading | null | undefined, unit: Unit | null 
   if (!loading || !unit) return small ? [...DECORATIVE_SMALL] : [...DECORATIVE];
   const collar = small ? 0.42 : 0.5;
   const scale = small ? 0.55 : 1;
-  return sleeveStack(loading.perSide, unit, collar, scale);
+  return sleeveStack(loading.perSide, unit, collar, scale, !!loading.bumper);
 }
 
 /** Discs for a trap bar sleeve. */
 export function trapDiscs(loading: Loading | null | undefined, unit: Unit | null | undefined): DemoDisc[] {
   if (!loading || !unit) return [...DECORATIVE_TRAP];
-  return sleeveStack(loading.perSide, unit, 0.42, 1);
+  return sleeveStack(loading.perSide, unit, 0.42, 1, !!loading.bumper);
 }
 
 /**
@@ -100,7 +103,7 @@ export function poleDiscs(loading: Loading | null | undefined, unit: Unit | null
   if (!loading?.oneEnd || !unit) return null;
   if (!loading.perSide.length) return [];
   return loading.perSide.slice(0, MAX_DISCS).map((w) => {
-    const { r, w: thick } = discSize(w, unit);
+    const { r, w: thick } = discSize(w, unit, 1, !!loading.bumper);
     return { r, w: thick };
   });
 }

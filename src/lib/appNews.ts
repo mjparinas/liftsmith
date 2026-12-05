@@ -46,6 +46,12 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.54.0",
+    day: "2026-12-07",
+    headline: "Bumper plates: tell Liftsmith your gym has them and every bar shows same-size plates in Olympic colours",
+    changes: [{ id: "bumperPlates", kind: "new", icon: "dumbbell" }],
+  },
+  {
     version: "0.53.0",
     day: "2026-12-06",
     headline:
