@@ -685,11 +685,11 @@ export const it: FeaturesText = {
     widgets: {
       name: "Widget della schermata Home",
       body: "Tre widget: Oggi (la scelta di oggi, il tuo obiettivo settimanale, una nota del coach e Inizia o Registra serie), Questa settimana (giorni di allenamento, la tua serie e cosa la mantiene) e Recupero (quali muscoli sono pronti e quando lo saranno gli altri).",
-      note: "La web app ha invece scorciatoie sulla sua icona nella schermata Home.",
+      note: "I widget seguono chiaro e scuro su Android; l’app web ha invece scorciatoie sull’icona della schermata Home.",
     },
     shortcuts: {
       name: "Impostazioni rapide, Siri e Comandi",
-      body: "Inizia un allenamento da un riquadro delle Impostazioni rapide su Android o dal Centro di Controllo e Siri su iPhone.",
+      body: "Avvia un allenamento o registra una serie dalle Impostazioni rapide su Android, Centro di Controllo e Siri su iPhone, o con pressione prolungata sull’icona su entrambi. Spotlight su iPhone e il menu dell’icona su Android trovano anche le tue routine e gli esercizi recenti.",
     },
     calendar: {
       name: "Calendario",

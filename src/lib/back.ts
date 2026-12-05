@@ -14,14 +14,18 @@ import { useEffect, useRef } from "react";
 type Handler = () => void;
 const handlers: { id: number; run: Handler }[] = [];
 let next = 0;
+/** Told when something starts or stops wanting back (startBackButton's hand-over to the system, below). */
+let changed = () => {};
 
 /** Registers something back should close (a sheet, a dialog, a wizard step). Returns the unregister function. */
 export function pushBack(run: Handler): () => void {
   const id = ++next;
   handlers.push({ id, run });
+  changed();
   return () => {
     const i = handlers.findIndex((h) => h.id === id);
     if (i >= 0) handlers.splice(i, 1);
+    changed();
   };
 }
 
@@ -55,15 +59,31 @@ export function handleBack({ history, atRoot }: { history: number; atRoot: boole
 
 type Nav = { depth: () => number; atRoot: () => boolean; back: () => void };
 
+/** True when back would leave the app: Today with nothing open. */
+export const wouldExit = (atRoot: boolean) => atRoot && handlers.length === 0;
+
+type Cap = {
+  isNativePlatform?: () => boolean;
+  getPlatform?: () => string;
+  Plugins?: { SystemBack?: { homeOnBack?: () => Promise<{ value?: boolean }> } };
+};
+
 /**
  * Takes over Android's back button and back gesture. Once anything listens for `backButton`, Capacitor
  * stops its own handling (which closed the app from any screen), so every case is handled here. Leaving
  * the app sends it to the background rather than closing it, like the phone's home screen does, so a
  * workout and its rest timer keep running. Does nothing on iOS (no back button) or the web (the
  * browser's own back moves through the same history). Returns the stop function.
+ *
+ * Predictive back (2026-12-05, `android:enableOnBackInvokedCallback`): Android only shows the home screen
+ * peeking in behind the app during a back swipe when the app isn't handling back itself. So on Today with
+ * nothing open, the one place where back leaves the app, our handler is switched off and the system does
+ * the leaving, with its animation; it's switched back on the moment a sheet opens or the screen changes.
+ * Only where the system would send the app to the background as we do (SystemBackPlugin.java: Android 13+,
+ * opened from its launcher icon); anywhere else the handler stays on and "exit" minimizes the app as before.
  */
 export async function startBackButton(nav: Nav): Promise<() => void> {
-  const cap = (globalThis as { Capacitor?: { isNativePlatform?: () => boolean; getPlatform?: () => string } }).Capacitor;
+  const cap = (globalThis as { Capacitor?: Cap }).Capacitor;
   if (!cap?.isNativePlatform?.() || cap.getPlatform?.() !== "android") return () => {};
   const { App } = await import("@capacitor/app");
   const handle = await App.addListener("backButton", () => {
@@ -77,10 +97,30 @@ export async function startBackButton(nav: Nav): Promise<() => void> {
         return void App.minimizeApp();
     }
   });
-  return () => void handle.remove();
+  let handOver = false;
+  try {
+    handOver = !!(await cap.Plugins?.SystemBack?.homeOnBack?.())?.value;
+  } catch {}
+  let ours = true;
+  const sync = () => {
+    const want = !(handOver && wouldExit(nav.atRoot()));
+    if (want === ours) return;
+    ours = want;
+    void App.toggleBackButtonHandler({ enabled: want }).catch(() => {});
+  };
+  changed = sync;
+  window.addEventListener("hashchange", sync);
+  sync();
+  return () => {
+    changed = () => {};
+    window.removeEventListener("hashchange", sync);
+    if (!ours) void App.toggleBackButtonHandler({ enabled: true }).catch(() => {});
+    void handle.remove();
+  };
 }
 
 /** For tests: forget every registered handler. */
 export function resetBack() {
   handlers.length = 0;
+  changed = () => {};
 }

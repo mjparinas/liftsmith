@@ -753,11 +753,11 @@ export const pt: FeaturesText = {
     widgets: {
       name: "Widgets na tela inicial",
       body: "Três widgets: Hoje (a decisão do dia, sua meta semanal, uma nota do coach e Iniciar ou Registrar série), Esta semana (dias treinados, sua sequência e o que a mantém) e Recuperação (quais músculos estão prontos para treinar e quando os outros vão estar).",
-      note: "No lugar disso, o app web tem atalhos no ícone da tela inicial.",
+      note: "Os widgets seguem o claro e o escuro no Android; a app web tem atalhos no ícone do ecrã inicial em vez disso.",
     },
     shortcuts: {
       name: "Configurações rápidas, Siri e atalhos",
-      body: "Comece um treino por um bloco das Configurações rápidas no Android ou pela Central de Controle e pela Siri no iPhone.",
+      body: "Começa um treino ou regista uma série a partir das Definições rápidas no Android, da Central de Controlo e da Siri no iPhone, ou com um toque longo no ícone em ambos. O Spotlight no iPhone e o menu do ícone no Android também encontram as tuas rotinas e exercícios recentes.",
     },
     calendar: {
       name: "Calendário",

@@ -1,3 +1,4 @@
+import AppIntents
 import SwiftUI
 import WidgetKit
 
@@ -81,14 +82,18 @@ private struct PartsProvider: TimelineProvider {
     }
 }
 
+@ViewBuilder
 private func startButton(_ label: String) -> some View {
-    Link(destination: Brand.start) {
-        Text(label)
-            .font(.subheadline.bold())
-            .lineLimit(1)
-            .foregroundStyle(Brand.bg)
-            .frame(maxWidth: .infinity, minHeight: 44)
-            .background(Brand.accent, in: RoundedRectangle(cornerRadius: 14))
+    let body = Text(label)
+        .font(.subheadline.bold())
+        .lineLimit(1)
+        .foregroundStyle(Brand.bg)
+        .frame(maxWidth: .infinity, minHeight: 44)
+        .background(Brand.accent, in: RoundedRectangle(cornerRadius: 14))
+    if #available(iOS 17.0, *) {
+        Button(intent: StartWorkoutIntent()) { body }.buttonStyle(.plain)
+    } else {
+        Link(destination: Brand.start) { body }
     }
 }
 
@@ -116,7 +121,7 @@ private struct WeekView: View {
         case .accessoryRectangular:
             VStack(alignment: .leading) {
                 Text(week?.title ?? String(localized: "This week")).font(.headline).lineLimit(1)
-                Text(week.map { $0.streak.isEmpty ? $0.why : $0.streak } ?? "Liftsmith").font(.caption).lineLimit(2)
+                Text(week.map { $0.streak.isEmpty ? $0.why : $0.streak } ?? String(localized: "This week")).font(.caption).lineLimit(2)
             }
             .widgetURL(Brand.start)
             .widgetBackground(.clear)
@@ -201,7 +206,7 @@ private struct RecoveryView: View {
     private var readyLine: String {
         guard let rec else { return "" }
         if resting.isEmpty { return rec.all }
-        return readyNames.isEmpty ? "–" : readyNames.joined(separator: rec.sep)
+        return readyNames.isEmpty ? String(localized: "None ready") : readyNames.joined(separator: rec.sep)
     }
 
     var body: some View {
@@ -209,7 +214,7 @@ private struct RecoveryView: View {
         case .accessoryRectangular:
             VStack(alignment: .leading) {
                 Text(rec?.ready ?? String(localized: "Recovery")).font(.headline).lineLimit(1)
-                Text(rec == nil ? "Liftsmith" : readyLine).font(.caption).lineLimit(2)
+                Text(rec == nil ? String(localized: "Recovery") : readyLine).font(.caption).lineLimit(2)
             }
             .widgetURL(Self.muscles)
             .widgetBackground(.clear)

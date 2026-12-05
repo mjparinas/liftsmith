@@ -1291,6 +1291,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Ömür boyu Coach veya Coach Plus içermez. Bunlar aylık veya yıllık abonelik olarak kalır.",
   },
+  "native-phone-polish": {
+    title: "Telefonun, biraz daha senin",
+    intro: "Liftsmith’in Android ve iPhone’da evinde hissettiren birkaç yerel dokunuş.",
+    points: [
+      "Kişisel rekor, seviye atlama, antrenmanı bitirme ve kasa açmanın her birinin kendi kutlama titreşimi var.",
+      "iPhone’da Spotlight rutinlerini ve son egzersizlerini bulur; Android’de simgeye uzun basınca listelenir.",
+      "Widget’lar açık ve koyu modu izler; Hızlı Ayarlar kutucuğu Antrenmana başla veya Seti kaydet gösterir.",
+      "iPhone simgesine uzun basınca Başla, Seti kaydet ve +30 sn — Android’deki aynı kısayollar.",
+    ],
+    dyk: "Android açılışı lacivert markadır; Bugün’den geri kaydırınca ana ekranın ucu görünür.",
+  },
   "ai-assistant": {
     title: "Antrenmanını yapay zekâ asistanına sor",
     intro: "Kendi yapay zekâ asistanını Liftsmith hesabına bağla; antrenmanlarınla ilgili soruları uygulamayla aynı sayılarla yanıtlasın.",

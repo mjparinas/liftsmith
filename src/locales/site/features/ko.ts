@@ -752,11 +752,11 @@ export const ko: FeaturesText = {
     widgets: {
       name: "홈 화면 위젯",
       body: "위젯 3개: 오늘(오늘의 판단, 주간 목표, 코치 노트, 시작 또는 세트 기록), 이번 주(운동한 날, 연속 기록과 이어 가는 방법), 회복(지금 운동할 수 있는 근육과 나머지가 회복되는 시점).",
-      note: "웹 앱은 대신 홈 화면 아이콘에 바로가기가 있어요.",
+      note: "Android 위젯은 라이트/다크를 따릅니다. 웹 앱은 대신 홈 화면 아이콘 바로가기가 있습니다.",
     },
     shortcuts: {
       name: "빠른 설정, Siri, 단축어",
-      body: "Android의 빠른 설정 타일, iPhone의 제어 센터와 Siri로 운동을 시작하세요.",
+      body: "Android 빠른 설정, iPhone 제어 센터와 Siri, 또는 양쪽 홈 화면 아이콘을 길게 눌러 운동을 시작하거나 세트를 기록하세요. iPhone Spotlight와 Android 아이콘 메뉴는 루틴과 최근 운동도 찾습니다.",
     },
     calendar: {
       name: "캘린더",
