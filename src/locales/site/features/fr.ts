@@ -441,6 +441,18 @@ export const fr: FeaturesText = {
       body: "Discute avec ton club entre les séances, propose une heure et un lieu pour vous entraîner ensemble et vois qui vient. Chaque participant reçoit un rappel une heure avant, et publier ta séance après coup t’indique comme entraîné, avec les amis qui étaient là identifiés.",
       note: "Pour les 18 ans et plus. Les notifications sont sur Android et iPhone ; l’app web affiche les nouveaux messages tant que la discussion est ouverte.",
     },
+    "chat-gifs": {
+      name: 'GIF dans le chat',
+      body: 'Cherchez sur Giphy et envoyez un GIF dans le chat coach ou le chat du club. Toute personne du fil peut en envoyer un ; seuls les GIF classés G ou PG apparaissent.',
+      note: 'Le chat du club est réservé aux 18 ans et plus. Le chat coach fonctionne pour les coachs et clients liés, y compris les équipes scolaires.',
+    },
+    "coach-voice-messages": {
+      name: "Messages vocaux dans le chat coach",
+      body: "Maintenez le micro à côté d'Envoyer pour enregistrer un court message vocal pour votre coach ou client, jusqu'à une minute. Relâchez pour envoyer ; touchez lecture dans le fil pour écouter. Le chat du club et d'équipe restent du texte pour l'instant.",
+      proPart: "Être client est gratuit ; coacher des clients est Pro.",
+      note: "Il faut le micro. Les clips vocaux restent entre vous et ce coach ou client lié.",
+    },
+
     "campus-clubs": {
       name: "Pro pour qui anime un club actif",
       body: "Animez un club où 5 membres ou plus, vous compris, terminent chacun une séance dans les 14 derniers jours, et Pro est gratuit pour vous tant que c’est le cas.",

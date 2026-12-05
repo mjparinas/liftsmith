@@ -277,7 +277,9 @@ export interface ModerationDetail {
 
 const AGAINST = `SELECT r.id, r.created_at, r.kind, r.target_id, r.reason, r.note, r.status, r.reporter_id,
     rp.handle AS reporter_handle, ra.email AS reporter_email,
-    CASE r.kind WHEN 'post' THEN p.body WHEN 'comment' THEN c.body WHEN 'message' THEN cm.body ELSE '' END AS content
+    CASE r.kind WHEN 'post' THEN p.body WHEN 'comment' THEN c.body
+      WHEN 'message' THEN CASE WHEN cm.body != '' THEN cm.body WHEN cm.gif IS NOT NULL AND cm.gif != '' THEN 'GIF' ELSE '' END
+      ELSE '' END AS content
   FROM reports r
   LEFT JOIN posts p ON r.kind = 'post' AND p.id = r.target_id
   LEFT JOIN post_comments c ON r.kind = 'comment' AND c.id = r.target_id

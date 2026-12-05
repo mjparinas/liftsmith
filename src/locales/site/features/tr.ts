@@ -494,6 +494,18 @@ export const tr: FeaturesText = {
       body: "Antrenmanlar arasında kulübünle konuş, birlikte çalışmak için bir saat ve yer paylaş, kimlerin geldiğini gör. Katılan herkes bir saat önce hatırlatma alır; sonra antrenmanını paylaşınca antrenman yapmış görünürsün ve birlikte çalıştığın arkadaşların etiketlenir.",
       note: "18 yaş ve üzeri içindir. Bildirimler Android ve iPhone'da; web uygulaması sohbet açıkken yeni mesajları gösterir.",
     },
+    "chat-gifs": {
+      name: "Sohbette GIF'ler",
+      body: "Giphy'de ara ve antrenör sohbetinde veya kulüp sohbetinde GIF gönder. Konuşmadaki herkes gönderebilir; yalnızca G veya PG sınıflı GIF'ler görünür.",
+      note: 'Kulüp sohbeti 18 yaş ve üzeri içindir. Antrenör sohbeti bağlantılı antrenör ve danışanlar (okul takımları dahil) için çalışır.',
+    },
+    "coach-voice-messages": {
+      name: "Antrenör sohbetinde sesli mesajlar",
+      body: "Gönder'in yanındaki mikrofonu basılı tutarak antrenörüne veya danışanına kısa bir sesli mesaj kaydet, en fazla bir dakika. Göndermek için bırak; dinlemek için konuşmada oynata dokun. Kulüp ve takım sohbeti şimdilik metin olarak kalıyor.",
+      proPart: "Danışan olmak ücretsiz; danışan koçluğu Pro.",
+      note: "Mikrofon gerekir. Ses klipleri seninle o bağlı antrenör veya danışan arasında kalır.",
+    },
+
     "campus-clubs": {
       name: "Aktif kulüp liderleri için Pro",
       body: "Sen dahil 5 veya daha fazla üyenin son 14 günde birer antrenman bitirdiği bir kulübü yönetirken Pro senin için ücretsiz kalır.",

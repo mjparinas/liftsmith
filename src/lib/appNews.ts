@@ -46,11 +46,13 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.47.4",
+    version: "0.49.0",
     day: "2026-12-04",
     headline:
-      "Just 1 lift right on the reminder when your week or streak is at risk, and Awards is easier to scan: Browse by for categories, quieter next-tier unlocks, and the 3D figure's view buttons work again and it holds dumbbells and kettlebells the way the lift is gripped",
+      "Voice messages and GIFs in coach chat, Just 1 lift on the reminder when your week or streak is at risk, and Awards is easier to scan",
     changes: [
+      { id: "coachVoice", kind: "new", icon: "mic" },
+      { id: "chatGifs", kind: "new", icon: "image" },
       { id: "oneLiftNotif", kind: "new", icon: "bell", gate: "native" },
       { id: "awardsUsability", kind: "better", icon: "trophy", unlock: "awards" },
       { id: "demoViews", kind: "fixed", icon: "compass" },

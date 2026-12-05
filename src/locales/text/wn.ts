@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.coachVoice.title": "Voice messages in coach chat",
+  "wn.c.coachVoice.body":
+    "Hold the mic beside Send to record a short voice message for your coach or client, up to a minute. Release to send; tap play in the thread to listen.",
   "wn.c.toolsLayout.title": "Tools, rack-first",
   "wn.c.toolsLayout.body":
     "Tools now groups On the floor, Numbers, Body and Recover, with plates, warm-up and the interval timer first. Interval Start stays above the tab bar, and one-rep max leads with the calculator.",
@@ -21,6 +24,9 @@ export const en = {
   "wn.c.demoGrips.title": "Grips in the 3D figure",
   "wn.c.demoGrips.body":
     "Dumbbells and kettlebells in the how-to figure now sit the way you hold them: palms in on rows and hammer curls, overhand on rear delt flys, thumbs up on T raises. The machine lying leg curl and the band chest press show the right setup.",
+  "wn.c.chatGifs.title": 'GIFs in chat',
+  "wn.c.chatGifs.body":
+    'Send a Giphy GIF in coach chat or club chat. Search or pick a trending one; only G and PG show up. Anyone in the thread can send.',
   "wn.c.oneLiftNotif.title": "Just 1 lift on the reminder",
   "wn.c.oneLiftNotif.body":
     "When your week or streak is at risk, or you're coming back after a week off, the reminder has a Just 1 lift button. One tap opens a short one-lift workout, and you can keep going once you're warmed up.",
@@ -269,6 +275,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.coachVoice.title": "Mensajes de voz en el chat con el entrenador",
+  "wn.c.coachVoice.body":
+    "Mantén pulsado el micrófono junto a Enviar para grabar un mensaje de voz corto para tu entrenador o cliente, hasta un minuto. Suelta para enviar; toca reproducir en el hilo para escuchar.",
   "wn.c.toolsLayout.title": "Herramientas, primero el rack",
   "wn.c.toolsLayout.body":
     "Herramientas ahora agrupa En el suelo, Números, Cuerpo y Recuperar, con discos, calentamiento y el temporizador de intervalos primero. Start del intervalo se queda encima de la barra, y el máximo de una rep empieza por la calculadora.",
@@ -286,6 +295,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "Agarres en la figura 3D",
   "wn.c.demoGrips.body":
     "Las mancuernas y pesas rusas de la figura ahora se ven como las sujetas: palmas hacia dentro en remos y curls martillo, agarre prono en aperturas posteriores, pulgares arriba en elevaciones en T. El curl femoral tumbado en máquina y el press de pecho con banda muestran la posición correcta.",
+  "wn.c.chatGifs.title": 'GIFs en el chat',
+  "wn.c.chatGifs.body":
+    'Envía un GIF de Giphy en el chat con el entrenador o en el del club. Busca o elige uno en tendencia; solo aparecen G y PG. Cualquiera en el hilo puede enviar.',
   "wn.c.oneLiftNotif.title": "Solo 1 ejercicio en el recordatorio",
   "wn.c.oneLiftNotif.body":
     "Si tu semana o tu racha están en riesgo, o vuelves tras una semana sin entrenar, el recordatorio trae el botón Solo 1 ejercicio. Un toque abre un entrenamiento corto de un ejercicio, y puedes seguir cuando entres en calor.",
@@ -543,6 +555,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.coachVoice.title": "Messages vocaux dans le chat coach",
+  "wn.c.coachVoice.body":
+    "Maintenez le micro à côté d'Envoyer pour enregistrer un court message vocal pour votre coach ou client, jusqu'à une minute. Relâchez pour envoyer ; touchez lecture dans le fil pour écouter.",
   "wn.c.toolsLayout.title": "Outils, rack d’abord",
   "wn.c.toolsLayout.body":
     "Outils regroupe maintenant Sur le plateau, Chiffres, Corps et Récupérer, avec disques, échauffement et le timer d’intervalles en premier. Start de l’intervalle reste au-dessus de la barre d’onglets, et le 1RM commence par le calculateur.",
@@ -560,6 +575,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "Prises de la figure 3D",
   "wn.c.demoGrips.body":
     "Les haltères et kettlebells de la figure sont maintenant tenus comme vous les tenez : paumes vers l'intérieur pour les rowings et curls marteau, prise en pronation pour les oiseaux, pouces vers le haut pour les élévations en T. Le leg curl allongé à la machine et le développé couché à l'élastique montrent la bonne installation.",
+  "wn.c.chatGifs.title": 'GIF dans le chat',
+  "wn.c.chatGifs.body":
+    'Envoyez un GIF Giphy dans le chat coach ou le chat du club. Cherchez ou choisissez un GIF tendance ; seuls G et PG apparaissent. Toute personne du fil peut en envoyer.',
   "wn.c.oneLiftNotif.title": "Juste 1 exercice dans le rappel",
   "wn.c.oneLiftNotif.body":
     "Quand ta semaine ou ta série est en jeu, ou que tu reviens après une semaine sans t'entraîner, le rappel a un bouton Juste 1 exercice. Un toucher ouvre une courte séance d'un exercice, et tu peux continuer une fois échauffé.",
@@ -821,6 +839,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.coachVoice.title": "Sprachnachrichten im Coach-Chat",
+  "wn.c.coachVoice.body":
+    "Halte das Mikro neben Senden, um eine kurze Sprachnachricht für deinen Coach oder Klienten aufzunehmen, bis zu einer Minute. Loslassen zum Senden; tippe Play im Thread zum Anhören.",
   "wn.c.toolsLayout.title": "Tools, Rack zuerst",
   "wn.c.toolsLayout.body":
     "Tools gruppiert jetzt Im Training, Zahlen, Körper und Erholen — mit Scheiben, Aufwärmen und dem Intervalltimer zuerst. Interval-Start bleibt über der Tab-Leiste, und der 1RM-Rechner führt.",
@@ -838,6 +859,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "Griffe der 3D-Figur",
   "wn.c.demoGrips.body":
     "Kurzhanteln und Kettlebells in der Figur liegen jetzt so in der Hand wie bei dir: Handflächen nach innen bei Rudern und Hammercurls, Obergriff bei Reverse Flys, Daumen nach oben bei T-Raises. Beinbeuger liegend an der Maschine und Bankdrücken mit Band zeigen den richtigen Aufbau.",
+  "wn.c.chatGifs.title": 'GIFs im Chat',
+  "wn.c.chatGifs.body":
+    'Sende ein Giphy-GIF im Coach-Chat oder Club-Chat. Suche oder wähle ein Trend-GIF; nur G und PG erscheinen. Jeder im Thread kann senden.',
   "wn.c.oneLiftNotif.title": "Nur 1 Übung direkt in der Erinnerung",
   "wn.c.oneLiftNotif.body":
     "Wenn deine Woche oder deine Serie auf der Kippe steht oder du nach einer Woche Pause zurückkommst, hat die Erinnerung eine Taste Nur 1 Übung. Ein Tippen öffnet ein kurzes Training mit einer Übung, und aufgewärmt kannst du weitermachen.",
@@ -1094,6 +1118,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.coachVoice.title": "Messaggi vocali nella chat con il coach",
+  "wn.c.coachVoice.body":
+    "Tieni premuto il microfono accanto a Invia per registrare un breve messaggio vocale per il coach o il cliente, fino a un minuto. Rilascia per inviare; tocca play nel thread per ascoltare.",
   "wn.c.toolsLayout.title": "Strumenti, prima il rack",
   "wn.c.toolsLayout.body":
     "Strumenti ora raggruppa In palestra, Numeri, Corpo e Recupero, con dischi, riscaldamento e timer a intervalli per primi. Start dell'intervallo resta sopra la barra, e il massimale inizia dal calcolatore.",
@@ -1111,6 +1138,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "Prese della figura 3D",
   "wn.c.demoGrips.body":
     "Manubri e kettlebell nella figura ora sono impugnati come li tieni tu: palmi verso l'interno nei rematori e negli hammer curl, presa prona nelle alzate posteriori, pollici in su nelle T raise. Il leg curl sdraiato alla macchina e la distensione al petto con elastico mostrano la posizione giusta.",
+  "wn.c.chatGifs.title": 'GIF in chat',
+  "wn.c.chatGifs.body":
+    'Invia una GIF di Giphy nella chat con il coach o del club. Cerca o scegli una di tendenza; compaiono solo G e PG. Chiunque nel thread può inviare.',
   "wn.c.oneLiftNotif.title": "Solo 1 esercizio nel promemoria",
   "wn.c.oneLiftNotif.body":
     "Quando la settimana o la serie è a rischio, o torni dopo una settimana di pausa, il promemoria ha il pulsante Solo 1 esercizio. Un tocco apre un breve allenamento con un esercizio, e una volta caldo puoi continuare.",
@@ -1368,6 +1398,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.coachVoice.title": "コーチチャットのボイスメッセージ",
+  "wn.c.coachVoice.body":
+    "送信の横のマイクを長押しして、コーチやクライアントへの短いボイスメッセージを録音します（最大1分）。離すと送信。スレッドの再生で聞けます。",
   "wn.c.toolsLayout.title": "ツールはラック優先",
   "wn.c.toolsLayout.body":
     "ツールは「フロアで」「数字」「体」「回復」に分かれ、プレート・ウォームアップ・インターバルが先頭です。インターバルの開始はタブバーの上に残り、1RMは計算機から始まります。",
@@ -1385,6 +1418,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "3Dフィギュアの握り方",
   "wn.c.demoGrips.body":
     "フィギュアのダンベルとケトルベルが実際の握り方どおりになりました。ロウとハンマーカールは手のひらを内向き、リアデルトフライは順手、Tレイズは親指を上に。マシンのライイングレッグカールとバンドチェストプレスも正しいセットアップで表示されます。",
+  "wn.c.chatGifs.title": 'チャットのGIF',
+  "wn.c.chatGifs.body":
+    'コーチチャットやクラブチャットでGiphyのGIFを送れます。検索するかトレンドから選べます。表示はGとPGのみ。スレッドにいる人なら誰でも送れます。',
   "wn.c.oneLiftNotif.title": "リマインダーから1種目だけ",
   "wn.c.oneLiftNotif.body":
     "今週の目標や連続記録が危ないときや、1週間ぶりに戻るとき、リマインダーに「1種目だけ」ボタンが付きます。タップすると1種目の短いワークアウトが始まり、体が温まったら続けられます。",
@@ -1630,6 +1666,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.coachVoice.title": "Mensagens de voz no chat com o coach",
+  "wn.c.coachVoice.body":
+    "Segure o microfone ao lado de Enviar para gravar uma mensagem de voz curta para o coach ou cliente, até um minuto. Solte para enviar; toque em reproduzir no fio para ouvir.",
   "wn.c.toolsLayout.title": "Ferramentas, rack primeiro",
   "wn.c.toolsLayout.body":
     "Ferramentas agora agrupa No chão, Números, Corpo e Recuperar, com anilhas, aquecimento e o timer de intervalos primeiro. O Start do intervalo fica acima da barra, e o 1RM começa pela calculadora.",
@@ -1647,6 +1686,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "Pegadas da figura 3D",
   "wn.c.demoGrips.body":
     "Halteres e kettlebells na figura agora ficam do jeito que você segura: palmas para dentro nas remadas e roscas martelo, pegada pronada no crucifixo inverso, polegares para cima na elevação em T. A mesa flexora na máquina e o supino com elástico mostram a posição certa.",
+  "wn.c.chatGifs.title": 'GIFs no chat',
+  "wn.c.chatGifs.body":
+    'Envie um GIF do Giphy no chat com o coach ou no do clube. Pesquise ou escolha um em alta; só aparecem G e PG. Quem estiver no fio pode enviar.',
   "wn.c.oneLiftNotif.title": "Só 1 exercício no lembrete",
   "wn.c.oneLiftNotif.body":
     "Quando sua semana ou sequência está em risco, ou você volta depois de uma semana parado, o lembrete traz o botão Só 1 exercício. Um toque abre um treino curto de um exercício, e dá para continuar depois de aquecer.",
@@ -1898,6 +1940,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.coachVoice.title": "코치 채팅 음성 메시지",
+  "wn.c.coachVoice.body":
+    "보내기 옆 마이크를 길게 눌러 코치나 클라이언트에게 짧은 음성 메시지를 녹음하세요(최대 1분). 놓으면 전송되고, 스레드에서 재생을 탭해 들으세요.",
   "wn.c.toolsLayout.title": "도구, 랙 먼저",
   "wn.c.toolsLayout.body":
     "도구가 플로어에서·숫자·신체·회복으로 나뉘고, 원판·워밍업·인터벌 타이머가 맨 앞이에요. 인터벌 시작은 탭 바 위에 남고, 1RM은 계산기로 시작해요.",
@@ -1914,6 +1959,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "3D 피규어의 그립",
   "wn.c.demoGrips.body":
     "피규어의 덤벨과 케틀벨이 실제로 잡는 방식대로 보입니다. 로우와 해머 컬은 손바닥이 안쪽, 리어 델트 플라이는 오버핸드, T 레이즈는 엄지가 위로. 머신 라잉 레그 컬과 밴드 체스트 프레스도 올바른 자세로 보입니다.",
+  "wn.c.chatGifs.title": '채팅 GIF',
+  "wn.c.chatGifs.body":
+    '코치 채팅이나 클럽 채팅에서 Giphy GIF를 보내세요. 검색하거나 트렌드를 고르면 되고, G와 PG만 표시됩니다. 스레드에 있는 누구나 보낼 수 있습니다.',
   "wn.c.oneLiftNotif.title": "리마인더에서 바로 딱 1종목만",
   "wn.c.oneLiftNotif.body":
     "이번 주 목표나 연속 기록이 위태롭거나 일주일 쉬고 돌아올 때, 리마인더에 딱 1종목만 버튼이 붙습니다. 한 번 탭하면 한 종목짜리 짧은 운동이 시작되고, 몸이 풀리면 이어서 할 수 있어요.",
@@ -2151,6 +2199,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.coachVoice.title": "Wiadomości głosowe na czacie z trenerem",
+  "wn.c.coachVoice.body":
+    "Przytrzymaj mikrofon obok Wyślij, by nagrać krótką wiadomość głosową do trenera lub klienta, do minuty. Puść, by wysłać; stuknij odtwarzanie w wątku, by posłuchać.",
   "wn.c.toolsLayout.title": "Narzędzia, najpierw stojak",
   "wn.c.toolsLayout.body":
     "Narzędzia grupują teraz Na sali, Liczby, Ciało i Regeneracja — z talerzami, rozgrzewką i timerem interwałów na początku. Start interwału zostaje nad paskiem, a 1RM zaczyna od kalkulatora.",
@@ -2168,6 +2219,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "Chwyty postaci 3D",
   "wn.c.demoGrips.body":
     "Hantle i kettlebelle w postaci są teraz trzymane tak jak przez ciebie: dłonie do środka przy wiosłowaniu i uginaniu młotkowym, nachwyt przy odwrotnych rozpiętkach, kciuki w górę przy unoszeniu w T. Uginanie nóg leżąc na maszynie i wyciskanie z gumą pokazują właściwe ustawienie.",
+  "wn.c.chatGifs.title": 'GIF-y na czacie',
+  "wn.c.chatGifs.body":
+    'Wyślij GIF z Giphy na czacie z trenerem lub w czacie klubu. Szukaj lub wybierz popularny; pojawiają się tylko G i PG. Każdy w wątku może wysłać.',
   "wn.c.oneLiftNotif.title": "Tylko 1 ćwiczenie w przypomnieniu",
   "wn.c.oneLiftNotif.body":
     "Gdy tydzień albo seria są zagrożone lub wracasz po tygodniu przerwy, przypomnienie ma przycisk Tylko 1 ćwiczenie. Jedno dotknięcie otwiera krótki trening z jednym ćwiczeniem, a po rozgrzewce możesz iść dalej.",
@@ -2418,6 +2472,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.coachVoice.title": "Antrenör sohbetinde sesli mesajlar",
+  "wn.c.coachVoice.body":
+    "Gönder'in yanındaki mikrofonu basılı tutarak antrenörüne veya danışanına kısa bir sesli mesaj kaydet, en fazla bir dakika. Göndermek için bırak; dinlemek için konuşmada oynata dokun.",
   "wn.c.toolsLayout.title": "Araçlar, önce rack",
   "wn.c.toolsLayout.body":
     "Araçlar artık Salonda, Sayılar, Vücut ve Toparlan diye gruplanıyor; plaka, ısınma ve aralıklı zamanlayıcı önde. Aralıklı Start sekme çubuğunun üstünde kalıyor, 1RM hesaplayıcıyla başlıyor.",
@@ -2435,6 +2492,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "3D figürde tutuşlar",
   "wn.c.demoGrips.body":
     "Figürdeki dambıl ve kettlebell'ler artık senin tuttuğun gibi duruyor: row ve hammer curl'de avuç içleri içe dönük, arka omuz açışında üstten tutuş, T kaldırışta başparmaklar yukarı. Makinede yüzüstü leg curl ve lastikle göğüs presi doğru kurulumla gösteriliyor.",
+  "wn.c.chatGifs.title": "Sohbette GIF'ler",
+  "wn.c.chatGifs.body":
+    "Antrenör sohbetinde veya kulüp sohbetinde Giphy GIF'i gönder. Ara veya trend seç; yalnızca G ve PG görünür. Konuşmadaki herkes gönderebilir.",
   "wn.c.oneLiftNotif.title": "Hatırlatıcıda Sadece 1 hareket",
   "wn.c.oneLiftNotif.body":
     "Haftan ya da serin risk altındaysa veya bir hafta aradan sonra dönüyorsan, hatırlatıcıda Sadece 1 hareket düğmesi olur. Tek dokunuş tek hareketlik kısa bir antrenman açar, ısınınca devam edebilirsin.",

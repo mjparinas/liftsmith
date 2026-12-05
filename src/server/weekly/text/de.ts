@@ -1216,4 +1216,28 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Wenn das Wochenziel nicht mehr zu schaffen ist, sagt dir Heute, dass die nächste Woche sie noch zurückholen kann.",
   },
+  "chat-gifs": {
+    title: 'Ein GIF im Chat senden',
+    intro: 'Coach-Chat und Club-Chat haben jetzt ein GIF-Fach über Giphy, damit du ohne Tippen reagieren kannst.',
+    points: [
+      'Im Coach-Chat öffne den Smile-Button und tippe auf GIFs neben Emoji und Stickern.',
+      'Im Chat eines Clubs tippe auf den Bild-Button neben dem Nachrichtenfeld.',
+      'Suche oder wähle ein Trend-GIF; ein Tipp sendet es. Es erscheinen nur GIFs mit Freigabe G oder PG.',
+      'Jeder im Thread kann eines senden — Coaches, Klienten und Clubmitglieder.',
+    ],
+    dyk: 'GIFs werden als strukturierte Nachricht gespeichert, nicht als Link, deshalb gilt der Keine-Links-Filter im Club-Chat weiter.',
+  },
+
+  "coach-voice-messages": {
+    title: "Sende eine Sprachnachricht an deinen Coach",
+    intro: "Im Coach-Chat gibt es jetzt ein Mikro neben Senden: gedrückt halten zum Aufnehmen, loslassen zum Senden, bis zu einer Minute.",
+    points: [
+      "Öffne den Chat mit deinem Coach oder einem Klienten und halte den Mikro-Button.",
+      "Loslassen zum Senden; tippe während der Aufnahme auf Abbrechen, um sie zu verwerfen.",
+      "Tippe Play auf einer Sprachblase zum Anhören. Clips bleiben zwischen euch beiden.",
+      "Club- und Team-Chat bleiben vorerst Text.",
+    ],
+    dyk: "Sprachclips nutzen denselben privaten Speicher wie Formvideos, nie einen öffentlichen Link.",
+  },
+
 };

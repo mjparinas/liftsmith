@@ -938,3 +938,7 @@ Did you know? Team links now work when an athlete signs in after opening them, s
 
 **New, 2026-11-29.** "Missed a week? Earn it back" (`earn-week-back`): one workout past the goal the week after saves a missed week, which keeps the streak without adding to it, how Today and Awards count it, and that a freeze goes first and it works once every four weeks ([Engagement and juice](engagement-and-juice.md) "Earn the week back"), with a screenshot of the streak card on Awards, in every language.
 **Extended, 2026-11-29.** "Training on the road" (`travel`) gets a fifth point: back after a break, Today says clean slate and the first week back is easier on its own ([Fresh starts](fresh-starts.md)), in every language. Coming back from a trip is when it matters most, so it extends that email rather than adding one.
+
+**New, 2026-12-04.** "Send a GIF in chat" (`chat-gifs`): Giphy GIFs (G/PG only) in coach chat and club chat, anyone in the thread ([Trainer mode](trainer-mode.md) "Chat GIFs", [Friends](friends.md)), in every language, without a screenshot (needs a signed-in chat).
+
+**New, 2026-12-04.** "Send a voice message to your coach" (`coach-voice-messages`): hold-to-record voice clips in coach 1:1 chat ([Trainer mode](trainer-mode.md) "Voice messages in coach chat"), in every language, without a screenshot (needs a signed-in chat and the microphone).

@@ -1212,4 +1212,28 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Gdy cel tego tygodnia staje się nieosiągalny, ekran Dziś mówi, że przyszły tydzień wciąż może go odrobić.",
   },
+  "chat-gifs": {
+    title: 'Wyślij GIF na czacie',
+    intro: 'Czat z trenerem i czat klubu mają teraz tacę GIF-ów z Giphy, żeby reagować bez pisania.',
+    points: [
+      'Na czacie z trenerem otwórz przycisk uśmiechu i stuknij GIF-y obok Emoji i Naklejek.',
+      'Na czacie klubu stuknij przycisk obrazu obok pola wiadomości.',
+      'Szukaj lub wybierz popularny GIF; jedno stuknięcie wysyła. Pojawiają się tylko GIF-y G lub PG.',
+      'Każdy w wątku może wysłać — trenerzy, klienci i członkowie klubu.',
+    ],
+    dyk: 'GIF-y są zapisane jako ustrukturyzowana wiadomość, nie jako link, więc filtr bez linków na czacie klubu nadal działa.',
+  },
+
+  "coach-voice-messages": {
+    title: "Wyślij wiadomość głosową do trenera",
+    intro: "Czat z trenerem ma teraz mikrofon obok Wyślij: przytrzymaj, by nagrać, puść, by wysłać, do minuty.",
+    points: [
+      "Otwórz czat z trenerem lub klientem i przytrzymaj przycisk mikrofonu.",
+      "Puść, by wysłać; stuknij Anuluj podczas nagrywania, by odrzucić.",
+      "Stuknij odtwarzanie na bańce głosowej, by posłuchać. Klipy zostają między wami.",
+      "Czat klubu i drużyny na razie zostaje tekstem.",
+    ],
+    dyk: "Klipy głosowe używają tej samej prywatnej pamięci co filmy formy, nigdy publicznego linku.",
+  },
+
 };

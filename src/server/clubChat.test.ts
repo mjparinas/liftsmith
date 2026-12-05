@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { ClubMessage, ClubSummary, CrewSession } from "@/lib/socialTypes";
 
@@ -59,6 +59,39 @@ describe("club chat", () => {
     expect((await call("acc-d", "clubChat", { id: club })).code).toBe(404);
     expect((await say("acc-a", "see www.example.com")).body).toEqual({ error: "message.link" });
     expect((await say("acc-a", "   ")).body).toEqual({ error: "message.empty" });
+  });
+
+  it("sends a Giphy GIF without putting a link in the body", async () => {
+    vi.stubEnv("GIPHY_API_KEY", "test-key");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        Response.json({
+          data: {
+            id: "clubgif",
+            title: "Go!",
+            rating: "pg",
+            images: {
+              fixed_width: {
+                url: "https://media.giphy.com/media/clubgif/200w.gif",
+                width: "200",
+                height: "100",
+              },
+              fixed_width_still: { url: "https://media.giphy.com/media/clubgif/200w_s.gif" },
+            },
+          },
+        }),
+      ),
+    );
+    const r = await call("acc-a", "clubSay", { id: club, gif: "clubgif" }, NOW);
+    expect(r.code).toBe(200);
+    const msg = (r.body as { message: ClubMessage }).message;
+    expect(msg.body).toBe("");
+    expect(msg.gif).toMatchObject({ id: "clubgif", title: "Go!" });
+    const page = (await call("acc-b", "clubChat", { id: club }, NOW + 1)).body as { messages: ClubMessage[] };
+    expect(page.messages.at(-1)).toMatchObject({ gif: { id: "clubgif" }, body: "" });
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
   });
 
   it("asks for only what's new after a time, and pages back with before", async () => {

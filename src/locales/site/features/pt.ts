@@ -494,6 +494,18 @@ export const pt: FeaturesText = {
       body: "Converse com seu clube entre os treinos, marque um horário e um lugar para treinar junto e veja quem vai. Quem vai recebe um lembrete uma hora antes, e ao postar seu treino depois você aparece como quem treinou, com os amigos que treinaram com você marcados.",
       note: "Para maiores de 18 anos. As notificações são no Android e no iPhone; o app web mostra as mensagens novas enquanto o chat está aberto.",
     },
+    "chat-gifs": {
+      name: 'GIFs no chat',
+      body: 'Pesquise no Giphy e envie um GIF no chat com o coach ou no chat do clube. Quem estiver no fio pode enviar; só aparecem GIFs classificados G ou PG.',
+      note: 'O chat do clube é para maiores de 18. O chat com o coach funciona para coaches e clientes ligados, inclusive equipas escolares.',
+    },
+    "coach-voice-messages": {
+      name: "Mensagens de voz no chat com o coach",
+      body: "Segure o microfone ao lado de Enviar para gravar uma mensagem de voz curta para o coach ou cliente, até um minuto. Solte para enviar; toque em reproduzir no fio para ouvir. O chat do clube e da equipa continua só texto por agora.",
+      proPart: "Ser cliente é grátis; treinar clientes é Pro.",
+      note: "É preciso o microfone. Os clips de voz ficam entre si e esse coach ou cliente ligado.",
+    },
+
     "campus-clubs": {
       name: "Pro para quem lidera um clube ativo",
       body: "Lidere um clube em que 5 ou mais membros, você incluído, terminem cada um um treino nos últimos 14 dias, e o Pro fica grátis para você enquanto isso continuar.",

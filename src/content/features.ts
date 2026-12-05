@@ -750,10 +750,18 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       {
         id: "club-chat",
         name: "Club chat and crew sessions",
-        body: "Talk with your club between workouts, post a time and place to train together, and see who's in. Everyone in gets a reminder an hour before, and posting your workout afterwards marks you trained and tags the friends you trained with.",
+        body: "Talk with your club between workouts, send a GIF, post a time and place to train together, and see who's in. Everyone in gets a reminder an hour before, and posting your workout afterwards marks you trained and tags the friends you trained with.",
         tier: "free",
-        note: "For lifters 18 and over. Notifications are on Android and iPhone; the web app shows new messages while the chat is open.",
+        note: "For lifters 18 and over. Notifications are on Android and iPhone; the web app shows new messages while the chat is open. GIFs are rated G or PG.",
         added: "2026-11-17",
+      },
+      {
+        id: "chat-gifs",
+        name: "GIFs in chat",
+        body: "Search Giphy and send a GIF in coach chat or club chat. Anyone in the thread can send one; only G and PG rated GIFs show up.",
+        tier: "free",
+        note: "Club chat is for lifters 18 and over. Coach chat works for linked coaches and clients, including school teams.",
+        added: "2026-12-04",
       },
       {
         id: "campus-clubs",
@@ -965,11 +973,21 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       {
         id: "coach-chat-dock",
         name: "Chat dock, statuses and stickers",
-        body: "On a computer, coach chat sits in a dock at the bottom right, like a messenger: everyone you can message, up to two chat windows that fold away, a sound and a count in the tab when a message comes in. Both sides set a status (online, with a client, training, away, do not disturb, on vacation or appear offline), see when the other is typing and when they've seen your message, and send emoji and gym stickers, on the phone too.",
+        body: "On a computer, coach chat sits in a dock at the bottom right, like a messenger: everyone you can message, up to two chat windows that fold away, a sound and a count in the tab when a message comes in. Both sides set a status (online, with a client, training, away, do not disturb, on vacation or appear offline), see when the other is typing and when they've seen your message, and send emoji, gym stickers and GIFs, on the phone too.",
         tier: "both",
         proPart: "Being a client is free; coaching clients is Pro.",
         pro: "coaching",
         added: "2026-11-15",
+      },
+      {
+        id: "coach-voice-messages",
+        name: "Voice messages in coach chat",
+        body: "Hold the mic beside Send to record a short voice message for your coach or client, up to a minute. Release to send; tap play in the thread to listen. Club and team chat stay text for now.",
+        tier: "both",
+        proPart: "Being a client is free; coaching clients is Pro.",
+        pro: "coaching",
+        note: "Needs the microphone. Voice clips stay between you and that linked coach or client.",
+        added: "2026-12-04",
       },
       {
         id: "coach-programs",

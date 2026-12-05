@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { deleteAccount } from "./accounts";
 import {
@@ -406,6 +406,41 @@ describe("chat between a coach and a client", () => {
     const r = await messages("client", "coach", undefined, NOW + 1);
     expect("messages" in r && r.messages).toEqual([{ id: "m1", from: "coach", text: "", at: NOW, sticker: "pr" }]);
     expect(sent[0]!.body).toContain("🏆");
+  });
+
+  it("sends a Giphy GIF as the whole message after resolving the id", async () => {
+    vi.stubEnv("GIPHY_API_KEY", "test-key");
+    const gif = {
+      id: "gif1",
+      title: "PR!",
+      rating: "g",
+      images: {
+        fixed_width: {
+          url: "https://media.giphy.com/media/gif1/200w.gif",
+          webp: "https://media.giphy.com/media/gif1/200w.webp",
+          width: "200",
+          height: "100",
+        },
+        fixed_width_still: { url: "https://media.giphy.com/media/gif1/200w_s.gif" },
+      },
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => Response.json({ data: gif })),
+    );
+    await saveToken("client", "tok-client-0123456789abcdef", "android", "en", NOW);
+    const m = await sendMessage("coach", "client", "ignored", NOW, "g1", undefined, "gif1");
+    expect(m).toMatchObject({
+      id: "g1",
+      from: "coach",
+      text: "",
+      gif: { id: "gif1", title: "PR!" },
+    });
+    const r = await messages("client", "coach", undefined, NOW + 1);
+    expect("messages" in r && r.messages[0]).toMatchObject({ gif: { id: "gif1" }, text: "" });
+    expect(sent[0]!.body).toContain("GIF: PR!");
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
   });
 
   it("returns only newer messages after a time, and says when the other side read the thread", async () => {
