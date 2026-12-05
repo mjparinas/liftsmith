@@ -163,7 +163,7 @@ describe("goals and buying advice", () => {
     await user.click(await screen.findByRole("button", { name: /Log set/ }));
     await user.click(screen.getByRole("button", { name: "End" }));
     await user.click(screen.getByRole("button", { name: "Finish and save" }));
-    await screen.findByText(/Workout done|new PR/);
+    await screen.findByText(/Workout done|First workout done|new PR/);
     location.hash = "#/stats";
     await user.click(await screen.findByRole("button", { name: "+ Add goal" }));
     await user.type(screen.getByRole("spinbutton"), "500");

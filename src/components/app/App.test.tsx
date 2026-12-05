@@ -191,7 +191,7 @@ describe("first run to finished workout", () => {
 
     await user.click(screen.getByRole("button", { name: "End" }));
     await user.click(screen.getByRole("button", { name: "Finish and save" }));
-    expect(await screen.findByText(/Workout done|new PR/)).toBeInTheDocument();
+    expect(await screen.findByText(/Workout done|First workout done|new PR/)).toBeInTheDocument();
     expect(useApp.getState().stats.sessions).toHaveLength(1);
     expect(useApp.getState().active).toBeNull();
   });

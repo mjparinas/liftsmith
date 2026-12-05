@@ -126,7 +126,7 @@ describe("workout extras", () => {
     await user.click(screen.getByRole("button", { name: /Log set/ }));
     await user.click(screen.getByRole("button", { name: "End" }));
     await user.click(screen.getByRole("button", { name: "Finish and save" }));
-    await screen.findByText(/Workout done|new PR/);
+    await screen.findByText(/Workout done|First workout done|new PR/);
     await user.click(screen.getByRole("button", { name: "Done" }));
 
     // Next time: same as last time puts the same exercise first, and the ghost shows on the set card. Today says
