@@ -69,7 +69,10 @@ void main(){
 }`;
 
 export function createScene3D(canvas: HTMLCanvasElement): Scene {
-  const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "low-power" });
+  // preserveDrawingBuffer: the loop draws at a capped rate (30 or 15 fps, engine.ts) on 120 Hz screens, and Android's
+  // WebView may show a cleared (blank) or uninitialised (white) buffer on the refreshes between draws instead of the
+  // last frame, so the workout card's figure flickered (2026-12-05). Keeping the buffer holds the last frame on screen.
+  const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "low-power", preserveDrawingBuffer: true });
   renderer.setClearColor(0x000000, 0);
   const scene = new T3Scene();
   const camera = new PerspectiveCamera(32, 1, 0.1, 40);
