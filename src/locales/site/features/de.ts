@@ -701,6 +701,11 @@ export const de: FeaturesText = {
       name: "Verbindungen zu Fitnessdiensten",
       body: "Oura liefert Schlaf, HRV, Ruhepuls und Schritte, über ein kostenloses Konto. Strava, Garmin Connect, WHOOP, Withings, Polar und Concept2 prüfen wir gerade.",
     },
+    "ai-assistant": {
+      name: "KI-Assistenten verbinden",
+      body: "Verbinde Claude oder einen anderen KI-Assistenten mit deinem Konto und frag ihn nach deinem Training: wie dein Bankdrücken diesen Monat lief, das heutige Training und warum, welchen Muskeln diese Woche Sätze fehlen. Er kann nur lesen, ändert nie etwas und bekommt dieselben Zahlen wie die App. Du bestimmst, ob er auch Körperfett, Erholung oder Verletzungen sieht, und trennst ihn jederzeit unter Einstellungen › Verbundene Apps.",
+      note: "Du fügst Liftsmith in deinem Assistenten hinzu und erlaubst es auf der Liftsmith-Website. Braucht ein Konto; nicht für unter 18-Jährige.",
+    },
     "health-save": {
       name: "Trainings in deiner Gesundheits-App",
       body: "Jedes beendete Training wird als Krafttraining in Health Connect oder Apple Health gespeichert, mit Kalorien und Puls.",
@@ -873,6 +878,7 @@ export const de: FeaturesText = {
     bluetooth: "Bluetooth-Geräte (Labs)",
     services: "Fitnessdienste (kostenloses Konto nötig)",
     music: "Musik und Lautsprecher",
+    ai: "KI-Assistenten",
     other: "Kalender und andere Apps",
   },
   connections: {
@@ -924,5 +930,9 @@ export const de: FeaturesText = {
     },
     ics: { name: "Jeder Kalender (.ics-Datei)", does: "Trainingstage als Kalenderdatei" },
     import: { does: "Dein Trainingsverlauf, importiert aus ihrer Exportdatei", link: "So wechselst du" },
+    claude: {
+      name: "Claude (Web, Desktop und Handy)",
+      does: "Liest dein Training, um deine Fragen dazu zu beantworten; nur lesend, und du bestimmst, was er sieht",
+    },
   },
 };

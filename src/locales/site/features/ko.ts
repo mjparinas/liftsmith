@@ -762,6 +762,11 @@ export const ko: FeaturesText = {
       name: "피트니스 서비스 연결",
       body: "Oura는 무료 계정을 통해 수면, HRV, 안정 시 심박수, 걸음 수를 보내 줘요. Strava, WHOOP, Withings, Polar, Concept2는 검토 중이에요.",
     },
+    "ai-assistant": {
+      name: "AI 어시스턴트 연결",
+      body: "Claude 같은 AI 어시스턴트를 계정에 연결하고 운동에 대해 물어보세요. 이번 달 벤치프레스는 어땠는지, 오늘 운동과 그 이유, 이번 주 세트가 부족한 근육까지요. 읽기만 할 수 있고 아무것도 바꾸지 않으며, 앱과 같은 숫자를 받아요. 체지방, 회복, 부상까지 보여 줄지는 직접 정하고, 설정 › 연결된 앱에서 언제든 연결을 끊을 수 있어요.",
+      note: "어시스턴트에서 Liftsmith를 추가하고 Liftsmith 웹사이트에서 허용해요. 계정이 필요하고, 18세 미만은 쓸 수 없어요.",
+    },
     "health-save": {
       name: "건강 앱에 운동 저장",
       body: "끝낸 운동은 칼로리와 심박수와 함께 근력 운동으로 헬스 커넥트나 Apple 건강에 저장돼요.",
@@ -929,6 +934,7 @@ export const ko: FeaturesText = {
     bluetooth: "Bluetooth 기기 (실험실)",
     services: "피트니스 서비스 (무료 계정 필요)",
     music: "음악과 스피커",
+    ai: "AI 어시스턴트",
     other: "캘린더와 기타 앱",
   },
   connections: {
@@ -1025,5 +1031,6 @@ export const ko: FeaturesText = {
       does: "내보내기 파일로 운동 기록 가져오기",
       link: "옮겨 오는 방법",
     },
+    claude: { name: "Claude (웹, 데스크톱, 모바일)", does: "운동 기록을 읽고 질문에 답해요. 읽기 전용이고, 무엇을 볼지는 직접 정해요" },
   },
 };

@@ -763,6 +763,11 @@ export const pl: FeaturesText = {
       name: "Połączenia z usługami fitness",
       body: "Oura przesyła sen, HRV, tętno spoczynkowe i kroki, przez darmowe konto. Sprawdzamy Stravę, WHOOP, Withings, Polar i Concept2.",
     },
+    "ai-assistant": {
+      name: "Połącz asystenta AI",
+      body: "Połącz Claude'a lub innego asystenta AI ze swoim kontem i pytaj go o trening: jak w tym miesiącu szło ci wyciskanie na ławce, dzisiejszy trening i dlaczego taki, którym mięśniom brakuje serii w tym tygodniu. Może tylko czytać, niczego nie zmienia i dostaje te same liczby co aplikacja. Sam wybierasz, czy widzi też tkankę tłuszczową, regenerację lub kontuzje, i odłączasz go kiedy chcesz w Ustawienia › Połączone aplikacje.",
+      note: "Dodajesz Liftsmith w swoim asystencie i zezwalasz na to na stronie Liftsmith. Wymaga konta; nie dla osób poniżej 18 lat.",
+    },
     "health-save": {
       name: "Treningi zapisywane w aplikacji zdrowotnej",
       body: "Każdy ukończony trening trafia do Health Connect albo Apple Zdrowie jako trening siłowy, z kaloriami i tętnem.",
@@ -930,6 +935,7 @@ export const pl: FeaturesText = {
     bluetooth: "Sprzęt Bluetooth (Laboratorium)",
     services: "Usługi fitness (wymagają darmowego konta)",
     music: "Muzyka i głośniki",
+    ai: "Asystenci AI",
     other: "Kalendarze i inne aplikacje",
   },
   connections: {
@@ -1025,6 +1031,10 @@ export const pl: FeaturesText = {
       name: "Strong, Hevy, Fitbod, StrongLifts, JEFIT, FitNotes",
       does: "Twoja historia treningów zaimportowana z ich pliku eksportu",
       link: "Jak się przenieść",
+    },
+    claude: {
+      name: "Claude (web, komputer i telefon)",
+      does: "Czyta twój trening, żeby odpowiadać na pytania o niego; tylko do odczytu, a ty wybierasz, co widzi",
     },
   },
 };
