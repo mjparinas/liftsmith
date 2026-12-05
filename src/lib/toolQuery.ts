@@ -44,7 +44,10 @@ export function replaceToolUrl<T>(spec: ToolQuerySpec<T>, state: T): void {
   spec.serialize(state, out);
   const url = new URL(window.location.href);
   stripUtm(url);
-  url.search = out.toString() ? `?${out.toString()}` : "";
+  const next = out.toString() ? `?${out.toString()}` : "";
+  // Skip replace+notify when nothing changed, so subscribers don't loop.
+  if (url.search === next) return;
+  url.search = next;
   window.history.replaceState(window.history.state, "", url);
   notifyToolUrl();
 }
