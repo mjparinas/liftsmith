@@ -1210,6 +1210,30 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Bu haftanın hedefi elden kaçınca Bugün ekranı, gelecek haftanın onu hâlâ geri kazandırabileceğini söyler.",
   },
+  "chat-gifs": {
+    title: 'Sohbette GIF gönder',
+    intro: 'Antrenör sohbeti ve kulüp sohbetinde artık Giphy ile GIF tepsisi var; yazmadan tepki verebilirsin.',
+    points: [
+      "Antrenör sohbetinde gülümseme düğmesini açıp Emoji ve Çıkartmaların yanındaki GIF'lere dokun.",
+      'Bir kulübün Sohbetinde, mesaj kutusunun yanındaki görsel düğmesine dokun.',
+      "Ara veya trend bir GIF seç; bir dokunuş gönderir. Yalnızca G veya PG sınıflı GIF'ler görünür.",
+      'Konuşmadaki herkes gönderebilir — antrenörler, danışanlar ve kulüp üyeleri.',
+    ],
+    dyk: "GIF'ler bağlantı değil yapılandırılmış mesaj olarak saklanır, böylece kulüp sohbetinin bağlantı yasağı filtresi geçerli kalır.",
+  },
+
+  "coach-voice-messages": {
+    title: "Antrenörüne sesli mesaj gönder",
+    intro: "Antrenör sohbetinde Gönder'in yanında artık bir mikrofon var: kaydetmek için basılı tut, göndermek için bırak, en fazla bir dakika.",
+    points: [
+      "Antrenörün veya bir danışanın sohbetini aç ve mikrofon düğmesini basılı tut.",
+      "Göndermek için bırak; kayıt sırasında İptal'e dokunarak sil.",
+      "Dinlemek için ses balonundaki oynata dokun. Klipler ikiniz arasında kalır.",
+      "Kulüp ve takım sohbeti şimdilik metin olarak kalıyor.",
+    ],
+    dyk: "Ses klipleri form videolarıyla aynı özel depolamayı kullanır, asla genel bir bağlantı olmaz.",
+  },
+
   "keep-it-simple": {
     title: "Ekranda daha az oyun? Basit tut",
     intro: "Bugün ve Bitti’den XP, görevler, lig, sandıklar ve sezonları gizleyebilirsin; kazandıklarını kaybetmezsin.",

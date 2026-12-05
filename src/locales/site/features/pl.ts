@@ -498,6 +498,18 @@ export const pl: FeaturesText = {
       body: "Rozmawiaj z klubem między treningami, podaj godzinę i miejsce na wspólny trening i zobacz, kto idzie. Każdy, kto idzie, dostaje przypomnienie godzinę wcześniej, a gdy potem opublikujesz trening, pojawisz się jako po treningu, z oznaczonymi znajomymi, z którymi ćwiczysz.",
       note: "Dla osób, które mają co najmniej 18 lat. Powiadomienia działają na Androidzie i iPhonie; aplikacja webowa pokazuje nowe wiadomości, gdy czat jest otwarty.",
     },
+    "chat-gifs": {
+      name: 'GIF-y na czacie',
+      body: 'Szukaj na Giphy i wyślij GIF na czacie z trenerem lub w czacie klubu. Każdy w wątku może wysłać; pojawiają się tylko GIF-y z kategorią G lub PG.',
+      note: 'Czat klubu jest dla osób 18+. Czat z trenerem działa dla powiązanych trenerów i klientów, w tym drużyn szkolnych.',
+    },
+    "coach-voice-messages": {
+      name: "Wiadomości głosowe na czacie z trenerem",
+      body: "Przytrzymaj mikrofon obok Wyślij, by nagrać krótką wiadomość głosową do trenera lub klienta, do minuty. Puść, by wysłać; stuknij odtwarzanie w wątku, by posłuchać. Czat klubu i drużyny na razie zostaje tekstem.",
+      proPart: "Bycie klientem jest darmowe; trenowanie klientów to Pro.",
+      note: "Potrzebny jest mikrofon. Klipy głosowe zostają między tobą a tym powiązanym trenerem lub klientem.",
+    },
+
     "campus-clubs": {
       name: "Pro dla liderów aktywnego klubu",
       body: "Prowadź klub, w którym 5 lub więcej członków, razem z Tobą, skończyło trening w ostatnich 14 dniach, a Pro jest dla Ciebie za darmo, dopóki tak zostaje.",

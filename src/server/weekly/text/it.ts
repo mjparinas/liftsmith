@@ -1214,6 +1214,30 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Quando l’obiettivo di questa settimana non è più raggiungibile, Oggi ti dice che la prossima settimana può ancora recuperarla.",
   },
+  "chat-gifs": {
+    title: 'Invia una GIF in chat',
+    intro: 'La chat con il coach e la chat del club hanno ora un cassetto GIF con Giphy, per reagire senza scrivere.',
+    points: [
+      'Nella chat con il coach, apri il pulsante sorriso e tocca GIF accanto a Emoji e Sticker.',
+      'Nella Chat di un club, tocca il pulsante immagine accanto al riquadro del messaggio.',
+      'Cerca o scegli una GIF di tendenza; un tocco la invia. Compaiono solo GIF classificate G o PG.',
+      'Chiunque nel thread può inviarne una — coach, clienti e membri del club.',
+    ],
+    dyk: 'Le GIF sono salvate come messaggio strutturato, non come link, così il filtro senza link della chat del club resta valido.',
+  },
+
+  "coach-voice-messages": {
+    title: "Invia un messaggio vocale al tuo coach",
+    intro: "La chat con il coach ora ha un microfono accanto a Invia: tieni premuto per registrare, rilascia per inviare, fino a un minuto.",
+    points: [
+      "Apri la chat con il coach o un cliente e tieni premuto il microfono.",
+      "Rilascia per inviare; tocca Annulla durante la registrazione per scartarla.",
+      "Tocca play su una bolla vocale per ascoltare. I clip restano tra voi due.",
+      "La chat del club e della squadra restano testo per ora.",
+    ],
+    dyk: "I clip vocali usano lo stesso archivio privato dei video di forma, mai un link pubblico.",
+  },
+
   "keep-it-simple": {
     title: "Meno gioco in schermo? Tienilo semplice",
     intro: "Puoi nascondere XP, missioni, lega, casse e stagioni da Oggi e Fatto senza perdere ciò che hai già guadagnato.",

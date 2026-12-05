@@ -12,11 +12,11 @@ export const SECURITY_HEADERS: { key: string; value: string }[] = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  // The web app uses the camera (rep counting), Web Bluetooth (heart rate) and the position (Find gyms near you, and
-  // the /gyms/ map of the closest gyms), and nothing else from this list.
+  // The web app uses the camera (rep counting), the microphone (coach voice messages), Web Bluetooth (heart rate) and
+  // the position (Find gyms near you, and the /gyms/ map of the closest gyms), and nothing else from this list.
   {
     key: "Permissions-Policy",
-    value: "camera=(self), bluetooth=(self), microphone=(), geolocation=(self), payment=(), usb=(), browsing-topics=()",
+    value: "camera=(self), bluetooth=(self), microphone=(self), geolocation=(self), payment=(), usb=(), browsing-topics=()",
   },
   { key: "Content-Security-Policy", value: CSP },
 ];

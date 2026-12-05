@@ -25,6 +25,7 @@ import * as callText from "./text/callText";
 import * as card from "./text/card";
 import * as category from "./text/category";
 import * as cause from "./text/cause";
+import * as chat from "./text/chat";
 import * as chk from "./text/chk";
 import * as cmty from "./text/cmty";
 import * as coach from "./text/coach";
@@ -187,6 +188,7 @@ export const es: Partial<Record<MessageKey, Message>> = {
   ...gen.es,
   ...category.es,
   ...cause.es,
+  ...chat.es,
   ...chk.es,
   ...coach.es,
   ...cmty.es,

@@ -46,11 +46,13 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.48.0",
+    version: "0.49.0",
     day: "2026-12-04",
     headline:
-      "Keep it simple hides XP, quests and seasons from Today and Done without losing progress; later sets adapt mid-workout; Just 1 lift on the streak reminder; Awards is easier to scan; and the 3D figure's view buttons and grips are fixed",
+      "Voice messages and GIFs in coach chat, Keep it simple for game chrome, later sets adapt mid-workout, Just 1 lift on the streak reminder, Awards is easier to scan, and the 3D figure's view buttons and grips are fixed",
     changes: [
+      { id: "coachVoice", kind: "new", icon: "mic" },
+      { id: "chatGifs", kind: "new", icon: "image" },
       { id: "keepItSimple", kind: "new", icon: "settings" },
       { id: "midWorkoutAdjust", kind: "new", icon: "sparkle" },
       { id: "oneLiftNotif", kind: "new", icon: "bell", gate: "native" },

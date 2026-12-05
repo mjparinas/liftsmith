@@ -444,6 +444,18 @@ export const de: FeaturesText = {
       body: "Schreib mit deinem Club zwischen den Trainings, schlag eine Zeit und einen Ort für ein gemeinsames Training vor und sieh, wer dabei ist. Alle, die dabei sind, bekommen eine Stunde vorher eine Erinnerung, und wer danach sein Training postet, steht als trainiert da, mit den Freunden markiert, die mittrainiert haben.",
       note: "Ab 18 Jahren. Mitteilungen gibt es auf Android und dem iPhone; die Web-App zeigt neue Nachrichten, solange der Chat offen ist.",
     },
+    "chat-gifs": {
+      name: 'GIFs im Chat',
+      body: 'Durchsuche Giphy und sende ein GIF im Coach-Chat oder Club-Chat. Jeder im Thread kann eines senden; es erscheinen nur GIFs mit Freigabe G oder PG.',
+      note: 'Club-Chat ist für Lifter ab 18. Coach-Chat funktioniert für verknüpfte Coaches und Klienten, auch Schulteams.',
+    },
+    "coach-voice-messages": {
+      name: "Sprachnachrichten im Coach-Chat",
+      body: "Halte das Mikro neben Senden, um eine kurze Sprachnachricht für deinen Coach oder Klienten aufzunehmen, bis zu einer Minute. Loslassen zum Senden; tippe Play im Thread zum Anhören. Club- und Team-Chat bleiben vorerst Text.",
+      proPart: "Klient zu sein ist kostenlos; Klienten zu coachen ist Pro.",
+      note: "Das Mikrofon wird gebraucht. Sprachclips bleiben zwischen dir und diesem verknüpften Coach oder Klienten.",
+    },
+
     "campus-clubs": {
       name: "Pro für aktive Club-Leitungen",
       body: "Leite einen Club, in dem 5 oder mehr Mitglieder, du eingeschlossen, in den letzten 14 Tagen je ein Training beendet haben, und Pro ist für dich kostenlos, solange das so bleibt.",
