@@ -1212,6 +1212,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Gdy cel tego tygodnia staje się nieosiągalny, ekran Dziś mówi, że przyszły tydzień wciąż może go odrobić.",
   },
+  "keep-it-simple": {
+    title: "Mniej gry na ekranie? Trzymaj prosto",
+    intro: "Możesz ukryć XP, misje, ligę, skrzynie i sezony na Dziś i Gotowe, nie tracąc tego, co już zdobyłeś.",
+    points: [
+      "Włącz Trzymaj prosto w Ustawienia › Wygląd.",
+      "Dziś i Gotowe pokazują cel tygodnia i serię; warstwa gry czeka w zakładce Nagrody.",
+      "Trening nadal zbiera XP, odznaki, skrzynie i punkty sezonu w tle.",
+      "Tryb oszczędny wyłącza tylko konfetti i ruch. Sezony zależą od Trzymaj prosto.",
+    ],
+    dyk: "Przyjaciele to osobny wybór: wyjdź z Przyjaciół lub wycisz kogoś, jeśli chcesz mniej społecznej rywalizacji.",
+  },
   "mid-workout-adjust": {
     title: "Kolejne serie uczą się z wcześniejszych",
     intro: "W tym samym treningu kolejne serie ćwiczenia dostosowują się do tego, jak poszły te, które właśnie zapisałeś.",

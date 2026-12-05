@@ -95,8 +95,8 @@ export const fr: FeaturesText = {
       proPart: "Sans Pro, vous avez une séance adaptative par semaine en plus de votre programme gratuit ; Pro planifie chaque jour.",
     },
     "mid-workout-adjust": {
-      name: 'Des séries qui s’adaptent en plein entraînement',
-      body: 'Les séries suivantes du même exercice — et le prochain — s’ajustent selon comment va cette séance : un cran plus léger après un gros raté ou un effort dur, une rep ou plus de charge quand il en restait, toujours avec un court pourquoi sous la cible. Pas de tap en plus pendant une série.',
+      name: "Des séries qui s’adaptent en plein entraînement",
+      body: "Les séries suivantes du même exercice — et le prochain — s’ajustent selon comment va cette séance : un cran plus léger après un gros raté ou un effort dur, une rep ou plus de charge quand il en restait, toujours avec un court pourquoi sous la cible. Pas de tap en plus pendant une série.",
     },
     "auto-supersets": {
       name: "Supersets automatiques",
@@ -756,6 +756,10 @@ export const fr: FeaturesText = {
     lean: {
       name: "Mode sobre, sons et vibrations",
       body: "Coupez les animations et les confettis, les sons ou les vibrations, chacun avec un interrupteur.",
+    },
+    "keep-it-simple": {
+      name: "Garder simple",
+      body: "Un interrupteur dans Réglages › Apparence masque XP, quêtes, ligue, caisses, saisons et étoiles de maîtrise sur Aujourd’hui, Terminé et l’écran d’entraînement. L’entraînement continue de les gagner en arrière-plan, et Récompenses reste dans la barre. Le mode sobre ne coupe que confettis et mouvement ; les saisons dépendent de cet interrupteur principal.",
     },
     "lite-demos": {
       name: "Économie de batterie pour les figures 3D",

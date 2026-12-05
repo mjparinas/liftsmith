@@ -94,8 +94,8 @@ export const de: FeaturesText = {
       proPart: "Ohne Pro bekommst du ein adaptives Training pro Woche neben deinem kostenlosen Programm; Pro plant jeden Tag.",
     },
     "mid-workout-adjust": {
-      name: 'Sätze, die sich mitten im Training anpassen',
-      body: 'Spätere Sätze derselben Übung — und die nächste — passen sich daran an, wie diese Einheit läuft: eine Stufe leichter nach einem klaren Verfehlen oder hartem Effort, eine Wdh. oder mehr Gewicht wenn noch Luft war, immer mit kurzem Warum unter dem Ziel. Kein Extra-Tipp während eines Satzes.',
+      name: "Sätze, die sich mitten im Training anpassen",
+      body: "Spätere Sätze derselben Übung — und die nächste — passen sich daran an, wie diese Einheit läuft: eine Stufe leichter nach einem klaren Verfehlen oder hartem Effort, eine Wdh. oder mehr Gewicht wenn noch Luft war, immer mit kurzem Warum unter dem Ziel. Kein Extra-Tipp während eines Satzes.",
     },
     "auto-supersets": {
       name: "Automatische Supersätze",
@@ -755,6 +755,10 @@ export const de: FeaturesText = {
     lean: {
       name: "Schlichter Modus, Töne und Vibration",
       body: "Schalte Animationen und Konfetti, Töne oder Vibration ab, jeweils mit einem Schalter.",
+    },
+    "keep-it-simple": {
+      name: "Einfach halten",
+      body: "Ein Schalter unter Einstellungen › Erscheinungsbild blendet XP, Quests, Liga, Kisten, Saisons und Meisterschaftssterne auf Heute, Fertig und dem Trainingsbildschirm aus. Dein Training sammelt sie weiter im Hintergrund, und Auszeichnungen bleibt in der Leiste. Schlank-Modus schaltet nur Konfetti und Bewegung aus; Trainingssaisons gehören zu diesem Hauptschalter.",
     },
     "lite-demos": {
       name: "Akkusparen bei 3D-Figuren",

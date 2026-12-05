@@ -90,8 +90,8 @@ export const es: FeaturesText = {
       proPart: "Sin Pro tienes un entrenamiento adaptativo a la semana junto a tu programa gratuito; Pro planifica todos los días.",
     },
     "mid-workout-adjust": {
-      name: 'Series que se adaptan a mitad del entrenamiento',
-      body: 'Las series siguientes del mismo ejercicio — y el siguiente — se ajustan según cómo va esta sesión: un escalón más ligero tras un fallo duro o un esfuerzo duro, una repetición o más peso si te sobró, siempre con un porqué breve bajo el objetivo. Sin toques de más durante la serie.',
+      name: "Series que se adaptan a mitad del entrenamiento",
+      body: "Las series siguientes del mismo ejercicio — y el siguiente — se ajustan según cómo va esta sesión: un escalón más ligero tras un fallo duro o un esfuerzo duro, una repetición o más peso si te sobró, siempre con un porqué breve bajo el objetivo. Sin toques de más durante la serie.",
     },
     "auto-supersets": {
       name: "Superseries automáticas",
@@ -751,6 +751,10 @@ export const es: FeaturesText = {
     lean: {
       name: "Modo ligero, sonidos y vibración",
       body: "Desactiva animaciones y confeti, sonidos o vibración, cada uno con un interruptor.",
+    },
+    "keep-it-simple": {
+      name: "Mantenerlo simple",
+      body: "Un interruptor en Ajustes › Aspecto oculta XP, misiones, la liga, cofres, temporadas y estrellas de dominio en Hoy, Listo y la pantalla de entrenamiento. Tu entrenamiento sigue sumándolos en segundo plano, y Premios sigue en la barra. El modo sobrio solo apaga confeti y movimiento; las temporadas quedan bajo este interruptor principal.",
     },
     "lite-demos": {
       name: "Ahorro de batería en las figuras 3D",

@@ -1214,6 +1214,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Quando l’obiettivo di questa settimana non è più raggiungibile, Oggi ti dice che la prossima settimana può ancora recuperarla.",
   },
+  "keep-it-simple": {
+    title: "Meno gioco in schermo? Tienilo semplice",
+    intro: "Puoi nascondere XP, missioni, lega, casse e stagioni da Oggi e Fatto senza perdere ciò che hai già guadagnato.",
+    points: [
+      "Attiva Tienilo semplice in Impostazioni › Aspetto.",
+      "Oggi e Fatto mostrano l’obiettivo settimanale e la serie; il livello gioco aspetta nella scheda Premi.",
+      "L’allenamento continua a guadagnare XP, badge, casse e punti stagione in sottofondo.",
+      "La modalità essenziale spegne solo coriandoli e movimento. Le stagioni dipendono da Tienilo semplice.",
+    ],
+    dyk: "Amici resta una scelta a parte: esci da Amici o silenzia qualcuno se vuoi meno competizione sociale.",
+  },
   "mid-workout-adjust": {
     title: "Le serie successive imparano dalle precedenti",
     intro: "Nello stesso allenamento, le serie successive di un esercizio si adeguano a come sono andate quelle che hai appena registrato.",
