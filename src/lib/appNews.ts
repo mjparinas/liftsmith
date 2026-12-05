@@ -46,7 +46,7 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.54.2",
+    version: "0.54.3",
     day: "2026-12-08",
     headline: "Friendlier empty and offline screens, an Up late greeting, and a little more feel around the edges",
     changes: [
