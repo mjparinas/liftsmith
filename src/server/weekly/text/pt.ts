@@ -1216,15 +1216,15 @@ export const emails: Record<string, Words> = {
     dyk: "Quando a meta desta semana fica fora de alcance, Hoje avisa que a próxima semana ainda pode recuperá-la.",
   },
   "chat-gifs": {
-    title: 'Envie um GIF no chat',
-    intro: 'O chat com o coach e o chat do clube agora têm uma bandeja de GIFs com Giphy, para reagir sem escrever.',
+    title: "Envie um GIF no chat",
+    intro: "O chat com o coach e o chat do clube agora têm uma bandeja de GIFs com Giphy, para reagir sem escrever.",
     points: [
-      'No chat com o coach, abra o botão de sorriso e toque em GIFs ao lado de Emoji e Figurinhas.',
-      'No Chat de um clube, toque no botão de imagem ao lado da caixa de mensagem.',
-      'Pesquise ou escolha um GIF em alta; um toque envia. Só aparecem GIFs classificados G ou PG.',
-      'Quem estiver no fio pode enviar — coaches, clientes e membros do clube.',
+      "No chat com o coach, abra o botão de sorriso e toque em GIFs ao lado de Emoji e Figurinhas.",
+      "No Chat de um clube, toque no botão de imagem ao lado da caixa de mensagem.",
+      "Pesquise ou escolha um GIF em alta; um toque envia. Só aparecem GIFs classificados G ou PG.",
+      "Quem estiver no fio pode enviar — coaches, clientes e membros do clube.",
     ],
-    dyk: 'Os GIFs são guardados como mensagem estruturada, não como link, por isso o filtro sem links do chat do clube continua a valer.',
+    dyk: "Os GIFs são guardados como mensagem estruturada, não como link, por isso o filtro sem links do chat do clube continua a valer.",
   },
 
   "coach-voice-messages": {

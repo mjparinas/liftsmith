@@ -14,7 +14,6 @@ import { forgetAll } from "./connect";
 import { batch, query, rateLimit, run } from "./db";
 import { earnedDeletes } from "./earnedPro";
 import { dropVideosOf } from "./formVideos";
-import { dropVoicesOf } from "./voiceMessages";
 import { claimDeletes } from "./gymClaims";
 import { classDeletes } from "./gymClasses";
 import { gymDeletes } from "./gymDirectory";
@@ -32,6 +31,7 @@ import { socialDeletes } from "./social";
 import { forgetStripe } from "./stripe";
 import { teamDeletes } from "./teams";
 import { sessionDeletes } from "./teamSessions";
+import { dropVoicesOf } from "./voiceMessages";
 
 export const SESSION_MS = 365 * 86_400_000;
 /** How often use pushes the expiry forward again (sliding renewal on every platform: web, Android and iOS). */

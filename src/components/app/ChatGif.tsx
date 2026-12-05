@@ -5,8 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { searchGifs } from "@/lib/chatGifs";
-import type { ChatGif, GifPick } from "@/lib/gifs";
-import { GIF_LIMITS } from "@/lib/gifs";
+import { GIF_LIMITS, type ChatGif, type GifPick } from "@/lib/gifs";
 import { t } from "@/lib/i18n";
 import { haptic, sound } from "@/lib/juice";
 
@@ -20,6 +19,7 @@ export function GifBubble({ gif, size = 200 }: { gif: ChatGif; size?: number }) 
   const w = Math.round(gif.w * scale);
   const h = Math.round(gif.h * scale);
   return (
+    // eslint-disable-next-line @next/next/no-img-element -- Giphy CDN; static export has no image optimizer
     <img
       src={gif.url}
       alt={gif.title || t("chat.gif")}
@@ -35,22 +35,14 @@ export function GifBubble({ gif, size = 200 }: { gif: ChatGif; size?: number }) 
 }
 
 /** Search + trending grid. A tap sends; busy disables further taps. */
-export function GifTray({
-  compact,
-  busy,
-  onPick,
-}: {
-  compact?: boolean;
-  busy: boolean;
-  onPick: (id: string) => void;
-}) {
+export function GifTray({ compact, busy, onPick }: { compact?: boolean; busy: boolean; onPick: (id: string) => void }) {
   const [q, setQ] = useState("");
   const [gifs, setGifs] = useState<GifPick[] | null>(null);
   const [off, setOff] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const want = useRef(q);
+  const want = useRef("");
 
   const load = (query: string) => {
     want.current = query;
@@ -72,13 +64,27 @@ export function GifTray({
       });
   };
 
+  // First open: trending. Fetch in the effect body so setState only runs from the promise (react-hooks/set-state-in-effect).
   useEffect(() => {
-    load("");
+    let alive = true;
+    searchGifs("")
+      .then((r) => {
+        if (!alive) return;
+        setGifs(r.gifs);
+        setOff(!!r.off);
+      })
+      .catch(() => {
+        if (!alive) return;
+        setGifs([]);
+        setErr(t("chat.gifFailed"));
+      })
+      .finally(() => {
+        if (alive) setLoading(false);
+      });
     return () => {
+      alive = false;
       if (timer.current) clearTimeout(timer.current);
     };
-    // First open: trending.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const onSearch = (v: string) => {
@@ -132,14 +138,8 @@ export function GifTray({
               className="press relative aspect-square overflow-hidden rounded-xl bg-raised disabled:opacity-60"
               aria-label={t("chat.sendGif", { title: g.title || t("chat.gif") })}
             >
-              <img
-                src={g.preview}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                referrerPolicy="no-referrer"
-                className="size-full object-cover"
-              />
+              {/* eslint-disable-next-line @next/next/no-img-element -- Giphy CDN preview; static export has no image optimizer */}
+              <img src={g.preview} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="size-full object-cover" />
             </button>
           ))}
         </div>

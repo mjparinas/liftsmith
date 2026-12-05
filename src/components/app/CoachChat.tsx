@@ -34,15 +34,7 @@ import {
   type Thread,
 } from "@/lib/trainer";
 import { isVisible, onVisibility } from "@/lib/visibility";
-import {
-  loadVoiceSend,
-  openVoiceUrl,
-  sendVoice,
-  VOICE_MAX,
-  voiceProblem,
-  voiceRecorderType,
-  voiceStamp,
-} from "@/lib/voiceMessage";
+import { loadVoiceSend, openVoiceUrl, sendVoice, VOICE_MAX, voiceProblem, voiceRecorderType, voiceStamp } from "@/lib/voiceMessage";
 
 import { GifBubble, GifTray } from "./ChatGif";
 import { presenceText, StatusDot } from "./ChatStatus";
@@ -604,14 +596,8 @@ export function ChatThread({ id, mode = "screen" }: { id: string; mode?: ChatMod
         {recording && (
           <div className="mb-2 flex items-center gap-2 rounded-2xl bg-bad/10 px-3 py-2 text-sm text-ink" role="status">
             <span className="size-2 shrink-0 rounded-full bg-bad" aria-hidden />
-            <span className="min-w-0 flex-1 tabular-nums">
-              {t("chat.voiceRecording", { time: voiceStamp(recSecs) })}
-            </span>
-            <button
-              type="button"
-              className="press shrink-0 text-sm font-medium text-accent"
-              onClick={() => endRec(true)}
-            >
+            <span className="min-w-0 flex-1 tabular-nums">{t("chat.voiceRecording", { time: voiceStamp(recSecs) })}</span>
+            <button type="button" className="press shrink-0 text-sm font-medium text-accent" onClick={() => endRec(true)}>
               {t("chat.voiceCancel")}
             </button>
           </div>
@@ -635,12 +621,7 @@ export function ChatThread({ id, mode = "screen" }: { id: string; mode?: ChatMod
               placeholder={them === "coach" ? t("trn.messageNamed", { name: who }) : t("trn.chatLabel")}
               className="max-h-40 min-h-11 min-w-0 flex-1 resize-none bg-transparent py-2.5 leading-6 focus-visible:shadow-none! focus-visible:outline-none!"
             />
-            <TrayButton
-              icon="smile"
-              label={t("chat.emojiStickersGifs")}
-              on={!!tray}
-              onClick={() => setTray(tray ? null : "emoji")}
-            />
+            <TrayButton icon="smile" label={t("chat.emojiStickersGifs")} on={!!tray} onClick={() => setTray(tray ? null : "emoji")} />
           </div>
           {voiceOk && (
             <button
@@ -665,7 +646,13 @@ export function ChatThread({ id, mode = "screen" }: { id: string; mode?: ChatMod
               <Icon name="mic" size={22} />
             </button>
           )}
-          <Button submit disabled={busy || recording || !text.trim()} label={t("trn.send")} icon="send" className="size-11 shrink-0 !rounded-full !px-0">
+          <Button
+            submit
+            disabled={busy || recording || !text.trim()}
+            label={t("trn.send")}
+            icon="send"
+            className="size-11 shrink-0 !rounded-full !px-0"
+          >
             {null}
           </Button>
         </div>
@@ -680,13 +667,6 @@ function VoiceBubble({ id, secs, mine }: { id: string; secs: number; mine: boole
   const [loading, setLoading] = useState(false);
   const audio = useRef<HTMLAudioElement | null>(null);
   const url = useRef<string | null>(null);
-  useEffect(
-    () => () => {
-      audio.current?.pause();
-      audio.current = null;
-    },
-    [],
-  );
   const toggle = async () => {
     if (playing && audio.current) {
       audio.current.pause();
@@ -696,10 +676,13 @@ function VoiceBubble({ id, secs, mine }: { id: string; secs: number; mine: boole
     setLoading(true);
     try {
       if (!url.current) url.current = (await openVoiceUrl(id)).url;
-      const a = audio.current ?? new Audio(url.current);
-      audio.current = a;
-      a.onended = () => setPlaying(false);
-      a.onpause = () => setPlaying(false);
+      let a = audio.current;
+      if (!a) {
+        a = new Audio(url.current);
+        a.addEventListener("ended", () => setPlaying(false));
+        a.addEventListener("pause", () => setPlaying(false));
+        audio.current = a;
+      }
       await a.play();
       setPlaying(true);
       haptic("select");

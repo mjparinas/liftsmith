@@ -30,9 +30,9 @@ export const en = {
   "wn.c.demoGrips.title": "Grips in the 3D figure",
   "wn.c.demoGrips.body":
     "Dumbbells and kettlebells in the how-to figure now sit the way you hold them: palms in on rows and hammer curls, overhand on rear delt flys, thumbs up on T raises. The machine lying leg curl and the band chest press show the right setup.",
-  "wn.c.chatGifs.title": 'GIFs in chat',
+  "wn.c.chatGifs.title": "GIFs in chat",
   "wn.c.chatGifs.body":
-    'Send a Giphy GIF in coach chat or club chat. Search or pick a trending one; only G and PG show up. Anyone in the thread can send.',
+    "Send a Giphy GIF in coach chat or club chat. Search or pick a trending one; only G and PG show up. Anyone in the thread can send.",
   "wn.c.oneLiftNotif.title": "Just 1 lift on the reminder",
   "wn.c.oneLiftNotif.body":
     "When your week or streak is at risk, or you're coming back after a week off, the reminder has a Just 1 lift button. One tap opens a short one-lift workout, and you can keep going once you're warmed up.",
@@ -307,9 +307,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "Agarres en la figura 3D",
   "wn.c.demoGrips.body":
     "Las mancuernas y pesas rusas de la figura ahora se ven como las sujetas: palmas hacia dentro en remos y curls martillo, agarre prono en aperturas posteriores, pulgares arriba en elevaciones en T. El curl femoral tumbado en máquina y el press de pecho con banda muestran la posición correcta.",
-  "wn.c.chatGifs.title": 'GIFs en el chat',
+  "wn.c.chatGifs.title": "GIFs en el chat",
   "wn.c.chatGifs.body":
-    'Envía un GIF de Giphy en el chat con el entrenador o en el del club. Busca o elige uno en tendencia; solo aparecen G y PG. Cualquiera en el hilo puede enviar.',
+    "Envía un GIF de Giphy en el chat con el entrenador o en el del club. Busca o elige uno en tendencia; solo aparecen G y PG. Cualquiera en el hilo puede enviar.",
   "wn.c.oneLiftNotif.title": "Solo 1 ejercicio en el recordatorio",
   "wn.c.oneLiftNotif.body":
     "Si tu semana o tu racha están en riesgo, o vuelves tras una semana sin entrenar, el recordatorio trae el botón Solo 1 ejercicio. Un toque abre un entrenamiento corto de un ejercicio, y puedes seguir cuando entres en calor.",
@@ -593,9 +593,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "Prises de la figure 3D",
   "wn.c.demoGrips.body":
     "Les haltères et kettlebells de la figure sont maintenant tenus comme vous les tenez : paumes vers l'intérieur pour les rowings et curls marteau, prise en pronation pour les oiseaux, pouces vers le haut pour les élévations en T. Le leg curl allongé à la machine et le développé couché à l'élastique montrent la bonne installation.",
-  "wn.c.chatGifs.title": 'GIF dans le chat',
+  "wn.c.chatGifs.title": "GIF dans le chat",
   "wn.c.chatGifs.body":
-    'Envoyez un GIF Giphy dans le chat coach ou le chat du club. Cherchez ou choisissez un GIF tendance ; seuls G et PG apparaissent. Toute personne du fil peut en envoyer.',
+    "Envoyez un GIF Giphy dans le chat coach ou le chat du club. Cherchez ou choisissez un GIF tendance ; seuls G et PG apparaissent. Toute personne du fil peut en envoyer.",
   "wn.c.oneLiftNotif.title": "Juste 1 exercice dans le rappel",
   "wn.c.oneLiftNotif.body":
     "Quand ta semaine ou ta série est en jeu, ou que tu reviens après une semaine sans t'entraîner, le rappel a un bouton Juste 1 exercice. Un toucher ouvre une courte séance d'un exercice, et tu peux continuer une fois échauffé.",
@@ -883,9 +883,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "Griffe der 3D-Figur",
   "wn.c.demoGrips.body":
     "Kurzhanteln und Kettlebells in der Figur liegen jetzt so in der Hand wie bei dir: Handflächen nach innen bei Rudern und Hammercurls, Obergriff bei Reverse Flys, Daumen nach oben bei T-Raises. Beinbeuger liegend an der Maschine und Bankdrücken mit Band zeigen den richtigen Aufbau.",
-  "wn.c.chatGifs.title": 'GIFs im Chat',
+  "wn.c.chatGifs.title": "GIFs im Chat",
   "wn.c.chatGifs.body":
-    'Sende ein Giphy-GIF im Coach-Chat oder Club-Chat. Suche oder wähle ein Trend-GIF; nur G und PG erscheinen. Jeder im Thread kann senden.',
+    "Sende ein Giphy-GIF im Coach-Chat oder Club-Chat. Suche oder wähle ein Trend-GIF; nur G und PG erscheinen. Jeder im Thread kann senden.",
   "wn.c.oneLiftNotif.title": "Nur 1 Übung direkt in der Erinnerung",
   "wn.c.oneLiftNotif.body":
     "Wenn deine Woche oder deine Serie auf der Kippe steht oder du nach einer Woche Pause zurückkommst, hat die Erinnerung eine Taste Nur 1 Übung. Ein Tippen öffnet ein kurzes Training mit einer Übung, und aufgewärmt kannst du weitermachen.",
@@ -1168,9 +1168,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "Prese della figura 3D",
   "wn.c.demoGrips.body":
     "Manubri e kettlebell nella figura ora sono impugnati come li tieni tu: palmi verso l'interno nei rematori e negli hammer curl, presa prona nelle alzate posteriori, pollici in su nelle T raise. Il leg curl sdraiato alla macchina e la distensione al petto con elastico mostrano la posizione giusta.",
-  "wn.c.chatGifs.title": 'GIF in chat',
+  "wn.c.chatGifs.title": "GIF in chat",
   "wn.c.chatGifs.body":
-    'Invia una GIF di Giphy nella chat con il coach o del club. Cerca o scegli una di tendenza; compaiono solo G e PG. Chiunque nel thread può inviare.',
+    "Invia una GIF di Giphy nella chat con il coach o del club. Cerca o scegli una di tendenza; compaiono solo G e PG. Chiunque nel thread può inviare.",
   "wn.c.oneLiftNotif.title": "Solo 1 esercizio nel promemoria",
   "wn.c.oneLiftNotif.body":
     "Quando la settimana o la serie è a rischio, o torni dopo una settimana di pausa, il promemoria ha il pulsante Solo 1 esercizio. Un tocco apre un breve allenamento con un esercizio, e una volta caldo puoi continuare.",
@@ -1454,9 +1454,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "3Dフィギュアの握り方",
   "wn.c.demoGrips.body":
     "フィギュアのダンベルとケトルベルが実際の握り方どおりになりました。ロウとハンマーカールは手のひらを内向き、リアデルトフライは順手、Tレイズは親指を上に。マシンのライイングレッグカールとバンドチェストプレスも正しいセットアップで表示されます。",
-  "wn.c.chatGifs.title": 'チャットのGIF',
+  "wn.c.chatGifs.title": "チャットのGIF",
   "wn.c.chatGifs.body":
-    'コーチチャットやクラブチャットでGiphyのGIFを送れます。検索するかトレンドから選べます。表示はGとPGのみ。スレッドにいる人なら誰でも送れます。',
+    "コーチチャットやクラブチャットでGiphyのGIFを送れます。検索するかトレンドから選べます。表示はGとPGのみ。スレッドにいる人なら誰でも送れます。",
   "wn.c.oneLiftNotif.title": "リマインダーから1種目だけ",
   "wn.c.oneLiftNotif.body":
     "今週の目標や連続記録が危ないときや、1週間ぶりに戻るとき、リマインダーに「1種目だけ」ボタンが付きます。タップすると1種目の短いワークアウトが始まり、体が温まったら続けられます。",
@@ -1728,9 +1728,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "Pegadas da figura 3D",
   "wn.c.demoGrips.body":
     "Halteres e kettlebells na figura agora ficam do jeito que você segura: palmas para dentro nas remadas e roscas martelo, pegada pronada no crucifixo inverso, polegares para cima na elevação em T. A mesa flexora na máquina e o supino com elástico mostram a posição certa.",
-  "wn.c.chatGifs.title": 'GIFs no chat',
+  "wn.c.chatGifs.title": "GIFs no chat",
   "wn.c.chatGifs.body":
-    'Envie um GIF do Giphy no chat com o coach ou no do clube. Pesquise ou escolha um em alta; só aparecem G e PG. Quem estiver no fio pode enviar.',
+    "Envie um GIF do Giphy no chat com o coach ou no do clube. Pesquise ou escolha um em alta; só aparecem G e PG. Quem estiver no fio pode enviar.",
   "wn.c.oneLiftNotif.title": "Só 1 exercício no lembrete",
   "wn.c.oneLiftNotif.body":
     "Quando sua semana ou sequência está em risco, ou você volta depois de uma semana parado, o lembrete traz o botão Só 1 exercício. Um toque abre um treino curto de um exercício, e dá para continuar depois de aquecer.",
@@ -2007,9 +2007,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "3D 피규어의 그립",
   "wn.c.demoGrips.body":
     "피규어의 덤벨과 케틀벨이 실제로 잡는 방식대로 보입니다. 로우와 해머 컬은 손바닥이 안쪽, 리어 델트 플라이는 오버핸드, T 레이즈는 엄지가 위로. 머신 라잉 레그 컬과 밴드 체스트 프레스도 올바른 자세로 보입니다.",
-  "wn.c.chatGifs.title": '채팅 GIF',
+  "wn.c.chatGifs.title": "채팅 GIF",
   "wn.c.chatGifs.body":
-    '코치 채팅이나 클럽 채팅에서 Giphy GIF를 보내세요. 검색하거나 트렌드를 고르면 되고, G와 PG만 표시됩니다. 스레드에 있는 누구나 보낼 수 있습니다.',
+    "코치 채팅이나 클럽 채팅에서 Giphy GIF를 보내세요. 검색하거나 트렌드를 고르면 되고, G와 PG만 표시됩니다. 스레드에 있는 누구나 보낼 수 있습니다.",
   "wn.c.oneLiftNotif.title": "리마인더에서 바로 딱 1종목만",
   "wn.c.oneLiftNotif.body":
     "이번 주 목표나 연속 기록이 위태롭거나 일주일 쉬고 돌아올 때, 리마인더에 딱 1종목만 버튼이 붙습니다. 한 번 탭하면 한 종목짜리 짧은 운동이 시작되고, 몸이 풀리면 이어서 할 수 있어요.",
@@ -2273,9 +2273,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "Chwyty postaci 3D",
   "wn.c.demoGrips.body":
     "Hantle i kettlebelle w postaci są teraz trzymane tak jak przez ciebie: dłonie do środka przy wiosłowaniu i uginaniu młotkowym, nachwyt przy odwrotnych rozpiętkach, kciuki w górę przy unoszeniu w T. Uginanie nóg leżąc na maszynie i wyciskanie z gumą pokazują właściwe ustawienie.",
-  "wn.c.chatGifs.title": 'GIF-y na czacie',
+  "wn.c.chatGifs.title": "GIF-y na czacie",
   "wn.c.chatGifs.body":
-    'Wyślij GIF z Giphy na czacie z trenerem lub w czacie klubu. Szukaj lub wybierz popularny; pojawiają się tylko G i PG. Każdy w wątku może wysłać.',
+    "Wyślij GIF z Giphy na czacie z trenerem lub w czacie klubu. Szukaj lub wybierz popularny; pojawiają się tylko G i PG. Każdy w wątku może wysłać.",
   "wn.c.oneLiftNotif.title": "Tylko 1 ćwiczenie w przypomnieniu",
   "wn.c.oneLiftNotif.body":
     "Gdy tydzień albo seria są zagrożone lub wracasz po tygodniu przerwy, przypomnienie ma przycisk Tylko 1 ćwiczenie. Jedno dotknięcie otwiera krótki trening z jednym ćwiczeniem, a po rozgrzewce możesz iść dalej.",

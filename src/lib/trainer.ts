@@ -22,6 +22,7 @@ import { dayKey as calendarDay } from "./dashboard";
 import { derive, weekOf, type Pr, type SessionSummary } from "./derive";
 import { EXERCISE_BY_ID } from "./exercises";
 import { targetFor, trainedDays } from "./foodTargets";
+import type { ChatGif } from "./gifs";
 import { t, tFor } from "./i18n";
 import { injuries, PART_LABEL } from "./injury";
 import { stalls, type Stall } from "./insights";
@@ -34,7 +35,6 @@ import { areaInjuries, phaseCheck, phaseTo, sessionPhase, type PhaseCheck } from
 import { decodeRoutine } from "./routineShare";
 import { pickCell, scheduleRoutineId } from "./scheduleDays";
 import { APP_PATH, SITE_URL } from "./site";
-import type { ChatGif } from "./gifs";
 import type { StickerId } from "./stickers";
 import {
   BODY_PARTS,

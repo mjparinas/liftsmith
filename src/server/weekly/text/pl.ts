@@ -1213,15 +1213,15 @@ export const emails: Record<string, Words> = {
     dyk: "Gdy cel tego tygodnia staje się nieosiągalny, ekran Dziś mówi, że przyszły tydzień wciąż może go odrobić.",
   },
   "chat-gifs": {
-    title: 'Wyślij GIF na czacie',
-    intro: 'Czat z trenerem i czat klubu mają teraz tacę GIF-ów z Giphy, żeby reagować bez pisania.',
+    title: "Wyślij GIF na czacie",
+    intro: "Czat z trenerem i czat klubu mają teraz tacę GIF-ów z Giphy, żeby reagować bez pisania.",
     points: [
-      'Na czacie z trenerem otwórz przycisk uśmiechu i stuknij GIF-y obok Emoji i Naklejek.',
-      'Na czacie klubu stuknij przycisk obrazu obok pola wiadomości.',
-      'Szukaj lub wybierz popularny GIF; jedno stuknięcie wysyła. Pojawiają się tylko GIF-y G lub PG.',
-      'Każdy w wątku może wysłać — trenerzy, klienci i członkowie klubu.',
+      "Na czacie z trenerem otwórz przycisk uśmiechu i stuknij GIF-y obok Emoji i Naklejek.",
+      "Na czacie klubu stuknij przycisk obrazu obok pola wiadomości.",
+      "Szukaj lub wybierz popularny GIF; jedno stuknięcie wysyła. Pojawiają się tylko GIF-y G lub PG.",
+      "Każdy w wątku może wysłać — trenerzy, klienci i członkowie klubu.",
     ],
-    dyk: 'GIF-y są zapisane jako ustrukturyzowana wiadomość, nie jako link, więc filtr bez linków na czacie klubu nadal działa.',
+    dyk: "GIF-y są zapisane jako ustrukturyzowana wiadomość, nie jako link, więc filtr bez linków na czacie klubu nadal działa.",
   },
 
   "coach-voice-messages": {
