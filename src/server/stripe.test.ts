@@ -31,9 +31,11 @@ const CFG: StripeConfig = {
   secret: "sk_test_example",
   webhook: "whsec_example",
   prices: { monthly: "price_m", annual: "price_a" },
+  lifetimePrice: null,
   coachPrices: { coach: { monthly: "price_cm", annual: "price_ca" } },
   live: true,
 };
+const CFG_LIFE: StripeConfig = { ...CFG, lifetimePrice: "price_life" };
 
 const sub = (over: Record<string, unknown> = {}) => ({
   id: "sub_1",
@@ -324,6 +326,103 @@ describe("Trials and checkout", () => {
       { plan: "annual", amount: 3999, currency: "USD" },
       { plan: "monthly", amount: 699, currency: "USD" },
     ]);
+  });
+
+  it("lists lifetime after the subscriptions when the one-time price is set", async () => {
+    expect(stripeConfig({
+      STRIPE_SECRET_KEY: "sk_test_x",
+      STRIPE_WEBHOOK_SECRET: "whsec_x",
+      STRIPE_PRICE_MONTHLY: "price_m",
+      STRIPE_PRICE_ANNUAL: "price_a",
+      STRIPE_PRICE_LIFETIME: "price_life",
+    })?.lifetimePrice).toBe("price_life");
+    const { f } = fakeStripe({
+      "/prices/price_a": { unit_amount: 3999, currency: "usd", active: true },
+      "/prices/price_m": { unit_amount: 699, currency: "usd", active: true },
+      "/prices/price_life": { unit_amount: 12999, currency: "usd", active: true },
+    });
+    expect(await webPrices(CFG_LIFE, NOW, f)).toEqual([
+      { plan: "annual", amount: 3999, currency: "USD" },
+      { plan: "monthly", amount: 699, currency: "USD" },
+      { plan: "lifetime", amount: 12999, currency: "USD" },
+    ]);
+  });
+
+  it("opens a one-time Checkout for lifetime with no trial, and grants Pro from the webhook", async () => {
+    const { f, calls } = fakeStripe({
+      "/customers": { id: "cus_life" },
+      "/checkout/sessions": { url: "https://checkout.stripe.com/c/pay/cs_life" },
+      "/subscriptions/sub_1/cancel": { id: "sub_1", status: "canceled" },
+    });
+    const url = await checkoutUrl(
+      CFG_LIFE,
+      { accountId: "acct-life", email: "life@example.com", plan: "lifetime", installId: "install-life-1", code: null, trialDays: 14 },
+      f,
+    );
+    expect(url).toContain("cs_life");
+    const s = calls[1]!.body;
+    expect(s.get("mode")).toBe("payment");
+    expect(s.get("line_items[0][price]")).toBe("price_life");
+    expect(s.get("subscription_data[trial_period_days]")).toBeNull();
+    expect(s.get("metadata[plan]")).toBe("lifetime");
+
+    await storeStripeEvent(
+      ev("customer.subscription.created", sub({ status: "active", trial_end: null, customer: "cus_life" })),
+      CFG_LIFE,
+      NOW,
+      f,
+    );
+    await storeStripeEvent(
+      ev("checkout.session.completed", {
+        id: "cs_life",
+        mode: "payment",
+        payment_status: "paid",
+        customer: "cus_life",
+        amount_total: 12999,
+        currency: "usd",
+        metadata: { account_id: "acct-1", install_id: "install-aaaa-1", plan: "lifetime", creator_code: "" },
+        client_reference_id: "acct-1",
+      }),
+      CFG_LIFE,
+      NOW + 1000,
+      f,
+    );
+    expect(await accessFor("acct-1", null, NOW + 1000)).toMatchObject({ pro: true, via: "lifetime", sub: null });
+    expect((await query("SELECT status FROM stripe_subscriptions"))[0]).toEqual({ status: "canceled" });
+    expect((await query("SELECT kind, plan FROM subscription_events WHERE kind = 'purchase' ORDER BY at DESC LIMIT 1"))[0]).toMatchObject({
+      kind: "purchase",
+      plan: "lifetime",
+    });
+  });
+
+  it("revokes a paid lifetime grant on a full one-time refund, not on a subscription refund", async () => {
+    await storeStripeEvent(
+      ev("checkout.session.completed", {
+        id: "cs_ref",
+        mode: "payment",
+        payment_status: "paid",
+        customer: "cus_1",
+        amount_total: 12999,
+        currency: "usd",
+        metadata: { account_id: "acct-1", plan: "lifetime" },
+        client_reference_id: "acct-1",
+      }),
+      { ...CFG_LIFE, secret: undefined },
+      NOW,
+    );
+    expect((await accessFor("acct-1", null, NOW)).via).toBe("lifetime");
+    await storeStripeEvent(
+      ev("charge.refunded", { id: "ch_sub", customer: "cus_1", amount: 3999, amount_refunded: 3999, currency: "usd", invoice: "in_1" }),
+      CFG_LIFE,
+      NOW + 1000,
+    );
+    expect((await accessFor("acct-1", null, NOW + 1000)).via).toBe("lifetime");
+    await storeStripeEvent(
+      ev("charge.refunded", { id: "ch_life", customer: "cus_1", amount: 12999, amount_refunded: 12999, currency: "usd", invoice: null }),
+      CFG_LIFE,
+      NOW + 2000,
+    );
+    expect((await accessFor("acct-1", null, NOW + 2000)).pro).toBe(false);
   });
 
   it("deleting the account cancels its web subscription in Stripe", async () => {

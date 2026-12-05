@@ -6,20 +6,20 @@ import { BRAND } from "@/lib/brand";
 import { FLAGS } from "@/lib/flags";
 import { pageMeta } from "@/lib/pageMeta";
 import { CONTACT_EMAIL, MAILING_ADDRESS } from "@/lib/site";
-import { PRICES } from "@/lib/trial";
+import { LIFETIME_PRICE, PRICES } from "@/lib/trial";
 
 const name = BRAND.name;
 const TRIAL_DAYS = FLAGS.trialDays.default;
 
 export const metadata: Metadata = pageMeta({
   title: "Terms of use",
-  description: `The terms for using ${name}: your account, training safely, Pro, the free trial, cancelling and refunds, and the rules for using the service.`,
+  description: `The terms for using ${name}: your account, training safely, Pro, the free trial, lifetime Pro, cancelling and refunds, and the rules for using the service.`,
   path: "/terms/",
 });
 
 // Written from Gradelings' terms and adapted (Melvin, 2026-11-10). Not reviewed by a lawyer (Melvin's call, 2026-11-10).
 // Keep in step with /privacy/, /pricing/ and the paywall's store terms (Pro.tsx).
-export const TERMS_UPDATED = "10 November 2026";
+export const TERMS_UPDATED = "4 December 2026";
 
 export default function Terms() {
   return (
@@ -67,37 +67,46 @@ export default function Terms() {
       <Section title="Pro, the free trial and billing" id="billing">
         <ul>
           <li>
-            The free plan stays free. Pro costs {PRICES.monthly.price} {PRICES.monthly.per} or {PRICES.annual.price} {PRICES.annual.per} (US
-            dollars; the store shows the price in your currency, with any tax, before you pay). See <Link href="/pricing/">pricing</Link>{" "}
-            for what each plan includes.
+            The free plan stays free. Pro costs {PRICES.monthly.price} {PRICES.monthly.per} or {PRICES.annual.price} {PRICES.annual.per}, or{" "}
+            {LIFETIME_PRICE.price} once for personal Pro on the website (US dollars; the store shows the price in your currency, with any
+            tax, before you pay). See <Link href="/pricing/">pricing</Link> for what each plan includes.
           </li>
           <li>
             Pro is bought through Google Play or the App Store in the apps, and their terms apply to the payment too. On the web app it is
-            paid by card through Stripe, and needs a {name} account. Either way the subscription renews automatically each month or year
-            until you cancel, and is charged at the start of each period. Pro bought one way works on the web and in the apps on any device
-            signed in to the same account.
+            paid by card through Stripe, and needs a {name} account. A monthly or yearly subscription renews automatically each period until
+            you cancel, and is charged at the start of each period. A one-time lifetime purchase on the website does not renew. Pro bought
+            one way works on the web and in the apps on any device signed in to the same account.
           </li>
           <li>
-            New subscribers may get a free trial (currently {TRIAL_DAYS} days). If you cancel before the trial ends, you pay nothing; if you
-            don&apos;t, the plan you picked starts when it ends.
+            Lifetime means personal Pro for as long as {name} offers Pro — not a Coach plan, and not a promise that the service will run
+            forever. Your workouts stay yours on the free plan, and export stays free, even if Pro or the service ends. If you already have
+            an open subscription when you buy lifetime on the web, cancel that subscription in the store or under Manage subscription so you
+            aren&apos;t billed twice; we cancel open web subscriptions after a lifetime purchase.
           </li>
           <li>
-            Cancel at any time in your Google Play or App Store subscriptions, or for a web subscription, under Manage subscription in the
-            web app. You keep Pro until the end of the period you&apos;ve paid for, and your workouts and data stay yours on the free plan.
-            Deleting the app doesn&apos;t cancel a store subscription; deleting your account ends a web subscription straight away.
+            New subscribers may get a free trial (currently {TRIAL_DAYS} days) on a monthly or yearly plan. Lifetime has no trial. If you
+            cancel before the trial ends, you pay nothing; if you don&apos;t, the plan you picked starts when it ends.
           </li>
           <li>
-            Refunds are handled by the store you paid through, under its own policy; for a web subscription, write to us. If the store
-            can&apos;t help, write to us and we&apos;ll do what we reasonably can. Consumer laws where you live may give you rights to
-            cancel or get a refund that these terms don&apos;t take away.
+            Cancel a subscription at any time in your Google Play or App Store subscriptions, or for a web subscription, under Manage
+            subscription in the web app. You keep Pro until the end of the period you&apos;ve paid for, and your workouts and data stay
+            yours on the free plan. Deleting the app doesn&apos;t cancel a store subscription; deleting your account ends a web
+            subscription straight away and removes a lifetime grant with the account.
           </li>
           <li>
-            The annual plan can be shared with your family through Google Play&apos;s or Apple&apos;s family sharing. The monthly plan is
-            for one person.
+            Refunds are handled by the store you paid through, under its own policy; for a web subscription or lifetime purchase, write to
+            us. A full refund of a lifetime purchase removes Pro from that account. If the store can&apos;t help, write to us and we&apos;ll
+            do what we reasonably can. Consumer laws where you live may give you rights to cancel or get a refund that these terms
+            don&apos;t take away.
+          </li>
+          <li>
+            The annual plan can be shared with your family through Google Play&apos;s or Apple&apos;s family sharing. The monthly plan and
+            lifetime are for one person.
           </li>
           <li>
             Features and prices can change. A price change for an existing subscription goes through the store, which tells you first and
-            lets you cancel before it takes effect.
+            lets you cancel before it takes effect. Lifetime stays personal Pro for the life of the service under the wording above; it is
+            not a guarantee of any particular feature set forever.
           </li>
         </ul>
       </Section>

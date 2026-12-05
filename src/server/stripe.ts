@@ -9,7 +9,8 @@
 //
 // Configured in Vercel, never in the repo: STRIPE_SECRET_KEY (a restricted or secret key), STRIPE_WEBHOOK_SECRET
 // (the endpoint's whsec_ signing secret), STRIPE_PRICE_MONTHLY and STRIPE_PRICE_ANNUAL (price ids). Until all four
-// are set the web app sells nothing and everything stays unlocked there, as before.
+// are set the web app sells nothing and everything stays unlocked there, as before. STRIPE_PRICE_LIFETIME is optional:
+// when set, the web also sells personal Pro once (Checkout mode=payment → pro_grants).
 //
 // Coach plans (src/lib/coachPlans.ts, docs/decisions/money.md "Coach plans") are two more products on the same account,
 // each with a monthly and an annual price: STRIPE_PRICE_COACH_MONTHLY and STRIPE_PRICE_COACH_ANNUAL, and
@@ -20,11 +21,13 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { isCoachTier, isPaidCoachTier, type CoachTier, type PaidCoachTier } from "@/lib/coachPlans";
 import { SITE_URL } from "@/lib/site";
 
-import { claimFromStore, findCode } from "./creators";
+import { claimFromStore, findCode, grantPurchasedLifetime, revokePurchasedLifetime } from "./creators";
 import { batch, query, run } from "./db";
 
 type Env = Record<string, string | undefined>;
 export type WebPlan = "monthly" | "annual";
+/** Plans Checkout can sell on the web, including the one-time lifetime unlock. */
+export type CheckoutPlan = WebPlan | "lifetime";
 
 const API = "https://api.stripe.com/v1";
 const DAY = 86_400_000;
@@ -42,6 +45,8 @@ export interface StripeConfig {
   secret: string;
   webhook: string;
   prices: Record<WebPlan, string>;
+  /** One-time personal Pro on the web, when Melvin has created the Stripe price. */
+  lifetimePrice: string | null;
   /** Coach plans' prices, for each tier whose two prices are set. */
   coachPrices: Partial<Record<PaidCoachTier, Record<WebPlan, string>>>;
   /** Live keys only take live events, test keys only test ones. */
@@ -63,7 +68,8 @@ export function stripeConfig(env: Env = process.env): StripeConfig | null {
   ] as const) {
     if (m?.trim() && a?.trim()) coachPrices[tier] = { monthly: m.trim(), annual: a.trim() };
   }
-  return { secret, webhook, prices: { monthly, annual }, coachPrices, live: /_live_/.test(secret) };
+  const lifetimePrice = env.STRIPE_PRICE_LIFETIME?.trim() || null;
+  return { secret, webhook, prices: { monthly, annual }, lifetimePrice, coachPrices, live: /_live_/.test(secret) };
 }
 
 // ---------- Talking to Stripe ----------
@@ -106,7 +112,7 @@ async function call<T>(cfg: StripeConfig, method: "GET" | "POST", path: string, 
 // ---------- Prices ----------
 
 export interface WebPrice {
-  plan: WebPlan;
+  plan: CheckoutPlan;
   /** In the currency's smallest unit, as Stripe gives it (699 is $6.99). */
   amount: number;
   currency: string;
@@ -114,9 +120,9 @@ export interface WebPrice {
 
 let priceCache: { at: number; key: string; prices: WebPrice[] } | null = null;
 
-/** Both plans' prices from Stripe, annual first, kept for 10 minutes so the paywall doesn't call Stripe each time. */
+/** Subscription plans (and lifetime when sold), annual first then monthly then lifetime; cached 10 minutes. */
 export async function webPrices(cfg: StripeConfig, now = Date.now(), f: Fetch = fetch): Promise<WebPrice[]> {
-  const key = `${cfg.prices.annual}|${cfg.prices.monthly}`;
+  const key = `${cfg.prices.annual}|${cfg.prices.monthly}|${cfg.lifetimePrice ?? ""}`;
   if (priceCache && priceCache.key === key && now - priceCache.at < 600_000) return priceCache.prices;
   const out: WebPrice[] = [];
   for (const plan of ["annual", "monthly"] as WebPlan[]) {
@@ -128,6 +134,17 @@ export async function webPrices(cfg: StripeConfig, now = Date.now(), f: Fetch = 
       f,
     );
     if (p.active && typeof p.unit_amount === "number") out.push({ plan, amount: p.unit_amount, currency: p.currency.toUpperCase() });
+  }
+  if (cfg.lifetimePrice) {
+    const p = await call<{ unit_amount: number | null; currency: string; active: boolean }>(
+      cfg,
+      "GET",
+      `/prices/${cfg.lifetimePrice}`,
+      {},
+      f,
+    );
+    if (p.active && typeof p.unit_amount === "number")
+      out.push({ plan: "lifetime", amount: p.unit_amount, currency: p.currency.toUpperCase() });
   }
   priceCache = { at: now, key, prices: out };
   return out;
@@ -208,7 +225,7 @@ async function customerFor(cfg: StripeConfig, accountId: string, email: string |
 export interface CheckoutInput {
   accountId: string;
   email: string | null;
-  plan: WebPlan;
+  plan: CheckoutPlan;
   installId: string | null;
   code: string | null;
   trialDays: number | null;
@@ -229,28 +246,64 @@ export const RETURN_URLS = {
 /** A Stripe Checkout page for one plan. The account, install and code ride along as metadata for the webhook. */
 export async function checkoutUrl(cfg: StripeConfig, input: CheckoutInput, f: Fetch = fetch): Promise<string> {
   const customer = await customerFor(cfg, input.accountId, input.email, f);
-  const meta = { account_id: input.accountId, install_id: input.installId, creator_code: input.code, plan: input.plan, tier: input.tier };
-  const price = input.tier ? cfg.coachPrices[input.tier]?.[input.plan] : cfg.prices[input.plan];
+  const meta = {
+    account_id: input.accountId,
+    install_id: input.installId,
+    creator_code: input.code,
+    plan: input.plan,
+    tier: input.tier,
+  };
+  const lifetime = input.plan === "lifetime" && !input.tier;
+  const price = input.tier
+    ? input.plan === "annual" || input.plan === "monthly"
+      ? cfg.coachPrices[input.tier]?.[input.plan]
+      : undefined
+    : lifetime
+      ? cfg.lifetimePrice
+      : input.plan === "annual" || input.plan === "monthly"
+        ? cfg.prices[input.plan]
+        : undefined;
   if (!price) throw new StripeError("That plan isn't sold on the web", 400);
   const params: Record<string, Param> = {
-    mode: "subscription",
+    mode: lifetime ? "payment" : "subscription",
     customer,
     client_reference_id: input.accountId,
     "line_items[0][price]": price,
     "line_items[0][quantity]": 1,
     success_url: input.tier ? RETURN_URLS.coachPaid : RETURN_URLS.paid,
     cancel_url: input.tier ? RETURN_URLS.coachCancelled : RETURN_URLS.cancelled,
-    "subscription_data[trial_period_days]": input.trialDays ?? undefined,
-    // Cancel rather than bill if the card was never added during a trial (it always is, but be safe).
-    "subscription_data[trial_settings][end_behavior][missing_payment_method]": input.trialDays ? "cancel" : undefined,
   };
-  for (const [k, v] of Object.entries(meta)) {
-    params[`metadata[${k}]`] = v;
-    params[`subscription_data[metadata][${k}]`] = v;
+  for (const [k, v] of Object.entries(meta)) params[`metadata[${k}]`] = v;
+  if (!lifetime) {
+    params["subscription_data[trial_period_days]"] = input.trialDays ?? undefined;
+    // Cancel rather than bill if the card was never added during a trial (it always is, but be safe).
+    params["subscription_data[trial_settings][end_behavior][missing_payment_method]"] = input.trialDays ? "cancel" : undefined;
+    for (const [k, v] of Object.entries(meta)) params[`subscription_data[metadata][${k}]`] = v;
   }
   const s = await call<{ url: string | null }>(cfg, "POST", "/checkout/sessions", params, f);
   if (!s.url) throw new StripeError("Stripe gave no checkout page", 502);
   return s.url;
+}
+
+/** Ends live web subscriptions without deleting the Stripe customer (used after a lifetime purchase). */
+export async function cancelLiveWebSubs(
+  cfg: StripeConfig,
+  accountId: string,
+  f: Fetch = fetch,
+  now = Date.now(),
+): Promise<void> {
+  const rows = await query<{ id: string; status: string }>(
+    "SELECT id, status FROM stripe_subscriptions WHERE account_id = ?",
+    [accountId],
+  );
+  for (const s of rows) {
+    if (!PRO_STATUSES.has(String(s.status)) && s.status !== "incomplete" && s.status !== "unpaid") continue;
+    await call(cfg, "POST", `/subscriptions/${String(s.id)}/cancel`, {}, f).catch(() => null);
+    await run(
+      "UPDATE stripe_subscriptions SET status = 'canceled', cancel_at_period_end = 0, updated_at = ? WHERE id = ?",
+      [now, String(s.id)],
+    );
+  }
 }
 
 /**
@@ -350,8 +403,20 @@ interface StripeCharge {
   id: string;
   customer?: string | null;
   amount_refunded: number;
+  amount?: number;
   currency: string;
   invoice?: string | null;
+}
+
+interface StripeCheckoutSession {
+  id: string;
+  mode?: string;
+  payment_status?: string;
+  customer?: string | null;
+  amount_total?: number | null;
+  currency?: string | null;
+  metadata?: Meta;
+  client_reference_id?: string | null;
 }
 
 export interface StripeEvent {
@@ -431,7 +496,7 @@ function subEvent(
   sub: string | null,
   install: string | null,
   kind: string,
-  plan: WebPlan | null,
+  plan: CheckoutPlan | null,
   money?: { micros: number; currency: string },
   country?: string | null,
   reason?: string | null,
@@ -462,8 +527,9 @@ function subEvent(
  */
 export async function storeStripeEvent(
   e: StripeEvent,
-  cfg: (Pick<StripeConfig, "prices" | "live"> & Partial<Pick<StripeConfig, "coachPrices">>) | null,
+  cfg: (Pick<StripeConfig, "prices" | "live"> & Partial<Pick<StripeConfig, "coachPrices" | "secret" | "lifetimePrice">>) | null,
   now = Date.now(),
+  f: Fetch = fetch,
 ): Promise<{ stored: boolean; eventId: string | null }> {
   if (!e?.id || !e.type || !e.data?.object) return { stored: false, eventId: null };
   // Test events reach a live endpoint (Stripe's dashboard "send test event"), and the other way round: keep them apart.
@@ -558,6 +624,42 @@ export async function storeStripeEvent(
       );
       eventId = id;
     }
+  } else if (e.type === "checkout.session.completed") {
+    const s = e.data.object as StripeCheckoutSession;
+    if (s.mode === "payment" && s.payment_status === "paid" && s.metadata?.plan === "lifetime") {
+      const account =
+        (await accountOfCustomer(s.customer, s.metadata)) ??
+        (typeof s.client_reference_id === "string" ? s.client_reference_id : null);
+      if (account) {
+        await grantPurchasedLifetime(account, s.id, at);
+        if (cfg?.secret) await cancelLiveWebSubs(cfg as StripeConfig, account, f, at);
+        else await cancelLiveWebSubsLocal(account, at);
+        if (s.customer) {
+          stmts.push({
+            sql: "INSERT OR IGNORE INTO stripe_customers (account_id, customer_id, at) VALUES (?, ?, ?)",
+            args: [account, s.customer, at],
+          });
+        }
+        if (e.livemode) {
+          const currency = (s.currency ?? "usd").toUpperCase();
+          const amount = typeof s.amount_total === "number" ? s.amount_total : 0;
+          stmts.push(
+            subEvent(
+              id,
+              at,
+              s.id,
+              s.metadata?.install_id ?? null,
+              "purchase",
+              "lifetime",
+              amount > 0 ? { micros: microsOf(amount, currency), currency } : undefined,
+              null,
+            ),
+          );
+          eventId = id;
+        }
+        await claimFromStore(s.metadata?.install_id ?? null, s.metadata?.creator_code, at);
+      }
+    }
   } else if (e.type === "charge.refunded") {
     const ch = e.data.object as StripeCharge;
     if (ch.amount_refunded > 0 && e.livemode) {
@@ -575,6 +677,11 @@ export async function storeStripeEvent(
         }),
       );
       eventId = id;
+      // A full refund of a one-time (no invoice) charge drops a paid lifetime grant; subscription refunds keep the grant.
+      if (ch.customer && !ch.invoice && typeof ch.amount === "number" && ch.amount_refunded >= ch.amount) {
+        const acct = await accountOfCustomer(ch.customer, null);
+        if (acct) await revokePurchasedLifetime(acct);
+      }
     }
   }
 
@@ -585,6 +692,15 @@ export async function storeStripeEvent(
     await claimFromStore(sub.metadata?.install_id ?? null, sub.metadata?.creator_code, at);
   }
   return { stored: true, eventId };
+}
+
+/** Marks live web subscription rows canceled without calling Stripe (tests and webhook paths that already canceled). */
+async function cancelLiveWebSubsLocal(accountId: string, now: number): Promise<void> {
+  await run(
+    `UPDATE stripe_subscriptions SET status = 'canceled', cancel_at_period_end = 0, updated_at = ?
+     WHERE account_id = ? AND status IN ('trialing', 'active', 'past_due', 'incomplete', 'unpaid')`,
+    [now, accountId],
+  );
 }
 
 // ---------- The account's web subscription ----------

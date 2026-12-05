@@ -266,12 +266,17 @@ export const en: SiteText = {
   pricing: {
     title: "{name} pricing: free plan, Pro from {perMonth} a month",
     description:
-      "{name} is free to start, with no ads ever. Pro is {monthly} a month or {annual} a year, with a {days}-day free trial and family sharing on the annual plan.",
+      "{name} is free to start, with no ads ever. Pro is {monthly} a month or {annual} a year, with a {days}-day free trial, or {lifetime} once for personal Pro for the life of the service. Family sharing on the annual plan.",
     h1: "Pricing",
     intro: "Log your workouts free. With Pro, every workout adapts to you. No ads on either plan.",
     freeAdaptive: "One adaptive workout a week, with no account or card needed.",
     savings: "Save {discount} vs. monthly",
     webTrial: "The web trial requires an account and a card. If you're eligible, you won't be charged if you cancel before it ends.",
+    lifetimeTitle: "Lifetime",
+    lifetimeOnce: "once",
+    lifetimeNote:
+      "Personal Pro for the life of the {name} service — not a Coach plan. Your workouts and a free export stay yours even if the service closes. Sold on the website.",
+    lifetimeCta: "Buy lifetime on the web",
     proof: "See what Pro adjusts for you",
     proofCaption: "Get a workout that fits your equipment, available time, and recovery.",
     coachesJump: "For coaches",

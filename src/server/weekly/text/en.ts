@@ -1231,4 +1231,16 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "When this week's goal slips out of reach, Today tells you next week can still earn it back.",
   },
+  "lifetime-pro": {
+    title: "Pro for the life of the service",
+    intro:
+      "On the Liftsmith website you can buy personal Pro once. It lasts while we offer Pro, and your workouts stay exportable on the free plan.",
+    points: [
+      "Open Liftsmith Pro on the web and pick Lifetime. It is personal Pro only — not a Coach plan.",
+      "You pay once. Nothing renews. Cancel any open monthly or yearly subscription after you buy so you aren't billed twice.",
+      "We word it as Pro for the life of the service, not forever ownership: if the service closes, the free logger and export stay yours.",
+      "Play and App Store lifetime buys come later; until then, buy on the website while signed in.",
+    ],
+    dyk: "Lifetime does not include Coach or Coach Plus. Those stay monthly or yearly subscriptions.",
+  },
 };

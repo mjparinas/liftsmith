@@ -1215,4 +1215,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Quando a meta desta semana fica fora de alcance, Hoje avisa que a próxima semana ainda pode recuperá-la.",
   },
+  "lifetime-pro": {
+    title: "Pro enquanto o serviço existir",
+    intro: "No site do Liftsmith pode comprar o Pro pessoal uma vez. Dura enquanto oferecermos Pro, e os seus treinos continuam exportáveis no plano grátis.",
+    points: [
+      "Abra o Liftsmith Pro na web e escolha Vitalício. É só Pro pessoal — não um plano Coach.",
+      "Paga uma vez. Nada se renova. Cancele qualquer assinatura mensal ou anual aberta depois de comprar para não pagar duas vezes.",
+      "Formulamos como Pro enquanto o serviço existir, não propriedade eterna: se o serviço fechar, o diário grátis e a exportação continuam seus.",
+      "Compras vitalícias na Play e na App Store vêm depois; até lá, compre no site com sessão iniciada.",
+    ],
+    dyk: "O vitalício não inclui Coach nem Coach Plus. Esses continuam assinaturas mensais ou anuais.",
+  },
 };

@@ -297,13 +297,18 @@ export const it: SiteText = {
   pricing: {
     title: "Prezzi di {name}: piano gratuito, Pro da {perMonth} al mese",
     description:
-      "{name} è gratis per iniziare, senza pubblicità, mai. Pro costa {monthly} al mese o {annual} all’anno, con una prova gratuita di {days} giorni e la condivisione in famiglia sul piano annuale.",
+      "{name} è gratis per iniziare, senza pubblicità, mai. Pro costa {monthly} al mese o {annual} all’anno, con una prova gratuita di {days} giorni e la condivisione in famiglia sul piano annuale, oppure {lifetime} una volta per il Pro personale per la durata del servizio.",
     h1: "Prezzi",
     intro: "Registra gratis i tuoi allenamenti. Con Pro, ogni seduta si adatta a te. Nessun piano contiene pubblicità.",
     freeAdaptive: "Un allenamento adattivo a settimana, senza account né carta.",
     savings: "Risparmi il {discount} rispetto al piano mensile",
     webTrial:
       "Per la prova sul web servono un account e una carta. Se hai diritto alla prova e annulli prima della scadenza, non ti verrà addebitato nulla.",
+    lifetimeTitle: "A vita",
+    lifetimeOnce: "una volta",
+    lifetimeNote:
+      "Pro personale per la durata del servizio {name} — non un piano Coach. I tuoi allenamenti e un’esportazione gratuita restano tuoi se il servizio chiude. In vendita sul sito.",
+    lifetimeCta: "Compra a vita sul web",
     proof: "Scopri cosa adatta Pro per te",
     proofCaption: "Segui un allenamento adatto alla tua attrezzatura, al tempo disponibile e al tuo recupero.",
     coachesJump: "Per i coach",
@@ -361,23 +366,27 @@ export const it: SiteText = {
   billing: [
     {
       q: "Quanto costa Pro?",
-      a: "{monthly} al mese o {annual} all’anno (circa {perMonth} al mese), in dollari statunitensi. Lo store ti mostra il prezzo nella tua valuta prima di pagare.",
+      a: "{monthly} al mese o {annual} all’anno (circa {perMonth} al mese), in dollari USA. Sul sito puoi anche comprare il Pro personale una volta per {lifetime}: Pro per la durata del servizio, non un piano Coach. Lo store mostra il prezzo nella tua valuta prima del pagamento.",
+    },
+    {
+      q: "Cosa significa Pro a vita?",
+      a: "A vita è il Pro personale finché {name} offre Pro — non promette che il servizio duri per sempre, e non è Coach. I tuoi allenamenti e un’esportazione gratuita restano tuoi sul piano gratis. Compra sul sito ({lifetime} una volta). Se hai un abbonamento aperto, annullalo dopo l’acquisto per non pagare due volte.",
     },
     {
       q: "Come funziona la prova gratuita?",
-      a: "Se hai diritto alla prova, puoi provare Pro gratis per {days} giorni. Sul web servono un account e una carta. Annulla prima della scadenza da Gestisci abbonamento nell’app web o dallo store in cui ti sei abbonato. Altrimenti ti verrà addebitato il piano scelto.",
+      a: "Se sei idoneo, puoi provare Pro gratis per {days} giorni su un piano mensile o annuale. A vita non ha prova. Sul web servono un account e una carta. Annulla prima della fine della prova in Gestisci abbonamento nell’app web o nello store in cui ti sei iscritto. Altrimenti inizia il piano scelto.",
     },
     {
       q: "La mia famiglia può condividere Pro?",
-      a: "Sì, con il piano annuale, tramite la condivisione in famiglia di Google Play o di Apple. Il piano mensile è per una persona.",
+      a: "Sì, sul piano annuale, tramite la condivisione in famiglia di Google Play o Apple. Mensile e a vita sono per una persona.",
     },
     {
       q: "Come ottengo un rimborso?",
-      a: "Se hai pagato sul web, scrivici per chiedere un rimborso. Per gli acquisti nello store, usa la cronologia ordini di Google Play o la pagina «Segnala un problema» di Apple.",
+      a: "Se hai pagato sul web (abbonamento o a vita), scrivici per un rimborso. Un rimborso completo di a vita toglie Pro da quel account. Per gli acquisti nello store usa la cronologia di Google Play o Segnala un problema di Apple.",
     },
     {
       q: "Ho comprato Pro ma non compare.",
-      a: "Apri Impostazioni › {name} Pro e tocca Ripristina acquisti, con lo stesso account Google o Apple con cui hai pagato. Se ancora non compare, scrivici con il numero d’ordine dello store.",
+      a: "Apri Impostazioni › {name} Pro e tocca Ripristina acquisti, con lo stesso account Google o Apple (o il tuo account {name} sul web). Se ancora non compare, scrivici con il numero d’ordine o la ricevuta Stripe.",
     },
   ],
   plans: {

@@ -46,6 +46,13 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.48.0",
+    day: "2026-12-05",
+    headline:
+      "Buy personal Pro once on the website for the life of the service, with free export always — subscriptions stay for monthly and yearly",
+    changes: [{ id: "lifetimePro", kind: "new", icon: "sparkle" }],
+  },
+  {
     version: "0.47.4",
     day: "2026-12-04",
     headline:

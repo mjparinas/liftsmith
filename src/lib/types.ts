@@ -268,7 +268,7 @@ export interface Profile {
    */
   pro?: {
     offeredAt: number;
-    plan?: "annual" | "monthly";
+    plan?: "annual" | "monthly" | "lifetime";
     trialStartedAt?: number;
     trialDays?: number;
     declinedAt?: number;

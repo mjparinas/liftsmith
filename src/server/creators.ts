@@ -164,9 +164,39 @@ export async function redeemLifetime(accountId: string, raw: unknown, now = Date
   return added > 0 ? { ok: true, code } : { ok: false, status: 410, error: "That code has ended" };
 }
 
-/** Whether the account has Pro from a lifetime code. */
+/** Prefix for `pro_grants` rows from a paid Stripe lifetime purchase (not a redeemable admin code). */
+export const LIFETIME_PURCHASE_PREFIX = "stripe:";
+
+export const isLifetimePurchase = (code: string) => code.startsWith(LIFETIME_PURCHASE_PREFIX);
+
+/** Whether the account has Pro from a lifetime code or a paid lifetime purchase. */
 export async function hasLifetimePro(accountId: string): Promise<boolean> {
   return (await query("SELECT 1 FROM pro_grants WHERE account_id = ?", [accountId])).length > 0;
+}
+
+/** The account's lifetime grant, if any: a complimentary code or a paid Stripe purchase. */
+export async function lifetimeGrantOf(accountId: string): Promise<{ via: "code" | "lifetime"; code: string } | null> {
+  const rows = await query<{ code: string }>("SELECT code FROM pro_grants WHERE account_id = ?", [accountId]);
+  if (!rows[0]) return null;
+  const code = String(rows[0].code);
+  return { via: isLifetimePurchase(code) ? "lifetime" : "code", code };
+}
+
+/**
+ * Pro for the life of the service from a paid Stripe Checkout session (money.md "Lifetime Pro on the web").
+ * Idempotent for the same session; refuses a second different purchase when a grant already exists.
+ */
+export async function grantPurchasedLifetime(accountId: string, sessionId: string, now = Date.now()): Promise<boolean> {
+  const code = `${LIFETIME_PURCHASE_PREFIX}${sessionId}`;
+  const mine = await query<{ code: string }>("SELECT code FROM pro_grants WHERE account_id = ?", [accountId]);
+  if (mine[0]) return mine[0].code === code || isLifetimePurchase(String(mine[0].code));
+  const added = await run("INSERT OR IGNORE INTO pro_grants (account_id, code, at) VALUES (?, ?, ?)", [accountId, code, now]);
+  return added > 0;
+}
+
+/** Drops a paid lifetime grant after a Stripe refund (complimentary codes are left alone). */
+export async function revokePurchasedLifetime(accountId: string): Promise<void> {
+  await run("DELETE FROM pro_grants WHERE account_id = ? AND code LIKE ?", [accountId, `${LIFETIME_PURCHASE_PREFIX}%`]);
 }
 
 // ---------- Admin ----------

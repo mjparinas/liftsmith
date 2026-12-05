@@ -1212,4 +1212,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Gdy cel tego tygodnia staje się nieosiągalny, ekran Dziś mówi, że przyszły tydzień wciąż może go odrobić.",
   },
+  "lifetime-pro": {
+    title: "Pro na czas działania usługi",
+    intro: "Na stronie Liftsmith możesz kupić osobiste Pro raz. Trwa, dopóki oferujemy Pro, a twoje treningi zostają eksportowalne na darmowym planie.",
+    points: [
+      "Otwórz Liftsmith Pro w sieci i wybierz Dożywotni. To tylko osobiste Pro — nie plan Coach.",
+      "Płacisz raz. Nic się nie odnawia. Po zakupie anuluj otwarte subskrypcje miesięczne lub roczne, żeby nie płacić dwa razy.",
+      "Formułujemy to jako Pro na czas usługi, nie wieczną własność: jeśli usługa się skończy, darmowy dziennik i eksport zostają twoje.",
+      "Zakupy dożywotnie w Play i App Store przyjdą później; do tego czasu kup na stronie po zalogowaniu.",
+    ],
+    dyk: "Dożywotni nie obejmuje Coach ani Coach Plus. Te zostają subskrypcjami miesięcznymi lub rocznymi.",
+  },
 };

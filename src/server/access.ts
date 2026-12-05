@@ -9,14 +9,25 @@
 // Sync sends the answer on every round, so a web subscription unlocks the phones and a store one unlocks the web app.
 import { isCoachTier } from "@/lib/coachPlans";
 
-import { hasLifetimePro } from "./creators";
+import { lifetimeGrantOf } from "./creators";
 import { query, run } from "./db";
 import { clubEarnsPro, coachEarnsPro, earnedUntil } from "./earnedPro";
 import { accountHasPro } from "./review";
 import { webSub, type WebSub } from "./stripe";
 import { schoolPro } from "./teams";
 
-export type ProVia = "review" | "code" | "web" | "play" | "appstore" | "referral" | "coach" | "club" | "school" | "team";
+export type ProVia =
+  | "review"
+  | "code"
+  | "lifetime"
+  | "web"
+  | "play"
+  | "appstore"
+  | "referral"
+  | "coach"
+  | "club"
+  | "school"
+  | "team";
 
 export interface AccountSub extends WebSub {
   store: "web" | "play" | "appstore";
@@ -78,7 +89,8 @@ async function storeSub(accountId: string, now: number): Promise<AccountSub | nu
 
 export async function accessFor(accountId: string, email: string | null, now = Date.now()): Promise<Access> {
   if (accountHasPro(email)) return { pro: true, via: "review", sub: null };
-  if (await hasLifetimePro(accountId)) return { pro: true, via: "code", sub: null };
+  const grant = await lifetimeGrantOf(accountId);
+  if (grant) return { pro: true, via: grant.via, sub: null };
   const web = await webSub(accountId, now);
   if (web) return { pro: true, via: "web", sub: { ...web, store: "web" } };
   const store = await storeSub(accountId, now);

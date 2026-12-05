@@ -389,6 +389,13 @@ export const SETTINGS: Setting[] = [
     what: "With any of the four missing, the web app sells nothing and stays unlocked.",
   },
   {
+    names: ["STRIPE_PRICE_LIFETIME"],
+    label: "Stripe lifetime Pro (one-time personal Pro on the web)",
+    group: "Payments",
+    need: "optional",
+    what: "One-time personal Pro ($129.99). Without it the web paywall hides lifetime. Needs the Stripe price and checkout.session.completed on the webhook.",
+  },
+  {
     names: ["STRIPE_PRICE_COACH_MONTHLY", "STRIPE_PRICE_COACH_ANNUAL", "STRIPE_PRICE_COACH_PLUS_MONTHLY", "STRIPE_PRICE_COACH_PLUS_ANNUAL"],
     label: "Stripe coach plans (Coach and Coach Plus on the web)",
     group: "Payments",

@@ -5,7 +5,7 @@ import { EXERCISES } from "@/lib/exercises";
 import type { Faq } from "@/lib/faqs";
 import { FLAGS } from "@/lib/flags";
 import { amountOf, fill, usd, type SiteLang } from "@/lib/siteLang";
-import { PRICES } from "@/lib/trial";
+import { LIFETIME_PRICE, PRICES } from "@/lib/trial";
 
 export function siteVars(lang: SiteLang) {
   const annual = amountOf(PRICES.annual.price);
@@ -16,6 +16,7 @@ export function siteVars(lang: SiteLang) {
     annual: usd(lang, annual),
     monthly: usd(lang, amountOf(PRICES.monthly.price)),
     perMonth: usd(lang, Math.floor((annual / 12) * 100) / 100),
+    lifetime: usd(lang, amountOf(LIFETIME_PRICE.price)),
     // Coach plans (src/lib/coachPlans.ts).
     proClients: COACH_PLANS.pro.clients,
     coachClients: COACH_PLANS.coach.clients,

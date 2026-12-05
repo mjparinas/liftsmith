@@ -162,6 +162,12 @@ export interface SiteText {
     freeAdaptive: string;
     savings: string;
     webTrial: string;
+    /** One-time personal Pro on the website (life of the service + free export). */
+    lifetimeTitle: string;
+    /** Unit under the one-time price ("once"). */
+    lifetimeOnce: string;
+    lifetimeNote: string;
+    lifetimeCta: string;
     proof: string;
     proofCaption: string;
     coachesJump: string;
