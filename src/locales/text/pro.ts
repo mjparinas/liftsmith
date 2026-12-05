@@ -18,7 +18,7 @@ export const en = {
   "pro.unlocks": "What Pro unlocks",
   "pro.youAsked": "You tapped this",
   "pro.free":
-    "Free, always: the workout logger, plate math, rest timer and lock-screen notification, every fixed program (5×5, 3×5, dumbbell full body and more), a starter shelf of Official Plans, one adaptive workout a week, your own routines, “Short on time”, the health twin, Health Connect and Apple Health, “why this weight”, and coach's notes.",
+    "Free, always: the workout logger, plate math, rest timer and lock-screen notification, every fixed program (5×5, 3×5, dumbbell full body and more), a starter shelf of Official Plans, one adaptive workout a week, your own routines, your full history with no limit, CSV export and a backup file, “Short on time”, the health twin, Health Connect and Apple Health, “why this weight”, and coach's notes.",
   "pro.ft.adaptive": "Adaptive workouts",
   "pro.fb.adaptive": "Each day planned from your recovery, equipment and training block, with deloads and progression built in.",
   "pro.ft.healthReadiness": "Push or easy-day calls from your health data",
@@ -129,7 +129,7 @@ export const es: Partial<Record<Key, Message>> = {
   "pro.unlocks": "Lo que desbloquea Pro",
   "pro.youAsked": "Has tocado esto",
   "pro.free":
-    "Gratis, siempre: el registro de entrenamientos, el cálculo de discos, el temporizador de descanso y la notificación en la pantalla de bloqueo, todos los programas fijos (5×5, 3×5, cuerpo completo con mancuernas y más), un entrenamiento adaptativo a la semana, tus propias rutinas, “Poco tiempo”, el gemelo de salud, Health Connect y Apple Health, “por qué este peso” y las notas del entrenador.",
+    "Gratis, siempre: el registro de entrenamientos, el cálculo de discos, el temporizador de descanso y la notificación en la pantalla de bloqueo, todos los programas fijos (5×5, 3×5, cuerpo completo con mancuernas y más), un entrenamiento adaptativo a la semana, tus propias rutinas, tu historial completo sin límite, exportación CSV y un archivo de copia, “Poco tiempo”, el gemelo de salud, Health Connect y Apple Health, “por qué este peso” y las notas del entrenador.",
   "pro.ft.adaptive": "Entrenamientos adaptativos",
   "pro.fb.adaptive":
     "Cada día se planifica según tu recuperación, tu equipo y tu bloque de entrenamiento, con descargas y progresión incluidas.",
@@ -243,7 +243,7 @@ export const fr: Partial<Record<Key, Message>> = {
   "pro.unlocks": "Ce que Pro débloque",
   "pro.youAsked": "Vous avez touché ceci",
   "pro.free":
-    "Gratuit, toujours : le carnet de séances, le calcul des disques, le minuteur de repos et la notification sur l’écran verrouillé, tous les programmes fixes (5×5, 3×5, corps entier aux haltères et plus), une séance adaptative par semaine, vos propres routines, « Peu de temps », le jumeau santé, Health Connect et Apple Santé, « pourquoi ce poids » et les notes du coach.",
+    "Gratuit, toujours : le carnet de séances, le calcul des disques, le minuteur de repos et la notification sur l’écran verrouillé, tous les programmes fixes (5×5, 3×5, corps entier aux haltères et plus), une séance adaptative par semaine, vos propres routines, votre historique complet sans limite, l’export CSV et un fichier de sauvegarde, « Peu de temps », le jumeau santé, Health Connect et Apple Santé, « pourquoi ce poids » et les notes du coach.",
   "pro.ft.adaptive": "Séances adaptatives",
   "pro.fb.adaptive":
     "Chaque jour planifié selon votre récupération, votre matériel et votre bloc d’entraînement, avec décharges et progression intégrées.",
@@ -362,7 +362,7 @@ export const de: Partial<Record<Key, Message>> = {
   "pro.unlocks": "Was Pro freischaltet",
   "pro.youAsked": "Darauf hast du getippt",
   "pro.free":
-    "Immer kostenlos: das Trainingsprotokoll, die Scheibenrechnung, der Pausentimer und die Benachrichtigung auf dem Sperrbildschirm, jedes feste Programm (5×5, 3×5, Ganzkörper mit Kurzhanteln und mehr), ein adaptives Training pro Woche, deine eigenen Routinen, „Wenig Zeit“, der Gesundheitszwilling, Health Connect und Apple Health, „Warum dieses Gewicht“ und die Coach-Notizen.",
+    "Immer kostenlos: das Trainingsprotokoll, die Scheibenrechnung, der Pausentimer und die Benachrichtigung auf dem Sperrbildschirm, jedes feste Programm (5×5, 3×5, Ganzkörper mit Kurzhanteln und mehr), ein adaptives Training pro Woche, deine eigenen Routinen, deine vollständige Historie ohne Limit, CSV-Export und eine Sicherungsdatei, „Wenig Zeit“, der Gesundheitszwilling, Health Connect und Apple Health, „Warum dieses Gewicht“ und die Coach-Notizen.",
   "pro.ft.adaptive": "Adaptive Trainings",
   "pro.fb.adaptive":
     "Jeder Tag geplant nach deiner Erholung, deiner Ausrüstung und deinem Trainingsblock, mit eingebauten Deloads und Progression.",
@@ -476,7 +476,7 @@ export const it: Partial<Record<Key, Message>> = {
   "pro.unlocks": "Cosa sblocca Pro",
   "pro.youAsked": "Hai toccato questo",
   "pro.free":
-    "Sempre gratis: il registro degli allenamenti, il calcolo dei dischi, il timer di riposo e la notifica sulla schermata di blocco, ogni programma fisso (5×5, 3×5, total body con manubri e altri), un allenamento adattivo a settimana, le tue routine, «Poco tempo», il gemello della salute, Health Connect e Apple Salute, «perché questo peso» e le note del coach.",
+    "Sempre gratis: il registro degli allenamenti, il calcolo dei dischi, il timer di riposo e la notifica sulla schermata di blocco, ogni programma fisso (5×5, 3×5, total body con manubri e altri), un allenamento adattivo a settimana, le tue routine, la cronologia completa senza limiti, l’esportazione CSV e un file di backup, «Poco tempo», il gemello della salute, Health Connect e Apple Salute, «perché questo peso» e le note del coach.",
   "pro.ft.adaptive": "Allenamenti adattivi",
   "pro.fb.adaptive":
     "Ogni giorno pianificato in base a recupero, attrezzatura e blocco di allenamento, con scarichi e progressione già inclusi.",
@@ -589,7 +589,7 @@ export const ja: Partial<Record<Key, Message>> = {
   "pro.unlocks": "Pro で使えるようになる機能",
   "pro.youAsked": "タップした機能",
   "pro.free":
-    "ずっと無料：ワークアウトの記録、プレート計算、休憩タイマーとロック画面の通知、すべての固定プログラム（5×5、3×5、ダンベル全身など）、週1回のアダプティブワークアウト、自分のルーティン、「時間がない」、ヘルスツイン、Health Connect と Apple ヘルスケア、「この重量の理由」、コーチのメモ。",
+    "ずっと無料：ワークアウトの記録、プレート計算、休憩タイマーとロック画面の通知、すべての固定プログラム（5×5、3×5、ダンベル全身など）、週1回のアダプティブワークアウト、自分のルーティン、制限のない履歴すべて、CSV書き出しとバックアップファイル、「時間がない」、ヘルスツイン、Health Connect と Apple ヘルスケア、「この重量の理由」、コーチのメモ。",
   "pro.ft.adaptive": "アダプティブなワークアウト",
   "pro.fb.adaptive": "回復状態、器具、トレーニングブロックから毎日のメニューを組み立て、ディロードと漸進的な負荷アップも組み込みます。",
   "pro.ft.healthReadiness": "ヘルスデータにもとづく攻める日・軽めの日の判断",
@@ -701,7 +701,7 @@ export const pt: Partial<Record<Key, Message>> = {
   "pro.unlocks": "O que o Pro libera",
   "pro.youAsked": "Você tocou aqui",
   "pro.free":
-    "Grátis, sempre: o registro de treinos, o cálculo de anilhas, o timer de descanso e a notificação na tela de bloqueio, todos os programas fixos (5×5, 3×5, corpo inteiro com halteres e mais), um treino adaptativo por semana, suas próprias rotinas, “Pouco tempo”, o gêmeo de saúde, Health Connect e Apple Saúde, “por que este peso” e as notas do coach.",
+    "Grátis, sempre: o registro de treinos, o cálculo de anilhas, o timer de descanso e a notificação na tela de bloqueio, todos os programas fixos (5×5, 3×5, corpo inteiro com halteres e mais), um treino adaptativo por semana, suas próprias rotinas, seu histórico completo sem limite, exportação CSV e um arquivo de backup, “Pouco tempo”, o gêmeo de saúde, Health Connect e Apple Saúde, “por que este peso” e as notas do coach.",
   "pro.ft.adaptive": "Treinos adaptativos",
   "pro.fb.adaptive":
     "Cada dia planejado a partir da sua recuperação, equipamento e bloco de treino, com deloads e progressão já incluídos.",
@@ -813,7 +813,7 @@ export const ko: Partial<Record<Key, Message>> = {
   "pro.unlocks": "Pro로 열리는 기능",
   "pro.youAsked": "방금 누른 기능",
   "pro.free":
-    "언제나 무료: 운동 기록, 원판 계산, 휴식 타이머와 잠금 화면 알림, 모든 고정 프로그램(5×5, 3×5, 덤벨 전신 등), 주 1회 적응형 운동, 나만의 루틴, “시간 부족”, 헬스 트윈, 헬스 커넥트와 Apple 건강, “이 무게인 이유”, 코치 노트.",
+    "언제나 무료: 운동 기록, 원판 계산, 휴식 타이머와 잠금 화면 알림, 모든 고정 프로그램(5×5, 3×5, 덤벨 전신 등), 주 1회 적응형 운동, 나만의 루틴, 제한 없는 전체 기록, CSV 보내기와 백업 파일, “시간 부족”, 헬스 트윈, 헬스 커넥트와 Apple 건강, “이 무게인 이유”, 코치 노트.",
   "pro.ft.adaptive": "적응형 운동",
   "pro.fb.adaptive": "회복 상태, 장비, 트레이닝 블록에 맞춰 매일 계획하고, 디로드와 점진적 과부하가 들어 있어요.",
   "pro.ft.healthReadiness": "건강 데이터로 강하게/가볍게 판단",
@@ -922,7 +922,7 @@ export const tr: Partial<Record<Key, Message>> = {
   "pro.unlocks": "Pro'nun açtıkları",
   "pro.youAsked": "Buna dokundun",
   "pro.free":
-    "Her zaman ücretsiz: antrenman kaydı, plaka hesabı, dinlenme sayacı ve kilit ekranı bildirimi, tüm sabit programlar (5×5, 3×5, dambıl tüm vücut ve daha fazlası), haftada bir uyarlanabilir antrenman, kendi rutinlerin, “Az vakit”, sağlık ikizi, Health Connect ve Apple Sağlık, “neden bu ağırlık” ve koç notları.",
+    "Her zaman ücretsiz: antrenman kaydı, plaka hesabı, dinlenme sayacı ve kilit ekranı bildirimi, tüm sabit programlar (5×5, 3×5, dambıl tüm vücut ve daha fazlası), haftada bir uyarlanabilir antrenman, kendi rutinlerin, sınırsız tam geçmişin, CSV dışa aktarma ve bir yedek dosya, “Az vakit”, sağlık ikizi, Health Connect ve Apple Sağlık, “neden bu ağırlık” ve koç notları.",
   "pro.ft.adaptive": "Uyarlanabilir antrenmanlar",
   "pro.fb.adaptive": "Her gün toparlanmana, ekipmanına ve antrenman bloğuna göre planlanır; deload ve ilerleme içinde hazır.",
   "pro.ft.healthReadiness": "Sağlık verilerinden yüklenme ya da hafif gün kararları",
@@ -1034,7 +1034,7 @@ export const pl: Partial<Record<Key, Message>> = {
   "pro.unlocks": "Co odblokowuje Pro",
   "pro.youAsked": "To stuknąłeś",
   "pro.free":
-    "Zawsze za darmo: dziennik treningów, liczenie talerzy, minutnik przerwy i powiadomienie na ekranie blokady, każdy stały program (5×5, 3×5, całe ciało z hantlami i więcej), jeden adaptacyjny trening w tygodniu, twoje własne zestawy, „Mało czasu”, cyfrowy bliźniak zdrowia, Health Connect i Apple Zdrowie, „dlaczego taki ciężar” i notatki trenera.",
+    "Zawsze za darmo: dziennik treningów, liczenie talerzy, minutnik przerwy i powiadomienie na ekranie blokady, każdy stały program (5×5, 3×5, całe ciało z hantlami i więcej), jeden adaptacyjny trening w tygodniu, twoje własne zestawy, pełna historia bez limitu, eksport CSV i plik kopii zapasowej, „Mało czasu”, cyfrowy bliźniak zdrowia, Health Connect i Apple Zdrowie, „dlaczego taki ciężar” i notatki trenera.",
   "pro.ft.adaptive": "Adaptacyjne treningi",
   "pro.fb.adaptive": "Każdy dzień zaplanowany na podstawie regeneracji, sprzętu i bloku treningowego, z wbudowanymi deloadami i progresją.",
   "pro.ft.healthReadiness": "Decyzje Mocniej lub Lżej na podstawie danych zdrowotnych",

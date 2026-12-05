@@ -1,8 +1,10 @@
 "use client";
 
 import { LEAGUE_LABEL } from "@/lib/game";
+import { gameChromeOn } from "@/lib/gameChrome";
 import { num, t } from "@/lib/i18n";
 import { kitName } from "@/lib/seasons";
+import { useApp } from "@/lib/store";
 
 import { Badge, Bar, QuestMark, TIER_COLOUR, useGame } from "./Achievements";
 import { Icon } from "./icons";
@@ -12,9 +14,13 @@ import { useUnlocked } from "./useUnlocked";
 
 // The game layer on Today: streak at risk, this week's quests and the closest badge. One glance, no taps
 // needed. Tapping the card opens Awards; tapping the "Almost there" row opens Awards at that badge.
+// Keep it simple (gameChrome.ts) leaves the weekly goal and streak lines and hides XP, quests, league, seasons
+// and "Almost there".
 
 export function TodayGame() {
   const g = useGame();
+  const profile = useApp((st) => st.profile);
+  const chrome = gameChromeOn(profile);
   const s = g.streak;
   const near = g.nearest[0];
   const open = g.quests.filter((q) => !q.done);
@@ -33,6 +39,45 @@ export function TodayGame() {
           <Icon name="target" size={14} className="shrink-0 text-ember" />
           {t("today.goalMore", { count: Math.max(1, s.needed) })}
         </p>
+      </div>
+    );
+  // Keep it simple: weekly goal and streak only — XP, quests, league, seasons and badges wait on Awards.
+  if (!chrome)
+    return (
+      <div className="card mt-4 p-4">
+        <span className="font-semibold">{t("game.thisWeek")}</span>
+        {s.atRisk && (
+          <p
+            className={`mt-3 flex items-start gap-2 rounded-xl px-3 py-2 text-sm ${s.freezeReady || s.earnNext ? "bg-accent/10 text-accent" : "bg-warn/15 text-warn"}`}
+          >
+            <Icon name={s.freezeReady ? "snowflake" : "flame"} size={16} className="mt-0.5 shrink-0" />
+            <span>
+              {s.freezeReady
+                ? t("game.freezeSaves", { count: s.weeks })
+                : s.earnNext
+                  ? t("ewb.next", { count: s.weeks })
+                  : t("game.streakResets", { count: s.weeks })}
+            </span>
+          </p>
+        )}
+        {s.earnBack && s.needed > 0 && (
+          <p className="mt-3 flex items-start gap-2 rounded-xl bg-accent/10 px-3 py-2 text-sm text-accent">
+            <Icon name="flame" size={16} className="mt-0.5 shrink-0" />
+            <span>{t("ewb.offer", { count: s.needed, weeks: s.weeks })}</span>
+          </p>
+        )}
+        {s.earnedNow && (
+          <p className="mt-3 flex items-start gap-2 rounded-xl bg-good/10 px-3 py-2 text-sm text-good">
+            <Icon name="check" size={16} className="mt-0.5 shrink-0" />
+            <span>{t("ewb.earned", { count: s.weeks })}</span>
+          </p>
+        )}
+        {s.needed > 0 && !s.atRisk && !s.earnBack && (
+          <p className="mt-1 flex items-center gap-1.5 text-sm text-muted">
+            <Icon name="target" size={14} className="shrink-0 text-ember" />
+            {s.weeks > 0 ? t("today.goalMore", { count: s.needed }) : t("today.streakStart", { count: s.needed })}
+          </p>
+        )}
       </div>
     );
   return (

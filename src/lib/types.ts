@@ -684,6 +684,11 @@ export interface DelightPrefs {
   seenMoments?: string[];
   /** Training seasons on Today, Awards and the Locker (seasons.ts). On unless turned off; points still count while off. */
   seasons?: boolean;
+  /**
+   * Keep it simple (gameChrome.ts): hide XP, quests, league, crates, seasons and mastery chrome on Today, Done and
+   * the workout screen. Off by default; progress still accrues. Lean mode stays motion-only.
+   */
+  simple?: boolean;
 }
 
 // --- Events: everything that happens is appended, and every stat is derived from them. ---

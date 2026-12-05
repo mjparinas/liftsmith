@@ -4,6 +4,15 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.coachVoice.title": "Voice messages in coach chat",
+  "wn.c.coachVoice.body":
+    "Hold the mic beside Send to record a short voice message for your coach or client, up to a minute. Release to send; tap play in the thread to listen.",
+  "wn.c.keepItSimple.title": "Keep it simple",
+  "wn.c.keepItSimple.body":
+    "Settings › Look and feel can hide XP, quests, the league, crates, seasons and mastery stars from Today, Done and the workout screen. Your training still earns them, and Awards stays in the tab bar. Lean mode only turns off confetti and motion.",
+  "wn.c.midWorkoutAdjust.title": "Sets that adapt mid-workout",
+  "wn.c.midWorkoutAdjust.body":
+    "Later sets of the same exercise — and the next lift — adjust from how this session is going: lighter after a hard miss or tough effort rating, a rep or weight up when you had plenty left, with a short why under the target.",
   "wn.c.toolsLayout.title": "Tools, rack-first",
   "wn.c.toolsLayout.body":
     "Tools now groups On the floor, Numbers, Body and Recover, with plates, warm-up and the interval timer first. Interval Start stays above the tab bar, and one-rep max leads with the calculator.",
@@ -24,6 +33,9 @@ export const en = {
   "wn.c.officialPlans.title": "Official Plans library",
   "wn.c.officialPlans.body":
     "Browse about two hundred ready-made workouts and multi-week programs from Liftsmith. Search, sort For you, Popular or New, like favourites so they stay on top, and see who each plan is best for. A free starter shelf is open to everyone; Pro unlocks the rest.",
+  "wn.c.chatGifs.title": 'GIFs in chat',
+  "wn.c.chatGifs.body":
+    'Send a Giphy GIF in coach chat or club chat. Search or pick a trending one; only G and PG show up. Anyone in the thread can send.',
   "wn.c.oneLiftNotif.title": "Just 1 lift on the reminder",
   "wn.c.oneLiftNotif.body":
     "When your week or streak is at risk, or you're coming back after a week off, the reminder has a Just 1 lift button. One tap opens a short one-lift workout, and you can keep going once you're warmed up.",
@@ -272,6 +284,15 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.coachVoice.title": "Mensajes de voz en el chat con el entrenador",
+  "wn.c.coachVoice.body":
+    "Mantén pulsado el micrófono junto a Enviar para grabar un mensaje de voz corto para tu entrenador o cliente, hasta un minuto. Suelta para enviar; toca reproducir en el hilo para escuchar.",
+  "wn.c.keepItSimple.title": "Mantenerlo simple",
+  "wn.c.keepItSimple.body":
+    "Ajustes › Aspecto puede ocultar XP, misiones, la liga, cofres, temporadas y estrellas de dominio en Hoy, Listo y la pantalla de entrenamiento. Tu entrenamiento sigue sumándolos, y Premios sigue en la barra. El modo sobrio solo apaga confeti y movimiento.",
+  "wn.c.midWorkoutAdjust.title": "Series que se adaptan a mitad del entrenamiento",
+  "wn.c.midWorkoutAdjust.body":
+    "Las series siguientes del mismo ejercicio se ajustan según cómo te fueron las anteriores en esta sesión: un escalón más ligero tras un fallo duro, una repetición más si te sobró, con un porqué breve bajo el objetivo.",
   "wn.c.toolsLayout.title": "Herramientas, primero el rack",
   "wn.c.toolsLayout.body":
     "Herramientas ahora agrupa En el suelo, Números, Cuerpo y Recuperar, con discos, calentamiento y el temporizador de intervalos primero. Start del intervalo se queda encima de la barra, y el máximo de una rep empieza por la calculadora.",
@@ -292,6 +313,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.officialPlans.title": "Biblioteca de planes oficiales",
   "wn.c.officialPlans.body":
     "Explora unos doscientos entrenamientos y programas de varias semanas de Liftsmith. Busca, ordena Para ti, Populares o Nuevos, marca favoritos para que se queden arriba y mira para quién es cada plan. Una estantería inicial es gratis; Pro desbloquea el resto.",
+  "wn.c.chatGifs.title": 'GIFs en el chat',
+  "wn.c.chatGifs.body":
+    'Envía un GIF de Giphy en el chat con el entrenador o en el del club. Busca o elige uno en tendencia; solo aparecen G y PG. Cualquiera en el hilo puede enviar.',
   "wn.c.oneLiftNotif.title": "Solo 1 ejercicio en el recordatorio",
   "wn.c.oneLiftNotif.body":
     "Si tu semana o tu racha están en riesgo, o vuelves tras una semana sin entrenar, el recordatorio trae el botón Solo 1 ejercicio. Un toque abre un entrenamiento corto de un ejercicio, y puedes seguir cuando entres en calor.",
@@ -549,6 +573,15 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.coachVoice.title": "Messages vocaux dans le chat coach",
+  "wn.c.coachVoice.body":
+    "Maintenez le micro à côté d'Envoyer pour enregistrer un court message vocal pour votre coach ou client, jusqu'à une minute. Relâchez pour envoyer ; touchez lecture dans le fil pour écouter.",
+  "wn.c.keepItSimple.title": "Garder simple",
+  "wn.c.keepItSimple.body":
+    "Réglages › Apparence peut masquer XP, quêtes, ligue, caisses, saisons et étoiles de maîtrise sur Aujourd’hui, Terminé et l’écran d’entraînement. L’entraînement continue de les gagner, et Récompenses reste dans la barre. Le mode sobre ne coupe que confettis et mouvement.",
+  "wn.c.midWorkoutAdjust.title": "Des séries qui s’adaptent en plein entraînement",
+  "wn.c.midWorkoutAdjust.body":
+    "Les séries suivantes du même exercice s’ajustent selon comment les précédentes se sont passées dans cette séance : un cran plus léger après un gros raté, une rep de plus quand il en restait, avec un court pourquoi sous la cible.",
   "wn.c.toolsLayout.title": "Outils, rack d’abord",
   "wn.c.toolsLayout.body":
     "Outils regroupe maintenant Sur le plateau, Chiffres, Corps et Récupérer, avec disques, échauffement et le timer d’intervalles en premier. Start de l’intervalle reste au-dessus de la barre d’onglets, et le 1RM commence par le calculateur.",
@@ -569,6 +602,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.officialPlans.title": "Bibliothèque de programmes officiels",
   "wn.c.officialPlans.body":
     "Parcourez environ deux cents séances et programmes sur plusieurs semaines de Liftsmith. Cherchez, triez Pour vous, Populaires ou Nouveaux, aimez vos favoris pour les garder en haut, et voyez à qui chaque plan convient. Une étagère de démarrage est gratuite ; Pro débloque le reste.",
+  "wn.c.chatGifs.title": 'GIF dans le chat',
+  "wn.c.chatGifs.body":
+    'Envoyez un GIF Giphy dans le chat coach ou le chat du club. Cherchez ou choisissez un GIF tendance ; seuls G et PG apparaissent. Toute personne du fil peut en envoyer.',
   "wn.c.oneLiftNotif.title": "Juste 1 exercice dans le rappel",
   "wn.c.oneLiftNotif.body":
     "Quand ta semaine ou ta série est en jeu, ou que tu reviens après une semaine sans t'entraîner, le rappel a un bouton Juste 1 exercice. Un toucher ouvre une courte séance d'un exercice, et tu peux continuer une fois échauffé.",
@@ -830,6 +866,15 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.coachVoice.title": "Sprachnachrichten im Coach-Chat",
+  "wn.c.coachVoice.body":
+    "Halte das Mikro neben Senden, um eine kurze Sprachnachricht für deinen Coach oder Klienten aufzunehmen, bis zu einer Minute. Loslassen zum Senden; tippe Play im Thread zum Anhören.",
+  "wn.c.keepItSimple.title": "Einfach halten",
+  "wn.c.keepItSimple.body":
+    "Unter Einstellungen › Erscheinungsbild kannst du XP, Quests, Liga, Kisten, Saisons und Meisterschaftssterne auf Heute, Fertig und dem Trainingsbildschirm ausblenden. Dein Training sammelt sie weiter, und Auszeichnungen bleibt in der Leiste. Schlank-Modus schaltet nur Konfetti und Bewegung aus.",
+  "wn.c.midWorkoutAdjust.title": "Sätze, die sich mitten im Training anpassen",
+  "wn.c.midWorkoutAdjust.body":
+    "Spätere Sätze derselben Übung passen sich daran an, wie frühere in dieser Einheit liefen: eine Stufe leichter nach einem klaren Verfehlen, eine Wdh. mehr wenn noch Luft war, mit kurzem Warum unter dem Ziel.",
   "wn.c.toolsLayout.title": "Tools, Rack zuerst",
   "wn.c.toolsLayout.body":
     "Tools gruppiert jetzt Im Training, Zahlen, Körper und Erholen — mit Scheiben, Aufwärmen und dem Intervalltimer zuerst. Interval-Start bleibt über der Tab-Leiste, und der 1RM-Rechner führt.",
@@ -850,6 +895,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.officialPlans.title": "Offizielle Pläne",
   "wn.c.officialPlans.body":
     "Durchstöbere etwa zweihundert fertige Workouts und Mehrwochenprogramme von Liftsmith. Suche, sortiere Für dich, Beliebt oder Neu, like Favoriten, damit sie oben bleiben, und sieh, für wen jeder Plan passt. Ein Starter-Regal ist gratis; Pro schaltet den Rest frei.",
+  "wn.c.chatGifs.title": 'GIFs im Chat',
+  "wn.c.chatGifs.body":
+    'Sende ein Giphy-GIF im Coach-Chat oder Club-Chat. Suche oder wähle ein Trend-GIF; nur G und PG erscheinen. Jeder im Thread kann senden.',
   "wn.c.oneLiftNotif.title": "Nur 1 Übung direkt in der Erinnerung",
   "wn.c.oneLiftNotif.body":
     "Wenn deine Woche oder deine Serie auf der Kippe steht oder du nach einer Woche Pause zurückkommst, hat die Erinnerung eine Taste Nur 1 Übung. Ein Tippen öffnet ein kurzes Training mit einer Übung, und aufgewärmt kannst du weitermachen.",
@@ -1106,6 +1154,15 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.coachVoice.title": "Messaggi vocali nella chat con il coach",
+  "wn.c.coachVoice.body":
+    "Tieni premuto il microfono accanto a Invia per registrare un breve messaggio vocale per il coach o il cliente, fino a un minuto. Rilascia per inviare; tocca play nel thread per ascoltare.",
+  "wn.c.keepItSimple.title": "Tienilo semplice",
+  "wn.c.keepItSimple.body":
+    "Impostazioni › Aspetto può nascondere XP, missioni, lega, casse, stagioni e stelle di padronanza da Oggi, Fatto e lo schermo allenamento. L’allenamento continua a guadagnarli e Premi resta nella barra. La modalità essenziale spegne solo coriandoli e movimento.",
+  "wn.c.midWorkoutAdjust.title": "Serie che si adattano a metà allenamento",
+  "wn.c.midWorkoutAdjust.body":
+    "Le serie successive dello stesso esercizio si adeguano a come sono andate quelle precedenti in questa sessione: uno scatto più leggero dopo un grosso mancato, una rip. in più se c’era margine, con un breve perché sotto il target.",
   "wn.c.toolsLayout.title": "Strumenti, prima il rack",
   "wn.c.toolsLayout.body":
     "Strumenti ora raggruppa In palestra, Numeri, Corpo e Recupero, con dischi, riscaldamento e timer a intervalli per primi. Start dell'intervallo resta sopra la barra, e il massimale inizia dal calcolatore.",
@@ -1126,6 +1183,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.officialPlans.title": "Libreria di piani ufficiali",
   "wn.c.officialPlans.body":
     "Sfoglia circa duecento allenamenti e programmi di più settimane di Liftsmith. Cerca, ordina Per te, Popolari o Nuovi, metti Mi piace ai preferiti così restano in alto e vedi a chi si adatta ogni piano. Uno scaffale iniziale è gratis; Pro sblocca il resto.",
+  "wn.c.chatGifs.title": 'GIF in chat',
+  "wn.c.chatGifs.body":
+    'Invia una GIF di Giphy nella chat con il coach o del club. Cerca o scegli una di tendenza; compaiono solo G e PG. Chiunque nel thread può inviare.',
   "wn.c.oneLiftNotif.title": "Solo 1 esercizio nel promemoria",
   "wn.c.oneLiftNotif.body":
     "Quando la settimana o la serie è a rischio, o torni dopo una settimana di pausa, il promemoria ha il pulsante Solo 1 esercizio. Un tocco apre un breve allenamento con un esercizio, e una volta caldo puoi continuare.",
@@ -1383,6 +1443,15 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.coachVoice.title": "コーチチャットのボイスメッセージ",
+  "wn.c.coachVoice.body":
+    "送信の横のマイクを長押しして、コーチやクライアントへの短いボイスメッセージを録音します（最大1分）。離すと送信。スレッドの再生で聞けます。",
+  "wn.c.keepItSimple.title": "シンプルにする",
+  "wn.c.keepItSimple.body":
+    "設定 › 見た目で、今日・完了・ワークアウト画面からXP、クエスト、リーグ、クレート、シーズン、習熟の星を隠せます。トレーニングは引き続き獲得し、実績タブはそのまま。リーンモードは紙吹雪と動きだけを止めます。",
+  "wn.c.midWorkoutAdjust.title": "トレーニング中にセットが変わる",
+  "wn.c.midWorkoutAdjust.body":
+    "同じ種目のあとのセットは、このセッションの前のセットの結果に合わせて調整されます。大きく届かなければ一段軽く、余裕があれば同じ重量で1回増やし、目標の下に短い理由がつきます。",
   "wn.c.toolsLayout.title": "ツールはラック優先",
   "wn.c.toolsLayout.body":
     "ツールは「フロアで」「数字」「体」「回復」に分かれ、プレート・ウォームアップ・インターバルが先頭です。インターバルの開始はタブバーの上に残り、1RMは計算機から始まります。",
@@ -1403,6 +1472,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.officialPlans.title": "公式プランライブラリ",
   "wn.c.officialPlans.body":
     "Liftsmithのワークアウトと複数週プログラムを約200件。検索、あなた向け／人気／新着で並べ替え、いいねで上に固定、対象者も表示。無料のスターター棚があり、Proで残りが開きます。",
+  "wn.c.chatGifs.title": 'チャットのGIF',
+  "wn.c.chatGifs.body":
+    'コーチチャットやクラブチャットでGiphyのGIFを送れます。検索するかトレンドから選べます。表示はGとPGのみ。スレッドにいる人なら誰でも送れます。',
   "wn.c.oneLiftNotif.title": "リマインダーから1種目だけ",
   "wn.c.oneLiftNotif.body":
     "今週の目標や連続記録が危ないときや、1週間ぶりに戻るとき、リマインダーに「1種目だけ」ボタンが付きます。タップすると1種目の短いワークアウトが始まり、体が温まったら続けられます。",
@@ -1648,6 +1720,15 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.coachVoice.title": "Mensagens de voz no chat com o coach",
+  "wn.c.coachVoice.body":
+    "Segure o microfone ao lado de Enviar para gravar uma mensagem de voz curta para o coach ou cliente, até um minuto. Solte para enviar; toque em reproduzir no fio para ouvir.",
+  "wn.c.keepItSimple.title": "Manter simples",
+  "wn.c.keepItSimple.body":
+    "Definições › Aspeto pode esconder XP, missões, liga, caixas, temporadas e estrelas de domínio em Hoje, Concluído e na tela do treino. O treino continua a ganhá-los, e Prémios fica na barra. O modo enxuto só desliga confetes e movimento.",
+  "wn.c.midWorkoutAdjust.title": "Séries que se adaptam no meio do treino",
+  "wn.c.midWorkoutAdjust.body":
+    "As séries seguintes do mesmo exercício ajustam-se ao que aconteceu nas anteriores nesta sessão: um degrau mais leve depois de um miss forte, mais uma rep quando sobrou força, com um porquê curto sob o alvo.",
   "wn.c.toolsLayout.title": "Ferramentas, rack primeiro",
   "wn.c.toolsLayout.body":
     "Ferramentas agora agrupa No chão, Números, Corpo e Recuperar, com anilhas, aquecimento e o timer de intervalos primeiro. O Start do intervalo fica acima da barra, e o 1RM começa pela calculadora.",
@@ -1668,6 +1749,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.officialPlans.title": "Biblioteca de planos oficiais",
   "wn.c.officialPlans.body":
     "Explore cerca de duzentos treinos e programas de várias semanas do Liftsmith. Pesquise, ordene Para você, Populares ou Novos, curta favoritos para ficarem no topo e veja para quem cada plano serve. Uma prateleira inicial é grátis; Pro destrava o resto.",
+  "wn.c.chatGifs.title": 'GIFs no chat',
+  "wn.c.chatGifs.body":
+    'Envie um GIF do Giphy no chat com o coach ou no do clube. Pesquise ou escolha um em alta; só aparecem G e PG. Quem estiver no fio pode enviar.',
   "wn.c.oneLiftNotif.title": "Só 1 exercício no lembrete",
   "wn.c.oneLiftNotif.body":
     "Quando sua semana ou sequência está em risco, ou você volta depois de uma semana parado, o lembrete traz o botão Só 1 exercício. Um toque abre um treino curto de um exercício, e dá para continuar depois de aquecer.",
@@ -1919,6 +2003,15 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.coachVoice.title": "코치 채팅 음성 메시지",
+  "wn.c.coachVoice.body":
+    "보내기 옆 마이크를 길게 눌러 코치나 클라이언트에게 짧은 음성 메시지를 녹음하세요(최대 1분). 놓으면 전송되고, 스레드에서 재생을 탭해 들으세요.",
+  "wn.c.keepItSimple.title": "단순하게",
+  "wn.c.keepItSimple.body":
+    "설정 › 모양에서 오늘·완료·운동 화면의 XP, 퀘스트, 리그, 상자, 시즌, 숙련 별을 숨길 수 있어요. 운동은 계속 쌓이고 업적 탭은 그대로입니다. 간결 모드는 색종이와 움직임만 끕니다.",
+  "wn.c.midWorkoutAdjust.title": "운동 중에 세트가 맞춰짐",
+  "wn.c.midWorkoutAdjust.body":
+    "같은 운동의 다음 세트는 이번 세션 앞 세트가 어떻게 됐는지에 맞춰 바뀝니다. 크게 모자라면 한 단계 가볍게, 여유가 있으면 같은 무게로 한 번 더, 목표 아래에 짧은 이유를 보여 줍니다.",
   "wn.c.toolsLayout.title": "도구, 랙 먼저",
   "wn.c.toolsLayout.body":
     "도구가 플로어에서·숫자·신체·회복으로 나뉘고, 원판·워밍업·인터벌 타이머가 맨 앞이에요. 인터벌 시작은 탭 바 위에 남고, 1RM은 계산기로 시작해요.",
@@ -1938,6 +2031,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.officialPlans.title": "공식 플랜 라이브러리",
   "wn.c.officialPlans.body":
     "Liftsmith의 워크아웃과 여러 주 프로그램 약 200개. 검색, 추천/인기/신규 정렬, 좋아요로 상단 고정, 대상도 표시. 무료 스타터 선반이 있고 Pro로 나머지가 열립니다.",
+  "wn.c.chatGifs.title": '채팅 GIF',
+  "wn.c.chatGifs.body":
+    '코치 채팅이나 클럽 채팅에서 Giphy GIF를 보내세요. 검색하거나 트렌드를 고르면 되고, G와 PG만 표시됩니다. 스레드에 있는 누구나 보낼 수 있습니다.',
   "wn.c.oneLiftNotif.title": "리마인더에서 바로 딱 1종목만",
   "wn.c.oneLiftNotif.body":
     "이번 주 목표나 연속 기록이 위태롭거나 일주일 쉬고 돌아올 때, 리마인더에 딱 1종목만 버튼이 붙습니다. 한 번 탭하면 한 종목짜리 짧은 운동이 시작되고, 몸이 풀리면 이어서 할 수 있어요.",
@@ -2175,6 +2271,15 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.coachVoice.title": "Wiadomości głosowe na czacie z trenerem",
+  "wn.c.coachVoice.body":
+    "Przytrzymaj mikrofon obok Wyślij, by nagrać krótką wiadomość głosową do trenera lub klienta, do minuty. Puść, by wysłać; stuknij odtwarzanie w wątku, by posłuchać.",
+  "wn.c.keepItSimple.title": "Trzymaj prosto",
+  "wn.c.keepItSimple.body":
+    "Ustawienia › Wygląd mogą ukryć XP, misje, ligę, skrzynie, sezony i gwiazdki mistrzostwa na Dziś, Gotowe i ekranie treningu. Trening nadal je zbiera, a Nagrody zostają na pasku. Tryb oszczędny wyłącza tylko konfetti i ruch.",
+  "wn.c.midWorkoutAdjust.title": "Serie, które dostosowują się w trakcie treningu",
+  "wn.c.midWorkoutAdjust.body":
+    "Kolejne serie tego samego ćwiczenia dopasowują się do tego, jak poszły wcześniejsze w tej sesji: o stopień lżej po wyraźnym braku, jedno powtórzenie więcej gdy zostało siły, z krótkim powodem pod celem.",
   "wn.c.toolsLayout.title": "Narzędzia, najpierw stojak",
   "wn.c.toolsLayout.body":
     "Narzędzia grupują teraz Na sali, Liczby, Ciało i Regeneracja — z talerzami, rozgrzewką i timerem interwałów na początku. Start interwału zostaje nad paskiem, a 1RM zaczyna od kalkulatora.",
@@ -2195,6 +2300,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.officialPlans.title": "Biblioteka oficjalnych planów",
   "wn.c.officialPlans.body":
     "Przeglądaj około dwustu gotowych treningów i programów wielotygodniowych Liftsmith. Szukaj, sortuj Dla Ciebie, Popularne lub Nowe, polub ulubione, by zostały na górze, i zobacz, dla kogo jest każdy plan. Półka startowa jest darmowa; Pro odblokowuje resztę.",
+  "wn.c.chatGifs.title": 'GIF-y na czacie',
+  "wn.c.chatGifs.body":
+    'Wyślij GIF z Giphy na czacie z trenerem lub w czacie klubu. Szukaj lub wybierz popularny; pojawiają się tylko G i PG. Każdy w wątku może wysłać.',
   "wn.c.oneLiftNotif.title": "Tylko 1 ćwiczenie w przypomnieniu",
   "wn.c.oneLiftNotif.body":
     "Gdy tydzień albo seria są zagrożone lub wracasz po tygodniu przerwy, przypomnienie ma przycisk Tylko 1 ćwiczenie. Jedno dotknięcie otwiera krótki trening z jednym ćwiczeniem, a po rozgrzewce możesz iść dalej.",
@@ -2445,6 +2553,15 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.coachVoice.title": "Antrenör sohbetinde sesli mesajlar",
+  "wn.c.coachVoice.body":
+    "Gönder'in yanındaki mikrofonu basılı tutarak antrenörüne veya danışanına kısa bir sesli mesaj kaydet, en fazla bir dakika. Göndermek için bırak; dinlemek için konuşmada oynata dokun.",
+  "wn.c.keepItSimple.title": "Basit tut",
+  "wn.c.keepItSimple.body":
+    "Ayarlar › Görünüm, Bugün, Bitti ve antrenman ekranından XP, görevler, lig, sandıklar, sezonlar ve ustalık yıldızlarını gizleyebilir. Antrenman kazanmaya devam eder; Ödüller sekmesi kalır. Sade mod yalnızca konfetiyi ve hareketi kapatır.",
+  "wn.c.midWorkoutAdjust.title": "Antrenman ortasında uyum sağlayan setler",
+  "wn.c.midWorkoutAdjust.body":
+    "Aynı hareketin sonraki setleri, bu seanstaki önceki setlerin nasıl gittiğine göre ayarlanır: sert bir kaçırmadan sonra bir kademe daha hafif, güç kaldıysa bir tekrar daha, hedefin altında kısa bir nedenle.",
   "wn.c.toolsLayout.title": "Araçlar, önce rack",
   "wn.c.toolsLayout.body":
     "Araçlar artık Salonda, Sayılar, Vücut ve Toparlan diye gruplanıyor; plaka, ısınma ve aralıklı zamanlayıcı önde. Aralıklı Start sekme çubuğunun üstünde kalıyor, 1RM hesaplayıcıyla başlıyor.",
@@ -2465,6 +2582,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.officialPlans.title": "Resmi plan kitaplığı",
   "wn.c.officialPlans.body":
     "Liftsmith’ten yaklaşık iki yüz hazır antrenman ve çok haftalık program. Ara; Senin için, Popüler veya Yeni sırala; favorileri beğenerek üstte tut; her planın kime uygun olduğunu gör. Ücretsiz başlangıç rafı herkese açık; Pro kalanını açar.",
+  "wn.c.chatGifs.title": "Sohbette GIF'ler",
+  "wn.c.chatGifs.body":
+    "Antrenör sohbetinde veya kulüp sohbetinde Giphy GIF'i gönder. Ara veya trend seç; yalnızca G ve PG görünür. Konuşmadaki herkes gönderebilir.",
   "wn.c.oneLiftNotif.title": "Hatırlatıcıda Sadece 1 hareket",
   "wn.c.oneLiftNotif.body":
     "Haftan ya da serin risk altındaysa veya bir hafta aradan sonra dönüyorsan, hatırlatıcıda Sadece 1 hareket düğmesi olur. Tek dokunuş tek hareketlik kısa bir antrenman açar, ısınınca devam edebilirsin.",

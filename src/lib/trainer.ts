@@ -34,6 +34,7 @@ import { areaInjuries, phaseCheck, phaseTo, sessionPhase, type PhaseCheck } from
 import { decodeRoutine } from "./routineShare";
 import { pickCell, scheduleRoutineId } from "./scheduleDays";
 import { APP_PATH, SITE_URL } from "./site";
+import type { ChatGif } from "./gifs";
 import type { StickerId } from "./stickers";
 import {
   BODY_PARTS,
@@ -142,13 +143,15 @@ export interface CoachPlanInfo {
   limits: ClientLimits;
   graceUntil: number | null;
 }
-/** A chat message between a coach and a client: words, or one sticker (src/lib/stickers.ts) with empty text. */
+/** A chat message between a coach and a client: words, a sticker, a GIF, or a voice clip. */
 export interface Message {
   id: string;
   from: string;
   text: string;
   at: number;
   sticker?: StickerId;
+  gif?: ChatGif;
+  voice?: { secs: number };
 }
 /** How the other side shows in chat (the server's ShownPresence; src/lib/coachStatus.ts). */
 export interface ShownPresence {
@@ -307,8 +310,8 @@ export const loadMessages = async (id: string, at: { before?: number; after?: nu
   };
 };
 /** Sends words, or one sticker. */
-export const sendMessage = async (id: string, text: string, sticker?: StickerId) =>
-  (await api<{ message: Message }>("/api/coach/", { token: token(), body: { action: "send", id, text, sticker } })).message;
+export const sendMessage = async (id: string, text: string, sticker?: StickerId, gif?: string) =>
+  (await api<{ message: Message }>("/api/coach/", { token: token(), body: { action: "send", id, text, sticker, gif } })).message;
 /** Everyone this account can message, with their status, and this account's own status (the chat dock). */
 export const loadLive = async (): Promise<Live> => {
   const r = await api<Partial<Live>>("/api/coach/?live=1", { token: token() });
@@ -381,6 +384,9 @@ export function trainerError(e: unknown, athlete = false): string {
     if (e.message === "taken") return t("trn.err.taken");
     if (e.message === "slotsFull") return t("trn.err.slotsFull");
     if (e.message === "gone") return tFor(athlete, "trn.err.gone");
+    if (e.message === "off" || e.message === "gif.off") return t("chat.gifOff");
+    if (e.message === "rated" || e.message === "gif.rated") return t("chat.gifRated");
+    if (e.message === "bad" || e.message === "gif.bad" || e.message === "gif.gone") return t("chat.gifFailed");
   }
   return t("trn.err.failed");
 }

@@ -2,16 +2,17 @@
 
 // Chat between a coach and a client (2026-11-12, after Melvin chose "chat, body data, alerts" from the coaching gap
 // list; docs/decisions/trainer-mode.md). #/trainer/m.<id> is the thread with that person, from either side. Messages
-// are words or one gym sticker, newest at the bottom. The thread loads when it opens, then asks only for newer messages:
-// every 5 seconds while the other side is online or typing, every 20 seconds otherwise, and only while it's on screen
-// (battery.md); the other side gets a push on Android and iOS. Sending the first message asks for notification
-// permission, so replies reach this phone too. Since 2026-11-15 it also shows how the other side is (online, with a
-// client, on vacation and the rest, src/lib/coachStatus.ts), when they've seen your newest message, when they're
-// typing, and an emoji and sticker tray; and on a desktop it opens in the chat dock (ChatDock.tsx).
+// are words, one gym sticker, a Giphy GIF or a voice clip, newest at the bottom. The thread loads when it opens, then
+// asks only for newer messages: every 5 seconds while the other side is online or typing, every 20 seconds otherwise,
+// and only while it's on screen (battery.md); the other side gets a push on Android and iOS. Sending the first message
+// asks for notification permission, so replies reach this phone too. Since 2026-11-15 it also shows how the other side
+// is (online, with a client, on vacation and the rest, src/lib/coachStatus.ts), when they've seen your newest message,
+// when they're typing, and an emoji, sticker and GIF tray; voice messages (2026-12-04) hold-to-record beside Send; and
+// on a desktop it opens in the chat dock (ChatDock.tsx).
 import { useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 
 import { track } from "@/lib/analytics";
-import { useAccount } from "@/lib/auth";
+import { AuthError, useAccount } from "@/lib/auth";
 import { chimeFor, clearUnread } from "@/lib/chatLive";
 import { date, t, tFor } from "@/lib/i18n";
 import { haptic, oops, sound } from "@/lib/juice";
@@ -33,12 +34,24 @@ import {
   type Thread,
 } from "@/lib/trainer";
 import { isVisible, onVisibility } from "@/lib/visibility";
+import {
+  loadVoiceSend,
+  openVoiceUrl,
+  sendVoice,
+  VOICE_MAX,
+  voiceProblem,
+  voiceRecorderType,
+  voiceStamp,
+} from "@/lib/voiceMessage";
 
+import { GifBubble, GifTray } from "./ChatGif";
 import { presenceText, StatusDot } from "./ChatStatus";
 import { Icon } from "./icons";
 import { go, goBack, historyDepth } from "./router";
 import { StickerArt } from "./StickerArt";
 import { Button, EmptyState, ScreenHeader } from "./ui";
+
+type TrayKind = "emoji" | "stickers" | "gifs";
 
 /** How often an open thread asks for new messages: quickly while the other side is around, slowly otherwise. */
 export const FAST_MS = 5_000;
@@ -92,9 +105,18 @@ export function ChatThread({ id, mode = "screen" }: { id: string; mode?: ChatMod
   const [seen, setSeen] = useState(0);
   const [typing, setTyping] = useState(false);
   const [presence, setPresence] = useState<ShownPresence | null>(null);
-  const [tray, setTray] = useState<"emoji" | "stickers" | null>(null);
+  const [tray, setTray] = useState<TrayKind | null>(null);
+  const [voiceOk, setVoiceOk] = useState(false);
+  const [recording, setRecording] = useState(false);
+  const [recSecs, setRecSecs] = useState(0);
   const [now, setNow] = useState(() => Date.now());
   const end = useRef<HTMLDivElement>(null);
+  const rec = useRef<MediaRecorder | null>(null);
+  const recChunks = useRef<Blob[]>([]);
+  const recStream = useRef<MediaStream | null>(null);
+  const recStarted = useRef(0);
+  const recTick = useRef<ReturnType<typeof setInterval> | null>(null);
+  const recCancel = useRef(false);
   const box = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   // The box grows with what's typed, up to its max height, then scrolls.
@@ -197,6 +219,28 @@ export function ChatThread({ id, mode = "screen" }: { id: string; mode?: ChatMod
     void load();
   }, [load]);
   useEffect(() => {
+    let alive = true;
+    void loadVoiceSend().then(
+      (r) => {
+        if (alive) setVoiceOk(r.send === "ok");
+      },
+      () => {
+        if (alive) setVoiceOk(false);
+      },
+    );
+    return () => {
+      alive = false;
+    };
+  }, []);
+  useEffect(
+    () => () => {
+      if (recTick.current) clearInterval(recTick.current);
+      rec.current?.stop();
+      recStream.current?.getTracks().forEach((x) => x.stop());
+    },
+    [],
+  );
+  useEffect(() => {
     let timer: ReturnType<typeof setInterval> | null = null;
     const start = (visible: boolean) => {
       if (timer) clearInterval(timer);
@@ -259,17 +303,20 @@ export function ChatThread({ id, mode = "screen" }: { id: string; mode?: ChatMod
     }
   };
 
-  const deliver = async (body: string, sticker?: StickerId) => {
+  const deliver = async (body: string, sticker?: StickerId, gif?: string) => {
     setBusy(true);
     try {
-      const m = await sendMessage(id, body, sticker);
+      const m = await sendMessage(id, body, sticker, gif);
       setList((old) => mergeMessages(old ?? [], [m]));
-      if (!sticker) setText("");
+      if (!sticker && !gif) setText("");
       setTray(null);
       typedAt.current = 0;
       haptic("tap");
       sound.log();
-      track("feature", { name: "trainer", detail: sticker ? `sticker:${sticker}` : "message" });
+      track("feature", {
+        name: "trainer",
+        detail: gif ? "gif" : sticker ? `sticker:${sticker}` : "message",
+      });
       // Ask once, here, so the reply can reach this phone.
       void startPush(true);
     } catch (err) {
@@ -277,6 +324,95 @@ export function ChatThread({ id, mode = "screen" }: { id: string; mode?: ChatMod
       setError(trainerError(err));
     } finally {
       setBusy(false);
+    }
+  };
+
+  const stopMic = () => {
+    if (recTick.current) clearInterval(recTick.current);
+    recTick.current = null;
+    recStream.current?.getTracks().forEach((x) => x.stop());
+    recStream.current = null;
+    rec.current = null;
+    setRecording(false);
+    setRecSecs(0);
+  };
+
+  const finishClip = async (file: Blob, type: string, secs: number) => {
+    const problem = voiceProblem({ type, bytes: file.size, secs });
+    if (problem) {
+      setError(t("chat.voiceFailed"));
+      return;
+    }
+    setBusy(true);
+    setError(t("chat.voiceSending"));
+    try {
+      const m = await sendVoice({ file, type, secs }, id);
+      setList((old) => mergeMessages(old ?? [], [m]));
+      setError(null);
+      haptic("tap");
+      sound.log();
+      track("feature", { name: "trainer", detail: "voice" });
+      void startPush(true);
+    } catch (err) {
+      oops();
+      if (err instanceof AuthError && err.message === "denied") setError(t("chat.voiceDenied"));
+      else setError(t("chat.voiceFailed"));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const startRec = async () => {
+    if (busy || recording || !voiceOk) return;
+    if (typeof MediaRecorder === "undefined" || !navigator.mediaDevices?.getUserMedia) {
+      setError(t("chat.voiceOff"));
+      return;
+    }
+    recCancel.current = false;
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      recStream.current = stream;
+      const mime = voiceRecorderType((x) => MediaRecorder.isTypeSupported(x));
+      const r = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+      rec.current = r;
+      recChunks.current = [];
+      recStarted.current = Date.now();
+      r.ondataavailable = (e) => {
+        if (e.data.size > 0) recChunks.current.push(e.data);
+      };
+      r.onstop = () => {
+        const secs = Math.min(VOICE_MAX.secs, (Date.now() - recStarted.current) / 1000);
+        const type = r.mimeType || mime || "audio/webm";
+        const file = new Blob(recChunks.current, { type });
+        stopMic();
+        if (recCancel.current || secs < 0.4) return;
+        void finishClip(file, type, secs);
+      };
+      r.start(250);
+      setRecording(true);
+      setRecSecs(0);
+      haptic("select");
+      recTick.current = setInterval(() => {
+        const s = (Date.now() - recStarted.current) / 1000;
+        setRecSecs(s);
+        if (s >= VOICE_MAX.secs) r.stop();
+      }, 200);
+    } catch {
+      stopMic();
+      setError(t("chat.voiceDenied"));
+    }
+  };
+
+  const endRec = (cancel: boolean) => {
+    if (!rec.current || rec.current.state === "inactive") {
+      stopMic();
+      return;
+    }
+    recCancel.current = cancel;
+    try {
+      rec.current.stop();
+    } catch {
+      stopMic();
     }
   };
 
@@ -381,7 +517,17 @@ export function ChatThread({ id, mode = "screen" }: { id: string; mode?: ChatMod
               const label = t("trn.chatLine", { who: mine ? t("trn.you") : who, date: stamp(m.at) });
               return (
                 <li key={m.id} className={`flex flex-col ${mine ? "items-end" : "items-start"}`}>
-                  {m.sticker ? (
+                  {m.voice ? (
+                    <div className="animate-pop" aria-label={label} role="group">
+                      <VoiceBubble id={m.id} secs={m.voice.secs} mine={mine} />
+                      <p className="mt-1 text-right text-xs text-muted">{stamp(m.at)}</p>
+                    </div>
+                  ) : m.gif ? (
+                    <div className="animate-pop" aria-label={label} role="group">
+                      <GifBubble gif={m.gif} size={mode === "dock" ? 160 : 220} />
+                      <p className="mt-1 text-right text-xs text-muted">{stamp(m.at)}</p>
+                    </div>
+                  ) : m.sticker ? (
                     <div className="animate-pop" aria-label={label} role="group">
                       <StickerArt id={m.sticker} size={mode === "dock" ? 88 : 112} />
                       <p className="mt-1 text-right text-xs text-muted">{stamp(m.at)}</p>
@@ -451,14 +597,30 @@ export function ChatThread({ id, mode = "screen" }: { id: string; mode?: ChatMod
             compact={mode === "dock"}
             onEmoji={addEmoji}
             onSticker={(s) => void deliver("", s)}
+            onGif={(gifId) => void deliver("", undefined, gifId)}
             busy={busy}
           />
+        )}
+        {recording && (
+          <div className="mb-2 flex items-center gap-2 rounded-2xl bg-bad/10 px-3 py-2 text-sm text-ink" role="status">
+            <span className="size-2 shrink-0 rounded-full bg-bad" aria-hidden />
+            <span className="min-w-0 flex-1 tabular-nums">
+              {t("chat.voiceRecording", { time: voiceStamp(recSecs) })}
+            </span>
+            <button
+              type="button"
+              className="press shrink-0 text-sm font-medium text-accent"
+              onClick={() => endRec(true)}
+            >
+              {t("chat.voiceCancel")}
+            </button>
+          </div>
         )}
         <label htmlFor={`trn-chat-${mode}-${id}`} className="sr-only">
           {t("trn.chatLabel")}
         </label>
-        {/* One rounded field holds the words and, at its end, the emoji and sticker buttons, so the box gets the whole row
-            and grows with what's typed (up to about six lines); a round send button sits beside it. */}
+        {/* One rounded field holds the words and, at its end, the emoji / sticker / GIF button, so the box gets the whole
+            row and grows with what's typed (up to about six lines); a mic (hold to record) and round send sit beside it. */}
         <div className="flex items-end gap-2">
           <div className="flex min-w-0 flex-1 items-end rounded-3xl border border-line bg-raised pl-4 pr-1 focus-within:border-accent focus-within:outline focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-accent/40">
             <textarea
@@ -469,17 +631,100 @@ export function ChatThread({ id, mode = "screen" }: { id: string; mode?: ChatMod
               onKeyDown={onKey}
               maxLength={MESSAGE_MAX}
               rows={1}
+              disabled={recording}
               placeholder={them === "coach" ? t("trn.messageNamed", { name: who }) : t("trn.chatLabel")}
               className="max-h-40 min-h-11 min-w-0 flex-1 resize-none bg-transparent py-2.5 leading-6 focus-visible:shadow-none! focus-visible:outline-none!"
             />
-            <TrayButton icon="smile" label={t("trn.emojiStickers")} on={!!tray} onClick={() => setTray(tray ? null : "emoji")} />
+            <TrayButton
+              icon="smile"
+              label={t("chat.emojiStickersGifs")}
+              on={!!tray}
+              onClick={() => setTray(tray ? null : "emoji")}
+            />
           </div>
-          <Button submit disabled={busy || !text.trim()} label={t("trn.send")} icon="send" className="size-11 shrink-0 !rounded-full !px-0">
+          {voiceOk && (
+            <button
+              type="button"
+              disabled={busy}
+              aria-label={t("chat.voiceHold")}
+              data-testid="chat-voice"
+              className={`press flex size-11 shrink-0 items-center justify-center rounded-full ${
+                recording ? "bg-bad text-white" : "bg-raised text-muted hover:text-ink"
+              }`}
+              onPointerDown={(e) => {
+                e.preventDefault();
+                void startRec();
+              }}
+              onPointerUp={() => endRec(false)}
+              onPointerCancel={() => endRec(true)}
+              onPointerLeave={() => {
+                if (recording) endRec(false);
+              }}
+              onContextMenu={(e) => e.preventDefault()}
+            >
+              <Icon name="mic" size={22} />
+            </button>
+          )}
+          <Button submit disabled={busy || recording || !text.trim()} label={t("trn.send")} icon="send" className="size-11 shrink-0 !rounded-full !px-0">
             {null}
           </Button>
         </div>
       </form>
     </div>
+  );
+}
+
+/** Play / pause bubble for a voice message; fetches a signed url on first play. */
+function VoiceBubble({ id, secs, mine }: { id: string; secs: number; mine: boolean }) {
+  const [playing, setPlaying] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const audio = useRef<HTMLAudioElement | null>(null);
+  const url = useRef<string | null>(null);
+  useEffect(
+    () => () => {
+      audio.current?.pause();
+      audio.current = null;
+    },
+    [],
+  );
+  const toggle = async () => {
+    if (playing && audio.current) {
+      audio.current.pause();
+      setPlaying(false);
+      return;
+    }
+    setLoading(true);
+    try {
+      if (!url.current) url.current = (await openVoiceUrl(id)).url;
+      const a = audio.current ?? new Audio(url.current);
+      audio.current = a;
+      a.onended = () => setPlaying(false);
+      a.onpause = () => setPlaying(false);
+      await a.play();
+      setPlaying(true);
+      haptic("select");
+    } catch {
+      oops();
+      url.current = null;
+    } finally {
+      setLoading(false);
+    }
+  };
+  const time = voiceStamp(secs);
+  return (
+    <button
+      type="button"
+      onClick={() => void toggle()}
+      disabled={loading}
+      aria-label={playing ? t("chat.voicePause") : t("chat.voicePlay", { time })}
+      data-testid="chat-voice-bubble"
+      className={`press flex items-center gap-3 rounded-2xl px-3 py-2 ${mine ? "bg-accent/15 text-ink" : "card"}`}
+    >
+      <span className="flex size-9 items-center justify-center rounded-full bg-accent/20 text-accent" aria-hidden>
+        <Icon name={playing ? "pause" : "play"} size={18} />
+      </span>
+      <span className="tabular-nums text-sm font-medium">{time}</span>
+    </button>
   );
 }
 
@@ -500,82 +745,93 @@ function TrayButton({ icon, label, on, onClick }: { icon: "smile"; label: string
   );
 }
 
-/** The emoji grid or the sticker grid, above the send box. A sticker sends at once; an emoji goes into the box. */
+/** The emoji, sticker or GIF tray above the send box. A sticker or GIF sends at once; an emoji goes into the box. */
 function ChatTray({
   kind,
   onKind,
   compact,
   onEmoji,
   onSticker,
+  onGif,
   busy,
 }: {
-  kind: "emoji" | "stickers";
-  onKind: (k: "emoji" | "stickers") => void;
+  kind: TrayKind;
+  onKind: (k: TrayKind) => void;
   compact: boolean;
   onEmoji: (e: string) => void;
   onSticker: (s: StickerId) => void;
+  onGif: (id: string) => void;
   busy: boolean;
 }) {
+  const tabs: { id: TrayKind; icon: "smile" | "sticker" | "image"; label: string }[] = [
+    { id: "emoji", icon: "smile", label: t("trn.emoji") },
+    { id: "stickers", icon: "sticker", label: t("trn.stickers") },
+    { id: "gifs", icon: "image", label: t("chat.gifs") },
+  ];
   return (
     <div
       className="animate-rise mb-2 overflow-hidden rounded-2xl border border-line bg-surface"
       role="group"
-      aria-label={t("trn.emojiStickers")}
+      aria-label={t("chat.emojiStickersGifs")}
     >
       <div className="flex gap-1 border-b border-line/70 p-1">
-        {(["emoji", "stickers"] as const).map((k) => (
+        {tabs.map((tab) => (
           <button
-            key={k}
+            key={tab.id}
             type="button"
-            aria-pressed={kind === k}
+            aria-pressed={kind === tab.id}
             onClick={() => {
               haptic("select");
-              onKind(k);
+              onKind(tab.id);
             }}
-            className={`press flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl text-sm font-semibold ${kind === k ? "bg-accent/15 text-accent" : "text-muted hover:text-ink"}`}
+            className={`press flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl text-sm font-semibold ${kind === tab.id ? "bg-accent/15 text-accent" : "text-muted hover:text-ink"}`}
           >
-            <Icon name={k === "emoji" ? "smile" : "sticker"} size={18} />
-            {k === "emoji" ? t("trn.emoji") : t("trn.stickers")}
+            <Icon name={tab.icon} size={18} />
+            {tab.label}
           </button>
         ))}
       </div>
-      <div className={`overflow-y-auto overscroll-contain p-2 ${compact ? "max-h-40" : "max-h-56"}`} data-no-swipe>
-        {kind === "emoji" ? (
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))]">
-            {EMOJI.map((e) => (
-              <button
-                key={e}
-                type="button"
-                onClick={() => onEmoji(e)}
-                className="press flex size-11 items-center justify-center rounded-xl text-2xl hover:bg-raised"
-              >
-                {e}
-              </button>
-            ))}
-          </div>
-        ) : (
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(5rem,1fr))] gap-2">
-            {STICKERS.map((s) => (
-              <button
-                key={s.id}
-                type="button"
-                disabled={busy}
-                onClick={() => {
-                  sound.pop();
-                  onSticker(s.id);
-                }}
-                className="press flex flex-col items-center gap-1 rounded-2xl p-1 hover:bg-raised disabled:opacity-60"
-                aria-label={t("trn.sendSticker", { sticker: t(`trn.stk.${s.id}`) })}
-              >
-                <StickerArt id={s.id} size={compact ? 60 : 72} bare />
-                <span aria-hidden className="line-clamp-2 text-center text-xs font-semibold leading-tight text-muted">
-                  {t(`trn.stk.${s.id}`)}
-                </span>
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
+      {kind === "gifs" ? (
+        <GifTray compact={compact} busy={busy} onPick={onGif} />
+      ) : (
+        <div className={`overflow-y-auto overscroll-contain p-2 ${compact ? "max-h-40" : "max-h-56"}`} data-no-swipe>
+          {kind === "emoji" ? (
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))]">
+              {EMOJI.map((e) => (
+                <button
+                  key={e}
+                  type="button"
+                  onClick={() => onEmoji(e)}
+                  className="press flex size-11 items-center justify-center rounded-xl text-2xl hover:bg-raised"
+                >
+                  {e}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(5rem,1fr))] gap-2">
+              {STICKERS.map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  disabled={busy}
+                  onClick={() => {
+                    sound.pop();
+                    onSticker(s.id);
+                  }}
+                  className="press flex flex-col items-center gap-1 rounded-2xl p-1 hover:bg-raised disabled:opacity-60"
+                  aria-label={t("trn.sendSticker", { sticker: t(`trn.stk.${s.id}`) })}
+                >
+                  <StickerArt id={s.id} size={compact ? 60 : 72} bare />
+                  <span aria-hidden className="line-clamp-2 text-center text-xs font-semibold leading-tight text-muted">
+                    {t(`trn.stk.${s.id}`)}
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

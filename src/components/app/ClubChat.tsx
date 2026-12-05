@@ -1,9 +1,10 @@
 "use client";
 
 // A club's chat (Melvin, 2026-11-17: community gap 1; docs/decisions/friends.md "Club chat and crew sessions"). Opens
-// from the club sheet's Chat chip: the newest messages, Load earlier, a box to write in and Send. While it's on screen
-// and the app is in front it asks for new messages every 15 seconds (never in the background, docs/decisions/battery.md);
-// pushes cover the rest. Each message from someone else has Report, and the writer or the club's starter can delete.
+// from the club sheet's Chat chip: the newest messages, Load earlier, a box to write in and Send, plus GIFs (2026-12-04).
+// While it's on screen and the app is in front it asks for new messages every 15 seconds (never in the background,
+// docs/decisions/battery.md); pushes cover the rest. Each message from someone else has Report, and the writer or the
+// club's starter can delete.
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { track } from "@/lib/analytics";
@@ -15,6 +16,7 @@ import { SOCIAL_LIMITS, type ClubDetail, type ClubMessage } from "@/lib/socialTy
 import { isVisible, onVisibility } from "@/lib/visibility";
 
 import { Avatar } from "./AvatarFace";
+import { GifBubble, GifTray } from "./ChatGif";
 import { ago } from "./format";
 import { ReportSheet } from "./Friends";
 import { Icon } from "./icons";
@@ -30,6 +32,7 @@ export function ClubChat({ club }: { club: ClubDetail }) {
   const [more, setMore] = useState(false);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
+  const [gifsOpen, setGifsOpen] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   const [push, setPush] = useState(club.chatPush !== false);
   const [options, setOptions] = useState<ClubMessage | null>(null);
@@ -100,25 +103,31 @@ export function ClubChat({ club }: { club: ClubDetail }) {
     }
   };
 
-  const send = async (e: FormEvent) => {
-    e.preventDefault();
-    const body = text.trim();
-    if (busy || !body) return;
+  const deliver = async (payload: { text?: string; gif?: string }) => {
+    if (busy) return;
     setBusy(true);
     setNote(null);
     try {
-      const r = await social<{ message: ClubMessage }>("clubSay", { id: club.id, text: body });
+      const r = await social<{ message: ClubMessage }>("clubSay", { id: club.id, ...payload });
       setMessages((have) => mergeMessages(have ?? [], [r.message]));
       last.current = Math.max(last.current, r.message.at);
-      setText("");
+      if (!payload.gif) setText("");
+      setGifsOpen(false);
       haptic("tick");
       sound.pop();
-      track("feature", { name: "social_club_chat" });
+      track("feature", { name: "social_club_chat", detail: payload.gif ? "gif" : "message" });
     } catch (err) {
       oops();
       setNote(socialError(err));
     }
     setBusy(false);
+  };
+
+  const send = async (e: FormEvent) => {
+    e.preventDefault();
+    const body = text.trim();
+    if (!body) return;
+    await deliver({ text: body });
   };
 
   const remove = async (m: ClubMessage) => {
@@ -158,14 +167,22 @@ export function ClubChat({ club }: { club: ClubDetail }) {
             {messages.map((m) => (
               <li key={m.id} className={`flex items-end gap-2 ${m.mine ? "flex-row-reverse" : ""}`}>
                 {!m.mine && <Avatar name={m.name} avatar={m.avatar} size={28} />}
-                <div className={`min-w-0 max-w-[80%] rounded-2xl px-3 py-2 ${m.mine ? "bg-accent/15" : "border border-line bg-surface"}`}>
-                  <p className="text-xs text-muted">
+                <div
+                  className={`min-w-0 max-w-[80%] ${m.gif ? "" : `rounded-2xl px-3 py-2 ${m.mine ? "bg-accent/15" : "border border-line bg-surface"}`}`}
+                >
+                  <p className={`text-xs text-muted ${m.gif ? (m.mine ? "text-right" : "") : ""}`}>
                     <span className="font-semibold text-ink">{m.mine ? t("crew.you") : m.name}</span>{" "}
                     <time dateTime={new Date(m.at).toISOString()}>
                       {ago(m.at)} · {date(m.at, { hour: "numeric", minute: "2-digit" })}
                     </time>
                   </p>
-                  <p className="whitespace-pre-wrap break-words">{m.body}</p>
+                  {m.gif ? (
+                    <div className="mt-1">
+                      <GifBubble gif={m.gif} size={200} />
+                    </div>
+                  ) : (
+                    <p className="whitespace-pre-wrap break-words">{m.body}</p>
+                  )}
                 </div>
                 {(m.canDelete || !m.mine) && (
                   <button
@@ -186,19 +203,38 @@ export function ClubChat({ club }: { club: ClubDetail }) {
         <EmptyState icon="chat" title={t("crew.chatNone")} body={t("crew.chatNoneBody")} />
       )}
       <form onSubmit={(e) => void send(e)} className="mt-3">
+        {gifsOpen && (
+          <div className="animate-rise mb-2 overflow-hidden rounded-2xl border border-line bg-surface">
+            <GifTray busy={busy} onPick={(gif) => void deliver({ gif })} />
+          </div>
+        )}
         <label htmlFor={`club-chat-${club.id}`} className="sr-only">
           {t("crew.write")}
         </label>
         <div className="flex items-end gap-2">
-          <textarea
-            id={`club-chat-${club.id}`}
-            value={text}
-            rows={1}
-            maxLength={SOCIAL_LIMITS.clubMessage}
-            placeholder={t("crew.write")}
-            onChange={(e) => setText(e.target.value)}
-            className="card min-h-12 min-w-0 flex-1 resize-none px-4 py-3"
-          />
+          <div className="card flex min-h-12 min-w-0 flex-1 items-end gap-1 px-2 py-1">
+            <textarea
+              id={`club-chat-${club.id}`}
+              value={text}
+              rows={1}
+              maxLength={SOCIAL_LIMITS.clubMessage}
+              placeholder={t("crew.write")}
+              onChange={(e) => setText(e.target.value)}
+              className="min-h-10 min-w-0 flex-1 resize-none bg-transparent px-2 py-2 focus-visible:shadow-none! focus-visible:outline-none!"
+            />
+            <button
+              type="button"
+              aria-label={t("chat.gifs")}
+              aria-expanded={gifsOpen}
+              onClick={() => {
+                haptic("select");
+                setGifsOpen((v) => !v);
+              }}
+              className={`press mb-0.5 grid size-11 shrink-0 place-items-center rounded-xl ${gifsOpen ? "bg-accent/15 text-accent" : "text-muted hover:text-ink"}`}
+            >
+              <Icon name="image" size={22} />
+            </button>
+          </div>
           <Button submit disabled={busy || !text.trim()}>
             {t("crew.send")}
           </Button>
@@ -223,7 +259,11 @@ export function ClubChat({ club }: { club: ClubDetail }) {
       >
         {options && (
           <>
-            <p className="whitespace-pre-wrap break-words text-sm text-muted">{options.body}</p>
+            {options.gif ? (
+              <GifBubble gif={options.gif} size={160} />
+            ) : (
+              <p className="whitespace-pre-wrap break-words text-sm text-muted">{options.body}</p>
+            )}
             <div className="mt-4 space-y-2">
               {!options.mine && (
                 <Button

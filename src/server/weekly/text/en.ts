@@ -1231,6 +1231,51 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "When this week's goal slips out of reach, Today tells you next week can still earn it back.",
   },
+  "chat-gifs": {
+    title: 'Send a GIF in chat',
+    intro: 'Coach chat and club chat now have a GIF tray powered by Giphy, so you can react without typing.',
+    points: [
+      'In coach chat, open the smile button and tap GIFs beside Emoji and Stickers.',
+      "In a club's Chat, tap the image button beside the message box.",
+      'Search or pick a trending GIF; one tap sends it. Only G and PG rated GIFs show up.',
+      'Anyone in the thread can send one — coaches, clients and club members alike.',
+    ],
+    dyk: "GIFs are stored as a structured message, not a link, so club chat's no-links filter still holds.",
+  },
+  "coach-voice-messages": {
+    title: "Send a voice message to your coach",
+    intro: "Coach chat now has a mic beside Send: hold to record, release to send, up to a minute.",
+    points: [
+      "Open the chat with your coach or a client and hold the mic button.",
+      "Release to send; tap Cancel while recording to drop it.",
+      "Tap play on a voice bubble to listen. Clips stay between you two.",
+      "Club and team chat stay text for now.",
+    ],
+    dyk: "Voice clips use the same private storage as form videos, never a public link.",
+  },
+
+  "keep-it-simple": {
+    title: "Want less game chrome? Keep it simple",
+    intro: "You can hide XP, quests, the league, crates and seasons from Today and Done without losing what you've earned.",
+    points: [
+      "Turn on Keep it simple in Settings › Look and feel.",
+      "Today and Done show your weekly goal and streak; the game layer waits on the Awards tab.",
+      "Your training still earns XP, badges, crates and season points in the background.",
+      "Lean mode still only turns off confetti and motion. Training seasons folds under Keep it simple.",
+    ],
+    dyk: "Friends stay a separate choice: leave Friends or mute someone if you want less social competition.",
+  },
+  "mid-workout-adjust": {
+    title: "Later sets learn from earlier ones",
+    intro: "In the same workout, the next sets of an exercise — and the next lift — adapt from how the ones you just logged went.",
+    points: [
+      "Miss by two or more reps and the rest of that exercise drops a step, with the planned reps back on the card.",
+      "Crush a set at the planned weight and you get one more rep, or a step heavier at the top of your range.",
+      "Rate how the set felt during rest and an untouched next set re-aims; a hard last lift can ease the next exercise too.",
+      "Log set is still one tap. Nothing new during a set — the next numbers are ready when rest ends.",
+    ],
+    dyk: "If you already nudged the weight yourself, an effort rating won't overwrite it. A hard miss still eases the next sets.",
+  },
   "official-plans": {
     title: "Two hundred plans, ranked for you",
     intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",

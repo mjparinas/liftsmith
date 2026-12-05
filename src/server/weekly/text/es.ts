@@ -1213,6 +1213,52 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Cuando el objetivo de esta semana ya no se puede cumplir, Hoy te dice que la próxima semana aún puedes recuperarla.",
   },
+  "chat-gifs": {
+    title: 'Envía un GIF en el chat',
+    intro: 'El chat con el entrenador y el chat del club tienen ahora una bandeja de GIFs con Giphy, para reaccionar sin escribir.',
+    points: [
+      'En el chat con el entrenador, abre el botón de sonrisa y toca GIFs junto a Emoji y Stickers.',
+      'En el Chat de un club, toca el botón de imagen junto al cuadro de mensaje.',
+      'Busca o elige un GIF en tendencia; un toque lo envía. Solo aparecen GIFs con clasificación G o PG.',
+      'Cualquiera en el hilo puede enviar uno: entrenadores, clientes y miembros del club.',
+    ],
+    dyk: 'Los GIFs se guardan como un mensaje estructurado, no como un enlace, así que el filtro sin enlaces del chat del club sigue valiendo.',
+  },
+
+  "coach-voice-messages": {
+    title: "Envía un mensaje de voz a tu entrenador",
+    intro: "El chat con el entrenador ahora tiene un micrófono junto a Enviar: mantén pulsado para grabar, suelta para enviar, hasta un minuto.",
+    points: [
+      "Abre el chat con tu entrenador o un cliente y mantén pulsado el micrófono.",
+      "Suelta para enviar; toca Cancelar mientras grabas para descartarlo.",
+      "Toca reproducir en una burbuja de voz para escuchar. Los clips se quedan entre vosotros dos.",
+      "El chat del club y del equipo siguen siendo texto por ahora.",
+    ],
+    dyk: "Los clips de voz usan el mismo almacenamiento privado que los vídeos de forma, nunca un enlace público.",
+  },
+
+  "keep-it-simple": {
+    title: "¿Menos juego en pantalla? Mantenerlo simple",
+    intro: "Puedes ocultar XP, misiones, la liga, cofres y temporadas de Hoy y Listo sin perder lo que ya ganaste.",
+    points: [
+      "Activa Mantenerlo simple en Ajustes › Aspecto.",
+      "Hoy y Listo muestran tu meta semanal y la racha; la capa de juego espera en la pestaña Premios.",
+      "Tu entrenamiento sigue sumando XP, insignias, cofres y puntos de temporada en segundo plano.",
+      "El modo sobrio solo apaga confeti y movimiento. Las temporadas quedan bajo Mantenerlo simple.",
+    ],
+    dyk: "Amigos es otra elección: sal de Amigos o silencia a alguien si quieres menos competencia social.",
+  },
+  "mid-workout-adjust": {
+    title: "Las series siguientes aprenden de las anteriores",
+    intro: "En el mismo entrenamiento, las siguientes series de un ejercicio se adaptan a cómo te fueron las que acabas de registrar.",
+    points: [
+      "Si fallas por dos o más repeticiones, el resto de ese ejercicio baja un escalón y vuelven las reps previstas a la tarjeta.",
+      "Si aplastas una serie por dos o más al peso previsto, la siguiente mantiene ese peso con una repetición más.",
+      "Un porqué breve queda bajo el objetivo, para que veas por qué cambió el peso o las reps.",
+      "Registrar serie sigue siendo un toque. Nada nuevo durante la serie: los siguientes números están listos al acabar el descanso.",
+    ],
+    dyk: "Si ya moviste el peso tú y llegaste a las reps, ese peso se queda. Un fallo duro sigue aliviando las series siguientes.",
+  },
   "official-plans": {
     title: "Doscientos planes, ordenados para ti",
     intro: "Explora entrenamientos y programas de varias semanas de Liftsmith. Marca con Me gusta los que quieras: se quedan arriba.",

@@ -89,6 +89,10 @@ export const es: FeaturesText = {
       body: "Elige ejercicios que tu gimnasio permite y para los que tus músculos están listos, y fija cada peso y repetición a partir de tus últimos entrenamientos.",
       proPart: "Sin Pro tienes un entrenamiento adaptativo a la semana junto a tu programa gratuito; Pro planifica todos los días.",
     },
+    "mid-workout-adjust": {
+      name: "Series que se adaptan a mitad del entrenamiento",
+      body: "Las series siguientes del mismo ejercicio — y el siguiente — se ajustan según cómo va esta sesión: un escalón más ligero tras un fallo duro o un esfuerzo duro, una repetición o más peso si te sobró, siempre con un porqué breve bajo el objetivo. Sin toques de más durante la serie.",
+    },
     "auto-supersets": {
       name: "Superseries automáticas",
       body: "Activa las superseries y el plan adaptativo junta ejercicios que no comparten músculos, como un press y un remo, con menos descanso tras cada ronda, para que quepa más en tu tiempo. Las sentadillas y los pesos muertos pesados van solos, y también puedes quitar las series de calentamiento.",
@@ -442,6 +446,18 @@ export const es: FeaturesText = {
       body: "Habla con tu club entre entrenamientos, propón una hora y un sitio para entrenar juntos y mira quién se apunta. Quien se apunte recibe un recordatorio una hora antes, y al publicar tu entrenamiento después apareces como que entrenaste, con los amigos que entrenaron contigo etiquetados.",
       note: "Para mayores de 18 años. Las notificaciones son para Android y iPhone; la app web muestra los mensajes nuevos mientras el chat está abierto.",
     },
+    "chat-gifs": {
+      name: 'GIFs en el chat',
+      body: 'Busca en Giphy y envía un GIF en el chat con tu entrenador o en el chat del club. Cualquiera en el hilo puede enviar uno; solo aparecen GIFs con clasificación G o PG.',
+      note: 'El chat del club es para mayores de 18. El chat con el entrenador funciona para entrenadores y clientes vinculados, incluidos equipos escolares.',
+    },
+    "coach-voice-messages": {
+      name: "Mensajes de voz en el chat con el entrenador",
+      body: "Mantén pulsado el micrófono junto a Enviar para grabar un mensaje de voz corto para tu entrenador o cliente, hasta un minuto. Suelta para enviar; toca reproducir en el hilo para escuchar. El chat del club y del equipo siguen siendo texto por ahora.",
+      proPart: "Ser cliente es gratis; entrenar a clientes es Pro.",
+      note: "Hace falta el micrófono. Los clips de voz se quedan entre tú y ese entrenador o cliente vinculado.",
+    },
+
     "campus-clubs": {
       name: "Pro para quien lleva un club activo",
       body: "Dirige un club en el que 5 o más miembros, tú incluido, terminen cada uno un entrenamiento en los últimos 14 días, y Pro es gratis para ti mientras siga siendo así.",
@@ -753,6 +769,10 @@ export const es: FeaturesText = {
     lean: {
       name: "Modo ligero, sonidos y vibración",
       body: "Desactiva animaciones y confeti, sonidos o vibración, cada uno con un interruptor.",
+    },
+    "keep-it-simple": {
+      name: "Mantenerlo simple",
+      body: "Un interruptor en Ajustes › Aspecto oculta XP, misiones, la liga, cofres, temporadas y estrellas de dominio en Hoy, Listo y la pantalla de entrenamiento. Tu entrenamiento sigue sumándolos en segundo plano, y Premios sigue en la barra. El modo sobrio solo apaga confeti y movimiento; las temporadas quedan bajo este interruptor principal.",
     },
     "lite-demos": {
       name: "Ahorro de batería en las figuras 3D",

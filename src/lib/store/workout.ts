@@ -13,6 +13,7 @@ import { t } from "../i18n";
 import { activeInjuries } from "../injury";
 import { roundLoad } from "../loads";
 import { deleteEvents } from "../localdb";
+import { effortBias, exerciseSignal, midAdjust, midAdjustNext, patchItem, type MidSuggest } from "../midAdjust";
 import { cardioItem, extraOffer, rehabItems, type ExtraOffer } from "../partExtras";
 import { pickWeights } from "../pickWeights";
 import { bodyMode } from "../pregnancy";
@@ -93,6 +94,11 @@ export interface Active {
   part?: number;
   /** Remaining exercises held back when started via "Just 1 lift" (habits.ts), unfolded by expandWorkout(). */
   keepGoing?: PlanItem[];
+  /**
+   * Weight and reps mid-adjust last wrote onto the set card. Cleared when the lifter nudges the steppers, so a later
+   * effort rating doesn't stomp their override (midAdjust.ts).
+   */
+  midSnap?: { weight: number; reps: number };
 }
 
 /** The part on now: warm-up, lifting, rehab or cool-down. A workout without parts is lifting. */
@@ -215,9 +221,18 @@ export function swappedActive(
 /**
  * Log set without the store: the event it writes and the workout after it, at `now`. The store's logSet uses it, and
  * so does the lock-screen notification's look-ahead (sessionAhead.ts), which runs it on a copy to know what the next
- * sets are before the lifter taps Log set with the app closed.
+ * sets are before the lifter taps Log set with the app closed. `gym` and `profile` let later sets of the same exercise
+ * adapt from how this one went (midAdjust.ts); without them, straight sets keep the dialled-in numbers as before.
  */
-export function afterLog(a: Active, events: AppEvent[], autoRest: boolean, now: number, newId: () => string = uid): Logged | null {
+export function afterLog(
+  a: Active,
+  events: AppEvent[],
+  autoRest: boolean,
+  now: number,
+  newId: () => string = uid,
+  gym?: Gym,
+  profile?: Pick<Profile, "goal" | "training">,
+): Logged | null {
   const item = a.plan.items[a.index];
   if (!item) return null;
   const ex = exercise(item.exerciseId);
@@ -318,20 +333,63 @@ export function afterLog(a: Active, events: AppEvent[], autoRest: boolean, now: 
     tagFrom: undefined,
   };
   if (a.tag && a.tagReturn) next = { ...next, ...a.tagReturn };
-  // Programs with a different target for each set (ramps, percentages) load the next one; straight
-  // sets keep whatever the lifter dialled in.
+  next = { ...next, midSnap: undefined };
+  // Programs with a different target for each set (ramps, percentages) load the next one. Straight sets adapt from
+  // how this set went (midAdjust.ts), or keep the dialled-in numbers when there's no gym to step with.
   const nextT = item.setTargets?.[already + 1];
   const prevT = item.setTargets?.[already];
-  if (!a.tag && step.index === a.index && nextT && prevT && (nextT.weight !== prevT.weight || nextT.reps !== prevT.reps))
-    next = { ...next, weight: nextT.weight, reps: nextT.reps };
+  if (!a.tag && step.index === a.index) {
+    const ramp = nextT && prevT && (nextT.weight !== prevT.weight || nextT.reps !== prevT.reps);
+    if (ramp) {
+      next = { ...next, weight: nextT.weight, reps: nextT.reps };
+    } else if (setEv.type === "set" && item.part !== "rehab" && profile) {
+      const plannedNext: SetTarget = nextT ?? { weight: item.target.weight, reps: item.target.reps };
+      const plannedPrev: SetTarget = prevT ?? { weight: item.target.weight, reps: item.target.reps };
+      const suggest = midAdjust(setEv, plannedNext, plannedPrev, ex, gym, profile);
+      if (suggest) next = withMidSuggest(next, a.index, already + 1, suggest);
+    }
+  }
   if (step.finished && !a.tag) next.askFeedback = item.exerciseId; // Exercise finished: ask how it felt.
-  if (step.index !== a.index) next = loadItem(all, next, Math.min(step.index, items.length), now);
+  if (step.index !== a.index) {
+    next = loadItem(all, next, Math.min(step.index, items.length), now);
+    // Next exercise adapts from how the one just finished went (fresh exercises only).
+    if (step.finished && !a.tag && profile && next.index < next.plan.items.length) {
+      const doneSets = all.filter(
+        (e): e is Extract<AppEvent, { type: "set" }> =>
+          e.type === "set" && e.sessionId === a.sessionId && e.exerciseId === item.exerciseId && !e.tag,
+      );
+      const signal = exerciseSignal(doneSets, all);
+      const ni = next.plan.items[next.index]!;
+      const nextEx = exercise(ni.exerciseId);
+      const fresh = setsDone(all, a.sessionId, ni.exerciseId) === 0;
+      const suggest = fresh ? midAdjustNext(ni, signal, nextEx, gym, profile) : null;
+      if (suggest) {
+        next = withMidSuggest(next, next.index, 0, suggest);
+        // Warm-ups stay on their ramp; working weight picks up the new target when they end / are skipped.
+        if (!warmingUp(next)) next = { ...next, weight: suggest.weight, reps: suggest.reps };
+      }
+    }
+  }
   const last = next.index >= items.length;
   next.restTotal = last ? 0 : step.rest;
   next.restUntil = last || !autoRest ? null : now + step.rest * 1000;
   // Auto-start off: the rest waits for Start rest. The set's clock still runs from Log set.
   if (!last && !autoRest && step.rest > 0) next.restReady = step.rest;
   return { evs: [setEv], next };
+}
+
+/** Write a mid-adjust suggestion onto plan item `index` from set `from`, and snap the set card when it's that item. */
+function withMidSuggest(a: Active, index: number, from: number, suggest: MidSuggest): Active {
+  const item = a.plan.items[index];
+  if (!item) return a;
+  const items = [...a.plan.items];
+  items[index] = patchItem(item, from, suggest);
+  const onCard = a.index === index && !warmingUp(a);
+  return {
+    ...a,
+    plan: { ...a.plan, items },
+    ...(onCard ? { weight: suggest.weight, reps: suggest.reps, midSnap: { weight: suggest.weight, reps: suggest.reps } } : {}),
+  };
 }
 
 export interface PartPicksToday {
@@ -584,7 +642,34 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
 
     rateEffort(setId, rir) {
       if (get().events.some((e) => e.type === "effort" && e.setId === setId)) return;
-      commit([{ type: "effort", id: uid(), at: Date.now(), setId, rir: Math.max(0, Math.min(4, Math.round(rir))) }]);
+      const rated = Math.max(0, Math.min(4, Math.round(rir)));
+      commit([{ type: "effort", id: uid(), at: Date.now(), setId, rir: rated }]);
+      // During rest, re-aim the next set of this exercise from how hard it felt — only if the lifter hasn't
+      // nudged the steppers since mid-adjust (or Log set) pre-filled them.
+      const a = get().active;
+      const g = gym();
+      const logged = get().events.find((e): e is Extract<AppEvent, { type: "set" }> => e.type === "set" && e.id === setId);
+      if (!a || !logged || warmingUp(a) || a.tag || stretching(a)) return;
+      const item = a.plan.items[a.index];
+      if (!item || item.exerciseId !== logged.exerciseId || item.part === "rehab") return;
+      const done = setsDone(get().events, a.sessionId, item.exerciseId);
+      if (done >= item.sets) return;
+      const snap = a.midSnap;
+      if (snap && (a.weight !== snap.weight || a.reps !== snap.reps)) return;
+      if (!snap) {
+        // No mid-adjust yet: only rewrite when the card still matches the planned next target.
+        const planned = item.setTargets?.[done] ?? item.target;
+        if (Math.abs(a.weight - planned.weight) > 1e-6 || a.reps !== planned.reps) return;
+      }
+      const plannedNext: SetTarget = item.setTargets?.[done] ?? { weight: item.target.weight, reps: item.target.reps };
+      const plannedPrev: SetTarget = item.setTargets?.[Math.max(0, done - 1)] ?? { weight: item.target.weight, reps: item.target.reps };
+      const bias = effortBias(logged.rir, rated);
+      if (bias === 0) return;
+      const suggest = midAdjust(logged, plannedNext, plannedPrev, exercise(item.exerciseId), g, get().profile, bias);
+      if (!suggest || (!suggest.note && suggest.weight === a.weight && suggest.reps === a.reps)) return;
+      const next = withMidSuggest(a, a.index, done, suggest);
+      set({ active: next });
+      persistActive(next);
     },
 
     addCustomExercise({ name, primary, load, compound }) {
@@ -776,7 +861,7 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
       // A lock-screen Log set tapped during a warm-up or cool-down has no set to log.
       if (!a || stretching(a)) return;
       const now = at ?? Date.now();
-      const r = afterLog(a, get().events, get().profile.training?.autoRest !== false, now);
+      const r = afterLog(a, get().events, get().profile.training?.autoRest !== false, now, uid, gym(), get().profile);
       if (!r) return;
       commit(r.evs);
       set({ active: r.next, undoable: { prev: a, ids: r.evs.map((e) => e.id), until: Math.max(now + UNDO_MS, r.next.restUntil ?? 0) } });
@@ -845,7 +930,7 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
     adjust(weight, reps) {
       const a = get().active;
       if (!a) return;
-      const next = { ...a, weight: Math.max(0, weight), reps: Math.max(1, reps), lastAt: Date.now() };
+      const next = { ...a, weight: Math.max(0, weight), reps: Math.max(1, reps), midSnap: undefined, lastAt: Date.now() };
       set({ active: next });
       persistActive(next);
     },

@@ -12,12 +12,14 @@
 import { randomBytes } from "node:crypto";
 
 import { liveStatus, muted, shownState, type Presence, type Shown } from "@/lib/coachStatus";
+import { gifPushText, parseGif, type ChatGif } from "@/lib/gifs";
 import { isSticker, stickerEmoji, type StickerId } from "@/lib/stickers";
 
 import { hasRoom } from "./coachPlan";
 import { presenceCleanup, presenceOf, presences, stopTyping, touchSeen, typingTo } from "./coachPresence";
 import { assignsForClient, assignsForPair, type ProgramAssign } from "./coachProgramAssign";
 import { batch, query, rateLimit, run } from "./db";
+import { resolveGif } from "./giphy";
 import { notifyCoach } from "./push";
 
 export const COACH_LIMITS = {
@@ -902,10 +904,32 @@ export interface Message {
   at: number;
   /** A sticker instead of words (src/lib/stickers.ts); `text` is then empty. */
   sticker?: StickerId;
+  /** A Giphy GIF instead of words (src/lib/gifs.ts); mutually exclusive with sticker / voice. */
+  gif?: ChatGif;
+  /** A voice clip (voiceMessages.ts); mutually exclusive with text, sticker and GIF. */
+  voice?: { secs: number };
 }
-type MessageRow = { id: string; from_id: string; body: string; at: number; sticker: string | null };
+type MessageRow = {
+  id: string;
+  from_id: string;
+  body: string;
+  at: number;
+  sticker: string | null;
+  gif: string | null;
+  voice_path?: string | null;
+  voice_secs?: number | null;
+  voice_ready?: number | null;
+};
+/** Ready messages only: unfinished voice uploads stay out of the thread until finish. */
+const SHOWN_VOICE = "(voice_path IS NULL OR voice_ready = 1)";
+const MESSAGE_COLS = "id, from_id, body, at, sticker, gif, voice_path, voice_secs, voice_ready";
 const messageOf = (r: MessageRow): Message => {
   const m: Message = { id: String(r.id), from: String(r.from_id), text: String(r.body), at: Number(r.at) };
+  if (r.voice_path && Number(r.voice_ready) === 1) {
+    return { ...m, text: "", voice: { secs: Number(r.voice_secs) || 0 } };
+  }
+  const gif = parseGif(r.gif);
+  if (gif) return { ...m, text: "", gif };
   return isSticker(r.sticker) ? { ...m, sticker: r.sticker } : m;
 };
 
@@ -930,7 +954,7 @@ async function pairOf(a: string, b: string): Promise<{ coach: string; client: st
   return null;
 }
 
-export type MessageError = "notLinked" | "empty" | "slow";
+export type MessageError = "notLinked" | "empty" | "slow" | "off" | "gone" | "rated" | "bad";
 
 /** Sends a message to the other side of a coaching link, and pushes it to their phones. */
 export async function sendMessage(
@@ -940,31 +964,36 @@ export async function sendMessage(
   now = Date.now(),
   id = randomBytes(9).toString("base64url"),
   rawSticker: unknown = undefined,
+  rawGif: unknown = undefined,
 ): Promise<Message | { error: MessageError }> {
   if (!isAccountId(toId)) return { error: "notLinked" };
   const pair = await pairOf(fromId, toId);
   if (!pair) return { error: "notLinked" };
-  // A sticker is the whole message; anything typed with it is dropped.
-  const sticker = isSticker(rawSticker) ? rawSticker : null;
-  const body = sticker ? "" : typeof raw === "string" ? cleanMessage(raw) : "";
-  if (!body && !sticker) return { error: "empty" };
+  // A sticker or GIF is the whole message; anything typed with it is dropped. GIF wins over sticker if both arrive.
+  let gif: ChatGif | null = null;
+  if (rawGif != null && rawGif !== "") {
+    const resolved = await resolveGif(typeof rawGif === "object" && rawGif && "id" in rawGif ? (rawGif as { id: unknown }).id : rawGif);
+    if ("error" in resolved) return { error: resolved.error };
+    gif = resolved;
+  }
+  const sticker = !gif && isSticker(rawSticker) ? rawSticker : null;
+  const body = gif || sticker ? "" : typeof raw === "string" ? cleanMessage(raw) : "";
+  if (!body && !sticker && !gif) return { error: "empty" };
   if (!(await rateLimit(`coachmsg:${fromId}`, COACH_LIMITS.messagesPerHour, 3_600_000, now))) return { error: "slow" };
+  const gifJson = gif ? JSON.stringify(gif) : null;
   await batch([
     {
-      sql: "INSERT INTO coach_messages (id, coach_id, client_id, from_id, body, at, sticker) VALUES (?, ?, ?, ?, ?, ?, ?)",
-      args: [id, pair.coach, pair.client, fromId, body, now, sticker],
+      sql: "INSERT INTO coach_messages (id, coach_id, client_id, from_id, body, at, sticker, gif) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+      args: [id, pair.coach, pair.client, fromId, body, now, sticker, gifJson],
     },
     { sql: READ_SQL, args: [fromId, toId, now] },
   ]);
   await stopTyping(fromId);
   // Do not disturb and On vacation hold the push; the message waits in the chat (src/lib/coachStatus.ts).
+  const pushText = gif ? gifPushText(gif) : sticker ? stickerEmoji(sticker) : body;
   if (!muted(await presenceOf(toId), now))
-    await notifyCoach(
-      toId,
-      "coachMsg",
-      { name: await nameOf(fromId), text: sticker ? stickerEmoji(sticker) : body },
-      `#/trainer/m.${fromId}`,
-    );
+    await notifyCoach(toId, "coachMsg", { name: await nameOf(fromId), text: pushText }, `#/trainer/m.${fromId}`);
+  if (gif) return { id, from: fromId, text: "", at: now, gif };
   return sticker ? { id, from: fromId, text: "", at: now, sticker } : { id, from: fromId, text: body, at: now };
 }
 
@@ -1021,11 +1050,11 @@ export async function messages(
   const newer = !older && typeof after === "number" && Number.isFinite(after);
   const rows = newer
     ? await query<MessageRow>(
-        "SELECT id, from_id, body, at, sticker FROM coach_messages WHERE coach_id = ? AND client_id = ? AND at > ? ORDER BY at DESC LIMIT ?",
+        `SELECT ${MESSAGE_COLS} FROM coach_messages WHERE coach_id = ? AND client_id = ? AND at > ? AND ${SHOWN_VOICE} ORDER BY at DESC LIMIT ?`,
         [pair.coach, pair.client, after, COACH_LIMITS.page + 1],
       )
     : await query<MessageRow>(
-        "SELECT id, from_id, body, at, sticker FROM coach_messages WHERE coach_id = ? AND client_id = ? AND at < ? ORDER BY at DESC LIMIT ?",
+        `SELECT ${MESSAGE_COLS} FROM coach_messages WHERE coach_id = ? AND client_id = ? AND at < ? AND ${SHOWN_VOICE} ORDER BY at DESC LIMIT ?`,
         [pair.coach, pair.client, older ? before : Number.MAX_SAFE_INTEGER, COACH_LIMITS.page + 1],
       );
   const more = rows.length > COACH_LIMITS.page;
@@ -1085,7 +1114,7 @@ export async function live(
     pairs.map(async ({ other, coach, client, them }): Promise<LivePerson> => {
       const p = others.get(other) ?? { status: "auto" as const, until: 0, seenAt: 0, typingTo: null, typingAt: 0 };
       const [last] = await query<MessageRow>(
-        "SELECT id, from_id, body, at, sticker FROM coach_messages WHERE coach_id = ? AND client_id = ? ORDER BY at DESC LIMIT 1",
+        `SELECT ${MESSAGE_COLS} FROM coach_messages WHERE coach_id = ? AND client_id = ? AND ${SHOWN_VOICE} ORDER BY at DESC LIMIT 1`,
         [coach, client],
       );
       const out: LivePerson = {
@@ -1110,6 +1139,7 @@ export async function unreadFrom(accountId: string): Promise<Record<string, numb
     `SELECT m.from_id, COUNT(*) AS n FROM coach_messages m
        LEFT JOIN coach_reads r ON r.account_id = ? AND r.other_id = m.from_id
      WHERE (m.coach_id = ? OR m.client_id = ?) AND m.from_id <> ? AND m.at > COALESCE(r.read_at, 0)
+       AND (m.voice_path IS NULL OR m.voice_ready = 1)
      GROUP BY m.from_id`,
     [accountId, accountId, accountId, accountId],
   );

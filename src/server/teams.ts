@@ -19,6 +19,7 @@ import { cleanEmail, type SendMail } from "./accounts";
 import { cleanCode, COACH_LIMITS, nameOf, newCode, unlink } from "./coach";
 import { batch, query, rateLimit, run } from "./db";
 import { dropPairVideos } from "./formVideos";
+import { dropPairVoices } from "./voiceMessages";
 import { notifyPlain } from "./push";
 import { codeMail } from "./reminderEmails";
 import { teamChatDeletes, teamChatUnread } from "./teamChat";
@@ -333,6 +334,7 @@ async function unlinkUnlessOtherTeam(coachId: string, athleteId: string): Promis
   );
   if (n(still?.n) > 0) return;
   await dropPairVideos(coachId, athleteId).catch(() => null);
+  await dropPairVoices(coachId, athleteId).catch(() => null);
   await unlink(coachId, athleteId);
 }
 
