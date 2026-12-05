@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 
 // The confetti draws on the page, never in a worker through an OffscreenCanvas: on Android's WebView that, beside the
 // workout's WebGL figure, could take the graphics process down on a personal best (white screen, figure reloading).
-const create = vi.fn((_canvas?: unknown, _opts?: unknown) => vi.fn());
+const create = vi.fn(() => vi.fn());
 vi.mock("canvas-confetti", () => {
   const fire = Object.assign(vi.fn(), { create });
   return { default: fire };

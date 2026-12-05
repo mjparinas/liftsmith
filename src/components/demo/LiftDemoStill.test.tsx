@@ -3,7 +3,11 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
 // A browser without GPU WebGL (software WebGL or none): the demo shows the exercise's pre-rendered 3D still.
-vi.mock("@/lib/webgl", () => ({ probeWebGL: () => "software" }));
+vi.mock("@/lib/webgl", () => ({
+  probeWebGL: () => "software",
+  webglLost: () => false,
+  noteWebGLLost: () => {},
+}));
 
 beforeAll(() => {
   // detectMode reads "none" under jsdom's own user agent
