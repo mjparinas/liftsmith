@@ -1281,7 +1281,8 @@ export const emails: Record<string, Words> = {
   },
   "lifetime-pro": {
     title: "Pro pour la durée du service",
-    intro: "Sur le site Liftsmith, vous pouvez acheter le Pro personnel une fois. Il dure tant que nous proposons Pro, et vos séances restent exportables sur le forfait gratuit.",
+    intro:
+      "Sur le site Liftsmith, vous pouvez acheter le Pro personnel une fois. Il dure tant que nous proposons Pro, et vos séances restent exportables sur le forfait gratuit.",
     points: [
       "Ouvrez Liftsmith Pro sur le web et choisissez À vie. C’est le Pro personnel seulement — pas un forfait Coach.",
       "Vous payez une fois. Rien ne se renouvelle. Annulez tout abonnement mensuel ou annuel ouvert après l’achat pour ne pas payer deux fois.",

@@ -286,23 +286,15 @@ export async function checkoutUrl(cfg: StripeConfig, input: CheckoutInput, f: Fe
 }
 
 /** Ends live web subscriptions without deleting the Stripe customer (used after a lifetime purchase). */
-export async function cancelLiveWebSubs(
-  cfg: StripeConfig,
-  accountId: string,
-  f: Fetch = fetch,
-  now = Date.now(),
-): Promise<void> {
-  const rows = await query<{ id: string; status: string }>(
-    "SELECT id, status FROM stripe_subscriptions WHERE account_id = ?",
-    [accountId],
-  );
+export async function cancelLiveWebSubs(cfg: StripeConfig, accountId: string, f: Fetch = fetch, now = Date.now()): Promise<void> {
+  const rows = await query<{ id: string; status: string }>("SELECT id, status FROM stripe_subscriptions WHERE account_id = ?", [accountId]);
   for (const s of rows) {
     if (!PRO_STATUSES.has(String(s.status)) && s.status !== "incomplete" && s.status !== "unpaid") continue;
     await call(cfg, "POST", `/subscriptions/${String(s.id)}/cancel`, {}, f).catch(() => null);
-    await run(
-      "UPDATE stripe_subscriptions SET status = 'canceled', cancel_at_period_end = 0, updated_at = ? WHERE id = ?",
-      [now, String(s.id)],
-    );
+    await run("UPDATE stripe_subscriptions SET status = 'canceled', cancel_at_period_end = 0, updated_at = ? WHERE id = ?", [
+      now,
+      String(s.id),
+    ]);
   }
 }
 
@@ -628,8 +620,7 @@ export async function storeStripeEvent(
     const s = e.data.object as StripeCheckoutSession;
     if (s.mode === "payment" && s.payment_status === "paid" && s.metadata?.plan === "lifetime") {
       const account =
-        (await accountOfCustomer(s.customer, s.metadata)) ??
-        (typeof s.client_reference_id === "string" ? s.client_reference_id : null);
+        (await accountOfCustomer(s.customer, s.metadata)) ?? (typeof s.client_reference_id === "string" ? s.client_reference_id : null);
       if (account) {
         await grantPurchasedLifetime(account, s.id, at);
         if (cfg?.secret) await cancelLiveWebSubs(cfg as StripeConfig, account, f, at);

@@ -1274,7 +1274,8 @@ export const emails: Record<string, Words> = {
   },
   "lifetime-pro": {
     title: "Pro enquanto o serviço existir",
-    intro: "No site do Liftsmith pode comprar o Pro pessoal uma vez. Dura enquanto oferecermos Pro, e os seus treinos continuam exportáveis no plano grátis.",
+    intro:
+      "No site do Liftsmith pode comprar o Pro pessoal uma vez. Dura enquanto oferecermos Pro, e os seus treinos continuam exportáveis no plano grátis.",
     points: [
       "Abra o Liftsmith Pro na web e escolha Vitalício. É só Pro pessoal — não um plano Coach.",
       "Paga uma vez. Nada se renova. Cancele qualquer assinatura mensal ou anual aberta depois de comprar para não pagar duas vezes.",

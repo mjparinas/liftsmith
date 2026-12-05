@@ -1268,7 +1268,8 @@ export const emails: Record<string, Words> = {
   },
   "lifetime-pro": {
     title: "サービス提供期間中の Pro",
-    intro: "Liftsmith のウェブサイトで個人向け Pro を一回購入できます。Pro を提供している間続き、無料プランでもワークアウトはエクスポートできます。",
+    intro:
+      "Liftsmith のウェブサイトで個人向け Pro を一回購入できます。Pro を提供している間続き、無料プランでもワークアウトはエクスポートできます。",
     points: [
       "ウェブの Liftsmith Pro を開き、買い切りを選びます。個人向け Pro のみで、Coach プランではありません。",
       "一回払いです。更新はありません。二重課金を避けるため、購入後は開いている月額または年額の定期購読を解約してください。",

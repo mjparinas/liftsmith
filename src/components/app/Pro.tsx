@@ -243,9 +243,7 @@ export function Plans({ from, onDone }: { from: string; onDone?: (plan: BuyPlan,
           );
         })}
       </div>
-      {store === "web" && offers.some((o) => o.plan === "lifetime") && (
-        <p className="mt-3 text-sm text-muted">{t("pro.lifetime.note")}</p>
-      )}
+      {store === "web" && offers.some((o) => o.plan === "lifetime") && <p className="mt-3 text-sm text-muted">{t("pro.lifetime.note")}</p>}
       {note && (
         <p role="status" className="mt-3 text-sm text-warn">
           {note}

@@ -1265,7 +1265,8 @@ export const emails: Record<string, Words> = {
   },
   "lifetime-pro": {
     title: "서비스 기간 동안의 Pro",
-    intro: "Liftsmith 웹사이트에서 개인 Pro를 한 번 살 수 있습니다. Pro를 제공하는 동안 유지되며, 무료 플랜에서도 운동을 내보낼 수 있습니다.",
+    intro:
+      "Liftsmith 웹사이트에서 개인 Pro를 한 번 살 수 있습니다. Pro를 제공하는 동안 유지되며, 무료 플랜에서도 운동을 내보낼 수 있습니다.",
     points: [
       "웹에서 Liftsmith Pro를 열고 평생을 고르세요. 개인 Pro만 해당하며 Coach 요금제가 아닙니다.",
       "한 번만 결제합니다. 갱신이 없습니다. 두 번 결제되지 않도록 구매 후 열려 있는 월간·연간 구독을 취소하세요.",

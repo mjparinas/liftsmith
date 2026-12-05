@@ -288,7 +288,8 @@ type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
   "wn.c.lifetimePro.title": "Pro de por vida en la web",
-  "wn.c.lifetimePro.body": "En la web, compra Pro personal una vez mientras exista el servicio Liftsmith. Tus entrenamientos y una exportación gratis siguen siendo tuyos si Pro termina. No es un plan Coach: cancela cualquier suscripción abierta después de comprar para no pagar dos veces.",
+  "wn.c.lifetimePro.body":
+    "En la web, compra Pro personal una vez mientras exista el servicio Liftsmith. Tus entrenamientos y una exportación gratis siguen siendo tuyos si Pro termina. No es un plan Coach: cancela cualquier suscripción abierta después de comprar para no pagar dos veces.",
   "wn.c.coachVoice.title": "Mensajes de voz en el chat con el entrenador",
   "wn.c.coachVoice.body":
     "Mantén pulsado el micrófono junto a Enviar para grabar un mensaje de voz corto para tu entrenador o cliente, hasta un minuto. Suelta para enviar; toca reproducir en el hilo para escuchar.",
@@ -579,7 +580,8 @@ export const es: Partial<Record<Key, Message>> = {
 
 export const fr: Partial<Record<Key, Message>> = {
   "wn.c.lifetimePro.title": "Pro à vie sur le web",
-  "wn.c.lifetimePro.body": "Sur le site, achetez le Pro personnel une fois pour la durée du service Liftsmith. Vos séances et un export gratuit restent à vous même si Pro s’arrête. Ce n’est pas un forfait Coach — annulez tout abonnement ouvert après l’achat pour ne pas payer deux fois.",
+  "wn.c.lifetimePro.body":
+    "Sur le site, achetez le Pro personnel une fois pour la durée du service Liftsmith. Vos séances et un export gratuit restent à vous même si Pro s’arrête. Ce n’est pas un forfait Coach — annulez tout abonnement ouvert après l’achat pour ne pas payer deux fois.",
   "wn.c.coachVoice.title": "Messages vocaux dans le chat coach",
   "wn.c.coachVoice.body":
     "Maintenez le micro à côté d'Envoyer pour enregistrer un court message vocal pour votre coach ou client, jusqu'à une minute. Relâchez pour envoyer ; touchez lecture dans le fil pour écouter.",
@@ -874,7 +876,8 @@ export const fr: Partial<Record<Key, Message>> = {
 
 export const de: Partial<Record<Key, Message>> = {
   "wn.c.lifetimePro.title": "Lebenslanges Pro im Web",
-  "wn.c.lifetimePro.body": "Auf der Website kaufst du persönliches Pro einmalig für die Laufzeit des Liftsmith-Dienstes. Deine Workouts und ein kostenloser Export bleiben deine, auch wenn Pro endet. Kein Coach-Plan — kündige nach dem Kauf offene Abos, damit du nicht doppelt zahlst.",
+  "wn.c.lifetimePro.body":
+    "Auf der Website kaufst du persönliches Pro einmalig für die Laufzeit des Liftsmith-Dienstes. Deine Workouts und ein kostenloser Export bleiben deine, auch wenn Pro endet. Kein Coach-Plan — kündige nach dem Kauf offene Abos, damit du nicht doppelt zahlst.",
   "wn.c.coachVoice.title": "Sprachnachrichten im Coach-Chat",
   "wn.c.coachVoice.body":
     "Halte das Mikro neben Senden, um eine kurze Sprachnachricht für deinen Coach oder Klienten aufzunehmen, bis zu einer Minute. Loslassen zum Senden; tippe Play im Thread zum Anhören.",
@@ -1164,7 +1167,8 @@ export const de: Partial<Record<Key, Message>> = {
 
 export const it: Partial<Record<Key, Message>> = {
   "wn.c.lifetimePro.title": "Pro a vita sul web",
-  "wn.c.lifetimePro.body": "Sul sito, compra il Pro personale una volta per la durata del servizio Liftsmith. I tuoi allenamenti e un’esportazione gratuita restano tuoi anche se Pro finisce. Non è un piano Coach: dopo l’acquisto annulla eventuali abbonamenti aperti per non pagare due volte.",
+  "wn.c.lifetimePro.body":
+    "Sul sito, compra il Pro personale una volta per la durata del servizio Liftsmith. I tuoi allenamenti e un’esportazione gratuita restano tuoi anche se Pro finisce. Non è un piano Coach: dopo l’acquisto annulla eventuali abbonamenti aperti per non pagare due volte.",
   "wn.c.coachVoice.title": "Messaggi vocali nella chat con il coach",
   "wn.c.coachVoice.body":
     "Tieni premuto il microfono accanto a Invia per registrare un breve messaggio vocale per il coach o il cliente, fino a un minuto. Rilascia per inviare; tocca play nel thread per ascoltare.",
@@ -1455,7 +1459,8 @@ export const it: Partial<Record<Key, Message>> = {
 
 export const ja: Partial<Record<Key, Message>> = {
   "wn.c.lifetimePro.title": "ウェブの買い切り Pro",
-  "wn.c.lifetimePro.body": "ウェブサイトで、Liftsmith のサービス提供期間中の個人向け Pro を一回購入できます。Pro が終わってもワークアウトと無料エクスポートはあなたのものです。Coach プランではありません。二重課金を避けるため、購入後は開いている定期購読を解約してください。",
+  "wn.c.lifetimePro.body":
+    "ウェブサイトで、Liftsmith のサービス提供期間中の個人向け Pro を一回購入できます。Pro が終わってもワークアウトと無料エクスポートはあなたのものです。Coach プランではありません。二重課金を避けるため、購入後は開いている定期購読を解約してください。",
   "wn.c.coachVoice.title": "コーチチャットのボイスメッセージ",
   "wn.c.coachVoice.body":
     "送信の横のマイクを長押しして、コーチやクライアントへの短いボイスメッセージを録音します（最大1分）。離すと送信。スレッドの再生で聞けます。",
@@ -1734,7 +1739,8 @@ export const ja: Partial<Record<Key, Message>> = {
 
 export const pt: Partial<Record<Key, Message>> = {
   "wn.c.lifetimePro.title": "Pro vitalício na web",
-  "wn.c.lifetimePro.body": "No site, compre o Pro pessoal uma vez enquanto o serviço Liftsmith existir. Seus treinos e uma exportação grátis continuam seus mesmo se o Pro acabar. Não é um plano Coach — cancele qualquer assinatura aberta depois de comprar para não pagar duas vezes.",
+  "wn.c.lifetimePro.body":
+    "No site, compre o Pro pessoal uma vez enquanto o serviço Liftsmith existir. Seus treinos e uma exportação grátis continuam seus mesmo se o Pro acabar. Não é um plano Coach — cancele qualquer assinatura aberta depois de comprar para não pagar duas vezes.",
   "wn.c.coachVoice.title": "Mensagens de voz no chat com o coach",
   "wn.c.coachVoice.body":
     "Segure o microfone ao lado de Enviar para gravar uma mensagem de voz curta para o coach ou cliente, até um minuto. Solte para enviar; toque em reproduzir no fio para ouvir.",
@@ -2019,7 +2025,8 @@ export const pt: Partial<Record<Key, Message>> = {
 
 export const ko: Partial<Record<Key, Message>> = {
   "wn.c.lifetimePro.title": "웹에서 평생 Pro",
-  "wn.c.lifetimePro.body": "웹사이트에서 Liftsmith 서비스 기간 동안의 개인 Pro를 한 번 구매하세요. Pro가 끝나도 운동 기록과 무료 내보내기는 당신의 것입니다. Coach 요금제가 아닙니다. 두 번 결제되지 않도록 구매 후 열려 있는 구독을 취소하세요.",
+  "wn.c.lifetimePro.body":
+    "웹사이트에서 Liftsmith 서비스 기간 동안의 개인 Pro를 한 번 구매하세요. Pro가 끝나도 운동 기록과 무료 내보내기는 당신의 것입니다. Coach 요금제가 아닙니다. 두 번 결제되지 않도록 구매 후 열려 있는 구독을 취소하세요.",
   "wn.c.coachVoice.title": "코치 채팅 음성 메시지",
   "wn.c.coachVoice.body":
     "보내기 옆 마이크를 길게 눌러 코치나 클라이언트에게 짧은 음성 메시지를 녹음하세요(최대 1분). 놓으면 전송되고, 스레드에서 재생을 탭해 들으세요.",
@@ -2289,7 +2296,8 @@ export const ko: Partial<Record<Key, Message>> = {
 
 export const pl: Partial<Record<Key, Message>> = {
   "wn.c.lifetimePro.title": "Dożywotnie Pro w sieci",
-  "wn.c.lifetimePro.body": "Na stronie kup osobiste Pro raz na czas działania usługi Liftsmith. Twoje treningi i darmowy eksport zostają twoje, nawet jeśli Pro się skończy. To nie plan Coach — po zakupie anuluj otwarte subskrypcje, żeby nie płacić dwa razy.",
+  "wn.c.lifetimePro.body":
+    "Na stronie kup osobiste Pro raz na czas działania usługi Liftsmith. Twoje treningi i darmowy eksport zostają twoje, nawet jeśli Pro się skończy. To nie plan Coach — po zakupie anuluj otwarte subskrypcje, żeby nie płacić dwa razy.",
   "wn.c.coachVoice.title": "Wiadomości głosowe na czacie z trenerem",
   "wn.c.coachVoice.body":
     "Przytrzymaj mikrofon obok Wyślij, by nagrać krótką wiadomość głosową do trenera lub klienta, do minuty. Puść, by wysłać; stuknij odtwarzanie w wątku, by posłuchać.",
@@ -2573,7 +2581,8 @@ export const pl: Partial<Record<Key, Message>> = {
 
 export const tr: Partial<Record<Key, Message>> = {
   "wn.c.lifetimePro.title": "Web’de ömür boyu Pro",
-  "wn.c.lifetimePro.body": "Sitede kişisel Pro’yu Liftsmith hizmeti sürdükçe bir kez satın alın. Pro bitse de antrenmanlarınız ve ücretsiz dışa aktarma sizin kalır. Coach planı değil — iki kez ödememek için satın aldıktan sonra açık abonelikleri iptal edin.",
+  "wn.c.lifetimePro.body":
+    "Sitede kişisel Pro’yu Liftsmith hizmeti sürdükçe bir kez satın alın. Pro bitse de antrenmanlarınız ve ücretsiz dışa aktarma sizin kalır. Coach planı değil — iki kez ödememek için satın aldıktan sonra açık abonelikleri iptal edin.",
   "wn.c.coachVoice.title": "Antrenör sohbetinde sesli mesajlar",
   "wn.c.coachVoice.body":
     "Gönder'in yanındaki mikrofonu basılı tutarak antrenörüne veya danışanına kısa bir sesli mesaj kaydet, en fazla bir dakika. Göndermek için bırak; dinlemek için konuşmada oynata dokun.",

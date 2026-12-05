@@ -1271,7 +1271,8 @@ export const emails: Record<string, Words> = {
   },
   "lifetime-pro": {
     title: "Pro na czas działania usługi",
-    intro: "Na stronie Liftsmith możesz kupić osobiste Pro raz. Trwa, dopóki oferujemy Pro, a twoje treningi zostają eksportowalne na darmowym planie.",
+    intro:
+      "Na stronie Liftsmith możesz kupić osobiste Pro raz. Trwa, dopóki oferujemy Pro, a twoje treningi zostają eksportowalne na darmowym planie.",
     points: [
       "Otwórz Liftsmith Pro w sieci i wybierz Dożywotni. To tylko osobiste Pro — nie plan Coach.",
       "Płacisz raz. Nic się nie odnawia. Po zakupie anuluj otwarte subskrypcje miesięczne lub roczne, żeby nie płacić dwa razy.",

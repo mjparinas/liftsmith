@@ -1270,7 +1270,8 @@ export const emails: Record<string, Words> = {
   },
   "lifetime-pro": {
     title: "Hizmet sürdükçe Pro",
-    intro: "Liftsmith sitesinde kişisel Pro’yu bir kez satın alabilirsiniz. Pro sunduğumuz sürece sürer ve antrenmanlarınız ücretsiz planda dışa aktarılabilir kalır.",
+    intro:
+      "Liftsmith sitesinde kişisel Pro’yu bir kez satın alabilirsiniz. Pro sunduğumuz sürece sürer ve antrenmanlarınız ücretsiz planda dışa aktarılabilir kalır.",
     points: [
       "Web’de Liftsmith Pro’yu açıp Ömür boyu’yu seçin. Yalnızca kişisel Pro’dur — Coach planı değil.",
       "Bir kez ödersiniz. Yenilenmez. İki kez ödememek için satın aldıktan sonra açık aylık veya yıllık abonelikleri iptal edin.",

@@ -1276,7 +1276,8 @@ export const emails: Record<string, Words> = {
   },
   "lifetime-pro": {
     title: "Pro für die Laufzeit des Dienstes",
-    intro: "Auf der Liftsmith-Website kannst du persönliches Pro einmal kaufen. Es gilt, solange wir Pro anbieten, und deine Workouts bleiben auf dem kostenlosen Plan exportierbar.",
+    intro:
+      "Auf der Liftsmith-Website kannst du persönliches Pro einmal kaufen. Es gilt, solange wir Pro anbieten, und deine Workouts bleiben auf dem kostenlosen Plan exportierbar.",
     points: [
       "Öffne Liftsmith Pro im Web und wähle Lebenslang. Es ist nur persönliches Pro — kein Coach-Plan.",
       "Du zahlst einmal. Nichts verlängert sich. Kündige nach dem Kauf offene Monats- oder Jahresabos, damit du nicht doppelt zahlst.",

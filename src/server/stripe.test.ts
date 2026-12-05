@@ -329,13 +329,15 @@ describe("Trials and checkout", () => {
   });
 
   it("lists lifetime after the subscriptions when the one-time price is set", async () => {
-    expect(stripeConfig({
-      STRIPE_SECRET_KEY: "sk_test_x",
-      STRIPE_WEBHOOK_SECRET: "whsec_x",
-      STRIPE_PRICE_MONTHLY: "price_m",
-      STRIPE_PRICE_ANNUAL: "price_a",
-      STRIPE_PRICE_LIFETIME: "price_life",
-    })?.lifetimePrice).toBe("price_life");
+    expect(
+      stripeConfig({
+        STRIPE_SECRET_KEY: "sk_test_x",
+        STRIPE_WEBHOOK_SECRET: "whsec_x",
+        STRIPE_PRICE_MONTHLY: "price_m",
+        STRIPE_PRICE_ANNUAL: "price_a",
+        STRIPE_PRICE_LIFETIME: "price_life",
+      })?.lifetimePrice,
+    ).toBe("price_life");
     const { f } = fakeStripe({
       "/prices/price_a": { unit_amount: 3999, currency: "usd", active: true },
       "/prices/price_m": { unit_amount: 699, currency: "usd", active: true },

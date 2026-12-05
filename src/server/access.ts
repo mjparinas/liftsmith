@@ -16,18 +16,7 @@ import { accountHasPro } from "./review";
 import { webSub, type WebSub } from "./stripe";
 import { schoolPro } from "./teams";
 
-export type ProVia =
-  | "review"
-  | "code"
-  | "lifetime"
-  | "web"
-  | "play"
-  | "appstore"
-  | "referral"
-  | "coach"
-  | "club"
-  | "school"
-  | "team";
+export type ProVia = "review" | "code" | "lifetime" | "web" | "play" | "appstore" | "referral" | "coach" | "club" | "school" | "team";
 
 export interface AccountSub extends WebSub {
   store: "web" | "play" | "appstore";

@@ -54,8 +54,7 @@ export async function POST(req: Request) {
   if (!(await rateLimit(`checkout:${s.accountId}`, 20, 3_600_000).catch(() => true)))
     return reply(req, 429, { error: "Too many tries. Wait a few minutes." });
   const b = ((await readJson(req)) ?? {}) as { plan?: unknown; code?: unknown; trial?: unknown; installId?: unknown; tier?: unknown };
-  const plan: CheckoutPlan | null =
-    b.plan === "annual" || b.plan === "monthly" || b.plan === "lifetime" ? b.plan : null;
+  const plan: CheckoutPlan | null = b.plan === "annual" || b.plan === "monthly" || b.plan === "lifetime" ? b.plan : null;
   if (!plan) return reply(req, 400, { error: "Pick a plan" });
   const a = await accountInfo(s.accountId);
   if (!a) return reply(req, 401, { error: "Signed out. Sign in again." });
@@ -92,7 +91,8 @@ export async function POST(req: Request) {
   const held = await alreadyPro(s.accountId, a.email);
   if (held) return reply(req, 409, { error: "already", via: held.via });
   try {
-    const trial = plan === "lifetime" ? { days: null as number | null, code: null as string | null } : await trialFor(s.accountId, b.code, b.trial);
+    const trial =
+      plan === "lifetime" ? { days: null as number | null, code: null as string | null } : await trialFor(s.accountId, b.code, b.trial);
     const url = await checkoutUrl(cfg, {
       accountId: s.accountId,
       email: a.email,

@@ -90,8 +90,8 @@ export default function Terms() {
           <li>
             Cancel a subscription at any time in your Google Play or App Store subscriptions, or for a web subscription, under Manage
             subscription in the web app. You keep Pro until the end of the period you&apos;ve paid for, and your workouts and data stay
-            yours on the free plan. Deleting the app doesn&apos;t cancel a store subscription; deleting your account ends a web
-            subscription straight away and removes a lifetime grant with the account.
+            yours on the free plan. Deleting the app doesn&apos;t cancel a store subscription; deleting your account ends a web subscription
+            straight away and removes a lifetime grant with the account.
           </li>
           <li>
             Refunds are handled by the store you paid through, under its own policy; for a web subscription or lifetime purchase, write to
