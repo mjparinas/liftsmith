@@ -223,6 +223,9 @@ export const WEEKLY: WeeklyEmail[] = [
   // New, 2026-12-04: later sets of the same exercise adapt from earlier ones this session
   // (docs/decisions/mid-workout-adjustment.md).
   L("mid-workout-adjust", "free", "workout", { fresh: "2026-12-04" }),
+  // New, 2026-12-04: Forge Score on Progress — relative strength number, Bring up row, share
+  // (docs/decisions/stats-and-recovery-map.md "Forge Score").
+  L("forge-score", "free", "stats", { fresh: "2026-12-04", shot: false }),
   // New, 2026-12-05: Official Plans library (~200 plans, likes, For you ranking) (docs/decisions/official-plans.md).
   L("official-plans", "both", "plans", { fresh: "2026-12-05" }),
   // New, 2026-12-04: connect your own AI assistant, read-only (docs/decisions/ai-assistant.md). No picture: Connected

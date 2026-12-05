@@ -26,8 +26,8 @@ export const en = {
     other:
       "Strength training in the last 7 days: {count} days, {minutes} min. Guidelines suggest muscle-strengthening work on 2 or more days a week.",
   },
-  "fit.score": "Strength score: {score} ({band}), against typical lifters your weight.",
-  "fit.seeStrength": "See strength score",
+  "fit.score": "Forge Score: {score} ({band}), against typical lifters your weight.",
+  "fit.seeStrength": "See Forge Score",
   "fit.how": "How is this worked out?",
   "fit.missing.vo2":
     "Needs a VO₂ max reading from a watch (Apple Watch, Fitbit, Pixel Watch or Garmin) through {source}. Watches record it after outdoor walks or runs.",
@@ -70,8 +70,8 @@ export const es: Partial<Record<Key, Message>> = {
     one: "Fuerza en los últimos 7 días: {count} día, {minutes} min. Las guías recomiendan trabajo de fuerza 2 o más días a la semana.",
     other: "Fuerza en los últimos 7 días: {count} días, {minutes} min. Las guías recomiendan trabajo de fuerza 2 o más días a la semana.",
   },
-  "fit.score": "Puntuación de fuerza: {score} ({band}), frente a levantadores típicos de tu peso.",
-  "fit.seeStrength": "Ver puntuación de fuerza",
+  "fit.score": "Forge Score: {score} ({band}), frente a levantadores típicos de tu peso.",
+  "fit.seeStrength": "Ver Forge Score",
   "fit.how": "¿Cómo se calcula?",
   "fit.missing.vo2":
     "Necesita una lectura de VO₂ máx de un reloj (Apple Watch, Fitbit, Pixel Watch o Garmin) a través de {source}. Los relojes la registran tras caminar o correr al aire libre.",
@@ -113,8 +113,8 @@ export const fr: Partial<Record<Key, Message>> = {
     other:
       "Musculation sur les 7 derniers jours : {count} jours, {minutes} min. Les recommandations conseillent du renforcement musculaire 2 jours par semaine ou plus.",
   },
-  "fit.score": "Score de force : {score} ({band}), par rapport aux pratiquants typiques de votre poids.",
-  "fit.seeStrength": "Voir le score de force",
+  "fit.score": "Forge Score : {score} ({band}), par rapport aux pratiquants typiques de votre poids.",
+  "fit.seeStrength": "Voir le Forge Score",
   "fit.how": "Comment est-ce calculé ?",
   "fit.missing.vo2":
     "Nécessite une mesure de VO₂ max d’une montre (Apple Watch, Fitbit, Pixel Watch ou Garmin) via {source}. Les montres la mesurent après une marche ou une course en extérieur.",
@@ -156,8 +156,8 @@ export const de: Partial<Record<Key, Message>> = {
     other:
       "Krafttraining in den letzten 7 Tagen: {count} Tage, {minutes} Min. Empfehlungen raten zu muskelkräftigendem Training an 2 oder mehr Tagen pro Woche.",
   },
-  "fit.score": "Kraftwert: {score} ({band}), im Vergleich zu typischen Liftern mit deinem Gewicht.",
-  "fit.seeStrength": "Kraftwert ansehen",
+  "fit.score": "Forge Score: {score} ({band}), im Vergleich zu typischen Liftern mit deinem Gewicht.",
+  "fit.seeStrength": "Forge Score ansehen",
   "fit.how": "Wie wird das berechnet?",
   "fit.missing.vo2":
     "Braucht einen VO₂max-Wert von einer Uhr (Apple Watch, Fitbit, Pixel Watch oder Garmin) über {source}. Uhren messen ihn nach Spaziergängen oder Läufen im Freien.",
@@ -199,8 +199,8 @@ export const it: Partial<Record<Key, Message>> = {
     other:
       "Allenamento di forza negli ultimi 7 giorni: {count} giorni, {minutes} min. Le linee guida consigliano esercizi di rinforzo muscolare almeno 2 giorni a settimana.",
   },
-  "fit.score": "Punteggio di forza: {score} ({band}), rispetto ad atleti tipici del tuo peso.",
-  "fit.seeStrength": "Vedi punteggio di forza",
+  "fit.score": "Forge Score: {score} ({band}), rispetto ad atleti tipici del tuo peso.",
+  "fit.seeStrength": "Vedi Forge Score",
   "fit.how": "Come viene calcolato?",
   "fit.missing.vo2":
     "Serve una misura di VO₂ max da un orologio (Apple Watch, Fitbit, Pixel Watch o Garmin) tramite {source}. Gli orologi la registrano dopo camminate o corse all’aperto.",
@@ -237,8 +237,8 @@ export const ja: Partial<Record<Key, Message>> = {
   "fit.todo.older":
     "トレーニングで最も早く変わる数値です。インターバル、坂道ウォーキング、ローイングなど、20分のきつめの有酸素運動を週2回行うと、たいてい6〜8週間で VO₂ max が上がります。筋トレではほとんど変わりません。",
   "fit.strength": { other: "直近7日間の筋トレ：{count}日、{minutes}分。ガイドラインでは週2日以上の筋力トレーニングが推奨されています。" },
-  "fit.score": "筋力スコア：{score}（{band}）。同じ体重の一般的なリフターとの比較です。",
-  "fit.seeStrength": "筋力スコアを見る",
+  "fit.score": "Forge Score：{score}（{band}）。同じ体重の一般的なリフターとの比較です。",
+  "fit.seeStrength": "Forge Scoreを見る",
   "fit.how": "どうやって計算していますか？",
   "fit.missing.vo2":
     "{source}経由で、ウォッチ（Apple Watch、Fitbit、Pixel Watch、Garmin）の VO₂ max の値が必要です。ウォッチは屋外でのウォーキングやランニングの後に記録します。",
@@ -280,8 +280,8 @@ export const pt: Partial<Record<Key, Message>> = {
     other:
       "Treino de força nos últimos 7 dias: {count} dias, {minutes} min. As diretrizes recomendam fortalecimento muscular em 2 ou mais dias por semana.",
   },
-  "fit.score": "Pontuação de força: {score} ({band}), em comparação com praticantes típicos do seu peso.",
-  "fit.seeStrength": "Ver pontuação de força",
+  "fit.score": "Forge Score: {score} ({band}), em comparação com praticantes típicos do seu peso.",
+  "fit.seeStrength": "Ver Forge Score",
   "fit.how": "Como isso é calculado?",
   "fit.missing.vo2":
     "Precisa de uma leitura de VO₂ máx. de um relógio (Apple Watch, Fitbit, Pixel Watch ou Garmin) via {source}. Os relógios registram isso depois de caminhadas ou corridas ao ar livre.",
@@ -320,8 +320,8 @@ export const ko: Partial<Record<Key, Message>> = {
   "fit.strength": {
     other: "최근 7일 근력 운동: {count}일, {minutes}분. 가이드라인은 일주일에 2일 이상 근력 운동을 권장해요.",
   },
-  "fit.score": "근력 점수: {score}({band}), 같은 체중의 일반적인 리프터 기준이에요.",
-  "fit.seeStrength": "근력 점수 보기",
+  "fit.score": "Forge Score: {score}({band}), 같은 체중의 일반적인 리프터 기준이에요.",
+  "fit.seeStrength": "Forge Score 보기",
   "fit.how": "어떻게 계산하나요?",
   "fit.missing.vo2":
     "{source}에서 받은 워치(Apple Watch, Fitbit, Pixel Watch, Garmin)의 VO₂ max 측정값이 필요해요. 워치는 야외 걷기나 달리기 후에 측정해요.",
@@ -363,8 +363,8 @@ export const tr: Partial<Record<Key, Message>> = {
     other:
       "Son 7 günde kuvvet antrenmanı: {count} gün, {minutes} dk. Öneriler haftada 2 ya da daha fazla gün kas güçlendirici çalışma yapılmasını söyler.",
   },
-  "fit.score": "Kuvvet puanı: {score} ({band}), senin kilondaki tipik sporculara göre.",
-  "fit.seeStrength": "Kuvvet puanını gör",
+  "fit.score": "Forge Score: {score} ({band}), senin kilondaki tipik sporculara göre.",
+  "fit.seeStrength": "Forge Score’u gör",
   "fit.how": "Bu nasıl hesaplanıyor?",
   "fit.missing.vo2":
     "{source} üzerinden bir saatten (Apple Watch, Fitbit, Pixel Watch ya da Garmin) VO₂ max ölçümü gerekiyor. Saatler bunu açık havada yürüyüş ya da koşulardan sonra kaydeder.",
@@ -408,8 +408,8 @@ export const pl: Partial<Record<Key, Message>> = {
     other:
       "Trening siłowy w ostatnich 7 dniach: {count} dnia, {minutes} min. Zalecenia mówią o ćwiczeniach wzmacniających mięśnie co najmniej 2 dni w tygodniu.",
   },
-  "fit.score": "Wynik siłowy: {score} ({band}) w porównaniu z typowymi osobami trenującymi o twojej masie ciała.",
-  "fit.seeStrength": "Zobacz wynik siłowy",
+  "fit.score": "Forge Score: {score} ({band}) w porównaniu z typowymi osobami trenującymi o twojej masie ciała.",
+  "fit.seeStrength": "Zobacz Forge Score",
   "fit.how": "Jak to jest liczone?",
   "fit.missing.vo2":
     "Potrzebny jest odczyt VO₂ max z zegarka (Apple Watch, Fitbit, Pixel Watch lub Garmin) przez {source}. Zegarki zapisują go po marszach lub biegach na zewnątrz.",

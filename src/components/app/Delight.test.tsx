@@ -95,6 +95,8 @@ const MAX: SocialProfile = {
   avatar: "",
   audience: "all",
   showLifts: false,
+  showForge: false,
+  forgeScore: -1,
   lifts: [],
   suggest: true,
   live: false,

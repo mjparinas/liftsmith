@@ -247,8 +247,13 @@ export const fr: FeaturesText = {
     },
     bests: {
       name: "Records personnels et historique",
-      body: "Chaque record, maximum estimé sur une répétition, score de force et séance passée, sans limite d’historique.",
+      body: "Chaque record, répétition max estimée, Forge Score et séance passée, sans limite d’historique.",
     },
+    "forge-score": {
+      name: "Forge Score",
+      body: "Un chiffre de force relative à partir de vos max estimés (50 est typique pour votre taille), une ligne Faites monter pour le mouvement en retard, et une carte à partager.",
+    },
+
     "calendar-history": {
       name: "Calendrier des séances",
       body: "Un calendrier mensuel des séances passées dans Progrès, avec le nom de chaque jour.",

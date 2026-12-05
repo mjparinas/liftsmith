@@ -284,11 +284,15 @@ export function profileHtml(p: PublicProfile | null, lang: MsgLang, unit: "kg" |
   const follow = `${APP_PATH}#/person/${p.handle}`;
   const level = p.level > 0 ? `<li>${icon("sparkle", 16, "violet")}${esc(say(lang, "pub.level", { level: n.format(p.level) }))}</li>` : "";
   const streak = p.streak > 0 ? `<li>${icon("flame", 16, "ember")}${esc(say(lang, "pub.streak"))}: ${n.format(p.streak)}</li>` : "";
+  const forge =
+    p.forgeScore !== null && p.forgeScore >= 0
+      ? `<li>${icon("medal", 16, "cyan")}${esc(say(lang, "pub.forge", { score: n.format(p.forgeScore) }))}</li>`
+      : "";
   const profileCard = `<section class="card hero" aria-labelledby="name-h">${avatarHtml(p.name, p.avatar)}
 <p class="kicker">${esc(say(lang, "pub.kicker"))}</p><h1 id="name-h">${esc(p.name)}</h1><p class="muted handle">@${esc(p.handle)}</p>
 ${p.title ? `<p class="title">${icon("star", 14)}${esc(titleWords(p.title, lang))}</p>` : ""}${p.tagline ? `<p class="tagline">${esc(p.tagline)}</p>` : ""}${homeGymHtml(p, lang)}
 <dl class="counts">${counts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${n.format(v)}</dd></div>`).join("")}</dl>
-${level || streak ? `<ul class="chips">${level}${streak}</ul>` : ""}
+${level || streak || forge ? `<ul class="chips">${level}${streak}${forge}</ul>` : ""}
 <a class="btn btn-ghost" href="${esc(follow)}">${icon("plus", 18)}${esc(say(lang, "pub.follow"))}</a></section>`;
   const feed = p.recent.length
     ? `<ul class="feed">${p.recent.map((x) => postHtml(x, lang, unit, follow)).join("")}</ul>`

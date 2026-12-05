@@ -97,6 +97,7 @@ describe("the weekly tips' words", () => {
         (e) =>
           e.route.startsWith("trainer") ||
           e.route.startsWith("settings") ||
+          e.route.startsWith("stats") ||
           ["friends", "gym", "community", "library", "connections"].includes(e.route),
       ),
     ).toBe(true);
