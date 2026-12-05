@@ -1303,4 +1303,16 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Asystent może też dokładniej wyjaśnić notatkę trenera albo tydzień deloadu, na twoich własnych liczbach.",
   },
+  milestones: {
+    title: "Kamienie milowe mają swoją chwilę",
+    intro:
+      "Wielkie znaki w twoim treningu są nazywane, gdy się zdarzą: pierwszy trening, kluby talerzy, skończone bloki i więcej — z tym, co dalej.",
+    points: [
+      "Twój pierwszy ukończony trening oraz treningi 10, 25, 50 i kolejne biorą nagłówek na koniec sesji.",
+      "Jeden talerz więcej na stronę albo ciężar równy masie twojego ciała jest nazwany na banerze przy zapisie serii i znowu na Gotowe.",
+      "Ukończenie tygodnia deloadu, twardego bloku lub programu daje kartę, która mówi, co dalej.",
+      "Tryb oszczędny zostawia te karty i wyłącza tylko ruch. Ważenie, rekord testu sprawności i logowanie też mówią, co się stało.",
+    ],
+    dyk: "Kamienie milowe talerzy i masy ciała widać także przy „Uprość”: mówią, co podniosłeś, a nie ozdoby gry.",
+  },
 };

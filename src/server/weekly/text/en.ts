@@ -1322,4 +1322,16 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Your assistant can also explain a coach's note or a deload in more detail, using your own numbers.",
   },
+  milestones: {
+    title: "Milestones get their moment",
+    intro:
+      "The big marks in your training are named when they happen: first workout, plate clubs, finished blocks, and more — with what comes next.",
+    points: [
+      "Your first finished workout and workouts 10, 25, 50 and on take the headline at the end of the session.",
+      "A new number of plates a side, or a lift of your own body weight, is named in the banner as you log the set and again on Done.",
+      "Finishing a deload week, a hard block or a program gets a card that says what comes next.",
+      "Lean mode keeps those cards and only stills the motion. A weigh-in, a fitness-test best and signing in now say what happened too.",
+    ],
+    dyk: "Plate and body-weight milestones show even with Keep it simple on: they say what you lifted, not game chrome.",
+  },
 };

@@ -6,8 +6,10 @@ import { exercise } from "@/lib/exercises";
 import { COSMETICS, isPr, repsForPr } from "@/lib/game";
 import { t } from "@/lib/i18n";
 import { confetti, haptic, juice, sound } from "@/lib/juice";
+import { milestoneName, setMilestone, type LiftMilestone } from "@/lib/liftMilestones";
 import { prOfSet, prShare } from "@/lib/shareCards";
 import { useApp } from "@/lib/store";
+import { currentKg } from "@/lib/tdee";
 import type { SetEvent } from "@/lib/types";
 import { fmtNum, fromKg } from "@/lib/units";
 
@@ -15,8 +17,9 @@ import { useGame } from "./Achievements";
 import { Icon } from "./icons";
 import { ShareSheet } from "./ShareSheet";
 
-// Moments during a workout that never add a tap: a PR banner the instant a record set is logged, and an
-// "almost there" line during rest when the next set could beat the best.
+// Moments during a workout that never add a tap: a PR banner the instant a record set is logged (it names a strength
+// milestone when the set reached one: plates a side, a body-weight lift), and an "almost there" line during rest
+// when the next set could beat the best.
 
 /** The phone asks for less motion (Lean mode is the app's own switch, checked separately). */
 function reducedMotion(): boolean {
@@ -26,6 +29,7 @@ function reducedMotion(): boolean {
 export function PrMoment() {
   const { profile } = useApp();
   const [shown, setShown] = useState<SetEvent | null>(null);
+  const [mark, setMark] = useState<LiftMilestone | null>(null);
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -33,10 +37,16 @@ export function PrMoment() {
     const unsub = useApp.subscribe((st, prev) => {
       if (st.events.length <= prev.events.length || !st.active) return;
       const last = st.events.at(-1);
-      if (last?.type !== "set" || last.sessionId !== st.active.sessionId || !isPr(st.events, last)) return;
+      if (last?.type !== "set" || last.sessionId !== st.active.sessionId) return;
+      // A milestone is the heaviest bar yet on that lift, so it gets the banner even when a lighter set for more
+      // reps holds the estimated best. It's named whatever the game settings (liftMilestones.ts).
+      const m = setMilestone(st.events, last, currentKg(st.events, st.profile));
+      if (!m && !isPr(st.events, last)) return;
       setShown(last);
+      setMark(m);
       haptic("celebrate");
-      sound.pr();
+      if (m) sound.milestone();
+      else sound.pr();
       void confetti(false);
       clearTimeout(timer);
       timer = setTimeout(() => setShown(null), juice.lean ? 2500 : 3800);
@@ -64,10 +74,12 @@ export function PrMoment() {
           style={{ boxShadow: "0 10px 40px rgb(0 0 0 / 0.5), inset 0 0 0 1px var(--color-gold)" }}
         >
           <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gold/15 text-gold">
-            <Icon name="trophy" size={22} />
+            <Icon name={mark ? "medal" : "trophy"} size={22} />
           </span>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-gold">{t("pr.banner")}</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-gold" data-testid="pr-label">
+              {mark ? milestoneName(mark) : t("pr.banner")}
+            </p>
             <p className="num font-semibold">
               {exercise(shown.exerciseId).name} · {fmtNum(fromKg(shown.weight, profile.unit))} {profile.unit} × {shown.reps}
             </p>

@@ -70,10 +70,10 @@ const countSessions = (c: Ctx, f: (s: Ctx["sessions"][number]) => boolean) => c.
 const hourOf = (ms: number) => new Date(ms).getHours();
 const repsOf = (s: SetEvent) => (TIMED.has(s.exerciseId) ? 0 : s.reps);
 
-const BENCH = ["bench-press"];
-const SQUAT = ["back-squat", "front-squat", "box-squat"];
-const DEAD = ["deadlift", "trap-bar-deadlift"];
-const OHP = ["overhead-press"];
+export const BENCH = ["bench-press"];
+export const SQUAT = ["back-squat", "front-squat", "box-squat"];
+export const DEAD = ["deadlift", "trap-bar-deadlift"];
+export const OHP = ["overhead-press"];
 const PULL = ["pull-up", "chin-up"];
 const PUSH = ["push-up", "diamond-push-up", "decline-push-up", "ring-push-up"];
 
@@ -81,7 +81,7 @@ const PUSH = ["push-up", "diamond-push-up", "decline-push-up", "ring-push-up"];
  * Plates a side: a 45 lb bar with 45 lb plates, or a 20 kg bar with 20 kg plates, whichever is kinder,
  * so lifters on kilo plates aren't short-changed (1 plate = 135 lb or 60 kg).
  */
-const plates = (kg: number) => Math.max(Math.floor((lb(kg) + 0.1 - 45) / 90), Math.floor((kg + 0.05 - 20) / 40));
+export const plates = (kg: number) => Math.max(Math.floor((lb(kg) + 0.1 - 45) / 90), Math.floor((kg + 0.05 - 20) / 40));
 
 export const ACHIEVEMENTS: AchievementDef[] = [
   // ---- Consistency

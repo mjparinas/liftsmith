@@ -13,13 +13,17 @@ import { gameChromeOn } from "@/lib/gameChrome";
 import { date, inSentence, num, t } from "@/lib/i18n";
 import { activeInjuries, PART_LABEL } from "@/lib/injury";
 import { applyAccent, calm, confetti, haptic, juice, sound, type TimerSound } from "@/lib/juice";
+import { sessionMilestones } from "@/lib/liftMilestones";
 import { mastered, starsGained } from "@/lib/mastery";
+import { doneHeadline, doneMoments, doneMood } from "@/lib/moments";
+import { deloadWorkout } from "@/lib/phaseMoments";
 import { maybeAskRating } from "@/lib/rateApp";
 import { doneItems } from "@/lib/routines";
 import { currentSeason, rewardLabel, seasonGain, seasonsOn, seasonState, TIERS, type SeasonGain, type SeasonState } from "@/lib/seasons";
 import { badgeShare, levelShare, previousBest, prShare, workoutShare } from "@/lib/shareCards";
 import { socialOn, useSocial } from "@/lib/social";
 import { useApp } from "@/lib/store";
+import { currentKg } from "@/lib/tdee";
 import { LIFT_TITLES, type TitleId } from "@/lib/titles";
 import { titleLine } from "@/lib/titleText";
 import { fmtNum, fmtVolume, fromKg } from "@/lib/units";
@@ -31,7 +35,7 @@ import type { MessageKey } from "@/locales/en";
 import { Badge, RARITY_COLOUR, StreakCard, TIER_COLOUR, useGame } from "./Achievements";
 import { burst } from "./burst";
 import { WorkoutNoteCard } from "./EditWorkout";
-import { DoneMoments, lean } from "./Extras";
+import { DoneMoments } from "./Extras";
 import { clock } from "./format";
 import { PostToFriends } from "./Friends";
 import { Icon, type IconName } from "./icons";
@@ -291,10 +295,26 @@ export function Done() {
     if (r && !r.all && unlockCount(r, count) > (r.peak ?? 0)) setProfile({ reveal: { ...r, peak: unlockCount(r, count) } });
   }, [count]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // What the screen leads with: the first workout and the count milestones (10, 25, 50…) take the headline from
+  // new bests. A strength milestone (plates a side, a body-weight lift) is named in its card below either way.
+  const head = doneHeadline(stats, prs.length);
+  const big = head.kind === "first" || head.kind === "count";
+  const strong = useMemo(() => (s ? sessionMilestones(events, s.sessionId, currentKg(events, profile)).length > 0 : false), [s?.sessionId]); // eslint-disable-line react-hooks/exhaustive-deps
+  // The mascot reacts to the day: a best, a level or a milestone; back from a break; a deload; an ordinary day.
+  const mood = doneMood({
+    prs: prs.length,
+    levelUp: chrome && levelUp,
+    milestone: big || strong,
+    comeback: doneMoments(stats).some((m) => m.kind === "comeback"),
+    deload: deloadWorkout(events, stats, profile),
+  });
+
   useEffect(() => {
-    void confetti(prs.length > 0 || levelUp);
-    haptic(prs.length || levelUp || badges.length ? "celebrate" : "success");
-    if (levelUp) sound.levelUp();
+    void confetti(prs.length > 0 || levelUp || big);
+    haptic(prs.length || levelUp || badges.length || big || strong ? "celebrate" : "success");
+    // A milestone has its own sound; otherwise the level-up fanfare or the usual one.
+    if (big || strong) sound.milestone();
+    else if (levelUp) sound.levelUp();
     else sound.fanfare();
     if (badges.length) setTimeout(() => sound.badge(), 1100);
     else if (questsDone.length) setTimeout(() => sound.done(), 1100);
@@ -334,7 +354,7 @@ export function Done() {
   return (
     <div className="pb-24 pt-6 text-center">
       <div className="relative mx-auto w-fit">
-        <Mascot mood="cheer" size={112} className="animate-spring-in" />
+        <Mascot mood={mood} size={112} className="animate-spring-in" />
         {prs.length > 0 && (
           <span
             className="animate-pop absolute -right-2 bottom-2 grid h-10 w-10 place-items-center rounded-full border-2 border-bg"
@@ -345,9 +365,10 @@ export function Done() {
           </span>
         )}
       </div>
-      <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight">
-        {prs.length ? t("done.prs", { count: prs.length }) : t("done.title")}
+      <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight" data-headline={head.kind}>
+        {head.title}
       </h1>
+      {head.sub && <p className="mx-auto mt-1 max-w-sm text-muted">{head.sub}</p>}
       {chrome && (
         <p className="num mt-2 text-4xl font-bold text-accent" aria-label={t("done.xp", { xp: gained })}>
           +{num(xp)} XP
@@ -398,11 +419,12 @@ export function Done() {
         </ul>
       )}
       <PrReplayButton prs={prs} />
+      {/* Milestones sit with the bests, above what's next, and show in Lean mode and with the game chrome off. */}
+      <DoneMoments />
       <NewForYou ids={chrome ? opened : opened.filter((id) => id === "friends")} />
       <TrialDone sessionId={s.sessionId} />
       <NextUpCard sessionId={s.sessionId} />
       <CoolDownCard />
-      {!lean(profile) && <DoneMoments />}
 
       {chrome && badges.length > 0 && (
         <section className="mt-4 text-left" aria-label={t("done.badges")}>

@@ -1314,4 +1314,16 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Votre assistant peut aussi vous expliquer plus en détail une note du coach ou une semaine de décharge, avec vos propres chiffres.",
   },
+  milestones: {
+    title: "Les grandes étapes ont leur moment",
+    intro:
+      "Les grandes marques de votre entraînement sont nommées quand elles arrivent : première séance, clubs de disques, blocs terminés et plus, avec la suite.",
+    points: [
+      "Votre première séance terminée et les séances 10, 25, 50 et au-delà prennent le titre à la fin de la séance.",
+      "Un disque de plus par côté, ou une barre à votre poids de corps, est nommé dans la bannière au moment du log et encore sur Terminé.",
+      "Finir une semaine de décharge, un bloc dur ou un programme affiche une carte qui dit ce qui vient ensuite.",
+      "Le mode épuré garde ces cartes et ne coupe que le mouvement. Une pesée, un record de test de forme et la connexion disent aussi ce qui s’est passé.",
+    ],
+    dyk: "Les jalons de disques et de poids de corps s’affichent même avec Garder simple : ils disent ce que vous avez levé, pas le chrome du jeu.",
+  },
 };

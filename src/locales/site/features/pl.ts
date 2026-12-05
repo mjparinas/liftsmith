@@ -333,6 +333,10 @@ export const pl: FeaturesText = {
       name: "Twoja rocznica treningów",
       body: "Co roku w dniu twojego pierwszego treningu ekran Dziś zestawia dzień pierwszy z dzisiejszym: treningi, serie, łączny ciężar i ćwiczenie, które urosło najbardziej, z kartą do udostępnienia. Zostaje przez tydzień.",
     },
+    milestones: {
+      name: "Kamienie milowe mają swoją chwilę",
+      body: "Pierwszy trening, trening 10, 25, 50 i kolejne, jeden talerz więcej na stronę, ciężar równy masie twojego ciała oraz ukończony deload, blok lub program: każdy jest nazwany od razu i na koniec treningu, razem z tym, co dalej. Tryb oszczędny zostawia karty i wyłącza tylko ruch.",
+    },
     body: {
       name: "Ważenia, tkanka tłuszczowa i zdjęcia",
       body: "Zapisuj wagę i tkankę tłuszczową albo pozwól, by przychodziły z wagi przez aplikację zdrowotną w telefonie, i trzymaj zdjęcia postępów na telefonie.",

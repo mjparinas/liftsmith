@@ -90,15 +90,16 @@ describe("the weekly tips' words", () => {
         if (shot) expect(existsSync(join(process.cwd(), "public/email", lang, `${shot}.jpg`)), `${lang} ${e.id}`).toBe(true);
       }
     // The ones without a picture are the screens that need someone's account, the gym's own pages, Settings that
-    // only show the lifter's own prefs, Connected apps (the AI assistants a lifter linked), and the community and the
-    // routine library, whose posts and routines come from our server in the lifters' own words.
+    // only show the lifter's own prefs, Connected apps (the AI assistants a lifter linked), the community and the
+    // routine library, whose posts and routines come from our server in the lifters' own words, and Today / Done when
+    // the screen varies with what just happened (milestone moments).
     expect(
       WEEKLY.filter((e) => !imageOf(e)).every(
         (e) =>
           e.route.startsWith("trainer") ||
           e.route.startsWith("settings") ||
           e.route.startsWith("stats") ||
-          ["friends", "gym", "community", "library", "pro", "connections"].includes(e.route),
+          ["friends", "gym", "community", "library", "pro", "connections", "today"].includes(e.route),
       ),
     ).toBe(true);
     expect(weeklyMail({ email: byId("friends-feed"), n: 0 }, footer, "en", { state: "pro" }).html).not.toContain("/email/en/w/");
