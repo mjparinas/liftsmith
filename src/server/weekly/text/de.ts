@@ -1310,6 +1310,19 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Dein Assistent kann dir auch eine Coach-Notiz oder eine Deload-Woche genauer erklären, mit deinen eigenen Zahlen.",
   },
+  "watch-celebrate": {
+    title: "Bestleistungen und Training fertig am Handgelenk",
+    intro:
+      "Deine Wear-OS-, Apple-Watch- und Garmin-Apps feiern jetzt die Hebebewegungen, die zählen — ohne einen Extra-Tipp mitten im Satz.",
+    points: [
+      "Trägst du eine neue Bestleistung ein, blinkt sie ein paar Sekunden auf der Uhr mit Vibration am Handgelenk, danach geht die Pause normal weiter.",
+      "Beendest du ein Training, fasst Training fertig Sätze, Minuten und Bestleistungen zusammen, bevor die Uhr wieder ruht.",
+      "Auf Wear OS zeigt eine laufende Aktivität auf dem Zifferblatt den Satz oder die Pausen-Countdown, und eine Komplikation kann dein Wochenziel zeigen.",
+      "Apple Watch bringt Doppeltippen für Satz eintragen oder +30 s, Immer aktiv hält den Satz mit gesenktem Handgelenk lesbar, und die Texte folgen deiner Sprache.",
+      "Garmin zeigt dieselben Momente; dein Handy speichert das Training weiter, also nichts doppelt in Garmin Connect.",
+    ],
+    dyk: "Ein Vibrieren bei Ankunft im Gym wurde erwogen und abgelehnt — die Feier bleibt bei den Sätzen, die du einträgst.",
+  },
   milestones: {
     title: "Meilensteine bekommen ihren Moment",
     intro:

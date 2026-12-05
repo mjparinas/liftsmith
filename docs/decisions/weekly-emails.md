@@ -958,4 +958,6 @@ Did you know? Team links now work when an athlete signs in after opening them, s
 
 **New, 2026-12-06.** "Pro for the life of the service" (`lifetime-pro`): lifetime personal Pro on the website, life-of-service wording, free export, cancel open subscriptions, Coach stays separate ([Money](money.md) "Lifetime Pro on the web"), in every language, without a screenshot (`shot: false`) until the paywall shot is ready.
 
+**New, 2026-12-05.** "Personal bests and Workout done on your wrist" (`watch-celebrate`): personal-best flashes and Workout done summaries on Wear OS, Apple Watch and Garmin; Wear OS ongoing status and weekly goal on the complication; Apple Double Tap and Always On; Garmin celebrate without a duplicate Garmin Connect activity ([Watch apps](watch-apps.md) "Celebration on the wrist"), in every language, without a screenshot (`shot: false`).
+
 **New, 2026-12-05.** "Milestones get their moment" (`milestones`): first workout and count headlines, plate and body-weight clubs named in the PR banner and on Done, finished deload / block / program cards with what comes next, Lean keeping the cards, and saves that say so ([Delightful extras](delightful-extras.md) "Milestone moments"), in every language, without a screenshot (`shot: false`; the end screen varies with what happened).

@@ -726,8 +726,13 @@ export const pl: FeaturesText = {
     },
     "watch-today": {
       name: "Dzisiejszy trening na zegarku",
-      body: "Kafelek i komplikacja tarczy na Wear OS, komplikacja na Apple Watch i podgląd na Garminie pokazują dzisiejszą propozycję, jej czas i twoją gotowość, np. „Mocniej · 45 min · Gotowość 82”. Na Wear OS Zacznij na telefonie otwiera ją na telefonie.",
+      body: "Kafelek i komplikacja tarczy na Wear OS, komplikacja na Apple Watch i podgląd na Garminie pokazują dzisiejszą propozycję, jej czas i twoją gotowość, np. „Mocniej · 45 min · Gotowość 82”. Na Wear OS Zacznij na telefonie otwiera ją na telefonie. Na Wear OS komplikacja postępu celu może też pokazać twój cel tygodniowy.",
       note: "Apple Watch nie może otworzyć aplikacji na iPhonie, więc jego komplikacja otwiera aplikację na zegarku.",
+    },
+    "watch-celebrate": {
+      name: "Świętuj na nadgarstku",
+      body: "Nowy rekord osobisty miga kilka sekund na zegarku Wear OS, Apple Watch lub Garmin po zapisaniu serii, z wibracją na nadgarstku. Na koniec Trening zakończony podsumowuje serie, czas i rekordy, zanim zegarek wróci do spoczynku. Bez dodatkowych dotknięć w trakcie serii.",
+      note: "Wear OS, Apple Watch i Garmin.",
     },
     "watch-adjust": {
       name: "Zmień i oceń serię na zegarku",

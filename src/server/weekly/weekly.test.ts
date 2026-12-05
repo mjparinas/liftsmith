@@ -96,6 +96,7 @@ describe("the weekly tips' words", () => {
     expect(
       WEEKLY.filter((e) => !imageOf(e)).every(
         (e) =>
+          e.shot === false ||
           e.route.startsWith("trainer") ||
           e.route.startsWith("settings") ||
           e.route.startsWith("stats") ||

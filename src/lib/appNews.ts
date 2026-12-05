@@ -46,13 +46,24 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.55.0",
-    day: "2026-12-07",
+    version: "0.56.0",
+    day: "2026-12-08",
     headline:
-      "Milestones get their moment: first workout, count and plate clubs, finished blocks, and saves that say so; bumper plates; a heart rate line that moves smoothly in real time; and the workout's 3D figure no longer flickers on Android",
+      "Milestones get their moment on Done and in the PR banner; celebration and polish on Wear OS, Apple Watch and Garmin for personal bests and Workout done",
     changes: [
       { id: "milestones", kind: "new", icon: "flag" },
       { id: "savedSays", kind: "better", icon: "check" },
+      { id: "watchCelebrate", kind: "new", icon: "trophy", gate: "native" },
+      { id: "wearOngoing", kind: "better", icon: "watch", gate: "native" },
+      { id: "appleWatchPolish", kind: "better", icon: "watch", gate: "native" },
+    ],
+  },
+  {
+    version: "0.54.1",
+    day: "2026-12-07",
+    headline:
+      "Bumper plates: tell Liftsmith your gym has them and every bar shows same-size plates in Olympic colours; a heart rate line that moves smoothly in real time; and the workout's 3D figure no longer flickers on Android",
+    changes: [
       { id: "bumperPlates", kind: "new", icon: "dumbbell" },
       { id: "hrSmooth", kind: "better", icon: "heart" },
       { id: "demoFlicker", kind: "fixed", icon: "dumbbell" },

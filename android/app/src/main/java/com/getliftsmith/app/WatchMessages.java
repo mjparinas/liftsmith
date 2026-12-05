@@ -11,7 +11,7 @@ final class WatchMessages {
 
     /** The pieces of the home-screen widget's snapshot (src/lib/widget.ts) the watches show. */
     private static final String[] TODAY_KEYS = { "day", "kind", "title", "why", "stale" };
-    private static final String[] TODAY_WATCH_KEYS = { "call", "mins", "ready" };
+    private static final String[] TODAY_WATCH_KEYS = { "call", "mins", "ready", "wk", "wd", "wg" };
 
     /**
      * Today's call for the watch tile, complication and glance, from the widget's snapshot: {day, kind, title, why,
@@ -31,6 +31,32 @@ final class WatchMessages {
         } catch (JSONException | NullPointerException e) {
             return null;
         }
+    }
+
+    /** The longest title or line of a moment the watches show; longer ones are cut. */
+    static final int MOMENT_CHARS = 80;
+
+    /**
+     * A moment for the watches (sessionNotify.ts WatchMoment: a personal best, or "Workout done"): {id, t, l} with an
+     * id, a title and at most two lines, each cut to MOMENT_CHARS. Null when it isn't one.
+     */
+    static JSONObject moment(JSONObject m) {
+        if (m == null) return null;
+        String id = m.optString("id", "");
+        String title = m.optString("t", "");
+        if (id.isEmpty() || id.length() > 120 || title.isEmpty()) return null;
+        try {
+            JSONArray lines = new JSONArray();
+            JSONArray l = m.optJSONArray("l");
+            for (int i = 0; l != null && i < l.length() && i < 2; i++) lines.put(cut(l.optString(i, "")));
+            return new JSONObject().put("id", id).put("t", cut(title)).put("l", lines);
+        } catch (JSONException e) {
+            return null;
+        }
+    }
+
+    private static String cut(String s) {
+        return s.length() > MOMENT_CHARS ? s.substring(0, MOMENT_CHARS) : s;
     }
 
     /** The most a carried plan may weigh (src/lib/watchWorkout.ts Carry): 80 steps of words with plenty to spare. */

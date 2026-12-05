@@ -726,8 +726,13 @@ export const pt: FeaturesText = {
     },
     "watch-today": {
       name: "O treino de hoje no seu relógio",
-      body: "Um bloco e uma complicação de mostrador no Wear OS, uma complicação no Apple Watch e um glance no Garmin mostram a indicação de hoje, quanto dura e como está sua prontidão, como “Forçar · 45 min · Prontidão 82”. No Wear OS, Começar no celular abre o treino no seu celular.",
+      body: "Um bloco e uma complicação de mostrador no Wear OS, uma complicação no Apple Watch e um glance no Garmin mostram a indicação de hoje, quanto dura e como está sua prontidão, como “Forçar · 45 min · Prontidão 82”. No Wear OS, Começar no celular abre o treino no seu celular. No Wear OS, uma complicação de progresso de objetivo também pode mostrar a sua meta semanal.",
       note: "O Apple Watch não consegue abrir o app do iPhone, então a complicação abre o app do relógio.",
+    },
+    "watch-celebrate": {
+      name: "Celebrar no pulso",
+      body: "Um novo recorde pessoal aparece por alguns segundos no seu relógio Wear OS, Apple Watch ou Garmin depois da série, com vibração no pulso. Ao terminar, Treino concluído resume séries, tempo e recordes antes de o relógio voltar ao repouso. Nada extra para tocar durante uma série.",
+      note: "Wear OS, Apple Watch e Garmin.",
     },
     "watch-adjust": {
       name: "Mude e avalie uma série no relógio",

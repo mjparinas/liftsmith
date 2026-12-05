@@ -16,3 +16,5 @@
 "Tap again to finish" = "Touchez encore pour terminer";
 "Phone-free: kept on the watch" = "Sans téléphone : gardé sur la montre";
 "Saved on the watch. It goes to your phone when they’re together again." = "Enregistré sur la montre. Il ira sur le téléphone quand ils seront de nouveau ensemble.";
+"Workout done" = "Séance terminée";
+"%lld sets · %lld min" = "%lld séries · %lld min";

@@ -1,5 +1,35 @@
 import Foundation
 
+/// A moment on the wrist (sessionNotify.ts WatchMoment): a personal best or "Workout done", already in the app's language.
+struct WatchMoment: Equatable {
+    static let momentChars = 80
+    /// A summary the phone sent this long ago is ignored (WatchLink.stop).
+    static let staleAfter: Double = 120_000
+    static let prSeconds: TimeInterval = 4
+    static let doneSeconds: TimeInterval = 5
+
+    var id: String
+    var title: String
+    var lines: [String]
+    var at: Double = 0
+
+    static func parse(_ json: String?) -> WatchMoment? {
+        guard let json, !json.isEmpty, let data = json.data(using: .utf8),
+              let o = try? JSONSerialization.jsonObject(with: data) as? [String: Any], var m = from(o) else { return nil }
+        m.at = (o["at"] as? NSNumber)?.doubleValue ?? 0
+        return m
+    }
+
+    static func from(_ o: [String: Any]) -> WatchMoment? {
+        guard let id = o["id"] as? String, !id.isEmpty, id.count <= 120,
+              let title = o["t"] as? String, !title.isEmpty else { return nil }
+        let lines = ((o["l"] as? [Any]) ?? []).prefix(2).map { String(String(describing: $0).prefix(momentChars)) }
+        return WatchMoment(id: id, title: String(title.prefix(momentChars)), lines: lines)
+    }
+
+    func stale(at now: Double) -> Bool { at > 0 && now - at > Self.staleAfter }
+}
+
 /// The workout the phone is running, as the phone's WatchLink sends it (the same JSON as Android's).
 struct WatchState: Decodable, Equatable {
     var title = ""
@@ -37,6 +67,8 @@ struct WatchState: Decodable, Equatable {
     var ts: Offer?
     /// What the timer says once a countdown has run out ("Time's up").
     var timerOver = ""
+    /// A personal best the last set made (watchCelebrate.ts); shown on the wrist once per id.
+    var pr: WatchMoment?
     /// The timer started on this watch before the phone's phases arrive (or with the phone asleep).
     private var started: [Phase] = []
 
@@ -180,7 +212,11 @@ struct WatchState: Decodable, Equatable {
 
     static func parse(_ json: String?) -> WatchState? {
         guard let json, !json.isEmpty, let data = json.data(using: .utf8) else { return nil }
-        return try? JSONDecoder().decode(WatchState.self, from: data)
+        guard var s = try? JSONDecoder().decode(WatchState.self, from: data) else { return nil }
+        if let o = try? JSONSerialization.jsonObject(with: data) as? [String: Any], let pr = o["pr"] as? [String: Any] {
+            s.pr = WatchMoment.from(pr)
+        }
+        return s
     }
 
     init(from decoder: Decoder) throws {

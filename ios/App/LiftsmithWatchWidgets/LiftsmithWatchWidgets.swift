@@ -22,12 +22,28 @@ struct TodayEntry: TimelineEntry {
         guard let t = today, t.current(at: date) else { return nil }
         return t
     }
+
+    /// Smart Stack relevance around the usual training window when the weekly goal isn't met yet (wd/wg).
+    var relevance: TimelineEntryRelevance? {
+        guard let t = shown, !t.active, t.kind != "rest", !t.mins.isEmpty, t.weekGoalOpen else { return nil }
+        let hour = Calendar.current.component(.hour, from: date)
+        guard (6...10).contains(hour) || (16...21).contains(hour) else { return nil }
+        return TimelineEntryRelevance(score: 75, duration: 60 * 60)
+    }
 }
 
 struct TodayProvider: TimelineProvider {
     func placeholder(in context: Context) -> TodayEntry {
-        TodayEntry(date: .now, today: WatchToday(day: WatchToday.dayKey(.now), kind: "push", title: "Push · 45 min", why: "",
-                                                 stale: "", call: "Push", mins: "45 min", ready: "Readiness 82"))
+        TodayEntry(
+            date: .now,
+            today: WatchToday(
+                day: WatchToday.dayKey(.now), kind: "push",
+                title: String(localized: "Push · 45 min"), why: "",
+                stale: "", call: String(localized: "Push"),
+                mins: String(localized: "45 min"), ready: String(localized: "Readiness 82"),
+                wk: "", wd: "", wg: ""
+            )
+        )
     }
 
     func getSnapshot(in context: Context, completion: @escaping (TodayEntry) -> Void) {
@@ -38,8 +54,9 @@ struct TodayProvider: TimelineProvider {
         let today = WatchToday.load()
         let now = Date()
         let midnight = Calendar.current.startOfDay(for: now).addingTimeInterval(86_400 + 5)
+        let entry = TodayEntry(date: now, today: today)
         // Now, and again just after midnight, when today's call goes stale; the phone's next call reloads it.
-        completion(Timeline(entries: [TodayEntry(date: now, today: today), TodayEntry(date: midnight, today: today)], policy: .never))
+        completion(Timeline(entries: [entry, TodayEntry(date: midnight, today: today)], policy: .never))
     }
 }
 
@@ -49,7 +66,8 @@ struct TodayComplication: Widget {
             TodayView(entry: entry)
                 .containerBackground(.fill.tertiary, for: .widget)
         }
-        .configurationDisplayName("Liftsmith")
+        .configurationDisplayName(Text("Today's workout"))
+        .description(Text("Today's call and length on the watch face."))
         .supportedFamilies([.accessoryCircular, .accessoryRectangular, .accessoryInline, .accessoryCorner])
     }
 }
@@ -64,14 +82,15 @@ struct TodayView: View {
         case .accessoryCircular:
             VStack(spacing: 0) {
                 Image(systemName: "dumbbell.fill").font(.caption2)
-                Text(t?.call ?? "Liftsmith").font(.caption2.bold()).lineLimit(1).minimumScaleFactor(0.5)
+                Text(t?.call ?? String(localized: "Liftsmith")).font(.caption2.bold()).lineLimit(1).minimumScaleFactor(0.5)
                 if let m = t?.mins, !m.isEmpty { Text(m).font(.system(.caption2, design: .rounded)).lineLimit(1).minimumScaleFactor(0.5) }
             }
             .widgetAccentable()
         case .accessoryRectangular:
             VStack(alignment: .leading, spacing: 1) {
-                Label(t?.title ?? "Liftsmith", systemImage: "dumbbell.fill").font(.headline).lineLimit(1).widgetAccentable()
+                Label(t?.title ?? String(localized: "Liftsmith"), systemImage: "dumbbell.fill").font(.headline).lineLimit(1).widgetAccentable()
                 if let t {
+                    if !t.wk.isEmpty { Text(t.wk).font(.caption2).foregroundStyle(.secondary).lineLimit(1) }
                     if !t.detail.isEmpty { Text(t.detail).font(.caption).lineLimit(1) }
                     if !t.why.isEmpty { Text(t.why).font(.caption2).foregroundStyle(.secondary).lineLimit(2) }
                 } else if let stale = entry.today?.stale, !stale.isEmpty {
@@ -82,10 +101,10 @@ struct TodayView: View {
         case .accessoryCorner:
             Image(systemName: "dumbbell.fill")
                 .widgetLabel {
-                    Text(verbatim: t.map { $0.mins.isEmpty ? $0.call : "\($0.call) · \($0.mins)" } ?? "Liftsmith")
+                    Text(verbatim: t.map { $0.mins.isEmpty ? $0.call : "\($0.call) · \($0.mins)" } ?? String(localized: "Liftsmith"))
                 }
         default:
-            Text(t.map { $0.detail.isEmpty ? $0.title : "\($0.call) · \($0.detail)" } ?? "Liftsmith")
+            Text(t.map { $0.detail.isEmpty ? $0.title : "\($0.call) · \($0.detail)" } ?? String(localized: "Liftsmith"))
         }
     }
 }

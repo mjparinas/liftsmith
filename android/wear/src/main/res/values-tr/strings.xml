@@ -33,4 +33,7 @@
     <string name="finish_again">Bitirmek için tekrar dokun</string>
     <string name="on_watch">Telefonsuz: saatte saklanıyor</string>
     <string name="saved_for_phone">Saatte kaydedildi. Telefon yeniden yakına gelince ona gider.</string>
+    <string name="workout_done">Antrenman tamam</string>
+    <string name="done_summary">%1$d set · %2$d dk</string>
+    <string name="week_goal">Bu hafta</string>
 </resources>

@@ -1,4 +1,5 @@
 <strings>
+    <string id="AppName" scope="glance">Liftsmith</string>
     <string id="NoneTitle">Kein Training aktiv</string>
     <string id="NoneBody">Starte eins auf deinem Handy, dann erscheint es hier.</string>
     <string id="Rest">Pause</string>
@@ -16,4 +17,6 @@
     <string id="FinishAsk">Beenden und fürs Handy speichern?</string>
     <string id="SavedForPhone">Auf der Uhr gespeichert. Es geht aufs Handy, sobald beide wieder beisammen sind.</string>
     <string id="HintTimer">START: $1$</string>
+    <string id="WorkoutDone">Training beendet</string>
+    <string id="SetsDone">$1$ Sätze</string>
 </strings>

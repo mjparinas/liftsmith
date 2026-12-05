@@ -658,8 +658,13 @@ export const it: FeaturesText = {
     },
     "watch-today": {
       name: "L'allenamento di oggi sull'orologio",
-      body: "Un riquadro e una complicazione del quadrante su Wear OS, una complicazione su Apple Watch e un glance su Garmin mostrano la scelta di oggi, quanto dura e quanto sei in forma, come «Spingi · 45 min · Prontezza 82». Su Wear OS, Avvia sul telefono lo apre sul telefono.",
+      body: "Un riquadro e una complicazione del quadrante su Wear OS, una complicazione su Apple Watch e un glance su Garmin mostrano la scelta di oggi, quanto dura e quanto sei in forma, come «Spingi · 45 min · Prontezza 82». Su Wear OS, Avvia sul telefono lo apre sul telefono. Su Wear OS una complicazione di progresso obiettivo può mostrare anche il tuo obiettivo settimanale.",
       note: "Apple Watch non può aprire l'app dell'iPhone, quindi la sua complicazione apre l'app dell'orologio.",
+    },
+    "watch-celebrate": {
+      name: "Festeggia al polso",
+      body: "Un nuovo record personale appare per qualche secondo sul tuo orologio Wear OS, Apple Watch o Garmin dopo la serie, con una vibrazione al polso. Alla fine, Allenamento fatto riassume serie, tempo e record prima che l’orologio torni inattivo. Niente in più da toccare durante una serie.",
+      note: "Wear OS, Apple Watch e Garmin.",
     },
     "watch-adjust": {
       name: "Modifica e valuta una serie sull’orologio",
@@ -901,9 +906,9 @@ export const it: FeaturesText = {
       name: "Fitbit, Garmin Connect, bilance smart, Hume Body Pod",
       does: "Quello che scrivono nell’app di salute del telefono",
     },
-    "wear-os": { name: "Orologi Wear OS", does: "L’allenamento al polso, battito, Registra serie e +30 s" },
-    "apple-watch": { does: "L’allenamento al polso, battito, Registra serie e +30 s" },
-    garmin: { name: "Orologi Garmin (Connect IQ)", does: "L’allenamento al polso con l’app per orologio di Liftsmith" },
+    "wear-os": { name: "Orologi Wear OS", does: "L’allenamento al polso, battito, Registra serie e +30 s, momenti di record personale e Allenamento fatto" },
+    "apple-watch": { does: "L’allenamento al polso, battito, Registra serie e +30 s, momenti di record personale e Allenamento fatto" },
+    garmin: { name: "Orologi Garmin (Connect IQ)", does: "L’allenamento al polso con l’app per orologio di Liftsmith, con momenti di festa" },
     "hr-strap": {
       name: "Fasce cardio Bluetooth",
       does: "Battito in tempo reale durante serie e riposo (qualsiasi fascia o bracciale che condivide il battito Bluetooth standard)",

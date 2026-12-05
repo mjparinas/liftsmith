@@ -1303,6 +1303,19 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Asystent może też dokładniej wyjaśnić notatkę trenera albo tydzień deloadu, na twoich własnych liczbach.",
   },
+  "watch-celebrate": {
+    title: "Rekordy osobiste i Trening zakończony na nadgarstku",
+    intro:
+      "Twoje aplikacje na Wear OS, Apple Watch i Garmin świętują teraz ciężary, które się liczą — bez dodatkowego stuknięcia w trakcie serii.",
+    points: [
+      "Zapisz nowy rekord osobisty, a zegarek miga go kilka sekund z wibracją na nadgarstku, potem przerwa toczy się jak zwykle.",
+      "Po zakończeniu Trening zakończony podsumowuje serie, minuty i rekordy, zanim zegarek wróci do spoczynku.",
+      "Na Wear OS trwająca aktywność na tarczy pokazuje serię lub odliczanie przerwy, a komplikacja może pokazać cel tygodniowy.",
+      "Apple Watch dodaje Podwójne stuknięcie, aby zapisać serię lub +30 s, Zawsze włączony zostawia serię czytelną z opuszczonym nadgarstkiem, a teksty są w twoim języku.",
+      "Garmin pokazuje te same chwile; telefon dalej zapisuje trening, więc nic nie trafia podwójnie do Garmin Connect.",
+    ],
+    dyk: "Wibracja po przybyciu na siłownię była rozważana i odrzucona — świętowanie zostaje przy seriach, które zapisujesz.",
+  },
   milestones: {
     title: "Kamienie milowe mają swoją chwilę",
     intro:

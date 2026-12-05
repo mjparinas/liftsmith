@@ -238,6 +238,10 @@ final class WatchRun {
         return now - last > FORGOTTEN_MS;
     }
 
+    int setCount() {
+        return sets.length();
+    }
+
     // ---------- What the screen shows: the phone's own workout JSON (WorkoutState)
 
     String state(long now) {

@@ -1308,6 +1308,19 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Il tuo assistente può anche spiegarti meglio una nota del coach o una settimana di scarico, con i tuoi numeri.",
   },
+  "watch-celebrate": {
+    title: "Record personali e Allenamento fatto al polso",
+    intro:
+      "Le tue app su Wear OS, Apple Watch e Garmin celebrano ora i sollevamenti che contano, senza un tocco in più durante una serie.",
+    points: [
+      "Registra un nuovo record personale e l’orologio lo mostra per qualche secondo con una vibrazione al polso, poi il riposo continua come sempre.",
+      "Alla fine, Allenamento fatto riassume serie, minuti e record prima che l’orologio torni inattivo.",
+      "Su Wear OS un’attività in corso sul quadrante mostra la serie o il conto alla rovescia del riposo, e una complicazione può mostrare l’obiettivo settimanale.",
+      "Apple Watch aggiunge Doppio tocco per Registra serie o +30 s, Sempre attivo mantiene la serie leggibile col polso giù, e i testi seguono la tua lingua.",
+      "Garmin mostra gli stessi momenti; il telefono salva comunque l’allenamento, quindi niente duplicati in Garmin Connect.",
+    ],
+    dyk: "Una vibrazione all’arrivo in palestra è stata valutata e scartata: la festa resta sulle serie che registri.",
+  },
   milestones: {
     title: "I traguardi hanno il loro momento",
     intro:

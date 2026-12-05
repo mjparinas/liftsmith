@@ -1307,6 +1307,19 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Tu asistente también puede explicarte con más detalle una nota del entrenador o una semana de descarga, con tus propios números.",
   },
+  "watch-celebrate": {
+    title: "Récords personales y Entrenamiento hecho en la muñeca",
+    intro:
+      "Tus apps en Wear OS, Apple Watch y Garmin celebran ahora los levantamientos que importan, sin pedir un toque extra durante una serie.",
+    points: [
+      "Registra un nuevo récord personal y tu reloj lo muestra unos segundos con vibración en la muñeca; el descanso sigue como siempre.",
+      "Al terminar, Entrenamiento hecho resume series, minutos y récords antes de que el reloj vuelva al reposo.",
+      "En Wear OS, una actividad en curso en la esfera muestra la serie o la cuenta atrás del descanso, y una complicación puede mostrar tu objetivo semanal.",
+      "Apple Watch añade Doble toque para Registrar serie o +30 s, Siempre activo deja la serie legible con la muñeca abajo, y los textos siguen tu idioma.",
+      "Garmin muestra los mismos momentos; tu teléfono sigue guardando el entreno, así que nada se duplica en Garmin Connect.",
+    ],
+    dyk: "Se pensó en vibrar al llegar al gimnasio y se descartó: la celebración se queda en las series que registras.",
+  },
   milestones: {
     title: "Los hitos tienen su momento",
     intro:

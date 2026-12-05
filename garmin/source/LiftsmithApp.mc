@@ -144,6 +144,9 @@ class LiftsmithApp extends Application.AppBase {
             return;
         }
         workout.apply(msg.data);
+        if (workout.consumeCelebrateBuzz()) {
+            celebrateBuzz();
+        }
         _wasResting = workout.resting();
         var phase = workout.phase();
         _timerPhase = phase == null ? null : (phase as Array)[2] as String;
@@ -177,6 +180,9 @@ class LiftsmithApp extends Application.AppBase {
             return;
         }
         _tickSec = sec;
+        if (workout.overlayTick()) {
+            WatchUi.requestUpdate();
+        }
         if (run != null) {
             // A hold timed here with the phone away logs itself when its countdown runs out, as on the phone.
             var r = run as GarminRun;
@@ -344,14 +350,32 @@ class LiftsmithApp extends Application.AppBase {
         if (result != null) {
             CarryStore.addWaiting(result);
         }
+        var sets = result != null && result.get("sets") instanceof Array ? (result.get("sets") as Array).size() : 0;
+        var id = result != null ? text(result.get("id")) : "";
         run = null;
         Application.Storage.deleteValue(CarryStore.RUN);
-        workout.apply(null);
         _wasResting = false;
         _timerPhase = null;
-        buzz(300);
+        // "Workout done" on the wrist before idle (same moment the phone sends as "cd" after a phone workout).
+        if (sets > 0 && id.length() > 0) {
+            var line = Lang.format(WatchUi.loadResource(Rez.Strings.SetsDone) as String, [sets]);
+            workout.apply({ "end" => true, "cd" => [id, WatchUi.loadResource(Rez.Strings.WorkoutDone) as String, line, ""] });
+            if (workout.consumeCelebrateBuzz()) {
+                celebrateBuzz();
+            }
+        } else {
+            workout.apply(null);
+            buzz(300);
+        }
         sendWaiting();
         WatchUi.requestUpdate();
+    }
+
+    private function text(v) as String {
+        if (v == null) {
+            return "";
+        }
+        return v instanceof String ? v : v.toString();
     }
 
     //! Every phone-free workout still waiting goes to the phone; it answers {"wk" => id} once it has kept one.
@@ -382,6 +406,17 @@ class LiftsmithApp extends Application.AppBase {
     function buzz(ms as Number) as Void {
         if (Attention has :vibrate) {
             Attention.vibrate([new Attention.VibeProfile(100, ms)]);
+        }
+    }
+
+    //! A personal best or a finished workout (the phone's celebrate haptic, juice.ts).
+    function celebrateBuzz() as Void {
+        if (Attention has :vibrate) {
+            Attention.vibrate([
+                new Attention.VibeProfile(100, 80),
+                new Attention.VibeProfile(0, 100),
+                new Attention.VibeProfile(100, 150),
+            ]);
         }
     }
 }

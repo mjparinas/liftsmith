@@ -1,4 +1,5 @@
 <strings>
+    <string id="AppName" scope="glance">Liftsmith</string>
     <string id="NoneTitle">Ningún entrenamiento en curso</string>
     <string id="NoneBody">Empieza uno en el teléfono y aparecerá aquí.</string>
     <string id="Rest">Descanso</string>
@@ -16,4 +17,6 @@
     <string id="FinishAsk">¿Terminar y guardarlo para el teléfono?</string>
     <string id="SavedForPhone">Guardado en el reloj. Pasará al teléfono cuando vuelvan a estar juntos.</string>
     <string id="HintTimer">START: $1$</string>
+    <string id="WorkoutDone">Entrenamiento terminado</string>
+    <string id="SetsDone">$1$ series</string>
 </strings>
