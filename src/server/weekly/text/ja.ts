@@ -1209,4 +1209,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "今週の目標が届かなくなったら、「今日」画面が来週まだ取り戻せることを教えてくれます。",
   },
+  "official-plans": {
+    title: "Two hundred plans, ranked for you",
+    intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",
+    points: [
+      "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
+      "Search by words like PPL, glutes or full body. Sort For you, Popular or New, and turn on Fits my gym.",
+      "Each card says who it is best for. Tap the star to like a plan; liked ones always float to the top.",
+      "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
+    ],
+    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
+  },
 };

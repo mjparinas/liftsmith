@@ -46,6 +46,12 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.48.0",
+    day: "2026-12-05",
+    headline: "Browse about two hundred Liftsmith plans: search, like favourites to the top, and a Best for line on every card",
+    changes: [{ id: "officialPlans", kind: "new", icon: "layers" }],
+  },
+  {
     version: "0.47.4",
     day: "2026-12-04",
     headline:

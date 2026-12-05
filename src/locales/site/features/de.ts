@@ -344,6 +344,12 @@ export const de: FeaturesText = {
       body: "Durchsuche Routinen, die andere veröffentlicht haben, nach Ziel, Stichwort und dem, was dein Studio hat, speichere eine mit einem Tippen und bewerte sie mit Sternen. Veröffentliche deine eigene aus ihrem Editor, mit oder ohne deinen Namen, und sie bekommt eine eigene Seite auf der Website. Nur Übungen und Sätze gehen raus, nie deine Gewichte oder Notizen.",
       note: "Zum Veröffentlichen brauchst du ein Konto und musst 18 sein. Stöbern kann jeder.",
     },
+    "official-plans": {
+      name: "Offizielle Pläne",
+      body: "Etwa zweihundert Liftsmith-Workouts und Mehrwochenprogramme zum Suchen, Liken (bleiben oben) und Speichern. Sortiert nach Erfahrung, Ziel und Vorlieben. Eine kostenlose Startauswahl; der Rest ist Pro.",
+      proPart: "Pro schaltet den ganzen Katalog jenseits der Gratis-Starter frei.",
+      note: "Klassische Festprogramme mit eigener Progression bleiben unter Klassische Programme kostenlos.",
+    },
     "thirty-day": {
       name: "30-Tage-Challenges",
       body: "Zwölf 30-Tage-Challenges, von Kniebeugen, Liegestützen und Plank bis zu Klimmzügen und Burpees, jede in drei Stufen: eine Übung am Tag, jeden Tag ein bisschen mehr, mit einem Ruhetag an jedem vierten Tag. Heute zeigt die Zahl des Tages mit einem Tipp auf Geschafft, und ein verpasster Tag wartet auf dich. Jede Challenge hat eine Seite auf der Website mit einem Kalender zum Ausdrucken.",

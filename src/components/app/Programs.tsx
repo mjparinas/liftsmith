@@ -123,6 +123,7 @@ export function Programs() {
         ))}
       </ul>
 
+      <FromLiftsmithPlans />
       <FromCoaches />
       <FromLifters />
 
@@ -191,6 +192,15 @@ export function programName(id: string | undefined): string | null {
  * plain English description ("dumbbell workout"), which would read as untranslated in the other languages.
  */
 const akaName = (aka: readonly string[]) => aka.find((a) => /^[A-Z0-9]/.test(a));
+
+/** Official Plans shelf (~200 first-party workouts and multi-week programs). */
+function FromLiftsmithPlans() {
+  return (
+    <Section title={t("opl.fromLiftsmith")} icon="layers">
+      <DestRow title={t("opl.browse")} sub={t("opl.introShort")} icon="search" onClick={() => go("plans")} />
+    </Section>
+  );
+}
 
 /** Coaches' programs (docs/decisions/coach-programs.md): the ones this lifter has, and the way to the list. */
 function FromCoaches() {

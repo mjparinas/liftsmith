@@ -77,6 +77,7 @@ import { useHomeWidget } from "./HomeWidget";
 import { Icon, type IconName } from "./icons";
 import { Injuries } from "./Injuries";
 import { Library } from "./Library";
+import { OfficialPlans } from "./OfficialPlans";
 import { LogoEgg } from "./LogoEgg";
 import { LogPast } from "./LogPast";
 import { Onboarding } from "./Onboarding";
@@ -558,6 +559,7 @@ export function App() {
     community: <Community key={arg ?? ""} arg={arg} />,
     season: <SeasonScreen />,
     library: <Library key={arg ?? ""} arg={arg} />,
+    plans: <OfficialPlans key={arg ?? ""} arg={arg} />,
     teamsession: <TeamSession key={arg ?? ""} arg={arg} />,
     challenge: <ThirtyDayScreen key={arg ?? ""} arg={arg} />,
   };

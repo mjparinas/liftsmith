@@ -21,6 +21,9 @@ export const en = {
   "wn.c.demoGrips.title": "Grips in the 3D figure",
   "wn.c.demoGrips.body":
     "Dumbbells and kettlebells in the how-to figure now sit the way you hold them: palms in on rows and hammer curls, overhand on rear delt flys, thumbs up on T raises. The machine lying leg curl and the band chest press show the right setup.",
+  "wn.c.officialPlans.title": "Official Plans library",
+  "wn.c.officialPlans.body":
+    "Browse about two hundred ready-made workouts and multi-week programs from Liftsmith. Search, sort For you, Popular or New, like favourites so they stay on top, and see who each plan is best for. A free starter shelf is open to everyone; Pro unlocks the rest.",
   "wn.c.oneLiftNotif.title": "Just 1 lift on the reminder",
   "wn.c.oneLiftNotif.body":
     "When your week or streak is at risk, or you're coming back after a week off, the reminder has a Just 1 lift button. One tap opens a short one-lift workout, and you can keep going once you're warmed up.",
@@ -286,6 +289,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "Agarres en la figura 3D",
   "wn.c.demoGrips.body":
     "Las mancuernas y pesas rusas de la figura ahora se ven como las sujetas: palmas hacia dentro en remos y curls martillo, agarre prono en aperturas posteriores, pulgares arriba en elevaciones en T. El curl femoral tumbado en máquina y el press de pecho con banda muestran la posición correcta.",
+  "wn.c.officialPlans.title": "Biblioteca de planes oficiales",
+  "wn.c.officialPlans.body":
+    "Explora unos doscientos entrenamientos y programas de varias semanas de Liftsmith. Busca, ordena Para ti, Populares o Nuevos, marca favoritos para que se queden arriba y mira para quién es cada plan. Una estantería inicial es gratis; Pro desbloquea el resto.",
   "wn.c.oneLiftNotif.title": "Solo 1 ejercicio en el recordatorio",
   "wn.c.oneLiftNotif.body":
     "Si tu semana o tu racha están en riesgo, o vuelves tras una semana sin entrenar, el recordatorio trae el botón Solo 1 ejercicio. Un toque abre un entrenamiento corto de un ejercicio, y puedes seguir cuando entres en calor.",
@@ -560,6 +566,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "Prises de la figure 3D",
   "wn.c.demoGrips.body":
     "Les haltères et kettlebells de la figure sont maintenant tenus comme vous les tenez : paumes vers l'intérieur pour les rowings et curls marteau, prise en pronation pour les oiseaux, pouces vers le haut pour les élévations en T. Le leg curl allongé à la machine et le développé couché à l'élastique montrent la bonne installation.",
+  "wn.c.officialPlans.title": "Bibliothèque de programmes officiels",
+  "wn.c.officialPlans.body":
+    "Parcourez environ deux cents séances et programmes sur plusieurs semaines de Liftsmith. Cherchez, triez Pour vous, Populaires ou Nouveaux, aimez vos favoris pour les garder en haut, et voyez à qui chaque plan convient. Une étagère de démarrage est gratuite ; Pro débloque le reste.",
   "wn.c.oneLiftNotif.title": "Juste 1 exercice dans le rappel",
   "wn.c.oneLiftNotif.body":
     "Quand ta semaine ou ta série est en jeu, ou que tu reviens après une semaine sans t'entraîner, le rappel a un bouton Juste 1 exercice. Un toucher ouvre une courte séance d'un exercice, et tu peux continuer une fois échauffé.",
@@ -838,6 +847,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "Griffe der 3D-Figur",
   "wn.c.demoGrips.body":
     "Kurzhanteln und Kettlebells in der Figur liegen jetzt so in der Hand wie bei dir: Handflächen nach innen bei Rudern und Hammercurls, Obergriff bei Reverse Flys, Daumen nach oben bei T-Raises. Beinbeuger liegend an der Maschine und Bankdrücken mit Band zeigen den richtigen Aufbau.",
+  "wn.c.officialPlans.title": "Offizielle Pläne",
+  "wn.c.officialPlans.body":
+    "Durchstöbere etwa zweihundert fertige Workouts und Mehrwochenprogramme von Liftsmith. Suche, sortiere Für dich, Beliebt oder Neu, like Favoriten, damit sie oben bleiben, und sieh, für wen jeder Plan passt. Ein Starter-Regal ist gratis; Pro schaltet den Rest frei.",
   "wn.c.oneLiftNotif.title": "Nur 1 Übung direkt in der Erinnerung",
   "wn.c.oneLiftNotif.body":
     "Wenn deine Woche oder deine Serie auf der Kippe steht oder du nach einer Woche Pause zurückkommst, hat die Erinnerung eine Taste Nur 1 Übung. Ein Tippen öffnet ein kurzes Training mit einer Übung, und aufgewärmt kannst du weitermachen.",
@@ -1111,6 +1123,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "Prese della figura 3D",
   "wn.c.demoGrips.body":
     "Manubri e kettlebell nella figura ora sono impugnati come li tieni tu: palmi verso l'interno nei rematori e negli hammer curl, presa prona nelle alzate posteriori, pollici in su nelle T raise. Il leg curl sdraiato alla macchina e la distensione al petto con elastico mostrano la posizione giusta.",
+  "wn.c.officialPlans.title": "Libreria di piani ufficiali",
+  "wn.c.officialPlans.body":
+    "Sfoglia circa duecento allenamenti e programmi di più settimane di Liftsmith. Cerca, ordina Per te, Popolari o Nuovi, metti Mi piace ai preferiti così restano in alto e vedi a chi si adatta ogni piano. Uno scaffale iniziale è gratis; Pro sblocca il resto.",
   "wn.c.oneLiftNotif.title": "Solo 1 esercizio nel promemoria",
   "wn.c.oneLiftNotif.body":
     "Quando la settimana o la serie è a rischio, o torni dopo una settimana di pausa, il promemoria ha il pulsante Solo 1 esercizio. Un tocco apre un breve allenamento con un esercizio, e una volta caldo puoi continuare.",
@@ -1385,6 +1400,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "3Dフィギュアの握り方",
   "wn.c.demoGrips.body":
     "フィギュアのダンベルとケトルベルが実際の握り方どおりになりました。ロウとハンマーカールは手のひらを内向き、リアデルトフライは順手、Tレイズは親指を上に。マシンのライイングレッグカールとバンドチェストプレスも正しいセットアップで表示されます。",
+  "wn.c.officialPlans.title": "公式プランライブラリ",
+  "wn.c.officialPlans.body":
+    "Liftsmithのワークアウトと複数週プログラムを約200件。検索、あなた向け／人気／新着で並べ替え、いいねで上に固定、対象者も表示。無料のスターター棚があり、Proで残りが開きます。",
   "wn.c.oneLiftNotif.title": "リマインダーから1種目だけ",
   "wn.c.oneLiftNotif.body":
     "今週の目標や連続記録が危ないときや、1週間ぶりに戻るとき、リマインダーに「1種目だけ」ボタンが付きます。タップすると1種目の短いワークアウトが始まり、体が温まったら続けられます。",
@@ -1647,6 +1665,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "Pegadas da figura 3D",
   "wn.c.demoGrips.body":
     "Halteres e kettlebells na figura agora ficam do jeito que você segura: palmas para dentro nas remadas e roscas martelo, pegada pronada no crucifixo inverso, polegares para cima na elevação em T. A mesa flexora na máquina e o supino com elástico mostram a posição certa.",
+  "wn.c.officialPlans.title": "Biblioteca de planos oficiais",
+  "wn.c.officialPlans.body":
+    "Explore cerca de duzentos treinos e programas de várias semanas do Liftsmith. Pesquise, ordene Para você, Populares ou Novos, curta favoritos para ficarem no topo e veja para quem cada plano serve. Uma prateleira inicial é grátis; Pro destrava o resto.",
   "wn.c.oneLiftNotif.title": "Só 1 exercício no lembrete",
   "wn.c.oneLiftNotif.body":
     "Quando sua semana ou sequência está em risco, ou você volta depois de uma semana parado, o lembrete traz o botão Só 1 exercício. Um toque abre um treino curto de um exercício, e dá para continuar depois de aquecer.",
@@ -1914,6 +1935,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "3D 피규어의 그립",
   "wn.c.demoGrips.body":
     "피규어의 덤벨과 케틀벨이 실제로 잡는 방식대로 보입니다. 로우와 해머 컬은 손바닥이 안쪽, 리어 델트 플라이는 오버핸드, T 레이즈는 엄지가 위로. 머신 라잉 레그 컬과 밴드 체스트 프레스도 올바른 자세로 보입니다.",
+  "wn.c.officialPlans.title": "공식 플랜 라이브러리",
+  "wn.c.officialPlans.body":
+    "Liftsmith의 워크아웃과 여러 주 프로그램 약 200개. 검색, 추천/인기/신규 정렬, 좋아요로 상단 고정, 대상도 표시. 무료 스타터 선반이 있고 Pro로 나머지가 열립니다.",
   "wn.c.oneLiftNotif.title": "리마인더에서 바로 딱 1종목만",
   "wn.c.oneLiftNotif.body":
     "이번 주 목표나 연속 기록이 위태롭거나 일주일 쉬고 돌아올 때, 리마인더에 딱 1종목만 버튼이 붙습니다. 한 번 탭하면 한 종목짜리 짧은 운동이 시작되고, 몸이 풀리면 이어서 할 수 있어요.",
@@ -2168,6 +2192,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "Chwyty postaci 3D",
   "wn.c.demoGrips.body":
     "Hantle i kettlebelle w postaci są teraz trzymane tak jak przez ciebie: dłonie do środka przy wiosłowaniu i uginaniu młotkowym, nachwyt przy odwrotnych rozpiętkach, kciuki w górę przy unoszeniu w T. Uginanie nóg leżąc na maszynie i wyciskanie z gumą pokazują właściwe ustawienie.",
+  "wn.c.officialPlans.title": "Biblioteka oficjalnych planów",
+  "wn.c.officialPlans.body":
+    "Przeglądaj około dwustu gotowych treningów i programów wielotygodniowych Liftsmith. Szukaj, sortuj Dla Ciebie, Popularne lub Nowe, polub ulubione, by zostały na górze, i zobacz, dla kogo jest każdy plan. Półka startowa jest darmowa; Pro odblokowuje resztę.",
   "wn.c.oneLiftNotif.title": "Tylko 1 ćwiczenie w przypomnieniu",
   "wn.c.oneLiftNotif.body":
     "Gdy tydzień albo seria są zagrożone lub wracasz po tygodniu przerwy, przypomnienie ma przycisk Tylko 1 ćwiczenie. Jedno dotknięcie otwiera krótki trening z jednym ćwiczeniem, a po rozgrzewce możesz iść dalej.",
@@ -2435,6 +2462,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "3D figürde tutuşlar",
   "wn.c.demoGrips.body":
     "Figürdeki dambıl ve kettlebell'ler artık senin tuttuğun gibi duruyor: row ve hammer curl'de avuç içleri içe dönük, arka omuz açışında üstten tutuş, T kaldırışta başparmaklar yukarı. Makinede yüzüstü leg curl ve lastikle göğüs presi doğru kurulumla gösteriliyor.",
+  "wn.c.officialPlans.title": "Resmi plan kitaplığı",
+  "wn.c.officialPlans.body":
+    "Liftsmith’ten yaklaşık iki yüz hazır antrenman ve çok haftalık program. Ara; Senin için, Popüler veya Yeni sırala; favorileri beğenerek üstte tut; her planın kime uygun olduğunu gör. Ücretsiz başlangıç rafı herkese açık; Pro kalanını açar.",
   "wn.c.oneLiftNotif.title": "Hatırlatıcıda Sadece 1 hareket",
   "wn.c.oneLiftNotif.body":
     "Haftan ya da serin risk altındaysa veya bir hafta aradan sonra dönüyorsan, hatırlatıcıda Sadece 1 hareket düğmesi olur. Tek dokunuş tek hareketlik kısa bir antrenman açar, ısınınca devam edebilirsin.",

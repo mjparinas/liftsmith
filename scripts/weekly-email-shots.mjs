@@ -9,7 +9,7 @@ import { createJiti } from "jiti";
 import { chromium } from "playwright";
 import sharp from "sharp";
 
-import { base, showEverything } from "./helpers.mjs";
+import { base, onboard } from "./helpers.mjs";
 
 const jiti = createJiti(import.meta.url, { alias: { "@": `${process.cwd()}/src` } });
 const { WEEKLY } = await jiti.import(`${process.cwd()}/src/server/weekly/list.ts`);
@@ -107,31 +107,8 @@ for (let back = 24; back >= 1; back--) {
 }
 
 async function setup() {
-  await page.getByRole("button", { name: "Get started" }).click();
-  await page.locator("#setup-name").fill("Sam");
-  await page.getByRole("button", { name: /Some experience/ }).click();
-  await page.getByRole("button", { name: "Continue" }).click();
-  await page.getByRole("button", { name: /Commercial gym/ }).click();
-  await page.getByRole("button", { name: "Continue" }).click();
-  await page.getByRole("textbox", { name: "Body weight" }).fill("80");
-  await page.locator("#setup-age").fill("32");
-  await page.getByRole("button", { name: "Male", exact: true }).click();
-  await page.getByRole("button", { name: /I know my numbers/ }).click();
-  for (const [lift, w, r] of [
-    ["Back squat", 130, 5],
-    ["Bench press", 95, 5],
-    ["Deadlift", 160, 5],
-    ["Overhead press", 57.5, 5],
-  ]) {
-    await page.getByRole("textbox", { name: `${lift} weight` }).fill(String(w));
-    await page.getByRole("textbox", { name: `${lift} reps` }).fill(String(r));
-  }
-  await page.getByRole("button", { name: "Continue" }).click();
-  await page.getByRole("button", { name: "Continue" }).click();
-  await page.getByRole("button", { name: "Save" }).click();
-  await page.getByText("Today's workout").waitFor();
-  // The screenshots show the whole app, not a new lifter's first days (docs/decisions/unlocks.md).
-  await showEverything(page);
+  // Same streamlined wizard as helpers.onboard (setup no longer asks for a name or known lifts).
+  await onboard(page);
 }
 
 async function workout() {
@@ -170,15 +147,22 @@ async function scrollTo(T, keys) {
   return false;
 }
 
+/** Emails that only need a set-up app (no training history) — used when ONLY= lists only these. */
+const NO_HISTORY = new Set(["official-plans", "classic-programs", "routine-library", "desktop", "accessibility"]);
+const onlyList = ONLY ? [...ONLY] : [];
+const skipWorkouts = onlyList.length > 0 && onlyList.every((id) => NO_HISTORY.has(id));
+
 try {
   await page.clock.install({ time: days[0].getTime() - 3600_000 });
   await page.goto(`${server.url}/app/`);
   await setup();
-  for (const d of days) {
-    await page.clock.setSystemTime(d);
-    await page.reload();
-    await page.getByText("Today's workout").waitFor();
-    await workout();
+  if (!skipWorkouts) {
+    for (const d of days) {
+      await page.clock.setSystemTime(d);
+      await page.reload();
+      await page.getByText("Today's workout").waitFor();
+      await workout();
+    }
   }
   await page.clock.setSystemTime(today);
   for (const lang of LANGS) {

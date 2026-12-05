@@ -397,6 +397,12 @@ export const tr: FeaturesText = {
       body: "Başkalarının yayımladığı rutinleri hedefe, kelimelere ve salonundaki ekipmana göre ara, tek dokunuşla kaydet ve yıldızla puanla. Kendi rutinini düzenleyicisinden, adınla ya da adsız yayımla; web sitesinde kendi sayfası olur. Yalnızca hareketler ve setler paylaşılır, ağırlıkların ya da notların asla.",
       note: "Yayımlamak için hesap ve 18 yaş gerekir. Herkes göz atabilir.",
     },
+    "official-plans": {
+      name: "Resmi plan kitaplığı",
+      body: "Yaklaşık iki yüz Liftsmith antrenmanı ve çok haftalık program: ara, beğen (üstte kalır) ve kaydet. Deneyim, hedef ve tercihlerine göre sıralanır. Ücretsiz bir başlangıç rafı; gerisi Pro.",
+      proPart: "Pro, ücretsiz başlangıçların ötesindeki tüm kataloğu açar.",
+      note: "Kendi ilerlemesi olan klasik sabit programlar ücretsiz kalır.",
+    },
     "thirty-day": {
       name: "30 günlük meydan okumalar",
       body: "Squat, şınav ve plank'tan barfiks ve burpee'ye on iki 30 günlük meydan okuma, her biri üç seviyede: günde bir hareket, her gün biraz daha fazla, her dördüncü gün dinlenme. Bugün ekranı günün sayısını tek dokunuşla Tamam ile gösterir, kaçırdığın gün de seni bekler. Her meydan okumanın sitede yazdırılabilir takvimli bir sayfası var.",

@@ -91,6 +91,7 @@ import * as note from "./text/note";
 import * as notes from "./text/notes";
 import * as now from "./text/now";
 import * as orm from "./text/orm";
+import * as opl from "./text/opl";
 import * as part from "./text/part";
 import * as past from "./text/past";
 import * as pay from "./text/pay";
@@ -248,6 +249,7 @@ export const es: Partial<Record<MessageKey, Message>> = {
   ...notes.es,
   ...now.es,
   ...orm.es,
+  ...opl.es,
   ...part.es,
   ...past.es,
   ...cpg.es,

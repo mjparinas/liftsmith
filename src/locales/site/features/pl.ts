@@ -397,6 +397,12 @@ export const pl: FeaturesText = {
       body: "Szukaj rutyn opublikowanych przez innych według celu, słów i sprzętu na twojej siłowni, zapisz jedną jednym dotknięciem i oceń ją gwiazdkami. Opublikuj własną z jej edytora, z imieniem lub bez, a dostanie własną stronę w serwisie. Wychodzą tylko ćwiczenia i serie, nigdy twoje ciężary ani notatki.",
       note: "Publikowanie wymaga konta i ukończonych 18 lat. Przeglądać może każdy.",
     },
+    "official-plans": {
+      name: "Biblioteka oficjalnych planów",
+      body: "Około dwustu treningów i programów wielotygodniowych Liftsmith: szukaj, lub (zostają na górze) i zapisuj. Sortowane według doświadczenia, celu i preferencji. Darmowa półka na start; reszta to Pro.",
+      proPart: "Pro odblokowuje cały katalog poza darmowymi startowymi.",
+      note: "Klasyczne stałe programy z własną progresją nadal są darmowe.",
+    },
     "thirty-day": {
       name: "Wyzwania 30-dniowe",
       body: "Dwanaście 30-dniowych wyzwań, od przysiadów, pompek i deski po podciąganie i burpees, każde na trzech poziomach: jedno ćwiczenie dziennie, każdego dnia trochę więcej, z odpoczynkiem co czwarty dzień. Ekran Dziś pokazuje liczbę dnia z przyciskiem Zrobione, a opuszczony dzień na ciebie czeka. Każde wyzwanie ma stronę w serwisie z kalendarzem do druku.",

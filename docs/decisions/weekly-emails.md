@@ -938,3 +938,5 @@ Did you know? Team links now work when an athlete signs in after opening them, s
 
 **New, 2026-11-29.** "Missed a week? Earn it back" (`earn-week-back`): one workout past the goal the week after saves a missed week, which keeps the streak without adding to it, how Today and Awards count it, and that a freeze goes first and it works once every four weeks ([Engagement and juice](engagement-and-juice.md) "Earn the week back"), with a screenshot of the streak card on Awards, in every language.
 **Extended, 2026-11-29.** "Training on the road" (`travel`) gets a fifth point: back after a break, Today says clean slate and the first week back is easier on its own ([Fresh starts](fresh-starts.md)), in every language. Coming back from a trip is when it matters most, so it extends that email rather than adding one.
+
+**New, 2026-12-05.** "Two hundred plans, ranked for you" (`official-plans`): Browse plans (~200 first-party workouts and multi-week programs), search, For you / Popular / New, likes that pin to the top, Best for lines, free starter shelf and Pro for the rest ([Official Plans](official-plans.md)), with a screenshot of `#/plans`, in every language.

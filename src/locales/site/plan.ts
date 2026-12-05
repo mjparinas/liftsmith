@@ -1,0 +1,623 @@
+// The words of the Official Plans pages (/plans/<id>/ and /<lang>/plans/<id>/; docs/decisions/official-plans.md).
+// Plan titles, about and Best for lines stay English in the catalogue in v1; this file is the chrome around them.
+// Placeholders: {name} the plan, {days} days a week, {weeks} weeks, {n} a number, {app} the app's name,
+// {forWhom} who it's for, {about} the plan summary, {equipment} a list of kit.
+import type { SiteLang } from "@/lib/siteLang";
+import type { PlanLevel } from "@/lib/officialPlans";
+
+export interface PlanText {
+  plans: string;
+  title: string;
+  description: string;
+  days: string;
+  weeks: string;
+  minutes: string;
+  level: string;
+  levels: Record<PlanLevel, string>;
+  equipment: string;
+  anyGym: string;
+  price: string;
+  free: string;
+  pro: string;
+  forWhom: string;
+  workoutsTitle: string;
+  workoutsIntro: string;
+  workoutKind: string;
+  programKind: string;
+  sets: string;
+  faqTitle: string;
+  qWho: string;
+  aWho: string;
+  qDays: string;
+  aDays: string;
+  qFree: string;
+  aFree: string;
+  aPro: string;
+  more: string;
+  sticky: string;
+  mid: { title: string; body: string; button: string };
+  end: { title: string; body: string };
+  index: {
+    title: string;
+    description: string;
+    h1: string;
+    intro: string;
+    free: string;
+    more: string;
+    perWeek: string;
+    weeks: string;
+  };
+  indexEnd: { title: string; body: string };
+}
+
+const en: PlanText = {
+  plans: "Official Plans",
+  title: "{name}: workout plan from Liftsmith",
+  description: "{about} Best for: {forWhom}. Every day listed, ready to open in {app}.",
+  days: "Days a week",
+  weeks: "Weeks",
+  minutes: "About {n} min",
+  level: "Level",
+  levels: { beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced", any: "Any level" },
+  equipment: "Equipment",
+  anyGym: "Whatever your gym has",
+  price: "In {app}",
+  free: "Free",
+  pro: "Pro",
+  forWhom: "Best for",
+  workoutsTitle: "The workouts",
+  workoutsIntro: "Save a day to your routines in {app}. Starting weights come from your own lifts.",
+  workoutKind: "Single workout",
+  programKind: "{weeks}-week program",
+  sets: "{n} sets",
+  faqTitle: "Questions",
+  qWho: "Who is {name} for?",
+  aWho: "{forWhom}",
+  qDays: "How many days a week is {name}?",
+  aDays: "{days} days a week, about {n} minutes a session.",
+  qFree: "Can I run {name} for free?",
+  aFree: "Yes. This plan is on the free Official Plans starter shelf in {app}.",
+  aPro: "It's part of {app} Pro's Official Plans library. Free includes a starter shelf of plans and every classic fixed program.",
+  more: "More Official Plans",
+  sticky: "Open {name} in {app}",
+  mid: {
+    title: "Run {name} in the app",
+    body: "{app} saves the days to your routines, sets every weight from your lifts, and starts the rest timer itself.",
+    button: "Browse in the app",
+  },
+  end: {
+    title: "Two hundred plans, ranked for you",
+    body: "Search, like favourites so they stay on top, and open any day in {app}. A free starter shelf; Pro unlocks the rest.",
+  },
+  index: {
+    title: "Official workout plans from Liftsmith",
+    description:
+      "About two hundred ready-made workouts and multi-week programs: search in the app, like favourites to the top, and see who each plan is best for. Free starter shelf; Pro for the rest.",
+    h1: "Official Plans",
+    intro:
+      "Ready-made workouts and multi-week programs from Liftsmith. Each page lists every day. Open one in the app to like it, save it and train.",
+    free: "Free starter shelf",
+    more: "More plans (Pro in the app)",
+    perWeek: "{n} days a week",
+    weeks: "{n} weeks",
+  },
+  indexEnd: {
+    title: "Find the plan that fits you",
+    body: "In {app}, Browse plans ranks For you from your experience, goal and gym — and liked plans always stay at the top.",
+  },
+};
+
+export const PLAN_TEXT: Record<SiteLang, PlanText> = {
+  en,
+  es: {
+    ...en,
+    plans: "Planes oficiales",
+    title: "{name}: plan de entrenamiento de Liftsmith",
+    description: "{about} Ideal para: {forWhom}. Cada día listado, listo para abrir en {app}.",
+    days: "Días a la semana",
+    weeks: "Semanas",
+    minutes: "Unos {n} min",
+    level: "Nivel",
+    levels: { beginner: "Principiante", intermediate: "Intermedio", advanced: "Avanzado", any: "Cualquier nivel" },
+    equipment: "Equipamiento",
+    anyGym: "Lo que tenga tu gimnasio",
+    price: "En {app}",
+    free: "Gratis",
+    pro: "Pro",
+    forWhom: "Ideal para",
+    workoutsTitle: "Los entrenamientos",
+    workoutsIntro: "Guarda un día en tus rutinas en {app}. Los pesos de partida salen de tus propias marcas.",
+    workoutKind: "Entrenamiento suelto",
+    programKind: "Programa de {weeks} semanas",
+    sets: "{n} series",
+    faqTitle: "Preguntas",
+    qWho: "¿Para quién es {name}?",
+    aWho: "{forWhom}",
+    qDays: "¿Cuántos días a la semana es {name}?",
+    aDays: "{days} días a la semana, unos {n} minutos por sesión.",
+    qFree: "¿Puedo hacer {name} gratis?",
+    aFree: "Sí. Este plan está en la estantería gratis de Planes oficiales en {app}.",
+    aPro: "Forma parte de la biblioteca Pro de Planes oficiales de {app}. Lo gratis incluye una estantería inicial y todos los programas fijos clásicos.",
+    more: "Más planes oficiales",
+    sticky: "Abrir {name} en {app}",
+    mid: {
+      title: "Haz {name} en la app",
+      body: "{app} guarda los días en tus rutinas, pone cada peso desde tus marcas y arranca el temporizador de descanso solo.",
+      button: "Ver en la app",
+    },
+    end: {
+      title: "Doscientos planes, ordenados para ti",
+      body: "Busca, marca favoritos para que se queden arriba y abre cualquier día en {app}. Estantería gratis; Pro desbloquea el resto.",
+    },
+    index: {
+      title: "Planes de entrenamiento oficiales de Liftsmith",
+      description:
+        "Unos doscientos entrenamientos y programas de varias semanas: búscalos en la app, marca favoritos arriba y mira para quién es cada plan. Estantería gratis; Pro para el resto.",
+      h1: "Planes oficiales",
+      intro:
+        "Entrenamientos y programas de varias semanas de Liftsmith. Cada página lista cada día. Ábrelo en la app para marcarlo, guardarlo y entrenar.",
+      free: "Estantería gratis",
+      more: "Más planes (Pro en la app)",
+      perWeek: "{n} días a la semana",
+      weeks: "{n} semanas",
+    },
+    indexEnd: {
+      title: "Encuentra el plan que te encaja",
+      body: "En {app}, Ver planes ordena Para ti según tu experiencia, objetivo y gimnasio — y los marcados siempre se quedan arriba.",
+    },
+  },
+  fr: {
+    ...en,
+    plans: "Programmes officiels",
+    title: "{name} : programme Liftsmith",
+    description: "{about} Idéal pour : {forWhom}. Chaque séance listée, prête dans {app}.",
+    days: "Jours par semaine",
+    weeks: "Semaines",
+    minutes: "Environ {n} min",
+    level: "Niveau",
+    levels: { beginner: "Débutant", intermediate: "Intermédiaire", advanced: "Avancé", any: "Tous niveaux" },
+    equipment: "Matériel",
+    anyGym: "Ce que votre salle a",
+    price: "Dans {app}",
+    free: "Gratuit",
+    pro: "Pro",
+    forWhom: "Idéal pour",
+    workoutsTitle: "Les séances",
+    workoutsIntro: "Enregistrez un jour dans vos routines dans {app}. Les charges de départ viennent de vos propres perfs.",
+    workoutKind: "Séance unique",
+    programKind: "Programme de {weeks} semaines",
+    sets: "{n} séries",
+    faqTitle: "Questions",
+    qWho: "Pour qui est {name} ?",
+    aWho: "{forWhom}",
+    qDays: "Combien de jours par semaine pour {name} ?",
+    aDays: "{days} jours par semaine, environ {n} minutes par séance.",
+    qFree: "Puis-je faire {name} gratuitement ?",
+    aFree: "Oui. Ce programme est sur l’étagère gratuite des programmes officiels dans {app}.",
+    aPro: "Il fait partie de la bibliothèque Pro des programmes officiels de {app}. Le gratuit inclut une étagère de démarrage et tous les programmes fixes classiques.",
+    more: "Plus de programmes officiels",
+    sticky: "Ouvrir {name} dans {app}",
+    mid: {
+      title: "Faites {name} dans l’app",
+      body: "{app} enregistre les jours dans vos routines, fixe chaque charge à partir de vos perfs et lance le chrono de repos tout seul.",
+      button: "Parcourir dans l’app",
+    },
+    end: {
+      title: "Deux cents programmes, classés pour vous",
+      body: "Cherchez, aimez vos favoris pour les garder en haut, et ouvrez n’importe quel jour dans {app}. Étagère gratuite ; Pro débloque le reste.",
+    },
+    index: {
+      title: "Programmes d’entraînement officiels Liftsmith",
+      description:
+        "Environ deux cents séances et programmes sur plusieurs semaines : cherchez dans l’app, aimez vos favoris en haut, voyez à qui chaque plan convient. Étagère gratuite ; Pro pour le reste.",
+      h1: "Programmes officiels",
+      intro:
+        "Séances et programmes sur plusieurs semaines de Liftsmith. Chaque page liste chaque jour. Ouvrez-en un dans l’app pour l’aimer, l’enregistrer et vous entraîner.",
+      free: "Étagère gratuite",
+      more: "Plus de programmes (Pro dans l’app)",
+      perWeek: "{n} jours par semaine",
+      weeks: "{n} semaines",
+    },
+    indexEnd: {
+      title: "Trouvez le programme qui vous convient",
+      body: "Dans {app}, Parcourir classe Pour vous selon votre expérience, objectif et salle — et les favoris restent toujours en haut.",
+    },
+  },
+  de: {
+    ...en,
+    plans: "Offizielle Pläne",
+    title: "{name}: Trainingsplan von Liftsmith",
+    description: "{about} Am besten für: {forWhom}. Jeder Tag gelistet, bereit in {app}.",
+    days: "Tage pro Woche",
+    weeks: "Wochen",
+    minutes: "Etwa {n} Min.",
+    level: "Niveau",
+    levels: { beginner: "Anfänger", intermediate: "Fortgeschritten", advanced: "Erfahren", any: "Jedes Niveau" },
+    equipment: "Equipment",
+    anyGym: "Was dein Gym hat",
+    price: "In {app}",
+    free: "Kostenlos",
+    pro: "Pro",
+    forWhom: "Am besten für",
+    workoutsTitle: "Die Workouts",
+    workoutsIntro: "Speichere einen Tag in deinen Routinen in {app}. Startgewichte kommen von deinen eigenen Leistungen.",
+    workoutKind: "Einzelnes Workout",
+    programKind: "{weeks}-Wochen-Programm",
+    sets: "{n} Sätze",
+    faqTitle: "Fragen",
+    qWho: "Für wen ist {name}?",
+    aWho: "{forWhom}",
+    qDays: "Wie viele Tage pro Woche ist {name}?",
+    aDays: "{days} Tage pro Woche, etwa {n} Minuten pro Einheit.",
+    qFree: "Kann ich {name} kostenlos machen?",
+    aFree: "Ja. Dieser Plan liegt im kostenlosen Starter-Regal der Offiziellen Pläne in {app}.",
+    aPro: "Er gehört zur Pro-Bibliothek der Offiziellen Pläne von {app}. Kostenlos gibt es ein Starter-Regal und alle klassischen Festprogramme.",
+    more: "Weitere offizielle Pläne",
+    sticky: "{name} in {app} öffnen",
+    mid: {
+      title: "{name} in der App trainieren",
+      body: "{app} speichert die Tage in deinen Routinen, setzt jedes Gewicht aus deinen Leistungen und startet den Pausentimer selbst.",
+      button: "In der App durchsuchen",
+    },
+    end: {
+      title: "Zweihundert Pläne, für dich sortiert",
+      body: "Suche, like Favoriten, damit sie oben bleiben, und öffne jeden Tag in {app}. Starter-Regal gratis; Pro schaltet den Rest frei.",
+    },
+    index: {
+      title: "Offizielle Trainingspläne von Liftsmith",
+      description:
+        "Etwa zweihundert fertige Workouts und Mehrwochenprogramme: in der App suchen, Favoriten oben liken, sehen für wen jeder Plan passt. Starter-Regal gratis; Pro für den Rest.",
+      h1: "Offizielle Pläne",
+      intro:
+        "Fertige Workouts und Mehrwochenprogramme von Liftsmith. Jede Seite listet jeden Tag. Öffne einen in der App zum Liken, Speichern und Trainieren.",
+      free: "Kostenloses Starter-Regal",
+      more: "Weitere Pläne (Pro in der App)",
+      perWeek: "{n} Tage pro Woche",
+      weeks: "{n} Wochen",
+    },
+    indexEnd: {
+      title: "Finde den Plan, der zu dir passt",
+      body: "In {app} sortiert Pläne durchsuchen nach Für dich aus Erfahrung, Ziel und Gym — und gelikte bleiben immer oben.",
+    },
+  },
+  it: {
+    ...en,
+    plans: "Piani ufficiali",
+    title: "{name}: piano di allenamento Liftsmith",
+    description: "{about} Ideale per: {forWhom}. Ogni giorno elencato, pronto in {app}.",
+    days: "Giorni a settimana",
+    weeks: "Settimane",
+    minutes: "Circa {n} min",
+    level: "Livello",
+    levels: { beginner: "Principiante", intermediate: "Intermedio", advanced: "Avanzato", any: "Qualsiasi livello" },
+    equipment: "Attrezzatura",
+    anyGym: "Quello che ha la tua palestra",
+    price: "In {app}",
+    free: "Gratis",
+    pro: "Pro",
+    forWhom: "Ideale per",
+    workoutsTitle: "Gli allenamenti",
+    workoutsIntro: "Salva un giorno nelle tue routine in {app}. I pesi di partenza arrivano dai tuoi record.",
+    workoutKind: "Allenamento singolo",
+    programKind: "Programma di {weeks} settimane",
+    sets: "{n} serie",
+    faqTitle: "Domande",
+    qWho: "Per chi è {name}?",
+    aWho: "{forWhom}",
+    qDays: "Quanti giorni a settimana è {name}?",
+    aDays: "{days} giorni a settimana, circa {n} minuti a sessione.",
+    qFree: "Posso fare {name} gratis?",
+    aFree: "Sì. Questo piano è sullo scaffale gratis dei Piani ufficiali in {app}.",
+    aPro: "Fa parte della libreria Pro dei Piani ufficiali di {app}. Il gratis include uno scaffale iniziale e tutti i programmi fissi classici.",
+    more: "Altri piani ufficiali",
+    sticky: "Apri {name} in {app}",
+    mid: {
+      title: "Fai {name} nell’app",
+      body: "{app} salva i giorni nelle tue routine, imposta ogni peso dai tuoi record e avvia il timer di riposo da solo.",
+      button: "Sfoglia nell’app",
+    },
+    end: {
+      title: "Duecento piani, ordinati per te",
+      body: "Cerca, metti Mi piace ai preferiti così restano in alto e apri qualsiasi giorno in {app}. Scaffale gratis; Pro sblocca il resto.",
+    },
+    index: {
+      title: "Piani di allenamento ufficiali Liftsmith",
+      description:
+        "Circa duecento allenamenti e programmi di più settimane: cerca nell’app, metti Mi piace in alto, vedi a chi si adatta ogni piano. Scaffale gratis; Pro per il resto.",
+      h1: "Piani ufficiali",
+      intro:
+        "Allenamenti e programmi di più settimane di Liftsmith. Ogni pagina elenca ogni giorno. Aprine uno nell’app per metterci Mi piace, salvarlo e allenarti.",
+      free: "Scaffale gratis",
+      more: "Altri piani (Pro nell’app)",
+      perWeek: "{n} giorni a settimana",
+      weeks: "{n} settimane",
+    },
+    indexEnd: {
+      title: "Trova il piano che fa per te",
+      body: "In {app}, Sfoglia i piani ordina Per te da esperienza, obiettivo e palestra — e quelli con Mi piace restano sempre in alto.",
+    },
+  },
+  ja: {
+    ...en,
+    plans: "公式プラン",
+    title: "{name}：Liftsmithのワークアウトプラン",
+    description: "{about} 向いている人：{forWhom}。各日を一覧にし、{app}で開けます。",
+    days: "週あたりの日数",
+    weeks: "週数",
+    minutes: "約{n}分",
+    level: "レベル",
+    levels: { beginner: "初心者", intermediate: "中級", advanced: "上級", any: "どのレベルでも" },
+    equipment: "器具",
+    anyGym: "ジムにあるもの",
+    price: "{app}内",
+    free: "無料",
+    pro: "Pro",
+    forWhom: "向いている人",
+    workoutsTitle: "ワークアウト",
+    workoutsIntro: "{app}で日をルーチンに保存。開始重量はあなたの記録から決まります。",
+    workoutKind: "単発ワークアウト",
+    programKind: "{weeks}週間プログラム",
+    sets: "{n}セット",
+    faqTitle: "よくある質問",
+    qWho: "{name}は誰向け？",
+    aWho: "{forWhom}",
+    qDays: "{name}は週何日？",
+    aDays: "週{days}日、1回あたり約{n}分。",
+    qFree: "{name}は無料でできる？",
+    aFree: "はい。{app}の公式プラン無料スターター棚にあります。",
+    aPro: "{app} Proの公式プランライブラリの一部です。無料にはスターター棚とクラシック固定プログラムが含まれます。",
+    more: "ほかの公式プラン",
+    sticky: "{app}で{name}を開く",
+    mid: {
+      title: "アプリで{name}を",
+      body: "{app}が日をルーチンに保存し、記録から重量を決め、休憩タイマーを自動で開始します。",
+      button: "アプリで見る",
+    },
+    end: {
+      title: "約200のプランをあなた向けに",
+      body: "検索、いいねで上に固定、どの日も{app}で開けます。無料スターター棚あり。Proで残りが開きます。",
+    },
+    index: {
+      title: "Liftsmith公式ワークアウトプラン",
+      description:
+        "約200のワークアウトと複数週プログラム。アプリで検索、いいねで上に固定、対象者も表示。無料スターター棚。残りはPro。",
+      h1: "公式プラン",
+      intro: "Liftsmithのワークアウトと複数週プログラム。各ページに全日を掲載。アプリでいいね・保存・トレーニング。",
+      free: "無料スターター棚",
+      more: "その他のプラン（アプリではPro）",
+      perWeek: "週{n}日",
+      weeks: "{n}週間",
+    },
+    indexEnd: {
+      title: "合うプランを見つける",
+      body: "{app}のプラン一覧は経験・目標・ジムから「おすすめ」順に並び、いいねしたプランは常に上に残ります。",
+    },
+  },
+  pt: {
+    ...en,
+    plans: "Planos oficiais",
+    title: "{name}: plano de treino do Liftsmith",
+    description: "{about} Ideal para: {forWhom}. Cada dia listado, pronto no {app}.",
+    days: "Dias por semana",
+    weeks: "Semanas",
+    minutes: "Cerca de {n} min",
+    level: "Nível",
+    levels: { beginner: "Iniciante", intermediate: "Intermediário", advanced: "Avançado", any: "Qualquer nível" },
+    equipment: "Equipamento",
+    anyGym: "O que a sua academia tem",
+    price: "No {app}",
+    free: "Grátis",
+    pro: "Pro",
+    forWhom: "Ideal para",
+    workoutsTitle: "Os treinos",
+    workoutsIntro: "Salve um dia nas suas rotinas no {app}. Os pesos iniciais vêm dos seus próprios recordes.",
+    workoutKind: "Treino avulso",
+    programKind: "Programa de {weeks} semanas",
+    sets: "{n} séries",
+    faqTitle: "Perguntas",
+    qWho: "Para quem é {name}?",
+    aWho: "{forWhom}",
+    qDays: "Quantos dias por semana é {name}?",
+    aDays: "{days} dias por semana, cerca de {n} minutos por sessão.",
+    qFree: "Posso fazer {name} de graça?",
+    aFree: "Sim. Este plano está na prateleira grátis de Planos oficiais no {app}.",
+    aPro: "Faz parte da biblioteca Pro de Planos oficiais do {app}. O grátis inclui uma prateleira inicial e todos os programas fixos clássicos.",
+    more: "Mais planos oficiais",
+    sticky: "Abrir {name} no {app}",
+    mid: {
+      title: "Faça {name} no app",
+      body: "O {app} salva os dias nas suas rotinas, define cada peso a partir dos seus recordes e inicia o timer de descanso sozinho.",
+      button: "Ver no app",
+    },
+    end: {
+      title: "Duzentos planos, ordenados para você",
+      body: "Pesquise, curta favoritos para ficarem no topo e abra qualquer dia no {app}. Prateleira grátis; Pro destrava o resto.",
+    },
+    index: {
+      title: "Planos de treino oficiais do Liftsmith",
+      description:
+        "Cerca de duzentos treinos e programas de várias semanas: pesquise no app, curta favoritos no topo e veja para quem cada plano serve. Prateleira grátis; Pro para o resto.",
+      h1: "Planos oficiais",
+      intro:
+        "Treinos e programas de várias semanas do Liftsmith. Cada página lista cada dia. Abra um no app para curtir, salvar e treinar.",
+      free: "Prateleira grátis",
+      more: "Mais planos (Pro no app)",
+      perWeek: "{n} dias por semana",
+      weeks: "{n} semanas",
+    },
+    indexEnd: {
+      title: "Encontre o plano certo para você",
+      body: "No {app}, Explorar planos ordena Para você pela experiência, objetivo e academia — e os curtidos ficam sempre no topo.",
+    },
+  },
+  ko: {
+    ...en,
+    plans: "공식 플랜",
+    title: "{name}: Liftsmith 워크아웃 플랜",
+    description: "{about} 대상: {forWhom}. 모든 날짜가 정리되어 있으며 {app}에서 열 수 있습니다.",
+    days: "주당 일수",
+    weeks: "주",
+    minutes: "약 {n}분",
+    level: "수준",
+    levels: { beginner: "초급", intermediate: "중급", advanced: "고급", any: "모든 수준" },
+    equipment: "장비",
+    anyGym: "헬스장에 있는 것",
+    price: "{app}에서",
+    free: "무료",
+    pro: "Pro",
+    forWhom: "대상",
+    workoutsTitle: "워크아웃",
+    workoutsIntro: "{app}에서 하루를 루틴에 저장하세요. 시작 중량은 본인 기록에서 나옵니다.",
+    workoutKind: "단일 워크아웃",
+    programKind: "{weeks}주 프로그램",
+    sets: "{n}세트",
+    faqTitle: "질문",
+    qWho: "{name}은(는) 누구를 위한 건가요?",
+    aWho: "{forWhom}",
+    qDays: "{name}은(는) 주 며칠인가요?",
+    aDays: "주 {days}일, 회당 약 {n}분.",
+    qFree: "{name}을(를) 무료로 할 수 있나요?",
+    aFree: "네. {app}의 공식 플랜 무료 스타터 선반에 있습니다.",
+    aPro: "{app} Pro 공식 플랜 라이브러리의 일부입니다. 무료에는 스타터 선반과 모든 클래식 고정 프로그램이 포함됩니다.",
+    more: "다른 공식 플랜",
+    sticky: "{app}에서 {name} 열기",
+    mid: {
+      title: "앱에서 {name} 하기",
+      body: "{app}이 날짜를 루틴에 저장하고, 기록에서 중량을 정하며, 휴식 타이머를 자동으로 시작합니다.",
+      button: "앱에서 보기",
+    },
+    end: {
+      title: "약 200개 플랜, 맞춤 정렬",
+      body: "검색하고, 좋아요로 상단에 고정하며, {app}에서 아무 날이나 여세요. 무료 스타터 선반; Pro로 나머지가 열립니다.",
+    },
+    index: {
+      title: "Liftsmith 공식 워크아웃 플랜",
+      description:
+        "약 200개의 워크아웃과 여러 주 프로그램. 앱에서 검색, 좋아요로 상단 고정, 대상 표시. 무료 스타터 선반; 나머지는 Pro.",
+      h1: "공식 플랜",
+      intro: "Liftsmith의 워크아웃과 여러 주 프로그램. 각 페이지에 모든 날이 있습니다. 앱에서 좋아요·저장·운동하세요.",
+      free: "무료 스타터 선반",
+      more: "더 많은 플랜 (앱에서는 Pro)",
+      perWeek: "주 {n}일",
+      weeks: "{n}주",
+    },
+    indexEnd: {
+      title: "맞는 플랜 찾기",
+      body: "{app}의 플랜 둘러보기는 경험·목표·헬스장으로 추천 정렬하며, 좋아요한 플랜은 항상 위에 남습니다.",
+    },
+  },
+  pl: {
+    ...en,
+    plans: "Oficjalne plany",
+    title: "{name}: plan treningowy Liftsmith",
+    description: "{about} Najlepsze dla: {forWhom}. Każdy dzień na liście, gotowy w {app}.",
+    days: "Dni w tygodniu",
+    weeks: "Tygodnie",
+    minutes: "Około {n} min",
+    level: "Poziom",
+    levels: { beginner: "Początkujący", intermediate: "Średniozaawansowany", advanced: "Zaawansowany", any: "Każdy poziom" },
+    equipment: "Sprzęt",
+    anyGym: "To, co ma twoja siłownia",
+    price: "W {app}",
+    free: "Za darmo",
+    pro: "Pro",
+    forWhom: "Najlepsze dla",
+    workoutsTitle: "Treningi",
+    workoutsIntro: "Zapisz dzień w swoich rutynach w {app}. Startowe ciężary biorą się z twoich wyników.",
+    workoutKind: "Pojedynczy trening",
+    programKind: "Program na {weeks} tygodni",
+    sets: "{n} serii",
+    faqTitle: "Pytania",
+    qWho: "Dla kogo jest {name}?",
+    aWho: "{forWhom}",
+    qDays: "Ile dni w tygodniu ma {name}?",
+    aDays: "{days} dni w tygodniu, około {n} minut na sesję.",
+    qFree: "Czy mogę robić {name} za darmo?",
+    aFree: "Tak. Ten plan jest na darmowej półce startowej Oficjalnych planów w {app}.",
+    aPro: "Należy do biblioteki Pro Oficjalnych planów {app}. Darmowe obejmuje półkę startową i wszystkie klasyczne stałe programy.",
+    more: "Więcej oficjalnych planów",
+    sticky: "Otwórz {name} w {app}",
+    mid: {
+      title: "Rób {name} w aplikacji",
+      body: "{app} zapisuje dni w rutynach, ustawia każdy ciężar z twoich wyników i sam startuje timer odpoczynku.",
+      button: "Przeglądaj w aplikacji",
+    },
+    end: {
+      title: "Dwieście planów, posortowanych dla ciebie",
+      body: "Szukaj, polub ulubione, by zostały na górze, i otwórz dowolny dzień w {app}. Półka startowa za darmo; Pro odblokowuje resztę.",
+    },
+    index: {
+      title: "Oficjalne plany treningowe Liftsmith",
+      description:
+        "Około dwustu treningów i programów wielotygodniowych: szukaj w aplikacji, polub ulubione na górze, zobacz dla kogo jest każdy plan. Półka startowa za darmo; Pro dla reszty.",
+      h1: "Oficjalne plany",
+      intro:
+        "Gotowe treningi i programy wielotygodniowe Liftsmith. Każda strona wymienia każdy dzień. Otwórz w aplikacji, by polubić, zapisać i trenować.",
+      free: "Darmowa półka startowa",
+      more: "Więcej planów (Pro w aplikacji)",
+      perWeek: "{n} dni w tygodniu",
+      weeks: "{n} tygodni",
+    },
+    indexEnd: {
+      title: "Znajdź plan dla siebie",
+      body: "W {app} Przeglądaj plany sortuje Dla Ciebie według doświadczenia, celu i siłowni — a polubione zawsze zostają na górze.",
+    },
+  },
+  tr: {
+    ...en,
+    plans: "Resmi planlar",
+    title: "{name}: Liftsmith antrenman planı",
+    description: "{about} En uygun: {forWhom}. Her gün listelenir, {app} içinde açmaya hazır.",
+    days: "Haftada gün",
+    weeks: "Hafta",
+    minutes: "Yaklaşık {n} dk",
+    level: "Seviye",
+    levels: { beginner: "Başlangıç", intermediate: "Orta", advanced: "İleri", any: "Her seviye" },
+    equipment: "Ekipman",
+    anyGym: "Salonunda ne varsa",
+    price: "{app} içinde",
+    free: "Ücretsiz",
+    pro: "Pro",
+    forWhom: "En uygun",
+    workoutsTitle: "Antrenmanlar",
+    workoutsIntro: "{app} içinde bir günü rutinlerinize kaydedin. Başlangıç ağırlıkları kendi rekorlarınızdan gelir.",
+    workoutKind: "Tek antrenman",
+    programKind: "{weeks} haftalık program",
+    sets: "{n} set",
+    faqTitle: "Sorular",
+    qWho: "{name} kime uygun?",
+    aWho: "{forWhom}",
+    qDays: "{name} haftada kaç gün?",
+    aDays: "Haftada {days} gün, seans başına yaklaşık {n} dakika.",
+    qFree: "{name} ücretsiz yapılabilir mi?",
+    aFree: "Evet. Bu plan {app} içindeki Resmi planlar ücretsiz başlangıç rafında.",
+    aPro: "{app} Pro Resmi planlar kitaplığının parçası. Ücretsizde başlangıç rafı ve tüm klasik sabit programlar var.",
+    more: "Diğer resmi planlar",
+    sticky: "{name} planını {app} içinde aç",
+    mid: {
+      title: "{name} planını uygulamada yapın",
+      body: "{app} günleri rutinlerinize kaydeder, ağırlıkları rekorlarınızdan koyar ve dinlenme zamanlayıcısını kendi başlatır.",
+      button: "Uygulamada gez",
+    },
+    end: {
+      title: "İki yüz plan, sizin için sıralı",
+      body: "Arayın, favorileri beğenerek üstte tutun ve herhangi bir günü {app} içinde açın. Ücretsiz başlangıç rafı; Pro kalanını açar.",
+    },
+    index: {
+      title: "Liftsmith resmi antrenman planları",
+      description:
+        "Yaklaşık iki yüz hazır antrenman ve çok haftalık program: uygulamada arayın, favorileri üstte tutun, her planın kime uygun olduğunu görün. Ücretsiz başlangıç rafı; kalanı Pro.",
+      h1: "Resmi planlar",
+      intro:
+        "Liftsmith’ten hazır antrenmanlar ve çok haftalık programlar. Her sayfa her günü listeler. Beğenmek, kaydetmek ve antrenman için uygulamada açın.",
+      free: "Ücretsiz başlangıç rafı",
+      more: "Daha fazla plan (uygulamada Pro)",
+      perWeek: "Haftada {n} gün",
+      weeks: "{n} hafta",
+    },
+    indexEnd: {
+      title: "Size uyan planı bulun",
+      body: "{app} içinde Planlara göz at deneyim, hedef ve salona göre Senin için sıralar — beğenilenler her zaman üstte kalır.",
+    },
+  },
+};

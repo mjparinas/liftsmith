@@ -14,6 +14,7 @@ import { EXERCISE_BY_ID } from "./exercises";
 import { HELP, helpPath } from "./faqs";
 import { alternatives } from "./generator";
 import { COMMON, STAPLE } from "./pickWeights";
+import { OFFICIAL_PLANS } from "./officialPlans";
 import { PROGRAMS } from "./programs";
 import { SITE_URL } from "./site";
 import { languageAlternates, LOCALIZED_PATHS, localPath, SITE_LANGS } from "./siteLang";
@@ -346,6 +347,11 @@ export function siteRoutes(): Route[] {
   for (const path of ["/programs/", ...PROGRAMS.map((p) => `/programs/${p.id}/`)]) {
     const languages = languageAlternates(path);
     for (const lang of SITE_LANGS) r.push({ path: localPath(lang, path), priority: path === "/programs/" ? 0.8 : 0.7, languages });
+  }
+  // Official Plans (src/lib/officialPlans/): the index and every plan, each in every site language.
+  for (const path of ["/plans/", ...OFFICIAL_PLANS.map((p) => `/plans/${p.id}/`)]) {
+    const languages = languageAlternates(path);
+    for (const lang of SITE_LANGS) r.push({ path: localPath(lang, path), priority: path === "/plans/" ? 0.8 : 0.7, languages });
   }
   // Each program's printable page (docs/decisions/printable-plans.md), for "printable workout plan" searches.
   for (const path of PROGRAMS.map((p) => `/programs/${p.id}/print/`)) {
