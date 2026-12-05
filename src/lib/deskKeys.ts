@@ -2,6 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 
+import { fold } from "./settingsIndex";
+
 // The desktop web app's keyboard (docs/decisions/desktop-layout.md "Keyboard, search and the floating timer"):
 // Ctrl or ⌘ with K opens search, ? lists the shortcuts, G then a letter goes to a screen, and the workout has L and
 // the arrows (workout/KeyboardLog.tsx). Shortcuts that are one plain letter can be turned off (WCAG 2.1.4, Character
@@ -71,6 +73,18 @@ export function deskAction(e: KeyLike, lead: boolean, letters: boolean): DeskAct
 /** ⌘ on a Mac, Ctrl everywhere else. */
 export function modKey(platform: string = typeof navigator === "undefined" ? "" : navigator.platform || navigator.userAgent): string {
   return /mac|iphone|ipad/i.test(platform) ? "⌘" : "Ctrl";
+}
+
+/**
+ * The screens whose names hold every word of the query, ones starting with it first; all of them, in order, for an
+ * empty query. Accents and case don't matter (`fold`, the same as the settings search).
+ */
+export function matchScreens<T extends { label: string }>(query: string, screens: readonly T[]): T[] {
+  const words = fold(query).split(/\s+/).filter(Boolean);
+  if (!words.length) return [...screens];
+  const hits = screens.filter((s) => words.every((w) => fold(s.label).includes(w)));
+  const q = words.join(" ");
+  return hits.sort((a, b) => Number(!fold(a.label).startsWith(q)) - Number(!fold(b.label).startsWith(q)));
 }
 
 /** Whether the keyboard is in a box (a letter there is text, not a shortcut). */

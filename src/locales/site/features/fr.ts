@@ -802,6 +802,17 @@ export const fr: FeaturesText = {
       body: "Sur ordinateur, l’appli Web a une barre latérale, des pages larges, des raccourcis clavier pendant la séance (L valide la série) et un éditeur de routines large.",
       note: "Appli Web dans une fenêtre large avec une souris ; téléphones et tablettes gardent l’affichage téléphone.",
     },
+    "desk-keys": {
+      name: "Recherche clavier et minuteur flottant",
+      body: "Sur l’appli Web bureau, Ctrl ou ⌘K ouvre n’importe quel écran ou réglage, ? liste les raccourcis, et G puis une lettre va à un onglet. Pendant le repos, Minuteur flottant ouvre une petite fenêtre toujours au-dessus avec le compte à rebours, Valider la série et +30 s quand le navigateur le permet. L’onglet montre aussi le compte à rebours à côté des messages du coach.",
+      note: "Appli Web dans une fenêtre large avec souris. Le minuteur flottant nécessite Chrome ou Edge.",
+    },
+    "web-install": {
+      name: "Une installation Web plus riche",
+      body: "Installez Liftsmith depuis le navigateur : icône d’accueil, fiche d’installation avec de vraies captures, et une fenêtre déjà ouverte qui revient au premier plan. Les notifications d’entraînement utilisent un badge monochrome, et une visite hors ligne d’une page du site montre une petite page hors ligne plutôt que l’appli.",
+      note: "Appli Web et installation sur l’écran d’accueil. Les téléphones ont déjà leurs propres icônes et écrans de démarrage.",
+    },
+
     "lab-rep-count": {
       name: "Comptage des répétitions par caméra",
       body: "Posez votre téléphone et la caméra compte vos répétitions, avec le squelette dessiné sur l’image. Rien ne quitte votre téléphone.",

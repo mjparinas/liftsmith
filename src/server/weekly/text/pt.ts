@@ -1307,4 +1307,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Seu assistente também pode explicar melhor uma nota do coach ou uma semana de deload, com os seus próprios números.",
   },
+  "web-desk-pwa": {
+    title: "Mais no app web para computador",
+    intro: "Se você treina com o celular e planeja na mesa, o app web agora faz mais sem atrapalhar no meio da série.",
+    points: [
+      "Pressione Ctrl ou ⌘K para ir a qualquer tela ou ajuste, ou ? para ver os atalhos. G mais uma letra abre uma aba.",
+      "Enquanto descansa, o título da aba mostra a contagem — ao lado das mensagens do coach não lidas.",
+      "No Chrome ou Edge, Timer flutuante no cartão de descanso abre uma janela pequena sempre por cima com Registrar série e +30 s.",
+      "Instalar pelo navegador mostra capturas reais e traz para a frente uma janela já aberta.",
+    ],
+    dyk: "As teclas de mídia continuam da sua música: não tomamos a Media Session do navegador, então Spotify e o resto seguem funcionando.",
+  },
 };

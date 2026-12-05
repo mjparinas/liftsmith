@@ -1314,4 +1314,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Votre assistant peut aussi vous expliquer plus en détail une note du coach ou une semaine de décharge, avec vos propres chiffres.",
   },
+  "web-desk-pwa": {
+    title: "Plus sur l’appli Web bureau",
+    intro: "Si vous soulevez avec le téléphone et planifiez au bureau, l’appli Web en fait plus sans gêner pendant une série.",
+    points: [
+      "Appuyez sur Ctrl ou ⌘K pour un écran ou un réglage, ou ? pour les raccourcis. G puis une lettre ouvre un onglet.",
+      "Pendant le repos, le titre de l’onglet montre le compte à rebours — à côté des messages coach non lus.",
+      "Sur Chrome ou Edge, Minuteur flottant sur la carte de repos ouvre une petite fenêtre toujours au-dessus avec Valider la série et +30 s.",
+      "L’installation depuis le navigateur montre de vraies captures et ramène une fenêtre déjà ouverte.",
+    ],
+    dyk: "Les touches multimédia restent à votre musique : nous n’avons pas pris la Media Session du navigateur, donc Spotify et les autres continuent.",
+  },
 };

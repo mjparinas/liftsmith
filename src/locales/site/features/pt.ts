@@ -863,6 +863,17 @@ export const pt: FeaturesText = {
       body: "No computador, o app web tem barra lateral, páginas largas, atalhos de teclado durante o treino (L registra a série) e um criador de rotinas amplo.",
       note: "App web numa janela larga com mouse; celulares e tablets mantêm o layout de celular.",
     },
+    "desk-keys": {
+      name: "Busca no teclado e timer flutuante",
+      body: "No app web para computador, Ctrl ou ⌘K vai a qualquer tela ou ajuste, ? lista os atalhos e G mais uma letra abre uma aba. No descanso, Timer flutuante abre uma janela sempre por cima com a contagem, Registrar série e +30 s onde o navegador permite. O título da aba também mostra a contagem junto com as mensagens do coach.",
+      note: "App web numa janela larga com mouse. O timer flutuante precisa do Chrome ou Edge.",
+    },
+    "web-install": {
+      name: "Instalação mais completa do app web",
+      body: "Instale o Liftsmith pelo navegador: ícone na tela inicial, folha de instalação com capturas reais e uma janela já aberta que volta para a frente. As notificações de treino usam um distintivo monocromático, e uma visita offline a uma página do site mostra uma página offline pequena em vez do app.",
+      note: "App web e instalação na tela inicial. Os celulares já têm seus próprios ícones e telas de abertura.",
+    },
+
     "lab-rep-count": {
       name: "Contagem de reps pela câmera",
       body: "Apoie o celular e a câmera conta suas reps, com o esqueleto desenhado sobre a imagem. Nada sai do seu celular.",

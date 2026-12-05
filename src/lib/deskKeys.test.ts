@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { deskAction, lettersOn, modKey, setLetters } from "./deskKeys";
+import { deskAction, lettersOn, matchScreens, modKey, setLetters } from "./deskKeys";
 
 const key = (k: string, mod: Partial<{ ctrlKey: boolean; metaKey: boolean; altKey: boolean; shiftKey: boolean }> = {}) => ({
   key: k,
@@ -51,5 +51,13 @@ describe("desktop keyboard", () => {
   it("names the modifier for the computer", () => {
     expect(modKey("MacIntel")).toBe("⌘");
     expect(modKey("Win32")).toBe("Ctrl");
+  });
+
+  it("finds screens by any word of their name, starts first, accents ignored", () => {
+    const screens = [{ label: "Today" }, { label: "Progress" }, { label: "Übungen" }, { label: "Training progress" }];
+    expect(matchScreens("", screens)).toEqual(screens);
+    expect(matchScreens("prog", screens).map((s) => s.label)).toEqual(["Progress", "Training progress"]);
+    expect(matchScreens("ubung", screens).map((s) => s.label)).toEqual(["Übungen"]);
+    expect(matchScreens("today zzz", screens)).toEqual([]);
   });
 });

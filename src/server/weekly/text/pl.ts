@@ -1303,4 +1303,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Asystent może też dokładniej wyjaśnić notatkę trenera albo tydzień deloadu, na twoich własnych liczbach.",
   },
+  "web-desk-pwa": {
+    title: "Więcej w aplikacji webowej na komputer",
+    intro: "Jeśli ćwiczysz z telefonem i planujesz przy biurku, aplikacja webowa robi teraz więcej, nie przeszkadzając w serii.",
+    points: [
+      "Naciśnij Ctrl lub ⌘K, by otworzyć ekran lub ustawienie, albo ?, by zobaczyć skróty. G i litera otwierają zakładkę.",
+      "Podczas przerwy tytuł karty pokazuje odliczanie — obok nieprzeczytanych wiadomości trenera.",
+      "W Chrome lub Edge Pływający minutnik na karcie przerwy otwiera małe okno na wierzchu z Zapisz serię i +30 s.",
+      "Instalacja z przeglądarki pokazuje prawdziwe zrzuty i przywraca już otwarte okno.",
+    ],
+    dyk: "Klawisze multimediów zostają przy muzyce: nie przejęliśmy Media Session przeglądarki, więc Spotify i reszta działają dalej.",
+  },
 };
