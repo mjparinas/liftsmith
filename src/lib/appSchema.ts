@@ -7,7 +7,7 @@
 import { BRAND } from "./brand";
 import { COACH_PLANS } from "./coachPlans";
 import { SITE_URL } from "./site";
-import { PRICES } from "./trial";
+import { LIFETIME_PRICE, PRICES } from "./trial";
 
 export interface AppOffer {
   "@type": "Offer";
@@ -16,7 +16,7 @@ export interface AppOffer {
   priceCurrency: "USD";
   availability: "https://schema.org/InStock";
   url: string;
-  category: "free" | "subscription";
+  category: "free" | "subscription" | "purchase";
   priceSpecification?: {
     "@type": "UnitPriceSpecification";
     price: string;
@@ -35,18 +35,19 @@ function offer(name: string, price: string, url: string, every?: "P1M" | "P1Y"):
     priceCurrency: "USD",
     availability: "https://schema.org/InStock",
     url,
-    category: every ? "subscription" : "free",
+    category: every ? "subscription" : price === "0" ? "free" : "purchase",
   };
   if (every) o.priceSpecification = { "@type": "UnitPriceSpecification", price, priceCurrency: "USD", billingDuration: every };
   return o;
 }
 
-/** Free, Pro monthly and Pro yearly; with `coach`, the two coach plans too. */
+/** Free, Pro monthly, Pro yearly and Pro lifetime; with `coach`, the two coach plans too. */
 export function appOffers(url: string, coach = false): AppOffer[] {
   const list = [
     offer("Free", "0", url),
     offer("Pro monthly", amount(PRICES.monthly.price), url, "P1M"),
     offer("Pro yearly", amount(PRICES.annual.price), url, "P1Y"),
+    offer("Pro lifetime", amount(LIFETIME_PRICE.price), url),
   ];
   if (coach)
     list.push(

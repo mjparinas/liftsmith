@@ -98,7 +98,7 @@ describe("the weekly tips' words", () => {
           e.route.startsWith("trainer") ||
           e.route.startsWith("settings") ||
           e.route.startsWith("stats") ||
-          ["friends", "gym", "community", "library", "connections"].includes(e.route),
+          ["friends", "gym", "community", "library", "pro", "connections"].includes(e.route),
       ),
     ).toBe(true);
     expect(weeklyMail({ email: byId("friends-feed"), n: 0 }, footer, "en", { state: "pro" }).html).not.toContain("/email/en/w/");

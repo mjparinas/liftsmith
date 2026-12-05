@@ -1277,6 +1277,18 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
   },
+  "lifetime-pro": {
+    title: "サービス提供期間中の Pro",
+    intro:
+      "Liftsmith のウェブサイトで個人向け Pro を一回購入できます。Pro を提供している間続き、無料プランでもワークアウトはエクスポートできます。",
+    points: [
+      "ウェブの Liftsmith Pro を開き、買い切りを選びます。個人向け Pro のみで、Coach プランではありません。",
+      "一回払いです。更新はありません。二重課金を避けるため、購入後は開いている月額または年額の定期購読を解約してください。",
+      "「永遠の所有」ではなく「サービス提供期間中の Pro」と表現しています。サービスが終わっても無料の記録とエクスポートはあなたのものです。",
+      "Play と App Store の買い切りは後から。それまではウェブにサインインして購入してください。",
+    ],
+    dyk: "買い切りに Coach や Coach Plus は含まれません。それらは月額または年額のままです。",
+  },
   "ai-assistant": {
     title: "AIアシスタントにトレーニングのことを聞いてみましょう",
     intro: "自分のAIアシスタントをLiftsmithのアカウントにつなぐと、アプリと同じ数字でワークアウトについての質問に答えてくれます。",

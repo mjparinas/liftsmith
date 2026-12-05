@@ -23,7 +23,7 @@ import { date, t } from "@/lib/i18n";
 import { haptic, isNative, oops } from "@/lib/juice";
 import { SITE_URL } from "@/lib/site";
 import { useApp } from "@/lib/store";
-import type { Plan } from "@/lib/trial";
+import type { BuyPlan } from "@/lib/trial";
 import { useNow } from "@/lib/useNow";
 import type { MessageKey } from "@/locales/en";
 
@@ -123,7 +123,7 @@ export function ProFeatures({ focus, compact = false }: { focus?: Feature; compa
 }
 
 /** The plan buttons, Restore purchases and the store's terms. `onDone` runs after a purchase that unlocked Pro. */
-export function Plans({ from, onDone }: { from: string; onDone?: (plan: Plan, trial: boolean) => void }) {
+export function Plans({ from, onDone }: { from: string; onDone?: (plan: BuyPlan, trial: boolean) => void }) {
   const { offers, busy, error, webOffersFor, webOffersLoading } = useBilling();
   const [note, setNote] = useState<string | null>(null);
   const [signIn, setSignIn] = useState(false);
@@ -135,7 +135,7 @@ export function Plans({ from, onDone }: { from: string; onDone?: (plan: Plan, tr
   const awaitingEligibility = fromWebPricing && signedIn && webOffersFor !== accountId;
   const openSignIn = () => (fromWebPricing ? setSignIn(true) : go("account"));
 
-  const pick = async (plan: Plan) => {
+  const pick = async (plan: BuyPlan) => {
     haptic("tick");
     setNote(null);
     const trialDays = offers?.find((o) => o.plan === plan)?.trialDays ?? null;
@@ -212,8 +212,9 @@ export function Plans({ from, onDone }: { from: string; onDone?: (plan: Plan, tr
       </Sheet>
       <div className="mt-6 space-y-3">
         {offers.map((o) => {
-          const name = o.plan === "annual" ? t("pro.yearly") : t("pro.monthly");
-          const per = o.plan === "annual" ? t("pro.perYear") : t("pro.perMonth");
+          const lifetime = o.plan === "lifetime";
+          const name = lifetime ? t("pro.lifetime") : o.plan === "annual" ? t("pro.yearly") : t("pro.monthly");
+          const per = lifetime ? t("pro.perOnce") : o.plan === "annual" ? t("pro.perYear") : t("pro.perMonth");
           return (
             <button
               key={o.plan}
@@ -224,17 +225,26 @@ export function Plans({ from, onDone }: { from: string; onDone?: (plan: Plan, tr
             >
               <div className="flex items-baseline justify-between gap-2">
                 <span className="font-semibold">
-                  {o.trialDays ? t("pro.startTrial", { days: o.trialDays, plan: name }) : t("pro.subscribe", { plan: name })}
+                  {lifetime
+                    ? t("pro.buyLifetime", { plan: name })
+                    : o.trialDays
+                      ? t("pro.startTrial", { days: o.trialDays, plan: name })
+                      : t("pro.subscribe", { plan: name })}
                 </span>
                 {o.perMonth && <span className="text-xs font-semibold text-accent">{t("pro.aboutMonth", { price: o.perMonth })}</span>}
               </div>
               <div className="mt-0.5 text-sm text-muted">
-                {o.trialDays ? t("pro.trialTerms", { days: o.trialDays, price: o.price, per }) : t("pro.terms", { price: o.price, per })}
+                {lifetime
+                  ? t("pro.lifetimeTerms", { price: o.price })
+                  : o.trialDays
+                    ? t("pro.trialTerms", { days: o.trialDays, price: o.price, per })
+                    : t("pro.terms", { price: o.price, per })}
               </div>
             </button>
           );
         })}
       </div>
+      {store === "web" && offers.some((o) => o.plan === "lifetime") && <p className="mt-3 text-sm text-muted">{t("pro.lifetime.note")}</p>}
       {note && (
         <p role="status" className="mt-3 text-sm text-warn">
           {note}
@@ -288,14 +298,16 @@ export function Pro() {
       if (gone) return;
       setConfirming(false);
       if (!ok) return;
-      const sub = useAccount.getState().account?.sub;
-      const trial = sub?.trial ? Math.max(1, Math.round(((sub.expiresAt ?? Date.now()) - Date.now()) / 86_400_000)) : null;
+      const acct = useAccount.getState().account;
+      const sub = acct?.sub;
+      const lifetime = acct?.proVia === "lifetime";
+      const trial = !lifetime && sub?.trial ? Math.max(1, Math.round(((sub.expiresAt ?? Date.now()) - Date.now()) / 86_400_000)) : null;
       const p = useApp.getState().profile;
       useApp.getState().setProfile({
         pro: {
           ...p.pro,
           offeredAt: p.pro?.offeredAt ?? Date.now(),
-          plan: sub?.plan ?? "annual",
+          plan: lifetime ? "lifetime" : (sub?.plan ?? "annual"),
           ...(trial ? { trialStartedAt: Date.now(), trialDays: trial } : { subscribed: true }),
         },
       });
@@ -316,21 +328,23 @@ export function Pro() {
   const accountLine =
     proVia === "web"
       ? t("pro.status.web")
-      : proVia === "play"
-        ? t("pro.status.play")
-        : proVia === "appstore"
-          ? t("pro.status.appstore")
-          : proVia === "referral"
-            ? t("pro.status.referral")
-            : proVia === "coach"
-              ? t("pro.status.coach")
-              : proVia === "club"
-                ? t("pro.status.club")
-                : proVia === "school"
-                  ? t("pro.status.school")
-                  : proVia === "team"
-                    ? t("pro.status.team")
-                    : t("pro.status.account");
+      : proVia === "lifetime"
+        ? t("pro.status.lifetime")
+        : proVia === "play"
+          ? t("pro.status.play")
+          : proVia === "appstore"
+            ? t("pro.status.appstore")
+            : proVia === "referral"
+              ? t("pro.status.referral")
+              : proVia === "coach"
+                ? t("pro.status.coach")
+                : proVia === "club"
+                  ? t("pro.status.club")
+                  : proVia === "school"
+                    ? t("pro.status.school")
+                    : proVia === "team"
+                      ? t("pro.status.team")
+                      : t("pro.status.account");
 
   return (
     <div className="pb-24">
@@ -387,7 +401,7 @@ export function Pro() {
               pro: {
                 ...profile.pro,
                 offeredAt: profile.pro?.offeredAt ?? now,
-                plan,
+                plan: plan === "lifetime" ? "lifetime" : plan,
                 ...(trial ? { trialStartedAt: now, trialDays: days } : { subscribed: true }),
               },
             });

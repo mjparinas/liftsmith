@@ -308,13 +308,18 @@ export const fr: SiteText = {
   pricing: {
     title: "Tarifs de {name} : formule gratuite, Pro dès {perMonth} par mois",
     description:
-      "{name} est gratuit pour commencer, sans publicité, jamais. Pro coûte {monthly} par mois ou {annual} par an, avec un essai gratuit de {days} jours et le partage familial sur la formule annuelle.",
+      "{name} est gratuit pour commencer, sans publicité, jamais. Pro coûte {monthly} par mois ou {annual} par an, avec un essai gratuit de {days} jours et le partage familial sur la formule annuelle, ou {lifetime} une fois pour le Pro personnel pour la durée du service.",
     h1: "Tarifs",
     intro: "Notez vos entraînements gratuitement. Avec Pro, chaque séance s’adapte à vous. Aucune formule ne contient de publicité.",
     freeAdaptive: "Une séance adaptative par semaine, sans compte ni carte bancaire.",
     savings: "Économisez {discount} par rapport à l’abonnement mensuel",
     webTrial:
       "L’essai sur le web nécessite un compte et une carte bancaire. Si vous êtes éligible et annulez avant la fin de l’essai, vous ne paierez rien.",
+    lifetimeTitle: "À vie",
+    lifetimeOnce: "une fois",
+    lifetimeNote:
+      "Pro personnel pour la durée du service {name} — pas un forfait Coach. Vos séances et un export gratuit restent à vous si le service ferme. Vendu sur le site.",
+    lifetimeCta: "Acheter à vie sur le web",
     proof: "Découvrez ce que Pro ajuste pour vous",
     proofCaption: "Suivez une séance adaptée à votre matériel, au temps dont vous disposez et à votre récupération.",
     coachesJump: "Pour les coachs",
@@ -372,24 +377,28 @@ export const fr: SiteText = {
   ],
   billing: [
     {
-      q: "Combien coûte Pro ?",
-      a: "{monthly} par mois ou {annual} par an (environ {perMonth} par mois), en dollars américains. La boutique affiche le prix dans votre devise avant le paiement.",
+      q: "Combien coûte Pro ?",
+      a: "{monthly} par mois ou {annual} par an (environ {perMonth} par mois), en dollars américains. Sur le site, vous pouvez aussi acheter le Pro personnel une fois pour {lifetime} : Pro pour la durée du service, pas un forfait Coach. Le magasin affiche le prix dans votre devise avant le paiement.",
     },
     {
-      q: "Comment fonctionne l’essai gratuit ?",
-      a: "Si vous êtes éligible, vous pouvez essayer Pro gratuitement pendant {days} jours. Sur le web, il faut un compte et une carte bancaire. Annulez avant la fin de l’essai via Gérer l’abonnement dans l’application web ou dans la boutique où vous vous êtes abonné. Sinon, la formule choisie vous sera facturée.",
+      q: "Que signifie Pro à vie ?",
+      a: "À vie, c’est le Pro personnel tant que {name} propose Pro — pas une promesse que le service dure pour toujours, et ce n’est pas Coach. Vos séances et un export gratuit restent à vous sur le forfait gratuit. Achetez-le sur le site ({lifetime} une fois). Si vous avez un abonnement ouvert, annulez-le après l’achat pour ne pas payer deux fois.",
     },
     {
-      q: "Ma famille peut-elle partager Pro ?",
-      a: "Oui, avec la formule annuelle, grâce au partage familial de Google Play ou d’Apple. La formule mensuelle est pour une personne.",
+      q: "Comment fonctionne l’essai gratuit ?",
+      a: "Si vous y avez droit, vous pouvez essayer Pro gratuitement pendant {days} jours sur un forfait mensuel ou annuel. À vie n’a pas d’essai. Sur le web, il faut un compte et une carte. Annulez avant la fin de l’essai dans Gérer l’abonnement dans l’app web, ou dans le magasin où vous vous êtes inscrit. Sinon, le forfait choisi commence à la fin.",
     },
     {
-      q: "Comment obtenir un remboursement ?",
-      a: "Si vous avez payé sur le web, contactez-nous pour demander un remboursement. Pour un achat en boutique, utilisez l’historique des commandes Google Play ou la page « Signaler un problème » d’Apple.",
+      q: "Ma famille peut-elle partager Pro ?",
+      a: "Oui, sur le forfait annuel, via le partage familial de Google Play ou d’Apple. Le mensuel et à vie sont pour une personne.",
     },
     {
-      q: "J’ai acheté Pro mais il n’apparaît pas.",
-      a: "Ouvrez Réglages › {name} Pro et touchez Restaurer les achats, connecté au même compte Google ou Apple que celui du paiement. Si rien n’apparaît, écrivez-nous avec le numéro de commande de la boutique.",
+      q: "Comment obtenir un remboursement ?",
+      a: "Si vous avez payé sur le web (abonnement ou à vie), écrivez-nous pour un remboursement. Un remboursement intégral d’un achat à vie retire Pro de ce compte. Pour les achats en magasin, utilisez l’historique Google Play ou la page Signaler un problème d’Apple.",
+    },
+    {
+      q: "J’ai acheté Pro mais il ne s’affiche pas.",
+      a: "Ouvrez Réglages › {name} Pro et touchez Restaurer les achats, connecté au même compte Google ou Apple (ou votre compte {name} sur le web). Si ça ne s’affiche toujours pas, écrivez-nous avec le numéro de commande du magasin ou votre reçu Stripe.",
     },
   ],
   plans: {

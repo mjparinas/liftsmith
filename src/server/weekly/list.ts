@@ -231,7 +231,9 @@ export const WEEKLY: WeeklyEmail[] = [
   // New, 2026-12-04: connect your own AI assistant, read-only (docs/decisions/ai-assistant.md). No picture: Connected
   // apps' AI assistants only shows the lifter's own connections. Never names the assistant (no other app's name).
   L("ai-assistant", "pro", "connections", { fresh: "2026-12-05", shot: false }),
+  // New, 2026-12-06: lifetime personal Pro on the website (docs/decisions/money.md "Lifetime Pro on the web").
+  L("lifetime-pro", "pro", "pro", { fresh: "2026-12-06", shot: false }),
 ];
 
 /** Pro's prices, as the emails say them (docs/decisions/money.md). */
-export const PRO_PRICE = { monthly: "$6.99", annual: "$39.99" } as const;
+export const PRO_PRICE = { monthly: "$6.99", annual: "$39.99", lifetime: "$129.99" } as const;

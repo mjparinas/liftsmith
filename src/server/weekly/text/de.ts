@@ -1286,6 +1286,18 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
   },
+  "lifetime-pro": {
+    title: "Pro für die Laufzeit des Dienstes",
+    intro:
+      "Auf der Liftsmith-Website kannst du persönliches Pro einmal kaufen. Es gilt, solange wir Pro anbieten, und deine Workouts bleiben auf dem kostenlosen Plan exportierbar.",
+    points: [
+      "Öffne Liftsmith Pro im Web und wähle Lebenslang. Es ist nur persönliches Pro — kein Coach-Plan.",
+      "Du zahlst einmal. Nichts verlängert sich. Kündige nach dem Kauf offene Monats- oder Jahresabos, damit du nicht doppelt zahlst.",
+      "Wir nennen es Pro für die Laufzeit des Dienstes, nicht ewiges Eigentum: endet der Dienst, bleiben der kostenlose Logger und der Export deine.",
+      "Lebenslange Käufe in Play und App Store kommen später; bis dahin kauf auf der Website angemeldet.",
+    ],
+    dyk: "Lebenslang enthält weder Coach noch Coach Plus. Die bleiben Monats- oder Jahresabos.",
+  },
   "ai-assistant": {
     title: "Frag deinen KI-Assistenten nach deinem Training",
     intro:

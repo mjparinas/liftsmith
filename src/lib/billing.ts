@@ -25,7 +25,7 @@ import { flag } from "./flags";
 import { currentTag } from "./i18n";
 import { isNative } from "./juice";
 import type { ProState } from "./messages";
-import type { Plan } from "./trial";
+import type { BuyPlan, Plan } from "./trial";
 import { useNow } from "./useNow";
 
 const DAY = 86_400_000;
@@ -50,12 +50,12 @@ export interface Entitlement {
 }
 
 export interface Offer {
-  plan: Plan;
+  plan: BuyPlan;
   /** The store's own localized price, e.g. "$39.99" or "39,99 €". */
   price: string;
   /** A monthly figure for the annual plan, from the store ("$3.33"). */
   perMonth?: string;
-  /** Free-trial days this person can still get on this plan, or null (used up, or no trial). */
+  /** Free-trial days this person can still get on this plan, or null (used up, or no trial). Lifetime never has a trial. */
   trialDays: number | null;
 }
 
@@ -416,8 +416,9 @@ export async function loadOffers(): Promise<Offer[] | null> {
 export type BuyResult = "ok" | "cancelled" | "error" | "redirect" | "signIn" | "already";
 
 /** Opens the store's own purchase sheet for a plan (on the web, Stripe Checkout). */
-export async function buy(plan: Plan, from: string): Promise<BuyResult> {
+export async function buy(plan: BuyPlan, from: string): Promise<BuyResult> {
   if (webBilling()) return buyWeb(plan, from);
+  if (plan === "lifetime") return "error";
   const p = packages[plan];
   if (!sdk || !p) return "error";
   useBilling.setState({ busy: true });
@@ -488,7 +489,7 @@ let webSelling = false;
 let webOffersRequest = 0;
 
 interface WebPrice {
-  plan: Plan;
+  plan: BuyPlan;
   amount: number;
   currency: string;
 }
@@ -522,9 +523,9 @@ export function money(amount: number, currency: string, language: string = curre
   }
 }
 
-/** The web's plans from the server's answer, annual first, with a monthly figure for the annual plan. */
+/** The web's plans from the server's answer: annual, monthly, then lifetime when sold; trial only on subscriptions. */
 export function webOffers(prices: WebPrice[], trialDays: number | null, language: string = currentTag()): Offer[] {
-  return (["annual", "monthly"] as Plan[]).flatMap((plan) => {
+  return (["annual", "monthly", "lifetime"] as BuyPlan[]).flatMap((plan) => {
     const p = prices.find((x) => x.plan === plan);
     if (!p) return [];
     return [
@@ -532,7 +533,7 @@ export function webOffers(prices: WebPrice[], trialDays: number | null, language
         plan,
         price: money(p.amount, p.currency, language),
         perMonth: plan === "annual" ? money(Math.floor(p.amount / 12), p.currency, language) : undefined,
-        trialDays,
+        trialDays: plan === "lifetime" ? null : trialDays,
       },
     ];
   });
@@ -640,14 +641,19 @@ export async function loadWebOffers(): Promise<Offer[] | null> {
   }
 }
 
-async function buyWeb(plan: Plan, from: string): Promise<BuyResult> {
+async function buyWeb(plan: BuyPlan, from: string): Promise<BuyResult> {
   const a = readAccount();
   if (!a) return "signIn";
   useBilling.setState({ busy: true });
   try {
     const r = await api<{ url: string }>("/api/billing/stripe/", {
       token: a.token,
-      body: { plan, code: activeCode(), trial: codeTrialDays() ?? flag("trialDays"), installId: installId() },
+      body: {
+        plan,
+        code: plan === "lifetime" ? null : activeCode(),
+        trial: plan === "lifetime" ? null : (codeTrialDays() ?? flag("trialDays")),
+        installId: installId(),
+      },
     });
     track("feature", { name: "pro_checkout", detail: from });
     // Stripe's own page takes the card; it comes back to #/pro/paid (or #/pro/settings when cancelled).

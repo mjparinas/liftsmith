@@ -36,7 +36,7 @@ export interface Account {
   staff?: boolean;
 }
 
-export type ProVia = "review" | "code" | "web" | "play" | "appstore" | "referral" | "coach" | "club" | "school" | "team";
+export type ProVia = "review" | "code" | "lifetime" | "web" | "play" | "appstore" | "referral" | "coach" | "club" | "school" | "team";
 
 /** The account's paid subscription, as the server sees it (a web one through Stripe, or a phone's store). */
 export interface AccountSub {

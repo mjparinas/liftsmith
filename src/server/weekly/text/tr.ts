@@ -1279,6 +1279,18 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
   },
+  "lifetime-pro": {
+    title: "Hizmet sürdükçe Pro",
+    intro:
+      "Liftsmith sitesinde kişisel Pro’yu bir kez satın alabilirsiniz. Pro sunduğumuz sürece sürer ve antrenmanlarınız ücretsiz planda dışa aktarılabilir kalır.",
+    points: [
+      "Web’de Liftsmith Pro’yu açıp Ömür boyu’yu seçin. Yalnızca kişisel Pro’dur — Coach planı değil.",
+      "Bir kez ödersiniz. Yenilenmez. İki kez ödememek için satın aldıktan sonra açık aylık veya yıllık abonelikleri iptal edin.",
+      "Sonsuza dek sahiplik değil, hizmet sürdükçe Pro diye yazarız: hizmet kapanırsa ücretsiz kayıt ve dışa aktarma sizin kalır.",
+      "Play ve App Store ömür boyu alışlar sonra gelir; o zamana kadar sitede oturum açıp satın alın.",
+    ],
+    dyk: "Ömür boyu Coach veya Coach Plus içermez. Bunlar aylık veya yıllık abonelik olarak kalır.",
+  },
   "ai-assistant": {
     title: "Antrenmanını yapay zekâ asistanına sor",
     intro: "Kendi yapay zekâ asistanını Liftsmith hesabına bağla; antrenmanlarınla ilgili soruları uygulamayla aynı sayılarla yanıtlasın.",

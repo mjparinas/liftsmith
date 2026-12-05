@@ -677,6 +677,11 @@ export function Onboarding({ rerun = false }: { rerun?: boolean }) {
               from="setup"
               onDone={(plan, trial) => {
                 const now = Date.now();
+                // Setup's trial step is native-only; lifetime is web Checkout. Still type BuyPlan from Plans.
+                if (plan === "lifetime") {
+                  finish({ offeredAt: now, plan: "lifetime", subscribed: true });
+                  return;
+                }
                 finish(trial && offerDays ? startTrial(plan, offerDays, now) : { offeredAt: now, plan, subscribed: true });
               }}
             />

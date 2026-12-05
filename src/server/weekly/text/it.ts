@@ -1284,6 +1284,18 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
   },
+  "lifetime-pro": {
+    title: "Pro per la durata del servizio",
+    intro:
+      "Sul sito Liftsmith puoi comprare il Pro personale una volta. Dura finché offriamo Pro, e i tuoi allenamenti restano esportabili sul piano gratis.",
+    points: [
+      "Apri Liftsmith Pro sul web e scegli A vita. È solo Pro personale — non un piano Coach.",
+      "Paghi una volta. Niente si rinnova. Dopo l’acquisto annulla eventuali abbonamenti mensili o annuali aperti per non pagare due volte.",
+      "Lo formuliamo come Pro per la durata del servizio, non proprietà eterna: se il servizio chiude, il diario gratis e l’esportazione restano tuoi.",
+      "Gli acquisti a vita su Play e App Store arriveranno dopo; finché non ci sono, compra sul sito da connesso.",
+    ],
+    dyk: "A vita non include Coach né Coach Plus. Quelli restano abbonamenti mensili o annuali.",
+  },
   "ai-assistant": {
     title: "Chiedi al tuo assistente IA del tuo allenamento",
     intro:

@@ -312,12 +312,17 @@ export const tr: SiteText = {
   pricing: {
     title: "{name} fiyatları: ücretsiz plan, Pro ayda {perMonth} başlayan fiyatlarla",
     description:
-      "{name} ile başlamak ücretsiz ve asla reklam yok. Pro ayda {monthly} ya da yılda {annual}; {days} günlük ücretsiz deneme ve yıllık planda aile paylaşımı var.",
+      "{name} ile başlamak ücretsiz ve asla reklam yok. Pro ayda {monthly} ya da yılda {annual}; {days} günlük ücretsiz deneme ve yıllık planda aile paylaşımı var, veya hizmet süresince kişisel Pro için {lifetime} bir kez.",
     h1: "Fiyatlar",
     intro: "Antrenmanlarını ücretsiz kaydet. Pro, her antrenmanı sana göre uyarlar. İki planda da reklam yok.",
     freeAdaptive: "Hesap veya kart gerekmeden haftada bir uyarlanabilir antrenman.",
     savings: "Aylık plana göre {discount} tasarruf",
     webTrial: "Web denemesi için hesap ve kart gerekir. Denemeye uygunsan ve süre dolmadan iptal edersen ücret alınmaz.",
+    lifetimeTitle: "Ömür boyu",
+    lifetimeOnce: "bir kez",
+    lifetimeNote:
+      "{name} hizmeti Pro sunduğu sürece kişisel Pro — Coach planı değil. Hizmet kapansa da antrenmanlarınız ve ücretsiz dışa aktarma sizin kalır. Sitede satılır.",
+    lifetimeCta: "Web’de ömür boyu satın al",
     proof: "Pro’nun senin için neleri ayarladığını gör",
     proofCaption: "Ekipmanına, ayırabildiğin zamana ve toparlanma durumuna uygun bir antrenman yap.",
     coachesJump: "Antrenörler için",
@@ -378,23 +383,27 @@ export const tr: SiteText = {
   billing: [
     {
       q: "Pro ne kadar?",
-      a: "Ayda 6,99 $ ya da yılda 39,99 $ (ayda yaklaşık 3,33 $), ABD doları olarak. Mağaza, ödemeden önce fiyatı kendi para biriminde gösterir.",
+      a: "Ayda {monthly} veya yılda {annual} (ayda yaklaşık {perMonth}), ABD doları. Sitede kişisel Pro’yu {lifetime} bir kez de alabilirsiniz: hizmet süresince Pro, Coach planı değil. Ödemeden önce mağaza fiyatı kendi para biriminizde gösterir.",
     },
     {
-      q: "Ücretsiz deneme nasıl işliyor?",
-      a: "Uygunsan Pro’yu {days} gün ücretsiz deneyebilirsin. Web’de hesap ve kart gerekir. Deneme bitmeden web uygulamasında Aboneliği yönet bölümünden veya abone olduğun mağazadan iptal et. İptal etmezsen seçtiğin planın ücreti alınır.",
+      q: "Ömür boyu Pro ne demek?",
+      a: "Ömür boyu, {name} Pro sunduğu sürece kişisel Pro demektir — hizmetin sonsuza dek süreceği sözü değildir ve Coach değildir. Ücretsiz planda antrenmanlarınız ve ücretsiz dışa aktarma sizin kalır. Siteden alın ({lifetime} bir kez). Açık aboneliğiniz varsa iki kez ödememek için satın aldıktan sonra iptal edin.",
     },
     {
-      q: "Ailem Pro'yu paylaşabilir mi?",
-      a: "Evet, yıllık planda, Google Play'in ya da Apple'ın kendi aile paylaşımıyla. Aylık plan tek kişiliktir.",
+      q: "Ücretsiz deneme nasıl işler?",
+      a: "Uygunsanız aylık veya yıllık planda {days} gün Pro’yu ücretsiz deneyebilirsiniz. Ömür boyunun denemesi yoktur. Web’de hesap ve kart gerekir. Deneme bitmeden web uygulamasında Aboneliği yönet’ten veya kaydolduğunuz mağazadan iptal edin. Yoksa seçtiğiniz plan başlar.",
     },
     {
-      q: "Nasıl para iadesi alırım?",
-      a: "Web’de ödeme yaptıysan iade istemek için bize yaz. Mağaza alışverişleri için Google Play sipariş geçmişini veya Apple’ın «Sorun Bildir» sayfasını kullan.",
+      q: "Ailem Pro’yu paylaşabilir mi?",
+      a: "Evet, yıllık planda Google Play veya Apple aile paylaşımıyla. Aylık ve ömür boyu bir kişi içindir.",
     },
     {
-      q: "Pro satın aldım ama görünmüyor.",
-      a: "Ödeme yaptığın Google veya Apple hesabıyla giriş yapmışken Ayarlar › Liftsmith Pro'yu aç ve Satın alımları geri yükle'ye dokun. Hâlâ görünmüyorsa mağazanın sipariş numarasıyla bize yaz.",
+      q: "Nasıl iade alırım?",
+      a: "Web’de ödediyseniz (abonelik veya ömür boyu) iade için yazın. Ömür boyunun tam iadesi o hesaptan Pro’yu kaldırır. Mağaza alışverişleri için Google Play sipariş geçmişi veya Apple Sorun Bildir’i kullanın.",
+    },
+    {
+      q: "Pro aldım ama görünmüyor.",
+      a: "Ayarlar › {name} Pro’da ödeme yaptığınız aynı Google veya Apple hesabıyla (veya web’deki {name} hesabınızla) Satın alımları geri yükle’ye dokunun. Hâlâ görünmüyorsa mağaza sipariş numarası veya Stripe makbuzunuzla yazın.",
     },
   ],
   plans: {

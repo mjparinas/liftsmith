@@ -294,13 +294,18 @@ export const de: SiteText = {
   pricing: {
     title: "{name} Preise: kostenloser Tarif, Pro ab {perMonth} pro Monat",
     description:
-      "{name} ist kostenlos zum Start, ohne Werbung, niemals. Pro kostet {monthly} pro Monat oder {annual} pro Jahr, mit {days} Tagen gratis zum Testen und Familienfreigabe im Jahrestarif.",
+      "{name} ist kostenlos zum Start, ohne Werbung, niemals. Pro kostet {monthly} pro Monat oder {annual} pro Jahr, mit {days} Tagen gratis zum Testen und Familienfreigabe im Jahrestarif, oder {lifetime} einmalig für persönliches Pro für die Laufzeit des Dienstes.",
     h1: "Preise",
     intro: "Protokolliere deine Workouts kostenlos. Mit Pro passt sich jedes Workout an dich an. Beide Tarife sind werbefrei.",
     freeAdaptive: "Ein adaptives Workout pro Woche, ohne Konto oder Karte.",
     savings: "{discount} günstiger als bei monatlicher Zahlung",
     webTrial:
       "Für die Testphase im Web brauchst du ein Konto und eine Zahlungskarte. Wenn du berechtigt bist und rechtzeitig kündigst, zahlst du nichts.",
+    lifetimeTitle: "Lebenslang",
+    lifetimeOnce: "einmal",
+    lifetimeNote:
+      "Persönliches Pro für die Laufzeit des {name}-Dienstes — kein Coach-Plan. Deine Workouts und ein kostenloser Export bleiben deine, auch wenn der Dienst endet. Verkauf auf der Website.",
+    lifetimeCta: "Lebenslang im Web kaufen",
     proof: "So passt Pro dein Training an",
     proofCaption: "Dein Workout richtet sich nach deiner Ausrüstung, der verfügbaren Zeit und deiner Erholung.",
     coachesJump: "Für Trainer",
@@ -355,23 +360,27 @@ export const de: SiteText = {
   billing: [
     {
       q: "Was kostet Pro?",
-      a: "{monthly} pro Monat oder {annual} pro Jahr (etwa {perMonth} pro Monat), in US-Dollar. Der Store zeigt dir den Preis in deiner Währung, bevor du zahlst.",
+      a: "{monthly} im Monat oder {annual} im Jahr (etwa {perMonth} im Monat), in US-Dollar. Auf der Website kannst du persönliches Pro auch einmalig für {lifetime} kaufen: Pro für die Laufzeit des Dienstes, kein Coach-Plan. Der Store zeigt den Preis in deiner Währung vor dem Bezahlen.",
     },
     {
-      q: "Wie funktioniert der kostenlose Test?",
-      a: "Wenn du berechtigt bist, kannst du Pro {days} Tage kostenlos testen. Im Web brauchst du ein Konto und eine Zahlungskarte. Kündige vor Ablauf der Testphase unter Abo verwalten in der Web-App oder in dem Store, in dem du das Abo abgeschlossen hast. Andernfalls wird dir der gewählte Tarif berechnet.",
+      q: "Was bedeutet lebenslanges Pro?",
+      a: "Lebenslang heißt persönliches Pro, solange {name} Pro anbietet — kein Versprechen, dass der Dienst ewig läuft, und kein Coach. Deine Workouts und ein kostenloser Export bleiben auf dem kostenlosen Plan deine. Kauf auf der Website ({lifetime} einmal). Wenn du ein offenes Abo hast, kündige es nach dem Kauf, damit du nicht doppelt zahlst.",
+    },
+    {
+      q: "Wie funktioniert die kostenlose Testphase?",
+      a: "Berechtigte können Pro {days} Tage kostenlos auf einem Monats- oder Jahresplan testen. Lebenslang hat keine Testphase. Im Web brauchst du ein Konto und eine Karte. Kündige vor Ende der Testphase unter Abo verwalten in der Web-App oder im Store, in dem du dich angemeldet hast. Sonst beginnt der gewählte Plan danach.",
     },
     {
       q: "Kann meine Familie Pro teilen?",
-      a: "Ja, im Jahrestarif, über die Familienfreigabe von Google Play oder Apple. Der Monatstarif gilt für eine Person.",
+      a: "Ja, beim Jahresplan über die Familienfreigabe von Google Play oder Apple. Monatsplan und Lebenslang sind für eine Person.",
     },
     {
       q: "Wie bekomme ich eine Erstattung?",
-      a: "Wenn du im Web bezahlt hast, schreib uns, um eine Rückerstattung zu beantragen. Bei Käufen im Store nutze den Bestellverlauf von Google Play oder Apples Seite «Problem melden».",
+      a: "Wenn du im Web gezahlt hast (Abo oder Lebenslang), schreib uns wegen einer Erstattung. Eine volle Erstattung von Lebenslang entfernt Pro von diesem Konto. Für Store-Käufe nutze den Google-Play-Bestellverlauf oder Apples „Problem melden“.",
     },
     {
       q: "Ich habe Pro gekauft, aber es wird nicht angezeigt.",
-      a: "Öffne Einstellungen › {name} Pro und tippe auf Käufe wiederherstellen, angemeldet mit demselben Google- oder Apple-Konto, mit dem du bezahlt hast. Wenn es dann immer noch fehlt, schreib uns mit der Bestellnummer aus dem Store.",
+      a: "Öffne Einstellungen › {name} Pro und tippe auf Käufe wiederherstellen, mit demselben Google- oder Apple-Konto (oder deinem {name}-Konto im Web). Wenn es immer noch fehlt, schreib uns mit der Bestellnummer oder deiner Stripe-Quittung.",
     },
   ],
   plans: {

@@ -46,11 +46,12 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.52.0",
-    day: "2026-12-05",
+    version: "0.53.0",
+    day: "2026-12-06",
     headline:
-      "Connect your own AI assistant to ask about your training; Forge Score to quote relative strength with Bring up, share and Friends; and about two hundred Official Plans to browse, like and rank For you",
+      "Buy personal Pro once on the website for the life of the service; connect your own AI assistant; Forge Score with Bring up, share and Friends; and about two hundred Official Plans to browse, like and rank For you",
     changes: [
+      { id: "lifetimePro", kind: "new", icon: "sparkle" },
       { id: "aiAssistant", kind: "new", icon: "chat", gate: "adult" },
       { id: "forgeScore", kind: "new", icon: "medal" },
       { id: "forgeFocus", kind: "better", icon: "target" },

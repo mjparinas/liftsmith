@@ -306,13 +306,18 @@ export const es: SiteText = {
   pricing: {
     title: "Precios de {name}: plan gratis y Pro desde {perMonth} al mes",
     description:
-      "{name} es gratis para empezar, sin anuncios nunca. Pro cuesta {monthly} al mes o {annual} al año, con una prueba gratuita de {days} días y uso compartido en familia en el plan anual.",
+      "{name} es gratis para empezar, sin anuncios nunca. Pro cuesta {monthly} al mes o {annual} al año, con una prueba gratuita de {days} días y uso compartido en familia en el plan anual, o {lifetime} una vez por Pro personal mientras exista el servicio.",
     h1: "Precios",
     intro: "Registra tus entrenamientos gratis. Con Pro, cada entrenamiento se adapta a ti. Ningún plan tiene anuncios.",
     freeAdaptive: "Un entrenamiento adaptativo a la semana, sin cuenta ni tarjeta.",
     savings: "Ahorra un {discount} frente al plan mensual",
     webTrial:
       "La prueba en la web requiere una cuenta y una tarjeta. Si cumples los requisitos y cancelas antes de que termine, no se te cobrará.",
+    lifetimeTitle: "De por vida",
+    lifetimeOnce: "una vez",
+    lifetimeNote:
+      "Pro personal mientras exista el servicio {name} — no es un plan Coach. Tus entrenamientos y una exportación gratis siguen siendo tuyos si el servicio cierra. Se vende en la web.",
+    lifetimeCta: "Comprar de por vida en la web",
     proof: "Mira qué ajusta Pro por ti",
     proofCaption: "Entrena con un plan que se adapta a tu equipo, al tiempo que tienes y a tu recuperación.",
     coachesJump: "Para entrenadores",
@@ -367,23 +372,27 @@ export const es: SiteText = {
   billing: [
     {
       q: "¿Cuánto cuesta Pro?",
-      a: "{monthly} al mes o {annual} al año (unos {perMonth} al mes), en dólares estadounidenses. La tienda te muestra el precio en tu moneda antes de pagar.",
+      a: "{monthly} al mes o {annual} al año (unos {perMonth} al mes), en dólares estadounidenses. En la web también puedes comprar Pro personal una vez por {lifetime}: Pro mientras exista el servicio, no un plan Coach. La tienda te muestra el precio en tu moneda antes de pagar.",
+    },
+    {
+      q: "¿Qué significa Pro de por vida?",
+      a: "De por vida es Pro personal mientras {name} ofrezca Pro — no promete que el servicio dure para siempre, y no es Coach. Tus entrenamientos y una exportación gratis siguen siendo tuyos en el plan gratis. Cómpralo en la web ({lifetime} una vez). Si tienes una suscripción abierta, cancélala después de comprar para no pagar dos veces.",
     },
     {
       q: "¿Cómo funciona la prueba gratuita?",
-      a: "Si cumples los requisitos, puedes probar Pro gratis durante {days} días. En la web necesitas una cuenta y una tarjeta. Cancela antes de que termine la prueba desde Gestionar suscripción en la app web o desde la tienda donde te suscribiste. Si no cancelas, se cobrará el plan que elegiste.",
+      a: "Si cumples los requisitos, puedes probar Pro gratis durante {days} días en un plan mensual o anual. De por vida no tiene prueba. En la web necesitas una cuenta y una tarjeta. Cancela antes de que termine la prueba desde Gestionar suscripción en la app web o desde la tienda donde te suscribiste. Si no cancelas, se cobrará el plan que elegiste.",
     },
     {
       q: "¿Puede compartir Pro mi familia?",
-      a: "Sí, con el plan anual, mediante el uso compartido en familia de Google Play o de Apple. El plan mensual es para una persona.",
+      a: "Sí, con el plan anual, mediante el uso compartido en familia de Google Play o de Apple. El plan mensual y de por vida son para una persona.",
     },
     {
       q: "¿Cómo pido un reembolso?",
-      a: "Si pagaste en la web, escríbenos para pedir un reembolso. Para compras en la tienda, ve al historial de pedidos de Google Play o a la página «Notificar un problema» de Apple.",
+      a: "Si pagaste en la web (suscripción o de por vida), escríbenos para pedir un reembolso. Un reembolso completo de de por vida quita Pro de esa cuenta. Para compras en la tienda, ve al historial de pedidos de Google Play o a la página «Notificar un problema» de Apple.",
     },
     {
       q: "He comprado Pro pero no aparece.",
-      a: "Abre Ajustes › {name} Pro y toca Restaurar compras, con la misma cuenta de Google o Apple con la que pagaste. Si sigue sin aparecer, escríbenos con el número de pedido de la tienda.",
+      a: "Abre Ajustes › {name} Pro y toca Restaurar compras, con la misma cuenta de Google o Apple con la que pagaste (o tu cuenta de {name} en la web). Si sigue sin aparecer, escríbenos con el número de pedido de la tienda o tu recibo de Stripe.",
     },
   ],
   plans: {

@@ -187,6 +187,7 @@ describe("moving a web Pro subscription to a coach plan", () => {
       secret: "sk_test_example",
       webhook: "whsec_example",
       prices: { monthly: "price_m", annual: "price_a" },
+      lifetimePrice: null as string | null,
       coachPrices: { coach: { monthly: "price_cm", annual: "price_ca" } },
       live: false,
     };

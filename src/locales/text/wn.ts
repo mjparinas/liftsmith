@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.lifetimePro.title": "Lifetime Pro on the web",
+  "wn.c.lifetimePro.body":
+    "On the website, buy personal Pro once for the life of the Liftsmith service. Your workouts and a free export stay yours even if Pro ends. Not a Coach plan — cancel any open subscription after you buy so you aren't billed twice.",
   "wn.c.forgeScore.title": "Forge Score",
   "wn.c.forgeScore.body":
     "Progress leads with Forge Score: how strong you are for your size (50 is typical), from the same estimated maxes as the rest of the app. Share it, and see it on Today after you finish a workout.",
@@ -296,6 +299,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.lifetimePro.title": "Pro de por vida en la web",
+  "wn.c.lifetimePro.body":
+    "En la web, compra Pro personal una vez mientras exista el servicio Liftsmith. Tus entrenamientos y una exportación gratis siguen siendo tuyos si Pro termina. No es un plan Coach: cancela cualquier suscripción abierta después de comprar para no pagar dos veces.",
   "wn.c.forgeScore.title": "Forge Score",
   "wn.c.forgeScore.body":
     "Progreso destaca el Forge Score: lo fuerte que eres para tu tamaño (50 es típico), con los mismos máximos estimados. Compártelo y míralo en Hoy al terminar un entrenamiento.",
@@ -598,6 +604,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.lifetimePro.title": "Pro à vie sur le web",
+  "wn.c.lifetimePro.body":
+    "Sur le site, achetez le Pro personnel une fois pour la durée du service Liftsmith. Vos séances et un export gratuit restent à vous même si Pro s’arrête. Ce n’est pas un forfait Coach — annulez tout abonnement ouvert après l’achat pour ne pas payer deux fois.",
   "wn.c.forgeScore.title": "Forge Score",
   "wn.c.forgeScore.body":
     "Progrès met en avant le Forge Score : votre force pour votre taille (50 est typique), à partir des mêmes max estimés. Partagez-le, et voyez-le sur Aujourd’hui après une séance.",
@@ -904,6 +913,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.lifetimePro.title": "Lebenslanges Pro im Web",
+  "wn.c.lifetimePro.body":
+    "Auf der Website kaufst du persönliches Pro einmalig für die Laufzeit des Liftsmith-Dienstes. Deine Workouts und ein kostenloser Export bleiben deine, auch wenn Pro endet. Kein Coach-Plan — kündige nach dem Kauf offene Abos, damit du nicht doppelt zahlst.",
   "wn.c.forgeScore.title": "Forge Score",
   "wn.c.forgeScore.body":
     "Fortschritt zeigt den Forge Score: wie stark du für deine Größe bist (50 ist typisch), aus denselben geschätzten Maxima. Teile ihn, und sieh ihn auf Heute nach dem Training.",
@@ -1205,6 +1217,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.lifetimePro.title": "Pro a vita sul web",
+  "wn.c.lifetimePro.body":
+    "Sul sito, compra il Pro personale una volta per la durata del servizio Liftsmith. I tuoi allenamenti e un’esportazione gratuita restano tuoi anche se Pro finisce. Non è un piano Coach: dopo l’acquisto annulla eventuali abbonamenti aperti per non pagare due volte.",
   "wn.c.forgeScore.title": "Forge Score",
   "wn.c.forgeScore.body":
     "Progressi mette in evidenza il Forge Score: quanto sei forte per la tua taglia (50 è tipico), con gli stessi massimali stimati. Condividilo e vedilo su Oggi a fine allenamento.",
@@ -1506,6 +1521,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.lifetimePro.title": "ウェブの買い切り Pro",
+  "wn.c.lifetimePro.body":
+    "ウェブサイトで、Liftsmith のサービス提供期間中の個人向け Pro を一回購入できます。Pro が終わってもワークアウトと無料エクスポートはあなたのものです。Coach プランではありません。二重課金を避けるため、購入後は開いている定期購読を解約してください。",
   "wn.c.forgeScore.title": "Forge Score",
   "wn.c.forgeScore.body":
     "進捗の先頭が Forge Score。体格に対する強さ（50が目安）を、同じ推定最大重量から。共有でき、ワークアウト後の今日にも出ます。",
@@ -1795,6 +1813,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.lifetimePro.title": "Pro vitalício na web",
+  "wn.c.lifetimePro.body":
+    "No site, compre o Pro pessoal uma vez enquanto o serviço Liftsmith existir. Seus treinos e uma exportação grátis continuam seus mesmo se o Pro acabar. Não é um plano Coach — cancele qualquer assinatura aberta depois de comprar para não pagar duas vezes.",
   "wn.c.forgeScore.title": "Forge Score",
   "wn.c.forgeScore.body":
     "Progresso destaca o Forge Score: a força para o teu tamanho (50 é típico), com os mesmos máximos estimados. Partilha-o e vê-o em Hoje depois de treinares.",
@@ -2090,6 +2111,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.lifetimePro.title": "웹에서 평생 Pro",
+  "wn.c.lifetimePro.body":
+    "웹사이트에서 Liftsmith 서비스 기간 동안의 개인 Pro를 한 번 구매하세요. Pro가 끝나도 운동 기록과 무료 내보내기는 당신의 것입니다. Coach 요금제가 아닙니다. 두 번 결제되지 않도록 구매 후 열려 있는 구독을 취소하세요.",
   "wn.c.forgeScore.title": "Forge Score",
   "wn.c.forgeScore.body":
     "진행에 Forge Score가 앞장서요. 체격 대비 근력(50이 보통)을 같은 추정 최대치로. 공유하고, 운동 후 오늘에도 보여요.",
@@ -2370,6 +2394,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.lifetimePro.title": "Dożywotnie Pro w sieci",
+  "wn.c.lifetimePro.body":
+    "Na stronie kup osobiste Pro raz na czas działania usługi Liftsmith. Twoje treningi i darmowy eksport zostają twoje, nawet jeśli Pro się skończy. To nie plan Coach — po zakupie anuluj otwarte subskrypcje, żeby nie płacić dwa razy.",
   "wn.c.forgeScore.title": "Forge Score",
   "wn.c.forgeScore.body":
     "Postępy wyróżniają Forge Score: siłę względem masy (50 jest typowe), z tych samych szacowanych maksimów. Udostępnij go i zobacz na Dziś po treningu.",
@@ -2664,6 +2691,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.lifetimePro.title": "Web’de ömür boyu Pro",
+  "wn.c.lifetimePro.body":
+    "Sitede kişisel Pro’yu Liftsmith hizmeti sürdükçe bir kez satın alın. Pro bitse de antrenmanlarınız ve ücretsiz dışa aktarma sizin kalır. Coach planı değil — iki kez ödememek için satın aldıktan sonra açık abonelikleri iptal edin.",
   "wn.c.forgeScore.title": "Forge Score",
   "wn.c.forgeScore.body":
     "İlerleme Forge Score’u öne çıkarır: boyutuna göre gücün (50 tipiktir), aynı tahmini maksimumlardan. Paylaş ve antrenmandan sonra Bugün’de gör.",

@@ -44,13 +44,22 @@ export const en = {
   "pro.locked": "{what}, a Pro feature: see Pro",
   "pro.yearly": "Yearly",
   "pro.monthly": "Monthly",
+  "pro.lifetime": "Lifetime",
   "pro.perYear": "a year",
   "pro.perMonth": "a month",
+  "pro.perOnce": "once",
   "pro.startTrial": "Start {days}-day free trial · {plan}",
   "pro.subscribe": "Subscribe · {plan}",
+  "pro.buyLifetime": "Buy · {plan}",
   "pro.aboutMonth": "About {price} a month",
   "pro.trialTerms": "Free for {days} days, then {price} {per}. Cancel any time.",
   "pro.terms": "{price} {per}. Cancel any time.",
+  "pro.lifetimeTerms":
+    "{price} once. Personal Pro for the life of the Liftsmith service — not a Coach plan. Cancel any open subscription after you buy so you aren't billed twice.",
+  "pro.lifetime.note":
+    "Lifetime means Pro while Liftsmith offers Pro. Your workouts and a free export stay yours even if the service closes. The free logger never needs Pro.",
+  "pro.status.lifetime":
+    "Pro comes with your account as a one-time purchase on the Liftsmith website: personal Pro for the life of the service. Nothing renews. Export stays free.",
   "pro.restore": "Restore purchases",
   "pro.restoreNone": "No Pro subscription was found for this store account.",
   "pro.error": "The purchase didn't go through. You weren't charged. Try again in a moment.",
@@ -161,6 +170,15 @@ export const es: Partial<Record<Key, Message>> = {
   "pro.locked": "{what}, función Pro: ver Pro",
   "pro.yearly": "Anual",
   "pro.monthly": "Mensual",
+  "pro.lifetime": "De por vida",
+  "pro.perOnce": "una vez",
+  "pro.buyLifetime": "Comprar · {plan}",
+  "pro.lifetimeTerms":
+    "{price} una vez. Pro personal mientras exista el servicio Liftsmith — no es un plan Coach. Cancela cualquier suscripción abierta después de comprar para no pagar dos veces.",
+  "pro.lifetime.note":
+    "De por vida significa Pro mientras Liftsmith ofrezca Pro. Tus entrenamientos y una exportación gratis siguen siendo tuyos si el servicio cierra. El registrador gratis nunca necesita Pro.",
+  "pro.status.lifetime":
+    "Pro viene con tu cuenta como compra única en la web de Liftsmith: Pro personal mientras exista el servicio. No se renueva. La exportación sigue gratis.",
   "pro.perYear": "al año",
   "pro.perMonth": "al mes",
   "pro.startTrial": "Empezar la prueba gratis de {days} días · {plan}",
@@ -279,6 +297,15 @@ export const fr: Partial<Record<Key, Message>> = {
   "pro.locked": "{what}, fonction Pro : voir Pro",
   "pro.yearly": "Annuel",
   "pro.monthly": "Mensuel",
+  "pro.lifetime": "À vie",
+  "pro.perOnce": "une fois",
+  "pro.buyLifetime": "Acheter · {plan}",
+  "pro.lifetimeTerms":
+    "{price} une fois. Pro personnel pour la durée du service Liftsmith — pas un forfait Coach. Annulez tout abonnement ouvert après l’achat pour ne pas payer deux fois.",
+  "pro.lifetime.note":
+    "À vie signifie Pro tant que Liftsmith propose Pro. Vos séances et un export gratuit restent à vous si le service ferme. Le journal gratuit n’a jamais besoin de Pro.",
+  "pro.status.lifetime":
+    "Pro vient avec votre compte via un achat unique sur le site Liftsmith : Pro personnel pour la durée du service. Rien ne se renouvelle. L’export reste gratuit.",
   "pro.perYear": "par an",
   "pro.perMonth": "par mois",
   "pro.startTrial": "Commencer l’essai gratuit de {days} jours · {plan}",
@@ -401,6 +428,15 @@ export const de: Partial<Record<Key, Message>> = {
   "pro.locked": "{what}, eine Pro-Funktion: Pro ansehen",
   "pro.yearly": "Jährlich",
   "pro.monthly": "Monatlich",
+  "pro.lifetime": "Lebenslang",
+  "pro.perOnce": "einmal",
+  "pro.buyLifetime": "Kaufen · {plan}",
+  "pro.lifetimeTerms":
+    "{price} einmalig. Persönliches Pro für die Laufzeit des Liftsmith-Dienstes — kein Coach-Plan. Kündige nach dem Kauf offene Abos, damit du nicht doppelt zahlst.",
+  "pro.lifetime.note":
+    "Lebenslang heißt Pro, solange Liftsmith Pro anbietet. Deine Workouts und ein kostenloser Export bleiben deine, auch wenn der Dienst endet. Der kostenlose Logger braucht nie Pro.",
+  "pro.status.lifetime":
+    "Pro kommt mit deinem Konto als einmaliger Kauf auf der Liftsmith-Website: persönliches Pro für die Laufzeit des Dienstes. Nichts verlängert sich. Export bleibt kostenlos.",
   "pro.perYear": "pro Jahr",
   "pro.perMonth": "pro Monat",
   "pro.startTrial": "{days} Tage kostenlos testen · {plan}",
@@ -519,6 +555,15 @@ export const it: Partial<Record<Key, Message>> = {
   "pro.locked": "{what}, una funzione Pro: scopri Pro",
   "pro.yearly": "Annuale",
   "pro.monthly": "Mensile",
+  "pro.lifetime": "A vita",
+  "pro.perOnce": "una volta",
+  "pro.buyLifetime": "Compra · {plan}",
+  "pro.lifetimeTerms":
+    "{price} una volta. Pro personale per la durata del servizio Liftsmith — non un piano Coach. Dopo l’acquisto annulla eventuali abbonamenti aperti per non pagare due volte.",
+  "pro.lifetime.note":
+    "A vita significa Pro finché Liftsmith offre Pro. I tuoi allenamenti e un’esportazione gratuita restano tuoi anche se il servizio chiude. Il diario gratuito non richiede mai Pro.",
+  "pro.status.lifetime":
+    "Pro arriva con il tuo account come acquisto una tantum sul sito Liftsmith: Pro personale per la durata del servizio. Niente si rinnova. L’esportazione resta gratis.",
   "pro.perYear": "all’anno",
   "pro.perMonth": "al mese",
   "pro.startTrial": "Inizia la prova gratuita di {days} giorni · {plan}",
@@ -632,6 +677,15 @@ export const ja: Partial<Record<Key, Message>> = {
   "pro.locked": "{what}（Pro の機能）：Pro を見る",
   "pro.yearly": "年額",
   "pro.monthly": "月額",
+  "pro.lifetime": "買い切り",
+  "pro.perOnce": "一回",
+  "pro.buyLifetime": "購入 · {plan}",
+  "pro.lifetimeTerms":
+    "{price}の一回払い。Liftsmith の Pro 提供期間中の個人向け Pro（Coach プランではありません）。二重課金を避けるため、購入後は開いている定期購読を解約してください。",
+  "pro.lifetime.note":
+    "買い切りは、Liftsmith が Pro を提供している間の Pro です。サービスが終わってもワークアウトと無料エクスポートはあなたのものです。無料の記録機能に Pro は不要です。",
+  "pro.status.lifetime":
+    "Pro はこのアカウントに、Liftsmith サイトでの一回購入として付いています。サービス提供期間中の個人向け Pro で、更新はありません。エクスポートは無料のままです。",
   "pro.perYear": "／年",
   "pro.perMonth": "／月",
   "pro.startTrial": "{days}日間の無料お試しを開始 · {plan}",
@@ -751,6 +805,15 @@ export const pt: Partial<Record<Key, Message>> = {
   "pro.locked": "{what}, um recurso Pro: ver o Pro",
   "pro.yearly": "Anual",
   "pro.monthly": "Mensal",
+  "pro.lifetime": "Vitalício",
+  "pro.perOnce": "uma vez",
+  "pro.buyLifetime": "Comprar · {plan}",
+  "pro.lifetimeTerms":
+    "{price} uma vez. Pro pessoal enquanto o serviço Liftsmith existir — não é um plano Coach. Cancele qualquer assinatura aberta depois de comprar para não pagar duas vezes.",
+  "pro.lifetime.note":
+    "Vitalício significa Pro enquanto o Liftsmith oferecer Pro. Seus treinos e uma exportação grátis continuam seus se o serviço fechar. O diário grátis nunca precisa de Pro.",
+  "pro.status.lifetime":
+    "O Pro vem com a sua conta como compra única no site do Liftsmith: Pro pessoal enquanto o serviço existir. Nada se renova. A exportação continua grátis.",
   "pro.perYear": "por ano",
   "pro.perMonth": "por mês",
   "pro.startTrial": "Começar teste grátis de {days} dias · {plan}",
@@ -862,6 +925,15 @@ export const ko: Partial<Record<Key, Message>> = {
   "pro.locked": "{what}, Pro 기능: Pro 보기",
   "pro.yearly": "연간",
   "pro.monthly": "월간",
+  "pro.lifetime": "평생",
+  "pro.perOnce": "한 번",
+  "pro.buyLifetime": "구매 · {plan}",
+  "pro.lifetimeTerms":
+    "{price} 한 번. Liftsmith 서비스가 Pro를 제공하는 동안의 개인 Pro입니다(Coach 요금제 아님). 두 번 결제되지 않도록 구매 후 열려 있는 구독을 취소하세요.",
+  "pro.lifetime.note":
+    "평생은 Liftsmith가 Pro를 제공하는 동안의 Pro를 뜻합니다. 서비스가 끝나도 운동 기록과 무료 내보내기는 당신의 것입니다. 무료 기록에는 Pro가 필요 없습니다.",
+  "pro.status.lifetime":
+    "Pro는 Liftsmith 웹사이트에서 한 번 구매해 계정에 들어 있습니다. 서비스 기간 동안의 개인 Pro이며 갱신이 없습니다. 내보내기는 계속 무료입니다.",
   "pro.perYear": "1년",
   "pro.perMonth": "1개월",
   "pro.startTrial": "{days}일 무료 체험 시작 · {plan}",
@@ -975,6 +1047,15 @@ export const tr: Partial<Record<Key, Message>> = {
   "pro.locked": "{what}, bir Pro özelliği: Pro'ya bak",
   "pro.yearly": "Yıllık",
   "pro.monthly": "Aylık",
+  "pro.lifetime": "Ömür boyu",
+  "pro.perOnce": "bir kez",
+  "pro.buyLifetime": "Satın al · {plan}",
+  "pro.lifetimeTerms":
+    "{price} bir kez. Liftsmith hizmeti sürdükçe kişisel Pro — Coach planı değil. İki kez ödeme yapmamak için satın aldıktan sonra açık abonelikleri iptal edin.",
+  "pro.lifetime.note":
+    "Ömür boyu, Liftsmith Pro sunduğu sürece Pro demektir. Hizmet kapansa da antrenmanlarınız ve ücretsiz dışa aktarma sizin kalır. Ücretsiz kayıt hiç Pro gerektirmez.",
+  "pro.status.lifetime":
+    "Pro, Liftsmith sitesinden tek seferlik satın alma ile hesabınıza geldi: hizmet sürdükçe kişisel Pro. Yenilenmez. Dışa aktarma ücretsiz kalır.",
   "pro.perYear": "yıllık",
   "pro.perMonth": "aylık",
   "pro.startTrial": "{days} günlük ücretsiz denemeyi başlat · {plan}",
@@ -1091,6 +1172,15 @@ export const pl: Partial<Record<Key, Message>> = {
   "pro.locked": "{what}, funkcja Pro: zobacz Pro",
   "pro.yearly": "Rocznie",
   "pro.monthly": "Miesięcznie",
+  "pro.lifetime": "Dożywotni",
+  "pro.perOnce": "raz",
+  "pro.buyLifetime": "Kup · {plan}",
+  "pro.lifetimeTerms":
+    "{price} raz. Osobiste Pro na czas działania usługi Liftsmith — to nie plan Coach. Po zakupie anuluj otwarte subskrypcje, żeby nie płacić dwa razy.",
+  "pro.lifetime.note":
+    "Dożywotni oznacza Pro, dopóki Liftsmith oferuje Pro. Twoje treningi i darmowy eksport zostają twoje, nawet jeśli usługa się skończy. Darmowy dziennik nigdy nie wymaga Pro.",
+  "pro.status.lifetime":
+    "Pro jest w twoim koncie jako jednorazowy zakup na stronie Liftsmith: osobiste Pro na czas usługi. Nic się nie odnawia. Eksport zostaje darmowy.",
   "pro.perYear": "na rok",
   "pro.perMonth": "na miesiąc",
   "pro.startTrial": "Zacznij {days}-dniowy darmowy okres próbny · {plan}",
