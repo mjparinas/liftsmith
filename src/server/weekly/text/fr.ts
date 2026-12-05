@@ -1221,4 +1221,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Quand l’objectif de la semaine devient hors de portée, Aujourd’hui vous dit que la semaine prochaine peut encore la rattraper.",
   },
+  "mid-workout-adjust": {
+    title: "Les séries suivantes apprennent des précédentes",
+    intro: "Dans le même entraînement, les séries suivantes d’un exercice s’adaptent à comment se sont passées celles que tu viens d’enregistrer.",
+    points: [
+      "Rate de deux reps ou plus et le reste de cet exercice baisse d’un cran, avec les reps prévues de retour sur la carte.",
+      "Écrase une série de deux ou plus au poids prévu et la suivante garde ce poids avec une rep de plus.",
+      "Un court pourquoi reste sous la cible, pour voir pourquoi le poids ou les reps ont bougé.",
+      "Enregistrer la série reste un tap. Rien de nouveau pendant une série — les prochains chiffres sont prêts à la fin du repos.",
+    ],
+    dyk: "Si tu as déjà changé le poids toi-même et touché les reps, ce poids reste. Un gros raté allège quand même les séries suivantes.",
+  },
 };

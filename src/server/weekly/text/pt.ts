@@ -1215,4 +1215,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Quando a meta desta semana fica fora de alcance, Hoje avisa que a próxima semana ainda pode recuperá-la.",
   },
+  "mid-workout-adjust": {
+    title: "As séries seguintes aprendem com as anteriores",
+    intro: "No mesmo treino, as próximas séries de um exercício agora se adaptam ao que acabou de acontecer nas que você registrou.",
+    points: [
+      "Falhe por duas ou mais reps e o resto daquele exercício desce um degrau, com as reps planejadas de volta no cartão.",
+      "Esmague uma série por duas ou mais no peso planejado e a próxima mantém esse peso com mais uma rep.",
+      "Um porquê curto fica sob o alvo, para você ver por que o peso ou as reps mudaram.",
+      "Registrar série continua sendo um toque. Nada novo durante a série — os próximos números ficam prontos quando o descanso acaba.",
+    ],
+    dyk: "Se você já ajustou o peso e acertou as reps, esse peso fica. Um miss forte ainda alivia as séries seguintes.",
+  },
 };
