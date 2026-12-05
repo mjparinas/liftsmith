@@ -455,7 +455,7 @@ export const emails: Record<string, Words> = {
     intro: "Drobiazgi, dzięki którym aplikacja jest naprawdę twoja.",
     points: [
       "Wybierz inny język niż w telefonie: jest ich dziesięć.",
-      "Kilogramy lub funty, a każda siłownia może mieć własne jednostki dla swoich talerzy.",
+      "Kilogramy lub funty dla każdej siłowni i talerze bumperowe, jeśli je ma: wtedy wszystkie duże talerze mają tę samą wielkość.",
       "Codzienny cytat na ekranie Dziś można wyłączyć.",
       "Uruchom konfigurację ponownie z Ustawień, jeśli zmienił się twój cel, doświadczenie lub siłownia.",
       "Różnorodność ćwiczeń określa, jak często plan zmienia ćwiczenia.",

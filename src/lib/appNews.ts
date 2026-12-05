@@ -46,10 +46,14 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.53.1",
+    version: "0.54.0",
     day: "2026-12-07",
-    headline: "The heart rate line on the workout screen moves smoothly in real time",
-    changes: [{ id: "hrSmooth", kind: "better", icon: "heart" }],
+    headline:
+      "Bumper plates: tell Liftsmith your gym has them and every bar shows same-size plates in Olympic colours; and a heart rate line that moves smoothly in real time",
+    changes: [
+      { id: "bumperPlates", kind: "new", icon: "dumbbell" },
+      { id: "hrSmooth", kind: "better", icon: "heart" },
+    ],
   },
   {
     version: "0.53.0",

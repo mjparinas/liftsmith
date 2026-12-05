@@ -170,6 +170,10 @@ export const fr: FeaturesText = {
       name: "Calcul des disques",
       body: "Montre quels disques mettre de chaque côté, calculé avec les disques de votre salle, chaque taille dans sa couleur.",
     },
+    bumperPlates: {
+      name: "Disques bumper",
+      body: "Indiquez que votre salle a des disques bumper : sur la barre, dans le schéma des disques et sur la figure 3D, ils ont tous la même taille aux couleurs olympiques, plus épais quand ils sont plus lourds.",
+    },
     warmups: {
       name: "Séries d’échauffement",
       body: "Des séries de montée calculées pour chaque mouvement lourd, pour arriver prêt à votre charge de travail.",
