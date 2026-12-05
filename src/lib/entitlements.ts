@@ -11,6 +11,7 @@ import { hasPro } from "./billing";
 // Programs (Melvin, 2026-11-09): every fixed program (classic 5x5, novice 3x5, 5x5 plus arms,
 // ramping 5x5, tiered, training max waves, bodyweight skills) is free; the adaptive splits
 // (push/pull/legs, upper/lower) are Pro.
+// Official Plans shelf (2026-12-04): ~30 free starter plans; the rest of the ~200 catalogue is Pro (`planLibrary`).
 // Coaching (Melvin picked them, 2026-11-09): "why this weight", workout remix links, what to buy next and
 // machine settings are free; changing the plan mid-workout, the plateau detective and the goal-date
 // planner are Pro.
@@ -32,6 +33,7 @@ export const PRO_FEATURES = [
   "recoveryMap",
   "advancedStats",
   "adaptiveSplits",
+  "planLibrary",
   "replan",
   "plateauDetective",
   "goalPlanner",

@@ -11,6 +11,7 @@ import { LANDINGS } from "@/content/landings";
 import { articleFigures } from "./articleImages";
 import { BRAND } from "./brand";
 import { EXERCISE_BY_ID, EXERCISES } from "./exercises";
+import { OFFICIAL_BY_ID } from "./officialPlans";
 import { equipmentLabel, equipmentSlug, equipmentWithPages, exercisesFor, exercisesWith, MUSCLE_NAME, muscleSlug, TOOL_PAGES } from "./seo";
 import { isSiteLang } from "./siteLang";
 import { THIRTY_BY_SLUG, THIRTY_CHALLENGES } from "./thirtyDay";
@@ -59,6 +60,11 @@ export function ogFile(path: string): string {
   if (kind === "muscles") return `muscles/${a}.jpg`;
   // A program shares the card of its first main lift; the splits, which have none, the site's own.
   if (kind === "programs") return PROGRAM_FIGURE[a] ? `exercises/${PROGRAM_FIGURE[a]}.jpg` : "default.jpg";
+  // Official Plans share the card of the first lift on day 1 (catalogue in officialPlans/).
+  if (kind === "plans") {
+    const lift = OFFICIAL_BY_ID.get(a)?.days[0]?.items[0]?.exerciseId;
+    return lift && EXERCISE_BY_ID.has(lift) ? `exercises/${lift}.jpg` : "default.jpg";
+  }
   if (kind === "equipment") return `equipment/${a}.jpg`;
   if (kind === "challenges") return THIRTY_BY_SLUG.has(a) ? `challenges/${a}.jpg` : "default.jpg";
   if (kind === "blog" && a === "topic" && seg[2]) return `blog-topics/${seg[2]}.jpg`;

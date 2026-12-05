@@ -342,6 +342,12 @@ export const it: FeaturesText = {
       body: "Cerca le routine pubblicate da altri per obiettivo, parole e attrezzatura della tua palestra, salvane una con un tocco e valutala con le stelle. Pubblica la tua dal suo editor, con o senza il tuo nome, e avrà una sua pagina sul sito. Escono solo esercizi e serie, mai i tuoi carichi o le tue note.",
       note: "Per pubblicare servono un account e 18 anni. Chiunque può sfogliare.",
     },
+    "official-plans": {
+      name: "Libreria di piani ufficiali",
+      body: "Circa duecento allenamenti e programmi di più settimane Liftsmith da cercare, mettere tra i preferiti (restano in alto) e salvare. Ordinati per esperienza, obiettivo e preferenze. Uno scaffale gratis per iniziare; il resto è Pro.",
+      proPart: "Pro sblocca l’intero catalogo oltre i piani gratis.",
+      note: "I programmi fissi classici con la loro progressione restano gratis in Programmi classici.",
+    },
     "thirty-day": {
       name: "Sfide di 30 giorni",
       body: "Dodici sfide di 30 giorni, da squat, piegamenti e plank a trazioni e burpee, ognuna su tre livelli: un esercizio al giorno, un po’ di più ogni giorno, con un giorno di riposo ogni quattro. Oggi mostra il numero del giorno con un Fatto a un tocco, e un giorno saltato ti aspetta. Ogni sfida ha una pagina sul sito con un calendario da stampare.",

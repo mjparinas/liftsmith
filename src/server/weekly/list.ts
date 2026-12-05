@@ -223,6 +223,8 @@ export const WEEKLY: WeeklyEmail[] = [
   // New, 2026-12-04: later sets of the same exercise adapt from earlier ones this session
   // (docs/decisions/mid-workout-adjustment.md).
   L("mid-workout-adjust", "free", "workout", { fresh: "2026-12-04" }),
+  // New, 2026-12-05: Official Plans library (~200 plans, likes, For you ranking) (docs/decisions/official-plans.md).
+  L("official-plans", "both", "plans", { fresh: "2026-12-05" }),
 ];
 
 /** Pro's prices, as the emails say them (docs/decisions/money.md). */

@@ -45,6 +45,7 @@ export const APPLE_EULA = "https://www.apple.com/legal/internet-services/itunes/
 const FROM: Record<string, { feature?: Feature; back: Route }> = {
   programs: { feature: "adaptive", back: "programs" },
   splits: { feature: "adaptiveSplits", back: "programs" },
+  plans: { feature: "planLibrary", back: "plans" },
   today: { feature: "adaptive", back: "today" },
   recovery: { feature: "recoveryMap", back: "recovery" },
   twin: { feature: "healthReadiness", back: "recovery" },

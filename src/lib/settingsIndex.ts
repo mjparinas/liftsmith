@@ -50,6 +50,7 @@ export const SETTINGS_INDEX: SettingRef[] = [
   S("cmty.title", "community"),
   // Training
   S("settings.program", "training"),
+  S("opl.browse", "training", ["opl.introShort", "opl.title"]),
   S("settings.goal", "training"),
   S("settings.experience", "training"),
   S("train.adapt", "training"),

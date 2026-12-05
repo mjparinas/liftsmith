@@ -566,6 +566,16 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         added: "2026-11-19",
       },
       {
+        id: "official-plans",
+        name: "Official Plans library",
+        body: "About two hundred Liftsmith workouts and multi-week programs you can search, like (liked ones stay at the top) and save. Ranked for your experience, goal and preferences — for example glute-focused plans surface more often when that fits you. A free starter shelf; the rest is Pro.",
+        tier: "both",
+        pro: "planLibrary",
+        proPart: "Pro unlocks the full catalogue beyond the free starters.",
+        note: "Classic fixed programs with their own progression engines stay free under Classic programs.",
+        added: "2026-12-05",
+      },
+      {
         id: "thirty-day",
         name: "30-day challenges",
         body: "Twelve 30-day challenges, from squats, push-ups and planks to pull-ups and burpees, each at three levels: one move a day, a little more each day, with a rest day every fourth day. Today shows the day's number with a one-tap Done, and a missed day waits for you. Every challenge has a page on the website with a calendar to print.",
