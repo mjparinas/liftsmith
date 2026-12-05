@@ -207,8 +207,8 @@ export const pt: FeaturesText = {
     },
     "rest-timer": {
       name: "Timer de descanso na tela de bloqueio",
-      body: "Começa sozinho após cada série e faz a contagem regressiva na tela de bloqueio com a próxima série, as anilhas, a frequência cardíaca e os botões Registrar série e +30 s, que funcionam com o app fechado. Uma vibração leve 10 segundos antes do fim dá tempo de se posicionar, no celular e no relógio.",
-      note: "Android: uma notificação contínua, uma Live Update no Android 16 e a Now Bar da Samsung. iPhone: uma Live Activity na tela de bloqueio e na Dynamic Island. Web: uma notificação enquanto a página está aberta.",
+      body: "Começa sozinho após cada série e faz a contagem regressiva na tela de bloqueio com a próxima série, as anilhas, a frequência cardíaca e os botões Registrar série e +30 s, que funcionam com o app fechado. Concluir deixa um cartão curto de Treino concluído com tempo, séries e volume. Uma vibração leve 10 segundos antes do fim dá tempo de se posicionar, no celular e no relógio.",
+      note: "Android: uma notificação contínua, uma Live Update no Android 16 (progresso em um segmento por exercício) e a Now Bar da Samsung. iPhone: uma Live Activity na tela de bloqueio e na Dynamic Island, com Registrar série no lugar no iOS 17+. Web: uma notificação enquanto a página está aberta.",
     },
     plates: {
       name: "Cálculo de anilhas",

@@ -233,6 +233,9 @@ export const WEEKLY: WeeklyEmail[] = [
   L("ai-assistant", "pro", "connections", { fresh: "2026-12-05", shot: false }),
   // New, 2026-12-06: lifetime personal Pro on the website (docs/decisions/money.md "Lifetime Pro on the web").
   L("lifetime-pro", "pro", "pro", { fresh: "2026-12-06", shot: false }),
+  // New, 2026-12-05: richer lock-screen live workout (Workout done, in-place Log set, segmented progress)
+  // (docs/decisions/workout-screen.md). No picture: needs a phone lock screen / Live Activity capture.
+  L("lock-screen-live", "free", "settings/workout", { fresh: "2026-12-08", shot: false }),
 ];
 
 /** Pro's prices, as the emails say them (docs/decisions/money.md). */

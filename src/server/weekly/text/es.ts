@@ -1307,4 +1307,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Tu asistente también puede explicarte con más detalle una nota del entrenador o una semana de descarga, con tus propios números.",
   },
+  "lock-screen-live": {
+    title: "Tu entrenamiento sigue en la pantalla de bloqueo",
+    intro:
+      "La tarjeta en vivo de Android y la Live Activity de iPhone terminan mejor: Entrenamiento terminado se queda un momento, Registrar serie puede actuar sin abrir la app y la barra muestra cada ejercicio.",
+    points: [
+      "Tras Finalizar, la tarjeta de bloqueo muestra Entrenamiento terminado con tiempo, series, volumen y marcas nuevas unos minutos, y luego se quita sola. Descartar sigue quitándola al momento.",
+      "En iPhone (iOS 17+), Registrar serie y +30 s de la Live Activity actúan en el sitio: ya no tienen que abrir la app. Con la app cerrada, el toque se guarda y se registra al volver.",
+      "En Android 16 la barra se parte en un tramo por ejercicio, y la Live Activity de iPhone igual, para ver hasta dónde vas en cada levantamiento con el teléfono bloqueado.",
+      "Los mismos botones Registrar serie y +30 s siguen funcionando con la app cerrada, y la cuenta atrás de descanso sigue en la pantalla de bloqueo.",
+    ],
+    dyk: "Las actualizaciones solo de pulso de la Live Activity van espaciadas para que iOS no tire el resto del estado del entrenamiento.",
+  },
+
 };

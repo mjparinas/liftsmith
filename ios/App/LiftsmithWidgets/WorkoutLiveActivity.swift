@@ -7,7 +7,7 @@ import WidgetKit
 /// rate, and Log set / +30 s buttons. Android counterpart: WorkoutService.java's ongoing notification.
 struct WorkoutLiveActivity: Widget {
     var body: some WidgetConfiguration {
-        let base = ActivityConfiguration(for: WorkoutAttributes.self) { context in
+        ActivityConfiguration(for: WorkoutAttributes.self) { context in
             Group {
                 if let summary = context.state.summary {
                     SummaryView(summary: summary, done: context.state.done, total: context.state.total)
@@ -39,12 +39,12 @@ struct WorkoutLiveActivity: Widget {
                             Label("\(hr)", systemImage: "heart.fill")
                                 .font(.caption.monospacedDigit())
                                 .foregroundStyle(.red)
-                                .contentTransition(.numericText())
+                                .numericTransition()
                         }
                         Countdown(state: context.state)
                             .font(.title3.monospacedDigit().weight(.semibold))
                             .foregroundStyle(Brand.accent)
-                            .contentTransition(.numericText())
+                            .numericTransition()
                     }
                 }
                 DynamicIslandExpandedRegion(.bottom) {
@@ -66,18 +66,16 @@ struct WorkoutLiveActivity: Widget {
             } compactTrailing: {
                 Countdown(state: context.state, compact: true)
                     .monospacedDigit()
-                    .contentTransition(.numericText())
+                    .numericTransition()
                     .frame(maxWidth: 52)
             } minimal: {
                 CompactMark(state: context.state)
             }
             .widgetURL(URL(string: "liftsmith://open"))
         }
-        if #available(iOSApplicationExtension 18.0, *) {
-            // Apple Watch Smart Stack and StandBy: a small and medium layout of the same Live Activity.
-            return base.supplementalActivityFamilies([.small, .medium])
-        }
-        return base
+        // Smart Stack / StandBy (`supplementalActivityFamilies`) needs iOS 18 and a deployment high enough for the
+        // modifier's return type to match; the widget target stays on 16.2 so Live Activities still run on older phones.
+        // Recorded in workout-screen.md / open-items.
     }
 }
 
@@ -92,7 +90,7 @@ struct CompactMark: View {
             Image(systemName: "timer").foregroundStyle(Brand.accent)
         } else if let chip = state.chip, !chip.isEmpty {
             Text(chip).font(.caption2.monospacedDigit().weight(.semibold)).foregroundStyle(Brand.accent)
-                .contentTransition(.numericText())
+                .numericTransition()
         } else {
             Image(systemName: "dumbbell.fill").foregroundStyle(Brand.accent)
         }
@@ -235,7 +233,7 @@ struct LockScreenView: View {
                 }
                 Spacer()
                 Countdown(state: state).font(.title.monospacedDigit().bold()).foregroundStyle(Brand.accent)
-                    .contentTransition(.numericText())
+                    .numericTransition()
                     .multilineTextAlignment(.trailing).frame(maxWidth: 110, alignment: .trailing)
             }
             HStack {
@@ -243,7 +241,7 @@ struct LockScreenView: View {
                 Spacer()
                 if let hr = state.hr {
                     Label("\(hr)", systemImage: "heart.fill").font(.subheadline.monospacedDigit()).foregroundStyle(.red)
-                        .contentTransition(.numericText())
+                        .numericTransition()
                 }
             }
             if !state.plates.isEmpty {
@@ -273,7 +271,7 @@ struct SummaryView: View {
                     Text("\(min(done ?? total, total))/\(total)")
                         .font(.subheadline.monospacedDigit())
                         .foregroundStyle(Brand.muted)
-                        .contentTransition(.numericText())
+                        .numericTransition()
                 }
             }
             SummaryTiles(summary: summary)
@@ -294,10 +292,22 @@ struct SummaryTiles: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(tile.k).font(.caption2).foregroundStyle(Brand.muted)
                     Text(tile.v).font(.subheadline.monospacedDigit().weight(.semibold)).foregroundStyle(.white)
-                        .contentTransition(.numericText())
+                        .numericTransition()
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
+        }
+    }
+}
+
+private extension View {
+    /// `contentTransition(.numericText())` is iOS 17+; the widget target still deploys to 16.2.
+    @ViewBuilder
+    func numericTransition() -> some View {
+        if #available(iOSApplicationExtension 17.0, *) {
+            self.contentTransition(.numericText())
+        } else {
+            self
         }
     }
 }

@@ -1303,4 +1303,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Asystent może też dokładniej wyjaśnić notatkę trenera albo tydzień deloadu, na twoich własnych liczbach.",
   },
+  "lock-screen-live": {
+    title: "Twój trening zostaje na ekranie blokady",
+    intro:
+      "Karta na żywo Androida i Live Activity iPhone’a kończą się lepiej: Trening gotowy zostaje chwilę, Zapisz serię może działać bez otwierania aplikacji, a pasek pokazuje każde ćwiczenie.",
+    points: [
+      "Po Zakończ karta na ekranie blokady pokazuje Trening gotowy z czasem, seriami, objętością i nowymi rekordami przez kilka minut, potem znika. Odrzuć nadal zdejmuje ją od razu.",
+      "Na iPhonie (iOS 17+) Zapisz serię i +30 s z Live Activity działają na miejscu — nie muszą już otwierać aplikacji. Przy zamkniętej aplikacji stuknięcie zostaje i zapisuje się po powrocie.",
+      "Na Androidzie 16 pasek jest podzielony na jeden segment na ćwiczenie, a Live Activity iPhone’a też, więc widać, jak daleko jesteś w każdym ruchu przy zablokowanym telefonie.",
+      "Te same przyciski Zapisz serię i +30 s nadal działają przy zamkniętej aplikacji, a odliczanie przerwy zostaje na ekranie blokady.",
+    ],
+    dyk: "Aktualizacje tylko tętna Live Activity są rozłożone w czasie, żeby iOS nie odrzucał reszty stanu treningu.",
+  },
+
 };

@@ -46,6 +46,17 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.55.0",
+    day: "2026-12-08",
+    headline:
+      "A richer live workout on the lock screen: Workout done stays a moment after Finish, Log set on the iPhone Live Activity works without opening the app, and Android 16 cuts the progress bar into one segment per exercise",
+    changes: [
+      { id: "lockScreenDone", kind: "new", icon: "check", gate: "native" },
+      { id: "liveLogInPlace", kind: "better", icon: "dumbbell", gate: "native" },
+      { id: "liveSegBar", kind: "better", icon: "layers", gate: "native" },
+    ],
+  },
+  {
     version: "0.54.1",
     day: "2026-12-07",
     headline:

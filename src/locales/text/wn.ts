@@ -4,6 +4,15 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.lockScreenDone.title": "Workout done on the lock screen",
+  "wn.c.lockScreenDone.body":
+    "After Finish, the Android notification and the iPhone Live Activity show Workout done with your time, sets, volume and new bests for a few minutes, then clear themselves. Discard still takes the card down at once.",
+  "wn.c.liveLogInPlace.title": "Log set without opening the app",
+  "wn.c.liveLogInPlace.body":
+    "On iPhone, Log set and +30 s on the Live Activity now run in place (iOS 17+), so they no longer have to open the app. With the app closed the tap is still kept and logged when you come back.",
+  "wn.c.liveSegBar.title": "Progress by exercise on the lock screen",
+  "wn.c.liveSegBar.body":
+    "The live workout bar is cut into one segment per exercise on Android 16 and on the iPhone Live Activity, so you can see how far through each lift you are while the phone is locked.",
   "wn.c.bumperPlates.title": "Bumper plates",
   "wn.c.bumperPlates.body":
     "Turn on Bumper plates for your gym in Gyms and equipment, and the plates on the bar, in the plate graphic and the 3D figure, are all one size in Olympic colours, thicker as they get heavier.",
@@ -308,6 +317,15 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.lockScreenDone.title": "Entrenamiento terminado en la pantalla de bloqueo",
+  "wn.c.lockScreenDone.body":
+    "Tras Finalizar, la notificación de Android y la Live Activity de iPhone muestran Entrenamiento terminado con tu tiempo, series, volumen y marcas nuevas unos minutos, y luego se quitan solas. Descartar sigue quitando la tarjeta al momento.",
+  "wn.c.liveLogInPlace.title": "Registrar serie sin abrir la app",
+  "wn.c.liveLogInPlace.body":
+    "En iPhone, Registrar serie y +30 s de la Live Activity ahora actúan en el sitio (iOS 17+), sin abrir la app. Con la app cerrada, el toque se guarda y se registra al volver.",
+  "wn.c.liveSegBar.title": "Progreso por ejercicio en la pantalla de bloqueo",
+  "wn.c.liveSegBar.body":
+    "La barra del entrenamiento en vivo se parte en un tramo por ejercicio en Android 16 y en la Live Activity de iPhone, para ver hasta dónde vas en cada levantamiento con el teléfono bloqueado.",
   "wn.c.bumperPlates.title": "Discos bumper",
   "wn.c.bumperPlates.body":
     "Activa Discos bumper para tu gimnasio en Gimnasios y equipo, y los discos de la barra, en el dibujo de discos y en la figura 3D, tienen todos el mismo tamaño en colores olímpicos, más gruesos cuanto más pesan.",
@@ -622,6 +640,15 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.lockScreenDone.title": "Séance terminée sur l’écran de verrouillage",
+  "wn.c.lockScreenDone.body":
+    "Après Terminer, la notification Android et la Live Activity iPhone affichent Séance terminée avec votre temps, vos séries, le volume et les nouveaux records pendant quelques minutes, puis disparaissent. Jeter retire toujours la carte tout de suite.",
+  "wn.c.liveLogInPlace.title": "Valider une série sans ouvrir l’app",
+  "wn.c.liveLogInPlace.body":
+    "Sur iPhone, Valider la série et +30 s de la Live Activity agissent sur place (iOS 17+), sans ouvrir l’app. App fermée, le tap est gardé et enregistré à votre retour.",
+  "wn.c.liveSegBar.title": "Progression par exercice sur l’écran de verrouillage",
+  "wn.c.liveSegBar.body":
+    "La barre de séance en direct est découpée en un segment par exercice sur Android 16 et sur la Live Activity iPhone, pour voir où vous en êtes sur chaque mouvement téléphone verrouillé.",
   "wn.c.bumperPlates.title": "Disques bumper",
   "wn.c.bumperPlates.body":
     "Activez Disques bumper pour votre salle dans Salles et matériel : sur la barre, dans le schéma des disques et sur la figure 3D, les disques ont tous la même taille aux couleurs olympiques, plus épais quand ils sont plus lourds.",
@@ -940,6 +967,15 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.lockScreenDone.title": "Training fertig auf dem Sperrbildschirm",
+  "wn.c.lockScreenDone.body":
+    "Nach Beenden zeigen die Android-Benachrichtigung und die iPhone-Live-Activity Training fertig mit Zeit, Sätzen, Volumen und neuen Bestleistungen einige Minuten lang, dann verschwinden sie. Verwerfen nimmt die Karte weiterhin sofort weg.",
+  "wn.c.liveLogInPlace.title": "Satz eintragen ohne die App zu öffnen",
+  "wn.c.liveLogInPlace.body":
+    "Auf dem iPhone wirken Satz eintragen und +30 s der Live-Activity jetzt vor Ort (iOS 17+), ohne die App zu öffnen. Bei geschlossener App bleibt der Tipp gespeichert und wird beim Öffnen eingetragen.",
+  "wn.c.liveSegBar.title": "Fortschritt je Übung auf dem Sperrbildschirm",
+  "wn.c.liveSegBar.body":
+    "Der Live-Trainingsbalken ist auf Android 16 und der iPhone-Live-Activity in ein Segment je Übung geteilt, damit du mit gesperrtem Telefon siehst, wie weit du in jeder Übung bist.",
   "wn.c.bumperPlates.title": "Bumper Plates",
   "wn.c.bumperPlates.body":
     "Schalte Bumper Plates für dein Studio unter Studios und Ausrüstung ein: Die Scheiben auf der Stange, in der Scheibengrafik und an der 3D-Figur sind dann alle gleich groß in olympischen Farben und werden mit dem Gewicht dicker.",
@@ -1253,6 +1289,15 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.lockScreenDone.title": "Allenamento finito sulla schermata di blocco",
+  "wn.c.lockScreenDone.body":
+    "Dopo Fine, la notifica Android e la Live Activity iPhone mostrano Allenamento finito con tempo, serie, volume e nuovi record per alcuni minuti, poi spariscono da sole. Scarta toglie ancora subito la scheda.",
+  "wn.c.liveLogInPlace.title": "Registra la serie senza aprire l’app",
+  "wn.c.liveLogInPlace.body":
+    "Su iPhone, Registra serie e +30 s della Live Activity agiscono sul posto (iOS 17+), senza aprire l’app. Con l’app chiusa il tocco resta salvato e si registra al rientro.",
+  "wn.c.liveSegBar.title": "Progresso per esercizio sulla schermata di blocco",
+  "wn.c.liveSegBar.body":
+    "La barra dell’allenamento live è divisa in un segmento per esercizio su Android 16 e sulla Live Activity iPhone, così vedi a che punto sei di ogni alzata a telefono bloccato.",
   "wn.c.bumperPlates.title": "Dischi bumper",
   "wn.c.bumperPlates.body":
     "Attiva Dischi bumper per la tua palestra in Palestre e attrezzatura: sul bilanciere, nel disegno dei dischi e nella figura 3D i dischi hanno tutti la stessa misura nei colori olimpici, più spessi quando pesano di più.",
@@ -1566,6 +1611,15 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.lockScreenDone.title": "ロック画面に「ワークアウト完了」",
+  "wn.c.lockScreenDone.body":
+    "終了のあと、Androidの通知とiPhoneのライブアクティビティが時間・セット・ボリューム・新しい自己ベスト付きで「ワークアウト完了」を数分表示し、その後自分で消えます。破棄はこれまでどおりすぐ消えます。",
+  "wn.c.liveLogInPlace.title": "アプリを開かずにセットを記録",
+  "wn.c.liveLogInPlace.body":
+    "iPhoneでは、ライブアクティビティのセット記録と+30秒がその場で動きます（iOS 17+）。アプリを閉じたままのタップも保存され、戻ったときに記録されます。",
+  "wn.c.liveSegBar.title": "ロック画面で種目ごとの進み具合",
+  "wn.c.liveSegBar.body":
+    "ライブワークアウトのバーは、Android 16とiPhoneのライブアクティビティで種目ごとに区切られ、ロック中でも各リフトの進みが見えます。",
   "wn.c.bumperPlates.title": "バンパープレート",
   "wn.c.bumperPlates.body":
     "ジムと器具でジムのバンパープレートをオンにすると、バー、プレート図、3Dフィギュアのプレートがすべて同じ大きさのオリンピックカラーになり、重いほど厚く表示されます。",
@@ -1867,6 +1921,15 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.lockScreenDone.title": "Treino concluído na tela de bloqueio",
+  "wn.c.lockScreenDone.body":
+    "Depois de Concluir, a notificação do Android e a Live Activity do iPhone mostram Treino concluído com tempo, séries, volume e novos recordes por alguns minutos e depois saem sozinhas. Descartar ainda tira o cartão na hora.",
+  "wn.c.liveLogInPlace.title": "Registrar série sem abrir o app",
+  "wn.c.liveLogInPlace.body":
+    "No iPhone, Registrar série e +30 s da Live Activity agora atuam no lugar (iOS 17+), sem abrir o app. Com o app fechado, o toque fica guardado e é registrado ao voltar.",
+  "wn.c.liveSegBar.title": "Progresso por exercício na tela de bloqueio",
+  "wn.c.liveSegBar.body":
+    "A barra do treino ao vivo é dividida em um segmento por exercício no Android 16 e na Live Activity do iPhone, para ver até onde você está em cada levantamento com o telefone bloqueado.",
   "wn.c.bumperPlates.title": "Anilhas bumper",
   "wn.c.bumperPlates.body":
     "Ative Anilhas bumper para a sua academia em Academias e equipamentos: na barra, no desenho das anilhas e na figura 3D, as anilhas ficam todas do mesmo tamanho nas cores olímpicas, mais grossas conforme o peso.",
@@ -2174,6 +2237,15 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.lockScreenDone.title": "잠금 화면에 운동 완료",
+  "wn.c.lockScreenDone.body":
+    "끝내기 후 Android 알림과 iPhone 라이브 액티비티가 시간·세트·볼륨·새 최고기록과 함께 운동 완료를 몇 분 보여 준 뒤 스스로 사라집니다. 버리기는 여전히 바로 치웁니다.",
+  "wn.c.liveLogInPlace.title": "앱을 열지 않고 세트 기록",
+  "wn.c.liveLogInPlace.body":
+    "iPhone에서 라이브 액티비티의 세트 기록과 +30초가 이제 그 자리에서 동작합니다(iOS 17+). 앱이 닫혀 있어도 탭은 저장됐다가 돌아올 때 기록됩니다.",
+  "wn.c.liveSegBar.title": "잠금 화면에서 운동별 진행",
+  "wn.c.liveSegBar.body":
+    "라이브 운동 바가 Android 16과 iPhone 라이브 액티비티에서 운동마다 한 구간으로 나뉘어, 잠긴 전화에서도 각 리프트가 어디까지인지 보입니다.",
   "wn.c.bumperPlates.title": "범퍼 플레이트",
   "wn.c.bumperPlates.body":
     "헬스장 및 장비에서 범퍼 플레이트를 켜면 바, 원판 그림, 3D 모델의 원판이 모두 같은 크기의 올림픽 색상으로 보이고, 무거울수록 두꺼워져요.",
@@ -2464,6 +2536,15 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.lockScreenDone.title": "Trening gotowy na ekranie blokady",
+  "wn.c.lockScreenDone.body":
+    "Po Zakończ powiadomienie Androida i Live Activity iPhone’a pokazują Trening gotowy z czasem, seriami, objętością i nowymi rekordami przez kilka minut, a potem same znikają. Odrzuć nadal zdejmuje kartę od razu.",
+  "wn.c.liveLogInPlace.title": "Zapisz serię bez otwierania aplikacji",
+  "wn.c.liveLogInPlace.body":
+    "Na iPhonie Zapisz serię i +30 s z Live Activity działają na miejscu (iOS 17+), bez otwierania aplikacji. Przy zamkniętej aplikacji stuknięcie zostaje i zapisuje się po powrocie.",
+  "wn.c.liveSegBar.title": "Postęp ćwiczeń na ekranie blokady",
+  "wn.c.liveSegBar.body":
+    "Pasek treningu na żywo jest podzielony na jeden segment na ćwiczenie na Androidzie 16 i Live Activity iPhone’a, więc widać, jak daleko jesteś w każdym ruchu przy zablokowanym telefonie.",
   "wn.c.bumperPlates.title": "Talerze bumperowe",
   "wn.c.bumperPlates.body":
     "Włącz Talerze bumperowe dla swojej siłowni w Siłownie i sprzęt, a talerze na sztandze, na rysunku i na figurze 3D będą tej samej wielkości w kolorach olimpijskich, grubsze, im więcej ważą.",
@@ -2770,6 +2851,15 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.lockScreenDone.title": "Kilit ekranında antrenman bitti",
+  "wn.c.lockScreenDone.body":
+    "Bitir’den sonra Android bildirimi ve iPhone Canlı Etkinlik, süre, set, hacim ve yeni rekorlarla Antrenman bitti’yi birkaç dakika gösterir, sonra kendiliğinden kalkar. At atmayı hâlâ hemen kaldırır.",
+  "wn.c.liveLogInPlace.title": "Uygulamayı açmadan set kaydet",
+  "wn.c.liveLogInPlace.body":
+    "iPhone’da Canlı Etkinlik’teki Seti kaydet ve +30 sn artık yerinde çalışır (iOS 17+), uygulamayı açmaz. Uygulama kapalıyken dokunuş saklanır ve geri dönünce kaydedilir.",
+  "wn.c.liveSegBar.title": "Kilit ekranında harekete göre ilerleme",
+  "wn.c.liveSegBar.body":
+    "Canlı antrenman çubuğu Android 16 ve iPhone Canlı Etkinlik’te hareket başına bir dilime bölünür; telefon kilitliyken her kaldırmada nerede olduğunuzu görürsünüz.",
   "wn.c.bumperPlates.title": "Bumper plakalar",
   "wn.c.bumperPlates.body":
     "Salonlar ve ekipman bölümünde salonun için Bumper plakaları aç; çubuktaki, plaka çizimindeki ve 3D figürdeki plakaların hepsi olimpik renklerde aynı boyda olur, ağırlaştıkça kalınlaşır.",

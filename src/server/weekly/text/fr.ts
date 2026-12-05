@@ -1314,4 +1314,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Votre assistant peut aussi vous expliquer plus en détail une note du coach ou une semaine de décharge, avec vos propres chiffres.",
   },
+  "lock-screen-live": {
+    title: "Votre séance reste sur l’écran verrouillé",
+    intro:
+      "La carte live Android et la Live Activity iPhone finissent mieux : Séance terminée reste un instant, Valider la série peut agir sans ouvrir l’app, et la barre montre chaque exercice.",
+    points: [
+      "Après Terminer, la carte d’écran verrouillé montre Séance terminée avec le temps, les séries, le volume et les nouveaux records pendant quelques minutes, puis disparaît. Jeter la retire toujours tout de suite.",
+      "Sur iPhone (iOS 17+), Valider la série et +30 s de la Live Activity agissent sur place — ils n’ouvrent plus l’app. App fermée, le tap est gardé et enregistré à votre retour.",
+      "Sur Android 16 la barre est découpée en un segment par exercice, et la Live Activity iPhone aussi, pour voir où vous en êtes sur chaque mouvement téléphone verrouillé.",
+      "Les mêmes boutons Valider la série et +30 s marchent toujours appli fermée, et le décompte de repos reste sur l’écran verrouillé.",
+    ],
+    dyk: "Les mises à jour de pouls seules de la Live Activity sont espacées pour qu’iOS ne perde pas le reste de l’état de séance.",
+  },
+
 };
