@@ -117,10 +117,11 @@ export function checkClientDoc(raw: unknown, clientId: string): ClientDoc | stri
     return "The assistant's metadata needs redirect_uris (HTTPS, or HTTP to localhost).";
   // Public clients only: a client that wants to sign its requests (private_key_jwt) isn't something we check.
   if (d.token_endpoint_auth_method !== undefined && d.token_endpoint_auth_method !== "none")
-    return "Only public clients (token_endpoint_auth_method \"none\") can connect.";
+    return 'Only public clients (token_endpoint_auth_method "none") can connect.';
   if (Array.isArray(d.grant_types) && !d.grant_types.includes("authorization_code"))
     return "The assistant's metadata doesn't allow the authorization_code grant.";
-  if (Array.isArray(d.response_types) && !d.response_types.includes("code")) return "The assistant's metadata doesn't allow response type code.";
+  if (Array.isArray(d.response_types) && !d.response_types.includes("code"))
+    return "The assistant's metadata doesn't allow response type code.";
   return { clientId, name: cleanName(d.client_name, new URL(clientId).hostname), redirectUris: uris as string[] };
 }
 
