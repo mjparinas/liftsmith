@@ -182,7 +182,9 @@ final class WatchModel: NSObject, ObservableObject {
         if let p = parsed, let current = state, p.at > 0, p.at < current.at { return }
         if live, let p = parsed { clock.heard(sentAt: p.at, now: Self.ms()) }
         let next = parsed?.shifted(by: clock.offset)
-        if let pr = next?.pr, celebrate(pr, vibrate: next?.vibrate ?? true, seconds: WatchMoment.prSeconds) {}
+        if let pr = next?.pr {
+            celebrate(pr, vibrate: next?.vibrate ?? true, seconds: WatchMoment.prSeconds)
+        }
         guard next != state else { return }
         // A run here owns the screen and the workout session; the phone's own workout waits until it's finished.
         if run != nil {
