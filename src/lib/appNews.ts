@@ -49,9 +49,10 @@ export const RELEASES: readonly AppRelease[] = [
     version: "0.48.0",
     day: "2026-12-04",
     headline:
-      "Keep it simple hides XP, quests and seasons from Today and Done without losing progress; Just 1 lift on the streak reminder; Awards is easier to scan; and the 3D figure's view buttons and grips are fixed",
+      "Keep it simple hides XP, quests and seasons from Today and Done without losing progress; later sets adapt mid-workout; Just 1 lift on the streak reminder; Awards is easier to scan; and the 3D figure's view buttons and grips are fixed",
     changes: [
       { id: "keepItSimple", kind: "new", icon: "settings" },
+      { id: "midWorkoutAdjust", kind: "new", icon: "sparkle" },
       { id: "oneLiftNotif", kind: "new", icon: "bell", gate: "native" },
       { id: "awardsUsability", kind: "better", icon: "trophy", unlock: "awards" },
       { id: "demoViews", kind: "fixed", icon: "compass" },

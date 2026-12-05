@@ -1225,4 +1225,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Amici resta una scelta a parte: esci da Amici o silenzia qualcuno se vuoi meno competizione sociale.",
   },
+  "mid-workout-adjust": {
+    title: "Le serie successive imparano dalle precedenti",
+    intro: "Nello stesso allenamento, le serie successive di un esercizio si adeguano a come sono andate quelle che hai appena registrato.",
+    points: [
+      "Se manchi di due o più ripetizioni, il resto di quell’esercizio scende di uno scatto e le rip. previste tornano sulla scheda.",
+      "Se schiacci una serie di due o più al peso previsto, la successiva tiene quel peso con una rip. in più.",
+      "Un breve perché resta sotto il target, così vedi perché peso o rip. sono cambiati.",
+      "Registra serie resta un tap. Niente di nuovo durante una serie: i numeri successivi sono pronti a fine recupero.",
+    ],
+    dyk: "Se hai già spostato il peso da solo e hai chiuso le rip., quel peso resta. Un mancato duro alleggerisce comunque le serie successive.",
+  },
 };

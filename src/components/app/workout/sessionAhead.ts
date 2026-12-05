@@ -52,7 +52,15 @@ export function sessionFields(a: Active, events: readonly AppEvent[], unit: Unit
  * tap, the second after two, and so on, ending with "All sets logged" after the last planned set. Worked out on a
  * copy with the same code as Log set (`afterLog`), so the app logs exactly these sets when it replays the taps.
  */
-export function aheadSteps(a: Active, events: readonly AppEvent[], unit: Unit, gym: Gym, autoRest: boolean, max = AHEAD_MAX): AheadStep[] {
+export function aheadSteps(
+  a: Active,
+  events: readonly AppEvent[],
+  unit: Unit,
+  gym: Gym,
+  autoRest: boolean,
+  max = AHEAD_MAX,
+  profile?: Pick<Profile, "goal" | "training">,
+): AheadStep[] {
   const steps: AheadStep[] = [];
   let cur = a;
   // Only what the steps read: this workout's sets (the counts) and other workouts' cardio distances (the starting
@@ -61,7 +69,7 @@ export function aheadSteps(a: Active, events: readonly AppEvent[], unit: Unit, g
   let evs = events.filter((e) => e.type === "set" && (e.sessionId === a.sessionId || e.distanceM !== undefined));
   const now = Date.now();
   for (let k = 0; k < max; k++) {
-    const r = afterLog(cur, evs, autoRest, now, () => `ahead-${k}`);
+    const r = afterLog(cur, evs, autoRest, now, () => `ahead-${k}`, gym, profile);
     if (!r) break;
     evs = [...evs, ...r.evs];
     cur = r.next;
@@ -117,6 +125,6 @@ export function takenStep(
     title: a.restUntil && a.restUntil > now ? t("workout.restTitle", { name }) : name,
     why: t("why.taken", { name: exercise(item.exerciseId).name }),
     adj: watchAdj(next, events, profile.unit, gym),
-    ahead: aheadSteps(next, events, profile.unit, gym, autoRest),
+    ahead: aheadSteps(next, events, profile.unit, gym, autoRest, AHEAD_MAX, profile),
   };
 }

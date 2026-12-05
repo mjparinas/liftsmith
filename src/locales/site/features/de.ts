@@ -93,6 +93,10 @@ export const de: FeaturesText = {
       body: "Wählt Übungen, die dein Studio hergibt und für die deine Muskeln bereit sind, und legt jedes Gewicht und jede Wiederholung anhand deiner letzten Trainings fest.",
       proPart: "Ohne Pro bekommst du ein adaptives Training pro Woche neben deinem kostenlosen Programm; Pro plant jeden Tag.",
     },
+    "mid-workout-adjust": {
+      name: 'Sätze, die sich mitten im Training anpassen',
+      body: 'Spätere Sätze derselben Übung — und die nächste — passen sich daran an, wie diese Einheit läuft: eine Stufe leichter nach einem klaren Verfehlen oder hartem Effort, eine Wdh. oder mehr Gewicht wenn noch Luft war, immer mit kurzem Warum unter dem Ziel. Kein Extra-Tipp während eines Satzes.',
+    },
     "auto-supersets": {
       name: "Automatische Supersätze",
       body: "Schalte Supersätze ein und der adaptive Plan verbindet Übungen ohne gemeinsame Muskeln, etwa Drücken und Rudern, mit kürzerer Pause nach jeder Runde, damit mehr in deine Zeit passt. Schwere Kniebeugen und Kreuzheben bleiben einzeln, und Aufwärmsätze kannst du auch ausschalten.",

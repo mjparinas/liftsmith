@@ -135,6 +135,10 @@ export const tr: FeaturesText = {
       body: "Salonunda yapılabilen ve kaslarının hazır olduğu egzersizleri seçer, sonra her ağırlığı ve tekrarı son antrenmanlarına göre belirler.",
       proPart: "Ücretsiz kullanıcılar ücretsiz programlarının yanında haftada bir uyarlanmış antrenman alır; Pro her günü planlar.",
     },
+    "mid-workout-adjust": {
+      name: 'Antrenman ortasında uyum sağlayan setler',
+      body: 'Aynı hareketin sonraki setleri — ve sonraki hareket — bu seansın nasıl gittiğine göre ayarlanır: sert bir kaçırma veya zor efor sonrası bir kademe daha hafif, güç kaldıysa bir tekrar veya daha ağır, hedefin altında her zaman kısa bir neden. Set sırasında ekstra dokunuş yok.',
+    },
     "auto-supersets": {
       name: "Otomatik süper setler",
       body: "Süper setleri aç, uyarlanabilir plan aynı kasları çalıştırmayan egzersizleri, örneğin bir press ve bir row'u eşleştirsin ve her turdan sonra daha kısa dinlenme versin, böylece süreye daha fazlası sığsın. Ağır squat ve deadlift'ler tek başına kalır, ısınma setlerini de kapatabilirsin.",

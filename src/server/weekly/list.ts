@@ -216,6 +216,9 @@ export const WEEKLY: WeeklyEmail[] = [
   L("earn-week-back", "free", "achievements", { fresh: "2026-11-29" }),
   // New, 2026-12-04: Keep it simple hides game chrome, keeps earning (docs/decisions/engagement-and-juice.md).
   L("keep-it-simple", "free", "settings/look", { fresh: "2026-12-04", shot: false }),
+  // New, 2026-12-04: later sets of the same exercise adapt from earlier ones this session
+  // (docs/decisions/mid-workout-adjustment.md).
+  L("mid-workout-adjust", "free", "workout", { fresh: "2026-12-04" }),
 ];
 
 /** Pro's prices, as the emails say them (docs/decisions/money.md). */
