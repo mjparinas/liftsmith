@@ -79,6 +79,7 @@ import { Injuries } from "./Injuries";
 import { Library } from "./Library";
 import { LogoEgg } from "./LogoEgg";
 import { LogPast } from "./LogPast";
+import { OfficialPlans } from "./OfficialPlans";
 import { Onboarding } from "./Onboarding";
 import { Photos } from "./Photos";
 import { Pro } from "./Pro";
@@ -558,6 +559,7 @@ export function App() {
     community: <Community key={arg ?? ""} arg={arg} />,
     season: <SeasonScreen />,
     library: <Library key={arg ?? ""} arg={arg} />,
+    plans: <OfficialPlans key={arg ?? ""} arg={arg} />,
     teamsession: <TeamSession key={arg ?? ""} arg={arg} />,
     challenge: <ThirtyDayScreen key={arg ?? ""} arg={arg} />,
   };

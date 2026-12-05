@@ -1272,4 +1272,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "El ajuste por edad del Forge Score está en la misma tarjeta: actívalo cuando tu año de nacimiento esté en Tus datos.",
   },
+  "official-plans": {
+    title: "Doscientos planes, ordenados para ti",
+    intro: "Explora entrenamientos y programas de varias semanas de Liftsmith. Marca con Me gusta los que quieras: se quedan arriba.",
+    points: [
+      "Abre Ajustes › Programa › Ver planes, o Programas › Planes de Liftsmith.",
+      "Busca con palabras como PPL, glúteos o cuerpo completo. Ordena Para ti, Populares o Nuevos, y activa Cabe en mi gimnasio.",
+      "Cada tarjeta dice para quién es. Toca la estrella para marcarlo; los marcados se quedan arriba.",
+      "Hay una estantería gratis para todos. Pro abre el resto del catálogo.",
+    ],
+    dyk: "Para ti ordena suavemente según tu experiencia, objetivo y preferencias — por ejemplo planes de glúteos cuando encajan contigo.",
+  },
 };

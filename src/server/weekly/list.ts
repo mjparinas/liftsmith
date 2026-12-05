@@ -226,6 +226,8 @@ export const WEEKLY: WeeklyEmail[] = [
   // New, 2026-12-04: Forge Score on Progress — relative strength number, Bring up row, share
   // (docs/decisions/stats-and-recovery-map.md "Forge Score").
   L("forge-score", "free", "stats", { fresh: "2026-12-04", shot: false }),
+  // New, 2026-12-05: Official Plans library (~200 plans, likes, For you ranking) (docs/decisions/official-plans.md).
+  L("official-plans", "both", "plans", { fresh: "2026-12-05" }),
 ];
 
 /** Pro's prices, as the emails say them (docs/decisions/money.md). */

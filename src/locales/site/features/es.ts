@@ -346,6 +346,12 @@ export const es: FeaturesText = {
       body: "Busca rutinas que otros publicaron por objetivo, palabras y lo que tiene tu gimnasio, guarda una con un toque y puntúala con estrellas. Publica la tuya desde su editor, con o sin tu nombre, y tendrá su propia página en la web. Solo salen los ejercicios y las series, nunca tus pesos ni tus notas.",
       note: "Para publicar necesitas una cuenta y tener 18 años. Cualquiera puede explorar.",
     },
+    "official-plans": {
+      name: "Biblioteca de planes oficiales",
+      body: "Unos doscientos entrenamientos y programas de varias semanas de Liftsmith: búscalos, márcalos con Me gusta (se quedan arriba) y guárdalos. Ordenados según tu experiencia, objetivo y preferencias. Una estantería gratis para empezar; el resto es Pro.",
+      proPart: "Pro abre el catálogo completo más allá de los planes gratis.",
+      note: "Los programas fijos clásicos con su propia progresión siguen siendo gratis en Programas clásicos.",
+    },
     "thirty-day": {
       name: "Retos de 30 días",
       body: "Doce retos de 30 días, de sentadillas, flexiones y plancha a dominadas y burpees, cada uno en tres niveles: un ejercicio al día, un poco más cada día, con un día de descanso cada cuatro. Hoy muestra la cifra del día con un Hecho de un toque, y un día perdido te espera. Cada reto tiene una página en la web con un calendario para imprimir.",

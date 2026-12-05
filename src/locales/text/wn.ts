@@ -39,6 +39,9 @@ export const en = {
   "wn.c.demoGrips.title": "Grips in the 3D figure",
   "wn.c.demoGrips.body":
     "Dumbbells and kettlebells in the how-to figure now sit the way you hold them: palms in on rows and hammer curls, overhand on rear delt flys, thumbs up on T raises. The machine lying leg curl and the band chest press show the right setup.",
+  "wn.c.officialPlans.title": "Official Plans library",
+  "wn.c.officialPlans.body":
+    "Browse about two hundred ready-made workouts and multi-week programs from Liftsmith. Search, sort For you, Popular or New, like favourites so they stay on top, and see who each plan is best for. A free starter shelf is open to everyone; Pro unlocks the rest.",
   "wn.c.chatGifs.title": "GIFs in chat",
   "wn.c.chatGifs.body":
     "Send a Giphy GIF in coach chat or club chat. Search or pick a trending one; only G and PG show up. Anyone in the thread can send.",
@@ -326,6 +329,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "Agarres en la figura 3D",
   "wn.c.demoGrips.body":
     "Las mancuernas y pesas rusas de la figura ahora se ven como las sujetas: palmas hacia dentro en remos y curls martillo, agarre prono en aperturas posteriores, pulgares arriba en elevaciones en T. El curl femoral tumbado en máquina y el press de pecho con banda muestran la posición correcta.",
+  "wn.c.officialPlans.title": "Biblioteca de planes oficiales",
+  "wn.c.officialPlans.body":
+    "Explora unos doscientos entrenamientos y programas de varias semanas de Liftsmith. Busca, ordena Para ti, Populares o Nuevos, marca favoritos para que se queden arriba y mira para quién es cada plan. Una estantería inicial es gratis; Pro desbloquea el resto.",
   "wn.c.chatGifs.title": "GIFs en el chat",
   "wn.c.chatGifs.body":
     "Envía un GIF de Giphy en el chat con el entrenador o en el del club. Busca o elige uno en tendencia; solo aparecen G y PG. Cualquiera en el hilo puede enviar.",
@@ -622,6 +628,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "Prises de la figure 3D",
   "wn.c.demoGrips.body":
     "Les haltères et kettlebells de la figure sont maintenant tenus comme vous les tenez : paumes vers l'intérieur pour les rowings et curls marteau, prise en pronation pour les oiseaux, pouces vers le haut pour les élévations en T. Le leg curl allongé à la machine et le développé couché à l'élastique montrent la bonne installation.",
+  "wn.c.officialPlans.title": "Bibliothèque de programmes officiels",
+  "wn.c.officialPlans.body":
+    "Parcourez environ deux cents séances et programmes sur plusieurs semaines de Liftsmith. Cherchez, triez Pour vous, Populaires ou Nouveaux, aimez vos favoris pour les garder en haut, et voyez à qui chaque plan convient. Une étagère de démarrage est gratuite ; Pro débloque le reste.",
   "wn.c.chatGifs.title": "GIF dans le chat",
   "wn.c.chatGifs.body":
     "Envoyez un GIF Giphy dans le chat coach ou le chat du club. Cherchez ou choisissez un GIF tendance ; seuls G et PG apparaissent. Toute personne du fil peut en envoyer.",
@@ -922,6 +931,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "Griffe der 3D-Figur",
   "wn.c.demoGrips.body":
     "Kurzhanteln und Kettlebells in der Figur liegen jetzt so in der Hand wie bei dir: Handflächen nach innen bei Rudern und Hammercurls, Obergriff bei Reverse Flys, Daumen nach oben bei T-Raises. Beinbeuger liegend an der Maschine und Bankdrücken mit Band zeigen den richtigen Aufbau.",
+  "wn.c.officialPlans.title": "Offizielle Pläne",
+  "wn.c.officialPlans.body":
+    "Durchstöbere etwa zweihundert fertige Workouts und Mehrwochenprogramme von Liftsmith. Suche, sortiere Für dich, Beliebt oder Neu, like Favoriten, damit sie oben bleiben, und sieh, für wen jeder Plan passt. Ein Starter-Regal ist gratis; Pro schaltet den Rest frei.",
   "wn.c.chatGifs.title": "GIFs im Chat",
   "wn.c.chatGifs.body":
     "Sende ein Giphy-GIF im Coach-Chat oder Club-Chat. Suche oder wähle ein Trend-GIF; nur G und PG erscheinen. Jeder im Thread kann senden.",
@@ -1216,6 +1228,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "Prese della figura 3D",
   "wn.c.demoGrips.body":
     "Manubri e kettlebell nella figura ora sono impugnati come li tieni tu: palmi verso l'interno nei rematori e negli hammer curl, presa prona nelle alzate posteriori, pollici in su nelle T raise. Il leg curl sdraiato alla macchina e la distensione al petto con elastico mostrano la posizione giusta.",
+  "wn.c.officialPlans.title": "Libreria di piani ufficiali",
+  "wn.c.officialPlans.body":
+    "Sfoglia circa duecento allenamenti e programmi di più settimane di Liftsmith. Cerca, ordina Per te, Popolari o Nuovi, metti Mi piace ai preferiti così restano in alto e vedi a chi si adatta ogni piano. Uno scaffale iniziale è gratis; Pro sblocca il resto.",
   "wn.c.chatGifs.title": "GIF in chat",
   "wn.c.chatGifs.body":
     "Invia una GIF di Giphy nella chat con il coach o del club. Cerca o scegli una di tendenza; compaiono solo G e PG. Chiunque nel thread può inviare.",
@@ -1511,6 +1526,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "3Dフィギュアの握り方",
   "wn.c.demoGrips.body":
     "フィギュアのダンベルとケトルベルが実際の握り方どおりになりました。ロウとハンマーカールは手のひらを内向き、リアデルトフライは順手、Tレイズは親指を上に。マシンのライイングレッグカールとバンドチェストプレスも正しいセットアップで表示されます。",
+  "wn.c.officialPlans.title": "公式プランライブラリ",
+  "wn.c.officialPlans.body":
+    "Liftsmithのワークアウトと複数週プログラムを約200件。検索、あなた向け／人気／新着で並べ替え、いいねで上に固定、対象者も表示。無料のスターター棚があり、Proで残りが開きます。",
   "wn.c.chatGifs.title": "チャットのGIF",
   "wn.c.chatGifs.body":
     "コーチチャットやクラブチャットでGiphyのGIFを送れます。検索するかトレンドから選べます。表示はGとPGのみ。スレッドにいる人なら誰でも送れます。",
@@ -1794,6 +1812,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "Pegadas da figura 3D",
   "wn.c.demoGrips.body":
     "Halteres e kettlebells na figura agora ficam do jeito que você segura: palmas para dentro nas remadas e roscas martelo, pegada pronada no crucifixo inverso, polegares para cima na elevação em T. A mesa flexora na máquina e o supino com elástico mostram a posição certa.",
+  "wn.c.officialPlans.title": "Biblioteca de planos oficiais",
+  "wn.c.officialPlans.body":
+    "Explore cerca de duzentos treinos e programas de várias semanas do Liftsmith. Pesquise, ordene Para você, Populares ou Novos, curta favoritos para ficarem no topo e veja para quem cada plano serve. Uma prateleira inicial é grátis; Pro destrava o resto.",
   "wn.c.chatGifs.title": "GIFs no chat",
   "wn.c.chatGifs.body":
     "Envie um GIF do Giphy no chat com o coach ou no do clube. Pesquise ou escolha um em alta; só aparecem G e PG. Quem estiver no fio pode enviar.",
@@ -2082,6 +2103,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "3D 피규어의 그립",
   "wn.c.demoGrips.body":
     "피규어의 덤벨과 케틀벨이 실제로 잡는 방식대로 보입니다. 로우와 해머 컬은 손바닥이 안쪽, 리어 델트 플라이는 오버핸드, T 레이즈는 엄지가 위로. 머신 라잉 레그 컬과 밴드 체스트 프레스도 올바른 자세로 보입니다.",
+  "wn.c.officialPlans.title": "공식 플랜 라이브러리",
+  "wn.c.officialPlans.body":
+    "Liftsmith의 워크아웃과 여러 주 프로그램 약 200개. 검색, 추천/인기/신규 정렬, 좋아요로 상단 고정, 대상도 표시. 무료 스타터 선반이 있고 Pro로 나머지가 열립니다.",
   "wn.c.chatGifs.title": "채팅 GIF",
   "wn.c.chatGifs.body":
     "코치 채팅이나 클럽 채팅에서 Giphy GIF를 보내세요. 검색하거나 트렌드를 고르면 되고, G와 PG만 표시됩니다. 스레드에 있는 누구나 보낼 수 있습니다.",
@@ -2357,6 +2381,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "Chwyty postaci 3D",
   "wn.c.demoGrips.body":
     "Hantle i kettlebelle w postaci są teraz trzymane tak jak przez ciebie: dłonie do środka przy wiosłowaniu i uginaniu młotkowym, nachwyt przy odwrotnych rozpiętkach, kciuki w górę przy unoszeniu w T. Uginanie nóg leżąc na maszynie i wyciskanie z gumą pokazują właściwe ustawienie.",
+  "wn.c.officialPlans.title": "Biblioteka oficjalnych planów",
+  "wn.c.officialPlans.body":
+    "Przeglądaj około dwustu gotowych treningów i programów wielotygodniowych Liftsmith. Szukaj, sortuj Dla Ciebie, Popularne lub Nowe, polub ulubione, by zostały na górze, i zobacz, dla kogo jest każdy plan. Półka startowa jest darmowa; Pro odblokowuje resztę.",
   "wn.c.chatGifs.title": "GIF-y na czacie",
   "wn.c.chatGifs.body":
     "Wyślij GIF z Giphy na czacie z trenerem lub w czacie klubu. Szukaj lub wybierz popularny; pojawiają się tylko G i PG. Każdy w wątku może wysłać.",
@@ -2645,6 +2672,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.demoGrips.title": "3D figürde tutuşlar",
   "wn.c.demoGrips.body":
     "Figürdeki dambıl ve kettlebell'ler artık senin tuttuğun gibi duruyor: row ve hammer curl'de avuç içleri içe dönük, arka omuz açışında üstten tutuş, T kaldırışta başparmaklar yukarı. Makinede yüzüstü leg curl ve lastikle göğüs presi doğru kurulumla gösteriliyor.",
+  "wn.c.officialPlans.title": "Resmi plan kitaplığı",
+  "wn.c.officialPlans.body":
+    "Liftsmith’ten yaklaşık iki yüz hazır antrenman ve çok haftalık program. Ara; Senin için, Popüler veya Yeni sırala; favorileri beğenerek üstte tut; her planın kime uygun olduğunu gör. Ücretsiz başlangıç rafı herkese açık; Pro kalanını açar.",
   "wn.c.chatGifs.title": "Sohbette GIF'ler",
   "wn.c.chatGifs.body":
     "Antrenör sohbetinde veya kulüp sohbetinde Giphy GIF'i gönder. Ara veya trend seç; yalnızca G ve PG görünür. Konuşmadaki herkes gönderebilir.",

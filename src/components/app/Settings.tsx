@@ -493,6 +493,12 @@ function TrainingGroup() {
             sub={t("settings.change")}
             onClick={() => go("programs")}
           />
+          <NavRow title={t("opl.browse")} sub={t("opl.introShort")} icon="layers" onClick={() => go("plans")} />
+        </Section>
+      )}
+      {desktop && (
+        <Section title={t("settings.program")}>
+          <NavRow title={t("opl.browse")} sub={t("opl.introShort")} icon="layers" onClick={() => go("plans")} />
         </Section>
       )}
       <Row<Goal>
