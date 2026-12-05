@@ -456,7 +456,7 @@ export const emails: Record<string, Words> = {
     intro: "Pequeños detalles que hacen que la app se sienta tuya.",
     points: [
       "Elige un idioma distinto al de tu teléfono: hay diez.",
-      "Kilos o libras, y cada gimnasio puede usar los suyos para sus discos.",
+      "Kilos o libras en cada gimnasio, y discos bumper si los tiene: todos los discos grandes se ven del mismo tamaño.",
       "La frase del día en Hoy se puede desactivar.",
       "Vuelve a hacer la configuración desde Ajustes si ha cambiado tu objetivo, tu experiencia o tu gimnasio.",
       "La variedad de ejercicios fija cada cuánto cambia el plan los ejercicios.",

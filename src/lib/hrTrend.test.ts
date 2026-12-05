@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { TREND_SAMPLES, trendPath, trendPoints } from "./hrTrend";
+import { framePoints, settledFrame, slideMs, TREND_SAMPLES, trendPath, trendPoints, trendWindow } from "./hrTrend";
 
 describe("heart rate trend line", () => {
   it("draws nothing until there are two readings", () => {
@@ -32,5 +32,45 @@ describe("heart rate trend line", () => {
   it("makes one smooth path that ends on the latest reading", () => {
     const d = trendPath(trendPoints([110, 120, 115, 125], 44, 14));
     expect(d).toMatch(/^M0 [\d.]+( Q[\d. ]+)+ L44 [\d.]+$/);
+  });
+
+  it("slides between readings without a jump when the next one arrives", () => {
+    // Settled on [110, 120, 115]; a new reading of 130 arrives and starts its slide from scroll 0.
+    const before = trendWindow([110, 120, 115]);
+    const after = trendWindow([110, 120, 115, 130]);
+    const range = { lo: 100, hi: 140 };
+    const settled = framePoints(before, 44, 14, { scroll: 1, head: 115, ...range });
+    const start = framePoints(after, 44, 14, { scroll: 0, head: 115, ...range });
+    // The new head starts on top of the old one, and every older reading is where it was.
+    expect(start.slice(0, 3)).toEqual(settled);
+    expect(start[3]).toEqual(settled[2]);
+    // Halfway through, the old head has moved left and the new head is still at the right edge.
+    const mid = framePoints(after, 44, 14, { scroll: 0.5, head: 122, ...range });
+    expect(mid[2]![0]).toBeGreaterThan(14.6);
+    expect(mid[2]![0]).toBeLessThan(44);
+    expect(mid[3]![0]).toBe(44);
+    expect(mid[0]![0]).toBe(0);
+  });
+
+  it("cuts the oldest reading at the left edge once the window is full", () => {
+    const xs = trendWindow(Array.from({ length: TREND_SAMPLES + 10 }, (_, i) => 100 + (i % 7)));
+    expect(xs).toHaveLength(TREND_SAMPLES + 1);
+    const pts = framePoints(xs, 44, 14, { ...settledFrame(xs), scroll: 0.4 });
+    expect(pts[0]![0]).toBe(0);
+    expect(pts.every(([x]) => x >= 0 && x <= 44)).toBe(true);
+    expect(pts[pts.length - 1]![0]).toBe(44);
+  });
+
+  it("draws the head at the gliding value, not the newest reading", () => {
+    const xs = [110, 120];
+    const pts = framePoints(xs, 44, 14, { scroll: 1, head: 115, lo: 110, hi: 120 });
+    expect(pts[1]![1]).toBe(7);
+  });
+
+  it("paces the slide to how often readings come in", () => {
+    expect(slideMs(1000, 1000)).toBe(1000);
+    expect(slideMs(2000, 1000)).toBe(1500);
+    expect(slideMs(10, 1000)).toBe(650);
+    expect(slideMs(60_000, 1000)).toBe(1750);
   });
 });
