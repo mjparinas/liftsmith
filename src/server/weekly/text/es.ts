@@ -1295,4 +1295,16 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "De por vida no incluye Coach ni Coach Plus. Esos siguen siendo suscripciones mensuales o anuales.",
   },
+  "ai-assistant": {
+    title: "Pregúntale a tu asistente de IA por tu entrenamiento",
+    intro:
+      "Conecta tu propio asistente de IA a tu cuenta de Liftsmith y podrá responder preguntas sobre tus entrenamientos con los mismos números que la app.",
+    points: [
+      "Pregunta cómo ha ido un ejercicio este mes, cuál es el entrenamiento de hoy y por qué, o qué músculos van cortos de series esta semana.",
+      "Solo puede leer. Nada de lo que haga cambia tus entrenamientos, tu plan ni tus ajustes.",
+      "Tú eliges qué ve: tu entrenamiento de forma predeterminada, y la grasa corporal, la recuperación o las lesiones solo si las activas. El ciclo, las fotos, la comida y los mensajes nunca se comparten.",
+      "Añade Liftsmith en tu asistente, inicia sesión y toca Permitir. Ajustes › Apps conectadas muestra cada asistente y cuándo leyó por última vez, y Desconectar lo termina.",
+    ],
+    dyk: "Tu asistente también puede explicarte con más detalle una nota del entrenador o una semana de descarga, con tus propios números.",
+  },
 };

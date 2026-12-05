@@ -28,6 +28,8 @@ interface Reply extends AccountAccess {
   deleted: string[];
   records: Rec[];
   more: boolean;
+  /** An AI assistant is connected to the account: send it today's plan (assistant.ts). */
+  assistant?: boolean;
 }
 
 export interface Pulled {
@@ -150,6 +152,7 @@ async function run(): Promise<void> {
           useApp.getState().events.map((e) => e.id),
         ),
       );
+    let assistant = false;
     for (let round = 0; round < 100; round++) {
       const s: SyncState = readSync();
       const { profile, gyms, events } = useApp.getState();
@@ -169,6 +172,7 @@ async function run(): Promise<void> {
         },
       });
       setAccountPro(!!reply.pro, reply);
+      assistant = reply.assistant === true;
       const merged = mergeRecords(useApp.getState().profile, useApp.getState().gyms, reply.records, s.first);
       useApp.getState().applySynced({ events: reply.events, deleted: reply.deleted, profile: merged.profile, gyms: merged.gyms });
       // Re-read: the lifter may have logged more while the request was out.
@@ -193,6 +197,8 @@ async function run(): Promise<void> {
     }
     // The server answered, so Friends posts of deleted workouts that couldn't go before can go now (workoutDelete.ts).
     void import("./workoutDelete").then((m) => m.retryUnposts());
+    // A connected AI assistant reads today's plan as this device built it (docs/decisions/ai-assistant.md).
+    if (assistant) void import("./assistant").then((m) => m.pushAssistantPlan());
   } catch (e) {
     if (e instanceof AuthError && e.signedOut) {
       // The server says the session ended (signed out elsewhere, the account deleted, or a year unused). Like signing out,

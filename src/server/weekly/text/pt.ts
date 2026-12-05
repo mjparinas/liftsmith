@@ -1295,4 +1295,16 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "O vitalício não inclui Coach nem Coach Plus. Esses continuam assinaturas mensais ou anuais.",
   },
+  "ai-assistant": {
+    title: "Pergunte ao seu assistente de IA sobre seu treino",
+    intro:
+      "Conecte seu próprio assistente de IA à sua conta Liftsmith e ele responde perguntas sobre seus treinos com os mesmos números do app.",
+    points: [
+      "Pergunte como foi um exercício neste mês, qual é o treino de hoje e por quê, ou quais músculos estão com poucas séries nesta semana.",
+      "Ele só pode ler. Nada do que ele faz muda seus treinos, seu plano ou seus ajustes.",
+      "Você escolhe o que ele vê: seu treino por padrão, e gordura corporal, recuperação ou lesões só se você ativar. Registros do ciclo, fotos, alimentação e mensagens nunca são compartilhados.",
+      "Adicione o Liftsmith no seu assistente, entre na conta e toque em Permitir. Ajustes › Apps conectados lista cada assistente e quando ele leu pela última vez, e Desconectar encerra a conexão.",
+    ],
+    dyk: "Seu assistente também pode explicar melhor uma nota do coach ou uma semana de deload, com os seus próprios números.",
+  },
 };

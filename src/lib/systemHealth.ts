@@ -581,6 +581,8 @@ export const NOT_SETTINGS: string[] = [
   "GITHUB_REPOSITORY",
   "NEXT_PUBLIC_COMMIT_SHA",
   "NEXT_PUBLIC_APP_VERSION",
+  // Temporarily swapped while deriving a lifter's week maths for an AI assistant (assistantData.ts inZone).
+  "TZ",
   // Built into the apps by release.yml from the GitHub secrets on BUILD_SECRETS.
   "NEXT_PUBLIC_REVENUECAT_ANDROID_KEY",
   "NEXT_PUBLIC_REVENUECAT_IOS_KEY",

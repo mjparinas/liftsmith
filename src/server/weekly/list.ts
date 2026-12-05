@@ -228,6 +228,9 @@ export const WEEKLY: WeeklyEmail[] = [
   L("forge-score", "free", "stats", { fresh: "2026-12-04", shot: false }),
   // New, 2026-12-05: Official Plans library (~200 plans, likes, For you ranking) (docs/decisions/official-plans.md).
   L("official-plans", "both", "plans", { fresh: "2026-12-05" }),
+  // New, 2026-12-04: connect your own AI assistant, read-only (docs/decisions/ai-assistant.md). No picture: Connected
+  // apps' AI assistants only shows the lifter's own connections. Never names the assistant (no other app's name).
+  L("ai-assistant", "pro", "connections", { fresh: "2026-12-05", shot: false }),
   // New, 2026-12-06: lifetime personal Pro on the website (docs/decisions/money.md "Lifetime Pro on the web").
   L("lifetime-pro", "pro", "pro", { fresh: "2026-12-06", shot: false }),
 ];

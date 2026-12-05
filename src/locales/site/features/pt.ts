@@ -768,6 +768,11 @@ export const pt: FeaturesText = {
       name: "Conexões com serviços de fitness",
       body: "O Oura envia sono, VFC, frequência cardíaca em repouso e passos, com uma conta grátis. Estamos analisando Strava, WHOOP, Withings, Polar e Concept2.",
     },
+    "ai-assistant": {
+      name: "Conecte um assistente de IA",
+      body: "Conecte o Claude ou outro assistente de IA à sua conta e pergunte sobre seu treino: como foi seu supino neste mês, o treino de hoje e o porquê, quais músculos estão com poucas séries nesta semana. Ele só pode ler, nunca muda nada e recebe os mesmos números do app. Você escolhe se ele também vê gordura corporal, recuperação ou lesões, e desconecta quando quiser em Ajustes › Apps conectados.",
+      note: "Você adiciona o Liftsmith no seu assistente e autoriza no site do Liftsmith. Precisa de uma conta; não é para menores de 18 anos.",
+    },
     "health-save": {
       name: "Treinos salvos no seu app de saúde",
       body: "Cada treino concluído é salvo no Health Connect ou no Apple Saúde como treino de força, com calorias e frequência cardíaca.",
@@ -935,6 +940,7 @@ export const pt: FeaturesText = {
     bluetooth: "Equipamentos Bluetooth (Labs)",
     services: "Serviços de fitness (precisa de conta grátis)",
     music: "Música e caixas de som",
+    ai: "Assistentes de IA",
     other: "Calendários e outros apps",
   },
   connections: {
@@ -1030,6 +1036,10 @@ export const pt: FeaturesText = {
       name: "Strong, Hevy, Fitbod, StrongLifts, JEFIT, FitNotes",
       does: "Seu histórico de treinos importado do arquivo de exportação deles",
       link: "Como migrar",
+    },
+    claude: {
+      name: "Claude (web, computador e celular)",
+      does: "Lê seu treino para responder às suas perguntas; só leitura, e você escolhe o que ele vê",
     },
   },
 };
