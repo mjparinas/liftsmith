@@ -1212,4 +1212,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Gdy cel tego tygodnia staje się nieosiągalny, ekran Dziś mówi, że przyszły tydzień wciąż może go odrobić.",
   },
+  "mid-workout-adjust": {
+    title: "Kolejne serie uczą się z wcześniejszych",
+    intro: "W tym samym treningu kolejne serie ćwiczenia dostosowują się do tego, jak poszły te, które właśnie zapisałeś.",
+    points: [
+      "Brak dwóch lub więcej powtórzeń i reszta tego ćwiczenia spada o stopień, a na karcie wracają zaplanowane powtórzenia.",
+      "Dwa lub więcej ponad plan przy zaplanowanym ciężarze i następna seria trzyma ten ciężar z jednym powtórzeniem więcej.",
+      "Krótki powód zostaje pod celem, żebyś widział, dlaczego zmienił się ciężar lub powtórzenia.",
+      "Zapisz serię to nadal jeden tap. Nic nowego w trakcie serii — kolejne liczby są gotowe, gdy skończy się przerwa.",
+    ],
+    dyk: "Jeśli sam podniosłeś ciężar i trafiłeś powtórzenia, ten ciężar zostaje. Mocny brak i tak ułatwia kolejne serie.",
+  },
 };

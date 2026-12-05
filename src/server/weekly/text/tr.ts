@@ -1210,4 +1210,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Bu haftanın hedefi elden kaçınca Bugün ekranı, gelecek haftanın onu hâlâ geri kazandırabileceğini söyler.",
   },
+  "mid-workout-adjust": {
+    title: "Sonraki setler öncekilerden öğrenir",
+    intro: "Aynı antrenmanda bir hareketin sonraki setleri, az önce kaydettiğin setlerin nasıl gittiğine göre uyum sağlar.",
+    points: [
+      "İki veya daha fazla tekrar kaçırırsan o hareketin kalanı bir kademe düşer ve kartta planlanan tekrarlar geri gelir.",
+      "Planlanan ağırlıkta iki veya daha fazla fazla yaparsan sonraki set aynı ağırlığı bir tekrar fazla tutar.",
+      "Hedefin altında kısa bir neden durur, böylece ağırlık veya tekrarın neden değiştiğini görürsün.",
+      "Seti kaydet hâlâ bir dokunuş. Set sırasında yeni bir şey yok — dinlenme bitince sonraki sayılar hazır.",
+    ],
+    dyk: "Ağırlığı kendin oynatıp tekrarları tuttuysan o ağırlık kalır. Sert bir kaçırma yine sonraki setleri hafifletir.",
+  },
 };

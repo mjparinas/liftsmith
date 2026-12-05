@@ -103,12 +103,12 @@ export function buildCarry({ plan, profile, gym, readiness, now }: CarryInput): 
     const item = items[cur.index]!;
     const ex = exercise(item.exerciseId);
     const it = itemOf(cur.index);
-    const r = afterLog({ ...cur, askFeedback: null }, evs, true, now, () => `carry-${k}`);
+    const r = afterLog({ ...cur, askFeedback: null }, evs, true, now, () => `carry-${k}`, gym, profile);
     if (!r) break;
     const nearest = it.kg.length ? it.kg.reduce((b, x, i) => (Math.abs(x - cur.weight) < Math.abs(it.kg[b]! - cur.weight) ? i : b), 0) : 0;
     const done = r.next.index >= items.length;
-    // The next set of the same exercise keeps what was dialled in on this one, as on the phone (afterLog), unless the
-    // plan changes it (a warm-up, a program's ramp).
+    // The next set of the same exercise keeps this step's weight and reps when mid-adjust left them alone (as on the
+    // phone), unless a warm-up or a program's ramp changes them.
     const keeps =
       prev !== null &&
       prev.index === cur.index &&
