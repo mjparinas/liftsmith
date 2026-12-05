@@ -1221,9 +1221,21 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Quand l’objectif de la semaine devient hors de portée, Aujourd’hui vous dit que la semaine prochaine peut encore la rattraper.",
   },
+  "keep-it-simple": {
+    title: "Moins de jeu à l’écran ? Garder simple",
+    intro: "Vous pouvez masquer XP, quêtes, ligue, caisses et saisons sur Aujourd’hui et Terminé sans perdre ce que vous avez gagné.",
+    points: [
+      "Activez Garder simple dans Réglages › Apparence.",
+      "Aujourd’hui et Terminé montrent votre objectif de la semaine et la série ; la couche jeu attend dans l’onglet Récompenses.",
+      "Votre entraînement continue de gagner XP, badges, caisses et points de saison en arrière-plan.",
+      "Le mode sobre ne coupe que confettis et mouvement. Les saisons dépendent de Garder simple.",
+    ],
+    dyk: "Amis reste un choix à part : quittez Amis ou mettez quelqu’un en sourdine pour moins de compétition sociale.",
+  },
   "mid-workout-adjust": {
     title: "Les séries suivantes apprennent des précédentes",
-    intro: "Dans le même entraînement, les séries suivantes d’un exercice s’adaptent à comment se sont passées celles que tu viens d’enregistrer.",
+    intro:
+      "Dans le même entraînement, les séries suivantes d’un exercice s’adaptent à comment se sont passées celles que tu viens d’enregistrer.",
     points: [
       "Rate de deux reps ou plus et le reste de cet exercice baisse d’un cran, avec les reps prévues de retour sur la carte.",
       "Écrase une série de deux ou plus au poids prévu et la suivante garde ce poids avec une rep de plus.",

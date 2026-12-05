@@ -2,6 +2,7 @@
 
 import { useDeferredValue, useMemo } from "react";
 
+import { gameChromeOn } from "@/lib/gameChrome";
 import { t } from "@/lib/i18n";
 import { MAX_STARS, setCounts, starsFor } from "@/lib/mastery";
 import { useApp } from "@/lib/store";
@@ -23,10 +24,12 @@ export function MasteryStars({ stars, size = 14 }: { stars: number; size?: numbe
 
 /**
  * A compact line of stars for a lift on the workout screen, or nothing before its first star. It counts this one lift
- * from the deferred events rather than the whole game, so Log set paints first.
+ * from the deferred events rather than the whole game, so Log set paints first. Hidden while Keep it simple is on.
  */
 export function LiftStars({ exerciseId }: { exerciseId: string }) {
   const events = useDeferredValue(useApp((s) => s.events));
+  const chrome = gameChromeOn(useApp((s) => s.profile));
   const stars = useMemo(() => starsFor(setCounts(events, exerciseId).get(exerciseId) ?? 0), [events, exerciseId]);
-  return stars ? <MasteryStars stars={stars} size={12} /> : null;
+  if (!chrome || !stars) return null;
+  return <MasteryStars stars={stars} size={12} />;
 }

@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 
 import { makeGym } from "./defaults";
 import { EXERCISE_BY_ID } from "./exercises";
-import { effortBias, exerciseSignal, midAdjust, midAdjustNext } from "./midAdjust";
 import type { PlanItem } from "./generator";
+import { effortBias, exerciseSignal, midAdjust, midAdjustNext } from "./midAdjust";
 import type { Profile, SetEvent } from "./types";
 
 const gym = makeGym("commercial", "kg", "g1");
@@ -26,28 +26,14 @@ const set = (over: Partial<SetEvent> & Pick<SetEvent, "id" | "reps" | "targetRep
 
 describe("midAdjust", () => {
   it("drops a step after a 2+ miss on a loaded lift", () => {
-    const s = midAdjust(
-      { weight: 100, reps: 5, targetReps: 8, targetWeight: 100, rir: 2 },
-      straight,
-      straight,
-      bench,
-      gym,
-      profile,
-    )!;
+    const s = midAdjust({ weight: 100, reps: 5, targetReps: 8, targetWeight: 100, rir: 2 }, straight, straight, bench, gym, profile)!;
     expect(s.weight).toBeLessThan(100);
     expect(s.reps).toBe(8);
     expect(s.note).toMatch(/step lighter|lighter/i);
   });
 
   it("adds a rep after 2+ over below the top of the range", () => {
-    const s = midAdjust(
-      { weight: 100, reps: 11, targetReps: 8, targetWeight: 100, rir: 2 },
-      straight,
-      straight,
-      bench,
-      gym,
-      profile,
-    )!;
+    const s = midAdjust({ weight: 100, reps: 11, targetReps: 8, targetWeight: 100, rir: 2 }, straight, straight, bench, gym, profile)!;
     expect(s.weight).toBe(100);
     expect(s.reps).toBe(9);
     expect(s.note).toMatch(/one more rep|Plenty/i);
@@ -68,57 +54,27 @@ describe("midAdjust", () => {
   });
 
   it("drops from a harder effort rating even on a hit", () => {
-    const s = midAdjust(
-      { weight: 100, reps: 8, targetReps: 8, targetWeight: 100, rir: 2 },
-      straight,
-      straight,
-      bench,
-      gym,
-      profile,
-      -1,
-    )!;
+    const s = midAdjust({ weight: 100, reps: 8, targetReps: 8, targetWeight: 100, rir: 2 }, straight, straight, bench, gym, profile, -1)!;
     expect(s.weight).toBeLessThan(100);
     expect(s.note).toMatch(/harder|Felt harder/i);
   });
 
   it("adds a rep from an easier effort rating on a hit", () => {
-    const s = midAdjust(
-      { weight: 100, reps: 8, targetReps: 8, targetWeight: 100, rir: 2 },
-      straight,
-      straight,
-      bench,
-      gym,
-      profile,
-      1,
-    )!;
+    const s = midAdjust({ weight: 100, reps: 8, targetReps: 8, targetWeight: 100, rir: 2 }, straight, straight, bench, gym, profile, 1)!;
     expect(s.weight).toBe(100);
     expect(s.reps).toBe(9);
     expect(s.note).toMatch(/easier|Felt easier/i);
   });
 
   it("keeps a lifter-chosen heavier weight on a hit", () => {
-    const s = midAdjust(
-      { weight: 105, reps: 8, targetReps: 8, targetWeight: 100, rir: 2 },
-      straight,
-      straight,
-      bench,
-      gym,
-      profile,
-    )!;
+    const s = midAdjust({ weight: 105, reps: 8, targetReps: 8, targetWeight: 100, rir: 2 }, straight, straight, bench, gym, profile)!;
     expect(s.weight).toBe(105);
     expect(s.reps).toBe(8);
     expect(s.note).toBe("");
   });
 
   it("still drops from the lifted weight after a 2+ miss at an override", () => {
-    const s = midAdjust(
-      { weight: 105, reps: 5, targetReps: 8, targetWeight: 100, rir: 2 },
-      straight,
-      straight,
-      bench,
-      gym,
-      profile,
-    )!;
+    const s = midAdjust({ weight: 105, reps: 5, targetReps: 8, targetWeight: 100, rir: 2 }, straight, straight, bench, gym, profile)!;
     expect(s.weight).toBeLessThan(105);
     expect(s.note).toBeTruthy();
   });
@@ -182,12 +138,7 @@ describe("effortBias and exerciseSignal", () => {
 
   it("marks a finished exercise hard on a big miss and easy when every set overshoots", () => {
     expect(exerciseSignal([set({ id: "1", reps: 5, targetReps: 8 })], [])).toBe(-1);
-    expect(
-      exerciseSignal(
-        [set({ id: "1", reps: 10, targetReps: 8 }), set({ id: "2", reps: 10, targetReps: 8 })],
-        [],
-      ),
-    ).toBe(1);
+    expect(exerciseSignal([set({ id: "1", reps: 10, targetReps: 8 }), set({ id: "2", reps: 10, targetReps: 8 })], [])).toBe(1);
   });
 });
 

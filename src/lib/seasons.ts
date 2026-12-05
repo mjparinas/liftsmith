@@ -629,8 +629,8 @@ export function rewardLabel(r: SeasonReward, kit: Kit): string {
   return t(`ssn.reward.${kind}`, { name: t(`cos.${r.id}` as MessageKey) });
 }
 
-/** Seasons are on unless the lifter turned them off (Settings › Look and feel; Melvin, 2026-11-17). */
-export const seasonsOn = (p: Pick<Profile, "delight">) => p.delight?.seasons !== false;
+/** Seasons UI is on unless turned off, and off while Keep it simple is on (gameChrome.ts; Melvin, 2026-11-17 / 2026-12-04). Points still count either way. */
+export const seasonsOn = (p: Pick<Profile, "delight">) => p.delight?.seasons !== false && p.delight?.simple !== true;
 
 /** What one workout did for the season: the points, the tier before and after and the rewards it reached (Done). */
 export interface SeasonGain {

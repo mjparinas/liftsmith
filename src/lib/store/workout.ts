@@ -13,14 +13,7 @@ import { t } from "../i18n";
 import { activeInjuries } from "../injury";
 import { roundLoad } from "../loads";
 import { deleteEvents } from "../localdb";
-import {
-  effortBias,
-  exerciseSignal,
-  midAdjust,
-  midAdjustNext,
-  patchItem,
-  type MidSuggest,
-} from "../midAdjust";
+import { effortBias, exerciseSignal, midAdjust, midAdjustNext, patchItem, type MidSuggest } from "../midAdjust";
 import { cardioItem, extraOffer, rehabItems, type ExtraOffer } from "../partExtras";
 import { pickWeights } from "../pickWeights";
 import { bodyMode } from "../pregnancy";
@@ -669,8 +662,7 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
         if (Math.abs(a.weight - planned.weight) > 1e-6 || a.reps !== planned.reps) return;
       }
       const plannedNext: SetTarget = item.setTargets?.[done] ?? { weight: item.target.weight, reps: item.target.reps };
-      const plannedPrev: SetTarget =
-        item.setTargets?.[Math.max(0, done - 1)] ?? { weight: item.target.weight, reps: item.target.reps };
+      const plannedPrev: SetTarget = item.setTargets?.[Math.max(0, done - 1)] ?? { weight: item.target.weight, reps: item.target.reps };
       const bias = effortBias(logged.rir, rated);
       if (bias === 0) return;
       const suggest = midAdjust(logged, plannedNext, plannedPrev, exercise(item.exerciseId), g, get().profile, bias);

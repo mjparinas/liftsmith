@@ -136,8 +136,8 @@ export const tr: FeaturesText = {
       proPart: "Ücretsiz kullanıcılar ücretsiz programlarının yanında haftada bir uyarlanmış antrenman alır; Pro her günü planlar.",
     },
     "mid-workout-adjust": {
-      name: 'Antrenman ortasında uyum sağlayan setler',
-      body: 'Aynı hareketin sonraki setleri — ve sonraki hareket — bu seansın nasıl gittiğine göre ayarlanır: sert bir kaçırma veya zor efor sonrası bir kademe daha hafif, güç kaldıysa bir tekrar veya daha ağır, hedefin altında her zaman kısa bir neden. Set sırasında ekstra dokunuş yok.',
+      name: "Antrenman ortasında uyum sağlayan setler",
+      body: "Aynı hareketin sonraki setleri — ve sonraki hareket — bu seansın nasıl gittiğine göre ayarlanır: sert bir kaçırma veya zor efor sonrası bir kademe daha hafif, güç kaldıysa bir tekrar veya daha ağır, hedefin altında her zaman kısa bir neden. Set sırasında ekstra dokunuş yok.",
     },
     "auto-supersets": {
       name: "Otomatik süper setler",
@@ -817,6 +817,10 @@ export const tr: FeaturesText = {
     lean: {
       name: "Sade mod, sesler ve titreşim",
       body: "Animasyonları ve konfetiyi, sesleri ya da titreşimi kapat; her biri tek bir anahtarla.",
+    },
+    "keep-it-simple": {
+      name: "Basit tut",
+      body: "Ayarlar › Görünüm’deki bir anahtar Bugün, Bitti ve antrenman ekranından XP, görevler, lig, sandıklar, sezonlar ve ustalık yıldızlarını gizler. Antrenmanın arka planda kazanmaya devam eder; Ödüller sekmesi kalır. Sade mod yalnızca konfetiyi ve hareketi kapatır; antrenman sezonları bu ana anahtarın altındadır.",
     },
     "lite-demos": {
       name: "3D figürler için pil tasarrufu",

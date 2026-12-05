@@ -1213,6 +1213,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Cuando el objetivo de esta semana ya no se puede cumplir, Hoy te dice que la próxima semana aún puedes recuperarla.",
   },
+  "keep-it-simple": {
+    title: "¿Menos juego en pantalla? Mantenerlo simple",
+    intro: "Puedes ocultar XP, misiones, la liga, cofres y temporadas de Hoy y Listo sin perder lo que ya ganaste.",
+    points: [
+      "Activa Mantenerlo simple en Ajustes › Aspecto.",
+      "Hoy y Listo muestran tu meta semanal y la racha; la capa de juego espera en la pestaña Premios.",
+      "Tu entrenamiento sigue sumando XP, insignias, cofres y puntos de temporada en segundo plano.",
+      "El modo sobrio solo apaga confeti y movimiento. Las temporadas quedan bajo Mantenerlo simple.",
+    ],
+    dyk: "Amigos es otra elección: sal de Amigos o silencia a alguien si quieres menos competencia social.",
+  },
   "mid-workout-adjust": {
     title: "Las series siguientes aprenden de las anteriores",
     intro: "En el mismo entrenamiento, las siguientes series de un ejercicio se adaptan a cómo te fueron las que acabas de registrar.",
