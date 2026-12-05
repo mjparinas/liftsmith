@@ -1642,16 +1642,20 @@ export const it: Partial<Record<Key, Message>> = {
 
 export const ja: Partial<Record<Key, Message>> = {
   "wn.c.richHaptics.title": "祝いのバイブが場面ごとに違う感触に",
-  "wn.c.richHaptics.body": "自己ベスト、レベルアップ、ワークアウト完了、クレートを開けるとき、それぞれ独自の触覚パターンがあります。リーンモードとバイブオフではこれまでどおり静かです。",
+  "wn.c.richHaptics.body":
+    "自己ベスト、レベルアップ、ワークアウト完了、クレートを開けるとき、それぞれ独自の触覚パターンがあります。リーンモードとバイブオフではこれまでどおり静かです。",
   "wn.c.systemSearch.title": "電話からルーティンを探す",
   "wn.c.systemSearch.body":
     "iPhoneではSpotlightにルーティンと最近の種目が出て、正しい画面を開きます。Androidではいちばん新しいものがアプリアイコンの長押しメニューに、ワークアウト開始やセット記録の隣に並びます。",
   "wn.c.widgetPolish.title": "ライト／ダークに合うウィジェット",
-  "wn.c.widgetPolish.body": "ホーム画面のウィジェットが電話のライト／ダークに合わせ、ピッカーに本物のプレビューが出て、クイック設定タイルのラベルとアイコンがワークアウト開始とセット記録で切り替わります。",
+  "wn.c.widgetPolish.body":
+    "ホーム画面のウィジェットが電話のライト／ダークに合わせ、ピッカーに本物のプレビューが出て、クイック設定タイルのラベルとアイコンがワークアウト開始とセット記録で切り替わります。",
   "wn.c.iosQuickActions.title": "iPhoneホーム画面のクイックアクション",
-  "wn.c.iosQuickActions.body": "Liftsmithアイコンを長押しすると、ワークアウト開始・セット記録・休憩+30秒が出ます。Androidにあったものと同じショートカットです。",
+  "wn.c.iosQuickActions.body":
+    "Liftsmithアイコンを長押しすると、ワークアウト開始・セット記録・休憩+30秒が出ます。Androidにあったものと同じショートカットです。",
   "wn.c.androidSplashBack.title": "すっきりしたスプラッシュと予測バック",
-  "wn.c.androidSplashBack.body": "AndroidはアプリのネイビーのスプラッシュとLiftsmithマークで開き、Todayからのバックスワイプで他のアプリと同じようにホーム画面がのぞきます。",
+  "wn.c.androidSplashBack.body":
+    "AndroidはアプリのネイビーのスプラッシュとLiftsmithマークで開き、Todayからのバックスワイプで他のアプリと同じようにホーム画面がのぞきます。",
   "wn.c.bumperPlates.title": "バンパープレート",
   "wn.c.bumperPlates.body":
     "ジムと器具でジムのバンパープレートをオンにすると、バー、プレート図、3Dフィギュアのプレートがすべて同じ大きさのオリンピックカラーになり、重いほど厚く表示されます。",
@@ -2276,16 +2280,20 @@ export const pt: Partial<Record<Key, Message>> = {
 
 export const ko: Partial<Record<Key, Message>> = {
   "wn.c.richHaptics.title": "축하 진동이 순간마다 다른 감촉으로",
-  "wn.c.richHaptics.body": "개인 최고, 레벨업, 운동 종료, 상자 열기마다 휴대폰에 고유한 햅틱 패턴이 있습니다. 린 모드와 진동 끄기는 여전히 조용히 둡니다.",
+  "wn.c.richHaptics.body":
+    "개인 최고, 레벨업, 운동 종료, 상자 열기마다 휴대폰에 고유한 햅틱 패턴이 있습니다. 린 모드와 진동 끄기는 여전히 조용히 둡니다.",
   "wn.c.systemSearch.title": "휴대폰에서 루틴 찾기",
   "wn.c.systemSearch.body":
     "iPhone에서는 Spotlight가 루틴과 최근 운동을 보여 주고 맞는 화면을 엽니다. Android에서는 가장 최근 항목이 앱 아이콘 길게 누르기 메뉴에 운동 시작·세트 기록 옆에 있습니다.",
   "wn.c.widgetPolish.title": "라이트/다크에 맞춘 위젯",
-  "wn.c.widgetPolish.body": "홈 화면 위젯이 휴대폰의 라이트/다크를 따르고, 선택기에 실제 미리보기가 보이며, 빠른 설정 타일의 라벨과 아이콘이 운동 시작과 세트 기록으로 바뀝니다.",
+  "wn.c.widgetPolish.body":
+    "홈 화면 위젯이 휴대폰의 라이트/다크를 따르고, 선택기에 실제 미리보기가 보이며, 빠른 설정 타일의 라벨과 아이콘이 운동 시작과 세트 기록으로 바뀝니다.",
   "wn.c.iosQuickActions.title": "iPhone 홈 화면 빠른 동작",
-  "wn.c.iosQuickActions.body": "Liftsmith 아이콘을 길게 누르면 운동 시작, 세트 기록, 휴식 +30초가 나옵니다. Android에 이미 있던 것과 같은 바로가기입니다.",
+  "wn.c.iosQuickActions.body":
+    "Liftsmith 아이콘을 길게 누르면 운동 시작, 세트 기록, 휴식 +30초가 나옵니다. Android에 이미 있던 것과 같은 바로가기입니다.",
   "wn.c.androidSplashBack.title": "더 깔끔한 스플래시와 예측 뒤로가기",
-  "wn.c.androidSplashBack.body": "Android는 앱의 네이비 스플래시와 Liftsmith 마크로 열리고, Today에서 뒤로 스와이프하면 다른 앱처럼 홈 화면이 비칩니다.",
+  "wn.c.androidSplashBack.body":
+    "Android는 앱의 네이비 스플래시와 Liftsmith 마크로 열리고, Today에서 뒤로 스와이프하면 다른 앱처럼 홈 화면이 비칩니다.",
   "wn.c.bumperPlates.title": "범퍼 플레이트",
   "wn.c.bumperPlates.body":
     "헬스장 및 장비에서 범퍼 플레이트를 켜면 바, 원판 그림, 3D 모델의 원판이 모두 같은 크기의 올림픽 색상으로 보이고, 무거울수록 두꺼워져요.",

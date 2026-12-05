@@ -1,6 +1,6 @@
 import { EXERCISE_BY_ID } from "./exercises";
-import { isNative } from "./juice";
 import { t } from "./i18n";
+import { isNative } from "./juice";
 import { APP_PATH, SITE_URL } from "./site";
 import type { AppEvent, Routine } from "./types";
 
@@ -48,7 +48,13 @@ export function searchItems(routines: readonly Routine[], events: readonly AppEv
     const ex = EXERCISE_BY_ID.get(e.exerciseId);
     if (!ex) continue;
     seen.add(e.exerciseId);
-    items.push({ id: `exercise:${ex.id}`, kind: "exercise", title: ex.name, subtitle: t("wdg.searchExercise"), url: link(`#/exercise/${ex.id}`) });
+    items.push({
+      id: `exercise:${ex.id}`,
+      kind: "exercise",
+      title: ex.name,
+      subtitle: t("wdg.searchExercise"),
+      url: link(`#/exercise/${ex.id}`),
+    });
   }
   return items;
 }

@@ -21,10 +21,10 @@ import { routinesSlice, type RoutinesSlice } from "./store/routines";
 import { ACTIVE_KEY, persistActive, uid, type Ctx } from "./store/shared";
 import { thirtySlice, type ThirtySlice } from "./store/thirty";
 import { workoutSlice, type Active, type WorkoutSlice } from "./store/workout";
+import { clearSearch } from "./systemSearch";
 import { lastWeighInKg } from "./tdee";
 import { minutesForToday } from "./training";
 import type { AppEvent, Gym, Profile, StretchEvent } from "./types";
-import { clearSearch } from "./systemSearch";
 import { clearWidget } from "./widget";
 import { clearPersonalKeys } from "./wipe";
 

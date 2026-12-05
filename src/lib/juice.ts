@@ -47,17 +47,7 @@ export const juice = {
  * workout and rare crates have richer patterns of their own (RICH_HAPTICS).
  */
 export type HapticKind =
-  | "select"
-  | "tick"
-  | "toggle"
-  | "tap"
-  | "thud"
-  | "double"
-  | "success"
-  | "warning"
-  | "error"
-  | "celebrate"
-  | RichHaptic;
+  "select" | "tick" | "toggle" | "tap" | "thud" | "double" | "success" | "warning" | "error" | "celebrate" | RichHaptic;
 
 /**
  * The big moments have a pattern of their own on the phones (2026-12-05), played by the native RichHaptics plugin:

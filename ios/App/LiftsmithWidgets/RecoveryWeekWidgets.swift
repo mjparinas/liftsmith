@@ -82,6 +82,7 @@ private struct PartsProvider: TimelineProvider {
     }
 }
 
+@ViewBuilder
 private func startButton(_ label: String) -> some View {
     let body = Text(label)
         .font(.subheadline.bold())
