@@ -259,6 +259,13 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         added: LAUNCH,
       },
       {
+        id: "bumperPlates",
+        name: "Bumper plates",
+        body: "Tell the app your gym has bumper plates and the plates on the bar, in the plate graphic and the 3D figure, are all one size in Olympic colours, thicker as they get heavier.",
+        tier: "free",
+        added: "2026-12-07",
+      },
+      {
         id: "warmups",
         name: "Warm-up sets",
         body: "Ramp-up sets worked out for each heavy lift, so you reach your working weight ready.",

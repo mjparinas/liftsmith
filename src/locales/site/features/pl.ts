@@ -214,6 +214,10 @@ export const pl: FeaturesText = {
       name: "Liczenie talerzy",
       body: "Pokazuje, które talerze założyć na każdą stronę, dobrane do talerzy z twojej siłowni, każdy rozmiar w swoim kolorze.",
     },
+    bumperPlates: {
+      name: "Talerze bumperowe",
+      body: "Zaznacz, że twoja siłownia ma talerze bumperowe, a talerze na sztandze, na rysunku i na figurze 3D będą tej samej wielkości w kolorach olimpijskich, grubsze, im więcej ważą.",
+    },
     warmups: {
       name: "Serie rozgrzewkowe",
       body: "Serie wprowadzające wyliczone dla każdego ciężkiego ćwiczenia, żebyś dochodził do ciężaru roboczego gotowy.",

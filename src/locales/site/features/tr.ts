@@ -214,6 +214,10 @@ export const tr: FeaturesText = {
       name: "Plaka hesabı",
       body: "Her tarafa hangi plakaların takılacağını, salonundaki plakalara göre hesaplayıp gösterir; her boyut kendi renginde.",
     },
+    bumperPlates: {
+      name: "Bumper plakalar",
+      body: "Salonunda bumper plakalar olduğunu belirt; çubuktaki, plaka çizimindeki ve 3D figürdeki plakaların hepsi olimpik renklerde aynı boyda olur, ağırlaştıkça kalınlaşır.",
+    },
     warmups: {
       name: "Isınma setleri",
       body: "Her ağır hareket için hesaplanmış kademeli setler; böylece çalışma ağırlığına hazır gelirsin.",

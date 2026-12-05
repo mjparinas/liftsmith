@@ -15,6 +15,11 @@ export interface Loading {
    * on that end, and the total is the bar plus those plates once.
    */
   oneEnd?: boolean;
+  /**
+   * The gym has bumper plates (`Gym.bumper`, Melvin 2026-12-05): every full-size plate is the same diameter and the
+   * weight shows in its thickness and colour. Only changes how the plates are drawn (`plateStyle`), never the maths.
+   */
+  bumper?: boolean;
 }
 
 const SCALE = 100;
@@ -74,6 +79,11 @@ export function loadBar(target: number, bar: number, plates: PlateStock[], oneEn
   }
   const perSide = options.get(pick)!.map((w) => w / SCALE);
   return { total: (barU + pick * ends) / SCALE, perSide, exact: dist < 1e-9, ...(oneEnd ? { oneEnd: true } : {}) };
+}
+
+/** Mark a loading as bumper plates when the gym has them (`Gym.bumper`), so the 2D and 3D bars draw them that way. */
+export function withBumpers(loading: Loading, bumper: boolean | undefined): Loading {
+  return bumper ? { ...loading, bumper: true } : loading;
 }
 
 /** The loadable totals nearest below and above a target (for "can't make 101, try 100 or 102.5"). */
@@ -178,15 +188,26 @@ function hueFor(weight: number, unit: "kg" | "lb"): PlateHue {
   return below === undefined ? "silver" : table[String(below)]!;
 }
 
-/** How a plate is drawn: colours are CSS tokens (globals.css), so they follow light and dark mode. */
+/**
+ * The lightest plate that's full size in a bumper set (5 kg, 10 lb). Lighter ones are change plates, which stay small
+ * like iron plates.
+ */
+export const BUMPER_MIN_KG = 4.5;
+
+/**
+ * How a plate is drawn: colours are CSS tokens (globals.css), so they follow light and dark mode. With `bumper`, a
+ * full-size plate (`BUMPER_MIN_KG` and up) is the full height whatever it weighs, and heavier ones are thicker.
+ */
 export function plateStyle(
   weight: number,
   unit: "kg" | "lb",
+  bumper = false,
 ): { hue: PlateHue; fill: string; text: string; rim: string; height: number; width: number } {
   const kg = unit === "kg" ? weight : weight * 0.45359237;
   const t = Math.min(1, Math.max(0, kg / 25));
-  const height = 34 + Math.round(t * 66);
-  const width = kg >= 15 ? 14 : kg >= 5 ? 11 : 8;
+  const full = bumper && kg >= BUMPER_MIN_KG;
+  const height = full ? 100 : 34 + Math.round(t * 66);
+  const width = full ? 8 + Math.round(t * 10) : kg >= 15 ? 14 : kg >= 5 ? 11 : 8;
   const hue = hueFor(weight, unit);
   const fill = `var(--plate-${hue})`;
   return {

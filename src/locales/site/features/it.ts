@@ -166,6 +166,10 @@ export const it: FeaturesText = {
       name: "Calcolo dei dischi",
       body: "Mostra quali dischi vanno su ogni lato, calcolati con i dischi della tua palestra, ogni misura nel suo colore.",
     },
+    bumperPlates: {
+      name: "Dischi bumper",
+      body: "Indica che la tua palestra ha dischi bumper e sul bilanciere, nel disegno dei dischi e nella figura 3D hanno tutti la stessa misura nei colori olimpici, più spessi quando pesano di più.",
+    },
     warmups: {
       name: "Serie di riscaldamento",
       body: "Serie di avvicinamento calcolate per ogni esercizio pesante, così arrivi pronto al tuo peso di lavoro.",
