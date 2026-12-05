@@ -753,6 +753,10 @@ export const fr: FeaturesText = {
       name: "Mode sobre, sons et vibrations",
       body: "Coupez les animations et les confettis, les sons ou les vibrations, chacun avec un interrupteur.",
     },
+    "keep-it-simple": {
+      name: "Garder simple",
+      body: "Un interrupteur dans Réglages › Apparence masque XP, quêtes, ligue, caisses, saisons et étoiles de maîtrise sur Aujourd’hui, Terminé et l’écran d’entraînement. L’entraînement continue de les gagner en arrière-plan, et Récompenses reste dans la barre. Le mode sobre ne coupe que confettis et mouvement ; les saisons dépendent de cet interrupteur principal.",
+    },
     "lite-demos": {
       name: "Économie de batterie pour les figures 3D",
       body: "Affichez les démonstrations d'exercices et la carte de récupération avec une résolution et une fréquence d'images plus basses, pour les téléphones anciens et plus d'autonomie.",

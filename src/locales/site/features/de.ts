@@ -752,6 +752,10 @@ export const de: FeaturesText = {
       name: "Schlichter Modus, Töne und Vibration",
       body: "Schalte Animationen und Konfetti, Töne oder Vibration ab, jeweils mit einem Schalter.",
     },
+    "keep-it-simple": {
+      name: "Einfach halten",
+      body: "Ein Schalter unter Einstellungen › Erscheinungsbild blendet XP, Quests, Liga, Kisten, Saisons und Meisterschaftssterne auf Heute, Fertig und dem Trainingsbildschirm aus. Dein Training sammelt sie weiter im Hintergrund, und Auszeichnungen bleibt in der Leiste. Schlank-Modus schaltet nur Konfetti und Bewegung aus; Trainingssaisons gehören zu diesem Hauptschalter.",
+    },
     "lite-demos": {
       name: "Akkusparen bei 3D-Figuren",
       body: "Zeigt die Übungsdemos und die Erholungskarte mit geringerer Auflösung und Bildrate, für ältere Handys und mehr Akkulaufzeit.",

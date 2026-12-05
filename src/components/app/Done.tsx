@@ -9,6 +9,7 @@ import { track } from "@/lib/analytics";
 import { derive } from "@/lib/derive";
 import { exercise } from "@/lib/exercises";
 import { COSMETICS, crates, game, RARITY_LABEL, titleOf, type Cosmetic } from "@/lib/game";
+import { gameChromeOn } from "@/lib/gameChrome";
 import { date, inSentence, num, t } from "@/lib/i18n";
 import { activeInjuries, PART_LABEL } from "@/lib/injury";
 import { applyAccent, calm, confetti, haptic, juice, sound, type TimerSound } from "@/lib/juice";
@@ -273,8 +274,9 @@ export function Done() {
   const setProfile = useApp((st) => st.setProfile);
   const opened = useMemo(() => (s ? justUnlocked(profile, stats.sessions.length) : []), [s?.sessionId]); // eslint-disable-line react-hooks/exhaustive-deps
   const count = stats.sessions.length;
-  const quests = isUnlocked("quests", profile, count);
-  const seasons = isUnlocked("seasons", profile, count);
+  const chrome = gameChromeOn(profile);
+  const quests = chrome && isUnlocked("quests", profile, count);
+  const seasons = chrome && isUnlocked("seasons", profile, count);
   // What this workout did for the running season: points, a new tier, its rewards and the rare drop.
   const season = useMemo(() => {
     if (!without || !seasons || !seasonsOn(profile)) return null;
@@ -346,13 +348,17 @@ export function Done() {
       <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight">
         {prs.length ? t("done.prs", { count: prs.length }) : t("done.title")}
       </h1>
-      <p className="num mt-2 text-4xl font-bold text-accent" aria-label={t("done.xp", { xp: gained })}>
-        +{num(xp)} XP
-      </p>
+      {chrome && (
+        <p className="num mt-2 text-4xl font-bold text-accent" aria-label={t("done.xp", { xp: gained })}>
+          +{num(xp)} XP
+        </p>
+      )}
       {/* A level-up says the level in its own card below, so it isn't said twice. */}
-      {!levelUp && <p className="mt-1 text-sm text-muted">{t("done.level", { level: after.level.level, title: after.level.title })}</p>}
+      {chrome && !levelUp && (
+        <p className="mt-1 text-sm text-muted">{t("done.level", { level: after.level.level, title: after.level.title })}</p>
+      )}
 
-      {levelUp && (
+      {chrome && levelUp && (
         <div className="card animate-bump mt-4 border-accent p-4" role="status" style={{ boxShadow: "0 0 0 2px var(--color-accent)" }}>
           <p className="text-xs font-semibold uppercase tracking-wider text-accent">{t("done.levelUp")}</p>
           <p className="mt-1 text-2xl font-bold">{t("done.level", { level: after.level.level, title: after.level.title })}</p>
@@ -392,13 +398,13 @@ export function Done() {
         </ul>
       )}
       <PrReplayButton prs={prs} />
-      <NewForYou ids={opened} />
+      <NewForYou ids={chrome ? opened : opened.filter((id) => id === "friends")} />
       <TrialDone sessionId={s.sessionId} />
       <NextUpCard sessionId={s.sessionId} />
       <CoolDownCard />
       {!lean(profile) && <DoneMoments />}
 
-      {badges.length > 0 && (
+      {chrome && badges.length > 0 && (
         <section className="mt-4 text-left" aria-label={t("done.badges")}>
           <h2 className={`mb-2 ${SECTION_LABEL}`}>{t("done.badges")}</h2>
           <ul className="card divide-y divide-line">
@@ -441,7 +447,7 @@ export function Done() {
 
       {season && <SeasonDone s={season.s} gain={season.gain} />}
       {seasons && prizes.map((p) => <Crate key={p.key} item={p.item} duplicate={p.duplicate} label={p.label} />)}
-      <MasteryDone gained={starsUp} />
+      {chrome && <MasteryDone gained={starsUp} />}
       {seasons &&
         unlockedItems.map((p) => (
           <Crate key={`new:${p.item.id}`} item={p.item} value={p.value} duplicate={false} label={t("mst.prize")} tap={t("mst.prizeTap")} />

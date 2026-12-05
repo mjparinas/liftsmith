@@ -71,6 +71,10 @@ export const en = {
   "ssn.noneBody": "The next season shows here two weeks before it starts.",
   "ssn.setting": "Training seasons",
   "ssn.settingHint": "Ten-week seasons with a track of season-only rewards. Off hides them from Today, Awards and the Locker.",
+  "ssn.offSimpleTitle": "Seasons are in Keep it simple",
+  "ssn.offSimpleBody":
+    "Keep it simple is on, so seasons stay off Today and Awards. Your season points still count. Turn Keep it simple off to see them again, or open Awards anytime.",
+  "ssn.turnOnSimple": "Turn off Keep it simple",
   "ssn.done.points": "+{points} season points",
   "ssn.done.tier": "Tier {tier} reached",
   "ssn.done.drop": "Rare drop: {name}",

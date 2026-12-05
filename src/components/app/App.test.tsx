@@ -730,6 +730,17 @@ describe("game layer", () => {
     const { juice } = await import("@/lib/juice");
     expect(juice.lean).toBe(true);
   });
+
+  it("Keep it simple is one switch in Settings and hides seasons UI", async () => {
+    const user = userEvent.setup();
+    await onboard(user);
+    await user.click(screen.getByRole("button", { name: "Settings" }));
+    await user.click(await screen.findByRole("button", { name: /^Look and feel/ }));
+    await user.click(await screen.findByRole("switch", { name: "Keep it simple" }));
+    expect(useApp.getState().profile.delight?.simple).toBe(true);
+    const { seasonsOn } = await import("@/lib/seasons");
+    expect(seasonsOn(useApp.getState().profile)).toBe(false);
+  });
 });
 
 describe("saving your progress", () => {

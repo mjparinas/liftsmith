@@ -746,6 +746,10 @@ export const it: FeaturesText = {
       name: "Modalità essenziale, suoni e vibrazione",
       body: "Spegni animazioni e coriandoli, suoni o vibrazione, ognuno con un interruttore.",
     },
+    "keep-it-simple": {
+      name: "Tienilo semplice",
+      body: "Un interruttore in Impostazioni › Aspetto nasconde XP, missioni, lega, casse, stagioni e stelle di padronanza da Oggi, Fatto e lo schermo allenamento. L’allenamento continua a guadagnarli in sottofondo e Premi resta nella barra. La modalità essenziale spegne solo coriandoli e movimento; le stagioni dipendono da questo interruttore principale.",
+    },
     "lite-demos": {
       name: "Risparmio batteria per le figure 3D",
       body: "Mostra le dimostrazioni degli esercizi e la mappa del recupero con risoluzione e fotogrammi ridotti, per i telefoni meno recenti e una batteria più duratura.",

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 
 import { friendNotes, useFriendSignals } from "@/lib/friendNotes";
+import { gameChromeOn } from "@/lib/gameChrome";
 import { t } from "@/lib/i18n";
 import { insights, type Insight } from "@/lib/insights";
 import { weekStart } from "@/lib/invite";
@@ -58,13 +59,17 @@ export function useInsights(): Insight[] {
     [events, profile, hour, g.streak.needed, g.streak.atRisk, g.streak.weeks, coachTargets, stats],
   );
   // Friend nudges (friendNotes.ts) join by tone, after the lifter's own notes of the same tone.
+  // Keep it simple drops competitive friend notes (board / challenge) and keeps "gone quiet".
   const notes = useMemo(() => {
     if (!friends) return own;
     const monday = weekStart(now);
     const mine = stats.sessions.filter((s) => s.start >= monday).length;
-    return [...own, ...friendNotes(friends, { profile, now, mine })].sort((a, b) => RANK[a.tone] - RANK[b.tone]);
+    const extra = friendNotes(friends, { profile, now, mine }).filter(
+      (n) => gameChromeOn(profile) || n.id.startsWith("friend-quiet-"),
+    );
+    return [...own, ...extra].sort((a, b) => RANK[a.tone] - RANK[b.tone]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [own, friends, stats.sessions, hour]);
+  }, [own, friends, stats.sessions, hour, profile.delight?.simple]);
   // The trial's note (halfway, last two days, after it lapsed) goes first: it only lasts a few days
   // (docs/decisions/money.md "The first two weeks").
   return useMemo(() => {

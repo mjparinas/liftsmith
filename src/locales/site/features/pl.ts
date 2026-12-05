@@ -814,6 +814,10 @@ export const pl: FeaturesText = {
       name: "Tryb oszczędny, dźwięki i wibracje",
       body: "Wyłącz animacje i konfetti, dźwięki albo wibracje, każde jednym przełącznikiem.",
     },
+    "keep-it-simple": {
+      name: "Trzymaj prosto",
+      body: "Jeden przełącznik w Ustawienia › Wygląd ukrywa XP, misje, ligę, skrzynie, sezony i gwiazdki mistrzostwa na Dziś, Gotowe i ekranie treningu. Trening nadal je zbiera w tle, a Nagrody zostają na pasku. Tryb oszczędny wyłącza tylko konfetti i ruch; sezony treningowe podlegają temu głównemu przełącznikowi.",
+    },
     "lite-demos": {
       name: "Oszczędzanie baterii w postaciach 3D",
       body: "Rysuj demonstracje ćwiczeń i mapę regeneracji w niższej rozdzielczości i liczbie klatek, dla starszych telefonów i dłuższej pracy na baterii.",

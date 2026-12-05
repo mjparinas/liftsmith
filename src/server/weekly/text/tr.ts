@@ -1210,4 +1210,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Bu haftanın hedefi elden kaçınca Bugün ekranı, gelecek haftanın onu hâlâ geri kazandırabileceğini söyler.",
   },
+  "keep-it-simple": {
+    title: "Ekranda daha az oyun? Basit tut",
+    intro: "Bugün ve Bitti’den XP, görevler, lig, sandıklar ve sezonları gizleyebilirsin; kazandıklarını kaybetmezsin.",
+    points: [
+      "Ayarlar › Görünüm’de Basit tut’u aç.",
+      "Bugün ve Bitti haftalık hedefini ve seriyi gösterir; oyun katmanı Ödüller sekmesinde bekler.",
+      "Antrenman arka planda XP, rozet, sandık ve sezon puanı kazanmaya devam eder.",
+      "Sade mod yalnızca konfeti ve hareketi kapatır. Antrenman sezonları Basit tut’un altındadır.",
+    ],
+    dyk: "Arkadaşlar ayrı bir seçim: sosyal rekabeti azaltmak için Arkadaşlar’dan çık veya birini sessize al.",
+  },
 };

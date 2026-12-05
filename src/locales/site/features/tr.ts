@@ -814,6 +814,10 @@ export const tr: FeaturesText = {
       name: "Sade mod, sesler ve titreşim",
       body: "Animasyonları ve konfetiyi, sesleri ya da titreşimi kapat; her biri tek bir anahtarla.",
     },
+    "keep-it-simple": {
+      name: "Basit tut",
+      body: "Ayarlar › Görünüm’deki bir anahtar Bugün, Bitti ve antrenman ekranından XP, görevler, lig, sandıklar, sezonlar ve ustalık yıldızlarını gizler. Antrenmanın arka planda kazanmaya devam eder; Ödüller sekmesi kalır. Sade mod yalnızca konfetiyi ve hareketi kapatır; antrenman sezonları bu ana anahtarın altındadır.",
+    },
     "lite-demos": {
       name: "3D figürler için pil tasarrufu",
       body: "Egzersiz gösterimlerini ve toparlanma haritasını daha düşük çözünürlük ve kare hızında çiz; eski telefonlar ve daha uzun pil ömrü için.",

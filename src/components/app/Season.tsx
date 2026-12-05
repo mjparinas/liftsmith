@@ -124,7 +124,8 @@ export function SeasonScreen() {
   const ctx = useShareContext(g);
   const [sharing, setSharing] = useState(false);
   const back = { label: `‹ ${t("awards.title")}`, onClick: () => go("achievements") };
-  if (!seasonsOn(profile))
+  if (!seasonsOn(profile)) {
+    const simple = profile.delight?.simple === true;
     return (
       <div className="desk-col pb-2">
         <ScreenHeader back={back} title={t("ssn.screen")} info="season" />
@@ -132,17 +133,27 @@ export function SeasonScreen() {
           <EmptyState
             icon="flame"
             tint="var(--color-ember)"
-            title={t("ssn.offTitle")}
-            body={t("ssn.offBody")}
+            title={simple ? t("ssn.offSimpleTitle") : t("ssn.offTitle")}
+            body={simple ? t("ssn.offSimpleBody") : t("ssn.offBody")}
             action={
-              <Button className="w-full" onClick={() => setProfile({ delight: { ...profile.delight, seasons: true } })}>
-                {t("ssn.turnOn")}
+              <Button
+                className="w-full"
+                onClick={() =>
+                  setProfile({
+                    delight: simple
+                      ? { ...profile.delight, simple: false, seasons: true }
+                      : { ...profile.delight, seasons: true },
+                  })
+                }
+              >
+                {simple ? t("ssn.turnOnSimple") : t("ssn.turnOn")}
               </Button>
             }
           />
         </div>
       </div>
     );
+  }
   if (!s)
     return (
       <div className="desk-col pb-2">

@@ -748,6 +748,10 @@ export const es: FeaturesText = {
       name: "Modo ligero, sonidos y vibración",
       body: "Desactiva animaciones y confeti, sonidos o vibración, cada uno con un interruptor.",
     },
+    "keep-it-simple": {
+      name: "Mantenerlo simple",
+      body: "Un interruptor en Ajustes › Aspecto oculta XP, misiones, la liga, cofres, temporadas y estrellas de dominio en Hoy, Listo y la pantalla de entrenamiento. Tu entrenamiento sigue sumándolos en segundo plano, y Premios sigue en la barra. El modo sobrio solo apaga confeti y movimiento; las temporadas quedan bajo este interruptor principal.",
+    },
     "lite-demos": {
       name: "Ahorro de batería en las figuras 3D",
       body: "Muestra las demostraciones de ejercicios y el mapa de recuperación con menos resolución y fotogramas, para teléfonos antiguos y más batería.",

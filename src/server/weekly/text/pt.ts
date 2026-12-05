@@ -1215,4 +1215,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Quando a meta desta semana fica fora de alcance, Hoje avisa que a próxima semana ainda pode recuperá-la.",
   },
+  "keep-it-simple": {
+    title: "Menos jogo no ecrã? Manter simples",
+    intro: "Podes esconder XP, missões, liga, caixas e temporadas de Hoje e Concluído sem perder o que já ganhaste.",
+    points: [
+      "Liga Manter simples em Definições › Aspeto.",
+      "Hoje e Concluído mostram o objetivo da semana e a sequência; a camada de jogo espera no separador Prémios.",
+      "O treino continua a ganhar XP, distintivos, caixas e pontos de temporada em segundo plano.",
+      "O modo enxuto só desliga confetes e movimento. As temporadas ficam sob Manter simples.",
+    ],
+    dyk: "Amigos é outra escolha: sai de Amigos ou silencia alguém se quiseres menos competição social.",
+  },
 };

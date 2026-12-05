@@ -1369,6 +1369,13 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         added: LAUNCH,
       },
       {
+        id: "keep-it-simple",
+        name: "Keep it simple",
+        body: "One switch in Settings › Look and feel hides XP, quests, the league, crates, seasons and mastery stars from Today, Done and the workout screen. Your training still earns them in the background, and Awards stays in the tab bar. Lean mode only turns off confetti and motion; Training seasons folds under this master switch.",
+        tier: "free",
+        added: "2026-12-04",
+      },
+      {
         id: "lite-demos",
         name: "Battery saver for 3D figures",
         body: "Draw the exercise demos and the recovery map at a lower resolution and frame rate, for older phones and longer battery.",

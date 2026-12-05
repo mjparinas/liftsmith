@@ -101,6 +101,7 @@ export const SETTINGS_INDEX: SettingRef[] = [
   S("delight.skins", "look", ["skin.holo", "skin.hybrid"]),
   S("delight.icon", "look"),
   S("settings.quote", "look"),
+  S("settings.simple", "look"),
   S("ssn.setting", "look"),
   S("unl.all", "look"),
   S("settings.language", "look"),

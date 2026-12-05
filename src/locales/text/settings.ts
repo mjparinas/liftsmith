@@ -40,6 +40,10 @@ export const en = {
   "settings.searchNone": "No settings match “{q}”.",
   "settings.lean.note":
     "Lean mode turns off confetti, celebration sounds and animations. Rest timer sounds and haptics stay on. XP, streaks and badges keep counting either way.",
+  "settings.simple": "Keep it simple",
+  "settings.simple.note":
+    "Hides XP, quests, the league, crates, seasons and mastery stars from Today, Done and the workout screen. Your training still earns them in the background, and Awards stays in the tab bar. Lean mode only turns off confetti and motion.",
+  "settings.simple.seasonsHint": "Hidden while Keep it simple is on. This switch is kept for when you turn that off.",
   "settings.liteDemos": "Battery saver for 3D figures",
   "settings.liteDemos.note":
     "Draws the exercise demos and the recovery map at a lower resolution and frame rate. Smoother on older phones and easier on the battery.",
@@ -137,6 +141,9 @@ export const es: Partial<Record<Key, Message>> = {
   "settings.searchNone": "Ningún ajuste coincide con «{q}».",
   "settings.lean.note":
     "El modo sobrio quita el confeti, los sonidos de celebración y las animaciones. Los sonidos del temporizador y la vibración siguen. La XP, las rachas y las insignias cuentan igual.",
+  "settings.simple": "Mantenerlo simple",
+  "settings.simple.note":
+    "Oculta XP, misiones, la liga, cofres, temporadas y estrellas de dominio en Hoy, Listo y la pantalla de entrenamiento. Tu entrenamiento sigue sumándolos en segundo plano, y Premios sigue en la barra. El modo sobrio solo apaga confeti y movimiento.",
   "settings.liteDemos": "Ahorro de batería en las figuras 3D",
   "settings.liteDemos.note":
     "Dibuja las demostraciones de ejercicios y el mapa de recuperación con menos resolución y fotogramas. Va más fluido en teléfonos antiguos y gasta menos batería.",
@@ -237,6 +244,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "settings.searchNone": "Aucun réglage ne correspond à « {q} ».",
   "settings.lean.note":
     "Le mode sobre coupe les confettis, les sons de célébration et les animations. Les sons du minuteur et les vibrations restent. L’XP, les séries et les badges comptent toujours.",
+  "settings.simple": "Garder simple",
+  "settings.simple.note":
+    "Masque XP, quêtes, ligue, caisses, saisons et étoiles de maîtrise sur Aujourd’hui, Terminé et l’écran d’entraînement. L’entraînement continue de les gagner en arrière-plan, et Récompenses reste dans la barre. Le mode sobre ne coupe que confettis et mouvement.",
   "settings.liteDemos": "Économie de batterie pour les figures 3D",
   "settings.liteDemos.note":
     "Affiche les démonstrations d'exercices et la carte de récupération avec une résolution et une fréquence d'images plus basses. Plus fluide sur les téléphones anciens et plus économe en batterie.",
@@ -337,6 +347,9 @@ export const de: Partial<Record<Key, Message>> = {
   "settings.searchNone": "Keine Einstellung passt zu „{q}“.",
   "settings.lean.note":
     "Der Schlank-Modus schaltet Konfetti, Jubeltöne und Animationen aus. Pausentimer-Töne und Haptik bleiben an. XP, Serien und Abzeichen zählen in jedem Fall weiter.",
+  "settings.simple": "Einfach halten",
+  "settings.simple.note":
+    "Blendet XP, Quests, Liga, Kisten, Saisons und Meisterschaftssterne auf Heute, Fertig und dem Trainingsbildschirm aus. Dein Training sammelt sie weiter im Hintergrund, und Auszeichnungen bleibt in der Leiste. Schlank-Modus schaltet nur Konfetti und Bewegung aus.",
   "settings.liteDemos": "Akkusparen bei 3D-Figuren",
   "settings.liteDemos.note":
     "Zeigt die Übungsdemos und die Erholungskarte mit geringerer Auflösung und Bildrate. Läuft auf älteren Handys flüssiger und schont den Akku.",
@@ -434,6 +447,9 @@ export const it: Partial<Record<Key, Message>> = {
   "settings.searchNone": "Nessuna impostazione corrisponde a «{q}».",
   "settings.lean.note":
     "La modalità essenziale disattiva coriandoli, suoni di festa e animazioni. Suoni e vibrazioni del timer di riposo restano. XP, serie e badge continuano a contare in ogni caso.",
+  "settings.simple": "Tienilo semplice",
+  "settings.simple.note":
+    "Nasconde XP, missioni, lega, casse, stagioni e stelle di padronanza da Oggi, Fatto e lo schermo allenamento. L’allenamento continua a guadagnarli in sottofondo e Premi resta nella barra. La modalità essenziale spegne solo coriandoli e movimento.",
   "settings.liteDemos": "Risparmio batteria per le figure 3D",
   "settings.liteDemos.note":
     "Disegna le dimostrazioni degli esercizi e la mappa del recupero con risoluzione e frequenza dei fotogrammi più basse. Più fluido sui telefoni meno recenti e consuma meno batteria.",
@@ -533,6 +549,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "settings.searchNone": "「{q}」に一致する設定はありません。",
   "settings.lean.note":
     "リーンモードでは紙吹雪、お祝いのサウンド、アニメーションがオフになります。休憩タイマーの音と振動はそのまま。XP、連続記録、バッジはどちらでもカウントされます。",
+  "settings.simple": "シンプルにする",
+  "settings.simple.note":
+    "今日・完了・ワークアウト画面からXP、クエスト、リーグ、クレート、シーズン、習熟の星を隠します。トレーニングは裏で引き続き獲得し、実績タブはそのまま。リーンモードは紙吹雪と動きだけを止めます。",
   "settings.liteDemos": "3D フィギュアの省電力",
   "settings.liteDemos.note":
     "種目のデモと回復マップを低い解像度とフレームレートで表示します。古い端末でも動きが滑らかになり、バッテリーも長持ちします。",
@@ -632,6 +651,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "settings.searchNone": "Nenhuma configuração corresponde a “{q}”.",
   "settings.lean.note":
     "O Modo enxuto desliga confetes, sons de comemoração e animações. Os sons e a vibração do timer de descanso continuam. XP, sequências e insígnias continuam contando de qualquer jeito.",
+  "settings.simple": "Manter simples",
+  "settings.simple.note":
+    "Esconde XP, missões, liga, caixas, temporadas e estrelas de domínio em Hoje, Concluído e na tela do treino. O treino continua a ganhá-los em segundo plano, e Prémios fica na barra. O modo enxuto só desliga confetes e movimento.",
   "settings.liteDemos": "Economia de bateria nas figuras 3D",
   "settings.liteDemos.note":
     "Mostra as demonstrações dos exercícios e o mapa de recuperação com resolução e taxa de quadros menores. Mais fluido em celulares antigos e mais leve para a bateria.",
@@ -732,6 +754,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "settings.searchNone": "“{q}”와 일치하는 설정이 없어요.",
   "settings.lean.note":
     "간결 모드는 색종이 효과, 축하 소리, 애니메이션을 꺼요. 휴식 타이머 소리와 진동은 그대로예요. XP, 연속 기록, 배지는 어느 쪽이든 계속 쌓여요.",
+  "settings.simple": "단순하게",
+  "settings.simple.note":
+    "오늘·완료·운동 화면에서 XP, 퀘스트, 리그, 상자, 시즌, 숙련 별을 숨깁니다. 운동은 백그라운드에서 계속 쌓이고 업적 탭은 그대로입니다. 간결 모드는 색종이와 움직임만 끕니다.",
   "settings.liteDemos": "3D 모델 배터리 절약",
   "settings.liteDemos.note":
     "운동 동작 시범과 회복 맵을 더 낮은 해상도와 프레임으로 그려요. 오래된 휴대폰에서 더 부드럽고 배터리도 덜 써요.",
@@ -832,6 +857,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "settings.searchNone": "“{q}” ile eşleşen ayar yok.",
   "settings.lean.note":
     "Sade mod konfetiyi, kutlama seslerini ve animasyonları kapatır. Dinlenme sayacı sesleri ve titreşimler açık kalır. XP, seriler ve rozetler her durumda sayılmaya devam eder.",
+  "settings.simple": "Basit tut",
+  "settings.simple.note":
+    "Bugün, Bitti ve antrenman ekranından XP, görevler, lig, sandıklar, sezonlar ve ustalık yıldızlarını gizler. Antrenmanın arka planda kazanmaya devam eder; Ödüller sekmesi kalır. Sade mod yalnızca konfetiyi ve hareketi kapatır.",
   "settings.liteDemos": "3B figürler için pil tasarrufu",
   "settings.liteDemos.note":
     "Egzersiz gösterimlerini ve toparlanma haritasını daha düşük çözünürlük ve kare hızıyla çizer. Eski telefonlarda daha akıcı ve pile daha az yük.",
@@ -940,6 +968,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "settings.searchNone": "Żadne ustawienie nie pasuje do „{q}”.",
   "settings.lean.note":
     "Tryb oszczędny wyłącza konfetti, dźwięki świętowania i animacje. Dźwięki i wibracje minutnika przerwy zostają. XP, passa i odznaki liczą się tak czy inaczej.",
+  "settings.simple": "Trzymaj prosto",
+  "settings.simple.note":
+    "Ukrywa XP, misje, ligę, skrzynie, sezony i gwiazdki mistrzostwa na Dziś, Gotowe i ekranie treningu. Trening nadal je zbiera w tle, a Nagrody zostają na pasku. Tryb oszczędny wyłącza tylko konfetti i ruch.",
   "settings.liteDemos": "Oszczędzanie baterii dla modeli 3D",
   "settings.liteDemos.note":
     "Rysuje pokazy ćwiczeń i mapę regeneracji w niższej rozdzielczości i z mniejszą liczbą klatek. Płynniej na starszych telefonach i łagodniej dla baterii.",

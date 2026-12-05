@@ -814,6 +814,10 @@ export const pt: FeaturesText = {
       name: "Modo enxuto, sons e vibração",
       body: "Desligue animações e confete, sons ou vibração, cada um com uma chave.",
     },
+    "keep-it-simple": {
+      name: "Manter simples",
+      body: "Um interruptor em Definições › Aspeto esconde XP, missões, liga, caixas, temporadas e estrelas de domínio em Hoje, Concluído e na tela do treino. O treino continua a ganhá-los em segundo plano, e Prémios fica na barra. O modo enxuto só desliga confetes e movimento; as temporadas ficam sob este interruptor principal.",
+    },
     "lite-demos": {
       name: "Economia de bateria nas figuras 3D",
       body: "Desenhe as demonstrações de exercícios e o mapa de recuperação com resolução e taxa de quadros menores, para celulares mais antigos e bateria mais duradoura.",
