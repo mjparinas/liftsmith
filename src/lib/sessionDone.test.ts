@@ -52,9 +52,10 @@ describe("the workout summary the lock screen ends on", () => {
 });
 
 describe("Finish ends the native notification on its summary", () => {
-  const stop = vi.fn(async (_opts?: unknown) => {});
+  const stop = vi.fn();
   beforeEach(() => {
-    stop.mockClear();
+    stop.mockReset();
+    stop.mockResolvedValue(undefined);
     const w = window as unknown as { Capacitor?: { Plugins?: Record<string, unknown> } };
     w.Capacitor = { ...w.Capacitor, Plugins: { ...w.Capacitor?.Plugins, WorkoutSession: { stop } } };
     shell.native = true;
@@ -97,9 +98,7 @@ describe("Finish ends the native notification on its summary", () => {
     expect(endWorkout()).toBe(true);
     off();
     expect(stop).toHaveBeenCalledTimes(1);
-    const arg = stop.mock.calls[0]?.[0] as
-      | { summary?: { title: string; tiles: { k: string; v: string }[] } }
-      | undefined;
+    const arg = stop.mock.calls[0]?.[0] as { summary?: { title: string; tiles: { k: string; v: string }[] } } | undefined;
     expect(arg?.summary).toBeDefined();
     expect(arg!.summary!.title).toBe("Workout done");
     expect(arg!.summary!.tiles.map((x) => x.k).slice(0, 2)).toEqual(["Time", "Sets"]);
