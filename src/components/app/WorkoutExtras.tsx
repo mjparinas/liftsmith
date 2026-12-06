@@ -17,6 +17,7 @@ import { fmtNum, fromKg } from "@/lib/units";
 import { exerciseCue, restCue, say, setCue, setVoicePrefs } from "@/lib/voice";
 
 import { clock } from "./format";
+import { Icon } from "./icons";
 
 export function useGhost(events: readonly AppEvent[], exerciseId: string | undefined, sessionId: string | undefined): Ghost | null {
   // Only earlier sessions matter, so the ghost is stable through the workout.
@@ -127,7 +128,9 @@ export function GhostLine({
   if (!next && delta === null) return null;
   return (
     <p className="mt-3 text-center text-sm text-muted">
-      <span aria-hidden>👻 </span>
+      <span aria-hidden className="mr-1 inline-flex align-[-2px]">
+        <Icon name="ghost" size={13} />
+      </span>
       {next
         ? t(next.restSec ? "ghost.lastSetRest" : "ghost.lastSet", {
             weight: fmtNum(fromKg(next.weight, unit)),

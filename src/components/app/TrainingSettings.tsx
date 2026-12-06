@@ -397,9 +397,7 @@ export function FavouriteButton({ exerciseId }: { exerciseId: string }) {
       }}
       className={`press inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm ${on ? "border-accent/60 bg-accent/15 text-ink" : "border-line bg-surface text-muted"}`}
     >
-      <span aria-hidden className={on ? "text-accent" : ""}>
-        {on ? "★" : "☆"}
-      </span>
+      <Icon name="star" size={18} filled={on} className={on ? "text-accent" : ""} />
       {on ? t("train.fav.on") : t("train.fav.off")}
     </button>
   );

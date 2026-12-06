@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 
 import { dayKey, monthGrid, sessionDetail, weekdayNames } from "@/lib/dashboard";
 import type { SessionSummary } from "@/lib/derive";
@@ -346,7 +346,14 @@ function WorkoutCard({ summary, unit, prIds, parts }: { summary: SessionSummary;
     t("dash.min", { n: Math.max(1, Math.round(summary.seconds / 60)) }),
     t("progress.sessionSets", { count: summary.sets }),
     fmtVolume(summary.volume, unit),
-    ...(summary.avgHr ? [`♥ ${num(summary.avgHr)}`] : []),
+    ...(summary.avgHr
+      ? [
+          <span key="hr" className="inline-flex items-center gap-1">
+            <Icon name="heart" size={13} />
+            {num(summary.avgHr)}
+          </span>,
+        ]
+      : []),
     ...(summary.prs ? [t("progress.sessionPrs", { count: summary.prs })] : []),
   ];
   return (
@@ -382,7 +389,12 @@ function WorkoutCard({ summary, unit, prIds, parts }: { summary: SessionSummary;
       )}
       <ShareSheet open={sharing} onClose={() => setSharing(false)} items={sessionShares(summary, stats.prs, ctx)} />
       <p className="num mt-0.5 text-sm text-muted">
-        {facts.join(" · ")}
+        {facts.map((f, i) => (
+          <Fragment key={i}>
+            {i > 0 && " · "}
+            {f}
+          </Fragment>
+        ))}
         {detail.manual ? t("dash.byHand") : ""}
       </p>
       <PartsLine parts={parts} />

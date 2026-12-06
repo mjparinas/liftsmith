@@ -100,6 +100,10 @@ const PATHS = {
   chart: "M3.5 20h17M4.5 15.5l4.5-5.5 4 3.5 6.5-7.5",
   // Tools › Breathing: three soft gusts of air.
   wind: "M3 8h11a3 3 0 1 0-2.8-4M3 12h15a3 3 0 1 1-2.8 4M3 16h8a2.5 2.5 0 1 0-2.3-3.5",
+  // A secret achievement's badge.
+  question: "M9 9a3 3 0 1 1 4.2 2.75c-.75.33-1.2 1.07-1.2 1.88V15M12 19h.01",
+  // Ghost mode on the rest card: a domed head, a scalloped hem and two eyes.
+  ghost: "M5 20v-9a7 7 0 0 1 14 0v9q-2.33-2.5-4.67 0q-2.33-2.5-4.66 0q-2.34-2.5-4.67 0zM9.5 11h.01M14.5 11h.01",
 } as const;
 
 export type IconName = keyof typeof PATHS;

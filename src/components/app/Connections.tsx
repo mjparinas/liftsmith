@@ -42,6 +42,7 @@ import { useApp } from "@/lib/store";
 import { isTeen } from "@/lib/teen";
 import type { MessageKey } from "@/locales/en";
 
+import { Icon } from "./icons";
 import { go, useRoute } from "./router";
 import { SonosSettings } from "./Sonos";
 import { Button, InlineSwitch, ProTag, ScreenHeader, Section, SwitchRow } from "./ui";
@@ -168,17 +169,13 @@ function HealthCard() {
             <ul className="mt-3 grid grid-cols-1 gap-1 text-sm sm:grid-cols-2">
               {[...READ, ...WRITE].map((k) => (
                 <li key={k} className="flex items-center gap-2">
-                  <span aria-hidden className={allowed(k) ? "text-good" : "text-faint"}>
-                    {allowed(k) ? "✓" : "–"}
-                  </span>
+                  <Icon name={allowed(k) ? "check" : "minus"} size={16} className={allowed(k) ? "text-good" : "text-faint"} />
                   <span className={allowed(k) ? "" : "text-muted"}>{t(`conn.perm.${k}` as MessageKey)}</span>
                   <span className="sr-only">{allowed(k) ? t("conn.health.allowed") : t("conn.health.notAllowed")}</span>
                 </li>
               ))}
               <li className="flex items-center gap-2">
-                <span aria-hidden className={workouts ? "text-good" : "text-faint"}>
-                  {workouts ? "✓" : "–"}
-                </span>
+                <Icon name={workouts ? "check" : "minus"} size={16} className={workouts ? "text-good" : "text-faint"} />
                 <span className={workouts ? "" : "text-muted"}>{t("conn.perm.workouts")}</span>
                 <span className="sr-only">{workouts ? t("conn.health.allowed") : t("conn.health.notAllowed")}</span>
               </li>

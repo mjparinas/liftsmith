@@ -19,6 +19,7 @@ import { MUSCLE_LABEL, MUSCLES, type Muscle } from "@/lib/types";
 import { useNow } from "@/lib/useNow";
 import { noteWebGLLost } from "@/lib/webgl";
 
+import { Icon } from "./icons";
 import { useMyShape } from "./myShape";
 import { Button } from "./ui";
 
@@ -152,7 +153,7 @@ export function Advice({ muscle, rec, onClose }: { muscle: Muscle; rec: Record<M
           className="press -mr-2 -mt-2 grid h-11 w-11 shrink-0 place-items-center rounded-full text-muted"
           aria-label={t("map.close")}
         >
-          ✕
+          <Icon name="close" size={18} />
         </button>
       </div>
       {a.offerPriority && (

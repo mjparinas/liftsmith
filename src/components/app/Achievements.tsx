@@ -109,7 +109,7 @@ export function Badge({ a, size = 56 }: { a: Pick<Achievement, "icon" | "tier" |
         opacity: a.tier ? 1 : 0.55,
       }}
     >
-      {a.icon}
+      {a.hidden ? <Icon name="question" size={Math.round(size * 0.46)} className="text-muted" /> : a.icon}
     </span>
   );
 }
