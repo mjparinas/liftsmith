@@ -7,9 +7,12 @@ import { useState, type ReactNode } from "react";
 import { BumpField } from "@/components/app/ui";
 import { TdeeResults, type Say } from "@/components/Tdee";
 import { fill } from "@/lib/siteLang";
-import { ACTIVITIES, ACTIVITY, calcTdee, type Activity, type Sex } from "@/lib/tdee";
+import { ACTIVITIES, ACTIVITY, calcTdee, type Activity } from "@/lib/tdee";
+import { tdeeToolQuery } from "@/lib/toolQuery";
 import { LB } from "@/lib/units";
 import type { TdeeUi } from "@/locales/site/tools/types";
+
+import { useToolQuery } from "./useToolQuery";
 
 const chip = (on: boolean) =>
   `press min-h-11 rounded-full border px-4 text-sm ${on ? "border-accent/70 bg-accent/15 font-medium text-ink" : "border-line bg-surface text-muted"}`;
@@ -50,13 +53,8 @@ export function TdeeCalculator({
   const fmt = lang ? (n: number) => new Intl.NumberFormat(lang, { maximumFractionDigits: 1 }).format(n) : undefined;
   // Aria labels: English lowercases its label inside the sentence a screen reader hears; other languages keep theirs.
   const aria = (label: string) => (t === TDEE_EN ? label.toLowerCase() : label);
-  const [metric, setMetric] = useState(true);
-  const [sex, setSex] = useState<Sex>("male");
-  const [age, setAge] = useState(30);
-  const [kg, setKg] = useState(80);
-  const [cm, setCm] = useState(178);
-  const [fat, setFat] = useState<number | undefined>(undefined);
-  const [activity, setActivity] = useState<Activity>("moderate");
+  const [st, setSt] = useToolQuery(tdeeToolQuery);
+  const { metric, sex, age, kg, cm, fat, activity } = st;
   // What's in each box. A value only counts once it's in range, so typing "1" on the way to "18" doesn't
   // jump anywhere; the result keeps the last valid number meanwhile.
   const [draft, setDraft] = useState<Record<string, string>>({});
@@ -79,7 +77,7 @@ export function TdeeCalculator({
             aria-pressed={metric}
             className={chip(metric)}
             onClick={() => {
-              setMetric(true);
+              setSt({ metric: true });
               setDraft({});
             }}
           >
@@ -90,7 +88,7 @@ export function TdeeCalculator({
             aria-pressed={!metric}
             className={chip(!metric)}
             onClick={() => {
-              setMetric(false);
+              setSt({ metric: false });
               setDraft({});
             }}
           >
@@ -103,21 +101,29 @@ export function TdeeCalculator({
           </span>
           <div className="flex gap-2" role="group" aria-labelledby="sex-l">
             {(["female", "male"] as const).map((s) => (
-              <button key={s} type="button" aria-pressed={sex === s} className={chip(sex === s)} onClick={() => setSex(s)}>
+              <button key={s} type="button" aria-pressed={sex === s} className={chip(sex === s)} onClick={() => setSt({ sex: s })}>
                 {s === "female" ? t.female : t.male}
               </button>
             ))}
           </div>
         </div>
         <Row id="age" label={t.age}>
-          <BumpField id="age" label={aria(t.age)} {...box("age", age, 13, 100, setAge)} step={1} start={30} min={13} max={100} />
+          <BumpField
+            id="age"
+            label={aria(t.age)}
+            {...box("age", age, 13, 100, (n) => setSt({ age: n }))}
+            step={1}
+            start={30}
+            min={13}
+            max={100}
+          />
         </Row>
         <Row id="weight" label={metric ? t.weightKg : t.weightLb}>
           <BumpField
             id="weight"
             label={aria(metric ? t.weightKg : t.weightLb)}
             {...box("w", metric ? Math.round(kg * 10) / 10 : Math.round(kg / LB), metric ? 25 : 55, metric ? 350 : 770, (n) =>
-              setKg(metric ? n : n * LB),
+              setSt({ kg: metric ? n : n * LB }),
             )}
             step={metric ? 0.5 : 1}
             start={metric ? 80 : 175}
@@ -129,7 +135,9 @@ export function TdeeCalculator({
           <BumpField
             id="height"
             label={aria(metric ? t.heightCm : t.heightIn)}
-            {...box("h", metric ? Math.round(cm) : inches, metric ? 100 : 40, metric ? 250 : 98, (n) => setCm(metric ? n : n * 2.54))}
+            {...box("h", metric ? Math.round(cm) : inches, metric ? 100 : 40, metric ? 250 : 98, (n) =>
+              setSt({ cm: metric ? n : n * 2.54 }),
+            )}
             step={1}
             start={metric ? 178 : 70}
             min={metric ? 100 : 40}
@@ -141,14 +149,19 @@ export function TdeeCalculator({
             {t.fat}
           </span>
           <div className="flex gap-2" role="group" aria-labelledby="fat-l">
-            <button type="button" aria-pressed={fat === undefined} className={chip(fat === undefined)} onClick={() => setFat(undefined)}>
+            <button
+              type="button"
+              aria-pressed={fat === undefined}
+              className={chip(fat === undefined)}
+              onClick={() => setSt({ fat: undefined })}
+            >
               {t.skip}
             </button>
             <button
               type="button"
               aria-pressed={fat !== undefined}
               className={chip(fat !== undefined)}
-              onClick={() => setFat((f) => f ?? (sex === "female" ? 25 : 18))}
+              onClick={() => setSt({ fat: fat ?? (sex === "female" ? 25 : 18) })}
             >
               {t.add}
             </button>
@@ -156,7 +169,15 @@ export function TdeeCalculator({
         </div>
         {fat !== undefined && (
           <Row id="fat" label={t.fatPct}>
-            <BumpField id="fat" label={aria(t.fatPct)} {...box("fat", fat ?? 20, 3, 60, setFat)} step={0.5} start={20} min={3} max={60} />
+            <BumpField
+              id="fat"
+              label={aria(t.fatPct)}
+              {...box("fat", fat ?? 20, 3, 60, (n) => setSt({ fat: n }))}
+              step={0.5}
+              start={20}
+              min={3}
+              max={60}
+            />
           </Row>
         )}
         <div>
@@ -165,7 +186,13 @@ export function TdeeCalculator({
           </span>
           <div className="mt-2 flex flex-wrap gap-2" role="group" aria-labelledby="act-l">
             {ACTIVITIES.map((a) => (
-              <button key={a} type="button" aria-pressed={activity === a} className={chip(activity === a)} onClick={() => setActivity(a)}>
+              <button
+                key={a}
+                type="button"
+                aria-pressed={activity === a}
+                className={chip(activity === a)}
+                onClick={() => setSt({ activity: a })}
+              >
                 {levels[a].label}
               </button>
             ))}

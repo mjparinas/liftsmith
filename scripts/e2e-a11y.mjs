@@ -976,6 +976,8 @@ if (runs("more"))
       "/about/",
       "/editorial-standards/",
       "/accessibility/",
+      // The branded 404 (src/app/not-found.tsx): helpers.mjs serves out/404.html for unknown paths.
+      "/no-such-page-for-a11y/",
     ]) {
       await page.goto(`${server.url}${path}`);
       await page.getByRole("heading", { level: 1 }).waitFor();

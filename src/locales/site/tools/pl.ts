@@ -10,6 +10,8 @@ export const PL_TOOLS: LocalTools = {
     more: "Więcej:",
     and: " i ",
     englishLinks: "Podlinkowane poradniki i artykuły są po angielsku.",
+    copyLink: "Kopiuj link",
+    linkCopied: "Skopiowano link",
   },
   "plate-calculator": {
     page: {
