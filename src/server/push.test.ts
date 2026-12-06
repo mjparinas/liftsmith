@@ -164,7 +164,7 @@ describe("bells (Friends gap list 3)", () => {
     await postAs("acc-b", "s1");
     await postAs("acc-b", "s2", 2);
     expect(sent.map((m) => [m.kind, m.body, m.route])).toEqual([
-      ["posted", expect.stringContaining("Blair just posted a workout"), "#/person/blair"],
+      ["posted", expect.stringMatching(/^Blair just (posted|finished) a workout\.?$/), "#/person/blair"],
       ["best", expect.stringContaining("Blair just set a new best"), "#/person/blair"],
     ]);
     // The same workout posted again is one post, so no second push.

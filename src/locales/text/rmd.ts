@@ -172,7 +172,7 @@ export const en = {
   "rmd.commitTitle.v1": "Locked in for {time}",
   "rmd.commitTitle.v2": "See you at {time}",
   "rmd.commitBody.v1": "You set this on {day}. The bar is waiting.",
-  "rmd.commitBody.v2": "Booked on {day} — open the app at {time}.",
+  "rmd.commitBody.v2": "Booked on {day} — the bar is waiting.",
   "rmd.planTitle.v1": "Planned for {time} today",
   "rmd.planTitle.v2": "On your plan: {time}",
   "rmd.planTitleGym.v1": "{time} at {gym}",
@@ -384,13 +384,13 @@ export const es: Partial<Record<Key, Message>> = {
   "rmd.ready.v1": "Cuando tú quieras",
   "rmd.ready.v2": "Cuando tú quieras",
   "rmd.comeback.v1": "Han pasado {days} días. Tu próximo entrenamiento empieza un poco más ligero para que vuelvas poco a poco.",
-  "rmd.comeback.v2": "Tu próximo entrenamiento empieza un poco más ligero para que vuelvas poco a poco.",
+  "rmd.comeback.v2": "Han pasado {days} días. Tu próximo entrenamiento empieza un poco más ligero para que vuelvas poco a poco.",
   "rmd.winback.v1": "Tu plan sigue aquí",
   "rmd.winback.v2": "Tu plan sigue aquí",
   "rmd.winbackBody.v1":
     "Han pasado {days} días. Todos hacemos pausas. Tu próximo entrenamiento es más corto y ligero, basado en lo que hacías antes, para que volver sea agradable y no cuesta arriba.",
   "rmd.winbackBody.v2":
-    "Todos hacemos pausas. Tu próximo entrenamiento es más corto y ligero, basado en lo que hacías antes, para que volver sea agradable y no cuesta arriba.",
+    "Han pasado {days} días. Todos hacemos pausas. Tu próximo entrenamiento es más corto y ligero, basado en lo que hacías antes, para que volver sea agradable y no cuesta arriba.",
   "rmd.firstWaiting.v1": "Tu primer entrenamiento sigue esperando",
   "rmd.firstWaiting.v2": "Tu primer entrenamiento sigue esperando",
   "rmd.firstWaitingBody.v1": "Elige una duración, toca empezar y la app se encarga de planificar.",
@@ -419,7 +419,8 @@ export const es: Partial<Record<Key, Message>> = {
   "rmd.seasonStart.v2": "{season} empieza hoy",
   "rmd.seasonStartBody.v1":
     "{weeks} semanas y 20 niveles de recompensas exclusivas. Los puntos salen de tu propio objetivo semanal, nunca de más.",
-  "rmd.seasonStartBody.v2": "Los puntos salen de tu propio objetivo semanal, nunca de más.",
+  "rmd.seasonStartBody.v2":
+    "{weeks} semanas y 20 niveles de recompensas exclusivas. Los puntos salen de tu propio objetivo semanal, nunca de más.",
   "rmd.seasonFinale.v1": "Semana final: {season}",
   "rmd.seasonFinale.v2": "Semana final: {season}",
   "rmd.seasonFinaleBody.v1": "Esta semana cada punto de temporada cuenta doble. Estás en el nivel {tier}.",
@@ -427,7 +428,7 @@ export const es: Partial<Record<Key, Message>> = {
   "rmd.seasonEnding.v1": "Quedan 3 días de {season}",
   "rmd.seasonEnding.v2": "Quedan 3 días de {season}",
   "rmd.seasonEndingBody.v1": "Estás en el nivel {tier}. Cumplir el objetivo de esta semana todavía cuenta doble.",
-  "rmd.seasonEndingBody.v2": "Cumplir el objetivo de esta semana todavía cuenta doble.",
+  "rmd.seasonEndingBody.v2": "Estás en el nivel {tier}. Cumplir el objetivo de esta semana todavía cuenta doble.",
   "rmd.pro1.v1": "Entrenamientos que se adaptan a ti",
   "rmd.pro1.v2": "Entrenamientos que se adaptan a ti",
   "rmd.pro1.body.v1":
@@ -618,13 +619,13 @@ export const fr: Partial<Record<Key, Message>> = {
   "rmd.ready.v1": "Quand vous voulez",
   "rmd.ready.v2": "Quand vous voulez",
   "rmd.comeback.v1": "Cela fait {days} jours. Votre prochaine séance commence un peu plus léger pour reprendre en douceur.",
-  "rmd.comeback.v2": "Votre prochaine séance commence un peu plus léger pour reprendre en douceur.",
+  "rmd.comeback.v2": "Cela fait {days} jours. Votre prochaine séance commence un peu plus léger pour reprendre en douceur.",
   "rmd.winback.v1": "Votre programme vous attend",
   "rmd.winback.v2": "Votre programme vous attend",
   "rmd.winbackBody.v1":
     "Cela fait {days} jours. Tout le monde fait des pauses. Votre prochaine séance est plus courte et plus légère, construite d'après ce que vous faisiez avant, pour que le retour soit agréable, pas pénible.",
   "rmd.winbackBody.v2":
-    "Tout le monde fait des pauses. Votre prochaine séance est plus courte et plus légère, construite d'après ce que vous faisiez avant, pour que le retour soit agréable, pas pénible.",
+    "Cela fait {days} jours. Tout le monde fait des pauses. Votre prochaine séance est plus courte et plus légère, construite d'après ce que vous faisiez avant, pour que le retour soit agréable, pas pénible.",
   "rmd.firstWaiting.v1": "Votre première séance vous attend toujours",
   "rmd.firstWaiting.v2": "Votre première séance vous attend toujours",
   "rmd.firstWaitingBody.v1": "Choisissez une durée, touchez Commencer, et l’app s’occupe du programme.",
@@ -653,7 +654,8 @@ export const fr: Partial<Record<Key, Message>> = {
   "rmd.seasonStart.v2": "{season} commence aujourd’hui",
   "rmd.seasonStartBody.v1":
     "{weeks} semaines et 20 paliers de récompenses de saison. Les points viennent de votre propre objectif de la semaine, jamais au-delà.",
-  "rmd.seasonStartBody.v2": "Les points viennent de votre propre objectif de la semaine, jamais au-delà.",
+  "rmd.seasonStartBody.v2":
+    "{weeks} semaines et 20 paliers de récompenses de saison. Les points viennent de votre propre objectif de la semaine, jamais au-delà.",
   "rmd.seasonFinale.v1": "Semaine finale : {season}",
   "rmd.seasonFinale.v2": "Semaine finale : {season}",
   "rmd.seasonFinaleBody.v1": "Cette semaine, chaque point de saison compte double. Vous êtes au palier {tier}.",
@@ -661,7 +663,7 @@ export const fr: Partial<Record<Key, Message>> = {
   "rmd.seasonEnding.v1": "Plus que 3 jours dans {season}",
   "rmd.seasonEnding.v2": "Plus que 3 jours dans {season}",
   "rmd.seasonEndingBody.v1": "Vous êtes au palier {tier}. Atteindre l’objectif de cette semaine compte encore double.",
-  "rmd.seasonEndingBody.v2": "Atteindre l’objectif de cette semaine compte encore double.",
+  "rmd.seasonEndingBody.v2": "Vous êtes au palier {tier}. Atteindre l’objectif de cette semaine compte encore double.",
   "rmd.pro1.v1": "Des séances qui s’adaptent à vous",
   "rmd.pro1.v2": "Des séances qui s’adaptent à vous",
   "rmd.pro1.body.v1":
@@ -850,13 +852,13 @@ export const de: Partial<Record<Key, Message>> = {
   "rmd.ready.v1": "Bereit, wenn du es bist",
   "rmd.ready.v2": "Bereit, wenn du es bist",
   "rmd.comeback.v1": "Es ist {days} Tage her. Dein nächstes Training beginnt etwas leichter, damit du sanft wieder einsteigst.",
-  "rmd.comeback.v2": "Dein nächstes Training beginnt etwas leichter, damit du sanft wieder einsteigst.",
+  "rmd.comeback.v2": "Es ist {days} Tage her. Dein nächstes Training beginnt etwas leichter, damit du sanft wieder einsteigst.",
   "rmd.winback.v1": "Dein Plan wartet auf dich",
   "rmd.winback.v2": "Dein Plan wartet auf dich",
   "rmd.winbackBody.v1":
     "Seit {days} Tagen Pause. Das passiert allen. Dein nächstes Training ist kürzer und leichter und baut auf dem auf, was du vorher gemacht hast, damit der Wiedereinstieg Spaß macht und nicht schwerfällt.",
   "rmd.winbackBody.v2":
-    "Das passiert allen. Dein nächstes Training ist kürzer und leichter und baut auf dem auf, was du vorher gemacht hast, damit der Wiedereinstieg Spaß macht und nicht schwerfällt.",
+    "Seit {days} Tagen Pause. Das passiert allen. Dein nächstes Training ist kürzer und leichter und baut auf dem auf, was du vorher gemacht hast, damit der Wiedereinstieg Spaß macht und nicht schwerfällt.",
   "rmd.firstWaiting.v1": "Dein erstes Training wartet noch",
   "rmd.firstWaiting.v2": "Dein erstes Training wartet noch",
   "rmd.firstWaitingBody.v1": "Wähle eine Dauer, tippe auf Start, und die App übernimmt die Planung.",
@@ -885,7 +887,8 @@ export const de: Partial<Record<Key, Message>> = {
   "rmd.seasonStart.v2": "{season} beginnt heute",
   "rmd.seasonStartBody.v1":
     "{weeks} Wochen und 20 Stufen mit Belohnungen nur für diese Saison. Punkte gibt es für dein eigenes Wochenziel, nie darüber hinaus.",
-  "rmd.seasonStartBody.v2": "Punkte gibt es für dein eigenes Wochenziel, nie darüber hinaus.",
+  "rmd.seasonStartBody.v2":
+    "{weeks} Wochen und 20 Stufen mit Belohnungen nur für diese Saison. Punkte gibt es für dein eigenes Wochenziel, nie darüber hinaus.",
   "rmd.seasonFinale.v1": "Finalwoche: {season}",
   "rmd.seasonFinale.v2": "Finalwoche: {season}",
   "rmd.seasonFinaleBody.v1": "Diese Woche zählt jeder Saisonpunkt doppelt. Du bist auf Stufe {tier}.",
@@ -893,7 +896,7 @@ export const de: Partial<Record<Key, Message>> = {
   "rmd.seasonEnding.v1": "Noch 3 Tage in {season}",
   "rmd.seasonEnding.v2": "Noch 3 Tage in {season}",
   "rmd.seasonEndingBody.v1": "Du bist auf Stufe {tier}. Dein Wochenziel zählt diese Woche noch doppelt.",
-  "rmd.seasonEndingBody.v2": "Dein Wochenziel zählt diese Woche noch doppelt.",
+  "rmd.seasonEndingBody.v2": "Du bist auf Stufe {tier}. Dein Wochenziel zählt diese Woche noch doppelt.",
   "rmd.pro1.v1": "Trainings, die sich an dich anpassen",
   "rmd.pro1.v2": "Trainings, die sich an dich anpassen",
   "rmd.pro1.body.v1":
@@ -1080,13 +1083,13 @@ export const it: Partial<Record<Key, Message>> = {
   "rmd.ready.v1": "Pronto quando lo sei tu",
   "rmd.ready.v2": "Pronto quando lo sei tu",
   "rmd.comeback.v1": "Sono passati {days} giorni. Il prossimo allenamento parte un po’ più leggero, così riprendi con calma.",
-  "rmd.comeback.v2": "Il prossimo allenamento parte un po’ più leggero, così riprendi con calma.",
+  "rmd.comeback.v2": "Sono passati {days} giorni. Il prossimo allenamento parte un po’ più leggero, così riprendi con calma.",
   "rmd.winback.v1": "Il tuo piano ti aspetta",
   "rmd.winback.v2": "Il tuo piano ti aspetta",
   "rmd.winbackBody.v1":
     "Sono passati {days} giorni. Tutti fanno delle pause. Il prossimo allenamento è più breve e leggero, costruito su quello che facevi prima, così tornare è piacevole e non faticoso.",
   "rmd.winbackBody.v2":
-    "Tutti fanno delle pause. Il prossimo allenamento è più breve e leggero, costruito su quello che facevi prima, così tornare è piacevole e non faticoso.",
+    "Sono passati {days} giorni. Tutti fanno delle pause. Il prossimo allenamento è più breve e leggero, costruito su quello che facevi prima, così tornare è piacevole e non faticoso.",
   "rmd.firstWaiting.v1": "Il tuo primo allenamento ti aspetta ancora",
   "rmd.firstWaiting.v2": "Il tuo primo allenamento ti aspetta ancora",
   "rmd.firstWaitingBody.v1": "Scegli una durata, tocca Inizia e la pianificazione la fa l’app.",
@@ -1115,7 +1118,8 @@ export const it: Partial<Record<Key, Message>> = {
   "rmd.seasonStart.v2": "{season} inizia oggi",
   "rmd.seasonStartBody.v1":
     "{weeks} settimane e 20 livelli di premi esclusivi della stagione. I punti arrivano dal tuo obiettivo settimanale, mai oltre.",
-  "rmd.seasonStartBody.v2": "I punti arrivano dal tuo obiettivo settimanale, mai oltre.",
+  "rmd.seasonStartBody.v2":
+    "{weeks} settimane e 20 livelli di premi esclusivi della stagione. I punti arrivano dal tuo obiettivo settimanale, mai oltre.",
   "rmd.seasonFinale.v1": "Settimana finale: {season}",
   "rmd.seasonFinale.v2": "Settimana finale: {season}",
   "rmd.seasonFinaleBody.v1": "Questa settimana ogni punto stagione vale doppio. Sei al livello {tier}.",
@@ -1123,7 +1127,7 @@ export const it: Partial<Record<Key, Message>> = {
   "rmd.seasonEnding.v1": "Mancano 3 giorni alla fine di {season}",
   "rmd.seasonEnding.v2": "Mancano 3 giorni alla fine di {season}",
   "rmd.seasonEndingBody.v1": "Sei al livello {tier}. Raggiungere l’obiettivo di questa settimana vale ancora doppio.",
-  "rmd.seasonEndingBody.v2": "Raggiungere l’obiettivo di questa settimana vale ancora doppio.",
+  "rmd.seasonEndingBody.v2": "Sei al livello {tier}. Raggiungere l’obiettivo di questa settimana vale ancora doppio.",
   "rmd.pro1.v1": "Allenamenti che si adattano a te",
   "rmd.pro1.v2": "Allenamenti che si adattano a te",
   "rmd.pro1.body.v1":
@@ -1541,13 +1545,13 @@ export const pt: Partial<Record<Key, Message>> = {
   "rmd.ready.v1": "Pronto quando você estiver",
   "rmd.ready.v2": "Pronto quando você estiver",
   "rmd.comeback.v1": "Já faz {days} dias. Seu próximo treino começa um pouco mais leve para você voltar com calma.",
-  "rmd.comeback.v2": "Seu próximo treino começa um pouco mais leve para você voltar com calma.",
+  "rmd.comeback.v2": "Já faz {days} dias. Seu próximo treino começa um pouco mais leve para você voltar com calma.",
   "rmd.winback.v1": "Seu plano ainda está aqui",
   "rmd.winback.v2": "Seu plano ainda está aqui",
   "rmd.winbackBody.v1":
     "Já faz {days} dias. Todo mundo dá uma pausa. Seu próximo treino é mais curto e mais leve, montado a partir do que você fazia antes, para a volta ser boa, não difícil.",
   "rmd.winbackBody.v2":
-    "Todo mundo dá uma pausa. Seu próximo treino é mais curto e mais leve, montado a partir do que você fazia antes, para a volta ser boa, não difícil.",
+    "Já faz {days} dias. Todo mundo dá uma pausa. Seu próximo treino é mais curto e mais leve, montado a partir do que você fazia antes, para a volta ser boa, não difícil.",
   "rmd.firstWaiting.v1": "Seu primeiro treino ainda está esperando",
   "rmd.firstWaiting.v2": "Seu primeiro treino ainda está esperando",
   "rmd.firstWaitingBody.v1": "Escolha uma duração, toque em começar e o app faz o planejamento.",
@@ -1576,7 +1580,8 @@ export const pt: Partial<Record<Key, Message>> = {
   "rmd.seasonStart.v2": "{season} começa hoje",
   "rmd.seasonStartBody.v1":
     "{weeks} semanas e 20 níveis de recompensas exclusivas da temporada. Os pontos vêm da sua própria meta semanal, nunca além dela.",
-  "rmd.seasonStartBody.v2": "Os pontos vêm da sua própria meta semanal, nunca além dela.",
+  "rmd.seasonStartBody.v2":
+    "{weeks} semanas e 20 níveis de recompensas exclusivas da temporada. Os pontos vêm da sua própria meta semanal, nunca além dela.",
   "rmd.seasonFinale.v1": "Semana final: {season}",
   "rmd.seasonFinale.v2": "Semana final: {season}",
   "rmd.seasonFinaleBody.v1": "Nesta semana cada ponto da temporada vale em dobro. Você está no nível {tier}.",
@@ -1584,7 +1589,7 @@ export const pt: Partial<Record<Key, Message>> = {
   "rmd.seasonEnding.v1": "Faltam 3 dias para o fim de {season}",
   "rmd.seasonEnding.v2": "Faltam 3 dias para o fim de {season}",
   "rmd.seasonEndingBody.v1": "Você está no nível {tier}. Bater a meta desta semana ainda vale em dobro.",
-  "rmd.seasonEndingBody.v2": "Bater a meta desta semana ainda vale em dobro.",
+  "rmd.seasonEndingBody.v2": "Você está no nível {tier}. Bater a meta desta semana ainda vale em dobro.",
   "rmd.pro1.v1": "Treinos que se adaptam a você",
   "rmd.pro1.v2": "Treinos que se adaptam a você",
   "rmd.pro1.body.v1":
@@ -1774,13 +1779,13 @@ export const ko: Partial<Record<Key, Message>> = {
   "rmd.ready.v1": "준비되면 언제든지",
   "rmd.ready.v2": "준비되면 언제든지",
   "rmd.comeback.v1": "{days}일이 지났어요. 다음 운동은 조금 가볍게 시작해서 천천히 다시 적응할 수 있어요.",
-  "rmd.comeback.v2": "다음 운동은 조금 가볍게 시작해서 천천히 다시 적응할 수 있어요.",
+  "rmd.comeback.v2": "{days}일이 지났어요. 다음 운동은 조금 가볍게 시작해서 천천히 다시 적응할 수 있어요.",
   "rmd.winback.v1": "계획은 그대로 있어요",
   "rmd.winback.v2": "계획은 그대로 있어요",
   "rmd.winbackBody.v1":
     "{days}일이 지났어요. 누구나 쉬어 갈 때가 있어요. 다음 운동은 이전에 했던 운동을 바탕으로 더 짧고 가볍게 짜서, 돌아오는 길이 힘들지 않고 기분 좋을 거예요.",
   "rmd.winbackBody.v2":
-    "누구나 쉬어 갈 때가 있어요. 다음 운동은 이전에 했던 운동을 바탕으로 더 짧고 가볍게 짜서, 돌아오는 길이 힘들지 않고 기분 좋을 거예요.",
+    "{days}일이 지났어요. 누구나 쉬어 갈 때가 있어요. 다음 운동은 이전에 했던 운동을 바탕으로 더 짧고 가볍게 짜서, 돌아오는 길이 힘들지 않고 기분 좋을 거예요.",
   "rmd.firstWaiting.v1": "첫 운동이 아직 기다리고 있어요",
   "rmd.firstWaiting.v2": "첫 운동이 아직 기다리고 있어요",
   "rmd.firstWaitingBody.v1": "시간을 고르고 시작을 누르면 계획은 앱이 해요",
@@ -1806,7 +1811,7 @@ export const ko: Partial<Record<Key, Message>> = {
   "rmd.seasonStart.v1": "{season}, 오늘 시작해요",
   "rmd.seasonStart.v2": "{season}, 오늘 시작해요",
   "rmd.seasonStartBody.v1": "{weeks}주 동안 시즌 한정 보상 20티어. 포인트는 내 주간 목표만큼만 쌓이고, 그 이상은 늘지 않아요.",
-  "rmd.seasonStartBody.v2": "포인트는 내 주간 목표만큼만 쌓이고, 그 이상은 늘지 않아요.",
+  "rmd.seasonStartBody.v2": "{weeks}주 동안 시즌 한정 보상 20티어. 포인트는 내 주간 목표만큼만 쌓이고, 그 이상은 늘지 않아요.",
   "rmd.seasonFinale.v1": "마지막 주: {season}",
   "rmd.seasonFinale.v2": "마지막 주: {season}",
   "rmd.seasonFinaleBody.v1": "이번 주에는 모든 시즌 포인트가 두 배예요. 지금 티어 {tier}예요",
@@ -1814,7 +1819,7 @@ export const ko: Partial<Record<Key, Message>> = {
   "rmd.seasonEnding.v1": "{season} 종료까지 3일 남았어요",
   "rmd.seasonEnding.v2": "{season} 종료까지 3일 남았어요",
   "rmd.seasonEndingBody.v1": "지금 티어 {tier}예요. 이번 주 목표를 달성하면 아직 두 배로 쳐요",
-  "rmd.seasonEndingBody.v2": "이번 주 목표를 달성하면 아직 두 배로 쳐요.",
+  "rmd.seasonEndingBody.v2": "지금 티어 {tier}예요. 이번 주 목표를 달성하면 아직 두 배로 쳐요.",
   "rmd.pro1.v1": "나에게 맞춰지는 운동",
   "rmd.pro1.v2": "나에게 맞춰지는 운동",
   "rmd.pro1.body.v1":
@@ -2020,13 +2025,13 @@ export const tr: Partial<Record<Key, Message>> = {
   "rmd.ready.v1": "Sen hazır olduğunda hazır",
   "rmd.ready.v2": "Sen hazır olduğunda hazır",
   "rmd.comeback.v1": "{days} gün oldu. Sonraki antrenmanın biraz daha hafif başlıyor, böylece yavaş yavaş geri dönersin.",
-  "rmd.comeback.v2": "Sonraki antrenmanın biraz daha hafif başlıyor, böylece yavaş yavaş geri dönersin.",
+  "rmd.comeback.v2": "{days} gün oldu. Sonraki antrenmanın biraz daha hafif başlıyor, böylece yavaş yavaş geri dönersin.",
   "rmd.winback.v1": "Planın hâlâ burada",
   "rmd.winback.v2": "Planın hâlâ burada",
   "rmd.winbackBody.v1":
     "{days} gün oldu. Herkes ara verir. Sonraki antrenmanın daha kısa ve hafif, daha önce yaptıklarına göre kurulu; böylece geri dönmek zor değil, keyifli gelir.",
   "rmd.winbackBody.v2":
-    "Herkes ara verir. Sonraki antrenmanın daha kısa ve hafif, daha önce yaptıklarına göre kurulu; böylece geri dönmek zor değil, keyifli gelir.",
+    "{days} gün oldu. Herkes ara verir. Sonraki antrenmanın daha kısa ve hafif, daha önce yaptıklarına göre kurulu; böylece geri dönmek zor değil, keyifli gelir.",
   "rmd.firstWaiting.v1": "İlk antrenmanın hâlâ bekliyor",
   "rmd.firstWaiting.v2": "İlk antrenmanın hâlâ bekliyor",
   "rmd.firstWaitingBody.v1": "Bir süre seç, başla'ya dokun, planı uygulama yapsın.",
@@ -2054,7 +2059,7 @@ export const tr: Partial<Record<Key, Message>> = {
   "rmd.seasonStart.v1": "{season} bugün başlıyor",
   "rmd.seasonStart.v2": "{season} bugün başlıyor",
   "rmd.seasonStartBody.v1": "{weeks} hafta ve sezona özel ödüllerle 20 kademe. Puanlar kendi haftalık hedefinden gelir, ötesinden asla.",
-  "rmd.seasonStartBody.v2": "Puanlar kendi haftalık hedefinden gelir, ötesinden asla.",
+  "rmd.seasonStartBody.v2": "{weeks} hafta ve sezona özel ödüllerle 20 kademe. Puanlar kendi haftalık hedefinden gelir, ötesinden asla.",
   "rmd.seasonFinale.v1": "Final haftası: {season}",
   "rmd.seasonFinale.v2": "Final haftası: {season}",
   "rmd.seasonFinaleBody.v1": "Bu hafta her sezon puanı iki kat sayılır. Şu an {tier}. kademedesin.",
@@ -2278,13 +2283,13 @@ export const pl: Partial<Record<Key, Message>> = {
   "rmd.ready.v1": "Gotowe, kiedy ty będziesz",
   "rmd.ready.v2": "Gotowe, kiedy ty będziesz",
   "rmd.comeback.v1": "Minęło {days} dni. Następny trening zacznie się trochę lżej, żebyś mógł spokojnie wrócić.",
-  "rmd.comeback.v2": "Następny trening zacznie się trochę lżej, żebyś mógł spokojnie wrócić.",
+  "rmd.comeback.v2": "Minęło {days} dni. Następny trening zacznie się trochę lżej, żebyś mógł spokojnie wrócić.",
   "rmd.winback.v1": "Twój plan wciąż tu jest",
   "rmd.winback.v2": "Twój plan wciąż tu jest",
   "rmd.winbackBody.v1":
     "Minęło {days} dni. Każdy robi przerwy. Następny trening jest krótszy i lżejszy, zbudowany na tym, co robiłeś wcześniej, żeby powrót był przyjemny, a nie ciężki.",
   "rmd.winbackBody.v2":
-    "Każdy robi przerwy. Następny trening jest krótszy i lżejszy, zbudowany na tym, co robiłeś wcześniej, żeby powrót był przyjemny, a nie ciężki.",
+    "Minęło {days} dni. Każdy robi przerwy. Następny trening jest krótszy i lżejszy, zbudowany na tym, co robiłeś wcześniej, żeby powrót był przyjemny, a nie ciężki.",
   "rmd.firstWaiting.v1": "Twój pierwszy trening wciąż czeka",
   "rmd.firstWaiting.v2": "Twój pierwszy trening wciąż czeka",
   "rmd.firstWaitingBody.v1": "Wybierz długość, stuknij Start, a aplikacja zajmie się planowaniem.",
@@ -2313,7 +2318,8 @@ export const pl: Partial<Record<Key, Message>> = {
   "rmd.seasonStart.v2": "{season} zaczyna się dziś",
   "rmd.seasonStartBody.v1":
     "{weeks} tygodni i 20 poziomów nagród dostępnych tylko w tym sezonie. Punkty dają twój własny cel tygodniowy, nigdy więcej.",
-  "rmd.seasonStartBody.v2": "Punkty dają twój własny cel tygodniowy, nigdy więcej.",
+  "rmd.seasonStartBody.v2":
+    "{weeks} tygodni i 20 poziomów nagród dostępnych tylko w tym sezonie. Punkty dają twój własny cel tygodniowy, nigdy więcej.",
   "rmd.seasonFinale.v1": "Tydzień finałowy: {season}",
   "rmd.seasonFinale.v2": "Tydzień finałowy: {season}",
   "rmd.seasonFinaleBody.v1": "W tym tygodniu każdy punkt sezonu liczy się podwójnie. Jesteś na poziomie {tier}.",
@@ -2321,7 +2327,7 @@ export const pl: Partial<Record<Key, Message>> = {
   "rmd.seasonEnding.v1": "Zostały 3 dni sezonu: {season}",
   "rmd.seasonEnding.v2": "Zostały 3 dni sezonu: {season}",
   "rmd.seasonEndingBody.v1": "Jesteś na poziomie {tier}. Cel na ten tydzień nadal liczy się podwójnie.",
-  "rmd.seasonEndingBody.v2": "Cel na ten tydzień nadal liczy się podwójnie.",
+  "rmd.seasonEndingBody.v2": "Jesteś na poziomie {tier}. Cel na ten tydzień nadal liczy się podwójnie.",
   "rmd.pro1.v1": "Treningi, które dopasowują się do ciebie",
   "rmd.pro1.v2": "Treningi, które dopasowują się do ciebie",
   "rmd.pro1.body.v1":

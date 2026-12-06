@@ -56,7 +56,7 @@ const ALTS = {
     "rmd.firstWaiting": ["Your first workout is still here", "Whenever you want to start"],
     "rmd.firstWaitingBody": ["Choose a length, tap start, and the plan fills in.", "Open the app when you're free — setup takes a moment."],
     "rmd.commitTitle": ["Locked in for {time}", "See you at {time}"],
-    "rmd.commitBody": ["You set this on {day}. The bar is waiting.", "Booked on {day} — open the app at {time}."],
+    "rmd.commitBody": ["You set this on {day}. The bar is waiting.", "Booked on {day} — the bar is waiting."],
     "rmd.planTitle": ["Planned for {time} today", "On your plan: {time}"],
     "rmd.planTitleGym": ["{time} at {gym}", "Planned: {time} · {gym}"],
     "rmd.planBody": ["You set this week on {day}: {days}.", "From your plan on {day}: {days}."],
@@ -105,19 +105,27 @@ const ALTS = {
   },
 };
 
-// Other languages: light rewrites of their own base lines (swap a few words) so placeholders stay valid.
+// Other languages: light rewrites of their own base lines so placeholders stay valid.
 // Titles get a short alternate; bodies get a second sentence style without gluing suffixes.
+function holes(s) {
+  return [...String(s).matchAll(/\{(\w+)\}/g)].map((m) => m[0]);
+}
 function softAlt(base, slot) {
   const b = String(base).trim();
+  const needed = holes(b);
+  let alt;
   if (slot === 0) {
     // v1: drop a trailing period for titles that are short; else leave as a close twin.
-    if (b.length < 48) return b.replace(/\.$/, "");
-    return b;
+    alt = b.length < 48 ? b.replace(/\.$/, "") : b;
+  } else {
+    // v2: if it has a period mid-way, keep the second sentence when it still has every placeholder.
+    const i = b.indexOf(". ");
+    alt = i > 12 && i < b.length - 8 ? b.slice(i + 2) : b;
   }
-  // v2: if it has a period mid-way, keep the first sentence; else a light synonym isn't safe — return base.
-  const i = b.indexOf(". ");
-  if (i > 12 && i < b.length - 8) return b.slice(i + 2);
-  return b;
+  for (const p of needed) {
+    if (!alt.includes(p)) return b;
+  }
+  return alt;
 }
 
 const KEYS = Object.keys(ALTS.en);

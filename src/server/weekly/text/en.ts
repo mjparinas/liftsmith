@@ -1335,8 +1335,7 @@ export const emails: Record<string, Words> = {
   },
   "watch-celebrate": {
     title: "Personal bests and Workout done on your wrist",
-    intro:
-      "Your Wear OS, Apple Watch and Garmin apps now celebrate the lifts that matter — without asking for an extra tap during a set.",
+    intro: "Your Wear OS, Apple Watch and Garmin apps now celebrate the lifts that matter — without asking for an extra tap during a set.",
     points: [
       "Log a new personal best and your watch flashes it for a few seconds with a buzz on the wrist, then rest continues as usual.",
       "When you end a workout, Workout done sums up sets, minutes and how many bests you hit before the watch goes back to idle.",

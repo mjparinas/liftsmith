@@ -1315,8 +1315,7 @@ export const emails: Record<string, Words> = {
   },
   "watch-celebrate": {
     title: "Kişisel rekorlar ve Antrenman bitti bilekte",
-    intro:
-      "Wear OS, Apple Watch ve Garmin uygulamaların artık önemli kaldırışları kutluyor; set sırasında ekstra dokunuş istemiyor.",
+    intro: "Wear OS, Apple Watch ve Garmin uygulamaların artık önemli kaldırışları kutluyor; set sırasında ekstra dokunuş istemiyor.",
     points: [
       "Yeni bir kişisel rekor kaydettiğinde saatin birkaç saniye gösterip bileği titretir, sonra dinlenme her zamanki gibi sürer.",
       "Bitirdiğinde Antrenman bitti setleri, dakikaları ve rekorları özetler, saat boşta kalmadan önce.",

@@ -12,7 +12,7 @@ import {
   pushExtrasPl,
   pushExtrasPt,
   pushExtrasTr,
-} from "@/locales/text/pushExtras";
+} from "@/server/pushExtrasText";
 
 /** Catalogue keys span push.ts and the generated extras (titles + .vN / .titleN). */
 type Key = string;
