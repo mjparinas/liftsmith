@@ -21,7 +21,7 @@ import {
   type MasteryRule,
 } from "@/lib/game";
 import { currentLang, t } from "@/lib/i18n";
-import { applyAccent, calm, sound, type TimerSound } from "@/lib/juice";
+import { applyAccent, calm, haptic, sound, type TimerSound } from "@/lib/juice";
 import { mastered } from "@/lib/mastery";
 import { DROP_ODDS, kitName, kitOfReward, seasonsOn, stillOpen } from "@/lib/seasons";
 import { badgeShare, levelShare } from "@/lib/shareCards";
@@ -33,6 +33,7 @@ import { LIFT_TITLES, type TitleId } from "@/lib/titles";
 import { titleLine } from "@/lib/titleText";
 import type { AppEvent, Profile } from "@/lib/types";
 import { fmtNum } from "@/lib/units";
+import { useCountUpFromSeen } from "@/lib/useCountUp";
 import { useNow } from "@/lib/useNow";
 import type { MessageKey } from "@/locales/en";
 
@@ -44,7 +45,7 @@ import { useRoute } from "./router";
 import { SeasonCard } from "./SeasonCard";
 import { ShareSheet, useShareContext } from "./ShareSheet";
 import { HUE } from "./theme";
-import { Chip, ScreenHeader, Section } from "./ui";
+import { Chip, EmptyState, ScreenHeader, Section } from "./ui";
 import { useUnlocked } from "./useUnlocked";
 
 // Achievements, quests, the league, streak freezes and the locker of crate cosmetics, in one place.
@@ -172,7 +173,10 @@ export function AchievementRow({ a, onShare, lit }: { a: Achievement; onShare?: 
       {onShare && (
         <button
           type="button"
-          onClick={onShare}
+          onClick={() => {
+            haptic("tick");
+            onShare();
+          }}
           aria-label={t("card.shareBadge", { name: a.name })}
           className="press grid h-11 w-11 shrink-0 place-items-center rounded-xl text-muted hover:text-ink"
         >
@@ -373,7 +377,10 @@ function Locker({ g }: { g: Game }) {
       ...(c.kind === "figure" && profile.delight?.skin !== "holo" ? { delight: { ...profile.delight, skin: "holo" } } : {}),
     });
     if (c.kind === "accent") applyAccent(c.value);
+    // Equipping is felt: a tick, and the sound itself when it's a rest-timer sound.
+    haptic("tick");
     if (c.kind === "sound") sound.preview(c.value as TimerSound);
+    else sound.tick();
   };
   const groups: [Cosmetic["kind"], string, string][] = [
     ["accent", t("awards.locker.accent"), "accent-blue"],
@@ -530,6 +537,8 @@ export function Achievements() {
   const shareItems =
     sharing === "level" ? [levelShare(g, stats.sessions.length, ctx)] : shared?.tier ? [badgeShare(shared, shared.tier, ctx)] : [];
   const showBrowse = browseOpen || isCategory(filter);
+  // XP earned since Awards was last open counts up (useCountUp.ts): the one number here a workout just moved.
+  const xp = useCountUpFromSeen("xp", g.xp);
   return (
     // Desktop layout: the level card runs across, the rest flows into two columns (.desk-cols).
     <div className="desk-cols pb-2">
@@ -542,10 +551,13 @@ export function Achievements() {
             {t("progress.level", { level: g.level.level })} · <span className="text-gradient">{g.level.title}</span>
           </span>
           <span className="flex items-center gap-1">
-            <span className="num text-sm text-muted">{t("progress.xp", { xp: g.xp })}</span>
+            <span className="num text-sm text-muted">{t("progress.xp", { xp })}</span>
             <button
               type="button"
-              onClick={() => setSharing("level")}
+              onClick={() => {
+                haptic("tick");
+                setSharing("level");
+              }}
               aria-label={t("card.shareLevel")}
               className="press -my-2 -mr-2 grid h-11 w-11 place-items-center rounded-xl text-muted hover:text-ink"
             >
@@ -655,7 +667,11 @@ export function Achievements() {
               </button>
             </li>
           )}
-          {!sorted.length && <li className="px-4 py-3 text-muted">{t("awards.none")}</li>}
+          {!sorted.length && (
+            <li>
+              <EmptyState icon="medal" tint="var(--color-gold)" title={t("awards.noneTitle")} body={t("awards.noneBody")} />
+            </li>
+          )}
         </ul>
       </Section>
       <MasteryList />

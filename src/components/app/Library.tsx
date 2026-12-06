@@ -167,7 +167,7 @@ function LibraryBrowse() {
         )}
       </div>
       {!list && !error && <Skeleton className="mt-4 h-28" />}
-      {error && !list && <EmptyState icon="layers" title={t("rl.offline")} body={t("rl.offlineBody")} />}
+      {error && !list && <EmptyState icon="offline" mascot="sleepy" title={t("rl.offline")} body={t("rl.offlineBody")} />}
       {list?.length === 0 &&
         (filtered ? (
           <EmptyState icon="search" title={t("rl.none")} body={t("rl.noneBody")} />

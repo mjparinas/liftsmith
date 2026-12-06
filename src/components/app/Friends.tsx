@@ -104,6 +104,7 @@ import { PersonPeopleSheet, ProfileStats, SearchResults, Suggestions } from "./F
 import { TrainingNow } from "./FriendsLive";
 import { Icon } from "./icons";
 import { InviteButton } from "./Invites";
+import { Mascot } from "./Mascot";
 import { MonthFriends } from "./MonthChallenge";
 import { PostDetailSheet } from "./PostDetail";
 import { go, goBack } from "./router";
@@ -2606,10 +2607,13 @@ function OfflineNote() {
   const offline = useNet((s) => s.offline);
   if (!offline) return null;
   return (
-    <p role="status" className="card mt-3 flex items-start gap-3 px-4 py-3 text-sm text-muted">
-      <Icon name="offline" size={18} className="mt-0.5 shrink-0" />
-      <span>{t("friends.offline")}</span>
-    </p>
+    <div role="status" className="card mt-3 flex items-center gap-3 px-4 py-3 text-sm">
+      <Mascot mood="sleepy" size={44} className="shrink-0" />
+      <p className="min-w-0">
+        <span className="block font-semibold">{t("friends.offlineTitle")}</span>
+        <span className="block text-muted">{t("friends.offline")}</span>
+      </p>
+    </div>
   );
 }
 

@@ -12,7 +12,7 @@ import { COSMETICS, crates, game, RARITY_LABEL, titleOf, type Cosmetic } from "@
 import { gameChromeOn } from "@/lib/gameChrome";
 import { date, inSentence, num, t } from "@/lib/i18n";
 import { activeInjuries, PART_LABEL } from "@/lib/injury";
-import { applyAccent, calm, confetti, haptic, juice, sound, type TimerSound } from "@/lib/juice";
+import { applyAccent, confetti, haptic, juice, sound, type TimerSound } from "@/lib/juice";
 import { sessionMilestones } from "@/lib/liftMilestones";
 import { mastered, starsGained } from "@/lib/mastery";
 import { doneHeadline, doneMoments, doneMood } from "@/lib/moments";
@@ -28,6 +28,7 @@ import { LIFT_TITLES, type TitleId } from "@/lib/titles";
 import { titleLine } from "@/lib/titleText";
 import { fmtNum, fmtVolume, fromKg } from "@/lib/units";
 import { isUnlocked, justUnlocked, unlockCount, type UnlockId } from "@/lib/unlocks";
+import { useCountUp } from "@/lib/useCountUp";
 import { useNow } from "@/lib/useNow";
 import { doneCue, say, voice } from "@/lib/voice";
 import type { MessageKey } from "@/locales/en";
@@ -55,23 +56,6 @@ import { CoolDownCard } from "./Stretch";
 import { HUE } from "./theme";
 import { TrialDone } from "./TrialMoments";
 import { Button } from "./ui";
-
-function useCountUp(to: number, ms = 900) {
-  const [v, setV] = useState(0);
-  useEffect(() => {
-    const dur = calm() ? 1 : ms; // Lean mode or the phone's reduce motion: show the total at once.
-    const t0 = performance.now();
-    let raf = 0;
-    const tick = (t: number) => {
-      const p = Math.min(1, (t - t0) / dur);
-      setV(Math.round(to * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [to, ms]);
-  return v;
-}
 
 /** The post-workout crate: shakes until tapped (never during a set), then shows its prize. */
 /** Locker kinds lift mastery brought (2026-11-27), shown on Done when a workout unlocks one. */

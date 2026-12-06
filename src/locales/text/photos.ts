@@ -4,6 +4,8 @@ import type { Message } from "@/lib/i18n";
 // then its Spanish and French. A missing translation falls back to English.
 
 export const en = {
+  "photos.noneTitle": "No photo from this side yet",
+  "photos.noneBody": "Same spot, same light and the same time of day makes the comparison fair.",
   "photos.back": "‹ Progress",
   "photos.title": "Body and photos",
   "photos.private": "Photos stay on this phone. They're never uploaded or synced, and go into a backup file only if you choose.",
@@ -17,9 +19,6 @@ export const en = {
   "photos.pose.front": "Front",
   "photos.pose.side": "Side",
   "photos.pose.back": "Back",
-  "photos.none.front": "No front photo yet. Same spot, same light and the same time of day makes the comparison fair.",
-  "photos.none.side": "No side photo yet. Same spot, same light and the same time of day makes the comparison fair.",
-  "photos.none.back": "No back photo yet. Same spot, same light and the same time of day makes the comparison fair.",
   "photos.pick": "Take or pick a photo",
   "photos.saving": "Saving…",
   "photos.add.front": "Add a front photo",
@@ -73,6 +72,8 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "photos.noneTitle": "Aún no hay foto de este lado",
+  "photos.noneBody": "El mismo sitio, la misma luz y la misma hora del día hacen que la comparación sea justa.",
   "photos.back": "‹ Progreso",
   "photos.title": "Cuerpo y fotos",
   "photos.private":
@@ -87,11 +88,6 @@ export const es: Partial<Record<Key, Message>> = {
   "photos.pose.front": "Frente",
   "photos.pose.side": "Lado",
   "photos.pose.back": "Espalda",
-  "photos.none.front":
-    "Aún no hay foto de frente. El mismo sitio, la misma luz y la misma hora del día hacen que la comparación sea justa.",
-  "photos.none.side": "Aún no hay foto de lado. El mismo sitio, la misma luz y la misma hora del día hacen que la comparación sea justa.",
-  "photos.none.back":
-    "Aún no hay foto de espalda. El mismo sitio, la misma luz y la misma hora del día hacen que la comparación sea justa.",
   "photos.pick": "Hacer o elegir una foto",
   "photos.saving": "Guardando…",
   "photos.add.front": "Añadir una foto de frente",
@@ -144,6 +140,8 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "photos.noneTitle": "Pas encore de photo sous cet angle",
+  "photos.noneBody": "Même endroit, même lumière et même heure de la journée rendent la comparaison juste.",
   "photos.back": "‹ Progrès",
   "photos.title": "Corps et photos",
   "photos.private":
@@ -158,9 +156,6 @@ export const fr: Partial<Record<Key, Message>> = {
   "photos.pose.front": "Face",
   "photos.pose.side": "Profil",
   "photos.pose.back": "Dos",
-  "photos.none.front": "Pas encore de photo de face. Même endroit, même lumière et même heure de la journée rendent la comparaison juste.",
-  "photos.none.side": "Pas encore de photo de profil. Même endroit, même lumière et même heure de la journée rendent la comparaison juste.",
-  "photos.none.back": "Pas encore de photo de dos. Même endroit, même lumière et même heure de la journée rendent la comparaison juste.",
   "photos.pick": "Prendre ou choisir une photo",
   "photos.saving": "Enregistrement…",
   "photos.add.front": "Ajouter une photo de face",
@@ -215,6 +210,8 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "photos.noneTitle": "Noch kein Foto aus dieser Ansicht",
+  "photos.noneBody": "Gleicher Ort, gleiches Licht und gleiche Tageszeit machen den Vergleich fair.",
   "photos.back": "‹ Fortschritt",
   "photos.title": "Körper und Fotos",
   "photos.private":
@@ -229,9 +226,6 @@ export const de: Partial<Record<Key, Message>> = {
   "photos.pose.front": "Vorne",
   "photos.pose.side": "Seite",
   "photos.pose.back": "Hinten",
-  "photos.none.front": "Noch kein Foto von vorne. Gleicher Ort, gleiches Licht und gleiche Tageszeit machen den Vergleich fair.",
-  "photos.none.side": "Noch kein Foto von der Seite. Gleicher Ort, gleiches Licht und gleiche Tageszeit machen den Vergleich fair.",
-  "photos.none.back": "Noch kein Foto von hinten. Gleicher Ort, gleiches Licht und gleiche Tageszeit machen den Vergleich fair.",
   "photos.pick": "Foto aufnehmen oder auswählen",
   "photos.saving": "Wird gespeichert…",
   "photos.add.front": "Foto von vorne hinzufügen",
@@ -285,6 +279,8 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "photos.noneTitle": "Ancora nessuna foto da questo lato",
+  "photos.noneBody": "Stesso posto, stessa luce e stessa ora del giorno rendono il confronto giusto.",
   "photos.back": "‹ Progressi",
   "photos.title": "Corpo e foto",
   "photos.private":
@@ -299,9 +295,6 @@ export const it: Partial<Record<Key, Message>> = {
   "photos.pose.front": "Davanti",
   "photos.pose.side": "Lato",
   "photos.pose.back": "Dietro",
-  "photos.none.front": "Ancora nessuna foto di fronte. Stesso posto, stessa luce e stessa ora del giorno rendono il confronto giusto.",
-  "photos.none.side": "Ancora nessuna foto di lato. Stesso posto, stessa luce e stessa ora del giorno rendono il confronto giusto.",
-  "photos.none.back": "Ancora nessuna foto di schiena. Stesso posto, stessa luce e stessa ora del giorno rendono il confronto giusto.",
   "photos.pick": "Scatta o scegli una foto",
   "photos.saving": "Salvataggio…",
   "photos.add.front": "Aggiungi una foto di fronte",
@@ -354,6 +347,8 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "photos.noneTitle": "この向きの写真はまだありません",
+  "photos.noneBody": "同じ場所、同じ光、同じ時間帯で撮ると比較しやすくなります。",
   "photos.back": "‹ 進捗",
   "photos.title": "体と写真",
   "photos.private": "写真はこの端末に保存されます。アップロードや同期は一切されず、選んだときだけバックアップファイルに含まれます。",
@@ -367,9 +362,6 @@ export const ja: Partial<Record<Key, Message>> = {
   "photos.pose.front": "正面",
   "photos.pose.side": "側面",
   "photos.pose.back": "背面",
-  "photos.none.front": "正面の写真はまだありません。同じ場所、同じ光、同じ時間帯で撮ると比較しやすくなります。",
-  "photos.none.side": "側面の写真はまだありません。同じ場所、同じ光、同じ時間帯で撮ると比較しやすくなります。",
-  "photos.none.back": "背面の写真はまだありません。同じ場所、同じ光、同じ時間帯で撮ると比較しやすくなります。",
   "photos.pick": "写真を撮る・選ぶ",
   "photos.saving": "保存中…",
   "photos.add.front": "正面の写真を追加",
@@ -421,6 +413,8 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "photos.noneTitle": "Ainda não há foto deste ângulo",
+  "photos.noneBody": "Mesmo lugar, mesma luz e mesmo horário do dia deixam a comparação justa.",
   "photos.back": "‹ Progresso",
   "photos.title": "Corpo e fotos",
   "photos.private": "As fotos ficam neste celular. Nunca são enviadas, sincronizadas ou incluídas em relatórios de feedback.",
@@ -434,9 +428,6 @@ export const pt: Partial<Record<Key, Message>> = {
   "photos.pose.front": "Frente",
   "photos.pose.side": "Lado",
   "photos.pose.back": "Costas",
-  "photos.none.front": "Ainda não há foto de frente. Mesmo lugar, mesma luz e mesmo horário do dia deixam a comparação justa.",
-  "photos.none.side": "Ainda não há foto de lado. Mesmo lugar, mesma luz e mesmo horário do dia deixam a comparação justa.",
-  "photos.none.back": "Ainda não há foto de costas. Mesmo lugar, mesma luz e mesmo horário do dia deixam a comparação justa.",
   "photos.pick": "Tirar ou escolher uma foto",
   "photos.saving": "Salvando…",
   "photos.add.front": "Adicionar foto de frente",
@@ -488,6 +479,8 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "photos.noneTitle": "아직 이 방향의 사진이 없어요",
+  "photos.noneBody": "같은 장소, 같은 조명, 같은 시간대에 찍어야 공정하게 비교할 수 있어요.",
   "photos.back": "‹ 진행",
   "photos.title": "몸과 사진",
   "photos.private": "사진은 이 휴대폰에만 저장돼요. 업로드, 동기화되거나 피드백 보고서에 포함되지 않아요.",
@@ -501,9 +494,6 @@ export const ko: Partial<Record<Key, Message>> = {
   "photos.pose.front": "정면",
   "photos.pose.side": "측면",
   "photos.pose.back": "후면",
-  "photos.none.front": "아직 정면 사진이 없어요. 같은 장소, 같은 조명, 같은 시간대에 찍어야 공정하게 비교할 수 있어요.",
-  "photos.none.side": "아직 측면 사진이 없어요. 같은 장소, 같은 조명, 같은 시간대에 찍어야 공정하게 비교할 수 있어요.",
-  "photos.none.back": "아직 후면 사진이 없어요. 같은 장소, 같은 조명, 같은 시간대에 찍어야 공정하게 비교할 수 있어요.",
   "photos.pick": "사진 찍기 또는 선택",
   "photos.saving": "저장 중…",
   "photos.add.front": "정면 사진 추가",
@@ -555,6 +545,8 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "photos.noneTitle": "Bu açıdan henüz fotoğraf yok",
+  "photos.noneBody": "Aynı yer, aynı ışık ve günün aynı saati karşılaştırmayı adil kılar.",
   "photos.back": "‹ İlerleme",
   "photos.title": "Vücut ve fotoğraflar",
   "photos.private": "Fotoğraflar bu telefonda kalır. Asla yüklenmez, eşitlenmez ya da geri bildirim raporlarına eklenmez.",
@@ -568,9 +560,6 @@ export const tr: Partial<Record<Key, Message>> = {
   "photos.pose.front": "Ön",
   "photos.pose.side": "Yan",
   "photos.pose.back": "Arka",
-  "photos.none.front": "Henüz önden fotoğraf yok. Aynı yer, aynı ışık ve günün aynı saati karşılaştırmayı adil kılar.",
-  "photos.none.side": "Henüz yandan fotoğraf yok. Aynı yer, aynı ışık ve günün aynı saati karşılaştırmayı adil kılar.",
-  "photos.none.back": "Henüz arkadan fotoğraf yok. Aynı yer, aynı ışık ve günün aynı saati karşılaştırmayı adil kılar.",
   "photos.pick": "Fotoğraf çek ya da seç",
   "photos.saving": "Kaydediliyor…",
   "photos.add.front": "Önden fotoğraf ekle",
@@ -622,6 +611,8 @@ export const tr: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "photos.noneTitle": "Nie masz jeszcze zdjęcia z tej strony",
+  "photos.noneBody": "To samo miejsce, to samo światło i ta sama pora dnia dają uczciwe porównanie.",
   "photos.back": "‹ Postępy",
   "photos.title": "Ciało i zdjęcia",
   "photos.private": "Zdjęcia zostają na tym telefonie. Nigdy nie są wysyłane, synchronizowane ani dołączane do zgłoszeń.",
@@ -635,9 +626,6 @@ export const pl: Partial<Record<Key, Message>> = {
   "photos.pose.front": "Przód",
   "photos.pose.side": "Bok",
   "photos.pose.back": "Tył",
-  "photos.none.front": "Nie masz jeszcze zdjęcia z przodu. To samo miejsce, to samo światło i ta sama pora dnia dają uczciwe porównanie.",
-  "photos.none.side": "Nie masz jeszcze zdjęcia z boku. To samo miejsce, to samo światło i ta sama pora dnia dają uczciwe porównanie.",
-  "photos.none.back": "Nie masz jeszcze zdjęcia z tyłu. To samo miejsce, to samo światło i ta sama pora dnia dają uczciwe porównanie.",
   "photos.pick": "Zrób lub wybierz zdjęcie",
   "photos.saving": "Zapisywanie…",
   "photos.add.front": "Dodaj zdjęcie z przodu",

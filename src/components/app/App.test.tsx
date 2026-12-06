@@ -519,7 +519,8 @@ describe("first run to finished workout", () => {
     await onboard(user);
     await screen.findByText("Today's workout");
     expect(useApp.getState().profile.name).toBe("");
-    expect(screen.getByText(/^Good (morning|afternoon|evening)$/)).toBeInTheDocument();
+    // Midnight to 5 am says "Up late" (delight pass); CI runners often hit that window in UTC.
+    expect(screen.getByText(/^(Good (morning|afternoon|evening)|Up late)$/)).toBeInTheDocument();
     expect(screen.queryByLabelText("What should we call you?")).toBeNull();
     expect(screen.getByRole("figure", { name: "Quote of the day" })).toBeInTheDocument();
     act(() => useApp.getState().setProfile({ quotes: false }));
@@ -533,7 +534,10 @@ describe("greeting", () => {
     expect(greeting(8, "")).toBe("Good morning");
     expect(greeting(14, "  ")).toBe("Good afternoon");
     expect(greeting(20, "Melvin Parinas")).toBe("Good evening, Melvin");
-    expect(greeting(2, "Sam")).toBe("Good evening, Sam");
+    // Midnight to 5 am has its own line: "Good evening" at 2 am read wrong (delight pass, 2026-12-05).
+    expect(greeting(2, "Sam")).toBe("Up late, Sam");
+    expect(greeting(0, "")).toBe("Up late");
+    expect(greeting(5, "")).toBe("Good morning");
   });
 });
 
