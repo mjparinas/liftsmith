@@ -159,6 +159,24 @@ function AnniversaryCard({ a, onClose }: { a: AnniversaryLook; onClose: () => vo
   );
 }
 
+/**
+ * Upcoming seasonal challenge line. Lives above Today's two columns (not inside the left column) so on the
+ * desktop the side column stays level with the readiness card; a plain line in the left column alone pushed
+ * that card down ~36 px and broke the devices check once Twelve days of lifting entered its 7-day teaser window.
+ */
+export function SeasonalTeaser() {
+  const { events, active } = useApp();
+  const now = useNow(60_000);
+  const seasonal = seasonalChallenges(events, now);
+  const teaser = seasonal.length ? null : nextSeasonal(now);
+  if (active || !teaser || teaser.start - now >= 7 * 86400_000) return null;
+  return (
+    <p className="mt-3 px-1 text-sm text-faint" data-testid="seasonal-teaser">
+      {teaser.def.emoji} {tr("x.starts", { name: teaser.def.name, day: date(teaser.start, { weekday: "long" }) })}
+    </p>
+  );
+}
+
 /** Anniversary, welcome back, new theme and seasonal challenge cards. */
 export function TodayMoments() {
   const { stats, events, profile, setProfile, active } = useApp();
@@ -173,7 +191,6 @@ export function TodayMoments() {
   const fresh = newlyUnlocked(profile.delight?.seenThemes ?? [], uctx);
   const freshSkins = newlyUnlockedSkins(profile.delight?.seenSkins ?? [], uctx);
   const seasonal = seasonalChallenges(events, now);
-  const teaser = seasonal.length ? null : nextSeasonal(now);
   if (active) return null;
   const dismiss = (id: string) => setProfile({ delight: { ...profile.delight, seenMoments: [...seen.slice(-40), `${id}:${day}`] } });
   return (
@@ -268,11 +285,6 @@ export function TodayMoments() {
           </p>
         </div>
       ))}
-      {teaser && teaser.start - now < 7 * 86400_000 && (
-        <p className="px-1 text-sm text-faint">
-          {teaser.def.emoji} {tr("x.starts", { name: teaser.def.name, day: date(teaser.start, { weekday: "long" }) })}
-        </p>
-      )}
     </div>
   );
 }
