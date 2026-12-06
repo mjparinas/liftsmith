@@ -48,8 +48,7 @@ export const RELEASES: readonly AppRelease[] = [
   {
     version: "0.58.2",
     day: "2026-12-13",
-    headline:
-      "Workout and Friends notifications get clearer titles, and on Android a personal best no longer turns the screen white",
+    headline: "Workout and Friends notifications get clearer titles, and on Android a personal best no longer turns the screen white",
     changes: [
       { id: "pushNotify", kind: "better", icon: "bell" },
       { id: "prCrash", kind: "fixed", icon: "trophy" },
