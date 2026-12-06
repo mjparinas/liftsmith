@@ -274,6 +274,10 @@ export const it: FeaturesText = {
       name: "Il tuo anniversario di allenamento",
       body: "Ogni anno, nel giorno del tuo primo allenamento, Oggi mette il giorno uno accanto a oggi: allenamenti, serie, peso totale e l’esercizio cresciuto di più, con una card da condividere. Resta per una settimana.",
     },
+    milestones: {
+      name: "I traguardi hanno il loro momento",
+      body: "Il primo allenamento, il 10º, il 25º, il 50º e oltre, un disco in più per lato, un sollevamento pari al tuo peso corporeo e uno scarico, un blocco o un programma conclusi: ognuno viene nominato sul momento e a fine allenamento, con quello che viene dopo. La modalità essenziale mantiene le schede e toglie solo il movimento.",
+    },
     body: {
       name: "Peso, massa grassa e foto",
       body: "Registra peso e massa grassa, o lasciali arrivare dalla bilancia tramite l’app di salute del telefono, e tieni le foto dei progressi sul telefono.",
@@ -902,9 +906,15 @@ export const it: FeaturesText = {
       name: "Fitbit, Garmin Connect, bilance smart, Hume Body Pod",
       does: "Quello che scrivono nell’app di salute del telefono",
     },
-    "wear-os": { name: "Orologi Wear OS", does: "L’allenamento al polso, battito, Registra serie e +30 s, momenti di record personale e Allenamento fatto" },
+    "wear-os": {
+      name: "Orologi Wear OS",
+      does: "L’allenamento al polso, battito, Registra serie e +30 s, momenti di record personale e Allenamento fatto",
+    },
     "apple-watch": { does: "L’allenamento al polso, battito, Registra serie e +30 s, momenti di record personale e Allenamento fatto" },
-    garmin: { name: "Orologi Garmin (Connect IQ)", does: "L’allenamento al polso con l’app per orologio di Liftsmith, con momenti di festa" },
+    garmin: {
+      name: "Orologi Garmin (Connect IQ)",
+      does: "L’allenamento al polso con l’app per orologio di Liftsmith, con momenti di festa",
+    },
     "hr-strap": {
       name: "Fasce cardio Bluetooth",
       does: "Battito in tempo reale durante serie e riposo (qualsiasi fascia o bracciale che condivide il battito Bluetooth standard)",

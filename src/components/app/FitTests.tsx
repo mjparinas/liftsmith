@@ -11,13 +11,16 @@ import {
   ageOf,
   BALANCE_CAP,
   CHAIR_SECONDS,
+  cleanResult,
   FIT_RANGE,
   FIT_START,
   FIT_TESTS,
   fitLine,
+  fitOutcome,
   reference,
   resultsOf,
   summarize,
+  type FitOutcome,
   type FitReference,
   type FitSummary,
   type FitVerdict,
@@ -113,6 +116,7 @@ function FitTestSheet({ test }: { test: FitTest }) {
   const [error, setError] = useState(false);
   const [tries, setTries] = useState<number[]>([]);
   const [live, setLive] = useState("");
+  const [saved, setSaved] = useState<(FitOutcome & { value: string }) | null>(null);
   const now = useNow(60_000);
   const s = useMemo(() => summarize(events, test, profile, now, test === "balance" ? eyes : undefined), [events, test, profile, now, eyes]);
   const ref = useMemo(() => reference(test, ageOf(profile, now), profile.sex, eyes), [test, profile, now, eyes]);
@@ -140,8 +144,16 @@ function FitTestSheet({ test }: { test: FitTest }) {
       return;
     }
     setError(false);
-    haptic("success");
-    sound.done();
+    // A new personal best is called out (with what it beat); a first result becomes the number to beat.
+    const outcome = fitOutcome(s?.best ?? null, cleanResult(test, n) ?? n);
+    setSaved({ ...outcome, value: fmtResult(test, cleanResult(test, n) ?? n) });
+    if (outcome.kind === "best") {
+      haptic("celebrate");
+      sound.badge();
+    } else {
+      haptic("success");
+      sound.done();
+    }
     setValue("");
     setTries([]);
   };
@@ -200,6 +212,24 @@ function FitTestSheet({ test }: { test: FitTest }) {
         <p role="alert" className="mt-2 text-sm text-bad">
           {t("ft.range", { min: lo, max: hi })}
         </p>
+      )}
+
+      {saved && (
+        <div
+          role="status"
+          data-testid="ft-saved"
+          data-outcome={saved.kind}
+          className={`animate-rise mt-3 flex items-start gap-2 text-sm ${saved.kind === "best" ? "text-gold" : "text-muted"}`}
+        >
+          <Icon name={saved.kind === "best" ? "trophy" : "check"} size={18} className="mt-0.5 shrink-0" />
+          <p className="min-w-0">
+            {saved.kind === "best"
+              ? t("ft.newBest", { value: saved.value, prev: fmtResult(test, saved.prev) })
+              : saved.kind === "first"
+                ? t("ft.firstSaved", { value: saved.value })
+                : t("ft.savedOk", { value: saved.value, best: fmtResult(test, saved.best) })}
+          </p>
+        </div>
       )}
 
       {s && <Result s={s} />}

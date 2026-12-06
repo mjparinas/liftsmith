@@ -1315,8 +1315,7 @@ export const emails: Record<string, Words> = {
   },
   "watch-celebrate": {
     title: "Kişisel rekorlar ve Antrenman bitti bilekte",
-    intro:
-      "Wear OS, Apple Watch ve Garmin uygulamaların artık önemli kaldırışları kutluyor; set sırasında ekstra dokunuş istemiyor.",
+    intro: "Wear OS, Apple Watch ve Garmin uygulamaların artık önemli kaldırışları kutluyor; set sırasında ekstra dokunuş istemiyor.",
     points: [
       "Yeni bir kişisel rekor kaydettiğinde saatin birkaç saniye gösterip bileği titretir, sonra dinlenme her zamanki gibi sürer.",
       "Bitirdiğinde Antrenman bitti setleri, dakikaları ve rekorları özetler, saat boşta kalmadan önce.",
@@ -1325,5 +1324,17 @@ export const emails: Record<string, Words> = {
       "Garmin aynı anları gösterir; telefon antrenmanı kaydetmeye devam eder, Garmin Connect'e kopya yazılmaz.",
     ],
     dyk: "Spor salonuna varınca titreşim düşünüldü ve reddedildi; kutlama kaydettiğin setlerde kalır.",
+  },
+  milestones: {
+    title: "Kilometre taşları hak ettiği anı buluyor",
+    intro:
+      "Antrenmanındaki büyük işaretler oldukları anda anılır: ilk antrenman, plaka kulüpleri, biten bloklar ve daha fazlası — sırada ne olduğuyla birlikte.",
+    points: [
+      "İlk bitirdiğin antrenman ile 10., 25., 50. ve sonrası, seansın sonunda başlığı alır.",
+      "Her yanda bir plaka daha veya kendi vücut ağırlığın kadar bir kaldırış, seti kaydederken bannerda ve yine Bitti ekranında anılır.",
+      "Bir deload haftasını, zor bir bloğu veya programı bitirmek, sırada ne olduğunu söyleyen bir kart getirir.",
+      "Yalın mod bu kartları tutar, yalnızca hareketi durdurur. Tartı, fitness testi rekoru ve giriş de ne olduğunu söyler.",
+    ],
+    dyk: "Plaka ve vücut ağırlığı kilometre taşları Basit tut açıkken de görünür: oyun süsü değil, ne kaldırdığını söyler.",
   },
 };

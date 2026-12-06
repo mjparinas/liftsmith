@@ -273,6 +273,10 @@ export const es: FeaturesText = {
       name: "Aniversario de entrenamiento",
       body: "Cada año, el día de tu primer entrenamiento, Hoy pone el día uno junto a hoy: entrenamientos, series, peso total y el ejercicio que más ha crecido, con una tarjeta para compartir. Se queda una semana.",
     },
+    milestones: {
+      name: "Los hitos tienen su momento",
+      body: "Tu primer entrenamiento, el 10, el 25, el 50 y más, un disco más por lado, un levantamiento de tu propio peso corporal y una descarga, un bloque o un programa terminados: cada uno se nombra en el momento y al final del entrenamiento, con lo que viene después. El modo ligero mantiene las tarjetas y solo quita el movimiento.",
+    },
     body: {
       name: "Peso, grasa corporal y fotos",
       body: "Registra peso y grasa corporal, o deja que lleguen de tu báscula a través de la app de salud del teléfono, y guarda fotos de progreso en tu teléfono.",
@@ -904,9 +908,17 @@ export const es: FeaturesText = {
       name: "Fitbit, Garmin Connect, básculas inteligentes, Hume Body Pod",
       does: "Lo que escriban en la app de salud de tu teléfono",
     },
-    "wear-os": { name: "Relojes Wear OS", does: "El entrenamiento en tu muñeca, pulso, Registrar serie y +30 s, momentos de récord personal y Entrenamiento hecho" },
-    "apple-watch": { does: "El entrenamiento en tu muñeca, pulso, Registrar serie y +30 s, momentos de récord personal y Entrenamiento hecho" },
-    garmin: { name: "Relojes Garmin (Connect IQ)", does: "El entrenamiento en tu muñeca con la app de reloj de Liftsmith, con momentos de celebración" },
+    "wear-os": {
+      name: "Relojes Wear OS",
+      does: "El entrenamiento en tu muñeca, pulso, Registrar serie y +30 s, momentos de récord personal y Entrenamiento hecho",
+    },
+    "apple-watch": {
+      does: "El entrenamiento en tu muñeca, pulso, Registrar serie y +30 s, momentos de récord personal y Entrenamiento hecho",
+    },
+    garmin: {
+      name: "Relojes Garmin (Connect IQ)",
+      does: "El entrenamiento en tu muñeca con la app de reloj de Liftsmith, con momentos de celebración",
+    },
     "hr-strap": {
       name: "Bandas de pulso Bluetooth",
       does: "Pulso en directo en series y descansos (cualquier banda o brazalete que comparta pulso por Bluetooth estándar)",

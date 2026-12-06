@@ -1321,8 +1321,7 @@ export const emails: Record<string, Words> = {
   },
   "watch-celebrate": {
     title: "Record personali e Allenamento fatto al polso",
-    intro:
-      "Le tue app su Wear OS, Apple Watch e Garmin celebrano ora i sollevamenti che contano, senza un tocco in più durante una serie.",
+    intro: "Le tue app su Wear OS, Apple Watch e Garmin celebrano ora i sollevamenti che contano, senza un tocco in più durante una serie.",
     points: [
       "Registra un nuovo record personale e l’orologio lo mostra per qualche secondo con una vibrazione al polso, poi il riposo continua come sempre.",
       "Alla fine, Allenamento fatto riassume serie, minuti e record prima che l’orologio torni inattivo.",
@@ -1331,5 +1330,17 @@ export const emails: Record<string, Words> = {
       "Garmin mostra gli stessi momenti; il telefono salva comunque l’allenamento, quindi niente duplicati in Garmin Connect.",
     ],
     dyk: "Una vibrazione all’arrivo in palestra è stata valutata e scartata: la festa resta sulle serie che registri.",
+  },
+  milestones: {
+    title: "I traguardi hanno il loro momento",
+    intro:
+      "I grandi segni del tuo allenamento vengono nominati quando arrivano: primo allenamento, club dei dischi, blocchi finiti e altro, con quello che viene dopo.",
+    points: [
+      "Il primo allenamento finito e gli allenamenti 10, 25, 50 e oltre prendono il titolo a fine sessione.",
+      "Un disco in più per lato, o un sollevamento pari al tuo peso corporeo, viene nominato nel banner quando registri la serie e di nuovo su Fatto.",
+      "Finire una settimana di scarico, un blocco duro o un programma mostra una scheda che dice cosa viene dopo.",
+      "La modalità essenziale mantiene quelle schede e toglie solo il movimento. Una pesata, un record nei test di forma e l’accesso dicono anche cosa è successo.",
+    ],
+    dyk: "I traguardi di dischi e peso corporeo restano visibili anche con Mantieni semplice: dicono cosa hai sollevato, non il chrome di gioco.",
   },
 };

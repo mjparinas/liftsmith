@@ -280,6 +280,10 @@ export const de: FeaturesText = {
       name: "Dein Trainingsjahrestag",
       body: "Jedes Jahr am Tag deines ersten Trainings stellt Heute Tag eins neben heute: Trainings, Sätze, bewegtes Gewicht und die Übung, die am meisten gewachsen ist, mit einer Karte zum Teilen. Sie bleibt eine Woche.",
     },
+    milestones: {
+      name: "Meilensteine bekommen ihren Moment",
+      body: "Dein erstes Training, Training 10, 25, 50 und weiter, eine Scheibe mehr pro Seite, dein eigenes Körpergewicht auf der Stange und ein abgeschlossener Deload, Block oder ein Programm: Jeder wird sofort und am Ende des Trainings benannt, mit dem, was als Nächstes kommt. Der schlanke Modus behält die Karten und nimmt nur die Bewegung heraus.",
+    },
     body: {
       name: "Gewicht, Körperfett und Fotos",
       body: "Trage Gewicht und Körperfett ein oder lass sie über die Gesundheits-App deines Handys von deiner Waage kommen, und behalte Fortschrittsfotos auf deinem Handy.",
@@ -907,7 +911,10 @@ export const de: FeaturesText = {
       name: "Fitbit, Garmin Connect, smarte Waagen, Hume Body Pod",
       does: "Alles, was sie in die Gesundheits-App deines Handys schreiben",
     },
-    "wear-os": { name: "Wear-OS-Uhren", does: "Das Training am Handgelenk, Puls, Satz eintragen und +30 s, Momente bei Bestleistung und Training fertig" },
+    "wear-os": {
+      name: "Wear-OS-Uhren",
+      does: "Das Training am Handgelenk, Puls, Satz eintragen und +30 s, Momente bei Bestleistung und Training fertig",
+    },
     "apple-watch": { does: "Das Training am Handgelenk, Puls, Satz eintragen und +30 s, Momente bei Bestleistung und Training fertig" },
     garmin: { name: "Garmin-Uhren (Connect IQ)", does: "Das Training am Handgelenk mit der Liftsmith-Uhren-App, inklusive Feier-Momente" },
     "hr-strap": {

@@ -191,7 +191,7 @@ describe("first run to finished workout", () => {
 
     await user.click(screen.getByRole("button", { name: "End" }));
     await user.click(screen.getByRole("button", { name: "Finish and save" }));
-    expect(await screen.findByText(/Workout done|new PR/)).toBeInTheDocument();
+    expect(await screen.findByText(/Workout done|First workout done|new PR/)).toBeInTheDocument();
     expect(useApp.getState().stats.sessions).toHaveLength(1);
     expect(useApp.getState().active).toBeNull();
   });
@@ -786,13 +786,30 @@ describe("Labs", () => {
     localStorage.removeItem("liftsmith.flags.local");
   });
 
+  /** Puts back-squat first so camera/motion Count reps has a countable lift (adaptive plans often start on a dip). */
   async function startSquat(user: ReturnType<typeof userEvent.setup>) {
     showAll();
     await user.click(screen.getByRole("button", { name: "Today" }));
+    const p = useApp.getState().preview!;
+    // Under one plate a side so a later "half weight then log" PR still says "New personal record", not a plate club.
+    const squat = {
+      ...p.items[0]!,
+      exerciseId: "back-squat",
+      warmup: undefined,
+      setTargets: undefined,
+      target: { ...p.items[0]!.target, weight: 40, reps: 5 },
+    };
+    act(() =>
+      useApp.getState().setPlan({
+        ...p,
+        items: [squat, ...p.items.slice(1).filter((it) => it.exerciseId !== "back-squat")],
+      }),
+    );
     await user.click(await screen.findByRole("button", { name: "Start workout" }));
     const skip = screen.queryByRole("button", { name: "Skip warm-up" });
     if (skip) await user.click(skip);
     await screen.findByRole("button", { name: /Log set/ });
+    expect(screen.getByRole("heading", { name: /Back squat/i })).toBeInTheDocument();
   }
 
   // The Labs row waits for a new lifter's eighth workout (unlocks.ts); these tests are about Labs, so show everything.

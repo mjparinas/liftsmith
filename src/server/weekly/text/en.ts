@@ -1335,8 +1335,7 @@ export const emails: Record<string, Words> = {
   },
   "watch-celebrate": {
     title: "Personal bests and Workout done on your wrist",
-    intro:
-      "Your Wear OS, Apple Watch and Garmin apps now celebrate the lifts that matter — without asking for an extra tap during a set.",
+    intro: "Your Wear OS, Apple Watch and Garmin apps now celebrate the lifts that matter — without asking for an extra tap during a set.",
     points: [
       "Log a new personal best and your watch flashes it for a few seconds with a buzz on the wrist, then rest continues as usual.",
       "When you end a workout, Workout done sums up sets, minutes and how many bests you hit before the watch goes back to idle.",
@@ -1345,5 +1344,17 @@ export const emails: Record<string, Words> = {
       "Garmin shows the same moments; your phone still saves the workout, so nothing is duplicated to Garmin Connect.",
     ],
     dyk: "A gym-arrival buzz on the watch was considered and declined — celebration stays on the lifts you logged.",
+  },
+  milestones: {
+    title: "Milestones get their moment",
+    intro:
+      "The big marks in your training are named when they happen: first workout, plate clubs, finished blocks, and more — with what comes next.",
+    points: [
+      "Your first finished workout and workouts 10, 25, 50 and on take the headline at the end of the session.",
+      "A new number of plates a side, or a lift of your own body weight, is named in the banner as you log the set and again on Done.",
+      "Finishing a deload week, a hard block or a program gets a card that says what comes next.",
+      "Lean mode keeps those cards and only stills the motion. A weigh-in, a fitness-test best and signing in now say what happened too.",
+    ],
+    dyk: "Plate and body-weight milestones show even with Keep it simple on: they say what you lifted, not game chrome.",
   },
 };
