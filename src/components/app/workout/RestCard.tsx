@@ -1,6 +1,6 @@
 "use client";
 
-import { type CSSProperties } from "react";
+import { type CSSProperties, type ReactNode } from "react";
 
 import { Info } from "@/components/Info";
 import { exercise } from "@/lib/exercises";
@@ -49,6 +49,7 @@ export function RestCard({
   now,
   setsLogged,
   lastSetStart,
+  float,
 }: {
   active: Active;
   ex: Exercise;
@@ -70,6 +71,8 @@ export function RestCard({
   setsLogged: number;
   /** When the set just finished started, for the heart-rate-ready line. */
   lastSetStart: number | undefined;
+  /** Float the timer, on the desktop web app (FloatRest.tsx). */
+  float?: ReactNode;
 }) {
   const s = useApp();
   const { events, profile } = s;
@@ -103,6 +106,7 @@ export function RestCard({
           {t("workout.skipRest")}
         </Button>
       </div>
+      {float}
       {lastSet && <RestPrShare set={lastSet} />}
       <HrReadyLine active={active} setStart={lastSetStart} now={now} />
       <GhostLine

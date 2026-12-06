@@ -46,15 +46,27 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.57.2",
-    day: "2026-12-11",
+    version: "0.58.1",
+    day: "2026-12-12",
     headline:
-      "Friendlier empty and offline screens, an Up late greeting, a little more feel around the edges, and on Android a personal best no longer turns the screen white",
+      "Desktop web: keyboard search, rest in the tab title, a floating rest timer, a richer install, and on Android a personal best no longer turns the screen white",
+    changes: [
+      { id: "deskKeys", kind: "new", icon: "search" },
+      { id: "restTitle", kind: "new", icon: "clock" },
+      { id: "floatRest", kind: "new", icon: "layers" },
+      { id: "webInstall", kind: "better", icon: "share" },
+      { id: "notifyOpen", kind: "fixed", icon: "bell" },
+      { id: "prCrash", kind: "fixed", icon: "trophy" },
+    ],
+  },
+  {
+    version: "0.57.1",
+    day: "2026-12-11",
+    headline: "Friendlier empty and offline screens, an Up late greeting, and a little more feel around the edges",
     changes: [
       { id: "edgesEmpty", kind: "better", icon: "sparkle" },
       { id: "edgesNight", kind: "better", icon: "moon" },
       { id: "edgesFeel", kind: "better", icon: "bolt" },
-      { id: "prCrash", kind: "fixed", icon: "trophy" },
     ],
   },
   {

@@ -53,6 +53,9 @@ for (const { name } of pick()) {
       await page.locator("#call-title").waitFor({ state: "visible" });
       // Today's two columns (Melvin, 2026-11-26): the call sits in the left column with the plan, and the side
       // column's first card is level with the left column's first card (the coach's note, or else the call).
+      // Scroll to the top and let rise-in finish so a mid-animation translateY doesn't look like a column gap.
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(450);
       const today = await page.evaluate(() => {
         const main = document.querySelector('[data-testid="today-main"]');
         const side = document.querySelector('[data-testid="today-side"]');

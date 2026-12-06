@@ -22,6 +22,7 @@ export const KEEP = [
   "favicon.ico",
   "icon.svg",
   "icon-mono.svg",
+  "icon-badge.png",
   "apple-touch-icon.png",
   "icon-192.png",
   "icon-512.png",

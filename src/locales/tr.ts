@@ -74,6 +74,7 @@ import * as imp from "./text/imp";
 import * as info from "./text/info";
 import * as inj from "./text/inj";
 import * as ins from "./text/ins";
+import * as keys from "./text/keys";
 import * as lab from "./text/lab";
 import * as league from "./text/league";
 import * as lift from "./text/lift";
@@ -234,6 +235,7 @@ export const tr: Partial<Record<MessageKey, Message>> = {
   ...info.tr,
   ...inj.tr,
   ...ins.tr,
+  ...keys.tr,
   ...lab.tr,
   ...league.tr,
   ...link.tr,

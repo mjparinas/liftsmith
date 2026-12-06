@@ -1343,4 +1343,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "I traguardi di dischi e peso corporeo restano visibili anche con Mantieni semplice: dicono cosa hai sollevato, non il chrome di gioco.",
   },
+  "web-desk-pwa": {
+    title: "Di più nella web app desktop",
+    intro: "Se ti alleni col telefono e pianifichi alla scrivania, la web app ora fa di più senza disturbarti durante una serie.",
+    points: [
+      "Premi Ctrl o ⌘K per una schermata o un’impostazione, o ? per le scorciatoie. G più una lettera apre una scheda.",
+      "Durante il riposo il titolo della scheda mostra il conto alla rovescia — accanto ai messaggi del coach non letti.",
+      "Su Chrome o Edge, Timer flottante sulla scheda di riposo apre una piccola finestra sempre in primo piano con Registra serie e +30 s.",
+      "L’installazione dal browser mostra screenshot reali e riporta in primo piano una finestra già aperta.",
+    ],
+    dyk: "I tasti multimediali restano della tua musica: non abbiamo preso la Media Session del browser, quindi Spotify e gli altri continuano.",
+  },
 };
