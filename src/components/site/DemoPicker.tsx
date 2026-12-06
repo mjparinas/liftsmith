@@ -69,6 +69,10 @@ export function DemoPicker({
         exerciseId={shown}
         controls={!teaser}
         bodyToggle={!teaser}
+        // The tease used to collapse to a 10rem strip (controls off, no parent height). A standing
+        // figure wants a portrait: 4:5 on a phone (about 2.5× that strip) and 7:8 from `sm`, which
+        // is as tall as the camera will fill before it pulls back.
+        frameClassName={teaser ? "aspect-[4/5] min-h-[22rem] w-full sm:aspect-[7/8] sm:min-h-[36rem]" : undefined}
         labels={labels}
         words={words}
         name={names?.[shown]}

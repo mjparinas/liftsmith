@@ -26,6 +26,13 @@ describe("home page", () => {
     expect(first).toHaveTextContent("Start free in the browser");
     expect(first.getAttribute("href")).toMatch(/^\/app\/?$/);
     expect(within(hero).getByRole("link", { name: "Try a 3D demo" }).getAttribute("href")).toBe("#demos");
+    // The tease used to be a 10rem strip. The stage is a portrait, at least twice that, and taller from sm.
+    const stage = document.getElementById("demos")!.querySelector(".rounded-2xl")!;
+    expect(stage.className).toContain("aspect-[4/5]");
+    expect(stage.className).toContain("min-h-[22rem]");
+    expect(stage.className).toContain("sm:aspect-[7/8]");
+    expect(stage.className).toContain("sm:min-h-[36rem]");
+    expect(stage.className).not.toContain("min-h-40");
     // Store badges live on the final CTA — one install path in the first viewport.
     expect(within(hero).queryByRole("link", { name: /Google Play/ })).toBeNull();
   });
