@@ -872,6 +872,17 @@ export const tr: FeaturesText = {
       body: "Bilgisayarda web uygulamasının bir kenar çubuğu, geniş sayfaları, antrenman sırasında klavye kısayolları (L seti kaydeder) ve geniş bir rutin oluşturucusu var.",
       note: "Fareyle kullanılan geniş bir pencerede web uygulaması; telefonlar ve tabletler telefon düzenini korur.",
     },
+    "desk-keys": {
+      name: "Klavye araması ve yüzen dinlenme zamanlayıcısı",
+      body: "Masaüstü web uygulamasında Ctrl veya ⌘K herhangi bir ekrana veya ayara gider, ? kısayolları listeler, G sonra bir harf bir sekmeye gider. Dinlenirken Zamanlayıcıyı yüzdür, tarayıcı destekliyorsa geri sayım, Seti kaydet ve +30 sn içeren küçük bir pencere açar. Sekme başlığı da okunmamış koç mesajlarının yanında dinlenme geri sayımını gösterir.",
+      note: "Fareli geniş pencerede web uygulaması. Yüzen zamanlayıcı için Chrome veya Edge gerekir.",
+    },
+    "web-install": {
+      name: "Daha zengin web uygulaması kurulumu",
+      body: "Liftsmith’i tarayıcıdan kur: ana ekran simgesi, gerçek ekran görüntüleriyle kurulum sayfası ve yeniden açınca öne gelen mevcut pencere. Antrenman bildirimleri tek renk rozet kullanır; sitedeki bir sayfaya çevrimdışı gidince uygulama yerine küçük bir çevrimdışı sayfa görünür.",
+      note: "Web uygulaması ve ana ekrana ekleme. Telefonların zaten kendi simgeleri ve açılış ekranları vardır.",
+    },
+
     "lab-rep-count": {
       name: "Kamerayla tekrar sayma",
       body: "Telefonunu bir yere yasla, kamera tekrarlarını saysın; görüntünün üzerine iskelet çizilir. Hiçbir şey telefonundan çıkmaz.",

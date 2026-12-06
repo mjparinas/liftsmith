@@ -1357,4 +1357,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Plate and body-weight milestones show even with Keep it simple on: they say what you lifted, not game chrome.",
   },
+  "web-desk-pwa": {
+    title: "More from the desktop web app",
+    intro: "If you lift with your phone and plan at your desk, the web app now does more without getting in the way of a set.",
+    points: [
+      "Press Ctrl or ⌘K to jump to any screen or setting, or ? to see the shortcuts. G then a letter goes to a tab.",
+      "While you rest, the browser tab title shows the countdown — next to any unread coach messages.",
+      "On Chrome or Edge, Float the timer on the rest card opens a small always-on-top window with Log set and +30 s.",
+      "Installing from the browser shows real screenshots and brings an already-open window to the front.",
+    ],
+    dyk: "Media keys still belong to your music: we did not claim the browser Media Session, so Spotify and the rest keep working.",
+  },
 };

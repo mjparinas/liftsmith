@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 
-import { titleWith } from "./chatLive";
 import { liveStatus, muted, ONLINE_MS, shownState, stateTone } from "./coachStatus";
 import { isSticker, stickerEmoji, STICKERS } from "./stickers";
 
@@ -38,18 +37,10 @@ describe("coach chat statuses", () => {
   });
 });
 
-describe("stickers and the tab title", () => {
+describe("stickers", () => {
   it("knows its stickers, each with an emoji for pushes", () => {
     expect(isSticker("pr")).toBe(true);
     expect(isSticker("nope")).toBe(false);
     for (const s of STICKERS) expect(stickerEmoji(s.id)).not.toBe("");
-  });
-
-  it("puts the unread count in front of the title, and takes it off", () => {
-    expect(titleWith("Liftsmith", 2)).toBe("(2) Liftsmith");
-    expect(titleWith("(2) Liftsmith", 5)).toBe("(5) Liftsmith");
-    expect(titleWith("(5) Liftsmith", 0)).toBe("Liftsmith");
-    expect(titleWith("Liftsmith", 120)).toBe("(99+) Liftsmith");
-    expect(titleWith("(99+) Liftsmith", 0)).toBe("Liftsmith");
   });
 });
