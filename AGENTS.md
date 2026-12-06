@@ -329,6 +329,7 @@ One file per topic in `docs/decisions/`, A to Z. Add a line when you add a topic
 - [Mid-workout set adjustment: later sets of the same exercise adapt from earlier ones this session](docs/decisions/mid-workout-adjustment.md) (`src/lib/midAdjust.ts`, `store/workout.ts` `afterLog`)
 - [Training engine](docs/decisions/training-engine.md) (`exercises.ts`, `generator.ts`, `warmup.ts`, `recovery.ts`)
 - [Trust centre](docs/decisions/trust-centre.md) (`src/components/site/TrustCentre.tsx`, `src/app/trust/page.tsx`, `public/.well-known/security.txt`)
+- [Vercel CDN: pay as you go, stay on Vercel, $50 spend budget](docs/decisions/vercel-cdn.md) (team billing for Gradelings, Liftsmith and Everyday Pane; Flat Rate off 2026-12-06)
 - [Voice and system shortcuts](docs/decisions/voice-and-system-shortcuts.md) (`src/lib/shortcuts.ts`, `ios/App/App/ShortcutIntents.swift`, `WorkoutTileService.java`; home-screen widgets in `src/lib/widget.ts`, `WorkoutWidget.java`, `WeekWidget.java`, `RecoveryWidget.java`, `QuickStartWidget.swift`, `RecoveryWeekWidgets.swift`)
 - [Voice set logging](docs/decisions/voice-set-logging.md) (`src/lib/voiceLog.ts`, `src/lib/speech.ts`, `workout/VoiceLog.tsx`, `SpeechLogPlugin.java`, `SpeechLogPlugin.swift`)
 - [Volume button logs a set](docs/decisions/volume-button-logging.md) (`src/lib/volumeKeys.ts`, `workout/VolumeLog.tsx`, `VolumeKeysPlugin.java`, `VolumeKeysPlugin.swift`)
