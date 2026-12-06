@@ -38,7 +38,7 @@ import { Icon } from "./icons";
 import { Measurements } from "./Measurements";
 import { canUseCamera, PhotoCamera } from "./PhotoCamera";
 import { go } from "./router";
-import { BumpField, Button, Chip, ScreenHeader, Section } from "./ui";
+import { BumpField, Button, Chip, EmptyState, ScreenHeader, Section } from "./ui";
 
 function useObjectUrl(blob: Blob | undefined): string | undefined {
   const url = useMemo(() => (blob ? URL.createObjectURL(blob) : undefined), [blob]);
@@ -201,7 +201,9 @@ export function Photos() {
         ) : after ? (
           <Single photo={after} />
         ) : (
-          <p className="card mt-3 p-4 text-sm text-muted">{t(`photos.none.${pose}`)}</p>
+          <div className="card mt-3">
+            <EmptyState icon="camera" tint="var(--color-violet)" title={t("photos.noneTitle")} body={t("photos.noneBody")} />
+          </div>
         )}
         {due !== null && (
           <p className="mt-3 text-sm text-muted">

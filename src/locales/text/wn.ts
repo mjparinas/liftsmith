@@ -4,6 +4,14 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.edgesEmpty.title": "Friendlier empty screens",
+  "wn.c.edgesEmpty.body":
+    "Quiet months, no photos yet, crash and offline screens and the other empty corners now get a clear title, a short line of help and the kettlebell mascot where the screen was bare.",
+  "wn.c.edgesNight.title": "Up late",
+  "wn.c.edgesNight.body": "Opening Today between midnight and 5 am says Up late instead of Good evening.",
+  "wn.c.edgesFeel.title": "A little more feel",
+  "wn.c.edgesFeel.body":
+    "The tab you tap springs once, more switches and chips buzz, XP and season points count up when they grow, and a season tier you reached since last time gets a short celebration.",
   "wn.c.richHaptics.title": "Celebration buzzes with their own feel",
   "wn.c.richHaptics.body":
     "A personal best, a level-up, finishing a workout and opening a crate each have their own haptic pattern on your phone. Lean mode and Vibration off still quiet them.",
@@ -338,6 +346,14 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.edgesEmpty.title": "Pantallas vacías más amables",
+  "wn.c.edgesEmpty.body":
+    "Los meses tranquilos, sin fotos, las pantallas de fallo y sin conexión y los otros rincones vacíos ahora tienen un título claro, una línea de ayuda y la mascota de kettlebell donde la pantalla estaba desnuda.",
+  "wn.c.edgesNight.title": "Trasnochando",
+  "wn.c.edgesNight.body": "Si abres Hoy entre medianoche y las 5, dice Trasnochando en lugar de Buenas noches.",
+  "wn.c.edgesFeel.title": "Un poco más de tacto",
+  "wn.c.edgesFeel.body":
+    "La pestaña que tocas salta una vez, más interruptores y chips vibran, el XP y los puntos de temporada cuentan hacia arriba cuando suben, y un nivel de temporada alcanzado desde la última visita tiene una pequeña celebración.",
   "wn.c.richHaptics.title": "Vibraciones de celebración con su propio tacto",
   "wn.c.richHaptics.body":
     "Un récord personal, subir de nivel, terminar un entreno y abrir un cofre tienen cada uno su patrón de vibración en el teléfono. El modo Lean y Vibración apagada siguen silenciándolos.",
@@ -682,6 +698,14 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.edgesEmpty.title": "Écrans vides plus chaleureux",
+  "wn.c.edgesEmpty.body":
+    "Les mois calmes, sans photos, les écrans d’erreur et hors ligne et les autres coins vides ont maintenant un titre clair, une courte aide et la mascotte kettlebell là où l’écran était nu.",
+  "wn.c.edgesNight.title": "Encore debout",
+  "wn.c.edgesNight.body": "Ouvrir Aujourd’hui entre minuit et 5 h dit Encore debout au lieu de Bonsoir.",
+  "wn.c.edgesFeel.title": "Un peu plus de ressenti",
+  "wn.c.edgesFeel.body":
+    "L’onglet que tu touches rebondit une fois, plus d’interrupteurs et de pastilles vibrent, l’XP et les points de saison comptent quand ils montent, et un palier de saison atteint depuis la dernière visite a une petite célébration.",
   "wn.c.richHaptics.title": "Des vibrations de célébration qui ont leur propre toucher",
   "wn.c.richHaptics.body":
     "Un record personnel, un passage de niveau, la fin d’une séance et l’ouverture d’une caisse ont chacun leur motif haptique sur le téléphone. Le mode Lean et Vibrations désactivées les taisent toujours.",
@@ -1030,6 +1054,14 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.edgesEmpty.title": "Freundlichere leere Screens",
+  "wn.c.edgesEmpty.body":
+    "Ruhige Monate, noch keine Fotos, Absturz- und Offline-Screens und die anderen leeren Ecken bekommen jetzt einen klaren Titel, eine kurze Hilfe und die Kettlebell-Maskottchen, wo der Screen nackt war.",
+  "wn.c.edgesNight.title": "Noch wach",
+  "wn.c.edgesNight.body": "Wenn du Heute zwischen Mitternacht und 5 Uhr öffnest, steht Noch wach statt Guten Abend.",
+  "wn.c.edgesFeel.title": "Etwas mehr Gefühl",
+  "wn.c.edgesFeel.body":
+    "Der Tab, den du tippst, federt einmal, mehr Schalter und Chips vibrieren, XP und Saisonpunkte zählen hoch, wenn sie wachsen, und eine Saisonstufe seit dem letzten Besuch bekommt eine kurze Feier.",
   "wn.c.richHaptics.title": "Feier-Vibrationen mit eigenem Gefühl",
   "wn.c.richHaptics.body":
     "Ein persönlicher Rekord, ein Level-Up, das Ende eines Trainings und das Öffnen einer Kiste haben jeweils ihr eigenes Haptikmuster auf dem Telefon. Lean-Modus und Vibration aus dämpfen sie weiterhin.",
@@ -1373,6 +1405,14 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.edgesEmpty.title": "Schermate vuote più amichevoli",
+  "wn.c.edgesEmpty.body":
+    "I mesi tranquilli, senza foto, le schermate di errore e offline e gli altri angoli vuoti ora hanno un titolo chiaro, una riga di aiuto e la mascotte kettlebell dove lo schermo era nudo.",
+  "wn.c.edgesNight.title": "Ancora in piedi",
+  "wn.c.edgesNight.body": "Aprendo Oggi tra mezzanotte e le 5 dice Ancora in piedi invece di Buonasera.",
+  "wn.c.edgesFeel.title": "Un po’ più di feeling",
+  "wn.c.edgesFeel.body":
+    "La scheda che tocchi fa un salto, più interruttori e chip vibrano, XP e punti stagione contano quando crescono, e un livello stagione raggiunto dall’ultima visita ha una breve celebrazione.",
   "wn.c.richHaptics.title": "Vibrazioni di festa con un tocco proprio",
   "wn.c.richHaptics.body":
     "Un record personale, un level-up, la fine di un allenamento e l’apertura di una cassa hanno ciascuno il proprio schema aptico sul telefono. La modalità Lean e Vibrazione spenta li silenziano ancora.",
@@ -1716,6 +1756,14 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.edgesEmpty.title": "空の画面がやさしく",
+  "wn.c.edgesEmpty.body":
+    "静かな月、写真なし、クラッシュやオフラインの画面など、むき出しだったコーナーにわかりやすいタイトル、短い案内、ケトルベルのマスコットが入りました。",
+  "wn.c.edgesNight.title": "夜ふかしですね",
+  "wn.c.edgesNight.body": "深夜0時から朝5時までに「今日」を開くと、「こんばんは」ではなく「夜ふかしですね」と出ます。",
+  "wn.c.edgesFeel.title": "もう少し手応えを",
+  "wn.c.edgesFeel.body":
+    "タップしたタブが一度はね、スイッチやチップの振動が増え、XPやシーズンポイントが増えたときに数え上げ、前回から到達したシーズンティアには短いお祝いがあります。",
   "wn.c.richHaptics.title": "祝いのバイブが場面ごとに違う感触に",
   "wn.c.richHaptics.body":
     "自己ベスト、レベルアップ、ワークアウト完了、クレートを開けるとき、それぞれ独自の触覚パターンがあります。リーンモードとバイブオフではこれまでどおり静かです。",
@@ -2047,6 +2095,14 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.edgesEmpty.title": "Telas vazias mais amigáveis",
+  "wn.c.edgesEmpty.body":
+    "Meses quietos, sem fotos, telas de erro e offline e os outros cantos vazios agora têm um título claro, uma linha de ajuda e o mascote de kettlebell onde a tela estava vazia.",
+  "wn.c.edgesNight.title": "Boa madrugada",
+  "wn.c.edgesNight.body": "Abrir Hoje entre meia-noite e 5 h diz Boa madrugada em vez de Boa noite.",
+  "wn.c.edgesFeel.title": "Um pouco mais de sensação",
+  "wn.c.edgesFeel.body":
+    "A aba que você toca dá um pulinho, mais interruptores e chips vibram, XP e pontos de temporada sobem contando, e um nível de temporada alcançado desde a última visita ganha uma pequena celebração.",
   "wn.c.richHaptics.title": "Vibrações de celebração com o seu próprio toque",
   "wn.c.richHaptics.body":
     "Um recorde pessoal, subir de nível, terminar um treino e abrir uma caixa têm cada um o seu padrão háptico no telefone. O modo Lean e Vibração desligada continuam a silenciá-los.",
@@ -2384,6 +2440,14 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.edgesEmpty.title": "빈 화면이 더 다정해졌어요",
+  "wn.c.edgesEmpty.body":
+    "조용한 달, 사진 없음, 오류·오프라인 화면과 다른 빈 구석에 이제 분명한 제목, 짧은 안내, 케틀벨 마스코트가 들어갑니다.",
+  "wn.c.edgesNight.title": "늦은 밤이에요",
+  "wn.c.edgesNight.body": "자정부터 오전 5시 사이에 오늘을 열면 ‘좋은 저녁’ 대신 ‘늦은 밤이에요’라고 합니다.",
+  "wn.c.edgesFeel.title": "조금 더 느껴지게",
+  "wn.c.edgesFeel.body":
+    "탭한 탭이 한 번 튕기고, 더 많은 스위치와 칩이 진동하며, XP와 시즌 포인트가 오를 때 올라가 세고, 지난번 이후 도달한 시즌 티어는 짧은 축하를 받습니다.",
   "wn.c.richHaptics.title": "축하 진동이 순간마다 다른 감촉으로",
   "wn.c.richHaptics.body":
     "개인 최고, 레벨업, 운동 종료, 상자 열기마다 휴대폰에 고유한 햅틱 패턴이 있습니다. 린 모드와 진동 끄기는 여전히 조용히 둡니다.",
@@ -2704,6 +2768,14 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.edgesEmpty.title": "Przyjaźniejsze puste ekrany",
+  "wn.c.edgesEmpty.body":
+    "Spokojne miesiące, brak zdjęć, ekrany awarii i offline oraz inne puste zakątki mają teraz jasny tytuł, krótką wskazówkę i maskotkę kettlebell tam, gdzie ekran był nagi.",
+  "wn.c.edgesNight.title": "Późna pora",
+  "wn.c.edgesNight.body": "Otwarcie Dzisiaj między północą a 5:00 mówi Późna pora zamiast Dobry wieczór.",
+  "wn.c.edgesFeel.title": "Trochę więcej czucia",
+  "wn.c.edgesFeel.body":
+    "Dotknięta karta raz podskakuje, więcej przełączników i chipów wibruje, XP i punkty sezonu zliczają się w górę, a poziom sezonu zdobyty od ostatniej wizyty ma krótką celebrację.",
   "wn.c.richHaptics.title": "Wibracje świętowania z własnym charakterem",
   "wn.c.richHaptics.body":
     "Rekord życiowy, awans poziomu, koniec treningu i otwarcie skrzynki mają każde własny wzór haptyczny na telefonie. Tryb Lean i wyłączona wibracja nadal je wyciszają.",
@@ -3039,6 +3111,14 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.edgesEmpty.title": "Daha sıcak boş ekranlar",
+  "wn.c.edgesEmpty.body":
+    "Sakin aylar, henüz fotoğraf yok, çökme ve çevrimdışı ekranlar ile diğer boş köşeler artık net bir başlık, kısa bir yardım satırı ve çıplak kalan yerde kettlebell maskotu alıyor.",
+  "wn.c.edgesNight.title": "Gece kuşu",
+  "wn.c.edgesNight.body": "Gece yarısı ile sabah 5 arasında Bugün’ü açmak İyi akşamlar yerine Gece kuşu der.",
+  "wn.c.edgesFeel.title": "Biraz daha his",
+  "wn.c.edgesFeel.body":
+    "Dokunduğun sekme bir kez zıplar, daha fazla anahtar ve çip titrer, XP ve sezon puanları artınca yukarı sayar ve son ziyaretten beri ulaşılan sezon kademesi kısa bir kutlama alır.",
   "wn.c.richHaptics.title": "Kutlama titreşimleri kendine özgü hisle",
   "wn.c.richHaptics.body":
     "Kişisel rekor, seviye atlama, antrenmanı bitirme ve kasa açma telefonunda kendi dokunsal desenine sahip. Sade mod ve Titreşim kapalı bunları yine susturur.",

@@ -9,7 +9,7 @@ import { useApp } from "@/lib/store";
 import { MEASURE_SITES, type MeasureSite } from "@/lib/types";
 import { fmtNum, plainNum } from "@/lib/units";
 
-import { BumpField, Button, Chip, Section } from "./ui";
+import { BumpField, Button, Chip, EmptyState, Section } from "./ui";
 
 // Body measurements on Body and photos (competitor gaps, Melvin 2026-11-11): pick a site, bump or type the
 // number, log it. Each site's latest number and its change since the first show underneath. A growing or
@@ -104,7 +104,7 @@ export function Measurements() {
             ))}
           </ul>
         ) : (
-          <p className="mt-3 text-sm text-muted">{t("body.meas.none")}</p>
+          <EmptyState icon="target" tint="var(--color-cyan)" title={t("body.meas.noneTitle")} body={t("body.meas.none")} />
         )}
       </div>
     </Section>

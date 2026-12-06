@@ -4,6 +4,7 @@ import type { Message } from "@/lib/i18n";
 // then its Spanish and French. A missing translation falls back to English.
 
 export const en = {
+  "gym.near.noneTitle": "You’re the first one here",
   "gym.ins.title": "How lifters train here",
   "gym.ins.lifters": "Lifters",
   "gym.ins.workouts": "Workouts",
@@ -423,6 +424,7 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "gym.near.noneTitle": "Nadie ha pasado por aquí todavía",
   "gym.ins.title": "Cómo entrenan aquí",
   "gym.ins.lifters": "Atletas",
   "gym.ins.workouts": "Entrenamientos",
@@ -851,6 +853,7 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "gym.near.noneTitle": "Personne n’est encore passé par ici",
   "gym.ins.title": "Comment on s’entraîne ici",
   "gym.ins.lifters": "Sportifs",
   "gym.ins.workouts": "Séances",
@@ -1292,6 +1295,7 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "gym.near.noneTitle": "Hier war noch niemand",
   "gym.ins.title": "So wird hier trainiert",
   "gym.ins.lifters": "Sportler",
   "gym.ins.workouts": "Trainings",
@@ -1732,6 +1736,7 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "gym.near.noneTitle": "Qui non è ancora passato nessuno",
   "gym.ins.title": "Come ci si allena qui",
   "gym.ins.lifters": "Atleti",
   "gym.ins.workouts": "Allenamenti",
@@ -2163,6 +2168,7 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "gym.near.noneTitle": "このあたりではあなたが最初です",
   "gym.ins.title": "このジムでのトレーニング",
   "gym.ins.lifters": "利用者",
   "gym.ins.workouts": "ワークアウト",
@@ -2568,6 +2574,7 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "gym.near.noneTitle": "Ninguém passou por aqui ainda",
   "gym.ins.title": "Como se treina aqui",
   "gym.ins.lifters": "Atletas",
   "gym.ins.workouts": "Treinos",
@@ -3019,6 +3026,7 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "gym.near.noneTitle": "이 근처에서는 처음이에요",
   "gym.ins.title": "이 체육관의 운동 현황",
   "gym.ins.lifters": "이용자",
   "gym.ins.workouts": "운동",
@@ -3437,6 +3445,7 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "gym.near.noneTitle": "Buraya ilk gelen sensin",
   "gym.ins.title": "Burada nasıl antrenman yapılıyor",
   "gym.ins.lifters": "Sporcular",
   "gym.ins.workouts": "Antrenmanlar",
@@ -3880,6 +3889,7 @@ export const tr: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "gym.near.noneTitle": "Nikogo tu jeszcze nie było",
   "gym.ins.title": "Jak się tu trenuje",
   "gym.ins.lifters": "Ćwiczący",
   "gym.ins.workouts": "Treningi",
