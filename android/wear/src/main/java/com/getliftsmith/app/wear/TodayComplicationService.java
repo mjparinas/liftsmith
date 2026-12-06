@@ -60,19 +60,22 @@ public class TodayComplicationService extends ComplicationDataSourceService {
         PendingIntent tap = open(context);
         PlainComplicationText shortText = plain(done + "/" + goal);
         PlainComplicationText content = plain(label.isEmpty() ? (done + "/" + goal) : label);
-        float frac = goal > 0 ? (float) done / goal : 0f;
+        float value = (float) done;
+        float target = Math.max(1f, (float) goal);
         if (type == ComplicationType.GOAL_PROGRESS) {
-            GoalProgressComplicationData.Builder b = new GoalProgressComplicationData.Builder(shortText, content, frac)
+            // Builder(value, targetValue, contentDescription); text/title via setters (watchface-complications-data 1.2).
+            GoalProgressComplicationData.Builder b = new GoalProgressComplicationData.Builder(value, target, content)
+                .setText(shortText)
                 .setMonochromaticImage(icon)
                 .setTapAction(tap);
             if (!title.isEmpty() && !title.equals(label)) b.setTitle(plain(title));
             return b.build();
         }
         if (type == ComplicationType.RANGED_VALUE) {
-            return new RangedValueComplicationData.Builder(shortText, (float) done, 0f, (float) goal)
+            return new RangedValueComplicationData.Builder(value, 0f, target, content)
+                .setText(shortText)
                 .setMonochromaticImage(icon)
                 .setTapAction(tap)
-                .setContentDescription(content)
                 .build();
         }
         return new NoDataComplicationData();
