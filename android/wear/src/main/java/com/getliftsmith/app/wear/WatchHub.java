@@ -81,7 +81,8 @@ final class WatchHub {
 
     static void receive(Context context, DataMap map, boolean live) {
         String json = map == null ? null : map.getString("json");
-        WorkoutState parsed = WorkoutState.parse(json);
+        String done = map == null ? null : map.getString("done");
+        WorkoutState parsed = json == null || json.isEmpty() ? null : WorkoutState.parse(json);
         long at = map == null ? 0 : map.getLong("at", parsed == null ? 0 : parsed.at);
         long arrived = System.currentTimeMillis();
         main.post(() -> {
@@ -90,8 +91,15 @@ final class WatchHub {
             // Only the direct message gives us a fresh clock sample.
             if (at > 0 && at == latestUpdate && !live) return;
             latestUpdate = at;
-            long shift = clock.offsetFor(at, arrived, live && parsed != null);
-            set(context, shift == 0 ? parsed : WorkoutState.parse(json, shift));
+            Context app = context.getApplicationContext();
+            if (parsed == null) {
+                WorkoutCelebrate.Moment moment = WorkoutCelebrate.Moment.parse(done);
+                if (moment != null) WorkoutCelebrate.showDone(app, moment);
+                set(app, null);
+                return;
+            }
+            long shift = clock.offsetFor(at, arrived, live);
+            set(app, shift == 0 ? parsed : WorkoutState.parse(json, shift));
         });
     }
 
@@ -160,7 +168,8 @@ final class WatchHub {
         Context app = context.getApplicationContext();
         WatchRun r = run;
         if (r == null) return;
-        String result = r.result(System.currentTimeMillis());
+        long end = System.currentTimeMillis();
+        String result = r.result(end);
         if (result != null) {
             try {
                 PutDataMapRequest req = PutDataMapRequest.create(CarryStore.PATH_DONE + r.id);
@@ -170,6 +179,7 @@ final class WatchHub {
             } catch (Exception ignored) {
                 // No Play services: nothing can reach the phone from this watch.
             }
+            WorkoutCelebrate.showLocalDone(app, r.id, r.setCount(), r.start, end);
         }
         run = null;
         CarryStore.saveRun(app, null);
@@ -285,6 +295,7 @@ final class WatchHub {
             return;
         }
         if (next == null) bpm = 0;
+        if (next != null) WorkoutCelebrate.tryPr(app, next.pr);
         if (next != null && next.vibrate && next.newCue(prev)) cueBuzz(app);
         // With this watch's own Start timer kept on it until the phone's phases come.
         scheduleBuzz(app, state());

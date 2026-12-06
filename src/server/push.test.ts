@@ -22,10 +22,18 @@ describe("Friends push notifications", () => {
   it("tells the other lifter in their phone's language, and opens Friends", async () => {
     await call("acc-a", "pushToken", { token: TOKEN("a"), platform: "android", lang: "fr" });
     await call("acc-b", "follow", { handle: "alex" });
-    expect(sent).toMatchObject([{ token: TOKEN("a"), platform: "android", body: "Blair demande à te suivre.", route: "#/friends" }]);
+    expect(sent).toMatchObject([
+      {
+        token: TOKEN("a"),
+        platform: "android",
+        title: expect.any(String),
+        body: expect.stringContaining("Blair demande à te suivre"),
+        route: "#/friends",
+      },
+    ]);
     await call("acc-b", "pushToken", { token: TOKEN("b"), platform: "ios", lang: "en" });
     await call("acc-a", "answer", { handle: "blair", accept: true });
-    expect(sent[1]).toMatchObject({ platform: "ios", body: "Alex accepted your follow request." });
+    expect(sent[1]).toMatchObject({ platform: "ios", body: expect.stringMatching(/Alex (accepted|said yes)/) });
   });
 
   it("puts what's waiting on the app icon, unless the lifter turned the number off on that phone", async () => {
@@ -66,7 +74,7 @@ describe("Friends push notifications", () => {
     await call("acc-b", "like", { id });
     expect(sent).toEqual([]);
     await call("acc-b", "comment", { id, text: "Strong!" });
-    expect(sent.map((m) => m.body)).toEqual(["Blair commented: “Strong!”"]);
+    expect(sent.map((m) => m.body)).toEqual([expect.stringMatching(/Blair (commented|left a comment): .Strong!/)]);
     await call("acc-a", "update", { push: { comments: false, likes: true } });
     sent = [];
     await call("acc-b", "comment", { id, text: "Again" });
@@ -84,7 +92,7 @@ describe("Friends push notifications", () => {
     sent = [];
     const code = `r1~${Buffer.from("Leg day").toString("base64url")}~back-squat.4`;
     await call("acc-a", "send", { handle: "blair", code });
-    expect(sent).toMatchObject([{ body: "Alex sent you a workout: Leg day", route: `#/routine/${code}` }]);
+    expect(sent).toMatchObject([{ body: expect.stringMatching(/Alex (sent you|shared) a workout: Leg day/), route: `#/routine/${code}` }]);
   });
 
   it("forgets dead tokens, keeps the newest few, and drops them on sign-out", async () => {
@@ -156,8 +164,8 @@ describe("bells (Friends gap list 3)", () => {
     await postAs("acc-b", "s1");
     await postAs("acc-b", "s2", 2);
     expect(sent.map((m) => [m.kind, m.body, m.route])).toEqual([
-      ["posted", "Blair just posted a workout.", "#/person/blair"],
-      ["best", "Blair just set a new best. Send them a like.", "#/person/blair"],
+      ["posted", expect.stringMatching(/^Blair just (posted|finished) a workout\.?$/), "#/person/blair"],
+      ["best", expect.stringContaining("Blair just set a new best"), "#/person/blair"],
     ]);
     // The same workout posted again is one post, so no second push.
     await postAs("acc-b", "s2", 2);

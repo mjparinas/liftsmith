@@ -33,4 +33,7 @@
     <string name="finish_again">もう一度タップで終了</string>
     <string name="on_watch">スマホなし：ウォッチに保存</string>
     <string name="saved_for_phone">ウォッチに保存しました。スマホが近くに戻ると送られます。</string>
+    <string name="workout_done">ワークアウト完了</string>
+    <string name="done_summary">%1$dセット · %2$d分</string>
+    <string name="week_goal">今週</string>
 </resources>

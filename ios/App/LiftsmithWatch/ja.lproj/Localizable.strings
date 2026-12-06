@@ -16,3 +16,5 @@
 "Tap again to finish" = "もう一度タップで終了";
 "Phone-free: kept on the watch" = "スマホなし：ウォッチに保存";
 "Saved on the watch. It goes to your phone when they’re together again." = "ウォッチに保存しました。スマホが近くに戻ると送られます。";
+"Workout done" = "ワークアウト完了";
+"%lld sets · %lld min" = "%lldセット · %lld分";

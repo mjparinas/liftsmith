@@ -25,6 +25,8 @@ class MainViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(ScreenAwakePlugin())
         bridge?.registerPluginInstance(AppBadgePlugin())
         bridge?.registerPluginInstance(PrintPlugin())
+        bridge?.registerPluginInstance(RichHapticsPlugin())
+        bridge?.registerPluginInstance(SystemSearchPlugin())
         // iOS's back: a swipe in from the left edge goes to the previous screen, through the same history
         // the Android back button and the browser's back use (src/lib/back.ts, router.ts).
         webView?.allowsBackForwardNavigationGestures = true
@@ -160,6 +162,7 @@ public class WorkoutSessionPlugin: CAPPlugin, CAPBridgedPlugin, UNUserNotificati
         ]
         if let d = call.getInt("done") { state["done"] = d }
         if let t = call.getInt("total") { state["total"] = t }
+        if let segs = call.getArray("segs") { state["segs"] = segs }
         if let r = call.getDouble("restUntil"), r > 0 {
             state["restUntil"] = r
             if let total = call.getDouble("restTotal"), total > 0 { state["restFrom"] = r - total * 1000 }
@@ -225,7 +228,8 @@ public class WorkoutSessionPlugin: CAPPlugin, CAPBridgedPlugin, UNUserNotificati
             done: call.getInt("done"),
             total: call.getInt("total"),
             timer: restUntil == nil ? WorkoutAttributes.TimerPhase.parse(call.getArray("timer")) : nil,
-            timerOver: call.getString("timerOver")
+            timerOver: call.getString("timerOver"),
+            segs: WorkoutTaps.segs(call.getArray("segs"))
         )
         // Heart rate arrives about once a second; the system budgets updates, so a change in heart rate alone is
         // pushed at most every 15 s. Anything else (a set logged, rest added) goes out straight away.
@@ -240,25 +244,39 @@ public class WorkoutSessionPlugin: CAPPlugin, CAPBridgedPlugin, UNUserNotificati
         // (or "Switch sides", "Time's up") without an update from the app.
         let content = ActivityContent(state: state, staleDate: state.nextChange(after: Date()))
         // After the app was closed and opened again, carry on with the Live Activity that's still showing.
-        if activity == nil { activity = Activity<WorkoutAttributes>.activities.first }
-        if let current = activity as? Activity<WorkoutAttributes> {
+        if activity == nil { activity = WorkoutTaps.liveActivity() }
+        // The last workout's "Workout done" may still be on the lock screen: it isn't this workout's.
+        if let current = activity as? Activity<WorkoutAttributes>, current.activityState == .active || current.activityState == .stale {
             Task { await current.update(content) }
             return
         }
         guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
+        // A new workout: the finished one's summary goes now.
+        Task { for a in Activity<WorkoutAttributes>.activities where a.activityState == .ended { await a.end(nil, dismissalPolicy: .immediate) } }
         activity = try? Activity.request(attributes: WorkoutAttributes(startedAt: Date()), content: content, pushType: nil)
         lastHrPush = Date()
     }
 
-    private func endActivity() {
+    /// Ends the Live Activity. With a summary (Finish), it ends on "Workout done" with the workout's numbers and stays
+    /// on the lock screen for a few minutes (WorkoutAttributes.summaryStays); otherwise (Discard, an automatic end,
+    /// signing out) it goes at once. Android does the same with its notification (WorkoutService.showSummary).
+    private func endActivity(summary: [String: Any]? = nil) {
         guard #available(iOS 16.2, *) else { return }
-        let current = activity as? Activity<WorkoutAttributes>
+        let current = (activity as? Activity<WorkoutAttributes>) ?? WorkoutTaps.liveActivity()
+        let total = (lastActivityState as? WorkoutAttributes.ContentState)?.total
         activity = nil
         lastActivityState = nil
+        let last = WorkoutAttributes.Summary.parse(summary).map { s in
+            WorkoutAttributes.ContentState(title: s.title, setLabel: "", next: "", plates: "", restUntil: nil, restFrom: nil, hr: nil, chip: nil, done: total, total: total, summary: s)
+        }
         Task {
             // Also ends any activity left over from a previous launch.
             for a in Activity<WorkoutAttributes>.activities where a.id != current?.id { await a.end(nil, dismissalPolicy: .immediate) }
-            await current?.end(nil, dismissalPolicy: .immediate)
+            if let last {
+                await current?.end(ActivityContent(state: last, staleDate: nil), dismissalPolicy: .after(Date().addingTimeInterval(WorkoutAttributes.summaryStays)))
+            } else {
+                await current?.end(nil, dismissalPolicy: .immediate)
+            }
         }
     }
 
@@ -327,10 +345,12 @@ public class WorkoutSessionPlugin: CAPPlugin, CAPBridgedPlugin, UNUserNotificati
     }
 
     @objc func stop(_ call: CAPPluginCall) {
-        WatchLink.shared.stop()
-        GarminLink.shared.stop()
+        // "Workout done" with its summary for the watches (sessionNotify.ts stopSession), or nil for a plain end.
+        let done = WatchMessages.moment(call.getObject("done"))
+        WatchLink.shared.stop(done: done)
+        GarminLink.shared.stop(done: done)
         WorkoutTaps.forget()
-        endActivity()
+        endActivity(summary: call.getObject("summary"))
         let center = UNUserNotificationCenter.current()
         center.removePendingNotificationRequests(withIdentifiers: [restId])
         center.removeDeliveredNotifications(withIdentifiers: [restId])
@@ -540,9 +560,36 @@ enum WorkoutTaps {
         center.add(UNNotificationRequest(identifier: restId, content: content, trigger: trigger))
     }
 
+    /// The Live Activity's Log set and +30 s buttons (LiveLogSetIntent, LiveAddRestIntent; iOS 17+), which run here in
+    /// the app's process without opening the app. With the app on screen the web app takes the tap now (the plugin
+    /// hears ShortcutInbox); otherwise it's a tap like the rest-over alert's: kept with its time, and the Live Activity
+    /// moves on by itself. Returns once the Live Activity is updated, so iOS keeps the app awake until then.
+    @MainActor
+    static func live(_ action: String) async {
+        if UIApplication.shared.applicationState == .active {
+            ShortcutInbox.send(action)
+            return
+        }
+        await withCheckedContinuation { (c: CheckedContinuation<Void, Never>) in
+            tapped(action) { c.resume() }
+        }
+    }
+
+    /// The running workout's Live Activity: not one that has ended and only shows its "Workout done" for a while.
+    @available(iOS 16.2, *)
+    static func liveActivity() -> Activity<WorkoutAttributes>? {
+        Activity<WorkoutAttributes>.activities.first { $0.activityState == .active || $0.activityState == .stale }
+    }
+
+    /// The sets planned for each exercise, from the app's JSON; nil when there are none.
+    static func segs(_ list: [Any]?) -> [Int]? {
+        let segs = (list ?? []).prefix(40).compactMap { ($0 as? NSNumber)?.intValue }
+        return segs.isEmpty ? nil : segs
+    }
+
     private static func show(_ state: [String: Any], done: @escaping () -> Void) {
         guard #available(iOS 16.2, *) else { return done() }
-        guard let activity = Activity<WorkoutAttributes>.activities.first else { return done() }
+        guard let activity = liveActivity() else { return done() }
         let content = ActivityContent(state: contentState(state), staleDate: date(state["restUntil"]))
         Task {
             await activity.update(content)
@@ -562,7 +609,8 @@ enum WorkoutTaps {
             hr: nil,
             chip: s["chip"] as? String,
             done: (s["done"] as? NSNumber)?.intValue,
-            total: (s["total"] as? NSNumber)?.intValue
+            total: (s["total"] as? NSNumber)?.intValue,
+            segs: segs(s["segs"] as? [Any])
         )
     }
 }

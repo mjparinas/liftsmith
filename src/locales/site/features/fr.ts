@@ -163,12 +163,16 @@ export const fr: FeaturesText = {
     },
     "rest-timer": {
       name: "Minuteur de repos sur l’écran verrouillé",
-      body: "Il démarre seul après chaque série et décompte sur l’écran verrouillé avec la série suivante, les disques, le pouls et des boutons Valider la série et +30 s qui marchent appli fermée. Une vibration douce 10 secondes avant la fin vous laisse le temps de vous mettre en place, sur le téléphone et la montre.",
-      note: "Android : une notification permanente, une Live Update sur Android 16 et la Now Bar de Samsung. iPhone : une Activité en direct sur l’écran verrouillé et dans la Dynamic Island. Web : une notification tant que la page est ouverte.",
+      body: "Il démarre seul après chaque série et décompte sur l’écran verrouillé avec la série suivante, les disques, le pouls et des boutons Valider la série et +30 s qui marchent appli fermée. Terminer laisse une courte carte Séance terminée avec votre temps, vos séries et le volume. Une vibration douce 10 secondes avant la fin vous laisse le temps de vous mettre en place, sur le téléphone et la montre.",
+      note: "Android : une notification permanente, une Live Update sur Android 16 (barre découpée en un segment par exercice) et la Now Bar de Samsung. iPhone : une Live Activity sur l’écran verrouillé et dans la Dynamic Island, avec Valider la série sur place sous iOS 17+. Web : une notification pendant que la page est ouverte.",
     },
     plates: {
       name: "Calcul des disques",
       body: "Montre quels disques mettre de chaque côté, calculé avec les disques de votre salle, chaque taille dans sa couleur.",
+    },
+    bumperPlates: {
+      name: "Disques bumper",
+      body: "Indiquez que votre salle a des disques bumper : sur la barre, dans le schéma des disques et sur la figure 3D, ils ont tous la même taille aux couleurs olympiques, plus épais quand ils sont plus lourds.",
     },
     warmups: {
       name: "Séries d’échauffement",
@@ -276,6 +280,10 @@ export const fr: FeaturesText = {
     anniversary: {
       name: "Votre anniversaire d’entraînement",
       body: "Chaque année, le jour de votre première séance, Aujourd’hui met le jour un à côté d’aujourd’hui : séances, séries, total soulevé et l’exercice qui a le plus progressé, avec une carte à partager. Elle reste une semaine.",
+    },
+    milestones: {
+      name: "Les grandes étapes ont leur moment",
+      body: "Votre première séance, la 10e, la 25e, la 50e et au-delà, un disque de plus par côté, une barre à votre poids de corps, et une décharge, un bloc ou un programme terminés : chacun est nommé sur le moment et à la fin de la séance, avec la suite. Le mode épuré garde les cartes et ne coupe que le mouvement.",
     },
     body: {
       name: "Pesées, masse grasse et photos",
@@ -657,8 +665,13 @@ export const fr: FeaturesText = {
     },
     "watch-today": {
       name: "La séance du jour sur ta montre",
-      body: "Une tuile et une complication de cadran sur Wear OS, une complication sur Apple Watch et un aperçu sur Garmin affichent le choix du jour, sa durée et ta forme, comme « Pousser · 45 min · Forme 82 ». Sur Wear OS, Démarrer sur le téléphone l'ouvre sur ton téléphone.",
+      body: "Une tuile et une complication de cadran sur Wear OS, une complication sur Apple Watch et un aperçu sur Garmin affichent le choix du jour, sa durée et ta forme, comme « Pousser · 45 min · Forme 82 ». Sur Wear OS, Démarrer sur le téléphone l'ouvre sur ton téléphone. Sur Wear OS, une complication de progression d’objectif peut aussi afficher votre objectif hebdomadaire.",
       note: "L'Apple Watch ne peut pas ouvrir l'app de l'iPhone, donc sa complication ouvre l'app de la montre.",
+    },
+    "watch-celebrate": {
+      name: "Fêter au poignet",
+      body: "Un nouveau record personnel s’affiche quelques secondes sur votre montre Wear OS, Apple Watch ou Garmin après la série, avec une vibration au poignet. À la fin, Séance terminée résume séries, durée et records avant que la montre revienne au repos. Rien de plus à toucher pendant une série.",
+      note: "Wear OS, Apple Watch et Garmin.",
     },
     "watch-adjust": {
       name: "Modifier et noter une série sur la montre",
@@ -683,11 +696,11 @@ export const fr: FeaturesText = {
     widgets: {
       name: "Widgets d’écran d’accueil",
       body: "Trois widgets : Aujourd’hui (la décision du jour, votre objectif de la semaine, une note du coach et Démarrer ou Valider la série), Cette semaine (jours entraînés, votre série et ce qui la garde) et Récupération (les muscles prêts à travailler et quand les autres le seront).",
-      note: "L’appli Web propose à la place des raccourcis sur son icône d’accueil.",
+      note: "Les widgets suivent le clair et le sombre sur Android ; l’app web a des raccourcis sur son icône d’accueil à la place.",
     },
     shortcuts: {
       name: "Réglages rapides, Siri et raccourcis",
-      body: "Lancez une séance depuis une vignette des Réglages rapides sur Android, ou depuis le Centre de contrôle et Siri sur iPhone.",
+      body: "Démarre une séance ou enregistre une série depuis les Réglages rapides sur Android, le Centre de contrôle et Siri sur iPhone, ou un appui long sur l’icône sur les deux. Spotlight sur iPhone et le menu de l’icône sur Android trouvent aussi tes routines et exercices récents.",
     },
     calendar: {
       name: "Calendrier",
@@ -798,6 +811,17 @@ export const fr: FeaturesText = {
       body: "Sur ordinateur, l’appli Web a une barre latérale, des pages larges, des raccourcis clavier pendant la séance (L valide la série) et un éditeur de routines large.",
       note: "Appli Web dans une fenêtre large avec une souris ; téléphones et tablettes gardent l’affichage téléphone.",
     },
+    "desk-keys": {
+      name: "Recherche clavier et minuteur flottant",
+      body: "Sur l’appli Web bureau, Ctrl ou ⌘K ouvre n’importe quel écran ou réglage, ? liste les raccourcis, et G puis une lettre va à un onglet. Pendant le repos, Minuteur flottant ouvre une petite fenêtre toujours au-dessus avec le compte à rebours, Valider la série et +30 s quand le navigateur le permet. L’onglet montre aussi le compte à rebours à côté des messages du coach.",
+      note: "Appli Web dans une fenêtre large avec souris. Le minuteur flottant nécessite Chrome ou Edge.",
+    },
+    "web-install": {
+      name: "Une installation Web plus riche",
+      body: "Installez Liftsmith depuis le navigateur : icône d’accueil, fiche d’installation avec de vraies captures, et une fenêtre déjà ouverte qui revient au premier plan. Les notifications d’entraînement utilisent un badge monochrome, et une visite hors ligne d’une page du site montre une petite page hors ligne plutôt que l’appli.",
+      note: "Appli Web et installation sur l’écran d’accueil. Les téléphones ont déjà leurs propres icônes et écrans de démarrage.",
+    },
+
     "lab-rep-count": {
       name: "Comptage des répétitions par caméra",
       body: "Posez votre téléphone et la caméra compte vos répétitions, avec le squelette dessiné sur l’image. Rien ne quitte votre téléphone.",
@@ -900,9 +924,15 @@ export const fr: FeaturesText = {
       name: "Fitbit, Garmin Connect, balances connectées, Hume Body Pod",
       does: "Tout ce qu’ils écrivent dans l’appli santé de votre téléphone",
     },
-    "wear-os": { name: "Montres Wear OS", does: "La séance au poignet, le pouls, Valider la série et +30 s" },
-    "apple-watch": { does: "La séance au poignet, le pouls, Valider la série et +30 s" },
-    garmin: { name: "Montres Garmin (Connect IQ)", does: "La séance au poignet avec l’appli montre Liftsmith" },
+    "wear-os": {
+      name: "Montres Wear OS",
+      does: "La séance au poignet, le pouls, Valider la série et +30 s, moments de record perso et Séance terminée",
+    },
+    "apple-watch": { does: "La séance au poignet, le pouls, Valider la série et +30 s, moments de record perso et Séance terminée" },
+    garmin: {
+      name: "Montres Garmin (Connect IQ)",
+      does: "La séance au poignet avec l’appli montre Liftsmith, y compris les moments de fête",
+    },
     "hr-strap": {
       name: "Ceintures cardio Bluetooth",
       does: "Pouls en direct pendant les séries et le repos (toute ceinture ou brassard qui partage la fréquence cardiaque Bluetooth standard)",

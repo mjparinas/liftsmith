@@ -1,4 +1,5 @@
 <strings>
+    <string id="AppName" scope="glance">Liftsmith</string>
     <string id="NoneTitle">ワークアウトは実行されていません</string>
     <string id="NoneBody">スマートフォンで開始すると、ここに表示されます。</string>
     <string id="Rest">休憩</string>
@@ -16,4 +17,6 @@
     <string id="FinishAsk">終了してスマホ用に保存しますか？</string>
     <string id="SavedForPhone">ウォッチに保存しました。スマホが近くに戻ると送られます。</string>
     <string id="HintTimer">START：$1$</string>
+    <string id="WorkoutDone">ワークアウト完了</string>
+    <string id="SetsDone">$1$セット</string>
 </strings>

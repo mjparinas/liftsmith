@@ -10,7 +10,7 @@ Plain `major.minor.patch`, one number for every platform:
 - **Fixes only bump the patch** (0.2.0 → 0.2.1): a pull request that only fixes or tidies something a lifter could notice. Changes a lifter can't notice (CI, docs, admin-only tools, tests, refactors) bump nothing.
 - **The major version** stays 0 until Melvin calls a 1.0.
 
-Bump with `node scripts/bump-version.mjs minor` (or `patch`) in the same pull request as the feature. It runs `npm version --no-git-tag-version` (package.json and package-lock.json) and sets every iOS target's `MARKETING_VERSION` (app, widgets, watch) to match.
+Bump with `node scripts/bump-version.mjs minor` (or `patch`) in the same pull request as the feature. It runs `npm version --no-git-tag-version` (package.json and package-lock.json) and sets every iOS target's `MARKETING_VERSION` (app, widgets, watch) to match. CI treats that diff as a version change only, so the Android and iOS jobs stay skipped unless something else native changed. Release still builds both store binaries with this version.
 
 ## One source
 

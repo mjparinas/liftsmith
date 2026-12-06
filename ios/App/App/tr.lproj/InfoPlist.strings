@@ -8,3 +8,11 @@
 "NSCalendarsUsageDescription" = "Liftsmith antrenman günlerini takvimine ekler ve açarsan, sana uygun bir antrenman önerebilmek için ne zaman meşgul olduğuna bakar. Yalnızca saatlere bakar, etkinliklerinin ne olduğuna asla bakmaz.";
 "NSMicrophoneUsageDescription" = "Laboratuvar'da sesle set kaydını açarsan Liftsmith, “100 ile 8” gibi bir seti söyleyebilmen için mikrofona dokunduğunda dinler. Konuşma bu iPhone'da tanınır, asla kaydedilmez ya da gönderilmez.";
 "NSSpeechRecognitionUsageDescription" = "Liftsmith söylediklerini bu iPhone'da kaydedilmiş bir sete dönüştürür. Sesin asla kaydedilmez ya da gönderilmez.";
+
+/* Home-screen quick actions (UIApplicationShortcutItems in Info.plist). */
+"Start workout" = "Antrenmana başla";
+"Start today's workout" = "Bugünkü antrenmana başla";
+"Log set" = "Seti kaydet";
+"Log the current set as planned" = "Geçerli seti planlandığı gibi kaydet";
+"+30 s rest" = "+30 sn dinlenme";
+"Add 30 seconds to the rest timer" = "Dinlenme zamanlayıcısına 30 saniye ekle";

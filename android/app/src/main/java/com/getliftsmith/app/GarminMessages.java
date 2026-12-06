@@ -15,6 +15,7 @@ import org.json.JSONObject;
  * the same moments on the phone's clock for a watch whose clock agrees), "h" heart rate from a
  * Bluetooth monitor, "v" vibrate when rest ends, "w" a heads-up buzz 10 s before rest ends, "k" the set timer's phases as [seconds from now to its start, to its
  * end or -1 for a count-up, label] and "ki" which timer that is, plus the set's weight ladder and "How did it feel?" (below).
+ * "cp" is a personal best the last set made and "cd", with "end", the workout's summary (a title and two lines each).
  * "x" is what Machine taken swaps to (none: Machine taken is off) and "y" why the exercise is there after one.
  * The watch sends {"a": "log" | "add30" | "taken"}, {"a": "log" | "adjust", "key", "kg", "reps"}, {"a": "rate", "ex", "v"},
  * {"a": "timer", "key"} (Start timer on a timed set) or {"hr": bpm}.
@@ -94,6 +95,10 @@ final class GarminMessages {
             m.put("tb", strings(ts.optJSONArray("lb")));
             m.put("to", ts.optString("o", ""));
         }
+        // A personal best the last set made ("cp": [id, title, line, line], "ci" its id): the watch marks it once.
+        JSONObject pr = WatchMessages.moment(s.optJSONObject("pr"));
+        m.put("ci", pr == null ? "" : pr.optString("id", ""));
+        if (pr != null) m.put("cp", moment(pr));
         JSONObject ask = s.optJSONObject("ask");
         if (ask != null) {
             m.put("qe", ask.optString("ex", ""));
@@ -258,10 +263,18 @@ final class GarminMessages {
     }
 
     /** The workout ended: the watch goes back to "No workout running". */
-    static Map<String, Object> end() {
+    static Map<String, Object> end(JSONObject done) {
         Map<String, Object> m = new HashMap<>();
         m.put("end", true);
+        // "Workout done" with its summary ("cd": [id, title, line, line]); a watch app from before it only reads "end".
+        if (done != null) m.put("cd", moment(done));
         return m;
+    }
+
+    /** A moment for the watch (sessionNotify.ts WatchMoment) as a short list: [id, title, first line, second line]. */
+    private static List<Object> moment(JSONObject m) {
+        JSONArray l = m.optJSONArray("l");
+        return Arrays.asList(m.optString("id", ""), m.optString("t", ""), l == null ? "" : l.optString(0, ""), l == null ? "" : l.optString(1, ""));
     }
 
     /**
@@ -270,7 +283,7 @@ final class GarminMessages {
      */
     static boolean worthSending(Map<String, Object> last, Map<String, Object> next, long sinceLastMs) {
         if (last == null) return true;
-        for (String k : new String[] { "t", "s", "n", "p", "v", "w", "ki", "x", "y", "ay", "ai", "ar", "qe", "tk" }) {
+        for (String k : new String[] { "t", "s", "n", "p", "v", "w", "ki", "x", "y", "ay", "ai", "ar", "qe", "tk", "ci" }) {
             Object a = last.get(k);
             if (a == null ? next.get(k) != null : !a.equals(next.get(k))) return true;
         }

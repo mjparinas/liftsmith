@@ -20,4 +20,11 @@
     <string name="widget_week_description">한눈에 보는 이번 주: 운동한 날, 연속 기록과 이어 가는 방법, 시작 버튼</string>
     <string name="widget_recovery_title">회복</string>
     <string name="widget_recovery_description">지금 운동할 수 있는 근육과 나머지가 회복되는 시점, 시작 버튼</string>
+    <string name="widget_preview_title">푸시 · 45분</string>
+    <string name="widget_preview_why">컨디션 좋음 — 가보자</string>
+    <string name="widget_preview_goal">이번 주 4일 중 2일</string>
+    <string name="widget_preview_week_why">연속 기록을 지키려면 오늘 운동하세요</string>
+    <string name="widget_preview_ready">가슴, 어깨, 팔</string>
+    <string name="widget_preview_resting">아직 회복 중</string>
+    <string name="widget_preview_resting_line">다리 · 화 오후 6시 준비</string>
 </resources>

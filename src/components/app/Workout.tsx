@@ -25,7 +25,7 @@ import { barFor, stepLoad } from "@/lib/loads";
 import { machineSupported } from "@/lib/machine";
 import { meanFullSpeed } from "@/lib/partMetrics";
 import { pickWeights } from "@/lib/pickWeights";
-import { loadBar } from "@/lib/plates";
+import { loadBar, withBumpers } from "@/lib/plates";
 import { bodyMode } from "@/lib/pregnancy";
 import { target, TIMED } from "@/lib/progression";
 import { barSpeed, type BarSpeedReadout } from "@/lib/reps/barSpeed";
@@ -41,12 +41,14 @@ import {
   updateSession,
   type AheadStep,
   type TakenAheadStep,
+  type WatchMoment,
 } from "@/lib/sessionNotify";
 import { timerLength, type TimerSpec } from "@/lib/setTimer";
 import { countedReps, implementsFor, perSide } from "@/lib/sides";
 import { followWorkout, sonosOn } from "@/lib/sonos";
 import { partNow, useApp, warmingUp, type Active } from "@/lib/store";
 import { afterSet, groupRange, supersetLabel } from "@/lib/superset";
+import { useRestTitle } from "@/lib/tabTitle";
 import { takenPick, takenTarget } from "@/lib/takenSwap";
 import { tempoOf } from "@/lib/tempo";
 import { timerOffer, watchTimerOffer } from "@/lib/timerRun";
@@ -80,6 +82,7 @@ import { Button, EmptyState, InlineSwitch, Sheet, Stepper } from "./ui";
 import { AddExercise } from "./workout/AddExercise";
 import { CheerRain } from "./workout/CheerRain";
 import { ComingUp } from "./workout/ComingUp";
+import { FloatRest } from "./workout/FloatRest";
 import { HandsFree } from "./workout/HandsFree";
 import { KeyboardLog } from "./workout/KeyboardLog";
 import { MachineCard } from "./workout/MachineCard";
@@ -103,6 +106,7 @@ import { useWatchReps } from "./workout/useWatchReps";
 import { VoiceLog } from "./workout/VoiceLog";
 import { VolumeLog } from "./workout/VolumeLog";
 import { watchAdj, watchAsk } from "./workout/watchAdjust";
+import { watchPr } from "./workout/watchCelebrate";
 import { restEndCue, useGhost, useVoiceCoach, type VoiceState } from "./WorkoutExtras";
 import { PrMoment } from "./WorkoutJuice";
 
@@ -131,6 +135,8 @@ export function Workout() {
   // the watches, which count to the same moment (watch-apps.md "Same second as the phone").
   const timerStartAt = useTimerStartAt();
   const now = useNow(250, !isNative() && restAt ? restAt : undefined, Math.max(restAt ?? 0, timerStartAt ?? 0) || undefined);
+  // In a browser, the rest countdown in the tab's title, so a lifter in another tab sees it (tabTitle.ts).
+  useRestTitle(restAt ?? null, { rest: t("workout.rest"), over: t("workout.notify.over") });
   const visible = useVisible();
   const [swapOpen, setSwapOpen] = useState(false);
   const [infoOpen, setInfoOpen] = useState(false);
@@ -437,6 +443,8 @@ export function Workout() {
   const ahead = useRef({ key: "", steps: [] as AheadStep[] });
   // "Machine taken" on the watches (takenSwap.ts): what one tap would swap to, worked out again only when the workout moves on.
   const takenOffer = useRef({ key: "", text: undefined as string | undefined, step: undefined as TakenAheadStep | undefined });
+  // A personal best the last set made, for a moment on the watches (watchCelebrate.ts): looked for once per logged set.
+  const prMoment = useRef({ key: "", pr: undefined as WatchMoment | undefined });
   useEffect(() => {
     if (!active || !ex || !gym) return;
     const key = `${active.index}:${active.restUntil}:${active.weight}:${active.reps}:${doneSets}:${warmDone}:${watchMotion}:${ex.id}:${active.tag ?? ""}:${active.plan.items.length}:${timerRun?.startAt ?? ""}:${cue ?? ""}:${active.askFeedback ?? ""}`;
@@ -454,6 +462,8 @@ export function Workout() {
     const takenKey = `${active.index}:${ex.id}:${active.restUntil}:${doneSets}:${warmDone}:${active.plan.items.length}`;
     if (takenOffer.current.key !== takenKey)
       takenOffer.current = { key: takenKey, text: undefined, step: undefined, ...watchTaken(active, events, profile, gym) };
+    const prKey = `${active.sessionId}:${doneSets}:${warmDone}:${active.index}`;
+    if (prMoment.current.key !== prKey) prMoment.current = { key: prKey, pr: watchPr(events, active.sessionId, profile.unit) };
     void updateSession({
       title: resting ? t("workout.restTitle", { name: ex.name }) : ex.name,
       setLabel: f.setLabel,
@@ -472,6 +482,7 @@ export function Workout() {
       chip: f.chip,
       done: f.done,
       total: f.total,
+      segs: f.segs,
       sessionId: active.sessionId,
       motion: watchMotion || undefined,
       motionRest: (restWatch && watchMotion) || undefined,
@@ -488,6 +499,8 @@ export function Workout() {
       // The watches change the weight and reps on the wrist, and answer "How did it feel?" (watchAdjust.ts).
       adj: watchAdj(active, events, profile.unit, gym),
       ask: watchAsk(active),
+      // A best just set: the watches mark it once (by its id), with no tap. It goes with the next logged set.
+      pr: prMoment.current.pr,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
@@ -663,7 +676,7 @@ export function Workout() {
         : null;
   const barbell = ex?.load === "barbell";
   const bar = ex && barbell ? barFor(ex, gym) : null;
-  const loading = ex && bar ? loadBar(fromKg(active.weight, unit), bar.weight, gym.plates, ex.oneEnd) : null;
+  const loading = ex && bar ? withBumpers(loadBar(fromKg(active.weight, unit), bar.weight, gym.plates, ex.oneEnd), gym.bumper) : null;
   const finish = (COSMETICS.find((c) => c.id === profile.cosmetics?.plates)?.value ?? "classic") as PlateFinish;
 
   return (
@@ -977,6 +990,17 @@ export function Workout() {
               now={now}
               setsLogged={setsLogged}
               lastSetStart={lastEv?.type === "set" ? lastEv.startedAt : undefined}
+              float={
+                <FloatRest
+                  until={active.restUntil ?? now}
+                  total={active.restTotal}
+                  next={`${ex.name} · ${loadText(ex, active.weight, profile.unit)} × ${repsText(ex, active.reps)}`}
+                  onLog={() => {
+                    s.skipRest();
+                    log();
+                  }}
+                />
+              }
             />
           ) : (
             <SetCard

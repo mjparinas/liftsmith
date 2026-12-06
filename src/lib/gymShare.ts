@@ -5,7 +5,7 @@ import { EQUIPMENT, type Bar, type Equipment, type Gym, type PlateStock } from "
 // Sharing a gym (Melvin, 2026-11-12: "share and find gym setups"; docs/decisions/gym-sharing.md).
 // Typing in a gym's kit is the slowest part of setting up, so a lifter who already did it can send
 // it: the gym's name, unit, equipment, bars, plates, dumbbells, kettlebells and machine step travel
-// in the link itself, like a routine link. Never its place (where it is) or machine settings
+// in the link itself, like a routine link, and whether its plates are bumpers (Melvin, 2026-12-05). Never its place (where it is) or machine settings
 // (those are the sender's own seat heights). Nothing is uploaded, so it works signed out and offline.
 
 const SHARE_VERSION = "g1";
@@ -15,7 +15,7 @@ const MAX_PLATES = 24;
 const MAX_WEIGHTS = 120;
 
 /** What a shared gym carries: a gym without its id, place, settings or timestamp. */
-export type GymKit = Pick<Gym, "name" | "unit" | "equipment" | "bars" | "plates" | "dumbbells" | "kettlebells" | "machineStep">;
+export type GymKit = Pick<Gym, "name" | "unit" | "equipment" | "bars" | "plates" | "dumbbells" | "kettlebells" | "machineStep" | "bumper">;
 
 function b64urlOut(text: string): string {
   let bin = "";
@@ -58,6 +58,7 @@ export const kitOf = (g: Gym): GymKit => ({
   dumbbells: g.dumbbells,
   kettlebells: g.kettlebells,
   machineStep: g.machineStep,
+  ...(g.bumper ? { bumper: true } : {}),
 });
 
 /** The link code for a gym: `g1~<base64url of a compact JSON>`. */
@@ -71,6 +72,8 @@ export function encodeGym(g: GymKit): string {
     d: g.dumbbells.slice(0, MAX_WEIGHTS),
     k: g.kettlebells.slice(0, MAX_WEIGHTS),
     m: g.machineStep,
+    // Only when on, so a link for iron plates stays the same code it always was.
+    ...(g.bumper ? { r: 1 } : {}),
   };
   return `${SHARE_VERSION}~${b64urlOut(JSON.stringify(body))}`;
 }
@@ -131,6 +134,7 @@ export function decodeGym(code: string): GymKit | null {
     dumbbells: weights(r.d),
     kettlebells: weights(r.k),
     machineStep,
+    ...(r.r === 1 ? { bumper: true } : {}),
   };
 }
 
@@ -148,7 +152,7 @@ export function gymCodeFromLink(text: string): string | null {
 
 const sameList = (a: readonly number[], b: readonly number[]) => a.length === b.length && a.every((x, i) => x === b[i]);
 
-/** True when a gym already has this kit (same unit, equipment, plates, bars and weights), whatever its name. */
+/** True when a gym already has this kit (same unit, equipment, plates and bumpers, bars and weights), whatever its name. */
 export function sameKit(g: Gym, k: GymKit): boolean {
   const eq = (a: readonly string[], b: readonly string[]) => [...new Set(a)].sort().join() === [...new Set(b)].sort().join();
   const plates = (list: readonly PlateStock[]) =>
@@ -161,6 +165,7 @@ export function sameKit(g: Gym, k: GymKit): boolean {
     g.unit === k.unit &&
     eq(g.equipment, k.equipment) &&
     plates(g.plates) === plates(k.plates) &&
+    !!g.bumper === !!k.bumper &&
     sameList(
       g.bars.map((b) => b.weight),
       k.bars.map((b) => b.weight),

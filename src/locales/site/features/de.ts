@@ -165,12 +165,16 @@ export const de: FeaturesText = {
     },
     "rest-timer": {
       name: "Pausentimer auf dem Sperrbildschirm",
-      body: "Startet nach jedem Satz von selbst und zählt auf dem Sperrbildschirm herunter, mit dem nächsten Satz, den Scheiben, dem Puls und Tasten für Satz eintragen und +30 s, die auch bei geschlossener App funktionieren. Eine sanfte Vibration 10 Sekunden vor dem Ende gibt dir Zeit, dich bereit zu machen, auf dem Handy und der Uhr.",
-      note: "Android: eine dauerhafte Benachrichtigung, ein Live Update unter Android 16 und Samsungs Now Bar. iPhone: eine Live-Aktivität auf dem Sperrbildschirm und in der Dynamic Island. Web: eine Benachrichtigung, solange die Seite offen ist.",
+      body: "Startet nach jedem Satz von selbst und zählt auf dem Sperrbildschirm herunter, mit dem nächsten Satz, den Scheiben, dem Puls und Tasten für Satz eintragen und +30 s, die auch bei geschlossener App funktionieren. Beenden hinterlässt eine kurze Karte Training fertig mit Zeit, Sätzen und Volumen. Eine sanfte Vibration 10 Sekunden vor dem Ende gibt dir Zeit, dich bereit zu machen, auf dem Handy und der Uhr.",
+      note: "Android: eine dauerhafte Benachrichtigung, ein Live Update unter Android 16 (Fortschritt in einem Segment je Übung) und Samsungs Now Bar. iPhone: eine Live Activity auf dem Sperrbildschirm und in der Dynamic Island, mit Satz eintragen vor Ort unter iOS 17+. Web: eine Benachrichtigung, solange die Seite offen ist.",
     },
     plates: {
       name: "Scheibenrechner",
       body: "Zeigt, welche Scheiben auf jede Seite kommen, berechnet für die Scheiben deines Studios, jede Größe in ihrer eigenen Farbe.",
+    },
+    bumperPlates: {
+      name: "Bumper Plates",
+      body: "Sag der App, dass dein Studio Bumper Plates hat, und die Scheiben auf der Stange, in der Scheibengrafik und an der 3D-Figur sind alle gleich groß in olympischen Farben, schwerere dicker.",
     },
     warmups: {
       name: "Aufwärmsätze",
@@ -275,6 +279,10 @@ export const de: FeaturesText = {
     anniversary: {
       name: "Dein Trainingsjahrestag",
       body: "Jedes Jahr am Tag deines ersten Trainings stellt Heute Tag eins neben heute: Trainings, Sätze, bewegtes Gewicht und die Übung, die am meisten gewachsen ist, mit einer Karte zum Teilen. Sie bleibt eine Woche.",
+    },
+    milestones: {
+      name: "Meilensteine bekommen ihren Moment",
+      body: "Dein erstes Training, Training 10, 25, 50 und weiter, eine Scheibe mehr pro Seite, dein eigenes Körpergewicht auf der Stange und ein abgeschlossener Deload, Block oder ein Programm: Jeder wird sofort und am Ende des Trainings benannt, mit dem, was als Nächstes kommt. Der schlanke Modus behält die Karten und nimmt nur die Bewegung heraus.",
     },
     body: {
       name: "Gewicht, Körperfett und Fotos",
@@ -656,8 +664,13 @@ export const de: FeaturesText = {
     },
     "watch-today": {
       name: "Das heutige Training auf deiner Uhr",
-      body: "Eine Kachel und eine Zifferblatt-Komplikation auf Wear OS, eine Komplikation auf der Apple Watch und ein Glance auf Garmin zeigen die heutige Empfehlung, wie lange sie dauert und wie bereit du bist, etwa „Pushen · 45 Min. · Bereitschaft 82“. Auf Wear OS öffnet „Am Handy starten“ es auf deinem Handy.",
+      body: "Eine Kachel und eine Zifferblatt-Komplikation auf Wear OS, eine Komplikation auf der Apple Watch und ein Glance auf Garmin zeigen die heutige Empfehlung, wie lange sie dauert und wie bereit du bist, etwa „Pushen · 45 Min. · Bereitschaft 82“. Auf Wear OS kann eine Ziel-Fortschritts-Komplikation auch dein Wochenziel zeigen. Auf Wear OS öffnet „Am Handy starten“ es auf deinem Handy.",
       note: "Die Apple Watch kann die iPhone-App nicht öffnen, deshalb öffnet ihre Komplikation die Uhr-App.",
+    },
+    "watch-celebrate": {
+      name: "Feiern am Handgelenk",
+      body: "Ein neuer persönlicher Rekord blinkt ein paar Sekunden auf deiner Wear-OS-, Apple-Watch- oder Garmin-Uhr nach dem Satz, mit Vibration am Handgelenk. Am Ende fasst Training fertig Sätze, Zeit und Rekorde zusammen, bevor die Uhr wieder ruht. Nichts Extra während eines Satzes.",
+      note: "Wear OS, Apple Watch und Garmin.",
     },
     "watch-adjust": {
       name: "Satz auf der Uhr ändern und bewerten",
@@ -682,11 +695,11 @@ export const de: FeaturesText = {
     widgets: {
       name: "Widgets für den Startbildschirm",
       body: "Drei Widgets: Heute (die heutige Ansage, dein Wochenziel, eine Coach-Notiz und Starten oder Satz eintragen), Diese Woche (trainierte Tage, deine Serie und was sie hält) und Erholung (welche Muskeln bereit fürs Training sind und wann der Rest so weit ist).",
-      note: "Die Web-App hat stattdessen Kurzbefehle auf ihrem Startbildschirm-Symbol.",
+      note: "Widgets folgen Hell und Dunkel auf Android; die Web-App hat stattdessen Kurzbefehle auf ihrem Homescreen-Symbol.",
     },
     shortcuts: {
       name: "Schnelleinstellungen, Siri und Kurzbefehle",
-      body: "Starte ein Training über eine Kachel in den Schnelleinstellungen auf Android oder über das Kontrollzentrum und Siri auf dem iPhone.",
+      body: "Starte ein Training oder trage einen Satz über die Schnelleinstellungen auf Android, Kontrollzentrum und Siri auf dem iPhone ein — oder per Langdruck auf das Homescreen-Symbol auf beiden. Spotlight auf dem iPhone und das Symbolmenü auf Android finden auch deine Routinen und letzten Übungen.",
     },
     calendar: {
       name: "Kalender",
@@ -797,6 +810,17 @@ export const de: FeaturesText = {
       body: "Am Computer hat die Web-App eine Seitenleiste, breite Seiten, Tastenkürzel während des Trainings (L trägt den Satz ein) und einen breiten Routinen-Editor.",
       note: "Web-App in einem breiten Fenster mit Maus; Handys und Tablets behalten die Handy-Ansicht.",
     },
+    "desk-keys": {
+      name: "Tastatursuche und schwebender Pausentimer",
+      body: "In der Desktop-Web-App öffnet Ctrl oder ⌘K jede Ansicht oder Einstellung, ? listet die Kürzel, und G plus ein Buchstabe wechselt den Tab. In der Pause öffnet Timer schweben lassen ein kleines Fenster obenauf mit Countdown, Satz eintragen und +30 s, wo der Browser es kann. Der Tab-Titel zeigt den Countdown neben ungelesenen Coach-Nachrichten.",
+      note: "Web-App in einem breiten Fenster mit Maus. Der schwebende Timer braucht Chrome oder Edge.",
+    },
+    "web-install": {
+      name: "Reichere Installation der Web-App",
+      body: "Installiere Liftsmith aus dem Browser: Home-Bildschirm-Icon, Installationsblatt mit echten Screenshots und ein bereits offenes Fenster, das wieder nach vorne kommt. Workout-Benachrichtigungen nutzen ein monochromes Badge, und ein Offline-Besuch einer Website-Seite zeigt eine kleine Offline-Seite statt der App.",
+      note: "Web-App und Home-Bildschirm-Installation. Telefone haben bereits eigene Icons und Splash-Screens.",
+    },
+
     "lab-rep-count": {
       name: "Wiederholungen per Kamera zählen",
       body: "Stell dein Handy auf, und die Kamera zählt deine Wiederholungen, mit dem Skelett über dem Bild. Nichts verlässt dein Handy.",
@@ -898,9 +922,12 @@ export const de: FeaturesText = {
       name: "Fitbit, Garmin Connect, smarte Waagen, Hume Body Pod",
       does: "Alles, was sie in die Gesundheits-App deines Handys schreiben",
     },
-    "wear-os": { name: "Wear-OS-Uhren", does: "Das Training am Handgelenk, Puls, Satz eintragen und +30 s" },
-    "apple-watch": { does: "Das Training am Handgelenk, Puls, Satz eintragen und +30 s" },
-    garmin: { name: "Garmin-Uhren (Connect IQ)", does: "Das Training am Handgelenk mit der Liftsmith-Uhren-App" },
+    "wear-os": {
+      name: "Wear-OS-Uhren",
+      does: "Das Training am Handgelenk, Puls, Satz eintragen und +30 s, Momente bei Bestleistung und Training fertig",
+    },
+    "apple-watch": { does: "Das Training am Handgelenk, Puls, Satz eintragen und +30 s, Momente bei Bestleistung und Training fertig" },
+    garmin: { name: "Garmin-Uhren (Connect IQ)", does: "Das Training am Handgelenk mit der Liftsmith-Uhren-App, inklusive Feier-Momente" },
     "hr-strap": {
       name: "Bluetooth-Brustgurte",
       does: "Live-Puls bei Sätzen und Pausen (jeder Gurt oder jedes Armband, das Standard-Bluetooth-Herzfrequenz teilt)",

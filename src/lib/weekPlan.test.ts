@@ -193,8 +193,13 @@ describe("reminders quote the plan", () => {
     const now = at(0, "08:00");
     const msgs = plan(input(now), now, addLocalDays(MON, 7), "push").filter((m) => m.kind === "reminder");
     expect(msgs.map((m) => m.at)).toEqual([at(1, "07:30"), at(3, "07:30")]);
-    expect(msgs[0]?.title).toBe("Your plan: 07:30 at Iron Works");
-    expect(msgs[0]?.body).toBe("Your week, as you planned it on Sunday: Tuesday and Thursday.");
+    // Titles and bodies rotate across three catalogue lines (pushVariant); any of them is fine.
+    expect(["Your plan: 07:30 at Iron Works", "07:30 at Iron Works", "Planned: 07:30 · Iron Works"]).toContain(msgs[0]?.title);
+    expect([
+      "Your week, as you planned it on Sunday: Tuesday and Thursday.",
+      "You set this week on Sunday: Tuesday and Thursday.",
+      "From your plan on Sunday: Tuesday and Thursday.",
+    ]).toContain(msgs[0]?.body);
   });
 
   it("puts the plan in the first-day email", () => {

@@ -53,6 +53,8 @@ final class WorkoutState {
     final Adj adj;
     /** "How did it feel?" after an exercise's last set, or null (watchAdjust.ts watchAsk). */
     final Ask ask;
+    /** A personal best to celebrate once (sessionNotify.ts WatchMoment in `pr`). */
+    final WorkoutCelebrate.Moment pr;
 
     /**
      * The set's weight and reps as the phone offers them: a ladder of weights around the set's own (lightest first,
@@ -264,6 +266,15 @@ final class WorkoutState {
         timerOver = o.optString("timerOver", ts == null ? "" : ts.over);
         adj = Adj.parse(o.optJSONObject("adj"));
         ask = Ask.parse(o.optJSONObject("ask"));
+        pr = WorkoutCelebrate.Moment.parse(o.optJSONObject("pr"));
+    }
+
+    /** What the Ongoing Activity status line shows: rest m:ss, the set label, or sets done in the workout. */
+    String ongoingStatus(long now) {
+        if (resting(now)) return clock(restLeft(now));
+        if (!setLabel.isEmpty()) return setLabel;
+        if (total > 0) return done + "/" + total;
+        return "";
     }
 
     private static List<Phase> phases(JSONArray a, long shift) {

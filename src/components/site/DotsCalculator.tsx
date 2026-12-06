@@ -2,16 +2,16 @@
 
 // The public DOTS calculator (/tools/dots-calculator/ and /<lang>/tools/dots-calculator/): the app's own DOTS score
 // (onerm.ts) for a squat, bench and deadlift total at a body weight. Nothing is stored or sent.
-import { useState } from "react";
-
 import { BumpField } from "@/components/app/ui";
 import { dots } from "@/lib/onerm";
 import { fill } from "@/lib/siteLang";
+import { dotsToolQuery } from "@/lib/toolQuery";
 import type { Unit } from "@/lib/types";
 import { fmtNum, toKg } from "@/lib/units";
 import type { DotsLevels, DotsUi } from "@/locales/site/tools/types";
 
 import { chip } from "./chip";
+import { useToolQuery } from "./useToolQuery";
 
 /** Rough levels lifters and coaches use for DOTS (not an official scale), the same cut-offs as the app. */
 export function dotsBand(score: number): keyof DotsLevels {
@@ -49,15 +49,10 @@ export const DOTS_EN: DotsUi = {
 };
 
 export function DotsCalculator({ t = DOTS_EN }: { t?: DotsUi }) {
-  const [unit, setUnit] = useState<Unit>("kg");
-  const [sex, setSex] = useState<"male" | "female">("male");
-  const [bw, setBw] = useState("80");
-  const [lifts, setLifts] = useState(["140", "100", "180"]);
-  const switchUnit = (u: Unit) => {
-    setUnit(u);
-    setBw(u === "kg" ? "80" : "175");
-    setLifts(u === "kg" ? ["140", "100", "180"] : ["315", "225", "405"]);
-  };
+  const [st, setSt] = useToolQuery(dotsToolQuery);
+  const { unit, sex, bw, lifts } = st;
+  const switchUnit = (u: Unit) =>
+    setSt({ unit: u, bw: u === "kg" ? "80" : "175", lifts: u === "kg" ? ["140", "100", "180"] : ["315", "225", "405"] });
   const en = t === DOTS_EN;
   const total = lifts.reduce((s, x) => s + Math.max(0, Number(x) || 0), 0);
   const score = dots(toKg(total, unit), toKg(Number(bw) || 0, unit), sex);
@@ -72,9 +67,9 @@ export function DotsCalculator({ t = DOTS_EN }: { t?: DotsUi }) {
               {u}
             </button>
           ))}
-          {(["male", "female"] as const).map((s) => (
-            <button key={s} type="button" aria-pressed={sex === s} className={chip(sex === s)} onClick={() => setSex(s)}>
-              {s === "male" ? t.men : t.women}
+          {(["male", "female"] as const).map((sx) => (
+            <button key={sx} type="button" aria-pressed={sex === sx} className={chip(sex === sx)} onClick={() => setSt({ sex: sx })}>
+              {sx === "male" ? t.men : t.women}
             </button>
           ))}
         </div>
@@ -87,7 +82,7 @@ export function DotsCalculator({ t = DOTS_EN }: { t?: DotsUi }) {
             label={en ? "body weight" : bwLabel}
             className="mt-2"
             value={bw}
-            onChange={setBw}
+            onChange={(v) => setSt({ bw: v })}
             step={unit === "kg" ? 0.5 : 1}
             start={unit === "kg" ? 80 : 175}
             min={0}
@@ -104,7 +99,7 @@ export function DotsCalculator({ t = DOTS_EN }: { t?: DotsUi }) {
               label={en ? name.toLowerCase() : name}
               className="mt-2"
               value={lifts[i] ?? ""}
-              onChange={(v) => setLifts((l) => l.map((x, j) => (j === i ? v : x)))}
+              onChange={(v) => setSt({ lifts: lifts.map((x, j) => (j === i ? v : x)) })}
               step={step}
               start={unit === "kg" ? 100 : 225}
               min={0}

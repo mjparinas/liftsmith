@@ -1,7 +1,6 @@
 package com.getliftsmith.app.wear;
 
 import android.Manifest;
-import android.app.Activity;
 import android.content.Context;
 import android.os.Build;
 import android.os.Bundle;
@@ -15,6 +14,9 @@ import android.view.ViewConfiguration;
 import android.view.ViewTreeObserver;
 import android.widget.Button;
 import android.widget.TextView;
+import androidx.activity.ComponentActivity;
+import androidx.wear.ambient.AmbientLifecycleObserver;
+import androidx.wear.ambient.AmbientLifecycleObserverKt;
 import org.json.JSONException;
 import org.json.JSONObject;
 import com.google.android.gms.wearable.CapabilityClient;
@@ -26,13 +28,14 @@ import com.google.android.gms.wearable.Wearable;
  * Start on watch the same screen runs today's plan the phone carried here (WatchRun), with no phone needed, and
  * Finish keeps it for the phone.
  */
-public class WorkoutActivity extends Activity implements WatchHub.Listener {
+public class WorkoutActivity extends ComponentActivity implements WatchHub.Listener {
 
     private static final int ASK_HR = 1;
     /** From the Today tile's Start on phone: open the phone app's start shortcut as soon as the phone is found. */
     static final String EXTRA_START = "startOnPhone";
     private boolean startWanted = false;
     private final Handler tick = new Handler(Looper.getMainLooper());
+    private static final long AMBIENT_TICK_MS = 10_000L;
     private final Runnable everySecond = new Runnable() {
         @Override
         public void run() {
@@ -41,13 +44,21 @@ public class WorkoutActivity extends Activity implements WatchHub.Listener {
                 sinceCheck = 0;
                 WatchHub.findPhones(getApplicationContext(), () -> {});
             }
+            WorkoutCelebrate.tick();
             render();
-            // On the second the countdown changes, not a second from whenever the screen opened (WatchClock).
-            WorkoutState s = WatchHub.state();
-            long now = System.currentTimeMillis();
-            tick.postDelayed(this, WatchClock.nextTick(now, s == null ? 0L : s.anchor(now)));
+            long delay;
+            if (ambient) delay = AMBIENT_TICK_MS;
+            else {
+                WorkoutState s = WatchHub.state();
+                long now = System.currentTimeMillis();
+                delay = WatchClock.nextTick(now, s == null ? 0L : s.anchor(now));
+            }
+            tick.postDelayed(this, delay);
         }
     };
+    private boolean ambient;
+    private View celebrate;
+    private TextView celebrateTitle, celebrateLine1, celebrateLine2;
     private boolean asked = false;
     private TextView set, title, why, big, sub, hr, note, takenTo, weight, reps, askQ;
     private Button log, add, taken, phone, finish, watchStart, timerStart;
@@ -153,7 +164,43 @@ public class WorkoutActivity extends Activity implements WatchHub.Listener {
             WatchHub.startLocal(this);
         });
         finish.setOnClickListener(this::finishRun);
+        celebrate = findViewById(R.id.celebrate);
+        celebrateTitle = findViewById(R.id.celebrate_title);
+        celebrateLine1 = findViewById(R.id.celebrate_line1);
+        celebrateLine2 = findViewById(R.id.celebrate_line2);
+        // Kotlin top-level factory (AmbientLifecycleObserverKt): the type is an interface, not a constructible class.
+        AmbientLifecycleObserver ambientObserver = AmbientLifecycleObserverKt.AmbientLifecycleObserver(
+            this,
+            new AmbientLifecycleObserver.AmbientLifecycleCallback() {
+                @Override
+                public void onEnterAmbient(AmbientLifecycleObserver.AmbientDetails ambientDetails) {
+                    ambient = true;
+                    applyAmbient();
+                }
+
+                @Override
+                public void onExitAmbient() {
+                    ambient = false;
+                    applyAmbient();
+                    tick.removeCallbacks(everySecond);
+                    tick.post(everySecond);
+                }
+
+                @Override
+                public void onUpdateAmbient() {
+                    render();
+                }
+            }
+        );
+        getLifecycle().addObserver(ambientObserver);
         startWanted = getIntent().getBooleanExtra(EXTRA_START, false);
+    }
+
+    /** Burn-in safe dimming on wrist-down: content stays visible, ticks slow down. */
+    private void applyAmbient() {
+        float a = ambient ? 0.5f : 1f;
+        scroll.setAlpha(a);
+        if (celebrate.getVisibility() == View.VISIBLE) celebrate.setAlpha(ambient ? 0.85f : 1f);
     }
 
     @Override
@@ -360,6 +407,7 @@ public class WorkoutActivity extends Activity implements WatchHub.Listener {
     @Override
     public void changed() {
         startIfWanted();
+        if (WorkoutCelebrate.consumeBuzz()) WorkoutCelebrate.buzz(this);
         WorkoutState s = WatchHub.state();
         if (s != null) {
             // Asked once, the first time a workout shows; without it the watch still logs sets, just no heart rate.
@@ -382,6 +430,22 @@ public class WorkoutActivity extends Activity implements WatchHub.Listener {
     }
 
     private void render() {
+        WorkoutCelebrate overlay = WorkoutCelebrate.showing();
+        if (overlay != null) {
+            celebrate.setVisibility(View.VISIBLE);
+            celebrateTitle.setText(overlay.title);
+            celebrateLine1.setText(overlay.line1);
+            celebrateLine2.setText(overlay.line2);
+            celebrateLine1.setVisibility(overlay.line1.isEmpty() ? View.GONE : View.VISIBLE);
+            celebrateLine2.setVisibility(overlay.line2.isEmpty() ? View.GONE : View.VISIBLE);
+            scroll.setVisibility(View.GONE);
+            applyAmbient();
+            return;
+        }
+        celebrate.setVisibility(View.GONE);
+        scroll.setVisibility(View.VISIBLE);
+        applyAmbient();
+
         WorkoutState s = WatchHub.state();
         long now = System.currentTimeMillis();
         PhoneLink.Status link = WatchHub.phone();

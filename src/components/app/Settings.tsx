@@ -21,14 +21,14 @@ import { can } from "@/lib/entitlements";
 import { saveFile, setsCsv, stamp } from "@/lib/exportData";
 import type { Term } from "@/lib/glossary";
 import { visitsOn } from "@/lib/gymVisits";
-import { english, t, tFor } from "@/lib/i18n";
+import { t, tFor } from "@/lib/i18n";
 import { installInfo, type InstallInfo } from "@/lib/installInfo";
 import { feel, isNative } from "@/lib/juice";
 import { labOn, LABS, setLab, type LabFlag } from "@/lib/labs";
 import { useDesktop } from "@/lib/layout";
 import { deleteEmail } from "@/lib/reminders";
 import { screenshotsSupported } from "@/lib/screenshots";
-import { searchSettings, SETTINGS_INDEX, type Place, type SettingRef } from "@/lib/settingsIndex";
+import { searchSettings } from "@/lib/settingsIndex";
 import { jumpTo, useSettingJump } from "@/lib/settingsJump";
 import { SITE_URL } from "@/lib/site";
 import { useApp } from "@/lib/store";
@@ -39,7 +39,6 @@ import type { Experience, Goal, Variability } from "@/lib/types";
 import { fmtBodyweight } from "@/lib/units";
 import { anyLocked } from "@/lib/unlocks";
 import { useNow } from "@/lib/useNow";
-import type { MessageKey } from "@/locales/en";
 
 import { BodyStats } from "./BodyStats";
 import { CalendarSettings } from "./CalendarSettings";
@@ -55,6 +54,7 @@ import { PregnancySettings } from "./PregnancySettings";
 import { programName } from "./Programs";
 import { go, useRoute } from "./router";
 import { SavingSettings } from "./Saving";
+import { allSettings, openPlace, PLACE_TITLE, settingWords } from "./settingsPlace";
 import { StretchSettings } from "./Stretch";
 import { RestTimerSettings } from "./TrainingSettings";
 import { Button, Chip, ProTag, ScreenHeader, Section, SwitchRow } from "./ui";
@@ -207,67 +207,13 @@ function AccountRow() {
   );
 }
 
-/** Where each place in the search index is, as the results line says it and as the pick opens it. */
-const PLACE_TITLE: Record<Place, MessageKey> = {
-  training: "settings.g.training",
-  workout: "settings.g.workout",
-  reminders: "settings.g.reminders",
-  look: "settings.g.look",
-  body: "settings.g.body",
-  data: "settings.g.data",
-  labs: "lab.row",
-  plan: "train.title",
-  account: "settings.title",
-  gym: "settings.title",
-  connections: "settings.title",
-  trainer: "settings.title",
-  injuries: "settings.g.training",
-  feedback: "settings.g.help",
-  community: "settings.g.help",
-  pro: "settings.title",
-};
-
-function openPlace(place: Place) {
-  switch (place) {
-    case "training":
-    case "workout":
-    case "reminders":
-    case "look":
-    case "body":
-    case "data":
-      return go("settings", place);
-    case "labs":
-      return can("labs") ? go("settings", "labs") : go("pro", "labs");
-    case "plan":
-      return go("training");
-    case "pro":
-      return go("pro", "settings");
-    case "account":
-    case "gym":
-    case "connections":
-    case "trainer":
-    case "injuries":
-    case "feedback":
-    case "community":
-      return go(place);
-  }
-}
-
-/** A key's words in the app's language, and in English too so an English word still finds it. */
-const words = (key: MessageKey): string[] => {
-  const here = t(key);
-  const en = english(key);
-  return typeof en === "string" && en !== here ? [here, en] : [here];
-};
-
 /**
  * Search settings (Melvin, 2026-11-19; settingsIndex.ts): a box at the top of Settings. While it holds words the
  * page shows only the settings that match, each saying where it is; a pick opens that page with the setting in view.
  */
 function SettingsSearch({ query, onQuery }: { query: string; onQuery: (q: string) => void }) {
   const id = useId();
-  const labs: SettingRef[] = LABS.map((l) => ({ key: `lab.${l.key}.title` as MessageKey, place: "labs" }));
-  const hits = searchSettings(query, [...SETTINGS_INDEX, ...labs], words);
+  const hits = searchSettings(query, allSettings(), settingWords);
   return (
     <div className="mt-4">
       <label className="sr-only" htmlFor={`${id}-q`}>

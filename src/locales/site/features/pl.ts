@@ -207,12 +207,16 @@ export const pl: FeaturesText = {
     },
     "rest-timer": {
       name: "Minutnik przerwy na ekranie blokady",
-      body: "Startuje sam po każdej serii i odlicza na ekranie blokady razem z następną serią, talerzami, tętnem i przyciskami Zapisz serię i +30 s, które działają przy zamkniętej aplikacji. Delikatna wibracja 10 sekund przed końcem daje czas, żeby się przygotować, na telefonie i na zegarku.",
-      note: "Android: stałe powiadomienie, Live Update na Androidzie 16 i Now Bar Samsunga. iPhone: Live Activity na ekranie blokady i w Dynamic Island. Przeglądarka: powiadomienie, gdy strona jest otwarta.",
+      body: "Startuje sam po każdej serii i odlicza na ekranie blokady razem z następną serią, talerzami, tętnem i przyciskami Zapisz serię i +30 s, które działają przy zamkniętej aplikacji. Zakończ zostawia krótką kartę Trening gotowy z czasem, seriami i objętością. Delikatna wibracja 10 sekund przed końcem daje czas, żeby się przygotować, na telefonie i na zegarku.",
+      note: "Android: stałe powiadomienie, Live Update na Androidzie 16 (postęp w jednym segmencie na ćwiczenie) i Now Bar Samsunga. iPhone: Live Activity na ekranie blokady i w Dynamic Island, z Zapisz serię na miejscu w iOS 17+. Web: powiadomienie, gdy strona jest otwarta.",
     },
     plates: {
       name: "Liczenie talerzy",
       body: "Pokazuje, które talerze założyć na każdą stronę, dobrane do talerzy z twojej siłowni, każdy rozmiar w swoim kolorze.",
+    },
+    bumperPlates: {
+      name: "Talerze bumperowe",
+      body: "Zaznacz, że twoja siłownia ma talerze bumperowe, a talerze na sztandze, na rysunku i na figurze 3D będą tej samej wielkości w kolorach olimpijskich, grubsze, im więcej ważą.",
     },
     warmups: {
       name: "Serie rozgrzewkowe",
@@ -328,6 +332,10 @@ export const pl: FeaturesText = {
     anniversary: {
       name: "Twoja rocznica treningów",
       body: "Co roku w dniu twojego pierwszego treningu ekran Dziś zestawia dzień pierwszy z dzisiejszym: treningi, serie, łączny ciężar i ćwiczenie, które urosło najbardziej, z kartą do udostępnienia. Zostaje przez tydzień.",
+    },
+    milestones: {
+      name: "Kamienie milowe mają swoją chwilę",
+      body: "Pierwszy trening, trening 10, 25, 50 i kolejne, jeden talerz więcej na stronę, ciężar równy masie twojego ciała oraz ukończony deload, blok lub program: każdy jest nazwany od razu i na koniec treningu, razem z tym, co dalej. Tryb oszczędny zostawia karty i wyłącza tylko ruch.",
     },
     body: {
       name: "Ważenia, tkanka tłuszczowa i zdjęcia",
@@ -718,8 +726,13 @@ export const pl: FeaturesText = {
     },
     "watch-today": {
       name: "Dzisiejszy trening na zegarku",
-      body: "Kafelek i komplikacja tarczy na Wear OS, komplikacja na Apple Watch i podgląd na Garminie pokazują dzisiejszą propozycję, jej czas i twoją gotowość, np. „Mocniej · 45 min · Gotowość 82”. Na Wear OS Zacznij na telefonie otwiera ją na telefonie.",
+      body: "Kafelek i komplikacja tarczy na Wear OS, komplikacja na Apple Watch i podgląd na Garminie pokazują dzisiejszą propozycję, jej czas i twoją gotowość, np. „Mocniej · 45 min · Gotowość 82”. Na Wear OS Zacznij na telefonie otwiera ją na telefonie. Na Wear OS komplikacja postępu celu może też pokazać twój cel tygodniowy.",
       note: "Apple Watch nie może otworzyć aplikacji na iPhonie, więc jego komplikacja otwiera aplikację na zegarku.",
+    },
+    "watch-celebrate": {
+      name: "Świętuj na nadgarstku",
+      body: "Nowy rekord osobisty miga kilka sekund na zegarku Wear OS, Apple Watch lub Garmin po zapisaniu serii, z wibracją na nadgarstku. Na koniec Trening zakończony podsumowuje serie, czas i rekordy, zanim zegarek wróci do spoczynku. Bez dodatkowych dotknięć w trakcie serii.",
+      note: "Wear OS, Apple Watch i Garmin.",
     },
     "watch-adjust": {
       name: "Zmień i oceń serię na zegarku",
@@ -744,11 +757,11 @@ export const pl: FeaturesText = {
     widgets: {
       name: "Widżety na ekranie głównym",
       body: "Trzy widżety: Dziś (decyzja na dziś, cel tygodniowy, notatka trenera oraz Start albo Zapisz serię), Ten tydzień (dni z treningiem, twoja passa i co ją podtrzyma) oraz Regeneracja (które mięśnie są gotowe do treningu i kiedy będą pozostałe).",
-      note: "Aplikacja webowa ma zamiast tego skróty na ikonie ekranu głównego.",
+      note: "Widżety na Androidzie idą za jasnym i ciemnym trybem; aplikacja WWW ma zamiast tego skróty na ikonie ekranu głównego.",
     },
     shortcuts: {
       name: "Szybkie ustawienia, Siri i skróty",
-      body: "Zacznij trening z kafelka Szybkich ustawień na Androidzie albo z Centrum sterowania i Siri na iPhonie.",
+      body: "Zacznij trening lub zapisz serię z Szybkich ustawień na Androidzie, Centrum sterowania i Siri na iPhonie albo długim naciśnięciem ikony na obu. Spotlight na iPhonie i menu ikony na Androidzie znajdą też Twoje rutyny i ostatnie ćwiczenia.",
     },
     calendar: {
       name: "Kalendarz",
@@ -859,6 +872,17 @@ export const pl: FeaturesText = {
       body: "Na komputerze aplikacja webowa ma pasek boczny, szerokie strony, skróty klawiszowe w trakcie treningu (L zapisuje serię) i szeroki kreator rutyn.",
       note: "Aplikacja webowa w szerokim oknie z myszą; telefony i tablety zachowują układ telefonu.",
     },
+    "desk-keys": {
+      name: "Szukanie z klawiatury i pływający minutnik",
+      body: "W aplikacji webowej na komputerze Ctrl lub ⌘K otwiera ekran lub ustawienie, ? pokazuje skróty, a G i litera przechodzi do zakładki. W przerwie Pływający minutnik otwiera małe okno na wierzchu z odliczaniem, Zapisz serię i +30 s, gdy przeglądarka to umie. Tytuł karty też pokazuje odliczanie obok nieprzeczytanych wiadomości trenera.",
+      note: "Aplikacja webowa w szerokim oknie z myszą. Pływający minutnik wymaga Chrome lub Edge.",
+    },
+    "web-install": {
+      name: "Bogatsza instalacja aplikacji webowej",
+      body: "Zainstaluj Liftsmith z przeglądarki: ikona na ekranie głównym, karta instalacji z prawdziwymi zrzutami i już otwarte okno wracające na wierzch. Powiadomienia o treningu mają monochromatyczną odznakę, a offline’owa wizyta na stronie witryny pokazuje małą stronę offline zamiast aplikacji.",
+      note: "Aplikacja webowa i instalacja na ekranie głównym. Telefony mają już własne ikony i ekrany startowe.",
+    },
+
     "lab-rep-count": {
       name: "Liczenie powtórzeń kamerą",
       body: "Postaw telefon, a kamera policzy twoje powtórzenia, rysując szkielet na obrazie. Nic nie opuszcza telefonu.",

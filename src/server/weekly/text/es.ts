@@ -456,7 +456,7 @@ export const emails: Record<string, Words> = {
     intro: "Pequeños detalles que hacen que la app se sienta tuya.",
     points: [
       "Elige un idioma distinto al de tu teléfono: hay diez.",
-      "Kilos o libras, y cada gimnasio puede usar los suyos para sus discos.",
+      "Kilos o libras en cada gimnasio, y discos bumper si los tiene: todos los discos grandes se ven del mismo tamaño.",
       "La frase del día en Hoy se puede desactivar.",
       "Vuelve a hacer la configuración desde Ajustes si ha cambiado tu objetivo, tu experiencia o tu gimnasio.",
       "La variedad de ejercicios fija cada cuánto cambia el plan los ejercicios.",
@@ -1295,6 +1295,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "De por vida no incluye Coach ni Coach Plus. Esos siguen siendo suscripciones mensuales o anuales.",
   },
+  "native-phone-polish": {
+    title: "Tu teléfono, un poco más tuyo",
+    intro: "Toques nativos para que Liftsmith se sienta en casa en Android e iPhone.",
+    points: [
+      "Los récords, subir de nivel, terminar un entreno y abrir un cofre tienen cada uno su propia vibración de celebración.",
+      "En iPhone, Spotlight encuentra tus rutinas y ejercicios recientes; en Android están en el menú al mantener el icono.",
+      "Los widgets siguen el modo claro y oscuro, y el mosaico de Ajustes rápidos muestra Empezar entreno o Registrar serie.",
+      "Mantén el icono de iPhone para Empezar entreno, Registrar serie y +30 s — los mismos atajos que Android ya tenía.",
+    ],
+    dyk: "La pantalla de inicio de Android es la marca en azul marino, y un deslizamiento atrás desde Hoy asoma tu inicio.",
+  },
   "ai-assistant": {
     title: "Pregúntale a tu asistente de IA por tu entrenamiento",
     intro:
@@ -1306,5 +1317,53 @@ export const emails: Record<string, Words> = {
       "Añade Liftsmith en tu asistente, inicia sesión y toca Permitir. Ajustes › Apps conectadas muestra cada asistente y cuándo leyó por última vez, y Desconectar lo termina.",
     ],
     dyk: "Tu asistente también puede explicarte con más detalle una nota del entrenador o una semana de descarga, con tus propios números.",
+  },
+  "lock-screen-live": {
+    title: "Tu entrenamiento sigue en la pantalla de bloqueo",
+    intro:
+      "La tarjeta en vivo de Android y la Live Activity de iPhone terminan mejor: Entrenamiento terminado se queda un momento, Registrar serie puede actuar sin abrir la app y la barra muestra cada ejercicio.",
+    points: [
+      "Tras Finalizar, la tarjeta de bloqueo muestra Entrenamiento terminado con tiempo, series, volumen y marcas nuevas unos minutos, y luego se quita sola. Descartar sigue quitándola al momento.",
+      "En iPhone (iOS 17+), Registrar serie y +30 s de la Live Activity actúan en el sitio: ya no tienen que abrir la app. Con la app cerrada, el toque se guarda y se registra al volver.",
+      "En Android 16 la barra se parte en un tramo por ejercicio, y la Live Activity de iPhone igual, para ver hasta dónde vas en cada levantamiento con el teléfono bloqueado.",
+      "Los mismos botones Registrar serie y +30 s siguen funcionando con la app cerrada, y la cuenta atrás de descanso sigue en la pantalla de bloqueo.",
+    ],
+    dyk: "Las actualizaciones solo de pulso de la Live Activity van espaciadas para que iOS no tire el resto del estado del entrenamiento.",
+  },
+  "watch-celebrate": {
+    title: "Récords personales y Entrenamiento hecho en la muñeca",
+    intro:
+      "Tus apps en Wear OS, Apple Watch y Garmin celebran ahora los levantamientos que importan, sin pedir un toque extra durante una serie.",
+    points: [
+      "Registra un nuevo récord personal y tu reloj lo muestra unos segundos con vibración en la muñeca; el descanso sigue como siempre.",
+      "Al terminar, Entrenamiento hecho resume series, minutos y récords antes de que el reloj vuelva al reposo.",
+      "En Wear OS, una actividad en curso en la esfera muestra la serie o la cuenta atrás del descanso, y una complicación puede mostrar tu objetivo semanal.",
+      "Apple Watch añade Doble toque para Registrar serie o +30 s, Siempre activo deja la serie legible con la muñeca abajo, y los textos siguen tu idioma.",
+      "Garmin muestra los mismos momentos; tu teléfono sigue guardando el entreno, así que nada se duplica en Garmin Connect.",
+    ],
+    dyk: "Se pensó en vibrar al llegar al gimnasio y se descartó: la celebración se queda en las series que registras.",
+  },
+  milestones: {
+    title: "Los hitos tienen su momento",
+    intro:
+      "Las marcas grandes de tu entrenamiento se nombran cuando ocurren: el primero, los clubes de discos, los bloques terminados y más, con lo que viene después.",
+    points: [
+      "Tu primer entrenamiento terminado y los del 10, 25, 50 y más llevan el titular al final de la sesión.",
+      "Un disco más por lado, o un levantamiento de tu propio peso corporal, se nombra en el aviso al registrar la serie y otra vez en Listo.",
+      "Terminar una semana de descarga, un bloque duro o un programa trae una tarjeta que dice qué sigue.",
+      "El modo ligero mantiene esas tarjetas y solo quita el movimiento. Un pesaje, una mejor marca en una prueba de forma y el inicio de sesión también dicen qué pasó.",
+    ],
+    dyk: "Los hitos de discos y de peso corporal se ven aunque Mantenerlo simple esté activado: dicen lo que levantaste, no el adorno del juego.",
+  },
+  "web-desk-pwa": {
+    title: "Más en la app web de escritorio",
+    intro: "Si entrenas con el teléfono y planificas en el escritorio, la app web ahora hace más sin estorbar durante una serie.",
+    points: [
+      "Pulsa Ctrl o ⌘K para ir a cualquier pantalla o ajuste, o ? para ver los atajos. G más una letra va a una pestaña.",
+      "Mientras descansas, el título de la pestaña muestra la cuenta atrás — junto a los mensajes del entrenador sin leer.",
+      "En Chrome o Edge, Temporizador flotante en la tarjeta de descanso abre una ventana pequeña siempre encima con Registrar serie y +30 s.",
+      "Instalar desde el navegador muestra capturas reales y trae al frente una ventana ya abierta.",
+    ],
+    dyk: "Las teclas multimedia siguen siendo de tu música: no reclamamos la Media Session del navegador, así que Spotify y el resto siguen funcionando.",
   },
 };

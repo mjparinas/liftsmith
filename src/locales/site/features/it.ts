@@ -159,12 +159,16 @@ export const it: FeaturesText = {
     },
     "rest-timer": {
       name: "Timer di riposo sulla schermata di blocco",
-      body: "Parte da solo dopo ogni serie e fa il conto alla rovescia sulla schermata di blocco con la serie successiva, i dischi, il battito e i pulsanti Registra serie e +30 s che funzionano ad app chiusa. Una vibrazione leggera 10 secondi prima della fine ti dà il tempo di prepararti, sul telefono e sull’orologio.",
-      note: "Android: una notifica fissa, un Live Update su Android 16 e la Now Bar di Samsung. iPhone: un’Attività dal vivo sulla schermata di blocco e nella Dynamic Island. Web: una notifica finché la pagina è aperta.",
+      body: "Parte da solo dopo ogni serie e fa il conto alla rovescia sulla schermata di blocco con la serie successiva, i dischi, il battito e i pulsanti Registra serie e +30 s che funzionano ad app chiusa. Fine lascia una breve scheda Allenamento finito con tempo, serie e volume. Una vibrazione leggera 10 secondi prima della fine ti dà il tempo di prepararti, sul telefono e sull’orologio.",
+      note: "Android: una notifica fissa, un Live Update su Android 16 (progresso in un segmento per esercizio) e la Now Bar di Samsung. iPhone: una Live Activity sulla schermata di blocco e nella Dynamic Island, con Registra serie sul posto su iOS 17+. Web: una notifica mentre la pagina è aperta.",
     },
     plates: {
       name: "Calcolo dei dischi",
       body: "Mostra quali dischi vanno su ogni lato, calcolati con i dischi della tua palestra, ogni misura nel suo colore.",
+    },
+    bumperPlates: {
+      name: "Dischi bumper",
+      body: "Indica che la tua palestra ha dischi bumper e sul bilanciere, nel disegno dei dischi e nella figura 3D hanno tutti la stessa misura nei colori olimpici, più spessi quando pesano di più.",
     },
     warmups: {
       name: "Serie di riscaldamento",
@@ -269,6 +273,10 @@ export const it: FeaturesText = {
     anniversary: {
       name: "Il tuo anniversario di allenamento",
       body: "Ogni anno, nel giorno del tuo primo allenamento, Oggi mette il giorno uno accanto a oggi: allenamenti, serie, peso totale e l’esercizio cresciuto di più, con una card da condividere. Resta per una settimana.",
+    },
+    milestones: {
+      name: "I traguardi hanno il loro momento",
+      body: "Il primo allenamento, il 10º, il 25º, il 50º e oltre, un disco in più per lato, un sollevamento pari al tuo peso corporeo e uno scarico, un blocco o un programma conclusi: ognuno viene nominato sul momento e a fine allenamento, con quello che viene dopo. La modalità essenziale mantiene le schede e toglie solo il movimento.",
     },
     body: {
       name: "Peso, massa grassa e foto",
@@ -650,8 +658,13 @@ export const it: FeaturesText = {
     },
     "watch-today": {
       name: "L'allenamento di oggi sull'orologio",
-      body: "Un riquadro e una complicazione del quadrante su Wear OS, una complicazione su Apple Watch e un glance su Garmin mostrano la scelta di oggi, quanto dura e quanto sei in forma, come «Spingi · 45 min · Prontezza 82». Su Wear OS, Avvia sul telefono lo apre sul telefono.",
+      body: "Un riquadro e una complicazione del quadrante su Wear OS, una complicazione su Apple Watch e un glance su Garmin mostrano la scelta di oggi, quanto dura e quanto sei in forma, come «Spingi · 45 min · Prontezza 82». Su Wear OS, Avvia sul telefono lo apre sul telefono. Su Wear OS una complicazione di progresso obiettivo può mostrare anche il tuo obiettivo settimanale.",
       note: "Apple Watch non può aprire l'app dell'iPhone, quindi la sua complicazione apre l'app dell'orologio.",
+    },
+    "watch-celebrate": {
+      name: "Festeggia al polso",
+      body: "Un nuovo record personale appare per qualche secondo sul tuo orologio Wear OS, Apple Watch o Garmin dopo la serie, con una vibrazione al polso. Alla fine, Allenamento fatto riassume serie, tempo e record prima che l’orologio torni inattivo. Niente in più da toccare durante una serie.",
+      note: "Wear OS, Apple Watch e Garmin.",
     },
     "watch-adjust": {
       name: "Modifica e valuta una serie sull’orologio",
@@ -676,11 +689,11 @@ export const it: FeaturesText = {
     widgets: {
       name: "Widget della schermata Home",
       body: "Tre widget: Oggi (la scelta di oggi, il tuo obiettivo settimanale, una nota del coach e Inizia o Registra serie), Questa settimana (giorni di allenamento, la tua serie e cosa la mantiene) e Recupero (quali muscoli sono pronti e quando lo saranno gli altri).",
-      note: "La web app ha invece scorciatoie sulla sua icona nella schermata Home.",
+      note: "I widget seguono chiaro e scuro su Android; l’app web ha invece scorciatoie sull’icona della schermata Home.",
     },
     shortcuts: {
       name: "Impostazioni rapide, Siri e Comandi",
-      body: "Inizia un allenamento da un riquadro delle Impostazioni rapide su Android o dal Centro di Controllo e Siri su iPhone.",
+      body: "Avvia un allenamento o registra una serie dalle Impostazioni rapide su Android, Centro di Controllo e Siri su iPhone, o con pressione prolungata sull’icona su entrambi. Spotlight su iPhone e il menu dell’icona su Android trovano anche le tue routine e gli esercizi recenti.",
     },
     calendar: {
       name: "Calendario",
@@ -791,6 +804,17 @@ export const it: FeaturesText = {
       body: "Sul computer la web app ha una barra laterale, pagine larghe, scorciatoie da tastiera durante l’allenamento (L registra la serie) e un editor di routine ampio.",
       note: "Web app in una finestra larga con mouse; telefoni e tablet mantengono il layout da telefono.",
     },
+    "desk-keys": {
+      name: "Ricerca da tastiera e timer flottante",
+      body: "Nella web app desktop, Ctrl o ⌘K apre qualsiasi schermata o impostazione, ? elenca le scorciatoie e G più una lettera va a una scheda. In riposo, Timer flottante apre una piccola finestra sempre in primo piano con il conto alla rovescia, Registra serie e +30 s dove il browser lo supporta. Anche il titolo della scheda mostra il conto alla rovescia accanto ai messaggi del coach.",
+      note: "Web app in una finestra larga con mouse. Il timer flottante richiede Chrome o Edge.",
+    },
+    "web-install": {
+      name: "Installazione più ricca della web app",
+      body: "Installa Liftsmith dal browser: icona sulla schermata Home, foglio di installazione con screenshot reali e una finestra già aperta che torna in primo piano. Le notifiche di allenamento usano un badge monocromatico, e una visita offline a una pagina del sito mostra una piccola pagina offline invece dell’app.",
+      note: "Web app e installazione sulla schermata Home. I telefoni hanno già le proprie icone e splash.",
+    },
+
     "lab-rep-count": {
       name: "Conteggio ripetizioni con la fotocamera",
       body: "Appoggia il telefono e la fotocamera conta le ripetizioni, con lo scheletro disegnato sull’immagine. Niente esce dal telefono.",
@@ -893,9 +917,15 @@ export const it: FeaturesText = {
       name: "Fitbit, Garmin Connect, bilance smart, Hume Body Pod",
       does: "Quello che scrivono nell’app di salute del telefono",
     },
-    "wear-os": { name: "Orologi Wear OS", does: "L’allenamento al polso, battito, Registra serie e +30 s" },
-    "apple-watch": { does: "L’allenamento al polso, battito, Registra serie e +30 s" },
-    garmin: { name: "Orologi Garmin (Connect IQ)", does: "L’allenamento al polso con l’app per orologio di Liftsmith" },
+    "wear-os": {
+      name: "Orologi Wear OS",
+      does: "L’allenamento al polso, battito, Registra serie e +30 s, momenti di record personale e Allenamento fatto",
+    },
+    "apple-watch": { does: "L’allenamento al polso, battito, Registra serie e +30 s, momenti di record personale e Allenamento fatto" },
+    garmin: {
+      name: "Orologi Garmin (Connect IQ)",
+      does: "L’allenamento al polso con l’app per orologio di Liftsmith, con momenti di festa",
+    },
     "hr-strap": {
       name: "Fasce cardio Bluetooth",
       does: "Battito in tempo reale durante serie e riposo (qualsiasi fascia o bracciale che condivide il battito Bluetooth standard)",

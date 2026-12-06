@@ -17,6 +17,7 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
+import org.json.JSONObject;
 
 /**
  * The live workout notification (src/lib/sessionNotify.ts calls it). It keeps WorkoutService running in the
@@ -184,6 +185,9 @@ public class WorkoutSessionPlugin extends Plugin {
         i.putExtra("chip", call.getString("chip", ""));
         i.putExtra("done", call.getInt("done", 0));
         i.putExtra("total", call.getInt("total", 0));
+        // Working sets per exercise (sessionNotify.ts segs): Android 16 ProgressStyle cuts the bar into one segment each.
+        JSArray segs = call.getArray("segs");
+        i.putExtra("segs", segs == null ? "[]" : segs.toString());
         // The notification after each of the next Log sets, so its Log set works with the app closed (sessionAhead.ts).
         JSArray ahead = call.getArray("ahead");
         i.putExtra("ahead", ahead == null ? "[]" : ahead.toString());
@@ -248,9 +252,15 @@ public class WorkoutSessionPlugin extends Plugin {
 
     @PluginMethod
     public void stop(PluginCall call) {
+        // Finish sends a summary so the notification ends on "Workout done" for a few minutes (sessionDone.ts);
+        // Discard and a plain stop take it down at once.
+        JSObject summary = call.getObject("summary");
+        if (summary != null) WorkoutService.showSummary(getContext(), summary);
         getContext().stopService(new Intent(getContext(), WorkoutService.class));
-        WatchLink.stop(getContext());
-        GarminLink.stop(getContext());
+        // "Workout done" with its summary for the watches (sessionNotify.ts stopSession), or null for a plain end.
+        JSONObject done = WatchMessages.moment(call.getData().optJSONObject("done"));
+        WatchLink.stop(getContext(), done);
+        GarminLink.stop(getContext(), done);
         call.resolve();
     }
 }

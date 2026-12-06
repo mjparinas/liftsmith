@@ -28,6 +28,23 @@ export const en = {
   "mom.rowLifted": "Lifted",
   "mom.liftUp": "{name} is up {pct}% since day one.",
   "mom.compare": "Day one against today",
+  "mom.first": "First workout done",
+  "mom.firstSub": "The hardest one is behind you. The next one is already planned.",
+  "mom.start": "Your starting line",
+  "mom.startBody": "Today’s weights are saved. Next time, each lift picks up from here and goes up when you hit your reps.",
+  "mom.plates": { one: "{count} plate a side", other: "{count} plates a side" },
+  "mom.platesBody": "{lift}: {weight} on the bar for the first time.",
+  "mom.bwx": "{n}× your body weight",
+  "mom.bwxBody": "{lift}: {weight}, at a body weight of {bw}.",
+  "mom.deloadDone": "Deload week done",
+  "mom.deloadDoneBody": "You’re rested. Next week starts a new block: full sets again, leaving about {rir} reps in reserve.",
+  "mom.blockDone": "Build weeks done",
+  "mom.blockDoneBody":
+    "That was the last hard week of this block. Next week is your deload: about half the sets and lighter weights, so the work sinks in.",
+  "mom.cycleDone": "Cycle {n} done",
+  "mom.cycleDoneBody": "Cycle {next} starts next workout, back at week 1, with a heavier training max on every lift that hit its reps.",
+  "mom.programDone": "{name}: finished",
+  "mom.programDoneBody": "Every day of it, done. Ask your coach what comes next.",
 } as const;
 
 type Key = keyof typeof en;
@@ -58,6 +75,26 @@ export const es: Partial<Record<Key, Message>> = {
   "mom.rowLifted": "Levantado",
   "mom.liftUp": "{name} ha subido un {pct} % desde el día uno.",
   "mom.compare": "El día uno frente a hoy",
+  "mom.first": "Primer entrenamiento hecho",
+  "mom.firstSub": "El más difícil ya quedó atrás. El siguiente ya está planificado.",
+  "mom.start": "Tu punto de partida",
+  "mom.startBody":
+    "Los pesos de hoy quedan guardados. La próxima vez, cada ejercicio sigue desde aquí y sube cuando completes tus repeticiones.",
+  "mom.plates": { one: "{count} disco por lado", other: "{count} discos por lado" },
+  "mom.platesBody": "{lift}: {weight} en la barra por primera vez.",
+  "mom.bwx": "{n}× tu peso corporal",
+  "mom.bwxBody": "{lift}: {weight}, con un peso corporal de {bw}.",
+  "mom.deloadDone": "Semana de descarga hecha",
+  "mom.deloadDoneBody":
+    "Ya descansaste. La próxima semana empieza un bloque nuevo: series completas otra vez, dejando unas {rir} repeticiones en reserva.",
+  "mom.blockDone": "Semanas de carga hechas",
+  "mom.blockDoneBody":
+    "Era la última semana dura de este bloque. La próxima es tu descarga: más o menos la mitad de las series y menos peso, para asimilar el trabajo.",
+  "mom.cycleDone": "Ciclo {n} hecho",
+  "mom.cycleDoneBody":
+    "El ciclo {next} empieza en el próximo entrenamiento, de vuelta en la semana 1, con un máximo de entrenamiento más alto en cada ejercicio que cumplió sus repeticiones.",
+  "mom.programDone": "{name}: terminado",
+  "mom.programDoneBody": "Todos sus días, hechos. Pregúntale a tu entrenador qué viene ahora.",
 };
 
 export const fr: Partial<Record<Key, Message>> = {
@@ -85,6 +122,26 @@ export const fr: Partial<Record<Key, Message>> = {
   "mom.rowLifted": "Soulevé",
   "mom.liftUp": "{name} a progressé de {pct} % depuis le jour un.",
   "mom.compare": "Le jour un face à aujourd’hui",
+  "mom.first": "Première séance terminée",
+  "mom.firstSub": "La plus difficile est derrière vous. La prochaine est déjà planifiée.",
+  "mom.start": "Votre point de départ",
+  "mom.startBody":
+    "Les charges d’aujourd’hui sont enregistrées. La prochaine fois, chaque exercice repart d’ici et monte quand vous réussissez vos répétitions.",
+  "mom.plates": { one: "{count} disque par côté", other: "{count} disques par côté" },
+  "mom.platesBody": "{lift} : {weight} sur la barre pour la première fois.",
+  "mom.bwx": "{n}× votre poids de corps",
+  "mom.bwxBody": "{lift} : {weight}, pour un poids de corps de {bw}.",
+  "mom.deloadDone": "Semaine de décharge terminée",
+  "mom.deloadDoneBody":
+    "Vous êtes reposé. La semaine prochaine lance un nouveau bloc : séries complètes à nouveau, en gardant environ {rir} répétitions en réserve.",
+  "mom.blockDone": "Semaines de charge terminées",
+  "mom.blockDoneBody":
+    "C’était la dernière semaine dure de ce bloc. La semaine prochaine, c’est la décharge : environ la moitié des séries et des charges plus légères, pour assimiler le travail.",
+  "mom.cycleDone": "Cycle {n} terminé",
+  "mom.cycleDoneBody":
+    "Le cycle {next} commence à la prochaine séance, de retour en semaine 1, avec un max d’entraînement plus lourd pour chaque exercice qui a réussi ses répétitions.",
+  "mom.programDone": "{name} : terminé",
+  "mom.programDoneBody": "Chaque jour du programme est fait. Demandez à votre coach ce qui vient ensuite.",
 };
 
 export const de: Partial<Record<Key, Message>> = {
@@ -113,6 +170,26 @@ export const de: Partial<Record<Key, Message>> = {
   "mom.rowLifted": "Bewegt",
   "mom.liftUp": "{name} ist seit Tag eins um {pct} % gestiegen.",
   "mom.compare": "Tag eins im Vergleich zu heute",
+  "mom.first": "Erstes Training geschafft",
+  "mom.firstSub": "Das schwerste liegt hinter dir. Das nächste ist schon geplant.",
+  "mom.start": "Deine Startlinie",
+  "mom.startBody":
+    "Die Gewichte von heute sind gespeichert. Beim nächsten Mal geht jede Übung von hier aus weiter und steigt, wenn du deine Wiederholungen schaffst.",
+  "mom.plates": { one: "{count} Scheibe pro Seite", other: "{count} Scheiben pro Seite" },
+  "mom.platesBody": "{lift}: zum ersten Mal {weight} auf der Stange.",
+  "mom.bwx": "{n}× dein Körpergewicht",
+  "mom.bwxBody": "{lift}: {weight} bei {bw} Körpergewicht.",
+  "mom.deloadDone": "Deload-Woche geschafft",
+  "mom.deloadDoneBody":
+    "Du bist erholt. Nächste Woche beginnt ein neuer Block: wieder volle Sätze, mit etwa {rir} Wiederholungen in Reserve.",
+  "mom.blockDone": "Aufbauwochen geschafft",
+  "mom.blockDoneBody":
+    "Das war die letzte harte Woche dieses Blocks. Nächste Woche ist dein Deload: etwa halb so viele Sätze und leichtere Gewichte, damit die Arbeit wirken kann.",
+  "mom.cycleDone": "Zyklus {n} geschafft",
+  "mom.cycleDoneBody":
+    "Zyklus {next} beginnt beim nächsten Training, wieder in Woche 1, mit höherem Trainingsmax bei jeder Übung, die ihre Wiederholungen geschafft hat.",
+  "mom.programDone": "{name}: abgeschlossen",
+  "mom.programDoneBody": "Jeder Tag davon ist geschafft. Frag deinen Coach, was als Nächstes kommt.",
 };
 
 export const it: Partial<Record<Key, Message>> = {
@@ -141,6 +218,25 @@ export const it: Partial<Record<Key, Message>> = {
   "mom.rowLifted": "Sollevato",
   "mom.liftUp": "{name} è salito del {pct}% dal giorno uno.",
   "mom.compare": "Il giorno uno a confronto con oggi",
+  "mom.first": "Primo allenamento fatto",
+  "mom.firstSub": "Il più difficile è alle spalle. Il prossimo è già pianificato.",
+  "mom.start": "Il tuo punto di partenza",
+  "mom.startBody": "I carichi di oggi sono salvati. La prossima volta ogni esercizio riparte da qui e sale quando completi le ripetizioni.",
+  "mom.plates": { one: "{count} disco per lato", other: "{count} dischi per lato" },
+  "mom.platesBody": "{lift}: {weight} sul bilanciere per la prima volta.",
+  "mom.bwx": "{n}× il tuo peso corporeo",
+  "mom.bwxBody": "{lift}: {weight}, con un peso corporeo di {bw}.",
+  "mom.deloadDone": "Settimana di scarico fatta",
+  "mom.deloadDoneBody":
+    "Hai recuperato. La prossima settimana parte un nuovo blocco: di nuovo serie complete, con circa {rir} ripetizioni di riserva.",
+  "mom.blockDone": "Settimane di carico fatte",
+  "mom.blockDoneBody":
+    "Era l’ultima settimana dura di questo blocco. La prossima è lo scarico: circa metà delle serie e carichi più leggeri, per assimilare il lavoro.",
+  "mom.cycleDone": "Ciclo {n} fatto",
+  "mom.cycleDoneBody":
+    "Il ciclo {next} parte dal prossimo allenamento, di nuovo dalla settimana 1, con un massimale di allenamento più alto per ogni esercizio che ha completato le ripetizioni.",
+  "mom.programDone": "{name}: completato",
+  "mom.programDoneBody": "Ogni giorno del programma è fatto. Chiedi al tuo coach cosa viene dopo.",
 };
 
 export const ja: Partial<Record<Key, Message>> = {
@@ -169,6 +265,24 @@ export const ja: Partial<Record<Key, Message>> = {
   "mom.rowLifted": "総重量",
   "mom.liftUp": "{name}は初日から{pct}%アップ。",
   "mom.compare": "初日と今日の比較",
+  "mom.first": "初めてのワークアウト完了",
+  "mom.firstSub": "いちばん大変な1回が終わりました。次の回はもう計画済みです。",
+  "mom.start": "ここがスタートライン",
+  "mom.startBody": "今日の重量を保存しました。次回は各種目がここから始まり、目標レップをこなせば重量が上がります。",
+  "mom.plates": { other: "片側プレート{count}枚" },
+  "mom.platesBody": "{lift}：初めてバーに{weight}。",
+  "mom.bwx": "体重の{n}倍",
+  "mom.bwxBody": "{lift}：{weight}（体重{bw}）。",
+  "mom.deloadDone": "ディロード週完了",
+  "mom.deloadDoneBody": "しっかり回復できました。来週から新しいブロックです。セット数は元に戻り、余力レップ数は約{rir}回です。",
+  "mom.blockDone": "ビルド週完了",
+  "mom.blockDoneBody":
+    "このブロックでいちばんきつい最後の週でした。来週はディロード週です。セット数は約半分、重量も軽くして、ここまでの成果を定着させます。",
+  "mom.cycleDone": "サイクル{n}完了",
+  "mom.cycleDoneBody":
+    "次のワークアウトからサイクル{next}が第1週に戻って始まります。レップを達成した種目はトレーニングマックスが上がります。",
+  "mom.programDone": "{name}：完了",
+  "mom.programDoneBody": "すべての日をやり遂げました。次に何をするか、コーチに聞いてみましょう。",
 };
 
 export const pt: Partial<Record<Key, Message>> = {
@@ -212,6 +326,25 @@ export const pt: Partial<Record<Key, Message>> = {
   "mom.rowLifted": "Levantado",
   "mom.liftUp": "{name} subiu {pct}% desde o dia um.",
   "mom.compare": "Dia um contra hoje",
+  "mom.first": "Primeiro treino feito",
+  "mom.firstSub": "O mais difícil já ficou para trás. O próximo já está planejado.",
+  "mom.start": "Seu ponto de partida",
+  "mom.startBody": "As cargas de hoje estão salvas. Na próxima, cada exercício continua daqui e sobe quando você completar as reps.",
+  "mom.plates": { one: "{count} anilha de cada lado", other: "{count} anilhas de cada lado" },
+  "mom.platesBody": "{lift}: {weight} na barra pela primeira vez.",
+  "mom.bwx": "{n}× seu peso corporal",
+  "mom.bwxBody": "{lift}: {weight}, com peso corporal de {bw}.",
+  "mom.deloadDone": "Semana de deload feita",
+  "mom.deloadDoneBody":
+    "Você descansou. Na próxima semana começa um bloco novo: séries completas de novo, deixando umas {rir} reps em reserva.",
+  "mom.blockDone": "Semanas de carga feitas",
+  "mom.blockDoneBody":
+    "Essa foi a última semana pesada deste bloco. A próxima é o seu deload: cerca de metade das séries e cargas mais leves, para o trabalho render.",
+  "mom.cycleDone": "Ciclo {n} feito",
+  "mom.cycleDoneBody":
+    "O ciclo {next} começa no próximo treino, de volta à semana 1, com um máximo de treino maior em cada exercício que cumpriu as reps.",
+  "mom.programDone": "{name}: concluído",
+  "mom.programDoneBody": "Todos os dias dele, feitos. Pergunte ao seu treinador o que vem a seguir.",
 };
 
 export const ko: Partial<Record<Key, Message>> = {
@@ -250,6 +383,23 @@ export const ko: Partial<Record<Key, Message>> = {
   "mom.rowLifted": "들어 올린 무게",
   "mom.liftUp": "{name}이(가) 첫날보다 {pct}% 올랐어요.",
   "mom.compare": "첫날과 오늘 비교",
+  "mom.first": "첫 운동 완료",
+  "mom.firstSub": "가장 어려운 첫 번째를 해냈어요. 다음 운동은 이미 계획되어 있어요.",
+  "mom.start": "여기가 출발선이에요",
+  "mom.startBody": "오늘의 무게가 저장됐어요. 다음에는 각 운동이 여기서 이어지고, 목표 횟수를 채우면 무게가 올라가요.",
+  "mom.plates": { other: "한쪽에 원판 {count}장" },
+  "mom.platesBody": "{lift}: 처음으로 바에 {weight}.",
+  "mom.bwx": "체중의 {n}배",
+  "mom.bwxBody": "{lift}: {weight} (체중 {bw}).",
+  "mom.deloadDone": "디로드 주간 완료",
+  "mom.deloadDoneBody": "충분히 회복했어요. 다음 주부터 새 블록이 시작돼요. 세트 수가 다시 늘고, 남은 반복 수는 약 {rir}회예요.",
+  "mom.blockDone": "빌드 주간 완료",
+  "mom.blockDoneBody":
+    "이번 블록의 마지막 힘든 주였어요. 다음 주는 디로드 주간이에요. 세트는 절반 정도, 무게도 가볍게 해서 그동안의 운동이 자리 잡게 해요.",
+  "mom.cycleDone": "{n}사이클 완료",
+  "mom.cycleDoneBody": "다음 운동부터 {next}사이클이 1주 차로 돌아가 시작돼요. 횟수를 채운 운동은 트레이닝 맥스가 올라가요.",
+  "mom.programDone": "{name}: 완료",
+  "mom.programDoneBody": "모든 날을 해냈어요. 다음에 무엇을 할지 코치에게 물어보세요.",
 };
 
 export const tr: Partial<Record<Key, Message>> = {
@@ -292,6 +442,24 @@ export const tr: Partial<Record<Key, Message>> = {
   "mom.rowLifted": "Kaldırılan",
   "mom.liftUp": "{name} ilk günden beri %{pct} arttı.",
   "mom.compare": "İlk gün ile bugün",
+  "mom.first": "İlk antrenman tamam",
+  "mom.firstSub": "En zoru geride kaldı. Sıradaki şimdiden planlandı.",
+  "mom.start": "Başlangıç çizgin",
+  "mom.startBody": "Bugünkü ağırlıklar kaydedildi. Bir dahaki sefere her hareket buradan devam eder ve tekrarlarını tamamladığında artar.",
+  "mom.plates": { one: "Her yanda {count} plaka", other: "Her yanda {count} plaka" },
+  "mom.platesBody": "{lift}: barda ilk kez {weight}.",
+  "mom.bwx": "Vücut ağırlığının {n} katı",
+  "mom.bwxBody": "{lift}: {weight}, {bw} vücut ağırlığıyla.",
+  "mom.deloadDone": "Deload haftası tamam",
+  "mom.deloadDoneBody": "Dinlendin. Gelecek hafta yeni bir blok başlıyor: yine tam setler, yedekte yaklaşık {rir} tekrar bırakarak.",
+  "mom.blockDone": "Yükleme haftaları tamam",
+  "mom.blockDoneBody":
+    "Bu, bloğun son zorlu haftasıydı. Gelecek hafta deload: setlerin yaklaşık yarısı ve daha hafif ağırlıklar, böylece emek yerine oturur.",
+  "mom.cycleDone": "{n}. döngü tamam",
+  "mom.cycleDoneBody":
+    "{next}. döngü bir sonraki antrenmanda, yine 1. haftadan başlıyor; tekrarlarını tutturan her harekette antrenman maksimumu artıyor.",
+  "mom.programDone": "{name}: tamamlandı",
+  "mom.programDoneBody": "Her günü tamam. Sırada ne olduğunu koçuna sor.",
 };
 
 export const pl: Partial<Record<Key, Message>> = {
@@ -345,4 +513,29 @@ export const pl: Partial<Record<Key, Message>> = {
   "mom.rowLifted": "Podniesione",
   "mom.liftUp": "{name}: wzrost o {pct}% od dnia pierwszego.",
   "mom.compare": "Dzień pierwszy kontra dziś",
+  "mom.first": "Pierwszy trening za tobą",
+  "mom.firstSub": "Najtrudniejszy już za tobą. Następny jest już zaplanowany.",
+  "mom.start": "Twoja linia startu",
+  "mom.startBody":
+    "Dzisiejsze ciężary są zapisane. Następnym razem każde ćwiczenie ruszy stąd i pójdzie w górę, gdy zrobisz swoje powtórzenia.",
+  "mom.plates": {
+    one: "{count} talerz na stronę",
+    few: "{count} talerze na stronę",
+    many: "{count} talerzy na stronę",
+    other: "{count} talerza na stronę",
+  },
+  "mom.platesBody": "{lift}: pierwszy raz {weight} na sztandze.",
+  "mom.bwx": "{n}× twoja masa ciała",
+  "mom.bwxBody": "{lift}: {weight} przy masie ciała {bw}.",
+  "mom.deloadDone": "Tydzień deloadu zrobiony",
+  "mom.deloadDoneBody":
+    "Jesteś po odpoczynku. W przyszłym tygodniu zaczyna się nowy blok: znów pełne serie, z około {rir} powtórzeniami w zapasie.",
+  "mom.blockDone": "Tygodnie budowania zrobione",
+  "mom.blockDoneBody":
+    "To był ostatni ciężki tydzień tego bloku. Następny to deload: około połowy serii i lżejsze ciężary, żeby praca się utrwaliła.",
+  "mom.cycleDone": "Cykl {n} zrobiony",
+  "mom.cycleDoneBody":
+    "Cykl {next} zaczyna się na następnym treningu, znów od tygodnia 1, z wyższym maksem treningowym w każdym ćwiczeniu, w którym zrobiono powtórzenia.",
+  "mom.programDone": "{name}: ukończony",
+  "mom.programDoneBody": "Każdy dzień zrobiony. Zapytaj trenera, co dalej.",
 };

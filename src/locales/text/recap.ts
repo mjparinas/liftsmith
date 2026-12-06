@@ -4,6 +4,7 @@ import type { Message } from "@/lib/i18n";
 // then its Spanish and French. A missing translation falls back to English.
 
 export const en = {
+  "recap.noneTitle": "Nothing to recap yet",
   "recap.card.weeks": "Trained in {active} of {weeks} weeks",
   "recap.card.topLift": "Most-done lift",
   "recap.card.summary": "Summary",
@@ -50,6 +51,7 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "recap.noneTitle": "Aún no hay nada que resumir",
   "recap.card.weeks": "Entrenaste {active} de {weeks} semanas",
   "recap.card.topLift": "Ejercicio más hecho",
   "recap.card.summary": "Resumen",
@@ -94,6 +96,7 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "recap.noneTitle": "Rien à résumer pour l’instant",
   "recap.card.weeks": "Entraîné {active} semaines sur {weeks}",
   "recap.card.topLift": "Exercice le plus fait",
   "recap.card.summary": "Résumé",
@@ -138,6 +141,7 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "recap.noneTitle": "Noch nichts für den Rückblick",
   "recap.card.weeks": "In {active} von {weeks} Wochen trainiert",
   "recap.card.topLift": "Häufigste Übung",
   "recap.card.summary": "Überblick",
@@ -182,6 +186,7 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "recap.noneTitle": "Ancora niente da riepilogare",
   "recap.card.weeks": "Allenato in {active} settimane su {weeks}",
   "recap.card.topLift": "Esercizio più fatto",
   "recap.card.summary": "Riepilogo",
@@ -226,6 +231,7 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "recap.noneTitle": "まとめる内容はまだありません",
   "recap.card.weeks": "{weeks}週のうち{active}週トレーニング",
   "recap.card.topLift": "いちばん多くやった種目",
   "recap.card.summary": "まとめ",
@@ -267,6 +273,7 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "recap.noneTitle": "Ainda não há nada para resumir",
   "recap.card.weeks": "Treinou em {active} de {weeks} semanas",
   "recap.card.topLift": "Exercício mais feito",
   "recap.card.summary": "Resumo",
@@ -320,6 +327,7 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "recap.noneTitle": "아직 요약할 내용이 없어요",
   "recap.card.weeks": "{weeks}주 중 {active}주 운동",
   "recap.card.topLift": "가장 많이 한 종목",
   "recap.card.summary": "요약",
@@ -369,6 +377,7 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "recap.noneTitle": "Henüz özetlenecek bir şey yok",
   "recap.card.weeks": "{weeks} haftanın {active} haftasında antrenman",
   "recap.card.topLift": "En çok yapılan hareket",
   "recap.card.summary": "Özet",
@@ -422,6 +431,7 @@ export const tr: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "recap.noneTitle": "Nie ma jeszcze czego podsumować",
   "recap.card.weeks": "Treningi w {active} z {weeks} tygodni",
   "recap.card.topLift": "Najczęstsze ćwiczenie",
   "recap.card.summary": "Podsumowanie",

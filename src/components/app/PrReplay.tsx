@@ -11,7 +11,7 @@ import { exercise } from "@/lib/exercises";
 import { t as tr } from "@/lib/i18n";
 import { haptic } from "@/lib/juice";
 import { barFor } from "@/lib/loads";
-import { loadBar } from "@/lib/plates";
+import { loadBar, withBumpers } from "@/lib/plates";
 import { useApp } from "@/lib/store";
 import { fmtNum, fromKg } from "@/lib/units";
 
@@ -59,7 +59,7 @@ function Replay({ pr }: { pr: Pr }) {
   const [run, setRun] = useState(0);
   const unit = profile.unit;
   const bar = ex.load === "barbell" && gym ? barFor(ex, gym) : null;
-  const loading = bar && gym ? loadBar(fromKg(pr.weight, gym.unit), bar.weight, gym.plates, ex.oneEnd) : null;
+  const loading = bar && gym ? withBumpers(loadBar(fromKg(pr.weight, gym.unit), bar.weight, gym.plates, ex.oneEnd), gym.bumper) : null;
   return (
     <div className="text-center">
       <p className="text-sm uppercase tracking-wider text-gold">{tr("pr.newBest")}</p>

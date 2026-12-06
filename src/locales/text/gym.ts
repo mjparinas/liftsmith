@@ -4,6 +4,7 @@ import type { Message } from "@/lib/i18n";
 // then its Spanish and French. A missing translation falls back to English.
 
 export const en = {
+  "gym.near.noneTitle": "You’re the first one here",
   "gym.ins.title": "How lifters train here",
   "gym.ins.lifters": "Lifters",
   "gym.ins.workouts": "Workouts",
@@ -76,6 +77,8 @@ export const en = {
   "gym.plates.more": "More {weight} plates",
   "gym.try": "Try a weight",
   "gym.tryLabel": "Test weight",
+  "gym.bumper": "Bumper plates",
+  "gym.bumper.hint": "Full-size plates are all the same height and get thicker as they get heavier, in Olympic colours.",
   "gym.bars": "Bars",
   "gym.barWeight": "{name} weight",
   "gym.dumbbells": "Dumbbells ({unit}, each)",
@@ -421,6 +424,7 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "gym.near.noneTitle": "Nadie ha pasado por aquí todavía",
   "gym.ins.title": "Cómo entrenan aquí",
   "gym.ins.lifters": "Atletas",
   "gym.ins.workouts": "Entrenamientos",
@@ -496,6 +500,8 @@ export const es: Partial<Record<Key, Message>> = {
   "gym.plates.more": "Más discos de {weight}",
   "gym.try": "Prueba un peso",
   "gym.tryLabel": "Peso de prueba",
+  "gym.bumper": "Discos bumper",
+  "gym.bumper.hint": "Los discos grandes tienen todos la misma altura y son más gruesos cuanto más pesan, con colores olímpicos.",
   "gym.bars": "Barras",
   "gym.barWeight": "Peso de {name}",
   "gym.dumbbells": "Mancuernas ({unit}, cada una)",
@@ -847,6 +853,7 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "gym.near.noneTitle": "Personne n’est encore passé par ici",
   "gym.ins.title": "Comment on s’entraîne ici",
   "gym.ins.lifters": "Sportifs",
   "gym.ins.workouts": "Séances",
@@ -926,6 +933,8 @@ export const fr: Partial<Record<Key, Message>> = {
   "gym.plates.more": "Plus de disques de {weight}",
   "gym.try": "Essayer un poids",
   "gym.tryLabel": "Poids d’essai",
+  "gym.bumper": "Disques bumper",
+  "gym.bumper.hint": "Les grands disques ont tous la même hauteur et s’épaississent avec le poids, aux couleurs olympiques.",
   "gym.bars": "Barres",
   "gym.barWeight": "Poids de {name}",
   "gym.dumbbells": "Haltères ({unit}, chacun)",
@@ -1286,6 +1295,7 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "gym.near.noneTitle": "Hier war noch niemand",
   "gym.ins.title": "So wird hier trainiert",
   "gym.ins.lifters": "Sportler",
   "gym.ins.workouts": "Trainings",
@@ -1363,6 +1373,8 @@ export const de: Partial<Record<Key, Message>> = {
   "gym.plates.more": "Mehr {weight}-Scheiben",
   "gym.try": "Gewicht ausprobieren",
   "gym.tryLabel": "Testgewicht",
+  "gym.bumper": "Bumper Plates",
+  "gym.bumper.hint": "Große Scheiben sind alle gleich hoch und werden mit dem Gewicht dicker, in olympischen Farben.",
   "gym.bars": "Stangen",
   "gym.barWeight": "Gewicht {name}",
   "gym.dumbbells": "Kurzhanteln ({unit}, je)",
@@ -1724,6 +1736,7 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "gym.near.noneTitle": "Qui non è ancora passato nessuno",
   "gym.ins.title": "Come ci si allena qui",
   "gym.ins.lifters": "Atleti",
   "gym.ins.workouts": "Allenamenti",
@@ -1799,6 +1812,8 @@ export const it: Partial<Record<Key, Message>> = {
   "gym.plates.more": "Più dischi da {weight}",
   "gym.try": "Prova un peso",
   "gym.tryLabel": "Peso di prova",
+  "gym.bumper": "Dischi bumper",
+  "gym.bumper.hint": "I dischi grandi hanno tutti la stessa altezza e diventano più spessi con il peso, nei colori olimpici.",
   "gym.bars": "Bilancieri",
   "gym.barWeight": "Peso {name}",
   "gym.dumbbells": "Manubri ({unit}, ciascuno)",
@@ -2153,6 +2168,7 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "gym.near.noneTitle": "このあたりではあなたが最初です",
   "gym.ins.title": "このジムでのトレーニング",
   "gym.ins.lifters": "利用者",
   "gym.ins.workouts": "ワークアウト",
@@ -2224,6 +2240,8 @@ export const ja: Partial<Record<Key, Message>> = {
   "gym.plates.more": "{weight}プレートを増やす",
   "gym.try": "重量を試す",
   "gym.tryLabel": "試す重量",
+  "gym.bumper": "バンパープレート",
+  "gym.bumper.hint": "大きいプレートはすべて同じ高さで、重いほど厚くなります。色はオリンピック式です。",
   "gym.bars": "バー",
   "gym.barWeight": "{name}の重量",
   "gym.dumbbells": "ダンベル（{unit}、1個あたり）",
@@ -2556,6 +2574,7 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "gym.near.noneTitle": "Ninguém passou por aqui ainda",
   "gym.ins.title": "Como se treina aqui",
   "gym.ins.lifters": "Atletas",
   "gym.ins.workouts": "Treinos",
@@ -2619,6 +2638,8 @@ export const pt: Partial<Record<Key, Message>> = {
   "gym.plates.more": "Mais anilhas de {weight}",
   "gym.try": "Testar um peso",
   "gym.tryLabel": "Peso de teste",
+  "gym.bumper": "Anilhas bumper",
+  "gym.bumper.hint": "As anilhas grandes têm todas a mesma altura e ficam mais grossas conforme o peso, nas cores olímpicas.",
   "gym.bars": "Barras",
   "gym.barWeight": "Peso da {name}",
   "gym.dumbbells": "Halteres ({unit}, cada)",
@@ -3005,6 +3026,7 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "gym.near.noneTitle": "이 근처에서는 처음이에요",
   "gym.ins.title": "이 체육관의 운동 현황",
   "gym.ins.lifters": "이용자",
   "gym.ins.workouts": "운동",
@@ -3059,6 +3081,8 @@ export const ko: Partial<Record<Key, Message>> = {
   "gym.plates.more": "{weight} 원판 늘리기",
   "gym.try": "무게 테스트",
   "gym.tryLabel": "테스트할 무게",
+  "gym.bumper": "범퍼 플레이트",
+  "gym.bumper.hint": "큰 원판은 모두 같은 높이이고 무거울수록 두꺼워지며, 올림픽 색상으로 표시돼요.",
   "gym.bars": "바",
   "gym.barWeight": "{name} 무게",
   "gym.dumbbells": "덤벨({unit}, 개당)",
@@ -3421,6 +3445,7 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "gym.near.noneTitle": "Buraya ilk gelen sensin",
   "gym.ins.title": "Burada nasıl antrenman yapılıyor",
   "gym.ins.lifters": "Sporcular",
   "gym.ins.workouts": "Antrenmanlar",
@@ -3483,6 +3508,8 @@ export const tr: Partial<Record<Key, Message>> = {
   "gym.plates.more": "{weight} plaka artır",
   "gym.try": "Bir ağırlık dene",
   "gym.tryLabel": "Deneme ağırlığı",
+  "gym.bumper": "Bumper plakalar",
+  "gym.bumper.hint": "Büyük plakaların hepsi aynı boydadır ve ağırlaştıkça kalınlaşır, olimpik renklerde.",
   "gym.bars": "Barlar",
   "gym.barWeight": "{name} ağırlığı",
   "gym.dumbbells": "Dambıllar ({unit}, tanesi)",
@@ -3862,6 +3889,7 @@ export const tr: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "gym.near.noneTitle": "Nikogo tu jeszcze nie było",
   "gym.ins.title": "Jak się tu trenuje",
   "gym.ins.lifters": "Ćwiczący",
   "gym.ins.workouts": "Treningi",
@@ -3929,6 +3957,8 @@ export const pl: Partial<Record<Key, Message>> = {
   "gym.plates.more": "Więcej talerzy {weight}",
   "gym.try": "Sprawdź ciężar",
   "gym.tryLabel": "Ciężar testowy",
+  "gym.bumper": "Talerze bumperowe",
+  "gym.bumper.hint": "Duże talerze mają tę samą wysokość i są grubsze, im więcej ważą, w kolorach olimpijskich.",
   "gym.bars": "Sztangi",
   "gym.barWeight": "Waga: {name}",
   "gym.dumbbells": "Hantle ({unit}, sztuka)",

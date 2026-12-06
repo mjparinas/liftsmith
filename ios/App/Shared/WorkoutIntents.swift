@@ -63,3 +63,37 @@ struct AddRestIntent: AppIntent {
         return .result()
     }
 }
+
+/// Log set and +30 s on the Live Activity (iOS 17+): the buttons run these in place, without opening the app. iOS runs
+/// a LiveActivityIntent in the app's own process (launching it in the background if it has to), so `LiveTaps.handler`,
+/// set by AppDelegate at launch, takes the tap: the web app when it's open, else WorkoutTaps, which keeps the tap with
+/// its time for the app to log and moves the Live Activity on by itself. In the widget extension the handler is never
+/// set and perform() never runs. Android counterpart: the notification's buttons (WorkoutService.tapped).
+enum LiveTaps {
+    @MainActor static var handler: ((String) async -> Void)?
+}
+
+@available(iOS 17.0, *)
+struct LiveLogSetIntent: LiveActivityIntent {
+    static let title: LocalizedStringResource = "Log set"
+    /// Siri and Shortcuts already have LogSetIntent; this one is only the Live Activity's button.
+    static let isDiscoverable = false
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        await LiveTaps.handler?("log")
+        return .result()
+    }
+}
+
+@available(iOS 17.0, *)
+struct LiveAddRestIntent: LiveActivityIntent {
+    static let title: LocalizedStringResource = "Add 30 seconds of rest"
+    static let isDiscoverable = false
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        await LiveTaps.handler?("add30")
+        return .result()
+    }
+}

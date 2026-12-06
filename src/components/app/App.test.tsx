@@ -191,7 +191,7 @@ describe("first run to finished workout", () => {
 
     await user.click(screen.getByRole("button", { name: "End" }));
     await user.click(screen.getByRole("button", { name: "Finish and save" }));
-    expect(await screen.findByText(/Workout done|new PR/)).toBeInTheDocument();
+    expect(await screen.findByText(/Workout done|First workout done|new PR/)).toBeInTheDocument();
     expect(useApp.getState().stats.sessions).toHaveLength(1);
     expect(useApp.getState().active).toBeNull();
   });
@@ -519,7 +519,8 @@ describe("first run to finished workout", () => {
     await onboard(user);
     await screen.findByText("Today's workout");
     expect(useApp.getState().profile.name).toBe("");
-    expect(screen.getByText(/^Good (morning|afternoon|evening)$/)).toBeInTheDocument();
+    // Midnight to 5 am says "Up late" (delight pass); CI runners often hit that window in UTC.
+    expect(screen.getByText(/^(Good (morning|afternoon|evening)|Up late)$/)).toBeInTheDocument();
     expect(screen.queryByLabelText("What should we call you?")).toBeNull();
     expect(screen.getByRole("figure", { name: "Quote of the day" })).toBeInTheDocument();
     act(() => useApp.getState().setProfile({ quotes: false }));
@@ -533,7 +534,10 @@ describe("greeting", () => {
     expect(greeting(8, "")).toBe("Good morning");
     expect(greeting(14, "  ")).toBe("Good afternoon");
     expect(greeting(20, "Melvin Parinas")).toBe("Good evening, Melvin");
-    expect(greeting(2, "Sam")).toBe("Good evening, Sam");
+    // Midnight to 5 am has its own line: "Good evening" at 2 am read wrong (delight pass, 2026-12-05).
+    expect(greeting(2, "Sam")).toBe("Up late, Sam");
+    expect(greeting(0, "")).toBe("Up late");
+    expect(greeting(5, "")).toBe("Good morning");
   });
 });
 
@@ -786,13 +790,30 @@ describe("Labs", () => {
     localStorage.removeItem("liftsmith.flags.local");
   });
 
+  /** Puts back-squat first so camera/motion Count reps has a countable lift (adaptive plans often start on a dip). */
   async function startSquat(user: ReturnType<typeof userEvent.setup>) {
     showAll();
     await user.click(screen.getByRole("button", { name: "Today" }));
+    const p = useApp.getState().preview!;
+    // Under one plate a side so a later "half weight then log" PR still says "New personal record", not a plate club.
+    const squat = {
+      ...p.items[0]!,
+      exerciseId: "back-squat",
+      warmup: undefined,
+      setTargets: undefined,
+      target: { ...p.items[0]!.target, weight: 40, reps: 5 },
+    };
+    act(() =>
+      useApp.getState().setPlan({
+        ...p,
+        items: [squat, ...p.items.slice(1).filter((it) => it.exerciseId !== "back-squat")],
+      }),
+    );
     await user.click(await screen.findByRole("button", { name: "Start workout" }));
     const skip = screen.queryByRole("button", { name: "Skip warm-up" });
     if (skip) await user.click(skip);
     await screen.findByRole("button", { name: /Log set/ });
+    expect(screen.getByRole("heading", { name: /Back squat/i })).toBeInTheDocument();
   }
 
   // The Labs row waits for a new lifter's eighth workout (unlocks.ts); these tests are about Labs, so show everything.

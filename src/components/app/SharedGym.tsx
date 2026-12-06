@@ -126,6 +126,7 @@ export function SharedGym({ code }: { code?: string }) {
             <dt className="text-muted">{t("gym.sharedPlates")}</dt>
             <dd className="num text-right">
               {plates.length ? `${plates.map((p) => fmtNum(p.weight)).join(", ")} ${kit.unit}` : t("gym.dumbbells.none")}
+              {kit.bumper && plates.length > 0 && <span className="block text-muted">{t("gym.bumper")}</span>}
             </dd>
           </div>
           <div className="flex flex-wrap justify-between gap-x-3 gap-y-1 px-4 py-3">

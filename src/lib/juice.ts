@@ -43,13 +43,39 @@ export const juice = {
  * The haptic vocabulary (juice pass, 2026-11-09): `select` a light tick for sliders, steppers, chips
  * and pickers; `tick` a light tap for buttons; `toggle` a medium thud for switches; `tap` medium for
  * Log set; `thud` heavy; `double` a crisp double tap; `success`, `warning` and `error` notifications;
- * `celebrate` a double tap then a success buzz for PRs, level-ups and achievements.
+ * `celebrate` a double tap then a success buzz for badges and other wins. Personal bests, level-ups, the end of a
+ * workout and rare crates have richer patterns of their own (RICH_HAPTICS).
  */
-export type HapticKind = "select" | "tick" | "toggle" | "tap" | "thud" | "double" | "success" | "warning" | "error" | "celebrate";
+export type HapticKind =
+  "select" | "tick" | "toggle" | "tap" | "thud" | "double" | "success" | "warning" | "error" | "celebrate" | RichHaptic;
+
+/**
+ * The big moments have a pattern of their own on the phones (2026-12-05), played by the native RichHaptics plugin:
+ * Core Haptics on iOS (RichHapticsPlugin in DelightPlugins.swift) and vibration primitives on Android
+ * (RichHapticsPlugin.java). `pr` is a rise into a slam, `levelUp` three climbing taps and a swell, `finish` a long
+ * swell that settles, `crate` a rattle and a pop. Each names the plain buzz it falls back to: on the web, on a phone
+ * that can't play patterns, and in Lean mode, which keeps haptics but not flourishes.
+ */
+export const RICH_HAPTICS = { pr: "celebrate", levelUp: "celebrate", finish: "success", crate: "celebrate" } as const;
+export type RichHaptic = keyof typeof RICH_HAPTICS;
+const isRich = (kind: HapticKind): kind is RichHaptic => kind in RICH_HAPTICS;
 
 /** `force` buzzes even with Vibration off: the rest-over alert has its own setting (training.ts restAlertOf). */
 export function haptic(kind: HapticKind, force = false) {
   if (!feel.haptics && !force) return;
+  if (isRich(kind)) {
+    const plain = RICH_HAPTICS[kind];
+    const rich = cap()?.Plugins?.RichHaptics;
+    if (!rich?.play || !isNative() || feel.calm) return haptic(plain, force);
+    // The plugin answers { played: false } when the phone can't play patterns; then, or on any error, the plain buzz.
+    rich.play({ pattern: kind }).then(
+      (r) => {
+        if (!(r as { played?: boolean } | undefined)?.played) haptic(plain, force);
+      },
+      () => haptic(plain, force),
+    );
+    return;
+  }
   if (kind === "celebrate") {
     // A crisp double tap then a success buzz, for PRs, level-ups and badges.
     haptic("double", force);
@@ -345,6 +371,22 @@ export const sound = {
       [NOTE.A6, 0.5, 0.8, 0.25],
     ]);
   },
+  /**
+   * A milestone (the first workout, workout 10, 25, 50…, a plate club or a body-weight lift): open fifths climbing to
+   * a held octave, slower and wider than the PR run, so it reads as its own moment. Same voice and key as the rest.
+   */
+  milestone() {
+    if (party())
+      phrase([
+        [NOTE.A4, 0, 0.3, 0.5],
+        [NOTE.E5, 0.11, 0.3, 0.5],
+        [NOTE.A5, 0.22, 0.3, 0.55],
+        [NOTE.B5, 0.33, 0.22, 0.5],
+        [NOTE.Cs6, 0.42, 0.3, 0.55],
+        [NOTE.E6, 0.54, 0.9, 0.5],
+        [NOTE.A6, 0.54, 1.1, 0.3],
+      ]);
+  },
   /** A new personal record: a rising run with a final sparkle. */
   pr() {
     if (party())
@@ -388,9 +430,27 @@ export const sound = {
 /** The confetti palette follows the design tokens. */
 export const CONFETTI = ["#4c8dff", "#8b7bff", "#38d6e8", "#34d399", "#f2c14e", "#ff8a3d", "#ffffff"];
 
+type Cannon = (o: import("canvas-confetti").Options) => unknown;
+let cannon: Promise<Cannon> | null = null;
+/**
+ * One cannon for the app, drawing on the page itself (`useWorker: false`). The library's default hands its canvas to
+ * a worker as an OffscreenCanvas, and on Android's WebView that, next to the workout's WebGL figure, could take the
+ * graphics process down on a personal best: a white screen and a figure that kept reloading (2026-12-05).
+ */
+export function confettiCannon(): Promise<Cannon> {
+  // Tests mock the library as a bare function; the default cannon stands in there.
+  const made: Promise<Cannon> =
+    cannon ??
+    import("canvas-confetti").then((m): Cannon =>
+      typeof m.default.create === "function" ? m.default.create(undefined, { resize: true, useWorker: false }) : m.default,
+    );
+  cannon = made;
+  return made;
+}
+
 export async function confetti(big = false) {
   if (calm()) return;
-  const { default: c } = await import("canvas-confetti");
+  const c = await confettiCannon();
   const colors = CONFETTI;
   void c({ particleCount: big ? 160 : 70, spread: big ? 100 : 70, origin: { y: 0.7 }, colors, disableForReducedMotion: true });
   if (big) setTimeout(() => void c({ particleCount: 90, angle: 60, spread: 70, origin: { x: 0 }, colors }), 220);

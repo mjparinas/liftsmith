@@ -44,6 +44,12 @@ describe("keyAction", () => {
     expect(keyAction(key(" "), k)).toBeNull();
   });
 
+  it("drops L when single-letter shortcuts are off, keeping the arrows", () => {
+    const k = keys();
+    expect(keyAction(key("l"), k, false)).toBeNull();
+    expect(keyAction(key("ArrowUp"), k, false)).not.toBeNull();
+  });
+
   it("does nothing for weight on a bodyweight lift", () => {
     expect(keyAction(key("ArrowUp", { shiftKey: true }), { onLog: () => {}, weight: null, reps: null })).toBeNull();
   });

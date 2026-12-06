@@ -34,3 +34,26 @@ export function probeWebGL(): WebGLSupport {
     return "none";
   }
 }
+
+/**
+ * Set when a 3D figure's WebGL context is lost (the phone's graphics process crashed or ran out of memory). Every
+ * figure then shows its still picture for the rest of the app run, instead of three.js rebuilding the figure each time
+ * the context comes back, which on Android kept the figure loading over and over (2026-12-05). Session storage, so a
+ * WebView that reloads the page after the crash remembers it, and the next launch tries 3D again.
+ */
+const LOST_KEY = "ls.webglLost";
+let lostHere = false;
+export function noteWebGLLost(): void {
+  lostHere = true;
+  try {
+    sessionStorage.setItem(LOST_KEY, "1");
+  } catch {}
+}
+export function webglLost(): boolean {
+  if (lostHere) return true;
+  try {
+    return typeof sessionStorage !== "undefined" && sessionStorage.getItem(LOST_KEY) === "1";
+  } catch {
+    return false;
+  }
+}

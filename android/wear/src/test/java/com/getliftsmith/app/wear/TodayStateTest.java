@@ -53,6 +53,18 @@ public class TodayStateTest {
     }
 
     @Test
+    public void readsWeeklyGoalFromTheWidget() {
+        TodayState t = TodayState.parse(
+            "{\"day\":\"2026-11-26\",\"kind\":\"normal\",\"title\":\"Push · 45 min\",\"wk\":\"This week\",\"wd\":\"2\",\"wg\":\"4\"}"
+        );
+        assertTrue(t.hasWeekGoal());
+        assertEquals(2, t.weekDone);
+        assertEquals(4, t.weekGoal);
+        assertEquals("2/4", t.weekShort());
+        assertEquals(0.5f, t.weekFraction(), 0.001f);
+    }
+
+    @Test
     public void staleAtTheNextMidnight() {
         long now = at(2026, 11, 26, 22);
         long left = TodayState.untilMidnight(now);

@@ -457,7 +457,7 @@ export const emails: Record<string, Words> = {
     intro: "Kleinigkeiten, durch die sich die App wie deine anfühlt.",
     points: [
       "Wähl eine andere Sprache als die deines Handys: Es gibt zehn.",
-      "Kilogramm oder Pfund, und jedes Studio kann seine eigene Einheit für seine Scheiben nutzen.",
+      "Kilogramm oder Pfund für jedes Studio, und Bumper Plates, wenn es welche hat: dann sind alle großen Scheiben gleich groß.",
       "Das Tageszitat auf Heute lässt sich abschalten.",
       "Starte die Einrichtung über Einstellungen neu, wenn sich dein Ziel, deine Erfahrung oder dein Studio geändert hat.",
       "Die Übungsvielfalt legt fest, wie oft der Plan Übungen wechselt.",
@@ -1298,6 +1298,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Lebenslang enthält weder Coach noch Coach Plus. Die bleiben Monats- oder Jahresabos.",
   },
+  "native-phone-polish": {
+    title: "Dein Telefon, ein Stück mehr deins",
+    intro: "Ein paar native Details, damit sich Liftsmith auf Android und iPhone zu Hause anfühlt.",
+    points: [
+      "Rekorde, Level-Ups, Trainingsende und das Öffnen einer Kiste haben jeweils ihre eigene Feier-Vibration.",
+      "Auf dem iPhone findet Spotlight deine Routinen und letzten Übungen; auf Android sitzen sie im Langdruck-Menü.",
+      "Widgets folgen Hell und Dunkel, und die Schnelleinstellungen-Kachel zeigt Training starten oder Satz eintragen.",
+      "Langdruck auf dem iPhone-Symbol für Training starten, Satz eintragen und +30 s — wie schon auf Android.",
+    ],
+    dyk: "Androids Splash ist das Markenzeichen auf Marineblau, und Zurück von Heute lässt den Homescreen durchscheinen.",
+  },
   "ai-assistant": {
     title: "Frag deinen KI-Assistenten nach deinem Training",
     intro:
@@ -1309,5 +1320,53 @@ export const emails: Record<string, Words> = {
       "Füge Liftsmith in deinem Assistenten hinzu, melde dich an und tippe auf Erlauben. Einstellungen › Verbundene Apps zeigt jeden Assistenten und wann er zuletzt gelesen hat, und Trennen beendet die Verbindung.",
     ],
     dyk: "Dein Assistent kann dir auch eine Coach-Notiz oder eine Deload-Woche genauer erklären, mit deinen eigenen Zahlen.",
+  },
+  "lock-screen-live": {
+    title: "Dein Training bleibt auf dem Sperrbildschirm",
+    intro:
+      "Die Live-Karte unter Android und die Live Activity auf dem iPhone enden stärker: Training fertig bleibt kurz, Satz eintragen kann ohne App-Öffnen laufen, und der Balken zeigt jede Übung.",
+    points: [
+      "Nach Beenden zeigt die Sperrbildschirm-Karte Training fertig mit Zeit, Sätzen, Volumen und neuen Bestleistungen einige Minuten, dann verschwindet sie. Verwerfen nimmt sie weiterhin sofort weg.",
+      "Auf dem iPhone (iOS 17+) wirken Satz eintragen und +30 s der Live-Activity vor Ort — sie müssen die App nicht mehr öffnen. Bei geschlossener App bleibt der Tipp und wird beim Öffnen eingetragen.",
+      "Unter Android 16 ist der Fortschrittsbalken in ein Segment je Übung geteilt, und die iPhone-Live-Activity ebenso, damit du mit gesperrtem Telefon siehst, wie weit du in jeder Übung bist.",
+      "Dieselben Tasten Satz eintragen und +30 s funktionieren weiter bei geschlossener App, und der Pausenzähler bleibt auf dem Sperrbildschirm.",
+    ],
+    dyk: "Nur-Herzfrequenz-Updates der Live Activity sind getaktet, damit iOS den Rest des Trainingszustands nicht verwirft.",
+  },
+  "watch-celebrate": {
+    title: "Bestleistungen und Training fertig am Handgelenk",
+    intro:
+      "Deine Wear-OS-, Apple-Watch- und Garmin-Apps feiern jetzt die Hebebewegungen, die zählen — ohne einen Extra-Tipp mitten im Satz.",
+    points: [
+      "Trägst du eine neue Bestleistung ein, blinkt sie ein paar Sekunden auf der Uhr mit Vibration am Handgelenk, danach geht die Pause normal weiter.",
+      "Beendest du ein Training, fasst Training fertig Sätze, Minuten und Bestleistungen zusammen, bevor die Uhr wieder ruht.",
+      "Auf Wear OS zeigt eine laufende Aktivität auf dem Zifferblatt den Satz oder die Pausen-Countdown, und eine Komplikation kann dein Wochenziel zeigen.",
+      "Apple Watch bringt Doppeltippen für Satz eintragen oder +30 s, Immer aktiv hält den Satz mit gesenktem Handgelenk lesbar, und die Texte folgen deiner Sprache.",
+      "Garmin zeigt dieselben Momente; dein Handy speichert das Training weiter, also nichts doppelt in Garmin Connect.",
+    ],
+    dyk: "Ein Vibrieren bei Ankunft im Gym wurde erwogen und abgelehnt — die Feier bleibt bei den Sätzen, die du einträgst.",
+  },
+  milestones: {
+    title: "Meilensteine bekommen ihren Moment",
+    intro:
+      "Die großen Marken in deinem Training werden benannt, wenn sie passieren: erstes Training, Scheiben-Clubs, fertige Blöcke und mehr — mit dem, was als Nächstes kommt.",
+    points: [
+      "Dein erstes abgeschlossenes Training und Training 10, 25, 50 und weiter nehmen die Überschrift am Ende der Einheit.",
+      "Eine Scheibe mehr pro Seite oder dein eigenes Körpergewicht auf der Stange wird im Banner beim Loggen und noch einmal unter Fertig genannt.",
+      "Ein abgeschlossener Deload, ein harter Block oder ein Programm bekommt eine Karte, die sagt, was als Nächstes kommt.",
+      "Der schlanke Modus behält diese Karten und nimmt nur die Bewegung heraus. Eine Wiegung, ein Fitnesstest-Bestwert und die Anmeldung sagen auch, was passiert ist.",
+    ],
+    dyk: "Scheiben- und Körpergewichts-Meilensteine bleiben auch bei „Einfach halten“ sichtbar: sie sagen, was du gehoben hast, nicht das Spiel-Chrome.",
+  },
+  "web-desk-pwa": {
+    title: "Mehr in der Desktop-Web-App",
+    intro: "Wenn du mit dem Telefon hebst und am Schreibtisch planst, kann die Web-App jetzt mehr — ohne dich mittendrin zu stören.",
+    points: [
+      "Mit Ctrl oder ⌘K springst du zu jeder Ansicht oder Einstellung, mit ? siehst du die Kürzel. G plus Buchstabe wechselt den Tab.",
+      "In der Pause zeigt der Tab-Titel den Countdown — neben ungelesenen Coach-Nachrichten.",
+      "In Chrome oder Edge öffnet Timer schweben lassen auf der Pausen-Karte ein kleines Fenster obenauf mit Satz eintragen und +30 s.",
+      "Die Installation aus dem Browser zeigt echte Screenshots und holt ein schon offenes Fenster nach vorne.",
+    ],
+    dyk: "Medientasten bleiben bei deiner Musik: Wir haben die Media Session des Browsers nicht übernommen, Spotify & Co. laufen weiter.",
   },
 };

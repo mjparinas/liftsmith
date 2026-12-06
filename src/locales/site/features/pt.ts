@@ -207,12 +207,16 @@ export const pt: FeaturesText = {
     },
     "rest-timer": {
       name: "Timer de descanso na tela de bloqueio",
-      body: "Começa sozinho após cada série e faz a contagem regressiva na tela de bloqueio com a próxima série, as anilhas, a frequência cardíaca e os botões Registrar série e +30 s, que funcionam com o app fechado. Uma vibração leve 10 segundos antes do fim dá tempo de se posicionar, no celular e no relógio.",
-      note: "Android: uma notificação contínua, uma Live Update no Android 16 e a Now Bar da Samsung. iPhone: uma Live Activity na tela de bloqueio e na Dynamic Island. Web: uma notificação enquanto a página está aberta.",
+      body: "Começa sozinho após cada série e faz a contagem regressiva na tela de bloqueio com a próxima série, as anilhas, a frequência cardíaca e os botões Registrar série e +30 s, que funcionam com o app fechado. Concluir deixa um cartão curto de Treino concluído com tempo, séries e volume. Uma vibração leve 10 segundos antes do fim dá tempo de se posicionar, no celular e no relógio.",
+      note: "Android: uma notificação contínua, uma Live Update no Android 16 (progresso em um segmento por exercício) e a Now Bar da Samsung. iPhone: uma Live Activity na tela de bloqueio e na Dynamic Island, com Registrar série no lugar no iOS 17+. Web: uma notificação enquanto a página está aberta.",
     },
     plates: {
       name: "Cálculo de anilhas",
       body: "Mostra quais anilhas vão em cada lado, calculado com as anilhas que a sua academia tem, cada tamanho com sua própria cor.",
+    },
+    bumperPlates: {
+      name: "Anilhas bumper",
+      body: "Diga que a sua academia tem anilhas bumper e as anilhas da barra, do desenho e da figura 3D ficam todas do mesmo tamanho nas cores olímpicas, mais grossas conforme o peso.",
     },
     warmups: {
       name: "Séries de aquecimento",
@@ -328,6 +332,10 @@ export const pt: FeaturesText = {
     anniversary: {
       name: "Seu aniversário de treino",
       body: "Todo ano, no dia do seu primeiro treino, Hoje coloca o primeiro dia ao lado de hoje: treinos, séries, total levantado e o exercício que mais cresceu, com um card para compartilhar. Fica por uma semana.",
+    },
+    milestones: {
+      name: "Os marcos ganham seu momento",
+      body: "Seu primeiro treino, o 10º, o 25º, o 50º e adiante, uma anilha a mais de cada lado, um levantamento do seu próprio peso corporal e um deload, bloco ou programa concluído: cada um é nomeado na hora e no fim do treino, com o que vem a seguir. O modo enxuto mantém os cartões e só tira o movimento.",
     },
     body: {
       name: "Pesagens, gordura corporal e fotos",
@@ -718,8 +726,13 @@ export const pt: FeaturesText = {
     },
     "watch-today": {
       name: "O treino de hoje no seu relógio",
-      body: "Um bloco e uma complicação de mostrador no Wear OS, uma complicação no Apple Watch e um glance no Garmin mostram a indicação de hoje, quanto dura e como está sua prontidão, como “Forçar · 45 min · Prontidão 82”. No Wear OS, Começar no celular abre o treino no seu celular.",
+      body: "Um bloco e uma complicação de mostrador no Wear OS, uma complicação no Apple Watch e um glance no Garmin mostram a indicação de hoje, quanto dura e como está sua prontidão, como “Forçar · 45 min · Prontidão 82”. No Wear OS, Começar no celular abre o treino no seu celular. No Wear OS, uma complicação de progresso de objetivo também pode mostrar a sua meta semanal.",
       note: "O Apple Watch não consegue abrir o app do iPhone, então a complicação abre o app do relógio.",
+    },
+    "watch-celebrate": {
+      name: "Celebrar no pulso",
+      body: "Um novo recorde pessoal aparece por alguns segundos no seu relógio Wear OS, Apple Watch ou Garmin depois da série, com vibração no pulso. Ao terminar, Treino concluído resume séries, tempo e recordes antes de o relógio voltar ao repouso. Nada extra para tocar durante uma série.",
+      note: "Wear OS, Apple Watch e Garmin.",
     },
     "watch-adjust": {
       name: "Mude e avalie uma série no relógio",
@@ -744,11 +757,11 @@ export const pt: FeaturesText = {
     widgets: {
       name: "Widgets na tela inicial",
       body: "Três widgets: Hoje (a decisão do dia, sua meta semanal, uma nota do coach e Iniciar ou Registrar série), Esta semana (dias treinados, sua sequência e o que a mantém) e Recuperação (quais músculos estão prontos para treinar e quando os outros vão estar).",
-      note: "No lugar disso, o app web tem atalhos no ícone da tela inicial.",
+      note: "Os widgets seguem o claro e o escuro no Android; a app web tem atalhos no ícone do ecrã inicial em vez disso.",
     },
     shortcuts: {
       name: "Configurações rápidas, Siri e atalhos",
-      body: "Comece um treino por um bloco das Configurações rápidas no Android ou pela Central de Controle e pela Siri no iPhone.",
+      body: "Começa um treino ou regista uma série a partir das Definições rápidas no Android, da Central de Controlo e da Siri no iPhone, ou com um toque longo no ícone em ambos. O Spotlight no iPhone e o menu do ícone no Android também encontram as tuas rotinas e exercícios recentes.",
     },
     calendar: {
       name: "Calendário",
@@ -859,6 +872,17 @@ export const pt: FeaturesText = {
       body: "No computador, o app web tem barra lateral, páginas largas, atalhos de teclado durante o treino (L registra a série) e um criador de rotinas amplo.",
       note: "App web numa janela larga com mouse; celulares e tablets mantêm o layout de celular.",
     },
+    "desk-keys": {
+      name: "Busca no teclado e timer flutuante",
+      body: "No app web para computador, Ctrl ou ⌘K vai a qualquer tela ou ajuste, ? lista os atalhos e G mais uma letra abre uma aba. No descanso, Timer flutuante abre uma janela sempre por cima com a contagem, Registrar série e +30 s onde o navegador permite. O título da aba também mostra a contagem junto com as mensagens do coach.",
+      note: "App web numa janela larga com mouse. O timer flutuante precisa do Chrome ou Edge.",
+    },
+    "web-install": {
+      name: "Instalação mais completa do app web",
+      body: "Instale o Liftsmith pelo navegador: ícone na tela inicial, folha de instalação com capturas reais e uma janela já aberta que volta para a frente. As notificações de treino usam um distintivo monocromático, e uma visita offline a uma página do site mostra uma página offline pequena em vez do app.",
+      note: "App web e instalação na tela inicial. Os celulares já têm seus próprios ícones e telas de abertura.",
+    },
+
     "lab-rep-count": {
       name: "Contagem de reps pela câmera",
       body: "Apoie o celular e a câmera conta suas reps, com o esqueleto desenhado sobre a imagem. Nada sai do seu celular.",

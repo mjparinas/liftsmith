@@ -4,6 +4,8 @@ import type { Message } from "@/lib/i18n";
 // then its Spanish and French. A missing translation falls back to English.
 
 export const en = {
+  "progress.cal.noneTitle": "A quiet month",
+  "progress.cal.noneBody": "No workouts this month. The ones you finish land here on their day.",
   "progress.title": "Progress",
   "progress.next": "What to do next",
   "progress.level": "Level {level}",
@@ -31,7 +33,6 @@ export const en = {
   "progress.noWorkouts": "No workouts yet",
   "progress.noWorkouts.body": "Finish your first workout and it starts your history.",
   "progress.plan": "Plan today's workout",
-  "progress.cal.none": "No workouts this month.",
   "progress.cal.prSet": "Personal record",
   "progress.cal.legend": "Muscles trained",
   "progress.fam.push": "Push",
@@ -57,11 +58,16 @@ export const en = {
   "progress.bw.log": "Log",
   "progress.thisWeek": "This week",
   "progress.ofGoal": "{n} of {goal}",
+  "progress.bw.saved": "Weigh-in saved: {weight}.",
+  "progress.bw.first": "First weigh-in logged: {weight}.",
+  "progress.bw.firstBody": "Log one a week, at the same time of day, and Progress will show where your weight is heading.",
 } as const;
 
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "progress.cal.noneTitle": "Un mes tranquilo",
+  "progress.cal.noneBody": "Ningún entrenamiento este mes. Los que termines aparecerán aquí en su día.",
   "progress.title": "Progreso",
   "progress.next": "Qué hacer ahora",
   "progress.level": "Nivel {level}",
@@ -90,7 +96,6 @@ export const es: Partial<Record<Key, Message>> = {
   "progress.noWorkouts": "Aún no hay entrenamientos",
   "progress.noWorkouts.body": "Termina tu primer entrenamiento y empezará tu historial.",
   "progress.plan": "Planificar el entrenamiento de hoy",
-  "progress.cal.none": "Ningún entrenamiento este mes.",
   "progress.cal.prSet": "Récord personal",
   "progress.cal.legend": "Músculos trabajados",
   "progress.fam.push": "Empuje",
@@ -116,9 +121,14 @@ export const es: Partial<Record<Key, Message>> = {
   "progress.bw.log": "Registrar",
   "progress.thisWeek": "Esta semana",
   "progress.ofGoal": "{n} de {goal}",
+  "progress.bw.saved": "Pesaje guardado: {weight}.",
+  "progress.bw.first": "Primer pesaje registrado: {weight}.",
+  "progress.bw.firstBody": "Registra uno por semana, a la misma hora del día, y Progreso te mostrará hacia dónde va tu peso.",
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "progress.cal.noneTitle": "Un mois calme",
+  "progress.cal.noneBody": "Aucune séance ce mois-ci. Les séances terminées s’afficheront ici, à leur date.",
   "progress.title": "Progrès",
   "progress.next": "Que faire maintenant",
   "progress.level": "Niveau {level}",
@@ -147,7 +157,6 @@ export const fr: Partial<Record<Key, Message>> = {
   "progress.noWorkouts": "Aucune séance pour l’instant",
   "progress.noWorkouts.body": "Terminez votre première séance pour démarrer votre historique.",
   "progress.plan": "Préparer la séance du jour",
-  "progress.cal.none": "Aucune séance ce mois-ci.",
   "progress.cal.prSet": "Record personnel",
   "progress.cal.legend": "Muscles travaillés",
   "progress.fam.push": "Poussée",
@@ -173,9 +182,14 @@ export const fr: Partial<Record<Key, Message>> = {
   "progress.bw.log": "Enregistrer",
   "progress.thisWeek": "Cette semaine",
   "progress.ofGoal": "{n} sur {goal}",
+  "progress.bw.saved": "Pesée enregistrée : {weight}.",
+  "progress.bw.first": "Première pesée enregistrée : {weight}.",
+  "progress.bw.firstBody": "Enregistrez-en une par semaine, à la même heure, et Progrès montrera où va votre poids.",
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "progress.cal.noneTitle": "Ein ruhiger Monat",
+  "progress.cal.noneBody": "Keine Trainings in diesem Monat. Abgeschlossene Trainings erscheinen hier an ihrem Tag.",
   "progress.title": "Fortschritt",
   "progress.next": "Was du als Nächstes tun solltest",
   "progress.level": "Level {level}",
@@ -204,7 +218,6 @@ export const de: Partial<Record<Key, Message>> = {
   "progress.noWorkouts": "Noch keine Trainings",
   "progress.noWorkouts.body": "Beende dein erstes Training, dann beginnt dein Verlauf.",
   "progress.plan": "Heutiges Training planen",
-  "progress.cal.none": "Keine Trainings in diesem Monat.",
   "progress.cal.prSet": "Persönlicher Rekord",
   "progress.cal.legend": "Trainierte Muskeln",
   "progress.fam.push": "Drücken",
@@ -230,9 +243,14 @@ export const de: Partial<Record<Key, Message>> = {
   "progress.bw.log": "Eintragen",
   "progress.thisWeek": "Diese Woche",
   "progress.ofGoal": "{n} von {goal}",
+  "progress.bw.saved": "Wiegung gespeichert: {weight}.",
+  "progress.bw.first": "Erste Wiegung eingetragen: {weight}.",
+  "progress.bw.firstBody": "Trag jede Woche eine ein, zur gleichen Tageszeit, und Fortschritt zeigt dir, wohin sich dein Gewicht bewegt.",
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "progress.cal.noneTitle": "Un mese tranquillo",
+  "progress.cal.noneBody": "Nessun allenamento questo mese. Quelli completati compaiono qui nel loro giorno.",
   "progress.title": "Progressi",
   "progress.next": "Cosa fare adesso",
   "progress.level": "Livello {level}",
@@ -261,7 +279,6 @@ export const it: Partial<Record<Key, Message>> = {
   "progress.noWorkouts": "Ancora nessun allenamento",
   "progress.noWorkouts.body": "Finisci il tuo primo allenamento e lo storico partirà.",
   "progress.plan": "Pianifica l’allenamento di oggi",
-  "progress.cal.none": "Nessun allenamento questo mese.",
   "progress.cal.prSet": "Record personale",
   "progress.cal.legend": "Muscoli allenati",
   "progress.fam.push": "Spinta",
@@ -287,9 +304,14 @@ export const it: Partial<Record<Key, Message>> = {
   "progress.bw.log": "Registra",
   "progress.thisWeek": "Questa settimana",
   "progress.ofGoal": "{n} su {goal}",
+  "progress.bw.saved": "Pesata salvata: {weight}.",
+  "progress.bw.first": "Prima pesata registrata: {weight}.",
+  "progress.bw.firstBody": "Registrane una a settimana, alla stessa ora, e Progressi ti mostrerà dove sta andando il tuo peso.",
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "progress.cal.noneTitle": "静かな月です",
+  "progress.cal.noneBody": "今月のワークアウトはありません。完了したワークアウトはその日の欄に表示されます。",
   "progress.title": "進捗",
   "progress.next": "次にやること",
   "progress.level": "レベル{level}",
@@ -317,7 +339,6 @@ export const ja: Partial<Record<Key, Message>> = {
   "progress.noWorkouts": "まだワークアウトがありません",
   "progress.noWorkouts.body": "最初のワークアウトを終えると履歴が始まります。",
   "progress.plan": "今日のワークアウトを組む",
-  "progress.cal.none": "今月のワークアウトはありません。",
   "progress.cal.prSet": "自己ベスト",
   "progress.cal.legend": "鍛えた部位",
   "progress.fam.push": "プッシュ",
@@ -343,9 +364,14 @@ export const ja: Partial<Record<Key, Message>> = {
   "progress.bw.log": "記録",
   "progress.thisWeek": "今週",
   "progress.ofGoal": "{goal}回中{n}回",
+  "progress.bw.saved": "体重を記録しました：{weight}。",
+  "progress.bw.first": "初めての体重記録：{weight}。",
+  "progress.bw.firstBody": "週に1回、同じ時間帯に記録すると、「進捗」で体重の傾向がわかります。",
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "progress.cal.noneTitle": "Um mês tranquilo",
+  "progress.cal.noneBody": "Nenhum treino neste mês. Os treinos concluídos aparecem aqui, no dia em que foram feitos.",
   "progress.title": "Progresso",
   "progress.next": "O que fazer agora",
   "progress.level": "Nível {level}",
@@ -379,7 +405,6 @@ export const pt: Partial<Record<Key, Message>> = {
   "progress.noWorkouts": "Nenhum treino ainda",
   "progress.noWorkouts.body": "Termine seu primeiro treino e ele começa seu histórico.",
   "progress.plan": "Planejar o treino de hoje",
-  "progress.cal.none": "Nenhum treino neste mês.",
   "progress.cal.prSet": "Recorde pessoal",
   "progress.cal.legend": "Músculos treinados",
   "progress.fam.push": "Empurrar",
@@ -408,9 +433,14 @@ export const pt: Partial<Record<Key, Message>> = {
   "progress.bw.log": "Registrar",
   "progress.thisWeek": "Esta semana",
   "progress.ofGoal": "{n} de {goal}",
+  "progress.bw.saved": "Pesagem salva: {weight}.",
+  "progress.bw.first": "Primeira pesagem registrada: {weight}.",
+  "progress.bw.firstBody": "Registre uma por semana, no mesmo horário, e o Progresso vai mostrar para onde seu peso está indo.",
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "progress.cal.noneTitle": "조용한 달이에요",
+  "progress.cal.noneBody": "이번 달에는 운동이 없어요. 완료한 운동은 해당 날짜에 표시돼요.",
   "progress.title": "진행",
   "progress.next": "다음에 할 일",
   "progress.level": "레벨 {level}",
@@ -442,7 +472,6 @@ export const ko: Partial<Record<Key, Message>> = {
   "progress.noWorkouts": "아직 운동이 없어요",
   "progress.noWorkouts.body": "첫 운동을 마치면 기록이 시작돼요.",
   "progress.plan": "오늘의 운동 계획하기",
-  "progress.cal.none": "이번 달에는 운동이 없어요.",
   "progress.cal.prSet": "개인 최고 기록",
   "progress.cal.legend": "훈련한 근육",
   "progress.fam.push": "밀기",
@@ -470,9 +499,14 @@ export const ko: Partial<Record<Key, Message>> = {
   "progress.bw.log": "기록",
   "progress.thisWeek": "이번 주",
   "progress.ofGoal": "{goal} 중 {n}",
+  "progress.bw.saved": "체중을 기록했어요: {weight}.",
+  "progress.bw.first": "첫 체중 기록: {weight}.",
+  "progress.bw.firstBody": "매주 한 번, 같은 시간대에 기록하면 진행 상황에서 체중의 흐름을 볼 수 있어요.",
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "progress.cal.noneTitle": "Sakin bir ay",
+  "progress.cal.noneBody": "Bu ay antrenman yok. Bitirdiğin antrenmanlar burada, yapıldıkları günde görünür.",
   "progress.title": "İlerleme",
   "progress.next": "Sırada ne yapmalı",
   "progress.level": "Seviye {level}",
@@ -506,7 +540,6 @@ export const tr: Partial<Record<Key, Message>> = {
   "progress.noWorkouts": "Henüz antrenman yok",
   "progress.noWorkouts.body": "İlk antrenmanını bitir, geçmişin başlasın.",
   "progress.plan": "Bugünün antrenmanını planla",
-  "progress.cal.none": "Bu ay antrenman yok.",
   "progress.cal.prSet": "Kişisel rekor",
   "progress.cal.legend": "Çalışılan kaslar",
   "progress.fam.push": "İtiş",
@@ -535,9 +568,14 @@ export const tr: Partial<Record<Key, Message>> = {
   "progress.bw.log": "Kaydet",
   "progress.thisWeek": "Bu hafta",
   "progress.ofGoal": "{goal} hedefin {n}",
+  "progress.bw.saved": "Tartı kaydedildi: {weight}.",
+  "progress.bw.first": "İlk tartı kaydedildi: {weight}.",
+  "progress.bw.firstBody": "Haftada bir, günün aynı saatinde kaydet; İlerleme kilonun nereye gittiğini gösterir.",
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "progress.cal.noneTitle": "Spokojny miesiąc",
+  "progress.cal.noneBody": "Brak treningów w tym miesiącu. Ukończone treningi pojawią się tutaj w swoim dniu.",
   "progress.title": "Postępy",
   "progress.next": "Co dalej",
   "progress.level": "Poziom {level}",
@@ -576,7 +614,6 @@ export const pl: Partial<Record<Key, Message>> = {
   "progress.noWorkouts": "Brak treningów",
   "progress.noWorkouts.body": "Ukończ pierwszy trening, a zacznie się twoja historia.",
   "progress.plan": "Zaplanuj dzisiejszy trening",
-  "progress.cal.none": "Brak treningów w tym miesiącu.",
   "progress.cal.prSet": "Rekord życiowy",
   "progress.cal.legend": "Trenowane mięśnie",
   "progress.fam.push": "Push",
@@ -607,4 +644,7 @@ export const pl: Partial<Record<Key, Message>> = {
   "progress.bw.log": "Zapisz",
   "progress.thisWeek": "Ten tydzień",
   "progress.ofGoal": "{n} z {goal}",
+  "progress.bw.saved": "Ważenie zapisane: {weight}.",
+  "progress.bw.first": "Pierwsze ważenie zapisane: {weight}.",
+  "progress.bw.firstBody": "Zapisuj jedno w tygodniu, o tej samej porze dnia, a Postępy pokażą, dokąd zmierza twoja waga.",
 };

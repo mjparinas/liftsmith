@@ -2,7 +2,13 @@
 <!-- One column, centred, with room for a round screen's edge. Buttons are at least 52 dp tall (Wear's minimum is 48) and grow with the watch's font size. -->
 <!-- WO-V8: show the scrollbar when the user scrolls (Play Wear quality). fadeScrollbars=false keeps it
      visible while content can scroll, which picky reviewers expect; never set scrollbars to none. -->
-<com.getliftsmith.app.wear.WorkoutScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg">
+
+<com.getliftsmith.app.wear.WorkoutScrollView
     android:id="@+id/scroll"
     android:focusable="true"
     android:focusableInTouchMode="true"
@@ -360,3 +366,47 @@
             android:visibility="gone" />
     </LinearLayout>
 </com.getliftsmith.app.wear.WorkoutScrollView>
+
+    <!-- Personal best or "Workout done": words from the phone; no extra tap. -->
+    <LinearLayout
+        android:id="@+id/celebrate"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/bg"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingStart="22dp"
+        android:paddingEnd="22dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/celebrate_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:maxLines="2"
+            android:textColor="@color/accent"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/celebrate_line1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:maxLines="2"
+            android:textColor="@color/ink"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/celebrate_line2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:maxLines="2"
+            android:textColor="@color/dim"
+            android:textSize="12sp" />
+    </LinearLayout>
+</FrameLayout>

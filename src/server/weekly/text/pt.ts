@@ -457,7 +457,7 @@ export const emails: Record<string, Words> = {
     intro: "Pequenas coisas que fazem o app parecer seu.",
     points: [
       "Escolha um idioma diferente do celular: são dez.",
-      "Quilos ou libras, e cada academia pode usar a sua unidade para as anilhas.",
+      "Quilos ou libras em cada academia, e anilhas bumper se ela tiver: todas as anilhas grandes ficam do mesmo tamanho.",
       "A frase do dia em Hoje pode ser desativada.",
       "Refaça a configuração em Ajustes se seu objetivo, sua experiência ou sua academia mudaram.",
       "A variedade de exercícios define com que frequência o plano muda os exercícios.",
@@ -1295,6 +1295,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "O vitalício não inclui Coach nem Coach Plus. Esses continuam assinaturas mensais ou anuais.",
   },
+  "native-phone-polish": {
+    title: "O teu telefone, um pouco mais teu",
+    intro: "Alguns toques nativos para o Liftsmith se sentir em casa no Android e no iPhone.",
+    points: [
+      "Recordes, subir de nível, terminar um treino e abrir uma caixa têm cada um a sua vibração de celebração.",
+      "No iPhone, o Spotlight encontra as tuas rotinas e exercícios recentes; no Android ficam no menu de pressão longa.",
+      "Os widgets seguem o claro e o escuro, e o mosaico das Definições rápidas mostra Começar treino ou Registrar série.",
+      "Mantém premido o ícone do iPhone para Começar, Registrar série e +30 s — os mesmos atalhos do Android.",
+    ],
+    dyk: "O splash do Android é a marca em azul-marinho, e um deslize para trás a partir de Hoje deixa ver o ecrã inicial.",
+  },
   "ai-assistant": {
     title: "Pergunte ao seu assistente de IA sobre seu treino",
     intro:
@@ -1306,5 +1317,53 @@ export const emails: Record<string, Words> = {
       "Adicione o Liftsmith no seu assistente, entre na conta e toque em Permitir. Ajustes › Apps conectados lista cada assistente e quando ele leu pela última vez, e Desconectar encerra a conexão.",
     ],
     dyk: "Seu assistente também pode explicar melhor uma nota do coach ou uma semana de deload, com os seus próprios números.",
+  },
+  "lock-screen-live": {
+    title: "Seu treino fica na tela de bloqueio",
+    intro:
+      "O cartão ao vivo no Android e a Live Activity no iPhone terminam melhor: Treino concluído fica um momento, Registrar série pode agir sem abrir o app, e a barra mostra cada exercício.",
+    points: [
+      "Depois de Concluir, o cartão da tela de bloqueio mostra Treino concluído com tempo, séries, volume e novos recordes por alguns minutos e depois some. Descartar ainda tira na hora.",
+      "No iPhone (iOS 17+), Registrar série e +30 s da Live Activity atuam no lugar — não precisam mais abrir o app. Com o app fechado, o toque fica guardado e é registrado ao voltar.",
+      "No Android 16 a barra é dividida em um segmento por exercício, e a Live Activity do iPhone também, para ver até onde você está em cada levantamento com o telefone bloqueado.",
+      "Os mesmos botões Registrar série e +30 s ainda funcionam com o app fechado, e a contagem do descanso continua na tela de bloqueio.",
+    ],
+    dyk: "Atualizações só de frequência cardíaca da Live Activity são espaçadas para o iOS não perder o resto do estado do treino.",
+  },
+  "watch-celebrate": {
+    title: "Recordes pessoais e Treino concluído no pulso",
+    intro:
+      "Seus apps no Wear OS, Apple Watch e Garmin agora celebram os levantamentos que importam, sem pedir um toque extra durante uma série.",
+    points: [
+      "Registre um novo recorde pessoal e o relógio mostra por alguns segundos com vibração no pulso; o descanso segue como de costume.",
+      "Ao terminar, Treino concluído resume séries, minutos e recordes antes do relógio voltar ao repouso.",
+      "No Wear OS, uma atividade em curso no mostrador mostra a série ou a contagem do descanso, e uma complicação pode mostrar o objetivo semanal.",
+      "Apple Watch traz Toque duplo para Registrar série ou +30 s, Sempre ligado mantém a série legível com o pulso baixo, e os textos seguem o seu idioma.",
+      "Garmin mostra os mesmos momentos; o telefone continua a guardar o treino, sem duplicar no Garmin Connect.",
+    ],
+    dyk: "Uma vibração ao chegar à academia foi considerada e recusada: a celebração fica nas séries que você registra.",
+  },
+  milestones: {
+    title: "Os marcos ganham seu momento",
+    intro:
+      "As grandes marcas do seu treino são nomeadas quando acontecem: primeiro treino, clubes de anilhas, blocos concluídos e mais — com o que vem a seguir.",
+    points: [
+      "Seu primeiro treino concluído e os treinos 10, 25, 50 e adiante levam o título no fim da sessão.",
+      "Uma anilha a mais de cada lado, ou um levantamento do seu próprio peso corporal, é nomeado no banner ao registrar a série e de novo em Concluído.",
+      "Terminar uma semana de deload, um bloco duro ou um programa traz um cartão que diz o que vem a seguir.",
+      "O modo enxuto mantém esses cartões e só tira o movimento. Uma pesagem, um recorde de teste de aptidão e o login também dizem o que aconteceu.",
+    ],
+    dyk: "Marcos de anilhas e de peso corporal aparecem mesmo com Manter simples ligado: dizem o que você levantou, não o visual do jogo.",
+  },
+  "web-desk-pwa": {
+    title: "Mais no app web para computador",
+    intro: "Se você treina com o celular e planeja na mesa, o app web agora faz mais sem atrapalhar no meio da série.",
+    points: [
+      "Pressione Ctrl ou ⌘K para ir a qualquer tela ou ajuste, ou ? para ver os atalhos. G mais uma letra abre uma aba.",
+      "Enquanto descansa, o título da aba mostra a contagem — ao lado das mensagens do coach não lidas.",
+      "No Chrome ou Edge, Timer flutuante no cartão de descanso abre uma janela pequena sempre por cima com Registrar série e +30 s.",
+      "Instalar pelo navegador mostra capturas reais e traz para a frente uma janela já aberta.",
+    ],
+    dyk: "As teclas de mídia continuam da sua música: não tomamos a Media Session do navegador, então Spotify e o resto seguem funcionando.",
   },
 };

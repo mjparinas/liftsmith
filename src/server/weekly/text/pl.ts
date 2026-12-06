@@ -455,7 +455,7 @@ export const emails: Record<string, Words> = {
     intro: "Drobiazgi, dzięki którym aplikacja jest naprawdę twoja.",
     points: [
       "Wybierz inny język niż w telefonie: jest ich dziesięć.",
-      "Kilogramy lub funty, a każda siłownia może mieć własne jednostki dla swoich talerzy.",
+      "Kilogramy lub funty dla każdej siłowni i talerze bumperowe, jeśli je ma: wtedy wszystkie duże talerze mają tę samą wielkość.",
       "Codzienny cytat na ekranie Dziś można wyłączyć.",
       "Uruchom konfigurację ponownie z Ustawień, jeśli zmienił się twój cel, doświadczenie lub siłownia.",
       "Różnorodność ćwiczeń określa, jak często plan zmienia ćwiczenia.",
@@ -1292,6 +1292,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Dożywotni nie obejmuje Coach ani Coach Plus. Te zostają subskrypcjami miesięcznymi lub rocznymi.",
   },
+  "native-phone-polish": {
+    title: "Twój telefon, trochę bardziej Twój",
+    intro: "Kilka natywnych detali, dzięki którym Liftsmith czuje się jak u siebie na Androidzie i iPhonie.",
+    points: [
+      "Rekordy, awanse poziomu, koniec treningu i otwarcie skrzynki mają każde własną wibrację świętowania.",
+      "Na iPhonie Spotlight znajduje rutyny i ostatnie ćwiczenia; na Androidzie są w menu długiego naciśnięcia.",
+      "Widżety idą za jasnym i ciemnym trybem, a kafelek Szybkich ustawień pokazuje Rozpocznij trening lub Zapisz serię.",
+      "Przytrzymaj ikonę iPhone’a, by dostać Rozpocznij, Zapisz serię i +30 s — te same skróty co na Androidzie.",
+    ],
+    dyk: "Splash Androida to znak na granacie, a przeciągnięcie wstecz z Dziś pokazuje podgląd ekranu głównego.",
+  },
   "ai-assistant": {
     title: "Pytaj swojego asystenta AI o trening",
     intro: "Połącz własnego asystenta AI z kontem Liftsmith, a odpowie na pytania o twoje treningi tymi samymi liczbami co aplikacja.",
@@ -1302,5 +1313,53 @@ export const emails: Record<string, Words> = {
       "Dodaj Liftsmith w swoim asystencie, zaloguj się i stuknij Zezwól. Ustawienia › Połączone aplikacje pokazują każdego asystenta i kiedy ostatnio czytał, a Odłącz kończy połączenie.",
     ],
     dyk: "Asystent może też dokładniej wyjaśnić notatkę trenera albo tydzień deloadu, na twoich własnych liczbach.",
+  },
+  "lock-screen-live": {
+    title: "Twój trening zostaje na ekranie blokady",
+    intro:
+      "Karta na żywo Androida i Live Activity iPhone’a kończą się lepiej: Trening gotowy zostaje chwilę, Zapisz serię może działać bez otwierania aplikacji, a pasek pokazuje każde ćwiczenie.",
+    points: [
+      "Po Zakończ karta na ekranie blokady pokazuje Trening gotowy z czasem, seriami, objętością i nowymi rekordami przez kilka minut, potem znika. Odrzuć nadal zdejmuje ją od razu.",
+      "Na iPhonie (iOS 17+) Zapisz serię i +30 s z Live Activity działają na miejscu — nie muszą już otwierać aplikacji. Przy zamkniętej aplikacji stuknięcie zostaje i zapisuje się po powrocie.",
+      "Na Androidzie 16 pasek jest podzielony na jeden segment na ćwiczenie, a Live Activity iPhone’a też, więc widać, jak daleko jesteś w każdym ruchu przy zablokowanym telefonie.",
+      "Te same przyciski Zapisz serię i +30 s nadal działają przy zamkniętej aplikacji, a odliczanie przerwy zostaje na ekranie blokady.",
+    ],
+    dyk: "Aktualizacje tylko tętna Live Activity są rozłożone w czasie, żeby iOS nie odrzucał reszty stanu treningu.",
+  },
+  "watch-celebrate": {
+    title: "Rekordy osobiste i Trening zakończony na nadgarstku",
+    intro:
+      "Twoje aplikacje na Wear OS, Apple Watch i Garmin świętują teraz ciężary, które się liczą — bez dodatkowego stuknięcia w trakcie serii.",
+    points: [
+      "Zapisz nowy rekord osobisty, a zegarek miga go kilka sekund z wibracją na nadgarstku, potem przerwa toczy się jak zwykle.",
+      "Po zakończeniu Trening zakończony podsumowuje serie, minuty i rekordy, zanim zegarek wróci do spoczynku.",
+      "Na Wear OS trwająca aktywność na tarczy pokazuje serię lub odliczanie przerwy, a komplikacja może pokazać cel tygodniowy.",
+      "Apple Watch dodaje Podwójne stuknięcie, aby zapisać serię lub +30 s, Zawsze włączony zostawia serię czytelną z opuszczonym nadgarstkiem, a teksty są w twoim języku.",
+      "Garmin pokazuje te same chwile; telefon dalej zapisuje trening, więc nic nie trafia podwójnie do Garmin Connect.",
+    ],
+    dyk: "Wibracja po przybyciu na siłownię była rozważana i odrzucona — świętowanie zostaje przy seriach, które zapisujesz.",
+  },
+  milestones: {
+    title: "Kamienie milowe mają swoją chwilę",
+    intro:
+      "Wielkie znaki w twoim treningu są nazywane, gdy się zdarzą: pierwszy trening, kluby talerzy, skończone bloki i więcej — z tym, co dalej.",
+    points: [
+      "Twój pierwszy ukończony trening oraz treningi 10, 25, 50 i kolejne biorą nagłówek na koniec sesji.",
+      "Jeden talerz więcej na stronę albo ciężar równy masie twojego ciała jest nazwany na banerze przy zapisie serii i znowu na Gotowe.",
+      "Ukończenie tygodnia deloadu, twardego bloku lub programu daje kartę, która mówi, co dalej.",
+      "Tryb oszczędny zostawia te karty i wyłącza tylko ruch. Ważenie, rekord testu sprawności i logowanie też mówią, co się stało.",
+    ],
+    dyk: "Kamienie milowe talerzy i masy ciała widać także przy „Uprość”: mówią, co podniosłeś, a nie ozdoby gry.",
+  },
+  "web-desk-pwa": {
+    title: "Więcej w aplikacji webowej na komputer",
+    intro: "Jeśli ćwiczysz z telefonem i planujesz przy biurku, aplikacja webowa robi teraz więcej, nie przeszkadzając w serii.",
+    points: [
+      "Naciśnij Ctrl lub ⌘K, by otworzyć ekran lub ustawienie, albo ?, by zobaczyć skróty. G i litera otwierają zakładkę.",
+      "Podczas przerwy tytuł karty pokazuje odliczanie — obok nieprzeczytanych wiadomości trenera.",
+      "W Chrome lub Edge Pływający minutnik na karcie przerwy otwiera małe okno na wierzchu z Zapisz serię i +30 s.",
+      "Instalacja z przeglądarki pokazuje prawdziwe zrzuty i przywraca już otwarte okno.",
+    ],
+    dyk: "Klawisze multimediów zostają przy muzyce: nie przejęliśmy Media Session przeglądarki, więc Spotify i reszta działają dalej.",
   },
 };

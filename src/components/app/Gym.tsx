@@ -13,7 +13,7 @@ import { encodeGym, gymCodeFromLink, gymUrl, kitOf } from "@/lib/gymShare";
 import { t } from "@/lib/i18n";
 import { withInvite } from "@/lib/inviteLink";
 import { haptic } from "@/lib/juice";
-import { loadBar, plateStyle } from "@/lib/plates";
+import { loadBar, plateStyle, withBumpers } from "@/lib/plates";
 import { copyText, shareUrl } from "@/lib/shareLinks";
 import { useApp } from "@/lib/store";
 import { EQUIPMENT_GROUPS, EQUIPMENT_LABEL, type Gym as GymT } from "@/lib/types";
@@ -25,7 +25,7 @@ import { GymWeights } from "./GymWeights";
 import { NearbyGyms } from "./NearbyGyms";
 import { PlateBar } from "./Plates";
 import { go, goBack } from "./router";
-import { Bump, BumpField, Button, Chip, ScreenHeader, Section, Sheet, SwitchRow } from "./ui";
+import { Bump, BumpField, Button, Chip, InlineSwitch, ScreenHeader, Section, Sheet, SwitchRow } from "./ui";
 import { useShareInvite } from "./useShareInvite";
 
 export function Gym() {
@@ -127,7 +127,7 @@ export function Gym() {
         <div className="card p-4">
           <ul className="space-y-2">
             {gym.plates.map((p, i) => {
-              const st = plateStyle(p.weight, gym.unit);
+              const st = plateStyle(p.weight, gym.unit, gym.bumper);
               return (
                 <li key={p.weight} className="flex items-center gap-3">
                   <span
@@ -162,6 +162,16 @@ export function Gym() {
               );
             })}
           </ul>
+          <InlineSwitch
+            className="mt-4 border-t border-line pt-4"
+            label={t("gym.bumper")}
+            hint={t("gym.bumper.hint")}
+            on={!!gym.bumper}
+            onChange={(v) => {
+              update({ bumper: v });
+              track("feature", { name: "gym_bumper", detail: v ? "on" : "off" });
+            }}
+          />
           <div className="mt-4 border-t border-line pt-4">
             <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-sm">
               <span className="text-muted">{t("gym.try")}</span>
@@ -175,7 +185,11 @@ export function Gym() {
                 className="w-44 max-w-full"
               />
             </div>
-            <PlateBar loading={loadBar(testKg, gym.bars[0]?.weight ?? 20, gym.plates)} bar={gym.bars[0]?.weight ?? 20} unit={gym.unit} />
+            <PlateBar
+              loading={withBumpers(loadBar(testKg, gym.bars[0]?.weight ?? 20, gym.plates), gym.bumper)}
+              bar={gym.bars[0]?.weight ?? 20}
+              unit={gym.unit}
+            />
           </div>
         </div>
       </Section>
