@@ -810,6 +810,17 @@ export const de: FeaturesText = {
       body: "Am Computer hat die Web-App eine Seitenleiste, breite Seiten, Tastenkürzel während des Trainings (L trägt den Satz ein) und einen breiten Routinen-Editor.",
       note: "Web-App in einem breiten Fenster mit Maus; Handys und Tablets behalten die Handy-Ansicht.",
     },
+    "desk-keys": {
+      name: "Tastatursuche und schwebender Pausentimer",
+      body: "In der Desktop-Web-App öffnet Ctrl oder ⌘K jede Ansicht oder Einstellung, ? listet die Kürzel, und G plus ein Buchstabe wechselt den Tab. In der Pause öffnet Timer schweben lassen ein kleines Fenster obenauf mit Countdown, Satz eintragen und +30 s, wo der Browser es kann. Der Tab-Titel zeigt den Countdown neben ungelesenen Coach-Nachrichten.",
+      note: "Web-App in einem breiten Fenster mit Maus. Der schwebende Timer braucht Chrome oder Edge.",
+    },
+    "web-install": {
+      name: "Reichere Installation der Web-App",
+      body: "Installiere Liftsmith aus dem Browser: Home-Bildschirm-Icon, Installationsblatt mit echten Screenshots und ein bereits offenes Fenster, das wieder nach vorne kommt. Workout-Benachrichtigungen nutzen ein monochromes Badge, und ein Offline-Besuch einer Website-Seite zeigt eine kleine Offline-Seite statt der App.",
+      note: "Web-App und Home-Bildschirm-Installation. Telefone haben bereits eigene Icons und Splash-Screens.",
+    },
+
     "lab-rep-count": {
       name: "Wiederholungen per Kamera zählen",
       body: "Stell dein Handy auf, und die Kamera zählt deine Wiederholungen, mit dem Skelett über dem Bild. Nichts verlässt dein Handy.",

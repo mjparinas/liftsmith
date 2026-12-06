@@ -1346,4 +1346,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Scheiben- und Körpergewichts-Meilensteine bleiben auch bei „Einfach halten“ sichtbar: sie sagen, was du gehoben hast, nicht das Spiel-Chrome.",
   },
+  "web-desk-pwa": {
+    title: "Mehr in der Desktop-Web-App",
+    intro: "Wenn du mit dem Telefon hebst und am Schreibtisch planst, kann die Web-App jetzt mehr — ohne dich mittendrin zu stören.",
+    points: [
+      "Mit Ctrl oder ⌘K springst du zu jeder Ansicht oder Einstellung, mit ? siehst du die Kürzel. G plus Buchstabe wechselt den Tab.",
+      "In der Pause zeigt der Tab-Titel den Countdown — neben ungelesenen Coach-Nachrichten.",
+      "In Chrome oder Edge öffnet Timer schweben lassen auf der Pausen-Karte ein kleines Fenster obenauf mit Satz eintragen und +30 s.",
+      "Die Installation aus dem Browser zeigt echte Screenshots und holt ein schon offenes Fenster nach vorne.",
+    ],
+    dyk: "Medientasten bleiben bei deiner Musik: Wir haben die Media Session des Browsers nicht übernommen, Spotify & Co. laufen weiter.",
+  },
 };

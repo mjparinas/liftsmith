@@ -46,6 +46,7 @@ import { activeSkin } from "@/lib/skins";
 import { refreshSocial, socialOn } from "@/lib/social";
 import { startLive } from "@/lib/socialLive";
 import { useApp } from "@/lib/store";
+import { swOpenHash } from "@/lib/swOpen";
 import { startSync, useSync } from "@/lib/sync";
 import { activeTheme, applyTheme, unlockFrom } from "@/lib/themes";
 import { coachWaiting, forgetNotes, refreshCoachNotes, useCoachNotes } from "@/lib/trainer";
@@ -62,6 +63,7 @@ import { CheckinToasts } from "./CheckinToasts";
 import { CoachProgramScreen } from "./CoachProgram";
 import { Community } from "./Community";
 import { Connections } from "./Connections";
+import { DeskKeys, DeskSearchButton } from "./DeskKeys";
 import { Done } from "./Done";
 import { ExerciseLibrary } from "./ExerciseLibrary";
 import { ExercisePage } from "./ExercisePage";
@@ -380,6 +382,18 @@ export function App() {
       stop();
     };
   }, [ready]);
+  // In a browser, a tap on the workout notification with the app already open: the service worker brings this window
+  // to the front and names the screen (public/sw.js), which opens here like an App Link, without loading the page again.
+  useEffect(() => {
+    if (!ready || !("serviceWorker" in navigator)) return;
+    const sw = navigator.serviceWorker;
+    const on = (e: MessageEvent) => {
+      const hash = swOpenHash(e.data, location.origin);
+      if (hash && location.hash !== hash) location.hash = hash;
+    };
+    sw.addEventListener("message", on);
+    return () => sw.removeEventListener("message", on);
+  }, [ready]);
   // Reminders: rescheduled from the latest data on open, on return to the foreground, and whenever
   // the workouts or the profile change (reminders.ts). A tap on one opens the screen it points to.
   useEffect(() => {
@@ -615,6 +629,8 @@ export function App() {
       {sidebar ? <Sidebar route={route} /> : showNav && <TabBar route={route} />}
       {/* Coach chat's dock, bottom right on the desktop layout (ChatDock.tsx); not over a workout or Coaching's own chat. */}
       {sidebar && <ChatDock hidden={route === "trainer" && (arg === "messages" || !!arg?.startsWith("m."))} />}
+      {/* The desktop web app's keyboard: search, the shortcuts list and G then a letter (DeskKeys.tsx). */}
+      <DeskKeys />
       <Toaster />
     </>
   );
@@ -760,6 +776,7 @@ function Sidebar({ route }: { route: Route }) {
         <LogoEgg size={32} />
         {BRAND.name}
       </div>
+      <DeskSearchButton />
       <ul className="flex flex-col gap-1">
         {tabs.map((tab) => (
           <SideItem

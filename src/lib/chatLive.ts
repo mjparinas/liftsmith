@@ -14,6 +14,7 @@ import { create } from "zustand";
 import type { Status } from "./coachStatus";
 import { sound } from "./juice";
 import { liveRead } from "./liveRead";
+import { setTitlePart } from "./tabTitle";
 import { loadLive, saveStatus, type Live, type Message } from "./trainer";
 import { isVisible, onVisibility } from "./visibility";
 
@@ -46,12 +47,6 @@ export function resetChime(at = 0) {
 
 /** Unread messages across everyone. */
 export const unreadTotal = (live: Live | null) => (live?.people ?? []).reduce((n, p) => n + p.unread, 0);
-
-/** The tab's title with the unread count in front, "(2) Liftsmith", or the plain title when there's none. */
-export function titleWith(title: string, unread: number): string {
-  const plain = title.replace(/^\(\d+\+?\) /, "");
-  return unread > 0 ? `(${unread > 99 ? "99+" : unread}) ${plain}` : plain;
-}
 
 let seenOnce = false;
 
@@ -99,15 +94,14 @@ export function useLivePoll(me: string | null, on = true, background = false): v
   }, [me, on, background]);
 }
 
-/** Keeps the browser tab's title showing the unread count while the dock is on screen. */
+/** Keeps the browser tab's title showing the unread count while the dock is on screen (tabTitle.ts shares the title
+ *  with the rest countdown). */
 export function useUnreadTitle(on: boolean): void {
   const unread = useLive((s) => unreadTotal(s.live));
   useEffect(() => {
-    if (!on || typeof document === "undefined") return;
-    document.title = titleWith(document.title, unread);
-    return () => {
-      document.title = titleWith(document.title, 0);
-    };
+    if (!on) return;
+    setTitlePart({ unread });
+    return () => setTitlePart({ unread: 0 });
   }, [on, unread]);
 }
 
