@@ -8,10 +8,12 @@ name: CI
 # platform; Gradle uses its build cache; the iOS build compiles for one simulator architecture and doesn't wait
 # for the web build. 2026-11-16: the unit tests run as two shards with their coverage merged, and the accessibility
 # and card-gap checks as four browser jobs instead of one, which took a run from about 9.5 to about 6 minutes.
+# 2026-12-05: a push to main does not run this workflow (Release does), the staging-into-main promotion pull
+# request skips the suite, and a version bump no longer counts as a native change.
 
 on:
   push:
-    branches: [main, staging]
+    branches: [staging]
   pull_request:
 
 concurrency:
@@ -25,17 +27,22 @@ env:
   NEXT_TELEMETRY_DISABLED: 1
 
 jobs:
-  # What this run has to do (Melvin asked, 2026-11-10: "find other ways to reduce CI runs"). Three answers:
+  # What this run has to do (Melvin asked, 2026-11-10: "find other ways to reduce CI runs"). Four answers:
   #  1. Nothing, when this exact tree already passed. "CI passed" records the tree it tested as a commit status
   #     ("CI passed tree") on the commit it ran for, so the staging push after a squash merge (when staging didn't
-  #     move meanwhile), the nightly promotion pull request, the push to main and the merge back into staging are
-  #     all recognised as already tested and finish in seconds.
-  #  2. Only the gate, when every changed file is Markdown (docs, AGENTS.md, READMEs), whatever the commit before did
+  #     move meanwhile) and the merge of main back into staging are recognised as already tested and finish in seconds.
+  #  2. Nothing, on the promotion pull request (base main, head staging), and this workflow does not run at all on a
+  #     push to main (2026-12-05). Staging's run is the gate and Release builds the store binaries. Those three used
+  #     to start in the same minute, before any of them had recorded the tree, and each ran the full suite. This skip
+  #     does not record the tree: if main had a commit staging lacked, the merge back into staging is the run that
+  #     tests that new tree. A pull request straight to main (a hotfix) still runs the suite.
+  #  3. Only the gate, when every changed file is Markdown (docs, AGENTS.md, READMEs), whatever the commit before did
   #     (Melvin, 2026-11-17: "we only made md changes, dont run ci if that is the case"): Markdown can't break the
   #     build, and the base branch's own run reports its own failures. docs/PLAY_LISTING.md,
   #     docs/PLAY_LISTING_TRANSLATIONS.md, docs/PLAY_PROMOTIONS.md and docs/APP_STORE_LISTING.md are exceptions: unit tests read them. Locale text (src/locales/) is not "copy" here:
   #     it is app code, the tests check every key in every language, and longer text can break layouts.
-  #  3. The web jobs, plus both native builds when native code, Capacitor or dependencies changed.
+  #  4. The web jobs, plus both native builds when native code, Capacitor or dependencies changed. A version bump
+  #     (package.json, the lockfile's own version, and MARKETING_VERSION) does not count: Release applies it.
   # On a pull request the checkout is GitHub's merge commit: HEAD^1 is the base branch tip and HEAD^2 the pull
   # request's head. On a push the diff is against the branch's previous tip.
   changes:
@@ -50,6 +57,8 @@ jobs:
       web: ${{ steps.diff.outputs.web }}
       native: ${{ steps.diff.outputs.native }}
       tree: ${{ steps.diff.outputs.tree }}
+      # false only for the promotion pull request, which skips without claiming its tree was tested.
+      stamp: ${{ steps.diff.outputs.stamp }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -60,6 +69,8 @@ jobs:
           REPO: ${{ github.repository }}
           EVENT: ${{ github.event_name }}
           BEFORE: ${{ github.event.before }}
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_REF: ${{ github.head_ref }}
         run: |
           tree=$(git rev-parse 'HEAD^{tree}')
           echo "tree=$tree" >> "$GITHUB_OUTPUT"
@@ -86,7 +97,15 @@ jobs:
             fi
           done
 
-          # 2 and 3. What changed since the base.
+          # 2. Promotion of staging into main. Staging's run is the gate. Don't stamp this merge's tree.
+          if [ "$EVENT" = pull_request ] && [ "$BASE_REF" = main ] && [ "$HEAD_REF" = staging ]; then
+            echo "web=false" >> "$GITHUB_OUTPUT"; echo "native=false" >> "$GITHUB_OUTPUT"
+            echo "stamp=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::This promotes staging into main. CI already ran there, so this pull request skips the suite."
+            exit 0
+          fi
+
+          # 3 and 4. What changed since the base.
           if [ "$EVENT" = pull_request ]; then
             base=$(git rev-parse HEAD^1)
           else
@@ -107,13 +126,17 @@ jobs:
           fi
           echo "web=true" >> "$GITHUB_OUTPUT"
 
-          # Anything that can change what the Android or iOS compiler sees: the native projects, Capacitor's config,
-          # the npm packages (Capacitor plugins carry native code), and CI itself.
-          if grep -qE '^(android/|ios/|capacitor\.config\.|scripts/native-web\.mjs$|package(-lock)?\.json$|\.github/(workflows/ci\.yml|actions/))' <<< "$files"; then
+          # Native projects, Capacitor, dependencies and CI itself. A version bump is not one of those
+          # (scripts/ci-native.mjs): Release rebuilds both apps with the new version.
+          code=0
+          node scripts/ci-native.mjs "$base" || code=$?
+          if [ "$code" -eq 0 ]; then
             echo "native=true" >> "$GITHUB_OUTPUT"
-          else
+          elif [ "$code" -eq 2 ]; then
             echo "native=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::No native, Capacitor or dependency changes, so the Android and iOS builds are skipped."
+          else
+            echo "::error::Could not decide whether the native builds should run (scripts/ci-native.mjs exited $code)."
+            exit 1
           fi
 
   static:
@@ -351,6 +374,7 @@ jobs:
       # commit, which is what a squash merge and the promotion pull request look up. Dependabot's token can't write
       # statuses; its merges then simply run in full.
       - name: Record the tested tree
+        if: ${{ success() && needs.changes.outputs.stamp != 'false' }}
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}

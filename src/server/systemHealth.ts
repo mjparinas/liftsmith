@@ -288,10 +288,11 @@ const WORKFLOWS = [
 ] as const;
 
 /**
- * Main moves by the nightly promotion, a merge pushed with GITHUB_TOKEN, which starts no workflows, so CI's latest run on
- * main is often for an older commit (until 2026-11-27 a failed one from Nov 25 kept the card red for days). When main's
- * head isn't the commit that run tested, the code on main is what passed CI on staging: the merge's parent carries the
- * "CI passed tree" status ci.yml records, and the promotion only merges once "CI passed" is green there.
+ * Main moves by the nightly promotion. CI does not run on that push, or on the promotion pull request (2026-12-05):
+ * staging already passed, and the three runs used to start together and each test the same tree. CI's latest run on
+ * main is therefore an older commit. When main's head isn't the commit that run tested, the code on main is what
+ * passed CI on staging: the merge's parent carries the "CI passed tree" status ci.yml records, and the promotion
+ * only merges once "CI passed" is green there.
  */
 async function promotedFromStaging(
   repo: string,
