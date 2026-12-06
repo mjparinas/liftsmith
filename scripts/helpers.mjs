@@ -43,6 +43,17 @@ export function stubSignIn(ctx) {
   return ctx.route(SIGN_IN_HOSTS, (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: "" }));
 }
 
+/**
+ * Keep billing off for browser runs against the static export. Hitting production Stripe mid-run flips
+ * `billing.live`, applyAccess moves a free lifter onto the fixed program, Today's readiness card goes away,
+ * and the desktop side column no longer lines up with the plan (devices e2e, ±2 px).
+ */
+export function stubBilling(ctx) {
+  return ctx.route("**/api/billing/**", (r) =>
+    r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ live: false }) }),
+  );
+}
+
 /** Fails the run on any console error or page crash. */
 export function watchErrors(page, errors) {
   page.on("pageerror", (e) => errors.push(`pageerror: ${e}`));

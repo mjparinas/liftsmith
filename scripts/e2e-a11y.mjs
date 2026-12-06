@@ -6,7 +6,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { chromium, devices } from "playwright";
 
-import { base, finish, onboard, stubSignIn } from "./helpers.mjs";
+import { base, finish, onboard, stubBilling, stubSignIn } from "./helpers.mjs";
 
 // CI runs this in two halves side by side (ci.yml): A11Y_PART=app is every phone app screen in each theme and
 // setting; A11Y_PART=more is the public site, the keyboard run and the desktop layout. Unset runs both.
@@ -16,6 +16,7 @@ const server = await base();
 const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
 const ctx = await browser.newContext({ ...devices["Pixel 7"] });
 await stubSignIn(ctx);
+await stubBilling(ctx);
 const page = await ctx.newPage();
 const fail = [];
 const scan = async (where, skip = []) => {
@@ -993,6 +994,7 @@ const kctx = await browser.newContext({
   isMobile: false,
 });
 await stubSignIn(kctx);
+await stubBilling(kctx);
 const kp = await kctx.newPage();
 if (runs("more"))
   try {
@@ -1067,6 +1069,7 @@ await kctx.close();
 // and light, a sheet opening as a centred dialog, and the sidebar reachable and ringed from the keyboard.
 const dctx = await browser.newContext({ ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } });
 await stubSignIn(dctx);
+await stubBilling(dctx);
 const dp = await dctx.newPage();
 const dscan = async (where) => {
   const r = await new AxeBuilder({ page: dp }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
