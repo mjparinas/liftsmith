@@ -1,19 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { Mascot } from "@/components/app/Mascot";
 import { DemoPicker } from "@/components/site/DemoPicker";
 import { HeroLift } from "@/components/site/HeroLift";
-import { perSide } from "@/components/site/heroPlates";
-import { DEMO_LIFTS, HERO_PROGRAM } from "@/components/site/heroProgram";
+import { perSide, perSideLb } from "@/components/site/heroPlates";
+import { DEMO_LIFTS, HERO_PROGRAM, TRY_LOAD } from "@/components/site/heroProgram";
+import { CountUpPrice, Reveal } from "@/components/site/HomeMotion";
 import { Screenshot } from "@/components/site/Screenshot";
 import { LangRoot, SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { StoreBadges } from "@/components/site/StoreBadges";
+import { TryLog } from "@/components/site/TryLog";
 import { appJsonLd, appOffers } from "@/lib/appSchema";
 import { BRAND } from "@/lib/brand";
 import { faqJsonLd } from "@/lib/faqs";
 import { pageMeta } from "@/lib/pageMeta";
 import { APP_PATH, CONTACT_EMAIL, SITE_URL } from "@/lib/site";
-import { fill, localPath, usd, type SiteLang } from "@/lib/siteLang";
+import { amountOf, fill, localPath, usd, type SiteLang } from "@/lib/siteLang";
+import { PRICES } from "@/lib/trial";
 import { siteText } from "@/locales/site";
 import { demoWords, exerciseNames, muscleLabels } from "@/locales/site/fromApp";
 import { filledFaqs, siteVars } from "@/locales/site/vars";
@@ -77,11 +81,17 @@ function Ghost({ href, children, cta }: { href: string; children: React.ReactNod
   );
 }
 
-function Phone({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
+/** A real screenshot in a phone frame that rises in on scroll and tilts toward `tilt` under a mouse. */
+function Phone({ src, alt, className = "", tilt = -7 }: { src: string; alt: string; className?: string; tilt?: number }) {
   return (
-    <div className={`relative rounded-[2.4rem] border border-line bg-bg p-2 shadow-[0_20px_50px_-24px_rgb(0_0_0/0.75)] ${className}`}>
-      <Screenshot src={src} alt={alt} sizes="(min-width: 1024px) 300px, 70vw" className="h-auto w-full rounded-[2rem]" />
-    </div>
+    <Reveal className={className}>
+      <div
+        className="phone-tilt relative rounded-[2.4rem] border border-line bg-bg p-2 shadow-[0_20px_50px_-24px_rgb(0_0_0/0.75)]"
+        style={{ "--tilt": `${tilt}deg` } as React.CSSProperties}
+      >
+        <Screenshot src={src} alt={alt} sizes="(min-width: 1024px) 300px, 70vw" className="h-auto w-full rounded-[2rem]" />
+      </div>
+    </Reveal>
   );
 }
 
@@ -175,6 +185,7 @@ export function HomeView({ lang }: { lang: SiteLang }) {
               <HeroLift
                 labels={labels}
                 plates={HERO_PROGRAM.map((s) => perSide(s.kg))}
+                platesLb={HERO_PROGRAM.map((s) => perSideLb(s.lb))}
                 words={hero}
                 names={exerciseNames(
                   lang,
@@ -210,6 +221,23 @@ export function HomeView({ lang }: { lang: SiteLang }) {
             <Cta cta="how" className="w-full sm:w-auto">
               {h.how.cta}
             </Cta>
+          </div>
+        </section>
+
+        {/* Try it: the workout loop in one card, nothing saved */}
+        <section id="try" aria-labelledby="try-h" className="scroll-mt-20 border-t border-line">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 md:grid-cols-[1fr_minmax(0,420px)] md:gap-16">
+            <div>
+              <h2 id="try-h" className="text-3xl font-bold tracking-tight sm:text-4xl">
+                {h.tryIt.title}
+              </h2>
+              <p className="mt-4 max-w-xl text-lg text-muted">{h.tryIt.body}</p>
+            </div>
+            <TryLog
+              name={exerciseNames(lang, ["bench-press"])["bench-press"] ?? "Bench press"}
+              words={{ ...h.tryIt, eachSide: hero.eachSide }}
+              plates={{ kg: perSide(TRY_LOAD.kg), lb: perSideLb(TRY_LOAD.lb) }}
+            />
           </div>
         </section>
 
@@ -250,7 +278,7 @@ export function HomeView({ lang }: { lang: SiteLang }) {
                 </Link>
               </div>
               <div className="relative mx-auto w-full max-w-[300px]">
-                <Phone src={f.shot} alt={f.alt} />
+                <Phone src={f.shot} alt={f.alt} tilt={i % 2 ? 7 : -7} />
               </div>
             </article>
           ))}
@@ -289,6 +317,7 @@ export function HomeView({ lang }: { lang: SiteLang }) {
                 names={lang === "en" ? undefined : exerciseNames(lang, DEMO_LIFTS)}
                 words={lang === "en" ? undefined : demoWords(lang)}
                 picker={h.demos.picker}
+                found={h.demos.found}
               />
             </div>
             <div className="mt-10">
@@ -314,7 +343,7 @@ export function HomeView({ lang }: { lang: SiteLang }) {
                 {h.juice.cta} <span aria-hidden>→</span>
               </Link>
             </div>
-            <Phone src="/screens/done.webp" alt={h.juice.alt} className="mx-auto w-full max-w-[260px]" />
+            <Phone src="/screens/done.webp" alt={h.juice.alt} className="mx-auto w-full max-w-[260px]" tilt={7} />
           </div>
         </section>
 
@@ -406,7 +435,12 @@ export function HomeView({ lang }: { lang: SiteLang }) {
               </span>
               <h3 className="text-xl font-semibold">Pro</h3>
               <p className="mt-3">
-                <span className="num text-4xl font-bold min-[360px]:text-5xl">{vars.annual}</span>{" "}
+                <CountUpPrice
+                  text={vars.annual}
+                  to={amountOf(PRICES.annual.price)}
+                  lang={lang}
+                  className="num text-4xl font-bold min-[360px]:text-5xl"
+                />{" "}
                 <span className="text-muted">{p.perYear}</span>
               </p>
               <p className="mt-1 text-sm text-muted">{fill(p.priceNote, vars)}</p>
@@ -460,19 +494,22 @@ export function HomeView({ lang }: { lang: SiteLang }) {
             aria-hidden
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_100%,rgb(76_141_255/0.12),transparent_60%)]"
           />
-          <div className="relative mx-auto max-w-3xl px-4 py-24 text-center">
+          <Reveal hide={false} className="relative mx-auto max-w-3xl px-4 py-24 text-center">
+            <Mascot mood="happy" size={84} className="mb-4" />
             <h2 id="final" className="text-4xl font-bold tracking-tight text-balance sm:text-5xl">
               {h.final.title}
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-lg text-muted">{fill(h.final.body, vars)}</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <Cta cta="final">{h.final.cta}</Cta>
+              <Cta cta="final" className="cta-squash">
+                {h.final.cta}
+              </Cta>
               <Ghost href="#pricing" cta="final-pricing">
                 {h.final.pricing}
               </Ghost>
             </div>
             <StoreBadges className="mt-8 justify-center" place="final" lang={lang} />
-          </div>
+          </Reveal>
         </section>
       </main>
       <SiteFooter lang={lang} path="/" />

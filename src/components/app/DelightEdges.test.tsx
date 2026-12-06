@@ -4,7 +4,7 @@
 // a season tier reached since the last visit.
 import "fake-indexeddb/auto";
 
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -15,6 +15,7 @@ import { makeWorkout } from "@/test/factories";
 import { TabBar } from "./App";
 import { Measurements } from "./Measurements";
 import { Recap } from "./Recap";
+import { Today } from "./Today";
 import { FavouriteButton } from "./TrainingSettings";
 
 let buzz: ReturnType<typeof vi.fn>;
@@ -75,6 +76,20 @@ describe("taps that change something are felt", () => {
     feel.haptics = false;
     await user.click(screen.getByRole("button"));
     expect(useApp.getState().profile.training?.favourites ?? []).toEqual([]);
+    expect(buzz).toHaveBeenCalledTimes(1);
+  });
+
+  it("buzzes on each step of the workout length slider, and not with Vibration off", () => {
+    render(<Today />);
+    const slider = screen.getByLabelText("Workout length");
+    fireEvent.change(slider, { target: { value: "30" } });
+    expect(useApp.getState().profile.minutes).toBe(30);
+    expect(buzz).toHaveBeenCalledTimes(1);
+    fireEvent.change(slider, { target: { value: "30" } });
+    expect(buzz).toHaveBeenCalledTimes(1);
+    feel.haptics = false;
+    fireEvent.change(slider, { target: { value: "45" } });
+    expect(useApp.getState().profile.minutes).toBe(45);
     expect(buzz).toHaveBeenCalledTimes(1);
   });
 });

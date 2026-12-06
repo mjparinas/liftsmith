@@ -27,4 +27,6 @@
     <string name="widget_preview_ready">胸、肩、腕</string>
     <string name="widget_preview_resting">まだ回復中</string>
     <string name="widget_preview_resting_line">脚 · 火曜18時に準備完了</string>
+    <string name="widget_preview_streak">6週連続</string>
+    <string name="widget_preview_ready_title">トレーニングOK</string>
 </resources>

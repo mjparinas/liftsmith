@@ -13,6 +13,9 @@ export const en = {
   "wn.c.liveSegBar.title": "Progress by exercise on the lock screen",
   "wn.c.liveSegBar.body":
     "The live workout bar is cut into one segment per exercise on Android 16 and on the iPhone Live Activity, so you can see how far through each lift you are while the phone is locked.",
+  "wn.c.widgetLook.title": "A fresh look for your widgets",
+  "wn.c.widgetLook.body":
+    "The Today’s workout, This week and Recovery widgets now carry the Liftsmith logo in the corner, with bigger titles, an icon beside each line, today raised in the week strip and Start in the app’s own gradient button. On iPhone they also follow light and dark mode.",
   "wn.c.pushNotify.title": "Clearer push notifications",
   "wn.c.pushNotify.body":
     "Workout reminders and Friends alerts now show a short title and rotate a few friendly lines, so the lock screen is easier to read at a glance.",
@@ -385,6 +388,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.liveSegBar.title": "Progreso por ejercicio en la pantalla de bloqueo",
   "wn.c.liveSegBar.body":
     "La barra del entrenamiento en vivo se parte en un tramo por ejercicio en Android 16 y en la Live Activity de iPhone, para ver hasta dónde vas en cada levantamiento con el teléfono bloqueado.",
+  "wn.c.widgetLook.title": "Nuevo aspecto para tus widgets",
+  "wn.c.widgetLook.body":
+    "Los widgets Entrenamiento de hoy, Esta semana y Recuperación llevan ahora el logo de Liftsmith en la esquina, con títulos más grandes, un icono junto a cada línea, el día de hoy destacado en la semana y Empezar en el botón degradado de la app. En iPhone también siguen el modo claro y oscuro.",
   "wn.c.pushNotify.title": "Notificaciones push más claras",
   "wn.c.pushNotify.body":
     "Los recordatorios de entrenamiento y las alertas de Amigos muestran un título breve y rotan varias líneas amables, para leer la pantalla de bloqueo de un vistazo.",
@@ -767,6 +773,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.liveSegBar.title": "Progression par exercice sur l’écran de verrouillage",
   "wn.c.liveSegBar.body":
     "La barre de séance en direct est découpée en un segment par exercice sur Android 16 et sur la Live Activity iPhone, pour voir où vous en êtes sur chaque mouvement téléphone verrouillé.",
+  "wn.c.widgetLook.title": "Un nouveau look pour vos widgets",
+  "wn.c.widgetLook.body":
+    "Les widgets Séance du jour, Cette semaine et Récupération affichent maintenant le logo Liftsmith dans le coin, avec des titres plus grands, une icône devant chaque ligne, le jour même mis en avant dans la semaine et Commencer dans le bouton en dégradé de l’app. Sur iPhone, ils suivent aussi le mode clair ou sombre.",
   "wn.c.pushNotify.title": "Notifications push plus claires",
   "wn.c.pushNotify.body":
     "Les rappels d’entraînement et les alertes Amis ont un court titre et alternent quelques phrases amicales, pour lire l’écran verrouillé d’un coup d’œil.",
@@ -1153,6 +1162,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.liveSegBar.title": "Fortschritt je Übung auf dem Sperrbildschirm",
   "wn.c.liveSegBar.body":
     "Der Live-Trainingsbalken ist auf Android 16 und der iPhone-Live-Activity in ein Segment je Übung geteilt, damit du mit gesperrtem Telefon siehst, wie weit du in jeder Übung bist.",
+  "wn.c.widgetLook.title": "Neuer Look für deine Widgets",
+  "wn.c.widgetLook.body":
+    "Die Widgets Heutiges Training, Diese Woche und Erholung zeigen jetzt das Liftsmith-Logo in der Ecke, mit größeren Titeln, einem Symbol vor jeder Zeile, dem heutigen Tag hervorgehoben im Wochenstreifen und Starten im Farbverlauf-Button der App. Auf dem iPhone folgen sie jetzt auch dem hellen und dunklen Modus.",
   "wn.c.pushNotify.title": "Klarere Push-Benachrichtigungen",
   "wn.c.pushNotify.body":
     "Trainingserinnerungen und Freunde-Hinweise haben jetzt eine kurze Überschrift und wechseln freundliche Texte, damit du den Sperrbildschirm schneller erfasst.",
@@ -1534,6 +1546,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.liveSegBar.title": "Progresso per esercizio sulla schermata di blocco",
   "wn.c.liveSegBar.body":
     "La barra dell’allenamento live è divisa in un segmento per esercizio su Android 16 e sulla Live Activity iPhone, così vedi a che punto sei di ogni alzata a telefono bloccato.",
+  "wn.c.widgetLook.title": "Un nuovo look per i tuoi widget",
+  "wn.c.widgetLook.body":
+    "I widget Allenamento di oggi, Questa settimana e Recupero mostrano ora il logo Liftsmith nell’angolo, con titoli più grandi, un’icona accanto a ogni riga, il giorno di oggi in evidenza nella settimana e Inizia nel pulsante sfumato dell’app. Su iPhone seguono anche la modalità chiara e scura.",
   "wn.c.pushNotify.title": "Notifiche push più chiare",
   "wn.c.pushNotify.body":
     "Promemoria di allenamento e avvisi Amici hanno un titolo breve e alternano righe amichevoli, così leggi la schermata di blocco in un attimo.",
@@ -1915,6 +1930,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.liveSegBar.title": "ロック画面で種目ごとの進み具合",
   "wn.c.liveSegBar.body":
     "ライブワークアウトのバーは、Android 16とiPhoneのライブアクティビティで種目ごとに区切られ、ロック中でも各リフトの進みが見えます。",
+  "wn.c.widgetLook.title": "ウィジェットが新しいデザインに",
+  "wn.c.widgetLook.body":
+    "「今日のワークアウト」「今週」「回復」ウィジェットの左上にLiftsmithのロゴが入りました。タイトルが大きくなり、各行にアイコンが付き、週の帯では今日が浮き上がり、開始ボタンはアプリと同じグラデーションです。iPhoneではライト・ダークモードにも合わせます。",
   "wn.c.pushNotify.title": "プッシュ通知が分かりやすく",
   "wn.c.pushNotify.body":
     "ワークアウトのリマインダーとフレンドのアラートに短いタイトルが付き、数通りのやさしい文が順に変わるので、ロック画面をひと目で読めます。",
@@ -2284,6 +2302,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.liveSegBar.title": "Progresso por exercício na tela de bloqueio",
   "wn.c.liveSegBar.body":
     "A barra do treino ao vivo é dividida em um segmento por exercício no Android 16 e na Live Activity do iPhone, para ver até onde você está em cada levantamento com o telefone bloqueado.",
+  "wn.c.widgetLook.title": "Um novo visual para seus widgets",
+  "wn.c.widgetLook.body":
+    "Os widgets Treino de hoje, Esta semana e Recuperação agora trazem o logo do Liftsmith no canto, com títulos maiores, um ícone ao lado de cada linha, o dia de hoje em destaque na semana e Iniciar no botão em degradê do app. No iPhone, eles também seguem o modo claro e escuro.",
   "wn.c.pushNotify.title": "Notificações push mais claras",
   "wn.c.pushNotify.body":
     "Lembretes de treino e alertas de Amigos passam a ter um título curto e frases amigáveis que alternam, para ler o ecrã de bloqueio de relance.",
@@ -2659,6 +2680,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.liveSegBar.title": "잠금 화면에서 운동별 진행",
   "wn.c.liveSegBar.body":
     "라이브 운동 바가 Android 16과 iPhone 라이브 액티비티에서 운동마다 한 구간으로 나뉘어, 잠긴 전화에서도 각 리프트가 어디까지인지 보입니다.",
+  "wn.c.widgetLook.title": "위젯의 새로운 디자인",
+  "wn.c.widgetLook.body":
+    "오늘의 운동, 이번 주, 회복 위젯 왼쪽 위에 Liftsmith 로고가 들어갔어요. 제목이 커지고, 줄마다 아이콘이 붙고, 주간 막대에서 오늘이 돋보이며, 시작 버튼은 앱과 같은 그라데이션이에요. iPhone에서는 라이트·다크 모드도 따라가요.",
   "wn.c.pushNotify.title": "더 읽기 쉬운 푸시 알림",
   "wn.c.pushNotify.body":
     "운동 알림과 친구 알림에 짧은 제목이 붙고, 친근한 문구가 세 가지씩 돌아가며 바뀌어 잠금 화면을 한눈에 볼 수 있어요.",
@@ -3015,6 +3039,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.liveSegBar.title": "Postęp ćwiczeń na ekranie blokady",
   "wn.c.liveSegBar.body":
     "Pasek treningu na żywo jest podzielony na jeden segment na ćwiczenie na Androidzie 16 i Live Activity iPhone’a, więc widać, jak daleko jesteś w każdym ruchu przy zablokowanym telefonie.",
+  "wn.c.widgetLook.title": "Nowy wygląd widżetów",
+  "wn.c.widgetLook.body":
+    "Widżety Dzisiejszy trening, Ten tydzień i Regeneracja mają teraz logo Liftsmith w rogu, większe tytuły, ikonę przy każdym wierszu, dzisiejszy dzień wyróżniony w pasku tygodnia i Zacznij w gradientowym przycisku aplikacji. Na iPhonie dopasowują się też do trybu jasnego i ciemnego.",
   "wn.c.pushNotify.title": "Jaśniejsze powiadomienia push",
   "wn.c.pushNotify.body":
     "Przypomnienia o treningu i alerty od znajomych mają krótki tytuł i kilka przyjaznych wersji tekstu, więc ekran blokady czytasz od razu.",
@@ -3388,6 +3415,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.liveSegBar.title": "Kilit ekranında harekete göre ilerleme",
   "wn.c.liveSegBar.body":
     "Canlı antrenman çubuğu Android 16 ve iPhone Canlı Etkinlik’te hareket başına bir dilime bölünür; telefon kilitliyken her kaldırmada nerede olduğunuzu görürsünüz.",
+  "wn.c.widgetLook.title": "Widget’larına yeni görünüm",
+  "wn.c.widgetLook.body":
+    "Bugünün antrenmanı, Bu hafta ve Toparlanma widget’larının köşesinde artık Liftsmith logosu var; başlıklar daha büyük, her satırın yanında bir simge var, hafta şeridinde bugün öne çıkıyor ve Başla düğmesi uygulamanın kendi renk geçişinde. iPhone’da açık ve koyu moda da uyuyorlar.",
   "wn.c.pushNotify.title": "Daha net push bildirimleri",
   "wn.c.pushNotify.body":
     "Antrenman hatırlatmaları ve Arkadaş uyarıları artık kısa bir başlık ve dönen dostça metinler gösteriyor; kilit ekranını bir bakışta okuyabilirsin.",

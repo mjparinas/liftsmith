@@ -80,16 +80,6 @@ struct QuickStartView: View {
     private var startLabel: String { snap?.start ?? String(localized: "Start workout") }
     /// Log set shows while a workout runs, or always in the plain fallback (it does nothing without a workout).
     private var logLabel: String { snap == nil ? String(localized: "Log set") : entry.stale ? "" : snap?.log ?? "" }
-    private var hue: Color {
-        switch entry.stale ? "normal" : snap?.kind ?? "normal" {
-        case "push": return Brand.ember
-        case "recover", "rest": return Brand.cyan
-        case "active": return Brand.mint
-        case "program": return Brand.violet
-        default: return Brand.accent
-        }
-    }
-
     var body: some View {
         switch family {
         case .accessoryCircular:
@@ -111,25 +101,27 @@ struct QuickStartView: View {
             .widgetURL(Brand.start)
             .widgetBackground(.clear)
         case .systemSmall:
-            VStack(alignment: .leading, spacing: 6) {
-                header
-                if !why.isEmpty { Text(why).font(.caption).foregroundStyle(Brand.muted).lineLimit(3) }
+            VStack(alignment: .leading, spacing: 8) {
+                WidgetHeader(title: title, lines: entry.stale ? 2 : 1)
+                if !why.isEmpty { WidgetRow(symbol: nil, tint: hue, text: why, lines: 3).layoutPriority(1) }
                 Spacer(minLength: 0)
                 button(startLabel, Brand.start, primary: true)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
             .widgetURL(Brand.start)
-            .widgetBackground(Brand.bg)
+            .widgetSurface()
         default:
-            VStack(alignment: .leading, spacing: 6) {
-                if snap != nil {
-                    header
-                    if !why.isEmpty { Text(why).font(.footnote).foregroundStyle(Brand.muted).lineLimit(2) }
+            VStack(alignment: .leading, spacing: 8) {
+                if snap == nil {
+                    WidgetHeader(title: String(localized: "Today's workout"))
+                } else {
+                    WidgetHeader(title: title, lines: entry.stale ? 2 : 1)
+                    if !why.isEmpty { WidgetRow(symbol: nil, tint: hue, text: why) }
                     if !entry.stale, let goal = snap?.goal, !goal.isEmpty {
-                        Text(goal).font(.footnote).foregroundStyle(Brand.ember).lineLimit(2)
+                        WidgetRow(symbol: "flame.fill", tint: Look.ember, text: goal, colour: Look.emberText)
                     }
                     if family == .systemLarge, !entry.stale, let note = snap?.note, !note.isEmpty {
-                        Text(note).font(.footnote).foregroundStyle(Brand.violet).lineLimit(3)
+                        WidgetRow(symbol: "lightbulb.fill", tint: Look.violet, text: note, colour: Look.violetText, lines: 3)
                     }
                 }
                 Spacer(minLength: 0)
@@ -139,25 +131,24 @@ struct QuickStartView: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-            .widgetBackground(Brand.bg)
+            .widgetSurface()
         }
     }
 
-    private var header: some View {
-        HStack(spacing: 6) {
-            Circle().fill(hue).frame(width: 9, height: 9).accessibilityHidden(true)
-            Text(title).font(.headline).foregroundStyle(.white).lineLimit(entry.stale ? 2 : 1)
+    /// The call's colour (src/components/app/theme.ts), in the light or dark shade.
+    private var hue: Color {
+        switch entry.stale ? "normal" : snap?.kind ?? "normal" {
+        case "push": return Look.ember
+        case "recover", "rest": return Look.cyan
+        case "active": return Look.mint
+        case "program": return Look.violet
+        default: return Look.accent
         }
     }
 
     @ViewBuilder
     private func button(_ label: String, _ url: URL, primary: Bool) -> some View {
-        let body = Text(label)
-            .font(.subheadline.bold())
-            .lineLimit(1)
-            .foregroundStyle(primary ? Brand.bg : .white)
-            .frame(maxWidth: .infinity, minHeight: 44)
-            .background(primary ? Brand.accent : Brand.card, in: RoundedRectangle(cornerRadius: 14))
+        let body = WidgetButtonFace(label: label, primary: primary)
         // App Intents run Start / Log set the same way as Siri and the Control Center control; on iOS 16 the
         // widget still opens the app through the liftsmith:// link (docs/decisions/voice-and-system-shortcuts.md).
         if #available(iOS 17.0, *) {

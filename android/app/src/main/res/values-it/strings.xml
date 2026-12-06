@@ -27,4 +27,6 @@
     <string name="widget_preview_ready">Petto, spalle, braccia</string>
     <string name="widget_preview_resting">Ancora in recupero</string>
     <string name="widget_preview_resting_line">Gambe · pronto mar 18:00</string>
+    <string name="widget_preview_streak">Serie di 6 settimane</string>
+    <string name="widget_preview_ready_title">Pronti per allenarsi</string>
 </resources>

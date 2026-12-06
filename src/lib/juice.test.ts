@@ -4,7 +4,7 @@ import { feel, haptic, oops, sound } from "./juice";
 
 type Call = [string, unknown];
 
-function fakeNative() {
+function fakeNative(haptics?: Record<string, (a?: unknown) => Promise<unknown>>) {
   const calls: Call[] = [];
   const rec = (name: string) => (a?: unknown) => {
     calls.push([name, a]);
@@ -13,7 +13,15 @@ function fakeNative() {
   vi.stubGlobal("window", {
     Capacitor: {
       isNativePlatform: () => true,
-      Plugins: { Haptics: { impact: rec("impact"), notification: rec("notification"), selectionChanged: rec("selection") } },
+      Plugins: {
+        Haptics: haptics ?? {
+          impact: rec("impact"),
+          notification: rec("notification"),
+          selectionStart: rec("selectionStart"),
+          selectionChanged: rec("selectionChanged"),
+          selectionEnd: rec("selectionEnd"),
+        },
+      },
     },
   });
   return calls;
@@ -26,6 +34,7 @@ beforeEach(() => {
   feel.calm = false;
 });
 afterEach(() => {
+  vi.runOnlyPendingTimers();
   vi.useRealTimers();
   vi.unstubAllGlobals();
 });
@@ -39,12 +48,35 @@ describe("haptic vocabulary", () => {
     haptic("thud");
     haptic("error");
     expect(calls).toEqual([
-      ["selection", undefined],
+      ["selectionStart", undefined],
+      ["selectionChanged", undefined],
       ["impact", { style: "LIGHT" }],
       ["impact", { style: "MEDIUM" }],
       ["impact", { style: "HEAVY" }],
       ["notification", { type: "ERROR" }],
     ]);
+    vi.advanceTimersByTime(80);
+    expect(calls.at(-1)).toEqual(["selectionEnd", undefined]);
+  });
+
+  it("keeps one selection session across a slider's steps, then closes it", () => {
+    const calls = fakeNative();
+    haptic("select");
+    haptic("select");
+    expect(calls.map(([name]) => name)).toEqual(["selectionStart", "selectionChanged", "selectionChanged"]);
+    vi.advanceTimersByTime(80);
+    expect(calls.map(([name]) => name)).toEqual(["selectionStart", "selectionChanged", "selectionChanged", "selectionEnd"]);
+  });
+
+  it("uses a light impact when the phone has no selection session", () => {
+    const calls: Call[] = [];
+    const rec = (name: string) => (a?: unknown) => {
+      calls.push([name, a]);
+      return Promise.resolve();
+    };
+    fakeNative({ impact: rec("impact") });
+    haptic("select");
+    expect(calls).toEqual([["impact", { style: "LIGHT" }]]);
   });
 
   it("a double tap is two crisp taps, and celebrate adds a success after it", () => {
