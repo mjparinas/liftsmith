@@ -1,7 +1,6 @@
 package com.getliftsmith.app.wear;
 
 import android.Manifest;
-import android.app.Activity;
 import android.content.Context;
 import android.os.Build;
 import android.os.Bundle;
@@ -15,7 +14,9 @@ import android.view.ViewConfiguration;
 import android.view.ViewTreeObserver;
 import android.widget.Button;
 import android.widget.TextView;
+import androidx.activity.ComponentActivity;
 import androidx.wear.ambient.AmbientLifecycleObserver;
+import androidx.wear.ambient.AmbientLifecycleObserverKt;
 import org.json.JSONException;
 import org.json.JSONObject;
 import com.google.android.gms.wearable.CapabilityClient;
@@ -27,7 +28,7 @@ import com.google.android.gms.wearable.Wearable;
  * Start on watch the same screen runs today's plan the phone carried here (WatchRun), with no phone needed, and
  * Finish keeps it for the phone.
  */
-public class WorkoutActivity extends Activity implements WatchHub.Listener {
+public class WorkoutActivity extends ComponentActivity implements WatchHub.Listener {
 
     private static final int ASK_HR = 1;
     /** From the Today tile's Start on phone: open the phone app's start shortcut as soon as the phone is found. */
@@ -167,7 +168,8 @@ public class WorkoutActivity extends Activity implements WatchHub.Listener {
         celebrateTitle = findViewById(R.id.celebrate_title);
         celebrateLine1 = findViewById(R.id.celebrate_line1);
         celebrateLine2 = findViewById(R.id.celebrate_line2);
-        AmbientLifecycleObserver ambientObserver = new AmbientLifecycleObserver(
+        // Kotlin top-level factory (AmbientLifecycleObserverKt): the type is an interface, not a constructible class.
+        AmbientLifecycleObserver ambientObserver = AmbientLifecycleObserverKt.AmbientLifecycleObserver(
             this,
             new AmbientLifecycleObserver.AmbientLifecycleCallback() {
                 @Override
