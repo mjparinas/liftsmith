@@ -46,10 +46,19 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.56.1",
-    day: "2026-12-10",
+    version: "0.57.1",
+    day: "2026-12-11",
     headline: "Workout and Friends notifications get clearer titles and fresher wording",
     changes: [{ id: "pushNotify", kind: "better", icon: "bell" }],
+  },
+  {
+    version: "0.57.0",
+    day: "2026-12-10",
+    headline: "Milestones get their moment: first workout, count and plate clubs, finished blocks, and saves that say so",
+    changes: [
+      { id: "milestones", kind: "new", icon: "flag" },
+      { id: "savedSays", kind: "better", icon: "check" },
+    ],
   },
   {
     version: "0.56.0",

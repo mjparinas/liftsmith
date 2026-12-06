@@ -371,6 +371,22 @@ export const sound = {
       [NOTE.A6, 0.5, 0.8, 0.25],
     ]);
   },
+  /**
+   * A milestone (the first workout, workout 10, 25, 50…, a plate club or a body-weight lift): open fifths climbing to
+   * a held octave, slower and wider than the PR run, so it reads as its own moment. Same voice and key as the rest.
+   */
+  milestone() {
+    if (party())
+      phrase([
+        [NOTE.A4, 0, 0.3, 0.5],
+        [NOTE.E5, 0.11, 0.3, 0.5],
+        [NOTE.A5, 0.22, 0.3, 0.55],
+        [NOTE.B5, 0.33, 0.22, 0.5],
+        [NOTE.Cs6, 0.42, 0.3, 0.55],
+        [NOTE.E6, 0.54, 0.9, 0.5],
+        [NOTE.A6, 0.54, 1.1, 0.3],
+      ]);
+  },
   /** A new personal record: a rising run with a final sparkle. */
   pr() {
     if (party())

@@ -333,6 +333,10 @@ export const pt: FeaturesText = {
       name: "Seu aniversário de treino",
       body: "Todo ano, no dia do seu primeiro treino, Hoje coloca o primeiro dia ao lado de hoje: treinos, séries, total levantado e o exercício que mais cresceu, com um card para compartilhar. Fica por uma semana.",
     },
+    milestones: {
+      name: "Os marcos ganham seu momento",
+      body: "Seu primeiro treino, o 10º, o 25º, o 50º e adiante, uma anilha a mais de cada lado, um levantamento do seu próprio peso corporal e um deload, bloco ou programa concluído: cada um é nomeado na hora e no fim do treino, com o que vem a seguir. O modo enxuto mantém os cartões e só tira o movimento.",
+    },
     body: {
       name: "Pesagens, gordura corporal e fotos",
       body: "Registre peso e gordura corporal, ou deixe que cheguem da sua balança pelo app de saúde do celular, e guarde fotos de progresso no celular.",

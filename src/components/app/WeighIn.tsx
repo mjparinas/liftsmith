@@ -7,15 +7,16 @@
 import { useState } from "react";
 
 import { t } from "@/lib/i18n";
-import { haptic, oops } from "@/lib/juice";
+import { haptic, oops, sound } from "@/lib/juice";
 import { labOn } from "@/lib/labs";
 import { ScaleError, scaleMessage, scaleSupported, weighOnScale } from "@/lib/scale";
 import { SITE_URL } from "@/lib/site";
 import { useApp } from "@/lib/store";
 import { parseBodyFat } from "@/lib/tdee";
-import { fromKg, toKg } from "@/lib/units";
+import { fmtBodyweight, fromKg, toKg } from "@/lib/units";
 
 import { BodyFatField } from "./BodyFatField";
+import { Icon } from "./icons";
 import { BumpField, Button } from "./ui";
 
 export function WeighInForm({ id, className = "" }: { id: string; className?: string }) {
@@ -30,6 +31,8 @@ export function WeighInForm({ id, className = "" }: { id: string; className?: st
   const [fat, setFat] = useState("");
   const [fatError, setFatError] = useState(false);
   const [scale, setScale] = useState<{ busy: boolean; note: string | null }>({ busy: false, note: null });
+  // What the last Log did, said under the form until the next change: a weigh-in used to save without a word.
+  const [saved, setSaved] = useState<{ first: boolean; weight: string } | null>(null);
   const weigh = async () => {
     setScale({ busy: true, note: t("lab.scale.connecting") });
     try {
@@ -50,7 +53,13 @@ export function WeighInForm({ id, className = "" }: { id: string; className?: st
     setFatError(fat.trim() !== "" && pct === undefined);
     if (fat.trim() !== "" && pct === undefined) return;
     if (!(n > 0) && pct === undefined) return;
-    logBodyweight(n > 0 ? toKg(n, unit) : (lastKg ?? profile.bodyweight), pct);
+    const kg = n > 0 ? toKg(n, unit) : (lastKg ?? profile.bodyweight);
+    if (!(kg > 0)) return;
+    logBodyweight(kg, pct);
+    // The first weigh-in ever gets a small moment of its own (and says what to do next); the rest a plain confirmation.
+    setSaved({ first: lastKg === undefined, weight: fmtBodyweight(kg, unit) });
+    haptic("success");
+    sound.done();
     setValue("");
     setFat("");
     setScale({ busy: false, note: null });
@@ -102,6 +111,23 @@ export function WeighInForm({ id, className = "" }: { id: string; className?: st
         <p role="alert" className="text-sm text-bad">
           {t("body.fat.range")}
         </p>
+      )}
+      {saved && (
+        <div role="status" className="animate-rise flex items-start gap-2 text-sm" data-testid={`${id}-saved`}>
+          <span
+            aria-hidden
+            className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-lg"
+            style={{ background: "color-mix(in srgb, var(--color-mint) 15%, transparent)", color: "var(--color-mint)" }}
+          >
+            <Icon name={saved.first ? "flag" : "check"} size={14} strokeWidth={2.6} />
+          </span>
+          <p className="min-w-0 text-muted">
+            <span className="font-semibold text-ink">
+              {saved.first ? t("progress.bw.first", { weight: saved.weight }) : t("progress.bw.saved", { weight: saved.weight })}
+            </span>
+            {saved.first && <> {t("progress.bw.firstBody")}</>}
+          </p>
+        </div>
       )}
     </form>
   );
