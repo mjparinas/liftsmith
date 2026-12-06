@@ -60,6 +60,31 @@ export const RICH_HAPTICS = { pr: "celebrate", levelUp: "celebrate", finish: "su
 export type RichHaptic = keyof typeof RICH_HAPTICS;
 const isRich = (kind: HapticKind): kind is RichHaptic => kind in RICH_HAPTICS;
 
+type HapticsPlugin = Record<string, (a?: unknown) => Promise<unknown>>;
+
+/**
+ * How long a `select` session stays open after the last tick. Capacitor plays `selectionChanged` only
+ * inside a session: iOS creates the generator in `selectionStart`, and Android drops the buzz until then.
+ * A chip is one tick; a drag (the workout length slider) keeps the session so each step ticks, then it closes.
+ */
+const SELECT_HOLD_MS = 80;
+let selectOpen = false;
+let selectClose: ReturnType<typeof setTimeout> | null = null;
+
+function selectTick(h: HapticsPlugin) {
+  if (!selectOpen) {
+    void h.selectionStart();
+    selectOpen = true;
+  }
+  void h.selectionChanged();
+  if (selectClose) clearTimeout(selectClose);
+  selectClose = setTimeout(() => {
+    selectOpen = false;
+    selectClose = null;
+    void h.selectionEnd?.();
+  }, SELECT_HOLD_MS);
+}
+
 /** `force` buzzes even with Vibration off: the rest-over alert has its own setting (training.ts restAlertOf). */
 export function haptic(kind: HapticKind, force = false) {
   if (!feel.haptics && !force) return;
@@ -92,8 +117,10 @@ export function haptic(kind: HapticKind, force = false) {
     if (kind === "success") void h.notification?.({ type: "SUCCESS" });
     else if (kind === "warning") void h.notification?.({ type: "WARNING" });
     else if (kind === "error") void h.notification?.({ type: "ERROR" });
-    else if (kind === "select") void (h.selectionChanged?.() ?? h.impact?.({ style: "LIGHT" }));
-    else void h.impact?.({ style: kind === "tick" ? "LIGHT" : kind === "tap" || kind === "toggle" ? "MEDIUM" : "HEAVY" });
+    else if (kind === "select") {
+      if (h.selectionStart && h.selectionChanged) selectTick(h);
+      else void h.impact?.({ style: "LIGHT" });
+    } else void h.impact?.({ style: kind === "tick" ? "LIGHT" : kind === "tap" || kind === "toggle" ? "MEDIUM" : "HEAVY" });
     return;
   }
   if (typeof navigator !== "undefined" && "vibrate" in navigator) {

@@ -612,10 +612,13 @@ export function Today() {
                   step={5}
                   value={profile.minutes}
                   onChange={(e) => {
+                    const minutes = Number(e.target.value);
+                    // Each step of the length slider is a light tick, the same as the other sliders.
+                    if (minutes === profile.minutes) return;
                     haptic("select");
                     sound.tick();
                     setLenKey((k) => k + 1);
-                    setProfile({ minutes: Number(e.target.value), minutesDay: dayKey(Date.now()) });
+                    setProfile({ minutes, minutesDay: dayKey(Date.now()) });
                   }}
                   className="slider mt-4 w-full"
                   style={{ "--fill": fill } as CSSProperties}
