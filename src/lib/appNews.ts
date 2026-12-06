@@ -46,7 +46,7 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.57.0",
+    version: "0.58.0",
     day: "2026-12-10",
     headline: "Desktop web: keyboard search, rest in the tab title, a floating rest timer, and a richer install",
     changes: [
@@ -55,6 +55,15 @@ export const RELEASES: readonly AppRelease[] = [
       { id: "floatRest", kind: "new", icon: "layers" },
       { id: "webInstall", kind: "better", icon: "share" },
       { id: "notifyOpen", kind: "fixed", icon: "bell" },
+    ],
+  },
+  {
+    version: "0.57.0",
+    day: "2026-12-10",
+    headline: "Milestones get their moment: first workout, count and plate clubs, finished blocks, and saves that say so",
+    changes: [
+      { id: "milestones", kind: "new", icon: "flag" },
+      { id: "savedSays", kind: "better", icon: "check" },
     ],
   },
   {

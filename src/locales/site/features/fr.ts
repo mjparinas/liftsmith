@@ -281,6 +281,10 @@ export const fr: FeaturesText = {
       name: "Votre anniversaire d’entraînement",
       body: "Chaque année, le jour de votre première séance, Aujourd’hui met le jour un à côté d’aujourd’hui : séances, séries, total soulevé et l’exercice qui a le plus progressé, avec une carte à partager. Elle reste une semaine.",
     },
+    milestones: {
+      name: "Les grandes étapes ont leur moment",
+      body: "Votre première séance, la 10e, la 25e, la 50e et au-delà, un disque de plus par côté, une barre à votre poids de corps, et une décharge, un bloc ou un programme terminés : chacun est nommé sur le moment et à la fin de la séance, avec la suite. Le mode épuré garde les cartes et ne coupe que le mouvement.",
+    },
     body: {
       name: "Pesées, masse grasse et photos",
       body: "Notez votre poids et votre masse grasse, ou laissez-les venir de votre balance via l’appli santé du téléphone, et gardez vos photos de progrès sur votre téléphone.",

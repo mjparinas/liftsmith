@@ -474,6 +474,13 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         tier: "free",
         added: "2026-11-14",
       },
+      {
+        id: "milestones",
+        name: "Milestones get their moment",
+        body: "Your first workout, workout 10, 25, 50 and on, a new number of plates a side, a lift of your own body weight, and a finished deload, block or program each get named when they happen and at the end of the workout, with what comes next. Lean mode keeps the cards and only stills the motion.",
+        tier: "free",
+        added: "2026-12-05",
+      },
     ],
   },
   {

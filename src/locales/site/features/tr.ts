@@ -333,6 +333,10 @@ export const tr: FeaturesText = {
       name: "Ağırlık yıldönümün",
       body: "Her yıl ilk antrenmanının olduğu gün, Bugün ekranı ilk günü bugünün yanına koyar: antrenmanlar, setler, toplam kaldırılan ağırlık ve en çok gelişen hareket, paylaşılacak bir kartla. Bir hafta boyunca kalır.",
     },
+    milestones: {
+      name: "Kilometre taşları hak ettiği anı buluyor",
+      body: "İlk antrenmanın, 10., 25., 50. antrenman ve sonrası, her yanda bir plaka daha, kendi vücut ağırlığın kadar bir kaldırış ve biten bir deload, blok ya da program: her biri hem o anda hem de antrenmanın sonunda, sırada ne olduğuyla birlikte anılıyor. Yalın mod kartları korur, yalnızca hareketi durdurur.",
+    },
     body: {
       name: "Tartı, vücut yağı ve fotoğraflar",
       body: "Kilonu ve vücut yağını kaydet ya da tartından telefonunun sağlık uygulaması üzerinden gelsin; ilerleme fotoğraflarını telefonunda sakla.",

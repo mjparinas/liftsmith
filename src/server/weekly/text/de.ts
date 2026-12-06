@@ -1334,6 +1334,18 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Ein Vibrieren bei Ankunft im Gym wurde erwogen und abgelehnt — die Feier bleibt bei den Sätzen, die du einträgst.",
   },
+  milestones: {
+    title: "Meilensteine bekommen ihren Moment",
+    intro:
+      "Die großen Marken in deinem Training werden benannt, wenn sie passieren: erstes Training, Scheiben-Clubs, fertige Blöcke und mehr — mit dem, was als Nächstes kommt.",
+    points: [
+      "Dein erstes abgeschlossenes Training und Training 10, 25, 50 und weiter nehmen die Überschrift am Ende der Einheit.",
+      "Eine Scheibe mehr pro Seite oder dein eigenes Körpergewicht auf der Stange wird im Banner beim Loggen und noch einmal unter Fertig genannt.",
+      "Ein abgeschlossener Deload, ein harter Block oder ein Programm bekommt eine Karte, die sagt, was als Nächstes kommt.",
+      "Der schlanke Modus behält diese Karten und nimmt nur die Bewegung heraus. Eine Wiegung, ein Fitnesstest-Bestwert und die Anmeldung sagen auch, was passiert ist.",
+    ],
+    dyk: "Scheiben- und Körpergewichts-Meilensteine bleiben auch bei „Einfach halten“ sichtbar: sie sagen, was du gehoben hast, nicht das Spiel-Chrome.",
+  },
   "web-desk-pwa": {
     title: "Mehr in der Desktop-Web-App",
     intro: "Wenn du mit dem Telefon hebst und am Schreibtisch planst, kann die Web-App jetzt mehr — ohne dich mittendrin zu stören.",

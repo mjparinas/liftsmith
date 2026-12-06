@@ -1331,6 +1331,18 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Se pensó en vibrar al llegar al gimnasio y se descartó: la celebración se queda en las series que registras.",
   },
+  milestones: {
+    title: "Los hitos tienen su momento",
+    intro:
+      "Las marcas grandes de tu entrenamiento se nombran cuando ocurren: el primero, los clubes de discos, los bloques terminados y más, con lo que viene después.",
+    points: [
+      "Tu primer entrenamiento terminado y los del 10, 25, 50 y más llevan el titular al final de la sesión.",
+      "Un disco más por lado, o un levantamiento de tu propio peso corporal, se nombra en el aviso al registrar la serie y otra vez en Listo.",
+      "Terminar una semana de descarga, un bloque duro o un programa trae una tarjeta que dice qué sigue.",
+      "El modo ligero mantiene esas tarjetas y solo quita el movimiento. Un pesaje, una mejor marca en una prueba de forma y el inicio de sesión también dicen qué pasó.",
+    ],
+    dyk: "Los hitos de discos y de peso corporal se ven aunque Mantenerlo simple esté activado: dicen lo que levantaste, no el adorno del juego.",
+  },
   "web-desk-pwa": {
     title: "Más en la app web de escritorio",
     intro: "Si entrenas con el teléfono y planificas en el escritorio, la app web ahora hace más sin estorbar durante una serie.",

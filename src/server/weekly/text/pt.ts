@@ -1331,6 +1331,18 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Uma vibração ao chegar à academia foi considerada e recusada: a celebração fica nas séries que você registra.",
   },
+  milestones: {
+    title: "Os marcos ganham seu momento",
+    intro:
+      "As grandes marcas do seu treino são nomeadas quando acontecem: primeiro treino, clubes de anilhas, blocos concluídos e mais — com o que vem a seguir.",
+    points: [
+      "Seu primeiro treino concluído e os treinos 10, 25, 50 e adiante levam o título no fim da sessão.",
+      "Uma anilha a mais de cada lado, ou um levantamento do seu próprio peso corporal, é nomeado no banner ao registrar a série e de novo em Concluído.",
+      "Terminar uma semana de deload, um bloco duro ou um programa traz um cartão que diz o que vem a seguir.",
+      "O modo enxuto mantém esses cartões e só tira o movimento. Uma pesagem, um recorde de teste de aptidão e o login também dizem o que aconteceu.",
+    ],
+    dyk: "Marcos de anilhas e de peso corporal aparecem mesmo com Manter simples ligado: dizem o que você levantou, não o visual do jogo.",
+  },
   "web-desk-pwa": {
     title: "Mais no app web para computador",
     intro: "Se você treina com o celular e planeja na mesa, o app web agora faz mais sem atrapalhar no meio da série.",

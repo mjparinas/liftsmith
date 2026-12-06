@@ -12,7 +12,9 @@ import { COSMETICS } from "@/lib/game";
 import { lastWorkout, repeatPlan } from "@/lib/ghost";
 import { date, t as tr } from "@/lib/i18n";
 import { haptic, oops } from "@/lib/juice";
+import { milestoneMoment, sessionMilestones } from "@/lib/liftMilestones";
 import { anniversaryLook, doneMoments, fmtTonnage, todayMoments, type AnniversaryLook, type LiftSet, type Moment } from "@/lib/moments";
+import { phaseMoments } from "@/lib/phaseMoments";
 import { suggestedPeriod } from "@/lib/recap";
 import { nextSeasonal, seasonalChallenges } from "@/lib/seasonal";
 import { anniversaryShare, forgeScoreShare } from "@/lib/shareCards";
@@ -21,6 +23,7 @@ import { social, socialError, useSocial } from "@/lib/social";
 import type { PersonRow } from "@/lib/socialTypes";
 import { useApp } from "@/lib/store";
 import { scoreBand, scoreFocus, strength, twins } from "@/lib/strength";
+import { currentKg } from "@/lib/tdee";
 import { isTeen } from "@/lib/teen";
 import { newlyUnlocked, unlockContext } from "@/lib/themes";
 import { MUSCLE_LABEL, type Muscle } from "@/lib/types";
@@ -41,16 +44,17 @@ import { StatsShareSheet } from "./StatsShare";
 import { HUE } from "./theme";
 import { Badge, Button, InlineSwitch, Section, Sheet, Skeleton } from "./ui";
 
-/** Lean mode (Settings › Celebrations): no extra pop-ups. */
-export function lean(p: { lean?: boolean }): boolean {
-  return !!p.lean;
-}
-
+/** A moment's icon in a tile of its own hue, from the app's stroke set (no emoji in app chrome). */
 function MomentCard({ m, onClose }: { m: Moment; onClose?: () => void }) {
+  const hue = HUE[m.tint];
   return (
-    <div className="card animate-rise flex items-start gap-3 p-4" role="status">
-      <span className="text-3xl" aria-hidden>
-        {m.emoji}
+    <div className="card animate-rise flex items-start gap-3 p-4" role="status" data-moment={m.kind}>
+      <span
+        className="grid h-10 w-10 shrink-0 place-items-center rounded-xl"
+        style={{ background: `color-mix(in srgb, ${hue} 15%, transparent)`, color: hue }}
+        aria-hidden
+      >
+        <Icon name={m.icon} size={20} />
       </span>
       <div className="min-w-0 flex-1">
         <p className="font-semibold">{m.title}</p>
@@ -159,6 +163,24 @@ function AnniversaryCard({ a, onClose }: { a: AnniversaryLook; onClose: () => vo
   );
 }
 
+/**
+ * "Name starts Monday" for the next seasonal challenge. Lives in Today's extras (side column on desktop), never
+ * above the call: a non-card line there pushed the call below the side column (e2e-devices; Melvin, 2026-11-26).
+ */
+export function SeasonalTeaser() {
+  const { events, active } = useApp();
+  const now = useNow(60_000);
+  if (active) return null;
+  if (seasonalChallenges(events, now).length) return null;
+  const teaser = nextSeasonal(now);
+  if (!teaser || teaser.start - now >= 7 * 86400_000) return null;
+  return (
+    <p className="mt-3 px-1 text-sm text-faint" data-testid="seasonal-teaser">
+      {teaser.def.emoji} {tr("x.starts", { name: teaser.def.name, day: date(teaser.start, { weekday: "long" }) })}
+    </p>
+  );
+}
+
 /** Anniversary, welcome back, new theme and seasonal challenge cards. */
 export function TodayMoments() {
   const { stats, events, profile, setProfile, active } = useApp();
@@ -173,14 +195,16 @@ export function TodayMoments() {
   const fresh = newlyUnlocked(profile.delight?.seenThemes ?? [], uctx);
   const freshSkins = newlyUnlockedSkins(profile.delight?.seenSkins ?? [], uctx);
   const seasonal = seasonalChallenges(events, now);
-  const teaser = seasonal.length ? null : nextSeasonal(now);
   if (active) return null;
+  const showAnniv = !!(anniv && !seen.includes(annivKey));
+  // Cards only: no non-card teaser here (SeasonalTeaser sits with the extras).
+  if (!showAnniv && !moments.length && !fresh.length && !freshSkins.length && !seasonal.length) return null;
   const dismiss = (id: string) => setProfile({ delight: { ...profile.delight, seenMoments: [...seen.slice(-40), `${id}:${day}`] } });
   return (
-    <div className="mt-4 space-y-3 empty:hidden">
-      {anniv && !seen.includes(annivKey) && (
+    <div className="mt-4 space-y-3">
+      {showAnniv && (
         <AnniversaryCard
-          a={anniv}
+          a={anniv!}
           onClose={() => setProfile({ delight: { ...profile.delight, seenMoments: [...seen.slice(-40), annivKey] } })}
         />
       )}
@@ -268,11 +292,6 @@ export function TodayMoments() {
           </p>
         </div>
       ))}
-      {teaser && teaser.start - now < 7 * 86400_000 && (
-        <p className="px-1 text-sm text-faint">
-          {teaser.def.emoji} {tr("x.starts", { name: teaser.def.name, day: date(teaser.start, { weekday: "long" }) })}
-        </p>
-      )}
     </div>
   );
 }
@@ -456,12 +475,26 @@ function FriendCheckIn({ onDone }: { onDone: () => void }) {
 // --- Done -------------------------------------------------------------------------------------
 
 /** Count, tonnage, comeback and anniversary moments after a workout. */
+/**
+ * The milestone cards on the end-of-workout screen: this workout's strength milestones (plates a side, body-weight
+ * lifts), what it finished (a deload week, a block, a program) with what comes next, then the lifetime moments.
+ * Always shown, Lean mode included: Lean cuts the motion (`.calm` stills the rise), never the words.
+ */
 export function DoneMoments() {
-  const { stats } = useApp();
-  const ms = doneMoments(stats);
+  const { stats, events, profile } = useApp();
+  const s = stats.sessions[0];
+  const ms = useMemo(() => {
+    if (!s) return [];
+    const bodyKg = currentKg(events, profile);
+    return [
+      ...sessionMilestones(events, s.sessionId, bodyKg).map((m) => milestoneMoment(m, profile.unit, bodyKg)),
+      ...phaseMoments(events, stats, profile),
+      ...doneMoments(stats),
+    ];
+  }, [events, stats, profile, s]);
   if (!ms.length) return null;
   return (
-    <div className="mt-4 space-y-3 text-left">
+    <div className="mt-4 space-y-3 text-left" data-testid="done-moments">
       {ms.map((m) => (
         <MomentCard key={m.id} m={m} />
       ))}

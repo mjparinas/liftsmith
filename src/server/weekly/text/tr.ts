@@ -1325,6 +1325,18 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Spor salonuna varınca titreşim düşünüldü ve reddedildi; kutlama kaydettiğin setlerde kalır.",
   },
+  milestones: {
+    title: "Kilometre taşları hak ettiği anı buluyor",
+    intro:
+      "Antrenmanındaki büyük işaretler oldukları anda anılır: ilk antrenman, plaka kulüpleri, biten bloklar ve daha fazlası — sırada ne olduğuyla birlikte.",
+    points: [
+      "İlk bitirdiğin antrenman ile 10., 25., 50. ve sonrası, seansın sonunda başlığı alır.",
+      "Her yanda bir plaka daha veya kendi vücut ağırlığın kadar bir kaldırış, seti kaydederken bannerda ve yine Bitti ekranında anılır.",
+      "Bir deload haftasını, zor bir bloğu veya programı bitirmek, sırada ne olduğunu söyleyen bir kart getirir.",
+      "Yalın mod bu kartları tutar, yalnızca hareketi durdurur. Tartı, fitness testi rekoru ve giriş de ne olduğunu söyler.",
+    ],
+    dyk: "Plaka ve vücut ağırlığı kilometre taşları Basit tut açıkken de görünür: oyun süsü değil, ne kaldırdığını söyler.",
+  },
   "web-desk-pwa": {
     title: "Masaüstü web uygulamasında daha fazlası",
     intro: "Telefonla kaldırıp masada planlıyorsan, web uygulaması setin ortasında engel olmadan daha çok işe yarıyor.",
