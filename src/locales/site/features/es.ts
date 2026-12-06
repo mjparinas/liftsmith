@@ -904,9 +904,17 @@ export const es: FeaturesText = {
       name: "Fitbit, Garmin Connect, básculas inteligentes, Hume Body Pod",
       does: "Lo que escriban en la app de salud de tu teléfono",
     },
-    "wear-os": { name: "Relojes Wear OS", does: "El entrenamiento en tu muñeca, pulso, Registrar serie y +30 s, momentos de récord personal y Entrenamiento hecho" },
-    "apple-watch": { does: "El entrenamiento en tu muñeca, pulso, Registrar serie y +30 s, momentos de récord personal y Entrenamiento hecho" },
-    garmin: { name: "Relojes Garmin (Connect IQ)", does: "El entrenamiento en tu muñeca con la app de reloj de Liftsmith, con momentos de celebración" },
+    "wear-os": {
+      name: "Relojes Wear OS",
+      does: "El entrenamiento en tu muñeca, pulso, Registrar serie y +30 s, momentos de récord personal y Entrenamiento hecho",
+    },
+    "apple-watch": {
+      does: "El entrenamiento en tu muñeca, pulso, Registrar serie y +30 s, momentos de récord personal y Entrenamiento hecho",
+    },
+    garmin: {
+      name: "Relojes Garmin (Connect IQ)",
+      does: "El entrenamiento en tu muñeca con la app de reloj de Liftsmith, con momentos de celebración",
+    },
     "hr-strap": {
       name: "Bandas de pulso Bluetooth",
       does: "Pulso en directo en series y descansos (cualquier banda o brazalete que comparta pulso por Bluetooth estándar)",
