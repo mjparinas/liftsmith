@@ -10,6 +10,8 @@ export const TR_TOOLS: LocalTools = {
     more: "Daha fazlası:",
     and: " ve ",
     englishLinks: "Bağlantı verilen rehberler ve yazılar İngilizce.",
+    copyLink: "Bağlantıyı kopyala",
+    linkCopied: "Bağlantı kopyalandı",
   },
   "plate-calculator": {
     page: {

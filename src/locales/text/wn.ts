@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.pushNotify.title": "Clearer push notifications",
+  "wn.c.pushNotify.body":
+    "Workout reminders and Friends alerts now show a short title and rotate a few friendly lines, so the lock screen is easier to read at a glance.",
   "wn.c.deskKeys.title": "Keyboard search on the desktop web app",
   "wn.c.deskKeys.body":
     "Press Ctrl or ⌘K to jump to any screen or setting, ? to see the shortcuts, and G then a letter to go to a tab. Single-letter shortcuts can be turned off if they clash with your keyboard.",
@@ -361,6 +364,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.pushNotify.title": "Notificaciones push más claras",
+  "wn.c.pushNotify.body":
+    "Los recordatorios de entrenamiento y las alertas de Amigos muestran un título breve y rotan varias líneas amables, para leer la pantalla de bloqueo de un vistazo.",
   "wn.c.deskKeys.title": "Búsqueda con teclado en la app web de escritorio",
   "wn.c.deskKeys.body":
     "Pulsa Ctrl o ⌘K para ir a cualquier pantalla o ajuste, ? para ver los atajos y G más una letra para ir a una pestaña. Puedes apagar los atajos de una sola letra si chocan con tu teclado.",
@@ -728,6 +734,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.pushNotify.title": "Notifications push plus claires",
+  "wn.c.pushNotify.body":
+    "Les rappels d’entraînement et les alertes Amis ont un court titre et alternent quelques phrases amicales, pour lire l’écran verrouillé d’un coup d’œil.",
   "wn.c.deskKeys.title": "Recherche clavier sur l’appli Web bureau",
   "wn.c.deskKeys.body":
     "Appuyez sur Ctrl ou ⌘K pour ouvrir un écran ou un réglage, ? pour voir les raccourcis, et G puis une lettre pour un onglet. Les raccourcis à une lettre se désactivent s’ils gênent votre clavier.",
@@ -1099,6 +1108,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.pushNotify.title": "Klarere Push-Benachrichtigungen",
+  "wn.c.pushNotify.body":
+    "Trainingserinnerungen und Freunde-Hinweise haben jetzt eine kurze Überschrift und wechseln freundliche Texte, damit du den Sperrbildschirm schneller erfasst.",
   "wn.c.deskKeys.title": "Tastatursuche in der Desktop-Web-App",
   "wn.c.deskKeys.body":
     "Mit Ctrl oder ⌘K springst du zu jeder Ansicht oder Einstellung, ? zeigt die Kürzel, und G plus ein Buchstabe wechselt den Tab. Einzelbuchstaben-Kürzel lassen sich abschalten, wenn sie stören.",
@@ -1465,6 +1477,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.pushNotify.title": "Notifiche push più chiare",
+  "wn.c.pushNotify.body":
+    "Promemoria di allenamento e avvisi Amici hanno un titolo breve e alternano righe amichevoli, così leggi la schermata di blocco in un attimo.",
   "wn.c.deskKeys.title": "Ricerca da tastiera nella web app desktop",
   "wn.c.deskKeys.body":
     "Premi Ctrl o ⌘K per aprire una schermata o un’impostazione, ? per vedere le scorciatoie e G più una lettera per una scheda. Le scorciatoie a lettera singola si possono spegnere se interferiscono.",
@@ -1831,6 +1846,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.pushNotify.title": "プッシュ通知が分かりやすく",
+  "wn.c.pushNotify.body":
+    "ワークアウトのリマインダーとフレンドのアラートに短いタイトルが付き、数通りのやさしい文が順に変わるので、ロック画面をひと目で読めます。",
   "wn.c.deskKeys.title": "デスクトップ Web アプリのキーボード検索",
   "wn.c.deskKeys.body":
     "Ctrl または ⌘K で画面や設定へジャンプ、? でショートカット一覧、G のあとに文字でタブ移動ができます。1文字のショートカットはキーボードとぶつかる場合オフにできます。",
@@ -2185,6 +2203,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.pushNotify.title": "Notificações push mais claras",
+  "wn.c.pushNotify.body":
+    "Lembretes de treino e alertas de Amigos passam a ter um título curto e frases amigáveis que alternam, para ler o ecrã de bloqueio de relance.",
   "wn.c.deskKeys.title": "Busca no teclado no app web para computador",
   "wn.c.deskKeys.body":
     "Pressione Ctrl ou ⌘K para ir a qualquer tela ou ajuste, ? para ver os atalhos e G mais uma letra para uma aba. Os atalhos de uma letra podem ser desligados se atrapalharem o teclado.",
@@ -2545,6 +2566,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.pushNotify.title": "더 읽기 쉬운 푸시 알림",
+  "wn.c.pushNotify.body":
+    "운동 알림과 친구 알림에 짧은 제목이 붙고, 친근한 문구가 세 가지씩 돌아가며 바뀌어 잠금 화면을 한눈에 볼 수 있어요.",
   "wn.c.deskKeys.title": "데스크톱 웹 앱 키보드 검색",
   "wn.c.deskKeys.body":
     "Ctrl 또는 ⌘K로 화면이나 설정으로 이동하고, ?로 단축키를 보며, G 다음에 글자로 탭을 바꿉니다. 한 글자 단축키가 키보드와 충돌하면 끌 수 있어요.",
@@ -2886,6 +2910,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.pushNotify.title": "Jaśniejsze powiadomienia push",
+  "wn.c.pushNotify.body":
+    "Przypomnienia o treningu i alerty od znajomych mają krótki tytuł i kilka przyjaznych wersji tekstu, więc ekran blokady czytasz od razu.",
   "wn.c.deskKeys.title": "Szukanie z klawiatury w aplikacji webowej na komputer",
   "wn.c.deskKeys.body":
     "Naciśnij Ctrl lub ⌘K, by otworzyć ekran lub ustawienie, ?, by zobaczyć skróty, oraz G i literę, by przejść do zakładki. Skróty jednoliterowe można wyłączyć, jeśli kolidują z klawiaturą.",
@@ -3244,6 +3271,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.pushNotify.title": "Daha net push bildirimleri",
+  "wn.c.pushNotify.body":
+    "Antrenman hatırlatmaları ve Arkadaş uyarıları artık kısa bir başlık ve dönen dostça metinler gösteriyor; kilit ekranını bir bakışta okuyabilirsin.",
   "wn.c.deskKeys.title": "Masaüstü web uygulamasında klavye araması",
   "wn.c.deskKeys.body":
     "Ctrl veya ⌘K ile herhangi bir ekrana veya ayara git, ? ile kısayolları gör, G sonra bir harfle sekmeye geç. Tek harfli kısayollar klavyenle çakışırsa kapatılabilir.",

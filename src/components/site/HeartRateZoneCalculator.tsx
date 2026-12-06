@@ -2,13 +2,13 @@
 
 // The public heart rate zone calculator (/tools/heart-rate-zone-calculator/): maximum heart rate from age
 // (Tanaka) or the lifter's own, and zones as a share of max or of heart rate reserve (calculators.ts hrZones).
-import { useState } from "react";
-
 import { hrZones, tanakaMax } from "@/lib/calculators";
 import { fill } from "@/lib/siteLang";
+import { hrZoneToolQuery } from "@/lib/toolQuery";
 import type { HrZoneUi } from "@/locales/site/tools/types";
 
 import { Choice, NumBox } from "./NumBox";
+import { useToolQuery } from "./useToolQuery";
 
 /** The calculator's words in English; translated pages pass their own (src/locales/site/tools/). */
 export const HRZONE_EN: HrZoneUi = {
@@ -33,23 +33,21 @@ export const HRZONE_EN: HrZoneUi = {
 };
 
 export function HeartRateZoneCalculator({ t = HRZONE_EN }: { t?: HrZoneUi }) {
-  const [age, setAge] = useState(35);
-  const [ownMax, setOwnMax] = useState<number | null>(null);
-  const [resting, setResting] = useState(60);
-  const [method, setMethod] = useState<"max" | "reserve">("max");
+  const [st, setSt] = useToolQuery(hrZoneToolQuery);
+  const { age, ownMax, resting, method } = st;
   const max = ownMax ?? tanakaMax(age);
   const zones = hrZones(max, method === "reserve" ? resting : undefined);
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2 [&>*]:min-w-0">
       <div className="card space-y-5 p-5">
-        <NumBox id="age" label={t.age} value={age} onChange={setAge} step={1} min={10} max={100} />
+        <NumBox id="age" label={t.age} value={age} onChange={(v) => setSt({ age: v })} step={1} min={10} max={100} />
         <div>
           <NumBox
             key={ownMax === null ? `est-${age}` : "own"}
             id="max"
             label={t.max}
             value={max}
-            onChange={setOwnMax}
+            onChange={(v) => setSt({ ownMax: v })}
             step={1}
             min={120}
             max={230}
@@ -57,7 +55,11 @@ export function HeartRateZoneCalculator({ t = HRZONE_EN }: { t?: HrZoneUi }) {
           <p className="mt-1 text-sm text-muted">
             {ownMax === null ? fill(t.estimated, { age: String(age), max: String(max) }) : t.own}{" "}
             {ownMax !== null && (
-              <button type="button" className="press min-h-11 text-accent underline underline-offset-2" onClick={() => setOwnMax(null)}>
+              <button
+                type="button"
+                className="press min-h-11 text-accent underline underline-offset-2"
+                onClick={() => setSt({ ownMax: null })}
+              >
                 {t.useEstimate}
               </button>
             )}
@@ -70,9 +72,11 @@ export function HeartRateZoneCalculator({ t = HRZONE_EN }: { t?: HrZoneUi }) {
             ["max", t.ofMax],
             ["reserve", t.reserve],
           ]}
-          onChange={setMethod}
+          onChange={(v) => setSt({ method: v })}
         />
-        {method === "reserve" && <NumBox id="rest" label={t.resting} value={resting} onChange={setResting} step={1} min={30} max={110} />}
+        {method === "reserve" && (
+          <NumBox id="rest" label={t.resting} value={resting} onChange={(v) => setSt({ resting: v })} step={1} min={30} max={110} />
+        )}
       </div>
       <div className="card p-5" aria-live="polite">
         <ul className="divide-y divide-line">

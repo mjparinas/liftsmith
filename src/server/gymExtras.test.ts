@@ -90,7 +90,11 @@ describe("announcements", () => {
     const r = await postNews("acc-owner", gym, "Closed Monday for the holiday.", NOW);
     expect(r).toMatchObject({ ok: true, pushed: 1 });
     expect(sent).toMatchObject([
-      { token: "tok-sam-0123456789abcdef", body: "Iron Works: Closed Monday for the holiday.", route: `#/gymplace/${gym}` },
+      {
+        token: "tok-sam-0123456789abcdef",
+        body: expect.stringContaining("Closed Monday for the holiday."),
+        route: `#/gymplace/${gym}`,
+      },
     ]);
     expect((await placeById(gym))!.news.map((n) => n.text)).toEqual(["Closed Monday for the holiday."]);
     expect(gymHtml((await placeById(gym))!, [], "en")).toContain("From the gym");

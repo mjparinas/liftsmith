@@ -2,14 +2,14 @@
 
 // The public one-rep max calculator (/tools/one-rep-max-calculator/): the app's own estimate (onerm.ts),
 // with reps in reserve counted, a reps-to-weight table and every formula's answer. Nothing is stored or sent.
-import { useState } from "react";
-
 import { BumpField } from "@/components/app/ui";
 import { allFormulas, estimate, MAX_RTF, repTable } from "@/lib/onerm";
 import { fill } from "@/lib/siteLang";
-import type { Unit } from "@/lib/types";
+import { oneRmToolQuery } from "@/lib/toolQuery";
 import { fmtNum, LB } from "@/lib/units";
 import type { OneRmUi } from "@/locales/site/tools/types";
+
+import { useToolQuery } from "./useToolQuery";
 
 const chip = (on: boolean) =>
   `press min-h-11 rounded-full border px-4 text-sm ${on ? "border-accent/70 bg-accent/15 font-medium text-ink" : "border-line bg-surface text-muted"}`;
@@ -35,10 +35,8 @@ export const ONERM_EN: OneRmUi = {
 };
 
 export function OneRmCalculator({ t = ONERM_EN }: { t?: OneRmUi }) {
-  const [unit, setUnit] = useState<Unit>("kg");
-  const [weight, setWeight] = useState("100");
-  const [reps, setReps] = useState("5");
-  const [rir, setRir] = useState(0);
+  const [s, setS] = useToolQuery(oneRmToolQuery);
+  const { unit, weight, reps, rir } = s;
   const toKg = (n: number) => (unit === "kg" ? n : n * LB);
   const fromKg = (n: number) => (unit === "kg" ? n : n / LB);
   const round = (n: number) => (unit === "kg" ? Math.round(n * 2) / 2 : Math.round(n));
@@ -59,10 +57,7 @@ export function OneRmCalculator({ t = ONERM_EN }: { t?: OneRmUi }) {
               type="button"
               aria-pressed={unit === u}
               className={chip(unit === u)}
-              onClick={() => {
-                setUnit(u);
-                setWeight(u === "kg" ? "100" : "225");
-              }}
+              onClick={() => setS({ unit: u, weight: u === "kg" ? "100" : "225" })}
             >
               {u}
             </button>
@@ -78,7 +73,7 @@ export function OneRmCalculator({ t = ONERM_EN }: { t?: OneRmUi }) {
             className="mt-2"
             size="lg"
             value={weight}
-            onChange={setWeight}
+            onChange={(v) => setS({ weight: v })}
             step={unit === "kg" ? 2.5 : 5}
             start={unit === "kg" ? 100 : 225}
             min={0}
@@ -95,7 +90,7 @@ export function OneRmCalculator({ t = ONERM_EN }: { t?: OneRmUi }) {
             className="mt-2"
             size="lg"
             value={reps}
-            onChange={setReps}
+            onChange={(v) => setS({ reps: v })}
             step={1}
             start={5}
             min={1}
@@ -108,7 +103,7 @@ export function OneRmCalculator({ t = ONERM_EN }: { t?: OneRmUi }) {
           </span>
           <div className="mt-2 flex flex-wrap gap-2" role="group" aria-labelledby="rir-l">
             {[0, 1, 2, 3, 4].map((n) => (
-              <button key={n} type="button" aria-pressed={rir === n} className={chip(rir === n)} onClick={() => setRir(n)}>
+              <button key={n} type="button" aria-pressed={rir === n} className={chip(rir === n)} onClick={() => setS({ rir: n })}>
                 {n === 0 ? t.failure : n === 4 ? "4+" : n}
               </button>
             ))}

@@ -2,17 +2,17 @@
 
 // The public Wilks and IPF GL calculator (/tools/wilks-calculator/): the app's own formulas (calculators.ts,
 // DOTS from onerm.ts) for a squat, bench and deadlift total at a body weight. Nothing is stored or sent.
-import { useState } from "react";
-
-import { ipfGl, nextDotsLevel, totalFor, wilks, type GlEvent, type Sex } from "@/lib/calculators";
+import { ipfGl, nextDotsLevel, totalFor, wilks, type GlEvent } from "@/lib/calculators";
 import { dots } from "@/lib/onerm";
 import { fill } from "@/lib/siteLang";
+import { wilksToolQuery } from "@/lib/toolQuery";
 import type { Unit } from "@/lib/types";
 import { fmtNum, fromKg, toKg } from "@/lib/units";
 import type { WilksUi } from "@/locales/site/tools/types";
 
 import { DOTS_LEVELS_EN, dotsBand } from "./DotsCalculator";
 import { Choice, NumBox } from "./NumBox";
+import { useToolQuery } from "./useToolQuery";
 
 /** The calculator's words in English; translated pages pass their own (src/locales/site/tools/). */
 export const WILKS_EN: WilksUi = {
@@ -40,16 +40,11 @@ const KG = { bw: 80, lifts: [140, 100, 180] };
 const LB = { bw: 175, lifts: [315, 225, 405] };
 
 export function WilksCalculator({ t = WILKS_EN }: { t?: WilksUi }) {
-  const [unit, setUnit] = useState<Unit>("kg");
-  const [sex, setSex] = useState<Sex>("male");
-  const [gear, setGear] = useState<"classic" | "equipped">("classic");
-  const [bw, setBw] = useState(KG.bw);
-  const [lifts, setLifts] = useState(KG.lifts);
+  const [st, setSt] = useToolQuery(wilksToolQuery);
+  const { unit, sex, gear, bw, lifts } = st;
   const switchUnit = (u: Unit) => {
-    setUnit(u);
     const d = u === "kg" ? KG : LB;
-    setBw(d.bw);
-    setLifts(d.lifts);
+    setSt({ unit: u, bw: d.bw, lifts: d.lifts });
   };
   const totalKg = toKg(
     lifts.reduce((s, x) => s + x, 0),
@@ -83,7 +78,7 @@ export function WilksCalculator({ t = WILKS_EN }: { t?: WilksUi }) {
             ["male", t.men],
             ["female", t.women],
           ]}
-          onChange={setSex}
+          onChange={(v) => setSt({ sex: v })}
         />
         <Choice
           label={t.gear}
@@ -92,7 +87,7 @@ export function WilksCalculator({ t = WILKS_EN }: { t?: WilksUi }) {
             ["classic", t.classic],
             ["equipped", t.equipped],
           ]}
-          onChange={setGear}
+          onChange={(v) => setSt({ gear: v })}
         />
         <NumBox
           key={`bw-${unit}`}
@@ -100,7 +95,7 @@ export function WilksCalculator({ t = WILKS_EN }: { t?: WilksUi }) {
           label={fill(t.bw, { unit })}
           aria={aria(fill(t.bw, { unit }))}
           value={bw}
-          onChange={setBw}
+          onChange={(v) => setSt({ bw: v })}
           step={unit === "kg" ? 0.5 : 1}
           min={30}
           max={unit === "kg" ? 250 : 550}
@@ -112,7 +107,7 @@ export function WilksCalculator({ t = WILKS_EN }: { t?: WilksUi }) {
             label={fill(t.liftLabel, { lift: name, unit })}
             aria={aria(name)}
             value={lifts[i] ?? 0}
-            onChange={(v) => setLifts((l) => l.map((x, j) => (j === i ? v : x)))}
+            onChange={(v) => setSt({ lifts: lifts.map((x, j) => (j === i ? v : x)) })}
             step={step}
             min={0}
             max={unit === "kg" ? 500 : 1100}
