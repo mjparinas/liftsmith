@@ -58,6 +58,9 @@ export const en = {
   "progress.bw.log": "Log",
   "progress.thisWeek": "This week",
   "progress.ofGoal": "{n} of {goal}",
+  "progress.bw.saved": "Weigh-in saved: {weight}.",
+  "progress.bw.first": "First weigh-in logged: {weight}.",
+  "progress.bw.firstBody": "Log one a week, at the same time of day, and Progress will show where your weight is heading.",
 } as const;
 
 type Key = keyof typeof en;
@@ -118,6 +121,9 @@ export const es: Partial<Record<Key, Message>> = {
   "progress.bw.log": "Registrar",
   "progress.thisWeek": "Esta semana",
   "progress.ofGoal": "{n} de {goal}",
+  "progress.bw.saved": "Pesaje guardado: {weight}.",
+  "progress.bw.first": "Primer pesaje registrado: {weight}.",
+  "progress.bw.firstBody": "Registra uno por semana, a la misma hora del día, y Progreso te mostrará hacia dónde va tu peso.",
 };
 
 export const fr: Partial<Record<Key, Message>> = {
@@ -176,6 +182,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "progress.bw.log": "Enregistrer",
   "progress.thisWeek": "Cette semaine",
   "progress.ofGoal": "{n} sur {goal}",
+  "progress.bw.saved": "Pesée enregistrée : {weight}.",
+  "progress.bw.first": "Première pesée enregistrée : {weight}.",
+  "progress.bw.firstBody": "Enregistrez-en une par semaine, à la même heure, et Progrès montrera où va votre poids.",
 };
 
 export const de: Partial<Record<Key, Message>> = {
@@ -234,6 +243,9 @@ export const de: Partial<Record<Key, Message>> = {
   "progress.bw.log": "Eintragen",
   "progress.thisWeek": "Diese Woche",
   "progress.ofGoal": "{n} von {goal}",
+  "progress.bw.saved": "Wiegung gespeichert: {weight}.",
+  "progress.bw.first": "Erste Wiegung eingetragen: {weight}.",
+  "progress.bw.firstBody": "Trag jede Woche eine ein, zur gleichen Tageszeit, und Fortschritt zeigt dir, wohin sich dein Gewicht bewegt.",
 };
 
 export const it: Partial<Record<Key, Message>> = {
@@ -292,6 +304,9 @@ export const it: Partial<Record<Key, Message>> = {
   "progress.bw.log": "Registra",
   "progress.thisWeek": "Questa settimana",
   "progress.ofGoal": "{n} su {goal}",
+  "progress.bw.saved": "Pesata salvata: {weight}.",
+  "progress.bw.first": "Prima pesata registrata: {weight}.",
+  "progress.bw.firstBody": "Registrane una a settimana, alla stessa ora, e Progressi ti mostrerà dove sta andando il tuo peso.",
 };
 
 export const ja: Partial<Record<Key, Message>> = {
@@ -349,6 +364,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "progress.bw.log": "記録",
   "progress.thisWeek": "今週",
   "progress.ofGoal": "{goal}回中{n}回",
+  "progress.bw.saved": "体重を記録しました：{weight}。",
+  "progress.bw.first": "初めての体重記録：{weight}。",
+  "progress.bw.firstBody": "週に1回、同じ時間帯に記録すると、「進捗」で体重の傾向がわかります。",
 };
 
 export const pt: Partial<Record<Key, Message>> = {
@@ -415,6 +433,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "progress.bw.log": "Registrar",
   "progress.thisWeek": "Esta semana",
   "progress.ofGoal": "{n} de {goal}",
+  "progress.bw.saved": "Pesagem salva: {weight}.",
+  "progress.bw.first": "Primeira pesagem registrada: {weight}.",
+  "progress.bw.firstBody": "Registre uma por semana, no mesmo horário, e o Progresso vai mostrar para onde seu peso está indo.",
 };
 
 export const ko: Partial<Record<Key, Message>> = {
@@ -478,6 +499,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "progress.bw.log": "기록",
   "progress.thisWeek": "이번 주",
   "progress.ofGoal": "{goal} 중 {n}",
+  "progress.bw.saved": "체중을 기록했어요: {weight}.",
+  "progress.bw.first": "첫 체중 기록: {weight}.",
+  "progress.bw.firstBody": "매주 한 번, 같은 시간대에 기록하면 진행 상황에서 체중의 흐름을 볼 수 있어요.",
 };
 
 export const tr: Partial<Record<Key, Message>> = {
@@ -544,6 +568,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "progress.bw.log": "Kaydet",
   "progress.thisWeek": "Bu hafta",
   "progress.ofGoal": "{goal} hedefin {n}",
+  "progress.bw.saved": "Tartı kaydedildi: {weight}.",
+  "progress.bw.first": "İlk tartı kaydedildi: {weight}.",
+  "progress.bw.firstBody": "Haftada bir, günün aynı saatinde kaydet; İlerleme kilonun nereye gittiğini gösterir.",
 };
 
 export const pl: Partial<Record<Key, Message>> = {
@@ -617,4 +644,7 @@ export const pl: Partial<Record<Key, Message>> = {
   "progress.bw.log": "Zapisz",
   "progress.thisWeek": "Ten tydzień",
   "progress.ofGoal": "{n} z {goal}",
+  "progress.bw.saved": "Ważenie zapisane: {weight}.",
+  "progress.bw.first": "Pierwsze ważenie zapisane: {weight}.",
+  "progress.bw.firstBody": "Zapisuj jedno w tygodniu, o tej samej porze dnia, a Postępy pokażą, dokąd zmierza twoja waga.",
 };

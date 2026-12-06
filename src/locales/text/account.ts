@@ -81,6 +81,8 @@ export const en = {
   "account.row.in": "Signed in as {email}",
   "account.delete.webSub": "Your Pro subscription from the website ends now too, and won't be charged again.",
   "account.signOut.backupPhotos": "Save a backup with photos",
+  "account.in.back": { one: "Signed in. {count} workout brought back.", other: "Signed in. {count} workouts brought back." },
+  "account.in.safe": "Signed in. Your workouts are now kept in your account.",
 } as const;
 
 type Key = keyof typeof en;
@@ -164,6 +166,11 @@ export const es: Partial<Record<Key, Message>> = {
   "account.row.in": "Sesión iniciada como {email}",
   "account.delete.webSub": "Tu suscripción Pro del sitio web también termina ahora y no se volverá a cobrar.",
   "account.signOut.backupPhotos": "Guardar una copia con fotos",
+  "account.in.back": {
+    one: "Sesión iniciada. Se recuperó {count} entrenamiento.",
+    other: "Sesión iniciada. Se recuperaron {count} entrenamientos.",
+  },
+  "account.in.safe": "Sesión iniciada. Tus entrenamientos ya se guardan en tu cuenta.",
 };
 
 export const fr: Partial<Record<Key, Message>> = {
@@ -248,6 +255,8 @@ export const fr: Partial<Record<Key, Message>> = {
   "account.row.in": "Connecté en tant que {email}",
   "account.delete.webSub": "Votre abonnement Pro pris sur le site prend fin maintenant aussi et ne sera plus facturé.",
   "account.signOut.backupPhotos": "Enregistrer une sauvegarde avec les photos",
+  "account.in.back": { one: "Connecté. {count} séance récupérée.", other: "Connecté. {count} séances récupérées." },
+  "account.in.safe": "Connecté. Vos séances sont maintenant conservées dans votre compte.",
 };
 
 export const de: Partial<Record<Key, Message>> = {
@@ -332,6 +341,8 @@ export const de: Partial<Record<Key, Message>> = {
   "account.row.in": "Angemeldet als {email}",
   "account.delete.webSub": "Dein Pro-Abo von der Website endet damit ebenfalls und wird nicht mehr berechnet.",
   "account.signOut.backupPhotos": "Sicherung mit Fotos speichern",
+  "account.in.back": { one: "Angemeldet. {count} Training zurückgeholt.", other: "Angemeldet. {count} Trainings zurückgeholt." },
+  "account.in.safe": "Angemeldet. Deine Trainings werden jetzt in deinem Konto gesichert.",
 };
 
 export const it: Partial<Record<Key, Message>> = {
@@ -413,6 +424,11 @@ export const it: Partial<Record<Key, Message>> = {
   "account.row.in": "Accesso come {email}",
   "account.delete.webSub": "Anche il tuo abbonamento Pro del sito termina ora e non ti verrà più addebitato.",
   "account.signOut.backupPhotos": "Salva un backup con le foto",
+  "account.in.back": {
+    one: "Accesso effettuato. {count} allenamento recuperato.",
+    other: "Accesso effettuato. {count} allenamenti recuperati.",
+  },
+  "account.in.safe": "Accesso effettuato. I tuoi allenamenti ora sono salvati nel tuo account.",
 };
 
 export const ja: Partial<Record<Key, Message>> = {
@@ -491,6 +507,8 @@ export const ja: Partial<Record<Key, Message>> = {
   "account.row.in": "{email}でサインイン中",
   "account.delete.webSub": "ウェブサイトで登録した Pro のサブスクリプションも今すぐ終了し、今後請求されることはありません。",
   "account.signOut.backupPhotos": "写真入りのバックアップを保存",
+  "account.in.back": { other: "ログインしました。ワークアウト{count}件を復元しました。" },
+  "account.in.safe": "ログインしました。ワークアウトはアカウントに保存されます。",
 };
 
 export const pt: Partial<Record<Key, Message>> = {
@@ -574,6 +592,8 @@ export const pt: Partial<Record<Key, Message>> = {
   "account.row.in": "Conectado como {email}",
   "account.delete.webSub": "Sua assinatura Pro do site também termina agora e não será cobrada de novo.",
   "account.signOut.backupPhotos": "Salvar um backup com as fotos",
+  "account.in.back": { one: "Login feito. {count} treino recuperado.", other: "Login feito. {count} treinos recuperados." },
+  "account.in.safe": "Login feito. Seus treinos agora ficam guardados na sua conta.",
 };
 
 export const ko: Partial<Record<Key, Message>> = {
@@ -650,6 +670,8 @@ export const ko: Partial<Record<Key, Message>> = {
   "account.row.in": "{email}(으)로 로그인됨",
   "account.delete.webSub": "웹사이트에서 구독한 Pro도 지금 종료되며 더 이상 결제되지 않아요.",
   "account.signOut.backupPhotos": "사진 포함 백업 저장",
+  "account.in.back": { other: "로그인했어요. 운동 {count}개를 불러왔어요." },
+  "account.in.safe": "로그인했어요. 이제 운동이 계정에 저장돼요.",
 };
 
 export const tr: Partial<Record<Key, Message>> = {
@@ -733,6 +755,8 @@ export const tr: Partial<Record<Key, Message>> = {
   "account.row.in": "{email} olarak giriş yapıldı",
   "account.delete.webSub": "Web sitesinden aldığın Pro aboneliğin de şimdi sona erer ve bir daha ücret alınmaz.",
   "account.signOut.backupPhotos": "Fotoğraflarla birlikte yedek kaydet",
+  "account.in.back": { one: "Giriş yapıldı. {count} antrenman geri getirildi.", other: "Giriş yapıldı. {count} antrenman geri getirildi." },
+  "account.in.safe": "Giriş yapıldı. Antrenmanların artık hesabında saklanıyor.",
 };
 
 export const pl: Partial<Record<Key, Message>> = {
@@ -824,4 +848,11 @@ export const pl: Partial<Record<Key, Message>> = {
   "account.row.in": "Zalogowano jako {email}",
   "account.delete.webSub": "Twoja subskrypcja Pro ze strony internetowej też kończy się teraz i nie zostanie ponownie obciążona.",
   "account.signOut.backupPhotos": "Zapisz kopię zapasową ze zdjęciami",
+  "account.in.back": {
+    one: "Zalogowano. Przywrócono {count} trening.",
+    few: "Zalogowano. Przywrócono {count} treningi.",
+    many: "Zalogowano. Przywrócono {count} treningów.",
+    other: "Zalogowano. Przywrócono {count} treningu.",
+  },
+  "account.in.safe": "Zalogowano. Twoje treningi są teraz zapisywane na koncie.",
 };

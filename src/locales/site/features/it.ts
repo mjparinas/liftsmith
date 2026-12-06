@@ -274,6 +274,10 @@ export const it: FeaturesText = {
       name: "Il tuo anniversario di allenamento",
       body: "Ogni anno, nel giorno del tuo primo allenamento, Oggi mette il giorno uno accanto a oggi: allenamenti, serie, peso totale e l’esercizio cresciuto di più, con una card da condividere. Resta per una settimana.",
     },
+    milestones: {
+      name: "I traguardi hanno il loro momento",
+      body: "Il primo allenamento, il 10º, il 25º, il 50º e oltre, un disco in più per lato, un sollevamento pari al tuo peso corporeo e uno scarico, un blocco o un programma conclusi: ognuno viene nominato sul momento e a fine allenamento, con quello che viene dopo. La modalità essenziale mantiene le schede e toglie solo il movimento.",
+    },
     body: {
       name: "Peso, massa grassa e foto",
       body: "Registra peso e massa grassa, o lasciali arrivare dalla bilancia tramite l’app di salute del telefono, e tieni le foto dei progressi sul telefono.",

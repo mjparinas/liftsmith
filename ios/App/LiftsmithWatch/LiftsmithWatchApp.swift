@@ -66,7 +66,7 @@ struct WorkoutView: View {
                     idle(now: context.date)
                 }
                 if let moment = model.overlay(at: context.date) {
-                    momentBanner(moment)
+                    momentOverlay(moment)
                 }
             }
         }
@@ -77,7 +77,10 @@ struct WorkoutView: View {
     @ViewBuilder
     private func idle(now: Date) -> some View {
         let carried = model.carried
-        let today = model.today.flatMap { $0.current(at: now) && !$0.active ? $0 : nil }
+        let today: WatchToday? = {
+            guard let t = model.today, t.current(at: now), !t.active else { return nil }
+            return t
+        }()
         ScrollView {
             VStack(spacing: 4) {
                 if let t = today {
@@ -113,8 +116,8 @@ struct WorkoutView: View {
         }
     }
 
-    /// A personal best or "Workout done" from the phone (watchCelebrate.ts). Named apart from WatchModel.celebrate.
-    private func momentBanner(_ moment: WatchMoment) -> some View {
+    /// A personal best or "Workout done" from the phone (watchCelebrate.ts).
+    private func momentOverlay(_ moment: WatchMoment) -> some View {
         VStack(spacing: 6) {
             Text(moment.title).font(.headline.bold()).foregroundStyle(Color.brand).multilineTextAlignment(.center)
             ForEach(moment.lines.indices, id: \.self) { i in
