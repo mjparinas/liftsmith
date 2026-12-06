@@ -29,6 +29,7 @@ import type { MessageKey } from "@/locales/en";
 
 import { AccountPanel } from "./Account";
 import { CreatorCode } from "./CreatorCode";
+import { Icon } from "./icons";
 import { celebratePro } from "./ProWelcome";
 import { go, goBack, historyDepth, ROUTES, useRoute, type Route } from "./router";
 import { TrialRecap } from "./TrialMoments";
@@ -92,9 +93,7 @@ export function ProFeatures({ focus, compact = false }: { focus?: Feature; compa
           if (compact)
             return (
               <li key={f} className="flex gap-2">
-                <span className="text-accent" aria-hidden>
-                  ✓
-                </span>
+                <Icon name="check" size={16} className="mt-0.5 text-accent" />
                 {title}
               </li>
             );
@@ -102,9 +101,7 @@ export function ProFeatures({ focus, compact = false }: { focus?: Feature; compa
           return (
             <li key={f} className={`rounded-2xl border p-3 ${picked ? "border-accent bg-accent/10" : "border-line bg-surface"}`}>
               <div className="flex items-start gap-2">
-                <span className="mt-0.5 text-accent" aria-hidden>
-                  ✓
-                </span>
+                <Icon name="check" size={18} className="mt-0.5 text-accent" />
                 <div className="min-w-0 flex-1">
                   <p className="font-semibold">
                     {title}

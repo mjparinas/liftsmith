@@ -67,7 +67,7 @@ function MomentCard({ m, onClose }: { m: Moment; onClose?: () => void }) {
           aria-label={tr("x.dismiss")}
           className="press -mr-1 -mt-1 grid h-11 w-11 shrink-0 place-items-center rounded-full text-faint"
         >
-          ✕
+          <Icon name="close" size={18} />
         </button>
       )}
     </div>
@@ -112,7 +112,7 @@ function AnniversaryCard({ a, onClose }: { a: AnniversaryLook; onClose: () => vo
           aria-label={tr("x.dismiss")}
           className="press -mr-1 -mt-1 grid h-11 w-11 shrink-0 place-items-center rounded-full text-faint"
         >
-          ✕
+          <Icon name="close" size={18} />
         </button>
       </div>
       <table className="mt-3 w-full text-sm">

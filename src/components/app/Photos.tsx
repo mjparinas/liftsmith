@@ -458,10 +458,10 @@ function Thumb({ photo, onDelete }: { photo: Photo; onDelete: (id: string) => vo
       <button
         type="button"
         onClick={() => (ask ? onDelete(photo.id) : setAsk(true))}
-        className={`press absolute bottom-1 right-1 min-h-11 min-w-11 rounded-full text-xs ${ask ? "bg-bad text-white" : "bg-black/60 text-white"}`}
+        className={`press absolute bottom-1 right-1 grid min-h-11 min-w-11 place-items-center rounded-full text-xs ${ask ? "bg-bad text-white" : "bg-black/60 text-white"}`}
         aria-label={ask ? t("photos.confirmDelete") : t("photos.delete")}
       >
-        {ask ? t("photos.deleteShort") : "✕"}
+        {ask ? t("photos.deleteShort") : <Icon name="close" size={16} />}
       </button>
     </li>
   );
