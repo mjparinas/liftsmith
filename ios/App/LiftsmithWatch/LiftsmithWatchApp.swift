@@ -56,7 +56,9 @@ struct WorkoutView: View {
     }
 
     var body: some View {
-        TimelineView(.periodic(from: .now, by: ambient ? 5 : 1)) { context in
+        // Period as a local so TimelineView can infer Content (Xcode 26 / watchOS 26).
+        let period: TimeInterval = ambient ? 5 : 1
+        TimelineView(.periodic(from: .now, by: period)) { context in
             ZStack {
                 if let s = model.current {
                     running(s, now: context.date)
@@ -64,7 +66,7 @@ struct WorkoutView: View {
                     idle(now: context.date)
                 }
                 if let moment = model.overlay(at: context.date) {
-                    celebrate(moment)
+                    momentBanner(moment)
                 }
             }
         }
@@ -73,7 +75,7 @@ struct WorkoutView: View {
 
     /// Today's call with Start on watch when the plan is here, or on the phone otherwise.
     @ViewBuilder
-    private func idle(now: Date) {
+    private func idle(now: Date) -> some View {
         let carried = model.carried
         let today = model.today.flatMap { $0.current(at: now) && !$0.active ? $0 : nil }
         ScrollView {
@@ -111,8 +113,8 @@ struct WorkoutView: View {
         }
     }
 
-    /// A personal best or "Workout done" from the phone (watchCelebrate.ts).
-    private func celebrate(_ moment: WatchMoment) -> some View {
+    /// A personal best or "Workout done" from the phone (watchCelebrate.ts). Named apart from WatchModel.celebrate.
+    private func momentBanner(_ moment: WatchMoment) -> some View {
         VStack(spacing: 6) {
             Text(moment.title).font(.headline.bold()).foregroundStyle(Color.brand).multilineTextAlignment(.center)
             ForEach(moment.lines.indices, id: \.self) { i in
