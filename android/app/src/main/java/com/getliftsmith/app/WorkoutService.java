@@ -46,9 +46,78 @@ public class WorkoutService extends Service {
     private static final String CHANNEL_ALERT = "rest-over";
     private static final String CHANNEL_ALERT_SOUND = "rest-over-sound";
     private static final int ID_LIVE = 1;
+    /** The finished workout's "Workout done" card (showSummary); not a foreground-service notification. */
+    private static final int ID_SUMMARY = 2;
+    /** How long the finished workout stays in the shade; same as iOS WorkoutAttributes.summaryStays. */
+    static final long SUMMARY_MS = 5 * 60_000L;
 
     /** Whether a workout is running, for the Quick Settings tile (WorkoutTileService). */
     static volatile boolean running = false;
+
+    /**
+     * Finish: posts the "Workout done" card (time, sets, volume, new bests from sessionDone.ts) and takes it down after
+     * SUMMARY_MS. Discard and a plain stop never call this. iOS counterpart: Live Activity end with a summary state.
+     */
+    static void showSummary(Context context, JSONObject summary) {
+        if (summary == null) return;
+        String title = summary.optString("title", "");
+        if (title.isEmpty()) return;
+        ensureLiveChannel(context);
+        StringBuilder body = new StringBuilder();
+        JSONArray tiles = summary.optJSONArray("tiles");
+        if (tiles != null) {
+            for (int i = 0; i < tiles.length() && i < 3; i++) {
+                JSONObject tile = tiles.optJSONObject(i);
+                if (tile == null) continue;
+                String k = tile.optString("k", "");
+                String v = tile.optString("v", "");
+                if (k.isEmpty() && v.isEmpty()) continue;
+                if (body.length() > 0) body.append(" · ");
+                if (!k.isEmpty()) body.append(k).append(' ');
+                body.append(v);
+            }
+        }
+        String bests = summary.optString("bests", "");
+        if (!bests.isEmpty()) {
+            if (body.length() > 0) body.append('\n');
+            body.append(bests);
+        }
+        Intent open = new Intent(context, MainActivity.class).setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        PendingIntent content = PendingIntent.getActivity(
+            context, ID_SUMMARY, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT
+        );
+        NotificationCompat.Builder b = new NotificationCompat.Builder(context, CHANNEL_LIVE)
+            .setSmallIcon(R.drawable.ic_stat_workout)
+            .setContentTitle(title)
+            .setContentText(body.length() == 0 ? title : body.toString())
+            .setStyle(new NotificationCompat.BigTextStyle().bigText(body.length() == 0 ? title : body.toString()))
+            .setAutoCancel(true)
+            .setOngoing(false)
+            .setOnlyAlertOnce(true)
+            .setCategory(NotificationCompat.CATEGORY_WORKOUT)
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            .setColor(0xFF4C8DFF)
+            .setContentIntent(content)
+            .setShowWhen(true)
+            .setTimeoutAfter(SUMMARY_MS);
+        NotificationManager nm = context.getSystemService(NotificationManager.class);
+        nm.notify(ID_SUMMARY, b.build());
+        // Also cancel ourselves: setTimeoutAfter is API 26+ but some OEMs ignore it on non-foreground posts.
+        new Handler(Looper.getMainLooper()).postDelayed(() -> nm.cancel(ID_SUMMARY), SUMMARY_MS);
+    }
+
+    /** Creates the live channel if the service hasn't run yet (a summary after a cold Finish). */
+    private static void ensureLiveChannel(Context context) {
+        NotificationManager nm = context.getSystemService(NotificationManager.class);
+        if (nm.getNotificationChannel(CHANNEL_LIVE) != null) return;
+        NotificationChannel live = new NotificationChannel(CHANNEL_LIVE, context.getString(R.string.channel_live), NotificationManager.IMPORTANCE_DEFAULT);
+        live.setSound(null, null);
+        live.enableVibration(false);
+        live.setDescription(context.getString(R.string.channel_live_desc));
+        live.setShowBadge(false);
+        live.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
+        nm.createNotificationChannel(live);
+    }
 
     /**
      * A Log set or +30 s from a watch (Wear OS, Garmin): handled like the notification's own buttons, so it works with
@@ -258,6 +327,8 @@ public class WorkoutService extends Service {
 
     /** Draws the notification for `intent` and schedules its rest: the countdown redraws, the ticks and the alert. */
     private void show(Intent intent) {
+        // A new workout (or update) replaces any finished-workout card still in the shade.
+        getSystemService(NotificationManager.class).cancel(ID_SUMMARY);
         last = intent;
         long restUntil = intent.getLongExtra("restUntil", 0L);
         boolean resting = restUntil > System.currentTimeMillis();
@@ -356,6 +427,10 @@ public class WorkoutService extends Service {
         if (phase != null) body.insert(0, phase.text(now) + "\n");
         else if (overText != null && !overText.isEmpty()) body.insert(0, overText + "\n");
 
+        // Android 16: one progress segment per exercise (segs from the app). Older Android keeps BigText + setProgress.
+        int[] segs = parseSegs(intent.getStringExtra("segs"));
+        boolean useSegs = !resting && phase == null && total > 0 && segsOk(segs, total);
+
         NotificationCompat.Builder b = new NotificationCompat.Builder(this, CHANNEL_LIVE)
             .setSmallIcon(R.drawable.ic_stat_workout)
             .setContentTitle(title)
@@ -366,7 +441,6 @@ public class WorkoutService extends Service {
                     : overText != null && !overText.isEmpty() ? overText
                     : setLabel == null || setLabel.isEmpty() ? next : setLabel + " · " + next
             )
-            .setStyle(new NotificationCompat.BigTextStyle().bigText(body.toString()))
             .setSubText(setLabel)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
@@ -374,37 +448,77 @@ public class WorkoutService extends Service {
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setColor(0xFF4C8DFF)
             .setContentIntent(openApp())
-            .addAction(0, getString(R.string.shortcut_log_short), action("log"))
-            .addAction(0, getString(R.string.add_30), action("add30"))
+            .addAction(R.drawable.ic_action_log, getString(R.string.shortcut_log_short), action("log"))
+            .addAction(R.drawable.ic_action_add30, getString(R.string.add_30), action("add30"))
             // Android 16 Live Updates: ask for promotion, so the workout gets a chip in the status bar and sits at the
             // top of the shade and the lock screen. Samsung's One UI 8 shows promoted notifications in its Now Bar too.
-            // Promotion needs an ongoing notification with a title, a standard or BigText style, no custom views and
-            // no colorized background, on a channel above IMPORTANCE_MIN; all true here. Older Android ignores it.
+            // Promotion needs an ongoing notification with a title, a standard / BigText / Progress style, no custom
+            // views and no colorized background, on a channel above IMPORTANCE_MIN. Older Android ignores it.
             .setRequestPromotedOngoing(true);
-        if (resting) {
-            // The rest bar: time left of the whole rest, emptying as it runs out (in seconds, so +30 s fits).
-            long span = Math.max(1, (restUntil - (restFrom > 0 ? restFrom : now) + 999) / 1000);
-            b.setProgress((int) Math.max(span, secLeft), (int) secLeft, false);
-            // The time in the chip ("1:23"). No system chronometer in the header: the text already says the time left,
-            // and the header clock showed it a second time beside the title (Melvin, 2026-11-12).
-            b.setShowWhen(false);
-            b.setShortCriticalText(left);
-        } else if (phase != null) {
-            // The timer's bar: how far through this phase (a count-up has no end, so it shows the workout's bar).
-            if (phase.to > 0) {
-                long span = Math.max(1, (phase.to - phase.from) / 1000);
-                b.setProgress((int) span, (int) Math.min(span, (now - phase.from) / 1000), false);
-            } else if (total > 0) b.setProgress(total, Math.min(done, total), false);
-            b.setShowWhen(false);
-            b.setShortCriticalText(TimerPhases.clock(phase.seconds(now)));
-        } else {
-            // Progress through the whole workout (working sets logged of those planned): a bar in the notification and the Now Bar.
-            if (total > 0) b.setProgress(total, Math.min(done, total), false);
-            // While lifting the chip shows the set ("2/4"), not a clock.
+        if (useSegs && Build.VERSION.SDK_INT >= 36) {
+            NotificationCompat.ProgressStyle style = new NotificationCompat.ProgressStyle()
+                .setProgress(Math.min(done, total))
+                .setStyledByProgress(true);
+            for (int i = 0; i < segs.length; i++) {
+                style.addProgressSegment(
+                    new NotificationCompat.ProgressStyle.Segment(segs[i]).setId(i + 1).setColor(0xFF4C8DFF)
+                );
+            }
+            b.setStyle(style);
             b.setShowWhen(false);
             if (chip != null && !chip.isEmpty()) b.setShortCriticalText(chip);
+        } else {
+            b.setStyle(new NotificationCompat.BigTextStyle().bigText(body.toString()));
+            if (resting) {
+                // The rest bar: time left of the whole rest, emptying as it runs out (in seconds, so +30 s fits).
+                long span = Math.max(1, (restUntil - (restFrom > 0 ? restFrom : now) + 999) / 1000);
+                b.setProgress((int) Math.max(span, secLeft), (int) secLeft, false);
+                // The time in the chip ("1:23"). No system chronometer in the header: the text already says the time left,
+                // and the header clock showed it a second time beside the title (Melvin, 2026-11-12).
+                b.setShowWhen(false);
+                b.setShortCriticalText(left);
+            } else if (phase != null) {
+                // The timer's bar: how far through this phase (a count-up has no end, so it shows the workout's bar).
+                if (phase.to > 0) {
+                    long span = Math.max(1, (phase.to - phase.from) / 1000);
+                    b.setProgress((int) span, (int) Math.min(span, (now - phase.from) / 1000), false);
+                } else if (total > 0) b.setProgress(total, Math.min(done, total), false);
+                b.setShowWhen(false);
+                b.setShortCriticalText(TimerPhases.clock(phase.seconds(now)));
+            } else {
+                // Progress through the whole workout (working sets logged of those planned): a bar in the notification and the Now Bar.
+                if (total > 0) b.setProgress(total, Math.min(done, total), false);
+                // While lifting the chip shows the set ("2/4"), not a clock.
+                b.setShowWhen(false);
+                if (chip != null && !chip.isEmpty()) b.setShortCriticalText(chip);
+            }
         }
         return b.build();
+    }
+
+    /** Working sets per exercise from the app's JSON; null when there are none. */
+    private static int[] parseSegs(String json) {
+        if (json == null || json.isEmpty() || "[]".equals(json)) return null;
+        try {
+            JSONArray a = new JSONArray(json);
+            if (a.length() == 0) return null;
+            int[] out = new int[Math.min(a.length(), 40)];
+            for (int i = 0; i < out.length; i++) out[i] = a.optInt(i, 0);
+            return out;
+        } catch (JSONException e) {
+            return null;
+        }
+    }
+
+    /** Same rule as iOS WorkoutAttributes.ContentState.segments: a few positive lengths that add up to total. */
+    private static boolean segsOk(int[] segs, int total) {
+        if (segs == null || segs.length <= 1 || segs.length > 16) return false;
+        int sum = 0;
+        for (int s : segs) {
+            if (s <= 0) return false;
+            sum += s;
+        }
+        return sum == total;
     }
 
     /**

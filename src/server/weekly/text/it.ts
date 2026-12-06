@@ -1319,6 +1319,18 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Il tuo assistente può anche spiegarti meglio una nota del coach o una settimana di scarico, con i tuoi numeri.",
   },
+  "lock-screen-live": {
+    title: "Il tuo allenamento resta sulla schermata di blocco",
+    intro:
+      "La scheda live Android e la Live Activity iPhone finiscono meglio: Allenamento finito resta un attimo, Registra serie può agire senza aprire l’app e la barra mostra ogni esercizio.",
+    points: [
+      "Dopo Fine, la scheda di blocco mostra Allenamento finito con tempo, serie, volume e nuovi record per alcuni minuti, poi sparisce. Scarta la toglie ancora subito.",
+      "Su iPhone (iOS 17+), Registra serie e +30 s della Live Activity agiscono sul posto — non devono più aprire l’app. Ad app chiusa il tocco resta e si registra al rientro.",
+      "Su Android 16 la barra è divisa in un segmento per esercizio, e la Live Activity iPhone uguale, così vedi a che punto sei di ogni alzata a telefono bloccato.",
+      "Gli stessi pulsanti Registra serie e +30 s funzionano ancora ad app chiusa, e il conto alla rovescia del riposo resta sulla schermata di blocco.",
+    ],
+    dyk: "Gli aggiornamenti solo del battito della Live Activity sono dilazionati così iOS non perde il resto dello stato dell’allenamento.",
+  },
   "watch-celebrate": {
     title: "Record personali e Allenamento fatto al polso",
     intro: "Le tue app su Wear OS, Apple Watch e Garmin celebrano ora i sollevamenti che contano, senza un tocco in più durante una serie.",

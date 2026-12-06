@@ -244,6 +244,9 @@ export const WEEKLY: WeeklyEmail[] = [
   L("milestones", "free", "today", { fresh: "2026-12-05", shot: false }),
   // New, 2026-12-05: desktop web keyboard, floating rest timer, richer install (docs/decisions/desktop-layout.md).
   L("web-desk-pwa", "free", "settings", { fresh: "2026-12-05", shot: false }),
+  // New, 2026-12-05: richer lock-screen live workout (Workout done, in-place Log set, segmented progress)
+  // (docs/decisions/workout-screen.md). No picture: needs a phone lock screen / Live Activity capture.
+  L("lock-screen-live", "free", "settings/workout", { fresh: "2026-12-08", shot: false }),
 ];
 
 /** Pro's prices, as the emails say them (docs/decisions/money.md). */

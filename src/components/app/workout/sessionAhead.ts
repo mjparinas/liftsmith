@@ -18,7 +18,7 @@ export const AHEAD_MAX = 60;
  *  closed, without working out dozens of ladders on every Log set. */
 export const ADJ_AHEAD = 12;
 
-type Fields = Pick<SessionState, "setLabel" | "next" | "plates" | "chip"> & { name: string; done: number; total: number };
+type Fields = Pick<SessionState, "setLabel" | "next" | "plates" | "chip"> & { name: string; done: number; total: number; segs: number[] };
 
 /** The notification's text for the set on screen in `a`. Null once every planned set is logged. */
 export function sessionFields(a: Active, events: readonly AppEvent[], unit: Unit, gym: Gym): Fields | null {
@@ -44,6 +44,7 @@ export function sessionFields(a: Active, events: readonly AppEvent[], unit: Unit
     chip: warming ? chipText(true, warmDone + 1, warmTotal) : chipText(false, Math.min(doneSets + 1, item.sets), item.sets),
     done: events.filter((e) => e.type === "set" && e.sessionId === a.sessionId && !e.tag).length,
     total: a.plan.items.reduce((n, i) => n + i.sets, 0),
+    segs: a.plan.items.map((i) => i.sets),
   };
 }
 
