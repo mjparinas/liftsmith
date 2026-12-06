@@ -519,7 +519,8 @@ describe("first run to finished workout", () => {
     await onboard(user);
     await screen.findByText("Today's workout");
     expect(useApp.getState().profile.name).toBe("");
-    expect(screen.getByText(/^Good (morning|afternoon|evening)$/)).toBeInTheDocument();
+    // Midnight to 5 am says "Up late" (delight pass); CI runners often hit that window in UTC.
+    expect(screen.getByText(/^(Good (morning|afternoon|evening)|Up late)$/)).toBeInTheDocument();
     expect(screen.queryByLabelText("What should we call you?")).toBeNull();
     expect(screen.getByRole("figure", { name: "Quote of the day" })).toBeInTheDocument();
     act(() => useApp.getState().setProfile({ quotes: false }));
