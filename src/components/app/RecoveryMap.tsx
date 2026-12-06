@@ -9,7 +9,7 @@ import { bodyFor, detectMode } from "@/components/demo/LiftDemo";
 import { blockWeek, muscleSets, weekStart } from "@/lib/block";
 import { weeklySets } from "@/lib/generator";
 import { inSentence, list, t } from "@/lib/i18n";
-import { calm } from "@/lib/juice";
+import { calm, haptic } from "@/lib/juice";
 import { LITE, useLiteDemos } from "@/lib/liteDemos";
 import { muscleAdvice } from "@/lib/muscleAdvice";
 import { bandOf, BANDS, type Band } from "@/lib/recovery";
@@ -103,7 +103,10 @@ export function RecoveryMap({
                   key={m}
                   type="button"
                   aria-pressed={selected === m}
-                  onClick={() => select(selected === m ? null : m)}
+                  onClick={() => {
+                    haptic("select");
+                    select(selected === m ? null : m);
+                  }}
                   className={`press min-h-11 rounded-full border px-3 text-sm ${selected === m ? "border-2 border-accent bg-accent/25 font-semibold text-ink" : "border-line text-muted"}`}
                 >
                   {MUSCLE_LABEL[m]}
@@ -301,7 +304,10 @@ function Body3D({
             key={v}
             type="button"
             aria-pressed={view === v}
-            onClick={() => setView(v)}
+            onClick={() => {
+              if (view !== v) haptic("select");
+              setView(v);
+            }}
             className={`press min-h-11 px-3 text-sm ${i ? "border-l border-line" : ""} ${view === v ? "bg-accent/15 text-accent" : "text-ink"}`}
           >
             {t(v === "front" ? "map.front" : "map.back")}

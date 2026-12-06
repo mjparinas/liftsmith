@@ -26,7 +26,7 @@ import { Icon } from "./icons";
 import { go } from "./router";
 import { ShareSheet, useShareContext } from "./ShareSheet";
 import { FAMILY_HUE, familyOf, type Family } from "./theme";
-import { Button } from "./ui";
+import { Button, EmptyState } from "./ui";
 import { useMonthSwipe } from "./useMonthSwipe";
 
 // Progress › History (Melvin, 2026-11-11: "a calendar view of past workouts … where we can review what we
@@ -231,7 +231,11 @@ export function HistoryCalendar() {
           ))}
         </ul>
       </section>
-      {!inMonth.length && !looseInMonth.length && <p className="mt-3 px-1 text-sm text-muted">{t("progress.cal.none")}</p>}
+      {!inMonth.length && !looseInMonth.length && (
+        <div className="card mt-3">
+          <EmptyState icon="calendar" tint="var(--color-cyan)" title={t("progress.cal.noneTitle")} body={t("progress.cal.noneBody")} />
+        </div>
+      )}
       {daySessions.map((s) => (
         <WorkoutCard
           key={s.sessionId}

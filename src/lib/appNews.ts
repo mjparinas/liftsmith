@@ -46,14 +46,24 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.57.1",
-    day: "2026-12-10",
+    version: "0.57.2",
+    day: "2026-12-11",
     headline:
-      "Milestones get their moment: first workout, count and plate clubs, finished blocks, and saves that say so, and on Android a personal best no longer turns the screen white",
+      "Friendlier empty and offline screens, an Up late greeting, a little more feel around the edges, and on Android a personal best no longer turns the screen white",
+    changes: [
+      { id: "edgesEmpty", kind: "better", icon: "sparkle" },
+      { id: "edgesNight", kind: "better", icon: "moon" },
+      { id: "edgesFeel", kind: "better", icon: "bolt" },
+      { id: "prCrash", kind: "fixed", icon: "trophy" },
+    ],
+  },
+  {
+    version: "0.57.0",
+    day: "2026-12-10",
+    headline: "Milestones get their moment: first workout, count and plate clubs, finished blocks, and saves that say so",
     changes: [
       { id: "milestones", kind: "new", icon: "flag" },
       { id: "savedSays", kind: "better", icon: "check" },
-      { id: "prCrash", kind: "fixed", icon: "trophy" },
     ],
   },
   {

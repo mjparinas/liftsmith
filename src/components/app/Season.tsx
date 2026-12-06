@@ -1,11 +1,12 @@
 "use client";
 
-import { useDeferredValue, useMemo, useState, type CSSProperties } from "react";
+import { useDeferredValue, useEffect, useMemo, useState, type CSSProperties } from "react";
 
 import type { Tier } from "@/lib/achievements";
 import { useProMember } from "@/lib/billing";
 import { COSMETICS } from "@/lib/game";
 import { date, num, t } from "@/lib/i18n";
+import { haptic, sound } from "@/lib/juice";
 import {
   currentSeason,
   DROP_ODDS,
@@ -17,9 +18,11 @@ import {
   type SeasonState,
   type TierReward,
 } from "@/lib/seasons";
+import { rememberCount, seenCount, tiersGained } from "@/lib/seenCount";
 import { seasonShare } from "@/lib/shareCards";
 import { useApp } from "@/lib/store";
 import { THEME_BY_ID } from "@/lib/themes";
+import { useCountUpFromSeen } from "@/lib/useCountUp";
 import { useNow } from "@/lib/useNow";
 import type { MessageKey } from "@/locales/en";
 
@@ -116,8 +119,33 @@ function WeekWhy({ s }: { s: SeasonState }) {
   );
 }
 
+/**
+ * The tier the lifter saw when the Season screen was last open, for the season on screen (delight pass, 2026-12-05).
+ * Tiers reached since then get their moment once: a double-tap-and-success haptic, the badge sound (quiet in Lean
+ * mode) and a pop on the medal and each new reward's tick. Nothing on a first visit at tier 0 or when nothing changed.
+ */
+function useTierUp(s: SeasonState | null): number {
+  const key = s ? `seasonTier.${s.def.id}` : "";
+  const tier = s && s.status !== "upcoming" ? s.tier : 0;
+  // Read once, before the effect below remembers the new tier, so the pop and the line stay for this visit.
+  const [seen] = useState(() => (key ? (seenCount(key) ?? 0) : 0));
+  const gained = key ? tiersGained(seen, tier) : 0;
+  useEffect(() => {
+    if (!key) return;
+    if (gained > 0) {
+      haptic("celebrate");
+      sound.badge();
+    }
+    if (tier > 0) rememberCount(key, tier);
+  }, [key, tier]); // eslint-disable-line react-hooks/exhaustive-deps
+  return gained > 0 ? seen : tier;
+}
+
 export function SeasonScreen() {
   const s = useSeason();
+  // The tier before this visit: rewards above it and up to the tier now are new.
+  const was = useTierUp(s);
+  const points = useCountUpFromSeen(s ? `seasonPoints.${s.def.id}` : "seasonPoints", s?.points ?? 0);
   const { profile, setProfile, stats } = useApp();
   const member = useProMember();
   const g = useGame();
@@ -175,7 +203,7 @@ export function SeasonScreen() {
         <span className="block text-xs text-faint">{t("ssn.tierN", { tier: r.tier })}</span>
       </span>
       {r.owned ? (
-        <Icon name="check" size={18} className="shrink-0 text-good" />
+        <Icon name="check" size={18} className={`shrink-0 text-good ${r.tier > was ? "animate-pop" : ""}`} />
       ) : (
         <>
           <Icon name="lock" size={16} className="shrink-0 text-faint" />
@@ -190,11 +218,18 @@ export function SeasonScreen() {
       <ShareSheet open={sharing} onClose={() => setSharing(false)} items={shareItems} />
       <div className="card-tint desk-span mt-4 p-4" style={{ "--tint": s.kit.hue } as CSSProperties}>
         <div className="flex items-center gap-3">
-          <SeasonMedal hue={s.kit.hue} size={48} />
+          <span className={s.tier > was ? "animate-pop" : ""}>
+            <SeasonMedal hue={s.kit.hue} size={48} />
+          </span>
           <div className="min-w-0 flex-1">
             <p className="font-bold">{seasonLine(s)}</p>
+            {s.tier > was && (
+              <p role="status" className="text-sm font-semibold text-good">
+                {t("ssn.done.tier", { tier: s.tier })}
+              </p>
+            )}
             <p className="num text-sm text-muted">
-              {t("ssn.points", { n: num(s.points) })}
+              {t("ssn.points", { n: num(points) })}
               {s.prestige > 0 && <> · {t("ssn.prestige", { count: s.prestige })}</>}
             </p>
           </div>

@@ -4,6 +4,8 @@ import type { Message } from "@/lib/i18n";
 // docs/decisions/friends.md). English is the source: add a key here first.
 
 export const en = {
+  "friends.offlineTitle": "You’re offline",
+  "friends.offline": "No signal, no problem. This is what Friends showed last time, and it catches up when you’re back online.",
   "friends.invites.title": "Your invites",
   "friends.invites.joined": "Joined with your link",
   "friends.invites.paid": "Finished three workouts. You both got a month of Pro.",
@@ -31,7 +33,6 @@ export const en = {
   "friends.backPerson": "‹ Back",
   "friends.person.menu": "Block or report {name}",
   "friends.title": "Friends",
-  "friends.offline": "You’re offline. This is what Friends showed last time, and it updates when you’re back online.",
   "friends.back": "‹ Today",
   "friends.openWaiting": { one: "Friends, {count} new", other: "Friends, {count} new" },
   "friends.waiting": { one: "{count} new on Friends", other: "{count} new on Friends" },
@@ -358,6 +359,8 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "friends.offlineTitle": "Sin conexión",
+  "friends.offline": "Sin señal, sin problema. Esto es lo último que mostró Amigos y se pondrá al día cuando vuelva la conexión.",
   "friends.invites.title": "Tus invitaciones",
   "friends.invites.joined": "Se unió con tu enlace",
   "friends.invites.paid": "Completó tres entrenamientos. Los dos recibisteis un mes de Pro.",
@@ -385,7 +388,6 @@ export const es: Partial<Record<Key, Message>> = {
   "friends.backPerson": "‹ Atrás",
   "friends.person.menu": "Bloquear o denunciar a {name}",
   "friends.title": "Amigos",
-  "friends.offline": "Estás sin conexión. Esto es lo último que mostró Amigos y se actualizará cuando vuelvas a tener conexión.",
   "friends.back": "‹ Hoy",
   "friends.openWaiting": { one: "Amigos, {count} novedad", other: "Amigos, {count} novedades" },
   "friends.waiting": { one: "{count} novedad en Amigos", other: "{count} novedades en Amigos" },
@@ -714,6 +716,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "friends.offlineTitle": "Hors ligne",
+  "friends.offline":
+    "Pas de réseau, pas de souci. Voici ce qu’Amis affichait la dernière fois. Tout se mettra à jour au retour de la connexion.",
   "friends.invites.title": "Tes invitations",
   "friends.invites.joined": "Inscrit avec ton lien",
   "friends.invites.paid": "Trois séances terminées. Vous avez tous les deux reçu un mois de Pro.",
@@ -741,8 +746,6 @@ export const fr: Partial<Record<Key, Message>> = {
   "friends.backPerson": "‹ Retour",
   "friends.person.menu": "Bloquer ou signaler {name}",
   "friends.title": "Amis",
-  "friends.offline":
-    "Vous êtes hors ligne. Voici ce qu’Amis affichait la dernière fois. Tout se mettra à jour dès que vous serez de nouveau en ligne.",
   "friends.back": "‹ Aujourd’hui",
   "friends.openWaiting": { one: "Amis, {count} nouveauté", other: "Amis, {count} nouveautés" },
   "friends.waiting": { one: "{count} nouveauté dans Amis", other: "{count} nouveautés dans Amis" },
@@ -1075,6 +1078,8 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "friends.offlineTitle": "Du bist offline",
+  "friends.offline": "Kein Netz, kein Problem. Das hier hat Freunde zuletzt gezeigt. Sobald du wieder online bist, wird es aktualisiert.",
   "friends.invites.title": "Deine Einladungen",
   "friends.invites.joined": "Mit deinem Link dabei",
   "friends.invites.paid": "Drei Trainings geschafft. Ihr habt beide einen Monat Pro bekommen.",
@@ -1103,7 +1108,6 @@ export const de: Partial<Record<Key, Message>> = {
   "friends.backPerson": "‹ Zurück",
   "friends.person.menu": "{name} blockieren oder melden",
   "friends.title": "Freunde",
-  "friends.offline": "Du bist offline. Das hier hat Freunde zuletzt gezeigt. Sobald du wieder online bist, wird es aktualisiert.",
   "friends.back": "‹ Heute",
   "friends.openWaiting": { one: "Freunde, {count} neu", other: "Freunde, {count} neu" },
   "friends.waiting": { one: "{count} Neuigkeit bei Freunde", other: "{count} Neuigkeiten bei Freunde" },
@@ -1430,6 +1434,8 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "friends.offlineTitle": "Sei offline",
+  "friends.offline": "Niente rete, nessun problema. Questo è ciò che Amici mostrava l’ultima volta e si aggiornerà quando tornerai online.",
   "friends.invites.title": "I tuoi inviti",
   "friends.invites.joined": "Iscritto con il tuo link",
   "friends.invites.paid": "Tre allenamenti finiti. Avete ricevuto entrambi un mese di Pro.",
@@ -1457,7 +1463,6 @@ export const it: Partial<Record<Key, Message>> = {
   "friends.backPerson": "‹ Indietro",
   "friends.person.menu": "Blocca o segnala {name}",
   "friends.title": "Amici",
-  "friends.offline": "Sei offline. Questo è ciò che Amici mostrava l’ultima volta e si aggiornerà quando tornerai online.",
   "friends.back": "‹ Oggi",
   "friends.openWaiting": { one: "Amici, {count} novità", other: "Amici, {count} novità" },
   "friends.waiting": { one: "{count} novità in Amici", other: "{count} novità in Amici" },
@@ -1784,6 +1789,8 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "friends.offlineTitle": "オフラインです",
+  "friends.offline": "電波がなくても大丈夫です。前回表示した内容を表示しています。オンラインに戻ると更新されます。",
   "friends.invites.title": "あなたの招待",
   "friends.invites.joined": "あなたのリンクで参加",
   "friends.invites.paid": "3回のワークアウトを達成。2人ともProを1か月獲得しました。",
@@ -1801,7 +1808,6 @@ export const ja: Partial<Record<Key, Message>> = {
   "friends.backPerson": "‹ 戻る",
   "friends.person.menu": "{name}さんをブロック・報告",
   "friends.title": "フレンド",
-  "friends.offline": "オフラインです。前回表示した内容を表示しています。オンラインに戻ると更新されます。",
   "friends.back": "‹ 今日",
   "friends.openWaiting": { other: "フレンド、新着{count}件" },
   "friends.waiting": { other: "フレンドに新着{count}件" },
@@ -2125,6 +2131,8 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "friends.offlineTitle": "Você está off-line",
+  "friends.offline": "Sem sinal, sem problema. Isto é o que Amigos mostrou da última vez, e atualiza quando você voltar a ficar on-line.",
   "friends.invites.title": "Seus convites",
   "friends.invites.joined": "Entrou com seu link",
   "friends.invites.paid": "Concluiu três treinos. Vocês dois ganharam um mês de Pro.",
@@ -2152,7 +2160,6 @@ export const pt: Partial<Record<Key, Message>> = {
   "friends.backPerson": "‹ Voltar",
   "friends.person.menu": "Bloquear ou denunciar {name}",
   "friends.title": "Amigos",
-  "friends.offline": "Você está off-line. Isto é o que Amigos mostrou da última vez, e atualiza quando você voltar a ficar on-line.",
   "friends.back": "‹ Hoje",
   "friends.openWaiting": {
     one: "Amigos, {count} novidade",
@@ -2510,6 +2517,8 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "friends.offlineTitle": "오프라인이에요",
+  "friends.offline": "신호가 없어도 괜찮아요. 친구 탭에 마지막으로 표시된 내용이며, 다시 온라인이 되면 업데이트돼요.",
   "friends.invites.title": "내 초대",
   "friends.invites.joined": "내 링크로 가입했어요",
   "friends.invites.paid": "운동 3회를 마쳤어요. 둘 다 Pro 1개월을 받았어요.",
@@ -2533,7 +2542,6 @@ export const ko: Partial<Record<Key, Message>> = {
   "friends.backPerson": "‹ 뒤로",
   "friends.person.menu": "{name} 님 차단 또는 신고",
   "friends.title": "친구",
-  "friends.offline": "오프라인이에요. 친구 탭에 마지막으로 표시된 내용이며, 다시 온라인이 되면 업데이트돼요.",
   "friends.back": "‹ 오늘",
   "friends.openWaiting": {
     other: "친구, 새 소식 {count}개",
@@ -2873,6 +2881,8 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "friends.offlineTitle": "Çevrimdışısın",
+  "friends.offline": "Sinyal yok, sorun yok. Bu, Arkadaşlar'ın son gösterdiği hâli; tekrar çevrimiçi olunca güncellenir.",
   "friends.invites.title": "Davetlerin",
   "friends.invites.joined": "Bağlantınla katıldı",
   "friends.invites.paid": "Üç antrenmanı bitirdi. İkiniz de bir ay Pro kazandınız.",
@@ -2900,7 +2910,6 @@ export const tr: Partial<Record<Key, Message>> = {
   "friends.backPerson": "‹ Geri",
   "friends.person.menu": "{name} kişisini engelle ya da şikayet et",
   "friends.title": "Arkadaşlar",
-  "friends.offline": "Çevrimdışısın. Bu, Arkadaşlar'ın son gösterdiği hâli; tekrar çevrimiçi olunca güncellenir.",
   "friends.back": "‹ Bugün",
   "friends.openWaiting": {
     one: "Arkadaşlar, {count} yeni",
@@ -3258,6 +3267,8 @@ export const tr: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "friends.offlineTitle": "Jesteś offline",
+  "friends.offline": "Nie ma zasięgu, nie ma problemu. Tak wyglądali Znajomi ostatnio; zaktualizują się, gdy wrócisz do sieci.",
   "friends.invites.title": "Twoje zaproszenia",
   "friends.invites.joined": "Dołączenie przez twój link",
   "friends.invites.paid": "Trzy treningi zaliczone. Oboje dostaliście miesiąc Pro.",
@@ -3293,7 +3304,6 @@ export const pl: Partial<Record<Key, Message>> = {
   "friends.backPerson": "‹ Wstecz",
   "friends.person.menu": "Zablokuj lub zgłoś: {name}",
   "friends.title": "Znajomi",
-  "friends.offline": "Jesteś offline. Tak wyglądali Znajomi ostatnio; zaktualizuje się, gdy wrócisz do sieci.",
   "friends.back": "‹ Dziś",
   "friends.openWaiting": {
     one: "Znajomi, nowe: {count}",

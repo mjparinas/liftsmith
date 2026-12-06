@@ -4,6 +4,8 @@ import type { Message } from "@/lib/i18n";
 // then its Spanish and French. A missing translation falls back to English.
 
 export const en = {
+  "awards.noneTitle": "No badges here yet",
+  "awards.noneBody": "Badges you earn show up here. Keep training and the first one won’t be long.",
   "awards.title": "Awards",
   "awards.allTiers": "Every tier done",
   "awards.secret": "Secret",
@@ -58,7 +60,6 @@ export const en = {
   "awards.views": "Badge views",
   "awards.secretCount": { one: "{count} secret achievement", other: "{count} secret achievements" },
   "awards.hidden": "Hidden until you earn them",
-  "awards.none": "Nothing here yet.",
   "awards.u.h": "{n} h",
   "awards.u.lb": "{n} lb",
   "awards.u.months": { one: "{n} month", other: "{n} months" },
@@ -86,6 +87,8 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "awards.noneTitle": "Aún no hay insignias aquí",
+  "awards.noneBody": "Aquí aparecen las insignias que ganes. Sigue entrenando: la primera no tardará.",
   "awards.title": "Logros",
   "awards.allTiers": "Todos los niveles completados",
   "awards.secret": "Secreto",
@@ -140,7 +143,6 @@ export const es: Partial<Record<Key, Message>> = {
   "awards.views": "Vistas de insignias",
   "awards.secretCount": { one: "{count} logro secreto", other: "{count} logros secretos" },
   "awards.hidden": "Ocultos hasta que los consigas",
-  "awards.none": "Aún no hay nada aquí.",
   "awards.u.h": "{n} h",
   "awards.u.lb": "{n} lb",
   "awards.u.months": { one: "{n} mes", other: "{n} meses" },
@@ -166,6 +168,8 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "awards.noneTitle": "Pas encore de badges ici",
+  "awards.noneBody": "Les badges gagnés s’affichent ici. Encore quelques séances et le premier arrive.",
   "awards.title": "Trophées",
   "awards.allTiers": "Tous les paliers atteints",
   "awards.secret": "Secret",
@@ -221,7 +225,6 @@ export const fr: Partial<Record<Key, Message>> = {
   "awards.views": "Vues des badges",
   "awards.secretCount": { one: "{count} succès secret", other: "{count} succès secrets" },
   "awards.hidden": "Cachés jusqu’à ce que vous les obteniez",
-  "awards.none": "Rien ici pour l’instant.",
   "awards.u.h": "{n} h",
   "awards.u.lb": "{n} lb",
   "awards.u.months": { one: "{n} mois", other: "{n} mois" },
@@ -247,6 +250,8 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "awards.noneTitle": "Hier sind noch keine Abzeichen",
+  "awards.noneBody": "Verdiente Abzeichen erscheinen hier. Bleib dran, das erste lässt nicht lange auf sich warten.",
   "awards.title": "Erfolge",
   "awards.allTiers": "Alle Stufen geschafft",
   "awards.secret": "Geheim",
@@ -301,7 +306,6 @@ export const de: Partial<Record<Key, Message>> = {
   "awards.views": "Abzeichen-Ansichten",
   "awards.secretCount": { one: "{count} geheimer Erfolg", other: "{count} geheime Erfolge" },
   "awards.hidden": "Verborgen, bis du sie verdienst",
-  "awards.none": "Hier ist noch nichts.",
   "awards.u.h": "{n} h",
   "awards.u.lb": "{n} lb",
   "awards.u.months": { one: "{n} Monat", other: "{n} Monate" },
@@ -327,6 +331,8 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "awards.noneTitle": "Ancora nessun badge qui",
+  "awards.noneBody": "I badge che ottieni compaiono qui. Continua ad allenarti: il primo arriverà presto.",
   "awards.title": "Premi",
   "awards.allTiers": "Tutti i livelli completati",
   "awards.secret": "Segreto",
@@ -381,7 +387,6 @@ export const it: Partial<Record<Key, Message>> = {
   "awards.views": "Viste badge",
   "awards.secretCount": { one: "{count} traguardo segreto", other: "{count} traguardi segreti" },
   "awards.hidden": "Nascosti finché non li ottieni",
-  "awards.none": "Ancora niente qui.",
   "awards.u.h": "{n} h",
   "awards.u.lb": "{n} lb",
   "awards.u.months": { one: "{n} mese", other: "{n} mesi" },
@@ -407,6 +412,8 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "awards.noneTitle": "ここにはまだバッジがありません",
+  "awards.noneBody": "獲得したバッジはここに表示されます。トレーニングを続ければ、最初のバッジはもうすぐです。",
   "awards.title": "実績",
   "awards.allTiers": "すべてのティア達成",
   "awards.secret": "シークレット",
@@ -452,7 +459,6 @@ export const ja: Partial<Record<Key, Message>> = {
   "awards.views": "バッジの表示",
   "awards.secretCount": { other: "シークレット実績{count}個" },
   "awards.hidden": "獲得するまで非表示",
-  "awards.none": "まだ何もありません。",
   "awards.u.h": "{n}時間",
   "awards.u.lb": "{n} lb",
   "awards.u.months": { other: "{n}か月" },
@@ -478,6 +484,8 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "awards.noneTitle": "Ainda não há medalhas aqui",
+  "awards.noneBody": "As medalhas que você conquistar aparecem aqui. Continue treinando: a primeira não demora.",
   "awards.title": "Prêmios",
   "awards.allTiers": "Todos os níveis concluídos",
   "awards.secret": "Secreto",
@@ -545,7 +553,6 @@ export const pt: Partial<Record<Key, Message>> = {
     other: "{count} conquistas secretas",
   },
   "awards.hidden": "Escondidas até você conquistá-las",
-  "awards.none": "Nada aqui ainda.",
   "awards.u.h": "{n} h",
   "awards.u.lb": "{n} lb",
   "awards.u.months": {
@@ -583,6 +590,8 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "awards.noneTitle": "여기에는 아직 배지가 없어요",
+  "awards.noneBody": "획득한 배지가 여기에 표시돼요. 꾸준히 운동하면 첫 배지를 곧 받을 수 있어요.",
   "awards.title": "업적",
   "awards.allTiers": "모든 단계 완료",
   "awards.secret": "비밀",
@@ -642,7 +651,6 @@ export const ko: Partial<Record<Key, Message>> = {
     other: "비밀 업적 {count}개",
   },
   "awards.hidden": "획득하기 전까지 숨겨져 있어요",
-  "awards.none": "아직 아무것도 없어요.",
   "awards.u.h": "{n}시간",
   "awards.u.lb": "{n} lb",
   "awards.u.months": {
@@ -676,6 +684,8 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "awards.noneTitle": "Burada henüz rozet yok",
+  "awards.noneBody": "Kazandığın rozetler burada görünür. Antrenmana devam et, ilki çok sürmez.",
   "awards.title": "Ödüller",
   "awards.allTiers": "Tüm kademeler tamam",
   "awards.secret": "Gizli",
@@ -742,7 +752,6 @@ export const tr: Partial<Record<Key, Message>> = {
     other: "{count} gizli başarım",
   },
   "awards.hidden": "Kazanana kadar gizli",
-  "awards.none": "Burada henüz bir şey yok.",
   "awards.u.h": "{n} sa",
   "awards.u.lb": "{n} lb",
   "awards.u.months": {
@@ -780,6 +789,8 @@ export const tr: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "awards.noneTitle": "Nie ma tu jeszcze odznak",
+  "awards.noneBody": "Tutaj pojawią się zdobyte odznaki. Trenuj dalej, a pierwsza przyjdzie szybko.",
   "awards.title": "Nagrody",
   "awards.allTiers": "Wszystkie poziomy ukończone",
   "awards.secret": "Tajne",
@@ -861,7 +872,6 @@ export const pl: Partial<Record<Key, Message>> = {
     other: "{count} tajnego osiągnięcia",
   },
   "awards.hidden": "Ukryte, dopóki ich nie zdobędziesz",
-  "awards.none": "Jeszcze nic tu nie ma.",
   "awards.u.h": "{n} h",
   "awards.u.lb": "{n} lb",
   "awards.u.months": {

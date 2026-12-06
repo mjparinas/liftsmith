@@ -41,7 +41,12 @@ describe("a screen that fails to draw", () => {
         <Broken />
       </ScreenBoundary>,
     );
-    expect(screen.getByRole("alert").textContent).toContain("Something went wrong on this screen");
+    expect(screen.getByRole("alert").textContent).toContain("Oops, this screen tripped up");
+    expect(screen.getByRole("alert").textContent).toContain("Your workout and data are safe");
+    // The curious mascot stands in for the bare info icon (delight pass, 2026-12-05); it is decoration only.
+    const mascot = screen.getByRole("alert").querySelector("[data-mascot]");
+    expect(mascot?.getAttribute("data-mascot")).toBe("curious");
+    expect(mascot?.getAttribute("aria-hidden")).toBe("true");
     expect(screen.getByRole("button", { name: "Reload" })).toBeTruthy();
     expect(screen.getByRole("alert").textContent).toContain("Error: broken");
   });

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { exercise, EXERCISE_BY_ID } from "@/lib/exercises";
 import { restFor } from "@/lib/generator";
 import { t, weekday } from "@/lib/i18n";
+import { haptic, sound } from "@/lib/juice";
 import { nowPlayingSupported } from "@/lib/nowPlaying";
 import { pickWeights } from "@/lib/pickWeights";
 import { repRange, TIMED } from "@/lib/progression";
@@ -212,7 +213,10 @@ export function TrainingSettings() {
                 <span className="min-w-0 truncate">{exercise(id).name}</span>
                 <button
                   type="button"
-                  onClick={() => setProfile({ training: toggleFavourite(profile.training, id) })}
+                  onClick={() => {
+                    haptic("tick");
+                    setProfile({ training: toggleFavourite(profile.training, id) });
+                  }}
                   className="press min-h-11 shrink-0 px-2 text-sm text-muted"
                   aria-label={t("train.removeFav", { name: exercise(id).name })}
                 >
@@ -360,7 +364,10 @@ function LessOften() {
             <span className="min-w-0 truncate">{exercise(id).name}</span>
             <button
               type="button"
-              onClick={() => setProfile({ training: resetPick(profile.training, id, Date.now()) })}
+              onClick={() => {
+                haptic("tick");
+                setProfile({ training: resetPick(profile.training, id, Date.now()) });
+              }}
               className="press min-h-11 shrink-0 px-2 text-sm text-muted"
               aria-label={t("train.pickAgainLabel", { name: exercise(id).name })}
             >
@@ -382,7 +389,12 @@ export function FavouriteButton({ exerciseId }: { exerciseId: string }) {
     <button
       type="button"
       aria-pressed={on}
-      onClick={() => setProfile({ training: toggleFavourite(profile.training, exerciseId) })}
+      onClick={() => {
+        // A star is a switch: the same medium buzz and rising or falling pair.
+        haptic("toggle");
+        sound.toggle(!on);
+        setProfile({ training: toggleFavourite(profile.training, exerciseId) });
+      }}
       className={`press inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm ${on ? "border-accent/60 bg-accent/15 text-ink" : "border-line bg-surface text-muted"}`}
     >
       <span aria-hidden className={on ? "text-accent" : ""}>
