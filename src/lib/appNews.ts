@@ -47,7 +47,7 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
 export const RELEASES: readonly AppRelease[] = [
   {
     version: "0.58.0",
-    day: "2026-12-10",
+    day: "2026-12-12",
     headline: "Desktop web: keyboard search, rest in the tab title, a floating rest timer, and a richer install",
     changes: [
       { id: "deskKeys", kind: "new", icon: "search" },
@@ -55,6 +55,16 @@ export const RELEASES: readonly AppRelease[] = [
       { id: "floatRest", kind: "new", icon: "layers" },
       { id: "webInstall", kind: "better", icon: "share" },
       { id: "notifyOpen", kind: "fixed", icon: "bell" },
+    ],
+  },
+  {
+    version: "0.57.1",
+    day: "2026-12-11",
+    headline: "Friendlier empty and offline screens, an Up late greeting, and a little more feel around the edges",
+    changes: [
+      { id: "edgesEmpty", kind: "better", icon: "sparkle" },
+      { id: "edgesNight", kind: "better", icon: "moon" },
+      { id: "edgesFeel", kind: "better", icon: "bolt" },
     ],
   },
   {

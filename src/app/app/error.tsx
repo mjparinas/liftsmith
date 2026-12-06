@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 
+import { Mascot } from "@/components/app/Mascot";
 import { recordError } from "@/lib/diag";
 import { t } from "@/lib/i18n";
 
@@ -15,7 +16,8 @@ export default function AppError({ error }: { error: unknown; retry?: () => void
   useEffect(() => recordError(`App: ${text}`), [text]);
   return (
     <main className="mx-auto max-w-lg px-5 pt-16" role="alert">
-      <h1 className="text-2xl font-extrabold">{t("nav.crash.title")}</h1>
+      <Mascot mood="curious" size={88} />
+      <h1 className="mt-3 text-2xl font-extrabold">{t("nav.crash.title")}</h1>
       <p className="mt-2 text-muted">{t("nav.crash.body")}</p>
       <button
         type="button"

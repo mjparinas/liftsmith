@@ -4,6 +4,7 @@ import type { Message } from "@/lib/i18n";
 // then its Spanish and French. A missing translation falls back to English.
 
 export const en = {
+  "today.night": "Up late",
   "today.morning": "Good morning",
   "today.afternoon": "Good afternoon",
   "today.evening": "Good evening",
@@ -24,6 +25,7 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "today.night": "Trasnochando",
   "today.morning": "Buenos días",
   "today.afternoon": "Buenas tardes",
   "today.evening": "Buenas noches",
@@ -42,6 +44,7 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "today.night": "Encore debout",
   "today.morning": "Bonjour",
   "today.afternoon": "Bon après-midi",
   "today.evening": "Bonsoir",
@@ -64,6 +67,7 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "today.night": "Noch wach",
   "today.morning": "Guten Morgen",
   "today.afternoon": "Guten Tag",
   "today.evening": "Guten Abend",
@@ -86,6 +90,7 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "today.night": "Ancora in piedi",
   "today.morning": "Buongiorno",
   "today.afternoon": "Buon pomeriggio",
   "today.evening": "Buonasera",
@@ -110,6 +115,7 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "today.night": "夜ふかしですね",
   "today.morning": "おはようございます",
   "today.afternoon": "こんにちは",
   "today.evening": "こんばんは",
@@ -128,6 +134,7 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "today.night": "Boa madrugada",
   "today.morning": "Bom dia",
   "today.afternoon": "Boa tarde",
   "today.evening": "Boa noite",
@@ -155,6 +162,7 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "today.night": "늦은 밤이에요",
   "today.morning": "좋은 아침이에요",
   "today.afternoon": "좋은 오후예요",
   "today.evening": "좋은 저녁이에요",
@@ -179,6 +187,7 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "today.night": "Gece kuşu",
   "today.morning": "Günaydın",
   "today.afternoon": "Tünaydın",
   "today.evening": "İyi akşamlar",
@@ -206,6 +215,7 @@ export const tr: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "today.night": "Późna pora",
   "today.morning": "Dzień dobry",
   "today.afternoon": "Dzień dobry",
   "today.evening": "Dobry wieczór",

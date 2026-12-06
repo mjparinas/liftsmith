@@ -67,6 +67,13 @@
   /* Plate memory on the rest card: plates coming off slide out and fade, new ones slide on (polish pass). */
   --animate-plate-off: plate-off 700ms var(--ease-out-expo) 250ms both;
   --animate-plate-on: plate-on 520ms var(--ease-bounce) both;
+  /* The tab bar icon just tapped: a small dip and spring back (reduced motion and Lean mode cut it, below). */
+  --animate-tab-pop: tab-pop 420ms var(--ease-bounce);
+}
+
+@keyframes tab-pop {
+  0% { transform: scale(0.78); }
+  100% { transform: scale(1); }
 }
 
 @supports (transition-timing-function: linear(0, 1)) {

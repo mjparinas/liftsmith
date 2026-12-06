@@ -56,7 +56,9 @@ struct WorkoutView: View {
     }
 
     var body: some View {
-        TimelineView(.periodic(from: .now, by: ambient ? 5 : 1)) { context in
+        // Period as a local so TimelineView can infer Content (Xcode 26 / watchOS 26).
+        let period: TimeInterval = ambient ? 5 : 1
+        TimelineView(.periodic(from: .now, by: period)) { context in
             ZStack {
                 if let s = model.current {
                     running(s, now: context.date)

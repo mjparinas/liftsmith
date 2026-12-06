@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 
 import { setFigureColour, setFigureSkin } from "@/components/demo/colours";
 import { applyA11y, readPhoneTextScale, savedA11y } from "@/lib/a11y";
@@ -646,8 +646,10 @@ function StatusScrim() {
 // The tab bar publishes its real height (it grows with the text size and the phone's gesture or
 // button bar) as --nav-h, so screens pad their bottom by it (.clear-nav) and Today's Start button
 // sits right above it, rather than guessing a fixed padding the bar can outgrow.
-function TabBar({ route }: { route: Route }) {
+export function TabBar({ route }: { route: Route }) {
   const ref = useRef<HTMLElement>(null);
+  // The tab the lifter tapped last, so its icon pops once (delight pass, 2026-12-05); a tab reached any other way stays still.
+  const [popped, setPopped] = useState<Route | null>(null);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -685,7 +687,10 @@ function TabBar({ route }: { route: Route }) {
                 aria-current={on ? "page" : undefined}
                 aria-label={dot ? t("friends.openWaiting", { count: waiting }) : undefined}
                 onClick={() => {
-                  if (!on) haptic("select");
+                  if (!on) {
+                    haptic("select");
+                    setPopped(tab.route);
+                  }
                   go(tab.route);
                 }}
                 className={`press flex w-full flex-col items-center gap-1 py-1.5 text-[0.6875rem] font-medium ${on ? "text-ink" : "text-faint"}`}
@@ -693,7 +698,13 @@ function TabBar({ route }: { route: Route }) {
                 <span
                   className={`relative grid h-8 w-12 place-items-center rounded-full transition-colors duration-200 ${on ? "bg-accent/18 text-accent shadow-[0_0_18px_-4px_rgb(76_141_255/0.6)]" : ""}`}
                 >
-                  <Icon name={tab.icon} size={22} strokeWidth={on ? 2.4 : 2} />
+                  {/* The icon just tapped springs in (tab-pop): only what the lifter touched moves, and never on load. */}
+                  <Icon
+                    name={tab.icon}
+                    size={22}
+                    strokeWidth={on ? 2.4 : 2}
+                    className={on && popped === tab.route ? "animate-tab-pop" : ""}
+                  />
                   {dot && <CountDot n={waiting} className="absolute -top-1 right-0.5" />}
                 </span>
                 {t(tab.label)}
