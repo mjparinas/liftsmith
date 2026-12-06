@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Home-screen widget (WorkoutWidget.java): today's call and length, the why, the weekly goal and the top
-     coach's note, with Start (Resume and Log set while a workout runs). Lines show as the widget grows. -->
+<!-- Home-screen widget (WorkoutWidget.java): the logo and today's call and length, the why, the weekly goal and the
+     top coach's note, with Start (Resume and Log set while a workout runs). Lines show as the widget grows; at the
+     smallest size the logo moves into the button row. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_bg"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:padding="14dp">
 
     <LinearLayout
         android:id="@+id/widget_info"
@@ -23,12 +24,11 @@
             android:orientation="horizontal">
 
             <ImageView
-                android:id="@+id/widget_dot"
-                android:layout_width="10dp"
-                android:layout_height="10dp"
-                android:layout_marginEnd="8dp"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_marginEnd="10dp"
                 android:importantForAccessibility="no"
-                android:src="@drawable/widget_dot" />
+                android:src="@drawable/widget_logo" />
 
             <TextView
                 android:id="@+id/widget_title"
@@ -36,75 +36,159 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:ellipsize="end"
+                android:fontFamily="sans-serif"
+                android:fontFeatureSettings="tnum"
+                android:letterSpacing="-0.01"
                 android:maxLines="1"
                 android:text="@string/widget_title"
                 android:textColor="@color/widget_ink"
-                android:textSize="16sp"
+                android:textSize="17sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/widget_why"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:ellipsize="end"
-            android:maxLines="2"
-            android:textColor="@color/widget_muted"
-            android:textSize="13sp" />
-
-        <TextView
-            android:id="@+id/widget_goal"
+        <LinearLayout
+            android:id="@+id/widget_why_row"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:ellipsize="end"
-            android:maxLines="2"
-            android:textColor="@color/widget_ember_text"
-            android:textSize="13sp" />
+            android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/widget_note"
+            <ImageView
+                android:id="@+id/widget_dot"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:layout_marginStart="7dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="17dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/widget_dot" />
+
+            <TextView
+                android:id="@+id/widget_why"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:textColor="@color/widget_muted"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/widget_goal_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginStart="3dp"
+                android:layout_marginTop="1dp"
+                android:layout_marginEnd="13dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/widget_ic_flame" />
+
+            <TextView
+                android:id="@+id/widget_goal"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:fontFeatureSettings="tnum"
+                android:maxLines="2"
+                android:textColor="@color/widget_ember_text"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/widget_note_row"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:ellipsize="end"
-            android:maxLines="2"
-            android:textColor="@color/widget_violet_text"
-            android:textSize="13sp" />
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginStart="3dp"
+                android:layout_marginTop="1dp"
+                android:layout_marginEnd="13dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/widget_ic_bulb" />
+
+            <TextView
+                android:id="@+id/widget_note"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:textColor="@color/widget_violet_text"
+                android:textSize="13sp" />
+        </LinearLayout>
     </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="48dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="10dp"
+        android:gravity="center_vertical"
         android:orientation="horizontal">
 
-        <Button
+        <ImageView
+            android:id="@+id/widget_mark"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_marginEnd="12dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/widget_logo"
+            android:visibility="gone" />
+
+        <FrameLayout
             android:id="@+id/widget_start"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:background="@drawable/widget_button_primary"
-            android:minHeight="48dp"
-            android:text="@string/shortcut_start_short"
-            android:textAllCaps="false"
-            android:textColor="@color/widget_on_accent"
-            android:textSize="15sp"
-            android:textStyle="bold" />
+            android:background="@drawable/widget_button_primary">
 
-        <Button
+            <TextView
+                android:id="@+id/widget_start_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:drawableStart="@drawable/widget_ic_play"
+                android:drawablePadding="6dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/shortcut_start_short"
+                android:textColor="@color/widget_on_accent"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+        </FrameLayout>
+
+        <FrameLayout
             android:id="@+id/widget_log"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_marginStart="8dp"
             android:layout_weight="1"
-            android:background="@drawable/widget_button"
-            android:minHeight="48dp"
-            android:text="@string/shortcut_log_short"
-            android:textAllCaps="false"
-            android:textColor="@color/widget_ink"
-            android:textSize="15sp"
-            android:textStyle="bold" />
+            android:background="@drawable/widget_button">
+
+            <TextView
+                android:id="@+id/widget_log_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:drawableStart="@drawable/widget_ic_check"
+                android:drawablePadding="6dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/shortcut_log_short"
+                android:textColor="@color/widget_ink"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+        </FrameLayout>
     </LinearLayout>
 </LinearLayout>

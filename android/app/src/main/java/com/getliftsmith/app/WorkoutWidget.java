@@ -78,17 +78,20 @@ public class WorkoutWidget extends AppWidgetProvider {
         String start = s == null || stale ? context.getString(R.string.shortcut_start_short) : s.optString("start");
         String log = s == null ? context.getString(R.string.shortcut_log_short) : stale ? "" : s.optString("log");
 
-        v.setViewVisibility(R.id.widget_info, size == 0 || s == null ? View.GONE : View.VISIBLE);
+        boolean info = size > 0 && s != null;
+        v.setViewVisibility(R.id.widget_info, info ? View.VISIBLE : View.GONE);
+        // With only the buttons showing, the logo sits beside them so the widget still reads as Liftsmith.
+        v.setViewVisibility(R.id.widget_mark, info ? View.GONE : View.VISIBLE);
         if (s != null) {
             v.setTextViewText(R.id.widget_title, stale ? context.getString(R.string.widget_title) : s.optString("title"));
             tint(context, v, R.id.widget_dot, colour(stale ? "normal" : s.optString("kind")));
             String why = stale ? s.optString("stale") : s.optString("why");
-            text(v, R.id.widget_why, why, size >= 1);
-            text(v, R.id.widget_goal, stale ? "" : s.optString("goal"), size >= 2);
-            text(v, R.id.widget_note, stale ? "" : s.optString("note"), size >= 2);
+            text(v, R.id.widget_why_row, R.id.widget_why, why, size >= 1);
+            text(v, R.id.widget_goal_row, R.id.widget_goal, stale ? "" : s.optString("goal"), size >= 2);
+            text(v, R.id.widget_note_row, R.id.widget_note, stale ? "" : s.optString("note"), size >= 2);
         }
-        v.setTextViewText(R.id.widget_start, start);
-        v.setTextViewText(R.id.widget_log, log);
+        v.setTextViewText(R.id.widget_start_label, start);
+        v.setTextViewText(R.id.widget_log_label, log);
         v.setViewVisibility(R.id.widget_log, log.isEmpty() ? View.GONE : View.VISIBLE);
         v.setOnClickPendingIntent(R.id.widget_start, link(context, "start", 1));
         v.setOnClickPendingIntent(R.id.widget_log, link(context, "log", 2));
@@ -97,9 +100,10 @@ public class WorkoutWidget extends AppWidgetProvider {
         manager.updateAppWidget(id, v);
     }
 
-    private static void text(RemoteViews v, int id, String value, boolean fits) {
+    /** Shows a line with its mark (the row) only when it has words and the widget is tall enough for it. */
+    private static void text(RemoteViews v, int row, int id, String value, boolean fits) {
         boolean show = fits && value != null && !value.isEmpty();
-        v.setViewVisibility(id, show ? View.VISIBLE : View.GONE);
+        v.setViewVisibility(row, show ? View.VISIBLE : View.GONE);
         if (show) v.setTextViewText(id, value);
     }
 

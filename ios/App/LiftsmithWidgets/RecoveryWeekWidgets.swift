@@ -84,12 +84,7 @@ private struct PartsProvider: TimelineProvider {
 
 @ViewBuilder
 private func startButton(_ label: String) -> some View {
-    let body = Text(label)
-        .font(.subheadline.bold())
-        .lineLimit(1)
-        .foregroundStyle(Brand.bg)
-        .frame(maxWidth: .infinity, minHeight: 44)
-        .background(Brand.accent, in: RoundedRectangle(cornerRadius: 14))
+    let body = WidgetButtonFace(label: label, primary: true)
     if #available(iOS 17.0, *) {
         Button(intent: StartWorkoutIntent()) { body }.buttonStyle(.plain)
     } else {
@@ -127,37 +122,56 @@ private struct WeekView: View {
             .widgetBackground(.clear)
         default:
             VStack(alignment: .leading, spacing: 8) {
-                HStack {
-                    Text(week?.title ?? String(localized: "This week")).font(.headline).foregroundStyle(.white).lineLimit(1)
-                    Spacer(minLength: 4)
-                    if let streak = week?.streak, !streak.isEmpty, family != .systemSmall {
-                        Text(streak).font(.footnote.bold()).foregroundStyle(Brand.ember).lineLimit(1)
+                HStack(spacing: 6) {
+                    WidgetHeader(title: week?.title ?? String(localized: "This week"), lines: family == .systemSmall ? 2 : 1)
+                    if let streak = week?.streak, !streak.isEmpty, family != .systemSmall {                        Label(streak, systemImage: "flame.fill")
+                            .font(.caption.bold())
+                            .monospacedDigit()
+                            .foregroundStyle(Look.emberText)
+                            .lineLimit(1)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 3)
+                            .background(Look.emberSoft, in: Capsule())
+                            .fixedSize()
                     }
                 }
-                if let week {
-                    strip(week)
-                    Text(week.why).font(.footnote).foregroundStyle(Brand.muted).lineLimit(2)
-                } else if let stale = entry.parts?.stale, entry.stale {
-                    Text(stale).font(.footnote).foregroundStyle(Brand.muted).lineLimit(2)
-                }
+                if let week { strip(week) }
                 Spacer(minLength: 0)
-                if family != .systemSmall { startButton(entry.startLabel) }
+                // What to do, beside Start on the medium size so the strip keeps its room.
+                HStack(alignment: .center, spacing: 10) {
+                    if let line = week?.why ?? (entry.stale ? entry.parts?.stale : nil), !line.isEmpty {
+                        Text(line).font(.footnote).foregroundStyle(Look.muted).lineLimit(family == .systemSmall ? 3 : 2)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    } else {
+                        Spacer(minLength: 0)
+                    }
+                    if family != .systemSmall { startButton(entry.startLabel).frame(maxWidth: 170) }
+                }
+                .layoutPriority(1)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
             .widgetURL(Brand.start)
-            .widgetBackground(Brand.bg)
+            .widgetSurface()
         }
     }
 
-    /// Each mark has its own shape as well as colour: trained and stretch days filled, planned a ring, rest a small dot.
+    /// Each mark has its own shape as well as colour: trained and stretch days a filled disc with a cut-out check,
+    /// planned a ring, rest a small dot. Today sits on a raised tile.
     private func strip(_ week: Parts.Week) -> some View {
-        HStack(spacing: 0) {
+        HStack(spacing: 2) {
             ForEach(Array(week.days.enumerated()), id: \.offset) { _, d in
                 VStack(spacing: 4) {
-                    Text(d.l).font(.caption2.bold()).foregroundStyle(d.today ? .white : Brand.muted)
+                    Text(d.l).font(.caption2.bold()).foregroundStyle(d.today ? Look.ink : Look.faint)
                     mark(d.m)
                 }
+                .padding(.vertical, 5)
                 .frame(maxWidth: .infinity)
+                .background {
+                    if d.today {
+                        RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Look.card)
+                            .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(Look.line, lineWidth: 1))
+                    }
+                }
             }
         }
         // Read as one line: the title and what to do.
@@ -168,10 +182,10 @@ private struct WeekView: View {
     @ViewBuilder
     private func mark(_ m: String) -> some View {
         switch m {
-        case "done": Circle().fill(Brand.mint).frame(width: 12, height: 12)
-        case "stretch": Circle().fill(Brand.cyan).frame(width: 12, height: 12)
-        case "plan": Circle().strokeBorder(Brand.accent, lineWidth: 2).frame(width: 12, height: 12)
-        default: Circle().fill(Brand.muted.opacity(0.6)).frame(width: 5, height: 5).frame(width: 12, height: 12)
+        case "done": Image(systemName: "checkmark.circle.fill").font(.body).foregroundStyle(Look.mint)
+        case "stretch": Image(systemName: "checkmark.circle.fill").font(.body).foregroundStyle(Look.cyan)
+        case "plan": Image(systemName: "circle").font(.body.weight(.semibold)).foregroundStyle(Look.accent)
+        default: Image(systemName: "circle.fill").font(.system(size: 6)).foregroundStyle(Look.rest).frame(height: 20)
         }
     }
 }
@@ -219,23 +233,58 @@ private struct RecoveryView: View {
             .widgetURL(Self.muscles)
             .widgetBackground(.clear)
         default:
-            VStack(alignment: .leading, spacing: 4) {
-                Text(rec?.ready ?? String(localized: "Recovery")).font(.footnote.bold()).foregroundStyle(Brand.mint).lineLimit(1)
-                if rec != nil {
-                    Text(readyLine).font(.headline).foregroundStyle(.white).lineLimit(family == .systemSmall ? 3 : 2)
-                }
-                if let rec, !resting.isEmpty, family != .systemSmall {
-                    Text(rec.resting).font(.footnote.bold()).foregroundStyle(Brand.ember).lineLimit(1).padding(.top, 4)
-                    ForEach(resting.prefix(family == .systemLarge ? 6 : 2), id: \.self) { line in
-                        Text(line).font(.footnote).foregroundStyle(Brand.muted).lineLimit(1)
+            Group {
+                if family == .systemMedium {
+                    // Two columns: what's ready under the logo, what's recovering beside it with Start below.
+                    HStack(alignment: .top, spacing: 12) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            WidgetHeader(title: String(localized: "Recovery"))
+                            Spacer(minLength: 0)
+                            ready
+                        }
+                        VStack(alignment: .leading, spacing: 4) {
+                            recovering(2)
+                            Spacer(minLength: 0)
+                            startButton(entry.startLabel)
+                        }
+                    }
+                } else {
+                    VStack(alignment: .leading, spacing: 4) {
+                        WidgetHeader(title: String(localized: "Recovery")).padding(.bottom, 6)
+                        ready
+                        if family == .systemLarge { recovering(6).padding(.top, 6) }
+                        Spacer(minLength: 0)
+                        if family == .systemLarge { startButton(entry.startLabel) }
                     }
                 }
-                Spacer(minLength: 0)
-                if family != .systemSmall { startButton(entry.startLabel) }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
             .widgetURL(Self.muscles)
-            .widgetBackground(Brand.bg)
+            .widgetSurface()
+        }
+    }
+
+    @ViewBuilder
+    private var ready: some View {
+        if let rec {
+            WidgetRow(symbol: "heart.fill", tint: Look.mint, text: rec.ready, colour: Look.mint, lines: 1, bold: true)
+            Text(readyLine).font(family == .systemMedium ? .subheadline.weight(.bold) : .headline).foregroundStyle(Look.ink)
+                .lineLimit(family == .systemSmall ? 3 : 2)
+                .padding(.leading, Look.indent)
+        }
+    }
+
+    @ViewBuilder
+    private func recovering(_ count: Int) -> some View {
+        if let rec, !resting.isEmpty {
+            VStack(alignment: .leading, spacing: 4) {
+                WidgetRow(symbol: "clock.fill", tint: Look.ember, text: rec.resting, colour: Look.emberText, lines: 1, bold: true)
+                // The medium size's column is narrow, so its lines start under the clock rather than the label.
+                ForEach(resting.prefix(count), id: \.self) { line in
+                    Text(line).font(.footnote).monospacedDigit().foregroundStyle(Look.muted).lineLimit(1)
+                        .padding(.leading, family == .systemMedium ? 4 : Look.indent)
+                }
+            }
         }
     }
 }

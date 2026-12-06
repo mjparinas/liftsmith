@@ -27,4 +27,6 @@
     <string name="widget_preview_ready">Brust, Schultern, Arme</string>
     <string name="widget_preview_resting">Noch in Erholung</string>
     <string name="widget_preview_resting_line">Beine · bereit Di 18 Uhr</string>
+    <string name="widget_preview_streak">6 Wochen in Folge</string>
+    <string name="widget_preview_ready_title">Bereit fürs Training</string>
 </resources>

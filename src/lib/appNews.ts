@@ -46,13 +46,15 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.59.2",
+    version: "0.59.3",
     day: "2026-12-14",
-    headline: "A richer live workout on the lock screen, and on Android a personal best no longer turns the screen white",
+    headline:
+      "A richer live workout on the lock screen, a fresh look for the widgets, and on Android a personal best no longer turns the screen white",
     changes: [
       { id: "lockScreenDone", kind: "new", icon: "check", gate: "native" },
       { id: "liveLogInPlace", kind: "better", icon: "dumbbell", gate: "native" },
       { id: "liveSegBar", kind: "better", icon: "layers", gate: "native" },
+      { id: "widgetLook", kind: "better", icon: "sparkle", gate: "native" },
       { id: "prCrash", kind: "fixed", icon: "trophy" },
     ],
   },

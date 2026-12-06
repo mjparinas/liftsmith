@@ -27,4 +27,6 @@
     <string name="widget_preview_ready">Göğüs, omuz, kollar</string>
     <string name="widget_preview_resting">Hâlâ toparlanıyor</string>
     <string name="widget_preview_resting_line">Bacaklar · sal 18:00 hazır</string>
+    <string name="widget_preview_streak">6 haftalık seri</string>
+    <string name="widget_preview_ready_title">Antrenmana hazır</string>
 </resources>

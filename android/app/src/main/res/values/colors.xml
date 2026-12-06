@@ -8,9 +8,16 @@
          The brand colours stay as they are rather than Material You's wallpaper colours, so a widget still reads as
          Liftsmith (docs/decisions/voice-and-system-shortcuts.md). -->
     <color name="widget_bg">#F4F6F9</color>
+    <color name="widget_line">#D3DAE3</color>
+    <color name="widget_glow">#291D4FC4</color>
+    <color name="widget_ripple">#24000000</color>
     <color name="widget_button">#FFFFFF</color>
     <color name="widget_accent">#1D4FC4</color>
+    <color name="widget_grad_a">#1D4FC4</color>
+    <color name="widget_grad_b">#3A45C8</color>
+    <color name="widget_grad_c">#5A3DC6</color>
     <color name="widget_on_accent">#FFFFFF</color>
+    <color name="widget_ember_soft">#17B24A00</color>
     <color name="widget_ink">#0E1621</color>
     <color name="widget_muted">#4B5868</color>
     <color name="widget_faint">#5C6876</color>

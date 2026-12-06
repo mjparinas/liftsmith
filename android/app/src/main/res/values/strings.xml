@@ -31,4 +31,6 @@
     <string name="widget_preview_ready">Chest, shoulders, arms</string>
     <string name="widget_preview_resting">Still recovering</string>
     <string name="widget_preview_resting_line">Legs · ready Tue 6 PM</string>
+    <string name="widget_preview_streak">6-week streak</string>
+    <string name="widget_preview_ready_title">Ready to train</string>
 </resources>
