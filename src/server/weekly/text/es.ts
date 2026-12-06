@@ -1355,4 +1355,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Los hitos de discos y de peso corporal se ven aunque Mantenerlo simple esté activado: dicen lo que levantaste, no el adorno del juego.",
   },
+  "web-desk-pwa": {
+    title: "Más en la app web de escritorio",
+    intro: "Si entrenas con el teléfono y planificas en el escritorio, la app web ahora hace más sin estorbar durante una serie.",
+    points: [
+      "Pulsa Ctrl o ⌘K para ir a cualquier pantalla o ajuste, o ? para ver los atajos. G más una letra va a una pestaña.",
+      "Mientras descansas, el título de la pestaña muestra la cuenta atrás — junto a los mensajes del entrenador sin leer.",
+      "En Chrome o Edge, Temporizador flotante en la tarjeta de descanso abre una ventana pequeña siempre encima con Registrar serie y +30 s.",
+      "Instalar desde el navegador muestra capturas reales y trae al frente una ventana ya abierta.",
+    ],
+    dyk: "Las teclas multimedia siguen siendo de tu música: no reclamamos la Media Session del navegador, así que Spotify y el resto siguen funcionando.",
+  },
 };

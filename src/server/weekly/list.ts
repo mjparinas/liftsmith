@@ -242,6 +242,8 @@ export const WEEKLY: WeeklyEmail[] = [
   // New, 2026-12-05: milestone moments on Done and in the PR banner (docs/decisions/delightful-extras.md
   // "Milestone moments"). No picture: the end-of-workout screen varies with what happened.
   L("milestones", "free", "today", { fresh: "2026-12-05", shot: false }),
+  // New, 2026-12-05: desktop web keyboard, floating rest timer, richer install (docs/decisions/desktop-layout.md).
+  L("web-desk-pwa", "free", "settings", { fresh: "2026-12-05", shot: false }),
   // New, 2026-12-05: richer lock-screen live workout (Workout done, in-place Log set, segmented progress)
   // (docs/decisions/workout-screen.md). No picture: needs a phone lock screen / Live Activity capture.
   L("lock-screen-live", "free", "settings/workout", { fresh: "2026-12-08", shot: false }),

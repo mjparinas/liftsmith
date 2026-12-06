@@ -1464,6 +1464,22 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         note: "Web app on a wide window with a mouse; phones and tablets keep the phone layout.",
         added: "2026-11-12",
       },
+      {
+        id: "desk-keys",
+        name: "Keyboard search and a floating rest timer",
+        body: "On the desktop web app, Ctrl or ⌘K jumps to any screen or setting, ? lists the shortcuts, and G then a letter goes to a tab. While resting, Float the timer opens a small always-on-top window with the countdown, Log set and +30 s where the browser supports it. The tab title shows the rest countdown too, next to any unread coach messages.",
+        tier: "free",
+        note: "Web app on a wide window with a mouse. The floating timer needs Chrome or Edge.",
+        added: "2026-12-05",
+      },
+      {
+        id: "web-install",
+        name: "A richer install for the web app",
+        body: "Install Liftsmith from the browser for a home-screen icon, a richer install sheet with real screenshots, and an existing window that comes to the front when you open it again. Workout notifications use a monochrome badge, and an offline visit to a website page shows a small offline page instead of the app.",
+        tier: "free",
+        note: "Web app and home-screen install. Phones already have their own icons and splash screens.",
+        added: "2026-12-05",
+      },
     ],
   },
   {

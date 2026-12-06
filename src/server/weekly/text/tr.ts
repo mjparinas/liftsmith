@@ -1349,4 +1349,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Plaka ve vücut ağırlığı kilometre taşları Basit tut açıkken de görünür: oyun süsü değil, ne kaldırdığını söyler.",
   },
+  "web-desk-pwa": {
+    title: "Masaüstü web uygulamasında daha fazlası",
+    intro: "Telefonla kaldırıp masada planlıyorsan, web uygulaması setin ortasında engel olmadan daha çok işe yarıyor.",
+    points: [
+      "Ctrl veya ⌘K ile herhangi bir ekrana veya ayara git, ? ile kısayolları gör. G sonra bir harf sekmeye gider.",
+      "Dinlenirken sekme başlığı geri sayımı — okunmamış koç mesajlarının yanında — gösterir.",
+      "Chrome veya Edge’de dinlenme kartındaki Zamanlayıcıyı yüzdür, Seti kaydet ve +30 sn içeren küçük bir üstte pencere açar.",
+      "Tarayıcıdan kurulum gerçek ekran görüntüleri gösterir ve açık pencereyi öne getirir.",
+    ],
+    dyk: "Medya tuşları müziğinde kalır: tarayıcı Media Session’ını almadık, Spotify ve diğerleri çalışmaya devam eder.",
+  },
 };

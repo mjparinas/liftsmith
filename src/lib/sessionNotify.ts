@@ -245,7 +245,8 @@ export async function updateSession(s: SessionState) {
     silent: true,
     requireInteraction: true,
     icon: "/icon-192.png",
-    badge: "/icon-192.png",
+    // Monochrome for the status-bar badge (Android/Chrome); the colour icon is the notification itself.
+    badge: "/icon-badge.png",
     data: { url: "/app/#/workout" },
     // Web notifications can't count down, so the end of rest gets its own alert below.
   } as NotificationOptions);

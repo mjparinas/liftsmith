@@ -5,7 +5,8 @@
 // blue-to-violet gradient on the deep navy background, with the soft top glow every app screen has.
 // One drawing feeds every platform, so they can't drift:
 //   web       public/icon.svg (favicon), favicon.ico, apple-touch-icon.png, icon-192/512.png,
-//             icon-maskable-512.png, icon-mono.svg (Safari pinned tab / monochrome)
+//             icon-maskable-512.png, icon-mono.svg (Safari pinned tab / monochrome),
+//             icon-badge.png (notification badge, white mark), public/splash/*.png (iOS home-screen startup)
 //   Android   adaptive icon (vector background with the glow, foreground and a monochrome layer for
 //             Android 13+ themed icons), legacy square and round PNGs, splash screens
 //   iOS       AppIcon with light, dark and tinted images (iOS 18), splash
@@ -199,6 +200,26 @@ async function iosSet(dir, prefix, p) {
   write(path.join(d, "Contents.json"), iosContents(prefix));
 }
 
+/** iOS Safari home-screen startup images (apple-touch-startup-image). Web / PWA only; native shells use Capacitor splash. */
+const STARTUP = [
+  { file: "iphone-1290x2796.png", w: 1290, h: 2796 }, // 14 Pro Max / 15 Plus
+  { file: "iphone-1179x2556.png", w: 1179, h: 2556 }, // 14 Pro / 15
+  { file: "iphone-1170x2532.png", w: 1170, h: 2532 }, // 12 / 13 / 14
+  { file: "iphone-1125x2436.png", w: 1125, h: 2436 }, // X / 11 Pro
+  { file: "iphone-828x1792.png", w: 828, h: 1792 }, // 11 / XR
+  { file: "iphone-750x1334.png", w: 750, h: 1334 }, // 8 / SE
+  { file: "ipad-2048x2732.png", w: 2048, h: 2732 }, // 12.9"
+  { file: "ipad-1668x2388.png", w: 1668, h: 2388 }, // 11"
+];
+
+/** Notification badge and iOS startup images for the installed web app. */
+async function webPwa(p) {
+  await png(svg(p, { kind: "mono", scale: 0.9 }), path.join(PUB, "icon-badge.png"), 96);
+  const dir = path.join(PUB, "splash");
+  fs.mkdirSync(dir, { recursive: true });
+  for (const s of STARTUP) await png(splash(p, s.w, s.h), path.join(dir, s.file), [s.w, s.h], { opaque: true });
+}
+
 async function main() {
   // PW_CHROMIUM: a Chromium binary when the installed Playwright has no browser of its own.
   const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
@@ -206,7 +227,13 @@ async function main() {
   const p = PALETTES.default;
 
   // ONLY=ember,embergold draws just those theme icons (a new season's), leaving every other file as it is.
+  // ONLY=web-pwa redraws the notification badge and iOS home-screen startup images only.
   if (process.env.ONLY) {
+    if (process.env.ONLY === "web-pwa") {
+      await webPwa(p);
+      await browser.close();
+      return;
+    }
     for (const name of process.env.ONLY.split(",")) {
       const tp = PALETTES[name];
       if (!tp || name === "default") throw new Error(`No theme icon called ${name}`);
@@ -229,6 +256,7 @@ async function main() {
   await png(svg(p, { radius: 224 }), path.join(PUB, "icon-192.png"), 192);
   await png(svg(p, { radius: 224 }), path.join(PUB, "icon-512.png"), 512);
   await png(svg(p, { scale: MASKABLE_SCALE }), path.join(PUB, "icon-maskable-512.png"), 512, { opaque: true });
+  await webPwa(p);
   const tmp = fs.mkdtempSync(path.join(ROOT, ".icons-"));
   try {
     const sizes = [16, 32, 48];
