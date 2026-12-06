@@ -193,6 +193,9 @@ async function site(layout) {
     await page.goto(`${server.url}${p}`);
     await check(page, `site ${layout} ${p}`);
   }
+  // The branded 404 (out/404.html via helpers.mjs) isn't a directory under out/, so sitePages() misses it.
+  await page.goto(`${server.url}/no-such-page-for-gaps/`);
+  await check(page, `site ${layout} 404`);
   // Pages the server draws per request (gym, profile, standards, trainer pages), saved as files by hand.
   const extra = process.env.EXTRA_HTML;
   if (extra) {

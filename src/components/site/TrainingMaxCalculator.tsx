@@ -3,15 +3,14 @@
 // The public training max calculator (/tools/training-max-calculator/): four-week waves from a training max,
 // the same weeks as the app's Training max waves program (calculators.ts waves, programs.ts WAVES).
 // Nothing is stored or sent.
-import { useState } from "react";
-
 import { WAVE_WEEKS, waves } from "@/lib/calculators";
 import { fill } from "@/lib/siteLang";
-import type { Unit } from "@/lib/types";
+import { trainingMaxToolQuery } from "@/lib/toolQuery";
 import { fmtNum } from "@/lib/units";
 import type { TrainingMaxUi } from "@/locales/site/tools/types";
 
 import { Choice, NumBox } from "./NumBox";
+import { useToolQuery } from "./useToolQuery";
 
 const KG = [140, 100, 180, 60];
 const LB = [315, 225, 405, 135];
@@ -32,9 +31,8 @@ export const TRAINMAX_EN: TrainingMaxUi = {
 };
 
 export function TrainingMaxCalculator({ t = TRAINMAX_EN }: { t?: TrainingMaxUi }) {
-  const [unit, setUnit] = useState<Unit>("kg");
-  const [share, setShare] = useState<"0.9" | "0.85">("0.9");
-  const [maxes, setMaxes] = useState(KG);
+  const [st, setSt] = useToolQuery(trainingMaxToolQuery);
+  const { unit, share, maxes } = st;
   const step = unit === "kg" ? 2.5 : 5;
   return (
     <div className="space-y-6">
@@ -47,10 +45,7 @@ export function TrainingMaxCalculator({ t = TRAINMAX_EN }: { t?: TrainingMaxUi }
               ["kg", "kg"],
               ["lb", "lb"],
             ]}
-            onChange={(u) => {
-              setUnit(u);
-              setMaxes(u === "kg" ? KG : LB);
-            }}
+            onChange={(u) => setSt({ unit: u, maxes: u === "kg" ? [...KG] : [...LB] })}
           />
           <Choice
             label={t.tm}
@@ -59,7 +54,7 @@ export function TrainingMaxCalculator({ t = TRAINMAX_EN }: { t?: TrainingMaxUi }
               ["0.9", t.pct90],
               ["0.85", t.pct85],
             ]}
-            onChange={setShare}
+            onChange={(v) => setSt({ share: v })}
           />
           <p className="text-sm text-muted">{t.hint}</p>
         </div>
@@ -70,7 +65,7 @@ export function TrainingMaxCalculator({ t = TRAINMAX_EN }: { t?: TrainingMaxUi }
               id={`max-${i}`}
               label={fill(t.max, { name, unit })}
               value={maxes[i] ?? 0}
-              onChange={(v) => setMaxes((m) => m.map((x, j) => (j === i ? v : x)))}
+              onChange={(v) => setSt({ maxes: maxes.map((x, j) => (j === i ? v : x)) })}
               step={step}
               min={0}
               max={unit === "kg" ? 500 : 1100}

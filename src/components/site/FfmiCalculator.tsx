@@ -2,14 +2,14 @@
 
 // The public FFMI calculator (/tools/ffmi-calculator/): fat-free mass index and its height-normalized form
 // (calculators.ts ffmi), with the same bands as the app. Nothing is stored or sent.
-import { useState } from "react";
-
-import { ffmi, FFMI_BANDS, FFMI_CUTS, ffmiBand, leanToNextBand, type FfmiBand, type Sex } from "@/lib/calculators";
+import { ffmi, FFMI_BANDS, FFMI_CUTS, ffmiBand, leanToNextBand, type FfmiBand } from "@/lib/calculators";
 import { fill } from "@/lib/siteLang";
+import { ffmiToolQuery } from "@/lib/toolQuery";
 import { fmtNum, LB } from "@/lib/units";
 import type { FfmiUi } from "@/locales/site/tools/types";
 
 import { Choice, NumBox } from "./NumBox";
+import { useToolQuery } from "./useToolQuery";
 
 /** The calculator's words in English; translated pages pass their own (src/locales/site/tools/). */
 export const FFMI_EN: FfmiUi = {
@@ -43,11 +43,8 @@ export const FFMI_EN: FfmiUi = {
 };
 
 export function FfmiCalculator({ t = FFMI_EN }: { t?: FfmiUi }) {
-  const [metric, setMetric] = useState(true);
-  const [sex, setSex] = useState<Sex>("male");
-  const [kg, setKg] = useState(80);
-  const [cm, setCm] = useState(178);
-  const [fat, setFat] = useState(15);
+  const [st, setSt] = useToolQuery(ffmiToolQuery);
+  const { metric, sex, kg, cm, fat } = st;
   const f = ffmi(kg, cm, fat);
   const band = f ? ffmiBand(f.normalized, sex) : null;
   const next = f ? leanToNextBand(f, cm, sex) : null;
@@ -63,7 +60,7 @@ export function FfmiCalculator({ t = FFMI_EN }: { t?: FfmiUi }) {
             ["m", t.metric],
             ["i", t.imperial],
           ]}
-          onChange={(v) => setMetric(v === "m")}
+          onChange={(v) => setSt({ metric: v === "m" })}
         />
         <Choice
           label={t.sex}
@@ -72,12 +69,12 @@ export function FfmiCalculator({ t = FFMI_EN }: { t?: FfmiUi }) {
             ["female", t.female],
             ["male", t.male],
           ]}
-          onChange={setSex}
+          onChange={(v) => setSt({ sex: v })}
         />
         {metric ? (
           <>
-            <NumBox key="kg" id="weight" label={t.weightKg} value={kg} onChange={setKg} step={0.5} min={25} max={350} />
-            <NumBox key="cm" id="height" label={t.heightCm} value={cm} onChange={setCm} step={1} min={100} max={250} />
+            <NumBox key="kg" id="weight" label={t.weightKg} value={kg} onChange={(v) => setSt({ kg: v })} step={0.5} min={25} max={350} />
+            <NumBox key="cm" id="height" label={t.heightCm} value={cm} onChange={(v) => setSt({ cm: v })} step={1} min={100} max={250} />
           </>
         ) : (
           <>
@@ -86,7 +83,7 @@ export function FfmiCalculator({ t = FFMI_EN }: { t?: FfmiUi }) {
               id="weight"
               label={t.weightLb}
               value={Math.round(kg / LB)}
-              onChange={(v) => setKg(v * LB)}
+              onChange={(v) => setSt({ kg: v * LB })}
               step={1}
               min={55}
               max={770}
@@ -96,14 +93,14 @@ export function FfmiCalculator({ t = FFMI_EN }: { t?: FfmiUi }) {
               id="height"
               label={t.heightIn}
               value={Math.round(cm / 2.54)}
-              onChange={(v) => setCm(v * 2.54)}
+              onChange={(v) => setSt({ cm: v * 2.54 })}
               step={1}
               min={40}
               max={98}
             />
           </>
         )}
-        <NumBox id="fat" label={t.fat} value={fat} onChange={setFat} step={0.5} min={3} max={60} />
+        <NumBox id="fat" label={t.fat} value={fat} onChange={(v) => setSt({ fat: v })} step={0.5} min={3} max={60} />
       </div>
       <div className="card p-5" aria-live="polite">
         <p className="display text-5xl font-extrabold">{f ? fmtNum(Math.round(f.normalized * 10) / 10) : "–"}</p>

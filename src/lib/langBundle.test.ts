@@ -8,8 +8,9 @@ import { english, setLanguage, t } from "./i18n";
 // whole catalogue from app code would put every language back into the first load, so this fails on one.
 
 const ROOTS = ["src/lib", "src/components", "src/content"];
-// Reminder text (rmd.*) is small and also read on the server, so it's allowed whole.
-const ALLOWED = new Set(["src/lib/messageText.ts"]);
+// Reminder text (rmd.*) is small and also read on the server, so it's allowed whole
+// (messageText + pushVariant for local notification titles/bodies).
+const ALLOWED = new Set(["src/lib/messageText.ts", "src/lib/pushVariant.ts"]);
 const CATALOGUE = /^import (?!type\b)[^;]*from "@\/locales\/(en|es|fr|de|it|ja|text\/[\w]+)"/m;
 
 function files(dir: string): string[] {

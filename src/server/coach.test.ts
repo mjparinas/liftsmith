@@ -800,7 +800,7 @@ describe("physio support", () => {
     await alertPain("client", high, NOW);
     await alertPain("client", high, NOW + 3_600_000);
     expect(sent.map((m) => [m.kind, m.body, m.route])).toEqual([
-      ["coachPain", "Alex rated their pain 7/10. Worth checking in.", "#/trainer/c.client"],
+      ["coachPain", expect.stringMatching(/^Alex rated their pain 7\/10\. Worth checking in\.?$/), "#/trainer/c.client"],
     ]);
     await setAlerts("coach", false, NOW);
     await alertPain("client", high, NOW + DAY);

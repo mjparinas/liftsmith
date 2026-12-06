@@ -52,7 +52,7 @@ describe("the workout summary the lock screen ends on", () => {
 });
 
 describe("Finish ends the native notification on its summary", () => {
-  const stop = vi.fn(async () => {});
+  const stop = vi.fn(async (_opts?: unknown) => {});
   beforeEach(() => {
     stop.mockClear();
     const w = window as unknown as { Capacitor?: { Plugins?: Record<string, unknown> } };
@@ -97,9 +97,12 @@ describe("Finish ends the native notification on its summary", () => {
     expect(endWorkout()).toBe(true);
     off();
     expect(stop).toHaveBeenCalledTimes(1);
-    const sent = stop.mock.calls[0]![0] as { summary: { title: string; tiles: { k: string; v: string }[] } };
-    expect(sent.summary.title).toBe("Workout done");
-    expect(sent.summary.tiles.map((x) => x.k).slice(0, 2)).toEqual(["Time", "Sets"]);
+    const arg = stop.mock.calls[0]?.[0] as
+      | { summary?: { title: string; tiles: { k: string; v: string }[] } }
+      | undefined;
+    expect(arg?.summary).toBeDefined();
+    expect(arg!.summary!.title).toBe("Workout done");
+    expect(arg!.summary!.tiles.map((x) => x.k).slice(0, 2)).toEqual(["Time", "Sets"]);
   });
 
   it("Discard still takes the notification down at once", async () => {

@@ -10,6 +10,8 @@ export const KO_TOOLS: LocalTools = {
     more: "더 보기:",
     and: ", ",
     englishLinks: "링크된 가이드와 글은 영어로 되어 있어요.",
+    copyLink: "링크 복사",
+    linkCopied: "링크를 복사했어요",
   },
   "plate-calculator": {
     page: {
