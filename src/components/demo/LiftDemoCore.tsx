@@ -78,6 +78,11 @@ export interface LiftDemoProps {
   className?: string;
   /** No frame, backdrop or phase readout: the figure stands on the screen itself (the welcome screen). */
   bare?: boolean;
+  /**
+   * Replaces the stage's own size. The home page teaser passes a tall portrait; left out, a demo with
+   * controls is 4:5 (square from `sm`) and one without fills its parent, at least 10rem tall.
+   */
+  frameClassName?: string;
   onDone?: () => void;
   onClick?: () => void;
   /**
@@ -165,6 +170,7 @@ export function LiftDemoCore({
   skin,
   className = "",
   bare = false,
+  frameClassName,
   onDone,
   onClick,
   dance: danceOn = true,
@@ -323,7 +329,7 @@ export function LiftDemoCore({
   return (
     <div className={className}>
       <div
-        className={`relative overflow-hidden ${bare ? "" : "rounded-2xl border border-line"} ${controls ? "aspect-[4/5] sm:aspect-square" : "h-full min-h-40"}`}
+        className={`relative overflow-hidden ${bare ? "" : "rounded-2xl border border-line"} ${frameClassName ?? (controls ? "aspect-[4/5] sm:aspect-square" : "h-full min-h-40")}`}
         style={bare ? undefined : { background: "radial-gradient(ellipse at 50% 40%, #0b1a2a 0%, #05080c 72%)" }}
       >
         {mode === "3d" && (
