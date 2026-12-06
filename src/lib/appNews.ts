@@ -47,7 +47,7 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
 export const RELEASES: readonly AppRelease[] = [
   {
     version: "0.56.1",
-    day: "2026-12-09",
+    day: "2026-12-10",
     headline: "Friendlier empty and offline screens, an Up late greeting, and a little more feel around the edges",
     changes: [
       { id: "edgesEmpty", kind: "better", icon: "sparkle" },
