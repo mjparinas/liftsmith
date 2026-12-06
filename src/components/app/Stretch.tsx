@@ -207,7 +207,7 @@ function Library() {
                   className={`grid h-7 w-7 place-items-center rounded-full border text-sm ${on ? "border-accent bg-accent text-bg" : "border-line"}`}
                   aria-hidden
                 >
-                  {on ? "✓" : ""}
+                  {on && <Icon name="check" size={16} />}
                 </span>
               </button>
             </li>
@@ -402,7 +402,7 @@ function Routine({ mode }: { mode: Mode }) {
               }}
               className="press grid h-11 w-11 shrink-0 place-items-center rounded-full text-faint"
             >
-              ✕
+              <Icon name="close" size={18} />
             </button>
           </li>
         ))}
