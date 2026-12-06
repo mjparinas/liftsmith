@@ -27,6 +27,19 @@ try {
   await page.getByRole("button", { name: "Start workout" }).click();
   await page.getByRole("button", { name: /Log (set|warm-up)/ }).click();
   check(await page.getByText("Rest", { exact: true }).isVisible(), "Sets log offline", fail);
+  // A website page never visited gets the small offline page in its own language, never the app's page (sw.js).
+  const site = await ctx.newPage();
+  await site.goto(`${server.url}/es/never-visited-offline/`).catch(() => {});
+  check(
+    await site
+      .getByText("Estás sin conexión")
+      .waitFor({ timeout: 10_000 })
+      .then(() => true)
+      .catch(() => false),
+    "Offline website page in its language",
+    fail,
+  );
+  await site.close();
 } catch (e) {
   fail.push(String(e));
 }

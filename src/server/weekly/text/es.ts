@@ -1318,6 +1318,18 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Tu asistente también puede explicarte con más detalle una nota del entrenador o una semana de descarga, con tus propios números.",
   },
+  "lock-screen-live": {
+    title: "Tu entrenamiento sigue en la pantalla de bloqueo",
+    intro:
+      "La tarjeta en vivo de Android y la Live Activity de iPhone terminan mejor: Entrenamiento terminado se queda un momento, Registrar serie puede actuar sin abrir la app y la barra muestra cada ejercicio.",
+    points: [
+      "Tras Finalizar, la tarjeta de bloqueo muestra Entrenamiento terminado con tiempo, series, volumen y marcas nuevas unos minutos, y luego se quita sola. Descartar sigue quitándola al momento.",
+      "En iPhone (iOS 17+), Registrar serie y +30 s de la Live Activity actúan en el sitio: ya no tienen que abrir la app. Con la app cerrada, el toque se guarda y se registra al volver.",
+      "En Android 16 la barra se parte en un tramo por ejercicio, y la Live Activity de iPhone igual, para ver hasta dónde vas en cada levantamiento con el teléfono bloqueado.",
+      "Los mismos botones Registrar serie y +30 s siguen funcionando con la app cerrada, y la cuenta atrás de descanso sigue en la pantalla de bloqueo.",
+    ],
+    dyk: "Las actualizaciones solo de pulso de la Live Activity van espaciadas para que iOS no tire el resto del estado del entrenamiento.",
+  },
   "watch-celebrate": {
     title: "Récords personales y Entrenamiento hecho en la muñeca",
     intro:
@@ -1342,5 +1354,16 @@ export const emails: Record<string, Words> = {
       "El modo ligero mantiene esas tarjetas y solo quita el movimiento. Un pesaje, una mejor marca en una prueba de forma y el inicio de sesión también dicen qué pasó.",
     ],
     dyk: "Los hitos de discos y de peso corporal se ven aunque Mantenerlo simple esté activado: dicen lo que levantaste, no el adorno del juego.",
+  },
+  "web-desk-pwa": {
+    title: "Más en la app web de escritorio",
+    intro: "Si entrenas con el teléfono y planificas en el escritorio, la app web ahora hace más sin estorbar durante una serie.",
+    points: [
+      "Pulsa Ctrl o ⌘K para ir a cualquier pantalla o ajuste, o ? para ver los atajos. G más una letra va a una pestaña.",
+      "Mientras descansas, el título de la pestaña muestra la cuenta atrás — junto a los mensajes del entrenador sin leer.",
+      "En Chrome o Edge, Temporizador flotante en la tarjeta de descanso abre una ventana pequeña siempre encima con Registrar serie y +30 s.",
+      "Instalar desde el navegador muestra capturas reales y trae al frente una ventana ya abierta.",
+    ],
+    dyk: "Las teclas multimedia siguen siendo de tu música: no reclamamos la Media Session del navegador, así que Spotify y el resto siguen funcionando.",
   },
 };

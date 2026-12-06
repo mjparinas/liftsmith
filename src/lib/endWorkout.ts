@@ -3,7 +3,8 @@ import { watchDone } from "@/components/app/workout/watchCelebrate";
 import { queueStrava, stravaWorkout } from "./connections";
 import { saveWorkout } from "./health";
 import { cardioActivity } from "./partExtras";
-import { stopSession, type WatchMoment } from "./sessionNotify";
+import { sessionSummary } from "./sessionDone";
+import { finishSession, holdStop, stopSession, type WatchMoment } from "./sessionNotify";
 import { useApp } from "./store";
 import type { AppEvent } from "./types";
 
@@ -16,8 +17,8 @@ export function endWorkout(opts: { skip?: boolean } = {}): boolean {
   const s = useApp.getState();
   const active = s.active;
   if (!active) return false;
-  const ev = s.finish({ skip: opts.skip });
-  let done: WatchMoment | undefined;
+  // The watcher's own stop waits (holdStop), so the notification can end on its "Workout done" state below.
+  const ev = holdStop(() => s.finish({ skip: opts.skip }));
   if (ev?.type === "sessionEnd") {
     const { events, profile } = useApp.getState();
     // The same title and sets Strava gets, as the workout's title and notes in Health Connect or Apple Health.
@@ -39,10 +40,13 @@ export function endWorkout(opts: { skip?: boolean } = {}): boolean {
       })),
     });
     queueStrava(ev.sessionId);
-    done = doneMoment(events, useApp.getState().stats.prs, ev.sessionId, active.startedAt, ev.at);
+    const { stats } = useApp.getState();
+    const done = doneMoment(events, stats.prs, ev.sessionId, active.startedAt, ev.at);
+    // Lock-screen "Workout done" (summary) and the watches' celebration (done) go out together.
+    void finishSession({ summary: sessionSummary(stats, ev.sessionId, profile.unit), done });
+    return true;
   }
-  // The watches say "Workout done" with the sets, the time and any new bests as the workout leaves them.
-  void stopSession(done);
+  void stopSession();
   return true;
 }
 

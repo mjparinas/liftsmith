@@ -1319,6 +1319,18 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Il tuo assistente può anche spiegarti meglio una nota del coach o una settimana di scarico, con i tuoi numeri.",
   },
+  "lock-screen-live": {
+    title: "Il tuo allenamento resta sulla schermata di blocco",
+    intro:
+      "La scheda live Android e la Live Activity iPhone finiscono meglio: Allenamento finito resta un attimo, Registra serie può agire senza aprire l’app e la barra mostra ogni esercizio.",
+    points: [
+      "Dopo Fine, la scheda di blocco mostra Allenamento finito con tempo, serie, volume e nuovi record per alcuni minuti, poi sparisce. Scarta la toglie ancora subito.",
+      "Su iPhone (iOS 17+), Registra serie e +30 s della Live Activity agiscono sul posto — non devono più aprire l’app. Ad app chiusa il tocco resta e si registra al rientro.",
+      "Su Android 16 la barra è divisa in un segmento per esercizio, e la Live Activity iPhone uguale, così vedi a che punto sei di ogni alzata a telefono bloccato.",
+      "Gli stessi pulsanti Registra serie e +30 s funzionano ancora ad app chiusa, e il conto alla rovescia del riposo resta sulla schermata di blocco.",
+    ],
+    dyk: "Gli aggiornamenti solo del battito della Live Activity sono dilazionati così iOS non perde il resto dello stato dell’allenamento.",
+  },
   "watch-celebrate": {
     title: "Record personali e Allenamento fatto al polso",
     intro: "Le tue app su Wear OS, Apple Watch e Garmin celebrano ora i sollevamenti che contano, senza un tocco in più durante una serie.",
@@ -1342,5 +1354,16 @@ export const emails: Record<string, Words> = {
       "La modalità essenziale mantiene quelle schede e toglie solo il movimento. Una pesata, un record nei test di forma e l’accesso dicono anche cosa è successo.",
     ],
     dyk: "I traguardi di dischi e peso corporeo restano visibili anche con Mantieni semplice: dicono cosa hai sollevato, non il chrome di gioco.",
+  },
+  "web-desk-pwa": {
+    title: "Di più nella web app desktop",
+    intro: "Se ti alleni col telefono e pianifichi alla scrivania, la web app ora fa di più senza disturbarti durante una serie.",
+    points: [
+      "Premi Ctrl o ⌘K per una schermata o un’impostazione, o ? per le scorciatoie. G più una lettera apre una scheda.",
+      "Durante il riposo il titolo della scheda mostra il conto alla rovescia — accanto ai messaggi del coach non letti.",
+      "Su Chrome o Edge, Timer flottante sulla scheda di riposo apre una piccola finestra sempre in primo piano con Registra serie e +30 s.",
+      "L’installazione dal browser mostra screenshot reali e riporta in primo piano una finestra già aperta.",
+    ],
+    dyk: "I tasti multimediali restano della tua musica: non abbiamo preso la Media Session del browser, quindi Spotify e gli altri continuano.",
   },
 };

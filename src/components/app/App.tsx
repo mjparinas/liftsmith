@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 
 import { setFigureColour, setFigureSkin } from "@/components/demo/colours";
 import { applyA11y, readPhoneTextScale, savedA11y } from "@/lib/a11y";
@@ -46,6 +46,7 @@ import { activeSkin } from "@/lib/skins";
 import { refreshSocial, socialOn } from "@/lib/social";
 import { startLive } from "@/lib/socialLive";
 import { useApp } from "@/lib/store";
+import { swOpenHash } from "@/lib/swOpen";
 import { startSync, useSync } from "@/lib/sync";
 import { activeTheme, applyTheme, unlockFrom } from "@/lib/themes";
 import { coachWaiting, forgetNotes, refreshCoachNotes, useCoachNotes } from "@/lib/trainer";
@@ -62,6 +63,7 @@ import { CheckinToasts } from "./CheckinToasts";
 import { CoachProgramScreen } from "./CoachProgram";
 import { Community } from "./Community";
 import { Connections } from "./Connections";
+import { DeskKeys, DeskSearchButton } from "./DeskKeys";
 import { Done } from "./Done";
 import { ExerciseLibrary } from "./ExerciseLibrary";
 import { ExercisePage } from "./ExercisePage";
@@ -380,6 +382,18 @@ export function App() {
       stop();
     };
   }, [ready]);
+  // In a browser, a tap on the workout notification with the app already open: the service worker brings this window
+  // to the front and names the screen (public/sw.js), which opens here like an App Link, without loading the page again.
+  useEffect(() => {
+    if (!ready || !("serviceWorker" in navigator)) return;
+    const sw = navigator.serviceWorker;
+    const on = (e: MessageEvent) => {
+      const hash = swOpenHash(e.data, location.origin);
+      if (hash && location.hash !== hash) location.hash = hash;
+    };
+    sw.addEventListener("message", on);
+    return () => sw.removeEventListener("message", on);
+  }, [ready]);
   // Reminders: rescheduled from the latest data on open, on return to the foreground, and whenever
   // the workouts or the profile change (reminders.ts). A tap on one opens the screen it points to.
   useEffect(() => {
@@ -615,6 +629,8 @@ export function App() {
       {sidebar ? <Sidebar route={route} /> : showNav && <TabBar route={route} />}
       {/* Coach chat's dock, bottom right on the desktop layout (ChatDock.tsx); not over a workout or Coaching's own chat. */}
       {sidebar && <ChatDock hidden={route === "trainer" && (arg === "messages" || !!arg?.startsWith("m."))} />}
+      {/* The desktop web app's keyboard: search, the shortcuts list and G then a letter (DeskKeys.tsx). */}
+      <DeskKeys />
       <Toaster />
     </>
   );
@@ -630,8 +646,10 @@ function StatusScrim() {
 // The tab bar publishes its real height (it grows with the text size and the phone's gesture or
 // button bar) as --nav-h, so screens pad their bottom by it (.clear-nav) and Today's Start button
 // sits right above it, rather than guessing a fixed padding the bar can outgrow.
-function TabBar({ route }: { route: Route }) {
+export function TabBar({ route }: { route: Route }) {
   const ref = useRef<HTMLElement>(null);
+  // The tab the lifter tapped last, so its icon pops once (delight pass, 2026-12-05); a tab reached any other way stays still.
+  const [popped, setPopped] = useState<Route | null>(null);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -669,7 +687,10 @@ function TabBar({ route }: { route: Route }) {
                 aria-current={on ? "page" : undefined}
                 aria-label={dot ? t("friends.openWaiting", { count: waiting }) : undefined}
                 onClick={() => {
-                  if (!on) haptic("select");
+                  if (!on) {
+                    haptic("select");
+                    setPopped(tab.route);
+                  }
                   go(tab.route);
                 }}
                 className={`press flex w-full flex-col items-center gap-1 py-1.5 text-[0.6875rem] font-medium ${on ? "text-ink" : "text-faint"}`}
@@ -677,7 +698,13 @@ function TabBar({ route }: { route: Route }) {
                 <span
                   className={`relative grid h-8 w-12 place-items-center rounded-full transition-colors duration-200 ${on ? "bg-accent/18 text-accent shadow-[0_0_18px_-4px_rgb(76_141_255/0.6)]" : ""}`}
                 >
-                  <Icon name={tab.icon} size={22} strokeWidth={on ? 2.4 : 2} />
+                  {/* The icon just tapped springs in (tab-pop): only what the lifter touched moves, and never on load. */}
+                  <Icon
+                    name={tab.icon}
+                    size={22}
+                    strokeWidth={on ? 2.4 : 2}
+                    className={on && popped === tab.route ? "animate-tab-pop" : ""}
+                  />
                   {dot && <CountDot n={waiting} className="absolute -top-1 right-0.5" />}
                 </span>
                 {t(tab.label)}
@@ -749,6 +776,7 @@ function Sidebar({ route }: { route: Route }) {
         <LogoEgg size={32} />
         {BRAND.name}
       </div>
+      <DeskSearchButton />
       <ul className="flex flex-col gap-1">
         {tabs.map((tab) => (
           <SideItem

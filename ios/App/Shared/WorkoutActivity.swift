@@ -26,6 +26,18 @@ struct WorkoutAttributes: ActivityAttributes {
         var timer: [TimerPhase]? = nil
         /// What it says once the last phase has run out ("Time's up"), until the app logs the set.
         var timerOver: String? = nil
+        /// Working sets planned for each exercise, in order (src/lib/sessionNotify.ts `segs`), so the workout's bar is
+        /// cut into one segment per exercise. Android 16: the same segments in its progress-style notification.
+        var segs: [Int]? = nil
+        /// The workout is finished: the activity's last state ("Workout done", time, sets, volume, new bests), which
+        /// stays a few minutes and then goes by itself. Android: WorkoutService.showSummary.
+        var summary: Summary? = nil
+
+        /// The segments to draw: only when there are a few and they add up to the workout's sets; else one plain bar.
+        var segments: [Int]? {
+            guard let segs, let total, segs.count > 1, segs.count <= 16, !segs.contains(where: { $0 <= 0 }), segs.reduce(0, +) == total else { return nil }
+            return segs
+        }
 
         /// The timer's phase at `now` (started, not ended); never while resting. Same rule as the phone's other apps.
         func phase(at now: Date) -> TimerPhase? {
@@ -45,6 +57,32 @@ struct WorkoutAttributes: ActivityAttributes {
             return bounds.filter { $0 > now }.min()
         }
     }
+
+    /// The finished workout, in the app's own words (src/lib/sessionDone.ts): labelled numbers and the new bests line.
+    struct Summary: Codable, Hashable {
+        struct Tile: Codable, Hashable {
+            var k: String
+            var v: String
+        }
+
+        var title: String
+        var tiles: [Tile]
+        var bests: String?
+
+        /// From the app's JSON ({title, tiles: [{k, v}], bests?}); nil without a title.
+        static func parse(_ o: [String: Any]?) -> Summary? {
+            guard let o, let title = o["title"] as? String, !title.isEmpty else { return nil }
+            let tiles: [Tile] = (o["tiles"] as? [Any] ?? []).prefix(3).compactMap { item in
+                guard let t = item as? [String: Any], let k = t["k"] as? String, let v = t["v"] as? String else { return nil }
+                return Tile(k: k, v: v)
+            }
+            let bests = (o["bests"] as? String).flatMap { $0.isEmpty ? nil : $0 }
+            return Summary(title: title, tiles: tiles, bests: bests)
+        }
+    }
+
+    /// How long the finished workout stays on the lock screen; the same as Android's SUMMARY_MS.
+    static let summaryStays: TimeInterval = 5 * 60
 
     /// One phase of the set timer: counts down to `to` ("Time left", "Switch sides"…), or up from `from` with no end.
     struct TimerPhase: Codable, Hashable {

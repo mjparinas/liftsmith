@@ -1318,6 +1318,18 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Seu assistente também pode explicar melhor uma nota do coach ou uma semana de deload, com os seus próprios números.",
   },
+  "lock-screen-live": {
+    title: "Seu treino fica na tela de bloqueio",
+    intro:
+      "O cartão ao vivo no Android e a Live Activity no iPhone terminam melhor: Treino concluído fica um momento, Registrar série pode agir sem abrir o app, e a barra mostra cada exercício.",
+    points: [
+      "Depois de Concluir, o cartão da tela de bloqueio mostra Treino concluído com tempo, séries, volume e novos recordes por alguns minutos e depois some. Descartar ainda tira na hora.",
+      "No iPhone (iOS 17+), Registrar série e +30 s da Live Activity atuam no lugar — não precisam mais abrir o app. Com o app fechado, o toque fica guardado e é registrado ao voltar.",
+      "No Android 16 a barra é dividida em um segmento por exercício, e a Live Activity do iPhone também, para ver até onde você está em cada levantamento com o telefone bloqueado.",
+      "Os mesmos botões Registrar série e +30 s ainda funcionam com o app fechado, e a contagem do descanso continua na tela de bloqueio.",
+    ],
+    dyk: "Atualizações só de frequência cardíaca da Live Activity são espaçadas para o iOS não perder o resto do estado do treino.",
+  },
   "watch-celebrate": {
     title: "Recordes pessoais e Treino concluído no pulso",
     intro:
@@ -1342,5 +1354,16 @@ export const emails: Record<string, Words> = {
       "O modo enxuto mantém esses cartões e só tira o movimento. Uma pesagem, um recorde de teste de aptidão e o login também dizem o que aconteceu.",
     ],
     dyk: "Marcos de anilhas e de peso corporal aparecem mesmo com Manter simples ligado: dizem o que você levantou, não o visual do jogo.",
+  },
+  "web-desk-pwa": {
+    title: "Mais no app web para computador",
+    intro: "Se você treina com o celular e planeja na mesa, o app web agora faz mais sem atrapalhar no meio da série.",
+    points: [
+      "Pressione Ctrl ou ⌘K para ir a qualquer tela ou ajuste, ou ? para ver os atalhos. G mais uma letra abre uma aba.",
+      "Enquanto descansa, o título da aba mostra a contagem — ao lado das mensagens do coach não lidas.",
+      "No Chrome ou Edge, Timer flutuante no cartão de descanso abre uma janela pequena sempre por cima com Registrar série e +30 s.",
+      "Instalar pelo navegador mostra capturas reais e traz para a frente uma janela já aberta.",
+    ],
+    dyk: "As teclas de mídia continuam da sua música: não tomamos a Media Session do navegador, então Spotify e o resto seguem funcionando.",
   },
 };

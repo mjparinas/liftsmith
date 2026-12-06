@@ -11,6 +11,8 @@ export const ES_TOOLS: LocalTools = {
     more: "Más:",
     and: " y ",
     englishLinks: "Las guías y artículos enlazados están en inglés.",
+    copyLink: "Copiar enlace",
+    linkCopied: "Enlace copiado",
   },
   "plate-calculator": {
     page: {

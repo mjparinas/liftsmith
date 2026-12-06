@@ -36,13 +36,16 @@ describe("rest time left on the Android Live Update", () => {
   const service = readFileSync(join(app, "java/com/getliftsmith/app/WorkoutService.java"), "utf8");
 
   it("says the time left once, in the text, the chip and a rest bar, with no second clock beside the title", () => {
-    const resting = service.slice(service.indexOf("if (resting) {\n            // The rest bar"));
+    // Rest still uses setProgress (ProgressStyle segments are for lifting on Android 16 only).
+    const mark = "if (resting) {\n                // The rest bar";
+    const resting = service.slice(service.indexOf(mark));
     expect(resting).toContain("b.setProgress(");
     expect(resting).toContain("b.setShortCriticalText(left)");
     // The header chronometer showed the rest time a second time to the right of the title (2026-11-12).
     expect(service).not.toContain("setUsesChronometer(true)");
-    expect(resting.slice(0, resting.indexOf("} else {"))).toContain("b.setShowWhen(false)");
+    expect(resting.slice(0, resting.indexOf("} else if (phase != null)"))).toContain("b.setShowWhen(false)");
     expect(service).toContain("getString(R.string.rest_left_next, left, next)");
+    expect(service).toContain("NotificationCompat.ProgressStyle");
   });
 
   it("says rest is over in the live card itself, not in a second notification", () => {

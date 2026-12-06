@@ -48,6 +48,7 @@ import { countedReps, implementsFor, perSide } from "@/lib/sides";
 import { followWorkout, sonosOn } from "@/lib/sonos";
 import { partNow, useApp, warmingUp, type Active } from "@/lib/store";
 import { afterSet, groupRange, supersetLabel } from "@/lib/superset";
+import { useRestTitle } from "@/lib/tabTitle";
 import { takenPick, takenTarget } from "@/lib/takenSwap";
 import { tempoOf } from "@/lib/tempo";
 import { timerOffer, watchTimerOffer } from "@/lib/timerRun";
@@ -81,6 +82,7 @@ import { Button, EmptyState, InlineSwitch, Sheet, Stepper } from "./ui";
 import { AddExercise } from "./workout/AddExercise";
 import { CheerRain } from "./workout/CheerRain";
 import { ComingUp } from "./workout/ComingUp";
+import { FloatRest } from "./workout/FloatRest";
 import { HandsFree } from "./workout/HandsFree";
 import { KeyboardLog } from "./workout/KeyboardLog";
 import { MachineCard } from "./workout/MachineCard";
@@ -133,6 +135,8 @@ export function Workout() {
   // the watches, which count to the same moment (watch-apps.md "Same second as the phone").
   const timerStartAt = useTimerStartAt();
   const now = useNow(250, !isNative() && restAt ? restAt : undefined, Math.max(restAt ?? 0, timerStartAt ?? 0) || undefined);
+  // In a browser, the rest countdown in the tab's title, so a lifter in another tab sees it (tabTitle.ts).
+  useRestTitle(restAt ?? null, { rest: t("workout.rest"), over: t("workout.notify.over") });
   const visible = useVisible();
   const [swapOpen, setSwapOpen] = useState(false);
   const [infoOpen, setInfoOpen] = useState(false);
@@ -478,6 +482,7 @@ export function Workout() {
       chip: f.chip,
       done: f.done,
       total: f.total,
+      segs: f.segs,
       sessionId: active.sessionId,
       motion: watchMotion || undefined,
       motionRest: (restWatch && watchMotion) || undefined,
@@ -985,6 +990,17 @@ export function Workout() {
               now={now}
               setsLogged={setsLogged}
               lastSetStart={lastEv?.type === "set" ? lastEv.startedAt : undefined}
+              float={
+                <FloatRest
+                  until={active.restUntil ?? now}
+                  total={active.restTotal}
+                  next={`${ex.name} · ${loadText(ex, active.weight, profile.unit)} × ${repsText(ex, active.reps)}`}
+                  onLog={() => {
+                    s.skipRest();
+                    log();
+                  }}
+                />
+              }
             />
           ) : (
             <SetCard

@@ -1325,6 +1325,18 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Votre assistant peut aussi vous expliquer plus en détail une note du coach ou une semaine de décharge, avec vos propres chiffres.",
   },
+  "lock-screen-live": {
+    title: "Votre séance reste sur l’écran verrouillé",
+    intro:
+      "La carte live Android et la Live Activity iPhone finissent mieux : Séance terminée reste un instant, Valider la série peut agir sans ouvrir l’app, et la barre montre chaque exercice.",
+    points: [
+      "Après Terminer, la carte d’écran verrouillé montre Séance terminée avec le temps, les séries, le volume et les nouveaux records pendant quelques minutes, puis disparaît. Jeter la retire toujours tout de suite.",
+      "Sur iPhone (iOS 17+), Valider la série et +30 s de la Live Activity agissent sur place — ils n’ouvrent plus l’app. App fermée, le tap est gardé et enregistré à votre retour.",
+      "Sur Android 16 la barre est découpée en un segment par exercice, et la Live Activity iPhone aussi, pour voir où vous en êtes sur chaque mouvement téléphone verrouillé.",
+      "Les mêmes boutons Valider la série et +30 s marchent toujours appli fermée, et le décompte de repos reste sur l’écran verrouillé.",
+    ],
+    dyk: "Les mises à jour de pouls seules de la Live Activity sont espacées pour qu’iOS ne perde pas le reste de l’état de séance.",
+  },
   "watch-celebrate": {
     title: "Records perso et Séance terminée au poignet",
     intro:
@@ -1349,5 +1361,16 @@ export const emails: Record<string, Words> = {
       "Le mode épuré garde ces cartes et ne coupe que le mouvement. Une pesée, un record de test de forme et la connexion disent aussi ce qui s’est passé.",
     ],
     dyk: "Les jalons de disques et de poids de corps s’affichent même avec Garder simple : ils disent ce que vous avez levé, pas le chrome du jeu.",
+  },
+  "web-desk-pwa": {
+    title: "Plus sur l’appli Web bureau",
+    intro: "Si vous soulevez avec le téléphone et planifiez au bureau, l’appli Web en fait plus sans gêner pendant une série.",
+    points: [
+      "Appuyez sur Ctrl ou ⌘K pour un écran ou un réglage, ou ? pour les raccourcis. G puis une lettre ouvre un onglet.",
+      "Pendant le repos, le titre de l’onglet montre le compte à rebours — à côté des messages coach non lus.",
+      "Sur Chrome ou Edge, Minuteur flottant sur la carte de repos ouvre une petite fenêtre toujours au-dessus avec Valider la série et +30 s.",
+      "L’installation depuis le navigateur montre de vraies captures et ramène une fenêtre déjà ouverte.",
+    ],
+    dyk: "Les touches multimédia restent à votre musique : nous n’avons pas pris la Media Session du navigateur, donc Spotify et les autres continuent.",
   },
 };

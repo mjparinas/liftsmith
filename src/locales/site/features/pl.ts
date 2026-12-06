@@ -207,8 +207,8 @@ export const pl: FeaturesText = {
     },
     "rest-timer": {
       name: "Minutnik przerwy na ekranie blokady",
-      body: "Startuje sam po każdej serii i odlicza na ekranie blokady razem z następną serią, talerzami, tętnem i przyciskami Zapisz serię i +30 s, które działają przy zamkniętej aplikacji. Delikatna wibracja 10 sekund przed końcem daje czas, żeby się przygotować, na telefonie i na zegarku.",
-      note: "Android: stałe powiadomienie, Live Update na Androidzie 16 i Now Bar Samsunga. iPhone: Live Activity na ekranie blokady i w Dynamic Island. Przeglądarka: powiadomienie, gdy strona jest otwarta.",
+      body: "Startuje sam po każdej serii i odlicza na ekranie blokady razem z następną serią, talerzami, tętnem i przyciskami Zapisz serię i +30 s, które działają przy zamkniętej aplikacji. Zakończ zostawia krótką kartę Trening gotowy z czasem, seriami i objętością. Delikatna wibracja 10 sekund przed końcem daje czas, żeby się przygotować, na telefonie i na zegarku.",
+      note: "Android: stałe powiadomienie, Live Update na Androidzie 16 (postęp w jednym segmencie na ćwiczenie) i Now Bar Samsunga. iPhone: Live Activity na ekranie blokady i w Dynamic Island, z Zapisz serię na miejscu w iOS 17+. Web: powiadomienie, gdy strona jest otwarta.",
     },
     plates: {
       name: "Liczenie talerzy",
@@ -872,6 +872,17 @@ export const pl: FeaturesText = {
       body: "Na komputerze aplikacja webowa ma pasek boczny, szerokie strony, skróty klawiszowe w trakcie treningu (L zapisuje serię) i szeroki kreator rutyn.",
       note: "Aplikacja webowa w szerokim oknie z myszą; telefony i tablety zachowują układ telefonu.",
     },
+    "desk-keys": {
+      name: "Szukanie z klawiatury i pływający minutnik",
+      body: "W aplikacji webowej na komputerze Ctrl lub ⌘K otwiera ekran lub ustawienie, ? pokazuje skróty, a G i litera przechodzi do zakładki. W przerwie Pływający minutnik otwiera małe okno na wierzchu z odliczaniem, Zapisz serię i +30 s, gdy przeglądarka to umie. Tytuł karty też pokazuje odliczanie obok nieprzeczytanych wiadomości trenera.",
+      note: "Aplikacja webowa w szerokim oknie z myszą. Pływający minutnik wymaga Chrome lub Edge.",
+    },
+    "web-install": {
+      name: "Bogatsza instalacja aplikacji webowej",
+      body: "Zainstaluj Liftsmith z przeglądarki: ikona na ekranie głównym, karta instalacji z prawdziwymi zrzutami i już otwarte okno wracające na wierzch. Powiadomienia o treningu mają monochromatyczną odznakę, a offline’owa wizyta na stronie witryny pokazuje małą stronę offline zamiast aplikacji.",
+      note: "Aplikacja webowa i instalacja na ekranie głównym. Telefony mają już własne ikony i ekrany startowe.",
+    },
+
     "lab-rep-count": {
       name: "Liczenie powtórzeń kamerą",
       body: "Postaw telefon, a kamera policzy twoje powtórzenia, rysując szkielet na obrazie. Nic nie opuszcza telefonu.",

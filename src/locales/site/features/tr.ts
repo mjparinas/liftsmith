@@ -207,8 +207,8 @@ export const tr: FeaturesText = {
     },
     "rest-timer": {
       name: "Kilit ekranında dinlenme sayacı",
-      body: "Her setten sonra kendiliğinden başlar ve kilit ekranında geri sayar: sıradaki set, plakalar, nabız ve uygulama kapalıyken bile çalışan Seti kaydet ve +30 s butonlarıyla. Bitişe 10 saniye kala hafif bir titreşim, hazırlanman için zaman tanır; telefonda da saatinde de.",
-      note: "Android: kalıcı bir bildirim, Android 16'da Live Update ve Samsung'un Now Bar'ı. iPhone: kilit ekranında ve Dynamic Island'da Live Activity. Web: sayfa açıkken bir bildirim.",
+      body: "Her setten sonra kendiliğinden başlar ve kilit ekranında geri sayar: sıradaki set, plakalar, nabız ve uygulama kapalıyken bile çalışan Seti kaydet ve +30 s butonlarıyla. Bitir, süre, set ve hacim içeren kısa bir Antrenman bitti kartı bırakır. Bitişe 10 saniye kala hafif bir titreşim, hazırlanman için zaman tanır; telefonda da saatinde de.",
+      note: "Android: kalıcı bir bildirim, Android 16'da Live Update (hareket başına bir ilerleme dilimi) ve Samsung'un Now Bar'ı. iPhone: kilit ekranında ve Dynamic Island'da Live Activity; iOS 17+'da Seti kaydet yerinde çalışır. Web: sayfa açıkken bildirim.",
     },
     plates: {
       name: "Plaka hesabı",
@@ -872,6 +872,17 @@ export const tr: FeaturesText = {
       body: "Bilgisayarda web uygulamasının bir kenar çubuğu, geniş sayfaları, antrenman sırasında klavye kısayolları (L seti kaydeder) ve geniş bir rutin oluşturucusu var.",
       note: "Fareyle kullanılan geniş bir pencerede web uygulaması; telefonlar ve tabletler telefon düzenini korur.",
     },
+    "desk-keys": {
+      name: "Klavye araması ve yüzen dinlenme zamanlayıcısı",
+      body: "Masaüstü web uygulamasında Ctrl veya ⌘K herhangi bir ekrana veya ayara gider, ? kısayolları listeler, G sonra bir harf bir sekmeye gider. Dinlenirken Zamanlayıcıyı yüzdür, tarayıcı destekliyorsa geri sayım, Seti kaydet ve +30 sn içeren küçük bir pencere açar. Sekme başlığı da okunmamış koç mesajlarının yanında dinlenme geri sayımını gösterir.",
+      note: "Fareli geniş pencerede web uygulaması. Yüzen zamanlayıcı için Chrome veya Edge gerekir.",
+    },
+    "web-install": {
+      name: "Daha zengin web uygulaması kurulumu",
+      body: "Liftsmith’i tarayıcıdan kur: ana ekran simgesi, gerçek ekran görüntüleriyle kurulum sayfası ve yeniden açınca öne gelen mevcut pencere. Antrenman bildirimleri tek renk rozet kullanır; sitedeki bir sayfaya çevrimdışı gidince uygulama yerine küçük bir çevrimdışı sayfa görünür.",
+      note: "Web uygulaması ve ana ekrana ekleme. Telefonların zaten kendi simgeleri ve açılış ekranları vardır.",
+    },
+
     "lab-rep-count": {
       name: "Kamerayla tekrar sayma",
       body: "Telefonunu bir yere yasla, kamera tekrarlarını saysın; görüntünün üzerine iskelet çizilir. Hiçbir şey telefonundan çıkmaz.",

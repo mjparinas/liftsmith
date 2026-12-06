@@ -8,7 +8,11 @@ import type { DemoSettings } from "./engine";
 const loop = { update: vi.fn<(s: Partial<DemoSettings>) => void>(), dispose: vi.fn() };
 const started: DemoSettings[] = [];
 const createScene3D = vi.fn(() => ({ dispose: vi.fn() }));
-vi.mock("@/lib/webgl", () => ({ probeWebGL: () => "gpu" }));
+vi.mock("@/lib/webgl", () => ({
+  probeWebGL: () => "gpu",
+  webglLost: () => false,
+  noteWebGLLost: () => {},
+}));
 vi.mock("./scene3d", () => ({ createScene3D }));
 vi.mock("./engine", () => ({
   startLoop: (_c: unknown, _s: unknown, settings: DemoSettings) => {

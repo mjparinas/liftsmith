@@ -158,8 +158,8 @@ export const es: FeaturesText = {
     },
     "rest-timer": {
       name: "Temporizador de descanso en la pantalla de bloqueo",
-      body: "Arranca solo tras cada serie y cuenta atrás en la pantalla de bloqueo con la siguiente serie, los discos, el pulso y botones Registrar serie y +30 s que funcionan con la app cerrada. Una vibración suave 10 segundos antes del final te da tiempo para prepararte, en el móvil y en el reloj.",
-      note: "Android: una notificación fija, una Live Update en Android 16 y la Now Bar de Samsung. iPhone: una Actividad en Vivo en la pantalla de bloqueo y en la Dynamic Island. Web: una notificación mientras la página está abierta.",
+      body: "Arranca solo tras cada serie y cuenta atrás en la pantalla de bloqueo con la siguiente serie, los discos, el pulso y botones Registrar serie y +30 s que funcionan con la app cerrada. Al terminar deja una tarjeta breve de Entrenamiento terminado con tu tiempo, series y volumen. Una vibración suave 10 segundos antes del final te da tiempo para prepararte, en el móvil y en el reloj.",
+      note: "Android: una notificación fija, una Live Update en Android 16 (progreso en un tramo por ejercicio) y la Now Bar de Samsung. iPhone: una Actividad en Vivo en la pantalla de bloqueo y en la Dynamic Island, con Registrar serie en el sitio en iOS 17+. Web: una notificación mientras la página está abierta.",
     },
     plates: {
       name: "Cálculo de discos",
@@ -806,6 +806,17 @@ export const es: FeaturesText = {
       body: "En un ordenador la app web tiene barra lateral, páginas anchas, atajos de teclado durante el entrenamiento (L registra la serie) y un editor de rutinas amplio.",
       note: "App web en una ventana ancha con ratón; los teléfonos y tabletas mantienen el diseño de teléfono.",
     },
+    "desk-keys": {
+      name: "Búsqueda con teclado y temporizador flotante",
+      body: "En la app web de escritorio, Ctrl o ⌘K salta a cualquier pantalla o ajuste, ? lista los atajos y G más una letra va a una pestaña. En el descanso, Temporizador flotante abre una ventana siempre encima con la cuenta atrás, Registrar serie y +30 s donde el navegador lo permite. La pestaña también muestra la cuenta atrás junto a los mensajes del entrenador.",
+      note: "App web en una ventana ancha con ratón. El temporizador flotante necesita Chrome o Edge.",
+    },
+    "web-install": {
+      name: "Una instalación más completa de la app web",
+      body: "Instala Liftsmith desde el navegador: icono en la pantalla de inicio, una hoja de instalación con capturas reales y una ventana ya abierta que pasa al frente. Las notificaciones de entrenamiento usan un distintivo monocromo, y una visita sin conexión a una página del sitio muestra una página offline pequeña en lugar de la app.",
+      note: "App web e instalación en la pantalla de inicio. Los teléfonos ya tienen sus propios iconos y pantallas de inicio.",
+    },
+
     "lab-rep-count": {
       name: "Conteo de repeticiones con la cámara",
       body: "Apoya el teléfono y la cámara cuenta tus repeticiones, con el esqueleto dibujado sobre la imagen. Nada sale de tu teléfono.",

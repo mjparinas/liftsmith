@@ -1313,6 +1313,18 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Asistanın bir koç notunu ya da deload haftasını da kendi sayılarınla daha ayrıntılı açıklayabilir.",
   },
+  "lock-screen-live": {
+    title: "Antrenmanın kilit ekranında kalır",
+    intro:
+      "Android’deki canlı kart ve iPhone’daki Canlı Etkinlik daha iyi biter: Antrenman bitti bir süre kalır, Seti kaydet uygulamayı açmadan çalışabilir ve çubuk her hareketi gösterir.",
+    points: [
+      "Bitir’den sonra kilit ekranı kartı süre, set, hacim ve yeni rekorlarla Antrenman bitti’yi birkaç dakika gösterir, sonra kalkar. At atmayı hâlâ hemen kaldırır.",
+      "iPhone’da (iOS 17+) Canlı Etkinlik’teki Seti kaydet ve +30 sn yerinde çalışır — uygulamayı açmaları gerekmez. Uygulama kapalıyken dokunuş saklanır ve geri dönünce kaydedilir.",
+      "Android 16’da ilerleme çubuğu hareket başına bir dilime bölünür, iPhone Canlı Etkinlik’te de aynıdır; telefon kilitliyken her kaldırmada nerede olduğunuzu görürsünüz.",
+      "Aynı Seti kaydet ve +30 sn uygulama kapalıyken de çalışır ve dinlenme geri sayımı eskisi gibi kilit ekranındadır.",
+    ],
+    dyk: "Canlı Etkinlik’in yalnızca nabız güncellemeleri aralıklıdır, böylece iOS antrenman durumunun geri kalanını düşürmez.",
+  },
   "watch-celebrate": {
     title: "Kişisel rekorlar ve Antrenman bitti bilekte",
     intro: "Wear OS, Apple Watch ve Garmin uygulamaların artık önemli kaldırışları kutluyor; set sırasında ekstra dokunuş istemiyor.",
@@ -1336,5 +1348,16 @@ export const emails: Record<string, Words> = {
       "Yalın mod bu kartları tutar, yalnızca hareketi durdurur. Tartı, fitness testi rekoru ve giriş de ne olduğunu söyler.",
     ],
     dyk: "Plaka ve vücut ağırlığı kilometre taşları Basit tut açıkken de görünür: oyun süsü değil, ne kaldırdığını söyler.",
+  },
+  "web-desk-pwa": {
+    title: "Masaüstü web uygulamasında daha fazlası",
+    intro: "Telefonla kaldırıp masada planlıyorsan, web uygulaması setin ortasında engel olmadan daha çok işe yarıyor.",
+    points: [
+      "Ctrl veya ⌘K ile herhangi bir ekrana veya ayara git, ? ile kısayolları gör. G sonra bir harf sekmeye gider.",
+      "Dinlenirken sekme başlığı geri sayımı — okunmamış koç mesajlarının yanında — gösterir.",
+      "Chrome veya Edge’de dinlenme kartındaki Zamanlayıcıyı yüzdür, Seti kaydet ve +30 sn içeren küçük bir üstte pencere açar.",
+      "Tarayıcıdan kurulum gerçek ekran görüntüleri gösterir ve açık pencereyi öne getirir.",
+    ],
+    dyk: "Medya tuşları müziğinde kalır: tarayıcı Media Session’ını almadık, Spotify ve diğerleri çalışmaya devam eder.",
   },
 };

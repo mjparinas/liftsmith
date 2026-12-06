@@ -1,6 +1,7 @@
 // While billing isn't live everyone has Pro, so the planner sends no Pro offers (billing.ts).
 import { billingLive as billingIsLive } from "./billing";
 import { dayName, say, type MsgLang } from "./messageText";
+import { sayVariant } from "./pushVariant";
 import { LB, weightIn } from "./unitMath";
 
 // Reminders and lifecycle messages (Melvin, 2026-11-09): workout reminders on training days, a nudge
@@ -355,6 +356,9 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
   const { tz, lang } = input;
   const on = (k: MessageKind) => KIND_INFO[k][channel] && (input.kinds[k] ?? DEFAULT_ON[k]);
   const email = channel === "email";
+  /** Push-only rotating wording; email keeps one line per kind. */
+  const psay = (key: Parameters<typeof say>[1], vars: Record<string, string | number>, seed: string) =>
+    email ? say(lang, key, vars) : sayVariant(lang, key, seed, vars);
   const sendHour = email ? "08:00" : "09:00";
   const time = clampTime(input.time);
   const goal = Math.max(1, Math.min(7, input.daysPerWeek));
@@ -422,8 +426,8 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
         streakDone = done;
         streakLine =
           needed === 1
-            ? say(lang, "rmd.streakOne", { weeks: input.streakWeeks })
-            : say(lang, "rmd.streakMany", { needed, weeks: input.streakWeeks });
+            ? psay("rmd.streakOne", { weeks: input.streakWeeks }, `streak:${key}`)
+            : psay("rmd.streakMany", { needed, weeks: input.streakWeeks }, `streak:${key}`);
       }
     }
 
@@ -442,9 +446,11 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
         add(
           "reminder",
           sendAt,
-          say(lang, "rmd.commitTitle", { time: ctime }),
+          psay("rmd.commitTitle", { time: ctime }, `reminder:${key}:commit`),
           streakLine ??
-            (near && input.openLoop ? input.openLoop : say(lang, "rmd.commitBody", { day: dayName(lang, parts(committed.setAt, tz).wd) })),
+            (near && input.openLoop
+              ? input.openLoop
+              : psay("rmd.commitBody", { day: dayName(lang, parts(committed.setAt, tz).wd) }, `reminder:${key}:commit`)),
         );
       } else if (planned && wp) {
         // The lifter's own plan, quoted back: the time and gym in the title, the week's days and when they planned it below.
@@ -455,9 +461,10 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
           "reminder",
           sendAt,
           planned.gym
-            ? say(lang, "rmd.planTitleGym", { time: clock(planned.at), gym: planned.gym })
-            : say(lang, "rmd.planTitle", { time: clock(planned.at) }),
-          streakLine ?? say(lang, "rmd.planBody", { day: dayName(lang, parts(wp.setAt, tz).wd), days: listOf(lang, days) }),
+            ? psay("rmd.planTitleGym", { time: clock(planned.at), gym: planned.gym }, `reminder:${key}:plan`)
+            : psay("rmd.planTitle", { time: clock(planned.at) }, `reminder:${key}:plan`),
+          streakLine ??
+            psay("rmd.planBody", { day: dayName(lang, parts(wp.setAt, tz).wd), days: listOf(lang, days) }, `reminder:${key}:plan`),
           "today",
           ":plan",
         );
@@ -465,11 +472,11 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
         add(
           "reminder",
           sendAt,
-          isFirst ? say(lang, "rmd.firstReady") : say(lang, "rmd.todayReady"),
+          isFirst ? psay("rmd.firstReady", {}, `reminder:${key}`) : psay("rmd.todayReady", {}, `reminder:${key}`),
           streakLine ??
             (isFirst
-              ? say(lang, "rmd.firstReadyBody")
-              : (near && input.openLoop) || (isToday && input.peakWindow) || say(lang, "rmd.todayReadyBody")),
+              ? psay("rmd.firstReadyBody", {}, `reminder:${key}`)
+              : (near && input.openLoop) || (isToday && input.peakWindow) || psay("rmd.todayReadyBody", {}, `reminder:${key}`)),
         );
       }
     }
@@ -506,7 +513,7 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
     }
 
     if (streakLine)
-      add("streak", atTime(day, sendHour, tz), say(lang, "rmd.keepStreak"), streakLine, "today", "", {
+      add("streak", atTime(day, sendHour, tz), psay("rmd.keepStreak", {}, `streak:${key}`), streakLine, "today", "", {
         weeks: input.streakWeeks,
         done: streakDone,
         goal: goal + (input.earnBack && input.weekStart === monday ? 1 : 0),
@@ -523,14 +530,26 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
         add(
           "season",
           at,
-          say(lang, "rmd.seasonStart", { season: sz.title }),
-          say(lang, "rmd.seasonStartBody", { weeks: sz.weeks }),
+          psay("rmd.seasonStart", { season: sz.title }, `season:${key}:start`),
+          psay("rmd.seasonStartBody", { weeks: sz.weeks }, `season:${key}:start`),
           "season",
         );
       else if (same(sz.finale) && sz.finale > sz.start)
-        add("season", at, say(lang, "rmd.seasonFinale", { season: sz.title }), say(lang, "rmd.seasonFinaleBody", { tier }), "season");
+        add(
+          "season",
+          at,
+          psay("rmd.seasonFinale", { season: sz.title }, `season:${key}:finale`),
+          psay("rmd.seasonFinaleBody", { tier }, `season:${key}:finale`),
+          "season",
+        );
       else if (same(addDays(sz.end, -3, tz)))
-        add("season", at, say(lang, "rmd.seasonEnding", { season: sz.title }), say(lang, "rmd.seasonEndingBody", { tier }), "season");
+        add(
+          "season",
+          at,
+          psay("rmd.seasonEnding", { season: sz.title }, `season:${key}:ending`),
+          psay("rmd.seasonEndingBody", { tier }, `season:${key}:ending`),
+          "season",
+        );
     }
 
     // Rehab (push): the physio's exercises at the workout time on a day without a workout reminder (that day's Today
@@ -543,8 +562,8 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
         add(
           "rehab",
           atTime(day, time, tz),
-          say(lang, "rmd.rehab", { name: r.name }),
-          r.perWeek !== undefined ? say(lang, "rmd.rehabWeek", { done, want: r.perWeek }) : say(lang, "rmd.rehabBody"),
+          psay("rmd.rehab", { name: r.name }, `rehab:${key}`),
+          r.perWeek !== undefined ? say(lang, "rmd.rehabWeek", { done, want: r.perWeek }) : psay("rmd.rehabBody", {}, `rehab:${key}`),
         );
     }
 
@@ -562,8 +581,8 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
       add(
         "missed",
         atTime(day, sendHour, tz),
-        email ? say(lang, "rmd.missedTwo") : say(lang, "rmd.missedOne"),
-        say(lang, "rmd.missedBody"),
+        email ? say(lang, "rmd.missedTwo") : psay("rmd.missedOne", {}, `missed:${key}`),
+        psay("rmd.missedBody", {}, `missed:${key}`),
       );
     }
 
@@ -576,14 +595,18 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
       add(
         "missed",
         atTime(day, sendHour, tz),
-        winback ? say(lang, "rmd.winback") : input.firstWorkoutAt ? say(lang, "rmd.ready") : say(lang, "rmd.firstWaiting"),
         winback
-          ? say(lang, "rmd.winbackBody", { days: quiet })
+          ? psay("rmd.winback", {}, `missed:${key}:${quiet}`)
           : input.firstWorkoutAt
-            ? say(lang, "rmd.comeback", { days: quiet })
+            ? psay("rmd.ready", {}, `missed:${key}:${quiet}`)
+            : psay("rmd.firstWaiting", {}, `missed:${key}:${quiet}`),
+        winback
+          ? psay("rmd.winbackBody", { days: quiet }, `missed:${key}:${quiet}`)
+          : input.firstWorkoutAt
+            ? psay("rmd.comeback", { days: quiet }, `missed:${key}:${quiet}`)
             : firstPlan
               ? say(lang, "rmd.firstWaitingPlan", { list: listOf(lang, firstPlan.names), minutes: firstPlan.minutes })
-              : say(lang, "rmd.firstWaitingBody"),
+              : psay("rmd.firstWaitingBody", {}, `missed:${key}:${quiet}`),
         "today",
         "",
         undefined,
@@ -625,12 +648,25 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
     // everyone as Pro while billing is off, so none go out until it's live.
     if (input.pro.state === "trial") {
       if (day === addDays(input.pro.endsAt, -2, tz))
-        add("trial", atTime(day, "12:00", tz), say(lang, "rmd.trialEnds"), say(lang, "rmd.trialEndsBody"), "settings");
+        add(
+          "trial",
+          atTime(day, "12:00", tz),
+          psay("rmd.trialEnds", {}, `trial:${key}`),
+          psay("rmd.trialEndsBody", {}, `trial:${key}`),
+          "settings",
+        );
     }
     if (input.pro.state === "free") {
       const n = PRO_OFFER_DAYS.indexOf(Math.round((day - dayStart(input.pro.since, tz)) / DAY));
       const offer = PRO_FEATURES[n];
-      if (offer) add("pro", atTime(day, "12:00", tz), say(lang, offer), say(lang, `${offer}.body`), "settings");
+      if (offer)
+        add(
+          "pro",
+          atTime(day, "12:00", tz),
+          psay(offer, {}, `pro:${key}:${n}`),
+          psay(`${offer}.body` as Parameters<typeof say>[1], {}, `pro:${key}:${n}`),
+          "settings",
+        );
     }
 
     // One a day: the reminder (the lifter asked for it) wins, then the physio's rehab, then the trial ending, recaps, streak, season, missed, Pro.

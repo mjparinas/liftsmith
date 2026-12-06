@@ -4,6 +4,41 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.lockScreenDone.title": "Workout done on the lock screen",
+  "wn.c.lockScreenDone.body":
+    "After Finish, the Android notification and the iPhone Live Activity show Workout done with your time, sets, volume and new bests for a few minutes, then clear themselves. Discard still takes the card down at once.",
+  "wn.c.liveLogInPlace.title": "Log set without opening the app",
+  "wn.c.liveLogInPlace.body":
+    "On iPhone, Log set and +30 s on the Live Activity now run in place (iOS 17+), so they no longer have to open the app. With the app closed the tap is still kept and logged when you come back.",
+  "wn.c.liveSegBar.title": "Progress by exercise on the lock screen",
+  "wn.c.liveSegBar.body":
+    "The live workout bar is cut into one segment per exercise on Android 16 and on the iPhone Live Activity, so you can see how far through each lift you are while the phone is locked.",
+  "wn.c.pushNotify.title": "Clearer push notifications",
+  "wn.c.pushNotify.body":
+    "Workout reminders and Friends alerts now show a short title and rotate a few friendly lines, so the lock screen is easier to read at a glance.",
+  "wn.c.deskKeys.title": "Keyboard search on the desktop web app",
+  "wn.c.deskKeys.body":
+    "Press Ctrl or ⌘K to jump to any screen or setting, ? to see the shortcuts, and G then a letter to go to a tab. Single-letter shortcuts can be turned off if they clash with your keyboard.",
+  "wn.c.restTitle.title": "Rest countdown in the tab title",
+  "wn.c.restTitle.body":
+    "While you rest in a browser tab, the title shows how long is left — and Rest over when it ends — next to any unread coach messages.",
+  "wn.c.floatRest.title": "Float the rest timer",
+  "wn.c.floatRest.body":
+    "On the desktop web app, Float the timer on the rest card opens a small always-on-top window with the countdown, Log set and +30 s, in Chrome and Edge.",
+  "wn.c.webInstall.title": "A richer web app install",
+  "wn.c.webInstall.body":
+    "Installing from the browser now shows real screenshots, focuses an already-open window, and uses a monochrome badge on workout notifications. Offline website pages get their own small offline page.",
+  "wn.c.notifyOpen.title": "Notification taps open the right screen",
+  "wn.c.notifyOpen.body":
+    "Tapping a workout notification when the web app is already open now goes to that screen instead of only bringing the window forward.",
+  "wn.c.edgesEmpty.title": "Friendlier empty screens",
+  "wn.c.edgesEmpty.body":
+    "Quiet months, no photos yet, crash and offline screens and the other empty corners now get a clear title, a short line of help and the kettlebell mascot where the screen was bare.",
+  "wn.c.edgesNight.title": "Up late",
+  "wn.c.edgesNight.body": "Opening Today between midnight and 5 am says Up late instead of Good evening.",
+  "wn.c.edgesFeel.title": "A little more feel",
+  "wn.c.edgesFeel.body":
+    "The tab you tap springs once, more switches and chips buzz, XP and season points count up when they grow, and a season tier you reached since last time gets a short celebration.",
   "wn.c.richHaptics.title": "Celebration buzzes with their own feel",
   "wn.c.richHaptics.body":
     "A personal best, a level-up, finishing a workout and opening a crate each have their own haptic pattern on your phone. Lean mode and Vibration off still quiet them.",
@@ -78,6 +113,9 @@ export const en = {
   "wn.c.demoFlicker.title": "The 3D figure stays steady",
   "wn.c.demoFlicker.body":
     "On some Android phones the exercise figure on the workout screen flickered blank or white. It now stays on screen.",
+  "wn.c.prCrash.title": "Personal bests celebrate without a white screen",
+  "wn.c.prCrash.body":
+    "On some Android phones a new personal best turned the screen white and the 3D figure kept reloading. The celebration now plays and your workout carries on.",
   "wn.c.demoGrips.title": "Grips in the 3D figure",
   "wn.c.demoGrips.body":
     "Dumbbells and kettlebells in the how-to figure now sit the way you hold them: palms in on rows and hammer curls, overhand on rear delt flys, thumbs up on T raises. The machine lying leg curl and the band chest press show the right setup.",
@@ -338,6 +376,41 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.lockScreenDone.title": "Entrenamiento terminado en la pantalla de bloqueo",
+  "wn.c.lockScreenDone.body":
+    "Tras Finalizar, la notificación de Android y la Live Activity de iPhone muestran Entrenamiento terminado con tu tiempo, series, volumen y marcas nuevas unos minutos, y luego se quitan solas. Descartar sigue quitando la tarjeta al momento.",
+  "wn.c.liveLogInPlace.title": "Registrar serie sin abrir la app",
+  "wn.c.liveLogInPlace.body":
+    "En iPhone, Registrar serie y +30 s de la Live Activity ahora actúan en el sitio (iOS 17+), sin abrir la app. Con la app cerrada, el toque se guarda y se registra al volver.",
+  "wn.c.liveSegBar.title": "Progreso por ejercicio en la pantalla de bloqueo",
+  "wn.c.liveSegBar.body":
+    "La barra del entrenamiento en vivo se parte en un tramo por ejercicio en Android 16 y en la Live Activity de iPhone, para ver hasta dónde vas en cada levantamiento con el teléfono bloqueado.",
+  "wn.c.pushNotify.title": "Notificaciones push más claras",
+  "wn.c.pushNotify.body":
+    "Los recordatorios de entrenamiento y las alertas de Amigos muestran un título breve y rotan varias líneas amables, para leer la pantalla de bloqueo de un vistazo.",
+  "wn.c.deskKeys.title": "Búsqueda con teclado en la app web de escritorio",
+  "wn.c.deskKeys.body":
+    "Pulsa Ctrl o ⌘K para ir a cualquier pantalla o ajuste, ? para ver los atajos y G más una letra para ir a una pestaña. Puedes apagar los atajos de una sola letra si chocan con tu teclado.",
+  "wn.c.restTitle.title": "Cuenta atrás del descanso en el título de la pestaña",
+  "wn.c.restTitle.body":
+    "Mientras descansas en una pestaña del navegador, el título muestra cuánto queda — y Fin del descanso cuando termina — junto a los mensajes del entrenador sin leer.",
+  "wn.c.floatRest.title": "Temporizador de descanso flotante",
+  "wn.c.floatRest.body":
+    "En la app web de escritorio, Temporizador flotante en la tarjeta de descanso abre una ventana pequeña siempre encima con la cuenta atrás, Registrar serie y +30 s, en Chrome y Edge.",
+  "wn.c.webInstall.title": "Una instalación más completa de la app web",
+  "wn.c.webInstall.body":
+    "Al instalar desde el navegador verás capturas reales, se enfoca una ventana ya abierta y las notificaciones de entrenamiento usan un distintivo monocromo. Las páginas del sitio sin conexión tienen su propia página offline pequeña.",
+  "wn.c.notifyOpen.title": "Los toques en notificaciones abren la pantalla correcta",
+  "wn.c.notifyOpen.body":
+    "Tocar una notificación de entrenamiento con la app web ya abierta ahora va a esa pantalla en lugar de solo traer la ventana al frente.",
+  "wn.c.edgesEmpty.title": "Pantallas vacías más amables",
+  "wn.c.edgesEmpty.body":
+    "Los meses tranquilos, sin fotos, las pantallas de fallo y sin conexión y los otros rincones vacíos ahora tienen un título claro, una línea de ayuda y la mascota de kettlebell donde la pantalla estaba desnuda.",
+  "wn.c.edgesNight.title": "Trasnochando",
+  "wn.c.edgesNight.body": "Si abres Hoy entre medianoche y las 5, dice Trasnochando en lugar de Buenas noches.",
+  "wn.c.edgesFeel.title": "Un poco más de tacto",
+  "wn.c.edgesFeel.body":
+    "La pestaña que tocas salta una vez, más interruptores y chips vibran, el XP y los puntos de temporada cuentan hacia arriba cuando suben, y un nivel de temporada alcanzado desde la última visita tiene una pequeña celebración.",
   "wn.c.richHaptics.title": "Vibraciones de celebración con su propio tacto",
   "wn.c.richHaptics.body":
     "Un récord personal, subir de nivel, terminar un entreno y abrir un cofre tienen cada uno su patrón de vibración en el teléfono. El modo Lean y Vibración apagada siguen silenciándolos.",
@@ -413,6 +486,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.demoFlicker.title": "La figura 3D se ve estable",
   "wn.c.demoFlicker.body":
     "En algunos teléfonos Android, la figura del ejercicio en la pantalla de entrenamiento parpadeaba en blanco o desaparecía. Ahora se queda en pantalla.",
+  "wn.c.prCrash.title": "Los récords personales se celebran sin pantalla blanca",
+  "wn.c.prCrash.body":
+    "En algunos teléfonos Android, un nuevo récord personal dejaba la pantalla en blanco y la figura 3D se recargaba una y otra vez. Ahora se ve la celebración y tu entrenamiento sigue.",
   "wn.c.demoGrips.title": "Agarres en la figura 3D",
   "wn.c.demoGrips.body":
     "Las mancuernas y pesas rusas de la figura ahora se ven como las sujetas: palmas hacia dentro en remos y curls martillo, agarre prono en aperturas posteriores, pulgares arriba en elevaciones en T. El curl femoral tumbado en máquina y el press de pecho con banda muestran la posición correcta.",
@@ -682,6 +758,41 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.lockScreenDone.title": "Séance terminée sur l’écran de verrouillage",
+  "wn.c.lockScreenDone.body":
+    "Après Terminer, la notification Android et la Live Activity iPhone affichent Séance terminée avec votre temps, vos séries, le volume et les nouveaux records pendant quelques minutes, puis disparaissent. Jeter retire toujours la carte tout de suite.",
+  "wn.c.liveLogInPlace.title": "Valider une série sans ouvrir l’app",
+  "wn.c.liveLogInPlace.body":
+    "Sur iPhone, Valider la série et +30 s de la Live Activity agissent sur place (iOS 17+), sans ouvrir l’app. App fermée, le tap est gardé et enregistré à votre retour.",
+  "wn.c.liveSegBar.title": "Progression par exercice sur l’écran de verrouillage",
+  "wn.c.liveSegBar.body":
+    "La barre de séance en direct est découpée en un segment par exercice sur Android 16 et sur la Live Activity iPhone, pour voir où vous en êtes sur chaque mouvement téléphone verrouillé.",
+  "wn.c.pushNotify.title": "Notifications push plus claires",
+  "wn.c.pushNotify.body":
+    "Les rappels d’entraînement et les alertes Amis ont un court titre et alternent quelques phrases amicales, pour lire l’écran verrouillé d’un coup d’œil.",
+  "wn.c.deskKeys.title": "Recherche clavier sur l’appli Web bureau",
+  "wn.c.deskKeys.body":
+    "Appuyez sur Ctrl ou ⌘K pour ouvrir un écran ou un réglage, ? pour voir les raccourcis, et G puis une lettre pour un onglet. Les raccourcis à une lettre se désactivent s’ils gênent votre clavier.",
+  "wn.c.restTitle.title": "Compte à rebours du repos dans le titre de l’onglet",
+  "wn.c.restTitle.body":
+    "Pendant le repos dans un onglet du navigateur, le titre montre le temps restant — et Fin du repos à la fin — à côté des messages coach non lus.",
+  "wn.c.floatRest.title": "Minuteur de repos flottant",
+  "wn.c.floatRest.body":
+    "Sur l’appli Web bureau, Minuteur flottant sur la carte de repos ouvre une petite fenêtre toujours au-dessus avec le compte à rebours, Valider la série et +30 s, dans Chrome et Edge.",
+  "wn.c.webInstall.title": "Une installation Web plus riche",
+  "wn.c.webInstall.body":
+    "L’installation depuis le navigateur montre de vraies captures, ramène une fenêtre déjà ouverte, et les notifications d’entraînement utilisent un badge monochrome. Les pages du site hors ligne ont leur propre petite page hors ligne.",
+  "wn.c.notifyOpen.title": "Un tap sur une notification ouvre le bon écran",
+  "wn.c.notifyOpen.body":
+    "Toucher une notification d’entraînement alors que l’appli Web est déjà ouverte va maintenant à cet écran au lieu de seulement ramener la fenêtre.",
+  "wn.c.edgesEmpty.title": "Écrans vides plus chaleureux",
+  "wn.c.edgesEmpty.body":
+    "Les mois calmes, sans photos, les écrans d’erreur et hors ligne et les autres coins vides ont maintenant un titre clair, une courte aide et la mascotte kettlebell là où l’écran était nu.",
+  "wn.c.edgesNight.title": "Encore debout",
+  "wn.c.edgesNight.body": "Ouvrir Aujourd’hui entre minuit et 5 h dit Encore debout au lieu de Bonsoir.",
+  "wn.c.edgesFeel.title": "Un peu plus de ressenti",
+  "wn.c.edgesFeel.body":
+    "L’onglet que tu touches rebondit une fois, plus d’interrupteurs et de pastilles vibrent, l’XP et les points de saison comptent quand ils montent, et un palier de saison atteint depuis la dernière visite a une petite célébration.",
   "wn.c.richHaptics.title": "Des vibrations de célébration qui ont leur propre toucher",
   "wn.c.richHaptics.body":
     "Un record personnel, un passage de niveau, la fin d’une séance et l’ouverture d’une caisse ont chacun leur motif haptique sur le téléphone. Le mode Lean et Vibrations désactivées les taisent toujours.",
@@ -757,6 +868,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.demoFlicker.title": "La figure 3D reste stable",
   "wn.c.demoFlicker.body":
     "Sur certains téléphones Android, la figure de l’exercice sur l’écran de séance clignotait en blanc ou disparaissait. Elle reste maintenant affichée.",
+  "wn.c.prCrash.title": "Les records se fêtent sans écran blanc",
+  "wn.c.prCrash.body":
+    "Sur certains téléphones Android, un nouveau record personnel rendait l'écran blanc et la figure 3D se rechargeait sans arrêt. La célébration s'affiche maintenant et ta séance continue.",
   "wn.c.demoGrips.title": "Prises de la figure 3D",
   "wn.c.demoGrips.body":
     "Les haltères et kettlebells de la figure sont maintenant tenus comme vous les tenez : paumes vers l'intérieur pour les rowings et curls marteau, prise en pronation pour les oiseaux, pouces vers le haut pour les élévations en T. Le leg curl allongé à la machine et le développé couché à l'élastique montrent la bonne installation.",
@@ -1030,6 +1144,41 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.lockScreenDone.title": "Training fertig auf dem Sperrbildschirm",
+  "wn.c.lockScreenDone.body":
+    "Nach Beenden zeigen die Android-Benachrichtigung und die iPhone-Live-Activity Training fertig mit Zeit, Sätzen, Volumen und neuen Bestleistungen einige Minuten lang, dann verschwinden sie. Verwerfen nimmt die Karte weiterhin sofort weg.",
+  "wn.c.liveLogInPlace.title": "Satz eintragen ohne die App zu öffnen",
+  "wn.c.liveLogInPlace.body":
+    "Auf dem iPhone wirken Satz eintragen und +30 s der Live-Activity jetzt vor Ort (iOS 17+), ohne die App zu öffnen. Bei geschlossener App bleibt der Tipp gespeichert und wird beim Öffnen eingetragen.",
+  "wn.c.liveSegBar.title": "Fortschritt je Übung auf dem Sperrbildschirm",
+  "wn.c.liveSegBar.body":
+    "Der Live-Trainingsbalken ist auf Android 16 und der iPhone-Live-Activity in ein Segment je Übung geteilt, damit du mit gesperrtem Telefon siehst, wie weit du in jeder Übung bist.",
+  "wn.c.pushNotify.title": "Klarere Push-Benachrichtigungen",
+  "wn.c.pushNotify.body":
+    "Trainingserinnerungen und Freunde-Hinweise haben jetzt eine kurze Überschrift und wechseln freundliche Texte, damit du den Sperrbildschirm schneller erfasst.",
+  "wn.c.deskKeys.title": "Tastatursuche in der Desktop-Web-App",
+  "wn.c.deskKeys.body":
+    "Mit Ctrl oder ⌘K springst du zu jeder Ansicht oder Einstellung, ? zeigt die Kürzel, und G plus ein Buchstabe wechselt den Tab. Einzelbuchstaben-Kürzel lassen sich abschalten, wenn sie stören.",
+  "wn.c.restTitle.title": "Pausen-Countdown im Tab-Titel",
+  "wn.c.restTitle.body":
+    "Während der Pause in einem Browser-Tab zeigt der Titel die Restzeit — und Pause vorbei am Ende — neben ungelesenen Coach-Nachrichten.",
+  "wn.c.floatRest.title": "Schwebender Pausentimer",
+  "wn.c.floatRest.body":
+    "In der Desktop-Web-App öffnet Timer schweben lassen auf der Pausen-Karte ein kleines Fenster obenauf mit Countdown, Satz eintragen und +30 s, in Chrome und Edge.",
+  "wn.c.webInstall.title": "Reichere Web-App-Installation",
+  "wn.c.webInstall.body":
+    "Die Installation aus dem Browser zeigt echte Screenshots, holt ein schon offenes Fenster nach vorne, und Workout-Benachrichtigungen nutzen ein monochromes Badge. Offline-Website-Seiten bekommen eine eigene kleine Offline-Seite.",
+  "wn.c.notifyOpen.title": "Benachrichtigungs-Tipp öffnet den richtigen Bildschirm",
+  "wn.c.notifyOpen.body":
+    "Tippen auf eine Workout-Benachrichtigung bei schon offener Web-App geht jetzt zu diesem Bildschirm, statt nur das Fenster nach vorne zu holen.",
+  "wn.c.edgesEmpty.title": "Freundlichere leere Screens",
+  "wn.c.edgesEmpty.body":
+    "Ruhige Monate, noch keine Fotos, Absturz- und Offline-Screens und die anderen leeren Ecken bekommen jetzt einen klaren Titel, eine kurze Hilfe und die Kettlebell-Maskottchen, wo der Screen nackt war.",
+  "wn.c.edgesNight.title": "Noch wach",
+  "wn.c.edgesNight.body": "Wenn du Heute zwischen Mitternacht und 5 Uhr öffnest, steht Noch wach statt Guten Abend.",
+  "wn.c.edgesFeel.title": "Etwas mehr Gefühl",
+  "wn.c.edgesFeel.body":
+    "Der Tab, den du tippst, federt einmal, mehr Schalter und Chips vibrieren, XP und Saisonpunkte zählen hoch, wenn sie wachsen, und eine Saisonstufe seit dem letzten Besuch bekommt eine kurze Feier.",
   "wn.c.richHaptics.title": "Feier-Vibrationen mit eigenem Gefühl",
   "wn.c.richHaptics.body":
     "Ein persönlicher Rekord, ein Level-Up, das Ende eines Trainings und das Öffnen einer Kiste haben jeweils ihr eigenes Haptikmuster auf dem Telefon. Lean-Modus und Vibration aus dämpfen sie weiterhin.",
@@ -1105,6 +1254,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.demoFlicker.title": "Die 3D-Figur bleibt ruhig",
   "wn.c.demoFlicker.body":
     "Auf manchen Android-Handys flackerte die Übungsfigur im Trainingsbildschirm leer oder weiß. Jetzt bleibt sie zu sehen.",
+  "wn.c.prCrash.title": "Bestleistungen ohne weißen Bildschirm",
+  "wn.c.prCrash.body":
+    "Auf einigen Android-Handys wurde der Bildschirm bei einer neuen Bestleistung weiß und die 3D-Figur lud immer wieder neu. Jetzt läuft die Feier und dein Training geht weiter.",
   "wn.c.demoGrips.title": "Griffe der 3D-Figur",
   "wn.c.demoGrips.body":
     "Kurzhanteln und Kettlebells in der Figur liegen jetzt so in der Hand wie bei dir: Handflächen nach innen bei Rudern und Hammercurls, Obergriff bei Reverse Flys, Daumen nach oben bei T-Raises. Beinbeuger liegend an der Maschine und Bankdrücken mit Band zeigen den richtigen Aufbau.",
@@ -1373,6 +1525,41 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.lockScreenDone.title": "Allenamento finito sulla schermata di blocco",
+  "wn.c.lockScreenDone.body":
+    "Dopo Fine, la notifica Android e la Live Activity iPhone mostrano Allenamento finito con tempo, serie, volume e nuovi record per alcuni minuti, poi spariscono da sole. Scarta toglie ancora subito la scheda.",
+  "wn.c.liveLogInPlace.title": "Registra la serie senza aprire l’app",
+  "wn.c.liveLogInPlace.body":
+    "Su iPhone, Registra serie e +30 s della Live Activity agiscono sul posto (iOS 17+), senza aprire l’app. Con l’app chiusa il tocco resta salvato e si registra al rientro.",
+  "wn.c.liveSegBar.title": "Progresso per esercizio sulla schermata di blocco",
+  "wn.c.liveSegBar.body":
+    "La barra dell’allenamento live è divisa in un segmento per esercizio su Android 16 e sulla Live Activity iPhone, così vedi a che punto sei di ogni alzata a telefono bloccato.",
+  "wn.c.pushNotify.title": "Notifiche push più chiare",
+  "wn.c.pushNotify.body":
+    "Promemoria di allenamento e avvisi Amici hanno un titolo breve e alternano righe amichevoli, così leggi la schermata di blocco in un attimo.",
+  "wn.c.deskKeys.title": "Ricerca da tastiera nella web app desktop",
+  "wn.c.deskKeys.body":
+    "Premi Ctrl o ⌘K per aprire una schermata o un’impostazione, ? per vedere le scorciatoie e G più una lettera per una scheda. Le scorciatoie a lettera singola si possono spegnere se interferiscono.",
+  "wn.c.restTitle.title": "Conto alla rovescia del riposo nel titolo della scheda",
+  "wn.c.restTitle.body":
+    "Durante il riposo in una scheda del browser, il titolo mostra quanto manca — e Riposo finito alla fine — accanto ai messaggi del coach non letti.",
+  "wn.c.floatRest.title": "Timer di riposo flottante",
+  "wn.c.floatRest.body":
+    "Nella web app desktop, Timer flottante sulla scheda di riposo apre una piccola finestra sempre in primo piano con il conto alla rovescia, Registra serie e +30 s, in Chrome ed Edge.",
+  "wn.c.webInstall.title": "Installazione più ricca della web app",
+  "wn.c.webInstall.body":
+    "L’installazione dal browser mostra screenshot reali, riporta in primo piano una finestra già aperta e le notifiche di allenamento usano un badge monocromatico. Le pagine del sito offline hanno una piccola pagina offline propria.",
+  "wn.c.notifyOpen.title": "I tocchi sulle notifiche aprono la schermata giusta",
+  "wn.c.notifyOpen.body":
+    "Toccando una notifica di allenamento con la web app già aperta ora si apre quella schermata invece di portare solo la finestra in primo piano.",
+  "wn.c.edgesEmpty.title": "Schermate vuote più amichevoli",
+  "wn.c.edgesEmpty.body":
+    "I mesi tranquilli, senza foto, le schermate di errore e offline e gli altri angoli vuoti ora hanno un titolo chiaro, una riga di aiuto e la mascotte kettlebell dove lo schermo era nudo.",
+  "wn.c.edgesNight.title": "Ancora in piedi",
+  "wn.c.edgesNight.body": "Aprendo Oggi tra mezzanotte e le 5 dice Ancora in piedi invece di Buonasera.",
+  "wn.c.edgesFeel.title": "Un po’ più di feeling",
+  "wn.c.edgesFeel.body":
+    "La scheda che tocchi fa un salto, più interruttori e chip vibrano, XP e punti stagione contano quando crescono, e un livello stagione raggiunto dall’ultima visita ha una breve celebrazione.",
   "wn.c.richHaptics.title": "Vibrazioni di festa con un tocco proprio",
   "wn.c.richHaptics.body":
     "Un record personale, un level-up, la fine di un allenamento e l’apertura di una cassa hanno ciascuno il proprio schema aptico sul telefono. La modalità Lean e Vibrazione spenta li silenziano ancora.",
@@ -1447,6 +1634,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.demoFlicker.title": "La figura 3D resta stabile",
   "wn.c.demoFlicker.body":
     "Su alcuni telefoni Android la figura dell'esercizio nella schermata di allenamento sfarfallava, vuota o bianca. Ora resta sullo schermo.",
+  "wn.c.prCrash.title": "Record personali senza schermo bianco",
+  "wn.c.prCrash.body":
+    "Su alcuni telefoni Android un nuovo record personale rendeva lo schermo bianco e la figura 3D continuava a ricaricarsi. Ora la festa si vede e il tuo allenamento continua.",
   "wn.c.demoGrips.title": "Prese della figura 3D",
   "wn.c.demoGrips.body":
     "Manubri e kettlebell nella figura ora sono impugnati come li tieni tu: palmi verso l'interno nei rematori e negli hammer curl, presa prona nelle alzate posteriori, pollici in su nelle T raise. Il leg curl sdraiato alla macchina e la distensione al petto con elastico mostrano la posizione giusta.",
@@ -1716,6 +1906,41 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.lockScreenDone.title": "ロック画面に「ワークアウト完了」",
+  "wn.c.lockScreenDone.body":
+    "終了のあと、Androidの通知とiPhoneのライブアクティビティが時間・セット・ボリューム・新しい自己ベスト付きで「ワークアウト完了」を数分表示し、その後自分で消えます。破棄はこれまでどおりすぐ消えます。",
+  "wn.c.liveLogInPlace.title": "アプリを開かずにセットを記録",
+  "wn.c.liveLogInPlace.body":
+    "iPhoneでは、ライブアクティビティのセット記録と+30秒がその場で動きます（iOS 17+）。アプリを閉じたままのタップも保存され、戻ったときに記録されます。",
+  "wn.c.liveSegBar.title": "ロック画面で種目ごとの進み具合",
+  "wn.c.liveSegBar.body":
+    "ライブワークアウトのバーは、Android 16とiPhoneのライブアクティビティで種目ごとに区切られ、ロック中でも各リフトの進みが見えます。",
+  "wn.c.pushNotify.title": "プッシュ通知が分かりやすく",
+  "wn.c.pushNotify.body":
+    "ワークアウトのリマインダーとフレンドのアラートに短いタイトルが付き、数通りのやさしい文が順に変わるので、ロック画面をひと目で読めます。",
+  "wn.c.deskKeys.title": "デスクトップ Web アプリのキーボード検索",
+  "wn.c.deskKeys.body":
+    "Ctrl または ⌘K で画面や設定へジャンプ、? でショートカット一覧、G のあとに文字でタブ移動ができます。1文字のショートカットはキーボードとぶつかる場合オフにできます。",
+  "wn.c.restTitle.title": "タブタイトルの休憩カウントダウン",
+  "wn.c.restTitle.body":
+    "ブラウザのタブで休憩中は、タイトルに残り時間が（終了時は「休憩終了」が）コーチの未読メッセージと並んで表示されます。",
+  "wn.c.floatRest.title": "フローティング休憩タイマー",
+  "wn.c.floatRest.body":
+    "デスクトップ Web アプリでは、休憩カードの「タイマーを別ウィンドウに表示」で、Chrome と Edge ならカウントダウン・セット記録・+30秒の常時前面ウィンドウが開きます。",
+  "wn.c.webInstall.title": "より充実した Web アプリのインストール",
+  "wn.c.webInstall.body":
+    "ブラウザからのインストールで実画面のスクリーンショットが表示され、既に開いているウィンドウが前面に戻り、ワークアウト通知はモノクロバッジを使います。オフラインのサイトページには専用の小さなオフラインページが出ます。",
+  "wn.c.notifyOpen.title": "通知のタップで正しい画面を開く",
+  "wn.c.notifyOpen.body":
+    "Web アプリがすでに開いているときにワークアウト通知をタップすると、ウィンドウを前面にするだけでなく、その画面へ移動します。",
+  "wn.c.edgesEmpty.title": "空の画面がやさしく",
+  "wn.c.edgesEmpty.body":
+    "静かな月、写真なし、クラッシュやオフラインの画面など、むき出しだったコーナーにわかりやすいタイトル、短い案内、ケトルベルのマスコットが入りました。",
+  "wn.c.edgesNight.title": "夜ふかしですね",
+  "wn.c.edgesNight.body": "深夜0時から朝5時までに「今日」を開くと、「こんばんは」ではなく「夜ふかしですね」と出ます。",
+  "wn.c.edgesFeel.title": "もう少し手応えを",
+  "wn.c.edgesFeel.body":
+    "タップしたタブが一度はね、スイッチやチップの振動が増え、XPやシーズンポイントが増えたときに数え上げ、前回から到達したシーズンティアには短いお祝いがあります。",
   "wn.c.richHaptics.title": "祝いのバイブが場面ごとに違う感触に",
   "wn.c.richHaptics.body":
     "自己ベスト、レベルアップ、ワークアウト完了、クレートを開けるとき、それぞれ独自の触覚パターンがあります。リーンモードとバイブオフではこれまでどおり静かです。",
@@ -1790,6 +2015,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.demoFlicker.title": "3Dフィギュアがちらつかなくなりました",
   "wn.c.demoFlicker.body":
     "一部のAndroidスマートフォンで、ワークアウト画面の種目フィギュアが消えたり白く点滅したりしていました。今は表示されたままです。",
+  "wn.c.prCrash.title": "自己ベストで画面が白くならなくなりました",
+  "wn.c.prCrash.body":
+    "一部のAndroidスマートフォンで、自己ベストを出すと画面が白くなり、3Dフィギュアの読み込みが繰り返されていました。今はお祝いが表示され、そのままワークアウトを続けられます。",
   "wn.c.demoGrips.title": "3Dフィギュアの握り方",
   "wn.c.demoGrips.body":
     "フィギュアのダンベルとケトルベルが実際の握り方どおりになりました。ロウとハンマーカールは手のひらを内向き、リアデルトフライは順手、Tレイズは親指を上に。マシンのライイングレッグカールとバンドチェストプレスも正しいセットアップで表示されます。",
@@ -2047,6 +2275,41 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.lockScreenDone.title": "Treino concluído na tela de bloqueio",
+  "wn.c.lockScreenDone.body":
+    "Depois de Concluir, a notificação do Android e a Live Activity do iPhone mostram Treino concluído com tempo, séries, volume e novos recordes por alguns minutos e depois saem sozinhas. Descartar ainda tira o cartão na hora.",
+  "wn.c.liveLogInPlace.title": "Registrar série sem abrir o app",
+  "wn.c.liveLogInPlace.body":
+    "No iPhone, Registrar série e +30 s da Live Activity agora atuam no lugar (iOS 17+), sem abrir o app. Com o app fechado, o toque fica guardado e é registrado ao voltar.",
+  "wn.c.liveSegBar.title": "Progresso por exercício na tela de bloqueio",
+  "wn.c.liveSegBar.body":
+    "A barra do treino ao vivo é dividida em um segmento por exercício no Android 16 e na Live Activity do iPhone, para ver até onde você está em cada levantamento com o telefone bloqueado.",
+  "wn.c.pushNotify.title": "Notificações push mais claras",
+  "wn.c.pushNotify.body":
+    "Lembretes de treino e alertas de Amigos passam a ter um título curto e frases amigáveis que alternam, para ler o ecrã de bloqueio de relance.",
+  "wn.c.deskKeys.title": "Busca no teclado no app web para computador",
+  "wn.c.deskKeys.body":
+    "Pressione Ctrl ou ⌘K para ir a qualquer tela ou ajuste, ? para ver os atalhos e G mais uma letra para uma aba. Os atalhos de uma letra podem ser desligados se atrapalharem o teclado.",
+  "wn.c.restTitle.title": "Contagem do descanso no título da aba",
+  "wn.c.restTitle.body":
+    "Enquanto você descansa numa aba do navegador, o título mostra quanto falta — e Fim do descanso quando acaba — ao lado das mensagens do coach não lidas.",
+  "wn.c.floatRest.title": "Timer de descanso flutuante",
+  "wn.c.floatRest.body":
+    "No app web para computador, Timer flutuante no cartão de descanso abre uma janela pequena sempre por cima com a contagem, Registrar série e +30 s, no Chrome e no Edge.",
+  "wn.c.webInstall.title": "Instalação mais completa do app web",
+  "wn.c.webInstall.body":
+    "Instalar pelo navegador agora mostra capturas reais, foca uma janela já aberta e usa um distintivo monocromático nas notificações de treino. Páginas do site offline têm a própria página offline pequena.",
+  "wn.c.notifyOpen.title": "Toques na notificação abrem a tela certa",
+  "wn.c.notifyOpen.body":
+    "Tocar numa notificação de treino com o app web já aberto agora vai para essa tela em vez de só trazer a janela para a frente.",
+  "wn.c.edgesEmpty.title": "Telas vazias mais amigáveis",
+  "wn.c.edgesEmpty.body":
+    "Meses quietos, sem fotos, telas de erro e offline e os outros cantos vazios agora têm um título claro, uma linha de ajuda e o mascote de kettlebell onde a tela estava vazia.",
+  "wn.c.edgesNight.title": "Boa madrugada",
+  "wn.c.edgesNight.body": "Abrir Hoje entre meia-noite e 5 h diz Boa madrugada em vez de Boa noite.",
+  "wn.c.edgesFeel.title": "Um pouco mais de sensação",
+  "wn.c.edgesFeel.body":
+    "A aba que você toca dá um pulinho, mais interruptores e chips vibram, XP e pontos de temporada sobem contando, e um nível de temporada alcançado desde a última visita ganha uma pequena celebração.",
   "wn.c.richHaptics.title": "Vibrações de celebração com o seu próprio toque",
   "wn.c.richHaptics.body":
     "Um recorde pessoal, subir de nível, terminar um treino e abrir uma caixa têm cada um o seu padrão háptico no telefone. O modo Lean e Vibração desligada continuam a silenciá-los.",
@@ -2121,6 +2384,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.demoFlicker.title": "A figura 3D fica estável",
   "wn.c.demoFlicker.body":
     "Em alguns celulares Android, a figura do exercício na tela de treino piscava em branco ou sumia. Agora ela fica na tela.",
+  "wn.c.prCrash.title": "Recordes pessoais sem tela branca",
+  "wn.c.prCrash.body":
+    "Em alguns celulares Android, um novo recorde pessoal deixava a tela branca e a figura 3D recarregava sem parar. Agora a comemoração aparece e seu treino continua.",
   "wn.c.demoGrips.title": "Pegadas da figura 3D",
   "wn.c.demoGrips.body":
     "Halteres e kettlebells na figura agora ficam do jeito que você segura: palmas para dentro nas remadas e roscas martelo, pegada pronada no crucifixo inverso, polegares para cima na elevação em T. A mesa flexora na máquina e o supino com elástico mostram a posição certa.",
@@ -2384,6 +2650,39 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.lockScreenDone.title": "잠금 화면에 운동 완료",
+  "wn.c.lockScreenDone.body":
+    "끝내기 후 Android 알림과 iPhone 라이브 액티비티가 시간·세트·볼륨·새 최고기록과 함께 운동 완료를 몇 분 보여 준 뒤 스스로 사라집니다. 버리기는 여전히 바로 치웁니다.",
+  "wn.c.liveLogInPlace.title": "앱을 열지 않고 세트 기록",
+  "wn.c.liveLogInPlace.body":
+    "iPhone에서 라이브 액티비티의 세트 기록과 +30초가 이제 그 자리에서 동작합니다(iOS 17+). 앱이 닫혀 있어도 탭은 저장됐다가 돌아올 때 기록됩니다.",
+  "wn.c.liveSegBar.title": "잠금 화면에서 운동별 진행",
+  "wn.c.liveSegBar.body":
+    "라이브 운동 바가 Android 16과 iPhone 라이브 액티비티에서 운동마다 한 구간으로 나뉘어, 잠긴 전화에서도 각 리프트가 어디까지인지 보입니다.",
+  "wn.c.pushNotify.title": "더 읽기 쉬운 푸시 알림",
+  "wn.c.pushNotify.body":
+    "운동 알림과 친구 알림에 짧은 제목이 붙고, 친근한 문구가 세 가지씩 돌아가며 바뀌어 잠금 화면을 한눈에 볼 수 있어요.",
+  "wn.c.deskKeys.title": "데스크톱 웹 앱 키보드 검색",
+  "wn.c.deskKeys.body":
+    "Ctrl 또는 ⌘K로 화면이나 설정으로 이동하고, ?로 단축키를 보며, G 다음에 글자로 탭을 바꿉니다. 한 글자 단축키가 키보드와 충돌하면 끌 수 있어요.",
+  "wn.c.restTitle.title": "탭 제목의 휴식 카운트다운",
+  "wn.c.restTitle.body": "브라우저 탭에서 휴식 중이면 제목에 남은 시간이(끝나면 휴식 끝이) 코치의 읽지 않은 메시지 옆에 표시돼요.",
+  "wn.c.floatRest.title": "떠 있는 휴식 타이머",
+  "wn.c.floatRest.body":
+    "데스크톱 웹 앱에서 휴식 카드의 타이머 띄우기는 Chrome과 Edge에서 카운트다운, 세트 기록, +30초가 있는 작은 항상 위 창을 열어요.",
+  "wn.c.webInstall.title": "더 풍부한 웹 앱 설치",
+  "wn.c.webInstall.body":
+    "브라우저에서 설치하면 실제 화면 스크린샷이 보이고, 이미 열린 창이 앞으로 오며, 운동 알림은 단색 배지를 씁니다. 오프라인 웹사이트 페이지는 작은 전용 오프라인 페이지를 보여 줍니다.",
+  "wn.c.notifyOpen.title": "알림 탭이 올바른 화면을 엽니다",
+  "wn.c.notifyOpen.body": "웹 앱이 이미 열린 상태에서 운동 알림을 누르면 창만 앞으로 가져오는 대신 해당 화면으로 이동합니다.",
+  "wn.c.edgesEmpty.title": "빈 화면이 더 다정해졌어요",
+  "wn.c.edgesEmpty.body":
+    "조용한 달, 사진 없음, 오류·오프라인 화면과 다른 빈 구석에 이제 분명한 제목, 짧은 안내, 케틀벨 마스코트가 들어갑니다.",
+  "wn.c.edgesNight.title": "늦은 밤이에요",
+  "wn.c.edgesNight.body": "자정부터 오전 5시 사이에 오늘을 열면 ‘좋은 저녁’ 대신 ‘늦은 밤이에요’라고 합니다.",
+  "wn.c.edgesFeel.title": "조금 더 느껴지게",
+  "wn.c.edgesFeel.body":
+    "탭한 탭이 한 번 튕기고, 더 많은 스위치와 칩이 진동하며, XP와 시즌 포인트가 오를 때 올라가 세고, 지난번 이후 도달한 시즌 티어는 짧은 축하를 받습니다.",
   "wn.c.richHaptics.title": "축하 진동이 순간마다 다른 감촉으로",
   "wn.c.richHaptics.body":
     "개인 최고, 레벨업, 운동 종료, 상자 열기마다 휴대폰에 고유한 햅틱 패턴이 있습니다. 린 모드와 진동 끄기는 여전히 조용히 둡니다.",
@@ -2455,6 +2754,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.demoViews.body": "3D 피규어 아래의 궤도, 정면, 3/4, 측면을 탭하면 다시 방향이 바뀌어요.",
   "wn.c.demoFlicker.title": "3D 피규어가 더 이상 깜빡이지 않아요",
   "wn.c.demoFlicker.body": "일부 Android 휴대폰에서 운동 화면의 피규어가 사라지거나 하얗게 깜빡였어요. 이제 화면에 그대로 보여요.",
+  "wn.c.prCrash.title": "개인 최고 기록 때 화면이 하얗게 되지 않아요",
+  "wn.c.prCrash.body":
+    "일부 Android 휴대폰에서 개인 최고 기록을 세우면 화면이 하얗게 되고 3D 피규어가 계속 다시 로드됐어요. 이제 축하 화면이 보이고 운동이 그대로 이어져요.",
   "wn.c.demoGrips.title": "3D 피규어의 그립",
   "wn.c.demoGrips.body":
     "피규어의 덤벨과 케틀벨이 실제로 잡는 방식대로 보입니다. 로우와 해머 컬은 손바닥이 안쪽, 리어 델트 플라이는 오버핸드, T 레이즈는 엄지가 위로. 머신 라잉 레그 컬과 밴드 체스트 프레스도 올바른 자세로 보입니다.",
@@ -2704,6 +3006,41 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.lockScreenDone.title": "Trening gotowy na ekranie blokady",
+  "wn.c.lockScreenDone.body":
+    "Po Zakończ powiadomienie Androida i Live Activity iPhone’a pokazują Trening gotowy z czasem, seriami, objętością i nowymi rekordami przez kilka minut, a potem same znikają. Odrzuć nadal zdejmuje kartę od razu.",
+  "wn.c.liveLogInPlace.title": "Zapisz serię bez otwierania aplikacji",
+  "wn.c.liveLogInPlace.body":
+    "Na iPhonie Zapisz serię i +30 s z Live Activity działają na miejscu (iOS 17+), bez otwierania aplikacji. Przy zamkniętej aplikacji stuknięcie zostaje i zapisuje się po powrocie.",
+  "wn.c.liveSegBar.title": "Postęp ćwiczeń na ekranie blokady",
+  "wn.c.liveSegBar.body":
+    "Pasek treningu na żywo jest podzielony na jeden segment na ćwiczenie na Androidzie 16 i Live Activity iPhone’a, więc widać, jak daleko jesteś w każdym ruchu przy zablokowanym telefonie.",
+  "wn.c.pushNotify.title": "Jaśniejsze powiadomienia push",
+  "wn.c.pushNotify.body":
+    "Przypomnienia o treningu i alerty od znajomych mają krótki tytuł i kilka przyjaznych wersji tekstu, więc ekran blokady czytasz od razu.",
+  "wn.c.deskKeys.title": "Szukanie z klawiatury w aplikacji webowej na komputer",
+  "wn.c.deskKeys.body":
+    "Naciśnij Ctrl lub ⌘K, by otworzyć ekran lub ustawienie, ?, by zobaczyć skróty, oraz G i literę, by przejść do zakładki. Skróty jednoliterowe można wyłączyć, jeśli kolidują z klawiaturą.",
+  "wn.c.restTitle.title": "Odliczanie przerwy w tytule karty",
+  "wn.c.restTitle.body":
+    "Podczas przerwy w karcie przeglądarki tytuł pokazuje, ile zostało — i Koniec przerwy na końcu — obok nieprzeczytanych wiadomości trenera.",
+  "wn.c.floatRest.title": "Pływający minutnik przerwy",
+  "wn.c.floatRest.body":
+    "W aplikacji webowej na komputer Pływający minutnik na karcie przerwy otwiera małe okno na wierzchu z odliczaniem, Zapisz serię i +30 s, w Chrome i Edge.",
+  "wn.c.webInstall.title": "Bogatsza instalacja aplikacji webowej",
+  "wn.c.webInstall.body":
+    "Instalacja z przeglądarki pokazuje prawdziwe zrzuty, przywraca już otwarte okno i używa monochromatycznej odznaki w powiadomieniach o treningu. Offline’owe strony witryny mają własną małą stronę offline.",
+  "wn.c.notifyOpen.title": "Dotknięcie powiadomienia otwiera właściwy ekran",
+  "wn.c.notifyOpen.body":
+    "Dotknięcie powiadomienia o treningu przy już otwartej aplikacji webowej przechodzi teraz do tego ekranu zamiast tylko wysuwać okno na wierzch.",
+  "wn.c.edgesEmpty.title": "Przyjaźniejsze puste ekrany",
+  "wn.c.edgesEmpty.body":
+    "Spokojne miesiące, brak zdjęć, ekrany awarii i offline oraz inne puste zakątki mają teraz jasny tytuł, krótką wskazówkę i maskotkę kettlebell tam, gdzie ekran był nagi.",
+  "wn.c.edgesNight.title": "Późna pora",
+  "wn.c.edgesNight.body": "Otwarcie Dzisiaj między północą a 5:00 mówi Późna pora zamiast Dobry wieczór.",
+  "wn.c.edgesFeel.title": "Trochę więcej czucia",
+  "wn.c.edgesFeel.body":
+    "Dotknięta karta raz podskakuje, więcej przełączników i chipów wibruje, XP i punkty sezonu zliczają się w górę, a poziom sezonu zdobyty od ostatniej wizyty ma krótką celebrację.",
   "wn.c.richHaptics.title": "Wibracje świętowania z własnym charakterem",
   "wn.c.richHaptics.body":
     "Rekord życiowy, awans poziomu, koniec treningu i otwarcie skrzynki mają każde własny wzór haptyczny na telefonie. Tryb Lean i wyłączona wibracja nadal je wyciszają.",
@@ -2777,6 +3114,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.demoFlicker.title": "Postać 3D już nie miga",
   "wn.c.demoFlicker.body":
     "Na niektórych telefonach z Androidem postać ćwiczenia na ekranie treningu znikała lub migała na biało. Teraz zostaje na ekranie.",
+  "wn.c.prCrash.title": "Rekordy bez białego ekranu",
+  "wn.c.prCrash.body":
+    "Na niektórych telefonach z Androidem nowy rekord osobisty zmieniał ekran na biały, a postać 3D ładowała się w kółko. Teraz świętowanie się wyświetla, a trening trwa dalej.",
   "wn.c.demoGrips.title": "Chwyty postaci 3D",
   "wn.c.demoGrips.body":
     "Hantle i kettlebelle w postaci są teraz trzymane tak jak przez ciebie: dłonie do środka przy wiosłowaniu i uginaniu młotkowym, nachwyt przy odwrotnych rozpiętkach, kciuki w górę przy unoszeniu w T. Uginanie nóg leżąc na maszynie i wyciskanie z gumą pokazują właściwe ustawienie.",
@@ -3039,6 +3379,41 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.lockScreenDone.title": "Kilit ekranında antrenman bitti",
+  "wn.c.lockScreenDone.body":
+    "Bitir’den sonra Android bildirimi ve iPhone Canlı Etkinlik, süre, set, hacim ve yeni rekorlarla Antrenman bitti’yi birkaç dakika gösterir, sonra kendiliğinden kalkar. At atmayı hâlâ hemen kaldırır.",
+  "wn.c.liveLogInPlace.title": "Uygulamayı açmadan set kaydet",
+  "wn.c.liveLogInPlace.body":
+    "iPhone’da Canlı Etkinlik’teki Seti kaydet ve +30 sn artık yerinde çalışır (iOS 17+), uygulamayı açmaz. Uygulama kapalıyken dokunuş saklanır ve geri dönünce kaydedilir.",
+  "wn.c.liveSegBar.title": "Kilit ekranında harekete göre ilerleme",
+  "wn.c.liveSegBar.body":
+    "Canlı antrenman çubuğu Android 16 ve iPhone Canlı Etkinlik’te hareket başına bir dilime bölünür; telefon kilitliyken her kaldırmada nerede olduğunuzu görürsünüz.",
+  "wn.c.pushNotify.title": "Daha net push bildirimleri",
+  "wn.c.pushNotify.body":
+    "Antrenman hatırlatmaları ve Arkadaş uyarıları artık kısa bir başlık ve dönen dostça metinler gösteriyor; kilit ekranını bir bakışta okuyabilirsin.",
+  "wn.c.deskKeys.title": "Masaüstü web uygulamasında klavye araması",
+  "wn.c.deskKeys.body":
+    "Ctrl veya ⌘K ile herhangi bir ekrana veya ayara git, ? ile kısayolları gör, G sonra bir harfle sekmeye geç. Tek harfli kısayollar klavyenle çakışırsa kapatılabilir.",
+  "wn.c.restTitle.title": "Sekme başlığında dinlenme geri sayımı",
+  "wn.c.restTitle.body":
+    "Tarayıcı sekmesinde dinlenirken başlık ne kadar kaldığını — bitince Dinlenme bitti — okunmamış koç mesajlarının yanında gösterir.",
+  "wn.c.floatRest.title": "Yüzen dinlenme zamanlayıcısı",
+  "wn.c.floatRest.body":
+    "Masaüstü web uygulamasında dinlenme kartındaki Zamanlayıcıyı yüzdür, Chrome ve Edge’de geri sayım, Seti kaydet ve +30 sn içeren küçük bir her zaman üstte pencere açar.",
+  "wn.c.webInstall.title": "Daha zengin web uygulaması kurulumu",
+  "wn.c.webInstall.body":
+    "Tarayıcıdan kurulum artık gerçek ekran görüntüleri gösterir, açık pencereyi öne getirir ve antrenman bildirimlerinde tek renk rozet kullanır. Çevrimdışı site sayfalarının kendi küçük çevrimdışı sayfası vardır.",
+  "wn.c.notifyOpen.title": "Bildirim dokunuşları doğru ekranı açar",
+  "wn.c.notifyOpen.body":
+    "Web uygulaması zaten açıkken bir antrenman bildirimine dokunmak artık yalnızca pencereyi öne getirmek yerine o ekrana gider.",
+  "wn.c.edgesEmpty.title": "Daha sıcak boş ekranlar",
+  "wn.c.edgesEmpty.body":
+    "Sakin aylar, henüz fotoğraf yok, çökme ve çevrimdışı ekranlar ile diğer boş köşeler artık net bir başlık, kısa bir yardım satırı ve çıplak kalan yerde kettlebell maskotu alıyor.",
+  "wn.c.edgesNight.title": "Gece kuşu",
+  "wn.c.edgesNight.body": "Gece yarısı ile sabah 5 arasında Bugün’ü açmak İyi akşamlar yerine Gece kuşu der.",
+  "wn.c.edgesFeel.title": "Biraz daha his",
+  "wn.c.edgesFeel.body":
+    "Dokunduğun sekme bir kez zıplar, daha fazla anahtar ve çip titrer, XP ve sezon puanları artınca yukarı sayar ve son ziyaretten beri ulaşılan sezon kademesi kısa bir kutlama alır.",
   "wn.c.richHaptics.title": "Kutlama titreşimleri kendine özgü hisle",
   "wn.c.richHaptics.body":
     "Kişisel rekor, seviye atlama, antrenmanı bitirme ve kasa açma telefonunda kendi dokunsal desenine sahip. Sade mod ve Titreşim kapalı bunları yine susturur.",
@@ -3113,6 +3488,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.demoFlicker.title": "3B figür artık titremiyor",
   "wn.c.demoFlicker.body":
     "Bazı Android telefonlarda antrenman ekranındaki egzersiz figürü kayboluyor ya da beyaz yanıp sönüyordu. Artık ekranda kalıyor.",
+  "wn.c.prCrash.title": "Kişisel rekorlarda beyaz ekran yok",
+  "wn.c.prCrash.body":
+    "Bazı Android telefonlarda yeni bir kişisel rekor ekranı beyaza çeviriyor ve 3B figür sürekli yeniden yükleniyordu. Artık kutlama görünüyor ve antrenman devam ediyor.",
   "wn.c.demoGrips.title": "3D figürde tutuşlar",
   "wn.c.demoGrips.body":
     "Figürdeki dambıl ve kettlebell'ler artık senin tuttuğun gibi duruyor: row ve hammer curl'de avuç içleri içe dönük, arka omuz açışında üstten tutuş, T kaldırışta başparmaklar yukarı. Makinede yüzüstü leg curl ve lastikle göğüs presi doğru kurulumla gösteriliyor.",

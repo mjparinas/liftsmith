@@ -11,6 +11,8 @@ export const JA_TOOLS: LocalTools = {
     more: "関連記事：",
     and: "、",
     englishLinks: "リンク先のガイドと記事は英語です。",
+    copyLink: "リンクをコピー",
+    linkCopied: "リンクをコピーしました",
   },
   "plate-calculator": {
     page: {

@@ -1321,6 +1321,18 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Dein Assistent kann dir auch eine Coach-Notiz oder eine Deload-Woche genauer erklären, mit deinen eigenen Zahlen.",
   },
+  "lock-screen-live": {
+    title: "Dein Training bleibt auf dem Sperrbildschirm",
+    intro:
+      "Die Live-Karte unter Android und die Live Activity auf dem iPhone enden stärker: Training fertig bleibt kurz, Satz eintragen kann ohne App-Öffnen laufen, und der Balken zeigt jede Übung.",
+    points: [
+      "Nach Beenden zeigt die Sperrbildschirm-Karte Training fertig mit Zeit, Sätzen, Volumen und neuen Bestleistungen einige Minuten, dann verschwindet sie. Verwerfen nimmt sie weiterhin sofort weg.",
+      "Auf dem iPhone (iOS 17+) wirken Satz eintragen und +30 s der Live-Activity vor Ort — sie müssen die App nicht mehr öffnen. Bei geschlossener App bleibt der Tipp und wird beim Öffnen eingetragen.",
+      "Unter Android 16 ist der Fortschrittsbalken in ein Segment je Übung geteilt, und die iPhone-Live-Activity ebenso, damit du mit gesperrtem Telefon siehst, wie weit du in jeder Übung bist.",
+      "Dieselben Tasten Satz eintragen und +30 s funktionieren weiter bei geschlossener App, und der Pausenzähler bleibt auf dem Sperrbildschirm.",
+    ],
+    dyk: "Nur-Herzfrequenz-Updates der Live Activity sind getaktet, damit iOS den Rest des Trainingszustands nicht verwirft.",
+  },
   "watch-celebrate": {
     title: "Bestleistungen und Training fertig am Handgelenk",
     intro:
@@ -1345,5 +1357,16 @@ export const emails: Record<string, Words> = {
       "Der schlanke Modus behält diese Karten und nimmt nur die Bewegung heraus. Eine Wiegung, ein Fitnesstest-Bestwert und die Anmeldung sagen auch, was passiert ist.",
     ],
     dyk: "Scheiben- und Körpergewichts-Meilensteine bleiben auch bei „Einfach halten“ sichtbar: sie sagen, was du gehoben hast, nicht das Spiel-Chrome.",
+  },
+  "web-desk-pwa": {
+    title: "Mehr in der Desktop-Web-App",
+    intro: "Wenn du mit dem Telefon hebst und am Schreibtisch planst, kann die Web-App jetzt mehr — ohne dich mittendrin zu stören.",
+    points: [
+      "Mit Ctrl oder ⌘K springst du zu jeder Ansicht oder Einstellung, mit ? siehst du die Kürzel. G plus Buchstabe wechselt den Tab.",
+      "In der Pause zeigt der Tab-Titel den Countdown — neben ungelesenen Coach-Nachrichten.",
+      "In Chrome oder Edge öffnet Timer schweben lassen auf der Pausen-Karte ein kleines Fenster obenauf mit Satz eintragen und +30 s.",
+      "Die Installation aus dem Browser zeigt echte Screenshots und holt ein schon offenes Fenster nach vorne.",
+    ],
+    dyk: "Medientasten bleiben bei deiner Musik: Wir haben die Media Session des Browsers nicht übernommen, Spotify & Co. laufen weiter.",
   },
 };

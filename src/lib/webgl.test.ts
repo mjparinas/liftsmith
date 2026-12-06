@@ -28,3 +28,12 @@ describe("software WebGL", () => {
     expect(probeWebGL()).toBe("none");
   });
 });
+
+describe("a lost WebGL context", () => {
+  it("is remembered for the rest of the run, so figures stop rebuilding", async () => {
+    const { noteWebGLLost, webglLost } = await import("./webgl");
+    expect(webglLost()).toBe(false);
+    noteWebGLLost();
+    expect(webglLost()).toBe(true);
+  });
+});

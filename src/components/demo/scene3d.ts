@@ -68,7 +68,13 @@ void main(){
   gl_Position = projectionMatrix * mv;
 }`;
 
-export function createScene3D(canvas: HTMLCanvasElement): Scene {
+/**
+ * `onLost`: the WebGL context was lost (the graphics process crashed or ran out of memory), not by our own dispose.
+ * The caller swaps to the still picture rather than letting three.js rebuild the figure when the context comes back.
+ */
+export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): Scene {
+  const lost = () => onLost?.();
+  if (onLost) canvas.addEventListener("webglcontextlost", lost);
   // preserveDrawingBuffer: the loop draws at a capped rate (30 or 15 fps, engine.ts) on 120 Hz screens, and Android's
   // WebView may show a cleared (blank) or uninitialised (white) buffer on the refreshes between draws instead of the
   // last frame, so the workout card's figure flickered (2026-12-05). Keeping the buffer holds the last frame on screen.
@@ -1164,6 +1170,8 @@ export function createScene3D(canvas: HTMLCanvasElement): Scene {
       renderer.render(scene, camera);
     },
     dispose() {
+      // forceContextLoss below fires webglcontextlost too: that one is ours, not a crash.
+      canvas.removeEventListener("webglcontextlost", lost);
       for (const c of propGroup.children) (c as LineSegments).geometry?.dispose();
       for (const d of disposables) d.dispose();
       renderer.dispose();

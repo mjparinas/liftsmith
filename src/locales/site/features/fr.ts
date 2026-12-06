@@ -163,8 +163,8 @@ export const fr: FeaturesText = {
     },
     "rest-timer": {
       name: "Minuteur de repos sur l’écran verrouillé",
-      body: "Il démarre seul après chaque série et décompte sur l’écran verrouillé avec la série suivante, les disques, le pouls et des boutons Valider la série et +30 s qui marchent appli fermée. Une vibration douce 10 secondes avant la fin vous laisse le temps de vous mettre en place, sur le téléphone et la montre.",
-      note: "Android : une notification permanente, une Live Update sur Android 16 et la Now Bar de Samsung. iPhone : une Activité en direct sur l’écran verrouillé et dans la Dynamic Island. Web : une notification tant que la page est ouverte.",
+      body: "Il démarre seul après chaque série et décompte sur l’écran verrouillé avec la série suivante, les disques, le pouls et des boutons Valider la série et +30 s qui marchent appli fermée. Terminer laisse une courte carte Séance terminée avec votre temps, vos séries et le volume. Une vibration douce 10 secondes avant la fin vous laisse le temps de vous mettre en place, sur le téléphone et la montre.",
+      note: "Android : une notification permanente, une Live Update sur Android 16 (barre découpée en un segment par exercice) et la Now Bar de Samsung. iPhone : une Live Activity sur l’écran verrouillé et dans la Dynamic Island, avec Valider la série sur place sous iOS 17+. Web : une notification pendant que la page est ouverte.",
     },
     plates: {
       name: "Calcul des disques",
@@ -811,6 +811,17 @@ export const fr: FeaturesText = {
       body: "Sur ordinateur, l’appli Web a une barre latérale, des pages larges, des raccourcis clavier pendant la séance (L valide la série) et un éditeur de routines large.",
       note: "Appli Web dans une fenêtre large avec une souris ; téléphones et tablettes gardent l’affichage téléphone.",
     },
+    "desk-keys": {
+      name: "Recherche clavier et minuteur flottant",
+      body: "Sur l’appli Web bureau, Ctrl ou ⌘K ouvre n’importe quel écran ou réglage, ? liste les raccourcis, et G puis une lettre va à un onglet. Pendant le repos, Minuteur flottant ouvre une petite fenêtre toujours au-dessus avec le compte à rebours, Valider la série et +30 s quand le navigateur le permet. L’onglet montre aussi le compte à rebours à côté des messages du coach.",
+      note: "Appli Web dans une fenêtre large avec souris. Le minuteur flottant nécessite Chrome ou Edge.",
+    },
+    "web-install": {
+      name: "Une installation Web plus riche",
+      body: "Installez Liftsmith depuis le navigateur : icône d’accueil, fiche d’installation avec de vraies captures, et une fenêtre déjà ouverte qui revient au premier plan. Les notifications d’entraînement utilisent un badge monochrome, et une visite hors ligne d’une page du site montre une petite page hors ligne plutôt que l’appli.",
+      note: "Appli Web et installation sur l’écran d’accueil. Les téléphones ont déjà leurs propres icônes et écrans de démarrage.",
+    },
+
     "lab-rep-count": {
       name: "Comptage des répétitions par caméra",
       body: "Posez votre téléphone et la caméra compte vos répétitions, avec le squelette dessiné sur l’image. Rien ne quitte votre téléphone.",

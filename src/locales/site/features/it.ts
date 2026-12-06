@@ -159,8 +159,8 @@ export const it: FeaturesText = {
     },
     "rest-timer": {
       name: "Timer di riposo sulla schermata di blocco",
-      body: "Parte da solo dopo ogni serie e fa il conto alla rovescia sulla schermata di blocco con la serie successiva, i dischi, il battito e i pulsanti Registra serie e +30 s che funzionano ad app chiusa. Una vibrazione leggera 10 secondi prima della fine ti dà il tempo di prepararti, sul telefono e sull’orologio.",
-      note: "Android: una notifica fissa, un Live Update su Android 16 e la Now Bar di Samsung. iPhone: un’Attività dal vivo sulla schermata di blocco e nella Dynamic Island. Web: una notifica finché la pagina è aperta.",
+      body: "Parte da solo dopo ogni serie e fa il conto alla rovescia sulla schermata di blocco con la serie successiva, i dischi, il battito e i pulsanti Registra serie e +30 s che funzionano ad app chiusa. Fine lascia una breve scheda Allenamento finito con tempo, serie e volume. Una vibrazione leggera 10 secondi prima della fine ti dà il tempo di prepararti, sul telefono e sull’orologio.",
+      note: "Android: una notifica fissa, un Live Update su Android 16 (progresso in un segmento per esercizio) e la Now Bar di Samsung. iPhone: una Live Activity sulla schermata di blocco e nella Dynamic Island, con Registra serie sul posto su iOS 17+. Web: una notifica mentre la pagina è aperta.",
     },
     plates: {
       name: "Calcolo dei dischi",
@@ -804,6 +804,17 @@ export const it: FeaturesText = {
       body: "Sul computer la web app ha una barra laterale, pagine larghe, scorciatoie da tastiera durante l’allenamento (L registra la serie) e un editor di routine ampio.",
       note: "Web app in una finestra larga con mouse; telefoni e tablet mantengono il layout da telefono.",
     },
+    "desk-keys": {
+      name: "Ricerca da tastiera e timer flottante",
+      body: "Nella web app desktop, Ctrl o ⌘K apre qualsiasi schermata o impostazione, ? elenca le scorciatoie e G più una lettera va a una scheda. In riposo, Timer flottante apre una piccola finestra sempre in primo piano con il conto alla rovescia, Registra serie e +30 s dove il browser lo supporta. Anche il titolo della scheda mostra il conto alla rovescia accanto ai messaggi del coach.",
+      note: "Web app in una finestra larga con mouse. Il timer flottante richiede Chrome o Edge.",
+    },
+    "web-install": {
+      name: "Installazione più ricca della web app",
+      body: "Installa Liftsmith dal browser: icona sulla schermata Home, foglio di installazione con screenshot reali e una finestra già aperta che torna in primo piano. Le notifiche di allenamento usano un badge monocromatico, e una visita offline a una pagina del sito mostra una piccola pagina offline invece dell’app.",
+      note: "Web app e installazione sulla schermata Home. I telefoni hanno già le proprie icone e splash.",
+    },
+
     "lab-rep-count": {
       name: "Conteggio ripetizioni con la fotocamera",
       body: "Appoggia il telefono e la fotocamera conta le ripetizioni, con lo scheletro disegnato sull’immagine. Niente esce dal telefono.",

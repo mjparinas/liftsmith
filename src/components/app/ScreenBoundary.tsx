@@ -34,6 +34,7 @@ export class ScreenBoundary extends Component<{ children: ReactNode }, { broke: 
         <div className="card mt-6" role="alert">
           <EmptyState
             icon="info"
+            mascot="curious"
             title={t("nav.crash.title")}
             body={t("nav.crash.body")}
             action={<Button onClick={() => location.reload()}>{t("nav.crash.reload")}</Button>}

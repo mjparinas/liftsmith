@@ -1333,6 +1333,18 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Your assistant can also explain a coach's note or a deload in more detail, using your own numbers.",
   },
+  "lock-screen-live": {
+    title: "Your workout stays on the lock screen",
+    intro:
+      "The live workout card on Android and the Live Activity on iPhone now finish better: Workout done stays a moment, Log set can run without opening the app, and the progress bar shows each exercise.",
+    points: [
+      "After Finish, the lock-screen card shows Workout done with your time, sets, volume and new bests for a few minutes, then clears itself. Discard still takes it down at once.",
+      "On iPhone (iOS 17+), Log set and +30 s on the Live Activity act in place — they no longer have to open the app. With the app closed, the tap is still kept and logged when you come back.",
+      "On Android 16 the progress bar is cut into one segment per exercise, and the iPhone Live Activity does the same, so you can see how far through each lift you are while the phone is locked.",
+      "The same Log set and +30 s buttons still work with the app closed, and the rest countdown stays on the lock screen as before.",
+    ],
+    dyk: "Heart-rate-only updates to the Live Activity are paced so iOS does not drop the rest of the workout state.",
+  },
   "watch-celebrate": {
     title: "Personal bests and Workout done on your wrist",
     intro: "Your Wear OS, Apple Watch and Garmin apps now celebrate the lifts that matter — without asking for an extra tap during a set.",
@@ -1356,5 +1368,16 @@ export const emails: Record<string, Words> = {
       "Lean mode keeps those cards and only stills the motion. A weigh-in, a fitness-test best and signing in now say what happened too.",
     ],
     dyk: "Plate and body-weight milestones show even with Keep it simple on: they say what you lifted, not game chrome.",
+  },
+  "web-desk-pwa": {
+    title: "More from the desktop web app",
+    intro: "If you lift with your phone and plan at your desk, the web app now does more without getting in the way of a set.",
+    points: [
+      "Press Ctrl or ⌘K to jump to any screen or setting, or ? to see the shortcuts. G then a letter goes to a tab.",
+      "While you rest, the browser tab title shows the countdown — next to any unread coach messages.",
+      "On Chrome or Edge, Float the timer on the rest card opens a small always-on-top window with Log set and +30 s.",
+      "Installing from the browser shows real screenshots and brings an already-open window to the front.",
+    ],
+    dyk: "Media keys still belong to your music: we did not claim the browser Media Session, so Spotify and the rest keep working.",
   },
 };

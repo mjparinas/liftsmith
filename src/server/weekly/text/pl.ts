@@ -1314,6 +1314,18 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Asystent może też dokładniej wyjaśnić notatkę trenera albo tydzień deloadu, na twoich własnych liczbach.",
   },
+  "lock-screen-live": {
+    title: "Twój trening zostaje na ekranie blokady",
+    intro:
+      "Karta na żywo Androida i Live Activity iPhone’a kończą się lepiej: Trening gotowy zostaje chwilę, Zapisz serię może działać bez otwierania aplikacji, a pasek pokazuje każde ćwiczenie.",
+    points: [
+      "Po Zakończ karta na ekranie blokady pokazuje Trening gotowy z czasem, seriami, objętością i nowymi rekordami przez kilka minut, potem znika. Odrzuć nadal zdejmuje ją od razu.",
+      "Na iPhonie (iOS 17+) Zapisz serię i +30 s z Live Activity działają na miejscu — nie muszą już otwierać aplikacji. Przy zamkniętej aplikacji stuknięcie zostaje i zapisuje się po powrocie.",
+      "Na Androidzie 16 pasek jest podzielony na jeden segment na ćwiczenie, a Live Activity iPhone’a też, więc widać, jak daleko jesteś w każdym ruchu przy zablokowanym telefonie.",
+      "Te same przyciski Zapisz serię i +30 s nadal działają przy zamkniętej aplikacji, a odliczanie przerwy zostaje na ekranie blokady.",
+    ],
+    dyk: "Aktualizacje tylko tętna Live Activity są rozłożone w czasie, żeby iOS nie odrzucał reszty stanu treningu.",
+  },
   "watch-celebrate": {
     title: "Rekordy osobiste i Trening zakończony na nadgarstku",
     intro:
@@ -1338,5 +1350,16 @@ export const emails: Record<string, Words> = {
       "Tryb oszczędny zostawia te karty i wyłącza tylko ruch. Ważenie, rekord testu sprawności i logowanie też mówią, co się stało.",
     ],
     dyk: "Kamienie milowe talerzy i masy ciała widać także przy „Uprość”: mówią, co podniosłeś, a nie ozdoby gry.",
+  },
+  "web-desk-pwa": {
+    title: "Więcej w aplikacji webowej na komputer",
+    intro: "Jeśli ćwiczysz z telefonem i planujesz przy biurku, aplikacja webowa robi teraz więcej, nie przeszkadzając w serii.",
+    points: [
+      "Naciśnij Ctrl lub ⌘K, by otworzyć ekran lub ustawienie, albo ?, by zobaczyć skróty. G i litera otwierają zakładkę.",
+      "Podczas przerwy tytuł karty pokazuje odliczanie — obok nieprzeczytanych wiadomości trenera.",
+      "W Chrome lub Edge Pływający minutnik na karcie przerwy otwiera małe okno na wierzchu z Zapisz serię i +30 s.",
+      "Instalacja z przeglądarki pokazuje prawdziwe zrzuty i przywraca już otwarte okno.",
+    ],
+    dyk: "Klawisze multimediów zostają przy muzyce: nie przejęliśmy Media Session przeglądarki, więc Spotify i reszta działają dalej.",
   },
 };

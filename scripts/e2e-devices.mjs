@@ -5,7 +5,7 @@
 import fs from "node:fs";
 
 import { closeAll, open, pick } from "./devices.mjs";
-import { base, check, finish, onboard, stubSignIn, watchErrors } from "./helpers.mjs";
+import { base, check, finish, onboard, stubBilling, stubSignIn, watchErrors } from "./helpers.mjs";
 
 const OUT = process.argv[3] || "e2e-shots/devices";
 fs.mkdirSync(OUT, { recursive: true });
@@ -21,6 +21,7 @@ for (const { name } of pick()) {
   const { browser, opts, engine } = target;
   const ctx = await browser.newContext(opts);
   await stubSignIn(ctx);
+  await stubBilling(ctx);
   const page = await ctx.newPage();
   const errors = [];
   watchErrors(page, errors);
@@ -46,8 +47,15 @@ for (const { name } of pick()) {
     const desktop = await page.evaluate(() => document.documentElement.dataset.layout === "desktop");
     check(desktop === name.startsWith("Desktop"), `${name}: ${desktop ? "has" : "lacks"} the desktop layout`, fail);
     if (desktop) {
+      // Show everything scrolls Settings; come back to the top so the readiness card is on screen for the check
+      // and the screenshot. Billing is stubbed off above so the call stays (adaptive), not the free fixed plan.
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.locator("#call-title").waitFor({ state: "visible" });
       // Today's two columns (Melvin, 2026-11-26): the call sits in the left column with the plan, and the side
       // column's first card is level with the left column's first card (the coach's note, or else the call).
+      // Scroll to the top and let rise-in finish so a mid-animation translateY doesn't look like a column gap.
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(450);
       const today = await page.evaluate(() => {
         const main = document.querySelector('[data-testid="today-main"]');
         const side = document.querySelector('[data-testid="today-side"]');
