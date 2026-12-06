@@ -159,6 +159,24 @@ function AnniversaryCard({ a, onClose }: { a: AnniversaryLook; onClose: () => vo
   );
 }
 
+/**
+ * "Name starts Monday" for the next seasonal challenge. Lives in Today's extras (side column on desktop), never
+ * above the call: a non-card line there pushed the call below the side column (e2e-devices; Melvin, 2026-11-26).
+ */
+export function SeasonalTeaser() {
+  const { events, active } = useApp();
+  const now = useNow(60_000);
+  if (active) return null;
+  if (seasonalChallenges(events, now).length) return null;
+  const teaser = nextSeasonal(now);
+  if (!teaser || teaser.start - now >= 7 * 86400_000) return null;
+  return (
+    <p className="mt-3 px-1 text-sm text-faint" data-testid="seasonal-teaser">
+      {teaser.def.emoji} {tr("x.starts", { name: teaser.def.name, day: date(teaser.start, { weekday: "long" }) })}
+    </p>
+  );
+}
+
 /** Anniversary, welcome back, new theme and seasonal challenge cards. */
 export function TodayMoments() {
   const { stats, events, profile, setProfile, active } = useApp();
@@ -173,14 +191,16 @@ export function TodayMoments() {
   const fresh = newlyUnlocked(profile.delight?.seenThemes ?? [], uctx);
   const freshSkins = newlyUnlockedSkins(profile.delight?.seenSkins ?? [], uctx);
   const seasonal = seasonalChallenges(events, now);
-  const teaser = seasonal.length ? null : nextSeasonal(now);
   if (active) return null;
+  const showAnniv = !!(anniv && !seen.includes(annivKey));
+  // Cards only: no non-card teaser here (SeasonalTeaser sits with the extras).
+  if (!showAnniv && !moments.length && !fresh.length && !freshSkins.length && !seasonal.length) return null;
   const dismiss = (id: string) => setProfile({ delight: { ...profile.delight, seenMoments: [...seen.slice(-40), `${id}:${day}`] } });
   return (
-    <div className="mt-4 space-y-3 empty:hidden">
-      {anniv && !seen.includes(annivKey) && (
+    <div className="mt-4 space-y-3">
+      {showAnniv && (
         <AnniversaryCard
-          a={anniv}
+          a={anniv!}
           onClose={() => setProfile({ delight: { ...profile.delight, seenMoments: [...seen.slice(-40), annivKey] } })}
         />
       )}
@@ -268,11 +288,6 @@ export function TodayMoments() {
           </p>
         </div>
       ))}
-      {teaser && teaser.start - now < 7 * 86400_000 && (
-        <p className="px-1 text-sm text-faint">
-          {teaser.def.emoji} {tr("x.starts", { name: teaser.def.name, day: date(teaser.start, { weekday: "long" }) })}
-        </p>
-      )}
     </div>
   );
 }

@@ -45,7 +45,7 @@ import type { MessageKey } from "@/locales/en";
 import { useGame } from "./Achievements";
 import { ScheduleToday } from "./CoachCalendar";
 import { CoachBadge } from "./CoachHome";
-import { CheckInChip, PlanExtras, TodayMoments } from "./Extras";
+import { CheckInChip, PlanExtras, SeasonalTeaser, TodayMoments } from "./Extras";
 import { loadText, repsText, setText } from "./format";
 import { FreshStartChip } from "./FreshStart";
 import { Icon } from "./icons";
@@ -298,6 +298,7 @@ export function Today() {
       {!active && <ThirtyTodayCards />}
       {!active && <StretchLibraryCard />}
       {profile.quotes !== false && <DailyQuote now={now} />}
+      {!active && <SeasonalTeaser />}
       {!active && <SaveNudge />}
       {!active && <TodayGame />}
     </>
