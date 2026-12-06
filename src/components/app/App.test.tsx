@@ -786,13 +786,29 @@ describe("Labs", () => {
     localStorage.removeItem("liftsmith.flags.local");
   });
 
+  /** Puts back-squat first so camera/motion Count reps has a countable lift (adaptive plans often start elsewhere). */
   async function startSquat(user: ReturnType<typeof userEvent.setup>) {
     showAll();
     await user.click(screen.getByRole("button", { name: "Today" }));
+    const p = useApp.getState().preview!;
+    // 55 kg: countable, and not a plate-club mark (60 is one plate a side), so the PR banner stays "New personal record".
+    const squat = {
+      ...p.items[0]!,
+      exerciseId: "back-squat",
+      warmup: undefined,
+      target: { ...p.items[0]!.target, weight: 55, reps: 5 },
+    };
+    act(() =>
+      useApp.getState().setPlan({
+        ...p,
+        items: [squat, ...p.items.slice(1).filter((it) => it.exerciseId !== "back-squat")],
+      }),
+    );
     await user.click(await screen.findByRole("button", { name: "Start workout" }));
     const skip = screen.queryByRole("button", { name: "Skip warm-up" });
     if (skip) await user.click(skip);
     await screen.findByRole("button", { name: /Log set/ });
+    expect(screen.getByRole("heading", { name: /Back squat/i })).toBeInTheDocument();
   }
 
   // The Labs row waits for a new lifter's eighth workout (unlocks.ts); these tests are about Labs, so show everything.
