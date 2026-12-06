@@ -49,7 +49,7 @@ export const RELEASES: readonly AppRelease[] = [
     version: "0.59.3",
     day: "2026-12-14",
     headline:
-      "A richer live workout on the lock screen, a fresh look for Android widgets, and on Android a personal best no longer turns the screen white",
+      "A richer live workout on the lock screen, a fresh look for the widgets, and on Android a personal best no longer turns the screen white",
     changes: [
       { id: "lockScreenDone", kind: "new", icon: "check", gate: "native" },
       { id: "liveLogInPlace", kind: "better", icon: "dumbbell", gate: "native" },
