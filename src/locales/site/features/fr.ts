@@ -920,9 +920,15 @@ export const fr: FeaturesText = {
       name: "Fitbit, Garmin Connect, balances connectées, Hume Body Pod",
       does: "Tout ce qu’ils écrivent dans l’appli santé de votre téléphone",
     },
-    "wear-os": { name: "Montres Wear OS", does: "La séance au poignet, le pouls, Valider la série et +30 s, moments de record perso et Séance terminée" },
+    "wear-os": {
+      name: "Montres Wear OS",
+      does: "La séance au poignet, le pouls, Valider la série et +30 s, moments de record perso et Séance terminée",
+    },
     "apple-watch": { does: "La séance au poignet, le pouls, Valider la série et +30 s, moments de record perso et Séance terminée" },
-    garmin: { name: "Montres Garmin (Connect IQ)", does: "La séance au poignet avec l’appli montre Liftsmith, y compris les moments de fête" },
+    garmin: {
+      name: "Montres Garmin (Connect IQ)",
+      does: "La séance au poignet avec l’appli montre Liftsmith, y compris les moments de fête",
+    },
     "hr-strap": {
       name: "Ceintures cardio Bluetooth",
       does: "Pouls en direct pendant les séries et le repos (toute ceinture ou brassard qui partage la fréquence cardiaque Bluetooth standard)",

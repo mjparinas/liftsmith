@@ -43,6 +43,8 @@ android {
 
 dependencies {
     implementation "androidx.core:core:$androidxCoreVersion"
+    // ComponentActivity for AmbientLifecycleObserver (WorkoutActivity ambient mode).
+    implementation "androidx.activity:activity:$androidxActivityVersion"
     implementation "com.google.android.gms:play-services-wearable:$playServicesWearableVersion"
     // Ongoing Activity: the workout's icon on the watch face and in the recents list while it runs.
     implementation "androidx.wear:wear:1.3.0"
