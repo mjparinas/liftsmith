@@ -73,10 +73,10 @@ let selectClose: ReturnType<typeof setTimeout> | null = null;
 
 function selectTick(h: HapticsPlugin) {
   if (!selectOpen) {
-    void h.selectionStart();
+    void h.selectionStart?.();
     selectOpen = true;
   }
-  void h.selectionChanged();
+  void h.selectionChanged?.();
   if (selectClose) clearTimeout(selectClose);
   selectClose = setTimeout(() => {
     selectOpen = false;
