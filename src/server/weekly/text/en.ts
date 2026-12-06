@@ -1310,6 +1310,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Lifetime does not include Coach or Coach Plus. Those stay monthly or yearly subscriptions.",
   },
+  "native-phone-polish": {
+    title: "Your phone, a little more yours",
+    intro: "A few native touches that make Liftsmith feel at home on Android and iPhone.",
+    points: [
+      "Personal bests, level-ups, finishing a workout and opening a crate each have their own celebration buzz on your phone.",
+      "On iPhone, Spotlight finds your routines and recent exercises; on Android they sit on the app icon’s long-press menu.",
+      "Home-screen widgets follow light and dark, and the Quick Settings tile shows Start workout or Log set.",
+      "Long-press the iPhone icon for Start workout, Log set and +30 s — the same shortcuts Android already had.",
+    ],
+    dyk: "Android’s splash is the navy mark, and a back swipe from Today peeks at your home screen.",
+  },
   "ai-assistant": {
     title: "Ask your AI assistant about your training",
     intro:
@@ -1321,5 +1332,18 @@ export const emails: Record<string, Words> = {
       "Add Liftsmith in your assistant, sign in and tap Allow. Settings › Connected apps lists each assistant with when it last read, and Disconnect ends it.",
     ],
     dyk: "Your assistant can also explain a coach's note or a deload in more detail, using your own numbers.",
+  },
+  "watch-celebrate": {
+    title: "Personal bests and Workout done on your wrist",
+    intro:
+      "Your Wear OS, Apple Watch and Garmin apps now celebrate the lifts that matter — without asking for an extra tap during a set.",
+    points: [
+      "Log a new personal best and your watch flashes it for a few seconds with a buzz on the wrist, then rest continues as usual.",
+      "When you end a workout, Workout done sums up sets, minutes and how many bests you hit before the watch goes back to idle.",
+      "On Wear OS an ongoing activity on the watch face shows the set or rest countdown, and a complication can show weekly goal progress.",
+      "Apple Watch adds Double Tap for Log set or +30 s when it fits, Always On keeps the set readable wrist-down, and strings follow your language.",
+      "Garmin shows the same moments; your phone still saves the workout, so nothing is duplicated to Garmin Connect.",
+    ],
+    dyk: "A gym-arrival buzz on the watch was considered and declined — celebration stays on the lifts you logged.",
   },
 };

@@ -16,13 +16,18 @@ struct WatchToday: Codable, Equatable {
     var call: String
     var mins: String
     var ready: String
+    /// "2 of 4 this week", and the weekly goal numbers as text (src/lib/widget.ts WatchPart).
+    var wk: String
+    var wd: String
+    var wg: String
 
     static func parse(_ json: String?) -> WatchToday? {
         guard let json, let data = json.data(using: .utf8),
               let o = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return nil }
         func s(_ k: String) -> String { o[k] as? String ?? "" }
         let t = WatchToday(day: s("day"), kind: s("kind"), title: s("title"), why: s("why"), stale: s("stale"),
-                           call: s("call").isEmpty ? s("title") : s("call"), mins: s("mins"), ready: s("ready"))
+                           call: s("call").isEmpty ? s("title") : s("call"), mins: s("mins"), ready: s("ready"),
+                           wk: s("wk"), wd: s("wd"), wg: s("wg"))
         return t.day.isEmpty || t.title.isEmpty ? nil : t
     }
 
@@ -39,6 +44,12 @@ struct WatchToday: Codable, Equatable {
 
     /// "45 min · Readiness 82", leaving out what's empty.
     var detail: String { [mins, mins.isEmpty ? "" : ready].filter { !$0.isEmpty }.joined(separator: " · ") }
+
+    /// The weekly goal still open (wd/wg from the widget snapshot).
+    var weekGoalOpen: Bool {
+        guard let goal = Int(wg), goal > 0, let done = Int(wd) else { return false }
+        return done < goal
+    }
 
     // MARK: Kept on the watch
 

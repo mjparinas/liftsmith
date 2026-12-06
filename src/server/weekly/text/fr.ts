@@ -1302,6 +1302,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "À vie n’inclut pas Coach ni Coach Plus. Ceux-ci restent des abonnements mensuels ou annuels.",
   },
+  "native-phone-polish": {
+    title: "Ton téléphone, un peu plus à toi",
+    intro: "Quelques touches natives pour que Liftsmith soit chez lui sur Android et iPhone.",
+    points: [
+      "Records, passages de niveau, fin de séance et ouverture de caisse ont chacun leur vibration de célébration.",
+      "Sur iPhone, Spotlight trouve tes routines et exercices récents ; sur Android ils sont dans le menu d’appui long.",
+      "Les widgets suivent le clair et le sombre, et la tuile des Réglages rapides affiche Commencer ou Enregistrer la série.",
+      "Appui long sur l’icône iPhone pour Commencer, Enregistrer la série et +30 s — comme sur Android.",
+    ],
+    dyk: "Le splash Android est la marque sur fond marine, et un balayage retour depuis Aujourd’hui laisse entrevoir l’accueil.",
+  },
   "ai-assistant": {
     title: "Interrogez votre assistant IA sur votre entraînement",
     intro:
@@ -1313,5 +1324,18 @@ export const emails: Record<string, Words> = {
       "Ajoutez Liftsmith dans votre assistant, connectez-vous et touchez Autoriser. Réglages › Apps connectées liste chaque assistant avec sa dernière lecture, et Déconnecter y met fin.",
     ],
     dyk: "Votre assistant peut aussi vous expliquer plus en détail une note du coach ou une semaine de décharge, avec vos propres chiffres.",
+  },
+  "watch-celebrate": {
+    title: "Records perso et Séance terminée au poignet",
+    intro:
+      "Vos applis Wear OS, Apple Watch et Garmin célèbrent maintenant les charges qui comptent, sans toucher en plus pendant une série.",
+    points: [
+      "Enregistrez un nouveau record perso : votre montre l’affiche quelques secondes avec une vibration, puis le repos continue normalement.",
+      "À la fin, Séance terminée résume séries, minutes et records avant que la montre revienne au repos.",
+      "Sur Wear OS, une activité en cours sur le cadran montre la série ou le compte à rebours du repos, et une complication peut afficher l’objectif hebdomadaire.",
+      "Apple Watch ajoute Double tap pour Valider la série ou +30 s, Toujours activé garde la série lisible poignet baissé, et les textes suivent votre langue.",
+      "Garmin montre les mêmes moments ; votre téléphone enregistre toujours la séance, rien n’est dupliqué dans Garmin Connect.",
+    ],
+    dyk: "Une vibration à l’arrivée à la salle a été envisagée et refusée : la fête reste sur les séries que vous enregistrez.",
   },
 };

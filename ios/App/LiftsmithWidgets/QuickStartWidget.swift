@@ -1,3 +1,4 @@
+import AppIntents
 import SwiftUI
 import WidgetKit
 
@@ -105,7 +106,7 @@ struct QuickStartView: View {
         case .accessoryRectangular:
             VStack(alignment: .leading) {
                 Text(title).font(.headline).lineLimit(1)
-                Text(why.isEmpty ? "Liftsmith" : why).font(.caption).lineLimit(2)
+                Text(why.isEmpty ? String(localized: "Today's workout") : why).font(.caption).lineLimit(2)
             }
             .widgetURL(Brand.start)
             .widgetBackground(.clear)
@@ -149,14 +150,24 @@ struct QuickStartView: View {
         }
     }
 
+    @ViewBuilder
     private func button(_ label: String, _ url: URL, primary: Bool) -> some View {
-        Link(destination: url) {
-            Text(label)
-                .font(.subheadline.bold())
-                .lineLimit(1)
-                .foregroundStyle(primary ? Brand.bg : .white)
-                .frame(maxWidth: .infinity, minHeight: 44)
-                .background(primary ? Brand.accent : Brand.card, in: RoundedRectangle(cornerRadius: 14))
+        let body = Text(label)
+            .font(.subheadline.bold())
+            .lineLimit(1)
+            .foregroundStyle(primary ? Brand.bg : .white)
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .background(primary ? Brand.accent : Brand.card, in: RoundedRectangle(cornerRadius: 14))
+        // App Intents run Start / Log set the same way as Siri and the Control Center control; on iOS 16 the
+        // widget still opens the app through the liftsmith:// link (docs/decisions/voice-and-system-shortcuts.md).
+        if #available(iOS 17.0, *) {
+            if url == Brand.log {
+                Button(intent: LogSetIntent()) { body }.buttonStyle(.plain)
+            } else {
+                Button(intent: StartWorkoutIntent()) { body }.buttonStyle(.plain)
+            }
+        } else {
+            Link(destination: url) { body }
         }
     }
 }

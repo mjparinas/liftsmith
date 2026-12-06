@@ -1295,6 +1295,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "De por vida no incluye Coach ni Coach Plus. Esos siguen siendo suscripciones mensuales o anuales.",
   },
+  "native-phone-polish": {
+    title: "Tu teléfono, un poco más tuyo",
+    intro: "Toques nativos para que Liftsmith se sienta en casa en Android e iPhone.",
+    points: [
+      "Los récords, subir de nivel, terminar un entreno y abrir un cofre tienen cada uno su propia vibración de celebración.",
+      "En iPhone, Spotlight encuentra tus rutinas y ejercicios recientes; en Android están en el menú al mantener el icono.",
+      "Los widgets siguen el modo claro y oscuro, y el mosaico de Ajustes rápidos muestra Empezar entreno o Registrar serie.",
+      "Mantén el icono de iPhone para Empezar entreno, Registrar serie y +30 s — los mismos atajos que Android ya tenía.",
+    ],
+    dyk: "La pantalla de inicio de Android es la marca en azul marino, y un deslizamiento atrás desde Hoy asoma tu inicio.",
+  },
   "ai-assistant": {
     title: "Pregúntale a tu asistente de IA por tu entrenamiento",
     intro:
@@ -1306,5 +1317,18 @@ export const emails: Record<string, Words> = {
       "Añade Liftsmith en tu asistente, inicia sesión y toca Permitir. Ajustes › Apps conectadas muestra cada asistente y cuándo leyó por última vez, y Desconectar lo termina.",
     ],
     dyk: "Tu asistente también puede explicarte con más detalle una nota del entrenador o una semana de descarga, con tus propios números.",
+  },
+  "watch-celebrate": {
+    title: "Récords personales y Entrenamiento hecho en la muñeca",
+    intro:
+      "Tus apps en Wear OS, Apple Watch y Garmin celebran ahora los levantamientos que importan, sin pedir un toque extra durante una serie.",
+    points: [
+      "Registra un nuevo récord personal y tu reloj lo muestra unos segundos con vibración en la muñeca; el descanso sigue como siempre.",
+      "Al terminar, Entrenamiento hecho resume series, minutos y récords antes de que el reloj vuelva al reposo.",
+      "En Wear OS, una actividad en curso en la esfera muestra la serie o la cuenta atrás del descanso, y una complicación puede mostrar tu objetivo semanal.",
+      "Apple Watch añade Doble toque para Registrar serie o +30 s, Siempre activo deja la serie legible con la muñeca abajo, y los textos siguen tu idioma.",
+      "Garmin muestra los mismos momentos; tu teléfono sigue guardando el entreno, así que nada se duplica en Garmin Connect.",
+    ],
+    dyk: "Se pensó en vibrar al llegar al gimnasio y se descartó: la celebración se queda en las series que registras.",
   },
 };

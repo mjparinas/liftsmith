@@ -20,4 +20,11 @@
     <string name="widget_week_description">Votre semaine en un coup d’œil : jours entraînés, votre série et ce qui la garde, avec Commencer</string>
     <string name="widget_recovery_title">Récupération</string>
     <string name="widget_recovery_description">Les muscles prêts à travailler et quand les autres le seront, avec Commencer</string>
+    <string name="widget_preview_title">Push · 45 min</string>
+    <string name="widget_preview_why">Tu es frais — vas-y</string>
+    <string name="widget_preview_goal">2 jours sur 4 cette semaine</string>
+    <string name="widget_preview_week_why">Entraîne-toi aujourd\'hui pour garder ta série</string>
+    <string name="widget_preview_ready">Pectoraux, épaules, bras</string>
+    <string name="widget_preview_resting">Encore en récupération</string>
+    <string name="widget_preview_resting_line">Jambes · prêt mar 18 h</string>
 </resources>

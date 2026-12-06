@@ -722,8 +722,13 @@ export const pl: FeaturesText = {
     },
     "watch-today": {
       name: "Dzisiejszy trening na zegarku",
-      body: "Kafelek i komplikacja tarczy na Wear OS, komplikacja na Apple Watch i podgląd na Garminie pokazują dzisiejszą propozycję, jej czas i twoją gotowość, np. „Mocniej · 45 min · Gotowość 82”. Na Wear OS Zacznij na telefonie otwiera ją na telefonie.",
+      body: "Kafelek i komplikacja tarczy na Wear OS, komplikacja na Apple Watch i podgląd na Garminie pokazują dzisiejszą propozycję, jej czas i twoją gotowość, np. „Mocniej · 45 min · Gotowość 82”. Na Wear OS Zacznij na telefonie otwiera ją na telefonie. Na Wear OS komplikacja postępu celu może też pokazać twój cel tygodniowy.",
       note: "Apple Watch nie może otworzyć aplikacji na iPhonie, więc jego komplikacja otwiera aplikację na zegarku.",
+    },
+    "watch-celebrate": {
+      name: "Świętuj na nadgarstku",
+      body: "Nowy rekord osobisty miga kilka sekund na zegarku Wear OS, Apple Watch lub Garmin po zapisaniu serii, z wibracją na nadgarstku. Na koniec Trening zakończony podsumowuje serie, czas i rekordy, zanim zegarek wróci do spoczynku. Bez dodatkowych dotknięć w trakcie serii.",
+      note: "Wear OS, Apple Watch i Garmin.",
     },
     "watch-adjust": {
       name: "Zmień i oceń serię na zegarku",
@@ -748,11 +753,11 @@ export const pl: FeaturesText = {
     widgets: {
       name: "Widżety na ekranie głównym",
       body: "Trzy widżety: Dziś (decyzja na dziś, cel tygodniowy, notatka trenera oraz Start albo Zapisz serię), Ten tydzień (dni z treningiem, twoja passa i co ją podtrzyma) oraz Regeneracja (które mięśnie są gotowe do treningu i kiedy będą pozostałe).",
-      note: "Aplikacja webowa ma zamiast tego skróty na ikonie ekranu głównego.",
+      note: "Widżety na Androidzie idą za jasnym i ciemnym trybem; aplikacja WWW ma zamiast tego skróty na ikonie ekranu głównego.",
     },
     shortcuts: {
       name: "Szybkie ustawienia, Siri i skróty",
-      body: "Zacznij trening z kafelka Szybkich ustawień na Androidzie albo z Centrum sterowania i Siri na iPhonie.",
+      body: "Zacznij trening lub zapisz serię z Szybkich ustawień na Androidzie, Centrum sterowania i Siri na iPhonie albo długim naciśnięciem ikony na obu. Spotlight na iPhonie i menu ikony na Androidzie znajdą też Twoje rutyny i ostatnie ćwiczenia.",
     },
     calendar: {
       name: "Kalendarz",

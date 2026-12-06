@@ -1,5 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- The app's dark background (color-bg in globals.css), the colour behind the page and the system bars. -->
+    <!-- The app's dark background (color-bg in globals.css), the colour behind the page, the system bars and the splash. -->
     <color name="liftsmith_bg">#0a0d12</color>
+
+    <!-- Home-screen widgets follow the phone's light or dark mode (2026-12-05). These are the app's light-mode tokens
+         (globals.css :root[data-theme="light"]); values-night/colors.xml has the dark ones the widgets always had.
+         The brand colours stay as they are rather than Material You's wallpaper colours, so a widget still reads as
+         Liftsmith (docs/decisions/voice-and-system-shortcuts.md). -->
+    <color name="widget_bg">#F4F6F9</color>
+    <color name="widget_button">#FFFFFF</color>
+    <color name="widget_accent">#1D4FC4</color>
+    <color name="widget_on_accent">#FFFFFF</color>
+    <color name="widget_ink">#0E1621</color>
+    <color name="widget_muted">#4B5868</color>
+    <color name="widget_faint">#5C6876</color>
+    <color name="widget_rest">#8A96A6</color>
+    <color name="widget_mint">#0A7350</color>
+    <color name="widget_cyan">#0B6F80</color>
+    <color name="widget_ember">#B24A00</color>
+    <color name="widget_ember_text">#B24A00</color>
+    <color name="widget_violet">#5F3FC4</color>
+    <color name="widget_violet_text">#5F3FC4</color>
 </resources>
