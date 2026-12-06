@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app mark (anvil with a loaded barbell, public/icon.svg) in the brand gradient, for the top-left corner of
+     every home-screen widget. Same shapes as scripts/make-icons.mjs; the gradient follows light and dark mode. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="22dp"
+    android:height="22dp"
+    android:viewportWidth="598"
+    android:viewportHeight="598">
+    <group
+        android:translateX="-206"
+        android:translateY="-196">
+        <path android:pathData="M244,302h536a18,18 0,0 1,18 18a18,18 0,0 1,-18 18h-536a18,18 0,0 1,-18 -18a18,18 0,0 1,18 -18z M300,196h28a20,20 0,0 1,20 20v208a20,20 0,0 1,-20 20h-28a20,20 0,0 1,-20 -20v-208a20,20 0,0 1,20 -20z M696,196h28a20,20 0,0 1,20 20v208a20,20 0,0 1,-20 20h-28a20,20 0,0 1,-20 -20v-208a20,20 0,0 1,20 -20z M372,236h12a14,14 0,0 1,14 14v140a14,14 0,0 1,-14 14h-12a14,14 0,0 1,-14 -14v-140a14,14 0,0 1,14 -14z M640,236h12a14,14 0,0 1,14 14v140a14,14 0,0 1,-14 14h-12a14,14 0,0 1,-14 -14v-140a14,14 0,0 1,14 -14z M206,478C206,470 214,466 224,466C300,466 340,458 372,458L788,458Q804,458 804,474L804,534Q804,550 788,550C724,550 676,572 652,612L644,646L712,680Q726,688 726,704L726,778Q726,794 710,794L314,794Q298,794 298,778L298,704Q298,688 312,680L380,646L372,612C356,580 320,560 276,546C232,532 206,506 206,478Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:centerColor="@color/widget_grad_b"
+                    android:endColor="@color/widget_grad_c"
+                    android:endX="804"
+                    android:endY="794"
+                    android:startColor="@color/widget_grad_a"
+                    android:startX="206"
+                    android:startY="196"
+                    android:type="linear" />
+            </aapt:attr>
+        </path>
+    </group>
+</vector>

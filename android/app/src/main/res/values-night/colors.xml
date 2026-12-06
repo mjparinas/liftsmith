@@ -2,9 +2,16 @@
 <resources>
     <!-- Home-screen widgets in dark mode: the app's own dark tokens (globals.css). Light mode: values/colors.xml. -->
     <color name="widget_bg">#0A0D12</color>
+    <color name="widget_line">#1E2733</color>
+    <color name="widget_glow">#4D4C8DFF</color>
+    <color name="widget_ripple">#33FFFFFF</color>
     <color name="widget_button">#161B24</color>
     <color name="widget_accent">#4C8DFF</color>
-    <color name="widget_on_accent">#0A0D12</color>
+    <color name="widget_grad_a">#5B9CFF</color>
+    <color name="widget_grad_b">#7F8BFF</color>
+    <color name="widget_grad_c">#9B86FF</color>
+    <color name="widget_on_accent">#06122A</color>
+    <color name="widget_ember_soft">#24FF8A3D</color>
     <color name="widget_ink">#FFFFFF</color>
     <color name="widget_muted">#B4BECC</color>
     <color name="widget_faint">#9AA6B7</color>

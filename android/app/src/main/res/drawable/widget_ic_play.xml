@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget icon from the app's icon set (src/components/app/icons.tsx). Start button: play mark in the button's ink. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="16dp"
+    android:height="16dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/widget_on_accent"
+        android:pathData="M7 4.5v15l12-7.5z" />
+</vector>

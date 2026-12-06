@@ -66,14 +66,16 @@ public class WeekWidget extends AppWidgetProvider {
         if (w == null || stale) {
             // Before the app has sent a week (or once the day has passed): the name and the way in.
             v.setTextViewText(R.id.week_title, context.getString(R.string.widget_week_title));
-            v.setTextViewText(R.id.week_streak, "");
+            v.setViewVisibility(R.id.week_streak, View.GONE);
             v.setViewVisibility(R.id.week_strip, View.GONE);
             String line = s == null ? "" : s.optString("stale");
             v.setTextViewText(R.id.week_why, line);
             v.setViewVisibility(R.id.week_why, line.isEmpty() ? View.GONE : View.VISIBLE);
         } else {
             v.setTextViewText(R.id.week_title, w.optString("title"));
-            v.setTextViewText(R.id.week_streak, w.optString("streak"));
+            String streak = w.optString("streak");
+            v.setTextViewText(R.id.week_streak, streak);
+            v.setViewVisibility(R.id.week_streak, streak.isEmpty() ? View.GONE : View.VISIBLE);
             v.setViewVisibility(R.id.week_strip, View.VISIBLE);
             JSONArray days = w.optJSONArray("days");
             for (int i = 0; i < 7; i++) {
@@ -86,6 +88,7 @@ public class WeekWidget extends AppWidgetProvider {
                 boolean today = d.optBoolean("today");
                 v.setTextViewText(LETTERS[i], d.optString("l"));
                 WorkoutWidget.ink(context, v, LETTERS[i], today ? R.color.widget_ink : R.color.widget_faint);
+                v.setInt(CELLS[i], "setBackgroundResource", today ? R.drawable.widget_today : 0);
                 mark(context, v, DOTS[i], d.optString("m"));
             }
             // The strip says it in words for screen readers: the title and the line under it.
@@ -93,7 +96,7 @@ public class WeekWidget extends AppWidgetProvider {
             v.setTextViewText(R.id.week_why, w.optString("why"));
             v.setViewVisibility(R.id.week_why, tall ? View.VISIBLE : View.GONE);
         }
-        v.setTextViewText(R.id.week_start, s == null || stale ? context.getString(R.string.shortcut_start_short) : s.optString("start"));
+        v.setTextViewText(R.id.week_start_label, s == null || stale ? context.getString(R.string.shortcut_start_short) : s.optString("start"));
         v.setViewVisibility(R.id.week_start, tall ? View.VISIBLE : View.GONE);
         v.setOnClickPendingIntent(R.id.week_start, WorkoutWidget.link(context, "start", 5));
         v.setOnClickPendingIntent(R.id.week_info, WorkoutWidget.open(context));

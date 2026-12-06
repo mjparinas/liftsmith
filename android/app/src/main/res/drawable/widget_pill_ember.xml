@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This week widget: the soft ember pill behind the streak. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/widget_ember_soft" />
+    <corners android:radius="999dp" />
+</shape>

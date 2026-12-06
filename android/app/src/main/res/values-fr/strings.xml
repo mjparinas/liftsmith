@@ -27,4 +27,6 @@
     <string name="widget_preview_ready">Pectoraux, épaules, bras</string>
     <string name="widget_preview_resting">Encore en récupération</string>
     <string name="widget_preview_resting_line">Jambes · prêt mar 18 h</string>
+    <string name="widget_preview_streak">Série de 6 semaines</string>
+    <string name="widget_preview_ready_title">Prêt à travailler</string>
 </resources>

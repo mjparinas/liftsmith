@@ -67,9 +67,10 @@ public class RecoveryWidget extends AppWidgetProvider {
         long now = System.currentTimeMillis();
 
         if (r == null) {
-            v.setTextViewText(R.id.rec_ready_title, context.getString(R.string.widget_recovery_title));
+            // Before the app has sent recovery: the logo and name stay, with Start.
+            v.setViewVisibility(R.id.rec_ready_row, View.GONE);
             v.setViewVisibility(R.id.rec_ready, View.GONE);
-            v.setViewVisibility(R.id.rec_resting_title, View.GONE);
+            v.setViewVisibility(R.id.rec_resting_row, View.GONE);
             v.setViewVisibility(R.id.rec_resting, View.GONE);
         } else {
             String sep = r.optString("sep", ", ");
@@ -94,14 +95,15 @@ public class RecoveryWidget extends AppWidgetProvider {
                 v.setTextViewText(R.id.rec_ready_title, r.optString("ready"));
                 v.setTextViewText(R.id.rec_ready, ready.isEmpty() ? "–" : String.join(sep, ready));
             }
+            v.setViewVisibility(R.id.rec_ready_row, View.VISIBLE);
             v.setViewVisibility(R.id.rec_ready, View.VISIBLE);
             boolean showResting = !resting.isEmpty();
-            v.setViewVisibility(R.id.rec_resting_title, showResting ? View.VISIBLE : View.GONE);
+            v.setViewVisibility(R.id.rec_resting_row, showResting ? View.VISIBLE : View.GONE);
             v.setTextViewText(R.id.rec_resting_title, r.optString("resting"));
             v.setViewVisibility(R.id.rec_resting, showResting ? View.VISIBLE : View.GONE);
             v.setTextViewText(R.id.rec_resting, String.join("\n", resting));
         }
-        v.setTextViewText(R.id.rec_start, s == null ? context.getString(R.string.shortcut_start_short) : s.optString("start"));
+        v.setTextViewText(R.id.rec_start_label, s == null ? context.getString(R.string.shortcut_start_short) : s.optString("start"));
         v.setViewVisibility(R.id.rec_start, tall ? View.VISIBLE : View.GONE);
         v.setOnClickPendingIntent(R.id.rec_start, WorkoutWidget.link(context, "start", 7));
         v.setOnClickPendingIntent(R.id.rec_info, WorkoutWidget.link(context, "muscles", 8));
