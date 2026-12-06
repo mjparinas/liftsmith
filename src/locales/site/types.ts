@@ -106,7 +106,26 @@ export interface SiteText {
       items: { eyebrow: string; title: string; body: string; points: string[]; alt: string; cta: string }[];
     };
     mid: { title: string; body: string; cta: string };
-    demos: { eyebrow: string; title: string; body: string; cta: string; picker: string };
+    /** `found` is the secret toast for whoever makes the demo figure dance (five quick taps). */
+    demos: { eyebrow: string; title: string; body: string; cta: string; picker: string; found: string };
+    /** The "Try it" set card (TryLog): placeholders {n}, {total} and {weight}. */
+    tryIt: {
+      eyebrow: string;
+      title: string;
+      body: string;
+      setOf: string;
+      log: string;
+      last: string;
+      rest: string;
+      restOver: string;
+      next: string;
+      logged: string;
+      demoRest: string;
+      done: string;
+      nextTime: string;
+      again: string;
+      cta: string;
+    };
     more: {
       eyebrow: string;
       title: string;
@@ -151,6 +170,13 @@ export interface SiteText {
     loading: string;
     paused: string;
     caption: string;
+    /** The chip on a set that beat the last one. */
+    best: string;
+    /** What the running total weighs about as much as. */
+    piano: string;
+    car: string;
+    /** The kg / lb switch's label. */
+    units: string;
     /** The motion's phase labels (English, from src/lib/demo) in this language. */
     phases: Record<string, string>;
   };

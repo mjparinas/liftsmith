@@ -9,15 +9,36 @@ interface Step {
   id: string;
   body: BodyKey;
   kg: number;
+  /** The weight a pound gym would load for the same set (round plates, not a conversion). */
+  lb: number;
   reps: number;
   view: View;
 }
 export const HERO_PROGRAM: Step[] = [
-  { id: "back-squat", body: "male", kg: 100, reps: 5, view: "three" },
-  { id: "deadlift", body: "female", kg: 100, reps: 5, view: "side" },
-  { id: "bench-press", body: "male", kg: 80, reps: 5, view: "three" },
-  { id: "overhead-press", body: "female", kg: 35, reps: 5, view: "three" },
+  { id: "back-squat", body: "male", kg: 100, lb: 225, reps: 5, view: "three" },
+  { id: "deadlift", body: "female", kg: 100, lb: 225, reps: 5, view: "side" },
+  { id: "bench-press", body: "male", kg: 80, lb: 185, reps: 5, view: "three" },
+  { id: "overhead-press", body: "female", kg: 35, lb: 75, reps: 5, view: "three" },
 ];
+
+/** Rough masses for the hero's running total ("about a grand piano"), in kilograms, smallest first (moments.ts). */
+export const HERO_TONNAGE = [
+  { kg: 500, id: "piano" },
+  { kg: 1_500, id: "car" },
+] as const;
+
+/** The biggest thing a total has passed, if any. */
+export function heroTonnage(totalKg: number): (typeof HERO_TONNAGE)[number]["id"] | null {
+  let hit: (typeof HERO_TONNAGE)[number]["id"] | null = null;
+  for (const m of HERO_TONNAGE) if (totalKg >= m.kg) hit = m.id;
+  return hit;
+}
+
+/** The home page's "Try it" card (TryLog): bench press for 3 × 8, and next time's weight once every rep is done. */
+export const TRY_LOAD = { kg: 80, lb: 175, nextKg: 82.5, nextLb: 180 } as const;
+
+/** Which set of each lap through HERO_PROGRAM shows a "New best" chip: a different one each lap. */
+export const bestStep = (lap: number) => [1, 3, 2, 0][lap % 4]!;
 
 /** The muscles to label: the primary ones first, then secondary, at most four. */
 export function labelled(id: string): Muscle[] {
