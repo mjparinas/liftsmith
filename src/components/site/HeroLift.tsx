@@ -4,21 +4,29 @@
 // through a short session of squat, deadlift, bench and press, switching between the male and female
 // figures. The working muscles are labelled on the body, and the numbers the app tracks tick up: reps,
 // the volume sum, an Epley one-rep max estimate, plates per side from the real plate solver, a running
-// total, and a heart rate trace that also beats in the figure's chest. It is all demo data and says so.
+// total (with what it weighs about as much as), and a heart rate trace that also beats in the figure's chest. A
+// finished set bursts like the app's Log set, one set a lap gets a "New best" chip, and a kg / lb switch (shared with
+// the "Try it" card, siteUnit.ts) loads pound plates instead. It is all demo data and says so.
 // three.js loads once the page has loaded and gone quiet, and the figure runs at 30 fps; without GPU WebGL (none,
 // or drawn in software) the hero shows a real app screenshot instead (src/lib/webgl.ts).
 import { useEffect, useRef, useState } from "react";
 
+import { burst } from "@/components/app/burst";
 import type { Frame, Loop, Scene } from "@/components/demo/engine";
 import { lerpV, type Vec } from "@/lib/demo/rig";
 import { EXERCISE_BY_ID } from "@/lib/exercises";
 import type { Muscle } from "@/lib/types";
 import { probeWebGL } from "@/lib/webgl";
 
-import { epley, HERO_PROGRAM, labelled, muscleAnchor } from "./heroProgram";
+import { bestStep, epley, HERO_PROGRAM, heroTonnage, labelled, muscleAnchor } from "./heroProgram";
 import { Screenshot } from "./Screenshot";
+import { getSiteUnit, useSiteUnit, type SiteUnit } from "./siteUnit";
+import { UnitSwitch } from "./UnitSwitch";
 
-const lb = (kg: number) => Math.round(kg / 0.45359237);
+const LB_KG = 0.45359237;
+const load = (s: (typeof HERO_PROGRAM)[number], u: SiteUnit) => (u === "kg" ? s.kg : s.lb);
+/** What the lap's finished sets add up to before step `i`. */
+const bankedBefore = (i: number, u: SiteUnit) => HERO_PROGRAM.slice(0, i).reduce((sum, s) => sum + load(s, u) * s.reps, 0);
 const fmt = (n: number, locale: string) => Math.round(n).toLocaleString(locale);
 
 const LABEL_W = 104;
@@ -47,6 +55,13 @@ export interface HeroWords {
   loading: string;
   paused: string;
   caption: string;
+  /** The chip on a set that beat the last one. */
+  best: string;
+  /** The running total's size, "About a grand piano" and "About a family car". */
+  piano: string;
+  car: string;
+  /** The kg / lb switch's label. */
+  units: string;
   /** The motion's phase labels by their English wording. */
   phases: Record<string, string>;
 }
@@ -56,6 +71,8 @@ export interface HeroLiftProps {
   labels: Partial<Record<Muscle, string>>;
   /** Plates per side for each step of HERO_PROGRAM, worked out on the server (heroPlates.ts). */
   plates: number[][];
+  /** The same in pounds, for the lb weights (a 45 lb bar). */
+  platesLb: number[][];
   words: HeroWords;
   /** Exercise names for HERO_PROGRAM's lifts, in the page's language. */
   names: Record<string, string>;
@@ -63,8 +80,11 @@ export interface HeroLiftProps {
   locale?: string;
 }
 
-export function HeroLift({ labels, plates: platesByStep, words: w, names, locale = "en-US" }: HeroLiftProps) {
+export function HeroLift({ labels, plates: platesByStep, platesLb, words: w, names, locale = "en-US" }: HeroLiftProps) {
+  const unit = useSiteUnit();
   const stage = useRef<HTMLDivElement>(null);
+  const repBox = useRef<HTMLDivElement>(null);
+  const tonEl = useRef<HTMLSpanElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const svg = useRef<SVGSVGElement>(null);
   const labelEls = useRef<Partial<Record<Muscle, HTMLDivElement | null>>>({});
@@ -77,6 +97,7 @@ export function HeroLift({ labels, plates: platesByStep, words: w, names, locale
   const traceEl = useRef<SVGPolylineElement>(null);
   const phaseEl = useRef<HTMLSpanElement>(null);
   const [step, setStep] = useState(0);
+  const [best, setBest] = useState(false);
   const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
   const [reduce, setReduce] = useState(false);
 
@@ -85,11 +106,20 @@ export function HeroLift({ labels, plates: platesByStep, words: w, names, locale
     let loop: Loop | null = null;
     let next: ReturnType<typeof setTimeout> | undefined;
     const reduced = !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const nudge = (el: Element | null | undefined) => {
+      if (!reduced && el && typeof el.animate === "function")
+        el.animate([{ transform: "scale(1)" }, { transform: "scale(1.14)" }, { transform: "scale(1)" }], {
+          duration: 450,
+          easing: "ease-out",
+        });
+    };
     // Session state lives outside React: the HUD updates every frame.
     let i = 0,
+      lap = 0,
       reps = reduced ? HERO_PROGRAM[0].reps : 0,
-      banked = 0,
       shown = 0,
+      shownUnit = getSiteUnit(),
+      ton: string | null = null,
       prevEffort = 0;
     let hr = 96,
       beat = 0,
@@ -127,12 +157,26 @@ export function HeroLift({ labels, plates: platesByStep, words: w, names, locale
           // A rep counts when its lifting phase (effort 1) ends.
           if (!reduced && prevEffort === 1 && f.effort !== 1) reps = Math.min(p.reps, reps + 1);
           prevEffort = f.effort;
-          const total = banked + reps * p.kg;
+          const u = getSiteUnit();
+          const kg = load(p, u);
+          const total = bankedBefore(i, u) + reps * kg;
+          if (u !== shownUnit) {
+            shownUnit = u;
+            shown = total; // a switch of units shows the new number at once rather than counting to it
+          }
           shown += (total - shown) * Math.min(1, dt * 6);
           if (repEl.current) repEl.current.textContent = `${reps}`;
-          if (calcEl.current) calcEl.current.textContent = `${reps} × ${p.kg} kg = ${fmt(reps * p.kg, locale)} kg`;
-          if (e1rmEl.current) e1rmEl.current.textContent = reps ? `${p.kg} × (1 + ${reps}/30) = ${fmt(epley(p.kg, reps), locale)} kg` : "—";
+          if (calcEl.current) calcEl.current.textContent = `${reps} × ${kg} ${u} = ${fmt(reps * kg, locale)} ${u}`;
+          if (e1rmEl.current) e1rmEl.current.textContent = reps ? `${kg} × (1 + ${reps}/30) = ${fmt(epley(kg, reps), locale)} ${u}` : "—";
           if (totalEl.current) totalEl.current.textContent = fmt(shown, locale);
+          const passed = heroTonnage(u === "kg" ? total : total * LB_KG);
+          if (passed !== ton) {
+            ton = passed;
+            if (tonEl.current) {
+              tonEl.current.textContent = passed ? w[passed] : "";
+              nudge(tonEl.current);
+            }
+          }
 
           // Heart rate: climbs while lifting and with each rep, settles between sets.
           effortS += (f.effort - effortS) * Math.min(1, dt * 1.5);
@@ -238,15 +282,21 @@ export function HeroLift({ labels, plates: platesByStep, words: w, names, locale
             if (phaseEl.current && phaseEl.current.textContent !== label) phaseEl.current.textContent = label;
           },
           () => {
-            // Set done: bank it, pause a beat, then the next lift.
+            // Set done: the app's Log set burst from the reps, a nudge on the total, now and then a new best;
+            // then a beat's pause and the next lift.
+            burst(repBox.current, { check: true, count: 14, reach: 64 });
+            nudge(totalEl.current?.parentElement);
+            if (i === bestStep(lap)) setBest(true);
             next = setTimeout(() => {
-              const p = HERO_PROGRAM[i];
-              banked = (i + 1) % HERO_PROGRAM.length === 0 ? 0 : banked + p.reps * p.kg;
-              if (banked === 0) shown = 0;
+              if (i + 1 === HERO_PROGRAM.length) {
+                shown = 0;
+                lap++;
+              }
               i = (i + 1) % HERO_PROGRAM.length;
               reps = 0;
               prevEffort = 0;
               const n = HERO_PROGRAM[i];
+              setBest(false);
               setStep(i);
               for (const el of Object.values(labelEls.current)) if (el) el.style.opacity = "0";
               loop?.update({ exerciseId: n.id, body: n.body, view: n.view });
@@ -270,7 +320,7 @@ export function HeroLift({ labels, plates: platesByStep, words: w, names, locale
 
   const p = HERO_PROGRAM[step];
   const exName = names[p.id] ?? EXERCISE_BY_ID.get(p.id)?.name;
-  const plates = platesByStep[step] ?? [];
+  const plates = (unit === "kg" ? platesByStep : platesLb)[step] ?? [];
   const shown = labelled(p.id);
 
   if (status === "failed") {
@@ -322,9 +372,19 @@ export function HeroLift({ labels, plates: platesByStep, words: w, names, locale
             <p className="font-mono text-[0.625rem] tracking-widest text-holo uppercase">
               {w.set} · <span ref={phaseEl} />
             </p>
-            <p className="truncate text-base font-bold sm:text-lg">{exName}</p>
+            <p className="flex min-w-0 items-center gap-2">
+              <span className="truncate text-base font-bold sm:text-lg">{exName}</span>
+              {best && (
+                <span className="shrink-0 animate-[spring-in_620ms_var(--ease-bounce)_both] rounded-full bg-gold/20 px-2 py-0.5 text-[0.6875rem] font-bold text-gold">
+                  {w.best}
+                </span>
+              )}
+            </p>
             <p className="num text-xs text-muted sm:text-sm">
-              <b className="text-ink">{p.kg} kg</b> ({lb(p.kg)} lb) · {w.eachSide} {plates.join(" + ")}
+              <b className="text-ink">
+                {load(p, unit)} {unit}
+              </b>{" "}
+              · {w.eachSide} {plates.join(" + ")}
             </p>
           </div>
           <div className="shrink-0 rounded-2xl border border-white/10 bg-black/50 px-3 py-2 text-right backdrop-blur">
@@ -347,7 +407,7 @@ export function HeroLift({ labels, plates: platesByStep, words: w, names, locale
         </div>
 
         <div className="pointer-events-none absolute inset-x-3 bottom-3 grid grid-cols-[auto_1fr] gap-3 rounded-2xl border border-white/10 bg-black/60 p-3 backdrop-blur">
-          <div className="pr-1 text-center sm:pr-3">
+          <div ref={repBox} className="pr-1 text-center sm:pr-3">
             <p className="font-mono text-[0.625rem] tracking-widest text-muted uppercase">{w.reps}</p>
             <p className="num text-4xl leading-none font-bold">
               <span ref={repEl}>0</span>
@@ -365,18 +425,24 @@ export function HeroLift({ labels, plates: platesByStep, words: w, names, locale
             </p>
             <p className="mt-0.5 flex items-baseline gap-2 font-sans">
               <span className="text-xs text-muted">{w.total}</span>
-              <span className="num text-2xl font-bold text-accent">
-                <span ref={totalEl}>0</span> kg
+              <span className="num inline-block origin-left text-2xl font-bold text-accent">
+                <span ref={totalEl}>0</span> {unit}
               </span>
+            </p>
+            <p className="min-h-4 truncate font-sans text-xs text-gold">
+              <span ref={tonEl} className="inline-block origin-left" />
             </p>
           </div>
         </div>
 
         {status === "loading" && <p className="absolute inset-0 grid place-items-center text-sm text-muted">{w.loading}</p>}
       </div>
-      <figcaption className="mt-2 text-center text-xs text-muted">
-        {reduce ? `${w.paused} ` : ""}
-        {w.caption}
+      <figcaption className="mt-2 flex items-center justify-between gap-3 text-xs text-muted">
+        <span>
+          {reduce ? `${w.paused} ` : ""}
+          {w.caption}
+        </span>
+        <UnitSwitch label={w.units} className="shrink-0" />
       </figcaption>
     </figure>
   );

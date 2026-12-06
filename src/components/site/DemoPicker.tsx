@@ -5,7 +5,7 @@
 // names come from the server (`labels`), so the page doesn't load the app's language catalogues. The figure's heart
 // beats at a made-up heart rate that rises and settles (`demoHeartRate`), with the bpm and its trend in the corner,
 // as it would with a monitor connected; with reduced motion the heart stays still (engine.ts).
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { LiftDemoCore, type DemoWords } from "@/components/demo/LiftDemoCore";
 import { EXERCISE_BY_ID } from "@/lib/exercises";
@@ -22,6 +22,8 @@ export function DemoPicker({
   picker = "Exercise",
   /** Marketing tease: one lift, drag only — full body/view/overlay controls stay in the app. */
   teaser = false,
+  /** A small toast for whoever finds the dance (five quick taps on the figure). Kept secret: nothing hints at it. */
+  found,
 }: {
   labels: Partial<Record<Muscle, string>>;
   /** The lifts' names in the page's language; English from the library otherwise. */
@@ -30,13 +32,24 @@ export function DemoPicker({
   words?: DemoWords;
   picker?: string;
   teaser?: boolean;
+  found?: string;
 }) {
   const [id, setId] = useState(DEMO_LIFTS[0]);
+  const [toast, setToast] = useState(false);
+  const toastTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  useEffect(() => () => toastTimers.current.forEach(clearTimeout), []);
   const hr = useDemoHeartRate();
   const lifts = teaser ? DEMO_LIFTS.slice(0, 1) : DEMO_LIFTS;
   const shown = teaser ? DEMO_LIFTS[0]! : id;
+  const onDance = found
+    ? () => {
+        toastTimers.current.forEach(clearTimeout);
+        // A moment into the dance, so the figure gets the first laugh.
+        toastTimers.current = [setTimeout(() => setToast(true), 1800), setTimeout(() => setToast(false), 7000)];
+      }
+    : undefined;
   return (
-    <div className="mx-auto grid max-w-[720px] gap-4">
+    <div className="relative mx-auto grid max-w-[720px] gap-4">
       {!teaser && (
         <div className="flex flex-wrap gap-2" role="group" aria-label={picker}>
           {lifts.map((x) => (
@@ -63,7 +76,17 @@ export function DemoPicker({
         maxDpr={1.5}
         bpm={hr.bpm}
         hrTrend={hr.trend}
+        onDance={onDance}
       />
+      {found && (
+        <p role="status" className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center px-4">
+          {toast && (
+            <span className="animate-[spring-in_620ms_var(--ease-bounce)_both] rounded-full border border-gold/40 bg-bg/90 px-4 py-2 text-sm font-semibold text-gold shadow-[0_8px_24px_-12px_rgb(0_0_0/0.6)] backdrop-blur">
+              {found}
+            </span>
+          )}
+        </p>
+      )}
     </div>
   );
 }
