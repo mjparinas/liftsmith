@@ -9,6 +9,7 @@ import { buildFeedback, MAX_MESSAGE, sendFeedback, shrinkImage, type FeedbackKin
 import { t } from "@/lib/i18n";
 import { haptic } from "@/lib/juice";
 
+import { Icon } from "./icons";
 import { go } from "./router";
 import { Button, Chip, InlineSwitch, ScreenHeader, Section } from "./ui";
 
@@ -36,8 +37,8 @@ export function Feedback() {
   if (state === "sent" || state === "queued") {
     return (
       <div className="pb-24 pt-10 text-center">
-        <p className="text-4xl" aria-hidden>
-          {state === "sent" ? "✓" : "⏳"}
+        <p className="flex justify-center text-ink" aria-hidden>
+          <Icon name={state === "sent" ? "check" : "hourglass"} size={40} />
         </p>
         <h1 className={`mt-3 ${SCREEN_TITLE}`}>{state === "sent" ? t("fb.sent") : t("fb.queued")}</h1>
         <p className="mt-2 text-muted">{email ? t("fb.replyEmail") : t("fb.read")}</p>

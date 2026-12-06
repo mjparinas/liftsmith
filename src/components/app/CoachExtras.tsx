@@ -23,6 +23,7 @@ import { useNow } from "@/lib/useNow";
 import { itemWhy, whyContext } from "@/lib/why";
 
 import { setText } from "./format";
+import { Icon } from "./icons";
 import { go } from "./router";
 import { Button, ProTag, Sheet } from "./ui";
 
@@ -258,7 +259,7 @@ export function MachineSettings({ exerciseId, gym }: { exerciseId: string; gym: 
         onClick={edit}
         className="press mt-2 inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-sm text-muted"
       >
-        <span aria-hidden>⚙</span>
+        <Icon name="settings" size={16} />
         {line ? <span className="text-ink">{line}</span> : t("coach.saveSetup")}
       </button>
       <Sheet
