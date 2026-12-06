@@ -22,6 +22,12 @@ export const en = {
   "wn.c.bumperPlates.title": "Bumper plates",
   "wn.c.bumperPlates.body":
     "Turn on Bumper plates for your gym in Gyms and equipment, and the plates on the bar, in the plate graphic and the 3D figure, are all one size in Olympic colours, thicker as they get heavier.",
+  "wn.c.milestones.title": "Milestones get their moment",
+  "wn.c.milestones.body":
+    "Your first workout, workout 10, 25, 50 and on, a new number of plates a side, a lift of your own body weight, a finished deload or block: each is named when it happens and at the end of the workout, with what comes next. Lean mode keeps the cards and only stills the motion.",
+  "wn.c.savedSays.title": "Saves that say so",
+  "wn.c.savedSays.body":
+    "A weigh-in confirms it saved, a fitness test calls out a new best, and signing in says how many workouts it brought back.",
   "wn.c.hrSmooth.title": "Smooth heart rate line",
   "wn.c.hrSmooth.body":
     "The heart rate line beside the 3D figure now glides between readings, so it moves in real time instead of stepping once a second.",
@@ -353,6 +359,12 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.bumperPlates.title": "Discos bumper",
   "wn.c.bumperPlates.body":
     "Activa Discos bumper para tu gimnasio en Gimnasios y equipo, y los discos de la barra, en el dibujo de discos y en la figura 3D, tienen todos el mismo tamaño en colores olímpicos, más gruesos cuanto más pesan.",
+  "wn.c.milestones.title": "Los hitos tienen su momento",
+  "wn.c.milestones.body":
+    "Tu primer entrenamiento, el 10, el 25, el 50 y más, un disco más por lado, un levantamiento de tu propio peso corporal, una descarga o un bloque terminados: cada uno se nombra en el momento y al final del entrenamiento, con lo que viene después. El modo ligero mantiene las tarjetas y solo quita el movimiento.",
+  "wn.c.savedSays.title": "Guardados que avisan",
+  "wn.c.savedSays.body":
+    "Un pesaje confirma que se guardó, un test de forma anuncia una nueva mejor marca, e iniciar sesión dice cuántos entrenamientos recuperó.",
   "wn.c.hrSmooth.title": "Línea de frecuencia cardiaca fluida",
   "wn.c.hrSmooth.body":
     "La línea de frecuencia cardiaca junto a la figura 3D ahora se desliza entre lecturas, así que se mueve en tiempo real en lugar de saltar una vez por segundo.",
@@ -694,6 +706,12 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.bumperPlates.title": "Disques bumper",
   "wn.c.bumperPlates.body":
     "Activez Disques bumper pour votre salle dans Salles et matériel : sur la barre, dans le schéma des disques et sur la figure 3D, les disques ont tous la même taille aux couleurs olympiques, plus épais quand ils sont plus lourds.",
+  "wn.c.milestones.title": "Les grandes étapes ont leur moment",
+  "wn.c.milestones.body":
+    "Votre première séance, la 10e, la 25e, la 50e et au-delà, un disque de plus par côté, une barre à votre poids de corps, une décharge ou un bloc terminés : chacun est nommé sur le moment et à la fin de la séance, avec la suite. Le mode épuré garde les cartes et ne coupe que le mouvement.",
+  "wn.c.savedSays.title": "Des enregistrements qui se confirment",
+  "wn.c.savedSays.body":
+    "Une pesée confirme son enregistrement, un test de forme annonce un nouveau record, et la connexion indique combien de séances elle a récupérées.",
   "wn.c.hrSmooth.title": "Courbe de fréquence cardiaque fluide",
   "wn.c.hrSmooth.body":
     "La courbe de fréquence cardiaque à côté de la figure 3D glisse maintenant entre les mesures : elle bouge en temps réel au lieu d’avancer par à-coups chaque seconde.",
@@ -1039,6 +1057,12 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.bumperPlates.title": "Bumper Plates",
   "wn.c.bumperPlates.body":
     "Schalte Bumper Plates für dein Studio unter Studios und Ausrüstung ein: Die Scheiben auf der Stange, in der Scheibengrafik und an der 3D-Figur sind dann alle gleich groß in olympischen Farben und werden mit dem Gewicht dicker.",
+  "wn.c.milestones.title": "Meilensteine bekommen ihren Moment",
+  "wn.c.milestones.body":
+    "Dein erstes Training, Training 10, 25, 50 und weiter, eine Scheibe mehr pro Seite, dein eigenes Körpergewicht auf der Stange, ein abgeschlossener Deload oder Block: Jeder wird sofort und am Ende des Trainings benannt, mit dem, was als Nächstes kommt. Der schlanke Modus behält die Karten und nimmt nur die Bewegung heraus.",
+  "wn.c.savedSays.title": "Speichern mit Rückmeldung",
+  "wn.c.savedSays.body":
+    "Eine Wiegung bestätigt das Speichern, ein Fitnesstest meldet einen neuen Bestwert, und die Anmeldung sagt, wie viele Trainings sie zurückgeholt hat.",
   "wn.c.hrSmooth.title": "Flüssige Herzfrequenzlinie",
   "wn.c.hrSmooth.body":
     "Die Herzfrequenzlinie neben der 3D-Figur gleitet jetzt zwischen den Messwerten und bewegt sich in Echtzeit, statt jede Sekunde zu springen.",
@@ -1379,6 +1403,12 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.bumperPlates.title": "Dischi bumper",
   "wn.c.bumperPlates.body":
     "Attiva Dischi bumper per la tua palestra in Palestre e attrezzatura: sul bilanciere, nel disegno dei dischi e nella figura 3D i dischi hanno tutti la stessa misura nei colori olimpici, più spessi quando pesano di più.",
+  "wn.c.milestones.title": "I traguardi hanno il loro momento",
+  "wn.c.milestones.body":
+    "Il primo allenamento, il 10º, il 25º, il 50º e oltre, un disco in più per lato, un sollevamento pari al tuo peso corporeo, uno scarico o un blocco conclusi: ognuno viene nominato sul momento e a fine allenamento, con quello che viene dopo. La modalità essenziale mantiene le schede e toglie solo il movimento.",
+  "wn.c.savedSays.title": "Salvataggi che si fanno sentire",
+  "wn.c.savedSays.body":
+    "Una pesata conferma il salvataggio, un test di forma annuncia un nuovo record e l’accesso dice quanti allenamenti ha recuperato.",
   "wn.c.hrSmooth.title": "Linea della frequenza cardiaca fluida",
   "wn.c.hrSmooth.body":
     "La linea della frequenza cardiaca accanto alla figura 3D ora scorre tra una lettura e l’altra, quindi si muove in tempo reale invece di avanzare a scatti ogni secondo.",
@@ -1719,6 +1749,12 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.bumperPlates.title": "バンパープレート",
   "wn.c.bumperPlates.body":
     "ジムと器具でジムのバンパープレートをオンにすると、バー、プレート図、3Dフィギュアのプレートがすべて同じ大きさのオリンピックカラーになり、重いほど厚く表示されます。",
+  "wn.c.milestones.title": "節目をしっかりお祝い",
+  "wn.c.milestones.body":
+    "初めてのワークアウト、10回目、25回目、50回目…、片側のプレートが1枚増えたとき、体重と同じ重さを挙げたとき、ディロードやブロックを終えたとき。その場とワークアウトの最後に、次にすることと合わせてお知らせします。リーンモードでもカードは表示され、動きだけが止まります。",
+  "wn.c.savedSays.title": "保存したことがわかる",
+  "wn.c.savedSays.body":
+    "体重を記録すると保存を確認でき、フィットネステストでは自己ベスト更新をお知らせし、ログインすると復元したワークアウトの件数がわかります。",
   "wn.c.hrSmooth.title": "心拍数のラインがなめらかに",
   "wn.c.hrSmooth.body":
     "3Dフィギュアの横の心拍数ラインが測定値の間をなめらかにつなぐようになり、1秒ごとにカクつかずリアルタイムで動きます。",
@@ -2047,6 +2083,12 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.bumperPlates.title": "Anilhas bumper",
   "wn.c.bumperPlates.body":
     "Ative Anilhas bumper para a sua academia em Academias e equipamentos: na barra, no desenho das anilhas e na figura 3D, as anilhas ficam todas do mesmo tamanho nas cores olímpicas, mais grossas conforme o peso.",
+  "wn.c.milestones.title": "Os marcos ganham seu momento",
+  "wn.c.milestones.body":
+    "Seu primeiro treino, o 10º, o 25º, o 50º e adiante, uma anilha a mais de cada lado, um levantamento do seu próprio peso corporal, um deload ou bloco concluído: cada um é nomeado na hora e no fim do treino, com o que vem a seguir. O modo enxuto mantém os cartões e só tira o movimento.",
+  "wn.c.savedSays.title": "Salvamentos que avisam",
+  "wn.c.savedSays.body":
+    "Uma pesagem confirma que foi salva, um teste de condicionamento anuncia um novo recorde, e o login diz quantos treinos recuperou.",
   "wn.c.hrSmooth.title": "Linha de frequência cardíaca suave",
   "wn.c.hrSmooth.body":
     "A linha de frequência cardíaca ao lado da figura 3D agora desliza entre as leituras, então se move em tempo real em vez de pular a cada segundo.",
@@ -2381,6 +2423,12 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.bumperPlates.title": "범퍼 플레이트",
   "wn.c.bumperPlates.body":
     "헬스장 및 장비에서 범퍼 플레이트를 켜면 바, 원판 그림, 3D 모델의 원판이 모두 같은 크기의 올림픽 색상으로 보이고, 무거울수록 두꺼워져요.",
+  "wn.c.milestones.title": "중요한 순간을 제대로 축하해요",
+  "wn.c.milestones.body":
+    "첫 운동, 10번째·25번째·50번째 운동, 한쪽에 원판이 하나 더 올라간 날, 내 체중만큼 든 날, 디로드나 블록을 마친 날. 그 순간과 운동이 끝났을 때 다음에 할 일과 함께 알려 드려요. 린 모드에서도 카드는 보이고 움직임만 멈춰요.",
+  "wn.c.savedSays.title": "저장되면 알려 줘요",
+  "wn.c.savedSays.body":
+    "체중을 기록하면 저장을 확인해 주고, 체력 테스트는 새 최고 기록을 알려 주며, 로그인하면 불러온 운동 개수를 알려 줘요.",
   "wn.c.hrSmooth.title": "부드러운 심박수 그래프",
   "wn.c.hrSmooth.body": "3D 피규어 옆의 심박수 선이 이제 측정값 사이를 부드럽게 이어 가므로 1초마다 끊기지 않고 실시간으로 움직입니다.",
   "wn.c.watchCelebrate.title": "손목에서 축하",
@@ -2698,6 +2746,11 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.bumperPlates.title": "Talerze bumperowe",
   "wn.c.bumperPlates.body":
     "Włącz Talerze bumperowe dla swojej siłowni w Siłownie i sprzęt, a talerze na sztandze, na rysunku i na figurze 3D będą tej samej wielkości w kolorach olimpijskich, grubsze, im więcej ważą.",
+  "wn.c.milestones.title": "Kamienie milowe mają swoją chwilę",
+  "wn.c.milestones.body":
+    "Pierwszy trening, trening 10, 25, 50 i kolejne, jeden talerz więcej na stronę, ciężar równy masie twojego ciała, ukończony deload lub blok: każdy jest nazwany od razu i na koniec treningu, razem z tym, co dalej. Tryb oszczędny zostawia karty i wyłącza tylko ruch.",
+  "wn.c.savedSays.title": "Zapisy, które dają znać",
+  "wn.c.savedSays.body": "Ważenie potwierdza zapis, test sprawności ogłasza nowy rekord, a logowanie mówi, ile treningów przywróciło.",
   "wn.c.hrSmooth.title": "Płynna linia tętna",
   "wn.c.hrSmooth.body":
     "Linia tętna obok figury 3D płynnie przechodzi teraz między odczytami, więc porusza się na żywo zamiast skakać co sekundę.",
@@ -3031,6 +3084,12 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.bumperPlates.title": "Bumper plakalar",
   "wn.c.bumperPlates.body":
     "Salonlar ve ekipman bölümünde salonun için Bumper plakaları aç; çubuktaki, plaka çizimindeki ve 3D figürdeki plakaların hepsi olimpik renklerde aynı boyda olur, ağırlaştıkça kalınlaşır.",
+  "wn.c.milestones.title": "Kilometre taşları hak ettiği anı buluyor",
+  "wn.c.milestones.body":
+    "İlk antrenmanın, 10., 25., 50. antrenman ve sonrası, her yanda bir plaka daha, kendi vücut ağırlığın kadar bir kaldırış, biten bir deload ya da blok: her biri hem o anda hem de antrenmanın sonunda, sırada ne olduğuyla birlikte anılıyor. Yalın mod kartları korur, yalnızca hareketi durdurur.",
+  "wn.c.savedSays.title": "Kaydedildiğini söyleyen kayıtlar",
+  "wn.c.savedSays.body":
+    "Tartı kaydedildiğini onaylar, kondisyon testi yeni en iyini duyurur, giriş yapınca kaç antrenmanın geri geldiği söylenir.",
   "wn.c.hrSmooth.title": "Akıcı nabız çizgisi",
   "wn.c.hrSmooth.body":
     "3D figürün yanındaki nabız çizgisi artık ölçümler arasında akıcı şekilde ilerliyor; her saniye sıçramak yerine gerçek zamanlı hareket ediyor.",

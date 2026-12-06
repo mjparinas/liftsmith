@@ -76,15 +76,18 @@ public class GarminMessagesTest {
 
     @Test
     public void endClearsTheWatch() throws Exception {
+        // Plain end (Discard / forgotten workout): only "end", so older watch apps still clear.
         Map<String, Object> plain = GarminMessages.end(null);
         assertEquals(true, plain.get("end"));
-        assertNull(plain.get("cd"));
-        // "Workout done" rides along as a short moment list when the phone sends one (WatchMessages.moment).
-        Map<String, Object> done = GarminMessages.end(
-            new JSONObject().put("id", "done").put("t", "Workout done").put("l", new org.json.JSONArray("[\"4 sets\",\"45 min\"]"))
-        );
-        assertEquals(true, done.get("end"));
-        assertEquals(Arrays.asList("done", "Workout done", "4 sets", "45 min"), done.get("cd"));
+        assertFalse(plain.containsKey("cd"));
+        // "Workout done" summary rides under "cd" as [id, title, line, line].
+        JSONObject done = new JSONObject()
+            .put("id", "done-s1")
+            .put("t", "Workout done")
+            .put("l", new org.json.JSONArray("[\"12 sets · 45 min\",\"2 personal bests\"]"));
+        Map<String, Object> with = GarminMessages.end(done);
+        assertEquals(true, with.get("end"));
+        assertEquals(java.util.Arrays.asList("done-s1", "Workout done", "12 sets · 45 min", "2 personal bests"), with.get("cd"));
     }
 
     private static List<Object> msg(String k, Object v) {

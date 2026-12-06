@@ -1,3 +1,5 @@
+import type { IconName } from "@/components/app/icons";
+
 import type { Stats } from "./derive";
 import { num, t } from "./i18n";
 import { epley, TIMED } from "./progression";
@@ -12,20 +14,20 @@ const DAY = 86400_000;
 
 /** Rough masses, rounded and labelled "about" in the app. Kilograms. The name is read from the language catalogue (`ton.<id>`). */
 const TONNAGE_ROWS = [
-  { kg: 500, id: "piano", emoji: "🎹" },
-  { kg: 1_500, id: "car", emoji: "🚗" },
-  { kg: 6_000, id: "elephant", emoji: "🐘" },
-  { kg: 8_000, id: "trex", emoji: "🦖" },
-  { kg: 12_000, id: "bus", emoji: "🚌" },
-  { kg: 30_000, id: "humpback", emoji: "🐋" },
-  { kg: 60_000, id: "tank", emoji: "🛡️" },
-  { kg: 150_000, id: "bluewhale", emoji: "🐳" },
-  { kg: 225_000, id: "liberty", emoji: "🗽" },
-  { kg: 420_000, id: "iss", emoji: "🛰️" },
-  { kg: 1_000_000, id: "million", emoji: "🏔️" },
-  { kg: 7_300_000, id: "eiffel", emoji: "🗼" },
+  { kg: 500, id: "piano" },
+  { kg: 1_500, id: "car" },
+  { kg: 6_000, id: "elephant" },
+  { kg: 8_000, id: "trex" },
+  { kg: 12_000, id: "bus" },
+  { kg: 30_000, id: "humpback" },
+  { kg: 60_000, id: "tank" },
+  { kg: 150_000, id: "bluewhale" },
+  { kg: 225_000, id: "liberty" },
+  { kg: 420_000, id: "iss" },
+  { kg: 1_000_000, id: "million" },
+  { kg: 7_300_000, id: "eiffel" },
 ] as const;
-export const TONNAGE: { kg: number; id: (typeof TONNAGE_ROWS)[number]["id"]; name: string; emoji: string }[] = TONNAGE_ROWS.map((r) => ({
+export const TONNAGE: { kg: number; id: (typeof TONNAGE_ROWS)[number]["id"]; name: string }[] = TONNAGE_ROWS.map((r) => ({
   ...r,
   get name() {
     return t(`ton.${r.id}`);
@@ -60,10 +62,15 @@ export function fmtTonnage(kg: number, unit: Unit): string {
 
 export const COUNT_MILESTONES = [10, 25, 50, 100, 150, 200, 250, 300, 365, 400, 500, 750, 1000];
 
+/** The supporting hue a moment's icon tile wears (HUE in components/app/theme.ts). */
+export type MomentTint = "accent" | "violet" | "cyan" | "ember" | "mint" | "gold";
+
 export interface Moment {
   id: string;
-  kind: "anniversary" | "count" | "comeback" | "tonnage";
-  emoji: string;
+  kind: "anniversary" | "comeback" | "tonnage" | "first" | "strength" | "phase";
+  /** From the app's own stroke set, drawn in a tinted tile: never an emoji (no emoji in app chrome). */
+  icon: IconName;
+  tint: MomentTint;
   title: string;
   detail: string;
 }
@@ -174,34 +181,36 @@ export function todayMoments(stats: Stats, now: number): Moment[] {
   // The anniversary has its own card now (anniversaryLook, AnniversaryCard in Extras.tsx).
   const away = daysAway(stats, now);
   if (away !== null && away >= COMEBACK_DAYS) {
-    out.push({ id: "comeback", kind: "comeback", emoji: "👋", title: t("mom.back"), detail: t("mom.backBody", { time: weeksText(away) }) });
+    out.push({
+      id: "comeback",
+      kind: "comeback",
+      icon: "smile",
+      tint: "cyan",
+      title: t("mom.back"),
+      detail: t("mom.backBody", { time: weeksText(away) }),
+    });
   }
   return out;
 }
 
 /**
- * Moments for the summary after a workout: a count milestone, a tonnage milestone crossed, a comeback
- * finished, and the anniversary when the workout lands on it. `stats` already includes the workout.
+ * Moments for the summary after a workout: the first workout's starting line, a tonnage milestone crossed, a
+ * comeback finished, and the anniversary when the workout lands on it. `stats` already includes the workout.
  */
 export function doneMoments(stats: Stats): Moment[] {
   const out: Moment[] = [];
   const s = stats.sessions[0];
   if (!s) return out;
   const n = stats.sessions.length;
-  if (COUNT_MILESTONES.includes(n))
-    out.push({
-      id: `count-${n}`,
-      kind: "count",
-      emoji: "🎉",
-      title: t("mom.count", { n }),
-      detail: n >= 100 ? t("mom.count100") : t("mom.countBody"),
-    });
+  // The first workout and the count milestones (10, 25, 50…) are the screen's headline (doneHeadline), not a card.
+  if (n === 1) out.push({ id: "first", kind: "first", icon: "flag", tint: "mint", title: t("mom.start"), detail: t("mom.startBody") });
   const hit = crossed(stats.totalVolume - s.volume, stats.totalVolume);
   if (hit)
     out.push({
       id: `tonnage-${hit.kg}`,
       kind: "tonnage",
-      emoji: hit.emoji,
+      icon: "dumbbell",
+      tint: "violet",
       title: t("mom.ton", { name: hit.name }),
       detail: t("mom.tonBody", { kg: fmtTonnage(hit.kg, "kg") }),
     });
@@ -212,7 +221,8 @@ export function doneMoments(stats: Stats): Moment[] {
       out.push({
         id: "comeback-done",
         kind: "comeback",
-        emoji: "💪",
+        icon: "flame",
+        tint: "ember",
         title: t("mom.comeback"),
         detail: t("mom.comebackBody", { time: weeksText(gap) }),
       });
@@ -222,10 +232,47 @@ export function doneMoments(stats: Stats): Moment[] {
       out.push({
         id: `anniversary-${y}`,
         kind: "anniversary",
-        emoji: "🎂",
+        icon: "trophy",
+        tint: "gold",
         title: t("mom.years", { count: y }),
         detail: t("mom.yearsBody"),
       });
   }
   return out;
+}
+
+/** What the end-of-workout headline is about, most special first. */
+export type DoneKind = "first" | "count" | "pr" | "plain";
+
+/**
+ * The Done screen's headline: the first finished workout and the count milestones (10, 25, 50, 100…) get their own
+ * words and a line under them, then new bests, then an ordinary day. `stats` already includes the workout.
+ */
+export function doneHeadline(stats: Stats, prs: number): { kind: DoneKind; title: string; sub?: string } {
+  const n = stats.sessions.length;
+  if (n === 1) return { kind: "first", title: t("mom.first"), sub: t("mom.firstSub") };
+  if (COUNT_MILESTONES.includes(n))
+    return { kind: "count", title: t("mom.count", { n }), sub: n >= 100 ? t("mom.count100") : t("mom.countBody") };
+  if (prs > 0) return { kind: "pr", title: t("done.prs", { count: prs }) };
+  return { kind: "plain", title: t("done.title") };
+}
+
+/** The mascot's moods (Mascot.tsx). */
+export type DoneMood = "happy" | "sleepy" | "cheer" | "curious";
+
+/**
+ * How the mascot looks at the end of a workout: cheering for a best, a level or a milestone; wide-eyed at a lifter
+ * back from a break; drowsy after a deload workout (rest is the point of the week); plain happy on an ordinary day.
+ */
+export function doneMood(what: { prs: number; levelUp: boolean; milestone: boolean; comeback: boolean; deload: boolean }): DoneMood {
+  if (what.prs > 0 || what.levelUp || what.milestone) return "cheer";
+  if (what.comeback) return "curious";
+  if (what.deload) return "sleepy";
+  return "happy";
+}
+
+/** What signing in says once the first sync is back: the workouts it brought to this device, or that they're now kept. */
+export function signedInLine(before: number, after: number): string {
+  const back = after - before;
+  return back > 0 ? t("account.in.back", { count: back }) : t("account.in.safe");
 }

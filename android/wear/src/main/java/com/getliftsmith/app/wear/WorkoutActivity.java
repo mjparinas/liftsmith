@@ -168,6 +168,7 @@ public class WorkoutActivity extends ComponentActivity implements WatchHub.Liste
         celebrateTitle = findViewById(R.id.celebrate_title);
         celebrateLine1 = findViewById(R.id.celebrate_line1);
         celebrateLine2 = findViewById(R.id.celebrate_line2);
+        // Kotlin top-level factory (AmbientLifecycleObserverKt): the type is an interface, not a constructible class.
         AmbientLifecycleObserver ambientObserver = AmbientLifecycleObserverKt.AmbientLifecycleObserver(
             this,
             new AmbientLifecycleObserver.AmbientLifecycleCallback() {

@@ -298,6 +298,7 @@ export function Today() {
       {!active && <ThirtyTodayCards />}
       {!active && <StretchLibraryCard />}
       {profile.quotes !== false && <DailyQuote now={now} />}
+      {!active && <SeasonalTeaser />}
       {!active && <SaveNudge />}
       {!active && <TodayGame />}
     </>
@@ -471,9 +472,6 @@ export function Today() {
         )}
       </div>
 
-      {/* Seasonal teaser spans the page above the columns so it doesn't shove only the left column's first card
-          down on the desktop (devices e2e, Twelve days of lifting teaser window). */}
-      {!active && <SeasonalTeaser />}
       {/* Today in two columns on the desktop (layout.ts), one on phones (Melvin, 2026-11-26). The left column is the
           day itself: a note from the coach (Melvin, 2026-11-25: "it's at the top of their Today"), then the call, then
           the plan (or the finished workout). The right column, the coach's and program cards and then the quote,

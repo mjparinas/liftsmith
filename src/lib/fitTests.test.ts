@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { DAY, nextId, NOW } from "@/test/factories";
 
-import { cleanResult, fitLine, nextGoal, reference, resultsOf, summarize, verdict } from "./fitTests";
+import { cleanResult, fitLine, fitOutcome, nextGoal, reference, resultsOf, summarize, verdict } from "./fitTests";
 import type { FitTestEvent } from "./types";
 
 // Fitness tests (Melvin asked, 2026-11-11; docs/decisions/fitness-tests.md).
@@ -96,6 +96,15 @@ describe("cleanResult", () => {
     expect(cleanResult("balance", 46)).toBeNull();
     expect(cleanResult("chair", 0)).toBe(0);
     expect(cleanResult("chair", Number.NaN)).toBeNull();
+  });
+});
+
+describe("fitOutcome", () => {
+  it("calls out the first result, a new best, or an ordinary save", () => {
+    expect(fitOutcome(null, 40)).toEqual({ kind: "first" });
+    expect(fitOutcome(40, 45)).toEqual({ kind: "best", prev: 40 });
+    expect(fitOutcome(45, 40)).toEqual({ kind: "saved", best: 45 });
+    expect(fitOutcome(45, 45)).toEqual({ kind: "saved", best: 45 });
   });
 });
 

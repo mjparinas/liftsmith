@@ -46,17 +46,27 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.56.1",
+    version: "0.57.1",
+    day: "2026-12-10",
+    headline:
+      "Milestones get their moment: first workout, count and plate clubs, finished blocks, and saves that say so, and on Android a personal best no longer turns the screen white",
+    changes: [
+      { id: "milestones", kind: "new", icon: "flag" },
+      { id: "savedSays", kind: "better", icon: "check" },
+      { id: "prCrash", kind: "fixed", icon: "trophy" },
+    ],
+  },
+  {
+    version: "0.56.0",
     day: "2026-12-09",
     headline:
-      "Celebration buzzes that feel like the moment, home-screen quick actions and Spotlight search on iPhone, widgets that follow light and dark, a cleaner Android splash with predictive back, and on Android a personal best no longer turns the screen white",
+      "Celebration buzzes that feel like the moment, home-screen quick actions and Spotlight search on iPhone, widgets that follow light and dark, and a cleaner Android splash with predictive back",
     changes: [
       { id: "richHaptics", kind: "better", icon: "sparkle", gate: "native" },
       { id: "systemSearch", kind: "new", icon: "search", gate: "native" },
       { id: "widgetPolish", kind: "better", icon: "layers", gate: "native" },
       { id: "iosQuickActions", kind: "new", icon: "bolt", gate: "native" },
       { id: "androidSplashBack", kind: "better", icon: "phone", gate: "native" },
-      { id: "prCrash", kind: "fixed", icon: "trophy" },
     ],
   },
   {
