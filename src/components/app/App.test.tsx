@@ -786,17 +786,18 @@ describe("Labs", () => {
     localStorage.removeItem("liftsmith.flags.local");
   });
 
-  /** Puts back-squat first so camera/motion Count reps has a countable lift (adaptive plans often start elsewhere). */
+  /** Puts back-squat first so camera/motion Count reps has a countable lift (adaptive plans often start on a dip). */
   async function startSquat(user: ReturnType<typeof userEvent.setup>) {
     showAll();
     await user.click(screen.getByRole("button", { name: "Today" }));
     const p = useApp.getState().preview!;
-    // 55 kg: countable, and not a plate-club mark (60 is one plate a side), so the PR banner stays "New personal record".
+    // Under one plate a side so a later "half weight then log" PR still says "New personal record", not a plate club.
     const squat = {
       ...p.items[0]!,
       exerciseId: "back-squat",
       warmup: undefined,
-      target: { ...p.items[0]!.target, weight: 55, reps: 5 },
+      setTargets: undefined,
+      target: { ...p.items[0]!.target, weight: 40, reps: 5 },
     };
     act(() =>
       useApp.getState().setPlan({
