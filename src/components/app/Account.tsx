@@ -24,13 +24,15 @@ import {
 } from "@/lib/auth";
 import { backupJson, saveFile, stamp } from "@/lib/exportData";
 import { currentLang, currentTag, relative, subscribeLang, t } from "@/lib/i18n";
-import { haptic, oops } from "@/lib/juice";
+import { haptic, oops, sound } from "@/lib/juice";
+import { signedInLine } from "@/lib/moments";
 import { listPhotos, photosForBackup } from "@/lib/photos";
 import { signOutDevice } from "@/lib/signOutDevice";
 import { SITE_URL } from "@/lib/site";
 import { useApp } from "@/lib/store";
 import { syncNow } from "@/lib/sync";
 import { readSync } from "@/lib/syncOutbox";
+import { toast } from "@/lib/toast";
 import { useNow } from "@/lib/useNow";
 import { readEnded, restartApp } from "@/lib/wipe";
 
@@ -229,10 +231,20 @@ function SignedOut() {
   const busy = useAccount((s) => s.busy);
   const [email, setEmail] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Signing in says what it did once the first sync is back: the workouts it brought to this device, or that this
+  // device's workouts are now kept in the account. (Signing in over another account's data wipes and reloads first.)
   const done = (m: Method) => () => {
     haptic("success");
     track("feature", { name: "account_signin", detail: m });
-    void syncNow();
+    const before = useApp.getState().stats.sessions.length;
+    void syncNow().then(() => {
+      // Nothing to say when the sync didn't get through (the account card shows that) or the session ended.
+      const acc = useAccount.getState();
+      if (!acc.account || acc.error) return;
+      const after = useApp.getState().stats.sessions.length;
+      if (after > before) sound.done();
+      toast(signedInLine(before, after), { ms: 4500 });
+    });
   };
   const run = (m: Method, fn: () => Promise<unknown>) => async () => {
     setError(null);

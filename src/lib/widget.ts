@@ -53,6 +53,13 @@ export interface WatchPart {
   mins: string;
   /** Empty before readiness means anything (no signals yet), on rest days, programs and during a workout. */
   ready: string;
+  /**
+   * The weekly goal for a watch face (2026-12-05): "2 of 4 this week", and the two numbers as text (every field the
+   * phones pass on is a string), for the Wear OS goal complication and the Apple Watch gauge.
+   */
+  wk?: string;
+  wd?: string;
+  wg?: string;
 }
 
 // ---------- This week and Recovery widgets (Melvin chose both, 2026-11-15)
@@ -209,7 +216,17 @@ function noteLine(notes: readonly Insight[]): string {
 }
 
 /** Everything the widget shows, built from the same data as Today. Pure, so it's tested without a phone. */
-export function widgetSnapshot({ plan, readiness, active, streak, goal, notes, now }: WidgetInput): WidgetSnapshot {
+export function widgetSnapshot(input: WidgetInput): WidgetSnapshot {
+  const snap = todaySnapshot(input);
+  const n = { done: Math.max(0, input.streak.thisWeek), goal: Math.max(1, input.goal) };
+  // The weekly goal rides with today's call to the watches, whatever kind of day it is.
+  return {
+    ...snap,
+    watch: { call: snap.title, mins: "", ready: "", ...snap.watch, wk: t("wdg.weekTitle", n), wd: String(n.done), wg: String(n.goal) },
+  };
+}
+
+function todaySnapshot({ plan, readiness, active, streak, goal, notes, now }: WidgetInput): WidgetSnapshot {
   const base = {
     v: 1 as const,
     day: dayKey(now),

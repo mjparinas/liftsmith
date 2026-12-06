@@ -1310,6 +1310,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Lifetime does not include Coach or Coach Plus. Those stay monthly or yearly subscriptions.",
   },
+  "native-phone-polish": {
+    title: "Your phone, a little more yours",
+    intro: "A few native touches that make Liftsmith feel at home on Android and iPhone.",
+    points: [
+      "Personal bests, level-ups, finishing a workout and opening a crate each have their own celebration buzz on your phone.",
+      "On iPhone, Spotlight finds your routines and recent exercises; on Android they sit on the app icon’s long-press menu.",
+      "Home-screen widgets follow light and dark, and the Quick Settings tile shows Start workout or Log set.",
+      "Long-press the iPhone icon for Start workout, Log set and +30 s — the same shortcuts Android already had.",
+    ],
+    dyk: "Android’s splash is the navy mark, and a back swipe from Today peeks at your home screen.",
+  },
   "ai-assistant": {
     title: "Ask your AI assistant about your training",
     intro:
@@ -1333,5 +1344,29 @@ export const emails: Record<string, Words> = {
       "The same Log set and +30 s buttons still work with the app closed, and the rest countdown stays on the lock screen as before.",
     ],
     dyk: "Heart-rate-only updates to the Live Activity are paced so iOS does not drop the rest of the workout state.",
+  },
+  "watch-celebrate": {
+    title: "Personal bests and Workout done on your wrist",
+    intro: "Your Wear OS, Apple Watch and Garmin apps now celebrate the lifts that matter — without asking for an extra tap during a set.",
+    points: [
+      "Log a new personal best and your watch flashes it for a few seconds with a buzz on the wrist, then rest continues as usual.",
+      "When you end a workout, Workout done sums up sets, minutes and how many bests you hit before the watch goes back to idle.",
+      "On Wear OS an ongoing activity on the watch face shows the set or rest countdown, and a complication can show weekly goal progress.",
+      "Apple Watch adds Double Tap for Log set or +30 s when it fits, Always On keeps the set readable wrist-down, and strings follow your language.",
+      "Garmin shows the same moments; your phone still saves the workout, so nothing is duplicated to Garmin Connect.",
+    ],
+    dyk: "A gym-arrival buzz on the watch was considered and declined — celebration stays on the lifts you logged.",
+  },
+  milestones: {
+    title: "Milestones get their moment",
+    intro:
+      "The big marks in your training are named when they happen: first workout, plate clubs, finished blocks, and more — with what comes next.",
+    points: [
+      "Your first finished workout and workouts 10, 25, 50 and on take the headline at the end of the session.",
+      "A new number of plates a side, or a lift of your own body weight, is named in the banner as you log the set and again on Done.",
+      "Finishing a deload week, a hard block or a program gets a card that says what comes next.",
+      "Lean mode keeps those cards and only stills the motion. A weigh-in, a fitness-test best and signing in now say what happened too.",
+    ],
+    dyk: "Plate and body-weight milestones show even with Keep it simple on: they say what you lifted, not game chrome.",
   },
 };

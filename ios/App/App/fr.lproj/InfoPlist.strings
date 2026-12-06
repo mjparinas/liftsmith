@@ -8,3 +8,11 @@
 "NSCalendarsUsageDescription" = "Liftsmith ajoute vos jours d’entraînement à votre calendrier et, si vous l’activez, regarde quand vous êtes occupé pour proposer une séance qui tient dans votre emploi du temps. Il ne regarde que les horaires, jamais le contenu de vos événements.";
 "NSMicrophoneUsageDescription" = "Si vous activez la saisie des séries à la voix dans Labs, Liftsmith écoute quand vous touchez le micro pour que vous disiez une série, comme « 100 pour 8 ». La parole est reconnue sur cet iPhone et n'est jamais enregistrée ni envoyée.";
 "NSSpeechRecognitionUsageDescription" = "Liftsmith transforme ce que vous dites en série enregistrée, sur cet iPhone. Votre voix n'est jamais enregistrée ni envoyée.";
+
+/* Home-screen quick actions (UIApplicationShortcutItems in Info.plist). */
+"Start workout" = "Commencer la séance";
+"Start today's workout" = "Commencer la séance du jour";
+"Log set" = "Enregistrer la série";
+"Log the current set as planned" = "Enregistrer la série en cours comme prévu";
+"+30 s rest" = "+30 s de repos";
+"Add 30 seconds to the rest timer" = "Ajouter 30 secondes au minuteur de repos";

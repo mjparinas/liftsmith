@@ -244,3 +244,12 @@ export function fitLine(test: FitTest, value: number, ref: Pick<FitReference, "l
   const frac = (n: number) => Math.min(1, Math.max(0, n / max));
   return { max, low: frac(ref.low), high: frac(ref.high), at: frac(value) };
 }
+
+/** What saving a result was: the first one, a new personal best (with the best it beat), or an ordinary save. */
+export type FitOutcome = { kind: "first" } | { kind: "best"; prev: number } | { kind: "saved"; best: number };
+
+/** Every test is "more is better" (seconds held, stands done), so a best is any result above the best before it. */
+export function fitOutcome(prevBest: number | null, value: number): FitOutcome {
+  if (prevBest === null) return { kind: "first" };
+  return value > prevBest ? { kind: "best", prev: prevBest } : { kind: "saved", best: prevBest };
+}

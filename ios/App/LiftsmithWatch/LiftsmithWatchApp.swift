@@ -44,6 +44,7 @@ struct WorkoutView: View {
     @State private var pendingAdjust: Task<Void, Never>?
     /// Finish on a phone-free run takes a second tap within three seconds, unless every set is logged.
     @State private var finishArmed: Date?
+    @Environment(\.isLuminanceReduced) private var ambient
 
     /// A phone-free workout finished here and still on its way to the phone.
     @ViewBuilder
@@ -55,54 +56,75 @@ struct WorkoutView: View {
     }
 
     var body: some View {
-        TimelineView(.periodic(from: .now, by: 1)) { context in
-            if let s = model.current {
-                running(s, now: context.date)
-            } else if let c = model.carried {
-                // Today's plan is on the watch too, so it can run here with the phone away (watch-apps.md "Phone-free workouts").
-                ScrollView {
-                    VStack(spacing: 4) {
+        TimelineView(.periodic(from: .now, by: ambient ? 5 : 1)) { context in
+            ZStack {
+                if let s = model.current {
+                    running(s, now: context.date)
+                } else {
+                    idle(now: context.date)
+                }
+                if let moment = model.overlay(at: context.date) {
+                    momentOverlay(moment)
+                }
+            }
+        }
+        .tint(Color.brand)
+    }
+
+    /// Today's call with Start on watch when the plan is here, or on the phone otherwise.
+    @ViewBuilder
+    private func idle(now: Date) -> some View {
+        let carried = model.carried
+        let today: WatchToday? = {
+            guard let t = model.today, t.current(at: now), !t.active else { return nil }
+            return t
+        }()
+        ScrollView {
+            VStack(spacing: 4) {
+                if let t = today {
+                    Text(t.title).font(.headline).multilineTextAlignment(.center)
+                    if !t.wk.isEmpty {
+                        Text(t.wk).font(.caption2).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                    }
+                    if !t.ready.isEmpty {
+                        Text(t.ready).font(.footnote.bold()).foregroundStyle(ambient ? Color.brand.opacity(0.65) : Color.brand)
+                    }
+                    if !t.why.isEmpty {
+                        Text(t.why).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                    }
+                } else if carried == nil {
+                    Text("No workout running").font(.headline).multilineTextAlignment(.center)
+                }
+                if let c = carried {
+                    if today == nil {
                         Text(c.title).font(.headline).multilineTextAlignment(.center)
                         if !c.why.isEmpty {
                             Text(c.why).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
                         }
-                        Button("Start on watch") { model.startLocal() }
-                            .buttonStyle(.borderedProminent)
-                            .padding(.top, 4)
-                        Text("Start one on your phone and it shows here.")
-                            .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center).padding(.top, 4)
-                        waitingNote
                     }
-                    .padding(.horizontal)
+                    Button("Start on watch") { model.startLocal() }
+                        .buttonStyle(.borderedProminent)
+                        .padding(.top, 4)
                 }
-            } else if let t = model.today, t.current(at: context.date), !t.active {
-                // Today's call from the phone (the complication's), so the lifter knows what's waiting.
-                ScrollView {
-                    VStack(spacing: 4) {
-                        Text(t.title).font(.headline).multilineTextAlignment(.center)
-                        if !t.ready.isEmpty {
-                            Text(t.ready).font(.footnote.bold()).foregroundStyle(Color.brand)
-                        }
-                        if !t.why.isEmpty {
-                            Text(t.why).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
-                        }
-                        Text("Start one on your phone and it shows here.")
-                            .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center).padding(.top, 4)
-                        waitingNote
-                    }
-                    .padding(.horizontal)
-                }
-            } else {
-                VStack(spacing: 6) {
-                    Text("No workout running").font(.headline).multilineTextAlignment(.center)
-                    Text("Start one on your phone and it shows here.")
-                        .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
-                    waitingNote
-                }
-                .padding()
+                Text("Start one on your phone and it shows here.")
+                    .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center).padding(.top, 4)
+                waitingNote
+            }
+            .padding(.horizontal)
+        }
+    }
+
+    /// A personal best or "Workout done" from the phone (watchCelebrate.ts).
+    private func momentOverlay(_ moment: WatchMoment) -> some View {
+        VStack(spacing: 6) {
+            Text(moment.title).font(.headline.bold()).foregroundStyle(Color.brand).multilineTextAlignment(.center)
+            ForEach(moment.lines.indices, id: \.self) { i in
+                Text(moment.lines[i]).font(i == 0 ? .body.bold() : .footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
             }
         }
-        .tint(Color.brand)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .padding()
+        .background(Color.black.opacity(0.92))
     }
 
     @ViewBuilder
@@ -159,9 +181,7 @@ struct WorkoutView: View {
                         .padding(.top, 4)
                 }
                 if model.run?.finishedAll != true {
-                    Button("Log set") { logSet(s, now: now) }
-                        .buttonStyle(.borderedProminent)
-                        .padding(.top, 4)
+                    logSetButton(s, now: now)
                 }
                 if resting {
                     Button("+30 s") { model.send("add30") }
@@ -194,16 +214,25 @@ struct WorkoutView: View {
                             finishArmed = Date()
                         }
                     }
-                    if r.finishedAll {
-                        finish.buttonStyle(.borderedProminent).padding(.top, 4)
-                    } else {
-                        finish.padding(.top, 4)
-                    }
+                    finish.buttonStyle(.borderedProminent).padding(.top, 4)
                     Text("Phone-free: kept on the watch").font(.caption2).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 }
             }
         }
         .onChange(of: model.current?.ask?.ex) { _, ex in if ex == nil { answered = nil } }
+        .opacity(ambient ? 0.72 : 1)
+    }
+
+    @ViewBuilder
+    private func logSetButton(_ s: WatchState, now: Date) -> some View {
+        let button = Button("Log set") { logSet(s, now: now) }
+            .buttonStyle(.borderedProminent)
+            .padding(.top, 4)
+        if #available(watchOS 11.0, *) {
+            button.handGestureShortcut(.primaryAction)
+        } else {
+            button
+        }
     }
 
     // MARK: Adjust the set

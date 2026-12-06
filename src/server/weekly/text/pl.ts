@@ -1292,6 +1292,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Dożywotni nie obejmuje Coach ani Coach Plus. Te zostają subskrypcjami miesięcznymi lub rocznymi.",
   },
+  "native-phone-polish": {
+    title: "Twój telefon, trochę bardziej Twój",
+    intro: "Kilka natywnych detali, dzięki którym Liftsmith czuje się jak u siebie na Androidzie i iPhonie.",
+    points: [
+      "Rekordy, awanse poziomu, koniec treningu i otwarcie skrzynki mają każde własną wibrację świętowania.",
+      "Na iPhonie Spotlight znajduje rutyny i ostatnie ćwiczenia; na Androidzie są w menu długiego naciśnięcia.",
+      "Widżety idą za jasnym i ciemnym trybem, a kafelek Szybkich ustawień pokazuje Rozpocznij trening lub Zapisz serię.",
+      "Przytrzymaj ikonę iPhone’a, by dostać Rozpocznij, Zapisz serię i +30 s — te same skróty co na Androidzie.",
+    ],
+    dyk: "Splash Androida to znak na granacie, a przeciągnięcie wstecz z Dziś pokazuje podgląd ekranu głównego.",
+  },
   "ai-assistant": {
     title: "Pytaj swojego asystenta AI o trening",
     intro: "Połącz własnego asystenta AI z kontem Liftsmith, a odpowie na pytania o twoje treningi tymi samymi liczbami co aplikacja.",
@@ -1314,5 +1325,30 @@ export const emails: Record<string, Words> = {
       "Te same przyciski Zapisz serię i +30 s nadal działają przy zamkniętej aplikacji, a odliczanie przerwy zostaje na ekranie blokady.",
     ],
     dyk: "Aktualizacje tylko tętna Live Activity są rozłożone w czasie, żeby iOS nie odrzucał reszty stanu treningu.",
+  },
+  "watch-celebrate": {
+    title: "Rekordy osobiste i Trening zakończony na nadgarstku",
+    intro:
+      "Twoje aplikacje na Wear OS, Apple Watch i Garmin świętują teraz ciężary, które się liczą — bez dodatkowego stuknięcia w trakcie serii.",
+    points: [
+      "Zapisz nowy rekord osobisty, a zegarek miga go kilka sekund z wibracją na nadgarstku, potem przerwa toczy się jak zwykle.",
+      "Po zakończeniu Trening zakończony podsumowuje serie, minuty i rekordy, zanim zegarek wróci do spoczynku.",
+      "Na Wear OS trwająca aktywność na tarczy pokazuje serię lub odliczanie przerwy, a komplikacja może pokazać cel tygodniowy.",
+      "Apple Watch dodaje Podwójne stuknięcie, aby zapisać serię lub +30 s, Zawsze włączony zostawia serię czytelną z opuszczonym nadgarstkiem, a teksty są w twoim języku.",
+      "Garmin pokazuje te same chwile; telefon dalej zapisuje trening, więc nic nie trafia podwójnie do Garmin Connect.",
+    ],
+    dyk: "Wibracja po przybyciu na siłownię była rozważana i odrzucona — świętowanie zostaje przy seriach, które zapisujesz.",
+  },
+  milestones: {
+    title: "Kamienie milowe mają swoją chwilę",
+    intro:
+      "Wielkie znaki w twoim treningu są nazywane, gdy się zdarzą: pierwszy trening, kluby talerzy, skończone bloki i więcej — z tym, co dalej.",
+    points: [
+      "Twój pierwszy ukończony trening oraz treningi 10, 25, 50 i kolejne biorą nagłówek na koniec sesji.",
+      "Jeden talerz więcej na stronę albo ciężar równy masie twojego ciała jest nazwany na banerze przy zapisie serii i znowu na Gotowe.",
+      "Ukończenie tygodnia deloadu, twardego bloku lub programu daje kartę, która mówi, co dalej.",
+      "Tryb oszczędny zostawia te karty i wyłącza tylko ruch. Ważenie, rekord testu sprawności i logowanie też mówią, co się stało.",
+    ],
+    dyk: "Kamienie milowe talerzy i masy ciała widać także przy „Uprość”: mówią, co podniosłeś, a nie ozdoby gry.",
   },
 };

@@ -230,13 +230,13 @@ final class GarminLink {
         });
     }
 
-    /** The workout ended. */
-    static void stop(Context ctx) {
+    /** The workout ended, with "Workout done" and its summary for the watch when there is one (WatchMessages.moment). */
+    static void stop(Context ctx, JSONObject done) {
         launchedFor = null;
         last = null;
         if (ciq == null) return;
         start(ctx, () -> {
-            if (ready) send(GarminMessages.end());
+            if (ready) send(GarminMessages.end(done));
         });
     }
 

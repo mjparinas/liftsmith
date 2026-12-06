@@ -1,9 +1,12 @@
+import { watchDone } from "@/components/app/workout/watchCelebrate";
+
 import { queueStrava, stravaWorkout } from "./connections";
 import { saveWorkout } from "./health";
 import { cardioActivity } from "./partExtras";
 import { sessionSummary } from "./sessionDone";
-import { finishSession, holdStop } from "./sessionNotify";
+import { finishSession, holdStop, stopSession, type WatchMoment } from "./sessionNotify";
 import { useApp } from "./store";
+import type { AppEvent } from "./types";
 
 /**
  * Ends the workout in progress and saves it everywhere it goes: Health Connect or Apple Health (with its parts as
@@ -38,9 +41,25 @@ export function endWorkout(opts: { skip?: boolean } = {}): boolean {
     });
     queueStrava(ev.sessionId);
     const { stats } = useApp.getState();
-    void finishSession(sessionSummary(stats, ev.sessionId, profile.unit));
+    const done = doneMoment(events, stats.prs, ev.sessionId, active.startedAt, ev.at);
+    // Lock-screen "Workout done" (summary) and the watches' celebration (done) go out together.
+    void finishSession({ summary: sessionSummary(stats, ev.sessionId, profile.unit), done });
     return true;
   }
-  void finishSession();
+  void stopSession();
   return true;
+}
+
+/** The watches' "Workout done" summary (workout/watchCelebrate.ts), with the same PR count the Done screen shows. */
+function doneMoment(
+  events: readonly AppEvent[],
+  prs: readonly { at: number }[],
+  sessionId: string,
+  start: number,
+  end: number,
+): WatchMoment | undefined {
+  const sets = events.filter((e) => e.type === "set" && e.sessionId === sessionId).length;
+  if (!sets) return undefined;
+  const first = events.reduce((at, e) => (e.type === "set" && e.sessionId === sessionId && e.at < at ? e.at : at), end);
+  return watchDone(sessionId, sets, start, end, prs.filter((p) => p.at >= first).length);
 }

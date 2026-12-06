@@ -1298,6 +1298,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Lebenslang enthält weder Coach noch Coach Plus. Die bleiben Monats- oder Jahresabos.",
   },
+  "native-phone-polish": {
+    title: "Dein Telefon, ein Stück mehr deins",
+    intro: "Ein paar native Details, damit sich Liftsmith auf Android und iPhone zu Hause anfühlt.",
+    points: [
+      "Rekorde, Level-Ups, Trainingsende und das Öffnen einer Kiste haben jeweils ihre eigene Feier-Vibration.",
+      "Auf dem iPhone findet Spotlight deine Routinen und letzten Übungen; auf Android sitzen sie im Langdruck-Menü.",
+      "Widgets folgen Hell und Dunkel, und die Schnelleinstellungen-Kachel zeigt Training starten oder Satz eintragen.",
+      "Langdruck auf dem iPhone-Symbol für Training starten, Satz eintragen und +30 s — wie schon auf Android.",
+    ],
+    dyk: "Androids Splash ist das Markenzeichen auf Marineblau, und Zurück von Heute lässt den Homescreen durchscheinen.",
+  },
   "ai-assistant": {
     title: "Frag deinen KI-Assistenten nach deinem Training",
     intro:
@@ -1321,5 +1332,30 @@ export const emails: Record<string, Words> = {
       "Dieselben Tasten Satz eintragen und +30 s funktionieren weiter bei geschlossener App, und der Pausenzähler bleibt auf dem Sperrbildschirm.",
     ],
     dyk: "Nur-Herzfrequenz-Updates der Live Activity sind getaktet, damit iOS den Rest des Trainingszustands nicht verwirft.",
+  },
+  "watch-celebrate": {
+    title: "Bestleistungen und Training fertig am Handgelenk",
+    intro:
+      "Deine Wear-OS-, Apple-Watch- und Garmin-Apps feiern jetzt die Hebebewegungen, die zählen — ohne einen Extra-Tipp mitten im Satz.",
+    points: [
+      "Trägst du eine neue Bestleistung ein, blinkt sie ein paar Sekunden auf der Uhr mit Vibration am Handgelenk, danach geht die Pause normal weiter.",
+      "Beendest du ein Training, fasst Training fertig Sätze, Minuten und Bestleistungen zusammen, bevor die Uhr wieder ruht.",
+      "Auf Wear OS zeigt eine laufende Aktivität auf dem Zifferblatt den Satz oder die Pausen-Countdown, und eine Komplikation kann dein Wochenziel zeigen.",
+      "Apple Watch bringt Doppeltippen für Satz eintragen oder +30 s, Immer aktiv hält den Satz mit gesenktem Handgelenk lesbar, und die Texte folgen deiner Sprache.",
+      "Garmin zeigt dieselben Momente; dein Handy speichert das Training weiter, also nichts doppelt in Garmin Connect.",
+    ],
+    dyk: "Ein Vibrieren bei Ankunft im Gym wurde erwogen und abgelehnt — die Feier bleibt bei den Sätzen, die du einträgst.",
+  },
+  milestones: {
+    title: "Meilensteine bekommen ihren Moment",
+    intro:
+      "Die großen Marken in deinem Training werden benannt, wenn sie passieren: erstes Training, Scheiben-Clubs, fertige Blöcke und mehr — mit dem, was als Nächstes kommt.",
+    points: [
+      "Dein erstes abgeschlossenes Training und Training 10, 25, 50 und weiter nehmen die Überschrift am Ende der Einheit.",
+      "Eine Scheibe mehr pro Seite oder dein eigenes Körpergewicht auf der Stange wird im Banner beim Loggen und noch einmal unter Fertig genannt.",
+      "Ein abgeschlossener Deload, ein harter Block oder ein Programm bekommt eine Karte, die sagt, was als Nächstes kommt.",
+      "Der schlanke Modus behält diese Karten und nimmt nur die Bewegung heraus. Eine Wiegung, ein Fitnesstest-Bestwert und die Anmeldung sagen auch, was passiert ist.",
+    ],
+    dyk: "Scheiben- und Körpergewichts-Meilensteine bleiben auch bei „Einfach halten“ sichtbar: sie sagen, was du gehoben hast, nicht das Spiel-Chrome.",
   },
 };

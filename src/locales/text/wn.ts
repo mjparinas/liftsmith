@@ -13,12 +13,42 @@ export const en = {
   "wn.c.liveSegBar.title": "Progress by exercise on the lock screen",
   "wn.c.liveSegBar.body":
     "The live workout bar is cut into one segment per exercise on Android 16 and on the iPhone Live Activity, so you can see how far through each lift you are while the phone is locked.",
+  "wn.c.richHaptics.title": "Celebration buzzes with their own feel",
+  "wn.c.richHaptics.body":
+    "A personal best, a level-up, finishing a workout and opening a crate each have their own haptic pattern on your phone. Lean mode and Vibration off still quiet them.",
+  "wn.c.systemSearch.title": "Find your routines from the phone",
+  "wn.c.systemSearch.body":
+    "On iPhone, Spotlight lists your routines and the exercises you did lately and opens the right screen. On Android, the newest ones sit on the app icon’s long-press menu next to Start workout and Log set.",
+  "wn.c.widgetPolish.title": "Widgets that match light and dark",
+  "wn.c.widgetPolish.body":
+    "Home-screen widgets follow your phone’s light or dark mode, the picker shows a real preview, and the Quick Settings tile’s label and icon switch between Start workout and Log set.",
+  "wn.c.iosQuickActions.title": "Quick actions on the iPhone home screen",
+  "wn.c.iosQuickActions.body":
+    "Long-press the Liftsmith icon for Start workout, Log set and +30 s rest — the same shortcuts Android already had.",
+  "wn.c.androidSplashBack.title": "Cleaner splash and predictive back",
+  "wn.c.androidSplashBack.body":
+    "Android opens on the app’s navy splash with the Liftsmith mark, and a back swipe from Today peeks at your home screen the way other apps do.",
   "wn.c.bumperPlates.title": "Bumper plates",
   "wn.c.bumperPlates.body":
     "Turn on Bumper plates for your gym in Gyms and equipment, and the plates on the bar, in the plate graphic and the 3D figure, are all one size in Olympic colours, thicker as they get heavier.",
+  "wn.c.milestones.title": "Milestones get their moment",
+  "wn.c.milestones.body":
+    "Your first workout, workout 10, 25, 50 and on, a new number of plates a side, a lift of your own body weight, a finished deload or block: each is named when it happens and at the end of the workout, with what comes next. Lean mode keeps the cards and only stills the motion.",
+  "wn.c.savedSays.title": "Saves that say so",
+  "wn.c.savedSays.body":
+    "A weigh-in confirms it saved, a fitness test calls out a new best, and signing in says how many workouts it brought back.",
   "wn.c.hrSmooth.title": "Smooth heart rate line",
   "wn.c.hrSmooth.body":
     "The heart rate line beside the 3D figure now glides between readings, so it moves in real time instead of stepping once a second.",
+  "wn.c.watchCelebrate.title": "Celebration on your wrist",
+  "wn.c.watchCelebrate.body":
+    "A new personal best flashes on your Wear OS, Apple Watch or Garmin watch for a few seconds after you log it, with a buzz on the wrist. When you finish, Workout done sums up sets, time and bests before the watch goes back to idle. Nothing extra to tap during a set. Your phone still saves the workout; Garmin does not write a second activity to Garmin Connect.",
+  "wn.c.wearOngoing.title": "Wear OS keeps the workout visible",
+  "wn.c.wearOngoing.body":
+    "While you train, an ongoing activity on the watch face shows the set or rest countdown. Today's complication can show weekly goal progress, and ambient mode keeps the rest or set readable with the screen dimmed.",
+  "wn.c.appleWatchPolish.title": "Apple Watch polish",
+  "wn.c.appleWatchPolish.body":
+    "Double Tap logs a set or adds 30 seconds when it fits, Always On keeps the set readable with your wrist down, and idle and complications use your language. Garmin shows the same celebrate moments with the app name in every language.",
   "wn.c.lifetimePro.title": "Lifetime Pro on the web",
   "wn.c.lifetimePro.body":
     "On the website, buy personal Pro once for the life of the Liftsmith service. Your workouts and a free export stay yours even if Pro ends. Not a Coach plan — cancel any open subscription after you buy so you aren't billed twice.",
@@ -326,12 +356,42 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.liveSegBar.title": "Progreso por ejercicio en la pantalla de bloqueo",
   "wn.c.liveSegBar.body":
     "La barra del entrenamiento en vivo se parte en un tramo por ejercicio en Android 16 y en la Live Activity de iPhone, para ver hasta dónde vas en cada levantamiento con el teléfono bloqueado.",
+  "wn.c.richHaptics.title": "Vibraciones de celebración con su propio tacto",
+  "wn.c.richHaptics.body":
+    "Un récord personal, subir de nivel, terminar un entreno y abrir un cofre tienen cada uno su patrón de vibración en el teléfono. El modo Lean y Vibración apagada siguen silenciándolos.",
+  "wn.c.systemSearch.title": "Encuentra tus rutinas desde el teléfono",
+  "wn.c.systemSearch.body":
+    "En iPhone, Spotlight lista tus rutinas y los ejercicios recientes y abre la pantalla correcta. En Android, los más nuevos están en el menú al mantener el icono, junto a Empezar entreno y Registrar serie.",
+  "wn.c.widgetPolish.title": "Widgets que siguen el modo claro y oscuro",
+  "wn.c.widgetPolish.body":
+    "Los widgets de la pantalla de inicio siguen el modo claro u oscuro del teléfono, el selector muestra una vista previa real y el mosaico de Ajustes rápidos cambia entre Empezar entreno y Registrar serie.",
+  "wn.c.iosQuickActions.title": "Accesos rápidos en la pantalla de inicio de iPhone",
+  "wn.c.iosQuickActions.body":
+    "Mantén pulsado el icono de Liftsmith para Empezar entreno, Registrar serie y +30 s de descanso — los mismos atajos que Android ya tenía.",
+  "wn.c.androidSplashBack.title": "Arranque más limpio y retroceso predictivo",
+  "wn.c.androidSplashBack.body":
+    "Android abre con la pantalla de inicio azul marino de la app y la marca de Liftsmith, y un deslizamiento atrás desde Hoy asoma tu pantalla de inicio como en otras apps.",
   "wn.c.bumperPlates.title": "Discos bumper",
   "wn.c.bumperPlates.body":
     "Activa Discos bumper para tu gimnasio en Gimnasios y equipo, y los discos de la barra, en el dibujo de discos y en la figura 3D, tienen todos el mismo tamaño en colores olímpicos, más gruesos cuanto más pesan.",
+  "wn.c.milestones.title": "Los hitos tienen su momento",
+  "wn.c.milestones.body":
+    "Tu primer entrenamiento, el 10, el 25, el 50 y más, un disco más por lado, un levantamiento de tu propio peso corporal, una descarga o un bloque terminados: cada uno se nombra en el momento y al final del entrenamiento, con lo que viene después. El modo ligero mantiene las tarjetas y solo quita el movimiento.",
+  "wn.c.savedSays.title": "Guardados que avisan",
+  "wn.c.savedSays.body":
+    "Un pesaje confirma que se guardó, un test de forma anuncia una nueva mejor marca, e iniciar sesión dice cuántos entrenamientos recuperó.",
   "wn.c.hrSmooth.title": "Línea de frecuencia cardiaca fluida",
   "wn.c.hrSmooth.body":
     "La línea de frecuencia cardiaca junto a la figura 3D ahora se desliza entre lecturas, así que se mueve en tiempo real en lugar de saltar una vez por segundo.",
+  "wn.c.watchCelebrate.title": "Celebración en la muñeca",
+  "wn.c.watchCelebrate.body":
+    "Un nuevo récord personal aparece unos segundos en tu reloj Wear OS, Apple Watch o Garmin al registrar la serie, con una vibración en la muñeca. Al terminar, Entrenamiento hecho resume series, tiempo y récords antes de que el reloj vuelva al reposo. Nada extra que tocar durante una serie. Tu teléfono sigue guardando el entreno; Garmin no escribe una segunda actividad en Garmin Connect.",
+  "wn.c.wearOngoing.title": "Wear OS mantiene el entreno visible",
+  "wn.c.wearOngoing.body":
+    "Mientras entrenas, una actividad en curso en la esfera muestra la serie o la cuenta atrás del descanso. La complicación de hoy puede mostrar el progreso del objetivo semanal, y el modo ambiente deja el descanso o la serie legibles con la pantalla atenuada.",
+  "wn.c.appleWatchPolish.title": "Mejoras en Apple Watch",
+  "wn.c.appleWatchPolish.body":
+    "Doble toque registra la serie o suma 30 segundos cuando encaja, Siempre activo deja la serie legible con la muñeca abajo, y el reposo y las complicaciones usan tu idioma. Garmin muestra los mismos momentos de celebración con el nombre de la app en cada idioma.",
   "wn.c.lifetimePro.title": "Pro de por vida en la web",
   "wn.c.lifetimePro.body":
     "En la web, compra Pro personal una vez mientras exista el servicio Liftsmith. Tus entrenamientos y una exportación gratis siguen siendo tuyos si Pro termina. No es un plan Coach: cancela cualquier suscripción abierta después de comprar para no pagar dos veces.",
@@ -649,12 +709,42 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.liveSegBar.title": "Progression par exercice sur l’écran de verrouillage",
   "wn.c.liveSegBar.body":
     "La barre de séance en direct est découpée en un segment par exercice sur Android 16 et sur la Live Activity iPhone, pour voir où vous en êtes sur chaque mouvement téléphone verrouillé.",
+  "wn.c.richHaptics.title": "Des vibrations de célébration qui ont leur propre toucher",
+  "wn.c.richHaptics.body":
+    "Un record personnel, un passage de niveau, la fin d’une séance et l’ouverture d’une caisse ont chacun leur motif haptique sur le téléphone. Le mode Lean et Vibrations désactivées les taisent toujours.",
+  "wn.c.systemSearch.title": "Retrouve tes routines depuis le téléphone",
+  "wn.c.systemSearch.body":
+    "Sur iPhone, Spotlight liste tes routines et les exercices récents et ouvre le bon écran. Sur Android, les plus récents sont dans le menu d’appui long sur l’icône, à côté de Commencer la séance et Enregistrer la série.",
+  "wn.c.widgetPolish.title": "Des widgets qui suivent le mode clair et sombre",
+  "wn.c.widgetPolish.body":
+    "Les widgets d’écran d’accueil suivent le mode clair ou sombre du téléphone, le sélecteur montre un vrai aperçu, et la tuile des Réglages rapides passe de Commencer la séance à Enregistrer la série.",
+  "wn.c.iosQuickActions.title": "Actions rapides sur l’écran d’accueil iPhone",
+  "wn.c.iosQuickActions.body":
+    "Appuie longuement sur l’icône Liftsmith pour Commencer la séance, Enregistrer la série et +30 s de repos — les mêmes raccourcis qu’Android avait déjà.",
+  "wn.c.androidSplashBack.title": "Écran de démarrage plus net et retour prédictif",
+  "wn.c.androidSplashBack.body":
+    "Android s’ouvre sur le fond bleu marine de l’app avec la marque Liftsmith, et un balayage retour depuis Aujourd’hui laisse entrevoir l’écran d’accueil comme les autres apps.",
   "wn.c.bumperPlates.title": "Disques bumper",
   "wn.c.bumperPlates.body":
     "Activez Disques bumper pour votre salle dans Salles et matériel : sur la barre, dans le schéma des disques et sur la figure 3D, les disques ont tous la même taille aux couleurs olympiques, plus épais quand ils sont plus lourds.",
+  "wn.c.milestones.title": "Les grandes étapes ont leur moment",
+  "wn.c.milestones.body":
+    "Votre première séance, la 10e, la 25e, la 50e et au-delà, un disque de plus par côté, une barre à votre poids de corps, une décharge ou un bloc terminés : chacun est nommé sur le moment et à la fin de la séance, avec la suite. Le mode épuré garde les cartes et ne coupe que le mouvement.",
+  "wn.c.savedSays.title": "Des enregistrements qui se confirment",
+  "wn.c.savedSays.body":
+    "Une pesée confirme son enregistrement, un test de forme annonce un nouveau record, et la connexion indique combien de séances elle a récupérées.",
   "wn.c.hrSmooth.title": "Courbe de fréquence cardiaque fluide",
   "wn.c.hrSmooth.body":
     "La courbe de fréquence cardiaque à côté de la figure 3D glisse maintenant entre les mesures : elle bouge en temps réel au lieu d’avancer par à-coups chaque seconde.",
+  "wn.c.watchCelebrate.title": "Fête au poignet",
+  "wn.c.watchCelebrate.body":
+    "Un nouveau record personnel s’affiche quelques secondes sur votre montre Wear OS, Apple Watch ou Garmin après la série, avec une vibration au poignet. À la fin, Séance terminée résume séries, durée et records avant que la montre revienne au repos. Rien de plus à toucher pendant une série. Votre téléphone enregistre toujours la séance ; Garmin n’écrit pas une seconde activité dans Garmin Connect.",
+  "wn.c.wearOngoing.title": "Wear OS garde la séance visible",
+  "wn.c.wearOngoing.body":
+    "Pendant l’entraînement, une activité en cours sur le cadran montre la série ou le compte à rebours du repos. La complication du jour peut afficher l’objectif hebdomadaire, et le mode ambiant garde le repos ou la série lisibles avec l’écran atténué.",
+  "wn.c.appleWatchPolish.title": "Peaufinage Apple Watch",
+  "wn.c.appleWatchPolish.body":
+    "Double tap valide la série ou ajoute 30 secondes quand c’est pertinent, Toujours activé garde la série lisible poignet baissé, et le repos et les complications suivent votre langue. Garmin montre les mêmes moments de fête avec le nom de l’app dans chaque langue.",
   "wn.c.lifetimePro.title": "Pro à vie sur le web",
   "wn.c.lifetimePro.body":
     "Sur le site, achetez le Pro personnel une fois pour la durée du service Liftsmith. Vos séances et un export gratuit restent à vous même si Pro s’arrête. Ce n’est pas un forfait Coach — annulez tout abonnement ouvert après l’achat pour ne pas payer deux fois.",
@@ -976,12 +1066,42 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.liveSegBar.title": "Fortschritt je Übung auf dem Sperrbildschirm",
   "wn.c.liveSegBar.body":
     "Der Live-Trainingsbalken ist auf Android 16 und der iPhone-Live-Activity in ein Segment je Übung geteilt, damit du mit gesperrtem Telefon siehst, wie weit du in jeder Übung bist.",
+  "wn.c.richHaptics.title": "Feier-Vibrationen mit eigenem Gefühl",
+  "wn.c.richHaptics.body":
+    "Ein persönlicher Rekord, ein Level-Up, das Ende eines Trainings und das Öffnen einer Kiste haben jeweils ihr eigenes Haptikmuster auf dem Telefon. Lean-Modus und Vibration aus dämpfen sie weiterhin.",
+  "wn.c.systemSearch.title": "Finde deine Routinen vom Telefon aus",
+  "wn.c.systemSearch.body":
+    "Auf dem iPhone listet Spotlight deine Routinen und die Übungen von zuletzt und öffnet den richtigen Screen. Auf Android sitzen die neuesten im Langdruck-Menü des App-Symbols neben Training starten und Satz eintragen.",
+  "wn.c.widgetPolish.title": "Widgets für hell und dunkel",
+  "wn.c.widgetPolish.body":
+    "Homescreen-Widgets folgen dem hellen oder dunklen Modus deines Telefons, die Vorschau im Picker zeigt echten Inhalt, und die Schnelleinstellungen-Kachel wechselt zwischen Training starten und Satz eintragen.",
+  "wn.c.iosQuickActions.title": "Schnellaktionen auf dem iPhone-Homescreen",
+  "wn.c.iosQuickActions.body":
+    "Halte das Liftsmith-Symbol für Training starten, Satz eintragen und +30 s Pause — dieselben Kurzbefehle, die Android schon hatte.",
+  "wn.c.androidSplashBack.title": "Sauberer Start und vorausschauendes Zurück",
+  "wn.c.androidSplashBack.body":
+    "Android öffnet mit dem marineblauen Splash der App und dem Liftsmith-Zeichen, und ein Zurück-Wischen von Heute lässt den Homescreen wie bei anderen Apps durchscheinen.",
   "wn.c.bumperPlates.title": "Bumper Plates",
   "wn.c.bumperPlates.body":
     "Schalte Bumper Plates für dein Studio unter Studios und Ausrüstung ein: Die Scheiben auf der Stange, in der Scheibengrafik und an der 3D-Figur sind dann alle gleich groß in olympischen Farben und werden mit dem Gewicht dicker.",
+  "wn.c.milestones.title": "Meilensteine bekommen ihren Moment",
+  "wn.c.milestones.body":
+    "Dein erstes Training, Training 10, 25, 50 und weiter, eine Scheibe mehr pro Seite, dein eigenes Körpergewicht auf der Stange, ein abgeschlossener Deload oder Block: Jeder wird sofort und am Ende des Trainings benannt, mit dem, was als Nächstes kommt. Der schlanke Modus behält die Karten und nimmt nur die Bewegung heraus.",
+  "wn.c.savedSays.title": "Speichern mit Rückmeldung",
+  "wn.c.savedSays.body":
+    "Eine Wiegung bestätigt das Speichern, ein Fitnesstest meldet einen neuen Bestwert, und die Anmeldung sagt, wie viele Trainings sie zurückgeholt hat.",
   "wn.c.hrSmooth.title": "Flüssige Herzfrequenzlinie",
   "wn.c.hrSmooth.body":
     "Die Herzfrequenzlinie neben der 3D-Figur gleitet jetzt zwischen den Messwerten und bewegt sich in Echtzeit, statt jede Sekunde zu springen.",
+  "wn.c.watchCelebrate.title": "Feier am Handgelenk",
+  "wn.c.watchCelebrate.body":
+    "Ein neuer persönlicher Rekord blinkt ein paar Sekunden auf deiner Wear-OS-, Apple-Watch- oder Garmin-Uhr nach dem Satz, mit Vibration am Handgelenk. Am Ende fasst Training fertig Sätze, Zeit und Rekorde zusammen, bevor die Uhr wieder ruht. Nichts Extra während eines Satzes. Dein Handy speichert das Training weiter; Garmin schreibt keine zweite Aktivität nach Garmin Connect.",
+  "wn.c.wearOngoing.title": "Wear OS hält das Training sichtbar",
+  "wn.c.wearOngoing.body":
+    "Während du trainierst, zeigt eine laufende Aktivität auf dem Zifferblatt den Satz oder die Pausen-Countdown. Die heutige Komplikation kann dein Wochenziel zeigen, und der Umgebungsmodus lässt Pause oder Satz bei gedimmtem Bildschirm lesbar.",
+  "wn.c.appleWatchPolish.title": "Apple-Watch-Feinschliff",
+  "wn.c.appleWatchPolish.body":
+    "Doppeltippen trägt den Satz ein oder addiert 30 Sekunden, Immer aktiv lässt den Satz mit gesenktem Handgelenk lesbar, und Leerlauf sowie Komplikationen nutzen deine Sprache. Garmin zeigt dieselben Feier-Momente mit dem App-Namen in jeder Sprache.",
   "wn.c.lifetimePro.title": "Lebenslanges Pro im Web",
   "wn.c.lifetimePro.body":
     "Auf der Website kaufst du persönliches Pro einmalig für die Laufzeit des Liftsmith-Dienstes. Deine Workouts und ein kostenloser Export bleiben deine, auch wenn Pro endet. Kein Coach-Plan — kündige nach dem Kauf offene Abos, damit du nicht doppelt zahlst.",
@@ -1298,12 +1418,42 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.liveSegBar.title": "Progresso per esercizio sulla schermata di blocco",
   "wn.c.liveSegBar.body":
     "La barra dell’allenamento live è divisa in un segmento per esercizio su Android 16 e sulla Live Activity iPhone, così vedi a che punto sei di ogni alzata a telefono bloccato.",
+  "wn.c.richHaptics.title": "Vibrazioni di festa con un tocco proprio",
+  "wn.c.richHaptics.body":
+    "Un record personale, un level-up, la fine di un allenamento e l’apertura di una cassa hanno ciascuno il proprio schema aptico sul telefono. La modalità Lean e Vibrazione spenta li silenziano ancora.",
+  "wn.c.systemSearch.title": "Trova le tue routine dal telefono",
+  "wn.c.systemSearch.body":
+    "Su iPhone, Spotlight elenca le tue routine e gli esercizi recenti e apre la schermata giusta. Su Android, le più nuove stanno nel menu con pressione prolungata sull’icona, accanto a Inizia allenamento e Registra serie.",
+  "wn.c.widgetPolish.title": "Widget che seguono chiaro e scuro",
+  "wn.c.widgetPolish.body":
+    "I widget della schermata Home seguono la modalità chiara o scura del telefono, il selettore mostra un’anteprima reale e il riquadro Impostazioni rapide passa da Inizia allenamento a Registra serie.",
+  "wn.c.iosQuickActions.title": "Azioni rapide sulla Home di iPhone",
+  "wn.c.iosQuickActions.body":
+    "Tieni premuta l’icona Liftsmith per Inizia allenamento, Registra serie e +30 s di riposo — le stesse scorciatoie che Android aveva già.",
+  "wn.c.androidSplashBack.title": "Avvio più pulito e indietro predittivo",
+  "wn.c.androidSplashBack.body":
+    "Android si apre sullo splash blu navy dell’app con il marchio Liftsmith, e uno swipe indietro da Oggi lascia intravedere la Home come le altre app.",
   "wn.c.bumperPlates.title": "Dischi bumper",
   "wn.c.bumperPlates.body":
     "Attiva Dischi bumper per la tua palestra in Palestre e attrezzatura: sul bilanciere, nel disegno dei dischi e nella figura 3D i dischi hanno tutti la stessa misura nei colori olimpici, più spessi quando pesano di più.",
+  "wn.c.milestones.title": "I traguardi hanno il loro momento",
+  "wn.c.milestones.body":
+    "Il primo allenamento, il 10º, il 25º, il 50º e oltre, un disco in più per lato, un sollevamento pari al tuo peso corporeo, uno scarico o un blocco conclusi: ognuno viene nominato sul momento e a fine allenamento, con quello che viene dopo. La modalità essenziale mantiene le schede e toglie solo il movimento.",
+  "wn.c.savedSays.title": "Salvataggi che si fanno sentire",
+  "wn.c.savedSays.body":
+    "Una pesata conferma il salvataggio, un test di forma annuncia un nuovo record e l’accesso dice quanti allenamenti ha recuperato.",
   "wn.c.hrSmooth.title": "Linea della frequenza cardiaca fluida",
   "wn.c.hrSmooth.body":
     "La linea della frequenza cardiaca accanto alla figura 3D ora scorre tra una lettura e l’altra, quindi si muove in tempo reale invece di avanzare a scatti ogni secondo.",
+  "wn.c.watchCelebrate.title": "Celebrazione al polso",
+  "wn.c.watchCelebrate.body":
+    "Un nuovo record personale appare per qualche secondo sul tuo orologio Wear OS, Apple Watch o Garmin dopo la serie, con una vibrazione al polso. Alla fine, Allenamento fatto riassume serie, tempo e record prima che l’orologio torni inattivo. Niente in più da toccare durante una serie. Il telefono salva comunque l’allenamento; Garmin non scrive una seconda attività in Garmin Connect.",
+  "wn.c.wearOngoing.title": "Wear OS tiene l’allenamento visibile",
+  "wn.c.wearOngoing.body":
+    "Mentre ti alleni, un’attività in corso sul quadrante mostra la serie o il conto alla rovescia del riposo. La complicazione di oggi può mostrare l’obiettivo settimanale e la modalità ambiente tiene riposo o serie leggibili con lo schermo attenuato.",
+  "wn.c.appleWatchPolish.title": "Ritocchi Apple Watch",
+  "wn.c.appleWatchPolish.body":
+    "Doppio tocco registra la serie o aggiunge 30 secondi quando serve, Sempre attivo mantiene la serie leggibile col polso giù, e riposo e complicazioni usano la tua lingua. Garmin mostra gli stessi momenti di festa con il nome dell’app in ogni lingua.",
   "wn.c.lifetimePro.title": "Pro a vita sul web",
   "wn.c.lifetimePro.body":
     "Sul sito, compra il Pro personale una volta per la durata del servizio Liftsmith. I tuoi allenamenti e un’esportazione gratuita restano tuoi anche se Pro finisce. Non è un piano Coach: dopo l’acquisto annulla eventuali abbonamenti aperti per non pagare due volte.",
@@ -1620,12 +1770,42 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.liveSegBar.title": "ロック画面で種目ごとの進み具合",
   "wn.c.liveSegBar.body":
     "ライブワークアウトのバーは、Android 16とiPhoneのライブアクティビティで種目ごとに区切られ、ロック中でも各リフトの進みが見えます。",
+  "wn.c.richHaptics.title": "祝いのバイブが場面ごとに違う感触に",
+  "wn.c.richHaptics.body":
+    "自己ベスト、レベルアップ、ワークアウト完了、クレートを開けるとき、それぞれ独自の触覚パターンがあります。リーンモードとバイブオフではこれまでどおり静かです。",
+  "wn.c.systemSearch.title": "電話からルーティンを探す",
+  "wn.c.systemSearch.body":
+    "iPhoneではSpotlightにルーティンと最近の種目が出て、正しい画面を開きます。Androidではいちばん新しいものがアプリアイコンの長押しメニューに、ワークアウト開始やセット記録の隣に並びます。",
+  "wn.c.widgetPolish.title": "ライト／ダークに合うウィジェット",
+  "wn.c.widgetPolish.body":
+    "ホーム画面のウィジェットが電話のライト／ダークに合わせ、ピッカーに本物のプレビューが出て、クイック設定タイルのラベルとアイコンがワークアウト開始とセット記録で切り替わります。",
+  "wn.c.iosQuickActions.title": "iPhoneホーム画面のクイックアクション",
+  "wn.c.iosQuickActions.body":
+    "Liftsmithアイコンを長押しすると、ワークアウト開始・セット記録・休憩+30秒が出ます。Androidにあったものと同じショートカットです。",
+  "wn.c.androidSplashBack.title": "すっきりしたスプラッシュと予測バック",
+  "wn.c.androidSplashBack.body":
+    "AndroidはアプリのネイビーのスプラッシュとLiftsmithマークで開き、Todayからのバックスワイプで他のアプリと同じようにホーム画面がのぞきます。",
   "wn.c.bumperPlates.title": "バンパープレート",
   "wn.c.bumperPlates.body":
     "ジムと器具でジムのバンパープレートをオンにすると、バー、プレート図、3Dフィギュアのプレートがすべて同じ大きさのオリンピックカラーになり、重いほど厚く表示されます。",
+  "wn.c.milestones.title": "節目をしっかりお祝い",
+  "wn.c.milestones.body":
+    "初めてのワークアウト、10回目、25回目、50回目…、片側のプレートが1枚増えたとき、体重と同じ重さを挙げたとき、ディロードやブロックを終えたとき。その場とワークアウトの最後に、次にすることと合わせてお知らせします。リーンモードでもカードは表示され、動きだけが止まります。",
+  "wn.c.savedSays.title": "保存したことがわかる",
+  "wn.c.savedSays.body":
+    "体重を記録すると保存を確認でき、フィットネステストでは自己ベスト更新をお知らせし、ログインすると復元したワークアウトの件数がわかります。",
   "wn.c.hrSmooth.title": "心拍数のラインがなめらかに",
   "wn.c.hrSmooth.body":
     "3Dフィギュアの横の心拍数ラインが測定値の間をなめらかにつなぐようになり、1秒ごとにカクつかずリアルタイムで動きます。",
+  "wn.c.watchCelebrate.title": "手首でお祝い",
+  "wn.c.watchCelebrate.body":
+    "セットを記録すると、Wear OS・Apple Watch・Garminの腕時計に新しい自己ベストが数秒表示され、手首が振動します。終了時はワークアウト完了がセット数・時間・ベストをまとめてから待機に戻ります。セット中の余計なタップはありません。保存はこれまでどおりスマホが行い、GarminはGarmin Connectに二重の活動を書き込みません。",
+  "wn.c.wearOngoing.title": "Wear OSでワークアウトを常に表示",
+  "wn.c.wearOngoing.body":
+    "トレーニング中、文字盤の進行中アクティビティにセットまたは休憩カウントダウンが出ます。今日のコンプリケーションで週間目標の進捗も表示でき、アンビエントモードでは画面を暗くしても休憩やセットが読めます。",
+  "wn.c.appleWatchPolish.title": "Apple Watchの磨き上げ",
+  "wn.c.appleWatchPolish.body":
+    "ダブルタップでセット記録や+30秒、常時表示で手首を下げてもセットが読め、待機画面とコンプリケーションはあなたの言語になります。Garminも同じお祝い表示を各言語のアプリ名で出します。",
   "wn.c.lifetimePro.title": "ウェブの買い切り Pro",
   "wn.c.lifetimePro.body":
     "ウェブサイトで、Liftsmith のサービス提供期間中の個人向け Pro を一回購入できます。Pro が終わってもワークアウトと無料エクスポートはあなたのものです。Coach プランではありません。二重課金を避けるため、購入後は開いている定期購読を解約してください。",
@@ -1930,12 +2110,42 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.liveSegBar.title": "Progresso por exercício na tela de bloqueio",
   "wn.c.liveSegBar.body":
     "A barra do treino ao vivo é dividida em um segmento por exercício no Android 16 e na Live Activity do iPhone, para ver até onde você está em cada levantamento com o telefone bloqueado.",
+  "wn.c.richHaptics.title": "Vibrações de celebração com o seu próprio toque",
+  "wn.c.richHaptics.body":
+    "Um recorde pessoal, subir de nível, terminar um treino e abrir uma caixa têm cada um o seu padrão háptico no telefone. O modo Lean e Vibração desligada continuam a silenciá-los.",
+  "wn.c.systemSearch.title": "Encontra as tuas rotinas a partir do telefone",
+  "wn.c.systemSearch.body":
+    "No iPhone, o Spotlight lista as tuas rotinas e os exercícios recentes e abre o ecrã certo. No Android, as mais novas ficam no menu de pressão longa do ícone, ao lado de Começar treino e Registrar série.",
+  "wn.c.widgetPolish.title": "Widgets que seguem o claro e o escuro",
+  "wn.c.widgetPolish.body":
+    "Os widgets do ecrã inicial seguem o modo claro ou escuro do telefone, o seletor mostra uma pré-visualização real e o mosaico das Definições rápidas muda entre Começar treino e Registrar série.",
+  "wn.c.iosQuickActions.title": "Ações rápidas no ecrã inicial do iPhone",
+  "wn.c.iosQuickActions.body":
+    "Mantém premido o ícone Liftsmith para Começar treino, Registrar série e +30 s de descanso — os mesmos atalhos que o Android já tinha.",
+  "wn.c.androidSplashBack.title": "Arranque mais limpo e voltar preditivo",
+  "wn.c.androidSplashBack.body":
+    "O Android abre no splash azul-marinho da app com a marca Liftsmith, e um deslize para trás a partir de Hoje deixa ver o ecrã inicial como nas outras apps.",
   "wn.c.bumperPlates.title": "Anilhas bumper",
   "wn.c.bumperPlates.body":
     "Ative Anilhas bumper para a sua academia em Academias e equipamentos: na barra, no desenho das anilhas e na figura 3D, as anilhas ficam todas do mesmo tamanho nas cores olímpicas, mais grossas conforme o peso.",
+  "wn.c.milestones.title": "Os marcos ganham seu momento",
+  "wn.c.milestones.body":
+    "Seu primeiro treino, o 10º, o 25º, o 50º e adiante, uma anilha a mais de cada lado, um levantamento do seu próprio peso corporal, um deload ou bloco concluído: cada um é nomeado na hora e no fim do treino, com o que vem a seguir. O modo enxuto mantém os cartões e só tira o movimento.",
+  "wn.c.savedSays.title": "Salvamentos que avisam",
+  "wn.c.savedSays.body":
+    "Uma pesagem confirma que foi salva, um teste de condicionamento anuncia um novo recorde, e o login diz quantos treinos recuperou.",
   "wn.c.hrSmooth.title": "Linha de frequência cardíaca suave",
   "wn.c.hrSmooth.body":
     "A linha de frequência cardíaca ao lado da figura 3D agora desliza entre as leituras, então se move em tempo real em vez de pular a cada segundo.",
+  "wn.c.watchCelebrate.title": "Celebração no pulso",
+  "wn.c.watchCelebrate.body":
+    "Um novo recorde pessoal aparece por alguns segundos no seu relógio Wear OS, Apple Watch ou Garmin depois da série, com vibração no pulso. Ao terminar, Treino concluído resume séries, tempo e recordes antes de o relógio voltar ao repouso. Nada extra para tocar durante uma série. O telefone continua a guardar o treino; a Garmin não escreve uma segunda atividade no Garmin Connect.",
+  "wn.c.wearOngoing.title": "Wear OS mantém o treino visível",
+  "wn.c.wearOngoing.body":
+    "Enquanto treinas, uma atividade em curso no mostrador mostra a série ou a contagem do descanso. A complicação de hoje pode mostrar o objetivo semanal, e o modo ambiente mantém descanso ou série legíveis com o ecrã escurecido.",
+  "wn.c.appleWatchPolish.title": "Polimento no Apple Watch",
+  "wn.c.appleWatchPolish.body":
+    "Toque duplo regista a série ou soma 30 segundos quando faz sentido, Sempre ligado mantém a série legível com o pulso baixo, e o repouso e as complicações usam o seu idioma. A Garmin mostra os mesmos momentos com o nome da app em cada idioma.",
   "wn.c.lifetimePro.title": "Pro vitalício na web",
   "wn.c.lifetimePro.body":
     "No site, compre o Pro pessoal uma vez enquanto o serviço Liftsmith existir. Seus treinos e uma exportação grátis continuam seus mesmo se o Pro acabar. Não é um plano Coach — cancele qualquer assinatura aberta depois de comprar para não pagar duas vezes.",
@@ -2246,11 +2456,41 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.liveSegBar.title": "잠금 화면에서 운동별 진행",
   "wn.c.liveSegBar.body":
     "라이브 운동 바가 Android 16과 iPhone 라이브 액티비티에서 운동마다 한 구간으로 나뉘어, 잠긴 전화에서도 각 리프트가 어디까지인지 보입니다.",
+  "wn.c.richHaptics.title": "축하 진동이 순간마다 다른 감촉으로",
+  "wn.c.richHaptics.body":
+    "개인 최고, 레벨업, 운동 종료, 상자 열기마다 휴대폰에 고유한 햅틱 패턴이 있습니다. 린 모드와 진동 끄기는 여전히 조용히 둡니다.",
+  "wn.c.systemSearch.title": "휴대폰에서 루틴 찾기",
+  "wn.c.systemSearch.body":
+    "iPhone에서는 Spotlight가 루틴과 최근 운동을 보여 주고 맞는 화면을 엽니다. Android에서는 가장 최근 항목이 앱 아이콘 길게 누르기 메뉴에 운동 시작·세트 기록 옆에 있습니다.",
+  "wn.c.widgetPolish.title": "라이트/다크에 맞춘 위젯",
+  "wn.c.widgetPolish.body":
+    "홈 화면 위젯이 휴대폰의 라이트/다크를 따르고, 선택기에 실제 미리보기가 보이며, 빠른 설정 타일의 라벨과 아이콘이 운동 시작과 세트 기록으로 바뀝니다.",
+  "wn.c.iosQuickActions.title": "iPhone 홈 화면 빠른 동작",
+  "wn.c.iosQuickActions.body":
+    "Liftsmith 아이콘을 길게 누르면 운동 시작, 세트 기록, 휴식 +30초가 나옵니다. Android에 이미 있던 것과 같은 바로가기입니다.",
+  "wn.c.androidSplashBack.title": "더 깔끔한 스플래시와 예측 뒤로가기",
+  "wn.c.androidSplashBack.body":
+    "Android는 앱의 네이비 스플래시와 Liftsmith 마크로 열리고, Today에서 뒤로 스와이프하면 다른 앱처럼 홈 화면이 비칩니다.",
   "wn.c.bumperPlates.title": "범퍼 플레이트",
   "wn.c.bumperPlates.body":
     "헬스장 및 장비에서 범퍼 플레이트를 켜면 바, 원판 그림, 3D 모델의 원판이 모두 같은 크기의 올림픽 색상으로 보이고, 무거울수록 두꺼워져요.",
+  "wn.c.milestones.title": "중요한 순간을 제대로 축하해요",
+  "wn.c.milestones.body":
+    "첫 운동, 10번째·25번째·50번째 운동, 한쪽에 원판이 하나 더 올라간 날, 내 체중만큼 든 날, 디로드나 블록을 마친 날. 그 순간과 운동이 끝났을 때 다음에 할 일과 함께 알려 드려요. 린 모드에서도 카드는 보이고 움직임만 멈춰요.",
+  "wn.c.savedSays.title": "저장되면 알려 줘요",
+  "wn.c.savedSays.body":
+    "체중을 기록하면 저장을 확인해 주고, 체력 테스트는 새 최고 기록을 알려 주며, 로그인하면 불러온 운동 개수를 알려 줘요.",
   "wn.c.hrSmooth.title": "부드러운 심박수 그래프",
   "wn.c.hrSmooth.body": "3D 피규어 옆의 심박수 선이 이제 측정값 사이를 부드럽게 이어 가므로 1초마다 끊기지 않고 실시간으로 움직입니다.",
+  "wn.c.watchCelebrate.title": "손목에서 축하",
+  "wn.c.watchCelebrate.body":
+    "세트를 기록하면 Wear OS, Apple Watch, Garmin 시계에 새 개인 최고가 몇 초 동안 뜨고 손목이 진동합니다. 끝내면 운동 완료가 세트, 시간, 최고 기록을 요약한 뒤 대기 화면으로 돌아갑니다. 세트 중 추가 탭은 없습니다. 저장은 폰이 그대로 하며, Garmin은 Garmin Connect에 활동을 한 번 더 쓰지 않습니다.",
+  "wn.c.wearOngoing.title": "Wear OS에서 운동을 계속 보이게",
+  "wn.c.wearOngoing.body":
+    "운동 중에는 워치 페이스의 진행 중 활동에 세트나 휴식 카운트다운이 표시됩니다. 오늘 컴플리케이션으로 주간 목표 진행도를 볼 수 있고, 주변광 모드에서는 화면을 어둡게 해도 휴식이나 세트를 읽을 수 있습니다.",
+  "wn.c.appleWatchPolish.title": "Apple Watch 다듬기",
+  "wn.c.appleWatchPolish.body":
+    "더블 탭으로 세트 기록이나 +30초, 항상 켜기로 손목을 내려도 세트를 읽을 수 있고, 대기 화면과 컴플리케이션이 사용 언어로 나옵니다. Garmin도 같은 축하 순간을 각 언어의 앱 이름으로 보여 줍니다.",
   "wn.c.lifetimePro.title": "웹에서 평생 Pro",
   "wn.c.lifetimePro.body":
     "웹사이트에서 Liftsmith 서비스 기간 동안의 개인 Pro를 한 번 구매하세요. Pro가 끝나도 운동 기록과 무료 내보내기는 당신의 것입니다. Coach 요금제가 아닙니다. 두 번 결제되지 않도록 구매 후 열려 있는 구독을 취소하세요.",
@@ -2545,12 +2785,41 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.liveSegBar.title": "Postęp ćwiczeń na ekranie blokady",
   "wn.c.liveSegBar.body":
     "Pasek treningu na żywo jest podzielony na jeden segment na ćwiczenie na Androidzie 16 i Live Activity iPhone’a, więc widać, jak daleko jesteś w każdym ruchu przy zablokowanym telefonie.",
+  "wn.c.richHaptics.title": "Wibracje świętowania z własnym charakterem",
+  "wn.c.richHaptics.body":
+    "Rekord życiowy, awans poziomu, koniec treningu i otwarcie skrzynki mają każde własny wzór haptyczny na telefonie. Tryb Lean i wyłączona wibracja nadal je wyciszają.",
+  "wn.c.systemSearch.title": "Znajdź swoje rutyny z telefonu",
+  "wn.c.systemSearch.body":
+    "Na iPhonie Spotlight pokazuje Twoje rutyny i ostatnie ćwiczenia i otwiera właściwy ekran. Na Androidzie najnowsze są w menu długiego naciśnięcia ikony, obok Rozpocznij trening i Zapisz serię.",
+  "wn.c.widgetPolish.title": "Widżety dopasowane do jasnego i ciemnego",
+  "wn.c.widgetPolish.body":
+    "Widżety na ekranie głównym idą za jasnym lub ciemnym trybem telefonu, podgląd w selektorze pokazuje prawdziwą treść, a kafelek Szybkich ustawień przełącza się między Rozpocznij trening a Zapisz serię.",
+  "wn.c.iosQuickActions.title": "Szybkie akcje na ekranie głównym iPhone’a",
+  "wn.c.iosQuickActions.body":
+    "Przytrzymaj ikonę Liftsmith, by dostać Rozpocznij trening, Zapisz serię i +30 s przerwy — te same skróty, które Android już miał.",
+  "wn.c.androidSplashBack.title": "Czystszy start i przewidywany wstecz",
+  "wn.c.androidSplashBack.body":
+    "Android otwiera się na granatowym splashu aplikacji ze znakiem Liftsmith, a przeciągnięcie wstecz z Dziś pokazuje podgląd ekranu głównego jak w innych aplikacjach.",
   "wn.c.bumperPlates.title": "Talerze bumperowe",
   "wn.c.bumperPlates.body":
     "Włącz Talerze bumperowe dla swojej siłowni w Siłownie i sprzęt, a talerze na sztandze, na rysunku i na figurze 3D będą tej samej wielkości w kolorach olimpijskich, grubsze, im więcej ważą.",
+  "wn.c.milestones.title": "Kamienie milowe mają swoją chwilę",
+  "wn.c.milestones.body":
+    "Pierwszy trening, trening 10, 25, 50 i kolejne, jeden talerz więcej na stronę, ciężar równy masie twojego ciała, ukończony deload lub blok: każdy jest nazwany od razu i na koniec treningu, razem z tym, co dalej. Tryb oszczędny zostawia karty i wyłącza tylko ruch.",
+  "wn.c.savedSays.title": "Zapisy, które dają znać",
+  "wn.c.savedSays.body": "Ważenie potwierdza zapis, test sprawności ogłasza nowy rekord, a logowanie mówi, ile treningów przywróciło.",
   "wn.c.hrSmooth.title": "Płynna linia tętna",
   "wn.c.hrSmooth.body":
     "Linia tętna obok figury 3D płynnie przechodzi teraz między odczytami, więc porusza się na żywo zamiast skakać co sekundę.",
+  "wn.c.watchCelebrate.title": "Świętowanie na nadgarstku",
+  "wn.c.watchCelebrate.body":
+    "Nowy rekord osobisty miga kilka sekund na zegarku Wear OS, Apple Watch lub Garmin po zapisaniu serii, z wibracją na nadgarstku. Na koniec Trening zakończony podsumowuje serie, czas i rekordy, zanim zegarek wróci do spoczynku. Bez dodatkowych dotknięć w trakcie serii. Telefon dalej zapisuje trening; Garmin nie tworzy drugiej aktywności w Garmin Connect.",
+  "wn.c.wearOngoing.title": "Wear OS trzyma trening na widoku",
+  "wn.c.wearOngoing.body":
+    "Podczas treningu trwająca aktywność na tarczy pokazuje serię lub odliczanie przerwy. Dzisiejsza komplikacja może pokazać postęp celu tygodniowego, a tryb ambient zostawia przerwę lub serię czytelną przy przyciemnionym ekranie.",
+  "wn.c.appleWatchPolish.title": "Dopracowanie Apple Watch",
+  "wn.c.appleWatchPolish.body":
+    "Podwójne stuknięcie zapisuje serię lub dodaje 30 sekund, Zawsze włączony zostawia serię czytelną z opuszczonym nadgarstkiem, a bezczynność i komplikacje są w twoim języku. Garmin pokazuje te same chwile świętowania z nazwą aplikacji w każdym języku.",
   "wn.c.lifetimePro.title": "Dożywotnie Pro w sieci",
   "wn.c.lifetimePro.body":
     "Na stronie kup osobiste Pro raz na czas działania usługi Liftsmith. Twoje treningi i darmowy eksport zostają twoje, nawet jeśli Pro się skończy. To nie plan Coach — po zakupie anuluj otwarte subskrypcje, żeby nie płacić dwa razy.",
@@ -2860,12 +3129,42 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.liveSegBar.title": "Kilit ekranında harekete göre ilerleme",
   "wn.c.liveSegBar.body":
     "Canlı antrenman çubuğu Android 16 ve iPhone Canlı Etkinlik’te hareket başına bir dilime bölünür; telefon kilitliyken her kaldırmada nerede olduğunuzu görürsünüz.",
+  "wn.c.richHaptics.title": "Kutlama titreşimleri kendine özgü hisle",
+  "wn.c.richHaptics.body":
+    "Kişisel rekor, seviye atlama, antrenmanı bitirme ve kasa açma telefonunda kendi dokunsal desenine sahip. Sade mod ve Titreşim kapalı bunları yine susturur.",
+  "wn.c.systemSearch.title": "Rutinlerini telefondan bul",
+  "wn.c.systemSearch.body":
+    "iPhone’da Spotlight rutinlerini ve son egzersizlerini listeler ve doğru ekranı açar. Android’de en yeniler, uygulama simgesine uzun basınca Antrenmana başla ve Seti kaydet’in yanında durur.",
+  "wn.c.widgetPolish.title": "Açık ve koyu moda uyan widget’lar",
+  "wn.c.widgetPolish.body":
+    "Ana ekran widget’ları telefonunun açık veya koyu modunu izler, seçicide gerçek bir önizleme görünür ve Hızlı Ayarlar kutucuğunun etiketi ile simgesi Antrenmana başla ile Seti kaydet arasında değişir.",
+  "wn.c.iosQuickActions.title": "iPhone ana ekranında hızlı eylemler",
+  "wn.c.iosQuickActions.body":
+    "Liftsmith simgesine uzun basınca Antrenmana başla, Seti kaydet ve +30 sn dinlenme çıkar — Android’de zaten olan kısayolların aynısı.",
+  "wn.c.androidSplashBack.title": "Daha temiz açılış ve öngörülü geri",
+  "wn.c.androidSplashBack.body":
+    "Android, uygulamanın lacivert açılış ekranı ve Liftsmith markasıyla açılır; Bugün’den geri kaydırınca diğer uygulamalar gibi ana ekranın ucu görünür.",
   "wn.c.bumperPlates.title": "Bumper plakalar",
   "wn.c.bumperPlates.body":
     "Salonlar ve ekipman bölümünde salonun için Bumper plakaları aç; çubuktaki, plaka çizimindeki ve 3D figürdeki plakaların hepsi olimpik renklerde aynı boyda olur, ağırlaştıkça kalınlaşır.",
+  "wn.c.milestones.title": "Kilometre taşları hak ettiği anı buluyor",
+  "wn.c.milestones.body":
+    "İlk antrenmanın, 10., 25., 50. antrenman ve sonrası, her yanda bir plaka daha, kendi vücut ağırlığın kadar bir kaldırış, biten bir deload ya da blok: her biri hem o anda hem de antrenmanın sonunda, sırada ne olduğuyla birlikte anılıyor. Yalın mod kartları korur, yalnızca hareketi durdurur.",
+  "wn.c.savedSays.title": "Kaydedildiğini söyleyen kayıtlar",
+  "wn.c.savedSays.body":
+    "Tartı kaydedildiğini onaylar, kondisyon testi yeni en iyini duyurur, giriş yapınca kaç antrenmanın geri geldiği söylenir.",
   "wn.c.hrSmooth.title": "Akıcı nabız çizgisi",
   "wn.c.hrSmooth.body":
     "3D figürün yanındaki nabız çizgisi artık ölçümler arasında akıcı şekilde ilerliyor; her saniye sıçramak yerine gerçek zamanlı hareket ediyor.",
+  "wn.c.watchCelebrate.title": "Bilekte kutlama",
+  "wn.c.watchCelebrate.body":
+    "Seriyi kaydettikten sonra Wear OS, Apple Watch veya Garmin saatinde yeni bir kişisel rekor birkaç saniye yanıp söner ve bilek titrer. Bitince Antrenman bitti setleri, süreyi ve rekorları özetler, saat sonra boşta kalır. Set sırasında ekstra dokunuş yok. Telefon antrenmanı kaydetmeye devam eder; Garmin Garmin Connect’e ikinci bir aktivite yazmaz.",
+  "wn.c.wearOngoing.title": "Wear OS antrenmanı görünür tutar",
+  "wn.c.wearOngoing.body":
+    "Antrenman sırasında kadrandaki devam eden aktivite seti veya dinlenme geri sayımını gösterir. Bugünün komplikasyonu haftalık hedef ilerlemesini gösterebilir; ambient modu ekran karartılmışken de dinlenmeyi veya seti okunur tutar.",
+  "wn.c.appleWatchPolish.title": "Apple Watch cilası",
+  "wn.c.appleWatchPolish.body":
+    "Çift dokunuş seti kaydeder veya uygun olduğunda 30 saniye ekler, Her Zaman Açık bileği aşağıdayken seti okunur tutar; boşta kalma ve komplikasyonlar dilinizdedir. Garmin aynı kutlama anlarını her dilde uygulama adıyla gösterir.",
   "wn.c.lifetimePro.title": "Web’de ömür boyu Pro",
   "wn.c.lifetimePro.body":
     "Sitede kişisel Pro’yu Liftsmith hizmeti sürdükçe bir kez satın alın. Pro bitse de antrenmanlarınız ve ücretsiz dışa aktarma sizin kalır. Coach planı değil — iki kez ödememek için satın aldıktan sonra açık abonelikleri iptal edin.",

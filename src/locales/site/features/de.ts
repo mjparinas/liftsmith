@@ -280,6 +280,10 @@ export const de: FeaturesText = {
       name: "Dein Trainingsjahrestag",
       body: "Jedes Jahr am Tag deines ersten Trainings stellt Heute Tag eins neben heute: Trainings, Sätze, bewegtes Gewicht und die Übung, die am meisten gewachsen ist, mit einer Karte zum Teilen. Sie bleibt eine Woche.",
     },
+    milestones: {
+      name: "Meilensteine bekommen ihren Moment",
+      body: "Dein erstes Training, Training 10, 25, 50 und weiter, eine Scheibe mehr pro Seite, dein eigenes Körpergewicht auf der Stange und ein abgeschlossener Deload, Block oder ein Programm: Jeder wird sofort und am Ende des Trainings benannt, mit dem, was als Nächstes kommt. Der schlanke Modus behält die Karten und nimmt nur die Bewegung heraus.",
+    },
     body: {
       name: "Gewicht, Körperfett und Fotos",
       body: "Trage Gewicht und Körperfett ein oder lass sie über die Gesundheits-App deines Handys von deiner Waage kommen, und behalte Fortschrittsfotos auf deinem Handy.",
@@ -660,8 +664,13 @@ export const de: FeaturesText = {
     },
     "watch-today": {
       name: "Das heutige Training auf deiner Uhr",
-      body: "Eine Kachel und eine Zifferblatt-Komplikation auf Wear OS, eine Komplikation auf der Apple Watch und ein Glance auf Garmin zeigen die heutige Empfehlung, wie lange sie dauert und wie bereit du bist, etwa „Pushen · 45 Min. · Bereitschaft 82“. Auf Wear OS öffnet „Am Handy starten“ es auf deinem Handy.",
+      body: "Eine Kachel und eine Zifferblatt-Komplikation auf Wear OS, eine Komplikation auf der Apple Watch und ein Glance auf Garmin zeigen die heutige Empfehlung, wie lange sie dauert und wie bereit du bist, etwa „Pushen · 45 Min. · Bereitschaft 82“. Auf Wear OS kann eine Ziel-Fortschritts-Komplikation auch dein Wochenziel zeigen. Auf Wear OS öffnet „Am Handy starten“ es auf deinem Handy.",
       note: "Die Apple Watch kann die iPhone-App nicht öffnen, deshalb öffnet ihre Komplikation die Uhr-App.",
+    },
+    "watch-celebrate": {
+      name: "Feiern am Handgelenk",
+      body: "Ein neuer persönlicher Rekord blinkt ein paar Sekunden auf deiner Wear-OS-, Apple-Watch- oder Garmin-Uhr nach dem Satz, mit Vibration am Handgelenk. Am Ende fasst Training fertig Sätze, Zeit und Rekorde zusammen, bevor die Uhr wieder ruht. Nichts Extra während eines Satzes.",
+      note: "Wear OS, Apple Watch und Garmin.",
     },
     "watch-adjust": {
       name: "Satz auf der Uhr ändern und bewerten",
@@ -686,11 +695,11 @@ export const de: FeaturesText = {
     widgets: {
       name: "Widgets für den Startbildschirm",
       body: "Drei Widgets: Heute (die heutige Ansage, dein Wochenziel, eine Coach-Notiz und Starten oder Satz eintragen), Diese Woche (trainierte Tage, deine Serie und was sie hält) und Erholung (welche Muskeln bereit fürs Training sind und wann der Rest so weit ist).",
-      note: "Die Web-App hat stattdessen Kurzbefehle auf ihrem Startbildschirm-Symbol.",
+      note: "Widgets folgen Hell und Dunkel auf Android; die Web-App hat stattdessen Kurzbefehle auf ihrem Homescreen-Symbol.",
     },
     shortcuts: {
       name: "Schnelleinstellungen, Siri und Kurzbefehle",
-      body: "Starte ein Training über eine Kachel in den Schnelleinstellungen auf Android oder über das Kontrollzentrum und Siri auf dem iPhone.",
+      body: "Starte ein Training oder trage einen Satz über die Schnelleinstellungen auf Android, Kontrollzentrum und Siri auf dem iPhone ein — oder per Langdruck auf das Homescreen-Symbol auf beiden. Spotlight auf dem iPhone und das Symbolmenü auf Android finden auch deine Routinen und letzten Übungen.",
     },
     calendar: {
       name: "Kalender",
@@ -902,9 +911,12 @@ export const de: FeaturesText = {
       name: "Fitbit, Garmin Connect, smarte Waagen, Hume Body Pod",
       does: "Alles, was sie in die Gesundheits-App deines Handys schreiben",
     },
-    "wear-os": { name: "Wear-OS-Uhren", does: "Das Training am Handgelenk, Puls, Satz eintragen und +30 s" },
-    "apple-watch": { does: "Das Training am Handgelenk, Puls, Satz eintragen und +30 s" },
-    garmin: { name: "Garmin-Uhren (Connect IQ)", does: "Das Training am Handgelenk mit der Liftsmith-Uhren-App" },
+    "wear-os": {
+      name: "Wear-OS-Uhren",
+      does: "Das Training am Handgelenk, Puls, Satz eintragen und +30 s, Momente bei Bestleistung und Training fertig",
+    },
+    "apple-watch": { does: "Das Training am Handgelenk, Puls, Satz eintragen und +30 s, Momente bei Bestleistung und Training fertig" },
+    garmin: { name: "Garmin-Uhren (Connect IQ)", does: "Das Training am Handgelenk mit der Liftsmith-Uhren-App, inklusive Feier-Momente" },
     "hr-strap": {
       name: "Bluetooth-Brustgurte",
       does: "Live-Puls bei Sätzen und Pausen (jeder Gurt oder jedes Armband, das Standard-Bluetooth-Herzfrequenz teilt)",

@@ -83,6 +83,9 @@ export const en = {
   "ft.live.end": "Time's up",
   "ft.disclaimer":
     "A fitness check for general wellness. It isn't medical advice and can't tell you about any health condition. Stop if anything hurts; if you have concerns about your health, a doctor may be helpful.",
+  "ft.newBest": "New best: {value}, up from {prev}.",
+  "ft.firstSaved": "First result saved: {value}. That’s your number to beat.",
+  "ft.savedOk": "Saved: {value}. Your best is {best}.",
 } as const;
 
 type Key = keyof typeof en;
@@ -169,6 +172,9 @@ export const es: Partial<Record<Key, Message>> = {
   "ft.live.end": "Se acabó el tiempo",
   "ft.disclaimer":
     "Un control de forma física para el bienestar general. No es consejo médico ni puede decirte nada sobre ninguna afección. Para si algo duele; si te preocupa tu salud, puede ser útil consultar a un médico.",
+  "ft.newBest": "Nueva mejor marca: {value}, antes {prev}.",
+  "ft.firstSaved": "Primer resultado guardado: {value}. Esa es tu marca a batir.",
+  "ft.savedOk": "Guardado: {value}. Tu mejor marca es {best}.",
 };
 
 export const fr: Partial<Record<Key, Message>> = {
@@ -252,6 +258,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "ft.live.end": "Temps écoulé",
   "ft.disclaimer":
     "Un contrôle de forme pour le bien-être général. Ce n'est pas un avis médical et il ne dit rien sur un problème de santé. Arrêtez si quelque chose fait mal ; si votre santé vous inquiète, consulter un médecin peut être utile.",
+  "ft.newBest": "Nouveau record : {value}, contre {prev} avant.",
+  "ft.firstSaved": "Premier résultat enregistré : {value}. C’est votre score à battre.",
+  "ft.savedOk": "Enregistré : {value}. Votre record est {best}.",
 };
 
 export const de: Partial<Record<Key, Message>> = {
@@ -336,6 +345,9 @@ export const de: Partial<Record<Key, Message>> = {
   "ft.live.end": "Zeit ist um",
   "ft.disclaimer":
     "Ein Fitness-Check für das allgemeine Wohlbefinden. Er ist kein medizinischer Rat und sagt nichts über Erkrankungen aus. Hör auf, wenn etwas wehtut; bei Sorgen um deine Gesundheit kann ein Arztbesuch hilfreich sein.",
+  "ft.newBest": "Neuer Bestwert: {value}, vorher {prev}.",
+  "ft.firstSaved": "Erstes Ergebnis gespeichert: {value}. Das ist dein Wert zum Schlagen.",
+  "ft.savedOk": "Gespeichert: {value}. Dein Bestwert ist {best}.",
 };
 
 export const it: Partial<Record<Key, Message>> = {
@@ -419,6 +431,9 @@ export const it: Partial<Record<Key, Message>> = {
   "ft.live.end": "Tempo scaduto",
   "ft.disclaimer":
     "Un controllo di forma per il benessere generale. Non è un consiglio medico e non dice nulla su condizioni di salute. Fermati se qualcosa fa male; se hai dubbi sulla tua salute, può essere utile sentire un medico.",
+  "ft.newBest": "Nuovo record: {value}, prima {prev}.",
+  "ft.firstSaved": "Primo risultato salvato: {value}. È il tuo numero da battere.",
+  "ft.savedOk": "Salvato: {value}. Il tuo record è {best}.",
 };
 
 export const ja: Partial<Record<Key, Message>> = {
@@ -498,6 +513,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "ft.live.end": "時間です",
   "ft.disclaimer":
     "一般的な健康管理のための体力チェックです。医学的な助言ではなく、病気について何かを示すものでもありません。痛みがあれば中止してください。健康に不安がある場合は医師に相談すると安心です。",
+  "ft.newBest": "自己ベスト更新：{value}（これまでは{prev}）。",
+  "ft.firstSaved": "最初の結果を保存しました：{value}。これが超えるべき記録です。",
+  "ft.savedOk": "保存しました：{value}。自己ベストは{best}です。",
 };
 
 export const pt: Partial<Record<Key, Message>> = {
@@ -588,6 +606,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "ft.live.end": "Tempo esgotado",
   "ft.disclaimer":
     "Uma checagem de condicionamento para bem-estar geral. Não é orientação médica e não diz nada sobre qualquer condição de saúde. Pare se algo doer; se tiver preocupações com sua saúde, consultar um médico pode ajudar.",
+  "ft.newBest": "Novo recorde: {value}, antes {prev}.",
+  "ft.firstSaved": "Primeiro resultado salvo: {value}. Essa é a sua marca a bater.",
+  "ft.savedOk": "Salvo: {value}. Seu recorde é {best}.",
 };
 
 export const ko: Partial<Record<Key, Message>> = {
@@ -670,6 +691,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "ft.live.end": "시간 종료",
   "ft.disclaimer":
     "일반적인 건강 관리를 위한 체력 점검이에요. 의학적 조언이 아니며 어떤 건강 상태도 알려 줄 수 없어요. 아프면 멈추세요. 건강이 걱정된다면 의사와 상담하는 것이 도움이 될 수 있어요.",
+  "ft.newBest": "새 최고 기록: {value} (이전 {prev}).",
+  "ft.firstSaved": "첫 결과를 저장했어요: {value}. 이제 이 기록을 넘어 보세요.",
+  "ft.savedOk": "저장했어요: {value}. 최고 기록은 {best}예요.",
 };
 
 export const tr: Partial<Record<Key, Message>> = {
@@ -758,6 +782,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "ft.live.end": "Süre doldu",
   "ft.disclaimer":
     "Genel sağlıklı yaşam için bir fitness kontrolü. Tıbbi tavsiye değildir ve herhangi bir sağlık durumu hakkında bilgi veremez. Bir yerin ağrırsa dur; sağlığınla ilgili endişelerin varsa bir doktora danışmak faydalı olabilir.",
+  "ft.newBest": "Yeni en iyi: {value}, önceki {prev}.",
+  "ft.firstSaved": "İlk sonuç kaydedildi: {value}. Geçmen gereken sayı bu.",
+  "ft.savedOk": "Kaydedildi: {value}. En iyin {best}.",
 };
 
 export const pl: Partial<Record<Key, Message>> = {
@@ -851,4 +878,7 @@ export const pl: Partial<Record<Key, Message>> = {
   "ft.live.end": "Koniec czasu",
   "ft.disclaimer":
     "Test sprawności do celów ogólnego dobrego samopoczucia. To nie porada medyczna i nie mówi nic o żadnym stanie zdrowia. Przerwij, jeśli coś boli; jeśli martwisz się o swoje zdrowie, warto porozmawiać z lekarzem.",
+  "ft.newBest": "Nowy rekord: {value}, wcześniej {prev}.",
+  "ft.firstSaved": "Pierwszy wynik zapisany: {value}. To twój wynik do pobicia.",
+  "ft.savedOk": "Zapisano: {value}. Twój rekord to {best}.",
 };

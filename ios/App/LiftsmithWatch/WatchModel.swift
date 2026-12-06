@@ -22,6 +22,11 @@ final class WatchModel: NSObject, ObservableObject {
     @Published private(set) var carryJson: String? = UserDefaults.standard.string(forKey: WatchModel.carryKey)
     /// Phone-free workouts finished here that haven't reached the phone yet.
     @Published private(set) var waiting = 0
+    /// A personal best or "Workout done" from the phone (or a phone-free Finish), while `overlayUntil`.
+    @Published private(set) var overlay: WatchMoment?
+    @Published private(set) var overlayUntil: Date?
+    private static let seenCelebrateKey = "liftsmith.watchCelebrate"
+    private static let seenCelebrateMax = 48
     /// Start timer tapped here on the phone's set `startedKey` at `startedAt` (ms): counted here at once, and the phone
     /// starts the same timer from that moment (docs/decisions/set-timer.md "Started from the watch").
     @Published private var startedKey = ""
@@ -69,6 +74,12 @@ final class WatchModel: NSObject, ObservableObject {
     /// Today's carried plan, when nothing runs and the watch could start it on its own.
     var carried: Carry? { run == nil ? Carry.parse(carryJson, day: Carry.today()) : nil }
 
+    /// The celebration on screen now, if its moment hasn't passed.
+    func overlay(at now: Date) -> WatchMoment? {
+        guard let overlay, let until = overlayUntil, until > now else { return nil }
+        return overlay
+    }
+
     private static func ms(_ d: Date = Date()) -> Double { (d.timeIntervalSince1970 * 1000).rounded() }
 
     private static func loadRun() -> WatchRun? {
@@ -110,6 +121,7 @@ final class WatchModel: NSObject, ObservableObject {
     /// Ends the run here and queues what was logged for the phone, which saves it whenever it's near again.
     func finishLocal() {
         guard let r = run else { return }
+        if let m = r.doneMoment(now: Self.ms()) { beginCelebrate(m, for: WatchMoment.doneSeconds, vibrate: r.carry.vib) }
         if let json = r.result(now: Self.ms()) {
             var list = UserDefaults.standard.stringArray(forKey: Self.pendingKey) ?? []
             list.append(json)
@@ -160,12 +172,19 @@ final class WatchModel: NSObject, ObservableObject {
         WatchToday.save(next == nil ? nil : json)
     }
 
-    fileprivate func apply(_ json: String?, live: Bool = false) {
+    fileprivate func apply(_ json: String?) {
+        apply(json, live: false)
+    }
+
+    fileprivate func apply(_ json: String?, live: Bool) {
         // The phone's times onto this watch's clock, so both count down to the same moment (WatchClock).
-        let parsed = WatchState.parse(json)
+        let parsed = WatchState.parse(json?.isEmpty == false ? json : nil)
         if let p = parsed, let current = state, p.at > 0, p.at < current.at { return }
         if live, let p = parsed { clock.heard(sentAt: p.at, now: Self.ms()) }
         let next = parsed?.shifted(by: clock.offset)
+        if let pr = next?.pr {
+            celebrate(pr, vibrate: next?.vibrate ?? true, seconds: WatchMoment.prSeconds)
+        }
         guard next != state else { return }
         // A run here owns the screen and the workout session; the phone's own workout waits until it's finished.
         if run != nil {
@@ -178,6 +197,45 @@ final class WatchModel: NSObject, ObservableObject {
         scheduleRestTap()
         if next == nil { endWorkout() } else { beginWorkout() }
         motion.set(current?.streamMotion(at: Date()) == true)
+    }
+
+    /// "Workout done" from the phone when the workout ends (WatchLink.stop); "" clears a leftover summary.
+    fileprivate func applyDone(_ json: String?) {
+        if json?.isEmpty != false {
+            overlay = nil
+            overlayUntil = nil
+            return
+        }
+        let now = Self.ms()
+        guard let m = WatchMoment.parse(json), !m.stale(at: now) else { return }
+        celebrate(m, vibrate: true, seconds: WatchMoment.doneSeconds)
+    }
+
+    private func celebrate(_ moment: WatchMoment, vibrate: Bool, seconds: TimeInterval) {
+        guard !seenCelebrate(moment.id) else { return }
+        markCelebrate(moment.id)
+        beginCelebrate(moment, for: seconds, vibrate: vibrate)
+    }
+
+    private func beginCelebrate(_ moment: WatchMoment, for seconds: TimeInterval, vibrate: Bool) {
+        overlay = moment
+        overlayUntil = Date().addingTimeInterval(seconds)
+        guard vibrate else { return }
+        WKInterfaceDevice.current().play(.success)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { WKInterfaceDevice.current().play(.success) }
+    }
+
+    private func seenCelebrate(_ id: String) -> Bool {
+        guard !id.isEmpty else { return true }
+        return (UserDefaults.standard.stringArray(forKey: Self.seenCelebrateKey) ?? []).contains(id)
+    }
+
+    private func markCelebrate(_ id: String) {
+        guard !id.isEmpty else { return }
+        var list = UserDefaults.standard.stringArray(forKey: Self.seenCelebrateKey) ?? []
+        list.append(id)
+        if list.count > Self.seenCelebrateMax { list.removeFirst(list.count - Self.seenCelebrateMax) }
+        UserDefaults.standard.set(list, forKey: Self.seenCelebrateKey)
     }
 
     /// A hold timed here with the phone away logs itself when its countdown runs out, as on the phone.
@@ -338,10 +396,13 @@ final class WatchModel: NSObject, ObservableObject {
 
 extension WatchModel: WCSessionDelegate {
     nonisolated func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {
-        let json = session.receivedApplicationContext["json"] as? String
-        let today = session.receivedApplicationContext["today"] as? String
-        let carry = session.receivedApplicationContext["carry"] as? String
+        let ctx = session.receivedApplicationContext
+        let json = ctx["json"] as? String
+        let done = ctx["done"] as? String
+        let today = ctx["today"] as? String
+        let carry = ctx["carry"] as? String
         Task { @MainActor in
+            self.applyDone(done)
             self.apply(json)
             if let today { self.applyToday(today) }
             if let carry { self.applyCarry(carry) }
@@ -354,9 +415,11 @@ extension WatchModel: WCSessionDelegate {
 
     nonisolated func session(_ session: WCSession, didReceiveApplicationContext context: [String: Any]) {
         let json = context["json"] as? String
+        let done = context["done"] as? String
         let today = context["today"] as? String
         let carry = context["carry"] as? String
         Task { @MainActor in
+            self.applyDone(done)
             self.apply(json)
             if let today { self.applyToday(today) }
             if let carry { self.applyCarry(carry) }
@@ -370,6 +433,9 @@ extension WatchModel: WCSessionDelegate {
         }
         if let carry = message["carry"] as? String {
             Task { @MainActor in self.applyCarry(carry) }
+        }
+        if let done = message["done"] as? String {
+            Task { @MainActor in self.applyDone(done) }
         }
         guard let json = message["json"] as? String else { return }
         Task { @MainActor in self.apply(json, live: true) }

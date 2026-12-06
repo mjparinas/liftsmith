@@ -1296,6 +1296,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "A vita non include Coach né Coach Plus. Quelli restano abbonamenti mensili o annuali.",
   },
+  "native-phone-polish": {
+    title: "Il tuo telefono, un po’ più tuo",
+    intro: "Qualche tocco nativo perché Liftsmith stia a casa su Android e iPhone.",
+    points: [
+      "Record, level-up, fine allenamento e apertura cassa hanno ciascuno la propria vibrazione di festa.",
+      "Su iPhone Spotlight trova routine ed esercizi recenti; su Android stanno nel menu a pressione prolungata.",
+      "I widget seguono chiaro e scuro, e il riquadro Impostazioni rapide mostra Inizia o Registra serie.",
+      "Tieni premuta l’icona iPhone per Inizia, Registra serie e +30 s — come su Android.",
+    ],
+    dyk: "Lo splash Android è il marchio su blu navy, e uno swipe indietro da Oggi lascia intravedere la Home.",
+  },
   "ai-assistant": {
     title: "Chiedi al tuo assistente IA del tuo allenamento",
     intro:
@@ -1319,5 +1330,29 @@ export const emails: Record<string, Words> = {
       "Gli stessi pulsanti Registra serie e +30 s funzionano ancora ad app chiusa, e il conto alla rovescia del riposo resta sulla schermata di blocco.",
     ],
     dyk: "Gli aggiornamenti solo del battito della Live Activity sono dilazionati così iOS non perde il resto dello stato dell’allenamento.",
+  },
+  "watch-celebrate": {
+    title: "Record personali e Allenamento fatto al polso",
+    intro: "Le tue app su Wear OS, Apple Watch e Garmin celebrano ora i sollevamenti che contano, senza un tocco in più durante una serie.",
+    points: [
+      "Registra un nuovo record personale e l’orologio lo mostra per qualche secondo con una vibrazione al polso, poi il riposo continua come sempre.",
+      "Alla fine, Allenamento fatto riassume serie, minuti e record prima che l’orologio torni inattivo.",
+      "Su Wear OS un’attività in corso sul quadrante mostra la serie o il conto alla rovescia del riposo, e una complicazione può mostrare l’obiettivo settimanale.",
+      "Apple Watch aggiunge Doppio tocco per Registra serie o +30 s, Sempre attivo mantiene la serie leggibile col polso giù, e i testi seguono la tua lingua.",
+      "Garmin mostra gli stessi momenti; il telefono salva comunque l’allenamento, quindi niente duplicati in Garmin Connect.",
+    ],
+    dyk: "Una vibrazione all’arrivo in palestra è stata valutata e scartata: la festa resta sulle serie che registri.",
+  },
+  milestones: {
+    title: "I traguardi hanno il loro momento",
+    intro:
+      "I grandi segni del tuo allenamento vengono nominati quando arrivano: primo allenamento, club dei dischi, blocchi finiti e altro, con quello che viene dopo.",
+    points: [
+      "Il primo allenamento finito e gli allenamenti 10, 25, 50 e oltre prendono il titolo a fine sessione.",
+      "Un disco in più per lato, o un sollevamento pari al tuo peso corporeo, viene nominato nel banner quando registri la serie e di nuovo su Fatto.",
+      "Finire una settimana di scarico, un blocco duro o un programma mostra una scheda che dice cosa viene dopo.",
+      "La modalità essenziale mantiene quelle schede e toglie solo il movimento. Una pesata, un record nei test di forma e l’accesso dicono anche cosa è successo.",
+    ],
+    dyk: "I traguardi di dischi e peso corporeo restano visibili anche con Mantieni semplice: dicono cosa hai sollevato, non il chrome di gioco.",
   },
 };

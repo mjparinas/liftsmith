@@ -73,6 +73,21 @@ export interface SessionState {
   adj?: WatchAdj;
   /** After an exercise's last set: how did it feel, answered on the watch (workout/watchAdjust.ts watchAsk). */
   ask?: WatchAsk;
+  /**
+   * A personal best the last set made (workout/watchCelebrate.ts watchPr): the watches show it for a few seconds with
+   * their own haptic, once per `id`. Sent while the rest after that set lasts.
+   */
+  pr?: WatchMoment;
+}
+
+/**
+ * A moment the watches mark (docs/decisions/watch-apps.md "Celebration on the wrist"): a title ("New best", "Workout
+ * done") and one or two lines, already in the app's language. `id` changes with each one, so a watch shows it once.
+ */
+export interface WatchMoment {
+  id: string;
+  t: string;
+  l: string[];
 }
 
 /**
@@ -187,7 +202,8 @@ export type SessionAction = "log" | "add30" | "start" | "adjust" | "rate" | "tak
 type Handle = ListenerHandle;
 type Plugin = {
   update(s: SessionState): Promise<void>;
-  stop(o?: { summary?: SessionSummaryCard }): Promise<void>;
+  /** `summary` keeps the phone Live Activity / notification on "Workout done"; `done` is the watches' celebration. */
+  stop(o?: { summary?: SessionSummaryCard; done?: WatchMoment }): Promise<void>;
   requestPermission(): Promise<{ granted: boolean }>;
   addListener(event: "action", cb: (e: { action: SessionAction; at?: number; data?: unknown }) => void): Handle | Promise<Handle>;
   addListener(event: "heartRate", cb: (e: { bpm: number }) => void): Handle | Promise<Handle>;
@@ -318,18 +334,23 @@ export function holdStop<T>(run: () => T): T {
 
 /**
  * Finish: the notification and Live Activity end on a "Workout done" state that stays a few minutes (SUMMARY_MINUTES
- * on each platform), then goes by itself. Without a summary, or on the web, it's a plain stop.
+ * on each platform), then goes by itself. `done` is what the watches celebrate as the workout leaves them. Without a
+ * summary, or on the web, it's a plain stop (watches still get `done` when present).
  */
-export async function finishSession(summary?: SessionSummaryCard) {
+export async function finishSession(opts?: { summary?: SessionSummaryCard; done?: WatchMoment }) {
   const p = plugin();
-  if (p && isNative() && summary) return p.stop({ summary });
-  return stopSession();
+  if (p && isNative() && (opts?.summary || opts?.done)) return p.stop({ summary: opts.summary, done: opts.done });
+  return stopSession(opts?.done);
 }
 
-export async function stopSession() {
+/**
+ * Ends the live notification and the watches' workout. `done` is the summary the watches show as it ends ("Workout
+ * done", watchCelebrate.ts watchDone); without it (Discard, a forgotten workout) they go straight back to idle.
+ */
+export async function stopSession(done?: WatchMoment) {
   if (held) return;
   const p = plugin();
-  if (p && isNative()) return p.stop();
+  if (p && isNative()) return done ? p.stop({ done }) : p.stop();
   const reg = typeof navigator !== "undefined" ? await navigator.serviceWorker?.getRegistration() : undefined;
   for (const n of (await reg?.getNotifications()) ?? []) n.close();
 }

@@ -71,8 +71,11 @@ describe("Finish ends the native notification on its summary", () => {
   });
 
   it("sends the summary with the stop, and a plain stop without one", async () => {
-    await finishSession({ title: "Workout done", tiles: [{ k: "Sets", v: "3" }] });
-    expect(stop).toHaveBeenLastCalledWith({ summary: { title: "Workout done", tiles: [{ k: "Sets", v: "3" }] } });
+    await finishSession({ summary: { title: "Workout done", tiles: [{ k: "Sets", v: "3" }] } });
+    expect(stop).toHaveBeenLastCalledWith({
+      summary: { title: "Workout done", tiles: [{ k: "Sets", v: "3" }] },
+      done: undefined,
+    });
     await finishSession();
     expect(stop).toHaveBeenLastCalledWith();
   });

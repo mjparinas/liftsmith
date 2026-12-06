@@ -333,6 +333,10 @@ export const tr: FeaturesText = {
       name: "Ağırlık yıldönümün",
       body: "Her yıl ilk antrenmanının olduğu gün, Bugün ekranı ilk günü bugünün yanına koyar: antrenmanlar, setler, toplam kaldırılan ağırlık ve en çok gelişen hareket, paylaşılacak bir kartla. Bir hafta boyunca kalır.",
     },
+    milestones: {
+      name: "Kilometre taşları hak ettiği anı buluyor",
+      body: "İlk antrenmanın, 10., 25., 50. antrenman ve sonrası, her yanda bir plaka daha, kendi vücut ağırlığın kadar bir kaldırış ve biten bir deload, blok ya da program: her biri hem o anda hem de antrenmanın sonunda, sırada ne olduğuyla birlikte anılıyor. Yalın mod kartları korur, yalnızca hareketi durdurur.",
+    },
     body: {
       name: "Tartı, vücut yağı ve fotoğraflar",
       body: "Kilonu ve vücut yağını kaydet ya da tartından telefonunun sağlık uygulaması üzerinden gelsin; ilerleme fotoğraflarını telefonunda sakla.",
@@ -722,8 +726,13 @@ export const tr: FeaturesText = {
     },
     "watch-today": {
       name: "Bugünkü antrenman saatinde",
-      body: "Wear OS'ta bir kutucuk ve kadran komplikasyonu, Apple Watch'ta bir komplikasyon ve Garmin'de bir bakış; bugünkü öneriyi, süresini ve hazırlığını “Zorla · 45 dk · Hazırlık 82” gibi gösterir. Wear OS'ta Telefonda başlat onu telefonunda açar.",
+      body: "Wear OS'ta bir kutucuk ve kadran komplikasyonu, Apple Watch'ta bir komplikasyon ve Garmin'de bir bakış; bugünkü öneriyi, süresini ve hazırlığını “Zorla · 45 dk · Hazırlık 82” gibi gösterir. Wear OS'ta Telefonda başlat onu telefonunda açar. Wear OS’te bir hedef ilerleme komplikasyonu haftalık hedefinizi de gösterebilir.",
       note: "Apple Watch iPhone uygulamasını açamaz, bu yüzden komplikasyonu saat uygulamasını açar.",
+    },
+    "watch-celebrate": {
+      name: "Bilekte kutla",
+      body: "Seriyi kaydettikten sonra Wear OS, Apple Watch veya Garmin saatinde yeni bir kişisel rekor birkaç saniye yanıp söner ve bilek titrer. Bitince Antrenman bitti setleri, süreyi ve rekorları özetler, saat boşta kalır. Set sırasında ekstra dokunuş yok.",
+      note: "Wear OS, Apple Watch ve Garmin.",
     },
     "watch-adjust": {
       name: "Saatte seti değiştir ve değerlendir",
@@ -748,11 +757,11 @@ export const tr: FeaturesText = {
     widgets: {
       name: "Ana ekran widget'ları",
       body: "Üç widget: Bugün (günün kararı, haftalık hedefin, bir koç notu ve Başla ya da Seti kaydet), Bu hafta (antrenman yaptığın günler, serin ve onu neyin sürdürdüğü) ve Toparlanma (hangi kasların antrenmana hazır olduğu ve geri kalanların ne zaman hazır olacağı).",
-      note: "Web uygulamasında bunun yerine ana ekran simgesinde kısayollar var.",
+      note: "Android’de widget’lar açık ve koyu modu izler; web uygulamasında bunun yerine ana ekran simgesi kısayolları vardır.",
     },
     shortcuts: {
       name: "Hızlı ayarlar, Siri ve kısayollar",
-      body: "Android'de Hızlı Ayarlar kutucuğundan, iPhone'da Denetim Merkezi'nden ve Siri'yle antrenman başlat.",
+      body: "Android’de Hızlı Ayarlar, iPhone’da Denetim Merkezi ve Siri’den veya her ikisinde simgeye uzun basarak antrenman başlat veya set kaydet. iPhone’da Spotlight ve Android’de simge menüsü rutinlerini ve son egzersizlerini de bulur.",
     },
     calendar: {
       name: "Takvim",

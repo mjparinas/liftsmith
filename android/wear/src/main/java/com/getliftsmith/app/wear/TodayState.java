@@ -20,6 +20,11 @@ final class TodayState {
     final String call;
     final String mins;
     final String ready;
+    /** Weekly goal label from the widget snapshot (widget.ts watch.wk). */
+    final String weekLabel;
+    /** Days trained this week (wd) and the weekly goal (wg). */
+    final int weekDone;
+    final int weekGoal;
 
     private TodayState(JSONObject o) {
         day = o.optString("day", "");
@@ -31,6 +36,31 @@ final class TodayState {
         call = c.isEmpty() ? title : c;
         mins = o.optString("mins", "");
         ready = o.optString("ready", "");
+        weekLabel = o.optString("wk", "");
+        weekDone = count(o.optString("wd", ""));
+        weekGoal = count(o.optString("wg", ""));
+    }
+
+    /** A weekly-goal ring or bar on the watch face. */
+    boolean hasWeekGoal() {
+        return weekGoal > 0 && weekDone >= 0;
+    }
+
+    float weekFraction() {
+        return weekGoal <= 0 ? 0f : Math.min(1f, (float) weekDone / weekGoal);
+    }
+
+    String weekShort() {
+        return weekDone + "/" + weekGoal;
+    }
+
+    private static int count(String s) {
+        if (s == null || s.isEmpty()) return -1;
+        try {
+            return Integer.parseInt(s);
+        } catch (NumberFormatException e) {
+            return -1;
+        }
     }
 
     /** Null for nothing or junk. */

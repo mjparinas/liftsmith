@@ -41,6 +41,7 @@ import {
   updateSession,
   type AheadStep,
   type TakenAheadStep,
+  type WatchMoment,
 } from "@/lib/sessionNotify";
 import { timerLength, type TimerSpec } from "@/lib/setTimer";
 import { countedReps, implementsFor, perSide } from "@/lib/sides";
@@ -103,6 +104,7 @@ import { useWatchReps } from "./workout/useWatchReps";
 import { VoiceLog } from "./workout/VoiceLog";
 import { VolumeLog } from "./workout/VolumeLog";
 import { watchAdj, watchAsk } from "./workout/watchAdjust";
+import { watchPr } from "./workout/watchCelebrate";
 import { restEndCue, useGhost, useVoiceCoach, type VoiceState } from "./WorkoutExtras";
 import { PrMoment } from "./WorkoutJuice";
 
@@ -437,6 +439,8 @@ export function Workout() {
   const ahead = useRef({ key: "", steps: [] as AheadStep[] });
   // "Machine taken" on the watches (takenSwap.ts): what one tap would swap to, worked out again only when the workout moves on.
   const takenOffer = useRef({ key: "", text: undefined as string | undefined, step: undefined as TakenAheadStep | undefined });
+  // A personal best the last set made, for a moment on the watches (watchCelebrate.ts): looked for once per logged set.
+  const prMoment = useRef({ key: "", pr: undefined as WatchMoment | undefined });
   useEffect(() => {
     if (!active || !ex || !gym) return;
     const key = `${active.index}:${active.restUntil}:${active.weight}:${active.reps}:${doneSets}:${warmDone}:${watchMotion}:${ex.id}:${active.tag ?? ""}:${active.plan.items.length}:${timerRun?.startAt ?? ""}:${cue ?? ""}:${active.askFeedback ?? ""}`;
@@ -454,6 +458,8 @@ export function Workout() {
     const takenKey = `${active.index}:${ex.id}:${active.restUntil}:${doneSets}:${warmDone}:${active.plan.items.length}`;
     if (takenOffer.current.key !== takenKey)
       takenOffer.current = { key: takenKey, text: undefined, step: undefined, ...watchTaken(active, events, profile, gym) };
+    const prKey = `${active.sessionId}:${doneSets}:${warmDone}:${active.index}`;
+    if (prMoment.current.key !== prKey) prMoment.current = { key: prKey, pr: watchPr(events, active.sessionId, profile.unit) };
     void updateSession({
       title: resting ? t("workout.restTitle", { name: ex.name }) : ex.name,
       setLabel: f.setLabel,
@@ -489,6 +495,8 @@ export function Workout() {
       // The watches change the weight and reps on the wrist, and answer "How did it feel?" (watchAdjust.ts).
       adj: watchAdj(active, events, profile.unit, gym),
       ask: watchAsk(active),
+      // A best just set: the watches mark it once (by its id), with no tap. It goes with the next logged set.
+      pr: prMoment.current.pr,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [

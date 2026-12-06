@@ -17,6 +17,7 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
+import org.json.JSONObject;
 
 /**
  * The live workout notification (src/lib/sessionNotify.ts calls it). It keeps WorkoutService running in the
@@ -256,8 +257,10 @@ public class WorkoutSessionPlugin extends Plugin {
         JSObject summary = call.getObject("summary");
         if (summary != null) WorkoutService.showSummary(getContext(), summary);
         getContext().stopService(new Intent(getContext(), WorkoutService.class));
-        WatchLink.stop(getContext());
-        GarminLink.stop(getContext());
+        // "Workout done" with its summary for the watches (sessionNotify.ts stopSession), or null for a plain end.
+        JSONObject done = WatchMessages.moment(call.getData().optJSONObject("done"));
+        WatchLink.stop(getContext(), done);
+        GarminLink.stop(getContext(), done);
         call.resolve();
     }
 }

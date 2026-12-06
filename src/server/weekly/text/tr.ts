@@ -1291,6 +1291,17 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Ömür boyu Coach veya Coach Plus içermez. Bunlar aylık veya yıllık abonelik olarak kalır.",
   },
+  "native-phone-polish": {
+    title: "Telefonun, biraz daha senin",
+    intro: "Liftsmith’in Android ve iPhone’da evinde hissettiren birkaç yerel dokunuş.",
+    points: [
+      "Kişisel rekor, seviye atlama, antrenmanı bitirme ve kasa açmanın her birinin kendi kutlama titreşimi var.",
+      "iPhone’da Spotlight rutinlerini ve son egzersizlerini bulur; Android’de simgeye uzun basınca listelenir.",
+      "Widget’lar açık ve koyu modu izler; Hızlı Ayarlar kutucuğu Antrenmana başla veya Seti kaydet gösterir.",
+      "iPhone simgesine uzun basınca Başla, Seti kaydet ve +30 sn — Android’deki aynı kısayollar.",
+    ],
+    dyk: "Android açılışı lacivert markadır; Bugün’den geri kaydırınca ana ekranın ucu görünür.",
+  },
   "ai-assistant": {
     title: "Antrenmanını yapay zekâ asistanına sor",
     intro: "Kendi yapay zekâ asistanını Liftsmith hesabına bağla; antrenmanlarınla ilgili soruları uygulamayla aynı sayılarla yanıtlasın.",
@@ -1313,5 +1324,29 @@ export const emails: Record<string, Words> = {
       "Aynı Seti kaydet ve +30 sn uygulama kapalıyken de çalışır ve dinlenme geri sayımı eskisi gibi kilit ekranındadır.",
     ],
     dyk: "Canlı Etkinlik’in yalnızca nabız güncellemeleri aralıklıdır, böylece iOS antrenman durumunun geri kalanını düşürmez.",
+  },
+  "watch-celebrate": {
+    title: "Kişisel rekorlar ve Antrenman bitti bilekte",
+    intro: "Wear OS, Apple Watch ve Garmin uygulamaların artık önemli kaldırışları kutluyor; set sırasında ekstra dokunuş istemiyor.",
+    points: [
+      "Yeni bir kişisel rekor kaydettiğinde saatin birkaç saniye gösterip bileği titretir, sonra dinlenme her zamanki gibi sürer.",
+      "Bitirdiğinde Antrenman bitti setleri, dakikaları ve rekorları özetler, saat boşta kalmadan önce.",
+      "Wear OS'ta kadrandaki devam eden aktivite seti veya dinlenme geri sayımını gösterir; bir komplikasyon haftalık hedefini gösterebilir.",
+      "Apple Watch Çift dokunuş ile set kaydı veya +30 sn, Her Zaman Açık bileği aşağıdayken seti okunur tutar; metinler dilinizdedir.",
+      "Garmin aynı anları gösterir; telefon antrenmanı kaydetmeye devam eder, Garmin Connect'e kopya yazılmaz.",
+    ],
+    dyk: "Spor salonuna varınca titreşim düşünüldü ve reddedildi; kutlama kaydettiğin setlerde kalır.",
+  },
+  milestones: {
+    title: "Kilometre taşları hak ettiği anı buluyor",
+    intro:
+      "Antrenmanındaki büyük işaretler oldukları anda anılır: ilk antrenman, plaka kulüpleri, biten bloklar ve daha fazlası — sırada ne olduğuyla birlikte.",
+    points: [
+      "İlk bitirdiğin antrenman ile 10., 25., 50. ve sonrası, seansın sonunda başlığı alır.",
+      "Her yanda bir plaka daha veya kendi vücut ağırlığın kadar bir kaldırış, seti kaydederken bannerda ve yine Bitti ekranında anılır.",
+      "Bir deload haftasını, zor bir bloğu veya programı bitirmek, sırada ne olduğunu söyleyen bir kart getirir.",
+      "Yalın mod bu kartları tutar, yalnızca hareketi durdurur. Tartı, fitness testi rekoru ve giriş de ne olduğunu söyler.",
+    ],
+    dyk: "Plaka ve vücut ağırlığı kilometre taşları Basit tut açıkken de görünür: oyun süsü değil, ne kaldırdığını söyler.",
   },
 };

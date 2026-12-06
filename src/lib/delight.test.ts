@@ -14,8 +14,11 @@ import {
   anniversaryNear,
   anniversaryYears,
   crossed,
+  doneHeadline,
   doneMoments,
+  doneMood,
   fmtTonnage,
+  signedInLine,
   todayMoments,
   tonnage,
   TONNAGE,
@@ -97,16 +100,41 @@ describe("anniversaries and comebacks", () => {
     // The plain moments list no longer carries it (the card does).
     expect(todayMoments(derive(evs, NOW), NOW).some((m) => m.kind === "anniversary")).toBe(false);
   });
-  it("celebrates a count milestone, a tonnage milestone and a finished comeback after a workout", () => {
+  it("celebrates a tonnage milestone and a finished comeback after a workout", () => {
     const evs: AppEvent[] = [];
     for (let i = 0; i < 9; i++) evs.push(...workout(60 + i * 2, 60));
     evs.push(...workout(0, 70, "now"));
-    const ids = doneMoments(derive(evs, NOW)).map((m) => m.id);
-    expect(ids).toContain("count-10");
+    const stats = derive(evs, NOW);
+    const ids = doneMoments(stats).map((m) => m.id);
+    // Count milestones (10, 25…) take the Done headline, not a card under NextUp.
+    expect(ids).not.toContain("count-10");
+    expect(doneHeadline(stats, 0)).toMatchObject({ kind: "count", title: "Workout number 10" });
     expect(ids).toContain("comeback-done");
     // 9 × 1,440 kg = 12,960 kg before, 14,640 kg after: no milestone between 12 t and 30 t.
     expect(ids.some((i) => i.startsWith("tonnage"))).toBe(false);
     expect(doneMoments(derive(workout(0, 30, "x"), NOW)).map((m) => m.id)).toContain("tonnage-500");
+  });
+  it("gives the first finished workout its own headline and starting-line card", () => {
+    const stats = derive(workout(0, 40, "first"), NOW);
+    expect(doneHeadline(stats, 0)).toMatchObject({ kind: "first", title: "First workout done" });
+    const m = doneMoments(stats);
+    expect(m.map((x) => x.id)).toContain("first");
+    expect(m.find((x) => x.id === "first")!.icon).toBe("flag");
+  });
+  it("picks the Done mascot's mood from what happened, not always cheer", () => {
+    expect(doneMood({ prs: 1, levelUp: false, milestone: false, comeback: false, deload: false })).toBe("cheer");
+    expect(doneMood({ prs: 0, levelUp: false, milestone: false, comeback: true, deload: false })).toBe("curious");
+    expect(doneMood({ prs: 0, levelUp: false, milestone: false, comeback: false, deload: true })).toBe("sleepy");
+    expect(doneMood({ prs: 0, levelUp: false, milestone: false, comeback: false, deload: false })).toBe("happy");
+  });
+  it("says how many workouts signing in brought back", () => {
+    expect(signedInLine(2, 5)).toBe("Signed in. 3 workouts brought back.");
+    expect(signedInLine(3, 3)).toBe("Signed in. Your workouts are now kept in your account.");
+  });
+  it("draws moment cards with icons, never emoji", () => {
+    const m = doneMoments(derive(workout(0, 40, "first"), NOW)).find((x) => x.id === "first")!;
+    expect(m).toMatchObject({ icon: "flag", tint: "mint" });
+    expect(m).not.toHaveProperty("emoji");
   });
 });
 
