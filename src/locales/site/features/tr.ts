@@ -207,8 +207,8 @@ export const tr: FeaturesText = {
     },
     "rest-timer": {
       name: "Kilit ekranında dinlenme sayacı",
-      body: "Her setten sonra kendiliğinden başlar ve kilit ekranında geri sayar: sıradaki set, plakalar, nabız ve uygulama kapalıyken bile çalışan Seti kaydet ve +30 s butonlarıyla. Bitişe 10 saniye kala hafif bir titreşim, hazırlanman için zaman tanır; telefonda da saatinde de.",
-      note: "Android: kalıcı bir bildirim, Android 16'da Live Update ve Samsung'un Now Bar'ı. iPhone: kilit ekranında ve Dynamic Island'da Live Activity. Web: sayfa açıkken bir bildirim.",
+      body: "Her setten sonra kendiliğinden başlar ve kilit ekranında geri sayar: sıradaki set, plakalar, nabız ve uygulama kapalıyken bile çalışan Seti kaydet ve +30 s butonlarıyla. Bitir, süre, set ve hacim içeren kısa bir Antrenman bitti kartı bırakır. Bitişe 10 saniye kala hafif bir titreşim, hazırlanman için zaman tanır; telefonda da saatinde de.",
+      note: "Android: kalıcı bir bildirim, Android 16'da Live Update (hareket başına bir ilerleme dilimi) ve Samsung'un Now Bar'ı. iPhone: kilit ekranında ve Dynamic Island'da Live Activity; iOS 17+'da Seti kaydet yerinde çalışır. Web: sayfa açıkken bildirim.",
     },
     plates: {
       name: "Plaka hesabı",

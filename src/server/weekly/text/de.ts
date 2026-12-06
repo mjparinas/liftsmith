@@ -1321,6 +1321,18 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Dein Assistent kann dir auch eine Coach-Notiz oder eine Deload-Woche genauer erklären, mit deinen eigenen Zahlen.",
   },
+  "lock-screen-live": {
+    title: "Dein Training bleibt auf dem Sperrbildschirm",
+    intro:
+      "Die Live-Karte unter Android und die Live Activity auf dem iPhone enden stärker: Training fertig bleibt kurz, Satz eintragen kann ohne App-Öffnen laufen, und der Balken zeigt jede Übung.",
+    points: [
+      "Nach Beenden zeigt die Sperrbildschirm-Karte Training fertig mit Zeit, Sätzen, Volumen und neuen Bestleistungen einige Minuten, dann verschwindet sie. Verwerfen nimmt sie weiterhin sofort weg.",
+      "Auf dem iPhone (iOS 17+) wirken Satz eintragen und +30 s der Live-Activity vor Ort — sie müssen die App nicht mehr öffnen. Bei geschlossener App bleibt der Tipp und wird beim Öffnen eingetragen.",
+      "Unter Android 16 ist der Fortschrittsbalken in ein Segment je Übung geteilt, und die iPhone-Live-Activity ebenso, damit du mit gesperrtem Telefon siehst, wie weit du in jeder Übung bist.",
+      "Dieselben Tasten Satz eintragen und +30 s funktionieren weiter bei geschlossener App, und der Pausenzähler bleibt auf dem Sperrbildschirm.",
+    ],
+    dyk: "Nur-Herzfrequenz-Updates der Live Activity sind getaktet, damit iOS den Rest des Trainingszustands nicht verwirft.",
+  },
   "watch-celebrate": {
     title: "Bestleistungen und Training fertig am Handgelenk",
     intro:

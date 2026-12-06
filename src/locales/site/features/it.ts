@@ -159,8 +159,8 @@ export const it: FeaturesText = {
     },
     "rest-timer": {
       name: "Timer di riposo sulla schermata di blocco",
-      body: "Parte da solo dopo ogni serie e fa il conto alla rovescia sulla schermata di blocco con la serie successiva, i dischi, il battito e i pulsanti Registra serie e +30 s che funzionano ad app chiusa. Una vibrazione leggera 10 secondi prima della fine ti dà il tempo di prepararti, sul telefono e sull’orologio.",
-      note: "Android: una notifica fissa, un Live Update su Android 16 e la Now Bar di Samsung. iPhone: un’Attività dal vivo sulla schermata di blocco e nella Dynamic Island. Web: una notifica finché la pagina è aperta.",
+      body: "Parte da solo dopo ogni serie e fa il conto alla rovescia sulla schermata di blocco con la serie successiva, i dischi, il battito e i pulsanti Registra serie e +30 s che funzionano ad app chiusa. Fine lascia una breve scheda Allenamento finito con tempo, serie e volume. Una vibrazione leggera 10 secondi prima della fine ti dà il tempo di prepararti, sul telefono e sull’orologio.",
+      note: "Android: una notifica fissa, un Live Update su Android 16 (progresso in un segmento per esercizio) e la Now Bar di Samsung. iPhone: una Live Activity sulla schermata di blocco e nella Dynamic Island, con Registra serie sul posto su iOS 17+. Web: una notifica mentre la pagina è aperta.",
     },
     plates: {
       name: "Calcolo dei dischi",

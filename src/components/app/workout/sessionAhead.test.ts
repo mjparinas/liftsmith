@@ -17,6 +17,12 @@ const fields = () => {
 };
 
 describe("notification look-ahead", () => {
+  it("cuts the progress bar into one segment per exercise, adding up to the workout's sets", () => {
+    const f = fields()!;
+    expect(f.segs).toEqual(useApp.getState().active!.plan.items.map((i) => i.sets));
+    expect(f.segs.reduce((n, x) => n + x, 0)).toBe(f.total);
+  });
+
   beforeEach(async () => {
     localStorage.clear();
     await useApp.getState().reset();

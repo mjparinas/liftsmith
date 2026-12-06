@@ -207,8 +207,8 @@ export const pl: FeaturesText = {
     },
     "rest-timer": {
       name: "Minutnik przerwy na ekranie blokady",
-      body: "Startuje sam po każdej serii i odlicza na ekranie blokady razem z następną serią, talerzami, tętnem i przyciskami Zapisz serię i +30 s, które działają przy zamkniętej aplikacji. Delikatna wibracja 10 sekund przed końcem daje czas, żeby się przygotować, na telefonie i na zegarku.",
-      note: "Android: stałe powiadomienie, Live Update na Androidzie 16 i Now Bar Samsunga. iPhone: Live Activity na ekranie blokady i w Dynamic Island. Przeglądarka: powiadomienie, gdy strona jest otwarta.",
+      body: "Startuje sam po każdej serii i odlicza na ekranie blokady razem z następną serią, talerzami, tętnem i przyciskami Zapisz serię i +30 s, które działają przy zamkniętej aplikacji. Zakończ zostawia krótką kartę Trening gotowy z czasem, seriami i objętością. Delikatna wibracja 10 sekund przed końcem daje czas, żeby się przygotować, na telefonie i na zegarku.",
+      note: "Android: stałe powiadomienie, Live Update na Androidzie 16 (postęp w jednym segmencie na ćwiczenie) i Now Bar Samsunga. iPhone: Live Activity na ekranie blokady i w Dynamic Island, z Zapisz serię na miejscu w iOS 17+. Web: powiadomienie, gdy strona jest otwarta.",
     },
     plates: {
       name: "Liczenie talerzy",

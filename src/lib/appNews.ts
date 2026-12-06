@@ -46,13 +46,21 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.58.2",
-    day: "2026-12-13",
-    headline: "Workout and Friends notifications get clearer titles, and on Android a personal best no longer turns the screen white",
+    version: "0.59.1",
+    day: "2026-12-14",
+    headline: "A richer live workout on the lock screen, and on Android a personal best no longer turns the screen white",
     changes: [
-      { id: "pushNotify", kind: "better", icon: "bell" },
+      { id: "lockScreenDone", kind: "new", icon: "check", gate: "native" },
+      { id: "liveLogInPlace", kind: "better", icon: "dumbbell", gate: "native" },
+      { id: "liveSegBar", kind: "better", icon: "layers", gate: "native" },
       { id: "prCrash", kind: "fixed", icon: "trophy" },
     ],
+  },
+  {
+    version: "0.58.1",
+    day: "2026-12-13",
+    headline: "Workout and Friends notifications get clearer titles and fresher wording",
+    changes: [{ id: "pushNotify", kind: "better", icon: "bell" }],
   },
   {
     version: "0.58.0",
