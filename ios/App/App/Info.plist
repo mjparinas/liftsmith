@@ -135,5 +135,38 @@
 	<string>Liftsmith adds your training days to your calendar and, if you turn it on, checks when you're busy so it can offer a workout that fits. It only looks at times, never at what your events are.</string>
 	<key>NSCalendarsUsageDescription</key>
 	<string>Liftsmith adds your training days to your calendar and, if you turn it on, checks when you're busy so it can offer a workout that fits. It only looks at times, never at what your events are.</string>
+	<key>UIApplicationShortcutItems</key>
+	<array>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>com.getliftsmith.app.start</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Start workout</string>
+			<key>UIApplicationShortcutItemSubtitle</key>
+			<string>Start today's workout</string>
+			<key>UIApplicationShortcutItemIconType</key>
+			<string>UIApplicationShortcutIconTypePlay</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>com.getliftsmith.app.log</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Log set</string>
+			<key>UIApplicationShortcutItemSubtitle</key>
+			<string>Log the current set as planned</string>
+			<key>UIApplicationShortcutItemIconType</key>
+			<string>UIApplicationShortcutIconTypeConfirm</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>com.getliftsmith.app.add30</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>+30 s rest</string>
+			<key>UIApplicationShortcutItemSubtitle</key>
+			<string>Add 30 seconds to the rest timer</string>
+			<key>UIApplicationShortcutItemIconType</key>
+			<string>UIApplicationShortcutIconTypeAlarm</string>
+		</dict>
+	</array>
 </dict>
 </plist>

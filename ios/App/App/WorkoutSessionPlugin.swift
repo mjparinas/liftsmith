@@ -25,6 +25,8 @@ class MainViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(ScreenAwakePlugin())
         bridge?.registerPluginInstance(AppBadgePlugin())
         bridge?.registerPluginInstance(PrintPlugin())
+        bridge?.registerPluginInstance(RichHapticsPlugin())
+        bridge?.registerPluginInstance(SystemSearchPlugin())
         // iOS's back: a swipe in from the left edge goes to the previous screen, through the same history
         // the Android back button and the browser's back use (src/lib/back.ts, router.ts).
         webView?.allowsBackForwardNavigationGestures = true
@@ -327,8 +329,10 @@ public class WorkoutSessionPlugin: CAPPlugin, CAPBridgedPlugin, UNUserNotificati
     }
 
     @objc func stop(_ call: CAPPluginCall) {
-        WatchLink.shared.stop()
-        GarminLink.shared.stop()
+        // "Workout done" with its summary for the watches (sessionNotify.ts stopSession), or nil for a plain end.
+        let done = WatchMessages.moment(call.getObject("done"))
+        WatchLink.shared.stop(done: done)
+        GarminLink.shared.stop(done: done)
         WorkoutTaps.forget()
         endActivity()
         let center = UNUserNotificationCenter.current()

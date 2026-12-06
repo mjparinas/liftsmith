@@ -12,6 +12,7 @@ class WorkoutView extends WatchUi.View {
     const CYAN = 0x38d6e8;
     const MUTED = 0x9aa4b2;
     const RED = 0xff5a5a;
+    const VIOLET = 0xa78bfa;
 
     private var _w as WorkoutState;
     private var _app as LiftsmithApp;
@@ -28,6 +29,12 @@ class WorkoutView extends WatchUi.View {
         var cx = w / 2;
         dc.setColor(INK, BG);
         dc.clear();
+
+        var overlay = _w.overlayActive();
+        if (overlay && !_w.active()) {
+            celebrate(dc, w, h, cx);
+            return;
+        }
 
         if (!_w.active()) {
             var saved = CarryStore.waiting().size() > 0;
@@ -62,7 +69,9 @@ class WorkoutView extends WatchUi.View {
         line(dc, cx, h * 0.16, _w.setLabel, Graphics.FONT_XTINY, BLUE, w * 0.6, 1);
         line(dc, cx, h * 0.28, _w.title, Graphics.FONT_SMALL, INK, w * 0.82, 1);
         var phase = _w.phase();
-        if (phase != null) {
+        if (overlay) {
+            celebrate(dc, w, h, cx);
+        } else if (phase != null) {
             // The set timer (holds, carries, cardio): its clock, and what it's counting under it.
             dc.setColor(CYAN, Graphics.COLOR_TRANSPARENT);
             dc.drawText(cx, h * 0.47, Graphics.FONT_NUMBER_MEDIUM, clock(_w.phaseSeconds(phase as Array)), Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
@@ -116,6 +125,13 @@ class WorkoutView extends WatchUi.View {
             hintText = Lang.format(WatchUi.loadResource(Rez.Strings.HintTimer) as String, [_w.tsLabel]);
         }
         line(dc, cx, h * 0.87, hintText, Graphics.FONT_XTINY, MUTED, w * 0.7, 1);
+    }
+
+    //! A personal best or "Workout done" from the phone (watchCelebrate.ts): title and one or two lines, no extra tap.
+    private function celebrate(dc as Graphics.Dc, w as Numeric, h as Numeric, cx as Numeric) as Void {
+        line(dc, cx, h * 0.34, _w.overlayTitle, Graphics.FONT_SMALL, VIOLET, w * 0.88, 2);
+        line(dc, cx, h * 0.5, _w.overlayLine1, Graphics.FONT_SMALL, INK, w * 0.86, 2);
+        line(dc, cx, h * 0.64, _w.overlayLine2, Graphics.FONT_XTINY, MUTED, w * 0.86, 2);
     }
 
     //! A number UP and DOWN can change: blue with an arrow each side when they change it, white otherwise.
