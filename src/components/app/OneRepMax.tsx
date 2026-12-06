@@ -7,6 +7,7 @@ import { useMemo, useState } from "react";
 import { can } from "@/lib/entitlements";
 import { exercise } from "@/lib/exercises";
 import { inSentence, list as listOf, t } from "@/lib/i18n";
+import { haptic } from "@/lib/juice";
 import {
   allFormulas,
   allOneRms,
@@ -71,7 +72,14 @@ export function OneRmSection() {
       info="e1rm"
       right={
         list.length > 6 ? (
-          <button type="button" onClick={() => setAll(!all)} className="press min-h-11 text-sm text-accent">
+          <button
+            type="button"
+            onClick={() => {
+              haptic("select");
+              setAll(!all);
+            }}
+            className="press min-h-11 text-sm text-accent"
+          >
             {all ? t("orm.showFewer") : t("orm.showAll", { count: list.length })}
           </button>
         ) : undefined

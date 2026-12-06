@@ -425,7 +425,16 @@ function RiskSheet({ warn, onClose, onConfirm }: { warn: Warn | null; onClose: (
           </div>
         )}
         <label className="flex items-center gap-3 rounded-xl bg-raised p-3">
-          <input type="checkbox" checked={ok} onChange={(e) => setOk(e.target.checked)} className="h-5 w-5 accent-[var(--color-accent)]" />
+          <input
+            type="checkbox"
+            checked={ok}
+            onChange={(e) => {
+              haptic("toggle");
+              sound.toggle(e.target.checked);
+              setOk(e.target.checked);
+            }}
+            className="h-5 w-5 accent-[var(--color-accent)]"
+          />
           {t("inj.risk.ok")}
         </label>
         <Button className="w-full" disabled={!ok} onClick={() => onConfirm({ ...warn, pct })}>
