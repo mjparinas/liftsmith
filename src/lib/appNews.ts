@@ -46,7 +46,7 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.59.1",
+    version: "0.59.2",
     day: "2026-12-14",
     headline: "A richer live workout on the lock screen, and on Android a personal best no longer turns the screen white",
     changes: [
