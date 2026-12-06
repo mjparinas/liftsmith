@@ -75,8 +75,16 @@ public class GarminMessagesTest {
     }
 
     @Test
-    public void endClearsTheWatch() {
-        assertEquals(true, GarminMessages.end().get("end"));
+    public void endClearsTheWatch() throws Exception {
+        Map<String, Object> plain = GarminMessages.end(null);
+        assertEquals(true, plain.get("end"));
+        assertNull(plain.get("cd"));
+        // "Workout done" rides along as a short moment list when the phone sends one (WatchMessages.moment).
+        Map<String, Object> done = GarminMessages.end(
+            new JSONObject().put("id", "done").put("t", "Workout done").put("l", new org.json.JSONArray("[\"4 sets\",\"45 min\"]"))
+        );
+        assertEquals(true, done.get("end"));
+        assertEquals(Arrays.asList("done", "Workout done", "4 sets", "45 min"), done.get("cd"));
     }
 
     private static List<Object> msg(String k, Object v) {
