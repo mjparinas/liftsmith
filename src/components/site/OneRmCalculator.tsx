@@ -2,14 +2,34 @@
 
 // The public one-rep max calculator (/tools/one-rep-max-calculator/): the app's own estimate (onerm.ts),
 // with reps in reserve counted, a reps-to-weight table and every formula's answer. Nothing is stored or sent.
+import { useSyncExternalStore } from "react";
+
 import { BumpField } from "@/components/app/ui";
-import { allFormulas, estimate, MAX_RTF, repTable } from "@/lib/onerm";
+import { roundTo } from "@/lib/calculators";
+import { allFormulas, estimate, MAX_RTF, repTable, weightForReps } from "@/lib/onerm";
 import { fill } from "@/lib/siteLang";
-import { oneRmToolQuery } from "@/lib/toolQuery";
+import { oneRmToolQuery, shareableToolUrl } from "@/lib/toolQuery";
 import { fmtNum, LB } from "@/lib/units";
 import type { OneRmUi } from "@/locales/site/tools/types";
 
 import { useToolQuery } from "./useToolQuery";
+
+/** The next step under the estimate: a set of five with two reps to spare, the app's usual working set. */
+export const NEXT_REPS = 5;
+export const NEXT_LEFT = 2;
+
+/** The working set for an estimated max (kg), rounded to a loadable weight in the lifter's unit. */
+export function nextStep(e1rmKg: number, unit: "kg" | "lb"): { weight: number; pct: number } | null {
+  if (!(e1rmKg > 0)) return null;
+  const inUnit = (kg: number) => (unit === "kg" ? kg : kg / LB);
+  const weight = roundTo(inUnit(weightForReps(e1rmKg, NEXT_REPS, NEXT_LEFT)), unit === "kg" ? 2.5 : 5);
+  if (!(weight > 0)) return null;
+  return { weight, pct: Math.round((weight / inUnit(e1rmKg)) * 100) };
+}
+
+const noSubscribe = () => () => {};
+const canShare = () => typeof navigator.share === "function";
+const noShare = () => false;
 
 const chip = (on: boolean) =>
   `press min-h-11 rounded-full border px-4 text-sm ${on ? "border-accent/70 bg-accent/15 font-medium text-ink" : "border-line bg-surface text-muted"}`;
@@ -32,6 +52,8 @@ export const ONERM_EN: OneRmUi = {
   colPct: "% of max",
   formulas: "How each formula sees it",
   formulasNote: "The estimate above averages the formulas that fit {n} reps to failure (marked ✓).",
+  next: "Next step: train at {pct}%, {weight} for {reps} reps with {left} to spare.",
+  share: "Share",
 };
 
 export function OneRmCalculator({ t = ONERM_EN }: { t?: OneRmUi }) {
@@ -47,6 +69,15 @@ export function OneRmCalculator({ t = ONERM_EN }: { t?: OneRmUi }) {
   const e1rm = estimate(kg, rtf);
   const table = e1rm > 0 ? repTable(e1rm, 12) : [];
   const formulas = allFormulas(kg, rtf);
+  const next = nextStep(e1rm, unit);
+  const share = useSyncExternalStore(noSubscribe, canShare, noShare);
+  const onShare = async () => {
+    try {
+      await navigator.share({ title: t.estimate, text: `${t.estimate}: ${fmtNum(round(fromKg(e1rm)))} ${unit}`, url: shareableToolUrl() });
+    } catch {
+      // Closed the share sheet: nothing to do.
+    }
+  };
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2 [&>*]:min-w-0">
       <div className="card space-y-5 p-5">
@@ -118,6 +149,25 @@ export function OneRmCalculator({ t = ONERM_EN }: { t?: OneRmUi }) {
         <p className="display mt-1 text-5xl font-extrabold">
           {e1rm > 0 ? fmtNum(round(fromKg(e1rm))) : "–"} <span className="text-2xl text-muted">{unit}</span>
         </p>
+        {next && (
+          <p className="mt-3 font-semibold" data-testid="onerm-next">
+            {fill(t.next, {
+              pct: String(next.pct),
+              weight: `${fmtNum(next.weight)} ${unit}`,
+              reps: String(NEXT_REPS),
+              left: String(NEXT_LEFT),
+            })}
+          </p>
+        )}
+        {next && share && (
+          <button
+            type="button"
+            className="press mt-3 min-h-11 rounded-full border border-line bg-surface px-5 text-sm font-medium"
+            onClick={() => void onShare()}
+          >
+            {t.share}
+          </button>
+        )}
         {table.length > 0 && (
           <table className="mt-5 w-full text-sm">
             <caption className="sr-only">{t.tableCaption}</caption>

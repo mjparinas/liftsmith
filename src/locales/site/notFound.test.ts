@@ -4,7 +4,7 @@ import { SITE_LANGS } from "@/lib/siteLang";
 
 import { langOfPath, NOT_FOUND, type NotFoundWords } from "./notFound";
 
-const keys: (keyof NotFoundWords)[] = ["title", "line", "where", "tools", "programs", "exercises", "app", "home"];
+const keys: (keyof NotFoundWords)[] = ["title", "line", "didYouMean", "where", "tools", "programs", "exercises", "app", "home"];
 
 describe("the 404 page's words", () => {
   it("has every site language, and every line in each", () => {
@@ -21,6 +21,10 @@ describe("the 404 page's words", () => {
         }
       }
     }
+  });
+
+  it("puts the suggested page's name in every language's Did you mean line, once", () => {
+    for (const lang of SITE_LANGS) expect(NOT_FOUND[lang].didYouMean.split("{name}"), lang).toHaveLength(2);
   });
 
   it("reads the language from a missing address's first segment", () => {

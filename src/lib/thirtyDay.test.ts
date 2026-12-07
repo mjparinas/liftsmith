@@ -11,6 +11,7 @@ import {
   THIRTY_BY_SLUG,
   THIRTY_CHALLENGES,
   THIRTY_LEVELS,
+  thirtyBigJump,
   thirtyPath,
   thirtyPlan,
   thirtyRuns,
@@ -59,6 +60,26 @@ describe("the challenges", () => {
     expect(nextTrainingDay(3)).toBe(5);
     expect(nextTrainingDay(29)).toBe(30);
     expect(nextTrainingDay(30)).toBe(31);
+  });
+});
+
+describe("thirtyBigJump", () => {
+  const p = (amounts: number[]) => amounts.map((amount, i) => ({ day: i + 1, rest: amount === 0, amount }));
+
+  it("names the training day with the largest relative rise, skipping rest days, earliest on a tie", () => {
+    expect(thirtyBigJump(p([10, 11, 12, 0, 18, 20]))).toEqual({ day: 5, from: 12, to: 18 });
+    expect(thirtyBigJump(p([10, 20, 0, 0, 40]))).toEqual({ day: 2, from: 10, to: 20 });
+    expect(thirtyBigJump(p([10, 10, 0, 10]))).toBeUndefined();
+  });
+
+  it("finds one in every real plan, and it's a training day", () => {
+    for (const c of THIRTY_CHALLENGES)
+      for (const l of THIRTY_LEVELS) {
+        const jump = thirtyBigJump(thirtyPlan(c, l))!;
+        expect(jump, `${c.id} ${l}`).toBeDefined();
+        expect(isRestDay(jump.day)).toBe(false);
+        expect(jump.to).toBeGreaterThan(jump.from);
+      }
   });
 });
 

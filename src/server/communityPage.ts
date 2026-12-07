@@ -23,7 +23,7 @@ import * as cmty from "@/locales/text/cmty";
 
 import { board, changelog, thread } from "./community";
 import { crumbs, GYM_STYLE, metaTags } from "./gymPage";
-import { esc, framePage, icon } from "./siteFrame";
+import { esc, framePage, GONE_MASCOT, icon } from "./siteFrame";
 
 type Key = keyof typeof cmty.en;
 const CAT: Record<MsgLang, Partial<Record<string, unknown>>> = {
@@ -82,7 +82,22 @@ function updatesList(lang: MsgLang, updates: CommunityUpdate[]): string {
 
 const card = (id: string, ic: Parameters<typeof icon>[0], title: string, inner: string) =>
   `<section class="card" aria-labelledby="${id}"><h2 id="${id}">${icon(ic, 16)}${esc(title)}</h2>${inner}</section>`;
-const none = (lang: MsgLang) => `<p class="muted">${esc(sayC(lang, "cmty.road.none"))}</p>`;
+const none = (lang: MsgLang, key: Key) => `<p class="muted">${esc(sayC(lang, key))}</p>`;
+
+/** The road a post travels; Won't do and merged leave it, so they show as an end of their own. */
+const STEPS: readonly Status[] = ["review", "planned", "progress", "shipped"];
+
+/** Where a post is on its road, drawn as connected steps with the current one lit, still an ordered list underneath. */
+function stepsHtml(lang: MsgLang, p: Pick<CommunityPost, "status" | "kind">): string {
+  const at = STEPS.indexOf(p.status);
+  if (at < 0) return `<p class="end s-${p.status}">${esc(statusText(lang, p.status, p.kind))}</p>`;
+  const items = STEPS.map((s, i) => {
+    const done = i < at || (i === at && s === "shipped");
+    const cls = [done ? "done" : "", i === at ? "now" : ""].filter(Boolean).join(" ");
+    return `<li${cls ? ` class="${cls}"` : ""}${i === at ? ' aria-current="step"' : ""}><span class="dot" aria-hidden="true">${done ? icon("check", 14) : ""}</span><span>${esc(statusText(lang, s, p.kind))}</span></li>`;
+  });
+  return `<ol class="steps" aria-label="${esc(sayC(lang, "cmty.page.stepsLabel"))}">${items.join("")}</ol>`;
+}
 const nav = (lang: MsgLang) =>
   `<p class="links-row"><a class="quiet" href="/community/">${esc(sayC(lang, "cmty.page.all"))} ›</a> <a class="quiet" href="${ROADMAP}">${esc(sayC(lang, "cmty.page.roadmapTitle"))} ›</a> <a class="quiet" href="${CHANGELOG}">${esc(sayC(lang, "cmty.page.changelogTitle"))} ›</a></p>`;
 
@@ -95,7 +110,20 @@ const STYLE = `
 .body{white-space:pre-wrap;overflow-wrap:anywhere}
 .comments{list-style:none;margin:0;padding:0;display:grid;gap:12px}.comments li{border-top:1px solid var(--line);padding-top:12px}
 .comments li:first-child{border-top:0;padding-top:0}.team{color:var(--accent);font-weight:700}.mention{color:var(--accent);font-weight:600}
-.add-note{margin-top:8px}`;
+.add-note{margin-top:8px}
+.steps{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.steps li{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:.8125rem;font-weight:600;color:var(--muted);overflow-wrap:anywhere}
+.steps li+li::before{content:"";position:absolute;top:11px;left:calc(-50% + 16px);right:calc(50% + 16px);height:2px;border-radius:2px;background:var(--line)}
+.steps .done::before,.steps .now::before{background:var(--mint)}.steps .done,.steps .now{color:var(--ink)}
+.dot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);background:var(--surface);color:var(--btn-ink)}
+.done .dot{background:var(--mint);border-color:var(--mint)}
+.now:not(.done) .dot{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 22%,var(--surface));box-shadow:0 0 0 4px rgb(76 141 255/.18)}
+.now:not(.done) .dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.now.done .dot{box-shadow:0 0 0 4px rgb(52 211 153/.2)}
+.end{display:inline-flex;align-items:center;margin:16px 0 0;padding:8px 14px;border:1px dashed var(--line);border-radius:12px;font-weight:700;color:var(--muted)}
+.gone-card{padding:32px 20px}.gone-card h1{font-size:1.5rem;line-height:1.2;font-weight:800;margin:4px 0 8px}.gone-body{margin:0 0 20px}
+@media (prefers-reduced-motion:no-preference){.now .dot{animation:step-pop .5s ease-out .2s both}@keyframes step-pop{from{transform:scale(.6)}60%{transform:scale(1.12)}to{transform:scale(1)}}}
+@media (forced-colors:active){.steps li+li::before{background:CanvasText}.dot{border-color:CanvasText}.now .dot{border-color:Highlight}}`;
 
 /** A comment's words with @mentions marked, escaped. */
 function commentHtml(text: string): string {
@@ -129,7 +157,7 @@ export function communityIndexHtml(lang: MsgLang, posts: CommunityPost[], shippe
 <a class="btn btn-primary wide" href="${APP}/new" rel="nofollow">${esc(sayC(lang, "cmty.page.cta"))}</a></header>
 ${card("ideas-h", "lightbulb", sayC(lang, "cmty.page.topIdeas"), ideas.length ? postList(lang, ideas) : `<p class="muted">${esc(sayC(lang, "cmty.page.emptyBody"))}</p>`)}
 ${bugs.length ? card("bugs-h", "flag", sayC(lang, "cmty.page.openBugs"), postList(lang, bugs)) : ""}
-${card("shipped-h", "check", sayC(lang, "cmty.road.shipped"), shipped.length ? updatesList(lang, shipped.slice(0, 10)) : none(lang))}
+${card("shipped-h", "check", sayC(lang, "cmty.road.shipped"), shipped.length ? updatesList(lang, shipped.slice(0, 10)) : none(lang, "cmty.road.noneShipped"))}
 ${nav(lang)}</main>`;
   return framePage(
     lang,
@@ -156,9 +184,9 @@ export function roadmapHtml(lang: MsgLang, posts: CommunityPost[], shipped: Comm
     [sayC(lang, "cmty.tab.roadmap"), null],
   ])}
 <header class="head"><h1>${esc(sayC(lang, "cmty.page.roadmapTitle"))}</h1><p class="muted">${esc(sayC(lang, "cmty.page.roadmapDesc"))}</p></header>
-${card("progress-h", "bolt", sayC(lang, "cmty.road.progress"), progress.length ? postList(lang, progress) : none(lang))}
-${card("planned-h", "calendar", sayC(lang, "cmty.road.planned"), planned.length ? postList(lang, planned) : none(lang))}
-${card("shipped-h", "check", sayC(lang, "cmty.road.shipped"), shipped.length ? updatesList(lang, shipped.slice(0, 15)) : none(lang))}
+${card("progress-h", "bolt", sayC(lang, "cmty.road.progress"), progress.length ? postList(lang, progress) : none(lang, "cmty.road.noneProgress"))}
+${card("planned-h", "calendar", sayC(lang, "cmty.road.planned"), planned.length ? postList(lang, planned) : none(lang, "cmty.road.nonePlanned"))}
+${card("shipped-h", "check", sayC(lang, "cmty.road.shipped"), shipped.length ? updatesList(lang, shipped.slice(0, 15)) : none(lang, "cmty.road.noneShipped"))}
 ${nav(lang)}</main>`;
   const ld = {
     "@context": "https://schema.org",
@@ -184,7 +212,7 @@ export function changelogHtml(lang: MsgLang, shipped: CommunityUpdate[]): string
     [sayC(lang, "cmty.changelog"), null],
   ])}
 <header class="head"><h1>${esc(sayC(lang, "cmty.page.changelogTitle"))}</h1><p class="muted">${esc(sayC(lang, "cmty.page.changelogDesc"))}</p></header>
-${card("log-h", "check", sayC(lang, "cmty.changelog"), shipped.length ? updatesList(lang, shipped) : none(lang))}
+${card("log-h", "check", sayC(lang, "cmty.changelog"), shipped.length ? updatesList(lang, shipped) : none(lang, "cmty.road.noneShipped"))}
 ${nav(lang)}</main>`;
   const ld = {
     "@context": "https://schema.org",
@@ -241,7 +269,8 @@ export function postHtml(lang: MsgLang, p: CommunityPost, comments: CommunityCom
     [p.title, null],
   ])}
 <header class="head"><p class="kicker">${esc(sayC(lang, p.kind === "bug" ? "cmty.kind.bug" : "cmty.kind.idea"))}</p><h1>${esc(p.title)}</h1>
-<p class="muted small">${pill(lang, p)} ${esc(byName(lang, p))} · ${esc(day(lang, p.createdAt))}</p>
+<p class="muted small">${esc(byName(lang, p))} · ${esc(day(lang, p.createdAt))}</p>
+${stepsHtml(lang, p)}
 <p class="votes">${esc(sayC(lang, "cmty.votes", { count: p.votes }))}</p>
 <a class="btn btn-primary wide" href="${APP}/${encodeURIComponent(p.id)}" rel="nofollow">${esc(sayC(lang, "cmty.page.voteCta"))}</a></header>
 ${p.body ? `<section class="card"><p class="body">${esc(p.body)}</p></section>` : ""}
@@ -282,7 +311,8 @@ ${nav(lang)}</main>`;
 /** The page when a post isn't there (or isn't public). */
 export function goneHtml(lang: MsgLang): string {
   const title = `${sayC(lang, "cmty.page.gone")} | Liftsmith`;
-  const body = `<main id="main" class="wrap page narrow"><header class="head"><h1>${esc(sayC(lang, "cmty.page.gone"))}</h1></header>${nav(lang)}</main>`;
+  const body = `<main id="main" class="wrap page narrow"><section class="card center gone-card">${GONE_MASCOT}<h1>${esc(sayC(lang, "cmty.page.gone"))}</h1>
+<p class="muted gone-body">${esc(sayC(lang, "cmty.page.goneBody"))}</p><a class="btn btn-primary" href="${APP}/new" rel="nofollow">${esc(sayC(lang, "cmty.page.cta"))}</a></section>${nav(lang)}</main>`;
   return framePage(
     lang,
     title,

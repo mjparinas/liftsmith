@@ -6,7 +6,7 @@ import { HelpTopicChips } from "@/components/site/HelpTopicChips";
 import { InfoPage } from "@/components/site/InfoPage";
 import { CtaBanner, JsonLd } from "@/components/site/SiteChrome";
 import { BRAND } from "@/lib/brand";
-import { REPLY_TIME } from "@/lib/contact";
+import { contactHref, HELP_CONTACT_TOPIC, REPLY_TIME } from "@/lib/contact";
 import { faqAnchor, faqJsonLd, HELP, HELP_BY_ID, helpPath } from "@/lib/faqs";
 import { pageMeta } from "@/lib/pageMeta";
 
@@ -25,16 +25,7 @@ export default async function HelpTopicPage({ params }: Props) {
   const t = HELP_BY_ID.get((await params).topic);
   if (!t) notFound();
   return (
-    <InfoPage
-      kind="help-topic"
-      title={t.title}
-      crumbs={[{ href: "/help/", label: "Help" }]}
-      intro={
-        <>
-          Can&apos;t find your answer? <Link href="/contact/">Write to us</Link> and a person replies within {REPLY_TIME}.
-        </>
-      }
-    >
+    <InfoPage kind="help-topic" title={t.title} crumbs={[{ href: "/help/", label: "Help" }]} intro={t.blurb}>
       <JsonLd data={faqJsonLd(t.faqs)} />
       <HelpTopicChips current={t.id} />
       {t.faqs.map((f) => {
@@ -48,6 +39,13 @@ export default async function HelpTopicPage({ params }: Props) {
           </section>
         );
       })}
+      <p className="text-muted">
+        Still stuck?{" "}
+        <Link href={contactHref(HELP_CONTACT_TOPIC[t.id] ?? "question")} className="font-semibold text-accent underline">
+          Write to us
+        </Link>{" "}
+        and a person replies within {REPLY_TIME}.
+      </p>
       <CtaBanner
         cta="help-topic-end"
         title={`Try ${BRAND.name} free`}

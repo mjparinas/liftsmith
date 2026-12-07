@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { InfoPage, Section } from "@/components/site/InfoPage";
 import { BRAND } from "@/lib/brand";
-import { REPLY_TIME } from "@/lib/contact";
+import { contactHref, REPLY_TIME } from "@/lib/contact";
 import { pageMeta } from "@/lib/pageMeta";
 import { CONTACT_EMAIL } from "@/lib/site";
 
@@ -86,7 +86,7 @@ export default function Accessibility() {
       </Section>
       <Section title="Tell us about a problem">
         <p>
-          If something in {name} is hard to use, please tell us on the <Link href="/contact/">contact page</Link> or at{" "}
+          If something in {name} is hard to use, please tell us on the <Link href={contactHref("problem")}>contact page</Link> or at{" "}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. A person replies within {REPLY_TIME}, and we treat accessibility problems
           as bugs.
         </p>

@@ -64,6 +64,7 @@ export const FR_TOOLS: LocalTools = {
       justBar: "rien, juste la barre",
       closestOne: "Le plus proche possible : {below}. Mieux vaut viser un peu plus léger.",
       closestTwo: "Le plus proche possible : {below} ou {above}. Mieux vaut viser un peu plus léger.",
+      clean: "Charge exacte : ces disques font pile {want}.",
     },
   },
   "one-rep-max-calculator": {
@@ -124,6 +125,8 @@ export const FR_TOOLS: LocalTools = {
       colPct: "% du max",
       formulas: "Ce que donne chaque formule",
       formulasNote: "L’estimation ci-dessus fait la moyenne des formules adaptées à {n} répétitions à l’échec (marquées ✓).",
+      next: "Prochaine étape : entraînez-vous à {pct} %, {weight} pour {reps} répétitions avec {left} en réserve.",
+      share: "Partager",
     },
   },
   "warm-up-calculator": {

@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { changed, clampPlan, INTERVAL_MODES, stateAt, totalSeconds, type IntervalPlan, type IntervalState } from "@/lib/intervals";
-import { sound } from "@/lib/juice";
+import { keepAwake, sound } from "@/lib/juice";
 import { fill } from "@/lib/siteLang";
 import { intervalToolQuery } from "@/lib/toolQuery";
 import type { IntervalUi } from "@/locales/site/tools/types";
@@ -18,6 +18,8 @@ const clock = (ms: number) => {
   const s = Math.ceil(ms / 1000);
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 };
+
+const BAR: Record<IntervalState["phase"], string> = { ready: "bg-muted", work: "bg-accent", rest: "bg-cyan", done: "bg-good" };
 
 /** The calculator's words in English; translated pages pass their own (src/locales/site/tools/). */
 export const INTERVAL_EN: IntervalUi = {
@@ -37,7 +39,12 @@ export const INTERVAL_EN: IntervalUi = {
   resume: "Resume",
   reset: "Reset",
   again: "Start again",
+  finished: "Rounds: {rounds} · Work: {work}",
 };
+
+/** What a finished plan did: its rounds and the work time in them. */
+export const finishedLine = (t: IntervalUi, plan: IntervalPlan) =>
+  fill(t.finished, { rounds: String(plan.rounds), work: clock(plan.rounds * plan.work * 1000) });
 
 export function IntervalTimer({ t = INTERVAL_EN }: { t?: IntervalUi }) {
   const [tool, setTool] = useToolQuery(intervalToolQuery);
@@ -61,7 +68,13 @@ export function IntervalTimer({ t = INTERVAL_EN }: { t?: IntervalUi }) {
         if (next.phase === "work") sound.restEnd();
         else if (next.phase === "rest") sound.log();
         else if (next.phase === "done") sound.fanfare();
-        setSaid(next.phase === "work" ? fill(t.workRound, { round: String(next.round), of: String(plan.rounds) }) : t.phases[next.phase]);
+        setSaid(
+          next.phase === "work"
+            ? fill(t.workRound, { round: String(next.round), of: String(plan.rounds) })
+            : next.phase === "done"
+              ? `${t.phases.done}. ${finishedLine(t, plan)}`
+              : t.phases[next.phase],
+        );
       } else if (next.left > 0 && next.left <= 3000 && count.current !== Math.ceil(next.left / 1000)) {
         count.current = Math.ceil(next.left / 1000);
         sound.countdown();
@@ -71,6 +84,20 @@ export function IntervalTimer({ t = INTERVAL_EN }: { t?: IntervalUi }) {
     }, 200);
     return () => clearInterval(id);
   }, [running, run, plan, t]);
+
+  // The browser drops the lock when the tab is hidden, so it's asked for again on return.
+  useEffect(() => {
+    if (!running) return;
+    void keepAwake(true);
+    const back = () => {
+      if (document.visibilityState === "visible") void keepAwake(true);
+    };
+    document.addEventListener("visibilitychange", back);
+    return () => {
+      document.removeEventListener("visibilitychange", back);
+      void keepAwake(false);
+    };
+  }, [running]);
 
   const set = (patch: Partial<IntervalPlan>) => setTool({ plans: { ...plans, [mode]: clampPlan({ ...plans[mode], ...patch }) } });
   const start = () => {
@@ -137,7 +164,21 @@ export function IntervalTimer({ t = INTERVAL_EN }: { t?: IntervalUi }) {
         <div role="timer" aria-label="Interval timer">
           <p className="font-semibold text-muted">{st ? t.phases[st.phase] : t.waiting}</p>
           <p className="display text-7xl font-extrabold">{clock(st ? st.left : plan.work * 1000)}</p>
-          <p className="num text-muted">{fill(t.roundOf, { round: String(Math.max(1, st?.round ?? 1)), of: String(plan.rounds) })}</p>
+          <div aria-hidden className="mx-auto mt-2 mb-3 h-1.5 w-48 max-w-full overflow-hidden rounded-full bg-line/60">
+            {st && (st.length > 0 || st.phase === "done") && (
+              <div
+                key={`${st.phase}-${st.round}`}
+                data-testid="interval-progress"
+                className={`h-full rounded-full transition-[width] duration-200 ease-linear ${BAR[st.phase]}`}
+                style={{ width: `${st.length > 0 ? Math.min(100, (1 - st.left / st.length) * 100) : 100}%` }}
+              />
+            )}
+          </div>
+          <p className="num text-muted">
+            {st?.phase === "done"
+              ? finishedLine(t, plan)
+              : fill(t.roundOf, { round: String(Math.max(1, st?.round ?? 1)), of: String(plan.rounds) })}
+          </p>
         </div>
         <p className="sr-only" aria-live="polite">
           {said}

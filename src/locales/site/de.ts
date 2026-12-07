@@ -323,6 +323,7 @@ export const de: SiteText = {
     savings: "{discount} günstiger als bei monatlicher Zahlung",
     webTrial:
       "Für die Testphase im Web brauchst du ein Konto und eine Zahlungskarte. Wenn du berechtigt bist und rechtzeitig kündigst, zahlst du nichts.",
+    trialEnds: "Heute starten: kostenlos bis {date}",
     lifetimeTitle: "Lebenslang",
     lifetimeOnce: "einmal",
     lifetimeNote:

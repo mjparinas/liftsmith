@@ -77,7 +77,10 @@ export const GEN_IT: { page: ToolPageText; ui: GenUi } = {
     another: "Un altro allenamento",
     working: "Sto scrivendo il tuo allenamento…",
     error: "Non è stato possibile creare l’allenamento ora. Controlla la connessione e riprova.",
-    nothing: "Niente va bene con questa attrezzatura e questa zona. Aggiungi attrezzatura o scegli un’altra zona.",
+    nothingArea: "{area}: niente va bene con questa attrezzatura. Allena tutto il corpo o aggiungi attrezzatura.",
+    nothingKit: "Niente va ancora bene con questa attrezzatura. Aggiungine o passa a una scelta già pronta.",
+    loosenArea: "Allena tutto il corpo",
+    loosenKit: "Passa a: {kit}",
     about: "Circa {n} min",
     short:
       "Circa {n} minuti è tutto ciò che questa attrezzatura permette per questa zona. Aggiungi attrezzatura o scegli una zona più ampia.",

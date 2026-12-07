@@ -63,6 +63,7 @@ export const JA_TOOLS: LocalTools = {
       justBar: "なし（バーのみ）",
       closestOne: "作れるいちばん近い重量：{below}。外すなら軽い方が安全です。",
       closestTwo: "作れるいちばん近い重量：{below} または {above}。外すなら軽い方が安全です。",
+      clean: "ぴったり：このプレートでちょうど{want}になります。",
     },
   },
   "one-rep-max-calculator": {
@@ -122,6 +123,8 @@ export const JA_TOOLS: LocalTools = {
       colPct: "最大比",
       formulas: "計算式ごとの結果",
       formulasNote: "上の推定値は、限界まで{n}回に合う計算式（✓印）の平均です。",
+      next: "次の一歩：{pct}%の{weight}で{reps}回、余力{left}回を残して。",
+      share: "共有",
     },
   },
   "warm-up-calculator": {

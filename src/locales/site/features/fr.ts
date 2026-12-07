@@ -37,6 +37,7 @@ export const fr: FeaturesText = {
     clearFilter: "Effacer le filtre",
     showingCount: "{shown} sur {total}",
     noMatches: "Aucune fonctionnalité ne correspond à ce filtre.",
+    suggestIt: "Proposez-la à la communauté",
     jumpTable: "Compatibilité",
     screenAlt: "Écran {title} dans {name}",
     heroShotAlt: "Écrans de séance, d’aujourd’hui et de récupération musculaire 3D dans {name}",

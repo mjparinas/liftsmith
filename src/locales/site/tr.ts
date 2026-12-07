@@ -340,6 +340,7 @@ export const tr: SiteText = {
     freeAdaptive: "Hesap veya kart gerekmeden haftada bir uyarlanabilir antrenman.",
     savings: "Aylık plana göre {discount} tasarruf",
     webTrial: "Web denemesi için hesap ve kart gerekir. Denemeye uygunsan ve süre dolmadan iptal edersen ücret alınmaz.",
+    trialEnds: "Bugün başla, {date} tarihine kadar ücretsiz",
     lifetimeTitle: "Ömür boyu",
     lifetimeOnce: "bir kez",
     lifetimeNote:

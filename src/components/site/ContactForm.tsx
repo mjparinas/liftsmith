@@ -1,23 +1,33 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
-import { CONTACT_MAX_MESSAGE, CONTACT_TOPICS, REPLY_TIME } from "@/lib/contact";
+import { CONTACT_MAX_MESSAGE, CONTACT_NEXT, CONTACT_TOPICS, REPLY_TIME } from "@/lib/contact";
 import { CONTACT_EMAIL } from "@/lib/site";
 
 const field = "min-h-12 w-full rounded-xl border border-line bg-raised px-3 py-2 text-base text-ink";
 
+const noChange = () => () => {};
+/** The page is built ahead of time, so the topic a link picked (help pages, accessibility, scales) is read in the browser. */
+function linkedTopic(): string {
+  const topic = new URLSearchParams(window.location.search).get("topic");
+  return CONTACT_TOPICS.some((t) => t.id === topic) ? topic! : "";
+}
+
 /** The contact page's form. It posts to /api/feedback/, which emails our inbox with the sender as Reply-To. */
 export function ContactForm({ fetcher = fetch }: { fetcher?: typeof fetch }) {
-  const [form, setForm] = useState({ email: "", topic: "", message: "" });
+  // Null until the sender picks one, so the topic a link chose (?topic=) shows instead.
+  const [form, setForm] = useState<{ email: string; topic: string | null; message: string }>({ email: "", topic: null, message: "" });
   const [state, setState] = useState<"idle" | "busy" | "done">("idle");
   const [error, setError] = useState("");
+  const linked = useSyncExternalStore(noChange, linkedTopic, () => "");
+  const topicId = form.topic ?? linked;
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    const topic = CONTACT_TOPICS.find((t) => t.id === form.topic);
+    const topic = CONTACT_TOPICS.find((t) => t.id === topicId);
     if (!topic) return;
     setState("busy");
     setError("");
@@ -44,12 +54,22 @@ export function ContactForm({ fetcher = fetch }: { fetcher?: typeof fetch }) {
   }
 
   if (state === "done") {
+    const next = CONTACT_NEXT[topicId];
     return (
       <div className="card flex flex-col gap-3 p-6" role="status">
         <h2 className="text-2xl font-bold">Thanks, we&apos;ve got your message</h2>
         <p className="text-muted">
           A person reads every message, and we&apos;ll reply to <strong className="text-ink">{form.email}</strong> within {REPLY_TIME}.
         </p>
+        {next && (
+          <p className="text-muted">
+            {next.text}{" "}
+            <a href={next.href} className="font-semibold text-accent underline">
+              {next.link}
+            </a>
+            .
+          </p>
+        )}
         <button
           type="button"
           className="press inline-flex min-h-12 items-center self-start rounded-2xl border border-line bg-raised px-5 font-semibold"
@@ -84,7 +104,7 @@ export function ContactForm({ fetcher = fetch }: { fetcher?: typeof fetch }) {
       </label>
       <label className="flex flex-col gap-1.5 font-semibold">
         What it&apos;s about
-        <select className={field} name="topic" required value={form.topic} onChange={set("topic")}>
+        <select className={field} name="topic" required value={topicId} onChange={set("topic")}>
           <option value="" disabled>
             Pick one
           </option>

@@ -64,6 +64,7 @@ export const IT_TOOLS: LocalTools = {
       justBar: "niente, solo il bilanciere",
       closestOne: "Il più vicino che puoi fare: {below}. Stare sotto è l’errore più sicuro.",
       closestTwo: "Il più vicino che puoi fare: {below} o {above}. Stare sotto è l’errore più sicuro.",
+      clean: "Carico esatto: questi dischi fanno proprio {want}.",
     },
   },
   "one-rep-max-calculator": {
@@ -124,6 +125,8 @@ export const IT_TOOLS: LocalTools = {
       colPct: "% del max",
       formulas: "Cosa dice ogni formula",
       formulasNote: "La stima qui sopra è la media delle formule adatte a {n} ripetizioni al cedimento (segnate con ✓).",
+      next: "Prossimo passo: allenati al {pct}%, {weight} per {reps} ripetizioni con {left} di riserva.",
+      share: "Condividi",
     },
   },
   "warm-up-calculator": {

@@ -57,13 +57,18 @@ function table(lang: MsgLang, sex: Sex, rows: StandardRow[]): string {
   const order = [...bandsOf(sex).flatMap((b) => mine.filter((r) => r.band === b)), all];
   const n = new Intl.NumberFormat(lang);
   const id = `${sex}-h`;
+  const lo = Math.min(...order.map((r) => r.p25));
+  const span = Math.max(...order.map((r) => r.p90)) - lo || 1;
+  const at = (v: number) => `${((100 * (v - lo)) / span).toFixed(1)}%`;
+  const bar = (r: StandardRow) =>
+    `<td class="range" aria-hidden="true"><span class="track"><span class="bar" style="left:${at(r.p25)};width:${at(lo + r.p90 - r.p25)}"></span><span class="mid" style="left:${at(r.p50)}"></span></span></td>`;
   const body = order
     .map(
       (r) =>
-        `<tr${r.band === ALL ? ' class="all"' : ""}><th scope="row">${esc(bandLabel(lang, sex, r.band))}</th><td>${n.format(r.n)}</td><td>${kg(lang, r.p25)}</td><td>${kg(lang, r.p50)}</td><td>${kg(lang, r.p75)}</td><td>${kg(lang, r.p90)}</td></tr>`,
+        `<tr${r.band === ALL ? ' class="all"' : ""}><th scope="row">${esc(bandLabel(lang, sex, r.band))}</th><td>${n.format(r.n)}</td><td>${kg(lang, r.p25)}</td><td>${kg(lang, r.p50)}</td><td>${kg(lang, r.p75)}</td><td>${kg(lang, r.p90)}</td>${bar(r)}</tr>`,
     )
     .join("");
-  return `<section class="card" aria-labelledby="${id}"><h2 id="${id}">${esc(sex === "male" ? t.men : t.women)}</h2><div class="scroll"><table><thead><tr><th scope="col">${esc(t.bodyweight)}</th><th scope="col">${esc(t.lifters)}</th><th scope="col">${esc(t.p25)}</th><th scope="col">${esc(t.p50)}</th><th scope="col">${esc(t.p75)}</th><th scope="col">${esc(t.p90)}</th></tr></thead><tbody>${body}</tbody></table></div></section>`;
+  return `<section class="card" aria-labelledby="${id}"><h2 id="${id}">${esc(sex === "male" ? t.men : t.women)}</h2><div class="scroll"><table><thead><tr><th scope="col">${esc(t.bodyweight)}</th><th scope="col">${esc(t.lifters)}</th><th scope="col">${esc(t.p25)}</th><th scope="col">${esc(t.p50)}</th><th scope="col">${esc(t.p75)}</th><th scope="col">${esc(t.p90)}</th><td class="range" aria-hidden="true"></td></tr></thead><tbody>${body}</tbody></table></div></section>`;
 }
 
 /** Lifters behind a lift, both sexes. */
@@ -145,4 +150,10 @@ const STYLE = `
 .scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.9375rem}
 th,td{padding:10px 8px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}thead th{border-top:0;color:var(--muted);font-weight:600;font-size:.8125rem}
 th[scope=row],thead th:first-child{text-align:left}tr.all th,tr.all td{font-weight:700}.lb{display:block;color:var(--muted);font-size:.75rem}
+tbody tr:hover,tbody tr:focus-within{background:var(--raised)}
+.range{width:28%;min-width:96px}.track{position:relative;display:block;height:8px;border-radius:4px;background:var(--line)}
+.bar{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--accent);opacity:.75}
+.mid{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;border-radius:1px;background:var(--ink)}
+@media (prefers-reduced-motion:no-preference){tbody tr{transition:background-color .15s}}
+@media (forced-colors:active){tbody tr:hover,tbody tr:focus-within{outline:2px solid Highlight;outline-offset:-2px}.track,.bar,.mid{forced-color-adjust:none}.track{background:Canvas;border:1px solid CanvasText}.bar{background:CanvasText;opacity:1}.mid{background:Highlight}}
 .col{display:grid;gap:16px}`;

@@ -18,12 +18,14 @@ import { LB, weightIn } from "@/lib/unitMath";
 import { siteText } from "@/locales/site";
 
 import type { PublicPost, PublicProfile } from "./publicProfile";
-import { esc, framePage, icon, say } from "./siteFrame";
+import { esc, framePage, GONE_MASCOT, icon, say } from "./siteFrame";
 import { titleWords } from "./titleWords";
 
 const DAY = 86_400_000;
 /** Exercises shown per workout before "+N more". */
 const EXERCISES_SHOWN = 8;
+/** Training weeks in a row from which the streak chip glows. */
+const HOT_STREAK = 4;
 
 /** A set's weight as the app shows it (unitMath.ts weightIn): up to two decimals, the exact pound. */
 function weight(kg: number, unit: "kg" | "lb", lang: MsgLang): string {
@@ -242,7 +244,7 @@ export function profileHtml(p: PublicProfile | null, lang: MsgLang, unit: "kg" |
       lang,
       `${say(lang, "pub.gone")} · Liftsmith`,
       '<meta name="robots" content="noindex">',
-      `<main id="main" class="wrap gone"><div class="card center">${icon("lock", 28, "gone-icon")}<h1>${esc(say(lang, "pub.gone"))}</h1>
+      `<main id="main" class="wrap gone"><div class="card center">${GONE_MASCOT}<h1>${esc(say(lang, "pub.gone"))}</h1>
 <p class="muted">${esc(say(lang, "pub.goneBody"))}</p><a class="btn btn-primary" href="${APP_PATH}">${esc(t.startFree)}</a></div></main>`,
     );
   }
@@ -283,7 +285,10 @@ export function profileHtml(p: PublicProfile | null, lang: MsgLang, unit: "kg" |
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`;
   const follow = `${APP_PATH}#/person/${p.handle}`;
   const level = p.level > 0 ? `<li>${icon("sparkle", 16, "violet")}${esc(say(lang, "pub.level", { level: n.format(p.level) }))}</li>` : "";
-  const streak = p.streak > 0 ? `<li>${icon("flame", 16, "ember")}${esc(say(lang, "pub.streak"))}: ${n.format(p.streak)}</li>` : "";
+  const streak =
+    p.streak > 0
+      ? `<li${p.streak >= HOT_STREAK ? ' class="hot"' : ""}>${icon("flame", 16, "ember")}${esc(say(lang, "pub.streak"))}: ${n.format(p.streak)}</li>`
+      : "";
   const forge =
     p.forgeScore !== null && p.forgeScore >= 0
       ? `<li>${icon("medal", 16, "cyan")}${esc(say(lang, "pub.forge", { score: n.format(p.forgeScore) }))}</li>`
@@ -352,6 +357,10 @@ dt{font-size:.8125rem;color:var(--muted)}dd{margin:0;font-weight:800;font-size:1
 .exs{list-style:none;padding:0;margin:14px 0 0}.exs li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
 .ex-name a{text-decoration:none}.ex-name a:hover{text-decoration:underline}.ex-best{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:.6875rem;font-weight:700;color:var(--gold);background:rgb(242 193 78/.12);vertical-align:1px}
+.chips li.hot{border-color:rgb(255 138 61/.6);background:rgb(255 138 61/.10);box-shadow:0 0 16px -2px rgb(255 138 61/.5)}
+@media (prefers-reduced-motion:no-preference){.tag{background:linear-gradient(110deg,transparent 30%,rgb(255 236 179/.35) 50%,transparent 70%) 200% 0/250% 100% no-repeat,rgb(242 193 78/.12);animation:tag-shine 1.4s ease-out .6s both}
+@keyframes tag-shine{from{background-position:200% 0,0 0}to{background-position:-100% 0,0 0}}}
+@media (forced-colors:active){.chips li.hot{border-color:CanvasText}}
 .more{color:var(--muted);font-size:.875rem;padding-top:8px}
 .reacts{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line)}
 .reacts li{display:inline-flex;align-items:center;gap:6px;font-size:.875rem;color:var(--muted)}.reacts .n{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}

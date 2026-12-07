@@ -43,6 +43,7 @@ export const pl: FeaturesText = {
     clearFilter: "Wyczyść filtr",
     showingCount: "{shown} z {total}",
     noMatches: "Żadna funkcja nie pasuje do tego filtra.",
+    suggestIt: "Zaproponuj ją w społeczności",
     jumpTable: "Z czym współpracuje",
     screenAlt: "Ekran {title} w {name}",
     heroShotAlt: "Ekrany treningu, dziś i mapy regeneracji 3D w {name}",

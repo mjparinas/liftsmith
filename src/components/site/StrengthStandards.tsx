@@ -1,12 +1,18 @@
 "use client";
 
 // The public strength standards tool (/tools/strength-standards/): one lift against the app's own standards
-// (strength.ts), adjusted for body weight, age and sex, with the estimated max at each percentile.
-// Nothing is stored or sent.
+// (strength.ts), adjusted for body weight, age and sex, with the estimated max at each percentile, and the real
+// median of Liftsmith lifters the same sex and size when that group is big enough (/api/standards/medians/).
+// Nothing the visitor enters is stored or sent.
+import { useEffect, useState } from "react";
+
 import { BumpField } from "@/components/app/ui";
+import { canSend } from "@/lib/analytics";
 import { EXERCISE_BY_ID } from "@/lib/exercises";
+import { parseMedians } from "@/lib/liveStandards";
 import { estimate } from "@/lib/onerm";
 import { fill } from "@/lib/siteLang";
+import { bandOf, isStandardLift, MIN_CELL, type LiveMedian } from "@/lib/standardLifts";
 import { liftStanding } from "@/lib/strength";
 import { standardsToolQuery } from "@/lib/toolQuery";
 import type { Unit } from "@/lib/types";
@@ -46,16 +52,48 @@ export const STANDARDS_EN: StandardsUi = {
   typical: "50th (typical intermediate)",
   nth: "{n}th",
   note: "An estimate from typical standards, not a ranking of real people. It compares like with like: the same body weight, and adjusted for age and sex.",
+  nextGoal: "+{gap} on your estimate reaches the {n}th percentile.",
+  topBand: "That's past the 95th percentile, the top of this table. Strong lifting: now keep it.",
+  median: "The middle Liftsmith lifter your sex and body weight estimates {weight} (from {n} lifters).",
+  medianBehind: "You're {gap} away.",
+  medianPast: "You're {gap} past them.",
+  medianLevel: "You're level with them.",
 };
+
+/** The live cells, fetched once. Null on the static export, offline, or when the server has none. */
+function useMedians(): LiveMedian[] | null {
+  const [cells, setCells] = useState<LiveMedian[] | null>(null);
+  useEffect(() => {
+    if (!canSend()) return;
+    const ctl = new AbortController();
+    fetch("/api/standards/medians/", { signal: ctl.signal })
+      .then((r) => (r.ok ? (r.json() as Promise<{ cells?: unknown }>) : null))
+      .then((j) => setCells(j ? parseMedians(j.cells) : null))
+      .catch(() => {});
+    return () => ctl.abort();
+  }, []);
+  return cells;
+}
 
 export function StrengthStandards({ t = STANDARDS_EN }: { t?: StandardsUi }) {
   const [st, setSt] = useToolQuery(standardsToolQuery);
   const { unit, sex, lift, bw, age, weight, reps } = st;
+  const cells = useMedians();
   const switchUnit = (u: Unit) => setSt({ unit: u, bw: u === "kg" ? "80" : "175", weight: u === "kg" ? "80" : "185" });
   const ex = EXERCISE_BY_ID.get(lift)!;
+  const bwKg = toKg(Number(bw) || 0, unit);
   const e1rm = estimate(toKg(Number(weight) || 0, unit), Math.max(1, Math.round(Number(reps) || 1)));
-  const standing = liftStanding(ex, e1rm, toKg(Number(bw) || 0, unit), Number(age) || null, sex);
+  const standing = liftStanding(ex, e1rm, bwKg, Number(age) || null, sex);
   const show = (kg: number) => `${fmtNum(Math.round(fromKg(kg, unit)))} ${unit}`;
+  const plate = unit === "kg" ? 2.5 : 5;
+  const gapOf = (kg: number, round: (x: number) => number) => `${fmtNum(round(fromKg(kg, unit) / plate) * plate)} ${unit}`;
+  const next = standing.steps.find((x) => x.e1rm > e1rm);
+  const cell =
+    bwKg > 0 && isStandardLift(lift)
+      ? cells?.find((c) => c.lift === lift && c.sex === sex && c.band === bandOf(sex, bwKg) && c.n >= MIN_CELL)
+      : undefined;
+  const medianGap = cell ? fromKg(cell.p50 - e1rm, unit) : 0;
+  const level = Math.abs(medianGap) < plate / 2;
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2 [&>*]:min-w-0">
       <div className="card space-y-5 p-5">
@@ -154,6 +192,19 @@ export function StrengthStandards({ t = STANDARDS_EN }: { t?: StandardsUi }) {
         <p className="text-sm text-muted">{e1rm > 0 ? fill(t.e1rm, { weight: show(e1rm) }) : fill(t.e1rm, { weight: t.noE1rm })}</p>
         <p className="display mt-1 text-5xl font-extrabold">{e1rm > 0 ? `${standing.percentile}%` : "–"}</p>
         <p className="mt-1 font-semibold">{e1rm > 0 ? fill(t.standing, { n: String(standing.percentile) }) : t.enterSet}</p>
+        {e1rm > 0 && (
+          <p className="mt-2 text-sm">
+            {next ? fill(t.nextGoal, { gap: gapOf(next.e1rm - e1rm, Math.ceil), n: String(next.pct) }) : t.topBand}
+          </p>
+        )}
+        {e1rm > 0 && cell && (
+          <p className="mt-2 text-sm text-muted">
+            {fill(t.median, { weight: show(cell.p50), n: String(cell.n) })}{" "}
+            {level
+              ? t.medianLevel
+              : fill(medianGap > 0 ? t.medianBehind : t.medianPast, { gap: gapOf(Math.abs(cell.p50 - e1rm), Math.round) })}
+          </p>
+        )}
         <table className="mt-5 w-full text-left tabular-nums">
           <caption className="pb-2 text-left text-sm text-muted">{t.tableCaption}</caption>
           <tbody>

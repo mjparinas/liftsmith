@@ -37,6 +37,7 @@ export const it: FeaturesText = {
     clearFilter: "Azzera filtro",
     showingCount: "{shown} di {total}",
     noMatches: "Nessuna funzione corrisponde a questo filtro.",
+    suggestIt: "Proponila nella community",
     jumpTable: "Con cosa funziona",
     screenAlt: "Schermata {title} in {name}",
     heroShotAlt: "Schermate di allenamento, oggi e recupero muscolare 3D in {name}",

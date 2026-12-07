@@ -34,6 +34,11 @@ export default function DeleteAccount() {
           and sync your training, you can delete that account and everything synced to it at any time, in the app or by email.
         </p>
 
+        <p className="card mt-6 p-4">
+          <strong>First, keep a copy.</strong> Deleting can&apos;t be undone. To keep your training history, go to Settings › Your data and
+          privacy › Saving and backup and tap Save a backup file before you delete. You can restore it later, with or without an account.
+        </p>
+
         <h2 className="mt-8 text-xl font-semibold">In the app (takes a few seconds)</h2>
         <ol className="mt-2 list-decimal space-y-1 pl-6">
           <li>Open {BRAND.name} and go to the Settings tab.</li>

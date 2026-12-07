@@ -38,6 +38,7 @@ export const ja: FeaturesText = {
     clearFilter: "絞り込みを解除",
     showingCount: "{total} 件中 {shown} 件",
     noMatches: "条件に合う機能がありません。",
+    suggestIt: "コミュニティで提案する",
     jumpTable: "対応機器・連携",
     screenAlt: "{name} の「{title}」画面",
     heroShotAlt: "{name} のワークアウト、今日、3D 回復マップ画面",

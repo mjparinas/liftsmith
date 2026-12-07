@@ -22,6 +22,7 @@ import {
   THIRTY_BY_SLUG,
   THIRTY_CHALLENGES,
   THIRTY_LEVELS,
+  thirtyBigJump,
   thirtyPath,
   thirtyPlan,
   thirtyTotal,
@@ -86,6 +87,7 @@ export function ChallengeView({ lang, slug }: { lang: SiteLang; slug: string }) 
   const levels: CalendarLevel[] = THIRTY_LEVELS.map((level) => {
     const plan = thirtyPlan(c, level);
     const { exercise, start, end } = c.levels[level];
+    const jump = thirtyBigJump(plan);
     return {
       level,
       label: thirtyLevelName(lang, level),
@@ -94,6 +96,7 @@ export function ChallengeView({ lang, slug }: { lang: SiteLang; slug: string }) 
         end: amount(lang, t, c, end),
         total: amount(lang, t, c, thirtyTotal(c, level)),
       }),
+      jump: jump ? fill(t.jump, { n: jump.day, from: amount(lang, t, c, jump.from), to: amount(lang, t, c, jump.to) }) : "",
       lift: liftName(lang, exercise),
       days: plan.map((d) => ({ day: d.day, rest: d.rest, amount: num(lang, d.amount) })),
       join: joinHref(c, level),
@@ -146,6 +149,7 @@ export function ChallengeView({ lang, slug }: { lang: SiteLang; slug: string }) 
           {t.calTitle}
         </h2>
         <ChallengeCalendar
+          id={c.id}
           name={w.name}
           levels={levels}
           site={printed}
@@ -159,6 +163,11 @@ export function ChallengeView({ lang, slug }: { lang: SiteLang; slug: string }) 
             printNote: t.printNote,
             join: t.join,
             joinBody: fill(t.joinBody, vars),
+            tickHint: t.tickHint,
+            progress: t.progress,
+            finished: t.finished,
+            finishedBody: t.finishedBody,
+            keepGoing: t.keepGoing,
             sheetName: t.sheetName,
             sheetStart: t.sheetStart,
             sheetFoot: t.sheetFoot,

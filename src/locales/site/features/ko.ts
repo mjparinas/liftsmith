@@ -43,6 +43,7 @@ export const ko: FeaturesText = {
     clearFilter: "필터 지우기",
     showingCount: "{total}개 중 {shown}개",
     noMatches: "조건에 맞는 기능이 없어요.",
+    suggestIt: "커뮤니티에 제안하기",
     jumpTable: "연동 및 호환",
     screenAlt: "{name}의 {title} 화면",
     heroShotAlt: "{name} 운동, 오늘, 3D 근육 회복 지도 화면",

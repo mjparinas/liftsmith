@@ -337,6 +337,7 @@ export const fr: SiteText = {
     savings: "Économisez {discount} par rapport à l’abonnement mensuel",
     webTrial:
       "L’essai sur le web nécessite un compte et une carte bancaire. Si vous êtes éligible et annulez avant la fin de l’essai, vous ne paierez rien.",
+    trialEnds: "Commencez aujourd’hui : gratuit jusqu’au {date}",
     lifetimeTitle: "À vie",
     lifetimeOnce: "une fois",
     lifetimeNote:
