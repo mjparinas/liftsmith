@@ -78,6 +78,9 @@ struct QuickStartView: View {
     private var title: String { (entry.stale ? snap?.stale : snap?.title) ?? String(localized: "Start workout") }
     private var why: String { entry.stale ? "" : snap?.why ?? "" }
     private var startLabel: String { snap?.start ?? String(localized: "Start workout") }
+    /// Today's workout is done (2026-12-07): "See what's next" opens the app instead of starting the same workout again.
+    private var done: Bool { !entry.stale && snap?.kind == "done" }
+    private var tapURL: URL { done ? Brand.open : Brand.start }
     /// Log set shows while a workout runs, or always in the plain fallback (it does nothing without a workout).
     private var logLabel: String { snap == nil ? String(localized: "Log set") : entry.stale ? "" : snap?.log ?? "" }
     var body: some View {
@@ -98,17 +101,17 @@ struct QuickStartView: View {
                 Text(title).font(.headline).lineLimit(1)
                 Text(why.isEmpty ? String(localized: "Today's workout") : why).font(.caption).lineLimit(2)
             }
-            .widgetURL(Brand.start)
+            .widgetURL(tapURL)
             .widgetBackground(.clear)
         case .systemSmall:
             VStack(alignment: .leading, spacing: 8) {
                 WidgetHeader(title: title, lines: entry.stale ? 2 : 1)
                 if !why.isEmpty { WidgetRow(symbol: nil, tint: hue, text: why, lines: 3).layoutPriority(1) }
                 Spacer(minLength: 0)
-                button(startLabel, Brand.start, primary: true)
+                button(startLabel, tapURL, primary: true)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-            .widgetURL(Brand.start)
+            .widgetURL(tapURL)
             .widgetSurface()
         default:
             VStack(alignment: .leading, spacing: 8) {
@@ -126,7 +129,7 @@ struct QuickStartView: View {
                 }
                 Spacer(minLength: 0)
                 HStack(spacing: 8) {
-                    button(startLabel, Brand.start, primary: true)
+                    button(startLabel, tapURL, primary: true)
                     if !logLabel.isEmpty { button(logLabel, Brand.log, primary: false) }
                 }
             }
@@ -140,7 +143,7 @@ struct QuickStartView: View {
         switch entry.stale ? "normal" : snap?.kind ?? "normal" {
         case "push": return Look.ember
         case "recover", "rest": return Look.cyan
-        case "active": return Look.mint
+        case "active", "done": return Look.mint
         case "program": return Look.violet
         default: return Look.accent
         }
@@ -151,7 +154,9 @@ struct QuickStartView: View {
         let body = WidgetButtonFace(label: label, primary: primary)
         // App Intents run Start / Log set the same way as Siri and the Control Center control; on iOS 16 the
         // widget still opens the app through the liftsmith:// link (docs/decisions/voice-and-system-shortcuts.md).
-        if #available(iOS 17.0, *) {
+        if url == Brand.open {
+            Link(destination: url) { body }
+        } else if #available(iOS 17.0, *) {
             if url == Brand.log {
                 Button(intent: LogSetIntent()) { body }.buttonStyle(.plain)
             } else {

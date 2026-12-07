@@ -3,20 +3,23 @@
 // Tools › Strength score: the squat, bench and deadlift total from the lifter's estimated maxes (onerm.ts)
 // scored three ways (DOTS, Wilks, IPF GL), with what it takes to reach the next DOTS level and the lift that's
 // furthest behind lifters of the same size, which is usually the cheapest place to find it.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { track } from "@/lib/analytics";
 import { ipfGl, nextDotsLevel, totalFor, wilks } from "@/lib/calculators";
 import { EXERCISE_BY_ID } from "@/lib/exercises";
 import { list as listOf, num, t } from "@/lib/i18n";
+import { haptic } from "@/lib/juice";
 import { dots, DOTS_LIFTS, dotsBand, dotsFromData, type DotsLift } from "@/lib/onerm";
 import { useApp } from "@/lib/store";
 import { liftStanding } from "@/lib/strength";
+import { bandStep, strengthShare } from "@/lib/strengthShare";
 import { fmtNum, fromKg, toKg } from "@/lib/units";
 import { useNow } from "@/lib/useNow";
 
 import { ageOf, StatsNeeded } from "../BodyStats";
 import { StepValue, weightStep } from "../OneRepMax";
+import { ShareStat } from "../ShareStat";
 import { Section } from "../ui";
 import { Advice, Figure, ToolScreen } from "./shared";
 
@@ -54,6 +57,19 @@ export function StrengthTool() {
       )[0]
     : undefined;
 
+  // Crossing into a new band while bumping the inputs nudges the band line with a light tick; dropping out of one
+  // stays quiet. The first score drawn is the baseline.
+  const was = useRef<number | null>(null);
+  const [lift, setLift] = useState(0);
+  useEffect(() => {
+    if (!complete) return;
+    if (was.current !== null && bandStep(was.current, d) > 0) {
+      haptic("select");
+      setLift((n) => n + 1);
+    }
+    was.current = d;
+  }, [complete, d]);
+
   return (
     <ToolScreen title={t("calc.str.title")} blurb={t("calc.str.blurb")}>
       <StatsNeeded need={["sex"]} />
@@ -66,7 +82,16 @@ export function StrengthTool() {
                 <Figure value={fmtNum(Math.round(wilks(total, bw, sex) * 10) / 10)} label={t("calc.str.wilks")} />
                 <Figure value={fmtNum(Math.round(ipfGl(total, bw, sex) * 10) / 10)} label={t("calc.str.gl")} />
               </div>
-              <p className="mt-3 font-semibold">{dotsBand(d)}</p>
+              <div className="mt-3 flex items-center justify-between gap-2">
+                <p key={lift} className={`font-semibold ${lift ? "animate-nudge text-good" : ""}`} aria-live="polite">
+                  {dotsBand(d)}
+                </p>
+                <ShareStat
+                  label={t("calc.str.dots")}
+                  items={(ctx) => [strengthShare(d, dotsBand(d), total, ctx)]}
+                  className="-my-2 -mr-2"
+                />
+              </div>
               <p className="num text-sm text-muted">
                 {t("calc.str.total", { total: w(total), bw: `${fmtNum(Math.round(fromKg(bw, unit) * 10) / 10)} ${unit}` })}
               </p>

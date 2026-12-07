@@ -23,6 +23,11 @@ export interface AppChange {
   icon: IconName;
   unlock?: UnlockId;
   gate?: NewsGate;
+  /**
+   * Where to try it, as the app's hash without "#/" ("connections", "challenge/squat~beginner"): the change's card
+   * becomes the one button that closes the sheet and opens it (2026-12-07). Left out for changes with nowhere to go.
+   */
+  route?: string;
 }
 
 export interface AppRelease {
@@ -46,11 +51,30 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.59.3",
+    version: "0.61.1",
+    day: "2026-12-15",
+    headline:
+      "The app notices more: a met weekly goal, what a save earned, a friend following back, and a widget that knows you're done for today",
+    changes: [
+      { id: "goalMoments", kind: "new", icon: "flame" },
+      { id: "widgetDone", kind: "new", icon: "check", gate: "native" },
+      { id: "restReasons", kind: "better", icon: "dumbbell" },
+      { id: "savesSay", kind: "better", icon: "trophy" },
+      { id: "awardsNew", kind: "better", icon: "medal", unlock: "awards", route: "awards" },
+      { id: "friendsWarmth", kind: "new", icon: "people", unlock: "friends", route: "friends" },
+      { id: "settingsSay", kind: "better", icon: "bell" },
+      { id: "androidFeel", kind: "better", icon: "sparkle", gate: "native" },
+      { id: "crossBodyCurl", kind: "fixed", icon: "dumbbell" },
+      { id: "plateLabels", kind: "fixed", icon: "dumbbell" },
+    ],
+  },
+  {
+    version: "0.60.0",
     day: "2026-12-14",
     headline:
-      "A richer live workout on the lock screen, a fresh look for the widgets, and on Android a personal best no longer turns the screen white",
+      "A richer live workout on the lock screen, Forge Score measured against real lifters when we have them, a fresh look for the widgets, and on Android a personal best no longer turns the screen white",
     changes: [
+      { id: "forgeLive", kind: "better", icon: "medal" },
       { id: "lockScreenDone", kind: "new", icon: "check", gate: "native" },
       { id: "liveLogInPlace", kind: "better", icon: "dumbbell", gate: "native" },
       { id: "liveSegBar", kind: "better", icon: "layers", gate: "native" },

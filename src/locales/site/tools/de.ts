@@ -64,6 +64,7 @@ export const DE_TOOLS: LocalTools = {
       justBar: "nichts, nur die Stange",
       closestOne: "Am nächsten kommst du mit {below}. Leichter ist der sicherere Fehler.",
       closestTwo: "Am nächsten kommst du mit {below} oder {above}. Leichter ist der sicherere Fehler.",
+      clean: "Passt genau: Diese Scheiben ergeben exakt {want}.",
     },
   },
   "one-rep-max-calculator": {
@@ -125,6 +126,8 @@ export const DE_TOOLS: LocalTools = {
       formulas: "Was jede Formel ergibt",
       formulasNote:
         "Die Schätzung oben ist der Mittelwert der Formeln, die zu {n} Wiederholungen bis zum Versagen passen (mit ✓ markiert).",
+      next: "Nächster Schritt: Trainiere mit {pct} %, {weight} für {reps} Wiederholungen mit {left} in Reserve.",
+      share: "Teilen",
     },
   },
   "warm-up-calculator": {

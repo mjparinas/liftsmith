@@ -59,6 +59,7 @@ export function PlateBar({
   compact,
   finish = "classic",
   words: w = PLATE_WORDS,
+  slide,
 }: {
   loading: Loading;
   bar: number;
@@ -66,6 +67,8 @@ export function PlateBar({
   compact?: boolean;
   finish?: PlateFinish;
   words?: PlateWords;
+  /** Plates slide onto the sleeve when they change (the website's plate calculator). */
+  slide?: boolean;
 }) {
   const plates = loading.perSide;
   const oneEnd = !!loading.oneEnd;
@@ -149,7 +152,15 @@ export function PlateBar({
             {left.map(({ w, s, x }, i) => {
               const f = finished(s, finish);
               return (
-                <g key={i}>
+                <g
+                  key={slide ? `${i}-${w}` : i}
+                  className={
+                    slide
+                      ? "motion-safe:animate-plate-on [transform-box:fill-box] [transform-origin:center] [.calm_&]:animate-none"
+                      : undefined
+                  }
+                  style={slide ? { animationDelay: `${i * 50}ms` } : undefined}
+                >
                   <rect
                     x={x}
                     y={cy - s.height / 2}
@@ -160,7 +171,10 @@ export function PlateBar({
                     strokeWidth={f.strokeWidth}
                     filter={"glow" in f ? "url(#neon)" : undefined}
                   />
-                  {!mirror && s.height > 48 && (
+                  {/* 2.5 lb / 1.25 kg and up: a number on every plate, both sleeves. Only the
+                      tiniest change plates stay blank. The right sleeve is drawn mirrored, so
+                      the number is flipped back so it stays upright. */}
+                  {s.height >= 37 && (
                     <text
                       x={x + s.width / 2}
                       y={cy + 3.5}
@@ -168,7 +182,11 @@ export function PlateBar({
                       fontWeight={700}
                       textAnchor="middle"
                       style={{ fill: f.text }}
-                      transform={`rotate(-90 ${x + s.width / 2} ${cy})`}
+                      transform={
+                        mirror
+                          ? `translate(${x + s.width / 2} ${cy}) scale(-1 1) rotate(-90) translate(${-(x + s.width / 2)} ${-cy})`
+                          : `rotate(-90 ${x + s.width / 2} ${cy})`
+                      }
                     >
                       {fmtNum(w)}
                     </text>

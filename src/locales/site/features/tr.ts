@@ -43,6 +43,7 @@ export const tr: FeaturesText = {
     clearFilter: "Filtreyi temizle",
     showingCount: "{shown} / {total}",
     noMatches: "Bu filtreye uyan özellik yok.",
+    suggestIt: "Toplulukta öner",
     jumpTable: "Uyumlu olanlar",
     screenAlt: "{name} içinde {title} ekranı",
     heroShotAlt: "{name} antrenman, bugün ve 3D kas toparlanma ekranları",
@@ -304,7 +305,7 @@ export const tr: FeaturesText = {
     },
     "forge-score": {
       name: "Forge Score",
-      body: "Tahmini maksimumlarından tek bir göreli güç sayısı (boyutuna göre 50 tipiktir), geride kalan hareket için geliştir satırı ve paylaşım kartı.",
+      body: "Tahmini maksimumlarından tek bir göreli güç sayısı (boyutuna göre 50 tipiktir). Squat, bench press, deadlift ve overhead press, aynı cinsiyet ve kilo grubunda yeterince kişi varken ortadaki Liftsmith sporcusunu kullanır. Geliştir satırı geride kalan hareketi adlandırır ve sayıyı paylaşabilirsin.",
     },
 
     "calendar-history": {
@@ -505,7 +506,7 @@ export const tr: FeaturesText = {
     },
     "check-in": {
       name: "Salonda check-in yap",
-      body: "Bugün ekranında tek dokunuş, seçtiğin arkadaşlarına salonda olduğunu söyler. Onlar bir bildirim, kapatana kadar da uygulamada bir not alır.",
+      body: "Bugün ekranında tek dokunuş, seçtiğin arkadaşlarına salonda olduğunu söyler. Onlar bir bildirim, kapatana kadar da uygulamada bir not alır. Tek dokunuşla yanıt verebilirler (Yoldayım, Göster kendini!, Bir dahaki sefere) ve sana ulaşır.",
       note: "18 yaş ve üzeri için. Bildirimler Android ve iPhone'da; web uygulaması açıkken notu gösterir.",
     },
     challenges: {

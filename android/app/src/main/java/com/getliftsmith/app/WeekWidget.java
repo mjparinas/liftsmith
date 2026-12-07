@@ -98,7 +98,7 @@ public class WeekWidget extends AppWidgetProvider {
         }
         v.setTextViewText(R.id.week_start_label, s == null || stale ? context.getString(R.string.shortcut_start_short) : s.optString("start"));
         v.setViewVisibility(R.id.week_start, tall ? View.VISIBLE : View.GONE);
-        v.setOnClickPendingIntent(R.id.week_start, WorkoutWidget.link(context, "start", 5));
+        v.setOnClickPendingIntent(R.id.week_start, WorkoutWidget.startOrOpen(context, s, stale, 5));
         v.setOnClickPendingIntent(R.id.week_info, WorkoutWidget.open(context));
         manager.updateAppWidget(id, v);
     }

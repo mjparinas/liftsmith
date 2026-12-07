@@ -341,6 +341,7 @@ export const pl: SiteText = {
     savings: "Oszczędzasz {discount} względem planu miesięcznego",
     webTrial:
       "Do okresu próbnego w przeglądarce potrzebujesz konta i karty. Jeśli przysługuje Ci okres próbny i anulujesz go przed końcem, nie poniesiesz kosztów.",
+    trialEnds: "Zacznij dziś: bezpłatnie do {date}",
     lifetimeTitle: "Dożywotni",
     lifetimeOnce: "raz",
     lifetimeNote:

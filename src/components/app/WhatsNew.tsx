@@ -31,6 +31,7 @@ import { isUnlocked } from "@/lib/unlocks";
 import type { MessageKey } from "@/locales/en";
 
 import { Icon } from "./icons";
+import { go, parse } from "./router";
 import { HUE } from "./theme";
 import { Button, Sheet } from "./ui";
 
@@ -104,21 +105,47 @@ export function WhatsNewSheet({ open, onClose }: { open: boolean; onClose: () =>
                 {t(`wn.kind.${kind}`)}
               </h3>
               <ul className="mt-2 space-y-2">
-                {items.map((c) => (
-                  <li key={c.id} className="card flex gap-3 p-4">
-                    <span
-                      aria-hidden
-                      className="grid h-10 w-10 shrink-0 place-items-center rounded-xl"
-                      style={{ background: `color-mix(in srgb, ${TINT[kind]} 16%, transparent)`, color: TINT[kind] }}
-                    >
-                      <Icon name={c.icon} size={20} />
-                    </span>
-                    <span className="min-w-0">
-                      <span className={`block ${CARD_TITLE} !text-base`}>{t(`wn.c.${c.id}.title` as MessageKey)}</span>
-                      <span className="mt-0.5 block text-sm text-muted">{t(`wn.c.${c.id}.body` as MessageKey)}</span>
-                    </span>
-                  </li>
-                ))}
+                {items.map((c) => {
+                  const face = (
+                    <>
+                      <span
+                        aria-hidden
+                        className="grid h-10 w-10 shrink-0 place-items-center rounded-xl"
+                        style={{ background: `color-mix(in srgb, ${TINT[kind]} 16%, transparent)`, color: TINT[kind] }}
+                      >
+                        <Icon name={c.icon} size={20} />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className={`block ${CARD_TITLE} !text-base`}>{t(`wn.c.${c.id}.title` as MessageKey)}</span>
+                        <span className="mt-0.5 block text-sm text-muted">{t(`wn.c.${c.id}.body` as MessageKey)}</span>
+                        {c.route && <span className="mt-1.5 block text-sm font-semibold text-accent">{t("dls.wn.try")}</span>}
+                      </span>
+                    </>
+                  );
+                  const route = c.route;
+                  // A change with somewhere to try it is one button, the whole card: it closes the sheet and opens it.
+                  return route ? (
+                    <li key={c.id}>
+                      <button
+                        type="button"
+                        className="card press flex w-full gap-3 p-4 text-left"
+                        onClick={() => {
+                          haptic("tick");
+                          onClose();
+                          const to = parse(`#/${route}`);
+                          go(to.route, to.arg);
+                        }}
+                      >
+                        {face}
+                        <Icon name="chevronRight" size={18} className="shrink-0 self-center text-faint" />
+                      </button>
+                    </li>
+                  ) : (
+                    <li key={c.id} className="card flex gap-3 p-4">
+                      {face}
+                    </li>
+                  );
+                })}
               </ul>
             </section>
           );

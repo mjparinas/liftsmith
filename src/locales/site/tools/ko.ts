@@ -67,6 +67,7 @@ export const KO_TOOLS: LocalTools = {
       justBar: "없음, 바만",
       closestOne: "만들 수 있는 가장 가까운 무게: {below}. 조금 가벼운 쪽이 더 안전해요.",
       closestTwo: "만들 수 있는 가장 가까운 무게: {below} 또는 {above}. 조금 가벼운 쪽이 더 안전해요.",
+      clean: "딱 맞아요: 이 원판으로 정확히 {want}.",
     },
   },
   "one-rep-max-calculator": {
@@ -131,6 +132,8 @@ export const KO_TOOLS: LocalTools = {
       colPct: "최대 대비 %",
       formulas: "공식별 결과",
       formulasNote: "위의 추정값은 실패까지 {n}회에 맞는 공식(✓ 표시)의 평균이에요.",
+      next: "다음 단계: {pct}% 강도로 {weight} × {reps}회, 여유 {left}회를 남기세요.",
+      share: "공유",
     },
   },
   "warm-up-calculator": {

@@ -11,7 +11,7 @@ import org.json.JSONObject;
 final class TodayState {
 
     final String day;
-    /** push, normal, recover, program, rest or active (a workout is running). */
+    /** push, normal, recover, program, rest, active (a workout is running) or done (today's workout is finished). */
     final String kind;
     final String title;
     final String why;
@@ -88,6 +88,11 @@ final class TodayState {
 
     boolean active() {
         return "active".equals(kind);
+    }
+
+    /** Today's workout is finished (2026-12-07): the call is "Done", the reason when the next one is, and no Start. */
+    boolean done() {
+        return "done".equals(kind);
     }
 
     /** "45 min · Readiness 82", leaving out what's empty. */

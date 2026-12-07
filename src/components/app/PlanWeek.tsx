@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 
 import { CARD_TITLE, SECTION_LABEL } from "@/components/titles";
 import { track } from "@/lib/analytics";
+import { readFlag, weekKept, writeFlag } from "@/lib/delightPass";
 import { clockTime, date, t } from "@/lib/i18n";
 import { haptic, sound } from "@/lib/juice";
 import { useApp } from "@/lib/store";
@@ -60,6 +61,15 @@ export function WeekPlanCard() {
   const offer = offerPlan(profile, stats.sessions.length, now, waved);
   const today = plannedToday(profile, now);
   const starts = useMemo(() => stats.sessions.map((s) => s.start), [stats.sessions]);
+  // Every planned day trained: the card says the week was kept, with one success buzz per week on this device. A
+  // week that wasn't kept just shows its days, never a count of missed ones.
+  const kept = !!plan && weekKept(planDays(plan, starts, now).map((d) => d.state));
+  const keptWeek = kept ? plan.week : null;
+  useEffect(() => {
+    if (keptWeek === null || readFlag("weekKept") === String(keptWeek)) return;
+    writeFlag("weekKept", String(keptWeek));
+    haptic("success");
+  }, [keptWeek]);
   const sheet = open !== null && <PlanWeekSheet week={open} onClose={() => setOpen(null)} />;
   const tint = { "--tint": HUE.cyan } as CSSProperties;
   const tile = (
@@ -117,12 +127,18 @@ export function WeekPlanCard() {
           {tile}
           <div className="min-w-0 flex-1">
             <h2 className={SECTION_LABEL}>{t("pw.card.title")}</h2>
-            <p className="mt-0.5 font-semibold">
-              {today
-                ? today.gym
-                  ? t("pw.card.todayGym", { time: timeOf(today.at), gym: today.gym })
-                  : t("pw.card.today", { time: timeOf(today.at) })
-                : t("pw.card.count", { count: plan.days.length })}
+            <p
+              className={`mt-0.5 font-semibold ${kept ? "flex items-center gap-1.5 text-mint" : ""}`}
+              data-testid={kept ? "plan-week-kept" : undefined}
+            >
+              {kept && <Icon name="check" size={16} strokeWidth={2.6} className="shrink-0" />}
+              {kept
+                ? t("dlt.pw.kept", { day: date(plan.setAt, { weekday: "long" }) })
+                : today
+                  ? today.gym
+                    ? t("pw.card.todayGym", { time: timeOf(today.at), gym: today.gym })
+                    : t("pw.card.today", { time: timeOf(today.at) })
+                  : t("pw.card.count", { count: plan.days.length })}
             </p>
           </div>
           <Button kind="quiet" className="-mr-2 -mt-1 px-3 py-2 text-sm" onClick={() => setOpen(plan.week)}>

@@ -77,7 +77,10 @@ export const GEN_DE: { page: ToolPageText; ui: GenUi } = {
     another: "Anderes Workout",
     working: "Dein Workout wird geschrieben …",
     error: "Das Workout konnte gerade nicht erstellt werden. Prüfe deine Verbindung und versuch es noch einmal.",
-    nothing: "Zu diesen Geräten und diesem Bereich passt nichts. Füge Geräte hinzu oder wähle einen anderen Bereich.",
+    nothingArea: "{area}: Zu diesen Geräten passt nichts. Trainiere den ganzen Körper oder füge Geräte hinzu.",
+    nothingKit: "Zu diesen Geräten passt noch nichts. Füge Geräte hinzu oder wechsle zu einer fertigen Auswahl.",
+    loosenArea: "Ganzkörper trainieren",
+    loosenKit: "Wechseln zu: {kit}",
     about: "Etwa {n} Min.",
     short:
       "Etwa {n} Minuten sind alles, was diese Geräte für diesen Bereich hergeben. Füge Geräte hinzu oder wähle einen größeren Bereich.",

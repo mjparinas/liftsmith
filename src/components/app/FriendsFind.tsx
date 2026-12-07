@@ -20,11 +20,22 @@ import { Avatar } from "./AvatarFace";
 import { Icon } from "./icons";
 import { go } from "./router";
 import { Button, Section, Sheet } from "./ui";
+import { ConfirmTag, fadeClass, useConfirmFade } from "./useConfirmFade";
 
 /** One person in a list: their avatar, name and handle, opening their profile, with an optional line and buttons. */
-export function PersonLine({ p, line, children }: { p: PersonRow; line?: string; children?: React.ReactNode }) {
+export function PersonLine({
+  p,
+  line,
+  className = "",
+  children,
+}: {
+  p: PersonRow;
+  line?: string;
+  className?: string;
+  children?: React.ReactNode;
+}) {
   return (
-    <li className="flex items-center gap-2 py-1.5 pl-4 pr-1">
+    <li className={`flex items-center gap-2 py-1.5 pl-4 pr-1 ${className}`}>
       <button type="button" onClick={() => go("person", p.handle)} className="press flex min-w-0 flex-1 items-center gap-3 py-1 text-left">
         <Avatar name={p.name} avatar={p.avatar} size={36} />
         <span className="min-w-0">
@@ -60,11 +71,15 @@ export function Suggestions({ reload = 0, onFollowed }: { reload?: number; onFol
   useEffect(() => {
     if (rows) keep(account, "suggest", rows);
   }, [account, rows]);
+  const { shown, confirm } = useConfirmFade();
   const act = async (p: Suggestion, op: "follow" | "unsuggest") => {
     haptic("tick");
     try {
       await social(op, { handle: p.handle });
-      setRows((r) => (r ?? []).filter((x) => x.handle !== p.handle));
+      const drop = () => setRows((r) => (r ?? []).filter((x) => x.handle !== p.handle));
+      // A follow stays a moment with its tick; Hide just goes.
+      if (op === "follow") confirm(p.handle, p.open ? "dlf.following" : "dlf.asked", drop);
+      else drop();
       if (op === "follow") {
         track("feature", { name: "social_follow_suggested", value: p.reason });
         onFollowed?.();
@@ -79,21 +94,30 @@ export function Suggestions({ reload = 0, onFollowed }: { reload?: number; onFol
   return (
     <Section title={t("social.suggest")}>
       <ul className="card divide-y divide-line">
-        {rows.map((p) => (
-          <PersonLine key={p.handle} p={p} line={suggestionWhy(p)}>
-            <Button kind="primary" className="px-3 py-2 text-sm" onClick={() => void act(p, "follow")}>
-              {p.open ? t("friends.follow") : t("social.ask")}
-            </Button>
-            <Button
-              kind="quiet"
-              className="px-3 py-2 text-sm"
-              label={t("social.hideNamed", { name: p.name })}
-              onClick={() => void act(p, "unsuggest")}
-            >
-              {t("social.hide")}
-            </Button>
-          </PersonLine>
-        ))}
+        {rows.map((p) => {
+          const done = shown[p.handle];
+          return (
+            <PersonLine key={p.handle} p={p} line={suggestionWhy(p)} className={fadeClass(done)}>
+              {done ? (
+                <ConfirmTag label={done.label} />
+              ) : (
+                <>
+                  <Button kind="primary" className="px-3 py-2 text-sm" onClick={() => void act(p, "follow")}>
+                    {p.open ? t("friends.follow") : t("social.ask")}
+                  </Button>
+                  <Button
+                    kind="quiet"
+                    className="px-3 py-2 text-sm"
+                    label={t("social.hideNamed", { name: p.name })}
+                    onClick={() => void act(p, "unsuggest")}
+                  >
+                    {t("social.hide")}
+                  </Button>
+                </>
+              )}
+            </PersonLine>
+          );
+        })}
       </ul>
       {note && (
         <p role="status" className="mt-2 text-sm text-muted">

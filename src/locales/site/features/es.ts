@@ -36,6 +36,7 @@ export const es: FeaturesText = {
     clearFilter: "Limpiar filtro",
     showingCount: "{shown} de {total}",
     noMatches: "Ninguna función coincide con ese filtro.",
+    suggestIt: "Proponla en la comunidad",
     jumpTable: "Con qué funciona",
     screenAlt: "Pantalla de {title} en {name}",
     heroShotAlt: "Pantallas de entrenamiento, hoy y recuperación muscular 3D en {name}",
@@ -247,7 +248,7 @@ export const es: FeaturesText = {
     },
     "forge-score": {
       name: "Forge Score",
-      body: "Un número de fuerza relativa a partir de tus máximos estimados (50 es típico para tu tamaño), una fila Sube para el ejercicio que va atrás y una tarjeta para compartir.",
+      body: "Un número de fuerza relativa a partir de tus máximos estimados (50 es típico para tu tamaño). Sentadilla, press de banca, peso muerto y press militar usan al deportista de Liftsmith del medio en tu sexo y grupo de peso cuando hay suficientes personas. Una fila Sube nombra el ejercicio que va atrás, y puedes compartir el número.",
     },
 
     "calendar-history": {
@@ -447,7 +448,7 @@ export const es: FeaturesText = {
     },
     "check-in": {
       name: "Avisa desde el gimnasio",
-      body: "Un toque en Hoy avisa a los amigos que elijas de que estás en el gimnasio. Reciben una notificación y un aviso en la app hasta que lo cierren.",
+      body: "Un toque en Hoy avisa a los amigos que elijas de que estás en el gimnasio. Reciben una notificación y un aviso en la app hasta que lo cierren. Pueden responder con un toque (Voy para allá, ¡A por ello!, La próxima vez) y te llega.",
       note: "Para mayores de 18 años. Las notificaciones son para Android y iPhone; la app web muestra el aviso cuando está abierta.",
     },
     challenges: {

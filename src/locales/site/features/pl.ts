@@ -43,6 +43,7 @@ export const pl: FeaturesText = {
     clearFilter: "Wyczyść filtr",
     showingCount: "{shown} z {total}",
     noMatches: "Żadna funkcja nie pasuje do tego filtra.",
+    suggestIt: "Zaproponuj ją w społeczności",
     jumpTable: "Z czym współpracuje",
     screenAlt: "Ekran {title} w {name}",
     heroShotAlt: "Ekrany treningu, dziś i mapy regeneracji 3D w {name}",
@@ -304,7 +305,7 @@ export const pl: FeaturesText = {
     },
     "forge-score": {
       name: "Forge Score",
-      body: "Jedna liczba siły względnej z szacowanych maksimów (50 jest typowe dla twojej masy), wiersz Podciągnij dla odstającego ćwiczenia i karta do udostępnienia.",
+      body: "Jedna liczba siły względnej z szacowanych maksimów (50 jest typowe dla twojej masy). Przysiad, wyciskanie, martwy ciąg i wyciskanie nad głowę biorą środkową osobę Liftsmith w twojej płci i grupie masy, gdy jest ich dość. Wiersz Podciągnij wskazuje odstające ćwiczenie, a liczbę można udostępnić.",
     },
 
     "calendar-history": {
@@ -505,7 +506,7 @@ export const pl: FeaturesText = {
     },
     "check-in": {
       name: "Zamelduj się na siłowni",
-      body: "Jedno dotknięcie na ekranie Dziś informuje wybranych znajomych, że jesteś na siłowni. Dostają powiadomienie i notatkę w aplikacji, dopóki jej nie zamkną.",
+      body: "Jedno dotknięcie na ekranie Dziś informuje wybranych znajomych, że jesteś na siłowni. Dostają powiadomienie i notatkę w aplikacji, dopóki jej nie zamkną. Mogą odpowiedzieć jednym dotknięciem (Już jadę, Dawaj!, Następnym razem), a ty to dostaniesz.",
       note: "Dla osób od 18 lat. Powiadomienia są na Androidzie i iPhonie; aplikacja webowa pokazuje notatkę, gdy jest otwarta.",
     },
     challenges: {

@@ -1,20 +1,25 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 
 import { track } from "@/lib/analytics";
+import { readAccount } from "@/lib/auth";
 import { available, exercise } from "@/lib/exercises";
 import { inSentence, t } from "@/lib/i18n";
 import { PART_LABEL } from "@/lib/injury";
 import { haptic, sound } from "@/lib/juice";
 import { rehabInjuries } from "@/lib/partExtras";
 import { PHASES, phaseTitle } from "@/lib/rehab";
+import { pendingGiver, saveGiver, type Giver } from "@/lib/routineGift";
 import { MAX_ROUTINES } from "@/lib/routines";
 import { decodeRoutine, sameItems } from "@/lib/routineShare";
+import { social, socialOn } from "@/lib/social";
+import type { PersonRow } from "@/lib/socialTypes";
 import { useApp } from "@/lib/store";
 import { useCoachNotes } from "@/lib/trainer";
 import { MUSCLE_LABEL } from "@/lib/types";
 
+import { Icon } from "./icons";
 import { go } from "./router";
 import { routinePartsLine } from "./Stretch";
 import { Button, EmptyState, InlineSwitch, ScreenHeader } from "./ui";
@@ -48,6 +53,19 @@ export function SharedPreview({
   const plans = useCoachNotes((s) => s.plans);
   const shared = useMemo(() => (code ? decodeRoutine(code) : null), [code]);
   const [savedId, setSavedId] = useState<string | null>(null);
+  // Who gave it (a friend's post or a sent workout): "From <name>" on the preview, kept with the routine once saved so
+  // finishing it can thank them (routineGift.ts). Not for the public library (`header`), whose routines aren't gifts.
+  const [giver, setGiver] = useState<Giver | null>(() => (header ? null : pendingGiver(code)));
+  useEffect(() => {
+    if (header || giver || !code || !readAccount() || !socialOn()) return;
+    let live = true;
+    social<{ from: PersonRow | null }>("sentBy", { code })
+      .then((r) => live && r.from && setGiver({ handle: r.from.handle, name: r.from.name }))
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [code, giver, header]);
   // A rehab program for an area with no injury logged there: saving it adds that injury, unless switched off.
   const [logInjury, setLogInjury] = useState(true);
   const gym = gyms.find((g) => g.id === profile.activeGymId) ?? gyms[0];
@@ -98,7 +116,8 @@ export function SharedPreview({
       },
       logInjury,
     );
-    track("feature", { name: "routine_share", detail: "import" });
+    if (giver) saveGiver(id, giver, at);
+    track("feature", { name: "routine_share", detail: giver ? "import_friend" : "import" });
     setSavedId(id);
     onSaved?.();
   };
@@ -107,6 +126,12 @@ export function SharedPreview({
       {header ?? <ScreenHeader title={t("rt.sharedTitle")} kicker={t("rt.sharedKicker")} />}
       <section className="card card-tint mt-4 p-4" style={{ ["--tint" as string]: "var(--color-accent)" }}>
         {!header && <h2 className="text-xl font-bold break-words">{shared.name}</h2>}
+        {giver && (
+          <p className="mt-1 flex items-center gap-1.5 text-sm font-medium" data-testid="shared-from">
+            <Icon name="people" size={16} className="shrink-0 text-accent" />
+            {t("dlf.from", { name: giver.name || `@${giver.handle}` })}
+          </p>
+        )}
         <p className={`num text-sm text-muted ${header ? "" : "mt-1"}`}>
           {t("rt.summary", { exercises: t("rt.exercises", { count: shared.items.length }), sets: t("rt.sets", { count: sets }) })}
         </p>

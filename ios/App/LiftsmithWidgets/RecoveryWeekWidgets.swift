@@ -13,6 +13,8 @@ import WidgetKit
 private struct Parts: Decodable {
     let v: Int
     let day: String
+    /// "done" once today's workout is finished (2026-12-07): Start says "See what's next" and opens the app.
+    let kind: String?
     let start: String
     let stale: String
     let week: Week?
@@ -59,6 +61,8 @@ private struct PartsEntry: TimelineEntry {
     let parts: Parts?
     var stale: Bool { parts.map { $0.day != QuickStartWidget.dayKey(date) } ?? false }
     var startLabel: String { parts.map { stale ? String(localized: "Start workout") : $0.start } ?? String(localized: "Start workout") }
+    /// Today's workout is done: Start becomes the app's own "See what's next", which only opens the app.
+    var done: Bool { !stale && parts?.kind == "done" }
 }
 
 private struct PartsProvider: TimelineProvider {
@@ -83,9 +87,11 @@ private struct PartsProvider: TimelineProvider {
 }
 
 @ViewBuilder
-private func startButton(_ label: String) -> some View {
+private func startButton(_ label: String, done: Bool = false) -> some View {
     let body = WidgetButtonFace(label: label, primary: true)
-    if #available(iOS 17.0, *) {
+    if done {
+        Link(destination: Brand.open) { body }
+    } else if #available(iOS 17.0, *) {
         Button(intent: StartWorkoutIntent()) { body }.buttonStyle(.plain)
     } else {
         Link(destination: Brand.start) { body }
@@ -145,12 +151,12 @@ private struct WeekView: View {
                     } else {
                         Spacer(minLength: 0)
                     }
-                    if family != .systemSmall { startButton(entry.startLabel).frame(maxWidth: 170) }
+                    if family != .systemSmall { startButton(entry.startLabel, done: entry.done).frame(maxWidth: 170) }
                 }
                 .layoutPriority(1)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-            .widgetURL(Brand.start)
+            .widgetURL(entry.done ? Brand.open : Brand.start)
             .widgetSurface()
         }
     }
@@ -245,7 +251,7 @@ private struct RecoveryView: View {
                         VStack(alignment: .leading, spacing: 4) {
                             recovering(2)
                             Spacer(minLength: 0)
-                            startButton(entry.startLabel)
+                            startButton(entry.startLabel, done: entry.done)
                         }
                     }
                 } else {
@@ -254,7 +260,7 @@ private struct RecoveryView: View {
                         ready
                         if family == .systemLarge { recovering(6).padding(.top, 6) }
                         Spacer(minLength: 0)
-                        if family == .systemLarge { startButton(entry.startLabel) }
+                        if family == .systemLarge { startButton(entry.startLabel, done: entry.done) }
                     }
                 }
             }

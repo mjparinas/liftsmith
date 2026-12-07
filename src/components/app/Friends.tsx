@@ -15,6 +15,7 @@ import { crewWhen } from "@/lib/crew";
 import type { SessionSummary } from "@/lib/derive";
 import { EXERCISE_BY_ID } from "@/lib/exercises";
 import { flag } from "@/lib/flags";
+import { becameMutual, mutualPerks, replyLine } from "@/lib/friendsDelight";
 import { badgeForItem, COSMETICS, game, levelForItem } from "@/lib/game";
 import { date as fmtDate, list as fmtList, inSentence, t } from "@/lib/i18n";
 import {
@@ -31,10 +32,12 @@ import {
 import { withInvite } from "@/lib/inviteLink";
 import { confetti, haptic, isNative, oops, sound } from "@/lib/juice";
 import { useDesktop } from "@/lib/layout";
+import { useLiveStandards } from "@/lib/liveStandards";
 import { useNet } from "@/lib/net";
 import { estimate } from "@/lib/onerm";
 import { startPush, stopPush } from "@/lib/push";
 import { rewardOn } from "@/lib/referral";
+import { noteGiver } from "@/lib/routineGift";
 import { challengeShare } from "@/lib/shareCards";
 import { copyText, shareUrl } from "@/lib/shareLinks";
 import {
@@ -96,6 +99,7 @@ import type { MessageKey } from "@/locales/en";
 
 import { Bar, useGame } from "./Achievements";
 import { Avatar } from "./AvatarFace";
+import { burst } from "./burst";
 import { ClubChat } from "./ClubChat";
 import { CommentsSheet, LikersSheet } from "./Comments";
 import { CrewSessions } from "./CrewSessions";
@@ -111,6 +115,7 @@ import { go, goBack } from "./router";
 import { ScanToFollow } from "./ScanToFollow";
 import { ShareSheet, useShareContext } from "./ShareSheet";
 import { Bump, Button, Chip, CountDot, EmptyState, ScreenHeader, Section, Sheet, Skeleton, SwitchRow } from "./ui";
+import { ConfirmTag, fadeClass, useConfirmFade } from "./useConfirmFade";
 import { useShareInvite } from "./useShareInvite";
 import { useUnlocked } from "./useUnlocked";
 
@@ -361,10 +366,16 @@ function PostCard({ post, onChange, onOpen }: { post: FeedPost; onChange: (p: Fe
       return socialError(e);
     }
   };
-  const like = async () => {
+  const [pops, setPops] = useState(0);
+  const like = async (button: HTMLElement) => {
     const on = !post.liked;
     haptic(on ? "tap" : "select");
-    if (on) sound.toggle(true);
+    if (on) {
+      sound.toggle(true);
+      setPops((x) => x + 1);
+      // A post with new bests gets the bigger one.
+      burst(button, post.body.prs ? { count: 16, reach: 64 } : { count: 8, reach: 40 });
+    }
     onChange({ ...post, liked: on, likes: post.likes + (on ? 1 : -1) });
     try {
       await social("like", { id: post.id, on });
@@ -426,7 +437,10 @@ function PostCard({ post, onChange, onOpen }: { post: FeedPost; onChange: (p: Fe
       )}
       {post.caption && <p className="mt-3 whitespace-pre-wrap break-words">{post.caption}</p>}
       <div className="mt-3">
-        <p className="font-bold">{b.prs ? t("friends.post.prs", { count: b.prs }) : t("friends.post.workout")}</p>
+        <p className="flex items-center gap-1.5 font-bold">
+          {b.prs > 0 && <Icon name="trophy" size={18} className="shrink-0 text-violet" />}
+          {b.prs ? t("friends.post.prs", { count: b.prs }) : t("friends.post.workout")}
+        </p>
         <p className="mt-0.5 text-sm text-muted">
           <span className="num">{clock(b.seconds)}</span>
           {" · "}
@@ -449,8 +463,15 @@ function PostCard({ post, onChange, onOpen }: { post: FeedPost; onChange: (p: Fe
         <ul className="space-y-1 text-sm">
           {preview.map((e) => (
             <li key={e.id} className="flex justify-between gap-3">
-              <span className="min-w-0 truncate">
-                {e.sets} × {EXERCISE_BY_ID.get(e.id)?.name ?? (e.name || e.id)}
+              <span className="flex min-w-0 items-center gap-1.5">
+                <span className="min-w-0 truncate">
+                  {e.sets} × {EXERCISE_BY_ID.get(e.id)?.name ?? (e.name || e.id)}
+                </span>
+                {e.pr && (
+                  <span className="shrink-0 rounded-full bg-violet/15 px-2 py-0.5 text-xs font-semibold text-violet">
+                    {t("social.post.newBest")}
+                  </span>
+                )}
               </span>
               <span className="num shrink-0 text-muted">{bestSet(e, unit)}</span>
             </li>
@@ -464,10 +485,12 @@ function PostCard({ post, onChange, onOpen }: { post: FeedPost; onChange: (p: Fe
           type="button"
           aria-pressed={post.liked}
           aria-label={t("friends.post.like", { count: post.likes })}
-          onClick={() => void like()}
+          onClick={(e) => void like(e.currentTarget)}
           className={`press inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3 ${post.liked ? "text-bad" : "text-muted hover:text-ink"}`}
         >
-          <Icon name="heart" size={20} filled={post.liked} />
+          <span key={pops} className={pops && post.liked ? "inline-flex animate-pop" : "inline-flex"}>
+            <Icon name="heart" size={20} filled={post.liked} />
+          </span>
           {post.likes === 0 && <span className="num text-sm">{fmtNum(0)}</span>}
         </button>
         {post.likes > 0 && (
@@ -1275,9 +1298,83 @@ function SettingsBody({ onClose }: { onClose: () => void }) {
 
 // --- Activity and people ---
 
+/**
+ * A follow that just made two people mutual friends: one calm card naming what they can now do together, only what
+ * applies (check-ins and crew sessions are adults only, friends.md). Stays until Got it.
+ */
+function MutualCard({ name, onClose }: { name: string; onClose: () => void }) {
+  const { profile } = useApp();
+  const teen = !!useSocial((st) => st.me?.teen) || isTeen(profile);
+  return (
+    <div role="status" className="card card-tint animate-rise mt-3 p-4" style={{ "--tint": "var(--color-mint)" } as CSSProperties}>
+      <p className="flex items-center gap-2 font-semibold">
+        <Icon name="people" size={20} className="shrink-0 text-mint" />
+        {t("dlf.mutual.title", { name })}
+      </p>
+      <p className="mt-1 text-sm text-muted">{t("dlf.mutual.body")}</p>
+      <ul className="mt-1.5 space-y-1 text-sm">
+        {mutualPerks(teen).map((k) => (
+          <li key={k} className="flex items-start gap-2">
+            <Icon name="check" size={16} className="mt-0.5 shrink-0 text-good" />
+            {t(k)}
+          </li>
+        ))}
+      </ul>
+      <Button kind="quiet" className="mt-2 px-3 py-2 text-sm" onClick={onClose}>
+        {t("dlf.gotIt")}
+      </Button>
+    </div>
+  );
+}
+
+/** The Activity row's inline Follow back: a tick once done, and the friends-now card when that made them mutual. */
+function FollowBackButton({ item, onMutual }: { item: ActivityItem; onMutual: (name: string) => void }) {
+  const [state, setState] = useState<"idle" | "busy" | "following" | "asked">("idle");
+  const [note, setNote] = useState<string | null>(null);
+  if (state === "following" || state === "asked") return <ConfirmTag label={state === "following" ? "dlf.following" : "dlf.asked"} />;
+  const followBack = async () => {
+    haptic("tick");
+    setState("busy");
+    try {
+      const r = await social<{ person?: PersonCard }>("follow", { handle: item.handle });
+      track("feature", { name: "social_follow_back" });
+      const now = r.person?.relation === "requested" ? "asked" : "following";
+      setState(now);
+      if (r.person && becameMutual({ relation: "none", followsYou: true }, r.person)) {
+        haptic("success");
+        onMutual(item.name);
+      }
+      void refreshSocial();
+    } catch (e) {
+      oops();
+      setState("idle");
+      setNote(socialError(e));
+    }
+  };
+  return (
+    <span className="flex shrink-0 flex-col items-end">
+      <Button
+        kind="primary"
+        className="px-3 py-2 text-sm"
+        disabled={state === "busy"}
+        label={t("dlf.followBackNamed", { name: item.name })}
+        onClick={() => void followBack()}
+      >
+        {t("dlf.followBack")}
+      </Button>
+      {note && (
+        <span role="alert" className="mt-1 text-xs text-bad">
+          {note}
+        </span>
+      )}
+    </span>
+  );
+}
+
 function Activity({ onPeople, onBoard }: { onPeople: () => void; onBoard: () => void }) {
   const [items, setItems] = useState<ActivityItem[] | null>(null);
   const [note, setNote] = useState<string | null>(null);
+  const [friendsNow, setFriendsNow] = useState<string | null>(null);
   useEffect(() => {
     let live = true;
     social<{ items: ActivityItem[] }>("activity")
@@ -1311,13 +1408,18 @@ function Activity({ onPeople, onBoard }: { onPeople: () => void; onBoard: () => 
                     ? t("social.act.reply", { name: i.name, text: i.text ?? "" })
                     : i.kind === "cheer"
                       ? t("social.act.cheer", { name: i.name, text: i.text ?? "" })
-                      : t("friends.act.comment", { name: i.name, text: i.text ?? "" });
+                      : i.kind === "checkinReply"
+                        ? t(replyLine(i.text) ?? "dlf.act.go", { name: i.name })
+                        : i.kind === "trained"
+                          ? t("dlf.act.trained", { name: i.name })
+                          : t("friends.act.comment", { name: i.name, text: i.text ?? "" });
   return (
     <>
+      {friendsNow && <MutualCard name={friendsNow} onClose={() => setFriendsNow(null)} />}
       {items.length ? (
-        <ul className="card divide-y divide-line">
+        <ul className={`card divide-y divide-line ${friendsNow ? "mt-3" : ""}`}>
           {items.map((i, n) => (
-            <li key={`${i.kind}-${i.handle}-${i.at}-${n}`}>
+            <li key={`${i.kind}-${i.handle}-${i.at}-${n}`} className="flex items-center">
               <button
                 type="button"
                 onClick={() =>
@@ -1326,18 +1428,23 @@ function Activity({ onPeople, onBoard }: { onPeople: () => void; onBoard: () => 
                     : i.kind === "challenge"
                       ? onBoard()
                       : i.kind === "sent" && i.code
-                        ? go("routine", i.code)
+                        ? (noteGiver(i.code, { handle: i.handle, name: i.name }), go("routine", i.code))
                         : go("person", i.handle)
                 }
-                className="press flex min-h-11 w-full items-center gap-3 px-4 py-3 text-left"
+                className="press flex min-h-11 min-w-0 flex-1 items-center gap-3 px-4 py-3 text-left"
               >
                 <Avatar name={i.name} avatar={i.avatar} size={36} />
                 <span className="min-w-0 flex-1">
                   <span className="block break-words text-sm">{line(i)}</span>
                   <span className="block text-xs text-muted">{ago(i.at)}</span>
                 </span>
-                <Icon name="chevronRight" size={18} className="shrink-0 text-faint" />
+                {!i.followBack && <Icon name="chevronRight" size={18} className="shrink-0 text-faint" />}
               </button>
+              {i.followBack && (
+                <span className="pr-2">
+                  <FollowBackButton item={i} onMutual={setFriendsNow} />
+                </span>
+              )}
             </li>
           ))}
         </ul>
@@ -1364,12 +1471,18 @@ function PeopleList({ list, reload, onChanged }: { list: ListName; reload: numbe
       live = false;
     };
   }, [list, reload]);
+  const { shown, confirm } = useConfirmFade();
   const act = async (p: Person, op: string, extra: Record<string, unknown> = {}) => {
     haptic("tick");
     try {
       await social(op, { handle: p.handle, ...extra });
-      setRows((r) => (r ?? []).filter((x) => x.handle !== p.handle));
-      onChanged();
+      const drop = () => {
+        setRows((r) => (r ?? []).filter((x) => x.handle !== p.handle));
+        onChanged();
+      };
+      // An accepted request stays a moment with its tick; everything else just goes.
+      if (op === "answer" && extra.accept === true) confirm(p.handle, "dlf.accepted", drop);
+      else drop();
       void refreshSocial();
     } catch (e) {
       oops();
@@ -1380,51 +1493,55 @@ function PeopleList({ list, reload, onChanged }: { list: ListName; reload: numbe
   return (
     <Section title={t(`friends.list.${list}`)}>
       <ul className="card divide-y divide-line">
-        {rows.map((p) => (
-          <li key={p.handle} className="flex items-center gap-2 py-1.5 pl-4 pr-1">
-            <button
-              type="button"
-              onClick={() => go("person", p.handle)}
-              className="press flex min-w-0 flex-1 items-center gap-3 py-1 text-left"
-            >
-              <Avatar name={p.name} avatar={p.avatar} size={36} />
-              <span className="min-w-0">
-                <span className="block truncate font-medium">{p.name}</span>
-                <span className="block truncate text-xs text-muted">@{p.handle}</span>
-              </span>
-            </button>
-            {list === "requests" && (
-              <>
-                <Button kind="primary" className="px-3 py-2 text-sm" onClick={() => void act(p, "answer", { accept: true })}>
-                  {t("friends.accept")}
-                </Button>
-                <Button kind="quiet" className="px-3 py-2 text-sm" onClick={() => void act(p, "answer", { accept: false })}>
-                  {t("friends.decline")}
-                </Button>
-              </>
-            )}
-            {list === "followers" && (
-              <Button
-                kind="quiet"
-                className="px-3 py-2 text-sm"
-                label={t("friends.removeNamed", { name: p.name })}
-                onClick={() => void act(p, "answer", { accept: false })}
+        {rows.map((p) => {
+          const done = shown[p.handle];
+          return (
+            <li key={p.handle} className={`flex items-center gap-2 py-1.5 pl-4 pr-1 ${fadeClass(done)}`}>
+              <button
+                type="button"
+                onClick={() => go("person", p.handle)}
+                className="press flex min-w-0 flex-1 items-center gap-3 py-1 text-left"
               >
-                {t("friends.remove")}
-              </Button>
-            )}
-            {list === "muted" && (
-              <Button kind="quiet" className="px-3 py-2 text-sm" onClick={() => void act(p, "mute", { on: false })}>
-                {t("friends.unmute")}
-              </Button>
-            )}
-            {list === "blocked" && (
-              <Button kind="quiet" className="px-3 py-2 text-sm" onClick={() => void act(p, "unblock")}>
-                {t("friends.unblock")}
-              </Button>
-            )}
-          </li>
-        ))}
+                <Avatar name={p.name} avatar={p.avatar} size={36} />
+                <span className="min-w-0">
+                  <span className="block truncate font-medium">{p.name}</span>
+                  <span className="block truncate text-xs text-muted">@{p.handle}</span>
+                </span>
+              </button>
+              {done && <ConfirmTag label={done.label} />}
+              {list === "requests" && !done && (
+                <>
+                  <Button kind="primary" className="px-3 py-2 text-sm" onClick={() => void act(p, "answer", { accept: true })}>
+                    {t("friends.accept")}
+                  </Button>
+                  <Button kind="quiet" className="px-3 py-2 text-sm" onClick={() => void act(p, "answer", { accept: false })}>
+                    {t("friends.decline")}
+                  </Button>
+                </>
+              )}
+              {list === "followers" && (
+                <Button
+                  kind="quiet"
+                  className="px-3 py-2 text-sm"
+                  label={t("friends.removeNamed", { name: p.name })}
+                  onClick={() => void act(p, "answer", { accept: false })}
+                >
+                  {t("friends.remove")}
+                </Button>
+              )}
+              {list === "muted" && (
+                <Button kind="quiet" className="px-3 py-2 text-sm" onClick={() => void act(p, "mute", { on: false })}>
+                  {t("friends.unmute")}
+                </Button>
+              )}
+              {list === "blocked" && (
+                <Button kind="quiet" className="px-3 py-2 text-sm" onClick={() => void act(p, "unblock")}>
+                  {t("friends.unblock")}
+                </Button>
+              )}
+            </li>
+          );
+        })}
         {!rows.length && <li className="px-4 py-3 text-sm text-muted">{t(`friends.list.${list}None`)}</li>}
       </ul>
       <Note text={note} />
@@ -2851,6 +2968,7 @@ export function PersonScreen({ handle }: { handle: string }) {
   const [reporting, setReporting] = useState(false);
   const [peopleList, setPeopleList] = useState<"followers" | "following" | null>(null);
   const [note, setNote] = useState<string | null>(null);
+  const [friendsNow, setFriendsNow] = useState(false);
   const joined = !!me?.profile;
   const h = cleanHandle(handle);
   useEffect(() => {
@@ -2865,6 +2983,7 @@ export function PersonScreen({ handle }: { handle: string }) {
   }, [h, joined]);
   const act = async (op: string, extra: Record<string, unknown> = {}) => {
     haptic("tick");
+    const before = person;
     try {
       const r = await social<{ person?: PersonCard }>(op, { handle: h, ...extra });
       if (r.person) setPerson(r.person);
@@ -2872,7 +2991,12 @@ export function PersonScreen({ handle }: { handle: string }) {
         const again = await social<{ person: PersonCard }>("lookup", { handle: h }).catch(() => null);
         setPerson(again?.person ?? null);
       }
-      if (op === "follow") track("feature", { name: "social_follow" });
+      if (op === "follow") track("feature", { name: before?.followsYou ? "social_follow_back" : "social_follow" });
+      if (op === "follow" && before && r.person && becameMutual(before, r.person)) {
+        haptic("success");
+        setFriendsNow(true);
+      }
+      if (op === "unfollow" || op === "block") setFriendsNow(false);
       setMenu(false);
       void refreshSocial();
     } catch (e) {
@@ -2966,9 +3090,11 @@ export function PersonScreen({ handle }: { handle: string }) {
             onClick={() => void act(person.relation === "none" ? "follow" : "unfollow")}
           >
             {person.relation === "none"
-              ? person.open
-                ? t("friends.follow")
-                : t("friends.requestFollow")
+              ? person.followsYou
+                ? t(person.open ? "dlf.followBack" : "dlf.askBack")
+                : person.open
+                  ? t("friends.follow")
+                  : t("friends.requestFollow")
               : person.relation === "requested"
                 ? t("friends.requested")
                 : t("friends.unfollow")}
@@ -2993,6 +3119,9 @@ export function PersonScreen({ handle }: { handle: string }) {
         </div>
       )}
       {person.bell && <p className="mt-2 px-1 text-sm text-muted">{t("social.bell.line", { name: person.name })}</p>}
+      {friendsNow && person.relation === "following" && person.followsYou && (
+        <MutualCard name={person.name} onClose={() => setFriendsNow(false)} />
+      )}
       {person.relation === "blocked" && (
         <Button kind="ghost" className="mt-3 w-full" onClick={() => void act("unblock")}>
           {t("friends.unblock")}
@@ -3050,13 +3179,14 @@ function useGameStats(on: boolean): { level: number; streak: number; forgeScore:
   const { events, stats, profile } = useApp();
   const now = useNow();
   const hour = Math.floor(now / 3_600_000);
+  const standards = useLiveStandards();
   return useMemo(() => {
     if (!on) return null;
     const at = hour * 3_600_000;
     const g = game(events, stats, profile, at);
-    const forge = strength(events, profile, at, { adjustAge: profile.delight?.ageAdjust !== false }).overall;
+    const forge = strength(events, profile, at, { adjustAge: profile.delight?.ageAdjust !== false, standards }).overall;
     return { level: g.level.level, streak: g.streak.weeks, forgeScore: forge };
-  }, [on, events, stats, profile, hour]);
+  }, [on, events, stats, profile, hour, standards]);
 }
 
 let lastSent = "";

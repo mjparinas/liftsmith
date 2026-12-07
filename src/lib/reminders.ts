@@ -211,6 +211,32 @@ export async function askPush(): Promise<boolean> {
 
 let channelMade = false;
 
+/** The push planner's input, the same for scheduling and for Settings › Reminders' preview. */
+export function pushInput(profile: Profile, stats: Stats, now: number, events?: readonly AppEvent[]): PlanInput {
+  const rehab = events ? rehabInput(profile, events, now) : undefined;
+  const season = events ? seasonInput(profile, events, stats, now) : undefined;
+  const commit = activeCommit(profile, now) ?? undefined;
+  const loop = events ? openLoopLine(profile, stats, events, now) : undefined;
+  const peak = events ? peakWindowLine(profile, stats, events, now) : undefined;
+  const base = planInput(profile, stats, now, "push");
+  const dayTimes = events ? usualReminderTimes(profile, events, base.tz, now) : {};
+  return {
+    ...base,
+    ...(Object.keys(dayTimes).length ? { dayTimes } : {}),
+    ...(rehab ? { rehab } : {}),
+    ...(season ? { season } : {}),
+    ...(commit ? { commit } : {}),
+    ...(loop ? { openLoop: loop } : {}),
+    ...(peak ? { peakWindow: peak } : {}),
+  };
+}
+
+/** The next workout reminder schedulePush would set, for the preview in Settings › Reminders; null when none is due. */
+export function nextReminder(profile: Profile, stats: Stats, now: number, events?: readonly AppEvent[]): Message | null {
+  const msgs = plan(pushInput(profile, stats, now, events), now + 60_000, now + HORIZON_DAYS * DAY, "push");
+  return msgs.filter((m) => m.kind === "reminder").sort((a, b) => a.at - b.at)[0] ?? null;
+}
+
 /** Replaces every pending reminder with the plan for the next two weeks. Returns what was scheduled. */
 export async function schedulePush(profile: Profile, stats: Stats, now = Date.now(), events?: readonly AppEvent[]): Promise<Message[]> {
   if (!pushSupported() || !profile.onboarded) return [];
@@ -219,23 +245,7 @@ export async function schedulePush(profile: Profile, stats: Stats, now = Date.no
     const ours = pending.notifications.filter((n) => (n.extra as { liftsmith?: boolean } | undefined)?.liftsmith);
     if (ours.length) await LocalNotifications.cancel({ notifications: ours.map((n) => ({ id: n.id })) });
     if (!(await pushAllowed())) return [];
-    const rehab = events ? rehabInput(profile, events, now) : undefined;
-    const season = events ? seasonInput(profile, events, stats, now) : undefined;
-    const commit = activeCommit(profile, now) ?? undefined;
-    const loop = events ? openLoopLine(profile, stats, events, now) : undefined;
-    const peak = events ? peakWindowLine(profile, stats, events, now) : undefined;
-    const base = planInput(profile, stats, now, "push");
-    const dayTimes = events ? usualReminderTimes(profile, events, base.tz, now) : {};
-    const input = {
-      ...base,
-      ...(Object.keys(dayTimes).length ? { dayTimes } : {}),
-      ...(rehab ? { rehab } : {}),
-      ...(season ? { season } : {}),
-      ...(commit ? { commit } : {}),
-      ...(loop ? { openLoop: loop } : {}),
-      ...(peak ? { peakWindow: peak } : {}),
-    };
-    const msgs = plan(input, now + 60_000, now + HORIZON_DAYS * DAY, "push");
+    const msgs = plan(pushInput(profile, stats, now, events), now + 60_000, now + HORIZON_DAYS * DAY, "push");
     if (!msgs.length) return [];
     if (!channelMade) {
       // Android only; iOS has no channels and the plugin ignores this there.

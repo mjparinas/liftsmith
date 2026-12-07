@@ -6,7 +6,8 @@ import { pastWorkoutEvents } from "@/lib/dashboard";
 import { EXERCISE_BY_ID } from "@/lib/exercises";
 import { exerciseName } from "@/lib/game";
 import { clockTime, relative, t } from "@/lib/i18n";
-import { haptic } from "@/lib/juice";
+import { haptic, sound } from "@/lib/juice";
+import { saveOutcome, saveToast } from "@/lib/saveMoments";
 import { useApp } from "@/lib/store";
 import { toast } from "@/lib/toast";
 import { fromKg, toKg } from "@/lib/units";
@@ -110,9 +111,13 @@ export function LogPast() {
       haptic("error");
       return setError(result.error);
     }
+    const before = useApp.getState().events;
     importWorkouts(result.events);
-    haptic("success");
-    toast(t("past.saved"));
+    // Saved after the fact, it still says what it earned: a new best or a badge (saveMoments.ts).
+    const said = saveToast(saveOutcome(before, useApp.getState().events, profile, Date.now()), unit);
+    haptic(said ? "celebrate" : "success");
+    if (said) sound.badge();
+    toast(said ?? t("past.saved"));
     setRows([]);
     goBack();
   };

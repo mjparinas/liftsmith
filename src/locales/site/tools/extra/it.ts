@@ -370,6 +370,12 @@ export const IT_EXTRA: ExtraTools = {
       typical: "50° (intermedio tipico)",
       nth: "{n}°",
       note: "Stima da standard tipici, non una classifica di persone reali. Confronta in condizioni simili: stesso peso corporeo, aggiustato per età e sesso.",
+      nextGoal: "+{gap} sulla tua stima raggiunge il {n}° percentile.",
+      topBand: "Sei oltre il 95° percentile, il massimo di questa tabella. Davvero forte: ora mantienilo.",
+      median: "Il sollevatore Liftsmith mediano del tuo sesso e peso corporeo stima {weight} (su {n} sollevatori).",
+      medianBehind: "Ti mancano {gap}.",
+      medianPast: "Lo superi di {gap}.",
+      medianLevel: "Sei alla pari.",
     },
   },
   "body-fat-calculator": {
@@ -474,6 +480,7 @@ export const IT_EXTRA: ExtraTools = {
       resume: "Riprendi",
       reset: "Reimposta",
       again: "Ricomincia",
+      finished: "Round: {rounds} · Lavoro: {work}",
     },
   },
   "training-max-calculator": {

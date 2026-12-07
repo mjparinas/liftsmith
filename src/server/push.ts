@@ -31,7 +31,10 @@ export type PushKind =
   | "cheer"
   | "posted"
   | "best"
-  | "checkin";
+  | "checkin"
+  | "checkinOmw"
+  | "checkinGo"
+  | "checkinNext";
 /** Which Friends settings switch covers each kind (the columns on social_profiles). */
 export const PUSH_PREF: Record<
   PushKind,
@@ -55,6 +58,10 @@ export const PUSH_PREF: Record<
   best: "push_posts",
   // A friend at the gym (Check in on Today).
   checkin: "push_checkins",
+  // A friend's one-tap answer to the lifter's check-in.
+  checkinOmw: "push_checkins",
+  checkinGo: "push_checkins",
+  checkinNext: "push_checkins",
 };
 /** Tokens kept per account (phones and tablets); the oldest go first. */
 export const MAX_TOKENS = 10;

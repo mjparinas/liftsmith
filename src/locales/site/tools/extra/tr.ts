@@ -353,6 +353,12 @@ export const TR_EXTRA: ExtraTools = {
       typical: "50. (tipik orta)",
       nth: "{n}.",
       note: "Tipik standartlardan tahmin; gerçek insan sıralaması değil. Aynı vücut ağırlığı, yaş ve cinsiyet düzeltmeli kıyas.",
+      nextGoal: "Tahmininize +{gap} eklemek {n}. yüzdeliğe ulaştırır.",
+      topBand: "Bu, tablonun en üstü olan 95. yüzdeliğin ötesinde. Çok güçlü: şimdi bunu koruyun.",
+      median: "Sizinle aynı cinsiyet ve vücut ağırlığındaki ortanca Liftsmith sporcusunun tahmini {weight} ({n} sporcuya göre).",
+      medianBehind: "{gap} kaldı.",
+      medianPast: "{gap} öndesiniz.",
+      medianLevel: "Aynı seviyedesiniz.",
     },
   },
   "body-fat-calculator": {
@@ -457,6 +463,7 @@ export const TR_EXTRA: ExtraTools = {
       resume: "Sürdür",
       reset: "Sıfırla",
       again: "Yeniden başla",
+      finished: "Tur: {rounds} · Çalışma: {work}",
     },
   },
   "training-max-calculator": {

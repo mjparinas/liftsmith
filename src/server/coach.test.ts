@@ -386,11 +386,18 @@ describe("chat between a coach and a client", () => {
   });
 
   it("pushes the message to the other side's phones, with the sender's name and a link to the thread", async () => {
-    await saveToken("client", "tok-client-0123456789abcdef", "android", "en", NOW);
-    await sendMessage("coach", "client", "See you Monday", NOW, "m1");
-    expect(sent).toHaveLength(1);
-    expect(sent[0]).toMatchObject({ token: "tok-client-0123456789abcdef", kind: "coachMsg", route: "#/trainer/m.coach" });
-    expect(sent[0]!.body).toContain("Sam");
+    // One variant leaves the name off the body. Pin the day so this check stays on a line that names the sender.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-06T12:00:00Z"));
+    try {
+      await saveToken("client", "tok-client-0123456789abcdef", "android", "en", NOW);
+      await sendMessage("coach", "client", "See you Monday", NOW, "m1");
+      expect(sent).toHaveLength(1);
+      expect(sent[0]).toMatchObject({ token: "tok-client-0123456789abcdef", kind: "coachMsg", route: "#/trainer/m.coach" });
+      expect(sent[0]!.body).toContain("Sam");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("sends a sticker as the whole message, refuses one it doesn't know, and pushes its emoji", async () => {
@@ -754,17 +761,23 @@ describe("physio support", () => {
   });
 
   it("takes routine codes with parts and the rehab area, and tells the client (2026-11-15)", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-06T12:00:00Z"));
     const sent: PushMessage[] = [];
     setPushSender(async (m) => {
       sent.push(m);
       return "ok";
     });
-    await saveToken("client", "tok-client-0123456789abcdef", "android", "en", NOW);
-    const code = "r1~S25lZQ~wall-sit.3~w:cat-cow,leg-swings~c:rowing-machine:15~h:knee:3~rehab";
-    expect(await assignPlan("coach", "client", "Knee", code, NOW, "p1", 3)).toMatchObject({ code });
-    expect(sent.map((m) => [m.kind, m.route])).toEqual([["coachPlan", `#/routine/${code}`]]);
-    expect(sent[0]!.body).toMatch(/sent you a program: Knee\. Tap to save it\.$/);
-    setPushSender(null);
+    try {
+      await saveToken("client", "tok-client-0123456789abcdef", "android", "en", NOW);
+      const code = "r1~S25lZQ~wall-sit.3~w:cat-cow,leg-swings~c:rowing-machine:15~h:knee:3~rehab";
+      expect(await assignPlan("coach", "client", "Knee", code, NOW, "p1", 3)).toMatchObject({ code });
+      expect(sent.map((m) => [m.kind, m.route])).toEqual([["coachPlan", `#/routine/${code}`]]);
+      expect(sent[0]!.body).toMatch(/sent you a program: Knee\. Tap to save it\.$/);
+    } finally {
+      setPushSender(null);
+      vi.useRealTimers();
+    }
   });
 
   it("tells the client when a program is taken back (2026-11-22)", async () => {

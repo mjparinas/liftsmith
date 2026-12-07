@@ -28,6 +28,15 @@ export interface ChallengeText {
   qr: string;
   join: string;
   joinBody: string;
+  /** The level's biggest relative rise: {n} the day, {from} and {to} the amounts. */
+  jump: string;
+  tickHint: string;
+  /** {n} the furthest day ticked on the page. */
+  progress: string;
+  finished: string;
+  finishedBody: string;
+  /** Join in the app's words once all 30 days are ticked. */
+  keepGoing: string;
   levelsTitle: string;
   levelLine: string;
   howTitle: string;
@@ -72,6 +81,12 @@ export const CHALLENGE_TEXT: Record<SiteLang, ChallengeText> = {
     qr: "Scan to track it in the app",
     join: "Join in the app",
     joinBody: "{app} shows today's number, ticks the day off and waits for you after a missed day. Free on Android, iPhone and the web.",
+    jump: "Day {n} is your first big jump, from {from} to {to}.",
+    tickHint: "Tap a day once you've done it. Your ticks stay in this browser only.",
+    progress: "Day {n} of 30",
+    finished: "All 30 days done",
+    finishedBody: "A whole month of showing up. Keep the habit going in the app: it plans what comes next.",
+    keepGoing: "Keep going in the app",
     levelsTitle: "Which level is for you?",
     levelLine: "{level}: {lift}, from {start} on day 1 to {end} on day 30.",
     howTitle: "How to do it",
@@ -133,6 +148,12 @@ export const CHALLENGE_TEXT: Record<SiteLang, ChallengeText> = {
     qr: "Escanea para seguirlo en la app",
     join: "Unirme en la app",
     joinBody: "{app} te muestra la cifra de hoy, marca el día y te espera si te saltas uno. Gratis en Android, iPhone y la web.",
+    jump: "El día {n} es tu primer gran salto: de {from} a {to}.",
+    tickHint: "Toca un día cuando lo hayas hecho. Tus marcas se guardan solo en este navegador.",
+    progress: "Día {n} de 30",
+    finished: "Los 30 días, completados",
+    finishedBody: "Un mes entero sin fallarte. Mantén el hábito en la app: planifica lo que viene después.",
+    keepGoing: "Sigue en la app",
     levelsTitle: "¿Qué nivel es el tuyo?",
     levelLine: "{level}: {lift}, de {start} el día 1 a {end} el día 30.",
     howTitle: "Cómo se hace",
@@ -197,6 +218,12 @@ export const CHALLENGE_TEXT: Record<SiteLang, ChallengeText> = {
     join: "Rejoindre dans l’appli",
     joinBody:
       "{app} affiche le chiffre du jour, coche la journée et vous attend après un jour manqué. Gratuit sur Android, iPhone et le Web.",
+    jump: "Le jour {n} est votre premier grand saut : de {from} à {to}.",
+    tickHint: "Touchez un jour une fois qu’il est fait. Vos coches restent uniquement dans ce navigateur.",
+    progress: "Jour {n} sur 30",
+    finished: "Les 30 jours, c’est fait",
+    finishedBody: "Un mois entier de régularité. Gardez l’habitude dans l’appli : elle prépare la suite.",
+    keepGoing: "Continuer dans l’appli",
     levelsTitle: "Quel niveau choisir ?",
     levelLine: "{level} : {lift}, de {start} le jour 1 à {end} le jour 30.",
     howTitle: "Comment le faire",
@@ -262,6 +289,12 @@ export const CHALLENGE_TEXT: Record<SiteLang, ChallengeText> = {
     join: "In der App mitmachen",
     joinBody:
       "{app} zeigt die Zahl für heute, hakt den Tag ab und wartet nach einem verpassten Tag auf dich. Kostenlos für Android, iPhone und im Web.",
+    jump: "Tag {n} ist dein erster großer Sprung: von {from} auf {to}.",
+    tickHint: "Tippe auf einen Tag, sobald du ihn geschafft hast. Deine Haken bleiben nur in diesem Browser.",
+    progress: "Tag {n} von 30",
+    finished: "Alle 30 Tage geschafft",
+    finishedBody: "Einen ganzen Monat drangeblieben. Bleib in der App dran: Sie plant, was als Nächstes kommt.",
+    keepGoing: "In der App weitermachen",
     levelsTitle: "Welche Stufe passt zu dir?",
     levelLine: "{level}: {lift}, von {start} an Tag 1 bis {end} an Tag 30.",
     howTitle: "So geht’s",
@@ -325,6 +358,12 @@ export const CHALLENGE_TEXT: Record<SiteLang, ChallengeText> = {
     qr: "Inquadra per seguirlo nell’app",
     join: "Partecipa nell’app",
     joinBody: "{app} ti mostra il numero di oggi, spunta il giorno e ti aspetta se ne salti uno. Gratis su Android, iPhone e sul web.",
+    jump: "Il giorno {n} è il tuo primo grande salto: da {from} a {to}.",
+    tickHint: "Tocca un giorno quando l’hai fatto. Le tue spunte restano solo in questo browser.",
+    progress: "Giorno {n} di 30",
+    finished: "Tutti e 30 i giorni completati",
+    finishedBody: "Un mese intero di costanza. Porta avanti l’abitudine nell’app: pianifica lei il passo successivo.",
+    keepGoing: "Continua nell’app",
     levelsTitle: "Qual è il tuo livello?",
     levelLine: "{level}: {lift}, da {start} il giorno 1 a {end} il giorno 30.",
     howTitle: "Come si fa",
@@ -386,6 +425,12 @@ export const CHALLENGE_TEXT: Record<SiteLang, ChallengeText> = {
     qr: "スキャンしてアプリで記録",
     join: "アプリで参加",
     joinBody: "{app}は今日の回数を表示し、その日をチェックし、できなかった日も待っていてくれます。Android、iPhone、Webで無料。",
+    jump: "{n}日目は最初の大きなジャンプで、{from}から{to}に増えます。",
+    tickHint: "終わった日をタップしてチェックしましょう。チェックはこのブラウザにだけ保存されます。",
+    progress: "30日中{n}日目",
+    finished: "30日間をやり切りました",
+    finishedBody: "1か月間、毎日続けました。この習慣はアプリで続けましょう。次の一歩を計画してくれます。",
+    keepGoing: "アプリで続ける",
     levelsTitle: "どのレベルにする？",
     levelLine: "{level}：{lift}、1日目の{start}から30日目の{end}まで。",
     howTitle: "やり方",
@@ -447,6 +492,12 @@ export const CHALLENGE_TEXT: Record<SiteLang, ChallengeText> = {
     join: "Entrar pelo app",
     joinBody:
       "O {app} mostra o número de hoje, marca o dia e espera por você depois de um dia perdido. Grátis no Android, iPhone e na web.",
+    jump: "O dia {n} é o seu primeiro grande salto: de {from} para {to}.",
+    tickHint: "Toque em um dia quando terminar. Suas marcações ficam só neste navegador.",
+    progress: "Dia {n} de 30",
+    finished: "Os 30 dias, concluídos",
+    finishedBody: "Um mês inteiro de constância. Mantenha o hábito no app: ele planeja o que vem depois.",
+    keepGoing: "Continuar no app",
     levelsTitle: "Qual nível é o seu?",
     levelLine: "{level}: {lift}, de {start} no dia 1 a {end} no dia 30.",
     howTitle: "Como fazer",
@@ -508,6 +559,12 @@ export const CHALLENGE_TEXT: Record<SiteLang, ChallengeText> = {
     qr: "스캔해서 앱에서 기록하기",
     join: "앱에서 참여",
     joinBody: "{app}가 오늘의 숫자를 보여 주고, 그날을 체크하고, 놓친 날에는 기다려 줍니다. Android, iPhone, 웹에서 무료.",
+    jump: "{n}일째에 처음으로 크게 늘어요. {from}에서 {to}(으)로요.",
+    tickHint: "끝낸 날을 탭해서 체크하세요. 체크는 이 브라우저에만 저장돼요.",
+    progress: "30일 중 {n}일째",
+    finished: "30일을 모두 해냈어요",
+    finishedBody: "한 달 내내 꾸준히 해냈어요. 앱에서 습관을 이어 가세요. 다음 단계를 계획해 드려요.",
+    keepGoing: "앱에서 계속하기",
     levelsTitle: "어떤 레벨이 맞을까요?",
     levelLine: "{level}: {lift}, 1일째 {start}에서 30일째 {end}까지.",
     howTitle: "하는 방법",
@@ -569,6 +626,12 @@ export const CHALLENGE_TEXT: Record<SiteLang, ChallengeText> = {
     join: "Dołącz w aplikacji",
     joinBody:
       "{app} pokazuje dzisiejszą liczbę, odhacza dzień i czeka na ciebie po opuszczonym dniu. Za darmo na Androidzie, iPhonie i w przeglądarce.",
+    jump: "Dzień {n} to twój pierwszy duży skok: z {from} na {to}.",
+    tickHint: "Stuknij dzień, gdy go zrobisz. Twoje odhaczenia zostają tylko w tej przeglądarce.",
+    progress: "Dzień {n} z 30",
+    finished: "Wszystkie 30 dni zaliczone",
+    finishedBody: "Cały miesiąc systematyczności. Kontynuuj nawyk w aplikacji: zaplanuje, co dalej.",
+    keepGoing: "Kontynuuj w aplikacji",
     levelsTitle: "Który poziom dla ciebie?",
     levelLine: "{level}: {lift}, od {start} w dniu 1 do {end} w dniu 30.",
     howTitle: "Jak to robić",
@@ -631,6 +694,12 @@ export const CHALLENGE_TEXT: Record<SiteLang, ChallengeText> = {
     qr: "Uygulamada takip etmek için tara",
     join: "Uygulamada katıl",
     joinBody: "{app} bugünün sayısını gösterir, günü işaretler ve kaçırdığın günden sonra seni bekler. Android, iPhone ve web'de ücretsiz.",
+    jump: "İlk büyük sıçrama {n}. günde: önceki antrenman gününde {from}, o gün {to}.",
+    tickHint: "Yaptığın günün üstüne dokun. İşaretlerin yalnızca bu tarayıcıda kalır.",
+    progress: "30 günün {n}. günü",
+    finished: "30 günün hepsi tamam",
+    finishedBody: "Bir ay boyunca hiç bırakmadın. Alışkanlığı uygulamada sürdür: sıradakini o planlar.",
+    keepGoing: "Uygulamada devam et",
     levelsTitle: "Hangi seviye sana uygun?",
     levelLine: "{level}: {lift}, 1. günde {start} ile 30. günde {end} arası.",
     howTitle: "Nasıl yapılır",

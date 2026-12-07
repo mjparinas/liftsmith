@@ -2,10 +2,10 @@
 
 import { create } from "zustand";
 
-import { readAccount } from "./auth";
+import { AuthError, readAccount } from "./auth";
 import { inSentence, list, t } from "./i18n";
 import { social, socialOn } from "./social";
-import type { CheckinIn } from "./socialTypes";
+import type { CheckinIn, CheckinReply } from "./socialTypes";
 import { MUSCLE_LABEL, type Muscle } from "./types";
 
 // Check in (Melvin, 2026-11-14: "i want this to send a message to friends not coaches. it should just show up as a
@@ -56,6 +56,26 @@ export async function refreshCheckins(now = Date.now(), force = false): Promise<
     useCheckins.setState({ checkins: r.checkins ?? [] });
   } catch {
     // not in Friends, offline or an older server: keep what was there
+  }
+}
+
+/**
+ * A one-tap answer to a friend's check-in (CHECKIN_REPLIES, no free text): shown on the toast at once, sent behind it,
+ * and taken back if the server refuses (a "replied" answer means another device already answered, so it stays).
+ */
+export async function replyCheckin(id: string, reply: CheckinReply): Promise<boolean> {
+  const before = useCheckins.getState().checkins.find((c) => c.id === id);
+  if (!before || before.replied) return false;
+  const mark = (replied: CheckinReply | undefined) =>
+    useCheckins.setState((s) => ({ checkins: s.checkins.map((c) => (c.id === id ? { ...c, replied } : c)) }));
+  mark(reply);
+  try {
+    await social("checkinReply", { id, reply });
+    return true;
+  } catch (e) {
+    if (e instanceof AuthError && e.message === "replied") return true;
+    mark(undefined);
+    return false;
   }
 }
 

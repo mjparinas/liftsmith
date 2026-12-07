@@ -60,6 +60,23 @@ const SECONDARY =
 
 const same = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((x) => b.includes(x));
 
+/**
+ * When nothing fits, the choice to loosen: a single area goes to full body first (the narrowest filter); at full body
+ * the equipment is the limit, so it switches to the smallest ready-made set holding everything picked and more (or
+ * the biggest set). Null when the equipment is already the biggest set.
+ */
+export function loosenFor(
+  o: Pick<GenOptions, "focus" | "equipment">,
+  kits: GeneratorProps["kits"],
+): { kind: "area"; next: Partial<GenOptions> } | { kind: "kit"; kit: GenKit; next: Partial<GenOptions> } | null {
+  if (o.focus !== "full") return { kind: "area", next: { focus: "full" } };
+  const bySize = [...kits].sort((a, b) => a[1].length - b[1].length);
+  const pick =
+    bySize.find(([, eq]) => eq.length > o.equipment.length && o.equipment.every((e) => eq.includes(e))) ?? bySize[bySize.length - 1];
+  if (!pick || same(pick[1], o.equipment)) return null;
+  return { kind: "kit", kit: pick[0], next: { equipment: pick[1] } };
+}
+
 export function WorkoutGenerator(p: GeneratorProps) {
   const { ui } = p;
   const [opts, setOpts] = useState<GenOptions>(p.initial.options);
@@ -146,6 +163,8 @@ export function WorkoutGenerator(p: GeneratorProps) {
   };
 
   const startHref = android ? androidIntent(view.code, view.appUrl) : view.appUrl;
+  const loosen = view.items.length ? null : loosenFor(view.options, p.kits);
+  const areaName = p.focuses.find(([f]) => f === view.options.focus)?.[1] ?? "";
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] [&>*]:min-w-0">
@@ -316,7 +335,11 @@ export function WorkoutGenerator(p: GeneratorProps) {
         {view.items.length ? (
           <ol className={`mt-4 space-y-3 transition-opacity ${state === "busy" ? "opacity-60" : ""}`}>
             {view.items.map((it, i) => (
-              <li key={`${it.id}-${i}`} className="rounded-2xl border border-line bg-surface p-4">
+              <li
+                key={`${view.code}-${it.id}-${i}`}
+                className={`rounded-2xl border border-line bg-surface p-4 ${example ? "" : "motion-safe:animate-[rise_360ms_var(--ease-out-expo)_both] [.calm_&]:animate-none"}`}
+                style={example ? undefined : { animationDelay: `${i * 50}ms` }}
+              >
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <a href={it.href} className="font-semibold underline-offset-2 hover:underline">
                     <span className="num text-muted">{i + 1}. </span>
@@ -335,7 +358,21 @@ export function WorkoutGenerator(p: GeneratorProps) {
             ))}
           </ol>
         ) : (
-          <p className="mt-4 text-muted">{ui.nothing}</p>
+          <div className="mt-4">
+            <p className="text-muted">{view.options.focus !== "full" ? ui.nothingArea.replace("{area}", areaName) : ui.nothingKit}</p>
+            {loosen ? (
+              <button
+                type="button"
+                className={`${PRIMARY} mt-3`}
+                onClick={() => {
+                  if (loosen.kind === "kit") setCustom(false);
+                  change(loosen.next);
+                }}
+              >
+                {loosen.kind === "area" ? ui.loosenArea : ui.loosenKit.replace("{kit}", ui.kits[loosen.kit])}
+              </button>
+            ) : null}
+          </div>
         )}
         <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           {view.items.length ? (

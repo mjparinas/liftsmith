@@ -337,6 +337,12 @@ export const KO_EXTRA: ExtraTools = {
       typical: "50번째(전형적 중급)",
       nth: "{n}번째",
       note: "일반 기준 추정이지 실제 사람 순위가 아니에요. 같은 체중에 나이·성별을 맞춰 비교해요.",
+      nextGoal: "추정치에 +{gap} 더하면 {n}번째 백분위에 도달해요.",
+      topBand: "95번째 백분위를 넘었어요. 이 표의 맨 위예요. 정말 강해요. 이제 유지해요.",
+      median: "같은 성별·체중의 Liftsmith 리프터 중앙값은 추정 {weight}이에요({n}명 기준).",
+      medianBehind: "{gap} 남았어요.",
+      medianPast: "{gap} 앞서 있어요.",
+      medianLevel: "같은 수준이에요.",
     },
   },
   "body-fat-calculator": {
@@ -441,6 +447,7 @@ export const KO_EXTRA: ExtraTools = {
       resume: "재개",
       reset: "초기화",
       again: "다시 시작",
+      finished: "라운드: {rounds} · 작업: {work}",
     },
   },
   "training-max-calculator": {

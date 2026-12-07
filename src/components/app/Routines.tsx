@@ -1,10 +1,11 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 
 import { track } from "@/lib/analytics";
 import { readPicked } from "@/lib/coachMode";
 import { available, exercise } from "@/lib/exercises";
+import { SAVED_RING_MS } from "@/lib/friendsDelight";
 import { currentLang, t } from "@/lib/i18n";
 import { PART_LABEL } from "@/lib/injury";
 import { invitePrinted, withInvite } from "@/lib/inviteLink";
@@ -55,13 +56,34 @@ function summary(r: Routine): string {
   return r.parts?.length ? `${routinePartsLine(r)} · ${line}` : line;
 }
 
+/** Device-only: the Use today hint shows after the first routine this device ever saves. */
+const HINT_SEEN = "liftsmith.rtSavedHint";
+
+function firstSave(): boolean {
+  try {
+    if (localStorage.getItem(HINT_SEEN)) return false;
+    localStorage.setItem(HINT_SEEN, "1");
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** The routines sheet on Today: use one, go back to the adaptive plan, save or build one. */
 export function RoutinesSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { profile, preview, routineId, pickRoutine, saveRoutine, deleteRoutine } = useApp();
   const [editing, setEditing] = useState<Routine | null>(null);
+  // The routine just saved is ringed in the list for a moment; the first one ever also points at Use today.
+  const [saved, setSaved] = useState<{ id: string; hint: boolean; ring: boolean } | null>(null);
+  useEffect(() => {
+    if (!saved?.ring) return;
+    const id = setTimeout(() => setSaved((s) => (s ? { ...s, ring: false } : s)), SAVED_RING_MS);
+    return () => clearTimeout(id);
+  }, [saved?.ring]);
   const routines = profile.routines ?? [];
   const close = () => {
     setEditing(null);
+    setSaved(null);
     onClose();
   };
   if (editing) {
@@ -74,6 +96,7 @@ export function RoutinesSheet({ open, onClose }: { open: boolean; onClose: () =>
             sound.tick();
             saveRoutine(r);
             setEditing(null);
+            setSaved({ id: r.id, hint: firstSave(), ring: true });
           }}
           onDelete={
             routines.some((r) => r.id === editing.id)
@@ -110,10 +133,13 @@ export function RoutinesSheet({ open, onClose }: { open: boolean; onClose: () =>
         <ul className="space-y-2">
           {routines.map((r) => {
             const on = r.id === routineId;
+            const just = saved?.id === r.id;
             return (
               <li
                 key={r.id}
-                className={`flex items-center gap-2 rounded-2xl border p-3 ${on ? "border-accent/50 bg-accent/10" : "border-line bg-raised"}`}
+                ref={just && saved.ring ? (el) => el?.scrollIntoView?.({ block: "nearest" }) : undefined}
+                data-testid={just ? "routine-saved" : undefined}
+                className={`flex flex-wrap items-center gap-2 rounded-2xl border p-3 ring-accent transition-shadow duration-500 ${just && saved.ring ? "ring-2" : "ring-0"} ${on ? "border-accent/50 bg-accent/10" : "border-line bg-raised"}`}
               >
                 <div className="min-w-0 flex-1">
                   <div className="truncate font-semibold">{r.name}</div>
@@ -139,6 +165,12 @@ export function RoutinesSheet({ open, onClose }: { open: boolean; onClose: () =>
                 >
                   {on ? t("rt.inUse") : t("rt.useToday")}
                 </button>
+                {just && saved.hint && !on && (
+                  <p className="animate-rise flex w-full items-center gap-1.5 text-sm text-muted" role="status">
+                    <Icon name="info" size={16} className="shrink-0 text-accent" />
+                    {t("dlf.rt.hint", { use: t("rt.useToday") })}
+                  </p>
+                )}
               </li>
             );
           })}

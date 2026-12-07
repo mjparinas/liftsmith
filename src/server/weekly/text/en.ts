@@ -1284,6 +1284,7 @@ export const emails: Record<string, Words> = {
       "Under the number, Bring up names the lift that holds the score back. Tap it to open that exercise.",
       "Share the number with the small share button beside the band, with your invite on the card.",
       "Muscle bars and the twins card stay free, and the score uses your latest weigh-in like DOTS does.",
+      "Squat, bench, deadlift and overhead press use the middle Liftsmith lifter in your sex and weight group when enough people are in it. A thin group, being offline, and every other lift stay on typical standards.",
     ],
     dyk: "Age adjustment for Forge Score lives on the same card: turn it on once your birth year is in Your stats.",
   },

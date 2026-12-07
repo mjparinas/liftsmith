@@ -18,6 +18,7 @@ import type { Term } from "@/lib/glossary";
 import { askHealth, healthAvailable, openHealthPermissions, type HealthRead } from "@/lib/health";
 import { date, inSentence, list, t } from "@/lib/i18n";
 import { haptic, isNative } from "@/lib/juice";
+import { useLiveStandards } from "@/lib/liveStandards";
 import { CALL_TEXT, readiness } from "@/lib/readiness";
 import { useApp } from "@/lib/store";
 import { scoreBand, strength } from "@/lib/strength";
@@ -305,9 +306,10 @@ function FitnessAgeCard({ native, store }: { native: boolean; store: string }) {
   const now = useNow(60_000);
   const r = useMemo(() => fitnessAge(events, profile, now), [events, profile, now]);
   const week = useMemo(() => strengthWeek(stats.sessions, now), [stats.sessions, now]);
+  const standards = useLiveStandards();
   const score = useMemo(
-    () => strength(events, profile, now, { adjustAge: profile.delight?.ageAdjust !== false }).overall,
-    [events, profile, now],
+    () => strength(events, profile, now, { adjustAge: profile.delight?.ageAdjust !== false, standards }).overall,
+    [events, profile, now, standards],
   );
   const [how, setHow] = useState(false);
   const v: FitnessAge | null = r.ok ? r.value : null;

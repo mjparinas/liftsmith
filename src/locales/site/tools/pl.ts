@@ -68,6 +68,7 @@ export const PL_TOOLS: LocalTools = {
       justBar: "nic, sama sztanga",
       closestOne: "Najbliżej, co da się złożyć: {below}. Mniej to bezpieczniejszy błąd.",
       closestTwo: "Najbliżej, co da się złożyć: {below} albo {above}. Mniej to bezpieczniejszy błąd.",
+      clean: "Równo: te talerze dają dokładnie {want}.",
     },
   },
   "one-rep-max-calculator": {
@@ -134,6 +135,8 @@ export const PL_TOOLS: LocalTools = {
       colPct: "% maksimum",
       formulas: "Co mówi każdy wzór",
       formulasNote: "Szacunek powyżej uśrednia wzory pasujące do {n} powtórzeń do upadku (oznaczone ✓).",
+      next: "Następny krok: trenuj na {pct}%, {weight} na {reps} powtórzeń z {left} w zapasie.",
+      share: "Udostępnij",
     },
   },
   "warm-up-calculator": {

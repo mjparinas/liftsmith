@@ -3,6 +3,7 @@
 import { useId } from "react";
 
 import { t } from "@/lib/i18n";
+import { previewLine } from "@/lib/progressDelight";
 
 import { Icon } from "./icons";
 import { go } from "./router";
@@ -15,9 +16,25 @@ import { ProTag } from "./ui";
 
 const POINTS = [62, 58, 60, 52, 54, 46, 47, 40, 36, 38, 30, 24];
 const LINE = POINTS.map((v, i) => `${i ? "L" : "M"}${((i / (POINTS.length - 1)) * 100).toFixed(1)},${v}`).join(" ");
+const SAMPLE = { d: LINE, endY: 24 };
 
-export function ProStats({ from, lines }: { from: "lift" | "stats"; lines: readonly string[] }) {
+/**
+ * `own` draws the faded line from the lifter's own numbers instead (one per session, oldest first; delight pass,
+ * 2026-12-07), named "Your Bench press, 9 sessions", once there are three. Still faded, without axes or values, so the
+ * chart itself stays Pro.
+ */
+export function ProStats({
+  from,
+  lines,
+  own,
+}: {
+  from: "lift" | "stats";
+  lines: readonly string[];
+  own?: { name: string; values: readonly number[] };
+}) {
   const what = useId();
+  const mine = own ? previewLine(own.values) : null;
+  const line = mine ?? SAMPLE;
   return (
     <button
       type="button"
@@ -33,12 +50,17 @@ export function ProStats({ from, lines }: { from: "lift" | "stats"; lines: reado
         <span className="font-semibold">{t("lift.pro.title")}</span>
         <ProTag />
       </span>
-      {/* A sample, not the lifter's numbers: faded so it reads as a preview. */}
+      {mine && own && (
+        <span className="num mt-1 block text-sm text-muted" data-testid="pro-stats-own">
+          {t("dlp.pro.yours", { name: own.name, count: own.values.length })}
+        </span>
+      )}
+      {/* Faded so it reads as a preview: the lifter's own shape when there's enough, a sample otherwise. */}
       <span className="relative mt-3 block h-20 opacity-45" aria-hidden>
         <svg viewBox="0 0 100 70" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden>
-          <path d={`${LINE} L100,70 L0,70 Z`} fill="var(--grad-a)" fillOpacity={0.18} stroke="none" />
+          <path d={`${line.d} L100,70 L0,70 Z`} fill="var(--grad-a)" fillOpacity={0.18} stroke="none" />
           <path
-            d={LINE}
+            d={line.d}
             fill="none"
             stroke="var(--color-accent)"
             strokeWidth={2.4}
@@ -49,7 +71,7 @@ export function ProStats({ from, lines }: { from: "lift" | "stats"; lines: reado
         </svg>
         <span
           className="absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold"
-          style={{ left: "100%", top: `${(24 / 70) * 100}%` }}
+          style={{ left: "100%", top: `${(line.endY / 70) * 100}%` }}
         />
       </span>
       <span id={what} className="mt-3 block space-y-1.5 text-sm">

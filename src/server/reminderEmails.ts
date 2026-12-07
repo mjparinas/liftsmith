@@ -349,19 +349,33 @@ export function plainMail(o: {
 }
 
 /** The page shown after following a link from an email: a button that POSTs, so mail scanners that open links can't act for the reader. */
-export function page(title: string, body: string, form?: { action: string; fields: Record<string, string>; button: string }): string {
+export function page(
+  title: string,
+  body: string,
+  form?: { action: string; fields: Record<string, string>; button: string },
+  opts: { lang?: MsgLang; done?: boolean; note?: string; link?: { label: string; url: string } } = {},
+): string {
   const fields = form
     ? Object.entries(form.fields)
         .map(([k, v]) => `<input type="hidden" name="${esc(k)}" value="${esc(v)}">`)
         .join("")
     : "";
   const site = esc(SITE_URL);
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">${SCHEME_META}<title>${esc(title)} · ${esc(BRAND.name)}</title>
+  const check = opts.done
+    ? `<p aria-hidden="true" class="e-mint" style="margin:0 0 16px;width:48px;height:48px;border-radius:24px;border:2px solid ${C.mint};color:${C.mint};font-size:26px;font-weight:800;line-height:44px;text-align:center">&#10003;</p>`
+    : "";
+  const note = opts.note
+    ? `<p class="e-muted" style="font-size:15px;line-height:1.5;margin:14px 0 0;color:${C.muted}">${esc(opts.note)}</p>`
+    : "";
+  const link = opts.link
+    ? `<p style="margin:16px 0 0"><a href="${esc(opts.link.url)}" class="e-link" style="display:inline-block;padding:12px 0;font-weight:700;color:${C.blue}">${esc(opts.link.label)} ›</a></p>`
+    : "";
+  return `<!doctype html><html lang="${esc(opts.lang ?? "en")}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">${SCHEME_META}<title>${esc(title)} · ${esc(BRAND.name)}</title>
 ${LIGHT_SHEET}</head>
 <body class="e-bg e-ink" style="margin:0;background:${C.bg};color:${C.ink};font-family:${FONT}"><main style="max-width:480px;margin:0 auto;padding:40px 16px">
 <p style="margin:0 0 18px;display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;color:${C.ink}" class="e-ink"><img src="${site}/icon-192.png" width="36" height="36" alt="" style="border-radius:9px">${esc(BRAND.name)}</p>
 <div class="e-card e-ink" style="background:${C.card};background-image:linear-gradient(180deg,#152038 0,${C.card} 160px);border:1px solid ${C.line};border-radius:22px;padding:28px 24px">
-<h1 style="font-size:24px;line-height:1.2;font-weight:800;margin:0 0 12px">${esc(title)}</h1><p style="font-size:16px;line-height:1.55;margin:0 0 4px">${esc(body)}</p>
-${form ? `<form method="post" action="${esc(form.action)}" style="margin:20px 0 0">${fields}<button type="submit" class="e-btn e-btn-ink" style="width:100%;min-height:52px;padding:0 22px;border:0;border-radius:14px;background:${C.gradA};background-image:linear-gradient(90deg,${C.gradA},${C.gradB},${C.gradC});color:${C.btnInk};font:800 16px ${FONT};cursor:pointer">${esc(form.button)}</button></form>` : ""}
+${check}<h1 style="font-size:24px;line-height:1.2;font-weight:800;margin:0 0 12px">${esc(title)}</h1><p style="font-size:16px;line-height:1.55;margin:0 0 4px">${esc(body)}</p>${note}
+${form ? `<form method="post" action="${esc(form.action)}" style="margin:20px 0 0">${fields}<button type="submit" class="e-btn e-btn-ink" style="width:100%;min-height:52px;padding:0 22px;border:0;border-radius:14px;background:${C.gradA};background-image:linear-gradient(90deg,${C.gradA},${C.gradB},${C.gradC});color:${C.btnInk};font:800 16px ${FONT};cursor:pointer">${esc(form.button)}</button></form>` : ""}${link}
 </div></main></body></html>`;
 }

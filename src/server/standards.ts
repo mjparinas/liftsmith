@@ -8,35 +8,26 @@
 // profile says yes (`standards: true`), or who haven't chosen and synced last from outside the EU, EEA, UK and
 // Switzerland, where only a yes counts (as with usage stats). Settings › Your data and privacy › Strength standards is the switch.
 // Under-18s never count, whatever the switch says.
+import { ALL, bandOf, isStandardLift, MIN_CELL, STANDARD_LIFTS, type LiveMedian, type Sex, type StandardLift } from "@/lib/standardLifts";
+
 import { batch, query, run } from "./db";
 
-export const STANDARD_LIFTS = ["back-squat", "bench-press", "deadlift", "overhead-press"] as const;
-export type StandardLift = (typeof STANDARD_LIFTS)[number];
-export const isStandardLift = (x: unknown): x is StandardLift => typeof x === "string" && (STANDARD_LIFTS as readonly string[]).includes(x);
-export type Sex = "male" | "female";
+export {
+  ALL,
+  BANDS,
+  bandOf,
+  bandsOf,
+  isStandardLift,
+  MIN_CELL,
+  STANDARD_LIFTS,
+  type LiveMedian,
+  type Sex,
+  type StandardLift,
+} from "@/lib/standardLifts";
 
-/** Lifters a body-weight group needs before it's shown. */
-export const MIN_CELL = 30;
 /** Lifters (of one sex) a lift needs before its page is indexed and in the sitemap. */
 export const MIN_LIFT = 100;
 const YEAR = 365 * 86_400_000;
-/** Band 0 is everyone of that sex together. */
-export const ALL = 0;
-
-/** Body-weight groups, 10 kg wide; the first and last are open ("under 60", "120 and up"). */
-export const BANDS: Record<Sex, { lo: number; hi: number }> = { male: { lo: 60, hi: 120 }, female: { lo: 50, hi: 100 } };
-export function bandOf(sex: Sex, kg: number): number {
-  const { lo, hi } = BANDS[sex];
-  if (kg < lo) return lo - 10;
-  if (kg >= hi) return hi;
-  return Math.floor(kg / 10) * 10;
-}
-/** Every band of a sex, lightest first. */
-export const bandsOf = (sex: Sex) => {
-  const out: number[] = [];
-  for (let b = BANDS[sex].lo - 10; b <= BANDS[sex].hi; b += 10) out.push(b);
-  return out;
-};
 
 /** EU, EEA, UK and Switzerland: only an explicit yes counts. */
 const ASK_FIRST = new Set("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH".split(" "));
@@ -166,6 +157,23 @@ export async function publishedLifts(): Promise<{ lift: StandardLift; n: number;
     const n = mine.reduce((sum, r) => sum + r.n, 0);
     return mine.some((r) => r.n >= MIN_LIFT) ? [{ lift, n, updatedAt: Math.max(...mine.map((r) => r.updatedAt)) }] : [];
   });
+}
+
+/** The dense weight-band medians Forge Score fetches. The all-weights row stays on the public page only. */
+export async function medianSnapshot(): Promise<LiveMedian[]> {
+  const rows = await query<{ lift: string; sex: string; band: number; n: number; p50: number }>(
+    "SELECT lift, sex, band, n, p50 FROM strength_standards WHERE band <> ? ORDER BY lift, sex, band",
+    [ALL],
+  );
+  const out: LiveMedian[] = [];
+  for (const r of rows) {
+    if (!isStandardLift(r.lift) || (r.sex !== "male" && r.sex !== "female")) continue;
+    const n = Number(r.n);
+    const p50 = Number(r.p50);
+    if (n < MIN_CELL || !(p50 > 0)) continue;
+    out.push({ lift: r.lift, sex: r.sex, band: Number(r.band), n, p50 });
+  }
+  return out;
 }
 
 /** Records the country an account syncs from, for the default above. */

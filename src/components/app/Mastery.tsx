@@ -1,8 +1,12 @@
 "use client";
 
 import { exercise, EXERCISE_BY_ID } from "@/lib/exercises";
+import { gameChromeOn } from "@/lib/gameChrome";
 import { t } from "@/lib/i18n";
 import { mastered, masteryOf, type Mastery } from "@/lib/mastery";
+import { nextLiftTitle } from "@/lib/progressDelight";
+import { useApp } from "@/lib/store";
+import { titleLine } from "@/lib/titleText";
 
 import { Bar, useGame } from "./Achievements";
 import { Icon } from "./icons";
@@ -32,7 +36,10 @@ function NextStar({ m }: { m: Mastery }) {
 /** The exercise page's mastery card: its stars, its sets, the next star and what stars unlock. */
 export function MasteryCard({ exerciseId }: { exerciseId: string }) {
   const g = useGame();
+  const chrome = useApp((s) => gameChromeOn(s.profile));
   const m = masteryOf(g.mastery, exerciseId);
+  // The title the next star brings, named with this lift ("Deadlift devotee"); the generic line otherwise.
+  const title = chrome && m.next !== null ? nextLiftTitle(m.stars) : null;
   return (
     <Section title={t("mst.section")} icon="star" info="mastery">
       <div className="card space-y-3 p-4">
@@ -41,7 +48,13 @@ export function MasteryCard({ exerciseId }: { exerciseId: string }) {
           <span className="num text-sm text-muted">{t("mst.sets", { count: m.sets })}</span>
         </div>
         <NextStar m={m} />
-        <p className="text-xs text-faint">{t("mst.unlocks")}</p>
+        {title && m.next !== null ? (
+          <p className="text-xs font-medium">
+            {t("dlp.mst.next", { count: m.next - m.sets, star: m.stars + 1, title: titleLine(`${title}:${exerciseId}`) })}
+          </p>
+        ) : (
+          <p className="text-xs text-faint">{t("mst.unlocks")}</p>
+        )}
       </div>
     </Section>
   );

@@ -6,6 +6,7 @@
 // Pure web code, so Android, iOS and the web app get it together.
 import { useEffect, useState } from "react";
 
+import { invitePips } from "@/lib/friendsDelight";
 import { date, t } from "@/lib/i18n";
 import { inviteUrl } from "@/lib/invite";
 import { haptic, oops } from "@/lib/juice";
@@ -117,18 +118,30 @@ export function YourInvites({ status, reward }: { status: InviteStatus; reward: 
             <ul className={`divide-y divide-line ${reward && (status.until != null || (joined && !joined.rewarded)) ? "mt-3" : ""}`}>
               {friends.map((f, i) => {
                 const line = friendLine(f, needed, reward);
+                // The pips say the same as the line (which screen readers hear), only where the reward is shown.
+                const pips = reward && !f.rewarded ? invitePips(f.workouts, needed) : null;
                 const body = (
                   <>
                     <Avatar name={f.name || "?"} size={36} />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-semibold">{f.name || t("friends.invites.someone")}</span>
                       <span className="block text-sm text-muted">{line}</span>
+                      {pips && (
+                        <span className="mt-1 flex gap-1" aria-hidden data-testid="invite-pips">
+                          {pips.filled.map((on, j) => (
+                            <span
+                              key={j}
+                              className={`h-1.5 w-6 rounded-full ${on ? "bg-accent" : pips.close ? "bg-accent/25" : "bg-raised"}`}
+                            />
+                          ))}
+                        </span>
+                      )}
                     </span>
                     {reward && f.rewarded && <Icon name="check" size={18} strokeWidth={2.6} className="shrink-0 text-good" />}
                   </>
                 );
                 return (
-                  <li key={`${f.handle}-${i}`}>
+                  <li key={`${f.handle}-${i}`} className={pips?.close ? "-mx-2 rounded-xl bg-accent/5 px-2" : undefined}>
                     {f.handle ? (
                       <button
                         type="button"

@@ -43,6 +43,7 @@ export const ko: FeaturesText = {
     clearFilter: "필터 지우기",
     showingCount: "{total}개 중 {shown}개",
     noMatches: "조건에 맞는 기능이 없어요.",
+    suggestIt: "커뮤니티에 제안하기",
     jumpTable: "연동 및 호환",
     screenAlt: "{name}의 {title} 화면",
     heroShotAlt: "{name} 운동, 오늘, 3D 근육 회복 지도 화면",
@@ -304,7 +305,7 @@ export const ko: FeaturesText = {
     },
     "forge-score": {
       name: "Forge Score",
-      body: "추정 최대치로 만든 상대 근력 숫자 하나(체격 기준 50이 보통), 뒤처진 운동을 끌어올리는 줄, 공유 카드.",
+      body: "추정 최대치로 만든 상대 근력 숫자 하나(체격 기준 50이 보통). 스쿼트, 벤치프레스, 데드리프트, 오버헤드 프레스는 같은 성별·체중 그룹에 사람이 충분하면 그 중간인 Liftsmith 사용자를 기준으로 해요. 뒤처진 운동을 끌어올리는 줄이 있고, 숫자를 공유할 수 있어요.",
     },
 
     "calendar-history": {
@@ -504,7 +505,7 @@ export const ko: FeaturesText = {
     },
     "check-in": {
       name: "헬스장 체크인",
-      body: "오늘 화면에서 탭 한 번이면 내가 고른 친구들에게 헬스장에 왔다고 알려요. 친구들은 알림을 받고, 닫을 때까지 앱에 메모가 남아요.",
+      body: "오늘 화면에서 탭 한 번이면 내가 고른 친구들에게 헬스장에 왔다고 알려요. 친구들은 알림을 받고, 닫을 때까지 앱에 메모가 남아요. 친구는 한 번 탭으로 답할 수 있고(가는 중이에요, 파이팅!, 다음에 같이해요) 그 답이 전해져요.",
       note: "18세 이상만 쓸 수 있어요. 알림은 Android와 iPhone에서 지원되고, 웹 앱은 열려 있을 때 메모를 보여 줘요.",
     },
     challenges: {

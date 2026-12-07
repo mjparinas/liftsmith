@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { Mascot } from "@/components/app/Mascot";
 import type { FeatureGroup, SiteFeature, Tier, Where } from "@/content/features";
 import { fill } from "@/lib/siteLang";
 import type { FeaturesChrome } from "@/locales/site/features/types";
@@ -444,14 +445,25 @@ export function FeaturesExplorer({
       {/* Empty filter state */}
       {filteredGroups.length === 0 ? (
         <div className="card mt-10 flex flex-col items-center justify-center gap-4 p-10 text-center">
+          <Mascot mood="curious" size={72} />
           <p className="text-base font-semibold text-ink">{c.noMatches}</p>
-          <button
-            type="button"
-            onClick={clearFilters}
-            className="press inline-flex min-h-11 items-center rounded-xl border border-line bg-raised px-5 text-sm font-semibold text-ink hover:border-accent/60"
-          >
-            {c.clearFilter}
-          </button>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="press inline-flex min-h-11 items-center rounded-xl border border-line bg-raised px-5 text-sm font-semibold text-ink hover:border-accent/60"
+            >
+              {c.clearFilter}
+            </button>
+            {/* The community is a page the server draws, outside Next's router. */}
+            <a
+              href="/community/"
+              data-cta="features-suggest"
+              className={`inline-flex min-h-11 items-center text-sm font-semibold ${linkClass}`}
+            >
+              {c.suggestIt}
+            </a>
+          </div>
         </div>
       ) : (
         filteredGroups.map((g, i) => {

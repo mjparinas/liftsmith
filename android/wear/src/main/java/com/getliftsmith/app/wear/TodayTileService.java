@@ -86,6 +86,12 @@ public class TodayTileService extends TileService {
             label = context.getString(R.string.tile_label);
             main = t.title;
             start = false;
+        } else if (t.done()) {
+            // Done for today: "Done", "Done for today", when the next workout is, and Open app instead of Start on phone.
+            label = t.call;
+            main = t.title;
+            why = t.why;
+            start = false;
         } else {
             label = t.call;
             main = t.mins.isEmpty() ? t.title : t.mins;

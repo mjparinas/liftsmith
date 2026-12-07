@@ -43,6 +43,7 @@ export const pt: FeaturesText = {
     clearFilter: "Limpar filtro",
     showingCount: "{shown} de {total}",
     noMatches: "Nenhum recurso corresponde a esse filtro.",
+    suggestIt: "Sugira na comunidade",
     jumpTable: "Com o que funciona",
     screenAlt: "Tela {title} no {name}",
     heroShotAlt: "Telas de treino, hoje e mapa 3D de recuperação muscular no {name}",
@@ -304,7 +305,7 @@ export const pt: FeaturesText = {
     },
     "forge-score": {
       name: "Forge Score",
-      body: "Um número de força relativa a partir dos teus máximos estimados (50 é típico para o teu tamanho), uma linha Melhora para o exercício em atraso e um cartão para partilhar.",
+      body: "Um número de força relativa a partir dos teus máximos estimados (50 é típico para o teu tamanho). Agachamento, supino, levantamento terra e desenvolvimento usam o praticante do meio da Liftsmith no teu sexo e grupo de peso quando há pessoas suficientes. Uma linha Melhora nomeia o exercício em atraso, e podes partilhar o número.",
     },
 
     "calendar-history": {
@@ -505,7 +506,7 @@ export const pt: FeaturesText = {
     },
     "check-in": {
       name: "Check-in na academia",
-      body: "Um toque em Hoje avisa os amigos que você escolher que você está na academia. Eles recebem uma notificação e um aviso no app até fecharem.",
+      body: "Um toque em Hoje avisa os amigos que você escolher que você está na academia. Eles recebem uma notificação e um aviso no app até fecharem. Eles podem responder com um toque (Tô indo, Manda ver!, Fica pra próxima) e você recebe.",
       note: "Para maiores de 18. As notificações estão no Android e no iPhone; o app web mostra o aviso quando está aberto.",
     },
     challenges: {

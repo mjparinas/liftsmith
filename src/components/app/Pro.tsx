@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { SECTION_LABEL } from "@/components/titles";
 import { platformStore } from "@/lib/analytics";
@@ -21,6 +21,7 @@ import {
 import { PRO_FEATURES, type Feature } from "@/lib/entitlements";
 import { date, t } from "@/lib/i18n";
 import { haptic, isNative, oops } from "@/lib/juice";
+import { proSinceImpact, proSinceLine, proStart } from "@/lib/proSince";
 import { SITE_URL } from "@/lib/site";
 import { useApp } from "@/lib/store";
 import type { BuyPlan } from "@/lib/trial";
@@ -271,6 +272,27 @@ export function Plans({ from, onDone }: { from: string; onDone?: (plan: BuyPlan,
   );
 }
 
+/** "Pro since March: 84 adaptive workouts, 31 weights raised and 9 days eased for recovery", for a paying member. */
+function ProSince({ now }: { now: number }) {
+  const events = useApp((s) => s.events);
+  const pro = useApp((s) => s.profile.pro);
+  const since = proStart(pro);
+  // The hour is enough: the count moves with workouts, not minutes.
+  const hour = Math.floor(now / 3_600_000);
+  const line = useMemo(
+    () => (since ? proSinceLine(proSinceImpact(events, since, now), since, now) : ""),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [events, since, hour],
+  );
+  if (!line) return null;
+  return (
+    <p className="card-tint mt-5 flex items-start gap-2 p-4 text-sm" style={{ "--tint": "var(--color-violet)" } as React.CSSProperties}>
+      <Icon name="sparkle" size={16} className="mt-0.5 shrink-0 text-violet" />
+      <span>{line}</span>
+    </p>
+  );
+}
+
 export function Pro() {
   const { arg } = useRoute();
   const { live, ent } = useBilling();
@@ -349,6 +371,8 @@ export function Pro() {
       <p className="mt-2 text-muted">{t("pro.lead")}</p>
       {/* In the trial and the two weeks after: what Pro did for this lifter, before what it could do. */}
       <TrialRecap />
+      {/* A paying member: what Pro has done since it started (the trial's recap covers the trial itself). */}
+      {active && !ent?.trial && <ProSince now={now} />}
       {!fromWebPricing && <ProFeatures focus={active ? undefined : from.feature} />}
       {confirming ? (
         <p role="status" className="card mt-6 p-4 text-sm text-muted">

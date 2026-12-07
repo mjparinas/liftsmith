@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
+import { parse } from "@/components/app/router";
 import * as wn from "@/locales/text/wn";
 
 import { autoAction, countKinds, LATEST, RELEASES, visibleChanges, type NewsView } from "./appNews";
@@ -41,6 +42,17 @@ describe("releases", () => {
       for (const r of RELEASES)
         for (const c of r.changes)
           for (const part of ["title", "body"]) expect(cats[lang]?.[`wn.c.${c.id}.${part}`], `${lang} wn.c.${c.id}.${part}`).toBeTruthy();
+  });
+
+  // A change with a route is a card that opens it: the route has to name a real screen.
+  it("open real screens", () => {
+    for (const r of RELEASES)
+      for (const c of r.changes) {
+        if (c.route === undefined) continue;
+        expect(c.route, c.id).toMatch(/^[a-z][\w-]*(\/[^/\s]+)?$/);
+        const name = c.route.split("/")[0]!;
+        expect(name === "today" || parse(`#/${c.route}`).route !== "today", `${c.id}: ${c.route}`).toBe(true);
+      }
   });
 
   it("feed the website's page in English", () => {

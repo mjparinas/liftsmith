@@ -6,6 +6,7 @@ import { CARD_TITLE } from "@/components/titles";
 import { track } from "@/lib/analytics";
 import { available } from "@/lib/exercises";
 import { alternatives } from "@/lib/generator";
+import { healedBack, healedLines } from "@/lib/healedBack";
 import { date, inSentence, list, t } from "@/lib/i18n";
 import {
   affects,
@@ -63,6 +64,7 @@ export function Injuries({ openRehab = false }: { openRehab?: boolean }) {
   const [adding, setAdding] = useState(false);
   const [warn, setWarn] = useState<Warn | null>(null);
   const [healing, setHealing] = useState<Injury | null>(null);
+  const [healed, setHealed] = useState<{ part: Injury["part"]; lines: string[] } | null>(null);
 
   const choose = (inj: Injury, action: InjuryAction, exerciseId: string | undefined, name: string, pct: number) => {
     const current = exerciseId ? (inj.rules.get(exerciseId) ?? inj.all) : inj.all;
@@ -85,6 +87,19 @@ export function Injuries({ openRehab = false }: { openRehab?: boolean }) {
         {t("inj.log")}
       </Button>
 
+      {healed && (
+        <section className="card card-tint animate-pop mt-4 p-4" style={{ "--tint": "var(--color-mint)" } as CSSProperties} role="status">
+          <h2 className={CARD_TITLE}>{t("dls.inj.title", { part: PART_LABEL[healed.part] })}</h2>
+          {healed.lines.map((l, i) => (
+            <p key={l} className={`mt-1 text-sm ${i === healed.lines.length - 1 ? "text-muted" : ""}`}>
+              {l}
+            </p>
+          ))}
+          <Button kind="quiet" className="mt-2 w-full" onClick={() => setHealed(null)}>
+            {t("dls.inj.ok")}
+          </Button>
+        </section>
+      )}
       {offer.length > 0 && (
         <section className="card mt-4 p-4" data-testid="rehab-self">
           <h2 className={CARD_TITLE}>{t("inj.rehabTitle")}</h2>
@@ -216,7 +231,11 @@ export function Injuries({ openRehab = false }: { openRehab?: boolean }) {
           <Button
             className="w-full"
             onClick={() => {
-              if (healing) healInjury(healing.id);
+              if (healing) {
+                healInjury(healing.id);
+                const lines = gym ? healedLines(healedBack(healing, available(gym.equipment))) : [];
+                setHealed(lines.length ? { part: healing.part, lines } : null);
+              }
               setHealing(null);
               haptic("success");
             }}

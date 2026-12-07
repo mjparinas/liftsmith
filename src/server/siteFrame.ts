@@ -41,6 +41,9 @@ export function icon(name: IconName, size = 20, cls = ""): string {
   return `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON_PATHS[name]}"/></svg>`;
 }
 
+/** The app's kettlebell mascot (Mascot.tsx) in its sleepy mood, still: the face of a page that isn't there. */
+export const GONE_MASCOT = `<svg class="gone-mascot" width="88" height="88" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs><linearGradient id="gone-m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="gm-a"/><stop offset=".55" class="gm-b"/><stop offset="1" class="gm-c"/></linearGradient></defs><ellipse cx="50" cy="96" rx="24" ry="3.5" class="gm-shadow"/><path d="M25 56C18 30 24 10 50 10s32 20 25 46" fill="none" stroke="url(#gone-m)" stroke-width="11" stroke-linecap="round"/><path d="M50 36c20 0 33 12 33 29 0 9-3 17-9 24H26c-6-7-9-15-9-24 0-17 13-29 33-29z" fill="url(#gone-m)"/><ellipse cx="36" cy="48" rx="7" ry="4" transform="rotate(-35 36 48)" fill="#fff" opacity=".32"/><ellipse cx="32" cy="70" rx="5" ry="3" class="gm-cheek"/><ellipse cx="68" cy="70" rx="5" ry="3" class="gm-cheek"/><path d="M37 63q4 3.5 8 0M55 63q4 3.5 8 0" class="gm-line" stroke-width="3" stroke-linecap="round"/><ellipse cx="50" cy="74" rx="2.6" ry="2" class="gm-ink"/><g class="gm-z" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M74 26h7l-7 8h7"/><path d="M84 12h5l-5 6h5"/></g></svg>`;
+
 export function storeBadges(lang: MsgLang, source: FrameSource): string {
   const b = siteText(lang).chrome.badges;
   const referrer = `utm_source=${source}&utm_medium=${source}_page&utm_campaign=${source === "profile" ? "public_profile" : source === "share" ? "share_link" : `${source}_page`}`;
@@ -168,7 +171,7 @@ export const framePage = (lang: MsgLang, title: string, extra: string, body: str
 const STYLE = `
 :root{color-scheme:dark;--bg:#080b10;--surface:#10151d;--raised:#18202b;--line:#232d3a;--ink:#eef2f7;--muted:#94a1b2;--faint:#808c9d;
 --accent:#4c8dff;--violet:#a78bfa;--cyan:#38d6e8;--ember:#ff8a3d;--mint:#34d399;--gold:#f2c14e;--bad:#f0605d;
---grad:linear-gradient(135deg,#5b9cff,#7f8bff 55%,#9b86ff);--btn-ink:#06122a}
+--grad-a:#5b9cff;--grad-b:#7f8bff;--grad-c:#9b86ff;--grad:linear-gradient(135deg,var(--grad-a),var(--grad-b) 55%,var(--grad-c));--btn-ink:#06122a}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 background-image:radial-gradient(60% 420px at 50% 0,rgb(76 141 255/.16),transparent),radial-gradient(40% 300px at 85% 0,rgb(167 139 250/.10),transparent);
@@ -214,6 +217,8 @@ h1,h2,p{margin:0}
 .card .try-h{font-size:1.25rem;line-height:1.25;font-weight:800;letter-spacing:-.01em;text-transform:none;color:var(--ink);margin:0 0 8px;display:block}
 .try p{margin-bottom:16px}.try .btn{width:100%}
 .empty{padding:32px 20px}.gone-icon{color:var(--muted);margin-bottom:8px}
+.gone-mascot{display:block;margin:0 auto 8px;overflow:visible}.gm-a{stop-color:var(--grad-a)}.gm-b{stop-color:var(--grad-b)}.gm-c{stop-color:var(--grad-c)}
+.gm-shadow{fill:rgb(0 0 0/.35)}.gm-cheek{fill:color-mix(in srgb,var(--ember) 55%,transparent)}.gm-ink{fill:var(--btn-ink)}.gm-line{fill:none;stroke:var(--btn-ink)}.gm-z{fill:none;stroke:var(--cyan)}
 .gone{padding-top:56px;padding-bottom:56px;max-width:36rem}.gone h1{font-size:1.75rem;font-weight:800;margin:4px 0 8px}.gone p{margin-bottom:20px}
 .try-narrow{margin-top:16px}
 /* Banner */
@@ -241,7 +246,9 @@ background:radial-gradient(80% 120% at 0 0,rgb(91 156 255/.22),transparent 60%),
 padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgb(16 21 29/.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
 .sticky p{font-weight:600;font-size:.9375rem}
 @media (min-width:960px){body{padding-bottom:0}.sticky{display:none}}
-@media (prefers-reduced-motion:no-preference){.btn,.badge{transition:filter .15s,border-color .15s}}
+@media (prefers-reduced-motion:no-preference){.btn,.badge,button{transition:filter .15s,border-color .15s,transform 70ms ease-out}
+.btn:active,a.badge:active,button:active{transform:scale(.97)}
+@media (hover:hover){.list li a,a.card{transition:transform .15s ease-out,background-color .15s,border-color .15s}.list li a:hover,a.card:hover{transform:translateY(-2px)}}}
 @media (forced-colors:active){.card,.btn,.badge{border:1px solid CanvasText}}`;
 
 /**

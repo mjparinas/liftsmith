@@ -427,7 +427,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       {
         id: "forge-score",
         name: "Forge Score",
-        body: "One relative-strength number from your estimated maxes (50 is typical for your size), a Bring up row for the lagging lift, and a share card.",
+        body: "One relative-strength number from your estimated maxes (50 is typical for your size). Squat, bench, deadlift and overhead press use the middle Liftsmith lifter in your sex and weight group when enough people are in it. A Bring up row names the lagging lift, and you can share the number.",
         tier: "free",
         added: "2026-12-04",
       },
@@ -773,7 +773,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       {
         id: "check-in",
         name: "Check in at the gym",
-        body: "One tap on Today tells the friends you pick that you're at the gym. They get a notification, and a note in the app until they close it.",
+        body: "One tap on Today tells the friends you pick that you're at the gym. They get a notification, and a note in the app until they close it. They can answer with one tap (On my way, Get it!, Next time), and you hear it.",
         tier: "free",
         note: "For lifters 18 and over. Notifications are on Android and iPhone; the web app shows the note when it's open.",
         added: "2026-11-14",

@@ -17,6 +17,16 @@ import { useUnlocked } from "./useUnlocked";
 // Keep it simple (gameChrome.ts) leaves the weekly goal and streak lines and hides XP, quests, league, seasons
 // and "Almost there".
 
+/** The week's goal is met: a mint line with a tick, so the card says so instead of going quiet. */
+function GoalMet({ done, goal }: { done: number; goal: number }) {
+  return (
+    <p className="mt-1 flex items-center gap-1.5 text-sm text-good" data-testid="today-goal-met">
+      <Icon name="check" size={14} strokeWidth={2.6} className="shrink-0 text-mint" />
+      {t("wdg.goalMet", { done, goal: Math.max(1, goal) })}
+    </p>
+  );
+}
+
 export function TodayGame() {
   const g = useGame();
   const profile = useApp((st) => st.profile);
@@ -35,10 +45,14 @@ export function TodayGame() {
     return (
       <div className="card mt-4 p-4">
         <span className="font-semibold">{t("game.thisWeek")}</span>
-        <p className="mt-1 flex items-center gap-1.5 text-sm text-muted">
-          <Icon name="target" size={14} className="shrink-0 text-ember" />
-          {t("today.goalMore", { count: Math.max(1, s.needed) })}
-        </p>
+        {s.needed === 0 ? (
+          <GoalMet done={s.thisWeek} goal={profile.daysPerWeek} />
+        ) : (
+          <p className="mt-1 flex items-center gap-1.5 text-sm text-muted">
+            <Icon name="target" size={14} className="shrink-0 text-ember" />
+            {t("today.goalMore", { count: s.needed })}
+          </p>
+        )}
       </div>
     );
   // Keep it simple: weekly goal and streak only — XP, quests, league, seasons and badges wait on Awards.
@@ -78,6 +92,7 @@ export function TodayGame() {
             {s.weeks > 0 ? t("today.goalMore", { count: s.needed }) : t("today.streakStart", { count: s.needed })}
           </p>
         )}
+        {s.needed === 0 && !s.earnedNow && <GoalMet done={s.thisWeek} goal={profile.daysPerWeek} />}
       </div>
     );
   return (
@@ -129,6 +144,7 @@ export function TodayGame() {
             {s.weeks > 0 ? t("today.goalMore", { count: s.needed }) : t("today.streakStart", { count: s.needed })}
           </p>
         )}
+        {s.needed === 0 && !s.earnedNow && <GoalMet done={s.thisWeek} goal={profile.daysPerWeek} />}
         {quests && (
           <ul className="mt-2 space-y-2">
             {(open.length ? open : g.quests).slice(0, 3).map((q) => (

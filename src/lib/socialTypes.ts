@@ -270,7 +270,8 @@ export interface FeedComment {
   replyTo?: string;
 }
 
-export type ActivityKind = "follow" | "request" | "like" | "comment" | "sent" | "challenge" | "tag" | "mention" | "reply" | "cheer";
+export type ActivityKind =
+  "follow" | "request" | "like" | "comment" | "sent" | "challenge" | "tag" | "mention" | "reply" | "cheer" | "checkinReply" | "trained";
 export interface ActivityItem {
   kind: ActivityKind;
   handle: string;
@@ -278,10 +279,12 @@ export interface ActivityItem {
   avatar: string;
   at: number;
   postId?: string;
-  /** The comment's text, for comments; the workout's name, for a sent workout. */
+  /** The comment's text, for comments; the workout's name, for a sent workout; the reply id, for a check-in reply. */
   text?: string;
   /** A sent workout's routine code (opens #/routine/<code>). */
   code?: string;
+  /** A new follower the lifter doesn't follow (or hasn't asked to) yet: the row offers Follow back. */
+  followBack?: boolean;
 }
 
 /** A coach review or a coach's reply to one is "review" (src/server/coachReviews.ts). */
@@ -583,4 +586,10 @@ export interface CheckinIn {
   gym: string;
   focus: string[];
   at: number;
+  /** The lifter's one-tap answer to it, once sent. */
+  replied?: CheckinReply;
 }
+
+/** The fixed answers to a check-in (no free text, so nothing to moderate): on my way, get it, next time. */
+export const CHECKIN_REPLIES = ["omw", "go", "next"] as const;
+export type CheckinReply = (typeof CHECKIN_REPLIES)[number];

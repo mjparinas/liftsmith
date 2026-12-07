@@ -9,6 +9,7 @@ import { track } from "@/lib/analytics";
 import { EXERCISE_BY_ID } from "@/lib/exercises";
 import { list as fmtList, inSentence, t } from "@/lib/i18n";
 import { compareBest, lastTimes } from "@/lib/postDetail";
+import { noteGiver } from "@/lib/routineGift";
 import { postRoutineCode } from "@/lib/social";
 import type { FeedPost, PostExercise, PostSet } from "@/lib/socialTypes";
 import { useApp } from "@/lib/store";
@@ -111,6 +112,8 @@ function PostDetail({ post }: { post: FeedPost }) {
             className="mt-4 w-full"
             onClick={() => {
               track("feature", { name: "social_save_workout" });
+              // The preview says who it's from and the saved routine keeps them (routineGift.ts).
+              if (!post.mine) noteGiver(routine, { handle: post.handle, name: post.name });
               go("routine", routine);
             }}
           >

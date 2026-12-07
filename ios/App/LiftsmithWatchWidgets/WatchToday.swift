@@ -41,6 +41,10 @@ struct WatchToday: Codable, Equatable {
     func current(at date: Date) -> Bool { day == Self.dayKey(date) }
 
     var active: Bool { kind == "active" }
+    /// Today's workout is finished (2026-12-07): the call is "Done" and the reason says when the next one is.
+    var done: Bool { kind == "done" }
+    /// The complication's mark: a check once the day's done, the dumbbell otherwise.
+    var symbol: String { done ? "checkmark.circle.fill" : "dumbbell.fill" }
 
     /// "45 min · Readiness 82", leaving out what's empty.
     var detail: String { [mins, mins.isEmpty ? "" : ready].filter { !$0.isEmpty }.joined(separator: " · ") }

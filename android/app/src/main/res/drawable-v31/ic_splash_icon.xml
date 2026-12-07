@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ splash icon (styles.xml AppTheme.NoActionBarLaunch): the app mark (public/icon.svg, the same shapes as
+     scripts/make-icons.mjs) with the loaded barbell dropping onto the anvil and settling, 420 ms in all
+     (windowSplashScreenAnimationDuration). The mark is scaled to sit inside the splash icon's 2/3 safe circle. The
+     system skips the animation when animations are off; older Android shows drawable/ic_splash_icon.xml, which is still. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="240dp"
+            android:height="240dp"
+            android:viewportWidth="1024"
+            android:viewportHeight="1024">
+            <!-- The mark's centre (505, 495) moved to the middle of the icon, at 72%. -->
+            <group
+                android:name="mark"
+                android:pivotX="505"
+                android:pivotY="495"
+                android:scaleX="0.72"
+                android:scaleY="0.72"
+                android:translateX="7"
+                android:translateY="17">
+                <path android:pathData="M206,478C206,470 214,466 224,466C300,466 340,458 372,458L788,458Q804,458 804,474L804,534Q804,550 788,550C724,550 676,572 652,612L644,646L712,680Q726,688 726,704L726,778Q726,794 710,794L314,794Q298,794 298,778L298,704Q298,688 312,680L380,646L372,612C356,580 320,560 276,546C232,532 206,506 206,478Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient
+                            android:type="linear"
+                            android:startX="206"
+                            android:startY="196"
+                            android:endX="804"
+                            android:endY="794">
+                            <item android:offset="0" android:color="#FF5B9CFF" />
+                            <item android:offset="0.55" android:color="#FF7F8BFF" />
+                            <item android:offset="1" android:color="#FF9B86FF" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+                <group
+                    android:name="bar"
+                    android:translateY="-90">
+                    <path android:pathData="M244,302h536a18,18 0,0 1,18 18a18,18 0,0 1,-18 18h-536a18,18 0,0 1,-18 -18a18,18 0,0 1,18 -18zM300,196h28a20,20 0,0 1,20 20v208a20,20 0,0 1,-20 20h-28a20,20 0,0 1,-20 -20v-208a20,20 0,0 1,20 -20zM696,196h28a20,20 0,0 1,20 20v208a20,20 0,0 1,-20 20h-28a20,20 0,0 1,-20 -20v-208a20,20 0,0 1,20 -20zM372,236h12a14,14 0,0 1,14 14v140a14,14 0,0 1,-14 14h-12a14,14 0,0 1,-14 -14v-140a14,14 0,0 1,14 -14zM640,236h12a14,14 0,0 1,14 14v140a14,14 0,0 1,-14 14h-12a14,14 0,0 1,-14 -14v-140a14,14 0,0 1,14 -14z">
+                        <aapt:attr name="android:fillColor">
+                            <gradient
+                                android:type="linear"
+                                android:startX="206"
+                                android:startY="196"
+                                android:endX="804"
+                                android:endY="794">
+                                <item android:offset="0" android:color="#FF5B9CFF" />
+                                <item android:offset="0.55" android:color="#FF7F8BFF" />
+                                <item android:offset="1" android:color="#FF9B86FF" />
+                            </gradient>
+                        </aapt:attr>
+                    </path>
+                </group>
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <!-- Drops in (a short ease-out), dips 8 units into the anvil and settles back. -->
+    <target android:name="bar">
+        <aapt:attr name="android:animation">
+            <set android:ordering="sequentially">
+                <objectAnimator
+                    android:propertyName="translateY"
+                    android:valueFrom="-90"
+                    android:valueTo="8"
+                    android:valueType="floatType"
+                    android:duration="300"
+                    android:interpolator="@android:interpolator/decelerate_cubic" />
+                <objectAnimator
+                    android:propertyName="translateY"
+                    android:valueFrom="8"
+                    android:valueTo="0"
+                    android:valueType="floatType"
+                    android:duration="120"
+                    android:interpolator="@android:interpolator/fast_out_slow_in" />
+            </set>
+        </aapt:attr>
+    </target>
+</animated-vector>

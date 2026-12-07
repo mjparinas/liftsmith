@@ -63,6 +63,7 @@ export const ES_TOOLS: LocalTools = {
       justBar: "nada, solo la barra",
       closestOne: "Lo más cercano que puedes hacer: {below}. Quedarte corto es el error más seguro.",
       closestTwo: "Lo más cercano que puedes hacer: {below} o {above}. Quedarte corto es el error más seguro.",
+      clean: "Carga exacta: estos discos suman justo {want}.",
     },
   },
   "one-rep-max-calculator": {
@@ -123,6 +124,8 @@ export const ES_TOOLS: LocalTools = {
       colPct: "% del máximo",
       formulas: "Qué dice cada fórmula",
       formulasNote: "La estimación de arriba promedia las fórmulas que encajan con {n} repeticiones al fallo (marcadas con ✓).",
+      next: "Siguiente paso: entrena al {pct}%, {weight} por {reps} repeticiones con {left} en reserva.",
+      share: "Compartir",
     },
   },
   "warm-up-calculator": {

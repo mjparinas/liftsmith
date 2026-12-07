@@ -10,7 +10,7 @@ import { readiness } from "./readiness";
 import { recovery } from "./recovery";
 import { MUSCLES } from "./types";
 import { callWhy } from "./why";
-import { AREAS, recoveryPart, weekPart, widgetSnapshot, type WeekInput, type WidgetInput } from "./widget";
+import { AREAS, doneToday, recoveryPart, weekPart, widgetSnapshot, type WeekInput, type WidgetInput } from "./widget";
 
 // The home-screen widget (Melvin, 2026-11-10): what to do today and why, the weekly goal, and the top coach's note.
 
@@ -96,6 +96,57 @@ describe("widgetSnapshot", () => {
     const b = widgetSnapshot(input({ now: NOW + 86_400_000 }));
     expect(a.day).not.toBe(b.day);
     expect(a.stale).toBe("Open Liftsmith for today's plan.");
+  });
+
+  // Done for today (2026-12-07): after the day's workout the widget stops offering it again until midnight.
+  it("says done for today, when the next workout is, and opens the app instead of starting", () => {
+    const tomorrow = new Date(NOW);
+    tomorrow.setHours(24 + 18, 0, 0, 0);
+    const s = widgetSnapshot(input({ done: { at: tomorrow.getTime(), ready: ["chest", "triceps"] } }));
+    expect(s.kind).toBe("done");
+    expect(s.title).toBe("Done for today");
+    expect(s.why).toBe("Back tomorrow · chest and triceps ready");
+    expect(s.start).toBe("See what's next");
+    expect(s.log).toBe("");
+    expect(s.tile).toBe("Done today");
+    expect(s.watch).toEqual({ call: "Done", mins: "", ready: "", ...week });
+  });
+
+  it("names the weekday when the next workout isn't tomorrow, and rests with no training days set", () => {
+    const later = new Date(NOW);
+    later.setHours(24 * 3 + 18, 0, 0, 0);
+    const day = later.toLocaleDateString("en", { weekday: "long" });
+    expect(widgetSnapshot(input({ done: { at: later.getTime(), ready: [] } })).why).toBe(`Back ${day}`);
+    expect(widgetSnapshot(input({ done: { at: null, ready: [] } })).why).toBe("Rest up. Your next workout waits in the app.");
+  });
+
+  it("gives the Quick Settings tile the call, rest day or in progress", () => {
+    expect(widgetSnapshot(input()).tile).toBe(widgetSnapshot(input()).title);
+    expect(widgetSnapshot(input({ plan: { ...plan, items: [] } })).tile).toBe("Rest day");
+    expect(widgetSnapshot(input({ active: true })).tile).toBe("In progress");
+  });
+
+  it("a running workout wins over done", () => {
+    expect(widgetSnapshot(input({ active: true, done: { at: null, ready: [] } })).kind).toBe("active");
+  });
+});
+
+describe("doneToday", () => {
+  const p = makeProfile({ daysPerWeek: 3 });
+  const sets = makeSets(3, { sessionId: "s1", at: NOW - 3600_000 });
+  const base = { last: { start: NOW - 3600_000, sessionId: "s1" }, againAt: 0, active: false, events: sets, profile: p, now: NOW };
+
+  it("is the newest workout started today, with the next training day", () => {
+    const d = doneToday(base);
+    expect(d).not.toBeNull();
+    expect(d!.at === null || d!.at > NOW).toBe(true);
+  });
+
+  it("is nothing during a workout, after Train again, or when the last workout was another day", () => {
+    expect(doneToday({ ...base, active: true })).toBeNull();
+    expect(doneToday({ ...base, againAt: NOW - 60_000 })).toBeNull();
+    expect(doneToday({ ...base, last: { start: NOW - 2 * DAY, sessionId: "s1" } })).toBeNull();
+    expect(doneToday({ ...base, last: undefined })).toBeNull();
   });
 });
 

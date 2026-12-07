@@ -950,7 +950,7 @@ Did you know? Team links now work when an athlete signs in after opening them, s
 
 **New, 2026-12-04.** "Later sets learn from earlier ones" (`mid-workout-adjust`): later sets of the same exercise adapt from how earlier ones in this workout went, with a why under the target and no extra tap during a set ([Mid-workout set adjustment](mid-workout-adjustment.md)), in every language. Screenshot: regenerate with `ONLY=mid-workout-adjust` after `npm run build:static` (stand-in from set-types until then).
 
-**New, 2026-12-04.** "Your Forge Score, one number to quote" (`forge-score`): Progress's relative-strength number (50 is typical for your size), Bring up for the lagging lift, share, and free muscle bars ([Stats and recovery map](stats-and-recovery-map.md) "Forge Score"), in every language (no screenshot; opens `#/stats/strength`).
+**New, 2026-12-04.** "Your Forge Score, one number to quote" (`forge-score`): Progress's relative-strength number (50 is typical for your size), Bring up for the lagging lift, share, and free muscle bars ([Stats and recovery map](stats-and-recovery-map.md) "Forge Score"), in every language (no screenshot; opens `#/stats/strength`). **2026-12-06:** a point on the same email — squat, bench, deadlift and overhead press use the middle Liftsmith lifter in your sex and weight group when that cell is dense.
 
 **New, 2026-12-05.** "Two hundred plans, ranked for you" (`official-plans`): Browse plans (~200 first-party workouts and multi-week programs), search, For you / Popular / New, likes that pin to the top, Best for lines, free starter shelf and Pro for the rest ([Official Plans](official-plans.md)), with a screenshot of `#/plans`, in every language.
 

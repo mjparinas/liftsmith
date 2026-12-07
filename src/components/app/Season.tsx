@@ -6,8 +6,9 @@ import type { Tier } from "@/lib/achievements";
 import { useProMember } from "@/lib/billing";
 import { COSMETICS } from "@/lib/game";
 import { date, num, t } from "@/lib/i18n";
-import { haptic, sound } from "@/lib/juice";
+import { calm, haptic, sound } from "@/lib/juice";
 import {
+  CHALLENGE_POINTS,
   currentSeason,
   DROP_ODDS,
   GOAL_BONUS,
@@ -19,6 +20,7 @@ import {
   type TierReward,
 } from "@/lib/seasons";
 import { rememberCount, seenCount, tiersGained } from "@/lib/seenCount";
+import { freshSince, rememberSet, seenSet } from "@/lib/seenSet";
 import { seasonShare } from "@/lib/shareCards";
 import { useApp } from "@/lib/store";
 import { THEME_BY_ID } from "@/lib/themes";
@@ -141,10 +143,26 @@ function useTierUp(s: SeasonState | null): number {
   return gained > 0 ? seen : tier;
 }
 
+/**
+ * Season challenges finished since the Season screen was last open (seenSet.ts), each popping once with its points.
+ * Nothing on a first visit, so challenges already done stay quiet.
+ */
+function useChallengesDone(s: SeasonState | null): Set<string> {
+  const key = s ? `seasonChallenges.${s.def.id}` : "";
+  const [seen] = useState(() => (key ? seenSet(key) : null));
+  const done = s ? s.challenges.filter((c) => c.done).map((c) => c.id) : [];
+  const doneKey = done.join(",");
+  useEffect(() => {
+    if (key) rememberSet(key, [...(seenSet(key) ?? []), ...done]);
+  }, [key, doneKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  return freshSince(seen, done);
+}
+
 export function SeasonScreen() {
   const s = useSeason();
   // The tier before this visit: rewards above it and up to the tier now are new.
   const was = useTierUp(s);
+  const freshChallenges = useChallengesDone(s);
   const points = useCountUpFromSeen(s ? `seasonPoints.${s.def.id}` : "seasonPoints", s?.points ?? 0);
   const { profile, setProfile, stats } = useApp();
   const member = useProMember();
@@ -279,8 +297,15 @@ export function SeasonScreen() {
                 <span className={`text-sm font-medium ${c.done ? "text-muted line-through" : ""}`}>
                   {t(`ssn.ch.${c.id}` as MessageKey, { count: c.goal })}
                 </span>
-                <span className="num text-xs text-faint">
-                  {c.have}/{c.goal}
+                <span className="flex shrink-0 items-baseline gap-2">
+                  {freshChallenges.has(c.id) && !calm() && (
+                    <span role="status" className="num animate-pop rounded-full bg-good/15 px-2 py-0.5 text-xs font-bold text-good">
+                      {t("dlp.ssn.plus", { n: num(CHALLENGE_POINTS) })}
+                    </span>
+                  )}
+                  <span className="num text-xs text-faint">
+                    {c.have}/{c.goal}
+                  </span>
                 </span>
               </div>
               <div className="mt-1.5">

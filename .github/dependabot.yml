@@ -4,7 +4,18 @@ updates:
     directory: /
     target-branch: staging
     schedule: { interval: weekly }
+    # A Capacitor major moves core, cli, android, ios and every plugin at once (peer ranges), and changes the native
+    # projects, so it's done by hand; one package at a time can't install.
+    ignore:
+      - dependency-name: "@capacitor/*"
+        update-types: [version-update:semver-major]
+      - dependency-name: "@capacitor-community/*"
+        update-types: [version-update:semver-major]
+      - dependency-name: "@capgo/*"
+        update-types: [version-update:semver-major]
     groups:
+      capacitor:
+        patterns: ["@capacitor/*", "@capacitor-community/*", "@capgo/*"]
       minor-and-patch: { update-types: [minor, patch] }
   - package-ecosystem: github-actions
     directory: /
