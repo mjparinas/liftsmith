@@ -150,6 +150,22 @@ describe("variations the name gives", () => {
     expect(right.handL[1]).toBeCloseTo(rest.handL[1], 2);
   });
 
+  // Melvin, 2026-12-07: both arms curled straight up; should be one arm across the body.
+  it("curls one arm across the body on a cross-body hammer curl", () => {
+    for (const id of ["db-cross-body-curl", "pinwheel-curl"]) {
+      const m = motionFor(id);
+      const rest = jointsAt(m, B, 0);
+      const left = jointsAt(m, B, 0.25);
+      const right = jointsAt(m, B, 0.75);
+      expect(left.handL[1], id).toBeGreaterThan(rest.handL[1] + 0.2);
+      expect(left.handR[1], id).toBeCloseTo(rest.handR[1], 2);
+      expect(left.handL[2], id).toBeGreaterThan(rest.handL[2] + 0.15); // across toward the right
+      expect(right.handR[1], id).toBeGreaterThan(rest.handR[1] + 0.2);
+      expect(right.handL[1], id).toBeCloseTo(rest.handL[1], 2);
+      expect(right.handR[2], id).toBeLessThan(rest.handR[2] - 0.15); // across toward the left
+    }
+  });
+
   it("lowers slowly on a negative and holds still on a hold", () => {
     expect(motionFor("negative-dip").phases.map((p) => p[3])).toContain("Lower · 4s");
     expect(motionFor("negative-pull-up").phases.map((p) => p[3])).toContain("Lower · 4s");
