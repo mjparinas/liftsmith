@@ -773,7 +773,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       {
         id: "check-in",
         name: "Check in at the gym",
-        body: "One tap on Today tells the friends you pick that you're at the gym. They get a notification, and a note in the app until they close it.",
+        body: "One tap on Today tells the friends you pick that you're at the gym. They get a notification, and a note in the app until they close it. They can answer with one tap (On my way, Get it!, Next time), and you hear it.",
         tier: "free",
         note: "For lifters 18 and over. Notifications are on Android and iPhone; the web app shows the note when it's open.",
         added: "2026-11-14",

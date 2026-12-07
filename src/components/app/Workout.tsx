@@ -52,6 +52,7 @@ import { useRestTitle } from "@/lib/tabTitle";
 import { takenPick, takenTarget } from "@/lib/takenSwap";
 import { tempoOf } from "@/lib/tempo";
 import { timerOffer, watchTimerOffer } from "@/lib/timerRun";
+import { toast } from "@/lib/toast";
 import { REST_WARN_S, restAlertOf, restWarnOn } from "@/lib/training";
 import { MUSCLE_LABEL, MUSCLES, type AppEvent, type Gym, type LoadKind, type Muscle, type Profile } from "@/lib/types";
 import { fmtNum, fromKg } from "@/lib/units";
@@ -208,6 +209,8 @@ export function Workout() {
 
   const item = active?.plan.items[active.index];
   const ex = item ? exercise(item.exerciseId) : null;
+  // The exercise the screen opened on: its header stays still, and every later one (after Log set or a swap) rises in.
+  const [openedOn] = useState(ex?.id);
   const doneSets =
     active && item
       ? events.filter((e) => e.type === "set" && e.sessionId === active.sessionId && e.exerciseId === item.exerciseId && !e.tag).length
@@ -789,13 +792,13 @@ export function Workout() {
               </Button>
             </div>
           ) : null}
-          {active.askFeedback && <Feedback name={exercise(active.askFeedback).name} onPick={s.feedback} />}
+          <Feedback ask={active.askFeedback} onPick={s.feedback} />
         </div>
       ) : ex && item ? (
         <>
           <section className="mt-5">
             <div className="flex items-start justify-between gap-3">
-              <div className="min-w-0">
+              <div key={ex.id} className={`min-w-0 ${ex.id !== openedOn ? "animate-rise" : ""}`}>
                 {active.parts && (
                   <p className="mb-1 text-xs font-semibold uppercase tracking-[0.12em] text-accent">
                     <PartStep parts={active.parts} index={active.part ?? 0} />
@@ -1187,9 +1190,10 @@ export function Workout() {
             <NoteEditor
               key={ex.id + note}
               initial={note}
-              onSave={(t) => {
-                s.addNote(ex.id, t);
+              onSave={(text) => {
+                s.addNote(ex.id, text);
                 setInfoOpen(false);
+                toast(t("dlt.noteSaved"));
               }}
             />
             <ExercisePrefsEditor exerciseId={ex.id} note={t("train.ex.nextWorkout")} />

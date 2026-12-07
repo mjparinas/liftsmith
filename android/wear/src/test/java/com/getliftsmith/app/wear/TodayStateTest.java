@@ -42,6 +42,10 @@ public class TodayStateTest {
         TodayState noScore = TodayState.parse("{\"day\":\"d\",\"kind\":\"normal\",\"title\":\"T\",\"mins\":\"30 min\"}");
         assertEquals("30 min", noScore.detail());
         assertTrue(TodayState.parse("{\"day\":\"d\",\"kind\":\"active\",\"title\":\"In progress\"}").active());
+        TodayState done = TodayState.parse("{\"day\":\"d\",\"kind\":\"done\",\"title\":\"Done for today\",\"call\":\"Done\",\"why\":\"Back tomorrow\"}");
+        assertTrue(done.done());
+        assertFalse(done.active());
+        assertEquals("Done", done.call);
     }
 
     @Test

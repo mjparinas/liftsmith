@@ -8,6 +8,7 @@ import { EXERCISE_BY_ID } from "@/lib/exercises";
 import { date, t } from "@/lib/i18n";
 import { haptic, sound } from "@/lib/juice";
 import { TIMED } from "@/lib/progression";
+import { saveOutcome, saveToast } from "@/lib/saveMoments";
 import { useApp } from "@/lib/store";
 import { toast } from "@/lib/toast";
 import type { Exercise, SetEvent, Unit } from "@/lib/types";
@@ -123,6 +124,7 @@ export function EditWorkoutSheet({ sessionId, onClose }: { sessionId: string; on
       onClose();
       return;
     }
+    const before = useApp.getState().events;
     for (const s of all) if (removed.has(s.id)) removePastSet(s.id);
     for (const s of all) {
       const d = drafts[s.id];
@@ -133,7 +135,13 @@ export function EditWorkoutSheet({ sessionId, onClose }: { sessionId: string; on
       editPastSet(s.id, { weight: toKg(w, unit), reps: r });
     }
     noteWorkout(sessionId, { name, text });
-    haptic("success");
+    // A fixed weight can make a new best or reach a badge: the toast names it. Taking one away stays quiet.
+    const said = saveToast(saveOutcome(before, useApp.getState().events, profile, Date.now()), unit);
+    if (said) {
+      haptic("celebrate");
+      sound.badge();
+      toast(said);
+    } else haptic("success");
     onClose();
   };
 

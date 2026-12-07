@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { Swatch } from "@/components/BodyMap";
+import { BodyMap, Swatch } from "@/components/BodyMap";
 import { Info } from "@/components/Info";
 import { blockWeek, muscleSets, weekStart } from "@/lib/block";
 import { can } from "@/lib/entitlements";
@@ -11,17 +11,21 @@ import { relative, t } from "@/lib/i18n";
 import { haptic, sound } from "@/lib/juice";
 import { isDesktop } from "@/lib/layout";
 import { outsideName, recentOutside } from "@/lib/outside";
+import { readyToday } from "@/lib/progressDelight";
 import { bandOf, recovery } from "@/lib/recovery";
 import { useApp } from "@/lib/store";
 import { MUSCLE_LABEL, MUSCLES, type Muscle } from "@/lib/types";
 import { useNow } from "@/lib/useNow";
 
 import { HealthTwin } from "./HealthTwin";
+import { Icon } from "./icons";
 import { Advice, RecoveryMap } from "./RecoveryMap";
 import { BODY_VIEWS, go, replaceRoute, setBodyView, type BodyView } from "./router";
-import { Button, EmptyState, ScreenHeader, Section } from "./ui";
+import { Button, ProTag, ScreenHeader, Section } from "./ui";
 
 const VIEW_KEY = "liftsmith.body.view";
+/** Every muscle alike, so the locked figure is only a shape. */
+const SILHOUETTE_REC = Object.fromEntries(MUSCLES.map((m) => [m, 100])) as Record<Muscle, number>;
 /** The view the Body tab opens: the one looked at last, and Health without Pro. */
 const savedView = (): BodyView => {
   if (!can("recoveryMap")) return "health";
@@ -79,14 +83,27 @@ function Muscles() {
   const list = [...MUSCLES].sort((a, b) => rec[a] - rec[b]);
   const [picked, setPicked] = useState<Muscle | null>(null);
   if (!can("recoveryMap")) {
+    // A teaser from the lifter's own recovery: how many muscles are ready, never which ones. The figure is drawn
+    // greyed with every muscle alike, so the map itself stays Pro.
+    const ready = events.some((e) => e.type === "set") ? readyToday(rec) : null;
     return (
-      <div className="mt-4">
-        <EmptyState
-          icon="lock"
-          title={t("recovery.locked.title")}
-          body={t("recovery.locked.body")}
-          action={<Button onClick={() => go("pro", "recovery")}>{t("pro.settings.see")}</Button>}
-        />
+      <div className="card mt-4 p-4">
+        <div aria-hidden className="pointer-events-none opacity-40 grayscale [&>div>*:not(:first-child)]:hidden">
+          <BodyMap rec={SILHOUETTE_REC} compact />
+        </div>
+        <div className="mt-3 flex items-center justify-between gap-2">
+          <p className="font-semibold">{t("recovery.locked.title")}</p>
+          <ProTag />
+        </div>
+        {ready !== null && (
+          <p className="num mt-1 text-sm font-medium" data-testid="recovery-ready">
+            {ready > 0 ? t("dlp.rec.ready", { count: ready }) : t("dlp.rec.none")}
+          </p>
+        )}
+        <p className="mt-1 text-sm text-muted">{t("recovery.locked.body")}</p>
+        <Button className="mt-4 w-full" onClick={() => go("pro", "recovery")}>
+          {t("pro.settings.see")}
+        </Button>
       </div>
     );
   }
@@ -147,8 +164,16 @@ function Muscles() {
                         style={{ width: `${pct}%`, transition: "width 600ms var(--ease-out-expo)" }}
                       />
                     </div>
-                    <span className="num ml-auto min-w-20 shrink-0 whitespace-nowrap text-right text-sm text-muted">
+                    <span className="num ml-auto flex min-w-20 shrink-0 flex-col items-end whitespace-nowrap text-right text-sm text-muted">
                       {t("recovery.setsShort", { done: Math.round(done[m]), goal })}
+                      {/* Met is said in words and a tick, not only the mint bar (WCAG 1.4.1). */}
+                      {pct >= 100 && (
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-good" data-testid="goal-met">
+                          <Icon name="check" size={14} strokeWidth={2.6} />
+                          <span aria-hidden>{t("dlp.goalMet")}</span>
+                          <span className="sr-only">{t("dlp.goalMetSr")}</span>
+                        </span>
+                      )}
                     </span>
                   </button>
                 </li>

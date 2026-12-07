@@ -5,9 +5,10 @@
 // #/challenge/<id>~<level>), and Today shows the day that's due with a one-tap Done. Engine: src/lib/thirtyDay.ts.
 import { useMemo, useState } from "react";
 
+import { thirtyMark } from "@/lib/delightPass";
 import { exercise } from "@/lib/exercises";
 import { date, inSentence, t } from "@/lib/i18n";
-import { haptic, sound } from "@/lib/juice";
+import { confetti, haptic, sound } from "@/lib/juice";
 import { bodyMode, modeAvoids } from "@/lib/pregnancy";
 import { useApp } from "@/lib/store";
 import {
@@ -185,16 +186,17 @@ export function RunCard({ run, now }: { run: ThirtyRun; now: number }) {
   );
 }
 
-/** A thin bar of the 30 days: done, rest and to come. */
+/** A thin bar of the 30 days: done, rest and to come. The segment filled since the bar appeared pops once. */
 function DayBar({ run }: { run: ThirtyRun }) {
   const doneDays = new Set(run.done.map((d) => d.day));
   const last = run.done[run.done.length - 1]?.day ?? 0;
+  const [shownAt] = useState(last);
   return (
     <div className="mt-3 flex gap-0.5" aria-hidden>
       {thirtyPlan(run.challenge, run.level).map((d) => (
         <span
           key={d.day}
-          className="h-1.5 flex-1 rounded-full"
+          className={`h-1.5 flex-1 rounded-full ${d.day === last && last > shownAt ? "animate-pop" : ""}`}
           style={{
             background: doneDays.has(d.day) || (d.rest && d.day < last) ? HUE.mint : d.rest ? "var(--color-line)" : "var(--color-raised)",
           }}
@@ -204,17 +206,26 @@ function DayBar({ run }: { run: ThirtyRun }) {
   );
 }
 
+/** A day logged: day 30 finishes with confetti, days 7, 15 and 21 get a toast of their own, the rest a small burst. */
 function celebrate(el: HTMLElement | null, run: ThirtyRun, day: number) {
+  const undo = { label: t("c30.undo"), run: () => useApp.getState().undoThirtyDay(run.id) };
+  const mark = thirtyMark(day);
   if (day === 30) {
     haptic("celebrate");
     sound.fanfare();
     burst(el, { count: 22, reach: 120 });
+    void confetti(true);
     toast(t("c30.finishedToast"));
+  } else if (mark) {
+    haptic("celebrate");
+    sound.badge();
+    burst(el, { count: 16, reach: 90 });
+    toast(t(mark), { action: undo });
   } else {
     haptic("tap");
     sound.log();
     burst(el, { count: 10, reach: 60 });
-    toast(t("c30.doneToast", { n: day }), { action: { label: t("c30.undo"), run: () => useApp.getState().undoThirtyDay(run.id) } });
+    toast(t("c30.doneToast", { n: day }), { action: undo });
   }
 }
 

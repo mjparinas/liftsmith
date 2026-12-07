@@ -452,7 +452,7 @@ export const fr: FeaturesText = {
     },
     "check-in": {
       name: "Check-in à la salle",
-      body: "Un geste sur Aujourd'hui prévient les amis que vous choisissez que vous êtes à la salle. Ils reçoivent une notification, et un message dans l'app jusqu'à ce qu'ils le ferment.",
+      body: "Un geste sur Aujourd'hui prévient les amis que vous choisissez que vous êtes à la salle. Ils reçoivent une notification, et un message dans l'app jusqu'à ce qu'ils le ferment. Ils peuvent répondre d’un geste (J’arrive, Fonce !, La prochaine fois), et vous le recevez.",
       note: "Pour les 18 ans et plus. Les notifications sont sur Android et iPhone ; l'app web affiche le message quand elle est ouverte.",
     },
     challenges: {

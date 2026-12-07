@@ -21,6 +21,7 @@ import { Avatar } from "./AvatarFace";
 import { backToCoaching } from "./CoachChat";
 import { Icon } from "./icons";
 import { Button, EmptyState, ScreenHeader, Sheet } from "./ui";
+import { useNewestBubble } from "./useNewestBubble";
 
 /** How often the open chat asks for new messages. */
 export const TEAM_CHAT_POLL_MS = 15_000;
@@ -122,6 +123,8 @@ export function TeamChat({ id, mode = "screen" }: { id: string; mode?: "screen" 
     if (inBox && el) el.scrollTop = el.scrollHeight;
     else end.current?.scrollIntoView?.({ block: "nearest" });
   }, [list?.length, inBox]);
+  // Only a message that arrives after the chat opened animates in, never the first page or Load earlier.
+  const newest = useNewestBubble(list !== null, list?.at(-1)?.id);
 
   // The box grows with what's typed, up to its max height.
   useEffect(() => {
@@ -229,7 +232,10 @@ export function TeamChat({ id, mode = "screen" }: { id: string; mode?: "screen" 
         ) : (
           <ol className="space-y-2 pt-3" aria-live="polite" aria-label={inBox ? undefined : t("mt.chat")}>
             {list.map((m) => (
-              <li key={m.id} className={`flex items-end gap-2 ${m.mine ? "flex-row-reverse" : ""}`}>
+              <li
+                key={m.id}
+                className={`flex items-end gap-2 ${m.mine ? "flex-row-reverse" : ""} ${m.id === newest ? "animate-rise" : ""}`}
+              >
                 {!m.mine && <Avatar name={who(m)} avatar={m.avatar} size={32} />}
                 <div
                   className={`min-w-0 max-w-[85%] rounded-2xl px-4 py-2 ${m.mine ? "bg-accent/15" : m.coach ? "card card-tint" : "card"}`}

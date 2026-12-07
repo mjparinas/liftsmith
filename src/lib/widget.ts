@@ -1,15 +1,15 @@
 import { trainingDays } from "./calendar";
-import { weekOf } from "./derive";
+import { weekOf, type SessionSummary } from "./derive";
 import type { Streak } from "./game";
 import type { Plan } from "./generator";
-import { currentLang, date, t } from "./i18n";
+import { currentLang, date, inSentence, list, t } from "./i18n";
 import type { Insight } from "./insights";
 import { isNative } from "./juice";
-import { READY_AT } from "./nextUp";
+import { nextUp, READY_AT } from "./nextUp";
 import { dayKey } from "./random";
 import { CALL_TEXT, type Readiness } from "./readiness";
 import { recovery } from "./recovery";
-import type { AppEvent, Muscle, Profile } from "./types";
+import { MUSCLE_LABEL, type AppEvent, type Muscle, type Profile } from "./types";
 import { callWhy } from "./why";
 
 // The home-screen widget (Melvin, 2026-11-10). One resizable widget answers "what should I do today?":
@@ -25,8 +25,11 @@ export interface WidgetSnapshot {
   v: 1;
   /** The local day the snapshot was built for (random.ts dayKey). On another day the widget shows `stale`. */
   day: string;
-  /** Colours the call: push, normal, recover, rest (nothing planned), active (a workout running), program. */
-  kind: "push" | "normal" | "recover" | "rest" | "active" | "program";
+  /**
+   * Colours the call: push, normal, recover, rest (nothing planned), active (a workout running), program, and done
+   * (today's workout is finished: Start becomes "See what's next", which opens the app).
+   */
+  kind: "push" | "normal" | "recover" | "rest" | "active" | "program" | "done";
   title: string;
   why: string;
   /** The weekly goal line; empty when there's nothing to say. */
@@ -38,6 +41,9 @@ export interface WidgetSnapshot {
   log: string;
   /** Shown instead of the plan once the day has passed, until the app is opened. */
   stale: string;
+  /** The one short line the Android Quick Settings tile and the iOS control show (2026-12-07): "Push · 45 min",
+   *  "Rest day", "In progress" or "Done today". Older apps leave it out, and the tile then shows the app's name. */
+  tile?: string;
   /** The This week widget (2026-11-15). Older apps leave it out, and the widget then shows only Start. */
   week?: WeekPart;
   /** The Recovery widget (2026-11-15). */
@@ -200,6 +206,52 @@ export interface WidgetInput {
   /** Coach's notes not dismissed on this device, most important first. */
   notes: readonly Insight[];
   now: number;
+  /** Today's workout is finished (`doneToday`): the widget says so instead of offering today's plan again. */
+  done?: DoneToday | null;
+}
+
+/** Today's finished workout, for the widget: when the next one is due (null: no training days set) and what's ready by then. */
+export interface DoneToday {
+  at: number | null;
+  ready: readonly Muscle[];
+}
+
+/**
+ * Whether today's workout is done, the same rule as Today's done card (Today.tsx `doneToday` and `resting`): the newest
+ * workout started today, none is running, and the lifter hasn't tapped Train again since. With it, the next training day
+ * and the muscles today's lifts worked that will be ready by then (nextUp.ts, the Done screen's "What's next").
+ */
+export function doneToday({
+  last,
+  againAt,
+  active,
+  events,
+  profile,
+  now,
+}: {
+  last: Pick<SessionSummary, "start" | "sessionId"> | undefined;
+  againAt: number;
+  active: boolean;
+  events: readonly AppEvent[];
+  profile: Parameters<typeof nextUp>[2];
+  now: number;
+}): DoneToday | null {
+  if (active || !last || last.start <= againAt) return null;
+  if (new Date(last.start).toDateString() !== new Date(now).toDateString()) return null;
+  const n = nextUp(events, last.sessionId, profile, now);
+  return { at: n?.at ?? null, ready: n ? (n.ready.length ? n.ready : n.fresh) : [] };
+}
+
+/** "Back Thursday · chest and quads ready", "Back tomorrow", or a plain rest line with no training days set. */
+function doneWhy(done: DoneToday, now: number): string {
+  if (done.at === null) return t("dls.wdg.doneRest");
+  const tomorrow = new Date(now);
+  tomorrow.setHours(24, 0, 0, 0);
+  const isTomorrow = new Date(done.at).toDateString() === tomorrow.toDateString();
+  const day = isTomorrow ? t("dls.wdg.tomorrow") : date(done.at, { weekday: "long" });
+  if (!done.ready.length) return t("dls.wdg.back", { day });
+  const names = list(done.ready.slice(0, 2).map((m) => inSentence(MUSCLE_LABEL[m], true)));
+  return t("dls.wdg.backReady", { day, muscles: names });
 }
 
 function goalLine(streak: WidgetInput["streak"], goal: number): string {
@@ -222,11 +274,12 @@ export function widgetSnapshot(input: WidgetInput): WidgetSnapshot {
   // The weekly goal rides with today's call to the watches, whatever kind of day it is.
   return {
     ...snap,
+    tile: snap.kind === "done" ? t("dls.wdg.tileDone") : snap.kind === "active" ? t("dls.wdg.tileActive") : snap.title,
     watch: { call: snap.title, mins: "", ready: "", ...snap.watch, wk: t("wdg.weekTitle", n), wd: String(n.done), wg: String(n.goal) },
   };
 }
 
-function todaySnapshot({ plan, readiness, active, streak, goal, notes, now }: WidgetInput): WidgetSnapshot {
+function todaySnapshot({ plan, readiness, active, streak, goal, notes, now, done }: WidgetInput): WidgetSnapshot {
   const base = {
     v: 1 as const,
     day: dayKey(now),
@@ -239,6 +292,17 @@ function todaySnapshot({ plan, readiness, active, streak, goal, notes, now }: Wi
   if (active) {
     const title = t("td.inProgress");
     return { ...base, kind: "active", title, why: t("wdg.activeWhy"), watch: { call: title, mins: "", ready: "" } };
+  }
+  if (done) {
+    const title = t("dls.wdg.done");
+    return {
+      ...base,
+      kind: "done",
+      title,
+      why: doneWhy(done, now),
+      start: t("dls.wdg.next"),
+      watch: { call: t("dls.wdg.doneShort"), mins: "", ready: "" },
+    };
   }
   if (!plan || !plan.items.length) {
     const title = t("td.restDay");

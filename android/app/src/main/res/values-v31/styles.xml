@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The splash for a lifter with an earned app icon (AppIconPlugin), set on Android 13+ through
+         SplashScreen.setSplashScreenTheme in MainActivity. With no icon of its own, the system draws the launcher
+         icon the app was opened from, so the splash shows the earned icon instead of the animated default mark. -->
+    <style name="LiftsmithSplashEarned" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowSplashScreenBackground">@color/liftsmith_bg</item>
+    </style>
+</resources>

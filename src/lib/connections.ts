@@ -11,6 +11,8 @@ import { create } from "zustand";
 import { api, AuthError, platform, readAccount } from "./auth";
 import {
   CARDIO,
+  CLOUD,
+  CLOUD_NAME,
   localIso,
   READS,
   type CardioCloud,
@@ -23,7 +25,7 @@ import {
 import { can } from "./entitlements";
 import { exerciseName } from "./game";
 import { t } from "./i18n";
-import { isNative } from "./juice";
+import { haptic, isNative } from "./juice";
 import { track } from "./net";
 import { useApp } from "./store";
 import type { AppEvent, Unit } from "./types";
@@ -51,6 +53,9 @@ interface CloudState {
   error: string | null;
   /** Last time each service sent readings in, on this device; `<service>Cardio` for sessions. */
   pulled: Partial<Record<Cloud | `${Exclude<CardioCloud, "concept2">}Cardio`, number>>;
+  /** A service that just came back connected, and what its first pull brought in ("Oura connected · 14 nights of
+   *  sleep in"), until the screen is left or it's disconnected. Never stored. */
+  fresh: Partial<Record<Cloud, string>>;
 }
 
 const PULLED_KEY = "ls.cloud.pulled";
@@ -75,6 +80,7 @@ export const useCloud = create<CloudState>(() => ({
   busy: null,
   error: null,
   pulled: typeof window === "undefined" ? {} : readJson<CloudState["pulled"]>(PULLED_KEY, {}),
+  fresh: {},
 }));
 
 useCloud.subscribe((s, prev) => {
@@ -83,11 +89,78 @@ useCloud.subscribe((s, prev) => {
 
 const linked = (p: Cloud) => !!useCloud.getState().status?.linked[p];
 
+/** What a first pull brought in, counted from what the service sent. */
+export interface Arrived {
+  nights: number;
+  weighIns: number;
+  /** Days with any other reading (HRV, resting heart rate, steps...). */
+  days: number;
+  sessions: number;
+}
+
+export const noneArrived = (): Arrived => ({ nights: 0, weighIns: 0, days: 0, sessions: 0 });
+
+/** Adds a pull's readings to the count: nights of sleep, weigh-ins, and other days, each day once. */
+export function countReadings(a: Arrived, readings: readonly CloudReading[]): void {
+  const nights = new Set<string>();
+  const weighs = new Set<string>();
+  const days = new Set<string>();
+  for (const r of readings) {
+    if (r.metric === "sleep") nights.add(r.day);
+    else if (r.metric === "weight") weighs.add(r.day);
+    else if (r.metric !== "bodyFat") days.add(r.day);
+  }
+  a.nights += nights.size;
+  a.weighIns += weighs.size;
+  a.days += days.size;
+}
+
+/** "Oura connected · 14 nights of sleep in": the most telling thing that arrived, or just "Oura connected". */
+export function arrivedLine(p: Cloud, a: Arrived | null): string {
+  const service = CLOUD_NAME[p];
+  if (!a) return t("dls.conn.connected", { service });
+  if (a.nights) return t("dls.conn.nights", { service, count: a.nights });
+  if (a.weighIns) return t("dls.conn.weighIns", { service, count: a.weighIns });
+  if (a.sessions) return t("dls.conn.sessions", { service, count: a.sessions });
+  if (a.days) return t("dls.conn.days", { service, count: a.days });
+  return t("dls.conn.connected", { service });
+}
+
+const welcoming = new Set<Cloud>();
+
+/** A service just linked (back from its own page): a success buzz, then the first pull straight away, and say what came in. */
+async function welcome(p: Cloud): Promise<void> {
+  if (welcoming.has(p)) return;
+  welcoming.add(p);
+  haptic("success");
+  const sends = (READS as readonly string[]).includes(p) || (CARDIO as readonly string[]).includes(p);
+  const line = (a: Arrived | null) => useCloud.setState({ fresh: { ...useCloud.getState().fresh, [p]: arrivedLine(p, a) } });
+  line(null);
+  try {
+    if (sends && can("cloudConnections")) {
+      const a = noneArrived();
+      await pullCloud(true, Date.now(), p, a);
+      line(a);
+    }
+  } finally {
+    welcoming.delete(p);
+  }
+}
+
+/** Services linked now that weren't before. Nothing on the first status this device has seen (it can't tell). */
+export function newlyLinked(before: CloudStatus | null, after: CloudStatus): Cloud[] {
+  if (!before) return [];
+  return CLOUD.filter((p) => !!after.linked[p] && !before.linked[p]);
+}
+
 export async function refreshCloud(): Promise<void> {
   const account = readAccount();
   if (!account) return useCloud.setState({ status: null });
   try {
-    useCloud.setState({ status: await track(api<CloudStatus>("/api/connect/", { token: account.token })) });
+    const before = useCloud.getState().status;
+    const status = await track(api<CloudStatus>("/api/connect/", { token: account.token }));
+    useCloud.setState({ status });
+    for (const p of newlyLinked(before, status)) void welcome(p);
   } catch (e) {
     // Offline, or the server isn't set up: keep what we knew.
     if (e instanceof AuthError && e.status === 401) useCloud.setState({ status: null });
@@ -123,6 +196,9 @@ export async function disconnectCloud(p: Cloud): Promise<void> {
   try {
     await api(`/api/connect/${p}/`, { token: account.token, method: "DELETE" });
     if (p === "strava") writeOutbox([]);
+    const fresh = { ...useCloud.getState().fresh };
+    delete fresh[p];
+    useCloud.setState({ fresh });
     await refreshCloud();
   } catch (e) {
     useCloud.setState({ error: errorText(e) });
@@ -133,20 +209,24 @@ export async function disconnectCloud(p: Cloud): Promise<void> {
 
 // --- Garmin, Oura, Whoop, Withings and Polar: readings in; Concept2 and Garmin: sessions in ---
 
-/** Pulls the last 45 days from each connected service that sends readings, and Concept2 and Garmin sessions. Returns how many were new. */
-export async function pullCloud(force = false, now = Date.now()): Promise<number> {
+/**
+ * Pulls the last 45 days from each connected service that sends readings, and Concept2 and Garmin sessions. Returns how
+ * many were new. `only` pulls one service (its first pull after connecting), and `arrived` counts what it sent.
+ */
+export async function pullCloud(force = false, now = Date.now(), only?: Cloud, arrived?: Arrived): Promise<number> {
   const account = readAccount();
   // Without Pro a connection stays linked but pauses; it picks up the missed days (45 back) when Pro returns.
   if (!account || !can("cloudConnections")) return 0;
   let added = 0;
   for (const p of READS) {
-    if (!linked(p)) continue;
+    if (!linked(p) || (only && p !== only)) continue;
     // Every three hours is plenty: both services score a night once.
     if (!force && now - (useCloud.getState().pulled[p] ?? 0) < 3 * 3_600_000) continue;
     try {
       const tz = -new Date(now).getTimezoneOffset();
       const r = await track(api<{ readings: CloudReading[] }>(`/api/connect/${p}/daily/?days=45&tz=${tz}`, { token: account.token }));
       added += useApp.getState().importCloudReadings(p, r.readings);
+      if (arrived) countReadings(arrived, r.readings);
       const pulled = { ...useCloud.getState().pulled, [p]: now };
       useCloud.setState({ pulled });
       writeJson(PULLED_KEY, pulled);
@@ -158,13 +238,14 @@ export async function pullCloud(force = false, now = Date.now()): Promise<number
   for (const p of CARDIO) {
     // Concept2 sends only sessions, so its sync time is its own; Garmin's sessions keep a time of their own.
     const key = p === "concept2" ? p : (`${p}Cardio` as const);
-    if (!linked(p) || (!force && now - (useCloud.getState().pulled[key] ?? 0) < 3 * 3_600_000)) continue;
+    if (!linked(p) || (only && p !== only) || (!force && now - (useCloud.getState().pulled[key] ?? 0) < 3 * 3_600_000)) continue;
     try {
       const tz = -new Date(now).getTimezoneOffset();
       // The first pull brings the last year of sessions (Garmin keeps 90 days); later ones the last 30 days.
       const days = useCloud.getState().pulled[key] ? 30 : 365;
       const r = await track(api<{ sessions: CloudCardio[] }>(`/api/connect/${p}/results/?days=${days}&tz=${tz}`, { token: account.token }));
       added += useApp.getState().importCloudCardio(r.sessions, now, p);
+      if (arrived) arrived.sessions += r.sessions.length;
       const pulled = { ...useCloud.getState().pulled, [key]: now };
       useCloud.setState({ pulled });
       writeJson(PULLED_KEY, pulled);

@@ -12,6 +12,7 @@ import {
   AVATAR_IDS,
   BOARD_METRICS,
   CHALLENGE_DAYS,
+  CHECKIN_REPLIES,
   CHEER_GAP,
   CHEERS,
   cleanHandle,
@@ -27,6 +28,7 @@ import {
   type BoardRow,
   type Challenge,
   type CheckinIn,
+  type CheckinReply,
   type Cheer,
   type CheerIn,
   type ClubDetail,
@@ -78,6 +80,7 @@ import { MANAGES } from "./gymStaff";
 import { checkText, hasBlockedWord, tidy } from "./moderation";
 import { dropToken, notify, saveToken } from "./push";
 import { resolveRoutine, routineReport } from "./routineLibrary";
+import { delightSchemaStatements, withDelight } from "./socialDelightDb";
 import { emailBanned, liftIfOver, moderate, noticeOf } from "./socialModeration";
 import { isMinor } from "./teams";
 
@@ -102,6 +105,8 @@ export const DAILY = {
   club: 5,
   cheer: 300,
   checkin: 10,
+  checkinReply: 30,
+  credit: 20,
   handleCheck: 600,
 };
 /**
@@ -324,14 +329,16 @@ function checkName(v: unknown, fallback: string): { ok: true; name: string } | {
 export async function me(accountId: string, now = Date.now()): Promise<Result> {
   const [row, [counts]] = await Promise.all([
     profileOf(accountId),
-    query(
-      `SELECT
-        (SELECT COUNT(*) FROM follows WHERE followee_id = ?1 AND accepted = 1) AS followers,
-        (SELECT COUNT(*) FROM follows WHERE follower_id = ?1 AND accepted = 1) AS following,
-        (SELECT COUNT(*) FROM follows WHERE followee_id = ?1 AND accepted = 0) AS requests,
-        (SELECT COUNT(*) FROM (${ACTIVITY}) ${ACTIVITY_VISIBLE}
-          AND a.at > COALESCE((SELECT seen_at FROM social_profiles WHERE account_id = ?1), 0)) AS unread`,
-      [accountId],
+    withDelight(() =>
+      query(
+        `SELECT
+          (SELECT COUNT(*) FROM follows WHERE followee_id = ?1 AND accepted = 1) AS followers,
+          (SELECT COUNT(*) FROM follows WHERE follower_id = ?1 AND accepted = 1) AS following,
+          (SELECT COUNT(*) FROM follows WHERE followee_id = ?1 AND accepted = 0) AS requests,
+          (SELECT COUNT(*) FROM (${ACTIVITY}) ${ACTIVITY_VISIBLE}
+            AND a.at > COALESCE((SELECT seen_at FROM social_profiles WHERE account_id = ?1), 0)) AS unread`,
+        [accountId],
+      ),
     ),
   ]);
   if (!row) return ok({ profile: null });
@@ -510,6 +517,10 @@ export function socialDeletes(accountId: string): { sql: string; args: string[] 
     { sql: "DELETE FROM live_sessions WHERE account_id = ?", args: a },
     { sql: "DELETE FROM cheers WHERE from_id = ? OR to_id = ?", args: [accountId, accountId] },
     { sql: "DELETE FROM friend_checkins WHERE from_id = ? OR to_id = ?", args: [accountId, accountId] },
+    // Made first if missing (socialDelightDb.ts), so deleting an account never fails on a table not made yet.
+    ...delightSchemaStatements(),
+    { sql: "DELETE FROM checkin_replies WHERE from_id = ? OR to_id = ?", args: [accountId, accountId] },
+    { sql: "DELETE FROM routine_credits WHERE from_id = ? OR to_id = ?", args: [accountId, accountId] },
     { sql: "DELETE FROM suggest_hides WHERE account_id = ? OR hidden_id = ?", args: [accountId, accountId] },
     { sql: "DELETE FROM social_profiles WHERE account_id = ?", args: a },
   ];
@@ -1544,7 +1555,11 @@ const ACTIVITY = `
   UNION ALL
   SELECT 'challenge', c.owner_id, cm.created_at, NULL, c.name
     FROM challenge_members cm JOIN challenges c ON c.id = cm.challenge_id
-    WHERE cm.account_id = ?1 AND cm.status = 'invited' AND c.owner_id != ?1`;
+    WHERE cm.account_id = ?1 AND cm.status = 'invited' AND c.owner_id != ?1
+  UNION ALL
+  SELECT 'checkinReply', r.from_id, r.created_at, NULL, r.reply FROM checkin_replies r WHERE r.to_id = ?1
+  UNION ALL
+  SELECT 'trained', g.from_id, g.created_at, NULL, NULL FROM routine_credits g WHERE g.to_id = ?1`;
 const ACTIVITY_VISIBLE = `a JOIN social_profiles sp ON sp.account_id = a.who
   WHERE sp.suspended = 0 AND a.who NOT IN (SELECT blocked_id FROM blocks WHERE blocker_id = ?1)`;
 
@@ -1553,13 +1568,15 @@ const ACTIVITY_VISIBLE = `a JOIN social_profiles sp ON sp.account_id = a.who
  * number a push puts on the app icon (badge.ts). 0 for someone who hasn't joined or is suspended.
  */
 export async function friendsWaiting(accountId: string): Promise<number> {
-  const [r] = await query(
-    `SELECT
-      (SELECT COUNT(*) FROM social_profiles WHERE account_id = ?1 AND suspended = 0) AS joined,
-      (SELECT COUNT(*) FROM follows WHERE followee_id = ?1 AND accepted = 0) AS requests,
-      (SELECT COUNT(*) FROM (${ACTIVITY}) ${ACTIVITY_VISIBLE}
-        AND a.at > COALESCE((SELECT seen_at FROM social_profiles WHERE account_id = ?1), 0)) AS unread`,
-    [accountId],
+  const [r] = await withDelight(() =>
+    query(
+      `SELECT
+        (SELECT COUNT(*) FROM social_profiles WHERE account_id = ?1 AND suspended = 0) AS joined,
+        (SELECT COUNT(*) FROM follows WHERE followee_id = ?1 AND accepted = 0) AS requests,
+        (SELECT COUNT(*) FROM (${ACTIVITY}) ${ACTIVITY_VISIBLE}
+          AND a.at > COALESCE((SELECT seen_at FROM social_profiles WHERE account_id = ?1), 0)) AS unread`,
+      [accountId],
+    ),
   );
   return n(r?.joined) ? n(r?.requests) + n(r?.unread) : 0;
 }
@@ -1569,7 +1586,8 @@ export async function activity(accountId: string, now = Date.now()): Promise<Res
   const mine = await joined(accountId);
   if (isResult(mine)) return mine;
   const rows = await query(
-    `SELECT a.kind AS kind, a.at AS at, a.post_id AS post_id, a.text AS text, sp.handle AS handle, sp.name AS name, sp.avatar AS avatar
+    `SELECT a.kind AS kind, a.at AS at, a.post_id AS post_id, a.text AS text, sp.handle AS handle, sp.name AS name, sp.avatar AS avatar,
+       EXISTS (SELECT 1 FROM follows f WHERE f.follower_id = ?1 AND f.followee_id = a.who) AS mine
      FROM (${ACTIVITY}) ${ACTIVITY_VISIBLE} ORDER BY a.at DESC LIMIT 60`,
     [accountId],
   );
@@ -1582,6 +1600,8 @@ export async function activity(accountId: string, now = Date.now()): Promise<Res
     // A sent workout carries its routine code where a like or comment carries the post.
     ...(r.post_id ? (s(r.kind) === "sent" ? { code: s(r.post_id) } : { postId: s(r.post_id) }) : {}),
     ...(r.text ? { text: s(r.text) } : {}),
+    // Blocked people never reach this list (ACTIVITY_VISIBLE), so Follow back is only offered to someone followable.
+    ...(s(r.kind) === "follow" && !n(r.mine) && !barred(mine) ? { followBack: true } : {}),
   }));
   const seenAt = n(mine.seen_at);
   await run("UPDATE social_profiles SET seen_at = ? WHERE account_id = ?", [now, accountId]);
@@ -1833,7 +1853,8 @@ export async function checkinsIn(accountId: string, _b: Record<string, unknown>,
   const mine = await joined(accountId);
   if (isResult(mine)) return mine;
   const rows = await query(
-    `SELECT c.id AS id, c.gym AS gym, c.focus AS focus, c.created_at AS at, sp.handle AS handle, sp.name AS name, sp.avatar AS avatar
+    `SELECT c.id AS id, c.gym AS gym, c.focus AS focus, c.created_at AS at, sp.handle AS handle, sp.name AS name, sp.avatar AS avatar,
+       (SELECT r.reply FROM checkin_replies r WHERE r.checkin_id = c.id) AS replied
      FROM friend_checkins c JOIN social_profiles sp ON sp.account_id = c.from_id
      WHERE c.to_id = ?1 AND c.dismissed = 0 AND c.created_at > ?2 AND sp.suspended = 0 AND ${NOT_BLOCKED("c.from_id", "?1")}
        AND c.from_id NOT IN (SELECT muted_id FROM mutes WHERE muter_id = ?1)
@@ -1846,8 +1867,85 @@ export async function checkinsIn(accountId: string, _b: Record<string, unknown>,
     gym: s(r.gym),
     focus: s(r.focus).split(",").filter(Boolean),
     at: n(r.at),
+    ...(r.replied ? { replied: s(r.replied) as CheckinReply } : {}),
   }));
   return ok({ checkins: list });
+}
+
+/** Each reply's push kind (push.ts), so the friend who checked in reads it in their own language. */
+const REPLY_PUSH = { omw: "checkinOmw", go: "checkinGo", next: "checkinNext" } as const satisfies Record<CheckinReply, string>;
+
+/**
+ * A one-tap answer to a friend's check-in (`id`, `reply` one of CHECKIN_REPLIES; no free text): the friend gets a push
+ * and an Activity line ("Sam: On my way"). Once per check-in, only between mutual friends, never from or to anyone
+ * under 18 (check-ins never reach them, and this checks again), and rate-limited.
+ */
+export async function checkinReply(accountId: string, b: Record<string, unknown>, now = Date.now()): Promise<Result> {
+  const mine = await joined(accountId);
+  if (isResult(mine)) return mine;
+  if (barred(mine)) return fail(403, "suspended");
+  const reply = CHECKIN_REPLIES.find((x) => x === b.reply);
+  if (!reply) return fail(400, "reply");
+  const [c] = await query("SELECT from_id, created_at FROM friend_checkins WHERE id = ? AND to_id = ?", [s(b.id), accountId]);
+  if (!c || n(c.created_at) <= now - CHECKIN_FOR) return fail(404, "noOne");
+  const them = s(c.from_id);
+  if (await isMinor(accountId, now)) return fail(403, "minor");
+  if ((await isMinor(them, now)) || !(await mutual(accountId, them))) return fail(403, "notFriends");
+  if (!(await limit(accountId, "checkinReply", now))) return fail(429, "slow");
+  const added = await run("INSERT OR IGNORE INTO checkin_replies (checkin_id, from_id, to_id, reply, created_at) VALUES (?, ?, ?, ?, ?)", [
+    s(b.id),
+    accountId,
+    them,
+    reply,
+    now,
+  ]);
+  if (!added) return fail(409, "replied");
+  await notify(them, accountId, REPLY_PUSH[reply]);
+  return ok({ replied: reply });
+}
+
+// --- Credit for a shared workout ---
+
+/** A routine id on the trainer's phone: what keeps the line to once a routine a day. */
+const ROUTINE_KEY_RE = /^[\w.:-]{1,80}$/;
+
+/**
+ * The lifter finished a workout made from a routine a friend (`handle`) gave them: the friend gets one Activity line,
+ * "<name> trained your workout", at most once per routine (`routine`, the id on the lifter's phone) a day. Mutual
+ * friends only, and nobody under 18 on either side, so a teen's name never goes out this way.
+ */
+export async function trainedGift(accountId: string, b: Record<string, unknown>, now = Date.now()): Promise<Result> {
+  const mine = await joined(accountId);
+  if (isResult(mine)) return mine;
+  if (n(mine.suspended)) return ok({ credited: false });
+  const routine = s(b.routine);
+  if (!ROUTINE_KEY_RE.test(routine)) return fail(400, "routine");
+  const p = await byHandle(s(b.handle));
+  const them = p ? s(p.account_id) : "";
+  if (!p || them === accountId || n(p.suspended) || !(await mutual(accountId, them))) return fail(403, "notFriends");
+  if ((await isMinor(accountId, now)) || (await isMinor(them, now))) return ok({ credited: false });
+  if (!(await limit(accountId, "credit", now))) return fail(429, "slow");
+  const added = await run("INSERT OR IGNORE INTO routine_credits (from_id, to_id, routine, day, created_at) VALUES (?, ?, ?, ?, ?)", [
+    accountId,
+    them,
+    routine,
+    Math.floor(now / day),
+    now,
+  ]);
+  return ok({ credited: added > 0 });
+}
+
+/** Who sent the lifter this routine code (the newest send), for the shared-routine preview's "From <name>". */
+export async function sentBy(accountId: string, b: Record<string, unknown>): Promise<Result> {
+  const mine = await joined(accountId);
+  if (isResult(mine)) return mine;
+  const [r] = await query(
+    `SELECT ${PEOPLE} FROM sent_workouts w JOIN social_profiles sp ON sp.account_id = w.from_id
+     WHERE w.to_id = ?1 AND w.code = ?2 AND sp.suspended = 0 AND ${NOT_BLOCKED("w.from_id", "?1")}
+     ORDER BY w.created_at DESC LIMIT 1`,
+    [accountId, s(b.code)],
+  );
+  return ok({ from: r ? toRow(r) : null });
 }
 
 /** Dismisses one check-in toast (`id`), or all of them. */
@@ -2471,6 +2569,9 @@ export const OPS: Record<string, Op> = {
   checkIn,
   checkins: checkinsIn,
   checkinDismiss: (a, b) => checkinDismiss(a, b),
+  checkinReply,
+  trainedGift,
+  sentBy: (a, b) => sentBy(a, b),
   invite,
   inviteInfo,
   acceptInvite,
@@ -2505,7 +2606,7 @@ export async function handle(accountId: string, body: unknown, now = Date.now())
   const b = body as Record<string, unknown>;
   const op = Object.prototype.hasOwnProperty.call(OPS, s(b.op)) ? OPS[s(b.op)] : undefined;
   if (!op) return fail(400, "Unknown op.");
-  return op(accountId, b, now);
+  return withDelight(() => op(accountId, b, now));
 }
 
 // --- Staff: the Reports queue on the admin panel ---

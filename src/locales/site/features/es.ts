@@ -447,7 +447,7 @@ export const es: FeaturesText = {
     },
     "check-in": {
       name: "Avisa desde el gimnasio",
-      body: "Un toque en Hoy avisa a los amigos que elijas de que estás en el gimnasio. Reciben una notificación y un aviso en la app hasta que lo cierren.",
+      body: "Un toque en Hoy avisa a los amigos que elijas de que estás en el gimnasio. Reciben una notificación y un aviso en la app hasta que lo cierren. Pueden responder con un toque (Voy para allá, ¡A por ello!, La próxima vez) y te llega.",
       note: "Para mayores de 18 años. Las notificaciones son para Android y iPhone; la app web muestra el aviso cuando está abierta.",
     },
     challenges: {

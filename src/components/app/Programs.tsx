@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { track } from "@/lib/analytics";
 import { useAccount } from "@/lib/auth";
 import { loadMine, shownHere, type CoachProgram } from "@/lib/coachPrograms";
+import { clearFlag, notePick } from "@/lib/delightPass";
 import { can } from "@/lib/entitlements";
 import { inSentence, list, t } from "@/lib/i18n";
 import { haptic } from "@/lib/juice";
@@ -62,6 +63,9 @@ export function Programs() {
     if (id && PROGRAM_BY_ID.get(id)?.tier === "pro" && !can("adaptiveSplits")) return go("pro", "splits");
     setProfile({ planSource: id ? pickProgram(id, { profile, gym, events, now: Date.now() }) : { kind: "adaptive" }, proPlan: undefined });
     track("feature", { name: "program", detail: id ?? "adaptive" });
+    // Today greets the program once (ProgramPicked in TodayDelight.tsx), so the pick isn't silent.
+    if (id) notePick(id);
+    else clearFlag("program");
     setOpen(null);
     go("today");
   };

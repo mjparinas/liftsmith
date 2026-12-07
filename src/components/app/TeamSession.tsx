@@ -9,9 +9,10 @@
 //
 // Full screen like the workout (no tab bar), so an athlete can't wander off into the coach's app, and the screen stays
 // on while it runs.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { track } from "@/lib/analytics";
+import { upFromLast } from "@/lib/friendsDelight";
 import { exerciseName } from "@/lib/game";
 import { t } from "@/lib/i18n";
 import { haptic, keepAwake, oops, sound } from "@/lib/juice";
@@ -38,6 +39,7 @@ import {
 import { fmtNum, fromKg, plainNum, toKg } from "@/lib/units";
 import { useVisible } from "@/lib/visibility";
 
+import { burst } from "./burst";
 import { Icon } from "./icons";
 import { go } from "./router";
 import { useTeams } from "./SchoolTeams";
@@ -200,7 +202,7 @@ function Running({ session }: { session: TeamSessionState }) {
   const [tab, setTab] = useState<"athletes" | "board">("athletes");
   const [who, setWho] = useState<string | null>(null);
   const [ending, setEnding] = useState(false);
-  const [undo, setUndo] = useState<{ id: string; name: string } | null>(null);
+  const [undo, setUndo] = useState<{ id: string; name: string; last?: LastSet } | null>(null);
   const waiting = useTeamSession((s) => s.waiting);
   useEffect(() => {
     if (!undo) return;
@@ -226,9 +228,21 @@ function Running({ session }: { session: TeamSessionState }) {
         </p>
       )}
       {undo && (
-        <div className="card flex items-center gap-3 p-3" role="status">
-          <Icon name="check" size={18} />
-          <span className="min-w-0 flex-1 truncate">{t("team.ses.logged", { name: undo.name })}</span>
+        <div
+          key={undo.id}
+          className={`card flex items-center gap-3 p-3 ${undo.last ? "card-tint animate-pop" : ""}`}
+          style={undo.last ? { ["--tint" as string]: "var(--color-mint)" } : undefined}
+          role="status"
+        >
+          <Icon name={undo.last ? "trophy" : "check"} size={18} className={undo.last ? "shrink-0 text-good" : "shrink-0"} />
+          {undo.last ? (
+            <span className="min-w-0 flex-1">
+              <span className="block truncate font-semibold">{t("dlf.team.finished", { name: undo.name })}</span>
+              {undo.last.up && <span className="block truncate text-sm text-muted">{t("dlf.team.up")}</span>}
+            </span>
+          ) : (
+            <span className="min-w-0 flex-1 truncate">{t("team.ses.logged", { name: undo.name })}</span>
+          )}
           <Button
             kind="ghost"
             className="!px-4 !py-2"
@@ -256,9 +270,9 @@ function Running({ session }: { session: TeamSessionState }) {
           session={session}
           athlete={athlete}
           onClose={() => setWho(null)}
-          onLogged={(id) => {
+          onLogged={(id, last) => {
             setWho(null);
-            setUndo({ id, name: athlete.name });
+            setUndo({ id, name: athlete.name, ...(last ? { last } : {}) });
           }}
         />
       )}
@@ -338,6 +352,14 @@ function Roster({ session, onPick }: { session: TeamSessionState; onPick: (id: s
 
 // --- One athlete logs a set ---
 
+/** An athlete's final set of the session: they finished, and whether they lifted more than last time. */
+type LastSet = { finished: boolean; up: boolean };
+
+const isFinished = (st: TeamSessionState, athlete: string) => {
+  const p = progressOf(st, athlete);
+  return p.total > 0 && p.done >= p.total;
+};
+
 function LogSheet({
   session,
   athlete,
@@ -347,7 +369,7 @@ function LogSheet({
   session: TeamSessionState;
   athlete: { id: string; name: string };
   onClose: () => void;
-  onLogged: (id: string) => void;
+  onLogged: (id: string, last?: LastSet) => void;
 }) {
   const unit = useApp((s) => s.profile.unit);
   const next = nextFor(session, athlete.id);
@@ -359,17 +381,28 @@ function LogSheet({
   const [weight, setWeight] = useState(() => (from ? plainNum(fromKg(from.weight, unit)) : ""));
   const [reps, setReps] = useState(() => String(item.reps));
   const timed = TIMED.has(item.exerciseId);
+  const logBox = useRef<HTMLDivElement>(null);
   // Every pre-filled weight says where it came from (Action over stats: every recommendation says why).
   const why = useMemo(() => (here ? t("team.ses.fromHere") : from ? t("team.ses.fromLast") : t("team.ses.fromNone")), [here, from]);
   const log = () => {
     const w = Number(weight || "0");
     const r = Number(reps || "0");
     if (!Number.isFinite(w) || !Number.isFinite(r) || r < 0) return oops();
+    const wasDone = isFinished(session, athlete.id);
     const id = logTeamSet(athlete.id, item.exerciseId, toKg(w, unit), Math.round(r), item.reps);
     if (!id) return oops();
-    haptic("tap");
-    sound.log();
-    onLogged(id);
+    const after = useTeamSession.getState().session;
+    // Their last set of the session: a bigger moment, and a yes or no on beating last time (never a weight, the room sees it).
+    const finished = !wasDone && !!after && isFinished(after, athlete.id);
+    if (finished) {
+      haptic("celebrate");
+      sound.done();
+      burst(logBox.current, { check: true, count: 22, reach: 110 });
+    } else {
+      haptic("tap");
+      sound.log();
+    }
+    onLogged(id, finished && after ? { finished, up: upFromLast(after, athlete.id) } : undefined);
   };
   return (
     <Sheet open onClose={onClose} title={athlete.name}>
@@ -421,9 +454,11 @@ function LogSheet({
         size="lg"
         className="mt-1"
       />
-      <Button className="mt-5 w-full !py-4 text-lg" onClick={log}>
-        {t("team.ses.log")}
-      </Button>
+      <div ref={logBox} className="mt-5">
+        <Button className="w-full !py-4 text-lg" onClick={log}>
+          {t("team.ses.log")}
+        </Button>
+      </div>
     </Sheet>
   );
 }

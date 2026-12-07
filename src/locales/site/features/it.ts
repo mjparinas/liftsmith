@@ -445,7 +445,7 @@ export const it: FeaturesText = {
     },
     "check-in": {
       name: "Check-in in palestra",
-      body: "Un tocco su Oggi avvisa gli amici che scegli che sei in palestra. Ricevono una notifica e un avviso nell'app finché non lo chiudono.",
+      body: "Un tocco su Oggi avvisa gli amici che scegli che sei in palestra. Ricevono una notifica e un avviso nell'app finché non lo chiudono. Possono rispondere con un tocco (Sto arrivando, Dacci dentro!, La prossima volta) e ti arriva.",
       note: "Dai 18 anni in su. Le notifiche sono su Android e iPhone; l'app web mostra l'avviso quando è aperta.",
     },
     challenges: {

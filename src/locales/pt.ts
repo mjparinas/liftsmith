@@ -40,6 +40,10 @@ import * as cycle from "./text/cycle";
 import * as dash from "./text/dash";
 import * as delight from "./text/delight";
 import * as demo from "./text/demo";
+import * as dlf from "./text/dlf";
+import * as dlp from "./text/dlp";
+import * as dls from "./text/dls";
+import * as dlt from "./text/dlt";
 import * as done from "./text/done";
 import * as dots from "./text/dots";
 import * as egg from "./text/egg";
@@ -243,6 +247,10 @@ export const pt: Partial<Record<MessageKey, Message>> = {
   ...map.pt,
   ...mom.pt,
   ...c30.pt,
+  ...dlf.pt,
+  ...dlp.pt,
+  ...dls.pt,
+  ...dlt.pt,
   ...month.pt,
   ...msg.pt,
   ...msgKind.pt,

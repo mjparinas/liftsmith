@@ -35,15 +35,23 @@ import {
 } from "@/lib/trainer";
 import { isVisible, onVisibility } from "@/lib/visibility";
 import { loadVoiceSend, openVoiceUrl, sendVoice, VOICE_MAX, voiceProblem, voiceRecorderType, voiceStamp } from "@/lib/voiceMessage";
+import type { MessageKey } from "@/locales/en";
 
 import { GifBubble, GifTray } from "./ChatGif";
 import { presenceText, StatusDot } from "./ChatStatus";
 import { Icon } from "./icons";
 import { go, goBack, historyDepth } from "./router";
 import { StickerArt } from "./StickerArt";
-import { Button, EmptyState, ScreenHeader } from "./ui";
+import { Button, Chip, EmptyState, ScreenHeader, Skeleton } from "./ui";
+import { useNewestBubble } from "./useNewestBubble";
 
 type TrayKind = "emoji" | "stickers" | "gifs";
+
+/** First-message starters for an empty thread, by who's reading: they fill the box, never send on their own. */
+const STARTERS = {
+  coach: ["dlf.chat.coachWeek", "dlf.chat.coachSore"],
+  client: ["dlf.chat.clientWeek", "dlf.chat.clientAsk"],
+} as const satisfies Record<string, readonly MessageKey[]>;
 
 /** How often an open thread asks for new messages: quickly while the other side is around, slowly otherwise. */
 export const FAST_MS = 5_000;
@@ -102,6 +110,7 @@ export function ChatThread({ id, mode = "screen" }: { id: string; mode?: ChatMod
   const [recording, setRecording] = useState(false);
   const [recSecs, setRecSecs] = useState(0);
   const [now, setNow] = useState(() => Date.now());
+  const [ready, setReady] = useState(false);
   const end = useRef<HTMLDivElement>(null);
   const rec = useRef<MediaRecorder | null>(null);
   const recChunks = useRef<Blob[]>([]);
@@ -163,6 +172,7 @@ export function ChatThread({ id, mode = "screen" }: { id: string; mode?: ChatMod
             return [...older, ...r.messages];
           });
           if (!fresh) return;
+          setReady(true);
           // Opening a thread doesn't ring for what was already waiting in it.
           chimeFor(
             [...r.messages].reverse().find((m) => m.from !== me),
@@ -179,6 +189,7 @@ export function ChatThread({ id, mode = "screen" }: { id: string; mode?: ChatMod
           if (stoppedSharing(msg)) setGone(true);
           setError(msg);
           setList((old) => old ?? []);
+          setReady(true);
         },
       ),
     [id, me, meta],
@@ -253,6 +264,7 @@ export function ChatThread({ id, mode = "screen" }: { id: string; mode?: ChatMod
 
   // The newest message in view whenever the list grows at the bottom, or the typing dots appear.
   const last = list?.[list.length - 1]?.id;
+  const newest = useNewestBubble(ready, last);
   useEffect(() => {
     // In a box, only the thread's own list scrolls, so the page stays where it is.
     if (inBox && box.current) box.current.scrollTop = box.current.scrollHeight;
@@ -496,31 +508,55 @@ export function ChatThread({ id, mode = "screen" }: { id: string; mode?: ChatMod
       >
         <ol className="space-y-2 pt-3" aria-live="polite" aria-label={inBox ? undefined : t("trn.chat")}>
           {list === null ? (
-            <li className="text-sm text-muted">{t("trn.loading")}</li>
+            <li className="space-y-2">
+              <span className="sr-only">{t("trn.loading")}</span>
+              <Skeleton className="h-12 w-3/5" />
+              <Skeleton className="ml-auto h-12 w-1/2" />
+              <Skeleton className="h-12 w-2/3" />
+            </li>
           ) : list.length === 0 ? (
             // Each side's empty thread speaks to them: a client is asked to tell their coach how training is going,
             // a coach to ask (Melvin, 2026-11-13: the old line read as if it were for the coach on both sides).
+            // A few starters fill the box (never send on their own), so the first message is a tap and an edit away.
             <li className="px-1 text-sm text-muted">
               {them === "coach" ? t("trn.chatEmptyClient", { name: who }) : t("trn.chatEmptyCoach", { name: who })}
+              {!gone && (
+                <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={t("dlf.chat.starters")}>
+                  {(them === "coach" ? STARTERS.client : STARTERS.coach).map((k) => (
+                    <Chip
+                      key={k}
+                      onClick={() => {
+                        setText(t(k));
+                        requestAnimationFrame(() => input.current?.focus());
+                      }}
+                    >
+                      {t(k)}
+                    </Chip>
+                  ))}
+                </div>
+              )}
             </li>
           ) : (
             list.map((m) => {
               const mine = m.from === me;
               const label = t("trn.chatLine", { who: mine ? t("trn.you") : who, date: stamp(m.at) });
+              // The newest only: a sticker, GIF or voice clip pops, words rise.
+              const pop = m.id === newest ? "animate-pop" : "";
+              const rise = m.id === newest && !m.voice && !m.gif && !m.sticker ? "animate-rise" : "";
               return (
-                <li key={m.id} className={`flex flex-col ${mine ? "items-end" : "items-start"}`}>
+                <li key={m.id} className={`flex flex-col ${mine ? "items-end" : "items-start"} ${rise}`}>
                   {m.voice ? (
-                    <div className="animate-pop" aria-label={label} role="group">
+                    <div className={pop} aria-label={label} role="group">
                       <VoiceBubble id={m.id} secs={m.voice.secs} mine={mine} />
                       <p className="mt-1 text-right text-xs text-muted">{stamp(m.at)}</p>
                     </div>
                   ) : m.gif ? (
-                    <div className="animate-pop" aria-label={label} role="group">
+                    <div className={pop} aria-label={label} role="group">
                       <GifBubble gif={m.gif} size={mode === "dock" ? 160 : 220} />
                       <p className="mt-1 text-right text-xs text-muted">{stamp(m.at)}</p>
                     </div>
                   ) : m.sticker ? (
-                    <div className="animate-pop" aria-label={label} role="group">
+                    <div className={pop} aria-label={label} role="group">
                       <StickerArt id={m.sticker} size={mode === "dock" ? 88 : 112} />
                       <p className="mt-1 text-right text-xs text-muted">{stamp(m.at)}</p>
                     </div>

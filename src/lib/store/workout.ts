@@ -20,6 +20,7 @@ import { bodyMode } from "../pregnancy";
 import { target } from "../progression";
 import { moveItem } from "../reorder";
 import { doLater, fitToTime } from "../replan";
+import { creditGiver } from "../routineGift";
 import { partDefaults } from "../routines";
 import { doneParts, enterPart, movePart, planParts, type LivePart, type LivePartKind } from "../sessions";
 import { implementsFor } from "../sides";
@@ -1173,6 +1174,8 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
       commit(evs);
       // One anonymous visit for the gym's owner insights, when it's a real gym and the lifter left it on (gymVisits.ts).
       noteVisit(visitFor(get(), a.sessionId, a.startedAt, at));
+      // A routine a friend gave tells them, once a day, that it was trained (routineGift.ts).
+      void creditGiver(get().events, a.sessionId, at);
       // Counts and length only: no weights, reps or heart rate leave the device.
       track("workout_finish", {
         sets: sets.length,

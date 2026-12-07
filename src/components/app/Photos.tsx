@@ -27,18 +27,17 @@ import {
 } from "@/lib/photos";
 import { shareCanvas } from "@/lib/shareImage";
 import { useApp } from "@/lib/store";
-import { parseBodyFat } from "@/lib/tdee";
 import { isTeen } from "@/lib/teen";
 import type { BodyweightEvent } from "@/lib/types";
-import { fmtNum, fromKg, plainNum, toKg } from "@/lib/units";
+import { fmtNum, fromKg } from "@/lib/units";
 import { useNow } from "@/lib/useNow";
 
-import { BodyFatField } from "./BodyFatField";
 import { Icon } from "./icons";
 import { Measurements } from "./Measurements";
 import { canUseCamera, PhotoCamera } from "./PhotoCamera";
 import { go } from "./router";
-import { BumpField, Button, Chip, EmptyState, ScreenHeader, Section } from "./ui";
+import { Button, Chip, EmptyState, ScreenHeader, Section } from "./ui";
+import { WeighInForm } from "./WeighIn";
 
 function useObjectUrl(blob: Blob | undefined): string | undefined {
   const url = useMemo(() => (blob ? URL.createObjectURL(blob) : undefined), [blob]);
@@ -47,12 +46,9 @@ function useObjectUrl(blob: Blob | undefined): string | undefined {
 }
 
 export function Photos() {
-  const { events, profile, logBodyweight } = useApp();
+  const { events, profile } = useApp();
   const unit = profile.unit;
   const weighIns = useMemo(() => events.filter((e): e is BodyweightEvent => e.type === "bodyweight").sort((a, b) => a.at - b.at), [events]);
-  const [value, setValue] = useState(plainNum(fromKg(profile.bodyweight, unit)));
-  const [fat, setFat] = useState("");
-  const [fatError, setFatError] = useState(false);
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [pose, setPose] = useState<Pose>("front");
   const [busy, setBusy] = useState(false);
@@ -73,16 +69,6 @@ export function Photos() {
       .then(setPhotos)
       .catch(() => setPhotos([]));
   useEffect(reload, []);
-
-  const save = () => {
-    const kg = toKg(Number(value.replace(",", ".")), unit);
-    const pct = parseBodyFat(fat);
-    setFatError(fat.trim() !== "" && pct === undefined);
-    if (!(kg > 20 && kg < 400) || (fat.trim() !== "" && pct === undefined)) return;
-    haptic("success");
-    logBodyweight(kg, pct);
-    setFat("");
-  };
 
   const onFile = async (f: File | undefined) => {
     if (!f) return;
@@ -128,23 +114,7 @@ export function Photos() {
 
       <Section title={t("photos.weight", { unit })}>
         <div className="card p-4">
-          <BumpField
-            label={t("photos.weightIn", { unit })}
-            value={value}
-            onChange={setValue}
-            step={unit === "lb" ? 0.2 : 0.1}
-            start={Number(value) || 70}
-            min={1}
-          />
-          <div className="mt-2 flex flex-wrap items-end gap-2">
-            <BodyFatField id="photos-bf" value={fat} onChange={setFat} />
-            <Button onClick={save}>{t("photos.log")}</Button>
-          </div>
-          {fatError && (
-            <p role="alert" className="mt-2 text-sm text-bad">
-              {t("body.fat.range")}
-            </p>
-          )}
+          <WeighInForm id="photos" />
           {weighIns.length > 1 && <WeightChart points={weighIns.map((w) => ({ at: w.at, v: fromKg(w.kg, unit) }))} />}
           {change !== null && (
             <p className="num mt-2 text-sm text-muted">
