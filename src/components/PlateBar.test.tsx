@@ -28,9 +28,7 @@ describe("PlateBar", () => {
     expect(screen.getByText("nearest you can load")).toBeInTheDocument();
   });
   it("writes the weight on both sleeves, including 5 lb and 2.5 lb", () => {
-    const { container } = render(
-      <PlateBar loading={{ total: 95, perSide: [10, 5, 2.5], exact: true }} bar={45} unit="lb" />,
-    );
+    const { container } = render(<PlateBar loading={{ total: 95, perSide: [10, 5, 2.5], exact: true }} bar={45} unit="lb" />);
     // Numbers on both sleeves for 10, 5 and 2.5.
     const labels = [...container.querySelectorAll("svg text")].map((n) => n.textContent);
     expect(labels.filter((t) => t === "10")).toHaveLength(2);

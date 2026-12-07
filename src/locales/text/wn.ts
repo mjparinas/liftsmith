@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.crossBodyCurl.title": "Cross-body hammer curl looks right",
+  "wn.c.crossBodyCurl.body":
+    "The how-to figure now curls one arm at a time across the body toward the opposite shoulder, instead of both arms curling straight up.",
   "wn.c.goalMoments.title": "Your wins get noticed",
   "wn.c.goalMoments.body":
     "The workout that meets your weekly goal says so, a kept Plan my week, 30-day challenge milestones and finished monthly and season challenges get their moment, and Done greets you by name.",
@@ -409,6 +412,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.crossBodyCurl.title": "El curl martillo cruzado se ve bien",
+  "wn.c.crossBodyCurl.body":
+    "La figura ahora flexiona un brazo cada vez cruzando el cuerpo hacia el hombro contrario, en lugar de subir los dos brazos en línea recta.",
   "wn.c.goalMoments.title": "Tus logros se notan",
   "wn.c.goalMoments.body":
     "El entrenamiento que cumple tu objetivo semanal lo dice, una semana planificada cumplida, los hitos del reto de 30 días y los retos mensuales y de temporada tienen su momento, y Hecho te saluda por tu nombre.",
@@ -824,6 +830,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.crossBodyCurl.title": "Le curl marteau croisé est correct",
+  "wn.c.crossBodyCurl.body":
+    "La figure courbe maintenant un bras à la fois en travers du corps vers l’épaule opposée, au lieu des deux bras qui montent tout droit.",
   "wn.c.goalMoments.title": "Vos réussites sont remarquées",
   "wn.c.goalMoments.body":
     "La séance qui atteint votre objectif hebdo le dit, une semaine planifiée tenue, les étapes du défi 30 jours et les défis du mois et de saison terminés ont leur moment, et Terminé vous salue par votre prénom.",
@@ -1243,6 +1252,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.crossBodyCurl.title": "Diagonale Hammercurls sehen richtig aus",
+  "wn.c.crossBodyCurl.body":
+    "Die Figur curl jetzt einen Arm nach dem anderen quer über den Körper zur gegenüberliegenden Schulter, statt beide Arme gerade hochzuziehen.",
   "wn.c.goalMoments.title": "Deine Erfolge werden bemerkt",
   "wn.c.goalMoments.body":
     "Das Training, das dein Wochenziel erreicht, sagt es dir, eine eingehaltene Wochenplanung, Meilensteine der 30-Tage-Challenge und abgeschlossene Monats- und Saison-Challenges bekommen ihren Moment, und Fertig begrüßt dich mit Namen.",
@@ -1656,6 +1668,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.crossBodyCurl.title": "Il curl a martello incrociato si vede bene",
+  "wn.c.crossBodyCurl.body":
+    "La figura ora flette un braccio alla volta portando il manubrio verso la spalla opposta, invece di alzare entrambi i bracci dritti.",
   "wn.c.goalMoments.title": "I tuoi successi si notano",
   "wn.c.goalMoments.body":
     "L'allenamento che raggiunge l'obiettivo settimanale lo dice, una settimana pianificata rispettata, le tappe della sfida di 30 giorni e le sfide mensili e di stagione completate hanno il loro momento, e Fatto ti saluta per nome.",
@@ -2070,6 +2085,8 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.crossBodyCurl.title": "クロスボディ・ハンマーカールが正しく動く",
+  "wn.c.crossBodyCurl.body": "ハウツーのフィギュアは、両腕をまっすぐ上げるのではなく、片腕ずつ反対の肩へ体を横切ってカールします。",
   "wn.c.goalMoments.title": "がんばりにちゃんと気づきます",
   "wn.c.goalMoments.body":
     "週の目標を達成したワークアウトはそう伝え、計画どおりの1週間、30日チャレンジの節目、月間・シーズンのチャレンジ達成にも見せ場があり、完了画面では名前で呼びかけます。",
@@ -2471,6 +2488,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.crossBodyCurl.title": "A rosca martelo cruzada ficou certa",
+  "wn.c.crossBodyCurl.body":
+    "A figura agora flexiona um braço de cada vez cruzando o corpo em direção ao ombro oposto, em vez de subir os dois braços em linha reta.",
   "wn.c.goalMoments.title": "Suas conquistas são notadas",
   "wn.c.goalMoments.body":
     "O treino que bate sua meta semanal avisa, uma semana planejada cumprida, os marcos do desafio de 30 dias e os desafios do mês e da temporada concluídos ganham seu momento, e Concluído te chama pelo nome.",
@@ -2879,6 +2899,8 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.crossBodyCurl.title": "크로스 바디 해머 컬이 맞게 보여요",
+  "wn.c.crossBodyCurl.body": "시연 피규어가 이제 양팔을 곧게 올리는 대신, 한 팔씩 몸을 가로질러 반대쪽 어깨 쪽으로 컬해요.",
   "wn.c.goalMoments.title": "당신의 성과를 알아봐요",
   "wn.c.goalMoments.body":
     "주간 목표를 채운 운동은 그렇다고 알려 주고, 계획대로 지킨 한 주, 30일 챌린지의 고비, 끝낸 월간·시즌 챌린지도 축하하며, 완료 화면은 이름으로 불러 줘요.",
@@ -2903,8 +2925,7 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.androidFeel.body":
     "시작 로고가 부드럽게 자리 잡고, Android 14 이상에서는 시트가 뒤로 제스처를 따라오며, 테마 변경은 부드럽게 전환돼요.",
   "wn.c.plateLabels.title": "양쪽 모두에 중량 표시",
-  "wn.c.plateLabels.body":
-    "운동 중 바벨 그래픽의 모든 원판에 왼쪽과 오른쪽 모두 숫자가 표시돼요 — 5 lb와 2.5 lb 원판 포함.",
+  "wn.c.plateLabels.body": "운동 중 바벨 그래픽의 모든 원판에 왼쪽과 오른쪽 모두 숫자가 표시돼요 — 5 lb와 2.5 lb 원판 포함.",
   "wn.c.lockScreenDone.title": "잠금 화면에 운동 완료",
   "wn.c.lockScreenDone.body":
     "끝내기 후 Android 알림과 iPhone 라이브 액티비티가 시간·세트·볼륨·새 최고기록과 함께 운동 완료를 몇 분 보여 준 뒤 스스로 사라집니다. 버리기는 여전히 바로 치웁니다.",
@@ -3267,6 +3288,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.crossBodyCurl.title": "Uginanie młotkowe przed tułowiem wygląda dobrze",
+  "wn.c.crossBodyCurl.body":
+    "Figurka ugina teraz jedną rękę na raz po skosie do przeciwnego barku, zamiast unosić obie ręce prosto w górę.",
   "wn.c.goalMoments.title": "Twoje sukcesy są zauważane",
   "wn.c.goalMoments.body":
     "Trening, który zamyka tygodniowy cel, mówi o tym, dotrzymany plan tygodnia, etapy wyzwania 30 dni i ukończone wyzwania miesiąca i sezonu mają swoją chwilę, a ekran Gotowe wita cię po imieniu.",
@@ -3673,6 +3697,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.crossBodyCurl.title": "Çapraz hammer curl doğru görünüyor",
+  "wn.c.crossBodyCurl.body":
+    "Nasıl yapılır figürü artık iki kolu dik kaldırmak yerine, bir kolu sırayla gövdeyi çaprazlayarak karşı omuza doğru kıvırıyor.",
   "wn.c.goalMoments.title": "Başarıların fark ediliyor",
   "wn.c.goalMoments.body":
     "Haftalık hedefini tamamlayan antrenman bunu söylüyor, tutulan hafta planı, 30 günlük meydan okumanın dönüm noktaları ve biten aylık ve sezon görevleri anını yaşıyor, Bitti ekranı da seni adınla karşılıyor.",
