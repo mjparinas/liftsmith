@@ -13,6 +13,7 @@ import { noteGiver } from "@/lib/routineGift";
 import { postRoutineCode } from "@/lib/social";
 import type { FeedPost, PostExercise, PostSet } from "@/lib/socialTypes";
 import { useApp } from "@/lib/store";
+import { isTeen } from "@/lib/teen";
 import type { Unit } from "@/lib/types";
 import { fmtNum, fromKg } from "@/lib/units";
 
@@ -113,7 +114,7 @@ function PostDetail({ post }: { post: FeedPost }) {
             onClick={() => {
               track("feature", { name: "social_save_workout" });
               // The preview says who it's from and the saved routine keeps them (routineGift.ts).
-              if (!post.mine) noteGiver(routine, { handle: post.handle, name: post.name });
+              if (!post.mine && !isTeen(profile)) noteGiver(routine, { handle: post.handle, name: post.name });
               go("routine", routine);
             }}
           >

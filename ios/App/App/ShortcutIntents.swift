@@ -7,7 +7,7 @@ import Foundation
 /// Each intent opens the app and hands its action to src/lib/shortcuts.ts through WorkoutSessionPlugin.
 
 // The intents themselves and ShortcutInbox live in ../Shared/WorkoutIntents.swift, which the widget extension
-// also compiles so its Control Center control can run StartWorkoutIntent.
+// also compiles so its Control Center control can run StartWorkoutControlIntent (and StartWorkoutIntent).
 
 @available(iOS 16.0, *)
 struct LiftsmithShortcuts: AppShortcutsProvider {

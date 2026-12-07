@@ -2,7 +2,7 @@ import AppIntents
 import Foundation
 
 // Shared by the app and the widget extension (LiftsmithWidgets). In the app they back Siri and the App Shortcuts
-// (ShortcutIntents.swift); in the extension, the iOS 18 Control Center control runs StartWorkoutIntent, which opens
+// (ShortcutIntents.swift); in the extension, the iOS 18 Control Center control runs StartWorkoutControlIntent, which opens
 // the app (openAppWhenRun), so perform() always runs in the app process.
 
 /// Carries a shortcut action to the web app. `pending` holds it when the app was cold-started and the plugin
@@ -35,6 +35,45 @@ struct StartWorkoutIntent: AppIntent {
     func perform() async throws -> some IntentResult {
         ShortcutInbox.send("start")
         return .result()
+    }
+}
+
+/// The Control Center control's start (StartWorkoutControl.swift). On a finished day it only opens the app, which lands
+/// on Today with the done state, and never starts another workout: the same as the Android Quick Settings tile
+/// (WorkoutTileService.onClick). Otherwise it does what StartWorkoutIntent does. Siri, Shortcuts and the Action button
+/// keep StartWorkoutIntent, which still starts, as Android's launcher shortcuts do.
+@available(iOS 16.0, *)
+struct StartWorkoutControlIntent: AppIntent {
+    static let title: LocalizedStringResource = "Start workout"
+    static let description: IntentDescription? = IntentDescription("Opens Liftsmith and starts today's workout, or opens Today once it's done.")
+    static let openAppWhenRun = true
+    static let isDiscoverable = false
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        if !TodayDone.isDone() { ShortcutInbox.send("start") }
+        return .result()
+    }
+}
+
+/// Whether today's workout is done, read from the home-screen widget's snapshot in the App Group (src/lib/widget.ts
+/// `kind` "done" and `day`). A missing snapshot, another day or an older app means not done, so the start goes ahead.
+enum TodayDone {
+    private struct Snapshot: Decodable {
+        let v: Int
+        let day: String
+        let kind: String
+    }
+
+    static func isDone(now: Date = Date()) -> Bool {
+        guard let json = UserDefaults(suiteName: "group.com.getliftsmith.app")?.string(forKey: "widget"),
+              let data = json.data(using: .utf8),
+              let s = try? JSONDecoder().decode(Snapshot.self, from: data), s.v == 1, s.kind == "done" else { return false }
+        // The same local day as dayKey in src/lib/random.ts: year, month and day with no padding, in the Gregorian calendar.
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .current
+        let c = calendar.dateComponents([.year, .month, .day], from: now)
+        return s.day == "\(c.year ?? 0)-\(c.month ?? 0)-\(c.day ?? 0)"
     }
 }
 

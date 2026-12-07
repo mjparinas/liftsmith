@@ -1428,7 +1428,8 @@ function Activity({ onPeople, onBoard }: { onPeople: () => void; onBoard: () => 
                     : i.kind === "challenge"
                       ? onBoard()
                       : i.kind === "sent" && i.code
-                        ? (noteGiver(i.code, { handle: i.handle, name: i.name }), go("routine", i.code))
+                        ? (isTeen(useApp.getState().profile) || noteGiver(i.code, { handle: i.handle, name: i.name }),
+                          go("routine", i.code))
                         : go("person", i.handle)
                 }
                 className="press flex min-h-11 min-w-0 flex-1 items-center gap-3 px-4 py-3 text-left"

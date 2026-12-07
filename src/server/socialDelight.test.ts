@@ -100,6 +100,17 @@ describe("check-in replies", () => {
     expect((await call("acc-b", "checkinReply", { id: d!.id, reply: "go" })).body).toMatchObject({ error: "minor" });
   });
 
+  it("never reaches a teen: no check-ins in their list, and no reply from a teen", async () => {
+    await call("acc-a", "checkIn", { handles: ["blair"] });
+    const c = await checkinFor("acc-b");
+    expect(c).toBeTruthy();
+    // A check-in sent before the lifter's age was known stays off their list once it is.
+    await born("acc-b", new Date(NOW).getFullYear() - 16);
+    expect((await call("acc-b", "checkins", {}, NOW + 1)).body).toEqual({ checkins: [] });
+    expect((await call("acc-b", "checkinReply", { id: c!.id, reply: "go" })).body).toMatchObject({ error: "minor" });
+    expect(await query("SELECT * FROM checkin_replies")).toEqual([]);
+  });
+
   it("is rate-limited through the database and goes with the account", async () => {
     for (let i = 0; i < 31; i++)
       await run(
@@ -135,6 +146,18 @@ describe("credit for a shared workout", () => {
     expect((await call("acc-a", "send", { handle: "blair", code })).code).toBe(200);
     expect((await call("acc-b", "sentBy", { code })).body).toMatchObject({ from: { handle: "alex" } });
     expect((await call("acc-c", "sentBy", { code })).body).toMatchObject({ from: null });
+  });
+
+  it("never tells a teen who gave them a routine", async () => {
+    await call("acc-a", "send", { handle: "blair", code });
+    await born("acc-b", new Date(NOW).getFullYear() - 16);
+    expect((await call("acc-b", "sentBy", { code })).body).toEqual({ from: null });
+  });
+
+  it("gives no credit when the giver is under 18", async () => {
+    await born("acc-a", new Date(NOW).getFullYear() - 16);
+    expect((await call("acc-b", "trainedGift", { handle: "alex", routine: "r-1" })).body).toMatchObject({ credited: false });
+    expect(await trained("acc-a")).toEqual([]);
   });
 
   it("gives the giver one Activity line per routine a day", async () => {

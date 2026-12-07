@@ -1852,6 +1852,8 @@ export async function checkIn(accountId: string, b: Record<string, unknown>, now
 export async function checkinsIn(accountId: string, _b: Record<string, unknown>, now = Date.now()): Promise<Result> {
   const mine = await joined(accountId);
   if (isResult(mine)) return mine;
+  // Check-ins never reach someone under 18, even one sent before their age was known (checkIn skips minors both ways).
+  if (await isMinor(accountId, now)) return ok({ checkins: [] });
   const rows = await query(
     `SELECT c.id AS id, c.gym AS gym, c.focus AS focus, c.created_at AS at, sp.handle AS handle, sp.name AS name, sp.avatar AS avatar,
        (SELECT r.reply FROM checkin_replies r WHERE r.checkin_id = c.id) AS replied
@@ -1935,10 +1937,14 @@ export async function trainedGift(accountId: string, b: Record<string, unknown>,
   return ok({ credited: added > 0 });
 }
 
-/** Who sent the lifter this routine code (the newest send), for the shared-routine preview's "From <name>". */
-export async function sentBy(accountId: string, b: Record<string, unknown>): Promise<Result> {
+/**
+ * Who sent the lifter this routine code (the newest send), for the shared-routine preview's "From <name>". Never to
+ * someone under 18: the giver's name doesn't reach a teen (friends.md "Credit for a shared workout").
+ */
+export async function sentBy(accountId: string, b: Record<string, unknown>, now = Date.now()): Promise<Result> {
   const mine = await joined(accountId);
   if (isResult(mine)) return mine;
+  if (await isMinor(accountId, now)) return ok({ from: null });
   const [r] = await query(
     `SELECT ${PEOPLE} FROM sent_workouts w JOIN social_profiles sp ON sp.account_id = w.from_id
      WHERE w.to_id = ?1 AND w.code = ?2 AND sp.suspended = 0 AND ${NOT_BLOCKED("w.from_id", "?1")}
