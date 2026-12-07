@@ -2,8 +2,9 @@ import AppIntents
 import SwiftUI
 import WidgetKit
 
-/// iOS 18 Control Center (and Lock Screen / Action button) control that starts today's workout. StartWorkoutIntent
-/// opens the app, so it runs there. Android counterpart: the Quick Settings tile (WorkoutTileService.java).
+/// iOS 18 Control Center (and Lock Screen / Action button) control that starts today's workout. StartWorkoutControlIntent
+/// opens the app, so it runs there; on a finished day it only opens the app (2026-12-07). Android counterpart: the Quick
+/// Settings tile (WorkoutTileService.java).
 ///
 /// Its subtitle is today's call from the home-screen widget's snapshot in the App Group (src/lib/widget.ts `tile`):
 /// "Push · 45 min", "Rest day", "In progress" or "Done today" (2026-12-07). Without a snapshot for today (an older app,
@@ -12,7 +13,7 @@ import WidgetKit
 struct StartWorkoutControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(kind: "com.getliftsmith.app.start", provider: TodayLine()) { line in
-            ControlWidgetButton(action: StartWorkoutIntent()) {
+            ControlWidgetButton(action: StartWorkoutControlIntent()) {
                 Label {
                     Text("Start workout")
                     if !line.isEmpty { Text(verbatim: line) }

@@ -247,6 +247,13 @@ export const WEEKLY: WeeklyEmail[] = [
   // New, 2026-12-05: richer lock-screen live workout (Workout done, in-place Log set, segmented progress)
   // (docs/decisions/workout-screen.md). No picture: needs a phone lock screen / Live Activity capture.
   L("lock-screen-live", "free", "settings/workout", { fresh: "2026-12-08", shot: false }),
+  // New, 2026-12-07: "Done for today" on the home-screen widgets, the Quick Settings tile, the iOS control and the watch
+  // faces (docs/decisions/delightful-extras.md). No picture: the widgets are native, and the demo lifter's day never ends
+  // with a finished workout the screenshot can show.
+  L("done-today-widget", "free", "today", { fresh: "2026-12-07", shot: false }),
+  // New, 2026-12-07: one-tap replies to a friend's gym check-in, pushed and in Activity (docs/decisions/friends.md). No
+  // picture: a check-in only exists between two signed-in friends.
+  L("checkin-replies", "free", "friends", { fresh: "2026-12-07", shot: false }),
 ];
 
 /** Pro's prices, as the emails say them (docs/decisions/money.md). */

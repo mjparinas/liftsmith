@@ -1322,6 +1322,29 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Dein Assistent kann dir auch eine Coach-Notiz oder eine Deload-Woche genauer erklären, mit deinen eigenen Zahlen.",
   },
+  "done-today-widget": {
+    title: "Heute fertig, auf deinen Widgets",
+    intro:
+      "Heute trainiert und fertig? Die Widgets auf dem Startbildschirm bieten nicht noch einmal dasselbe Training an, sondern zeigen Fertig für heute und wann es weitergeht.",
+    points: [
+      "Das Widget zeigt Fertig für heute, mit dem nächsten Trainingstag und den Muskeln, die bis dahin durch deine heutigen Übungen wieder bereit sind.",
+      "Sein Button öffnet die App bei dem, was als Nächstes kommt.",
+      "Die Schnelleinstellung zeigt Heute fertig, und auch das iPhone-Steuerelement und die Uhr-Zifferblätter zeigen Fertig.",
+      "Es gilt dieselbe Regel wie die Fertig-Karte auf Heute, also stimmen Widgets und App immer überein.",
+    ],
+    dyk: "Tippe bei Heute auf Noch mal trainieren, dann bietet das Widget den Plan wieder an.",
+  },
+  "checkin-replies": {
+    title: "Auf den Check-in eines Freundes im Studio mit einem Tipp antworten",
+    intro: "Wenn du 18 oder älter bist und ein Freund im Studio einchecken, antworte per Tipp in der App. Er erfährt es sofort.",
+    points: [
+      "Sein Check-in erscheint oben in der App mit drei Antworten: Bin unterwegs, Hau rein! oder Nächstes Mal.",
+      "Die Antworten sind feste Sätze, du musst nichts tippen.",
+      "Dein Freund bekommt es als Push und als Zeile in seiner Aktivität.",
+      "Nach deiner Antwort zeigt der Hinweis, welche du geschickt hast, bis du ihn mit dem ✕ schließt.",
+    ],
+    dyk: "Check-ins gehen nie an Personen unter 18 und kommen nie von ihnen.",
+  },
   "lock-screen-live": {
     title: "Dein Training bleibt auf dem Sperrbildschirm",
     intro:
