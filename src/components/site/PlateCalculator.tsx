@@ -32,6 +32,7 @@ export const PLATE_EN: PlateUi = {
   justBar: "nothing, just the bar",
   closestOne: "Closest you can make: {below}. Going lighter is the safer miss.",
   closestTwo: "Closest you can make: {below} or {above}. Going lighter is the safer miss.",
+  clean: "Clean load: these plates make exactly {want}.",
 };
 
 export function PlateCalculator({ t = PLATE_EN }: { t?: PlateUi }) {
@@ -112,11 +113,14 @@ export function PlateCalculator({ t = PLATE_EN }: { t?: PlateUi }) {
           {fmtNum(loading.total)} <span className="text-2xl text-muted">{unit}</span>
         </p>
         <div className="mt-4">
-          <PlateBar loading={loading} bar={bar} unit={unit} />
+          <PlateBar loading={loading} bar={bar} unit={unit} slide />
         </div>
         <p className="mt-4 font-semibold">
           {fill(t.eachSide, { plates: loading.perSide.length ? loading.perSide.map((w) => fmtNum(w)).join(" + ") : t.justBar })}
         </p>
+        {loading.exact && loading.perSide.length > 0 && (
+          <p className="mt-2 text-sm text-good">{fill(t.clean, { want: `${fmtNum(loading.total)} ${unit}` })}</p>
+        )}
         {!loading.exact && (
           <p className="mt-2 text-sm text-muted">
             {near.above != null

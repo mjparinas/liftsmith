@@ -37,6 +37,7 @@ export const fr: FeaturesText = {
     clearFilter: "Effacer le filtre",
     showingCount: "{shown} sur {total}",
     noMatches: "Aucune fonctionnalité ne correspond à ce filtre.",
+    suggestIt: "Proposez-la à la communauté",
     jumpTable: "Compatibilité",
     screenAlt: "Écran {title} dans {name}",
     heroShotAlt: "Écrans de séance, d’aujourd’hui et de récupération musculaire 3D dans {name}",
@@ -255,7 +256,7 @@ export const fr: FeaturesText = {
     },
     "forge-score": {
       name: "Forge Score",
-      body: "Un chiffre de force relative à partir de vos max estimés (50 est typique pour votre taille), une ligne Faites monter pour le mouvement en retard, et une carte à partager.",
+      body: "Un chiffre de force relative à partir de vos max estimés (50 est typique pour votre taille). Squat, développé couché, soulevé de terre et développé militaire utilisent le sportif Liftsmith du milieu dans votre sexe et votre groupe de poids quand assez de personnes y sont. Une ligne Faites monter nomme le mouvement en retard, et vous pouvez partager le chiffre.",
     },
 
     "calendar-history": {

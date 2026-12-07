@@ -39,6 +39,7 @@ export const en: FeaturesText = {
     clearFilter: "Clear filter",
     showingCount: "{shown} of {total}",
     noMatches: "No features match that filter.",
+    suggestIt: "Suggest it in the community",
     jumpTable: "What it works with",
     screenAlt: "{title} screen in {name}",
     heroShotAlt: "{name} workout, today and 3D muscle recovery screens",

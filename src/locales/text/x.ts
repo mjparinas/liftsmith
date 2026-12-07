@@ -45,6 +45,10 @@ export const en = {
     "Your current estimated maxes (from the last 6 months) against a typical intermediate lifter of your body weight. 50 is typical.",
   "x.scoreBodyAge":
     "Your current estimated maxes (from the last 6 months) against a typical intermediate lifter of your body weight, adjusted for your age. 50 is typical.",
+  "x.scoreBodyLive":
+    "Squat, bench, deadlift and overhead press use the middle Liftsmith lifter in your sex and weight group when enough people are in it. Every other lift uses a typical intermediate of your body weight. 50 is that mark.",
+  "x.scoreBodyLiveAge":
+    "Squat, bench, deadlift and overhead press use the middle Liftsmith lifter in your sex and weight group when enough people are in it, adjusted for your age. Every other lift uses a typical intermediate of your body weight. 50 is that mark.",
   "x.focus": "Bring up {name}",
   "x.focusBody": "{gap} points behind your Forge Score · opens this lift",
   "x.focusBodyLow": "Your lowest scored lift · opens this lift",
@@ -59,6 +63,8 @@ export const en = {
   "x.stronger": "Stronger than",
   "x.twinsNote":
     "An estimate from typical strength standards, not from other users. Real rankings against lifters like you come with accounts.",
+  "x.twinsNoteLive":
+    "Squat, bench, deadlift and overhead press are measured against the middle Liftsmith lifter in your sex and weight group. The percentage is an estimate around that middle, not a live rank. Other lifts, and a group we don't have yet, stay on typical standards.",
 } as const;
 
 type Key = keyof typeof en;
@@ -105,6 +111,10 @@ export const es: Partial<Record<Key, Message>> = {
     "Tus máximos estimados actuales (de los últimos 6 meses) frente a un atleta intermedio típico de tu peso corporal. 50 es lo típico.",
   "x.scoreBodyAge":
     "Tus máximos estimados actuales (de los últimos 6 meses) frente a un atleta intermedio típico de tu peso corporal, ajustados a tu edad. 50 es lo típico.",
+  "x.scoreBodyLive":
+    "Sentadilla, press de banca, peso muerto y press militar usan al deportista de Liftsmith del medio en tu sexo y grupo de peso cuando hay suficientes personas. El resto de ejercicios usa un intermedio típico de tu peso. 50 es esa marca.",
+  "x.scoreBodyLiveAge":
+    "Sentadilla, press de banca, peso muerto y press militar usan al deportista de Liftsmith del medio en tu sexo y grupo de peso cuando hay suficientes personas, ajustado a tu edad. El resto de ejercicios usa un intermedio típico de tu peso. 50 es esa marca.",
   "x.focus": "Sube {name}",
   "x.focusBody": "{gap} puntos por debajo de tu Forge Score · abre este ejercicio",
   "x.focusBodyLow": "Tu levantamiento con peor puntuación · abre este ejercicio",
@@ -119,6 +129,8 @@ export const es: Partial<Record<Key, Message>> = {
   "x.stronger": "Más fuerte que",
   "x.twinsNote":
     "Una estimación a partir de estándares de fuerza típicos, no de otros usuarios. Las clasificaciones reales frente a atletas como tú llegarán con las cuentas.",
+  "x.twinsNoteLive":
+    "Sentadilla, press de banca, peso muerto y press militar se miden contra el deportista de Liftsmith del medio en tu sexo y grupo de peso. El porcentaje es una estimación alrededor de ese medio, no un puesto en vivo. Los demás ejercicios, y un grupo que aún no tenemos, siguen en estándares típicos.",
 };
 
 export const fr: Partial<Record<Key, Message>> = {
@@ -163,6 +175,10 @@ export const fr: Partial<Record<Key, Message>> = {
     "Vos max estimés actuels (sur les 6 derniers mois) comparés à un sportif intermédiaire typique de votre poids. 50 est la moyenne.",
   "x.scoreBodyAge":
     "Vos max estimés actuels (sur les 6 derniers mois) comparés à un sportif intermédiaire typique de votre poids, ajustés à votre âge. 50 est la moyenne.",
+  "x.scoreBodyLive":
+    "Squat, développé couché, soulevé de terre et développé militaire utilisent le sportif Liftsmith du milieu dans votre sexe et votre groupe de poids quand assez de personnes y sont. Les autres mouvements utilisent un intermédiaire typique de votre poids. 50 est cette marque.",
+  "x.scoreBodyLiveAge":
+    "Squat, développé couché, soulevé de terre et développé militaire utilisent le sportif Liftsmith du milieu dans votre sexe et votre groupe de poids quand assez de personnes y sont, ajustés à votre âge. Les autres mouvements utilisent un intermédiaire typique de votre poids. 50 est cette marque.",
   "x.focus": "Faites monter {name}",
   "x.focusBody": "{gap} points sous votre Forge Score · ouvre ce mouvement",
   "x.focusBodyLow": "Votre mouvement le moins bien noté · ouvre ce mouvement",
@@ -177,6 +193,8 @@ export const fr: Partial<Record<Key, Message>> = {
   "x.stronger": "Plus fort que",
   "x.twinsNote":
     "Une estimation tirée de standards de force typiques, pas d’autres utilisateurs. Les vrais classements face à des sportifs comme vous arriveront avec les comptes.",
+  "x.twinsNoteLive":
+    "Squat, développé couché, soulevé de terre et développé militaire sont mesurés contre le sportif Liftsmith du milieu dans votre sexe et votre groupe de poids. Le pourcentage est une estimation autour de ce milieu, pas un rang en direct. Les autres mouvements, et un groupe que nous n’avons pas encore, restent sur des standards typiques.",
 };
 
 export const de: Partial<Record<Key, Message>> = {
@@ -221,6 +239,10 @@ export const de: Partial<Record<Key, Message>> = {
     "Deine aktuellen geschätzten Maxima (aus den letzten 6 Monaten) im Vergleich zu einem typischen Lifter der Mittelstufe mit deinem Körpergewicht. 50 ist typisch.",
   "x.scoreBodyAge":
     "Deine aktuellen geschätzten Maxima (aus den letzten 6 Monaten) im Vergleich zu einem typischen Lifter der Mittelstufe mit deinem Körpergewicht, an dein Alter angepasst. 50 ist typisch.",
+  "x.scoreBodyLive":
+    "Kniebeuge, Bankdrücken, Kreuzheben und Schulterdrücken nutzen den mittleren Liftsmith-Lifter in deiner Geschlechts- und Gewichtsgruppe, sobald genug Leute drin sind. Jede andere Übung nutzt einen typischen Intermediate mit deinem Körpergewicht. 50 ist diese Marke.",
+  "x.scoreBodyLiveAge":
+    "Kniebeuge, Bankdrücken, Kreuzheben und Schulterdrücken nutzen den mittleren Liftsmith-Lifter in deiner Geschlechts- und Gewichtsgruppe, sobald genug Leute drin sind, an dein Alter angepasst. Jede andere Übung nutzt einen typischen Intermediate mit deinem Körpergewicht. 50 ist diese Marke.",
   "x.focus": "{name} nachziehen",
   "x.focusBody": "{gap} Punkte hinter deinem Forge Score · öffnet diese Übung",
   "x.focusBodyLow": "Deine schwächste bewertete Übung · öffnet diese Übung",
@@ -235,6 +257,8 @@ export const de: Partial<Record<Key, Message>> = {
   "x.stronger": "Stärker als",
   "x.twinsNote":
     "Eine Schätzung aus typischen Kraftstandards, nicht aus anderen Nutzern. Echte Ranglisten gegen Lifter wie dich kommen mit Konten.",
+  "x.twinsNoteLive":
+    "Kniebeuge, Bankdrücken, Kreuzheben und Schulterdrücken werden am mittleren Liftsmith-Lifter in deiner Geschlechts- und Gewichtsgruppe gemessen. Der Prozentsatz ist eine Schätzung um diese Mitte, keine Live-Rangliste. Andere Übungen und eine Gruppe, die wir noch nicht haben, bleiben bei typischen Standards.",
 };
 
 export const it: Partial<Record<Key, Message>> = {
@@ -279,6 +303,10 @@ export const it: Partial<Record<Key, Message>> = {
     "I tuoi massimali stimati attuali (degli ultimi 6 mesi) rispetto a un atleta intermedio tipico del tuo peso corporeo. 50 è la norma.",
   "x.scoreBodyAge":
     "I tuoi massimali stimati attuali (degli ultimi 6 mesi) rispetto a un atleta intermedio tipico del tuo peso corporeo, corretti per l’età. 50 è la norma.",
+  "x.scoreBodyLive":
+    "Squat, panca, stacco e lento usano l’atleta Liftsmith di mezzo nel tuo sesso e gruppo di peso quando ci sono abbastanza persone. Gli altri esercizi usano un intermedio tipico del tuo peso. 50 è quel segno.",
+  "x.scoreBodyLiveAge":
+    "Squat, panca, stacco e lento usano l’atleta Liftsmith di mezzo nel tuo sesso e gruppo di peso quando ci sono abbastanza persone, corretti per l’età. Gli altri esercizi usano un intermedio tipico del tuo peso. 50 è quel segno.",
   "x.focus": "Alza {name}",
   "x.focusBody": "{gap} punti sotto il tuo Forge Score · apre questo esercizio",
   "x.focusBodyLow": "Il tuo esercizio con il punteggio più basso · apre questo esercizio",
@@ -293,6 +321,8 @@ export const it: Partial<Record<Key, Message>> = {
   "x.stronger": "Più forte del",
   "x.twinsNote":
     "Una stima basata su standard di forza tipici, non su altri utenti. Le classifiche reali con atleti come te arriveranno con gli account.",
+  "x.twinsNoteLive":
+    "Squat, panca, stacco e lento sono misurati contro l’atleta Liftsmith di mezzo nel tuo sesso e gruppo di peso. La percentuale è una stima intorno a quel mezzo, non una classifica dal vivo. Gli altri esercizi, e un gruppo che non abbiamo ancora, restano sugli standard tipici.",
 };
 
 export const ja: Partial<Record<Key, Message>> = {
@@ -335,6 +365,10 @@ export const ja: Partial<Record<Key, Message>> = {
   "x.score": "Forge Score",
   "x.scoreBody": "現在の推定最大重量（直近6か月）を、同じ体重の標準的な中級者と比べた値です。50が平均です。",
   "x.scoreBodyAge": "現在の推定最大重量（直近6か月）を、同じ体重の標準的な中級者と比べ、年齢で補正した値です。50が平均です。",
+  "x.scoreBodyLive":
+    "スクワット、ベンチプレス、デッドリフト、オーバーヘッドプレスは、同じ性別・体重グループに十分な人数がいるとき、その真ん中の Liftsmith 利用者と比べます。それ以外の種目は同じ体重の標準的な中級者です。50 がその目安です。",
+  "x.scoreBodyLiveAge":
+    "スクワット、ベンチプレス、デッドリフト、オーバーヘッドプレスは、同じ性別・体重グループに十分な人数がいるとき、その真ん中の Liftsmith 利用者と比べ、年齢で補正します。それ以外の種目は同じ体重の標準的な中級者です。50 がその目安です。",
   "x.focus": "{name}を上げる",
   "x.focusBody": "Forge Scoreより{gap}ポイント低い · この種目を開く",
   "x.focusBodyLow": "いちばん低いスコアの種目 · この種目を開く",
@@ -349,6 +383,8 @@ export const ja: Partial<Record<Key, Message>> = {
   "x.stronger": "上回っている割合",
   "x.twinsNote":
     "一般的な筋力基準からの推定で、他のユーザーのデータではありません。あなたに近い人との実際のランキングはアカウント機能と一緒に追加予定です。",
+  "x.twinsNoteLive":
+    "スクワット、ベンチプレス、デッドリフト、オーバーヘッドプレスは、同じ性別・体重グループの真ん中の Liftsmith 利用者と比べます。割合はその真ん中を中心にした推定で、リアルタイムの順位ではありません。それ以外の種目と、まだ人数が足りないグループは従来の基準のままです。",
 };
 
 export const pt: Partial<Record<Key, Message>> = {
@@ -396,6 +432,10 @@ export const pt: Partial<Record<Key, Message>> = {
     "Suas cargas máximas estimadas atuais (dos últimos 6 meses) comparadas com um praticante intermediário típico do seu peso corporal. 50 é o típico.",
   "x.scoreBodyAge":
     "Suas cargas máximas estimadas atuais (dos últimos 6 meses) comparadas com um praticante intermediário típico do seu peso corporal, ajustado pela sua idade. 50 é o típico.",
+  "x.scoreBodyLive":
+    "Agachamento, supino, levantamento terra e desenvolvimento usam o praticante do meio da Liftsmith no teu sexo e grupo de peso quando há pessoas suficientes. Os outros exercícios usam um intermédio típico do teu peso. 50 é essa marca.",
+  "x.scoreBodyLiveAge":
+    "Agachamento, supino, levantamento terra e desenvolvimento usam o praticante do meio da Liftsmith no teu sexo e grupo de peso quando há pessoas suficientes, ajustado pela tua idade. Os outros exercícios usam um intermédio típico do teu peso. 50 é essa marca.",
   "x.focus": "Melhora {name}",
   "x.focusBody": "{gap} pontos abaixo do teu Forge Score · abre este exercício",
   "x.focusBodyLow": "O teu exercício com pior pontuação · abre este exercício",
@@ -410,6 +450,8 @@ export const pt: Partial<Record<Key, Message>> = {
   "x.stronger": "Mais forte que",
   "x.twinsNote":
     "Uma estimativa a partir de padrões de força típicos, não de outros usuários. Rankings reais contra praticantes como você vêm com uma conta.",
+  "x.twinsNoteLive":
+    "Agachamento, supino, levantamento terra e desenvolvimento medem-se contra o praticante do meio da Liftsmith no teu sexo e grupo de peso. A percentagem é uma estimativa à volta desse meio, não um lugar ao vivo. Os outros exercícios, e um grupo que ainda não temos, ficam nos padrões típicos.",
 };
 
 export const ko: Partial<Record<Key, Message>> = {
@@ -454,6 +496,10 @@ export const ko: Partial<Record<Key, Message>> = {
   "x.score": "Forge Score",
   "x.scoreBody": "현재 추정 최대치(최근 6개월)를 같은 체중의 일반적인 중급자와 비교해요. 50이 평균이에요.",
   "x.scoreBodyAge": "현재 추정 최대치(최근 6개월)를 같은 체중의 일반적인 중급자와 나이를 보정해 비교해요. 50이 평균이에요.",
+  "x.scoreBodyLive":
+    "스쿼트, 벤치프레스, 데드리프트, 오버헤드 프레스는 같은 성별·체중 그룹에 사람이 충분하면 그 중간인 Liftsmith 사용자를 기준으로 해요. 다른 운동은 같은 체중의 일반적인 중급자예요. 50이 그 기준이에요.",
+  "x.scoreBodyLiveAge":
+    "스쿼트, 벤치프레스, 데드리프트, 오버헤드 프레스는 같은 성별·체중 그룹에 사람이 충분하면 그 중간인 Liftsmith 사용자를 기준으로 하고, 나이를 보정해요. 다른 운동은 같은 체중의 일반적인 중급자예요. 50이 그 기준이에요.",
   "x.focus": "{name} 끌어올리기",
   "x.focusBody": "Forge Score보다 {gap}점 낮음 · 이 운동 열기",
   "x.focusBodyLow": "점수가 가장 낮은 운동 · 이 운동 열기",
@@ -468,6 +514,8 @@ export const ko: Partial<Record<Key, Message>> = {
   "x.stronger": "나보다 약한 비율",
   "x.twinsNote":
     "다른 사용자가 아니라 일반적인 근력 기준으로 추정한 값이에요. 나와 비슷한 사람들과의 실제 순위는 계정이 있으면 볼 수 있어요.",
+  "x.twinsNoteLive":
+    "스쿼트, 벤치프레스, 데드리프트, 오버헤드 프레스는 같은 성별·체중 그룹의 중간인 Liftsmith 사용자와 비교해요. 비율은 그 중간을 중심으로 한 추정이지 실시간 순위가 아니에요. 다른 운동과 아직 없는 그룹은 기존 기준을 써요.",
 };
 
 export const tr: Partial<Record<Key, Message>> = {
@@ -515,6 +563,10 @@ export const tr: Partial<Record<Key, Message>> = {
     "Güncel tahmini maksimumların (son 6 aydan), senin vücut ağırlığındaki tipik orta seviye bir sporcuyla karşılaştırılır. 50 tipiktir.",
   "x.scoreBodyAge":
     "Güncel tahmini maksimumların (son 6 aydan), senin vücut ağırlığındaki tipik orta seviye bir sporcuyla karşılaştırılır, yaşına göre ayarlanır. 50 tipiktir.",
+  "x.scoreBodyLive":
+    "Squat, bench press, deadlift ve overhead press, aynı cinsiyet ve kilo grubunda yeterince kişi varken ortadaki Liftsmith sporcusunu kullanır. Diğer hareketler senin kilonun tipik orta seviyesini kullanır. 50 o işarettir.",
+  "x.scoreBodyLiveAge":
+    "Squat, bench press, deadlift ve overhead press, aynı cinsiyet ve kilo grubunda yeterince kişi varken ortadaki Liftsmith sporcusunu kullanır, yaşına göre ayarlanır. Diğer hareketler senin kilonun tipik orta seviyesini kullanır. 50 o işarettir.",
   "x.focus": "{name} geliştir",
   "x.focusBody": "Forge Score’undan {gap} puan geride · bu hareketi açar",
   "x.focusBodyLow": "En düşük puanlı hareketin · bu hareketi açar",
@@ -529,6 +581,8 @@ export const tr: Partial<Record<Key, Message>> = {
   "x.stronger": "Şunlardan güçlü",
   "x.twinsNote":
     "Diğer kullanıcılardan değil, tipik güç standartlarından bir tahmin. Senin gibi sporcularla gerçek sıralamalar hesaplarla gelir.",
+  "x.twinsNoteLive":
+    "Squat, bench press, deadlift ve overhead press, aynı cinsiyet ve kilo grubundaki ortadaki Liftsmith sporcusuna göre ölçülür. Yüzde o ortanın çevresinde bir tahmindir, canlı bir sıralama değildir. Diğer hareketler ve henüz olmayan bir grup tipik standartlarda kalır.",
 };
 
 export const pl: Partial<Record<Key, Message>> = {
@@ -578,6 +632,10 @@ export const pl: Partial<Record<Key, Message>> = {
     "Twoje obecne szacowane maksima (z ostatnich 6 miesięcy) na tle typowej osoby średnio zaawansowanej o twojej masie ciała. 50 to typowy wynik.",
   "x.scoreBodyAge":
     "Twoje obecne szacowane maksima (z ostatnich 6 miesięcy) na tle typowej osoby średnio zaawansowanej o twojej masie ciała, z uwzględnieniem wieku. 50 to typowy wynik.",
+  "x.scoreBodyLive":
+    "Przysiad, wyciskanie, martwy ciąg i wyciskanie nad głowę biorą środkową osobę Liftsmith w twojej płci i grupie masy, gdy jest ich dość. Pozostałe ćwiczenia biorą typową osobę średnio zaawansowaną o twojej masie. 50 to ten punkt.",
+  "x.scoreBodyLiveAge":
+    "Przysiad, wyciskanie, martwy ciąg i wyciskanie nad głowę biorą środkową osobę Liftsmith w twojej płci i grupie masy, gdy jest ich dość, z uwzględnieniem wieku. Pozostałe ćwiczenia biorą typową osobę średnio zaawansowaną o twojej masie. 50 to ten punkt.",
   "x.focus": "Podciągnij {name}",
   "x.focusBody": "{gap} pkt poniżej Forge Score · otwiera to ćwiczenie",
   "x.focusBodyLow": "Twój najniżej oceniony ruch · otwiera to ćwiczenie",
@@ -592,4 +650,6 @@ export const pl: Partial<Record<Key, Message>> = {
   "x.stronger": "Wynik lepszy niż",
   "x.twinsNote":
     "Szacunek na podstawie typowych norm siłowych, a nie innych użytkowników. Prawdziwe rankingi na tle osób takich jak ty pojawią się z kontami.",
+  "x.twinsNoteLive":
+    "Przysiad, wyciskanie, martwy ciąg i wyciskanie nad głowę są mierzone względem środkowej osoby Liftsmith w twojej płci i grupie masy. Procent to szacunek wokół tego środka, nie miejsce na żywo. Pozostałe ćwiczenia i grupa, której jeszcze nie mamy, zostają przy typowych normach.",
 };

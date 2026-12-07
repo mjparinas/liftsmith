@@ -338,6 +338,7 @@ export const ko: SiteText = {
     freeAdaptive: "계정이나 카드 없이 매주 한 번 맞춤 운동을 할 수 있어요.",
     savings: "월간 결제 대비 {discount} 절약",
     webTrial: "웹에서 무료 체험을 시작하려면 계정과 카드가 필요합니다. 체험 대상자가 기간이 끝나기 전에 취소하면 요금이 청구되지 않습니다.",
+    trialEnds: "오늘 시작하면 {date}까지 무료",
     lifetimeTitle: "평생",
     lifetimeOnce: "한 번",
     lifetimeNote:

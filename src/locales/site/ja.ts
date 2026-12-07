@@ -315,6 +315,7 @@ export const ja: SiteText = {
     freeAdaptive: "週に1回、あなたに合わせたメニューでトレーニングできます。アカウントもカードも不要です。",
     savings: "月払いより{discount}お得",
     webTrial: "ウェブで無料体験を始めるには、アカウントとカードが必要です。対象の方は、体験期間が終わる前に解約すれば料金はかかりません。",
+    trialEnds: "今日始めれば{date}まで無料",
     lifetimeTitle: "買い切り",
     lifetimeOnce: "一回",
     lifetimeNote:

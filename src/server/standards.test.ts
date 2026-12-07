@@ -8,6 +8,7 @@ import {
   bandOf,
   countsByDefault,
   lifterOf,
+  medianSnapshot,
   MIN_CELL,
   MIN_LIFT,
   noteCountry,
@@ -107,6 +108,8 @@ describe("the daily rebuild", () => {
     ]);
     // 60 + i kg for 5 reps: Epley 1 + 5/30.
     expect(rows[0]!.p50).toBe(Math.round((60 + 14) * (1 + 5 / 30) * 2) / 2);
+    const snap = await medianSnapshot();
+    expect(snap).toEqual([{ lift: "bench-press", sex: "male", band: 80, n: MIN_CELL, p50: rows[1]!.p50 }]);
     const cols = (await query("PRAGMA table_info(strength_standards)")).map((c) => c.name);
     expect(cols).not.toContain("account_id");
   });

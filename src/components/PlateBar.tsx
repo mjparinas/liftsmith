@@ -59,6 +59,7 @@ export function PlateBar({
   compact,
   finish = "classic",
   words: w = PLATE_WORDS,
+  slide,
 }: {
   loading: Loading;
   bar: number;
@@ -66,6 +67,8 @@ export function PlateBar({
   compact?: boolean;
   finish?: PlateFinish;
   words?: PlateWords;
+  /** Plates slide onto the sleeve when they change (the website's plate calculator). */
+  slide?: boolean;
 }) {
   const plates = loading.perSide;
   const oneEnd = !!loading.oneEnd;
@@ -149,7 +152,15 @@ export function PlateBar({
             {left.map(({ w, s, x }, i) => {
               const f = finished(s, finish);
               return (
-                <g key={i}>
+                <g
+                  key={slide ? `${i}-${w}` : i}
+                  className={
+                    slide
+                      ? "motion-safe:animate-plate-on [transform-box:fill-box] [transform-origin:center] [.calm_&]:animate-none"
+                      : undefined
+                  }
+                  style={slide ? { animationDelay: `${i * 50}ms` } : undefined}
+                >
                   <rect
                     x={x}
                     y={cy - s.height / 2}

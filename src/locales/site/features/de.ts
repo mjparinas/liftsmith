@@ -37,6 +37,7 @@ export const de: FeaturesText = {
     clearFilter: "Filter zurücksetzen",
     showingCount: "{shown} von {total}",
     noMatches: "Keine Funktion passt zu diesem Filter.",
+    suggestIt: "In der Community vorschlagen",
     jumpTable: "Womit es arbeitet",
     screenAlt: "Ansicht {title} in {name}",
     heroShotAlt: "Training, Heute und 3D-Erholungskarte in {name}",
@@ -254,7 +255,7 @@ export const de: FeaturesText = {
     },
     "forge-score": {
       name: "Forge Score",
-      body: "Eine relative Kraftzahl aus deinen geschätzten Maxima (50 ist typisch für deine Größe), eine Nachziehen-Zeile für die schwächste Übung und eine Share-Karte.",
+      body: "Eine relative Kraftzahl aus deinen geschätzten Maxima (50 ist typisch für deine Größe). Kniebeuge, Bankdrücken, Kreuzheben und Schulterdrücken nutzen den mittleren Liftsmith-Lifter in deiner Geschlechts- und Gewichtsgruppe, sobald genug Leute drin sind. Eine Nachziehen-Zeile nennt die schwächste Übung, und du kannst die Zahl teilen.",
     },
 
     "calendar-history": {

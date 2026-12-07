@@ -368,6 +368,12 @@ export const PT_EXTRA: ExtraTools = {
       typical: "50º (intermediário típico)",
       nth: "{n}º",
       note: "Estimativa a partir de padrões típicos, não um ranking de pessoas reais. Compara semelhante com semelhante: mesmo peso corporal, ajustado para idade e sexo.",
+      nextGoal: "+{gap} na sua estimativa alcança o {n}º percentil.",
+      topBand: "Isso passa do 95º percentil, o topo desta tabela. Muito forte: agora mantenha.",
+      median: "O praticante mediano do Liftsmith do seu sexo e peso corporal estima {weight} (de {n} praticantes).",
+      medianBehind: "Faltam {gap}.",
+      medianPast: "Você está {gap} acima.",
+      medianLevel: "Você está no mesmo nível.",
     },
   },
   "body-fat-calculator": {
@@ -472,6 +478,7 @@ export const PT_EXTRA: ExtraTools = {
       resume: "Retomar",
       reset: "Zerar",
       again: "Começar de novo",
+      finished: "Rounds: {rounds} · Trabalho: {work}",
     },
   },
   "training-max-calculator": {

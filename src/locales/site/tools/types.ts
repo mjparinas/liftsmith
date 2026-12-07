@@ -46,6 +46,8 @@ export interface PlateUi {
   closestOne: string;
   /** {below} and {above}, each with its unit. */
   closestTwo: string;
+  /** {want} with its unit, when the plates make it exactly. */
+  clean: string;
 }
 
 export interface OneRmUi {
@@ -67,6 +69,9 @@ export interface OneRmUi {
   formulas: string;
   /** {n} reps to failure. */
   formulasNote: string;
+  /** {pct}, {weight} with its unit, {reps}, {left} reps in reserve. */
+  next: string;
+  share: string;
 }
 
 export interface WarmupUi {
@@ -226,7 +231,13 @@ export interface GenUi {
   another: string;
   working: string;
   error: string;
-  nothing: string;
+  /** Nothing fits a single area: {area}. */
+  nothingArea: string;
+  /** Nothing fits even the whole body: the equipment is the limit. */
+  nothingKit: string;
+  /** The buttons that loosen each one; {kit} is a ready-made set's name. */
+  loosenArea: string;
+  loosenKit: string;
   /** {n} minutes. */
   about: string;
   /** {n} minutes, when the workout is shorter than asked. */
@@ -310,6 +321,16 @@ export interface StandardsUi {
   /** {n} */
   nth: string;
   note: string;
+  /** {gap} with its unit, {n} the percentile */
+  nextGoal: string;
+  topBand: string;
+  /** {weight} with its unit, {n} lifters */
+  median: string;
+  /** {gap} with its unit */
+  medianBehind: string;
+  /** {gap} with its unit */
+  medianPast: string;
+  medianLevel: string;
 }
 
 export interface BodyFatUi {
@@ -408,6 +429,8 @@ export interface IntervalUi {
   resume: string;
   reset: string;
   again: string;
+  /** {rounds} and {work}: "4:00" */
+  finished: string;
 }
 
 export interface TrainingMaxUi {

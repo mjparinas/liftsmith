@@ -38,6 +38,7 @@ export const ja: FeaturesText = {
     clearFilter: "絞り込みを解除",
     showingCount: "{total} 件中 {shown} 件",
     noMatches: "条件に合う機能がありません。",
+    suggestIt: "コミュニティで提案する",
     jumpTable: "対応機器・連携",
     screenAlt: "{name} の「{title}」画面",
     heroShotAlt: "{name} のワークアウト、今日、3D 回復マップ画面",
@@ -249,7 +250,7 @@ export const ja: FeaturesText = {
     },
     "forge-score": {
       name: "Forge Score",
-      body: "推定最大重量から出した相対筋力の一つの数字（サイズ相応なら50が目安）、遅れている種目を上げる行、共有カード。",
+      body: "推定最大重量から出した相対筋力の一つの数字（サイズ相応なら50が目安）。スクワット、ベンチプレス、デッドリフト、オーバーヘッドプレスは、同じ性別・体重グループに十分な人数がいるとき、その真ん中の Liftsmith 利用者と比べます。遅れている種目を上げる行があり、数字は共有できます。",
     },
 
     "calendar-history": {

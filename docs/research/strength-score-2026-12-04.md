@@ -223,7 +223,7 @@ Candidate B only if Melvin wants to **retire** Forge Score’s muscle blend for 
 2. ~~**Today chip**~~ → **yes**, after a finished workout (on Today’s done state).
 3. ~~**Bodyweight classics**~~ → **not in v1** (Melvin: recommendation fine). Unloaded pull-ups stay out; **weighted** pull-ups / chin-ups / dips later once they have catalogue `start` standards (or live medians). Until then only exercises with `start > 0` score.
 4. ~~**Mandatory lifts**~~ → **keep any loaded lift** (Melvin: recommendation fine). No minimum movement-pattern gate. Optional later: soft “thin coverage” hint without hiding the number.
-5. ~~**Live standards (Candidate C)**~~ → **parked** (Melvin, 2026-12-05: park for now as recommended; note it). Today Forge Score uses catalogue intermediates (`Exercise.start` → `standardMax`). C would use live medians from `/strength-standards/` for squat / bench / deadlift / OHP when cells are dense enough (`MIN_CELL`), catalogue fallback otherwise — **not this change**.
+5. ~~**Live standards (Candidate C)**~~ → **shipped** (Melvin, 2026-12-06: do it). Squat, bench, deadlift and overhead press use the median from `/strength-standards/` (`GET /api/standards/medians/`) for the lifter's sex and weight band when `n >= MIN_CELL`. Catalogue `standardMax` stays for every other lift, a thin cell, no sex, and until a snapshot is on the device. The catalogue sex factor is not applied on top of a sex-specific cell.
 6. ~~**Naming**~~ → Forge Score.
 7. ~~**Friends profile**~~ → **show Forge Score when the lifter allows it** — Friends settings › Privacy toggle (**off by default**, opt-in), same audience as posts / best lifts; under-18s stay off public pages with the rest of Friends privacy.
 
@@ -231,7 +231,7 @@ Candidate B only if Melvin wants to **retire** Forge Score’s muscle blend for 
 
 | Item | When to reopen |
 | --- | --- |
-| **Live standards (Candidate C)** | `/strength-standards/` cells dense enough for the four lifts; fall back to catalogue when thin or offline |
+| ~~**Live standards (Candidate C)**~~ | Shipped 2026-12-06. Catalogue fallback when the cell is thin, sex is unset, or no snapshot is stored |
 | **Weighted pull-ups / chin-ups / dips** | Catalogue `start` (or live medians) exist for those loaded BW classics |
 | Soft “thin coverage” hint | Optional polish; never hide the overall number |
 | Score-history chart | Optional; could join advanced stats / Pro later |

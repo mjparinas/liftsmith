@@ -77,7 +77,10 @@ export const GEN_FR: { page: ToolPageText; ui: GenUi } = {
     another: "Une autre séance",
     working: "Rédaction de votre séance…",
     error: "La séance n’a pas pu être créée pour l’instant. Vérifiez votre connexion et réessayez.",
-    nothing: "Rien ne correspond à ce matériel et à cette zone. Ajoutez du matériel ou choisissez une autre zone.",
+    nothingArea: "{area} : rien ne correspond à ce matériel. Travaillez tout le corps ou ajoutez du matériel.",
+    nothingKit: "Rien ne correspond encore à ce matériel. Ajoutez-en ou passez à un ensemble prêt.",
+    loosenArea: "Travailler tout le corps",
+    loosenKit: "Passer à : {kit}",
     about: "Environ {n} min",
     short:
       "Environ {n} minutes, c’est tout ce que ce matériel permet pour cette zone. Ajoutez du matériel ou choisissez une zone plus large.",

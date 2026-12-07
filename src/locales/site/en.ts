@@ -294,6 +294,7 @@ export const en: SiteText = {
     freeAdaptive: "One adaptive workout a week, with no account or card needed.",
     savings: "Save {discount} vs. monthly",
     webTrial: "The web trial requires an account and a card. If you're eligible, you won't be charged if you cancel before it ends.",
+    trialEnds: "Start today, free until {date}",
     lifetimeTitle: "Lifetime",
     lifetimeOnce: "once",
     lifetimeNote:

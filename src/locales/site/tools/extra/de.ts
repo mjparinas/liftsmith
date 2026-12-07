@@ -370,6 +370,12 @@ export const DE_EXTRA: ExtraTools = {
       typical: "50. (typischer Fortgeschrittener)",
       nth: "{n}.",
       note: "Schätzung aus typischen Standards, kein Ranking echter Menschen. Vergleicht unter gleichen Bedingungen: gleiches Körpergewicht, angepasst für Alter und Geschlecht.",
+      nextGoal: "+{gap} auf deine Schätzung erreicht das {n}. Perzentil.",
+      topBand: "Das liegt über dem 95. Perzentil, dem oberen Ende dieser Tabelle. Starke Leistung: Jetzt halte sie.",
+      median: "Der mittlere Liftsmith-Lifter deines Geschlechts und Körpergewichts schätzt {weight} (aus {n} Liftern).",
+      medianBehind: "Dir fehlen {gap}.",
+      medianPast: "Du liegst {gap} darüber.",
+      medianLevel: "Du bist gleichauf.",
     },
   },
   "body-fat-calculator": {
@@ -474,6 +480,7 @@ export const DE_EXTRA: ExtraTools = {
       resume: "Weiter",
       reset: "Zurücksetzen",
       again: "Nochmal starten",
+      finished: "Runden: {rounds} · Arbeit: {work}",
     },
   },
   "training-max-calculator": {
