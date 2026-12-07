@@ -117,6 +117,12 @@ export const en = {
   "cmty.page.changelogDesc": "Every idea and bug fix from the Liftsmith community that shipped, newest first.",
   "cmty.page.emptyBody": "Ideas show here once lifters post them in the app.",
   "cmty.page.gone": "That post isn't here.",
+  "cmty.page.goneBody":
+    "It may have been taken down, or the link has a typo. Got an idea of your own? Post it in the app and other lifters can vote for it.",
+  "cmty.page.stepsLabel": "Where this post is",
+  "cmty.road.noneProgress": "Nothing being built right now. Planned ideas move here when work starts.",
+  "cmty.road.nonePlanned": "Nothing planned yet. The team looks at the most-voted ideas first.",
+  "cmty.road.noneShipped": "Nothing from the community has shipped yet.",
 } as const;
 
 type Key = keyof typeof en;
@@ -235,6 +241,12 @@ export const es: Partial<Record<Key, Message>> = {
   "cmty.page.changelogDesc": "Cada idea y corrección de la comunidad de Liftsmith que ya se lanzó, de la más nueva a la más antigua.",
   "cmty.page.emptyBody": "Las ideas aparecen aquí cuando los atletas las publican en la app.",
   "cmty.page.gone": "Esa publicación no está aquí.",
+  "cmty.page.goneBody":
+    "Puede que se haya retirado o que el enlace tenga un error. ¿Tienes una idea propia? Publícala en la app y otras personas podrán votarla.",
+  "cmty.page.stepsLabel": "En qué punto está",
+  "cmty.road.noneProgress": "Nada en marcha ahora mismo. Las ideas planeadas pasan aquí cuando empieza el trabajo.",
+  "cmty.road.nonePlanned": "Nada planeado todavía. El equipo mira primero las ideas más votadas.",
+  "cmty.road.noneShipped": "Todavía no se ha lanzado nada de la comunidad.",
 };
 
 export const fr: Partial<Record<Key, Message>> = {
@@ -351,6 +363,12 @@ export const fr: Partial<Record<Key, Message>> = {
   "cmty.page.changelogDesc": "Chaque idée et correction de la communauté Liftsmith déjà sortie, de la plus récente à la plus ancienne.",
   "cmty.page.emptyBody": "Les idées apparaissent ici dès que des membres les publient dans l'app.",
   "cmty.page.gone": "Cette publication n'est pas ici.",
+  "cmty.page.goneBody":
+    "Elle a peut-être été retirée, ou le lien contient une faute. Une idée à proposer ? Publie-la dans l'app pour que d'autres puissent voter.",
+  "cmty.page.stepsLabel": "Où en est cette publication",
+  "cmty.road.noneProgress": "Rien en cours pour le moment. Les idées prévues arrivent ici quand le travail commence.",
+  "cmty.road.nonePlanned": "Rien de prévu pour l'instant. L'équipe regarde d'abord les idées les plus votées.",
+  "cmty.road.noneShipped": "Rien de la communauté n'est encore sorti.",
 };
 
 export const de: Partial<Record<Key, Message>> = {
@@ -467,6 +485,12 @@ export const de: Partial<Record<Key, Message>> = {
   "cmty.page.changelogDesc": "Jede Idee und jeder behobene Fehler aus der Liftsmith-Community, die erschienen sind, das Neueste zuerst.",
   "cmty.page.emptyBody": "Ideen erscheinen hier, sobald jemand sie in der App postet.",
   "cmty.page.gone": "Dieser Beitrag ist nicht hier.",
+  "cmty.page.goneBody":
+    "Vielleicht wurde er entfernt, oder der Link hat einen Tippfehler. Eigene Idee? Poste sie in der App, damit andere dafür stimmen können.",
+  "cmty.page.stepsLabel": "Wo dieser Beitrag steht",
+  "cmty.road.noneProgress": "Gerade wird nichts gebaut. Geplante Ideen landen hier, sobald die Arbeit beginnt.",
+  "cmty.road.nonePlanned": "Noch nichts geplant. Das Team schaut zuerst auf die Ideen mit den meisten Stimmen.",
+  "cmty.road.noneShipped": "Aus der Community ist noch nichts erschienen.",
 };
 
 export const it: Partial<Record<Key, Message>> = {
@@ -582,6 +606,12 @@ export const it: Partial<Record<Key, Message>> = {
   "cmty.page.changelogDesc": "Ogni idea e correzione della community di Liftsmith già uscita, dalla più recente.",
   "cmty.page.emptyBody": "Le idee compaiono qui quando gli utenti le pubblicano nell'app.",
   "cmty.page.gone": "Quel post non è qui.",
+  "cmty.page.goneBody":
+    "Forse è stato rimosso, o il link contiene un errore. Hai un'idea tua? Pubblicala nell'app e gli altri potranno votarla.",
+  "cmty.page.stepsLabel": "A che punto è",
+  "cmty.road.noneProgress": "Niente in lavorazione al momento. Le idee pianificate arrivano qui quando inizia il lavoro.",
+  "cmty.road.nonePlanned": "Ancora niente di pianificato. Il team guarda prima le idee più votate.",
+  "cmty.road.noneShipped": "Dalla community non è ancora uscito niente.",
 };
 
 export const ja: Partial<Record<Key, Message>> = {
@@ -695,6 +725,11 @@ export const ja: Partial<Record<Key, Message>> = {
   "cmty.page.changelogDesc": "Liftsmithコミュニティからリリースされたアイデアと不具合の修正。新しい順。",
   "cmty.page.emptyBody": "ユーザーがアプリで投稿すると、ここにアイデアが表示されます。",
   "cmty.page.gone": "その投稿はここにありません。",
+  "cmty.page.goneBody": "削除されたか、リンクが間違っている可能性があります。アイデアがあれば、アプリで投稿するとほかの人が投票できます。",
+  "cmty.page.stepsLabel": "この投稿の進み具合",
+  "cmty.road.noneProgress": "今は開発中のものはありません。予定のアイデアは作業が始まるとここに移ります。",
+  "cmty.road.nonePlanned": "まだ予定はありません。チームは投票の多いアイデアから見ていきます。",
+  "cmty.road.noneShipped": "コミュニティからのリリースはまだありません。",
 };
 
 export const pt: Partial<Record<Key, Message>> = {
@@ -811,6 +846,12 @@ export const pt: Partial<Record<Key, Message>> = {
   "cmty.page.changelogDesc": "Cada ideia e correção da comunidade Liftsmith que já saiu, da mais nova para a mais antiga.",
   "cmty.page.emptyBody": "As ideias aparecem aqui quando os atletas as publicam no app.",
   "cmty.page.gone": "Essa publicação não está aqui.",
+  "cmty.page.goneBody":
+    "Ela pode ter sido retirada, ou o link tem um erro. Tem uma ideia sua? Publique no app e outras pessoas podem votar nela.",
+  "cmty.page.stepsLabel": "Em que ponto está",
+  "cmty.road.noneProgress": "Nada em andamento agora. As ideias planejadas vêm para cá quando o trabalho começa.",
+  "cmty.road.nonePlanned": "Nada planejado ainda. A equipe olha primeiro as ideias mais votadas.",
+  "cmty.road.noneShipped": "Nada da comunidade foi lançado ainda.",
 };
 
 export const ko: Partial<Record<Key, Message>> = {
@@ -924,6 +965,11 @@ export const ko: Partial<Record<Key, Message>> = {
   "cmty.page.changelogDesc": "Liftsmith 커뮤니티에서 나와 출시된 아이디어와 버그 수정, 최신순.",
   "cmty.page.emptyBody": "사용자가 앱에서 글을 올리면 여기에 아이디어가 보여요.",
   "cmty.page.gone": "그 글은 여기 없어요.",
+  "cmty.page.goneBody": "내려갔거나 링크에 오타가 있을 수 있어요. 아이디어가 있다면 앱에 올려 보세요. 다른 사람들이 투표할 수 있어요.",
+  "cmty.page.stepsLabel": "이 글의 진행 상황",
+  "cmty.road.noneProgress": "지금 만들고 있는 건 없어요. 계획된 아이디어는 작업이 시작되면 여기로 와요.",
+  "cmty.road.nonePlanned": "아직 계획된 게 없어요. 팀은 투표가 많은 아이디어부터 살펴봐요.",
+  "cmty.road.noneShipped": "커뮤니티에서 나온 출시는 아직 없어요.",
 };
 
 export const tr: Partial<Record<Key, Message>> = {
@@ -1040,6 +1086,12 @@ export const tr: Partial<Record<Key, Message>> = {
   "cmty.page.changelogDesc": "Liftsmith topluluğundan yayına çıkan her fikir ve hata düzeltmesi, en yeniden eskiye.",
   "cmty.page.emptyBody": "Kullanıcılar uygulamada paylaştığında fikirler burada görünür.",
   "cmty.page.gone": "Bu gönderi burada değil.",
+  "cmty.page.goneBody":
+    "Kaldırılmış olabilir ya da bağlantıda bir yazım hatası var. Kendi fikrin mi var? Uygulamada paylaş, başkaları da oy verebilsin.",
+  "cmty.page.stepsLabel": "Bu gönderi ne durumda",
+  "cmty.road.noneProgress": "Şu an yapılan bir şey yok. Planlanan fikirler iş başlayınca buraya geçer.",
+  "cmty.road.nonePlanned": "Henüz planlanan bir şey yok. Ekip önce en çok oy alan fikirlere bakar.",
+  "cmty.road.noneShipped": "Topluluktan henüz yayınlanan bir şey yok.",
 };
 
 export const pl: Partial<Record<Key, Message>> = {
@@ -1155,4 +1207,10 @@ export const pl: Partial<Record<Key, Message>> = {
   "cmty.page.changelogDesc": "Każdy wydany pomysł i poprawka błędu ze społeczności Liftsmith, od najnowszych.",
   "cmty.page.emptyBody": "Pomysły pojawią się tu, gdy ktoś opublikuje je w aplikacji.",
   "cmty.page.gone": "Tego wpisu tu nie ma.",
+  "cmty.page.goneBody":
+    "Mógł zostać zdjęty albo link ma literówkę. Masz własny pomysł? Opublikuj go w aplikacji, a inni będą mogli na niego głosować.",
+  "cmty.page.stepsLabel": "Na jakim etapie jest ten wpis",
+  "cmty.road.noneProgress": "Teraz nic nie powstaje. Zaplanowane pomysły trafiają tu, gdy zaczyna się praca.",
+  "cmty.road.nonePlanned": "Na razie nic nie jest zaplanowane. Zespół najpierw patrzy na pomysły z największą liczbą głosów.",
+  "cmty.road.noneShipped": "Ze społeczności nic jeszcze nie wyszło.",
 };

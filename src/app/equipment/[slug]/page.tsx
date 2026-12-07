@@ -19,6 +19,8 @@ import {
   needsText,
   pairsWith,
 } from "@/lib/seo";
+import type { Equipment, Exercise, Muscle } from "@/lib/types";
+import { encodeGen, GEN_DEFAULTS } from "@/lib/webWorkout";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => equipmentWithPages().map((eq) => ({ slug: equipmentSlug(eq) }));
@@ -36,6 +38,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
+const AREAS: [string, Muscle[]][] = [
+  ["chest", ["chest"]],
+  ["back", ["lats", "upperBack", "traps", "lowerBack"]],
+  ["shoulders", ["frontDelts", "sideDelts", "rearDelts"]],
+  ["arms", ["biceps", "triceps", "forearms"]],
+  ["legs", ["quads", "hamstrings", "glutes", "adductors", "calves"]],
+  ["core", ["abs", "obliques"]],
+];
+
+/** The areas the exercises needing only this piece (and body weight) train as a main muscle. */
+function coverage(list: Exercise[], eq: Equipment): string[] {
+  const muscles = new Set(list.filter((e) => !e.cardio && e.needs.length === 1 && e.needs[0] === eq).flatMap((e) => e.primary));
+  return AREAS.filter(([, ms]) => ms.some((m) => muscles.has(m))).map(([area]) => area);
+}
+
+const andList = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+
 export default async function EquipmentPage({ params }: Props) {
   const eq = equipmentBySlug((await params).slug);
   if (!eq) notFound();
@@ -43,6 +62,7 @@ export default async function EquipmentPage({ params }: Props) {
   if (!list.length) notFound();
   const name = lowerName(EQUIPMENT_NAME[eq]);
   const pairs = pairsWith(eq);
+  const areas = coverage(list, eq);
   const jsonLd = exerciseCollection(`${equipmentLabel(eq)} exercises`, `/equipment/${equipmentSlug(eq)}/`, list);
   return (
     <SitePage kind="equipment" sticky={`Workouts for your ${name}`}>
@@ -52,6 +72,20 @@ export default async function EquipmentPage({ params }: Props) {
       <p className="mt-3 max-w-2xl text-lg text-muted">
         {list.length} exercise{list.length === 1 ? "" : "s"} that use {name}, with what else each one needs.
       </p>
+      {areas.length > 0 && (
+        <p className="mt-3 max-w-2xl text-muted">
+          With just this and your body weight, you can train your {areas.length === AREAS.length ? "whole body: " : ""}
+          {andList(areas)}.{" "}
+          <Link
+            href={`/tools/workout-generator/?w=${encodeGen({ ...GEN_DEFAULTS, equipment: [eq] })}`}
+            prefetch={false}
+            data-cta="equipment-generator"
+            className="font-semibold text-accent underline underline-offset-2"
+          >
+            Build a free workout with it
+          </Link>
+        </p>
+      )}
       {pairs.length > 0 && (
         <p className="mt-4 flex flex-wrap gap-2 text-sm">
           <span className="self-center text-muted">By muscle:</span>

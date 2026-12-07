@@ -15,7 +15,7 @@ import { siteText } from "@/locales/site";
 import * as link from "@/locales/text/link";
 
 import { query, rateLimit, run } from "./db";
-import { esc, framePage, icon, say as sayPub } from "./siteFrame";
+import { esc, framePage, GONE_MASCOT, say as sayPub } from "./siteFrame";
 
 export const SHARE_KINDS = ["workout", "pr", "badge", "level", "trend", "recap", "challenge"] as const;
 export type ShareLinkKind = (typeof SHARE_KINDS)[number];
@@ -185,6 +185,19 @@ const say = (lang: MsgLang, key: LinkKey, vars: Record<string, string> = {}) =>
 /** No scripts, nothing from other hosts; images only from our own origin. */
 export const PAGE_CSP = SHARE_PAGE_CSP;
 
+/** The call to try Liftsmith, in words that answer the card it sits beside. */
+const TRY_TITLE: Record<ShareLinkKind, LinkKey> = {
+  workout: "link.tryTitle",
+  pr: "link.try.pr",
+  badge: "link.try.badge",
+  level: "link.try.level",
+  trend: "link.try.trend",
+  recap: "link.try.recap",
+  challenge: "link.try.challenge",
+};
+/** Cards worth a one-time shine around their edge. */
+const SHINES: ReadonlySet<ShareLinkKind> = new Set(["pr", "badge", "level"]);
+
 /**
  * The page a share link opens (Melvin, 2026-11-12, after the profile redesign: the same site header, footer and calls
  * to try Liftsmith, siteFrame.ts). The card sits beside its title and a "Get a plan built around you" card on wide
@@ -199,8 +212,9 @@ export function pageHtml(l: LinkRow | null): string {
       lang,
       `${say(lang, "link.gone")} · Liftsmith`,
       '<meta name="robots" content="noindex">',
-      `<main id="main" class="wrap gone"><div class="card center">${icon("link", 28, "gone-icon")}<h1>${esc(say(lang, "link.gone"))}</h1>
-<p class="muted">${esc(say(lang, "link.goneBody"))}</p><a class="btn btn-primary" href="${APP_PATH}">${esc(start)}</a></div></main>`,
+      `<main id="main" class="wrap gone"><div class="card center">${GONE_MASCOT}<h1>${esc(say(lang, "link.gone"))}</h1>
+<p class="muted">${esc(say(lang, "link.goneBody"))}</p><a class="btn btn-primary" href="${APP_PATH}">${esc(start)}</a>
+<p class="gone-links"><a class="quiet" href="/exercises/">${esc(siteText(lang).chrome.links.exercises)} ›</a><a class="quiet" href="/tools/">${esc(sayPub(lang, "pub.tools"))} ›</a></p></div></main>`,
       SHARE_STYLE,
       "share",
     );
@@ -220,9 +234,9 @@ export function pageHtml(l: LinkRow | null): string {
     lang,
     title,
     meta,
-    `<main id="main" class="wrap share"><figure class="shot"><img src="/w/${l.id}/card.jpg" width="${l.width}" height="${l.height}" alt="${esc(l.title)}"></figure>
+    `<main id="main" class="wrap share"><figure class="shot${SHINES.has(l.kind) ? " shine" : ""}"><span class="rim"><img src="/w/${l.id}/card.jpg" width="${l.width}" height="${l.height}" alt="${esc(l.title)}"></span></figure>
 <div class="share-side"><p class="kicker">${esc(say(lang, "link.kicker"))}</p><h1>${esc(l.title)}</h1>${l.description ? `<p class="muted">${esc(l.description)}</p>` : ""}
-<section class="card try" aria-labelledby="try-h"><h2 id="try-h" class="try-h">${esc(say(lang, "link.tryTitle"))}</h2><p class="muted">${esc(sayPub(lang, "pub.ctaBody"))}</p>
+<section class="card try" aria-labelledby="try-h"><h2 id="try-h" class="try-h">${esc(say(lang, TRY_TITLE[l.kind]))}</h2><p class="muted">${esc(sayPub(lang, "pub.ctaBody"))}</p>
 <a class="btn btn-primary" href="${APP_PATH}">${esc(say(lang, "link.get"))}</a><a class="quiet" href="${esc(features)}">${esc(sayPub(lang, "pub.ctaFeatures"))} ›</a></section></div></main>`,
     SHARE_STYLE,
     "share",
@@ -231,11 +245,19 @@ export function pageHtml(l: LinkRow | null): string {
 
 const SHARE_STYLE = `
 .share{display:grid;gap:24px;padding-top:28px;padding-bottom:48px;align-items:start}
-.shot{margin:0}.shot img{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;border-radius:20px;border:1px solid var(--line);box-shadow:0 24px 60px -20px rgb(0 0 0/.7)}
+.shot{margin:0}.rim{position:relative;display:block;max-width:560px;margin:0 auto;border-radius:20px;box-shadow:0 24px 60px -20px rgb(0 0 0/.7)}
+.shot img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--line)}.shine img{border-color:rgb(242 193 78/.45)}
+@media (prefers-reduced-motion:no-preference){.shine .rim::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;
+background:linear-gradient(115deg,transparent 35%,rgb(255 236 179/.95) 50%,transparent 65%) 200% 0/250% 100% no-repeat;
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+animation:rim-shine 1.6s ease-out .4s both}
+@keyframes rim-shine{from{background-position:200% 0}to{background-position:-100% 0}}}
+@media (forced-colors:active){.shine .rim::after{display:none}}
+.gone-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;margin:12px 0 0}.gone .gone-links{margin-bottom:0}
 .share-side{display:grid;gap:12px;align-content:start}
 .share-side h1{font-size:1.75rem;line-height:1.15;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
 .share-side .try{margin-top:8px}.try .quiet{width:100%;justify-content:center}
-@media (min-width:900px){.share{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;padding-top:44px}.shot img{margin:0}.share-side{position:sticky;top:96px}}`;
+@media (min-width:900px){.share{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;padding-top:44px}.rim{margin:0}.share-side{position:sticky;top:96px}}`;
 
 export const PAGE_HEADERS = {
   "Content-Type": "text/html; charset=utf-8",

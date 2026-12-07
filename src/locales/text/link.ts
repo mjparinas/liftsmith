@@ -32,6 +32,12 @@ export const en = {
   "link.get": "Try Liftsmith",
   "link.kicker": "Shared from Liftsmith",
   "link.tryTitle": "Get a plan built around you",
+  "link.try.pr": "Want the plan that gets you here?",
+  "link.try.badge": "Earn your own with a plan built around you",
+  "link.try.level": "Level up with a plan built around you",
+  "link.try.trend": "Want progress like this?",
+  "link.try.recap": "Want weeks like this?",
+  "link.try.challenge": "Take on your own challenge",
 } as const;
 
 type Key = keyof typeof en;
@@ -64,6 +70,12 @@ export const es: Partial<Record<Key, Message>> = {
   "link.get": "Prueba Liftsmith",
   "link.kicker": "Compartido desde Liftsmith",
   "link.tryTitle": "Consigue un plan hecho para ti",
+  "link.try.pr": "¿Quieres el plan que te lleva hasta aquí?",
+  "link.try.badge": "Gana las tuyas con un plan hecho para ti",
+  "link.try.level": "Sube de nivel con un plan hecho para ti",
+  "link.try.trend": "¿Quieres progresar así?",
+  "link.try.recap": "¿Quieres semanas como esta?",
+  "link.try.challenge": "Acepta tu propio reto",
 };
 
 export const fr: Partial<Record<Key, Message>> = {
@@ -95,6 +107,12 @@ export const fr: Partial<Record<Key, Message>> = {
   "link.get": "Essayer Liftsmith",
   "link.kicker": "Partagé depuis Liftsmith",
   "link.tryTitle": "Obtiens un programme fait pour toi",
+  "link.try.pr": "Envie du programme qui mène jusqu’ici ?",
+  "link.try.badge": "Gagne les tiens avec un programme fait pour toi",
+  "link.try.level": "Monte de niveau avec un programme fait pour toi",
+  "link.try.trend": "Envie de progresser comme ça ?",
+  "link.try.recap": "Envie de semaines comme celle-ci ?",
+  "link.try.challenge": "Relève ton propre défi",
 };
 
 export const de: Partial<Record<Key, Message>> = {
@@ -125,6 +143,12 @@ export const de: Partial<Record<Key, Message>> = {
   "link.get": "Liftsmith ausprobieren",
   "link.kicker": "Geteilt aus Liftsmith",
   "link.tryTitle": "Hol dir einen Plan, der zu dir passt",
+  "link.try.pr": "Willst du den Plan, der dich hierher bringt?",
+  "link.try.badge": "Verdien dir deine eigenen mit einem Plan, der zu dir passt",
+  "link.try.level": "Steig auf mit einem Plan, der zu dir passt",
+  "link.try.trend": "Willst du solche Fortschritte?",
+  "link.try.recap": "Willst du solche Wochen?",
+  "link.try.challenge": "Nimm deine eigene Challenge an",
 };
 
 export const it: Partial<Record<Key, Message>> = {
@@ -155,6 +179,12 @@ export const it: Partial<Record<Key, Message>> = {
   "link.get": "Prova Liftsmith",
   "link.kicker": "Condiviso da Liftsmith",
   "link.tryTitle": "Ottieni un piano fatto su misura per te",
+  "link.try.pr": "Vuoi il piano che ti porta fin qui?",
+  "link.try.badge": "Guadagna i tuoi con un piano su misura per te",
+  "link.try.level": "Sali di livello con un piano su misura per te",
+  "link.try.trend": "Vuoi progressi così?",
+  "link.try.recap": "Vuoi settimane così?",
+  "link.try.challenge": "Accetta la tua sfida",
 };
 
 export const ja: Partial<Record<Key, Message>> = {
@@ -185,6 +215,12 @@ export const ja: Partial<Record<Key, Message>> = {
   "link.get": "Liftsmithを試す",
   "link.kicker": "Liftsmith からシェア",
   "link.tryTitle": "あなたに合わせたプランを",
+  "link.try.pr": "ここまで導くプランを試しませんか？",
+  "link.try.badge": "あなたに合わせたプランで、自分のバッジを",
+  "link.try.level": "あなたに合わせたプランでレベルアップ",
+  "link.try.trend": "こんな成長を目指しませんか？",
+  "link.try.recap": "こんな1週間を目指しませんか？",
+  "link.try.challenge": "あなたもチャレンジしよう",
 };
 
 export const pt: Partial<Record<Key, Message>> = {
@@ -215,6 +251,12 @@ export const pt: Partial<Record<Key, Message>> = {
   "link.get": "Experimente o Liftsmith",
   "link.kicker": "Compartilhado do Liftsmith",
   "link.tryTitle": "Tenha um plano feito para você",
+  "link.try.pr": "Quer o plano que leva você até aqui?",
+  "link.try.badge": "Conquiste as suas com um plano feito para você",
+  "link.try.level": "Suba de nível com um plano feito para você",
+  "link.try.trend": "Quer evoluir assim?",
+  "link.try.recap": "Quer semanas assim?",
+  "link.try.challenge": "Encare seu próprio desafio",
 };
 
 export const ko: Partial<Record<Key, Message>> = {
@@ -245,6 +287,12 @@ export const ko: Partial<Record<Key, Message>> = {
   "link.get": "Liftsmith 써 보기",
   "link.kicker": "Liftsmith에서 공유됨",
   "link.tryTitle": "나에게 맞춘 계획 받기",
+  "link.try.pr": "여기까지 이끄는 계획, 받아 볼래요?",
+  "link.try.badge": "나에게 맞춘 계획으로 내 배지를 모아 보세요",
+  "link.try.level": "나에게 맞춘 계획으로 레벨 업",
+  "link.try.trend": "이런 성장을 원하세요?",
+  "link.try.recap": "이런 한 주를 원하세요?",
+  "link.try.challenge": "나만의 챌린지에 도전하세요",
 };
 
 export const tr: Partial<Record<Key, Message>> = {
@@ -275,6 +323,12 @@ export const tr: Partial<Record<Key, Message>> = {
   "link.get": "Liftsmith'i dene",
   "link.kicker": "Liftsmith'ten paylaşıldı",
   "link.tryTitle": "Sana göre kurulmuş bir plan al",
+  "link.try.pr": "Seni buraya getiren planı ister misin?",
+  "link.try.badge": "Sana göre kurulmuş bir planla kendi rozetlerini kazan",
+  "link.try.level": "Sana göre kurulmuş bir planla seviye atla",
+  "link.try.trend": "Böyle bir ilerleme ister misin?",
+  "link.try.recap": "Böyle haftalar ister misin?",
+  "link.try.challenge": "Kendi meydan okumana başla",
 };
 
 export const pl: Partial<Record<Key, Message>> = {
@@ -305,4 +359,10 @@ export const pl: Partial<Record<Key, Message>> = {
   "link.get": "Wypróbuj Liftsmith",
   "link.kicker": "Udostępnione z Liftsmith",
   "link.tryTitle": "Dostań plan zbudowany pod ciebie",
+  "link.try.pr": "Chcesz plan, który cię tu doprowadzi?",
+  "link.try.badge": "Zdobądź własne z planem zbudowanym pod ciebie",
+  "link.try.level": "Wbij poziom z planem zbudowanym pod ciebie",
+  "link.try.trend": "Chcesz takich postępów?",
+  "link.try.recap": "Chcesz takich tygodni?",
+  "link.try.challenge": "Podejmij własne wyzwanie",
 };

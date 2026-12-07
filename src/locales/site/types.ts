@@ -188,6 +188,8 @@ export interface SiteText {
     freeAdaptive: string;
     savings: string;
     webTrial: string;
+    /** Under the trial button, filled in the browser: {date} is the day a trial started today ends. */
+    trialEnds: string;
     /** One-time personal Pro on the website (life of the service + free export). */
     lifetimeTitle: string;
     /** Unit under the one-time price ("once"). */

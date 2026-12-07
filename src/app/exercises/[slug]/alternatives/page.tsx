@@ -2,14 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { AlternativesList } from "@/components/site/AlternativesList";
 import { Crumbs, CtaBanner, CtaInline, JsonLd, SitePage } from "@/components/site/SiteChrome";
 import { BRAND } from "@/lib/brand";
+import { PRESETS } from "@/lib/defaults";
 import { alternativesMeta } from "@/lib/exerciseMeta";
 import { EXERCISES } from "@/lib/exercises";
+import { affects } from "@/lib/injury";
 import { pageMeta } from "@/lib/pageMeta";
-import { alternativesTo, exerciseBySlug, indexAlternatives, MUSCLE_NAME, needsText } from "@/lib/seo";
+import { alternativesTo, EQUIPMENT_NAME, exerciseBySlug, indexAlternatives, MUSCLE_NAME, needsText } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
-import type { Exercise } from "@/lib/types";
+import type { Equipment, Exercise } from "@/lib/types";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => EXERCISES.filter((e) => alternativesTo(e.id).length).map((e) => ({ slug: e.id }));
@@ -77,6 +80,58 @@ function why(e: Exercise, a: Exercise): string {
   return bits.join(", ");
 }
 
+const BENCHES: readonly Equipment[] = ["bench", "inclineBench"];
+const HOME_KIT = new Set(PRESETS.find((p) => p.id === "home")!.equipment);
+
+/** What could stop a lifter doing the original, and whether a swap gets round it. Shoulder uses injury mode's own rule. */
+const STOPPERS: {
+  id: string;
+  label: (e: Exercise) => string;
+  note: string;
+  applies: (e: Exercise) => boolean;
+  fits: (e: Exercise, a: Exercise) => boolean;
+}[] = [
+  {
+    id: "bench",
+    label: () => "No bench",
+    note: "Swaps without a bench come first.",
+    applies: (e) => e.needs.some((n) => BENCHES.includes(n)),
+    fits: (_, a) => !a.needs.some((n) => BENCHES.includes(n)),
+  },
+  {
+    id: "taken",
+    label: (e) => (e.load === "machine" ? "Machine taken" : "Equipment taken"),
+    note: "Swaps that use none of the same equipment come first.",
+    applies: (e) => e.needs.length > 0,
+    fits: (e, a) => !a.needs.some((n) => e.needs.includes(n)),
+  },
+  {
+    id: "home",
+    label: () => "At home",
+    note: `Swaps that need nothing beyond a home gym (${[...HOME_KIT].map((n) => EQUIPMENT_NAME[n].toLowerCase()).join(", ")}) come first.`,
+    applies: (e) => e.needs.some((n) => !HOME_KIT.has(n)),
+    fits: (_, a) => a.needs.every((n) => HOME_KIT.has(n)),
+  },
+  {
+    id: "shoulder",
+    label: () => "Sore shoulder",
+    note: `Swaps that don't load the shoulder come first, by the same rule as ${BRAND.name}'s injury mode. Stop if it hurts.`,
+    applies: (e) => affects("shoulder", e),
+    fits: (_, a) => !affects("shoulder", a),
+  },
+];
+
+const fitsOf = (e: Exercise, a: Exercise) => STOPPERS.filter((s) => s.fits(e, a)).map((s) => s.id);
+
+/** Only the chips that apply to this lift and would change the order (some swaps fit, some don't). */
+function chipsFor(e: Exercise, alts: Exercise[]) {
+  return STOPPERS.filter((s) => {
+    if (!s.applies(e)) return false;
+    const n = alts.filter((a) => s.fits(e, a)).length;
+    return n > 0 && n < alts.length;
+  }).map((s) => ({ id: s.id, label: s.label(e), note: s.note }));
+}
+
 export default async function AlternativesPage({ params }: Props) {
   const e = exerciseBySlug((await params).slug);
   if (!e) notFound();
@@ -118,21 +173,10 @@ export default async function AlternativesPage({ params }: Props) {
         body={`In ${BRAND.name}, tap Swap and pick from alternatives your gym can actually do. Mark one "not available here" and it stays out of your plans there.`}
         button="Try it free"
       />
-      <ol className="mt-6 space-y-3">
-        {alts.map((a, i) => (
-          <li key={a.id}>
-            <Link href={`/exercises/${a.id}/`} className="card press flex items-start gap-4 p-4 hover:border-accent/60">
-              <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-accent/15 font-bold text-accent">
-                {i + 1}
-              </span>
-              <span>
-                <span className="block font-semibold">{a.name}</span>
-                <span className="mt-0.5 block text-sm text-muted">{why(e, a)}.</span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ol>
+      <AlternativesList
+        items={alts.map((a) => ({ id: a.id, name: a.name, why: why(e, a), fits: fitsOf(e, a) }))}
+        chips={chipsFor(e, alts)}
+      />
       {faq.length > 0 && (
         <section className="mt-10 max-w-3xl">
           <h2 className="text-2xl font-bold tracking-tight">Questions</h2>

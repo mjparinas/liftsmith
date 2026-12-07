@@ -123,6 +123,19 @@ export const thirtyAmount = (c: ThirtyChallenge, level: ThirtyLevel, day: number
 /** The whole challenge's total at a level: what the calendar adds up to. */
 export const thirtyTotal = (c: ThirtyChallenge, level: ThirtyLevel) => thirtyPlan(c, level).reduce((s, d) => s + d.amount, 0);
 
+/** The training day with the largest relative rise over the training day before it (the earliest on a tie). */
+export function thirtyBigJump(plan: readonly ThirtyDayPlan[]): { day: number; from: number; to: number } | undefined {
+  const train = plan.filter((d) => !d.rest);
+  let best: { day: number; from: number; to: number; rise: number } | undefined;
+  for (let i = 1; i < train.length; i++) {
+    const from = train[i - 1]!.amount;
+    const to = train[i]!.amount;
+    const rise = (to - from) / from;
+    if (rise > 0 && (!best || rise > best.rise)) best = { day: train[i]!.day, from, to, rise };
+  }
+  return best && { day: best.day, from: best.from, to: best.to };
+}
+
 // ——— In the app: runs derived from events ———
 
 /** A local calendar day as a number of days, so two days compare by subtraction. */

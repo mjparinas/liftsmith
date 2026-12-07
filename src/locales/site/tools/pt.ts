@@ -68,6 +68,7 @@ export const PT_TOOLS: LocalTools = {
       justBar: "nada, só a barra",
       closestOne: "O mais próximo que você consegue montar: {below}. Ficar abaixo é o erro mais seguro.",
       closestTwo: "O mais próximo que você consegue montar: {below} ou {above}. Ficar abaixo é o erro mais seguro.",
+      clean: "Carga exata: essas anilhas dão exatamente {want}.",
     },
   },
   "one-rep-max-calculator": {
@@ -134,6 +135,8 @@ export const PT_TOOLS: LocalTools = {
       colPct: "% do máximo",
       formulas: "O que cada fórmula diz",
       formulasNote: "A estimativa acima faz a média das fórmulas que servem para {n} repetições até a falha (marcadas com ✓).",
+      next: "Próximo passo: treine a {pct}%, {weight} por {reps} repetições com {left} de reserva.",
+      share: "Compartilhar",
     },
   },
   "warm-up-calculator": {

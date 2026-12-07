@@ -43,6 +43,7 @@ export const tr: FeaturesText = {
     clearFilter: "Filtreyi temizle",
     showingCount: "{shown} / {total}",
     noMatches: "Bu filtreye uyan özellik yok.",
+    suggestIt: "Toplulukta öner",
     jumpTable: "Uyumlu olanlar",
     screenAlt: "{name} içinde {title} ekranı",
     heroShotAlt: "{name} antrenman, bugün ve 3D kas toparlanma ekranları",

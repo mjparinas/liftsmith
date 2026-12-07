@@ -43,6 +43,7 @@ export const pt: FeaturesText = {
     clearFilter: "Limpar filtro",
     showingCount: "{shown} de {total}",
     noMatches: "Nenhum recurso corresponde a esse filtro.",
+    suggestIt: "Sugira na comunidade",
     jumpTable: "Com o que funciona",
     screenAlt: "Tela {title} no {name}",
     heroShotAlt: "Telas de treino, hoje e mapa 3D de recuperação muscular no {name}",

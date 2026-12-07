@@ -68,6 +68,7 @@ export const TR_TOOLS: LocalTools = {
       justBar: "hiçbir şey, sadece bar",
       closestOne: "Yapabileceğin en yakın ağırlık: {below}. Eksik kalmak en güvenli hatadır.",
       closestTwo: "Yapabileceğin en yakın ağırlıklar: {below} ya da {above}. Eksik kalmak en güvenli hatadır.",
+      clean: "Tam oturdu: bu plakalarla tam {want} oluyor.",
     },
   },
   "one-rep-max-calculator": {
@@ -134,6 +135,8 @@ export const TR_TOOLS: LocalTools = {
       colPct: "Maksimumun %'si",
       formulas: "Her formül ne diyor",
       formulasNote: "Yukarıdaki tahmin, tükenişe kadar {n} tekrara uyan formüllerin (✓ ile işaretli) ortalamasıdır.",
+      next: "Sıradaki adım: %{pct} ile çalış, {weight} ile {reps} tekrar, {left} tekrar yedekte kalsın.",
+      share: "Paylaş",
     },
   },
   "warm-up-calculator": {

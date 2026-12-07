@@ -50,6 +50,8 @@ export interface FeaturesChrome {
   clearFilter: string;
   showingCount: string;
   noMatches: string;
+  /** Under an empty filter: a link to the community's Ideas. */
+  suggestIt: string;
   jumpTable: string;
   screenAlt: string;
   heroShotAlt: string;

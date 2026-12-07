@@ -349,6 +349,12 @@ export const JA_EXTRA: ExtraTools = {
       typical: "50位（典型的な中級）",
       nth: "第{n}位",
       note: "典型基準からの推定であり、実在の人のランキングではありません。同じ体重で、年齢と性別を補正して比べています。",
+      nextGoal: "推定値をあと+{gap}で{n}パーセンタイルに届きます。",
+      topBand: "95パーセンタイルを超えています。この表の最上位です。見事な強さです。この調子を保ちましょう。",
+      median: "同じ性別・体重帯のLiftsmithリフターの中央値は推定{weight}です（{n}人のデータ）。",
+      medianBehind: "あと{gap}です。",
+      medianPast: "{gap}上回っています。",
+      medianLevel: "ほぼ同じです。",
     },
   },
   "body-fat-calculator": {
@@ -453,6 +459,7 @@ export const JA_EXTRA: ExtraTools = {
       resume: "再開",
       reset: "リセット",
       again: "もう一度",
+      finished: "ラウンド：{rounds} · 作業：{work}",
     },
   },
   "training-max-calculator": {

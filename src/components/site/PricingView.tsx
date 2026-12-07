@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Section } from "@/components/site/InfoPage";
 import { Screenshot } from "@/components/site/Screenshot";
 import { Crumbs, CtaBanner, CtaButton, JsonLd, SitePage } from "@/components/site/SiteChrome";
+import { TrialEnds } from "@/components/site/TrialEnds";
 import { appJsonLd, appOffers } from "@/lib/appSchema";
 import { COACH_PLANS } from "@/lib/coachPlans";
 import { faqJsonLd } from "@/lib/faqs";
@@ -148,7 +149,8 @@ export function PricingView({ lang }: { lang: SiteLang }) {
               {fill(card.trialCta, vars)}
             </CtaButton>
           </div>
-          <p className="mt-2 max-w-prose text-sm text-muted">{p.webTrial}</p>
+          <TrialEnds lang={lang} days={Number(vars.days)} words={p.trialEnds} />
+          <p className="mt-1 max-w-prose text-sm text-muted">{p.webTrial}</p>
         </section>
         <section aria-labelledby="lifetime-h" className="card p-5 sm:p-7">
           <h2 id="lifetime-h" className="text-xl font-semibold">

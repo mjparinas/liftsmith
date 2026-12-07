@@ -5,6 +5,7 @@ import { InfoPage, Section } from "@/components/site/InfoPage";
 import { CtaBanner } from "@/components/site/SiteChrome";
 import { NEEDS_USER_SCALES, OWN_APP_BRANDS, SCALES_UPDATED, STANDARD_SCALES, TESTED_SCALES, type ScaleModel } from "@/content/scales";
 import { BRAND } from "@/lib/brand";
+import { contactHref } from "@/lib/contact";
 import { pageMeta } from "@/lib/pageMeta";
 
 const name = BRAND.name;
@@ -121,7 +122,7 @@ export default function Scales() {
       <Section id="missing" title="Your scale isn't listed?">
         <p>
           Try it: if it appears when you tap <strong>Weigh in on my scale</strong>, it speaks the standard. Either way,{" "}
-          <Link href="/contact/">let us know the brand and model</Link> and whether it worked, and we&apos;ll add it here.
+          <Link href={contactHref("idea")}>let us know the brand and model</Link> and whether it worked, and we&apos;ll add it here.
         </p>
       </Section>
 
