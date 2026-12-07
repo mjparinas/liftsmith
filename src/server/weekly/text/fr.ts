@@ -1276,6 +1276,7 @@ export const emails: Record<string, Words> = {
       "Sous le chiffre, Faites monter nomme le mouvement qui freine le score. Touchez pour l’ouvrir.",
       "Partagez le chiffre avec le petit bouton à côté de la bande, avec votre invitation sur la carte.",
       "Les barres par muscle et les jumeaux de force restent gratuits, et le score utilise votre dernière pesée comme DOTS.",
+      "Squat, développé couché, soulevé de terre et développé militaire utilisent le sportif Liftsmith du milieu dans votre sexe et votre groupe de poids quand assez de personnes y sont. Un groupe trop petit, hors ligne, et les autres mouvements restent sur des standards typiques.",
     ],
     dyk: "L’ajustement selon l’âge du Forge Score est sur la même carte : activez-le une fois votre année de naissance dans Vos infos.",
   },

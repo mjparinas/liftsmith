@@ -31,6 +31,7 @@ import { catchInviteInAddress, startInvite } from "@/lib/invite";
 import { applyAccent, feel, haptic, sound, type TimerSound } from "@/lib/juice";
 import { applyLayout, useDesktop } from "@/lib/layout";
 import { setLiteDemos } from "@/lib/liteDemos";
+import { startLiveStandards } from "@/lib/liveStandards";
 import { lockNativeZoom } from "@/lib/nativeZoom";
 import { watchNet } from "@/lib/net";
 import { useOneLiftQueue } from "@/lib/oneLiftQueue";
@@ -240,6 +241,8 @@ export function App() {
     startAnalytics();
     // Feature flags from the server (remoteFlags.ts); the last answer stays for offline use.
     startFlags();
+    // Live medians for Forge Score (liveStandards.ts). The last snapshot stays for offline use.
+    startLiveStandards();
     // The season schedule (remoteSeasons.ts). A change redraws the game parts, which are worked out per event list.
     startSeasons(() => useApp.setState((s) => ({ events: [...s.events] })));
     // Feedback written offline goes out as soon as there's a connection.

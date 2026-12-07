@@ -248,7 +248,7 @@ export const it: FeaturesText = {
     },
     "forge-score": {
       name: "Forge Score",
-      body: "Un numero di forza relativa dai tuoi massimali stimati (50 è tipico per la tua taglia), una riga Alza per l’esercizio in ritardo e una card da condividere.",
+      body: "Un numero di forza relativa dai tuoi massimali stimati (50 è tipico per la tua taglia). Squat, panca, stacco e lento usano l’atleta Liftsmith di mezzo nel tuo sesso e gruppo di peso quando ci sono abbastanza persone. Una riga Alza indica l’esercizio in ritardo, e puoi condividere il numero.",
     },
 
     "calendar-history": {

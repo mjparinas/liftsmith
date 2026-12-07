@@ -31,6 +31,7 @@ import {
 import { withInvite } from "@/lib/inviteLink";
 import { confetti, haptic, isNative, oops, sound } from "@/lib/juice";
 import { useDesktop } from "@/lib/layout";
+import { useLiveStandards } from "@/lib/liveStandards";
 import { useNet } from "@/lib/net";
 import { estimate } from "@/lib/onerm";
 import { startPush, stopPush } from "@/lib/push";
@@ -3050,13 +3051,14 @@ function useGameStats(on: boolean): { level: number; streak: number; forgeScore:
   const { events, stats, profile } = useApp();
   const now = useNow();
   const hour = Math.floor(now / 3_600_000);
+  const standards = useLiveStandards();
   return useMemo(() => {
     if (!on) return null;
     const at = hour * 3_600_000;
     const g = game(events, stats, profile, at);
-    const forge = strength(events, profile, at, { adjustAge: profile.delight?.ageAdjust !== false }).overall;
+    const forge = strength(events, profile, at, { adjustAge: profile.delight?.ageAdjust !== false, standards }).overall;
     return { level: g.level.level, streak: g.streak.weeks, forgeScore: forge };
-  }, [on, events, stats, profile, hour]);
+  }, [on, events, stats, profile, hour, standards]);
 }
 
 let lastSent = "";

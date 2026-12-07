@@ -1272,6 +1272,7 @@ export const emails: Record<string, Words> = {
       "Unter der Zahl nennt Nachziehen die Übung, die den Score hält. Tippe, um sie zu öffnen.",
       "Teile die Zahl mit dem kleinen Share-Button neben der Stufe, mit deiner Einladung auf der Karte.",
       "Muskelbalken und Kraft-Zwillinge bleiben gratis, und der Score nutzt deine letzte Wiegung wie DOTS.",
+      "Kniebeuge, Bankdrücken, Kreuzheben und Schulterdrücken nutzen den mittleren Liftsmith-Lifter in deiner Geschlechts- und Gewichtsgruppe, sobald genug Leute drin sind. Eine dünne Gruppe, offline, und jede andere Übung bleiben bei typischen Standards.",
     ],
     dyk: "Die Altersanpassung für den Forge Score sitzt auf derselben Karte: schalte sie ein, sobald dein Geburtsjahr in Deine Daten steht.",
   },

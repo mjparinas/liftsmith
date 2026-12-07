@@ -1269,6 +1269,7 @@ export const emails: Record<string, Words> = {
       "Debajo del número, Sube nombra el ejercicio que frena la puntuación. Tócalo para abrirlo.",
       "Comparte el número con el botón pequeño junto a la banda, con tu invitación en la tarjeta.",
       "Las barras por músculo y los gemelos de fuerza siguen gratis, y la puntuación usa tu último peso como DOTS.",
+      "Sentadilla, press de banca, peso muerto y press militar usan al deportista de Liftsmith del medio en tu sexo y grupo de peso cuando hay suficientes personas. Un grupo pequeño, sin conexión, y el resto de ejercicios siguen en estándares típicos.",
     ],
     dyk: "El ajuste por edad del Forge Score está en la misma tarjeta: actívalo cuando tu año de nacimiento esté en Tus datos.",
   },

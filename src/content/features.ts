@@ -427,7 +427,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       {
         id: "forge-score",
         name: "Forge Score",
-        body: "One relative-strength number from your estimated maxes (50 is typical for your size), a Bring up row for the lagging lift, and a share card.",
+        body: "One relative-strength number from your estimated maxes (50 is typical for your size). Squat, bench, deadlift and overhead press use the middle Liftsmith lifter in your sex and weight group when enough people are in it. A Bring up row names the lagging lift, and you can share the number.",
         tier: "free",
         added: "2026-12-04",
       },

@@ -1269,6 +1269,7 @@ export const emails: Record<string, Words> = {
       "Debaixo do número, Melhora nomeia o exercício que segura a pontuação. Toca para o abrir.",
       "Partilha o número com o botão pequeno ao lado da faixa, com o teu convite no cartão.",
       "As barras por músculo e os gémeos de força continuam grátis, e a pontuação usa a última pesagem como o DOTS.",
+      "Agachamento, supino, levantamento terra e desenvolvimento usam o praticante do meio da Liftsmith no teu sexo e grupo de peso quando há pessoas suficientes. Um grupo pequeno, offline, e os outros exercícios ficam nos padrões típicos.",
     ],
     dyk: "O ajuste de idade do Forge Score está no mesmo cartão: liga-o quando o ano de nascimento estiver em Os teus dados.",
   },
