@@ -222,15 +222,21 @@ describe("crew sessions", () => {
   });
 
   it("remind everyone who's in once, within the hour before, however often the schedule runs", async () => {
-    await plan("acc-a");
-    const [x] = await sessions("acc-b");
-    await call("acc-b", "crewGoing", { id: x!.id });
-    sent.length = 0;
-    expect(await crewReminders(NOW + 18 * HOUR)).toEqual({ sessions: 0, pushed: 0 });
-    expect(await crewReminders(NOW + 19.5 * HOUR)).toEqual({ sessions: 1, pushed: 2 });
-    expect(await crewReminders(NOW + 19.6 * HOUR)).toEqual({ sessions: 0, pushed: 0 });
-    expect(sent.map((m) => m.kind)).toEqual(["crewSoon", "crewSoon"]);
-    expect(sent[0]!.body).toBe("Crew session within the hour: Leg day. See you there 💪");
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-06T12:00:00Z"));
+    try {
+      await plan("acc-a");
+      const [x] = await sessions("acc-b");
+      await call("acc-b", "crewGoing", { id: x!.id });
+      sent.length = 0;
+      expect(await crewReminders(NOW + 18 * HOUR)).toEqual({ sessions: 0, pushed: 0 });
+      expect(await crewReminders(NOW + 19.5 * HOUR)).toEqual({ sessions: 1, pushed: 2 });
+      expect(await crewReminders(NOW + 19.6 * HOUR)).toEqual({ sessions: 0, pushed: 0 });
+      expect(sent.map((m) => m.kind)).toEqual(["crewSoon", "crewSoon"]);
+      expect(sent[0]!.body).toBe("Crew session within the hour: Leg day. See you there 💪");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("mark who trained from a posted workout around the time, and tag the others who are friends", async () => {

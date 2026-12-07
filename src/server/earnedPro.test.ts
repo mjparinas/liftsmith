@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { accessFor } from "./access";
 import { deleteAccount } from "./accounts";
@@ -276,15 +276,22 @@ describe("the invite loop", () => {
   });
 
   it("tells both by push when the month lands", async () => {
-    await lifter("inviter", "Sam", undefined, NOW - 400 * DAY);
-    await lifter("friend", "Alex");
-    await recordAccept("friend", "inviter", NOW);
-    await workouts("friend", 3);
-    await settleReferral("friend", NOW + DAY);
-    expect(sent.map((m) => [m.token, m.kind, m.body]).sort()).toEqual([
-      ["token-for-friend-0123456789", "referralFriend", "You finished three workouts. You and Sam both have a month of Pro."],
-      ["token-for-inviter-0123456789", "referralInviter", "Alex finished three workouts with your invite. You both have a month of Pro."],
-    ]);
+    // The wording rotates by the real calendar day. Pin it so the assertion stays on one line.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-06T12:00:00Z"));
+    try {
+      await lifter("inviter", "Sam", undefined, NOW - 400 * DAY);
+      await lifter("friend", "Alex");
+      await recordAccept("friend", "inviter", NOW);
+      await workouts("friend", 3);
+      await settleReferral("friend", NOW + DAY);
+      expect(sent.map((m) => [m.token, m.kind, m.body]).sort()).toEqual([
+        ["token-for-friend-0123456789", "referralFriend", "You finished three workouts. You and Sam both have a month of Pro."],
+        ["token-for-inviter-0123456789", "referralInviter", "Alex finished three workouts with your invite. You both have a month of Pro."],
+      ]);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("never pushes the reward at someone under 18, and doesn't mention it to them", async () => {

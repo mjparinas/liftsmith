@@ -8,13 +8,13 @@ import {
   bandOf,
   countsByDefault,
   lifterOf,
+  medianSnapshot,
   MIN_CELL,
   MIN_LIFT,
   noteCountry,
   percentile,
   publishedLifts,
   refreshStandards,
-  medianSnapshot,
   standardsOf,
 } from "./standards";
 import { liftHtml, standardsGoneHtml, standardsIndexHtml } from "./standardsPage";

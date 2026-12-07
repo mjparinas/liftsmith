@@ -1,7 +1,7 @@
 // The strength-standards snapshot Forge Score reads (GET /api/standards/medians/). The table is rebuilt each
 // morning and holds only percentiles, so the app caches the last answer and keeps scoring offline. A missing
 // or thin cell falls back to the catalogue inside strength(). Decision: docs/decisions/stats-and-recovery-map.md.
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 import { canSend } from "./analytics";
 import { isNative } from "./juice";
@@ -79,12 +79,7 @@ export function subscribeMedians(cb: () => void): () => void {
 
 /** The cached cells, updating when a refresh lands. Null on the first paint and when no snapshot is stored. */
 export function useLiveStandards(): LiveMedian[] | null {
-  const [value, setValue] = useState<LiveMedian[] | null>(null);
-  useEffect(() => {
-    setValue(currentMedians());
-    return subscribeMedians(() => setValue(currentMedians()));
-  }, []);
-  return value;
+  return useSyncExternalStore(subscribeMedians, currentMedians, () => null);
 }
 
 /** Fetches the medians once. Offline, or with no server, the last answer stays. Returns whether it changed. */
