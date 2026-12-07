@@ -500,6 +500,7 @@ function Player({
   /** The get-ready countdown is over (or skipped): the hold starts now. */
   const startHold = () => {
     haptic("tap");
+    sound.breath("hold");
     setPhase("hold");
     setEndsAt(Date.now() + segment(s));
     setLeft(segment(s));
@@ -531,8 +532,11 @@ function Player({
   };
   const tick = useEffectEvent(() => {
     const ms = endsAt - Date.now();
-    // The last three seconds of getting ready tick like the end of rest.
-    if (phase === "ready" && Math.ceil(ms / 1000) !== Math.ceil(left / 1000) && ms > 0 && ms <= 3000) sound.countdown();
+    // The last three seconds of getting ready and of each hold tick like the end of rest, in sound and a light buzz.
+    if (Math.ceil(ms / 1000) !== Math.ceil(left / 1000) && ms > 0 && ms <= 3000) {
+      sound.countdown();
+      haptic("select");
+    }
     setLeft(Math.max(0, ms));
     if (ms > 0) return;
     if (phase === "ready") startHold();

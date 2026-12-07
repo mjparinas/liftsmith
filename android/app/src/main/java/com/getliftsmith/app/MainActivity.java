@@ -1,12 +1,18 @@
 package com.getliftsmith.app;
 
+import android.animation.ValueAnimator;
+import android.content.res.Resources;
 import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.KeyEvent;
+import android.view.View;
+import android.view.animation.DecelerateInterpolator;
 import android.webkit.WebSettings;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.SystemBarStyle;
 import androidx.core.splashscreen.SplashScreen;
+import androidx.core.splashscreen.SplashScreenViewProvider;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
@@ -14,7 +20,8 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         // Hands the splash theme's icon and background to Android 12+'s splash screen API, then
         // BridgeActivity switches to AppTheme.NoActionBar (postSplashScreenTheme).
-        SplashScreen.installSplashScreen(this);
+        SplashScreen splash = SplashScreen.installSplashScreen(this);
+        splash.setOnExitAnimationListener(MainActivity::exitSplash);
         registerPlugin(WorkoutSessionPlugin.class);
         registerPlugin(CalendarPlugin.class);
         registerPlugin(InstallInfoPlugin.class);
@@ -61,10 +68,41 @@ public class MainActivity extends BridgeActivity {
         return super.dispatchKeyEvent(event);
     }
 
+    /**
+     * The splash leaves with a short fade as it grows a little (delight pass, 2026-12-07), under 250 ms. With animations
+     * off (Settings › Accessibility › Remove animations, or a developer animator scale of 0) it goes at once; any other
+     * animator scale stretches or shortens it like every other animation on the phone.
+     */
+    private static void exitSplash(SplashScreenViewProvider provider) {
+        View view = provider.getView();
+        if (!ValueAnimator.areAnimatorsEnabled()) {
+            provider.remove();
+            return;
+        }
+        view.animate()
+            .alpha(0f)
+            .scaleX(1.06f)
+            .scaleY(1.06f)
+            .setDuration(220)
+            .setInterpolator(new DecelerateInterpolator())
+            .withEndAction(provider::remove)
+            .start();
+    }
+
     @Override
     public void onStop() {
         super.onStop();
         // An earned app icon picked in Settings switches once the app is in the background.
         AppIconPlugin.applyPending(this);
+        // Android 13+: with an earned icon the next splash shows that icon (the launcher's own, LiftsmithSplashEarned)
+        // instead of the animated default mark; back on the default icon, the app's own splash theme returns.
+        if (Build.VERSION.SDK_INT >= 33) {
+            String icon = getSharedPreferences("liftsmith.appIcon", MODE_PRIVATE).getString("current", "default");
+            try {
+                getSplashScreen().setSplashScreenTheme("default".equals(icon) ? Resources.ID_NULL : R.style.LiftsmithSplashEarned);
+            } catch (RuntimeException ignored) {
+                // Some launchers' splash services refuse it; the default splash stays.
+            }
+        }
     }
 }

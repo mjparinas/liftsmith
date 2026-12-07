@@ -29,6 +29,8 @@ enum Brand {
     static let start = URL(string: "liftsmith://start")!
     static let log = URL(string: "liftsmith://log")!
     static let add30 = URL(string: "liftsmith://add30")!
+    /// Opens the app on Today and nothing else (ShortcutInbox ignores it): "See what's next" once today's workout is done.
+    static let open = URL(string: "liftsmith://open")!
 }
 
 extension View {

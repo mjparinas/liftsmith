@@ -452,7 +452,7 @@ export const de: FeaturesText = {
     },
     "check-in": {
       name: "Im Studio einchecken",
-      body: "Ein Tipp unter Heute sagt den Freunden, die du auswählst, dass du im Studio bist. Sie bekommen eine Mitteilung und einen Hinweis in der App, bis sie ihn schließen.",
+      body: "Ein Tipp unter Heute sagt den Freunden, die du auswählst, dass du im Studio bist. Sie bekommen eine Mitteilung und einen Hinweis in der App, bis sie ihn schließen. Sie können mit einem Tipp antworten (Bin unterwegs, Hau rein!, Nächstes Mal), und du bekommst es mit.",
       note: "Ab 18 Jahren. Mitteilungen gibt es auf Android und iPhone; die Web-App zeigt den Hinweis, wenn sie offen ist.",
     },
     challenges: {

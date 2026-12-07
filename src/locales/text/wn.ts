@@ -4,6 +4,30 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.goalMoments.title": "Your wins get noticed",
+  "wn.c.goalMoments.body":
+    "The workout that meets your weekly goal says so, a kept Plan my week, 30-day challenge milestones and finished monthly and season challenges get their moment, and Done greets you by name.",
+  "wn.c.widgetDone.title": "Done for today on the widget",
+  "wn.c.widgetDone.body":
+    "After your workout the widgets, the Quick Settings tile, the iPhone control and your watch say Done for today and when you're back, instead of offering the same workout again.",
+  "wn.c.restReasons.title": "Every change explained",
+  "wn.c.restReasons.body":
+    "When a rating moves your next set, Next up says why during rest, How did it feel? tells you what changes next time, and stretch holds count down their last seconds.",
+  "wn.c.savesSay.title": "Saves say what they earned",
+  "wn.c.savesSay.body":
+    "Logging a past workout or fixing one names any new best or badge, and weigh-ins and tape measurements say how they moved.",
+  "wn.c.awardsNew.title": "New on Awards",
+  "wn.c.awardsNew.body":
+    "Badges earned since your last visit are marked New and listed first, the streak card spots a record, and each lift's mastery says what the next star unlocks.",
+  "wn.c.friendsWarmth.title": "Follow back and reply",
+  "wn.c.friendsWarmth.body":
+    "Follow back in one tap, answer a friend's check-in with On my way, see who gave you a workout, and let them know when you trained it.",
+  "wn.c.settingsSay.title": "Settings say what happened",
+  "wn.c.settingsSay.body":
+    "A new connection says what came in, backups and imports show their results, Reminders previews your next notification, and a healed injury says which exercises are back.",
+  "wn.c.androidFeel.title": "Smoother on Android",
+  "wn.c.androidFeel.body":
+    "The launch mark settles in, sheets follow the back gesture on Android 14 and later, and theme changes cross-fade.",
   "wn.c.lockScreenDone.title": "Workout done on the lock screen",
   "wn.c.lockScreenDone.body":
     "After Finish, the Android notification and the iPhone Live Activity show Workout done with your time, sets, volume and new bests for a few minutes, then clear themselves. Discard still takes the card down at once.",
@@ -382,6 +406,30 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.goalMoments.title": "Tus logros se notan",
+  "wn.c.goalMoments.body":
+    "El entrenamiento que cumple tu objetivo semanal lo dice, una semana planificada cumplida, los hitos del reto de 30 días y los retos mensuales y de temporada tienen su momento, y Hecho te saluda por tu nombre.",
+  "wn.c.widgetDone.title": "Hecho por hoy en el widget",
+  "wn.c.widgetDone.body":
+    "Tras entrenar, los widgets, el mosaico de Ajustes rápidos, el control del iPhone y tu reloj dicen Hecho por hoy y cuándo vuelves, en lugar de ofrecerte el mismo entrenamiento.",
+  "wn.c.restReasons.title": "Cada cambio, explicado",
+  "wn.c.restReasons.body":
+    "Si una valoración cambia tu próxima serie, A continuación explica por qué durante el descanso, ¿Qué tal fue? te dice qué cambia la próxima vez, y los estiramientos cuentan sus últimos segundos.",
+  "wn.c.savesSay.title": "Al guardar, ves lo que lograste",
+  "wn.c.savesSay.body":
+    "Registrar un entrenamiento pasado o corregirlo nombra cualquier récord o insignia nueva, y los pesajes y medidas dicen cómo han cambiado.",
+  "wn.c.awardsNew.title": "Novedades en Logros",
+  "wn.c.awardsNew.body":
+    "Las insignias ganadas desde tu última visita se marcan como Nuevas y salen primero, la tarjeta de racha detecta un récord y el dominio de cada ejercicio dice qué desbloquea la próxima estrella.",
+  "wn.c.friendsWarmth.title": "Seguir de vuelta y responder",
+  "wn.c.friendsWarmth.body":
+    "Sigue de vuelta con un toque, responde al check-in de un amigo con Voy para allá, mira quién te dio un entrenamiento y avísale cuando lo hagas.",
+  "wn.c.settingsSay.title": "Ajustes te dice qué pasó",
+  "wn.c.settingsSay.body":
+    "Una nueva conexión dice qué llegó, las copias e importaciones muestran su resultado, Recordatorios muestra tu próxima notificación y una lesión curada dice qué ejercicios vuelven.",
+  "wn.c.androidFeel.title": "Más fluido en Android",
+  "wn.c.androidFeel.body":
+    "El logo de inicio se asienta con suavidad, las hojas siguen el gesto atrás en Android 14 y posteriores, y los cambios de tema se funden.",
   "wn.c.lockScreenDone.title": "Entrenamiento terminado en la pantalla de bloqueo",
   "wn.c.lockScreenDone.body":
     "Tras Finalizar, la notificación de Android y la Live Activity de iPhone muestran Entrenamiento terminado con tu tiempo, series, volumen y marcas nuevas unos minutos, y luego se quitan solas. Descartar sigue quitando la tarjeta al momento.",
@@ -770,6 +818,30 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.goalMoments.title": "Vos réussites sont remarquées",
+  "wn.c.goalMoments.body":
+    "La séance qui atteint votre objectif hebdo le dit, une semaine planifiée tenue, les étapes du défi 30 jours et les défis du mois et de saison terminés ont leur moment, et Terminé vous salue par votre prénom.",
+  "wn.c.widgetDone.title": "Terminé pour aujourd'hui sur le widget",
+  "wn.c.widgetDone.body":
+    "Après la séance, les widgets, la tuile des réglages rapides, la commande de l'iPhone et votre montre affichent Terminé pour aujourd'hui et votre prochain jour, au lieu de reproposer la même séance.",
+  "wn.c.restReasons.title": "Chaque changement expliqué",
+  "wn.c.restReasons.body":
+    "Quand une note modifie votre prochaine série, À suivre explique pourquoi pendant le repos, Comment c'était ? dit ce qui change la prochaine fois, et les étirements décomptent leurs dernières secondes.",
+  "wn.c.savesSay.title": "Les enregistrements disent ce qu'ils rapportent",
+  "wn.c.savesSay.body":
+    "Ajouter ou corriger une séance passée signale tout nouveau record ou badge, et les pesées et mensurations disent comment elles ont évolué.",
+  "wn.c.awardsNew.title": "Nouveau dans Récompenses",
+  "wn.c.awardsNew.body":
+    "Les badges gagnés depuis votre dernière visite sont marqués Nouveau et passent en tête, la carte de série repère un record, et la maîtrise de chaque exercice dit ce que la prochaine étoile débloque.",
+  "wn.c.friendsWarmth.title": "Suivre en retour et répondre",
+  "wn.c.friendsWarmth.body":
+    "Suivez en retour d'un geste, répondez au check-in d'un ami par J’arrive, voyez qui vous a donné une séance et prévenez-le quand vous l'avez faite.",
+  "wn.c.settingsSay.title": "Les réglages disent ce qui s'est passé",
+  "wn.c.settingsSay.body":
+    "Une nouvelle connexion dit ce qui est arrivé, sauvegardes et imports montrent leur résultat, Rappels affiche votre prochaine notification, et une blessure guérie dit quels exercices reviennent.",
+  "wn.c.androidFeel.title": "Plus fluide sur Android",
+  "wn.c.androidFeel.body":
+    "Le logo de démarrage se pose en douceur, les fenêtres suivent le geste retour sur Android 14 et plus, et les changements de thème se fondent.",
   "wn.c.lockScreenDone.title": "Séance terminée sur l’écran de verrouillage",
   "wn.c.lockScreenDone.body":
     "Après Terminer, la notification Android et la Live Activity iPhone affichent Séance terminée avec votre temps, vos séries, le volume et les nouveaux records pendant quelques minutes, puis disparaissent. Jeter retire toujours la carte tout de suite.",
@@ -1162,6 +1234,29 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.goalMoments.title": "Deine Erfolge werden bemerkt",
+  "wn.c.goalMoments.body":
+    "Das Training, das dein Wochenziel erreicht, sagt es dir, eine eingehaltene Wochenplanung, Meilensteine der 30-Tage-Challenge und abgeschlossene Monats- und Saison-Challenges bekommen ihren Moment, und Fertig begrüßt dich mit Namen.",
+  "wn.c.widgetDone.title": "Für heute fertig im Widget",
+  "wn.c.widgetDone.body":
+    "Nach dem Training zeigen Widgets, die Schnelleinstellungs-Kachel, die iPhone-Steuerung und deine Uhr Für heute fertig und wann es weitergeht, statt dasselbe Training noch einmal anzubieten.",
+  "wn.c.restReasons.title": "Jede Änderung erklärt",
+  "wn.c.restReasons.body":
+    "Wenn eine Bewertung deinen nächsten Satz ändert, sagt Als Nächstes in der Pause warum, Wie war's? sagt, was sich nächstes Mal ändert, und Dehnungen zählen ihre letzten Sekunden herunter.",
+  "wn.c.savesSay.title": "Speichern zeigt, was es gebracht hat",
+  "wn.c.savesSay.body":
+    "Ein nachgetragenes oder korrigiertes Training nennt jede neue Bestleistung und jedes Abzeichen, und Wiegen und Umfänge zeigen, wie sie sich verändert haben.",
+  "wn.c.awardsNew.title": "Neu bei Auszeichnungen",
+  "wn.c.awardsNew.body":
+    "Seit deinem letzten Besuch verdiente Abzeichen sind als Neu markiert und stehen oben, die Serienkarte erkennt einen Rekord, und die Meisterschaft jeder Übung sagt, was der nächste Stern freischaltet.",
+  "wn.c.friendsWarmth.title": "Zurückfolgen und antworten",
+  "wn.c.friendsWarmth.body":
+    "Folge mit einem Tipp zurück, antworte auf den Check-in eines Freundes mit Bin unterwegs, sieh, wer dir ein Training geschenkt hat, und sag Bescheid, wenn du es gemacht hast.",
+  "wn.c.settingsSay.title": "Einstellungen sagen, was passiert ist",
+  "wn.c.settingsSay.body":
+    "Eine neue Verbindung sagt, was angekommen ist, Backups und Importe zeigen ihr Ergebnis, Erinnerungen zeigt deine nächste Benachrichtigung, und eine verheilte Verletzung sagt, welche Übungen zurückkommen.",
+  "wn.c.androidFeel.title": "Flüssiger auf Android",
+  "wn.c.androidFeel.body": "Das Startlogo setzt sich sanft, Fenster folgen der Zurück-Geste ab Android 14, und Designwechsel blenden über.",
   "wn.c.lockScreenDone.title": "Training fertig auf dem Sperrbildschirm",
   "wn.c.lockScreenDone.body":
     "Nach Beenden zeigen die Android-Benachrichtigung und die iPhone-Live-Activity Training fertig mit Zeit, Sätzen, Volumen und neuen Bestleistungen einige Minuten lang, dann verschwinden sie. Verwerfen nimmt die Karte weiterhin sofort weg.",
@@ -1549,6 +1644,30 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.goalMoments.title": "I tuoi successi si notano",
+  "wn.c.goalMoments.body":
+    "L'allenamento che raggiunge l'obiettivo settimanale lo dice, una settimana pianificata rispettata, le tappe della sfida di 30 giorni e le sfide mensili e di stagione completate hanno il loro momento, e Fatto ti saluta per nome.",
+  "wn.c.widgetDone.title": "Fatto per oggi nel widget",
+  "wn.c.widgetDone.body":
+    "Dopo l'allenamento, i widget, il riquadro delle impostazioni rapide, il controllo dell'iPhone e l'orologio dicono Fatto per oggi e quando torni, invece di riproporre lo stesso allenamento.",
+  "wn.c.restReasons.title": "Ogni cambio spiegato",
+  "wn.c.restReasons.body":
+    "Quando una valutazione cambia la prossima serie, Prossimo spiega perché durante il recupero, Com'è andata? dice cosa cambia la prossima volta, e gli allungamenti contano gli ultimi secondi.",
+  "wn.c.savesSay.title": "Salvare dice cosa hai ottenuto",
+  "wn.c.savesSay.body":
+    "Registrare o correggere un allenamento passato segnala ogni nuovo record o badge, e pesate e misure dicono come sono cambiate.",
+  "wn.c.awardsNew.title": "Novità nei Premi",
+  "wn.c.awardsNew.body":
+    "I badge ottenuti dall'ultima visita sono segnati come Nuovi e vengono prima, la scheda della serie nota un record, e la maestria di ogni esercizio dice cosa sblocca la prossima stella.",
+  "wn.c.friendsWarmth.title": "Ricambia il follow e rispondi",
+  "wn.c.friendsWarmth.body":
+    "Ricambia il follow con un tocco, rispondi al check-in di un amico con Sto arrivando, vedi chi ti ha regalato un allenamento e faglielo sapere quando lo fai.",
+  "wn.c.settingsSay.title": "Le impostazioni dicono cosa è successo",
+  "wn.c.settingsSay.body":
+    "Una nuova connessione dice cosa è arrivato, backup e importazioni mostrano il risultato, Promemoria mostra la prossima notifica, e un infortunio guarito dice quali esercizi tornano.",
+  "wn.c.androidFeel.title": "Più fluido su Android",
+  "wn.c.androidFeel.body":
+    "Il logo di avvio si posa con dolcezza, i pannelli seguono il gesto indietro da Android 14 in poi, e i cambi di tema sfumano.",
   "wn.c.lockScreenDone.title": "Allenamento finito sulla schermata di blocco",
   "wn.c.lockScreenDone.body":
     "Dopo Fine, la notifica Android e la Live Activity iPhone mostrano Allenamento finito con tempo, serie, volume e nuovi record per alcuni minuti, poi spariscono da sole. Scarta toglie ancora subito la scheda.",
@@ -1936,6 +2055,29 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.goalMoments.title": "がんばりにちゃんと気づきます",
+  "wn.c.goalMoments.body":
+    "週の目標を達成したワークアウトはそう伝え、計画どおりの1週間、30日チャレンジの節目、月間・シーズンのチャレンジ達成にも見せ場があり、完了画面では名前で呼びかけます。",
+  "wn.c.widgetDone.title": "ウィジェットに「今日は完了」",
+  "wn.c.widgetDone.body":
+    "ワークアウトの後は、ウィジェット、クイック設定タイル、iPhoneのコントロール、ウォッチが同じワークアウトを勧めず、「今日は完了」と次の日を表示します。",
+  "wn.c.restReasons.title": "すべての変更に理由を",
+  "wn.c.restReasons.body":
+    "評価で次のセットが変わると、休憩中に「次は」が理由を表示し、「どうだった？」は次回何が変わるかを伝え、ストレッチは最後の数秒をカウントします。",
+  "wn.c.savesSay.title": "保存すると成果がわかる",
+  "wn.c.savesSay.body": "過去のワークアウトの記録や修正で、新しい自己ベストやバッジがあれば伝え、体重やサイズの記録は変化を伝えます。",
+  "wn.c.awardsNew.title": "アワードの新着",
+  "wn.c.awardsNew.body":
+    "前回から獲得したバッジに「新着」が付いて先頭に並び、連続記録カードは記録更新を知らせ、各種目のマスタリーは次の星で何が解放されるかを示します。",
+  "wn.c.friendsWarmth.title": "フォローバックと返信",
+  "wn.c.friendsWarmth.body":
+    "ワンタップでフォローバック、友達のチェックインに「今向かってる」と返信、誰がワークアウトをくれたかがわかり、やったら相手に伝わります。",
+  "wn.c.settingsSay.title": "設定が結果を伝えます",
+  "wn.c.settingsSay.body":
+    "新しい連携は届いたデータを伝え、バックアップとインポートは結果を表示し、リマインダーは次の通知をプレビューし、治ったけがは戻ってくる種目を伝えます。",
+  "wn.c.androidFeel.title": "Androidでよりなめらかに",
+  "wn.c.androidFeel.body":
+    "起動時のロゴがすっと収まり、Android 14以降ではシートが戻るジェスチャーに追従し、テーマの切り替えはクロスフェードします。",
   "wn.c.lockScreenDone.title": "ロック画面に「ワークアウト完了」",
   "wn.c.lockScreenDone.body":
     "終了のあと、Androidの通知とiPhoneのライブアクティビティが時間・セット・ボリューム・新しい自己ベスト付きで「ワークアウト完了」を数分表示し、その後自分で消えます。破棄はこれまでどおりすぐ消えます。",
@@ -2311,6 +2453,30 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.goalMoments.title": "Suas conquistas são notadas",
+  "wn.c.goalMoments.body":
+    "O treino que bate sua meta semanal avisa, uma semana planejada cumprida, os marcos do desafio de 30 dias e os desafios do mês e da temporada concluídos ganham seu momento, e Concluído te chama pelo nome.",
+  "wn.c.widgetDone.title": "Feito por hoje no widget",
+  "wn.c.widgetDone.body":
+    "Depois do treino, os widgets, o bloco de Configurações rápidas, o controle do iPhone e o relógio mostram Feito por hoje e quando você volta, em vez de oferecer o mesmo treino de novo.",
+  "wn.c.restReasons.title": "Cada mudança explicada",
+  "wn.c.restReasons.body":
+    "Quando uma avaliação muda sua próxima série, A seguir explica o porquê no descanso, Como foi? diz o que muda da próxima vez, e os alongamentos contam os últimos segundos.",
+  "wn.c.savesSay.title": "Salvar mostra o que você conquistou",
+  "wn.c.savesSay.body":
+    "Registrar ou corrigir um treino passado aponta qualquer recorde ou medalha nova, e pesagens e medidas dizem como mudaram.",
+  "wn.c.awardsNew.title": "Novidades em Conquistas",
+  "wn.c.awardsNew.body":
+    "Medalhas ganhas desde sua última visita aparecem como Novas e primeiro, o cartão de sequência nota um recorde, e o domínio de cada exercício diz o que a próxima estrela libera.",
+  "wn.c.friendsWarmth.title": "Seguir de volta e responder",
+  "wn.c.friendsWarmth.body":
+    "Siga de volta com um toque, responda ao check-in de um amigo com Tô indo, veja quem te deu um treino e avise quando você fizer.",
+  "wn.c.settingsSay.title": "Configurações dizem o que aconteceu",
+  "wn.c.settingsSay.body":
+    "Uma nova conexão diz o que chegou, backups e importações mostram o resultado, Lembretes mostra sua próxima notificação, e uma lesão curada diz quais exercícios voltam.",
+  "wn.c.androidFeel.title": "Mais suave no Android",
+  "wn.c.androidFeel.body":
+    "O logo de abertura se assenta com suavidade, as folhas acompanham o gesto de voltar no Android 14 ou mais novo, e as trocas de tema fazem transição suave.",
   "wn.c.lockScreenDone.title": "Treino concluído na tela de bloqueio",
   "wn.c.lockScreenDone.body":
     "Depois de Concluir, a notificação do Android e a Live Activity do iPhone mostram Treino concluído com tempo, séries, volume e novos recordes por alguns minutos e depois saem sozinhas. Descartar ainda tira o cartão na hora.",
@@ -2692,6 +2858,29 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.goalMoments.title": "당신의 성과를 알아봐요",
+  "wn.c.goalMoments.body":
+    "주간 목표를 채운 운동은 그렇다고 알려 주고, 계획대로 지킨 한 주, 30일 챌린지의 고비, 끝낸 월간·시즌 챌린지도 축하하며, 완료 화면은 이름으로 불러 줘요.",
+  "wn.c.widgetDone.title": "위젯에 오늘 완료",
+  "wn.c.widgetDone.body":
+    "운동 후에는 위젯, 빠른 설정 타일, iPhone 제어, 워치가 같은 운동을 다시 권하지 않고 오늘 완료와 다음 운동일을 보여 줘요.",
+  "wn.c.restReasons.title": "모든 변경에 이유를",
+  "wn.c.restReasons.body":
+    "평가로 다음 세트가 바뀌면 휴식 중 다음 세트에 이유가 표시되고, 어땠나요?는 다음에 무엇이 바뀌는지 알려 주며, 스트레칭은 마지막 몇 초를 세어 줘요.",
+  "wn.c.savesSay.title": "저장하면 얻은 것을 알려 줘요",
+  "wn.c.savesSay.body": "지난 운동을 기록하거나 고치면 새 개인 기록이나 배지를 알려 주고, 체중과 신체 치수는 얼마나 변했는지 알려 줘요.",
+  "wn.c.awardsNew.title": "어워드의 새 소식",
+  "wn.c.awardsNew.body":
+    "지난 방문 후 얻은 배지는 새로움 표시와 함께 먼저 보이고, 연속 기록 카드는 최고 기록을 알아보며, 종목별 숙련도는 다음 별이 무엇을 열어 주는지 알려 줘요.",
+  "wn.c.friendsWarmth.title": "맞팔로우와 답장",
+  "wn.c.friendsWarmth.body":
+    "한 번 탭으로 맞팔로우하고, 친구의 체크인에 가는 중이에요라고 답하고, 누가 운동을 선물했는지 보고, 했을 때 알려 주세요.",
+  "wn.c.settingsSay.title": "설정이 결과를 알려 줘요",
+  "wn.c.settingsSay.body":
+    "새 연결은 무엇이 들어왔는지, 백업과 가져오기는 결과를, 알림은 다음 알림 미리보기를, 다 나은 부상은 돌아오는 운동을 알려 줘요.",
+  "wn.c.androidFeel.title": "Android에서 더 부드럽게",
+  "wn.c.androidFeel.body":
+    "시작 로고가 부드럽게 자리 잡고, Android 14 이상에서는 시트가 뒤로 제스처를 따라오며, 테마 변경은 부드럽게 전환돼요.",
   "wn.c.lockScreenDone.title": "잠금 화면에 운동 완료",
   "wn.c.lockScreenDone.body":
     "끝내기 후 Android 알림과 iPhone 라이브 액티비티가 시간·세트·볼륨·새 최고기록과 함께 운동 완료를 몇 분 보여 준 뒤 스스로 사라집니다. 버리기는 여전히 바로 치웁니다.",
@@ -3054,6 +3243,30 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.goalMoments.title": "Twoje sukcesy są zauważane",
+  "wn.c.goalMoments.body":
+    "Trening, który zamyka tygodniowy cel, mówi o tym, dotrzymany plan tygodnia, etapy wyzwania 30 dni i ukończone wyzwania miesiąca i sezonu mają swoją chwilę, a ekran Gotowe wita cię po imieniu.",
+  "wn.c.widgetDone.title": "Na dziś gotowe w widżecie",
+  "wn.c.widgetDone.body":
+    "Po treningu widżety, kafelek szybkich ustawień, sterowanie na iPhonie i zegarek pokazują Na dziś gotowe i kiedy wracasz, zamiast proponować ten sam trening.",
+  "wn.c.restReasons.title": "Każda zmiana wyjaśniona",
+  "wn.c.restReasons.body":
+    "Gdy ocena zmienia następną serię, Następne podaje powód w przerwie, Jak poszło? mówi, co zmieni się następnym razem, a rozciąganie odlicza ostatnie sekundy.",
+  "wn.c.savesSay.title": "Zapis mówi, co zdobyłeś",
+  "wn.c.savesSay.body":
+    "Dodanie lub poprawienie dawnego treningu wskazuje każdy nowy rekord lub odznakę, a ważenia i obwody mówią, jak się zmieniły.",
+  "wn.c.awardsNew.title": "Nowości w Nagrodach",
+  "wn.c.awardsNew.body":
+    "Odznaki zdobyte od ostatniej wizyty mają znak Nowe i są na początku, karta serii zauważa rekord, a mistrzostwo każdego ćwiczenia mówi, co odblokuje następna gwiazdka.",
+  "wn.c.friendsWarmth.title": "Obserwuj wzajemnie i odpowiadaj",
+  "wn.c.friendsWarmth.body":
+    "Obserwuj wzajemnie jednym dotknięciem, odpowiedz na check-in znajomego Już jadę, zobacz, kto dał ci trening, i daj znać, gdy go zrobisz.",
+  "wn.c.settingsSay.title": "Ustawienia mówią, co się stało",
+  "wn.c.settingsSay.body":
+    "Nowe połączenie mówi, co przyszło, kopie i importy pokazują wynik, Przypomnienia pokazują następne powiadomienie, a wyleczona kontuzja mówi, które ćwiczenia wracają.",
+  "wn.c.androidFeel.title": "Płynniej na Androidzie",
+  "wn.c.androidFeel.body":
+    "Logo startowe łagodnie się układa, arkusze podążają za gestem wstecz na Androidzie 14 i nowszym, a zmiany motywu przenikają się.",
   "wn.c.lockScreenDone.title": "Trening gotowy na ekranie blokady",
   "wn.c.lockScreenDone.body":
     "Po Zakończ powiadomienie Androida i Live Activity iPhone’a pokazują Trening gotowy z czasem, seriami, objętością i nowymi rekordami przez kilka minut, a potem same znikają. Odrzuć nadal zdejmuje kartę od razu.",
@@ -3433,6 +3646,30 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.goalMoments.title": "Başarıların fark ediliyor",
+  "wn.c.goalMoments.body":
+    "Haftalık hedefini tamamlayan antrenman bunu söylüyor, tutulan hafta planı, 30 günlük meydan okumanın dönüm noktaları ve biten aylık ve sezon görevleri anını yaşıyor, Bitti ekranı da seni adınla karşılıyor.",
+  "wn.c.widgetDone.title": "Widget'ta bugünlük bitti",
+  "wn.c.widgetDone.body":
+    "Antrenmandan sonra widget'lar, Hızlı Ayarlar kutucuğu, iPhone denetimi ve saatin aynı antrenmanı yeniden önermek yerine Bugünlük bitti ve ne zaman döneceğini gösteriyor.",
+  "wn.c.restReasons.title": "Her değişiklik açıklanıyor",
+  "wn.c.restReasons.body":
+    "Bir değerlendirme sonraki setini değiştirdiğinde Sıradaki dinlenirken nedenini söylüyor, Nasıldı? bir dahaki sefere neyin değişeceğini anlatıyor, esneme tutuşları da son saniyelerini sayıyor.",
+  "wn.c.savesSay.title": "Kaydetmek ne kazandığını söylüyor",
+  "wn.c.savesSay.body":
+    "Geçmiş bir antrenmanı eklemek ya da düzeltmek yeni rekoru veya rozeti söylüyor, tartılar ve ölçüler de nasıl değiştiğini gösteriyor.",
+  "wn.c.awardsNew.title": "Ödüllerde yeni",
+  "wn.c.awardsNew.body":
+    "Son ziyaretinden beri kazanılan rozetler Yeni olarak işaretlenip öne çıkıyor, seri kartı rekoru fark ediyor, her hareketin ustalığı da sonraki yıldızın neyi açtığını söylüyor.",
+  "wn.c.friendsWarmth.title": "Geri takip et ve yanıtla",
+  "wn.c.friendsWarmth.body":
+    "Tek dokunuşla geri takip et, bir arkadaşının check-in'ine Yoldayım diye yanıt ver, sana antrenmanı kimin verdiğini gör ve yaptığında haberi olsun.",
+  "wn.c.settingsSay.title": "Ayarlar ne olduğunu söylüyor",
+  "wn.c.settingsSay.body":
+    "Yeni bir bağlantı nelerin geldiğini söylüyor, yedekler ve içe aktarmalar sonucunu gösteriyor, Hatırlatıcılar bir sonraki bildirimini önizliyor, iyileşen sakatlık da hangi hareketlerin döndüğünü söylüyor.",
+  "wn.c.androidFeel.title": "Android'de daha akıcı",
+  "wn.c.androidFeel.body":
+    "Açılış logosu yumuşakça yerine oturuyor, Android 14 ve sonrasında paneller geri hareketini izliyor, tema değişiklikleri de yumuşak geçiyor.",
   "wn.c.lockScreenDone.title": "Kilit ekranında antrenman bitti",
   "wn.c.lockScreenDone.body":
     "Bitir’den sonra Android bildirimi ve iPhone Canlı Etkinlik, süre, set, hacim ve yeni rekorlarla Antrenman bitti’yi birkaç dakika gösterir, sonra kendiliğinden kalkar. At atmayı hâlâ hemen kaldırır.",

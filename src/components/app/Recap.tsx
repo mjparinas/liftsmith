@@ -8,13 +8,16 @@ import { BRAND } from "@/lib/brand";
 import { date, num, t } from "@/lib/i18n";
 import { haptic } from "@/lib/juice";
 import { fmtTonnage } from "@/lib/moments";
+import { recapNext } from "@/lib/progressDelight";
 import { monthOf, recap, recapMonths, yearOf, type Period } from "@/lib/recap";
 import type { Shareable } from "@/lib/shareCards";
 import { useApp } from "@/lib/store";
 import { MUSCLE_LABEL } from "@/lib/types";
 import { fmtNum, fromKg } from "@/lib/units";
 import { useNow } from "@/lib/useNow";
+import { addLocalDays, firstDayOf, weekOf } from "@/lib/weekPlan";
 
+import { PlanWeekSheet } from "./PlanWeek";
 import { go } from "./router";
 import { ShareSheet } from "./ShareSheet";
 import { Button, Chip, EmptyState, ScreenHeader } from "./ui";
@@ -40,6 +43,7 @@ export function Recap({ arg }: { arg?: string }) {
   const r = useMemo(() => recap(events, period, now), [events, period, now]);
   const months = useMemo(() => recapMonths(events).slice(0, 12), [events]);
   const [sharing, setSharing] = useState(false);
+  const [planning, setPlanning] = useState<number | null>(null);
   const unit = profile.unit;
   const hours = Math.round(r.seconds / 360) / 10;
   const cards: { k: string; big: string; small: string }[] = [
@@ -240,8 +244,23 @@ export function Recap({ arg }: { arg?: string }) {
               <p className="mt-1 text-muted">{c.small}</p>
             </li>
           ))}
+          {/* The recap ends on what to do with it: plan next week around the lifter's own pattern. */}
+          <li className="card animate-rise p-5" style={{ animationDelay: `${cards.length * 70}ms` }} data-testid="recap-next">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted">{t("dlp.recap.next")}</p>
+            <p className="mt-1 text-lg font-bold">{recapNext(r)}</p>
+            <p className="mt-1 text-sm text-muted">{t("dlp.recap.why")}</p>
+            <Button
+              kind="ghost"
+              icon="calendar"
+              className="mt-3 w-full"
+              onClick={() => setPlanning(weekOf(addLocalDays(now, 7), firstDayOf(profile)))}
+            >
+              {t("dlp.recap.plan")}
+            </Button>
+          </li>
         </ol>
       )}
+      {planning !== null && <PlanWeekSheet week={planning} onClose={() => setPlanning(null)} />}
       {r.workouts > 0 && (
         <Button
           className="mt-5 w-full py-4"

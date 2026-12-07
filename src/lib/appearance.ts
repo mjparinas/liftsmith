@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-import { isNative } from "./juice";
+import { calm, isNative } from "./juice";
 
 // Appearance (Melvin, 2026-11-09): dark (the default, and the brand), light, or match the system.
 // Sets data-theme on <html>; globals.css holds the light token values. (Earned colour themes are
@@ -34,6 +34,26 @@ export function applyAppearance(theme: Appearance = "dark"): void {
   const light = isLight(theme);
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", light ? "#f4f6f9" : "#0a0d12");
   if (isNative()) void setBarIcons(light);
+}
+
+type Transitioning = { startViewTransition?: (update: () => Promise<void>) => unknown };
+
+/**
+ * Runs an appearance change as a cross-fade where the browser has view transitions (delight pass, 2026-12-07); instant
+ * without them, in Lean mode and with reduce motion. `update` must change the screen synchronously (flushSync), and the
+ * new look is captured a tick later, after App's effect has applied it and the earned theme on top.
+ */
+export function crossFade(update: () => void): void {
+  const doc = typeof document === "undefined" ? undefined : (document as unknown as Transitioning);
+  if (!doc?.startViewTransition || calm()) return update();
+  try {
+    doc.startViewTransition(async () => {
+      update();
+      await new Promise((r) => setTimeout(r, 0));
+    });
+  } catch {
+    update();
+  }
 }
 
 /** Dark icons on a light screen and light ones on a dark screen. Android uses Capacitor's own SystemBars (edge to

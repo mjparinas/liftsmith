@@ -5,11 +5,13 @@
 // setting lives in exactly one group. Old deep links still land: #/settings/saving opens Your data at
 // Saving and backup, #/settings/themes and #/settings/accessibility open Look and feel at that section.
 import { useEffect, useId, useState, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 
 import { CARD_TITLE, SECTION_LABEL } from "@/components/titles";
 import { cleanA11y, TEXT_SIZES, type Colours, type Contrast, type Hand, type TextSize } from "@/lib/a11y";
 import { openAdmin } from "@/lib/adminLink";
 import { analyticsOn, askFirstHere, installId, setAnalytics, track } from "@/lib/analytics";
+import { crossFade } from "@/lib/appearance";
 import { useAccount } from "@/lib/auth";
 import { entActive, useBilling } from "@/lib/billing";
 import { BRAND } from "@/lib/brand";
@@ -26,6 +28,7 @@ import { installInfo, type InstallInfo } from "@/lib/installInfo";
 import { feel, isNative } from "@/lib/juice";
 import { labOn, LABS, setLab, type LabFlag } from "@/lib/labs";
 import { useDesktop } from "@/lib/layout";
+import { BANDS } from "@/lib/recovery";
 import { deleteEmail } from "@/lib/reminders";
 import { screenshotsSupported } from "@/lib/screenshots";
 import { searchSettings } from "@/lib/settingsIndex";
@@ -609,7 +612,7 @@ function LookGroup() {
       <Row<"dark" | "light" | "system">
         label={t("settings.appearance")}
         value={profile.theme ?? "dark"}
-        onPick={(theme) => setProfile({ theme })}
+        onPick={(theme) => crossFade(() => flushSync(() => setProfile({ theme })))}
         options={[
           ["dark", t("appearance.dark")],
           ["light", t("appearance.light")],
@@ -645,6 +648,26 @@ function LookGroup() {
       </Section>
       <AccessibilitySettings />
     </>
+  );
+}
+
+/** The recovery bands and status colours as they look now, each with its name, so Colours and Contrast show what they change. */
+function ColourSwatches() {
+  const items: [string, string][] = [
+    ...BANDS.map((b): [string, string] => [b.label, b.colour]),
+    [t("dls.sw.good"), "var(--color-good)"],
+    [t("dls.sw.warn"), "var(--color-warn)"],
+    [t("dls.sw.bad"), "var(--color-bad)"],
+  ];
+  return (
+    <ul aria-label={t("dls.sw.label")} className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5 px-1" data-testid="colour-swatches">
+      {items.map(([label, colour]) => (
+        <li key={label} className="flex items-center gap-1.5 text-xs text-muted">
+          <span aria-hidden className="h-3.5 w-3.5 rounded-full border border-line transition-colors" style={{ background: colour }} />
+          {label}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -684,6 +707,7 @@ function AccessibilitySettings() {
         ]}
       />
       <p className="mt-2 px-1 text-xs text-faint">{t("a11y.contrast.note")}</p>
+      <ColourSwatches />
       <SwitchRow label={t("settings.lean")} hint={t("settings.lean.note")} on={!!profile.lean} onChange={(lean) => setProfile({ lean })} />
       <SwitchRow
         label={t("settings.liteDemos")}

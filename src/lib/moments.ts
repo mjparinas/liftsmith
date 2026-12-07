@@ -1,4 +1,5 @@
 import type { IconName } from "@/components/app/icons";
+import type { MessageKey } from "@/locales/en";
 
 import type { Stats } from "./derive";
 import { num, t } from "./i18n";
@@ -246,15 +247,30 @@ export type DoneKind = "first" | "count" | "pr" | "plain";
 
 /**
  * The Done screen's headline: the first finished workout and the count milestones (10, 25, 50, 100…) get their own
- * words and a line under them, then new bests, then an ordinary day. `stats` already includes the workout.
+ * words and a line under them, then new bests, then an ordinary day. `stats` already includes the workout. An ordinary
+ * day is personal: the lifter's first name when they gave one, and a line for the time of day the workout started.
  */
-export function doneHeadline(stats: Stats, prs: number): { kind: DoneKind; title: string; sub?: string } {
+export function doneHeadline(stats: Stats, prs: number, name = ""): { kind: DoneKind; title: string; sub?: string } {
   const n = stats.sessions.length;
   if (n === 1) return { kind: "first", title: t("mom.first"), sub: t("mom.firstSub") };
   if (COUNT_MILESTONES.includes(n))
     return { kind: "count", title: t("mom.count", { n }), sub: n >= 100 ? t("mom.count100") : t("mom.countBody") };
   if (prs > 0) return { kind: "pr", title: t("done.prs", { count: prs }) };
-  return { kind: "plain", title: t("done.title") };
+  const first = name.trim().split(/\s+/)[0];
+  const at = stats.sessions[0]?.start;
+  return {
+    kind: "plain",
+    title: first ? t("dlt.done.name", { name: first }) : t("done.title"),
+    ...(at !== undefined ? { sub: t(dayPart(new Date(at).getHours())) } : {}),
+  };
+}
+
+/** The Done line for when a workout started: late night is midnight to 5 am and from 10 pm, like Today's "Up late". */
+export function dayPart(hour: number): MessageKey {
+  if (hour < 5 || hour >= 22) return "dlt.done.night";
+  if (hour < 12) return "dlt.done.morning";
+  if (hour < 18) return "dlt.done.afternoon";
+  return "dlt.done.evening";
 }
 
 /** The mascot's moods (Mascot.tsx). */

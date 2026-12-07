@@ -21,6 +21,7 @@ import type { Term } from "@/lib/glossary";
 import { due, HAPTIC_GAP, HOLD_DELAY, MOVE_SLOP, repeatGap, repeatSize, SOUND_GAP } from "@/lib/holdRepeat";
 import { parseNum, t } from "@/lib/i18n";
 import { calm, haptic, sound } from "@/lib/juice";
+import { backOffset, followBack } from "@/lib/predictiveBack";
 
 import { Icon, type IconName } from "./icons";
 import { Mascot, type Mood } from "./Mascot";
@@ -587,7 +588,29 @@ function SheetBody({ onClose, title, children, wide }: { onClose: () => void; ti
     el.addEventListener("pointermove", pMove);
     el.addEventListener("pointerup", pUp);
     el.addEventListener("pointercancel", pUp);
+    // Android's predictive back (predictiveBack.ts): the same pull, driven by the back gesture, while this sheet is the
+    // newest dialog open (an explanation over it takes back first).
+    let backing = false;
+    const stopBack = followBack((phase, progress) => {
+      if (phase === "start") {
+        const modals = document.querySelectorAll('[aria-modal="true"]');
+        backing = modals[modals.length - 1] === el && document.documentElement.dataset.layout !== "desktop";
+      }
+      if (!backing) return false;
+      const h = el.offsetHeight || window.innerHeight;
+      if (phase === "start" || phase === "progress") set(backOffset(progress, h), false);
+      else if (phase === "cancel") {
+        backing = false;
+        set(0, true);
+      } else {
+        backing = false;
+        set(h, true);
+        window.setTimeout(() => closeRef.current(), calm() ? 0 : 160);
+      }
+      return true;
+    });
     return () => {
+      stopBack();
       el.removeEventListener("touchstart", down);
       el.removeEventListener("touchmove", move);
       el.removeEventListener("touchend", up);

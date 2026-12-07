@@ -81,14 +81,14 @@ struct TodayView: View {
         switch family {
         case .accessoryCircular:
             VStack(spacing: 0) {
-                Image(systemName: "dumbbell.fill").font(.caption2)
+                Image(systemName: t?.symbol ?? "dumbbell.fill").font(.caption2)
                 Text(t?.call ?? String(localized: "Liftsmith")).font(.caption2.bold()).lineLimit(1).minimumScaleFactor(0.5)
                 if let m = t?.mins, !m.isEmpty { Text(m).font(.system(.caption2, design: .rounded)).lineLimit(1).minimumScaleFactor(0.5) }
             }
             .widgetAccentable()
         case .accessoryRectangular:
             VStack(alignment: .leading, spacing: 1) {
-                Label(t?.title ?? String(localized: "Liftsmith"), systemImage: "dumbbell.fill").font(.headline).lineLimit(1).widgetAccentable()
+                Label(t?.title ?? String(localized: "Liftsmith"), systemImage: t?.symbol ?? "dumbbell.fill").font(.headline).lineLimit(1).widgetAccentable()
                 if let t {
                     if !t.wk.isEmpty { Text(t.wk).font(.caption2).foregroundStyle(.secondary).lineLimit(1) }
                     if !t.detail.isEmpty { Text(t.detail).font(.caption).lineLimit(1) }
@@ -99,7 +99,7 @@ struct TodayView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         case .accessoryCorner:
-            Image(systemName: "dumbbell.fill")
+            Image(systemName: t?.symbol ?? "dumbbell.fill")
                 .widgetLabel {
                     Text(verbatim: t.map { $0.mins.isEmpty ? $0.call : "\($0.call) · \($0.mins)" } ?? String(localized: "Liftsmith"))
                 }

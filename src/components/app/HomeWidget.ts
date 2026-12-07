@@ -5,7 +5,7 @@ import { useEffect, useMemo } from "react";
 import { useApp } from "@/lib/store";
 import { pushSearch, searchItems } from "@/lib/systemSearch";
 import { useNow } from "@/lib/useNow";
-import { pushWidget, recoveryPart, weekPart, widgetSnapshot } from "@/lib/widget";
+import { doneToday, pushWidget, recoveryPart, weekPart, widgetSnapshot } from "@/lib/widget";
 
 import { useGame } from "./Achievements";
 import { readDismissed, useInsights } from "./Insights";
@@ -15,7 +15,7 @@ import { readDismissed, useInsights } from "./Insights";
  * data as Today and sent to the native widget only when a line changes, so the widget never polls.
  */
 export function useHomeWidget() {
-  const { ready, profile, preview, readiness, active, events, stats } = useApp();
+  const { ready, profile, preview, readiness, active, events, stats, againAt } = useApp();
   const g = useGame();
   const notes = useInsights();
   const now = useNow(3600_000);
@@ -39,12 +39,13 @@ export function useHomeWidget() {
       goal: profile.daysPerWeek,
       notes: notes.filter((n) => !dismissed.includes(n.id)),
       now,
+      done: doneToday({ last: stats.sessions[0], againAt, active: running, events, profile, now }),
     });
     const week = weekPart({ sessions: stats.sessions, stretchDays: stats.stretchDays, profile, streak: g.streak, now });
     return { ...today, week, ...(rec ? { rec } : {}) };
     // `now` only matters for the day; rebuilding each hour is enough.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready, profile.onboarded, profile.daysPerWeek, profile.calendar, preview, readiness, running, g.streak, notes, day, stats, rec]);
+  }, [ready, profile, preview, readiness, running, g.streak, notes, day, stats, rec, events, againAt]);
   useEffect(() => {
     if (snap) void pushWidget(snap);
   }, [snap]);

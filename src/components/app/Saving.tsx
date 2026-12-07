@@ -14,6 +14,7 @@ import { canPromptInstall, isIos, onInstallChange, promptInstall, storageKept, w
 import { setupPreview, type SetupDraft } from "@/lib/setupPreview";
 import { STORE_LINKS } from "@/lib/site";
 import { useApp } from "@/lib/store";
+import { toast } from "@/lib/toast";
 
 import { AccountPanel } from "./Account";
 import { go } from "./router";
@@ -156,7 +157,10 @@ export function SavingSettings() {
     setSaving(true);
     try {
       const photos = withPhotos && photoCount ? await photosForBackup() : undefined;
-      await saveFile(`liftsmith-backup-${stamp()}.json`, "application/json", backupJson(profile, gyms, events, Date.now(), photos));
+      const name = `liftsmith-backup-${stamp()}.json`;
+      await saveFile(name, "application/json", backupJson(profile, gyms, events, Date.now(), photos));
+      haptic("success");
+      toast(t("dls.save.done", { name }), { ms: 4000 });
     } catch {
       haptic("error");
     } finally {

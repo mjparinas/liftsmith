@@ -6,6 +6,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { date, t } from "@/lib/i18n";
+import { haptic, sound } from "@/lib/juice";
 import { monthChallenge, monthHistory, thisMonth, type MonthMetric } from "@/lib/monthly";
 import { useMonthFinishers } from "@/lib/monthlyCount";
 import { social } from "@/lib/social";
@@ -13,6 +14,7 @@ import type { BoardRow } from "@/lib/socialTypes";
 import { useApp } from "@/lib/store";
 import { fmtNum } from "@/lib/units";
 import { useNow } from "@/lib/useNow";
+import { useSeenGain } from "@/lib/useSeenGain";
 import type { MessageKey } from "@/locales/en";
 
 import { Bar } from "./Achievements";
@@ -35,7 +37,13 @@ export function MonthCard() {
   const sessions = useApp((s) => s.stats.sessions);
   const now = useNow();
   const m = thisMonth(sessions, now);
-  const medals = useMemo(() => monthHistory(sessions).filter((x) => x.done && x.key !== m.key), [sessions, m.key]);
+  // This month's medal joins the row once it's won.
+  const medals = useMemo(() => monthHistory(sessions).filter((x) => x.done && (x.key !== m.key || m.done)), [sessions, m.key, m.done]);
+  // A medal won since Awards was last open pops once, with the badge sound and buzz (both quiet in Lean mode).
+  const won = useSeenGain("monthMedals", medals.length, () => {
+    haptic("celebrate");
+    sound.badge();
+  });
   const left = Math.max(0, m.goal - m.value);
   // Spread what's left over the weeks left, so the line says what to do this week.
   const per = Math.ceil(left / Math.max(1, m.daysLeft / 7));
@@ -72,11 +80,11 @@ export function MonthCard() {
           <>
             <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-muted">{t("month.medals")}</p>
             <ul className="mt-2 flex flex-wrap gap-2">
-              {medals.slice(-12).map((x) => (
+              {medals.slice(-12).map((x, i, shown) => (
                 <li
                   key={x.key}
                   aria-label={t("month.medal", { month: date(x.start, { month: "long", year: "numeric" }) })}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-line bg-raised px-3 py-1 text-xs"
+                  className={`inline-flex items-center gap-1.5 rounded-full border border-line bg-raised px-3 py-1 text-xs ${won && i === shown.length - 1 ? "animate-pop" : ""}`}
                 >
                   <Icon name="trophy" size={14} className="text-gold" />
                   <span aria-hidden>{date(x.start, { month: "short", year: "2-digit" })}</span>

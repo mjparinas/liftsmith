@@ -262,9 +262,9 @@ describe("Today and Progress extras", () => {
     location.hash = "#/stats";
     expect(await screen.findByRole("button", { name: /Monthly recap|Your year in lifting/ })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /Body and photos/ }));
-    await user.clear(await screen.findByRole("textbox", { name: /Body weight in/ }));
-    await user.type(screen.getByRole("textbox", { name: /Body weight in/ }), "81.5");
-    await user.click(screen.getByRole("button", { name: "Log" }));
+    await user.clear(await screen.findByRole("textbox", { name: /body weight in/i }));
+    await user.type(screen.getByRole("textbox", { name: /body weight in/i }), "81.5");
+    await user.click(screen.getByRole("button", { name: "Log body weight" }));
     expect(useApp.getState().profile.bodyweight).toBeCloseTo(81.5);
     expect(useApp.getState().events.some((e) => e.type === "bodyweight")).toBe(true);
     location.hash = "#/recap";

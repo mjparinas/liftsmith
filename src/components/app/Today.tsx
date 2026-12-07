@@ -66,6 +66,7 @@ import { SaveNudge } from "./Saving";
 import { CoolDownCard, SplitBar, StretchLibraryCard, TodayParts } from "./Stretch";
 import { CALL_STYLE, FEEL_HUE, HUE, muscleHue } from "./theme";
 import { ThirtyTodayCards } from "./ThirtyDay";
+import { FirstWorkoutCard, ProgramPicked } from "./TodayDelight";
 import { TodayGame } from "./TodayGame";
 import { CoachNoteToday } from "./Trainer";
 import { Button, Chip, CountDot, EmptyState, LinkToggle, ProBadge, ProTag, Ring, Section } from "./ui";
@@ -222,6 +223,9 @@ export function Today() {
   const mode = bodyMode(profile, now);
   const hello = greeting(new Date(now).getHours(), profile.name);
   const call = preview ? CALL_STYLE[preview.call] : null;
+  // The call's heading nudges when the check-in (or the picker) actually changes it, never when Today opens.
+  const [callSeen, setCallSeen] = useState({ call: preview?.call, moved: false });
+  if (preview && callSeen.call !== preview.call) setCallSeen({ call: preview.call, moved: callSeen.call !== undefined });
   // Where the thumb's centre sits: the browser keeps the 28 px thumb inside the track, so a value's spot is half a
   // thumb in from each end (Melvin, 2026-11-14: 50 looked like 44 against a "45" placed at the middle).
   const onTrack = (min: number) => `calc(14px + ${(min - 15) / 75} * (100% - 28px))`;
@@ -486,6 +490,8 @@ export function Today() {
           <NowPlayingBar className="mt-3" />
           {!active && assignment && <ScheduleToday cell={assignment} />}
           <TodayMoments />
+          <FirstWorkoutCard />
+          <ProgramPicked />
           {/* Once the day's workout is done it takes the plan's place, so the page isn't empty beside the notes
               (Melvin, 2026-11-13). */}
           {doneToday && resting && <DoneToday session={doneToday} onAgain={trainAgain} />}
@@ -518,7 +524,9 @@ export function Today() {
                   </div>
                   {/* One "i" for the score and the call: they're explained together. */}
                   <h2 id="call-title" className="mt-0.5 text-xl font-bold">
-                    {CALL_TEXT[preview.call].label}
+                    <span key={preview.call} className={`inline-block ${callSeen.moved ? "animate-nudge" : ""}`}>
+                      {CALL_TEXT[preview.call].label}
+                    </span>
                     <Info term="call" also="readiness" />
                   </h2>
                 </div>

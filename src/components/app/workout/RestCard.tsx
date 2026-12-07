@@ -1,8 +1,9 @@
 "use client";
 
-import { type CSSProperties, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 
 import { Info } from "@/components/Info";
+import { FEEDBACK_LINE_MS, feedbackLine } from "@/lib/delightPass";
 import { exercise } from "@/lib/exercises";
 import { t } from "@/lib/i18n";
 import { activeInjuries, effectFor, PART_LABEL } from "@/lib/injury";
@@ -17,6 +18,7 @@ import type { EffortScale, Exercise, Gym, Routine, SetEvent, SetTag } from "@/li
 
 import { clock, loadText, repsText } from "../format";
 import { FormCheckLine } from "../FormFaults";
+import { Icon } from "../icons";
 import { PainSelect } from "../Injuries";
 import { PlateBar, type PlateFinish } from "../Plates";
 import { HUE } from "../theme";
@@ -84,6 +86,15 @@ export function RestCard({
     (!lastItem ||
       events.filter((e) => e.type === "set" && e.sessionId === active.sessionId && e.exerciseId === lastSet.exerciseId && !e.tag).length >=
         lastItem.sets);
+  // What Next up said when this rest began. A reps-left rating that re-aims the next set (rateEffort, midAdjust.ts)
+  // nudges the numbers and shows the reason it wrote; the lifter's own stepper changes clear midSnap and stay still.
+  const nextKey = `${active.weight}:${active.reps}`;
+  const nextNote = active.plan.items[active.index]?.target.note;
+  const [base, setBase] = useState({ set: lastSet?.id, key: nextKey, note: nextNote });
+  if (base.set !== lastSet?.id) setBase({ set: lastSet?.id, key: nextKey, note: nextNote });
+  const byRating = rated && base.set === lastSet?.id && !!active.midSnap;
+  const moved = byRating && nextKey !== base.key;
+  const reason = byRating && (moved || nextNote !== base.note) ? nextNote : undefined;
   return (
     <section className="card-tint animate-pop mt-5 flex flex-col items-center p-5" style={{ "--tint": HUE.cyan } as CSSProperties}>
       <Ring value={left / Math.max(1, active.restTotal)} from={HUE.cyan} to={HUE.accent} stroke={14}>
@@ -127,17 +138,22 @@ export function RestCard({
         />
       )}
       {lastSet && lastOfExercise && !active.tag && !TIMED.has(lastSet.exerciseId) && <ExtraSet lastSet={lastSet} onPick={s.extraSet} />}
-      {active.askFeedback && <Feedback name={exercise(active.askFeedback).name} onPick={s.feedback} />}
+      <Feedback ask={active.askFeedback} onPick={s.feedback} />
       {lastSet && (
         <PainCheck sessionId={active.sessionId} exerciseId={lastSet.exerciseId} rehab={rehabOf(active, lastSet, profile.routines)} />
       )}
       <div className="mt-5 w-full border-t border-line/70 pt-4">
         <p className="text-center text-sm text-muted">
           {t("workout.nextUp")}{" "}
-          <span className="font-semibold text-ink">
+          <span key={moved ? nextKey : "base"} className={`inline-block font-semibold text-ink ${moved ? "animate-nudge" : ""}`}>
             {loadText(ex, active.weight, profile.unit)} × {repsText(ex, active.reps)}
           </span>
         </p>
+        {reason && (
+          <p className="animate-rise mt-1 text-center text-xs text-muted" data-testid="rest-next-why">
+            {reason}
+          </p>
+        )}
         {loading && bar && (
           <div className="mt-2">
             <PlateBar loading={loading} bar={bar.weight} unit={unit} compact finish={finish} />
@@ -185,7 +201,26 @@ function ExtraSet({ lastSet, onPick }: { lastSet: SetEvent; onPick: (kind: SetTa
   );
 }
 
-export function Feedback({ name, onPick }: { name: string; onPick: (r: -1 | 0 | 1) => void }) {
+/**
+ * "How did it feel?" for the exercise just finished (`ask`, the store's askFeedback). The answer is saved at once,
+ * and for a couple of seconds one line says what it does to next time in place of the buttons.
+ */
+export function Feedback({ ask, onPick }: { ask: string | null | undefined; onPick: (r: -1 | 0 | 1) => void }) {
+  const [said, setSaid] = useState<string | null>(null);
+  useEffect(() => {
+    if (!said) return;
+    const id = setTimeout(() => setSaid(null), FEEDBACK_LINE_MS);
+    return () => clearTimeout(id);
+  }, [said]);
+  if (said)
+    return (
+      <p className="animate-rise mt-4 w-full rounded-2xl border border-line bg-raised/70 p-3 text-center text-sm" role="status">
+        <Icon name="check" size={14} strokeWidth={2.6} className="mr-1.5 inline-block align-[-2px] text-good" />
+        {said}
+      </p>
+    );
+  if (!ask) return null;
+  const name = exercise(ask).name;
   return (
     <div className="animate-rise mt-4 w-full rounded-2xl border border-line bg-raised/70 p-3 text-center">
       <p className="text-sm text-muted">{t("workout.howWas", { name })}</p>
@@ -203,6 +238,7 @@ export function Feedback({ name, onPick }: { name: string; onPick: (r: -1 | 0 | 
             onClick={() => {
               haptic("select");
               sound.tick();
+              setSaid(feedbackLine(r, name));
               onPick(r);
             }}
             className="press min-h-11 rounded-xl border border-line bg-surface py-2 text-sm font-medium hover:border-accent/50"

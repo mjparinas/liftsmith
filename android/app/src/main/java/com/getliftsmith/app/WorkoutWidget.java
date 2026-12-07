@@ -93,7 +93,7 @@ public class WorkoutWidget extends AppWidgetProvider {
         v.setTextViewText(R.id.widget_start_label, start);
         v.setTextViewText(R.id.widget_log_label, log);
         v.setViewVisibility(R.id.widget_log, log.isEmpty() ? View.GONE : View.VISIBLE);
-        v.setOnClickPendingIntent(R.id.widget_start, link(context, "start", 1));
+        v.setOnClickPendingIntent(R.id.widget_start, startOrOpen(context, s, stale, 1));
         v.setOnClickPendingIntent(R.id.widget_log, link(context, "log", 2));
         // The text opens the app on Today, where the full plan and the coach's notes are.
         v.setOnClickPendingIntent(R.id.widget_info, open(context));
@@ -107,7 +107,16 @@ public class WorkoutWidget extends AppWidgetProvider {
         if (show) v.setTextViewText(id, value);
     }
 
-    /** The app's call colours (src/components/app/theme.ts): push ember, normal blue, easy and rest cyan, active mint. */
+    /**
+     * Start, except once today's workout is done (kind "done", 2026-12-07): then the button says "See what's next" and
+     * opens the app on Today, where the done card shows the next workout, instead of starting the same workout again.
+     */
+    static PendingIntent startOrOpen(Context context, JSONObject s, boolean stale, int code) {
+        if (s != null && !stale && "done".equals(s.optString("kind"))) return open(context);
+        return link(context, "start", code);
+    }
+
+    /** The app's call colours (src/components/app/theme.ts): push ember, normal blue, easy and rest cyan, active and done mint. */
     static int colour(String kind) {
         switch (kind) {
             case "push":
@@ -116,6 +125,7 @@ public class WorkoutWidget extends AppWidgetProvider {
             case "rest":
                 return R.color.widget_cyan;
             case "active":
+            case "done":
                 return R.color.widget_mint;
             case "program":
                 return R.color.widget_violet;

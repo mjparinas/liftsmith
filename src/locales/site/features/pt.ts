@@ -506,7 +506,7 @@ export const pt: FeaturesText = {
     },
     "check-in": {
       name: "Check-in na academia",
-      body: "Um toque em Hoje avisa os amigos que você escolher que você está na academia. Eles recebem uma notificação e um aviso no app até fecharem.",
+      body: "Um toque em Hoje avisa os amigos que você escolher que você está na academia. Eles recebem uma notificação e um aviso no app até fecharem. Eles podem responder com um toque (Tô indo, Manda ver!, Fica pra próxima) e você recebe.",
       note: "Para maiores de 18. As notificações estão no Android e no iPhone; o app web mostra o aviso quando está aberto.",
     },
     challenges: {

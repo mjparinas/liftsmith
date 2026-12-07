@@ -105,7 +105,7 @@ public class RecoveryWidget extends AppWidgetProvider {
         }
         v.setTextViewText(R.id.rec_start_label, s == null ? context.getString(R.string.shortcut_start_short) : s.optString("start"));
         v.setViewVisibility(R.id.rec_start, tall ? View.VISIBLE : View.GONE);
-        v.setOnClickPendingIntent(R.id.rec_start, WorkoutWidget.link(context, "start", 7));
+        v.setOnClickPendingIntent(R.id.rec_start, WorkoutWidget.startOrOpen(context, s, false, 7));
         v.setOnClickPendingIntent(R.id.rec_info, WorkoutWidget.link(context, "muscles", 8));
         manager.updateAppWidget(id, v);
     }

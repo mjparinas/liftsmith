@@ -21,6 +21,7 @@ import { ago } from "./format";
 import { ReportSheet } from "./Friends";
 import { Icon } from "./icons";
 import { Button, EmptyState, InlineSwitch, Sheet, Skeleton } from "./ui";
+import { useNewestBubble } from "./useNewestBubble";
 
 /** How often the open chat asks for new messages. */
 export const CHAT_POLL_MS = 15_000;
@@ -90,6 +91,8 @@ export function ClubChat({ club }: { club: ClubDetail }) {
   useEffect(() => {
     end.current?.scrollIntoView?.({ block: "nearest" });
   }, [messages?.length]);
+  // Only a message that arrives after the chat opened animates in, never the first page or Load earlier.
+  const newest = useNewestBubble(messages !== null, messages?.at(-1)?.id);
 
   const earlier = async () => {
     const first = messages?.[0];
@@ -165,7 +168,10 @@ export function ClubChat({ club }: { club: ClubDetail }) {
           )}
           <ol className="mt-1 space-y-2" aria-label={t("crew.chat")}>
             {messages.map((m) => (
-              <li key={m.id} className={`flex items-end gap-2 ${m.mine ? "flex-row-reverse" : ""}`}>
+              <li
+                key={m.id}
+                className={`flex items-end gap-2 ${m.mine ? "flex-row-reverse" : ""} ${m.id === newest ? (m.gif ? "animate-pop" : "animate-rise") : ""}`}
+              >
                 {!m.mine && <Avatar name={m.name} avatar={m.avatar} size={28} />}
                 <div
                   className={`min-w-0 max-w-[80%] ${m.gif ? "" : `rounded-2xl px-3 py-2 ${m.mine ? "bg-accent/15" : "border border-line bg-surface"}`}`}

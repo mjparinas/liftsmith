@@ -6,6 +6,7 @@ import { Info } from "@/components/Info";
 import { SECTION_LABEL } from "@/components/titles";
 import { TIER_LABEL, unlocked } from "@/lib/achievements";
 import { track } from "@/lib/analytics";
+import { goalMetNow } from "@/lib/delightPass";
 import { derive } from "@/lib/derive";
 import { exercise } from "@/lib/exercises";
 import { COSMETICS, crates, game, RARITY_LABEL, titleOf, type Cosmetic } from "@/lib/game";
@@ -16,10 +17,21 @@ import { applyAccent, confetti, haptic, juice, sound, type TimerSound } from "@/
 import { sessionMilestones } from "@/lib/liftMilestones";
 import { mastered, starsGained } from "@/lib/mastery";
 import { doneHeadline, doneMoments, doneMood } from "@/lib/moments";
+import { thisMonth } from "@/lib/monthly";
 import { deloadWorkout } from "@/lib/phaseMoments";
 import { maybeAskRating } from "@/lib/rateApp";
 import { doneItems } from "@/lib/routines";
-import { currentSeason, rewardLabel, seasonGain, seasonsOn, seasonState, TIERS, type SeasonGain, type SeasonState } from "@/lib/seasons";
+import {
+  CHALLENGE_POINTS,
+  currentSeason,
+  rewardLabel,
+  seasonGain,
+  seasonsOn,
+  seasonState,
+  TIERS,
+  type SeasonGain,
+  type SeasonState,
+} from "@/lib/seasons";
 import { badgeShare, levelShare, previousBest, prShare, workoutShare } from "@/lib/shareCards";
 import { socialOn, useSocial } from "@/lib/social";
 import { useApp } from "@/lib/store";
@@ -44,6 +56,7 @@ import { PainSelect } from "./Injuries";
 import { DoneInvite } from "./Invites";
 import { Mascot } from "./Mascot";
 import { MasteryDone } from "./Mastery";
+import { monthGoal } from "./MonthChallenge";
 import { NextUpCard } from "./NextUp";
 import { PrReplayButton } from "./PrReplay";
 import { ShareWorkout } from "./Remix";
@@ -152,8 +165,11 @@ function Crate({
   );
 }
 
-/** The season after this workout: its points, a new tier with what it brought, and the rare drop if a best found it. */
-export function SeasonDone({ s, gain }: { s: SeasonState; gain: SeasonGain }) {
+/**
+ * The season after this workout: its points, a new tier with what it brought, the season challenges it finished, and
+ * the rare drop if a best found it.
+ */
+export function SeasonDone({ s, gain, finished = [] }: { s: SeasonState; gain: SeasonGain; finished?: SeasonState["challenges"] }) {
   const up = gain.to > gain.from;
   const drop = gain.drop ? COSMETICS.find((c) => c.id === s.kit.drop) : undefined;
   const next = s.tier < TIERS ? t("ssn.toTier", { points: num(s.span - s.into), tier: s.tier + 1 }) : null;
@@ -179,8 +195,18 @@ export function SeasonDone({ s, gain }: { s: SeasonState; gain: SeasonGain }) {
           </p>
         </div>
       </div>
-      {(gain.rewards.length > 0 || drop) && (
+      {(gain.rewards.length > 0 || drop || finished.length > 0) && (
         <ul className="mt-3 space-y-1 text-sm">
+          {finished.map((c) => (
+            <li key={`ch-${c.id}`} className="flex items-center gap-2" data-testid="done-season-challenge">
+              <span className="shrink-0" style={{ color: s.kit.hue }}>
+                <Icon name="target" size={16} />
+              </span>
+              <span>
+                {t("dlt.ssn.challenge", { name: t(`ssn.ch.${c.id}` as MessageKey, { count: c.goal }), points: num(CHALLENGE_POINTS) })}
+              </span>
+            </li>
+          ))}
           {gain.rewards.map((r) => (
             <li key={`${r.tier}-${r.id}`} className="flex items-center gap-2">
               <Icon name="check" size={16} strokeWidth={2.6} className="shrink-0 text-good" />
@@ -270,10 +296,20 @@ export function Done() {
     if (!without || !seasons || !seasonsOn(profile)) return null;
     const nowS = currentSeason(events, stats, profile, now);
     if (!nowS || nowS.status !== "live") return null;
-    const gain = seasonGain(seasonState(nowS.def, without.ev, without.stats, profile, now), nowS);
-    return gain ? { s: nowS, gain } : null;
+    const was = seasonState(nowS.def, without.ev, without.stats, profile, now);
+    const gain = seasonGain(was, nowS);
+    const finished = nowS.challenges.filter((c) => c.done && !was.challenges.find((b) => b.id === c.id)?.done);
+    return gain ? { s: nowS, gain, finished } : null;
   }, [without, seasons]); // eslint-disable-line react-hooks/exhaustive-deps
   const friends = isUnlocked("friends", profile, count);
+  // The weekly goal closed by this workout (a first goal week too), and the month's challenge finished by it. The
+  // monthly challenge shows wherever Awards shows it: once "more" is unlocked, whatever Keep it simple says.
+  const goalMet = goalMetNow(before.streak, after.streak);
+  const monthDone = useMemo(() => {
+    if (!s || !without || !isUnlocked("more", profile, count)) return null;
+    const m = thisMonth(stats.sessions, s.start);
+    return m.done && !thisMonth(without.stats.sessions, s.start).done ? m : null;
+  }, [s?.sessionId, without]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const r = profile.reveal;
     if (r && !r.all && unlockCount(r, count) > (r.peak ?? 0)) setProfile({ reveal: { ...r, peak: unlockCount(r, count) } });
@@ -281,7 +317,7 @@ export function Done() {
 
   // What the screen leads with: the first workout and the count milestones (10, 25, 50…) take the headline from
   // new bests. A strength milestone (plates a side, a body-weight lift) is named in its card below either way.
-  const head = doneHeadline(stats, prs.length);
+  const head = doneHeadline(stats, prs.length, profile.name);
   const big = head.kind === "first" || head.kind === "count";
   const strong = useMemo(() => (s ? sessionMilestones(events, s.sessionId, currentKg(events, profile)).length > 0 : false), [s?.sessionId]); // eslint-disable-line react-hooks/exhaustive-deps
   // The mascot reacts to the day: a best, a level or a milestone; back from a break; a deload; an ordinary day.
@@ -302,7 +338,7 @@ export function Done() {
     else if (levelUp) sound.levelUp();
     else sound.fanfare();
     if (badges.length) setTimeout(() => sound.badge(), 1100);
-    else if (questsDone.length) setTimeout(() => sound.done(), 1100);
+    else if (questsDone.length || goalMet) setTimeout(() => sound.done(), 1100);
     if (voice.enabled && s) say(doneCue(s.sets, s.volume, profile.unit));
     // A store rating prompt at a happy moment, once the celebration has played (src/lib/rateApp.ts).
     const first = stats.sessions[stats.sessions.length - 1];
@@ -354,6 +390,19 @@ export function Done() {
         {head.title}
       </h1>
       {head.sub && <p className="mx-auto mt-1 max-w-sm text-muted">{head.sub}</p>}
+      {goalMet && (
+        <p
+          className="mx-auto mt-2 flex w-fit max-w-sm items-center gap-1.5 rounded-full bg-mint/12 px-3 py-1 text-sm font-semibold text-mint"
+          data-testid="done-goal-met"
+        >
+          <span className="animate-pop inline-flex shrink-0" style={{ animationDelay: "500ms", animationFillMode: "both" }} aria-hidden>
+            <Icon name="flame" size={16} filled />
+          </span>
+          {after.streak.earnedNow
+            ? t("ewb.earned", { count: after.streak.weeks })
+            : t("dlt.goal.met", { done: after.streak.thisWeek, goal: Math.max(1, profile.daysPerWeek) })}
+        </p>
+      )}
       {chrome && (
         <p className="num mt-2 text-4xl font-bold text-accent" aria-label={t("done.xp", { xp: gained })}>
           +{num(xp)} XP
@@ -452,7 +501,27 @@ export function Done() {
       <PainAfter sessionId={s.sessionId} />
       <WorkoutNoteCard sessionId={s.sessionId} />
 
-      {season && <SeasonDone s={season.s} gain={season.gain} />}
+      {monthDone && (
+        <section
+          className="card card-tint animate-rise mt-4 flex items-center gap-3 p-4 text-left"
+          style={{ "--tint": "var(--color-gold)" } as CSSProperties}
+          data-testid="done-month"
+        >
+          <span
+            aria-hidden
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl"
+            style={{ background: "color-mix(in srgb, var(--color-gold) 18%, transparent)", color: "var(--color-gold)" }}
+          >
+            <Icon name="medal" size={22} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="font-semibold">{t("dlt.month.title")}</p>
+            <p className="mt-0.5 text-sm text-muted">{monthGoal(monthDone)}</p>
+            <p className="text-sm">{t("month.done", { month: date(monthDone.start, { month: "long" }) })}</p>
+          </div>
+        </section>
+      )}
+      {season && <SeasonDone s={season.s} gain={season.gain} finished={season.finished} />}
       {seasons && prizes.map((p) => <Crate key={p.key} item={p.item} duplicate={p.duplicate} label={p.label} />)}
       {chrome && <MasteryDone gained={starsUp} />}
       {seasons &&

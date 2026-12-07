@@ -5,16 +5,17 @@ import { useEffect, useMemo, useState } from "react";
 import { useAccount } from "@/lib/auth";
 import { badgeOn } from "@/lib/badgeCount";
 import { trainingDays } from "@/lib/calendar";
-import { clockTime, list, t, weekday } from "@/lib/i18n";
+import { clockTime, date, list, t, weekday } from "@/lib/i18n";
 import { badgeSupported } from "@/lib/iconBadge";
 import { oops } from "@/lib/juice";
-import { clampTime, DEFAULT_ON, EMAIL_KINDS, PUSH_KINDS, type MessageKind } from "@/lib/messages";
+import { clampTime, DEFAULT_ON, EMAIL_KINDS, PUSH_KINDS, type Message, type MessageKind } from "@/lib/messages";
 import { resendPushToken } from "@/lib/push";
-import { askPush, deleteEmail, deviceTz, pushAllowed, pushSupported, syncEmail } from "@/lib/reminders";
+import { askPush, deleteEmail, deviceTz, nextReminder, pushAllowed, pushSupported, syncEmail } from "@/lib/reminders";
 import { useApp } from "@/lib/store";
 import type { Profile } from "@/lib/types";
 import { reminderBefore, shownStart, USUAL_MIN_STARTS, usualOn, usualTimes } from "@/lib/usualTime";
 
+import { Icon } from "./icons";
 import { go } from "./router";
 import { Button, Section, Switch } from "./ui";
 
@@ -46,6 +47,30 @@ function Toggle({
         </p>
       </div>
       <Switch on={on} onChange={onChange} labelledBy={`${id}-l`} describedBy={`${id}-d`} />
+    </div>
+  );
+}
+
+/** The next workout reminder, drawn like the notification it will be: the app, when, the title and the text. */
+function ReminderPreview({ msg }: { msg: Message }) {
+  const when = date(msg.at, { weekday: "long", hour: "numeric", minute: "2-digit" });
+  return (
+    <div>
+      <p id="next-reminder" className="text-xs font-semibold text-muted">
+        {t("dls.msg.next")}
+      </p>
+      <div role="group" aria-labelledby="next-reminder" className="mt-1.5 rounded-2xl border border-line bg-raised px-3 py-2.5">
+        <div className="flex items-center gap-2 text-xs text-muted">
+          <span aria-hidden className="grid h-5 w-5 place-items-center rounded-md bg-accent text-bg">
+            <Icon name="dumbbell" size={12} strokeWidth={2.5} />
+          </span>
+          <span className="font-semibold text-ink">Liftsmith</span>
+          <span aria-hidden>·</span>
+          <span>{when}</span>
+        </div>
+        <p className="mt-1.5 text-sm font-semibold">{msg.title}</p>
+        <p className="text-sm text-muted">{msg.body}</p>
+      </div>
     </div>
   );
 }
@@ -93,6 +118,10 @@ export function MessageSettings() {
         ? t("msg.usualScattered", { time: picked })
         : t("msg.usualLearning", { time: picked });
   const pushOn = (k: MessageKind) => prefs.push[k] ?? DEFAULT_ON[k];
+  // The next workout reminder from the same planner schedulePush uses, so it changes as the settings do. Only while
+  // workout reminders can reach this phone.
+  const remindOn = native && !!allowed && pushOn("reminder");
+  const preview = useMemo(() => (remindOn ? nextReminder(profile, stats, now, events) : null), [remindOn, profile, stats, now, events]);
   const email = prefs.email;
   const emailOn = (k: MessageKind) => email?.kinds[k] ?? DEFAULT_ON[k];
 
@@ -173,6 +202,8 @@ export function MessageSettings() {
             quietTo: clockTime(8, 0),
           })}
         </p>
+
+        {preview && <ReminderPreview msg={preview} />}
 
         <Toggle id="usual-time" label={t("msg.usual")} blurb={usualBlurb} on={usualIsOn} onChange={(v) => save({ usualTime: v })} />
 

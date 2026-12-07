@@ -14,12 +14,14 @@
         <item name="android:windowBackground">@color/liftsmith_bg</item>
     </style>
 
-    <!-- Android 12+ splash screen API: navy background and the app mark as the centred icon. The animated /
-         static icon files are drawn by scripts/make-icons.mjs (ic_splash_icon). After splash, AppTheme.NoActionBar. -->
+    <!-- Android 12+ splash screen API: navy background and the app mark as the centred icon. On Android 12+ the icon
+         is drawable-v31/ic_splash_icon.xml, the barbell settling onto the anvil (420 ms); older versions show the still
+         drawable/ic_splash_icon.xml from scripts/make-icons.mjs. MainActivity fades and grows it out once the app is
+         ready. After splash, AppTheme.NoActionBar. -->
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/liftsmith_bg</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_icon</item>
-        <item name="windowSplashScreenAnimationDuration">0</item>
+        <item name="windowSplashScreenAnimationDuration">420</item>
         <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
         <!-- Never a title bar, even if the window is built before BridgeActivity applies AppTheme.NoActionBar. -->
         <item name="android:windowActionBar">false</item>

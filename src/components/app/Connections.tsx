@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { assistantLinks, disconnectAssistant, MCP_URL, type LinkInfo } from "@/lib/assistant";
 import { platform, useAccount } from "@/lib/auth";
+import { beatStyle } from "@/lib/beat";
 import { CLOUD, type Cloud, type CloudStatus } from "@/lib/cloud";
 import {
   CLOUD_NAME,
@@ -275,8 +276,13 @@ function HeartRateCard() {
     <div className="card px-4 py-3">
       <p className="text-sm text-muted">{t("conn.hr.what")}</p>
       {conn ? (
-        <p className="display mt-3 text-lg" role="status">
-          {bpm ? t("conn.hr.live", { name: conn.name, bpm }) : t("conn.hr.waiting", { name: conn.name })}
+        <p className="display mt-3 flex items-center gap-2 text-lg" role="status">
+          {bpm ? (
+            <span className="animate-beat inline-flex text-heart" style={beatStyle(bpm)} aria-hidden>
+              <Icon name="heart" size={18} filled strokeWidth={1.5} />
+            </span>
+          ) : null}
+          <span>{bpm ? t("conn.hr.live", { name: conn.name, bpm }) : t("conn.hr.waiting", { name: conn.name })}</span>
         </p>
       ) : (
         last && (
@@ -316,6 +322,7 @@ function CloudRow({ p }: { p: Cloud }) {
   const status = useCloud((s) => s.status);
   const busy = useCloud((s) => s.busy);
   const pulled = useCloud((s) => s.pulled[p]);
+  const fresh = useCloud((s) => s.fresh[p]);
   const profile = useApp((s) => s.profile);
   const setProfile = useApp((s) => s.setProfile);
   const [note, setNote] = useState("");
@@ -345,6 +352,12 @@ function CloudRow({ p }: { p: Cloud }) {
         </Status>
       ) : (
         ready && <Status on={false}>{t("conn.notConnected")}</Status>
+      )}
+      {link && fresh && (
+        <p className="animate-pop mt-2 flex items-center gap-1.5 text-sm font-semibold text-good" role="status">
+          <Icon name="check" size={16} />
+          {fresh}
+        </p>
       )}
       <p className="mt-2 text-sm text-muted">{t(cloudWhat(p))}</p>
       {p === "strava" && link && (
@@ -413,6 +426,8 @@ function CloudCards() {
     document.addEventListener("visibilitychange", back);
     return () => document.removeEventListener("visibilitychange", back);
   }, [account]);
+  // "Oura connected · 14 nights of sleep in" is said once, on this screen.
+  useEffect(() => () => useCloud.setState({ fresh: {} }), []);
   return (
     <>
       {!account && (

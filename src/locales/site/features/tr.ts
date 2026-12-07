@@ -506,7 +506,7 @@ export const tr: FeaturesText = {
     },
     "check-in": {
       name: "Salonda check-in yap",
-      body: "Bugün ekranında tek dokunuş, seçtiğin arkadaşlarına salonda olduğunu söyler. Onlar bir bildirim, kapatana kadar da uygulamada bir not alır.",
+      body: "Bugün ekranında tek dokunuş, seçtiğin arkadaşlarına salonda olduğunu söyler. Onlar bir bildirim, kapatana kadar da uygulamada bir not alır. Tek dokunuşla yanıt verebilirler (Yoldayım, Göster kendini!, Bir dahaki sefere) ve sana ulaşır.",
       note: "18 yaş ve üzeri için. Bildirimler Android ve iPhone'da; web uygulaması açıkken notu gösterir.",
     },
     challenges: {

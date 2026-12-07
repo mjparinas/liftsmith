@@ -75,8 +75,9 @@ describe("manual body fat entry", () => {
     const user = userEvent.setup();
     render(<Photos />);
     await user.type(screen.getByLabelText("Body fat % (optional)"), "17,5");
-    await user.click(screen.getByRole("button", { name: "Log" }));
+    await user.click(screen.getByRole("button", { name: "Log body weight" }));
     expect(weighIns().map((e) => [e.kg, e.bodyFat])).toEqual([[80, 17.5]]);
+    expect(screen.getByTestId("photos-saved")).toBeInTheDocument();
   });
 
   it("the TDEE screen's body fat becomes a weigh-in too, once typing stops", async () => {

@@ -130,7 +130,15 @@ export function ExercisePage({ id }: { id?: string }) {
 
       {sessions.length > 0 && !can("advancedStats") && (
         <Section title={t("lift.trendTitle")} icon="progress" info="e1rm">
-          <ProStats from="lift" lines={[t("lift.pro.chart"), t("lift.pro.points"), t("lift.pro.trend")]} />
+          <ProStats
+            from="lift"
+            lines={[t("lift.pro.chart"), t("lift.pro.points"), t("lift.pro.trend")]}
+            // Oldest first: the estimated max for loaded lifts, the most reps in a set otherwise.
+            own={{
+              name: ex.name,
+              values: [...sessions].reverse().map((s) => (loaded ? s.e1rm : Math.max(0, ...s.sets.map((x) => x.reps)))),
+            }}
+          />
         </Section>
       )}
       {sessions.length > 0 && can("advancedStats") && (

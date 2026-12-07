@@ -23,7 +23,9 @@ import {
 import { currentLang, t } from "@/lib/i18n";
 import { applyAccent, calm, haptic, sound, type TimerSound } from "@/lib/juice";
 import { mastered } from "@/lib/mastery";
+import { streakRecord } from "@/lib/progressDelight";
 import { DROP_ODDS, kitName, kitOfReward, seasonsOn, stillOpen } from "@/lib/seasons";
+import { badgeTierKeys, newBadgeIds, rememberSet, seenSet } from "@/lib/seenSet";
 import { badgeShare, levelShare } from "@/lib/shareCards";
 import { frameStops } from "@/lib/shareImage";
 import { skinsForBadge } from "@/lib/skins";
@@ -138,7 +140,7 @@ function progressText(a: Achievement) {
   return t("awards.of", { value: amount(a.value), goal: amount(a.next.at) });
 }
 
-export function AchievementRow({ a, onShare, lit }: { a: Achievement; onShare?: () => void; lit?: boolean }) {
+export function AchievementRow({ a, onShare, lit, fresh }: { a: Achievement; onShare?: () => void; lit?: boolean; fresh?: boolean }) {
   return (
     <li
       id={`badge-${a.id}`}
@@ -147,7 +149,15 @@ export function AchievementRow({ a, onShare, lit }: { a: Achievement; onShare?: 
       <Badge a={a} />
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline justify-between gap-2">
-          <span className="truncate font-semibold">{a.name}</span>
+          <span className="flex min-w-0 items-baseline gap-2">
+            <span className="truncate font-semibold">{a.name}</span>
+            {fresh && (
+              <span className="animate-pop shrink-0 rounded-full bg-accent/15 px-2 py-0.5 text-xs font-semibold text-accent">
+                <span aria-hidden>{t("dlp.new")}</span>
+                <span className="sr-only">{t("dlp.newSr")}</span>
+              </span>
+            )}
+          </span>
           {a.tier && (
             <span className="shrink-0 text-xs font-semibold" style={{ color: TIER_COLOUR[a.tier] }}>
               {TIER_LABEL[a.tier]}
@@ -189,6 +199,7 @@ export function AchievementRow({ a, onShare, lit }: { a: Achievement; onShare?: 
 
 export function StreakCard({ g }: { g: Game }) {
   const s = g.streak;
+  const record = streakRecord(s);
   return (
     <div className="card p-4">
       <div className="flex items-center justify-between">
@@ -216,7 +227,14 @@ export function StreakCard({ g }: { g: Game }) {
                   : t("awards.atRisk")
               : t(s.weeks > 0 ? "awards.needKeep" : "awards.needStart", { count: s.needed })}
       </p>
-      <p className="mt-1 text-xs text-faint">{t("awards.best", { count: s.best })}</p>
+      {/* The longest streak, said as something to reach when this week can beat it. */}
+      {record ? (
+        <p className="mt-1 text-xs font-semibold">
+          {record.kind === "record" ? t("dlp.streak.record") : t("dlp.streak.beat", { count: record.weeks })}
+        </p>
+      ) : (
+        <p className="mt-1 text-xs text-faint">{t("awards.best", { count: s.best })}</p>
+      )}
     </div>
   );
 }
@@ -499,6 +517,26 @@ function useFocusBadge(): string | null {
   return arg && faded !== arg ? arg : null;
 }
 
+const SEEN_BADGES = "badgeTiers";
+
+/**
+ * Badges whose tier was reached since Awards was last open on this device (seenSet.ts), and whether their rows are
+ * still lit (the same two seconds as a linked badge). The first visit ever marks everything seen, with nothing new.
+ */
+function useNewBadges(list: readonly Achievement[]): { fresh: Set<string>; lit: boolean } {
+  const [seen] = useState(() => seenSet(SEEN_BADGES));
+  const fresh = useMemo(() => newBadgeIds(seen, list), [seen, list]);
+  const [lit, setLit] = useState(true);
+  useEffect(() => {
+    rememberSet(SEEN_BADGES, [...(seenSet(SEEN_BADGES) ?? []), ...badgeTierKeys(list)]);
+  }, [list]);
+  useEffect(() => {
+    const off = setTimeout(() => setLit(false), 2400);
+    return () => clearTimeout(off);
+  }, []);
+  return { fresh, lit };
+}
+
 /** How many unearned badges Highlights shows after the earned ones. */
 const CLOSEST = 6;
 
@@ -513,6 +551,7 @@ export function Achievements() {
   const seasons = useUnlocked("seasons");
   const more = useUnlocked("more");
   const focus = useFocusBadge();
+  const fresh = useNewBadges(g.achievements);
   const pickView = (v: View) => {
     setFilter(v);
     setBrowseOpen(false);
@@ -526,9 +565,14 @@ export function Achievements() {
   );
   const hiddenLeft = filter === "next" ? 0 : list.filter((a) => a.hidden).length;
   const byProgress = [...list].sort((a, b) => Number(b.level > 0) - Number(a.level > 0) || b.progress - a.progress);
+  const isNew = (a: Achievement) => fresh.fresh.has(a.id);
   const sorted =
     filter === "next"
-      ? [...byProgress.filter((a) => a.level > 0), ...byProgress.filter((a) => a.level === 0 && !a.hidden).slice(0, CLOSEST)]
+      ? [
+          ...byProgress.filter((a) => a.level > 0 && isNew(a)),
+          ...byProgress.filter((a) => a.level > 0 && !isNew(a)),
+          ...byProgress.filter((a) => a.level === 0 && !a.hidden).slice(0, CLOSEST),
+        ]
       : byProgress;
   const { stats } = useApp();
   const ctx = useShareContext(g);
@@ -636,7 +680,8 @@ export function Achievements() {
               <AchievementRow
                 key={a.id}
                 a={a}
-                lit={focus === a.id}
+                lit={focus === a.id || (fresh.lit && isNew(a))}
+                fresh={isNew(a)}
                 onShare={a.tier && !a.hidden ? () => setSharing(`badge-${a.id}-${a.tier}`) : undefined}
               />
             ))}
