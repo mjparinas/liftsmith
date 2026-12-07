@@ -10,6 +10,9 @@ export const en = {
   "wn.c.widgetDone.title": "Done for today on the widget",
   "wn.c.widgetDone.body":
     "After your workout the widgets, the Quick Settings tile, the iPhone control and your watch say Done for today and when you're back, instead of offering the same workout again.",
+  "wn.c.plateFaceLabels.title": "Weights on the 3D plates",
+  "wn.c.plateFaceLabels.body":
+    "The figure's barbell plates now look like real bumpers — curved LIFTSMITH on the face, and your weight stamped on each side with bars above and below.",
   "wn.c.restReasons.title": "Every change explained",
   "wn.c.restReasons.body":
     "When a rating moves your next set, Next up says why during rest, How did it feel? tells you what changes next time, and stretch holds count down their last seconds.",
@@ -412,6 +415,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.widgetDone.title": "Hecho por hoy en el widget",
   "wn.c.widgetDone.body":
     "Tras entrenar, los widgets, el mosaico de Ajustes rápidos, el control del iPhone y tu reloj dicen Hecho por hoy y cuándo vuelves, en lugar de ofrecerte el mismo entrenamiento.",
+  "wn.c.plateFaceLabels.title": "Pesos en los discos 3D",
+  "wn.c.plateFaceLabels.body":
+    "Los discos de la barra de la figura ahora muestran su peso en la cara — 10 kg o 25 lb, según la unidad en la que levantas — para que la pila de colores se lea con facilidad mientras entrenas.",
   "wn.c.restReasons.title": "Cada cambio, explicado",
   "wn.c.restReasons.body":
     "Si una valoración cambia tu próxima serie, A continuación explica por qué durante el descanso, ¿Qué tal fue? te dice qué cambia la próxima vez, y los estiramientos cuentan sus últimos segundos.",
@@ -824,6 +830,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.widgetDone.title": "Terminé pour aujourd'hui sur le widget",
   "wn.c.widgetDone.body":
     "Après la séance, les widgets, la tuile des réglages rapides, la commande de l'iPhone et votre montre affichent Terminé pour aujourd'hui et votre prochain jour, au lieu de reproposer la même séance.",
+  "wn.c.plateFaceLabels.title": "Poids sur les disques 3D",
+  "wn.c.plateFaceLabels.body":
+    "Les disques de la barre de la silhouette affichent maintenant leur poids sur la face — 10 kg ou 25 lb, selon l'unité que vous utilisez — pour lire facilement la pile colorée pendant la séance.",
   "wn.c.restReasons.title": "Chaque changement expliqué",
   "wn.c.restReasons.body":
     "Quand une note modifie votre prochaine série, À suivre explique pourquoi pendant le repos, Comment c'était ? dit ce qui change la prochaine fois, et les étirements décomptent leurs dernières secondes.",
@@ -1240,6 +1249,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.widgetDone.title": "Für heute fertig im Widget",
   "wn.c.widgetDone.body":
     "Nach dem Training zeigen Widgets, die Schnelleinstellungs-Kachel, die iPhone-Steuerung und deine Uhr Für heute fertig und wann es weitergeht, statt dasselbe Training noch einmal anzubieten.",
+  "wn.c.plateFaceLabels.title": "Gewichte auf den 3D-Scheiben",
+  "wn.c.plateFaceLabels.body":
+    "Die Hantel-Scheiben der Figur zeigen jetzt ihr Gewicht auf der Fläche — 10 kg oder 25 lb, je nach deiner Einheit — damit der farbige Stapel während des Trainings leicht lesbar ist.",
   "wn.c.restReasons.title": "Jede Änderung erklärt",
   "wn.c.restReasons.body":
     "Wenn eine Bewertung deinen nächsten Satz ändert, sagt Als Nächstes in der Pause warum, Wie war's? sagt, was sich nächstes Mal ändert, und Dehnungen zählen ihre letzten Sekunden herunter.",
@@ -1650,6 +1662,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.widgetDone.title": "Fatto per oggi nel widget",
   "wn.c.widgetDone.body":
     "Dopo l'allenamento, i widget, il riquadro delle impostazioni rapide, il controllo dell'iPhone e l'orologio dicono Fatto per oggi e quando torni, invece di riproporre lo stesso allenamento.",
+  "wn.c.plateFaceLabels.title": "Pesi sui dischi 3D",
+  "wn.c.plateFaceLabels.body":
+    "I dischi del bilanciere della figura mostrano ora il peso sulla faccia — 10 kg o 25 lb, secondo l'unità in cui sollevi — così lo stack colorato si legge facilmente mentre ti alleni.",
   "wn.c.restReasons.title": "Ogni cambio spiegato",
   "wn.c.restReasons.body":
     "Quando una valutazione cambia la prossima serie, Prossimo spiega perché durante il recupero, Com'è andata? dice cosa cambia la prossima volta, e gli allungamenti contano gli ultimi secondi.",
@@ -2061,6 +2076,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.widgetDone.title": "ウィジェットに「今日は完了」",
   "wn.c.widgetDone.body":
     "ワークアウトの後は、ウィジェット、クイック設定タイル、iPhoneのコントロール、ウォッチが同じワークアウトを勧めず、「今日は完了」と次の日を表示します。",
+  "wn.c.plateFaceLabels.title": "3Dプレートに重量表示",
+  "wn.c.plateFaceLabels.body":
+    "フィギュアのバーベルプレートの面に、使っている単位どおり「10 kg」や「25 lb」と重量が入り、色分けされたプレートがトレーニング中にすぐ読めます。",
   "wn.c.restReasons.title": "すべての変更に理由を",
   "wn.c.restReasons.body":
     "評価で次のセットが変わると、休憩中に「次は」が理由を表示し、「どうだった？」は次回何が変わるかを伝え、ストレッチは最後の数秒をカウントします。",
@@ -2459,6 +2477,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.widgetDone.title": "Feito por hoje no widget",
   "wn.c.widgetDone.body":
     "Depois do treino, os widgets, o bloco de Configurações rápidas, o controle do iPhone e o relógio mostram Feito por hoje e quando você volta, em vez de oferecer o mesmo treino de novo.",
+  "wn.c.plateFaceLabels.title": "Pesos nos discos 3D",
+  "wn.c.plateFaceLabels.body":
+    "Os discos da barra da figura agora mostram o peso na face — 10 kg ou 25 lb, conforme a unidade em que você levanta — para a pilha colorida ser fácil de ler enquanto treina.",
   "wn.c.restReasons.title": "Cada mudança explicada",
   "wn.c.restReasons.body":
     "Quando uma avaliação muda sua próxima série, A seguir explica o porquê no descanso, Como foi? diz o que muda da próxima vez, e os alongamentos contam os últimos segundos.",
@@ -2864,6 +2885,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.widgetDone.title": "위젯에 오늘 완료",
   "wn.c.widgetDone.body":
     "운동 후에는 위젯, 빠른 설정 타일, iPhone 제어, 워치가 같은 운동을 다시 권하지 않고 오늘 완료와 다음 운동일을 보여 줘요.",
+  "wn.c.plateFaceLabels.title": "3D 원판에 무게 표시",
+  "wn.c.plateFaceLabels.body":
+    "피규어 바벨 원판 면에 쓰는 단위대로 10 kg 또는 25 lb가 찍혀, 색으로 구분된 원판을 운동 중에 바로 읽을 수 있어요.",
   "wn.c.restReasons.title": "모든 변경에 이유를",
   "wn.c.restReasons.body":
     "평가로 다음 세트가 바뀌면 휴식 중 다음 세트에 이유가 표시되고, 어땠나요?는 다음에 무엇이 바뀌는지 알려 주며, 스트레칭은 마지막 몇 초를 세어 줘요.",
@@ -3249,6 +3273,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.widgetDone.title": "Na dziś gotowe w widżecie",
   "wn.c.widgetDone.body":
     "Po treningu widżety, kafelek szybkich ustawień, sterowanie na iPhonie i zegarek pokazują Na dziś gotowe i kiedy wracasz, zamiast proponować ten sam trening.",
+  "wn.c.plateFaceLabels.title": "Ciężary na talerzach 3D",
+  "wn.c.plateFaceLabels.body":
+    "Talerze sztangi na figurze pokazują teraz ciężar na powierzchni — 10 kg lub 25 lb, zgodnie z jednostką, w której ćwiczysz — żeby kolorowy stos było łatwo odczytać podczas treningu.",
   "wn.c.restReasons.title": "Każda zmiana wyjaśniona",
   "wn.c.restReasons.body":
     "Gdy ocena zmienia następną serię, Następne podaje powód w przerwie, Jak poszło? mówi, co zmieni się następnym razem, a rozciąganie odlicza ostatnie sekundy.",
@@ -3652,6 +3679,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.widgetDone.title": "Widget'ta bugünlük bitti",
   "wn.c.widgetDone.body":
     "Antrenmandan sonra widget'lar, Hızlı Ayarlar kutucuğu, iPhone denetimi ve saatin aynı antrenmanı yeniden önermek yerine Bugünlük bitti ve ne zaman döneceğini gösteriyor.",
+  "wn.c.plateFaceLabels.title": "3D plakalarda ağırlık",
+  "wn.c.plateFaceLabels.body":
+    "Figürün barbell plakalarının yüzünde artık ağırlık yazılı — kaldırdığın birime göre 10 kg veya 25 lb — böylece renkli yığını antrenman sırasında kolayca okursun.",
   "wn.c.restReasons.title": "Her değişiklik açıklanıyor",
   "wn.c.restReasons.body":
     "Bir değerlendirme sonraki setini değiştirdiğinde Sıradaki dinlenirken nedenini söylüyor, Nasıldı? bir dahaki sefere neyin değişeceğini anlatıyor, esneme tutuşları da son saniyelerini sayıyor.",

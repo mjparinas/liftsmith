@@ -51,13 +51,14 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.61.0",
+    version: "0.62.0",
     day: "2026-12-15",
     headline:
-      "The app notices more: a met weekly goal, what a save earned, a friend following back, and a widget that knows you're done for today",
+      "The app notices more: a met weekly goal, what a save earned, a friend following back, and plate weights stamped on the 3D bar",
     changes: [
       { id: "goalMoments", kind: "new", icon: "flame" },
       { id: "widgetDone", kind: "new", icon: "check", gate: "native" },
+      { id: "plateFaceLabels", kind: "better", icon: "dumbbell" },
       { id: "restReasons", kind: "better", icon: "dumbbell" },
       { id: "savesSay", kind: "better", icon: "trophy" },
       { id: "awardsNew", kind: "better", icon: "medal", unlock: "awards", route: "awards" },
