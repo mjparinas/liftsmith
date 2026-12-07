@@ -171,7 +171,10 @@ export function PlateBar({
                     strokeWidth={f.strokeWidth}
                     filter={"glow" in f ? "url(#neon)" : undefined}
                   />
-                  {!mirror && s.height > 48 && (
+                  {/* 2.5 lb / 1.25 kg and up: a number on every plate, both sleeves. Only the
+                      tiniest change plates stay blank. The right sleeve is drawn mirrored, so
+                      the number is flipped back so it stays upright. */}
+                  {s.height >= 37 && (
                     <text
                       x={x + s.width / 2}
                       y={cy + 3.5}
@@ -179,7 +182,11 @@ export function PlateBar({
                       fontWeight={700}
                       textAnchor="middle"
                       style={{ fill: f.text }}
-                      transform={`rotate(-90 ${x + s.width / 2} ${cy})`}
+                      transform={
+                        mirror
+                          ? `translate(${x + s.width / 2} ${cy}) scale(-1 1) rotate(-90) translate(${-(x + s.width / 2)} ${-cy})`
+                          : `rotate(-90 ${x + s.width / 2} ${cy})`
+                      }
                     >
                       {fmtNum(w)}
                     </text>

@@ -65,6 +65,8 @@ export const RELEASES: readonly AppRelease[] = [
       { id: "friendsWarmth", kind: "new", icon: "people", unlock: "friends", route: "friends" },
       { id: "settingsSay", kind: "better", icon: "bell" },
       { id: "androidFeel", kind: "better", icon: "sparkle", gate: "native" },
+      { id: "crossBodyCurl", kind: "fixed", icon: "dumbbell" },
+      { id: "plateLabels", kind: "fixed", icon: "dumbbell" },
     ],
   },
   {

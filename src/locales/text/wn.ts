@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.crossBodyCurl.title": "Cross-body hammer curl looks right",
+  "wn.c.crossBodyCurl.body":
+    "The how-to figure now curls one arm at a time across the body toward the opposite shoulder, instead of both arms curling straight up.",
   "wn.c.goalMoments.title": "Your wins get noticed",
   "wn.c.goalMoments.body":
     "The workout that meets your weekly goal says so, a kept Plan my week, 30-day challenge milestones and finished monthly and season challenges get their moment, and Done greets you by name.",
@@ -31,6 +34,9 @@ export const en = {
   "wn.c.androidFeel.title": "Smoother on Android",
   "wn.c.androidFeel.body":
     "The launch mark settles in, sheets follow the back gesture on Android 14 and later, and theme changes cross-fade.",
+  "wn.c.plateLabels.title": "Weights labelled on both sides",
+  "wn.c.plateLabels.body":
+    "During a workout, every plate on the bar graphic shows its number on both the left and the right — including 5 lb and 2.5 lb plates.",
   "wn.c.lockScreenDone.title": "Workout done on the lock screen",
   "wn.c.lockScreenDone.body":
     "After Finish, the Android notification and the iPhone Live Activity show Workout done with your time, sets, volume and new bests for a few minutes, then clear themselves. Discard still takes the card down at once.",
@@ -409,6 +415,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.crossBodyCurl.title": "El curl martillo cruzado se ve bien",
+  "wn.c.crossBodyCurl.body":
+    "La figura ahora flexiona un brazo cada vez cruzando el cuerpo hacia el hombro contrario, en lugar de subir los dos brazos en línea recta.",
   "wn.c.goalMoments.title": "Tus logros se notan",
   "wn.c.goalMoments.body":
     "El entrenamiento que cumple tu objetivo semanal lo dice, una semana planificada cumplida, los hitos del reto de 30 días y los retos mensuales y de temporada tienen su momento, y Hecho te saluda por tu nombre.",
@@ -436,6 +445,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.androidFeel.title": "Más fluido en Android",
   "wn.c.androidFeel.body":
     "El logo de inicio se asienta con suavidad, las hojas siguen el gesto atrás en Android 14 y posteriores, y los cambios de tema se funden.",
+  "wn.c.plateLabels.title": "Pesos etiquetados en ambos lados",
+  "wn.c.plateLabels.body":
+    "Durante un entrenamiento, cada disco del gráfico de la barra muestra su número a la izquierda y a la derecha, incluidos los de 5 lb y 2.5 lb.",
   "wn.c.lockScreenDone.title": "Entrenamiento terminado en la pantalla de bloqueo",
   "wn.c.lockScreenDone.body":
     "Tras Finalizar, la notificación de Android y la Live Activity de iPhone muestran Entrenamiento terminado con tu tiempo, series, volumen y marcas nuevas unos minutos, y luego se quitan solas. Descartar sigue quitando la tarjeta al momento.",
@@ -824,6 +836,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.crossBodyCurl.title": "Le curl marteau croisé est correct",
+  "wn.c.crossBodyCurl.body":
+    "La figure courbe maintenant un bras à la fois en travers du corps vers l’épaule opposée, au lieu des deux bras qui montent tout droit.",
   "wn.c.goalMoments.title": "Vos réussites sont remarquées",
   "wn.c.goalMoments.body":
     "La séance qui atteint votre objectif hebdo le dit, une semaine planifiée tenue, les étapes du défi 30 jours et les défis du mois et de saison terminés ont leur moment, et Terminé vous salue par votre prénom.",
@@ -851,6 +866,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.androidFeel.title": "Plus fluide sur Android",
   "wn.c.androidFeel.body":
     "Le logo de démarrage se pose en douceur, les fenêtres suivent le geste retour sur Android 14 et plus, et les changements de thème se fondent.",
+  "wn.c.plateLabels.title": "Poids indiqués des deux côtés",
+  "wn.c.plateLabels.body":
+    "Pendant une séance, chaque disque du graphique de barre affiche son chiffre à gauche et à droite — y compris les plaques de 5 lb et 2.5 lb.",
   "wn.c.lockScreenDone.title": "Séance terminée sur l’écran de verrouillage",
   "wn.c.lockScreenDone.body":
     "Après Terminer, la notification Android et la Live Activity iPhone affichent Séance terminée avec votre temps, vos séries, le volume et les nouveaux records pendant quelques minutes, puis disparaissent. Jeter retire toujours la carte tout de suite.",
@@ -1243,6 +1261,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.crossBodyCurl.title": "Diagonale Hammercurls sehen richtig aus",
+  "wn.c.crossBodyCurl.body":
+    "Die Figur curl jetzt einen Arm nach dem anderen quer über den Körper zur gegenüberliegenden Schulter, statt beide Arme gerade hochzuziehen.",
   "wn.c.goalMoments.title": "Deine Erfolge werden bemerkt",
   "wn.c.goalMoments.body":
     "Das Training, das dein Wochenziel erreicht, sagt es dir, eine eingehaltene Wochenplanung, Meilensteine der 30-Tage-Challenge und abgeschlossene Monats- und Saison-Challenges bekommen ihren Moment, und Fertig begrüßt dich mit Namen.",
@@ -1269,6 +1290,9 @@ export const de: Partial<Record<Key, Message>> = {
     "Eine neue Verbindung sagt, was angekommen ist, Backups und Importe zeigen ihr Ergebnis, Erinnerungen zeigt deine nächste Benachrichtigung, und eine verheilte Verletzung sagt, welche Übungen zurückkommen.",
   "wn.c.androidFeel.title": "Flüssiger auf Android",
   "wn.c.androidFeel.body": "Das Startlogo setzt sich sanft, Fenster folgen der Zurück-Geste ab Android 14, und Designwechsel blenden über.",
+  "wn.c.plateLabels.title": "Gewichte auf beiden Seiten beschriftet",
+  "wn.c.plateLabels.body":
+    "Während eines Trainings zeigt jede Scheibe auf der Hantelgrafik ihre Zahl links und rechts — auch 5-lb- und 2.5-lb-Scheiben.",
   "wn.c.lockScreenDone.title": "Training fertig auf dem Sperrbildschirm",
   "wn.c.lockScreenDone.body":
     "Nach Beenden zeigen die Android-Benachrichtigung und die iPhone-Live-Activity Training fertig mit Zeit, Sätzen, Volumen und neuen Bestleistungen einige Minuten lang, dann verschwinden sie. Verwerfen nimmt die Karte weiterhin sofort weg.",
@@ -1656,6 +1680,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.crossBodyCurl.title": "Il curl a martello incrociato si vede bene",
+  "wn.c.crossBodyCurl.body":
+    "La figura ora flette un braccio alla volta portando il manubrio verso la spalla opposta, invece di alzare entrambi i bracci dritti.",
   "wn.c.goalMoments.title": "I tuoi successi si notano",
   "wn.c.goalMoments.body":
     "L'allenamento che raggiunge l'obiettivo settimanale lo dice, una settimana pianificata rispettata, le tappe della sfida di 30 giorni e le sfide mensili e di stagione completate hanno il loro momento, e Fatto ti saluta per nome.",
@@ -1683,6 +1710,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.androidFeel.title": "Più fluido su Android",
   "wn.c.androidFeel.body":
     "Il logo di avvio si posa con dolcezza, i pannelli seguono il gesto indietro da Android 14 in poi, e i cambi di tema sfumano.",
+  "wn.c.plateLabels.title": "Pesi etichettati su entrambi i lati",
+  "wn.c.plateLabels.body":
+    "Durante un allenamento, ogni disco sul grafico del bilanciere mostra il suo numero a sinistra e a destra — anche i dischi da 5 lb e 2.5 lb.",
   "wn.c.lockScreenDone.title": "Allenamento finito sulla schermata di blocco",
   "wn.c.lockScreenDone.body":
     "Dopo Fine, la notifica Android e la Live Activity iPhone mostrano Allenamento finito con tempo, serie, volume e nuovi record per alcuni minuti, poi spariscono da sole. Scarta toglie ancora subito la scheda.",
@@ -2070,6 +2100,8 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.crossBodyCurl.title": "クロスボディ・ハンマーカールが正しく動く",
+  "wn.c.crossBodyCurl.body": "ハウツーのフィギュアは、両腕をまっすぐ上げるのではなく、片腕ずつ反対の肩へ体を横切ってカールします。",
   "wn.c.goalMoments.title": "がんばりにちゃんと気づきます",
   "wn.c.goalMoments.body":
     "週の目標を達成したワークアウトはそう伝え、計画どおりの1週間、30日チャレンジの節目、月間・シーズンのチャレンジ達成にも見せ場があり、完了画面では名前で呼びかけます。",
@@ -2096,6 +2128,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.androidFeel.title": "Androidでよりなめらかに",
   "wn.c.androidFeel.body":
     "起動時のロゴがすっと収まり、Android 14以降ではシートが戻るジェスチャーに追従し、テーマの切り替えはクロスフェードします。",
+  "wn.c.plateLabels.title": "バーの左右両方に重量表示",
+  "wn.c.plateLabels.body":
+    "ワークアウト中、バーのグラフィックのプレートすべてに、左と右の両方で数字が表示されます（5 lbと2.5 lbプレートも含む）。",
   "wn.c.lockScreenDone.title": "ロック画面に「ワークアウト完了」",
   "wn.c.lockScreenDone.body":
     "終了のあと、Androidの通知とiPhoneのライブアクティビティが時間・セット・ボリューム・新しい自己ベスト付きで「ワークアウト完了」を数分表示し、その後自分で消えます。破棄はこれまでどおりすぐ消えます。",
@@ -2471,6 +2506,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.crossBodyCurl.title": "A rosca martelo cruzada ficou certa",
+  "wn.c.crossBodyCurl.body":
+    "A figura agora flexiona um braço de cada vez cruzando o corpo em direção ao ombro oposto, em vez de subir os dois braços em linha reta.",
   "wn.c.goalMoments.title": "Suas conquistas são notadas",
   "wn.c.goalMoments.body":
     "O treino que bate sua meta semanal avisa, uma semana planejada cumprida, os marcos do desafio de 30 dias e os desafios do mês e da temporada concluídos ganham seu momento, e Concluído te chama pelo nome.",
@@ -2498,6 +2536,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.androidFeel.title": "Mais suave no Android",
   "wn.c.androidFeel.body":
     "O logo de abertura se assenta com suavidade, as folhas acompanham o gesto de voltar no Android 14 ou mais novo, e as trocas de tema fazem transição suave.",
+  "wn.c.plateLabels.title": "Pesos marcados dos dois lados",
+  "wn.c.plateLabels.body":
+    "Durante um treino, cada anilha no gráfico da barra mostra o número à esquerda e à direita — inclusive as de 5 lb e 2.5 lb.",
   "wn.c.lockScreenDone.title": "Treino concluído na tela de bloqueio",
   "wn.c.lockScreenDone.body":
     "Depois de Concluir, a notificação do Android e a Live Activity do iPhone mostram Treino concluído com tempo, séries, volume e novos recordes por alguns minutos e depois saem sozinhas. Descartar ainda tira o cartão na hora.",
@@ -2879,6 +2920,8 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.crossBodyCurl.title": "크로스 바디 해머 컬이 맞게 보여요",
+  "wn.c.crossBodyCurl.body": "시연 피규어가 이제 양팔을 곧게 올리는 대신, 한 팔씩 몸을 가로질러 반대쪽 어깨 쪽으로 컬해요.",
   "wn.c.goalMoments.title": "당신의 성과를 알아봐요",
   "wn.c.goalMoments.body":
     "주간 목표를 채운 운동은 그렇다고 알려 주고, 계획대로 지킨 한 주, 30일 챌린지의 고비, 끝낸 월간·시즌 챌린지도 축하하며, 완료 화면은 이름으로 불러 줘요.",
@@ -2905,6 +2948,8 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.androidFeel.title": "Android에서 더 부드럽게",
   "wn.c.androidFeel.body":
     "시작 로고가 부드럽게 자리 잡고, Android 14 이상에서는 시트가 뒤로 제스처를 따라오며, 테마 변경은 부드럽게 전환돼요.",
+  "wn.c.plateLabels.title": "양쪽 모두에 중량 표시",
+  "wn.c.plateLabels.body": "운동 중 바벨 그래픽의 모든 원판에 왼쪽과 오른쪽 모두 숫자가 표시돼요 — 5 lb와 2.5 lb 원판 포함.",
   "wn.c.lockScreenDone.title": "잠금 화면에 운동 완료",
   "wn.c.lockScreenDone.body":
     "끝내기 후 Android 알림과 iPhone 라이브 액티비티가 시간·세트·볼륨·새 최고기록과 함께 운동 완료를 몇 분 보여 준 뒤 스스로 사라집니다. 버리기는 여전히 바로 치웁니다.",
@@ -3267,6 +3312,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.crossBodyCurl.title": "Uginanie młotkowe przed tułowiem wygląda dobrze",
+  "wn.c.crossBodyCurl.body":
+    "Figurka ugina teraz jedną rękę na raz po skosie do przeciwnego barku, zamiast unosić obie ręce prosto w górę.",
   "wn.c.goalMoments.title": "Twoje sukcesy są zauważane",
   "wn.c.goalMoments.body":
     "Trening, który zamyka tygodniowy cel, mówi o tym, dotrzymany plan tygodnia, etapy wyzwania 30 dni i ukończone wyzwania miesiąca i sezonu mają swoją chwilę, a ekran Gotowe wita cię po imieniu.",
@@ -3294,6 +3342,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.androidFeel.title": "Płynniej na Androidzie",
   "wn.c.androidFeel.body":
     "Logo startowe łagodnie się układa, arkusze podążają za gestem wstecz na Androidzie 14 i nowszym, a zmiany motywu przenikają się.",
+  "wn.c.plateLabels.title": "Ciężary opisane po obu stronach",
+  "wn.c.plateLabels.body":
+    "Podczas treningu każdy talerz na grafice sztangi pokazuje swoją liczbę z lewej i z prawej — także talerze 5 lb i 2.5 lb.",
   "wn.c.lockScreenDone.title": "Trening gotowy na ekranie blokady",
   "wn.c.lockScreenDone.body":
     "Po Zakończ powiadomienie Androida i Live Activity iPhone’a pokazują Trening gotowy z czasem, seriami, objętością i nowymi rekordami przez kilka minut, a potem same znikają. Odrzuć nadal zdejmuje kartę od razu.",
@@ -3673,6 +3724,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.crossBodyCurl.title": "Çapraz hammer curl doğru görünüyor",
+  "wn.c.crossBodyCurl.body":
+    "Nasıl yapılır figürü artık iki kolu dik kaldırmak yerine, bir kolu sırayla gövdeyi çaprazlayarak karşı omuza doğru kıvırıyor.",
   "wn.c.goalMoments.title": "Başarıların fark ediliyor",
   "wn.c.goalMoments.body":
     "Haftalık hedefini tamamlayan antrenman bunu söylüyor, tutulan hafta planı, 30 günlük meydan okumanın dönüm noktaları ve biten aylık ve sezon görevleri anını yaşıyor, Bitti ekranı da seni adınla karşılıyor.",
@@ -3700,6 +3754,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.androidFeel.title": "Android'de daha akıcı",
   "wn.c.androidFeel.body":
     "Açılış logosu yumuşakça yerine oturuyor, Android 14 ve sonrasında paneller geri hareketini izliyor, tema değişiklikleri de yumuşak geçiyor.",
+  "wn.c.plateLabels.title": "Ağırlıklar her iki tarafta da yazılı",
+  "wn.c.plateLabels.body":
+    "Antrenman sırasında bar grafiğindeki her plaka, solda ve sağda numarasını gösterir — 5 lb ve 2.5 lb plakalar dahil.",
   "wn.c.lockScreenDone.title": "Kilit ekranında antrenman bitti",
   "wn.c.lockScreenDone.body":
     "Bitir’den sonra Android bildirimi ve iPhone Canlı Etkinlik, süre, set, hacim ve yeni rekorlarla Antrenman bitti’yi birkaç dakika gösterir, sonra kendiliğinden kalkar. At atmayı hâlâ hemen kaldırır.",
