@@ -304,7 +304,7 @@ export const pl: FeaturesText = {
     },
     "forge-score": {
       name: "Forge Score",
-      body: "Jedna liczba siły względnej z szacowanych maksimów (50 jest typowe dla twojej masy), wiersz Podciągnij dla odstającego ćwiczenia i karta do udostępnienia.",
+      body: "Jedna liczba siły względnej z szacowanych maksimów (50 jest typowe dla twojej masy). Przysiad, wyciskanie, martwy ciąg i wyciskanie nad głowę biorą środkową osobę Liftsmith w twojej płci i grupie masy, gdy jest ich dość. Wiersz Podciągnij wskazuje odstające ćwiczenie, a liczbę można udostępnić.",
     },
 
     "calendar-history": {

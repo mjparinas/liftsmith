@@ -13,6 +13,7 @@ import { lastWorkout, repeatPlan } from "@/lib/ghost";
 import { date, t as tr } from "@/lib/i18n";
 import { haptic, oops } from "@/lib/juice";
 import { milestoneMoment, sessionMilestones } from "@/lib/liftMilestones";
+import { useLiveStandards } from "@/lib/liveStandards";
 import { anniversaryLook, doneMoments, fmtTonnage, todayMoments, type AnniversaryLook, type LiftSet, type Moment } from "@/lib/moments";
 import { phaseMoments } from "@/lib/phaseMoments";
 import { suggestedPeriod } from "@/lib/recap";
@@ -551,7 +552,8 @@ export function StrengthCard() {
   const now = useNow(3600_000);
   const p = profile;
   const adjustAge = profile.delight?.ageAdjust !== false;
-  const r = useMemo(() => strength(events, p, now, { adjustAge }), [events, p, now, adjustAge]);
+  const standards = useLiveStandards();
+  const r = useMemo(() => strength(events, p, now, { adjustAge, standards }), [events, p, now, adjustAge, standards]);
   if (r.overall === null) return null;
   const ms = (Object.entries(r.muscles) as [Muscle, number][]).sort((a, b) => b[1] - a[1]);
   const tw = twins(r);
@@ -569,7 +571,9 @@ export function StrengthCard() {
               <p className="font-semibold">{band}</p>
               <ShareStat label={tr("x.score")} items={(ctx) => [forgeScoreShare(r.overall!, band, ctx)]} />
             </div>
-            <p className="text-sm text-muted">{tr(r.adjusted.age ? "x.scoreBodyAge" : "x.scoreBody")}</p>
+            <p className="text-sm text-muted">
+              {tr(r.live ? (r.adjusted.age ? "x.scoreBodyLiveAge" : "x.scoreBodyLive") : r.adjusted.age ? "x.scoreBodyAge" : "x.scoreBody")}
+            </p>
           </div>
         </div>
         {focus && (
@@ -638,7 +642,7 @@ export function StrengthCard() {
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-xs text-faint">{tr("x.twinsNote")}</p>
+          <p className="mt-2 text-xs text-faint">{tr(tw.some((l) => l.live) ? "x.twinsNoteLive" : "x.twinsNote")}</p>
         </div>
       )}
     </Section>

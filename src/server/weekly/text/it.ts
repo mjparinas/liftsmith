@@ -1270,6 +1270,7 @@ export const emails: Record<string, Words> = {
       "Sotto il numero, Alza indica l’esercizio che frena il punteggio. Toccalo per aprirlo.",
       "Condividi il numero con il piccolo pulsante accanto alla fascia, con il tuo invito sulla card.",
       "Le barre per muscolo e i gemelli di forza restano gratis, e il punteggio usa l’ultima pesata come DOTS.",
+      "Squat, panca, stacco e lento usano l’atleta Liftsmith di mezzo nel tuo sesso e gruppo di peso quando ci sono abbastanza persone. Un gruppo piccolo, offline, e gli altri esercizi restano sugli standard tipici.",
     ],
     dyk: "La correzione per età del Forge Score è sulla stessa card: attivala quando l’anno di nascita è in I tuoi dati.",
   },

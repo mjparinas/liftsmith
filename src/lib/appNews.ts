@@ -46,11 +46,12 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.59.3",
+    version: "0.60.0",
     day: "2026-12-14",
     headline:
-      "A richer live workout on the lock screen, a fresh look for the widgets, and on Android a personal best no longer turns the screen white",
+      "A richer live workout on the lock screen, Forge Score measured against real lifters when we have them, a fresh look for the widgets, and on Android a personal best no longer turns the screen white",
     changes: [
+      { id: "forgeLive", kind: "better", icon: "medal" },
       { id: "lockScreenDone", kind: "new", icon: "check", gate: "native" },
       { id: "liveLogInPlace", kind: "better", icon: "dumbbell", gate: "native" },
       { id: "liveSegBar", kind: "better", icon: "layers", gate: "native" },

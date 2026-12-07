@@ -89,6 +89,9 @@ export const en = {
   "wn.c.forgeFriends.title": "Forge Score on your Friends profile",
   "wn.c.forgeFriends.body":
     "Friends settings › Privacy has Show my Forge Score (off to start). Turn it on and people who can see your posts see the number, including your public page.",
+  "wn.c.forgeLive.title": "Forge Score from real lifters",
+  "wn.c.forgeLive.body":
+    "Squat, bench, deadlift and overhead press now use the middle Liftsmith lifter in your sex and weight group when enough people are in it. Every other lift, and a thin or offline group, stays on typical standards. 50 is still that mark.",
 
   "wn.c.coachVoice.title": "Voice messages in coach chat",
   "wn.c.coachVoice.body":
@@ -465,6 +468,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.forgeFriends.title": "Forge Score en tu perfil de Amigos",
   "wn.c.forgeFriends.body":
     "Amigos › Privacidad tiene Mostrar mi Forge Score (apagado al empezar). Actívalo y quienes ven tus publicaciones ven el número, incluida tu página pública.",
+  "wn.c.forgeLive.title": "Forge Score con deportistas reales",
+  "wn.c.forgeLive.body":
+    "Sentadilla, press de banca, peso muerto y press militar usan al deportista de Liftsmith del medio en tu sexo y grupo de peso cuando hay suficientes personas. El resto de ejercicios, y un grupo pequeño o sin conexión, siguen en estándares típicos. 50 sigue siendo esa marca.",
 
   "wn.c.coachVoice.title": "Mensajes de voz en el chat con el entrenador",
   "wn.c.coachVoice.body":
@@ -850,6 +856,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.forgeFriends.title": "Forge Score sur votre profil Amis",
   "wn.c.forgeFriends.body":
     "Amis › Confidentialité a Afficher mon Forge Score (désactivé au départ). Activez-le et ceux qui voient vos publications voient le chiffre, page publique comprise.",
+  "wn.c.forgeLive.title": "Forge Score avec de vrais sportifs",
+  "wn.c.forgeLive.body":
+    "Squat, développé couché, soulevé de terre et développé militaire utilisent le sportif Liftsmith du milieu dans votre sexe et votre groupe de poids quand assez de personnes y sont. Les autres mouvements, et un groupe trop petit ou hors ligne, restent sur des standards typiques. 50 reste cette marque.",
 
   "wn.c.coachVoice.title": "Messages vocaux dans le chat coach",
   "wn.c.coachVoice.body":
@@ -1239,6 +1248,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.forgeFriends.title": "Forge Score auf deinem Freunde-Profil",
   "wn.c.forgeFriends.body":
     "Freunde › Datenschutz hat Meinen Forge Score zeigen (startet aus). Schalte es ein, und wer deine Posts sieht, sieht die Zahl – inklusive öffentlicher Seite.",
+  "wn.c.forgeLive.title": "Forge Score mit echten Liftern",
+  "wn.c.forgeLive.body":
+    "Kniebeuge, Bankdrücken, Kreuzheben und Schulterdrücken nutzen den mittleren Liftsmith-Lifter in deiner Geschlechts- und Gewichtsgruppe, sobald genug Leute drin sind. Jede andere Übung und eine dünne oder offline Gruppe bleiben bei typischen Standards. 50 ist weiter diese Marke.",
 
   "wn.c.coachVoice.title": "Sprachnachrichten im Coach-Chat",
   "wn.c.coachVoice.body":
@@ -1622,6 +1634,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.forgeFriends.title": "Forge Score sul profilo Amici",
   "wn.c.forgeFriends.body":
     "Amici › Privacy ha Mostra il mio Forge Score (parte spento). Attivalo e chi vede i tuoi post vede il numero, pagina pubblica inclusa.",
+  "wn.c.forgeLive.title": "Forge Score con atleti veri",
+  "wn.c.forgeLive.body":
+    "Squat, panca, stacco e lento usano l’atleta Liftsmith di mezzo nel tuo sesso e gruppo di peso quando ci sono abbastanza persone. Gli altri esercizi, e un gruppo piccolo o offline, restano sugli standard tipici. 50 è ancora quel segno.",
 
   "wn.c.coachVoice.title": "Messaggi vocali nella chat con il coach",
   "wn.c.coachVoice.body":
@@ -2006,6 +2021,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.forgeFriends.title": "友達プロフィールの Forge Score",
   "wn.c.forgeFriends.body":
     "友達 › プライバシーに「Forge Scoreを表示」（最初はオフ）。オンにすると投稿を見られる人に数字が出ます（公開ページも含む）。",
+  "wn.c.forgeLive.title": "実在のリフターによる Forge Score",
+  "wn.c.forgeLive.body":
+    "スクワット、ベンチプレス、デッドリフト、オーバーヘッドプレスは、同じ性別・体重グループに十分な人数がいるとき、その真ん中の Liftsmith 利用者と比べます。それ以外の種目と、人数が足りない、またはオフラインのときは従来の基準のままです。50 はその目安のままです。",
 
   "wn.c.coachVoice.title": "コーチチャットのボイスメッセージ",
   "wn.c.coachVoice.body":
@@ -2378,6 +2396,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.forgeFriends.title": "Forge Score no perfil de Amigos",
   "wn.c.forgeFriends.body":
     "Amigos › Privacidade tem Mostrar o meu Forge Score (começa desligado). Liga-o e quem vê as tuas publicações vê o número, página pública incluída.",
+  "wn.c.forgeLive.title": "Forge Score com pessoas reais",
+  "wn.c.forgeLive.body":
+    "Agachamento, supino, levantamento terra e desenvolvimento usam o praticante do meio da Liftsmith no teu sexo e grupo de peso quando há pessoas suficientes. Os outros exercícios, e um grupo pequeno ou offline, ficam nos padrões típicos. 50 continua a ser essa marca.",
 
   "wn.c.coachVoice.title": "Mensagens de voz no chat com o coach",
   "wn.c.coachVoice.body":
@@ -2753,6 +2774,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.forgeFriends.title": "친구 프로필의 Forge Score",
   "wn.c.forgeFriends.body":
     "친구 › 개인정보에 Forge Score 보이기(처음엔 꺼짐). 켜면 게시물을 볼 수 있는 사람에게 숫자가 보여요(공개 페이지 포함).",
+  "wn.c.forgeLive.title": "실제 리프터 기준 Forge Score",
+  "wn.c.forgeLive.body":
+    "스쿼트, 벤치프레스, 데드리프트, 오버헤드 프레스는 같은 성별·체중 그룹에 사람이 충분하면 그 중간인 Liftsmith 사용자를 기준으로 합니다. 다른 운동과, 사람이 적거나 오프라인인 그룹은 기존 기준을 그대로 씁니다. 50은 그 기준 그대로예요.",
 
   "wn.c.coachVoice.title": "코치 채팅 음성 메시지",
   "wn.c.coachVoice.body":
@@ -3114,6 +3138,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.forgeFriends.title": "Forge Score na profilu Znajomych",
   "wn.c.forgeFriends.body":
     "Znajomi › Prywatność ma Pokaż mój Forge Score (na start wyłączony). Włącz, a osoby widzące twoje posty zobaczą liczbę, także na stronie publicznej.",
+  "wn.c.forgeLive.title": "Forge Score od prawdziwych osób",
+  "wn.c.forgeLive.body":
+    "Przysiad, wyciskanie, martwy ciąg i wyciskanie nad głowę biorą środkową osobę Liftsmith w twojej płci i grupie masy, gdy jest ich dość. Pozostałe ćwiczenia oraz cienka lub offline grupa zostają przy typowych normach. 50 to nadal ten punkt.",
 
   "wn.c.coachVoice.title": "Wiadomości głosowe na czacie z trenerem",
   "wn.c.coachVoice.body":
@@ -3491,6 +3518,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.forgeFriends.title": "Arkadaşlar profilinde Forge Score",
   "wn.c.forgeFriends.body":
     "Arkadaşlar › Gizlilik’te Forge Score’umu göster (başta kapalı). Açınca gönderilerini görenler sayıyı görür, herkese açık sayfa dahil.",
+  "wn.c.forgeLive.title": "Gerçek sporculardan Forge Score",
+  "wn.c.forgeLive.body":
+    "Squat, bench press, deadlift ve overhead press, aynı cinsiyet ve kilo grubunda yeterince kişi varken ortadaki Liftsmith sporcusunu kullanır. Diğer hareketler ile ince veya çevrimdışı bir grup tipik standartlarda kalır. 50 hâlâ o işarettir.",
 
   "wn.c.coachVoice.title": "Antrenör sohbetinde sesli mesajlar",
   "wn.c.coachVoice.body":

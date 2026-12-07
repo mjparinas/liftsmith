@@ -22,6 +22,7 @@ import { clockTime, inSentence, list, t } from "@/lib/i18n";
 import { activeInjuries, PART_LABEL } from "@/lib/injury";
 import { haptic, sound } from "@/lib/juice";
 import { useDesktop } from "@/lib/layout";
+import { useLiveStandards } from "@/lib/liveStandards";
 import { queueStep, useOneLiftQueue } from "@/lib/oneLiftQueue";
 import { bodyMode } from "@/lib/pregnancy";
 import { quoteIndexOfDay, QUOTES } from "@/lib/quotes";
@@ -926,7 +927,11 @@ function DoneToday({ session, onAgain }: { session: SessionSummary; onAgain: () 
   const worked = useMemo(() => [...new Set(session.exercises.flatMap((id) => EXERCISE_BY_ID.get(id)?.primary ?? []))], [session.exercises]);
   // The cool-down only makes sense soon after the workout.
   const warm = now - (session.start + session.seconds * 1000) < 3 * 3600_000;
-  const forge = useMemo(() => strength(events, profile, now, { adjustAge: profile.delight?.ageAdjust !== false }), [events, profile, now]);
+  const standards = useLiveStandards();
+  const forge = useMemo(
+    () => strength(events, profile, now, { adjustAge: profile.delight?.ageAdjust !== false, standards }),
+    [events, profile, now, standards],
+  );
   const focus = forge.overall !== null ? scoreFocus(forge) : null;
   return (
     <>

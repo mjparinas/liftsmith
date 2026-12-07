@@ -304,7 +304,7 @@ export const pt: FeaturesText = {
     },
     "forge-score": {
       name: "Forge Score",
-      body: "Um número de força relativa a partir dos teus máximos estimados (50 é típico para o teu tamanho), uma linha Melhora para o exercício em atraso e um cartão para partilhar.",
+      body: "Um número de força relativa a partir dos teus máximos estimados (50 é típico para o teu tamanho). Agachamento, supino, levantamento terra e desenvolvimento usam o praticante do meio da Liftsmith no teu sexo e grupo de peso quando há pessoas suficientes. Uma linha Melhora nomeia o exercício em atraso, e podes partilhar o número.",
     },
 
     "calendar-history": {

@@ -1266,6 +1266,7 @@ export const emails: Record<string, Words> = {
       "Pod liczbą Podciągnij wskazuje ćwiczenie, które ciągnie wynik w dół. Dotknij, by je otworzyć.",
       "Udostępnij liczbę małym przyciskiem obok pasma; na karcie jest twoje zaproszenie.",
       "Paski mięśni i bliźniaki siły zostają darmowe, a wynik bierze ostatnie ważenie jak DOTS.",
+      "Przysiad, wyciskanie, martwy ciąg i wyciskanie nad głowę biorą środkową osobę Liftsmith w twojej płci i grupie masy, gdy jest ich dość. Cienka grupa, tryb offline i pozostałe ćwiczenia zostają przy typowych normach.",
     ],
     dyk: "Korekta wieku Forge Score jest na tej samej karcie: włącz ją, gdy rok urodzenia jest w Twoich danych.",
   },

@@ -23,6 +23,7 @@ import {
   tonnage,
   TONNAGE,
 } from "./moments";
+import { oneRm } from "./onerm";
 import { fitSize, pairFor, type Photo } from "./photos";
 import { changeText, lastLoadedKg, plateChange } from "./plateMemory";
 import { monthOf, recap, suggestedPeriod, yearOf } from "./recap";
@@ -346,6 +347,28 @@ describe("strength score and twins", () => {
     expect(focus.exerciseId).toBe("back-squat");
     expect(focus.gap).toBeGreaterThanOrEqual(10);
     expect(scoreFocus(strength([], { bodyweight: 80 }, NOW))).toBeNull();
+  });
+  it("uses a dense live median for the big four and keeps the catalogue otherwise", () => {
+    const evs = [set("bench-press", NOW - D, 80, 5), set("overhead-press", NOW - D, 40, 5)];
+    const e1 = oneRm(evs, "bench-press", NOW)!.e1rm;
+    const catalogue = strength(evs, { bodyweight: 80, sex: "female" }, NOW);
+    const cell = { lift: "bench-press" as const, sex: "female" as const, band: 80, n: 30, p50: e1 };
+    const live = strength(evs, { bodyweight: 80, sex: "female" }, NOW, { standards: [cell] });
+    const bench = live.lifts.find((l) => l.exerciseId === "bench-press")!;
+    const press = live.lifts.find((l) => l.exerciseId === "overhead-press")!;
+    expect(bench.score).toBe(50);
+    expect(bench.live).toBe(true);
+    expect(bench.score).not.toBe(catalogue.lifts.find((l) => l.exerciseId === "bench-press")!.score);
+    expect(press.live).toBe(false);
+    expect(press.score).toBe(catalogue.lifts.find((l) => l.exerciseId === "overhead-press")!.score);
+    expect(live.live).toBe(true);
+    // A thin cell, the wrong band and no snapshot all stay on the catalogue.
+    expect(strength(evs, { bodyweight: 80, sex: "female" }, NOW, { standards: [{ ...cell, n: 29 }] }).live).toBe(false);
+    expect(strength(evs, { bodyweight: 80, sex: "female" }, NOW, { standards: [{ ...cell, band: 70 }] }).live).toBe(false);
+    expect(strength(evs, { bodyweight: 80, sex: "female" }, NOW, { standards: null }).overall).toBe(catalogue.overall);
+    // The same median is the standard for either sex: the catalogue sex factor is not applied again.
+    const male = strength(evs, { bodyweight: 80, sex: "male" }, NOW, { standards: [{ ...cell, sex: "male" }] });
+    expect(male.lifts.find((l) => l.exerciseId === "bench-press")!.score).toBe(50);
   });
 });
 

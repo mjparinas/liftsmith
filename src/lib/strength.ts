@@ -1,15 +1,17 @@
 import { EXERCISE_BY_ID } from "./exercises";
 import { t } from "./i18n";
 import { estimate, oneRm } from "./onerm";
+import { liveMedian, type LiveMedian, type Sex } from "./standardLifts";
 import { currentKg } from "./tdee";
 import { LARGE_MUSCLES, MUSCLES, type AppEvent, type Exercise, type Muscle, type Profile } from "./types";
 
 // Forge Score (Progress) and "strength twins". Each exercise's current estimated one-rep max (onerm.ts) is
-// compared with what a typical intermediate lifter of the same body weight manages (Exercise.start is that
-// lifter's working load as a share of body weight), optionally adjusted for age and sex. Body weight is the
-// same currentKg() weigh-in Progress and DOTS use. It's an estimate from typical standards, not a ranking of
-// real users: that needs accounts and sync, and the copy in the app says so. Decision:
-// docs/decisions/stats-and-recovery-map.md "Forge Score"; research docs/research/strength-score-2026-12-04.md.
+// compared with a typical intermediate of the same body weight. Squat, bench, deadlift and overhead press use
+// the median of opted-in Liftsmith lifters in the same sex and weight band when that cell is dense
+// (liveMedian); the cell is already split by sex, so the catalogue sex factor is not applied again. Every
+// other lift, a thin cell, no sex, or no snapshot yet stays on Exercise.start (standardMax) with the sex
+// factor. Age adjustment still applies either way. Body weight is the same currentKg() weigh-in Progress and
+// DOTS use. Decision: docs/decisions/stats-and-recovery-map.md "Forge Score".
 
 const DAY = 86400_000;
 /** Only lifts from the last 6 months count, so the score shows current strength. */
@@ -97,12 +99,16 @@ export interface LiftScore {
   ratio: number;
   score: number;
   percentile: number;
+  /** True when this lift used a live median instead of the catalogue standard. */
+  live: boolean;
 }
 
 export interface StrengthReport {
   overall: number | null;
   muscles: Partial<Record<Muscle, number>>;
   lifts: LiftScore[];
+  /** True when at least one scored lift used a live median. */
+  live: boolean;
   adjusted: { age: boolean; sex: boolean };
 }
 
@@ -110,11 +116,12 @@ export function strength(
   events: readonly AppEvent[],
   profile: Pick<Profile, "bodyweight"> & AgeSex,
   now: number,
-  opts: { adjustAge?: boolean } = {},
+  opts: { adjustAge?: boolean; standards?: readonly LiveMedian[] | null } = {},
 ): StrengthReport {
   const bw = Math.max(30, currentKg(events, profile) || 75);
   const age = opts.adjustAge === false ? null : ageOf(profile, now);
   const af = ageFactor(age);
+  const sex: Sex | undefined = profile.sex === "male" || profile.sex === "female" ? profile.sex : undefined;
   // Today's estimated max per lift, from the same estimator as the one-rep max calculator (onerm.ts), so
   // the two cards on Progress never disagree.
   const best = new Map<string, number>();
@@ -131,8 +138,17 @@ export function strength(
   const lifts: LiftScore[] = [];
   for (const [id, e1] of best) {
     const ex = EXERCISE_BY_ID.get(id)!;
-    const ratio = (e1 * af * sexFactor(ex, profile.sex)) / standardMax(ex, bw);
-    lifts.push({ exerciseId: id, name: ex.name, e1rm: e1, ratio, score: scoreOf(ratio), percentile: percentileOf(ratio) });
+    const median = liveMedian(opts.standards, id, sex, bw);
+    const ratio = (e1 * af * (median === null ? sexFactor(ex, profile.sex) : 1)) / (median ?? standardMax(ex, bw));
+    lifts.push({
+      exerciseId: id,
+      name: ex.name,
+      e1rm: e1,
+      ratio,
+      score: scoreOf(ratio),
+      percentile: percentileOf(ratio),
+      live: median !== null,
+    });
   }
   lifts.sort((a, b) => b.score - a.score);
   const muscles: Partial<Record<Muscle, number>> = {};
@@ -145,7 +161,7 @@ export function strength(
   const overall = entries.length
     ? Math.round(entries.reduce((s, [m, v]) => s + v * w(m), 0) / entries.reduce((s, [m]) => s + w(m), 0))
     : null;
-  return { overall, muscles, lifts, adjusted: { age: age !== null, sex: profile.sex === "female" } };
+  return { overall, muscles, lifts, live: lifts.some((l) => l.live), adjusted: { age: age !== null, sex: profile.sex === "female" } };
 }
 
 /** The big lifts the twins card compares, when the lifter has done them. */

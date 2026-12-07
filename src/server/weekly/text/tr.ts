@@ -1265,6 +1265,7 @@ export const emails: Record<string, Words> = {
       "Sayının altında Geliştir, puanı geri çeken hareketi adlandırır. Açmak için dokun.",
       "Bantın yanındaki küçük paylaş düğmesiyle sayıyı paylaş; kartta davetin olur.",
       "Kas çubukları ve güç ikizleri ücretsiz kalır; puan, DOTS gibi son tartımını kullanır.",
+      "Squat, bench press, deadlift ve overhead press, aynı cinsiyet ve kilo grubunda yeterince kişi varken ortadaki Liftsmith sporcusunu kullanır. İnce bir grup, çevrimdışı olmak ve diğer hareketler tipik standartlarda kalır.",
     ],
     dyk: "Forge Score yaş ayarı aynı kartta: doğum yılın Senin verilerin’de olunca aç.",
   },
