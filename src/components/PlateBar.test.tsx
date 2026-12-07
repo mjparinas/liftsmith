@@ -27,6 +27,16 @@ describe("PlateBar", () => {
     render(<PlateBar loading={loadBar(101, 20, [{ weight: 20, count: 4 }])} bar={20} unit="kg" />);
     expect(screen.getByText("nearest you can load")).toBeInTheDocument();
   });
+  it("writes the weight on both sleeves, including 5 lb and 2.5 lb", () => {
+    const { container } = render(
+      <PlateBar loading={{ total: 95, perSide: [10, 5, 2.5], exact: true }} bar={45} unit="lb" />,
+    );
+    // Numbers on both sleeves for 10, 5 and 2.5.
+    const labels = [...container.querySelectorAll("svg text")].map((n) => n.textContent);
+    expect(labels.filter((t) => t === "10")).toHaveLength(2);
+    expect(labels.filter((t) => t === "5")).toHaveLength(2);
+    expect(labels.filter((t) => t === "2.5")).toHaveLength(2);
+  });
 });
 
 describe("BodyMap", () => {
