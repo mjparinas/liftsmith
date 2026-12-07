@@ -1688,8 +1688,7 @@ function crossBodyCurl(): Motion {
         const h = swing(elbow, B.fore * 0.98, lerp(8, 130, u));
         return V(h[0] + 0.05 * u, h[1], lerp(sgn * grip, -sgn * 0.14, u));
       };
-      const pole = (sgn: number, u: number): Vec =>
-        u > 0 ? V(-0.55, -0.15, -sgn * lerp(0.3, 0.85, u)) : V(-1, -0.2, sgn * 0.3);
+      const pole = (sgn: number, u: number): Vec => (u > 0 ? V(-0.55, -0.15, -sgn * lerp(0.3, 0.85, u)) : V(-1, -0.2, sgn * 0.3));
       return {
         hip,
         sh,

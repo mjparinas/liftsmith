@@ -2071,8 +2071,7 @@ export const it: Partial<Record<Key, Message>> = {
 
 export const ja: Partial<Record<Key, Message>> = {
   "wn.c.crossBodyCurl.title": "クロスボディ・ハンマーカールが正しく動く",
-  "wn.c.crossBodyCurl.body":
-    "ハウツーのフィギュアは、両腕をまっすぐ上げるのではなく、片腕ずつ反対の肩へ体を横切ってカールします。",
+  "wn.c.crossBodyCurl.body": "ハウツーのフィギュアは、両腕をまっすぐ上げるのではなく、片腕ずつ反対の肩へ体を横切ってカールします。",
   "wn.c.goalMoments.title": "がんばりにちゃんと気づきます",
   "wn.c.goalMoments.body":
     "週の目標を達成したワークアウトはそう伝え、計画どおりの1週間、30日チャレンジの節目、月間・シーズンのチャレンジ達成にも見せ場があり、完了画面では名前で呼びかけます。",
@@ -2880,8 +2879,7 @@ export const pt: Partial<Record<Key, Message>> = {
 
 export const ko: Partial<Record<Key, Message>> = {
   "wn.c.crossBodyCurl.title": "크로스 바디 해머 컬이 맞게 보여요",
-  "wn.c.crossBodyCurl.body":
-    "시연 피규어가 이제 양팔을 곧게 올리는 대신, 한 팔씩 몸을 가로질러 반대쪽 어깨 쪽으로 컬해요.",
+  "wn.c.crossBodyCurl.body": "시연 피규어가 이제 양팔을 곧게 올리는 대신, 한 팔씩 몸을 가로질러 반대쪽 어깨 쪽으로 컬해요.",
   "wn.c.goalMoments.title": "당신의 성과를 알아봐요",
   "wn.c.goalMoments.body":
     "주간 목표를 채운 운동은 그렇다고 알려 주고, 계획대로 지킨 한 주, 30일 챌린지의 고비, 끝낸 월간·시즌 챌린지도 축하하며, 완료 화면은 이름으로 불러 줘요.",
