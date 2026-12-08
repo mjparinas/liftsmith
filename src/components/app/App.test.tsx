@@ -405,7 +405,7 @@ describe("first run to finished workout", () => {
     const user = userEvent.setup();
     await onboard(user);
     const plan = useApp.getState().preview!;
-    await user.click(screen.getByRole("button", { name: "Routines" }));
+    await user.click(screen.getByTestId("today-routines"));
     let dialog = screen.getByRole("dialog");
     expect(within(dialog).getByText("No routines yet")).toBeInTheDocument();
     await user.click(within(dialog).getByRole("button", { name: /Save today's plan as a routine/ }));
@@ -434,8 +434,10 @@ describe("first run to finished workout", () => {
     const today = useApp.getState().preview!;
     expect(today.routineId).toBe(saved[0].id);
     expect(today.items.map((i) => i.exerciseId)).toEqual(saved[0].items.map((i) => i.exerciseId));
-    // The chip now names the routine, and the plan survives a rebuild.
-    expect(screen.getByRole("button", { name: "Monday" })).toHaveAttribute("aria-pressed", "true");
+    // The Today row names the routine, and the plan survives a rebuild.
+    expect(screen.getByTestId("today-routines")).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByTestId("today-routines")).toHaveTextContent("Monday");
+    expect(screen.getByTestId("today-routines")).toHaveTextContent("In use");
     useApp.getState().replan();
     expect(useApp.getState().preview!.routineId).toBe(saved[0].id);
 

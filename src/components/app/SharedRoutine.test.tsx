@@ -94,7 +94,7 @@ describe("shared routines", () => {
     useApp.getState().saveRoutine({ id: "r1", name: "Legs", items: [{ exerciseId: "back-squat", sets: 5 }], createdAt: at, updatedAt: at });
     const share = vi.fn(async () => {});
     Object.defineProperty(navigator, "share", { value: share, configurable: true });
-    await user.click(screen.getByRole("button", { name: "Routines" }));
+    await user.click(screen.getByTestId("today-routines"));
     await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Edit Legs" }));
     await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Share routine" }));
     expect(share).toHaveBeenCalledTimes(1);

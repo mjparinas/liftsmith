@@ -416,6 +416,15 @@ export const en = {
   "wn.c.forged.title": "Forged: your year in lifting",
   "wn.c.forged.body":
     "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+  "wn.c.forgedRibbon.title": "Forged's month ribbon is the year",
+  "wn.c.forgedRibbon.body":
+    "The ticks at the top are January through December: months you trained light up, and ember marks your strongest month — not how far you are through the pages. Years no longer show a comma like 2,026.",
+  "wn.c.forgedShot.title": "Screenshots on Forged stay open",
+  "wn.c.forgedShot.body":
+    "Taking a screenshot during Forged no longer trips the screen on Android. Share cards open as usual, and the year reads as 2026 instead of 2,026.",
+  "wn.c.forgedJuice.title": "Forged comes alive",
+  "wn.c.forgedJuice.body":
+    "Your year story now moves: numbers count up, a dot for every day you trained, charts that grow, a 3D figure doing your signature lift, moving backdrops, and a drum roll, confetti and applause when it reveals how you trained.",
 } as const;
 
 type Key = keyof typeof en;
@@ -845,6 +854,15 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.forged.title": "Forged: your year in lifting",
   "wn.c.forged.body":
     "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+  "wn.c.forgedRibbon.title": "La cinta de meses de Forged es el año",
+  "wn.c.forgedRibbon.body":
+    "Las marcas de arriba son de enero a diciembre: se encienden los meses en los que entrenaste, y el ámbar marca tu mes más fuerte — no el avance de las páginas. Los años ya no llevan coma como 2.026.",
+  "wn.c.forgedShot.title": "Screenshots on Forged stay open",
+  "wn.c.forgedShot.body":
+    "Taking a screenshot during Forged no longer trips the screen on Android. Share cards open as usual, and the year reads as 2026 instead of 2,026.",
+  "wn.c.forgedJuice.title": "Forged cobra vida",
+  "wn.c.forgedJuice.body":
+    "Tu historia del año ahora se mueve: números que suben, un punto por cada día que entrenaste, gráficas que crecen, una figura 3D haciendo tu ejercicio estrella, fondos animados, y redoble, confeti y aplausos cuando revela cómo entrenaste.",
 };
 
 export const fr: Partial<Record<Key, Message>> = {
@@ -1276,6 +1294,15 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.forged.title": "Forged: your year in lifting",
   "wn.c.forged.body":
     "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+  "wn.c.forgedRibbon.title": "Le ruban des mois de Forged, c'est l'année",
+  "wn.c.forgedRibbon.body":
+    "Les traits en haut vont de janvier à décembre : les mois où vous avez entraîné s'allument, et l'ambre marque votre mois le plus fort — pas l'avancement des pages. Les années n'affichent plus de virgule comme 2 026.",
+  "wn.c.forgedShot.title": "Screenshots on Forged stay open",
+  "wn.c.forgedShot.body":
+    "Taking a screenshot during Forged no longer trips the screen on Android. Share cards open as usual, and the year reads as 2026 instead of 2,026.",
+  "wn.c.forgedJuice.title": "Forged prend vie",
+  "wn.c.forgedJuice.body":
+    "L'histoire de ton année s'anime : des chiffres qui grimpent, un point pour chaque jour d'entraînement, des graphiques qui grandissent, une figure 3D qui exécute ton exercice fétiche, des fonds animés, puis roulement de tambour, confettis et applaudissements quand elle révèle comment tu t'es entraîné.",
 };
 
 export const de: Partial<Record<Key, Message>> = {
@@ -1701,6 +1728,15 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.forged.title": "Forged: your year in lifting",
   "wn.c.forged.body":
     "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+  "wn.c.forgedRibbon.title": "Das Monatsband in Forged ist das Jahr",
+  "wn.c.forgedRibbon.body":
+    "Die Striche oben sind Januar bis Dezember: Monate mit Training leuchten, Bernstein markiert deinen stärksten Monat — nicht den Seitenfortschritt. Jahre erscheinen nicht mehr mit Tausendertrenner wie 2.026.",
+  "wn.c.forgedShot.title": "Screenshots on Forged stay open",
+  "wn.c.forgedShot.body":
+    "Taking a screenshot during Forged no longer trips the screen on Android. Share cards open as usual, and the year reads as 2026 instead of 2,026.",
+  "wn.c.forgedJuice.title": "Forged wird lebendig",
+  "wn.c.forgedJuice.body":
+    "Deine Jahresgeschichte bewegt sich jetzt: Zahlen zählen hoch, ein Punkt für jeden Trainingstag, wachsende Diagramme, eine 3D-Figur bei deiner Lieblingsübung, bewegte Hintergründe und dazu Trommelwirbel, Konfetti und Applaus, wenn sie zeigt, wie du trainiert hast.",
 };
 
 export const it: Partial<Record<Key, Message>> = {
@@ -2127,6 +2163,15 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.forged.title": "Forged: your year in lifting",
   "wn.c.forged.body":
     "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+  "wn.c.forgedRibbon.title": "Il nastro dei mesi di Forged è l'anno",
+  "wn.c.forgedRibbon.body":
+    "I trattini in alto sono da gennaio a dicembre: si accendono i mesi in cui ti sei allenato e l'ambra indica il mese più forte — non a che punto sei nelle pagine. Gli anni non mostrano più la virgola come 2.026.",
+  "wn.c.forgedShot.title": "Screenshots on Forged stay open",
+  "wn.c.forgedShot.body":
+    "Taking a screenshot during Forged no longer trips the screen on Android. Share cards open as usual, and the year reads as 2026 instead of 2,026.",
+  "wn.c.forgedJuice.title": "Forged prende vita",
+  "wn.c.forgedJuice.body":
+    "La storia del tuo anno ora si muove: numeri che salgono, un punto per ogni giorno di allenamento, grafici che crescono, una figura 3D che esegue il tuo esercizio simbolo, sfondi animati, e rullo di tamburi, coriandoli e applausi quando rivela come ti sei allenato.",
 };
 
 export const ja: Partial<Record<Key, Message>> = {
@@ -2539,6 +2584,15 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.forged.title": "Forged: your year in lifting",
   "wn.c.forged.body":
     "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+  "wn.c.forgedRibbon.title": "Forgedの月リボンは一年分",
+  "wn.c.forgedRibbon.body":
+    "上の目盛りは1月から12月。トレーニングした月が点灯し、最強の月はアンバーで示します。ページの進み具合ではありません。年号に「2,026」のようなカンマは付きません。",
+  "wn.c.forgedShot.title": "Screenshots on Forged stay open",
+  "wn.c.forgedShot.body":
+    "Taking a screenshot during Forged no longer trips the screen on Android. Share cards open as usual, and the year reads as 2026 instead of 2,026.",
+  "wn.c.forgedJuice.title": "Forgedが動き出します",
+  "wn.c.forgedJuice.body":
+    "1年のストーリーが動くようになりました。カウントアップする数字、トレーニングした日ごとのドット、伸びるグラフ、あなたの代表種目を行う3Dフィギュア、動く背景。トレーニングのタイプを発表するときは、ドラムロールと紙吹雪と拍手でお祝いします。",
 };
 
 export const pt: Partial<Record<Key, Message>> = {
@@ -2959,6 +3013,15 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.forged.title": "Forged: your year in lifting",
   "wn.c.forged.body":
     "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+  "wn.c.forgedRibbon.title": "A faixa de meses do Forged é o ano",
+  "wn.c.forgedRibbon.body":
+    "Os tracinhos no topo são de janeiro a dezembro: acendem os meses em que você treinou, e o âmbar marca o mês mais forte — não o progresso das páginas. Os anos não mostram mais vírgula como 2.026.",
+  "wn.c.forgedShot.title": "Screenshots on Forged stay open",
+  "wn.c.forgedShot.body":
+    "Taking a screenshot during Forged no longer trips the screen on Android. Share cards open as usual, and the year reads as 2026 instead of 2,026.",
+  "wn.c.forgedJuice.title": "O Forged ganhou vida",
+  "wn.c.forgedJuice.body":
+    "A história do seu ano agora se move: números que sobem, um ponto para cada dia de treino, gráficos que crescem, uma figura 3D fazendo o seu exercício principal, fundos animados, e rufar de tambores, confete e aplausos quando revela como você treinou.",
 };
 
 export const ko: Partial<Record<Key, Message>> = {
@@ -3357,6 +3420,15 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.forged.title": "Forged: your year in lifting",
   "wn.c.forged.body":
     "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+  "wn.c.forgedRibbon.title": "Forged 월 리본은 한 해입니다",
+  "wn.c.forgedRibbon.body":
+    "위 눈금은 1월부터 12월까지입니다. 운동한 달이 켜지고, 가장 강한 달은 앰버로 표시됩니다. 페이지 진행이 아닙니다. 연도에 2,026처럼 쉼표가 붙지 않습니다.",
+  "wn.c.forgedShot.title": "Screenshots on Forged stay open",
+  "wn.c.forgedShot.body":
+    "Taking a screenshot during Forged no longer trips the screen on Android. Share cards open as usual, and the year reads as 2026 instead of 2,026.",
+  "wn.c.forgedJuice.title": "Forged가 살아 움직입니다",
+  "wn.c.forgedJuice.body":
+    "한 해의 이야기가 이제 움직입니다. 올라가는 숫자, 운동한 날마다 찍히는 점, 자라나는 차트, 대표 운동을 하는 3D 피규어, 움직이는 배경, 그리고 훈련 유형을 공개할 때의 드럼 소리와 색종이, 박수까지.",
 };
 
 export const pl: Partial<Record<Key, Message>> = {
@@ -3775,6 +3847,15 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.forged.title": "Forged: your year in lifting",
   "wn.c.forged.body":
     "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+  "wn.c.forgedRibbon.title": "Wstęga miesięcy w Forged to rok",
+  "wn.c.forgedRibbon.body":
+    "Kreski u góry to styczeń–grudzień: świecą miesiące z treningami, a bursztyn oznacza najmocniejszy miesiąc — nie postęp stron. Lata nie mają już przecinka jak 2 026.",
+  "wn.c.forgedShot.title": "Screenshots on Forged stay open",
+  "wn.c.forgedShot.body":
+    "Taking a screenshot during Forged no longer trips the screen on Android. Share cards open as usual, and the year reads as 2026 instead of 2,026.",
+  "wn.c.forgedJuice.title": "Forged ożywa",
+  "wn.c.forgedJuice.body":
+    "Historia Twojego roku teraz się rusza: liczby rosną, kropka za każdy dzień treningu, wykresy, które rosną, figura 3D wykonująca Twoje popisowe ćwiczenie, ruchome tła, a do tego werble, konfetti i brawa, gdy pokazuje, jak trenowałeś.",
 };
 
 export const tr: Partial<Record<Key, Message>> = {
@@ -4196,4 +4277,13 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.forged.title": "Forged: your year in lifting",
   "wn.c.forged.body":
     "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+  "wn.c.forgedRibbon.title": "Forged ay şeridi yılı gösterir",
+  "wn.c.forgedRibbon.body":
+    "Üstteki çizgiler Ocak’tan Aralık’a: antrenman yaptığın aylar yanar, kehribar en güçlü ayını gösterir — sayfa ilerlemesini değil. Yıllar artık 2.026 gibi bir ayraç göstermez.",
+  "wn.c.forgedShot.title": "Screenshots on Forged stay open",
+  "wn.c.forgedShot.body":
+    "Taking a screenshot during Forged no longer trips the screen on Android. Share cards open as usual, and the year reads as 2026 instead of 2,026.",
+  "wn.c.forgedJuice.title": "Forged canlanıyor",
+  "wn.c.forgedJuice.body":
+    "Yıl hikâyen artık hareketli: yukarı sayan rakamlar, antrenman yaptığın her gün için bir nokta, büyüyen grafikler, imza hareketini yapan 3D figür, hareketli arka planlar ve nasıl antrenman yaptığını açıklarken davul sesi, konfeti ve alkış.",
 };

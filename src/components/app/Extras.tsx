@@ -8,7 +8,7 @@ import { useEffect, useMemo, useState, type CSSProperties } from "react";
 
 import { canCheckIn, checkinText, sendCheckin } from "@/lib/buddy";
 import { exercise } from "@/lib/exercises";
-import { forged, forgedSeasonOpen, forgedYear } from "@/lib/forged";
+import { forged, forgedSeasonOpen, forgedYear, forgedYearLabel } from "@/lib/forged";
 import { COSMETICS } from "@/lib/game";
 import { lastWorkout, repeatPlan } from "@/lib/ghost";
 import { date, t as tr } from "@/lib/i18n";
@@ -225,7 +225,7 @@ export function TodayMoments() {
         >
           <Badge icon="trophy" tint="var(--color-violet)" />
           <span className="min-w-0 flex-1">
-            <span className="block font-semibold">{tr("forged.cardTitle", { year: y })}</span>
+            <span className="block font-semibold">{tr("forged.cardTitle", { year: forgedYearLabel(y) })}</span>{" "}
             <span className="block text-sm text-muted">{tr("forged.cardBody")}</span>
           </span>
         </button>
@@ -248,7 +248,7 @@ export function TodayMoments() {
             <span className="block text-sm text-muted">
               {ych.joined && ych.goal
                 ? `${tr("ych.progress", { n: ych.progress, goal: ych.goal })}${ych.daysLeft ? tr("ych.daysLeft", { count: ych.daysLeft }) : ""}`
-                : tr("ych.cardJoin", { year: ych.seasonYear })}
+                : tr("ych.cardJoin", { year: forgedYearLabel(ych.seasonYear) })}{" "}
             </span>
           </span>
         </button>
@@ -347,11 +347,12 @@ export function TodayMoments() {
   );
 }
 
-/** "Same as last time" and the routines chip, above the plan. */
+/** "Same as last time" and saved routines, above the plan. Routines is a full row so Use today is easy to find. */
 export function PlanExtras() {
   const { events, preview, profile, gyms, setPlan, replan, active, routineId } = useApp();
   const [routinesOpen, setRoutinesOpen] = useState(false);
-  const routine = profile.routines?.find((r) => r.id === routineId);
+  const routines = profile.routines ?? [];
+  const routine = routines.find((r) => r.id === routineId);
   const now = useNow(60_000);
   const gym = gyms.find((g) => g.id === profile.activeGymId) ?? gyms[0];
   const last = useMemo(() => lastWorkout(events), [events]);
@@ -370,30 +371,45 @@ export function PlanExtras() {
       setRepeating(true);
     }
   };
+  const count = routines.length;
+  const routinesHint = routine ? tr("x.routinesInUse") : count ? tr("x.routinesHint", { count }) : tr("x.routinesHintEmpty");
   return (
-    <div className="mt-3 flex flex-wrap gap-2 text-sm">
+    <div className="mt-3 space-y-2">
       {last && (
-        <button
-          type="button"
-          aria-pressed={repeating}
-          onClick={toggleRepeat}
-          className={`press inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3.5 ${repeating ? "border-accent bg-accent/15" : "border-line bg-surface text-muted"}`}
-        >
-          <Icon name={repeating ? "check" : "repeat"} size={15} />
-          {repeating ? tr("x.sameOn") : tr("x.sameOff")}
-        </button>
+        <div className="flex flex-wrap gap-2 text-sm">
+          <button
+            type="button"
+            aria-pressed={repeating}
+            onClick={toggleRepeat}
+            className={`press inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3.5 ${repeating ? "border-accent bg-accent/15" : "border-line bg-surface text-muted"}`}
+          >
+            <Icon name={repeating ? "check" : "repeat"} size={15} />
+            {repeating ? tr("x.sameOn") : tr("x.sameOff")}
+          </button>
+        </div>
       )}
       <button
         type="button"
+        data-testid="today-routines"
         aria-pressed={!!routine}
         onClick={() => {
           haptic("tick");
           setRoutinesOpen(true);
         }}
-        className={`press inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-full border px-3.5 ${routine ? "border-accent bg-accent/15" : "border-line bg-surface text-muted"}`}
+        className={`press card flex w-full items-center gap-3 p-4 text-left ${routine ? "border-accent/50 bg-accent/10" : ""}`}
       >
-        <Icon name="layers" size={15} />
-        <span className="truncate">{routine ? routine.name : tr("x.routines")}</span>
+        <span
+          aria-hidden
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-xl"
+          style={{ background: `color-mix(in srgb, ${HUE.violet} 18%, transparent)`, color: HUE.violet }}
+        >
+          <Icon name="layers" size={20} />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block truncate font-semibold">{routine ? routine.name : tr("x.routines")}</span>
+          <span className="mt-0.5 block text-sm text-muted">{routinesHint}</span>
+        </span>
+        <Icon name="chevronRight" size={18} className="shrink-0 text-faint" aria-hidden />
       </button>
       <RoutinesSheet open={routinesOpen} onClose={() => setRoutinesOpen(false)} />
     </div>
@@ -573,7 +589,7 @@ export function RecapAndPhotos() {
         >
           <Badge icon={yearStory ? "trophy" : "calendar"} tint="var(--color-violet)" />
           <span className="mt-2 block font-semibold">
-            {yearStory ? tr("forged.summary", { year: new Date(p.start).getFullYear() }) : tr("x.month")}
+            {yearStory ? tr("forged.summary", { year: forgedYearLabel(new Date(p.start).getFullYear()) }) : tr("x.month")}{" "}
           </span>
           <span className="block text-xs text-muted">{yearStory ? tr("forged.cardBody") : tr("x.highlights")}</span>
         </button>

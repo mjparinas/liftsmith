@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { makeSet } from "@/test/factories";
 
-import { forged, FORGED_MIN_WORKOUTS, forgedSeasonOpen, forgedYear } from "./forged";
+import { forged, FORGED_MIN_WORKOUTS, forgedSeasonOpen, forgedYear, forgedYearLabel, monthRibbonTone } from "./forged";
 import { suggestedPeriod } from "./recap";
 import type { SetEvent } from "./types";
 
@@ -19,6 +19,16 @@ describe("forged", () => {
     expect(forgedSeasonOpen(new Date("2027-01-15T12:00").getTime())).toBe(false);
     expect(forgedYear(new Date("2026-12-28T12:00").getTime())).toBe(2026);
     expect(forgedYear(new Date("2027-01-10T12:00").getTime())).toBe(2026);
+    expect(forgedYearLabel(2026)).toBe("2026");
+  });
+
+  it("tones the month ribbon from workouts and best month, not page index", () => {
+    const byMonth = [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 12, 3];
+    expect(monthRibbonTone(2, byMonth, 10)).toBe("active");
+    expect(monthRibbonTone(10, byMonth, 10)).toBe("best");
+    expect(monthRibbonTone(0, byMonth, 10)).toBe("idle");
+    expect(monthRibbonTone(10, null, 10)).toBe("best");
+    expect(monthRibbonTone(2, null, 10)).toBe("idle");
   });
 
   it("marks eligibility at five workouts and fills month grids", () => {
@@ -28,6 +38,9 @@ describe("forged", () => {
     const f = forged(evs, 2026, now);
     expect(f.eligible).toBe(true);
     expect(f.workouts).toBe(FORGED_MIN_WORKOUTS);
+    expect(f.daysByMonth[0]).toEqual([3, 10, 17, 24, 31]);
+    expect(f.daysByMonth[1]).toEqual([]);
+    expect(f.muscles[0]).toEqual({ muscle: "chest", sets: 15, share: 1 });
     expect(f.workoutsByMonth.reduce((a, b) => a + b, 0)).toBe(FORGED_MIN_WORKOUTS);
     expect(f.volumeByMonth[0]).toBeGreaterThan(0);
     expect(f.bestMonth).toBe(0);
