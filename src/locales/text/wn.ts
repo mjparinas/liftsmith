@@ -413,6 +413,9 @@ export const en = {
   "wn.c.gymWidgets.title": "Website widgets for gyms",
   "wn.c.gymWidgets.body":
     "Own a gym on Liftsmith? Put your class schedule, your equipment or a Find us on Liftsmith badge on your own website with one line of code, from your gym's page in the app. They update on their own.",
+  "wn.c.forged.title": "Forged: your year in lifting",
+  "wn.c.forged.body":
+    "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
 } as const;
 
 type Key = keyof typeof en;
@@ -839,6 +842,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.gymWidgets.title": "Widgets web para gimnasios",
   "wn.c.gymWidgets.body":
     "¿Tienes un gimnasio en Liftsmith? Pon tu horario de clases, tu equipamiento o una insignia de Encuéntranos en Liftsmith en tu propia web con una línea de código, desde la página de tu gimnasio en la app. Se actualizan solos.",
+  "wn.c.forged.title": "Forged: your year in lifting",
+  "wn.c.forged.body":
+    "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
 };
 
 export const fr: Partial<Record<Key, Message>> = {
@@ -1267,6 +1273,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.gymWidgets.title": "Des widgets web pour les salles",
   "wn.c.gymWidgets.body":
     "Vous gérez une salle sur Liftsmith ? Affichez votre horaire des cours, votre équipement ou un badge Retrouvez-nous sur Liftsmith sur votre propre site avec une ligne de code, depuis la page de votre salle dans l’app. Ils se mettent à jour tout seuls.",
+  "wn.c.forged.title": "Forged: your year in lifting",
+  "wn.c.forged.body":
+    "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
 };
 
 export const de: Partial<Record<Key, Message>> = {
@@ -1689,6 +1698,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.gymWidgets.title": "Website-Widgets für Studios",
   "wn.c.gymWidgets.body":
     "Du betreibst ein Studio auf Liftsmith? Zeig deinen Kursplan, deine Geräte oder ein „Finde uns auf Liftsmith“-Abzeichen mit einer Zeile Code auf deiner eigenen Website, direkt von der Seite deines Studios in der App. Sie bleiben von selbst aktuell.",
+  "wn.c.forged.title": "Forged: your year in lifting",
+  "wn.c.forged.body":
+    "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
 };
 
 export const it: Partial<Record<Key, Message>> = {
@@ -2112,6 +2124,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.gymWidgets.title": "Widget web per le palestre",
   "wn.c.gymWidgets.body":
     "Gestisci una palestra su Liftsmith? Metti l’orario dei corsi, l’attrezzatura o un badge Trovaci su Liftsmith sul tuo sito con una riga di codice, dalla pagina della palestra nell’app. Si aggiornano da soli.",
+  "wn.c.forged.title": "Forged: your year in lifting",
+  "wn.c.forged.body":
+    "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
 };
 
 export const ja: Partial<Record<Key, Message>> = {
@@ -2521,6 +2536,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.gymWidgets.title": "ジム向けウェブサイトウィジェット",
   "wn.c.gymWidgets.body":
     "Liftsmithにジムを登録していますか？アプリのジムのページから、クラスのスケジュール、設備、「Liftsmithで見る」バッジを、コード1行で自分のウェブサイトに表示できます。内容は自動で最新になります。",
+  "wn.c.forged.title": "Forged: your year in lifting",
+  "wn.c.forged.body":
+    "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
 };
 
 export const pt: Partial<Record<Key, Message>> = {
@@ -2938,6 +2956,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.gymWidgets.title": "Widgets de site para academias",
   "wn.c.gymWidgets.body":
     "Tem uma academia no Liftsmith? Coloque a grade de aulas, os equipamentos ou um selo Encontre a gente no Liftsmith no seu próprio site com uma linha de código, pela página da academia no app. Eles se atualizam sozinhos.",
+  "wn.c.forged.title": "Forged: your year in lifting",
+  "wn.c.forged.body":
+    "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
 };
 
 export const ko: Partial<Record<Key, Message>> = {
@@ -3333,6 +3354,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.gymWidgets.title": "체육관용 웹사이트 위젯",
   "wn.c.gymWidgets.body":
     "Liftsmith에 체육관이 있나요? 앱의 체육관 페이지에서 코드 한 줄로 수업 일정, 장비 또는 'Liftsmith에서 보기' 배지를 내 웹사이트에 넣을 수 있습니다. 내용은 자동으로 최신 상태가 됩니다.",
+  "wn.c.forged.title": "Forged: your year in lifting",
+  "wn.c.forged.body":
+    "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
 };
 
 export const pl: Partial<Record<Key, Message>> = {
@@ -3748,6 +3772,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.gymWidgets.title": "Widżety na stronę dla siłowni",
   "wn.c.gymWidgets.body":
     "Masz siłownię w Liftsmith? Umieść grafik zajęć, sprzęt albo odznakę „Znajdź nas w Liftsmith” na swojej stronie jedną linijką kodu, prosto ze strony siłowni w aplikacji. Aktualizują się same.",
+  "wn.c.forged.title": "Forged: your year in lifting",
+  "wn.c.forged.body":
+    "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
 };
 
 export const tr: Partial<Record<Key, Message>> = {
@@ -4166,4 +4193,7 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.gymWidgets.title": "Salonlar için web sitesi widget'ları",
   "wn.c.gymWidgets.body":
     "Liftsmith'te bir salonunuz mu var? Uygulamadaki salon sayfanızdan tek satır kodla ders programınızı, ekipmanınızı ya da Bizi Liftsmith'te bulun rozetini kendi web sitenize koyun. Kendiliğinden güncel kalırlar.",
+  "wn.c.forged.title": "Forged: your year in lifting",
+  "wn.c.forged.body":
+    "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
 };

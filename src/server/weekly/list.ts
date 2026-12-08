@@ -254,6 +254,8 @@ export const WEEKLY: WeeklyEmail[] = [
   // New, 2026-12-07: one-tap replies to a friend's gym check-in, pushed and in Activity (docs/decisions/friends.md). No
   // picture: a check-in only exists between two signed-in friends.
   L("checkin-replies", "free", "friends", { fresh: "2026-12-07", shot: false }),
+  // New, 2026-12-07: Forged year story and New Year challenge (docs/decisions/forged.md). No screenshot until forged shots exist.
+  L("forged", "free", "forged", { fresh: "2026-12-07", shot: false }),
 ];
 
 /** Pro's prices, as the emails say them (docs/decisions/money.md). */

@@ -59,11 +59,11 @@ export const KIND_INFO: Record<MessageKind, { label: string; blurb: string; push
   },
   // Two days before a free trial ends: what it means for you, on by default because it's about your account.
   trial: { label: "Trial ending", blurb: "Two days before a Pro trial ends.", push: true, email: true },
-  // Sunday evening's week and the 1st of the month's month, from the numbers the phone sends.
+  // Sunday evening's week, the 1st's month and 27 December's Forged year, from the numbers the phone sends.
   recap: {
-    label: "Weekly and monthly recaps",
-    blurb: "Sunday evening, your week; on the 1st, your month, ready to share.",
-    push: false,
+    label: "Weekly, monthly and year recaps",
+    blurb: "Sunday evening, your week; on the 1st, your month; on 27 December, your Forged year story.",
+    push: true,
     email: true,
   },
   // A new personal best, at most one email a week (the app already celebrates it in the moment).
@@ -176,6 +176,8 @@ export interface PlanInput {
   unit?: "kg" | "lb";
   week?: Totals;
   lastMonth?: Totals;
+  /** Calendar year for Forged (Jan 1 through Dec 31; prior year in early January). */
+  lastYear?: Totals;
   best?: { at: number; name: string; weightKg: number; reps: number };
   /** Before the first workout: today's planned exercises (in the app's language) and minutes, for the welcome. */
   next?: { names: string[]; minutes: number };
@@ -642,6 +644,17 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
           `:month${m.workouts}-${m.sets}`,
         );
       }
+    }
+    if (local.m === 12 && local.d === 27 && input.lastYear && input.lastYear.workouts >= 5) {
+      const y = parts(input.lastYear.start + 12 * 3600_000, tz).y;
+      add(
+        "recap",
+        atTime(day, "09:00", tz),
+        say(lang, "rmd.forged", { year: y }),
+        say(lang, "rmd.forgedBody", { year: y }),
+        `forged/${y}`,
+        `:forged${y}`,
+      );
     }
 
     // Pro: two days before a trial ends, then four offers spread over two months. proState() reports

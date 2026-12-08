@@ -272,6 +272,27 @@ describe("recaps, bests and the first workout (email)", () => {
     expect(m?.body).toBe("12 workouts, 200 sets and 50,000 kg lifted. Your recap card is ready to share in the app.");
   });
 
+  it("sends Forged on 27 December when the year had enough workouts", () => {
+    const dec27 = zoned(2026, 12, 27, 0, 0, TZ);
+    const lastYear = { start: zoned(2026, 1, 1, 0, 0, TZ), workouts: 8, sets: 100, volumeKg: 40_000, prs: 2, minutes: 400 };
+    const email = plan(input({ lastYear, lastWorkoutAt: dec27 - DAY }), dec27, addDays(dec27, 1, TZ), "email").find(
+      (x) => x.key.startsWith("recap:") && x.key.includes(":forged"),
+    );
+    expect(email?.title).toBe("Forged 2026 is ready");
+    expect(email?.route).toBe("forged/2026");
+    const push = plan(input({ lastYear, lastWorkoutAt: dec27 - DAY }), dec27, addDays(dec27, 1, TZ), "push").find((x) =>
+      x.key.includes(":forged"),
+    );
+    expect(push?.route).toBe("forged/2026");
+    const thin = plan(
+      input({ lastYear: { ...lastYear, workouts: 4 }, lastWorkoutAt: dec27 - DAY }),
+      dec27,
+      addDays(dec27, 1, TZ),
+      "email",
+    ).some((x) => x.key.includes(":forged"));
+    expect(thin).toBe(false);
+  });
+
   it("names the first workout in the reminder before there is one", () => {
     const fresh = input({
       lastWorkoutAt: undefined,

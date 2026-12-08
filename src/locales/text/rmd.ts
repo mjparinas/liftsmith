@@ -87,6 +87,8 @@ export const en = {
   "rmd.recapPrs": { one: "Plus a new personal best.", other: "Plus {count} new personal bests." },
   "rmd.recapMonth": "Your {month} recap",
   "rmd.recapMonthShare": "Your recap card is ready to share in the app.",
+  "rmd.forged": "Forged {year} is ready",
+  "rmd.forgedBody": "Open your year in lifting, page by page, and share story cards if you want. Pick a New Year challenge too.",
   "rmd.winback": "Your plan is still here",
   "rmd.winbackBody":
     "It's been {days} days. Everyone takes breaks. Your next workout is shorter and lighter, built around what you did before, so coming back feels good, not hard.",
@@ -322,6 +324,8 @@ export const es: Partial<Record<Key, Message>> = {
   "rmd.recapPrs": { one: "Y un nuevo récord personal.", other: "Y {count} récords personales nuevos." },
   "rmd.recapMonth": "Tu resumen de {month}",
   "rmd.recapMonthShare": "Tu tarjeta de resumen está lista para compartir en la app.",
+  "rmd.forged": "Forged {year} is ready",
+  "rmd.forgedBody": "Open your year in lifting, page by page, and share story cards if you want. Pick a New Year challenge too.",
   "rmd.winback": "Tu plan sigue aquí",
   "rmd.winbackBody":
     "Han pasado {days} días. Todos hacemos pausas. Tu próximo entrenamiento es más corto y ligero, basado en lo que hacías antes, para que volver sea agradable y no cuesta arriba.",
@@ -568,6 +572,8 @@ export const fr: Partial<Record<Key, Message>> = {
   "rmd.recapPrs": { one: "Et un nouveau record personnel.", other: "Et {count} nouveaux records personnels." },
   "rmd.recapMonth": "Votre bilan de {month}",
   "rmd.recapMonthShare": "Votre carte bilan est prête à partager dans l'app.",
+  "rmd.forged": "Forged {year} is ready",
+  "rmd.forgedBody": "Open your year in lifting, page by page, and share story cards if you want. Pick a New Year challenge too.",
   "rmd.winback": "Votre programme vous attend",
   "rmd.winbackBody":
     "Cela fait {days} jours. Tout le monde fait des pauses. Votre prochaine séance est plus courte et plus légère, construite d'après ce que vous faisiez avant, pour que le retour soit agréable, pas pénible.",
@@ -816,6 +822,8 @@ export const de: Partial<Record<Key, Message>> = {
   "rmd.recapPrs": { one: "Dazu eine neue Bestleistung.", other: "Dazu {count} neue Bestleistungen." },
   "rmd.recapMonth": "Dein Rückblick auf {month}",
   "rmd.recapMonthShare": "Deine Rückblick-Karte ist in der App bereit zum Teilen.",
+  "rmd.forged": "Forged {year} is ready",
+  "rmd.forgedBody": "Open your year in lifting, page by page, and share story cards if you want. Pick a New Year challenge too.",
   "rmd.winback": "Dein Plan wartet auf dich",
   "rmd.winbackBody":
     "Seit {days} Tagen Pause. Das passiert allen. Dein nächstes Training ist kürzer und leichter und baut auf dem auf, was du vorher gemacht hast, damit der Wiedereinstieg Spaß macht und nicht schwerfällt.",
@@ -1062,6 +1070,8 @@ export const it: Partial<Record<Key, Message>> = {
   "rmd.recapPrs": { one: "E un nuovo record personale.", other: "E {count} nuovi record personali." },
   "rmd.recapMonth": "Il tuo riepilogo di {month}",
   "rmd.recapMonthShare": "La tua scheda riepilogo è pronta da condividere nell'app.",
+  "rmd.forged": "Forged {year} is ready",
+  "rmd.forgedBody": "Open your year in lifting, page by page, and share story cards if you want. Pick a New Year challenge too.",
   "rmd.winback": "Il tuo piano ti aspetta",
   "rmd.winbackBody":
     "Sono passati {days} giorni. Tutti fanno delle pause. Il prossimo allenamento è più breve e leggero, costruito su quello che facevi prima, così tornare è piacevole e non faticoso.",
@@ -1298,6 +1308,8 @@ export const ja: Partial<Record<Key, Message>> = {
   "rmd.recapPrs": { other: "さらに自己ベストを {count} 件更新しました。" },
   "rmd.recapMonth": "{month}のまとめ",
   "rmd.recapMonthShare": "まとめカードをアプリからシェアできます。",
+  "rmd.forged": "Forged {year} is ready",
+  "rmd.forgedBody": "Open your year in lifting, page by page, and share story cards if you want. Pick a New Year challenge too.",
   "rmd.winback": "プランはそのまま残っています",
   "rmd.winbackBody":
     "{days} 日が経ちました。休むことは誰にでもあります。次のワークアウトは以前の内容をもとに短く軽めにしてあるので、無理なく戻れます。",
@@ -1542,6 +1554,8 @@ export const pt: Partial<Record<Key, Message>> = {
   },
   "rmd.recapMonth": "Seu resumo de {month}",
   "rmd.recapMonthShare": "Seu cartão de resumo está pronto para compartilhar no app.",
+  "rmd.forged": "Forged {year} is ready",
+  "rmd.forgedBody": "Open your year in lifting, page by page, and share story cards if you want. Pick a New Year challenge too.",
   "rmd.winback": "Seu plano ainda está aqui",
   "rmd.winbackBody":
     "Já faz {days} dias. Todo mundo dá uma pausa. Seu próximo treino é mais curto e mais leve, montado a partir do que você fazia antes, para a volta ser boa, não difícil.",
@@ -1794,6 +1808,8 @@ export const ko: Partial<Record<Key, Message>> = {
   },
   "rmd.recapMonth": "{month} 요약",
   "rmd.recapMonthShare": "앱에서 요약 카드를 공유할 수 있어요.",
+  "rmd.forged": "Forged {year} is ready",
+  "rmd.forgedBody": "Open your year in lifting, page by page, and share story cards if you want. Pick a New Year challenge too.",
   "rmd.winback": "계획은 그대로 있어요",
   "rmd.winbackBody":
     "{days}일이 지났어요. 누구나 쉬어 갈 때가 있어요. 다음 운동은 이전에 했던 운동을 바탕으로 더 짧고 가볍게 짜서, 돌아오는 길이 힘들지 않고 기분 좋을 거예요.",
@@ -2048,6 +2064,8 @@ export const tr: Partial<Record<Key, Message>> = {
   },
   "rmd.recapMonth": "{month} özetin",
   "rmd.recapMonthShare": "Özet kartın uygulamada paylaşılmaya hazır.",
+  "rmd.forged": "Forged {year} is ready",
+  "rmd.forgedBody": "Open your year in lifting, page by page, and share story cards if you want. Pick a New Year challenge too.",
   "rmd.winback": "Planın hâlâ burada",
   "rmd.winbackBody":
     "{days} gün oldu. Herkes ara verir. Sonraki antrenmanın daha kısa ve hafif, daha önce yaptıklarına göre kurulu; böylece geri dönmek zor değil, keyifli gelir.",
@@ -2315,6 +2333,8 @@ export const pl: Partial<Record<Key, Message>> = {
   },
   "rmd.recapMonth": "Twoje podsumowanie: {month}",
   "rmd.recapMonthShare": "Twoja karta podsumowania czeka w aplikacji, gotowa do udostępnienia.",
+  "rmd.forged": "Forged {year} is ready",
+  "rmd.forgedBody": "Open your year in lifting, page by page, and share story cards if you want. Pick a New Year challenge too.",
   "rmd.winback": "Twój plan wciąż tu jest",
   "rmd.winbackBody":
     "Minęło {days} dni. Każdy robi przerwy. Następny trening jest krótszy i lżejszy, zbudowany na tym, co robiłeś wcześniej, żeby powrót był przyjemny, a nie ciężki.",

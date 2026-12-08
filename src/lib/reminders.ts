@@ -79,7 +79,16 @@ export function totalsBetween(stats: Stats, start: number, end: number): Totals 
   };
 }
 
-/** What only the emails use: the week so far, last month, the newest best and today's plan before the first workout. */
+/** Calendar-year totals for Forged (docs/decisions/forged.md). */
+export function yearTotals(stats: Stats, now: number, tz: string): Totals {
+  const p = parts(now + 12 * 3600_000, tz);
+  const year = p.m === 1 && p.d <= 14 ? p.y - 1 : p.y;
+  const start = zoned(year, 1, 1, 0, 0, tz);
+  const end = zoned(year + 1, 1, 1, 0, 0, tz);
+  return totalsBetween(stats, start, end);
+}
+
+/** What only the emails use: the week so far, last month, last year, the newest best and today's plan before the first workout. */
 export function emailExtras(profile: Profile, stats: Stats, now: number, tz = deviceTz()): Partial<PlanInput> {
   const monday = weekStartIn(now, tz, firstDayOf(profile));
   const p = parts(now, tz);
@@ -98,6 +107,7 @@ export function emailExtras(profile: Profile, stats: Stats, now: number, tz = de
     unit: profile.unit === "lb" ? "lb" : "kg",
     week: totalsBetween(stats, monday, now + 1),
     lastMonth: totalsBetween(stats, lastMonthStart, thisMonth),
+    lastYear: yearTotals(stats, now, tz),
     best,
     next: next?.names.length ? { names: next.names.slice(0, 6), minutes: next.minutes } : undefined,
   };
@@ -152,6 +162,7 @@ export function planInput(profile: Profile, stats: Stats, now: number, channel: 
   const starts = stats.sessions.map((s) => s.start);
   const first = firstDayOf(profile);
   const monday = weekStartIn(now, tz, first);
+  const lastYear = yearTotals(stats, now, tz);
   const weekDays = new Set(starts.filter((t) => t >= monday).map((t) => dayStart(t, tz))).size;
   const g = goalStreak(stats, profile, now);
   const prefs = profile.messages;
@@ -176,6 +187,7 @@ export function planInput(profile: Profile, stats: Stats, now: number, channel: 
     teen: isTeen(profile, now) || undefined,
     kinds: (channel === "push" ? prefs?.push : prefs?.email?.kinds) ?? {},
     lang: currentLang(),
+    lastYear,
     ...(weekPlan ? { weekPlan } : {}),
   };
 }
@@ -379,6 +391,7 @@ export function subscriptionBody(
     unit: i.unit,
     week: i.week,
     lastMonth: i.lastMonth,
+    lastYear: i.lastYear,
     best: i.best ?? null,
     next: i.next ?? null,
     season: season ?? null,

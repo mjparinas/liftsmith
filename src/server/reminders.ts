@@ -245,6 +245,8 @@ function extras(x: Record<string, unknown>): Partial<PlanFields> {
   if (week) out.week = week;
   const month = totals(x.lastMonth);
   if (month) out.lastMonth = month;
+  const year = totals(x.lastYear);
+  if (year) out.lastYear = year;
   const b = x.best as Record<string, unknown> | null | undefined;
   if (
     b &&

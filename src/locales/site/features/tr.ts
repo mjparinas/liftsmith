@@ -330,6 +330,10 @@ export const tr: FeaturesText = {
       name: "Aylık özet",
       body: "Ayına kısa bir bakış, paylaşmaya hazır.",
     },
+    forged: {
+      name: "Forged year story",
+      body: "From 26 December through mid-January, your year in lifting unfolds page by page: workouts, volume, personal bests and how you trained. Share story cards or a link. Pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+    },
     anniversary: {
       name: "Ağırlık yıldönümün",
       body: "Her yıl ilk antrenmanının olduğu gün, Bugün ekranı ilk günü bugünün yanına koyar: antrenmanlar, setler, toplam kaldırılan ağırlık ve en çok gelişen hareket, paylaşılacak bir kartla. Bir hafta boyunca kalır.",
