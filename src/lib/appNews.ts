@@ -51,7 +51,7 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.64.0",
+    version: "0.64.1",
     day: "2026-12-16",
     headline: "Forged turns your year into a story you can share, plus clearer weights on every 3D plate and hex dumbbell",
     changes: [
@@ -59,8 +59,11 @@ export const RELEASES: readonly AppRelease[] = [
       { id: "forgedJuice", kind: "better", icon: "sparkle", route: "forged" },
       { id: "forgedHome", kind: "better", icon: "calendar", route: "today" },
       { id: "forgedFill", kind: "better", icon: "sparkle", route: "forged" },
+      { id: "forgedChallengeCta", kind: "better", icon: "sparkle", route: "forged" },
       { id: "forgedRibbon", kind: "fixed", icon: "sparkle", route: "forged" },
       { id: "forgedShot", kind: "fixed", icon: "share", gate: "native", route: "forged" },
+      { id: "forgedLiftedFit", kind: "fixed", icon: "dumbbell", route: "forged" },
+      { id: "forgedTurnBack", kind: "fixed", icon: "sparkle", route: "forged" },
       { id: "plateFaceSmall", kind: "better", icon: "dumbbell" },
       { id: "hexDumbbells", kind: "better", icon: "dumbbell" },
     ],

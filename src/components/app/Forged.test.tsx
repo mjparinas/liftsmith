@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import "fake-indexeddb/auto";
 
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -41,8 +41,10 @@ describe("Forged share page", () => {
       await user.click(nexts[nexts.length - 1]!);
     }
 
+    expect(screen.getByRole("button", { name: "Forge the new year" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Share my year" })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Previous page" })).toBeNull();
+    // Visible Previous (no Next / no edge hit-zones on the share page).
+    expect(screen.getByRole("button", { name: "Previous page" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Next page" })).toBeNull();
 
     await user.click(screen.getByRole("button", { name: "Share my year" }));
@@ -50,5 +52,29 @@ describe("Forged share page", () => {
     // Still on the summary page — the old edge hit-zones used to turn the page instead.
     expect(screen.getByText("Page 7 of 8")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Copy public link" })).toBeInTheDocument();
+  });
+
+  it("turns back a page with Previous and with a rightward swipe", async () => {
+    vi.useFakeTimers({ toFake: ["Date"], now: NOW });
+    const year = seedYear();
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const { container } = render(<ForgedScreen arg={String(year)} />);
+
+    await user.click(screen.getAllByRole("button", { name: "Next page" }).at(-1)!);
+    expect(screen.getByText("Page 2 of 8")).toBeInTheDocument();
+
+    // Hit-zone plus the visible footer control.
+    const prevs = screen.getAllByRole("button", { name: "Previous page" });
+    await user.click(prevs[prevs.length - 1]!);
+    expect(screen.getByText("Page 1 of 8")).toBeInTheDocument();
+
+    await user.click(screen.getAllByRole("button", { name: "Next page" }).at(-1)!);
+    const stage = container.querySelector(".fg-stage");
+    expect(stage).toBeTruthy();
+    // Start on the left hit-zone (where reverse swipes begin) and still turn back.
+    const leftZone = screen.getAllByRole("button", { name: "Previous page" })[0]!;
+    fireEvent.touchStart(leftZone, { changedTouches: [{ clientX: 40, clientY: 200 }] });
+    fireEvent.touchEnd(stage!, { changedTouches: [{ clientX: 140, clientY: 200 }] });
+    expect(screen.getByText("Page 1 of 8")).toBeInTheDocument();
   });
 });

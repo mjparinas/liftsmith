@@ -26,6 +26,13 @@ describe("fmtVolume", () => {
     expect(fmtVolume(5_000 * LB, "lb")).toBe("5k lb");
   });
 
+  it("switches to millions once the rounded total reaches 1,000,000", () => {
+    setLanguage("en");
+    expect(fmtVolume(1_000_000, "kg")).toBe("1M kg");
+    expect(fmtVolume(1_250_000, "kg")).toBe("1.3M kg");
+    expect(fmtVolume(2_000_000 * LB, "lb")).toBe("2M lb");
+  });
+
   it("never shows a negative total", () => {
     setLanguage("en");
     expect(fmtVolume(-5, "kg")).toBe("0 kg");

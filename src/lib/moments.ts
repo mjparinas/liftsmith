@@ -5,7 +5,7 @@ import type { Stats } from "./derive";
 import { num, t } from "./i18n";
 import { epley, TIMED } from "./progression";
 import type { AppEvent, SetEvent, Unit } from "./types";
-import { fromKg } from "./units";
+import { fmtVolume, fromKg } from "./units";
 
 // Lifetime tonnage, anniversaries, workout-count milestones and comebacks: small moments derived from
 // the event log, never stored (like game.ts). Celebrations only; the badges for tonnage and comebacks
@@ -54,9 +54,9 @@ export function crossed(beforeKg: number, afterKg: number): Milestone | null {
   return hit;
 }
 
-/** "152 t" in kilograms, "335,100 lb" in pounds. */
+/** "152 t" in kilograms; pounds use the same short totals as volume ("335.1k lb", "1.2M lb"). */
 export function fmtTonnage(kg: number, unit: Unit): string {
-  if (unit === "lb") return `${num(Math.round(fromKg(kg, "lb")))} lb`;
+  if (unit === "lb") return fmtVolume(kg, "lb");
   if (kg >= 1000) return `${num(kg / 1000, { maximumFractionDigits: kg >= 100_000 ? 0 : 1 })} t`;
   return `${num(Math.round(kg))} kg`;
 }
