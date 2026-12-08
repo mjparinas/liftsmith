@@ -100,12 +100,12 @@ function shareItems(f: Forged, unit: "kg" | "lb"): Shareable[] {
     {
       id: `forged-${f.year}-summary`,
       kind: "recap",
-      label: t("forged.summary", { year: f.year }),
+      label: t("forged.summary", { year: String(f.year) }),
       figure: f.topExercise?.id,
       file: `liftsmith-forged-${f.year}`,
       card: (o) => ({
         kicker,
-        headline: t("forged.summary", { year: f.year }),
+        headline: t("forged.summary", { year: String(f.year) }),
         tiles: [
           [t("recap.card.workouts"), num(f.workouts)],
           ...(o.weights ? ([[t("recap.card.lifted"), fmtTonnage(f.volumeKg, unit)]] as [string, string][]) : []),
@@ -275,7 +275,7 @@ export function ForgedScreen({ arg }: { arg?: string }) {
 
         {pages[page] === "showed" && (
           <LogPage tint="var(--color-cyan)" ribbonMonth={ribbonFor("showed")} bestMonth={f.bestMonth}>
-            <h2 className="text-xl font-bold">{t("forged.showedUp", { year: f.year })}</h2>
+            <h2 className="text-xl font-bold">{t("forged.showedUp", { year: String(f.year) })}</h2>
             <div className="mt-6">
               <BigNum value={f.workouts} label={t("forged.workouts")} />
             </div>
@@ -363,7 +363,7 @@ export function ForgedScreen({ arg }: { arg?: string }) {
 
         {pages[page] === "share" && (
           <LogPage tint="var(--color-accent)" ribbonMonth={11} bestMonth={f.bestMonth}>
-            <h2 className="display text-3xl font-extrabold">{t("forged.summary", { year: f.year })}</h2>
+            <h2 className="display text-3xl font-extrabold">{t("forged.summary", { year: String(f.year) })}</h2>
             <ul className="mt-4 space-y-1 text-sm text-muted">
               <li>
                 {num(f.workouts)} {t("forged.workouts")}
@@ -429,7 +429,7 @@ export function ForgedScreen({ arg }: { arg?: string }) {
                     to: date(ch.end - 1, { month: "short", day: "numeric", year: "numeric" }),
                   })}
                 </p>
-                <p className="mt-3 text-sm">{t("ych.body", { year: ch.seasonYear })}</p>
+                <p className="mt-3 text-sm">{t("ych.body", { year: String(ch.seasonYear) })}</p>
                 {ch.joined && ch.goal ? (
                   <div className="mt-6">
                     <p className="display text-3xl font-bold">

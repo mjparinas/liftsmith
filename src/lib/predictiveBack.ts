@@ -48,8 +48,8 @@ export function backStep(phase: BackPhase, progress: number): boolean {
 function listen(p: SystemBack) {
   if (listening || !p.addListener) return;
   listening = true;
-  // Promise.resolve: Android hands back the handle, not a Promise; .catch on that threw on the first sheet
-  // (What's new on Android, 2026-12-07).
+  // Promise.resolve so Android's plain handle doesn't throw "catch is not a function" when a sheet opens
+  // (screenshot share on Forged crashed that way, 2026-12-07).
   void Promise.resolve(
     p.addListener("sheetBack", (e) => {
       if (isPhase(e.phase)) backStep(e.phase, e.progress ?? 0);

@@ -173,24 +173,31 @@ describe("predictive back for sheets", () => {
 
   it("tells Android when the first sheet opens and the last one closes", () => {
     const setSheetOpen = vi.fn(() => Promise.resolve());
-    // Android's bridge returns the handle itself (nativeListen.ts); a Promise-only .catch crashed What's new.
+    const addListener = vi.fn(() => Promise.resolve({}));
+    vi.stubGlobal("Capacitor", {
+      isNativePlatform: () => true,
+      getPlatform: () => "android",
+      Plugins: { SystemBack: { setSheetOpen, addListener } },
+    });
+    const stopA = followBack(() => true);
+    const stopB = followBack(() => true);
+    expect(setSheetOpen).toHaveBeenCalledTimes(1);
+    expect(addListener).toHaveBeenCalledTimes(1);
+    stopB();
+    stopA();
+    expect(setSheetOpen).toHaveBeenLastCalledWith({ open: false });
+  });
+
+  it("does not throw when Android's addListener returns the handle itself (screenshot share sheet)", () => {
+    const setSheetOpen = vi.fn(() => Promise.resolve());
     const addListener = vi.fn(() => ({ remove: vi.fn() }));
     vi.stubGlobal("Capacitor", {
       isNativePlatform: () => true,
       getPlatform: () => "android",
       Plugins: { SystemBack: { setSheetOpen, addListener } },
     });
-    let stopA!: () => void;
-    let stopB!: () => void;
-    expect(() => {
-      stopA = followBack(() => true);
-      stopB = followBack(() => true);
-    }).not.toThrow();
-    expect(setSheetOpen).toHaveBeenCalledTimes(1);
+    expect(() => followBack(() => true)).not.toThrow();
     expect(addListener).toHaveBeenCalledTimes(1);
-    stopB();
-    stopA();
-    expect(setSheetOpen).toHaveBeenLastCalledWith({ open: false });
   });
 
   it("moves the sheet a third of its height at most", () => {
