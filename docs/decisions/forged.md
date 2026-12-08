@@ -9,7 +9,8 @@ Melvin, 2026-12-07: a Spotify-/Fitbod-Flex-style year experience with Liftsmith 
 - **Name: Forged** (proper noun, same family as Forge Score). Title stamp **Forged 2026**; Today/email “Forged 2026 is ready”; code id `forged`; routes `#/forged/2026` and public `/forged/<id>/`. Quiet subtitle “Your year in lifting” is fine; never “Wrapped”, “Flex”, or another app’s name in UI or email.
 - **Composition: training-log flipbook** (Impeccable surface roll, 2026-12-07) inside Midnight Forge: phone-width pages that turn, ruled glass pages, tabular display numbers, a thin **month ribbon** in the gutter (Jan–Dec labels; lit months had workouts; ember = best volume month). Same ribbon on every rich page — **not** page progress and **not** a story scrubber that fills ahead with the page index (“Page N of M” covers progress). Not Instagram segment bars as the lead metaphor (those stay an anti-reference).
 - **Beats (≤7 + commit):** Cover → Showed up → Lifted → Signature lift (2026-12-07, only when there is a most-trained exercise) → Got stronger → Persona → Share summary → **separate** New Year challenge Join page. Every number page has one interpretive headline, not label+figure alone.
-- **Today:** dismissible **card only** in the Forged window (**26 Dec → 14 Jan**); no auto-open full-screen. After the card is dismissed or the story has been opened once, the New Year challenge card may own Today.
+- **Today:** dismissible **card only** for the **first week** of the season (**26 Dec → 1 Jan**, `FORGED_HOME_DAYS`); no auto-open full-screen. Opening the story does **not** dismiss the card — ✕ does. After dismiss or that week ends, the New Year challenge card may own Today. The flipbook, Progress entry and Dec 27 email still use the longer season (**26 Dec → 14 Jan**).
+- **Flipbook height** (Melvin, 2026-12-07: fill the viewport, keep room for Next): the log page grows to fill the screen above the tab bar and the Next page button, so there is no empty strip under a short card.
 - **Eligibility:** rich story at **≥5** finished workouts in that calendar year; fewer get a short thin/empty Forged that points at training or the challenge.
 - **Stats:** derived only (`forged.ts` on `recap` + month grids, best month, longest week-streak in year, top e1rm gains, persona). **No peer percentiles**, **no workout-calorie hero**. Personal metaphors (`likeA`) and Jan→Dec / prior-year volume stay.
 - **Anti-visual:** Fitbod pink/red selection glow, heavy italic athletic display, yellow Top-% pills, neon card borders. Tokens only; light mode uses light tokens; desktop keeps a phone-width panel like the workout.
@@ -37,7 +38,7 @@ The flipbook stays; every page now moves and shows more. This widens two earlier
 
 ## Built
 
-Shipping in this change: derive (`forged.ts`), flipbook UI (`Forged.tsx`), Today + Progress entry, New Year challenge join/progress + badge, story share cards via ShareSheet (`/w/<id>/`), opt-in public multi-page flipbook at `/forged/<id>/` (sanitized snapshot in `forgedPublic.ts`, `forgedLinks.ts`, CSS radio pages, no scripts), Dec 27 `recap` year email/push, locales, features, What’s new 0.63.0, weekly tip.
+Shipping in this change: derive (`forged.ts`), flipbook UI (`Forged.tsx`), Today + Progress entry, New Year challenge join/progress + badge, story share cards via ShareSheet (`/w/<id>/`), opt-in public multi-page flipbook at `/forged/<id>/` (sanitized snapshot in `forgedPublic.ts`, `forgedLinks.ts`, CSS radio pages, no scripts), Dec 27 `recap` year email/push, locales, features, What’s new 0.63.4, weekly tip. Today card stays for the first week (✕ to dismiss); flipbook pages fill the viewport above Next.
 
 ## See also
 

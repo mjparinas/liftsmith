@@ -425,6 +425,12 @@ export const en = {
   "wn.c.forgedJuice.title": "Forged comes alive",
   "wn.c.forgedJuice.body":
     "Your year story now moves: numbers count up, a dot for every day you trained, charts that grow, a 3D figure doing your signature lift, moving backdrops, and a drum roll, confetti and applause when it reveals how you trained.",
+  "wn.c.forgedHome.title": "Forged stays on Today for a week",
+  "wn.c.forgedHome.body":
+    "From 26 December through 1 January the Forged card stays on Today. Opening your year story does not hide it — tap ✕ when you are done. After that week the New Year challenge can take the spot.",
+  "wn.c.forgedFill.title": "Forged fills the screen",
+  "wn.c.forgedFill.body":
+    "Each page of your year story grows to fill the screen above Next page, so there is no empty strip under a short card.",
   "wn.c.plateWhiteInk.title": "White plates are readable",
   "wn.c.plateWhiteInk.body":
     "The LIFTSMITH and weight stamps on white 10 lb and 5 kg plates — and other light plates — are dark now, so they no longer disappear into the plate.",
@@ -866,6 +872,12 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.forgedJuice.title": "Forged cobra vida",
   "wn.c.forgedJuice.body":
     "Tu historia del año ahora se mueve: números que suben, un punto por cada día que entrenaste, gráficas que crecen, una figura 3D haciendo tu ejercicio estrella, fondos animados, y redoble, confeti y aplausos cuando revela cómo entrenaste.",
+  "wn.c.forgedHome.title": "Forged se queda en Hoy una semana",
+  "wn.c.forgedHome.body":
+    "Del 26 de diciembre al 1 de enero la tarjeta de Forged se queda en Hoy. Abrir tu historia del año no la oculta: toca ✕ cuando termines. Después de esa semana el reto de Año Nuevo puede ocupar el sitio.",
+  "wn.c.forgedFill.title": "Forged llena la pantalla",
+  "wn.c.forgedFill.body":
+    "Cada página de tu historia del año crece para llenar la pantalla encima de Siguiente, sin una franja vacía bajo una tarjeta corta.",
   "wn.c.plateWhiteInk.title": "Los discos blancos se leen bien",
   "wn.c.plateWhiteInk.body":
     "Las marcas LIFTSMITH y el peso en los discos blancos de 10 lb y 5 kg — y en otros claros — ahora van en oscuro, así que ya no se pierden en el disco.",
@@ -1309,6 +1321,12 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.forgedJuice.title": "Forged prend vie",
   "wn.c.forgedJuice.body":
     "L'histoire de ton année s'anime : des chiffres qui grimpent, un point pour chaque jour d'entraînement, des graphiques qui grandissent, une figure 3D qui exécute ton exercice fétiche, des fonds animés, puis roulement de tambour, confettis et applaudissements quand elle révèle comment tu t'es entraîné.",
+  "wn.c.forgedHome.title": "Forged reste une semaine sur Aujourd'hui",
+  "wn.c.forgedHome.body":
+    "Du 26 décembre au 1er janvier, la carte Forged reste sur Aujourd'hui. Ouvrir ton histoire de l'année ne la masque pas — touche ✕ quand tu as fini. Après cette semaine, le défi du Nouvel An peut prendre la place.",
+  "wn.c.forgedFill.title": "Forged remplit l'écran",
+  "wn.c.forgedFill.body":
+    "Chaque page de ton histoire de l'année grandit pour remplir l'écran au-dessus de Page suivante, sans bande vide sous une carte trop courte.",
   "wn.c.plateWhiteInk.title": "Les disques blancs se lisent",
   "wn.c.plateWhiteInk.body":
     "Les inscriptions LIFTSMITH et le poids sur les disques blancs de 10 lb et 5 kg — et les autres disques clairs — sont maintenant sombres, pour ne plus disparaître dans le disque.",
@@ -1746,6 +1764,12 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.forgedJuice.title": "Forged wird lebendig",
   "wn.c.forgedJuice.body":
     "Deine Jahresgeschichte bewegt sich jetzt: Zahlen zählen hoch, ein Punkt für jeden Trainingstag, wachsende Diagramme, eine 3D-Figur bei deiner Lieblingsübung, bewegte Hintergründe und dazu Trommelwirbel, Konfetti und Applaus, wenn sie zeigt, wie du trainiert hast.",
+  "wn.c.forgedHome.title": "Forged bleibt eine Woche auf Heute",
+  "wn.c.forgedHome.body":
+    "Vom 26. Dezember bis zum 1. Januar bleibt die Forged-Karte auf Heute. Deine Jahresgeschichte zu öffnen blendet sie nicht aus — tippe ✕, wenn du fertig bist. Danach kann die Neujahrs-Challenge den Platz einnehmen.",
+  "wn.c.forgedFill.title": "Forged füllt den Bildschirm",
+  "wn.c.forgedFill.body":
+    "Jede Seite deiner Jahresgeschichte wächst und füllt den Bildschirm über Nächste Seite, ohne leeren Streifen unter einer kurzen Karte.",
   "wn.c.plateWhiteInk.title": "Weiße Scheiben sind lesbar",
   "wn.c.plateWhiteInk.body":
     "Die LIFTSMITH- und Gewichtsmarkierungen auf weißen 10-lb- und 5-kg-Scheiben — und anderen hellen Scheiben — sind jetzt dunkel, damit sie nicht mehr im Scheibenkörper verschwinden.",
@@ -2184,6 +2208,12 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.forgedJuice.title": "Forged prende vita",
   "wn.c.forgedJuice.body":
     "La storia del tuo anno ora si muove: numeri che salgono, un punto per ogni giorno di allenamento, grafici che crescono, una figura 3D che esegue il tuo esercizio simbolo, sfondi animati, e rullo di tamburi, coriandoli e applausi quando rivela come ti sei allenato.",
+  "wn.c.forgedHome.title": "Forged resta su Oggi per una settimana",
+  "wn.c.forgedHome.body":
+    "Dal 26 dicembre al 1 gennaio la scheda Forged resta su Oggi. Aprire la storia dell'anno non la nasconde: tocca ✕ quando hai finito. Dopo quella settimana la sfida di Capodanno può prendere il posto.",
+  "wn.c.forgedFill.title": "Forged riempie lo schermo",
+  "wn.c.forgedFill.body":
+    "Ogni pagina della storia dell'anno cresce per riempire lo schermo sopra Pagina successiva, senza una striscia vuota sotto una scheda corta.",
   "wn.c.plateWhiteInk.title": "I dischi bianchi si leggono",
   "wn.c.plateWhiteInk.body":
     "Le scritte LIFTSMITH e il peso sui dischi bianchi da 10 lb e 5 kg — e sugli altri chiari — ora sono scure, così non spariscono più nel disco.",
@@ -2608,6 +2638,11 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.forgedJuice.title": "Forgedが動き出します",
   "wn.c.forgedJuice.body":
     "1年のストーリーが動くようになりました。カウントアップする数字、トレーニングした日ごとのドット、伸びるグラフ、あなたの代表種目を行う3Dフィギュア、動く背景。トレーニングのタイプを発表するときは、ドラムロールと紙吹雪と拍手でお祝いします。",
+  "wn.c.forgedHome.title": "ForgedはTodayに1週間残ります",
+  "wn.c.forgedHome.body":
+    "12月26日から1月1日まで、ForgedのカードはTodayに残ります。年のストーリーを開いても消えません。終わったら✕をタップ。その週のあとは新年チャレンジがその場所に出ます。",
+  "wn.c.forgedFill.title": "Forgedが画面いっぱいに",
+  "wn.c.forgedFill.body": "年のストーリーの各ページが「次のページ」の上まで画面を埋めるので、短いカードの下に空きが出ません。",
   "wn.c.plateWhiteInk.title": "白いプレートが読める",
   "wn.c.plateWhiteInk.body":
     "白い10 lb・5 kgプレート（ほかの明るい色も）のLIFTSMITHと重量表示が暗い色になり、プレートに埋もれなくなりました。",
@@ -3040,6 +3075,12 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.forgedJuice.title": "O Forged ganhou vida",
   "wn.c.forgedJuice.body":
     "A história do seu ano agora se move: números que sobem, um ponto para cada dia de treino, gráficos que crescem, uma figura 3D fazendo o seu exercício principal, fundos animados, e rufar de tambores, confete e aplausos quando revela como você treinou.",
+  "wn.c.forgedHome.title": "Forged fica em Hoje por uma semana",
+  "wn.c.forgedHome.body":
+    "De 26 de dezembro a 1 de janeiro o cartão Forged fica em Hoje. Abrir a história do ano não o esconde — toque ✕ quando terminar. Depois dessa semana o desafio de Ano Novo pode ocupar o lugar.",
+  "wn.c.forgedFill.title": "Forged preenche o ecrã",
+  "wn.c.forgedFill.body":
+    "Cada página da história do ano cresce para preencher o ecrã acima de Página seguinte, sem uma faixa vazia sob um cartão curto.",
   "wn.c.plateWhiteInk.title": "Anilhas brancas legíveis",
   "wn.c.plateWhiteInk.body":
     "As marcas LIFTSMITH e o peso nas anilhas brancas de 10 lb e 5 kg — e nas outras claras — agora são escuros, para não sumirem no disco.",
@@ -3450,9 +3491,13 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.forgedJuice.title": "Forged가 살아 움직입니다",
   "wn.c.forgedJuice.body":
     "한 해의 이야기가 이제 움직입니다. 올라가는 숫자, 운동한 날마다 찍히는 점, 자라나는 차트, 대표 운동을 하는 3D 피규어, 움직이는 배경, 그리고 훈련 유형을 공개할 때의 드럼 소리와 색종이, 박수까지.",
+  "wn.c.forgedHome.title": "Forged가 Today에 일주일 남습니다",
+  "wn.c.forgedHome.body":
+    "12월 26일부터 1월 1일까지 Forged 카드가 Today에 남습니다. 연말 스토리를 열어도 사라지지 않아요. 끝나면 ✕를 누르세요. 그 주가 지나면 새해 챌린지가 그 자리를 차지할 수 있습니다.",
+  "wn.c.forgedFill.title": "Forged가 화면을 채웁니다",
+  "wn.c.forgedFill.body": "연말 스토리의 각 페이지가 다음 페이지 위까지 화면을 채워, 짧은 카드 아래 빈 공간이 남지 않습니다.",
   "wn.c.plateWhiteInk.title": "흰색 원판이 잘 보여요",
-  "wn.c.plateWhiteInk.body":
-    "흰색 10 lb·5 kg 원판과 다른 밝은 원판의 LIFTSMITH·무게 표시가 이제 어두운 색이라 원판에 묻히지 않아요.",
+  "wn.c.plateWhiteInk.body": "흰색 10 lb·5 kg 원판과 다른 밝은 원판의 LIFTSMITH·무게 표시가 이제 어두운 색이라 원판에 묻히지 않아요.",
 };
 
 export const pl: Partial<Record<Key, Message>> = {
@@ -3880,6 +3925,12 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.forgedJuice.title": "Forged ożywa",
   "wn.c.forgedJuice.body":
     "Historia Twojego roku teraz się rusza: liczby rosną, kropka za każdy dzień treningu, wykresy, które rosną, figura 3D wykonująca Twoje popisowe ćwiczenie, ruchome tła, a do tego werble, konfetti i brawa, gdy pokazuje, jak trenowałeś.",
+  "wn.c.forgedHome.title": "Forged zostaje na Dzisiaj przez tydzień",
+  "wn.c.forgedHome.body":
+    "Od 26 grudnia do 1 stycznia karta Forged zostaje na Dzisiaj. Otwarcie historii roku jej nie ukrywa — stuknij ✕, gdy skończysz. Po tym tygodniu wyzwanie noworoczne może zająć to miejsce.",
+  "wn.c.forgedFill.title": "Forged wypełnia ekran",
+  "wn.c.forgedFill.body":
+    "Każda strona historii roku rośnie i wypełnia ekran nad przyciskiem Następna strona, bez pustego paska pod krótką kartą.",
   "wn.c.plateWhiteInk.title": "Białe talerze są czytelne",
   "wn.c.plateWhiteInk.body":
     "Nadruki LIFTSMITH i waga na białych talerzach 10 lb i 5 kg — oraz innych jasnych — są teraz ciemne, więc nie giną na talerzu.",
@@ -4313,6 +4364,11 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.forgedJuice.title": "Forged canlanıyor",
   "wn.c.forgedJuice.body":
     "Yıl hikâyen artık hareketli: yukarı sayan rakamlar, antrenman yaptığın her gün için bir nokta, büyüyen grafikler, imza hareketini yapan 3D figür, hareketli arka planlar ve nasıl antrenman yaptığını açıklarken davul sesi, konfeti ve alkış.",
+  "wn.c.forgedHome.title": "Forged Bugün'de bir hafta kalır",
+  "wn.c.forgedHome.body":
+    "26 Aralık'tan 1 Ocak'a kadar Forged kartı Bugün'de kalır. Yıl hikâyeni açmak onu gizlemez — bitince ✕'e dokun. O haftadan sonra Yeni Yıl meydan okuması yeri alabilir.",
+  "wn.c.forgedFill.title": "Forged ekranı doldurur",
+  "wn.c.forgedFill.body": "Yıl hikâyenin her sayfası Sonraki sayfa'nın üstünde ekranı doldurur; kısa bir kartın altında boş şerit kalmaz.",
   "wn.c.plateWhiteInk.title": "Beyaz plakalar okunuyor",
   "wn.c.plateWhiteInk.body":
     "Beyaz 10 lb ve 5 kg plakalardaki — ve diğer açık renkli plakalardaki — LIFTSMITH ve ağırlık yazıları artık koyu, böylece plakada kaybolmuyor.",

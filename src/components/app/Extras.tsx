@@ -8,7 +8,7 @@ import { useEffect, useMemo, useState, type CSSProperties } from "react";
 
 import { canCheckIn, checkinText, sendCheckin } from "@/lib/buddy";
 import { exercise } from "@/lib/exercises";
-import { forged, forgedSeasonOpen, forgedYear, forgedYearLabel } from "@/lib/forged";
+import { forged, forgedHomeOpen, forgedYear, forgedYearLabel } from "@/lib/forged";
 import { COSMETICS } from "@/lib/game";
 import { lastWorkout, repeatPlan } from "@/lib/ghost";
 import { date, t as tr } from "@/lib/i18n";
@@ -200,35 +200,51 @@ export function TodayMoments() {
   const seasonal = seasonalChallenges(events, now);
   const y = forgedYear(now);
   const forgedKey = `forged-${y}`;
-  const showForged = forgedSeasonOpen(now) && !seen.includes(forgedKey) && forged(events, y, now).workouts >= 1;
+  // First week of the season only; opening does not dismiss — ✕ does (docs/decisions/forged.md).
+  const showForged = forgedHomeOpen(now) && !seen.includes(forgedKey) && forged(events, y, now).workouts >= 1;
   const ych = yearChallenge(events, now);
-  // Forged owns Today first; after dismiss/open, the New Year challenge card may show.
+  // Forged owns Today first; after dismiss or the home week ends, the New Year challenge card may show.
   const showYch = !!ych && !showForged && (ych.joined || !seen.includes(`ych-${ych.seasonYear}`));
   if (active) return null;
   const showAnniv = !!(anniv && !seen.includes(annivKey));
   // Cards only: no non-card teaser here (SeasonalTeaser sits with the extras).
   if (!showAnniv && !showForged && !showYch && !moments.length && !fresh.length && !freshSkins.length && !seasonal.length) return null;
   const dismiss = (id: string) => setProfile({ delight: { ...profile.delight, seenMoments: [...seen.slice(-40), `${id}:${day}`] } });
+  const dismissForged = () => setProfile({ delight: { ...profile.delight, seenMoments: [...seen.slice(-40), forgedKey] } });
   return (
     <div className="mt-4 space-y-3">
       {showForged && (
-        <button
-          type="button"
-          data-testid="forged-today"
-          onClick={() => {
-            haptic("tick");
-            setProfile({ delight: { ...profile.delight, seenMoments: [...seen.slice(-40), forgedKey] } });
-            go("forged", String(y));
-          }}
-          className="press card-tint flex w-full items-center gap-3 p-4 text-left"
+        <div
+          className="card-tint flex w-full items-start gap-3 p-4"
           style={{ ["--tint" as string]: "var(--color-violet)" }}
+          data-testid="forged-today"
         >
-          <Badge icon="trophy" tint="var(--color-violet)" />
-          <span className="min-w-0 flex-1">
-            <span className="block font-semibold">{tr("forged.cardTitle", { year: forgedYearLabel(y) })}</span>{" "}
-            <span className="block text-sm text-muted">{tr("forged.cardBody")}</span>
-          </span>
-        </button>
+          <button
+            type="button"
+            onClick={() => {
+              haptic("tick");
+              go("forged", String(y));
+            }}
+            className="press flex min-w-0 flex-1 items-center gap-3 text-left"
+          >
+            <Badge icon="trophy" tint="var(--color-violet)" />
+            <span className="min-w-0 flex-1">
+              <span className="block font-semibold">{tr("forged.cardTitle", { year: forgedYearLabel(y) })}</span>{" "}
+              <span className="block text-sm text-muted">{tr("forged.cardBody")}</span>
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              haptic("tick");
+              dismissForged();
+            }}
+            aria-label={tr("x.dismiss")}
+            className="press -mr-1 -mt-1 grid h-11 w-11 shrink-0 place-items-center rounded-full text-faint"
+          >
+            <Icon name="close" size={18} />
+          </button>
+        </div>
       )}
       {showYch && ych && (
         <button

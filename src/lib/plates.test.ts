@@ -1,15 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  loadBar,
-  nearestLoads,
-  PLATE_FILL,
-  PLATE_INK_FILL,
-  plateFill,
-  plateInk,
-  plateStyle,
-  smallestJump,
-} from "./plates";
+import { loadBar, nearestLoads, PLATE_FILL, PLATE_INK_FILL, plateFill, plateInk, plateStyle, smallestJump } from "./plates";
 
 // Loading the bar and drawing each plate (mutation run, 2026-11-13: the plate picture and some of the
 // solver's tie rules weren't checked).

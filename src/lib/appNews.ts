@@ -57,6 +57,8 @@ export const RELEASES: readonly AppRelease[] = [
     changes: [
       { id: "forged", kind: "new", icon: "sparkle", route: "forged" },
       { id: "forgedJuice", kind: "better", icon: "sparkle", route: "forged" },
+      { id: "forgedHome", kind: "better", icon: "calendar", route: "today" },
+      { id: "forgedFill", kind: "better", icon: "sparkle", route: "forged" },
       { id: "forgedRibbon", kind: "fixed", icon: "sparkle", route: "forged" },
       { id: "forgedShot", kind: "fixed", icon: "share", gate: "native", route: "forged" },
       { id: "plateWhiteInk", kind: "fixed", icon: "dumbbell" },

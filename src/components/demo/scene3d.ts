@@ -697,9 +697,7 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
     for (const sg of sides) {
       for (const d of discs) {
         const label =
-          d.labelNum && d.labelUnit
-            ? { num: d.labelNum, unit: d.labelUnit, ink: d.labelInk ?? PLATE_INK_FILL.light }
-            : undefined;
+          d.labelNum && d.labelUnit ? { num: d.labelNum, unit: d.labelUnit, ink: d.labelInk ?? PLATE_INK_FILL.light } : undefined;
         plates.add(plateZ(d.r, d.w, 36, sg * d.z, d.color, false, label));
       }
       // Silver collar next to the plates (Melvin, 2026-12-01).

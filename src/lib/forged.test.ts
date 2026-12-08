@@ -2,7 +2,16 @@ import { describe, expect, it } from "vitest";
 
 import { makeSet } from "@/test/factories";
 
-import { forged, FORGED_MIN_WORKOUTS, forgedSeasonOpen, forgedYear, forgedYearLabel, monthRibbonTone } from "./forged";
+import {
+  forged,
+  FORGED_HOME_DAYS,
+  FORGED_MIN_WORKOUTS,
+  forgedHomeOpen,
+  forgedSeasonOpen,
+  forgedYear,
+  forgedYearLabel,
+  monthRibbonTone,
+} from "./forged";
 import { suggestedPeriod } from "./recap";
 import type { SetEvent } from "./types";
 
@@ -20,6 +29,15 @@ describe("forged", () => {
     expect(forgedYear(new Date("2026-12-28T12:00").getTime())).toBe(2026);
     expect(forgedYear(new Date("2027-01-10T12:00").getTime())).toBe(2026);
     expect(forgedYearLabel(2026)).toBe("2026");
+  });
+
+  it(`keeps the Today card for ${FORGED_HOME_DAYS} days from 26 December`, () => {
+    expect(forgedHomeOpen(new Date("2026-12-25T12:00").getTime())).toBe(false);
+    expect(forgedHomeOpen(new Date("2026-12-26T12:00").getTime())).toBe(true);
+    expect(forgedHomeOpen(new Date("2027-01-01T12:00").getTime())).toBe(true);
+    expect(forgedHomeOpen(new Date("2027-01-02T12:00").getTime())).toBe(false);
+    expect(forgedHomeOpen(new Date("2027-01-10T12:00").getTime())).toBe(false);
+    expect(forgedSeasonOpen(new Date("2027-01-10T12:00").getTime())).toBe(true);
   });
 
   it("tones the month ribbon from workouts and best month, not page index", () => {
