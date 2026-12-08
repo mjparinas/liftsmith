@@ -1,4 +1,4 @@
-import { loadingKey } from "@/lib/demo/barPlates";
+import { bellKey, loadingKey } from "@/lib/demo/barPlates";
 import { DANCE_ID, danceMotion } from "@/lib/demo/dance";
 import {
   boneFrame,
@@ -95,8 +95,13 @@ export interface DemoSettings {
    * its fixed decorative discs. Landmine moves use `oneEnd` for rings on the pole sleeve.
    */
   loading?: Loading | null;
-  /** Gym unit for plate sizes when `loading` is set. */
+  /** Gym unit for plate sizes when `loading` is set, and for dumbbell stamps. */
   unit?: Unit | null;
+  /**
+   * One dumbbell's weight in the gym unit (workout screen). Sizes the hex heads and the white stamp.
+   * Without it, decorative demos use a sample 20 lb / 10 kg.
+   */
+  bellWeight?: number | null;
 }
 
 export interface Camera {
@@ -400,7 +405,9 @@ export function startLoop(
       const differs = (k: keyof DemoSettings) => k in p && p[k] !== prev[k];
       // Plates are compared by stack, not object identity: the workout passes a fresh `loadBar` result on
       // every React render (heart rate, rest clock), and rebuilding props from that made the figure flicker.
-      const loadChanged = loadingKey(s.loading, s.unit) !== loadingKey(prev.loading, prev.unit);
+      const loadChanged =
+        loadingKey(s.loading, s.unit) !== loadingKey(prev.loading, prev.unit) ||
+        bellKey(s.bellWeight, s.unit) !== bellKey(prev.bellWeight, prev.unit);
       const rebuild = differs("exerciseId") || differs("body") || differs("shape") || differs("highlight") || differs("paint");
       if (differs("exerciseId")) t = reduced ? 1.8 : 0;
       if (rebuild) setup();

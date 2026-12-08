@@ -67,6 +67,46 @@ export function loadingKey(loading?: Loading | null, unit?: Unit | null): string
   return `${unit}:${loading.oneEnd ? 1 : 0}:${loading.perSide.join(",")}${loading.bumper ? ":b" : ""}`;
 }
 
+/** Stable key for hex dumbbell size + stamp (rebuild when the set weight or unit changes). */
+export function bellKey(weight?: number | null, unit?: Unit | null): string {
+  const u = unit === "kg" ? "kg" : "lb";
+  if (weight == null || !Number.isFinite(weight)) return `d:${u}`;
+  return `${u}:${weight}`;
+}
+
+/** Decorative one-hand weight when the workout hasn't passed a real dumbbell load. */
+export function decorativeBellWeight(unit?: Unit | null): number {
+  return unit === "kg" ? 10 : 20;
+}
+
+/**
+ * Hex dumbbell head size from one-hand weight. Heavier → larger heads and a longer handle, roughly like a
+ * rubber hex rack (light 5 lb / 2 kg up to ~100 lb / 45 kg).
+ * The handle ends inside each head — never past the outer face — so it can't poke through the stamp.
+ */
+export function bellHeadSize(
+  weight: number,
+  unit: Unit,
+): { r: number; w: number; z: number; handle: number; handleR: number; labelNum: string; labelUnit: Unit } {
+  const kg = unit === "lb" ? weight * 0.45359237 : weight;
+  // sqrt so 5→20→50→100 grows in clear steps without the 100s becoming cartoonish.
+  const t = Math.min(1.2, Math.max(0, (Math.sqrt(Math.max(kg, 0.5)) - Math.sqrt(2)) / (Math.sqrt(40) - Math.sqrt(2))));
+  const r = 0.048 + t * 0.055;
+  const w = 0.04 + t * 0.05;
+  const z = 0.088 + t * 0.045;
+  // Grip only — stop at each head's inner face so the chrome never enters the stamped head.
+  const handle = Math.max(0.08, 2 * (z - w / 2) - 0.002);
+  return {
+    r,
+    w,
+    z,
+    handle,
+    handleR: 0.014 + t * 0.008,
+    labelNum: plateFaceNum(weight),
+    labelUnit: unit,
+  };
+}
+
 /**
  * Map a plate weight to demo radius and thickness, scaled for small bars. With `bumper` (the gym's bumper plates), every
  * full-size plate has the same radius and its weight shows in thickness (`plateStyle`).
