@@ -369,7 +369,7 @@ export const fr: FeaturesText = {
     },
     "official-plans": {
       name: "Bibliothèque de programmes officiels",
-      body: "Environ deux cents séances et programmes multi-semaines Liftsmith à chercher, aimer (ils restent en haut) et enregistrer. Classés selon votre expérience, objectif et préférences. Une sélection gratuite pour commencer ; le reste est Pro.",
+      body: "Environ deux cents séances et programmes de plusieurs semaines Liftsmith, chacun avec une courte description et des tags. Filtrez par fessiers, pectoraux, bras et plus, aimez vos favoris (ils restent en haut) et enregistrez une journée. Classés selon votre expérience, objectif et préférences — et les plans populaires restent bien visibles. Une vitrine gratuite ; le reste est Pro.",
       proPart: "Pro débloque tout le catalogue au-delà des programmes gratuits.",
       note: "Les programmes fixes classiques avec leur propre progression restent gratuits sous Programmes classiques.",
     },

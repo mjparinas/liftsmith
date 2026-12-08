@@ -1272,11 +1272,12 @@ export const emails: Record<string, Words> = {
     intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",
     points: [
       "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
-      "Search by words like PPL, glutes or full body. Sort For you, Popular or New, and turn on Fits my gym.",
-      "Each card says who it is best for. Tap the star to like a plan; liked ones always float to the top.",
+      "Each plan has a one-sentence description and tags. Filter by glutes, chest, arms, legs and more under the search box.",
+      "Search by words like PPL or full body. Sort For you, Popular or New, and turn on Fits my gym.",
+      "Tap the star to like a plan; liked ones always float to the top. Popular and trendy plans stay near the top too.",
       "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
     ],
-    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
+    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you — and editorial popularity keeps high-demand plans visible.",
   },
   "lifetime-pro": {
     title: "サービス提供期間中の Pro",

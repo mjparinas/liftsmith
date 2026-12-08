@@ -421,7 +421,7 @@ export const pt: FeaturesText = {
     },
     "official-plans": {
       name: "Biblioteca de planos oficiais",
-      body: "Cerca de duzentos treinos e programas de várias semanas da Liftsmith: pesquise, curta (ficam no topo) e salve. Ordenados pela sua experiência, objetivo e preferências. Uma prateleira grátis para começar; o resto é Pro.",
+      body: "Cerca de duzentos treinos e programas de várias semanas da Liftsmith, cada um com uma descrição curta e etiquetas. Filtre por glúteos, peito, braços e mais, curta os favoritos (ficam no topo) e guarde um dia. Ordenados pela sua experiência, objetivo e preferências — e os planos populares ficam perto do topo. Uma prateleira grátis; o resto é Pro.",
       proPart: "O Pro libera o catálogo completo além dos planos grátis.",
       note: "Os programas fixos clássicos com progressão própria continuam grátis em Programas clássicos.",
     },
