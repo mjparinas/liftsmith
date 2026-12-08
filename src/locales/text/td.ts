@@ -49,6 +49,7 @@ export const en = {
   "td.whyMuscles": "Why these muscles",
   "td.programDay": "{day} of {program}. {note}.",
   "td.programDayAdaptive": "{day} of {program}: recovered muscles from today’s group, furthest from their sets goal for the week. {note}.",
+  "td.programKept": "{program} · keeps its place",
   "td.routineWorks": "Your routine works {muscles}.",
   "td.targets": "Today targets {muscles}: recovered, and furthest from their sets goal for the week.",
   "td.seeRecovery": "See recovery on Body",
@@ -110,6 +111,7 @@ export const es: Partial<Record<Key, Message>> = {
   "td.programDay": "{day} de {program}. {note}.",
   "td.programDayAdaptive":
     "{day} de {program}: músculos recuperados del grupo de hoy, los más lejos de su objetivo semanal de series. {note}.",
+  "td.programKept": "{program} · mantiene su sitio",
   "td.routineWorks": "Tu rutina trabaja {muscles}.",
   "td.targets": "Hoy toca {muscles}: recuperados y los más lejos de su objetivo semanal de series.",
   "td.seeRecovery": "Ver la recuperación en Cuerpo",
@@ -122,6 +124,7 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "td.programKept": "{program} · keeps its place",
   "td.freeAdaptive.try": "Essayer l’adaptatif aujourd’hui · 1 gratuit cette semaine",
   "td.freeAdaptive.back": "Adaptatif aujourd’hui, gratuit cette semaine · Revenir à {name}",
   "td.freeAdaptive.bonusTry": "Jour bonus · Essayez l’adaptatif aujourd’hui",
@@ -181,6 +184,7 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "td.programKept": "{program} · keeps its place",
   "td.freeAdaptive.try": "Heute adaptiv testen · 1 gratis diese Woche",
   "td.freeAdaptive.back": "Heute adaptiv, gratis diese Woche · Zurück zu {name}",
   "td.freeAdaptive.bonusTry": "Bonustag · Heute adaptiv ausprobieren",
@@ -240,6 +244,7 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "td.programKept": "{program} · keeps its place",
   "td.freeAdaptive.try": "Prova l’adattivo oggi · 1 gratis questa settimana",
   "td.freeAdaptive.back": "Adattivo oggi, gratis questa settimana · Torna a {name}",
   "td.freeAdaptive.bonusTry": "Giorno bonus · Prova l’adattivo oggi",
@@ -299,6 +304,7 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "td.programKept": "{program} · keeps its place",
   "td.freeAdaptive.try": "今日はアダプティブを試す・今週1回無料",
   "td.freeAdaptive.back": "今日はアダプティブ（今週は無料）・{name} に戻す",
   "td.freeAdaptive.bonusTry": "ボーナスデー・今日はアダプティブを試す",
@@ -356,6 +362,7 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "td.programKept": "{program} · keeps its place",
   "td.freeAdaptive.try": "Experimente o adaptativo hoje · 1 grátis esta semana",
   "td.freeAdaptive.back": "Adaptativo hoje, grátis esta semana · Voltar para {name}",
   "td.freeAdaptive.bonusTry": "Dia bônus · Experimente o adaptativo hoje",
@@ -424,6 +431,7 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "td.programKept": "{program} · keeps its place",
   "td.freeAdaptive.try": "오늘 적응형 해 보기 · 이번 주 무료 1회",
   "td.freeAdaptive.back": "오늘은 적응형, 이번 주 무료 · {name}(으)로 돌아가기",
   "td.freeAdaptive.bonusTry": "보너스 데이 · 오늘 적응형 해 보기",
@@ -487,6 +495,7 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "td.programKept": "{program} · keeps its place",
   "td.freeAdaptive.try": "Bugün uyarlanabilir dene · bu hafta 1 ücretsiz",
   "td.freeAdaptive.back": "Bugün uyarlanabilir, bu hafta ücretsiz · {name} programına dön",
   "td.freeAdaptive.bonusTry": "Bonus gün · Bugün uyarlanabilir programı dene",
@@ -554,6 +563,7 @@ export const tr: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "td.programKept": "{program} · keeps its place",
   "td.freeAdaptive.try": "Wypróbuj adaptacyjny dziś · 1 darmowy w tym tygodniu",
   "td.freeAdaptive.back": "Dziś adaptacyjny, darmowy w tym tygodniu · Wróć do: {name}",
   "td.freeAdaptive.bonusTry": "Dzień bonusowy · Wypróbuj dziś trening adaptacyjny",

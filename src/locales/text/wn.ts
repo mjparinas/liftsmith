@@ -4,6 +4,16 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.libraryLevel.title": "Level filters in the routine library",
+  "wn.c.libraryLevel.body":
+    "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
+  "wn.c.planFilters.title": "Filter Official Plans your way",
+  "wn.c.planFilters.body":
+    "Browse plans by workout or multi-week program, days a week and focus — full body, PPL, home, glutes and more — on top of goal, level and Fits my gym. A card points you to standing programs when you want built-in progression.",
+  "wn.c.programVsRoutine.title": "Standing plan vs a workout for today",
+  "wn.c.programVsRoutine.body":
+    "On a classic program, Today now offers Do a different workout today — pick a saved routine or arms blast without advancing that program. Official Plans and the library say Template, and Programs marks Built-in progression so the two stay distinct.",
+
   "wn.c.musicIdle.title": "Music controls match what's playing",
   "wn.c.musicIdle.body":
     "After a workout, Today no longer says Music playing when only the app's own chimes ran. When Sonos pauses at the end, the app also reads the speaker again so it doesn't stay stuck on playing.",
@@ -454,6 +464,15 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.libraryLevel.title": "Level filters in the routine library",
+  "wn.c.libraryLevel.body":
+    "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
+  "wn.c.planFilters.title": "Filter Official Plans your way",
+  "wn.c.planFilters.body":
+    "Browse plans by workout or multi-week program, days a week and focus — full body, PPL, home, glutes and more — on top of goal, level and Fits my gym. A card points you to standing programs when you want built-in progression.",
+  "wn.c.programVsRoutine.title": "Plan fijo frente a un entrenamiento de hoy",
+  "wn.c.programVsRoutine.body":
+    "En un programa clásico, Hoy ofrece Haz otro entrenamiento hoy: elige una rutina guardada o un día de brazos sin avanzar ese programa. Los planes oficiales y la biblioteca dicen Plantilla, y Programas marca Progresión integrada para que no se confundan.",
   "wn.c.musicIdle.title": "Los controles de música coinciden con lo que suena",
   "wn.c.musicIdle.body":
     "Después de un entrenamiento, Hoy ya no dice Suena música cuando solo sonaron los avisos de la app. Cuando Sonos se pausa al terminar, la app vuelve a leer el altavoz para no quedarse en reproduciendo.",
@@ -914,6 +933,15 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.libraryLevel.title": "Level filters in the routine library",
+  "wn.c.libraryLevel.body":
+    "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
+  "wn.c.planFilters.title": "Filter Official Plans your way",
+  "wn.c.planFilters.body":
+    "Browse plans by workout or multi-week program, days a week and focus — full body, PPL, home, glutes and more — on top of goal, level and Fits my gym. A card points you to standing programs when you want built-in progression.",
+  "wn.c.programVsRoutine.title": "Plan de base et séance du jour",
+  "wn.c.programVsRoutine.body":
+    "Sur un programme classique, Aujourd’hui propose Faire une autre séance — choisissez une routine enregistrée sans avancer ce programme. Les plans officiels et la bibliothèque disent Modèle, et Programmes marque Progression intégrée.",
   "wn.c.musicIdle.title": "Les commandes musique suivent ce qui joue",
   "wn.c.musicIdle.body":
     "Après une séance, Aujourd'hui ne dit plus Musique en cours quand seuls les sons de l'app ont joué. Quand Sonos se met en pause à la fin, l'app relit aussi l'enceinte pour ne pas rester bloquée sur lecture.",
@@ -1378,6 +1406,15 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.libraryLevel.title": "Level filters in the routine library",
+  "wn.c.libraryLevel.body":
+    "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
+  "wn.c.planFilters.title": "Filter Official Plans your way",
+  "wn.c.planFilters.body":
+    "Browse plans by workout or multi-week program, days a week and focus — full body, PPL, home, glutes and more — on top of goal, level and Fits my gym. A card points you to standing programs when you want built-in progression.",
+  "wn.c.programVsRoutine.title": "Dauerplan und Training nur für heute",
+  "wn.c.programVsRoutine.body":
+    "Bei einem klassischen Programm bietet Heute Jetzt etwas anderes trainieren — wähle eine gespeicherte Routine, ohne das Programm voranzuschieben. Offizielle Pläne und die Bibliothek sagen Vorlage, Programme markiert Eingebaute Progression.",
   "wn.c.musicIdle.title": "Musiksteuerung zeigt, was wirklich läuft",
   "wn.c.musicIdle.body":
     "Nach dem Training sagt Heute nicht mehr Musik läuft, wenn nur die App-Töne liefen. Pausiert Sonos am Ende, liest die App den Lautsprecher erneut, damit es nicht auf Wiedergabe hängen bleibt.",
@@ -1836,6 +1873,15 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.libraryLevel.title": "Level filters in the routine library",
+  "wn.c.libraryLevel.body":
+    "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
+  "wn.c.planFilters.title": "Filter Official Plans your way",
+  "wn.c.planFilters.body":
+    "Browse plans by workout or multi-week program, days a week and focus — full body, PPL, home, glutes and more — on top of goal, level and Fits my gym. A card points you to standing programs when you want built-in progression.",
+  "wn.c.programVsRoutine.title": "Piano fisso e allenamento solo per oggi",
+  "wn.c.programVsRoutine.body":
+    "Su un programma classico, Oggi offre Fai un altro allenamento oggi — scegli una routine salvata senza far avanzare quel programma. I piani ufficiali e la libreria dicono Modello, e Programmi marca Progressione integrata.",
   "wn.c.musicIdle.title": "I controlli musica seguono ciò che suona",
   "wn.c.musicIdle.body":
     "Dopo un allenamento, Oggi non dice più Musica in riproduzione quando hanno suonato solo i segnali dell'app. Quando Sonos va in pausa alla fine, l'app rilegge anche l'altoparlante così non resta bloccata su riproduzione.",
@@ -2295,6 +2341,15 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.libraryLevel.title": "Level filters in the routine library",
+  "wn.c.libraryLevel.body":
+    "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
+  "wn.c.planFilters.title": "Filter Official Plans your way",
+  "wn.c.planFilters.body":
+    "Browse plans by workout or multi-week program, days a week and focus — full body, PPL, home, glutes and more — on top of goal, level and Fits my gym. A card points you to standing programs when you want built-in progression.",
+  "wn.c.programVsRoutine.title": "常設プランと今日だけのワークアウト",
+  "wn.c.programVsRoutine.body":
+    "クラシックプログラム中でも、今日は別のワークアウトを選べます。保存したルーティンを使ってもプログラムの日は進みません。公式プランとライブラリは「テンプレート」、プログラムは「組み込みの進行」と表示します。",
   "wn.c.musicIdle.title": "音楽コントロールが再生状態と一致",
   "wn.c.musicIdle.body":
     "ワークアウト後、アプリ自身の効果音だけが鳴ったときに「音楽を再生中」と今日に残らなくなりました。Sonos が終了時に一時停止したあともスピーカーを読み直し、再生中のまま固まりません。",
@@ -2738,6 +2793,15 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.libraryLevel.title": "Level filters in the routine library",
+  "wn.c.libraryLevel.body":
+    "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
+  "wn.c.planFilters.title": "Filter Official Plans your way",
+  "wn.c.planFilters.body":
+    "Browse plans by workout or multi-week program, days a week and focus — full body, PPL, home, glutes and more — on top of goal, level and Fits my gym. A card points you to standing programs when you want built-in progression.",
+  "wn.c.programVsRoutine.title": "Plano fixo vs treino só para hoje",
+  "wn.c.programVsRoutine.body":
+    "Num programa clássico, Hoje oferece Faz outro treino hoje — escolhe uma rotina guardada sem avançar esse programa. Os planos oficiais e a biblioteca dizem Modelo, e Programas marca Progressão integrada.",
   "wn.c.musicIdle.title": "Os controlos de música batem certo com o que toca",
   "wn.c.musicIdle.body":
     "Depois de um treino, Hoje já não diz Música tocando quando só tocaram os sons da app. Quando o Sonos pausa no fim, a app também volta a ler a coluna para não ficar presa em a tocar.",
@@ -3191,6 +3255,15 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.libraryLevel.title": "Level filters in the routine library",
+  "wn.c.libraryLevel.body":
+    "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
+  "wn.c.planFilters.title": "Filter Official Plans your way",
+  "wn.c.planFilters.body":
+    "Browse plans by workout or multi-week program, days a week and focus — full body, PPL, home, glutes and more — on top of goal, level and Fits my gym. A card points you to standing programs when you want built-in progression.",
+  "wn.c.programVsRoutine.title": "기본 플랜과 오늘만의 운동",
+  "wn.c.programVsRoutine.body":
+    "클래식 프로그램 중에도 오늘 다른 운동하기가 보여, 저장한 루틴을 써도 프로그램 날짜는 넘어가지 않습니다. 공식 플랜과 라이브러리는 템플릿, 프로그램은 내장 진행으로 표시합니다.",
   "wn.c.musicIdle.title": "음악 컨트롤이 재생 상태와 맞음",
   "wn.c.musicIdle.body":
     "운동이 끝난 뒤 앱 자체 알림음만 났을 때 오늘에 '음악 재생 중'이 남지 않습니다. Sonos가 끝날 때 일시정지하면 스피커를 다시 읽어 재생 중으로 고정되지 않습니다.",
@@ -3621,6 +3694,15 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.libraryLevel.title": "Level filters in the routine library",
+  "wn.c.libraryLevel.body":
+    "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
+  "wn.c.planFilters.title": "Filter Official Plans your way",
+  "wn.c.planFilters.body":
+    "Browse plans by workout or multi-week program, days a week and focus — full body, PPL, home, glutes and more — on top of goal, level and Fits my gym. A card points you to standing programs when you want built-in progression.",
+  "wn.c.programVsRoutine.title": "Stały plan i trening tylko na dziś",
+  "wn.c.programVsRoutine.body":
+    "Przy klasycznym programie Dziś oferuje Zrób inny trening dziś — wybierz zapisaną rutynę bez przesuwania tego programu. Oficjalne plany i biblioteka mówią Szablon, a Programy oznaczają Wbudowaną progresję.",
   "wn.c.musicIdle.title": "Sterowanie muzyką zgadza się z odtwarzaniem",
   "wn.c.musicIdle.body":
     "Po treningu Dzisiaj nie mówi już Muzyka gra, gdy grały tylko dźwięki aplikacji. Gdy Sonos pauzuje na końcu, aplikacja ponownie odczytuje głośnik, żeby nie utknąć na odtwarzaniu.",
@@ -4072,6 +4154,15 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.libraryLevel.title": "Level filters in the routine library",
+  "wn.c.libraryLevel.body":
+    "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
+  "wn.c.planFilters.title": "Filter Official Plans your way",
+  "wn.c.planFilters.body":
+    "Browse plans by workout or multi-week program, days a week and focus — full body, PPL, home, glutes and more — on top of goal, level and Fits my gym. A card points you to standing programs when you want built-in progression.",
+  "wn.c.programVsRoutine.title": "Sabit plan ve sadece bugünlük antrenman",
+  "wn.c.programVsRoutine.body":
+    "Klasik bir programdayken Bugün, Bugün başka bir antrenman yap sunar — kaydedilmiş bir rutin seçsen de program günü ilerlemez. Resmi planlar ve kütüphane Şablon der; Programlar Yerleşik ilerleme işaretler.",
   "wn.c.musicIdle.title": "Müzik kontrolleri çalanla uyumlu",
   "wn.c.musicIdle.body":
     "Antrenmandan sonra yalnızca uygulamanın kendi sesleri çaldığında Bugün artık Müzik çalıyor demiyor. Sonos sonda duraklatınca uygulama hoparlörü yeniden okuyor, böylece çalıyor diye takılı kalmıyor.",

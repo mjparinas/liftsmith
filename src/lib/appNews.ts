@@ -51,6 +51,16 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.65.0",
+    day: "2026-12-17",
+    headline: "Find Official Plans by days, focus and kind — and keep a standing program while you do a one-off day",
+    changes: [
+      { id: "planFilters", kind: "new", icon: "search", route: "plans" },
+      { id: "programVsRoutine", kind: "better", icon: "layers", route: "today" },
+      { id: "libraryLevel", kind: "better", icon: "search", route: "library" },
+    ],
+  },
+  {
     version: "0.64.2",
     day: "2026-12-16",
     headline: "Forged turns your year into a story you can share, plus clearer weights on every 3D plate and hex dumbbell",

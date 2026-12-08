@@ -1278,11 +1278,12 @@ export const emails: Record<string, Words> = {
     intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",
     points: [
       "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
-      "Search by words like PPL, glutes or full body. Sort For you, Popular or New, and turn on Fits my gym.",
-      "Each card says who it is best for. Tap the star to like a plan; liked ones always float to the top.",
+      "Filter by workout vs multi-week program, days a week and focus (full body, PPL, home, glutes and more), plus Fits my gym.",
+      "Each card says Template and who it is best for. Tap the star to like a plan; liked ones always float to the top.",
+      "Save a day to your routines and use it any day from Today — it won't count as a day of a standing program with built-in progression.",
       "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
     ],
-    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
+    dyk: "Classic 5×5 and Training max waves are standing programs with their own rules. Official Plans are templates that use your progression.",
   },
   "lifetime-pro": {
     title: "Pro enquanto o serviço existir",

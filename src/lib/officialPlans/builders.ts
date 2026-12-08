@@ -1,8 +1,24 @@
+import { EXERCISE_BY_ID } from "../exercises";
 import type { Equipment } from "../types";
 import type { OfficialPlan, PlanDay, PlanFocus, PlanGoal, PlanLevel, PlanLift, PlanTier } from "./types";
 
 export const lift = (exerciseId: string, sets: number): PlanLift => ({ exerciseId, sets });
 export const day = (name: string, items: PlanLift[]): PlanDay => ({ name, items });
+
+/** A day written as "exercise-id sets, exercise-id sets". */
+export const routine = (name: string, spec: string): PlanDay =>
+  day(
+    name,
+    spec.split(",").map((part) => {
+      const [exerciseId = "", sets] = part.trim().split(" ");
+      return lift(exerciseId, Number(sets));
+    }),
+  );
+
+/** Exactly the equipment the lifts need, so Fits my gym is right for minimal and single-kit plans. */
+export const gearOf = (days: PlanDay[]): Equipment[] => [
+  ...new Set(days.flatMap((d) => d.items.flatMap((i) => EXERCISE_BY_ID.get(i.exerciseId)?.needs ?? []))),
+];
 
 type Draft = Omit<OfficialPlan, "id"> & { id?: string };
 
@@ -172,26 +188,6 @@ export const POWER_DEAD: PlanDay = day("Deadlift focus", [
   lift("back-extension", 3),
 ]);
 
-export function equipOf(days: PlanDay[]): Equipment[] {
-  // Coarse tags for Fits my gym — builders set explicit equipment when needed.
-  const text = days.flatMap((d) => d.items.map((i) => i.exerciseId)).join(" ");
-  const out = new Set<Equipment>();
-  if (/bench-press|back-squat|deadlift|barbell|overhead-press|front-squat|romanian/.test(text)) {
-    out.add("barbell");
-    out.add("rack");
-    out.add("bench");
-  }
-  if (/^db-|goblet|db-/.test(text) || /db-/.test(text)) out.add("dumbbells");
-  if (/lat-pulldown|cable-|machine-|leg-press|pec-deck|seated-cable/.test(text)) {
-    out.add("cable");
-    out.add("latPulldown");
-    out.add("legPress");
-  }
-  if (/pull-up|chin-up|hanging/.test(text)) out.add("pullupBar");
-  if (out.size === 0) out.add("dumbbells");
-  return [...out];
-}
-
 export function minutesOf(days: PlanDay[]): number {
   const sets = Math.max(...days.map((d) => d.items.reduce((n, i) => n + i.sets, 0)));
   return Math.min(120, Math.max(25, Math.round((sets * 2.5) / 5) * 5));
@@ -206,7 +202,8 @@ export function base(
     aka: [],
     weeks: partial.kind === "workout" ? 1 : (partial.weeks ?? 8),
     daysPerWeek: partial.daysPerWeek ?? Math.min(6, days.length),
-    equipment: partial.equipment ?? equipOf(days),
+    // Default to exact equipment needs from each exercise, so "Fits my gym" never drifts.
+    equipment: partial.equipment ?? gearOf(days),
     minutes: partial.minutes ?? minutesOf(days),
     ...partial,
   });

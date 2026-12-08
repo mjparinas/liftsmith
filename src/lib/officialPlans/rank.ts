@@ -33,6 +33,9 @@ export function rankOfficialPlans(search: PlanSearch, plans: readonly OfficialPl
   for (const p of plans) {
     if (search.goal && p.goal !== search.goal) continue;
     if (search.level && search.level !== "any" && p.level !== "any" && p.level !== search.level) continue;
+    if (search.kind && p.kind !== search.kind) continue;
+    if (search.days != null && p.daysPerWeek !== search.days) continue;
+    if (search.focus && !p.focus.includes(search.focus)) continue;
     if (!fitsGym(p, search.have)) continue;
 
     const hit = textHit(p, search.q);

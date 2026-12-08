@@ -5,13 +5,20 @@ import type { Message } from "@/lib/i18n";
 
 export const en = {
   "prog.title": "Programs",
-  "prog.intro": "Pick how your workouts are planned. You can switch any time; your history and stats stay.",
+  "prog.intro":
+    "Your standing plan decides most days. Official Plans and the routine library are workout templates you can save and use any day without leaving this program.",
+  "prog.standing": "Standing plan",
   "prog.adaptive": "Adaptive (recommended)",
   "prog.adaptiveBlurb": "Plans each workout from your gym, recovery and training block, sized to the time you have.",
   "prog.current": "Current",
   "prog.pro": "Pro",
   "prog.unlock": "Unlock with Pro",
   "prog.free": "Free",
+  "prog.builtIn": "Built-in progression",
+  "prog.builtInNote":
+    "This program raises and lowers weights from its own rules (hit, miss, waves or tiers). A saved routine or Official Plan day is only a template — your usual progression fills the weights.",
+  "prog.templatesNote":
+    "Need a one-off day (arms, hotel, machines) without leaving this plan? Browse Official Plans or the routine library, save a day, and use it from Today.",
   "prog.start": "Start this program",
   "prog.restart": "Restart from the beginning",
   "prog.needs": "This gym is missing {items}. Exercises it can't do are swapped for the closest match.",
@@ -27,8 +34,12 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "prog.templatesNote":
+    "Need a one-off day (arms, hotel, machines) without leaving this plan? Browse Official Plans or the routine library, save a day, and use it from Today.",
   "prog.title": "Programas",
-  "prog.intro": "Elige cómo se planifican tus entrenamientos. Puedes cambiar cuando quieras; tu historial y tus estadísticas se mantienen.",
+  "prog.intro":
+    "Tu plan fijo decide la mayoría de los días. Los planes oficiales y la biblioteca son plantillas que puedes guardar y usar cualquier día sin dejar este programa.",
+  "prog.standing": "Plan fijo",
   "prog.adaptive": "Adaptativo (recomendado)",
   "prog.adaptiveBlurb":
     "Planifica cada entrenamiento según tu gimnasio, tu recuperación y tu bloque de entrenamiento, ajustado al tiempo que tienes.",
@@ -36,6 +47,9 @@ export const es: Partial<Record<Key, Message>> = {
   "prog.pro": "Pro",
   "prog.unlock": "Desbloquear con Pro",
   "prog.free": "Gratis",
+  "prog.builtIn": "Progresión integrada",
+  "prog.builtInNote":
+    "Este programa sube y baja los pesos con sus propias reglas. Una rutina guardada o un día de Planes oficiales es solo una plantilla: tu progresión habitual pone los pesos.",
   "prog.start": "Empezar este programa",
   "prog.restart": "Empezar de nuevo desde el principio",
   "prog.needs": "A este gimnasio le falta: {items}. Los ejercicios que no se pueden hacer se cambian por el más parecido.",
@@ -49,9 +63,12 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "prog.templatesNote":
+    "Need a one-off day (arms, hotel, machines) without leaving this plan? Browse Official Plans or the routine library, save a day, and use it from Today.",
   "prog.title": "Programmes",
   "prog.intro":
-    "Choisissez comment vos séances sont planifiées. Vous pouvez changer à tout moment ; votre historique et vos stats restent.",
+    "Votre plan de base décide la plupart des jours. Les plans officiels et la bibliothèque sont des modèles à enregistrer et utiliser n’importe quel jour sans quitter ce programme.",
+  "prog.standing": "Plan de base",
   "prog.adaptive": "Adaptatif (recommandé)",
   "prog.adaptiveBlurb":
     "Planifie chaque séance selon votre salle, votre récupération et votre bloc d’entraînement, à la mesure du temps dont vous disposez.",
@@ -59,6 +76,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "prog.pro": "Pro",
   "prog.unlock": "Débloquer avec Pro",
   "prog.free": "Gratuit",
+  "prog.builtIn": "Progression intégrée",
+  "prog.builtInNote":
+    "Ce programme monte et baisse les charges selon ses propres règles. Une routine enregistrée ou un jour des Plans officiels n’est qu’un modèle — votre progression habituelle choisit les poids.",
   "prog.start": "Commencer ce programme",
   "prog.restart": "Recommencer depuis le début",
   "prog.needs": "Il manque à cette salle : {items}. Les exercices impossibles ici sont remplacés par le plus proche.",
@@ -72,6 +92,12 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "prog.templatesNote":
+    "Need a one-off day (arms, hotel, machines) without leaving this plan? Browse Official Plans or the routine library, save a day, and use it from Today.",
+  "prog.standing": "Standing plan",
+  "prog.builtIn": "Built-in progression",
+  "prog.builtInNote":
+    "This program raises and lowers weights from its own rules (hit, miss, waves or tiers). A saved routine or Official Plan day is only a template — your usual progression fills the weights.",
   "prog.title": "Programme",
   "prog.intro": "Wähle, wie deine Trainings geplant werden. Du kannst jederzeit wechseln; dein Verlauf und deine Statistiken bleiben.",
   "prog.adaptive": "Adaptiv (empfohlen)",
@@ -94,6 +120,12 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "prog.templatesNote":
+    "Need a one-off day (arms, hotel, machines) without leaving this plan? Browse Official Plans or the routine library, save a day, and use it from Today.",
+  "prog.standing": "Standing plan",
+  "prog.builtIn": "Built-in progression",
+  "prog.builtInNote":
+    "This program raises and lowers weights from its own rules (hit, miss, waves or tiers). A saved routine or Official Plan day is only a template — your usual progression fills the weights.",
   "prog.title": "Programmi",
   "prog.intro": "Scegli come vengono pianificati i tuoi allenamenti. Puoi cambiare quando vuoi; storico e statistiche restano.",
   "prog.adaptive": "Adattivo (consigliato)",
@@ -115,6 +147,12 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "prog.templatesNote":
+    "Need a one-off day (arms, hotel, machines) without leaving this plan? Browse Official Plans or the routine library, save a day, and use it from Today.",
+  "prog.standing": "Standing plan",
+  "prog.builtIn": "Built-in progression",
+  "prog.builtInNote":
+    "This program raises and lowers weights from its own rules (hit, miss, waves or tiers). A saved routine or Official Plan day is only a template — your usual progression fills the weights.",
   "prog.title": "プログラム",
   "prog.intro": "ワークアウトの組み方を選びます。いつでも切り替えられ、履歴と統計はそのまま残ります。",
   "prog.adaptive": "アダプティブ（おすすめ）",
@@ -136,6 +174,12 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "prog.templatesNote":
+    "Need a one-off day (arms, hotel, machines) without leaving this plan? Browse Official Plans or the routine library, save a day, and use it from Today.",
+  "prog.standing": "Standing plan",
+  "prog.builtIn": "Built-in progression",
+  "prog.builtInNote":
+    "This program raises and lowers weights from its own rules (hit, miss, waves or tiers). A saved routine or Official Plan day is only a template — your usual progression fills the weights.",
   "prog.title": "Programas",
   "prog.intro": "Escolha como seus treinos são planejados. Você pode trocar quando quiser; seu histórico e estatísticas ficam.",
   "prog.adaptive": "Adaptativo (recomendado)",
@@ -160,6 +204,12 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "prog.templatesNote":
+    "Need a one-off day (arms, hotel, machines) without leaving this plan? Browse Official Plans or the routine library, save a day, and use it from Today.",
+  "prog.standing": "Standing plan",
+  "prog.builtIn": "Built-in progression",
+  "prog.builtInNote":
+    "This program raises and lowers weights from its own rules (hit, miss, waves or tiers). A saved routine or Official Plan day is only a template — your usual progression fills the weights.",
   "prog.title": "프로그램",
   "prog.intro": "운동을 어떻게 계획할지 고르세요. 언제든 바꿀 수 있고 기록과 통계는 그대로 남아요.",
   "prog.adaptive": "적응형(추천)",
@@ -183,6 +233,12 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "prog.standing": "Standing plan",
+  "prog.builtIn": "Built-in progression",
+  "prog.builtInNote":
+    "This program raises and lowers weights from its own rules (hit, miss, waves or tiers). A saved routine or Official Plan day is only a template — your usual progression fills the weights.",
+  "prog.templatesNote":
+    "Need a one-off day (arms, hotel, machines) without leaving this plan? Browse Official Plans or the routine library, save a day, and use it from Today.",
   "prog.title": "Programlar",
   "prog.intro": "Antrenmanlarının nasıl planlanacağını seç. İstediğin zaman değiştirebilirsin; geçmişin ve istatistiklerin kalır.",
   "prog.adaptive": "Uyarlanabilir (önerilen)",
@@ -207,6 +263,12 @@ export const tr: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "prog.templatesNote":
+    "Need a one-off day (arms, hotel, machines) without leaving this plan? Browse Official Plans or the routine library, save a day, and use it from Today.",
+  "prog.standing": "Standing plan",
+  "prog.builtIn": "Built-in progression",
+  "prog.builtInNote":
+    "This program raises and lowers weights from its own rules (hit, miss, waves or tiers). A saved routine or Official Plan day is only a template — your usual progression fills the weights.",
   "prog.title": "Programy",
   "prog.intro": "Wybierz, jak planowane są twoje treningi. Możesz zmienić w dowolnej chwili; historia i statystyki zostają.",
   "prog.adaptive": "Adaptacyjny (polecany)",

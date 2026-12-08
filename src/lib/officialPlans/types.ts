@@ -84,6 +84,12 @@ export interface PlanSearch {
   q: string;
   goal: PlanGoal | null;
   level: PlanLevel | null;
+  /** Hard filter: workout vs multi-week program. */
+  kind?: PlanKind | null;
+  /** Hard filter: days a week on the plan (exact). */
+  days?: number | null;
+  /** Hard filter: must include this focus tag. */
+  focus?: PlanFocus | null;
   /** Gym equipment for Fits my gym; null = ignore. */
   have: readonly Equipment[] | null;
   sort: PlanSort;

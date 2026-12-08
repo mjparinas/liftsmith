@@ -1274,15 +1274,16 @@ export const emails: Record<string, Words> = {
     dyk: "El ajuste por edad del Forge Score está en la misma tarjeta: actívalo cuando tu año de nacimiento esté en Tus datos.",
   },
   "official-plans": {
-    title: "Doscientos planes, ordenados para ti",
-    intro: "Explora entrenamientos y programas de varias semanas de Liftsmith. Marca con Me gusta los que quieras: se quedan arriba.",
+    title: "Two hundred plans, ranked for you",
+    intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",
     points: [
-      "Abre Ajustes › Programa › Ver planes, o Programas › Planes de Liftsmith.",
-      "Busca con palabras como PPL, glúteos o cuerpo completo. Ordena Para ti, Populares o Nuevos, y activa Cabe en mi gimnasio.",
-      "Cada tarjeta dice para quién es. Toca la estrella para marcarlo; los marcados se quedan arriba.",
-      "Hay una estantería gratis para todos. Pro abre el resto del catálogo.",
+      "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
+      "Filter by workout vs multi-week program, days a week and focus (full body, PPL, home, glutes and more), plus Fits my gym.",
+      "Each card says Template and who it is best for. Tap the star to like a plan; liked ones always float to the top.",
+      "Save a day to your routines and use it any day from Today — it won't count as a day of a standing program with built-in progression.",
+      "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
     ],
-    dyk: "Para ti ordena suavemente según tu experiencia, objetivo y preferencias — por ejemplo planes de glúteos cuando encajan contigo.",
+    dyk: "Classic 5×5 and Training max waves are standing programs with their own rules. Official Plans are templates that use your progression.",
   },
   "lifetime-pro": {
     title: "Pro mientras exista el servicio",

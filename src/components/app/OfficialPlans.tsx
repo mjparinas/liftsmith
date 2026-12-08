@@ -15,7 +15,9 @@ import {
   rankOfficialPlans,
   toggleLikedPlan,
   type OfficialPlan,
+  type PlanFocus,
   type PlanGoal,
+  type PlanKind,
   type PlanLevel,
   type PlanSort,
   type RankedPlan,
@@ -25,6 +27,24 @@ import { useApp } from "@/lib/store";
 import { Icon } from "./icons";
 import { go } from "./router";
 import { Button, Chip, EmptyState, InlineSwitch, ProTag, ScreenHeader, Sheet } from "./ui";
+
+/** Days-per-week chips that cover most of the catalogue without drowning the row. */
+const DAY_CHIPS = [1, 2, 3, 4, 5, 6] as const;
+/** Focus chips shown in the browser (subset of PLAN_FOCI — the rest stay search-only). */
+const FOCUS_CHIPS = [
+  "fullBody",
+  "ppl",
+  "upperLower",
+  "home",
+  "barbell",
+  "dumbbell",
+  "machine",
+  "bodyweight",
+  "glutes",
+  "arms",
+  "powerlifting",
+  "busy",
+] as const satisfies readonly PlanFocus[];
 
 // Official Plans shelf (#/plans): ~200 first-party workouts and multi-week programs with search,
 // For you / Popular / New sort, likes that pin to the top, and free vs Pro. docs/decisions/official-plans.md
@@ -82,6 +102,7 @@ function PlanCard({ p, onOpen, onToggleLike }: { p: RankedPlan; onOpen: () => vo
         <button type="button" onClick={onOpen} className="press min-w-0 flex-1 text-left">
           <span className="flex flex-wrap items-center gap-1.5">
             <span className="font-semibold break-words">{p.title}</span>
+            <span className="rounded-full bg-raised px-2 py-0.5 text-xs font-semibold text-muted">{t("opl.template")}</span>
             {p.liked && <span className="rounded-full bg-ember/15 px-2 py-0.5 text-xs font-semibold text-ember">{t("opl.liked")}</span>}
             {p.matchWhy && !p.liked && (
               <span className="rounded-full bg-accent/15 px-2 py-0.5 text-xs font-semibold text-accent">
@@ -123,6 +144,9 @@ function PlanBrowse() {
   const [text, setText] = useState("");
   const [goal, setGoal] = useState<PlanGoal | null>(null);
   const [level, setLevel] = useState<PlanLevel | null>(null);
+  const [kind, setKind] = useState<PlanKind | null>(null);
+  const [days, setDays] = useState<number | null>(null);
+  const [focus, setFocus] = useState<PlanFocus | null>(null);
   const [fits, setFits] = useState(true);
   const [sort, setSort] = useState<PlanSort>("forYou");
   // Clock once on mount so ranking age stays pure during render (react-hooks/purity).
@@ -134,6 +158,9 @@ function PlanBrowse() {
         q: text,
         goal,
         level,
+        kind,
+        days,
+        focus,
         have: fits && gym ? gym.equipment : null,
         sort,
         liked: profile.likedPlans ?? [],
@@ -145,7 +172,7 @@ function PlanBrowse() {
         daysPerWeek: profile.daysPerWeek,
         minutes: profile.minutes,
       }),
-    [text, goal, level, fits, gym, sort, profile, now],
+    [text, goal, level, kind, days, focus, fits, gym, sort, profile, now],
   );
 
   const toggle = (id: string) => {
@@ -155,7 +182,7 @@ function PlanBrowse() {
 
   return (
     <div className="pb-2">
-      <ScreenHeader back={backPrograms} kicker={t("opl.kicker")} title={t("opl.title")} />
+      <ScreenHeader back={backPrograms} kicker={t("opl.kicker")} title={t("opl.title")} info="workoutTemplate" />
       <p className="mt-1 text-sm text-muted">{t("opl.intro")}</p>
       <div className="desk-col mt-4">
         <label className="sr-only" htmlFor="plans-search">
@@ -191,6 +218,37 @@ function PlanBrowse() {
             </Chip>
           ))}
         </div>
+        <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label={t("opl.kind")}>
+          <Chip active={!kind} onClick={() => setKind(null)}>
+            {t("opl.allKinds")}
+          </Chip>
+          <Chip active={kind === "workout"} onClick={() => setKind(kind === "workout" ? null : "workout")}>
+            {t("opl.workout")}
+          </Chip>
+          <Chip active={kind === "program"} onClick={() => setKind(kind === "program" ? null : "program")}>
+            {t("opl.program")}
+          </Chip>
+        </div>
+        <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label={t("opl.daysFilter")}>
+          <Chip active={days == null} onClick={() => setDays(null)}>
+            {t("opl.anyDays")}
+          </Chip>
+          {DAY_CHIPS.map((d) => (
+            <Chip key={d} active={days === d} onClick={() => setDays(days === d ? null : d)}>
+              {t("opl.days", { count: d })}
+            </Chip>
+          ))}
+        </div>
+        <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label={t("opl.focus")}>
+          <Chip active={!focus} onClick={() => setFocus(null)}>
+            {t("opl.allFocus")}
+          </Chip>
+          {FOCUS_CHIPS.map((f) => (
+            <Chip key={f} active={focus === f} onClick={() => setFocus(focus === f ? null : f)}>
+              {t(`opl.focus.${f}`)}
+            </Chip>
+          ))}
+        </div>
         <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label={t("opl.sortBy")}>
           {(["forYou", "popular", "new"] as const).map((s) => (
             <Chip key={s} active={sort === s} onClick={() => setSort(s)}>
@@ -215,6 +273,13 @@ function PlanBrowse() {
           ))}
         </ul>
       )}
+      <div className="card mt-6 p-4">
+        <p className="font-semibold">{t("opl.engineLink")}</p>
+        <p className="mt-1 text-sm text-muted">{t("opl.engineLinkBody")}</p>
+        <Button className="mt-3 w-full" kind="ghost" onClick={() => go("programs")}>
+          {t("opl.engineLinkCta")}
+        </Button>
+      </div>
     </div>
   );
 }
@@ -290,6 +355,7 @@ function PlanDetail({ id }: { id: string }) {
       <Button className="mt-4 w-full" onClick={saveAll}>
         {!allowed ? t("opl.unlock") : saved ? t("opl.saved") : p.kind === "workout" ? t("opl.saveDay") : t("opl.saveAll")}
       </Button>
+      {allowed && <p className="mt-2 text-center text-xs text-faint">{t("opl.saveHint")}</p>}
       {!allowed && !can("planLibrary") && <p className="mt-2 text-center text-xs text-faint">{t("opl.unlock")}</p>}
       <Sheet open={openDay !== null} onClose={() => setOpenDay(null)} title={openDay !== null ? p.days[openDay]!.name : ""}>
         {openDay !== null && (
