@@ -310,7 +310,12 @@ export function ForgedScreen({ arg }: { arg?: string }) {
   const onTouchStart = (e: React.TouchEvent) => {
     touchX.current = e.changedTouches[0]?.clientX ?? null;
     const start = e.target;
-    touchOnControl.current = start instanceof Element && !!start.closest("button, a, input, textarea, select, [role='radio']");
+    // Invisible page-turn hit zones are buttons, but a swipe that starts on them must still turn the page —
+    // especially swipe-right (back), which usually begins on the left third.
+    touchOnControl.current =
+      start instanceof Element &&
+      !!start.closest("button, a, input, textarea, select, [role='radio']") &&
+      !start.closest("[data-page-turn]");
   };
   const onTouchEnd = (e: React.TouchEvent) => {
     const x0 = touchX.current;
@@ -362,12 +367,14 @@ export function ForgedScreen({ arg }: { arg?: string }) {
           <>
             <button
               type="button"
+              data-page-turn
               className="absolute inset-y-0 left-0 z-10 w-1/3 cursor-w-resize opacity-0"
               aria-label={t("forged.prev")}
               onClick={() => goPage(-1)}
             />
             <button
               type="button"
+              data-page-turn
               className="absolute inset-y-0 right-0 z-10 w-1/3 cursor-e-resize opacity-0"
               aria-label={t("forged.next")}
               onClick={() => goPage(1)}
@@ -562,6 +569,16 @@ export function ForgedScreen({ arg }: { arg?: string }) {
               <div className="mt-auto pt-4">
                 <Button
                   className="w-full py-4"
+                  onClick={() => {
+                    haptic("tap");
+                    goPage(1);
+                  }}
+                >
+                  {t("forged.toChallenge")}
+                </Button>
+                <Button
+                  kind="ghost"
+                  className="mt-2 w-full py-4"
                   icon="share"
                   onClick={() => {
                     haptic("tap");
@@ -599,9 +616,6 @@ export function ForgedScreen({ arg }: { arg?: string }) {
                   }}
                 >
                   {t("forged.publish")}
-                </Button>
-                <Button kind="ghost" className="mt-2 w-full" onClick={() => goPage(1)}>
-                  {t("forged.toChallenge")}
                 </Button>
               </div>
             </LogPage>
@@ -699,10 +713,19 @@ export function ForgedScreen({ arg }: { arg?: string }) {
         </div>
       </div>
 
-      {page < pages.length - 1 && !interactive && (
-        <Button className="mt-4 w-full shrink-0" onClick={() => goPage(1)}>
-          {t("forged.next")}
-        </Button>
+      {(page > 0 || (page < pages.length - 1 && !interactive)) && (
+        <div className="mt-4 flex shrink-0 gap-2">
+          {page > 0 && (
+            <Button kind="ghost" className={`py-4 ${page < pages.length - 1 && !interactive ? "flex-1" : "w-full"}`} onClick={() => goPage(-1)}>
+              {t("forged.prev")}
+            </Button>
+          )}
+          {page < pages.length - 1 && !interactive && (
+            <Button className={`py-4 ${page > 0 ? "flex-1" : "w-full"}`} onClick={() => goPage(1)}>
+              {t("forged.next")}
+            </Button>
+          )}
+        </div>
       )}
 
       <ShareSheet open={sharing} onClose={() => setSharing(false)} items={items} />

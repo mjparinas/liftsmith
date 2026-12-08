@@ -59,11 +59,12 @@ describe("tonnage milestones", () => {
     expect(crossed(1600, 1700)).toBeNull();
     expect(crossed(1499, 1500)?.name).toBe("a family car");
   });
-  it("formats in tonnes or pounds", () => {
+  it("formats in tonnes or short pounds", () => {
     expect(fmtTonnage(152_340, "kg")).toBe("152 t");
     expect(fmtTonnage(1234, "kg")).toBe("1.2 t");
     expect(fmtTonnage(800, "kg")).toBe("800 kg");
-    expect(fmtTonnage(1000, "lb")).toBe("2,205 lb");
+    expect(fmtTonnage(1000, "lb")).toBe("2.2k lb");
+    expect(fmtTonnage(500_000, "lb")).toBe("1.1M lb");
   });
 });
 
