@@ -1403,4 +1403,16 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "A separate page at the end invites you into the challenge — the story and the commitment stay apart on purpose.",
   },
+  "quiet-moments": {
+    title: "Momenti quieti che dicono ancora cosa fare dopo",
+    intro:
+      "Non ogni fine è un record. Gli allenamenti ordinari e i giorni di riposo ora hanno una riga calma che punta avanti, senza tap o chrome di gioco in più.",
+    points: [
+      "Dopo un allenamento normale, Fatto nomina quale muscolo sarà pronto (o guiderà) nel prossimo giorno di allenamento, sotto il titolo.",
+      "Cosa c'è dopo tiene ancora il dettaglio completo del recupero e Blocca la prossima sessione sotto.",
+      "In un giorno di riposo pianificato, Oggi dice Recuperare è il lavoro, offre Allungati oggi e nomina il prossimo allenamento dal calendario.",
+      "Niente colpa per la serie nei giorni di riposo: le note del coach restano quando c'è qualcosa da fare.",
+    ],
+    dyk: "La modalità Essenziale taglia solo movimento e coriandoli: queste righe restano.",
+  },
 };

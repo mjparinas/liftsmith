@@ -1398,4 +1398,16 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "A separate page at the end invites you into the challenge — the story and the commitment stay apart on purpose.",
   },
+  "quiet-moments": {
+    title: "Sonraki adımı yine söyleyen sakin anlar",
+    intro:
+      "Her bitiş kişisel rekor değil. Sıradan antrenmanlar ve dinlenme günleri artık ekstra dokunuş veya oyun süsü olmadan ileriye bakan sakin bir satır alıyor.",
+    points: [
+      "Sıradan bir antrenmandan sonra Bitti, başlığın altında sonraki antrenman gününde hangi kasın hazır (veya önde) olacağını söyler.",
+      "Sırada hâlâ tam toparlanma ayrıntısı ve Sonraki seansı kilitle altında durur.",
+      "Planlı dinlenme gününde Bugün Toparlanmak da işin parçası der, Bugün esne sunar ve programdan sonraki antrenman gününü adlandırır.",
+      "Dinlenme günlerinde seri suçluluğu yok: yapılacak bir şey varken koç notları durur.",
+    ],
+    dyk: "Sade mod yalnızca hareketi ve konfetiyi keser — bu satırlar görünmeye devam eder.",
+  },
 };

@@ -1417,4 +1417,16 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "A separate page at the end invites you into the challenge — the story and the commitment stay apart on purpose.",
   },
+  "quiet-moments": {
+    title: "Quiet moments that still say what to do next",
+    intro:
+      "Not every finish is a personal best. Ordinary workouts and rest days now get a calm line that points forward — without adding taps or game chrome.",
+    points: [
+      "After a regular workout, Done names which muscle is ready (or will lead) on your next training day, under the headline.",
+      "What's next still holds the full recovery detail and Lock in next session underneath.",
+      "On a planned rest day, Today says Recovery is the work, offers Stretch today, and names your next training day from the schedule.",
+      "No streak guilt on rest days: Coach's notes still show when something needs doing.",
+    ],
+    dyk: "Lean mode only cuts motion and confetti — these lines still show.",
+  },
 };
