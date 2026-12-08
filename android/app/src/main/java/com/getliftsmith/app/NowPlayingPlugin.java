@@ -5,6 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
+import android.media.AudioAttributes;
 import android.media.AudioManager;
 import android.media.AudioPlaybackConfiguration;
 import android.media.MediaMetadata;
@@ -14,6 +15,7 @@ import android.media.session.PlaybackState;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.Process;
 import android.os.SystemClock;
 import android.provider.Settings;
 import android.view.KeyEvent;
@@ -32,7 +34,8 @@ import java.util.List;
  *
  * - With no permission at all, the buttons send the phone's own media keys (AudioManager.dispatchMediaKeyEvent),
  *   which Android hands to the app that last played, the same as a headset button; whether music is playing
- *   comes from AudioManager, and an AudioPlaybackCallback says when that changes.
+ *   comes from other apps' active media playback (not our own WebView UI sounds), and an AudioPlaybackCallback
+ *   says when that changes.
  * - Once the lifter allows notification access (MediaListener), the plugin reads the active media sessions
  *   instead: the song, the artist and the app, and it controls that session directly.
  *
@@ -113,6 +116,29 @@ public class NowPlayingPlugin extends Plugin {
         if (current != null) current.registerCallback(sessionCallback, main);
     }
 
+    /**
+     * True when another app is playing music. Our own WebView UI sounds (rest chimes, Log set, the end-of-workout
+     * phrase) keep an AudioContext open and make {@link AudioManager#isMusicActive()} stay true, which used to leave
+     * "Music playing" on Today after a workout with nothing actually playing (and after Sonos had paused).
+     */
+    private boolean otherMusicActive() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            final int me = Process.myUid();
+            for (AudioPlaybackConfiguration c : audio().getActivePlaybackConfigurations()) {
+                if (c.getClientUid() == me) continue;
+                final int usage = c.getAudioAttributes().getUsage();
+                if (usage == AudioAttributes.USAGE_MEDIA
+                        || usage == AudioAttributes.USAGE_GAME
+                        || usage == AudioAttributes.USAGE_UNKNOWN) {
+                    return true;
+                }
+            }
+            return false;
+        }
+        // API 26–28 can't name the client: keep the old signal, and juice.ts suspends the AudioContext when idle.
+        return audio().isMusicActive();
+    }
+
     private JSObject snapshot() {
         JSObject out = new JSObject();
         MediaController c = pick();
@@ -131,7 +157,7 @@ public class NowPlayingPlugin extends Plugin {
             String app = appName(c.getPackageName());
             if (app != null) now.put("app", app);
             out.put("now", now);
-        } else if (audio().isMusicActive()) {
+        } else if (otherMusicActive()) {
             JSObject now = new JSObject();
             now.put("playing", true);
             out.put("now", now);

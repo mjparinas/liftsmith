@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.musicIdle.title": "Music controls match what's playing",
+  "wn.c.musicIdle.body":
+    "After a workout, Today no longer says Music playing when only the app's own chimes ran. When Sonos pauses at the end, the app also reads the speaker again so it doesn't stay stuck on playing.",
   "wn.c.crossBodyCurl.title": "Cross-body hammer curl looks right",
   "wn.c.crossBodyCurl.body":
     "The how-to figure now curls one arm at a time across the body toward the opposite shoulder, instead of both arms curling straight up.",
@@ -442,6 +445,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.musicIdle.title": "Los controles de música coinciden con lo que suena",
+  "wn.c.musicIdle.body":
+    "Después de un entrenamiento, Hoy ya no dice Suena música cuando solo sonaron los avisos de la app. Cuando Sonos se pausa al terminar, la app vuelve a leer el altavoz para no quedarse en reproduciendo.",
   "wn.c.crossBodyCurl.title": "El curl martillo cruzado se ve bien",
   "wn.c.crossBodyCurl.body":
     "La figura ahora flexiona un brazo cada vez cruzando el cuerpo hacia el hombro contrario, en lugar de subir los dos brazos en línea recta.",
@@ -890,6 +896,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.musicIdle.title": "Les commandes musique suivent ce qui joue",
+  "wn.c.musicIdle.body":
+    "Après une séance, Aujourd'hui ne dit plus Musique en cours quand seuls les sons de l'app ont joué. Quand Sonos se met en pause à la fin, l'app relit aussi l'enceinte pour ne pas rester bloquée sur lecture.",
   "wn.c.crossBodyCurl.title": "Le curl marteau croisé est correct",
   "wn.c.crossBodyCurl.body":
     "La figure courbe maintenant un bras à la fois en travers du corps vers l’épaule opposée, au lieu des deux bras qui montent tout droit.",
@@ -1342,6 +1351,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.musicIdle.title": "Musiksteuerung zeigt, was wirklich läuft",
+  "wn.c.musicIdle.body":
+    "Nach dem Training sagt Heute nicht mehr Musik läuft, wenn nur die App-Töne liefen. Pausiert Sonos am Ende, liest die App den Lautsprecher erneut, damit es nicht auf Wiedergabe hängen bleibt.",
   "wn.c.crossBodyCurl.title": "Diagonale Hammercurls sehen richtig aus",
   "wn.c.crossBodyCurl.body":
     "Die Figur curl jetzt einen Arm nach dem anderen quer über den Körper zur gegenüberliegenden Schulter, statt beide Arme gerade hochzuziehen.",
@@ -1788,6 +1800,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.musicIdle.title": "I controlli musica seguono ciò che suona",
+  "wn.c.musicIdle.body":
+    "Dopo un allenamento, Oggi non dice più Musica in riproduzione quando hanno suonato solo i segnali dell'app. Quando Sonos va in pausa alla fine, l'app rilegge anche l'altoparlante così non resta bloccata su riproduzione.",
   "wn.c.crossBodyCurl.title": "Il curl a martello incrociato si vede bene",
   "wn.c.crossBodyCurl.body":
     "La figura ora flette un braccio alla volta portando il manubrio verso la spalla opposta, invece di alzare entrambi i bracci dritti.",
@@ -2235,6 +2250,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.musicIdle.title": "音楽コントロールが再生状態と一致",
+  "wn.c.musicIdle.body":
+    "ワークアウト後、アプリ自身の効果音だけが鳴ったときに「音楽を再生中」と今日に残らなくなりました。Sonos が終了時に一時停止したあともスピーカーを読み直し、再生中のまま固まりません。",
   "wn.c.crossBodyCurl.title": "クロスボディ・ハンマーカールが正しく動く",
   "wn.c.crossBodyCurl.body": "ハウツーのフィギュアは、両腕をまっすぐ上げるのではなく、片腕ずつ反対の肩へ体を横切ってカールします。",
   "wn.c.goalMoments.title": "がんばりにちゃんと気づきます",
@@ -2667,6 +2685,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.musicIdle.title": "Os controlos de música batem certo com o que toca",
+  "wn.c.musicIdle.body":
+    "Depois de um treino, Hoje já não diz Música tocando quando só tocaram os sons da app. Quando o Sonos pausa no fim, a app também volta a ler a coluna para não ficar presa em a tocar.",
   "wn.c.crossBodyCurl.title": "A rosca martelo cruzada ficou certa",
   "wn.c.crossBodyCurl.body":
     "A figura agora flexiona um braço de cada vez cruzando o corpo em direção ao ombro oposto, em vez de subir os dois braços em linha reta.",
@@ -3108,6 +3129,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.musicIdle.title": "음악 컨트롤이 재생 상태와 맞음",
+  "wn.c.musicIdle.body":
+    "운동이 끝난 뒤 앱 자체 알림음만 났을 때 오늘에 '음악 재생 중'이 남지 않습니다. Sonos가 끝날 때 일시정지하면 스피커를 다시 읽어 재생 중으로 고정되지 않습니다.",
   "wn.c.crossBodyCurl.title": "크로스 바디 해머 컬이 맞게 보여요",
   "wn.c.crossBodyCurl.body": "시연 피규어가 이제 양팔을 곧게 올리는 대신, 한 팔씩 몸을 가로질러 반대쪽 어깨 쪽으로 컬해요.",
   "wn.c.goalMoments.title": "당신의 성과를 알아봐요",
@@ -3526,6 +3550,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.musicIdle.title": "Sterowanie muzyką zgadza się z odtwarzaniem",
+  "wn.c.musicIdle.body":
+    "Po treningu Dzisiaj nie mówi już Muzyka gra, gdy grały tylko dźwięki aplikacji. Gdy Sonos pauzuje na końcu, aplikacja ponownie odczytuje głośnik, żeby nie utknąć na odtwarzaniu.",
   "wn.c.crossBodyCurl.title": "Uginanie młotkowe przed tułowiem wygląda dobrze",
   "wn.c.crossBodyCurl.body":
     "Figurka ugina teraz jedną rękę na raz po skosie do przeciwnego barku, zamiast unosić obie ręce prosto w górę.",
@@ -3965,6 +3992,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.musicIdle.title": "Müzik kontrolleri çalanla uyumlu",
+  "wn.c.musicIdle.body":
+    "Antrenmandan sonra yalnızca uygulamanın kendi sesleri çaldığında Bugün artık Müzik çalıyor demiyor. Sonos sonda duraklatınca uygulama hoparlörü yeniden okuyor, böylece çalıyor diye takılı kalmıyor.",
   "wn.c.crossBodyCurl.title": "Çapraz hammer curl doğru görünüyor",
   "wn.c.crossBodyCurl.body":
     "Nasıl yapılır figürü artık iki kolu dik kaldırmak yerine, bir kolu sırayla gövdeyi çaprazlayarak karşı omuza doğru kıvırıyor.",
