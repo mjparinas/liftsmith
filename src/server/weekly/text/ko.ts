@@ -1265,17 +1265,16 @@ export const emails: Record<string, Words> = {
     dyk: "Forge Score 나이 보정은 같은 카드에 있어요. 출생 연도를 ‘내 정보’에 넣으면 켤 수 있어요.",
   },
   "official-plans": {
-    title: "Two hundred plans, ranked for you",
-    intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",
+    title: "당신을 위해 정렬된 약 200개 플랜",
+    intro: "Liftsmith의 준비된 운동과 여러 주 프로그램을 둘러보세요. 마음에 드는 것에 좋아요하면 맨 위에 고정됩니다.",
     points: [
-      "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
-      "Filter by workout vs multi-week program, days a week and focus (full body, PPL, home, glutes and more), plus Fits my gym.",
-      "Each plan has a one-sentence description and tags. Filter by glutes, chest, arms, legs and more under the search box.",
-      "Each card says Template and who it is best for. Tap the star to like a plan; liked ones always float to the top.",
-      "Save a day to your routines and use it any day from Today — it won't count as a day of a standing program with built-in progression.",
-      "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
+      "설정 › 프로그램 › 플랜 찾아보기, 또는 프로그램 › Liftsmith 플랜을 여세요.",
+      "약 30개의 무료 스타터는 누구나 쓸 수 있어요. 나머지는 Pro로 열립니다.",
+      "운동/프로그램, 주당 일수, 태그(둔근·가슴·팔 등), 내 헬스장에 맞게로 필터하세요.",
+      "하루를 루틴에 저장하고 오늘에서 언제든 쓰세요 — 내장 진행이 있는 기본 프로그램은 그대로 둡니다.",
+      "공식 하루 템플릿은 루틴 찾아보기의 Liftsmith에서도 보이고, 인기 저장 횟수는 카드에 나타납니다.",
     ],
-    dyk: "Classic 5×5 and Training max waves are standing programs with their own rules. Official Plans are templates that use your progression.",
+    dyk: "클래식 5×5와 트레이닝 맥스 웨이브는 자체 규칙의 기본 프로그램입니다. 공식 플랜은 당신의 진행을 쓰는 템플릿입니다.",
   },
   "lifetime-pro": {
     title: "서비스 기간 동안의 Pro",
@@ -1394,8 +1393,7 @@ export const emails: Record<string, Words> = {
   },
   "quiet-moments": {
     title: "다음에 뭘 할지 조용히 알려 주는 순간",
-    intro:
-      "매번이 기록 갱신은 아니에요. 평범한 운동과 휴식일에도 탭이나 게임 장식 없이, 앞을 가리키는 차분한 한 줄이 생겼어요.",
+    intro: "매번이 기록 갱신은 아니에요. 평범한 운동과 휴식일에도 탭이나 게임 장식 없이, 앞을 가리키는 차분한 한 줄이 생겼어요.",
     points: [
       "평범한 운동 후 완료 제목 아래에, 다음 운동일에 회복되거나 주가 될 근육을 알려 줘요.",
       "다음에에서는 회복 세부와 다음 세션 잠그기가 그대로 있어요.",

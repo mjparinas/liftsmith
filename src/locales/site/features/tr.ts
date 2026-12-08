@@ -416,12 +416,12 @@ export const tr: FeaturesText = {
     },
     "routine-library": {
       name: "Rutin kütüphanesi",
-      body: "Başkalarının yayımladığı rutinleri hedefe, kelimelere ve salonundaki ekipmana göre ara, tek dokunuşla kaydet ve yıldızla puanla. Kendi rutinini düzenleyicisinden, adınla ya da adsız yayımla; web sitesinde kendi sayfası olur. Yalnızca hareketler ve setler paylaşılır, ağırlıkların ya da notların asla.",
+      body: "Başkalarının yayımladığı rutinleri hedefe, kelimelere ve salonundaki ekipmana göre ara, tek dokunuşla kaydet ve yıldızla puanla. Resmi tek günlük şablonlar Liftsmith’ten altında görünür. Kendi rutinini düzenleyicisinden, adınla ya da adsız yayımla; web sitesinde kendi sayfası olur. Yalnızca hareketler ve setler paylaşılır, ağırlıkların ya da notların asla.",
       note: "Yayımlamak için hesap ve 18 yaş gerekir. Herkes göz atabilir.",
     },
     "official-plans": {
       name: "Resmi plan kitaplığı",
-      body: "Liftsmith’ten yaklaşık iki yüz antrenman ve çok haftalık program; her birinin kısa açıklaması ve etiketleri var. Kalça, göğüs, kollar ve daha fazlasına göre filtrele, favorilere beğen (üste kalır) ve bir gün kaydet. Deneyim, hedef ve tercihlerine göre sıralanır — popüler planlar da üstte kalır. Ücretsiz başlangıç rafı; geri kalanı Pro.",
+      body: "Liftsmith’ten yaklaşık iki yüz antrenman ve çok haftalık program; her birinin kısa açıklaması ve etiketleri var. Kalça, göğüs, kollar ve daha fazlasına göre filtrele, favorilere beğen (üste kalır) ve bir gün kaydet. Deneyim, hedef ve tercihlerine göre sıralanır — popüler planlar da üstte kalır. Yaklaşık otuz ücretsiz başlangıç; geri kalanı Pro. Bir plan birkaç kez kaydedildiğinde sayı kartta görünebilir.",
       proPart: "Pro, ücretsiz başlangıçların ötesindeki tüm kataloğu açar.",
       note: "Kendi ilerlemesi olan klasik sabit programlar ücretsiz kalır.",
     },

@@ -208,8 +208,7 @@ export function Today() {
   const routineId = useApp((st) => st.routineId);
   const gym = gyms.find((g) => g.id === profile.activeGymId) ?? gyms[0];
   // Standing program from Settings › Program. A one-off routine clears preview.program but keeps planSource.
-  const standingProgramName =
-    profile.planSource?.kind === "program" ? programName(profile.planSource.id) : null;
+  const standingProgramName = profile.planSource?.kind === "program" ? programName(profile.planSource.id) : null;
   const oneOffOnProgram = !!standingProgramName && !!routineId && !preview?.program;
   // Equipment reported broken or missing at this real gym: the plan leaves it out, and says so (gymExtrasApi.ts).
   const outAt = useOutOfOrder((st) => (gym?.placeId ? st.byPlace[gym.placeId] : undefined));

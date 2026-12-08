@@ -32,6 +32,16 @@ editor), text in `src/locales/text/rl.ts`.
   redirects to the right one; a removed or hidden routine is a 404. Both are in the gym sitemap and IndexNow. The footer's
   Learn column links `/routines/`.
 
+## From Liftsmith seed (Phase B, Melvin 2026-12-08)
+
+- **Staff-seeded days, not a marketplace.** About twenty to thirty single-day templates from the free Official Plans
+  shelf are upserted under author **Liftsmith** (`LIBRARY_SEED_AUTHOR`) with stable 12-character ids
+  (`src/lib/librarySeed.ts`, `ensureLibrarySeed` in `src/server/librarySeed.ts`). The admin morning cron runs the
+  upsert so rows stay in sync when the catalogue changes; stale seed ids for that account are removed.
+- That fills `#/library` **From Liftsmith** and lets `/routines/` leave empty/noindex once the seed is live. IndexNow
+  picks up the public pages on the usual cron. No coach-recruiting dump and no third marketplace product —
+  [Official Plans](official-plans.md) Phase B/C.
+
 ## Teens
 
 Under 18s can browse, save and rate, but **can't publish**: a published routine is a public page that can carry a

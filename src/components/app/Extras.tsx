@@ -390,8 +390,7 @@ export function PlanExtras() {
   };
   const count = routines.length;
   // Standing program (Settings › Program): say clearly that a one-off workout keeps the next program day.
-  const standing =
-    profile.planSource?.kind === "program" ? (PROGRAM_BY_ID.get(profile.planSource.id)?.name ?? null) : null;
+  const standing = profile.planSource?.kind === "program" ? (PROGRAM_BY_ID.get(profile.planSource.id)?.name ?? null) : null;
   const routinesTitle = routine ? routine.name : standing ? tr("x.routinesOther") : tr("x.routines");
   const routinesHint = standing
     ? routine

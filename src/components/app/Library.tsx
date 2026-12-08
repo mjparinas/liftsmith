@@ -66,7 +66,9 @@ export function factsLine(r: Pick<LibraryRoutine, "goal" | "level" | "minutes" |
 
 function FromLiftsmithBadge() {
   return (
-    <span className="rounded-full bg-accent/15 px-1.5 py-0.5 text-xs font-semibold leading-none text-accent">{t("rl.fromLiftsmithBadge")}</span>
+    <span className="rounded-full bg-accent/15 px-1.5 py-0.5 text-xs font-semibold leading-none text-accent">
+      {t("rl.fromLiftsmithBadge")}
+    </span>
   );
 }
 
@@ -123,7 +125,10 @@ function LibraryBrowse() {
     return () => clearTimeout(id);
   }, [text]);
 
-  const search: Search = useMemo(() => ({ q, goal, level, have: fits && gym ? gym.equipment : null, sort }), [q, goal, level, fits, gym, sort]);
+  const search: Search = useMemo(
+    () => ({ q, goal, level, have: fits && gym ? gym.equipment : null, sort }),
+    [q, goal, level, fits, gym, sort],
+  );
   const path = searchPath(search);
   const error = failed === path;
   useEffect(() => {

@@ -19,7 +19,7 @@ const baseSearch = {
 describe("official plans catalogue", () => {
   it("has at least 200 plans and a free starter shelf", () => {
     expect(OFFICIAL_PLANS.length).toBeGreaterThanOrEqual(200);
-    expect(FREE_PLAN_COUNT).toBeGreaterThanOrEqual(15);
+    expect(FREE_PLAN_COUNT).toBeGreaterThanOrEqual(28);
     expect(PRO_PLAN_COUNT).toBeGreaterThan(FREE_PLAN_COUNT);
   });
 
@@ -121,37 +121,25 @@ describe("rankOfficialPlans", () => {
 
   it("filters by kind, days a week and focus", () => {
     const workouts = rankOfficialPlans({
-      q: "",
-      goal: null,
-      level: null,
+      ...baseSearch,
       kind: "workout",
-      have: null,
       sort: "popular",
-      liked: [],
     });
     expect(workouts.length).toBeGreaterThan(0);
     expect(workouts.every((p) => p.kind === "workout")).toBe(true);
 
     const three = rankOfficialPlans({
-      q: "",
-      goal: null,
-      level: null,
+      ...baseSearch,
       days: 3,
-      have: null,
       sort: "popular",
-      liked: [],
     });
     expect(three.length).toBeGreaterThan(0);
     expect(three.every((p) => p.daysPerWeek === 3)).toBe(true);
 
     const glutes = rankOfficialPlans({
-      q: "",
-      goal: null,
-      level: null,
+      ...baseSearch,
       focus: "glutes",
-      have: null,
       sort: "popular",
-      liked: [],
     });
     expect(glutes.length).toBeGreaterThan(0);
     expect(glutes.every((p) => p.focus.includes("glutes"))).toBe(true);
