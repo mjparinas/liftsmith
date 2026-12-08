@@ -8,7 +8,7 @@ Melvin, 2026-12-07: a Spotify-/Fitbod-Flex-style year experience with Liftsmith 
 
 - **Name: Forged** (proper noun, same family as Forge Score). Title stamp **Forged 2026**; Today/email “Forged 2026 is ready”; code id `forged`; routes `#/forged/2026` and public `/forged/<id>/`. Quiet subtitle “Your year in lifting” is fine; never “Wrapped”, “Flex”, or another app’s name in UI or email.
 - **Composition: training-log flipbook** (Impeccable surface roll, 2026-12-07) inside Midnight Forge: phone-width pages that turn, ruled glass pages, tabular display numbers, a thin **month ribbon** in the gutter (Jan–Dec labels; lit months had workouts; ember = best volume month). Same ribbon on every rich page — **not** page progress and **not** a story scrubber that fills ahead with the page index (“Page N of M” covers progress). Not Instagram segment bars as the lead metaphor (those stay an anti-reference).
-- **Beats (≤6 + commit):** Cover → Showed up → Lifted → Got stronger → Persona → Share summary → **separate** New Year challenge Join page. Every number page has one interpretive headline, not label+figure alone.
+- **Beats (≤7 + commit):** Cover → Showed up → Lifted → Signature lift (2026-12-07, only when there is a most-trained exercise) → Got stronger → Persona → Share summary → **separate** New Year challenge Join page. Every number page has one interpretive headline, not label+figure alone.
 - **Today:** dismissible **card only** in the Forged window (**26 Dec → 14 Jan**); no auto-open full-screen. After the card is dismissed or the story has been opened once, the New Year challenge card may own Today.
 - **Eligibility:** rich story at **≥5** finished workouts in that calendar year; fewer get a short thin/empty Forged that points at training or the challenge.
 - **Stats:** derived only (`forged.ts` on `recap` + month grids, best month, longest week-streak in year, top e1rm gains, persona). **No peer percentiles**, **no workout-calorie hero**. Personal metaphors (`likeA`) and Jan→Dec / prior-year volume stay.
@@ -18,6 +18,22 @@ Melvin, 2026-12-07: a Spotify-/Fitbod-Flex-style year experience with Liftsmith 
 - **New Year challenge:** **1 Dec → 31 Jan**, pick **4 / 8 / 12** workouts, late join still counts from Dec 1; `yearChallengeJoin` event; badge on completion. Replaces the old auto seasonal `new-year` (Jan 1–7, 3 workouts). Secret “train on 1 January” badge stays.
 - **Lean / reduce-motion:** keep pages; cut count-ups, bursts, confetti, page-turn flourish.
 - Free; pure web code so Android, iOS and the web get it together.
+
+## Juice (Melvin, 2026-12-07: "kind of boring, not as exciting as our competitors … increase juiciness, delight, animations, confetti, counters, more graphics, animated graphs, our kettlebell mascot, 3D avatars, colours … even celebration or clapping sounds", then "interesting backgrounds")
+
+The flipbook stays; every page now moves and shows more. This widens two earlier lines: the mascot appears on Forged (cover, bests, summary, a joined challenge), and applause is the one sound that isn't the mallet.
+
+- **A backdrop per page** (`Backdrop` in `ForgedJuice.tsx`): a faint barbell-knurl cross-hatch on all of them, then rising embers over a forge glow (cover), a drifting dot grid (showed up), slowly turning weight plates (lifted), an aurora (signature lift), turning rays (got stronger), a spotlight with twinkles (persona) and stars (summary, challenge). Tokens only, CSS only (`fg-*` in `globals.css`), transforms and opacity so a phone's WebView stays smooth, `aria-hidden`.
+- **Pages turn**: the page swings in from the side it came from and its lines arrive in turn (`fg-next`, `fg-prev`, `fg-seq`), with a soft page sound.
+- **Numbers count up** (`Count`, `useCountUp`): workouts, hours, tonnage, the heaviest bar and each gain's percentage, with a climbing run of notes under the big ones.
+- **Graphics from the same derive**: a dot for every day of the year, lit on days trained, month by month (`daysByMonth`, `DotCalendar`); volume by month as bars that grow, the best in ember (`MonthBars`); where the sets went, the top four muscles as bars that fill (`muscles`, `ShareBars`); each most-improved lift with its rank, start → end and a bar that grows (`GainRow`). Still no peer percentiles and no calories.
+- **Signature lift**: the 3D figure (the lifter's own body and shape) doing the year's most-trained exercise. It sits under the page-turn areas, so it doesn't take drags; one WebGL figure, and never on the confetti page (see the note in `juice.ts`).
+- **Persona reveal**: a medallion with a question mark and a drum roll for a second and a half, then the name springs in with the big confetti, the badge sound, applause and a celebrate haptic, once; a second visit shows it at once. Each persona has an icon.
+- **Sparks** burst from the year on the cover and from the personal-best count; joining the New Year challenge gets confetti and applause.
+- **Sounds** (`juice.ts`): `page`, `count`, `drum` and `applause` (filtered-noise claps made on the device, nothing downloaded). All follow the Sounds switch; the celebration ones are silent in Lean mode.
+- **Fixed on the way**: the invisible page-turn areas covered the outer thirds of the Share, Copy link and goal buttons, so those pages now turn by swipe, arrow keys or their own buttons; Space on a focused button presses it instead of turning the page; month names follow the app's language.
+- **Lean mode and reduced motion** keep every page and graphic, finished and still: no count-up, turn, embers, confetti or drum-roll wait.
+- The public `/forged/<id>/` page is unchanged (no scripts).
 
 ## Built
 

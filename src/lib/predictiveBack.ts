@@ -15,10 +15,7 @@ type Follower = (phase: BackPhase, progress: number) => boolean;
 type SystemBack = {
   setSheetOpen?: (o: { open: boolean }) => Promise<void>;
   // Android's bridge returns the handle itself; iOS / registerPlugin return a promise of it (nativeListen.ts).
-  addListener?: (
-    event: "sheetBack",
-    fn: (e: { phase?: string; progress?: number }) => void,
-  ) => ListenerHandle | Promise<ListenerHandle>;
+  addListener?: (event: "sheetBack", fn: (e: { phase?: string; progress?: number }) => void) => ListenerHandle | Promise<ListenerHandle>;
 };
 type Cap = { isNativePlatform?: () => boolean; getPlatform?: () => string; Plugins?: { SystemBack?: SystemBack } };
 
