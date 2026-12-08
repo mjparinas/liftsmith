@@ -11,23 +11,23 @@
             android:height="240dp"
             android:viewportWidth="1024"
             android:viewportHeight="1024">
-            <!-- The mark's centre (505, 495) moved to the middle of the icon, at 72%. -->
+            <!-- The mark's centre (504, 495) moved to the middle of the icon, at 72%. -->
             <group
                 android:name="mark"
-                android:pivotX="505"
+                android:pivotX="504"
                 android:pivotY="495"
                 android:scaleX="0.72"
                 android:scaleY="0.72"
-                android:translateX="7"
+                android:translateX="8"
                 android:translateY="17">
-                <path android:pathData="M206,478C206,470 214,466 224,466C300,466 340,458 372,458L788,458Q804,458 804,474L804,534Q804,550 788,550C724,550 676,572 652,612L644,646L712,680Q726,688 726,704L726,778Q726,794 710,794L314,794Q298,794 298,778L298,704Q298,688 312,680L380,646L372,612C356,580 320,560 276,546C232,532 206,506 206,478Z">
+                <path android:pathData="M190,470C190,460 200,454 214,454C292,454 336,444 372,444L798,444Q818,444 818,464L818,536Q818,556 798,556C728,556 676,582 650,628L640,668L720,708Q736,718 736,738L736,802Q736,822 716,822L308,822Q288,822 288,802L288,738Q288,718 304,708L384,668L374,628C356,590 314,566 262,550C210,534 190,504 190,470Z">
                     <aapt:attr name="android:fillColor">
                         <gradient
                             android:type="linear"
-                            android:startX="206"
-                            android:startY="196"
-                            android:endX="804"
-                            android:endY="794">
+                            android:startX="190"
+                            android:startY="168"
+                            android:endX="818"
+                            android:endY="822">
                             <item android:offset="0" android:color="#FF5B9CFF" />
                             <item android:offset="0.55" android:color="#FF7F8BFF" />
                             <item android:offset="1" android:color="#FF9B86FF" />
@@ -37,14 +37,14 @@
                 <group
                     android:name="bar"
                     android:translateY="-90">
-                    <path android:pathData="M244,302h536a18,18 0,0 1,18 18a18,18 0,0 1,-18 18h-536a18,18 0,0 1,-18 -18a18,18 0,0 1,18 -18zM300,196h28a20,20 0,0 1,20 20v208a20,20 0,0 1,-20 20h-28a20,20 0,0 1,-20 -20v-208a20,20 0,0 1,20 -20zM696,196h28a20,20 0,0 1,20 20v208a20,20 0,0 1,-20 20h-28a20,20 0,0 1,-20 -20v-208a20,20 0,0 1,20 -20zM372,236h12a14,14 0,0 1,14 14v140a14,14 0,0 1,-14 14h-12a14,14 0,0 1,-14 -14v-140a14,14 0,0 1,14 -14zM640,236h12a14,14 0,0 1,14 14v140a14,14 0,0 1,-14 14h-12a14,14 0,0 1,-14 -14v-140a14,14 0,0 1,14 -14z">
+                    <path android:pathData="M226,286h558a16,16 0,0 1,16 16v16a16,16 0,0 1,-16 16h-558a16,16 0,0 1,-16 -16v-16a16,16 0,0 1,16 -16zM284,168h56a16,16 0,0 1,16 16v248a16,16 0,0 1,-16 16h-56a16,16 0,0 1,-16 -16v-248a16,16 0,0 1,16 -16zM684,168h56a16,16 0,0 1,16 16v248a16,16 0,0 1,-16 16h-56a16,16 0,0 1,-16 -16v-248a16,16 0,0 1,16 -16z">
                         <aapt:attr name="android:fillColor">
                             <gradient
                                 android:type="linear"
-                                android:startX="206"
-                                android:startY="196"
-                                android:endX="804"
-                                android:endY="794">
+                                android:startX="190"
+                                android:startY="168"
+                                android:endX="818"
+                                android:endY="822">
                                 <item android:offset="0" android:color="#FF5B9CFF" />
                                 <item android:offset="0.55" android:color="#FF7F8BFF" />
                                 <item android:offset="1" android:color="#FF9B86FF" />

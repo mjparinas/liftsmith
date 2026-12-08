@@ -1,12 +1,13 @@
 #!/usr/bin/env node
-// Draws every Liftsmith icon from one mark (decision in AGENTS.md, "App icon and favicon").
+// Draws every Liftsmith icon from two marks (decision in AGENTS.md, "App icon and favicon").
 //
-// The mark is an anvil with a loaded barbell resting on it ("smith" + "lift"), in the brand's
-// blue-to-violet gradient on the deep navy background, with the soft top glow every app screen has.
-// One drawing feeds every platform, so they can't drift:
-//   web       public/icon.svg (favicon), favicon.ico, apple-touch-icon.png, icon-192/512.png,
-//             icon-maskable-512.png, icon-mono.svg (Safari pinned tab / monochrome),
-//             icon-badge.png (notification badge, white mark), public/splash/*.png (iOS home-screen startup)
+// Large mark (home / store / splash): soft anvil with a one-plate loaded barbell ("smith" + "lift").
+// Small mark (favicon 16/32/48, Safari pinned tab, notification badge): harder anvil + thick bar, no
+// plates, so the silhouette survives at tab size. Both share the brand blue-to-violet gradient on the
+// deep navy background, with a soft top glow. One script feeds every platform, so they can't drift:
+//   web       public/icon.svg, favicon.ico (small mark), apple-touch-icon.png, icon-192/512.png,
+//             icon-maskable-512.png, icon-mono.svg (small mark), icon-badge.png (small mark),
+//             public/splash/*.png (iOS home-screen startup)
 //   Android   adaptive icon (vector background with the glow, foreground and a monochrome layer for
 //             Android 13+ themed icons), legacy square and round PNGs, splash screens
 //   iOS       AppIcon with light, dark and tinted images (iOS 18), splash
@@ -27,18 +28,24 @@ const RES = path.join(ROOT, "android/app/src/main/res");
 const XC = path.join(ROOT, "ios/App/App/Assets.xcassets");
 const PUB = path.join(ROOT, "public");
 
-// The mark, on a 1024 grid. Its bounding box is 206..804 by 196..794, centred on 505, 495.
+// Large mark on a 1024 grid (soft simplified): one plate per side, soft radii, anvil-led.
+// Bounding box about 190..818 by 168..822, centred on 504, 495.
 const MARK = `
-  <rect x="226" y="302" width="572" height="36" rx="18"/>
-  <rect x="280" y="196" width="68" height="248" rx="20"/>
-  <rect x="676" y="196" width="68" height="248" rx="20"/>
-  <rect x="358" y="236" width="40" height="168" rx="14"/>
-  <rect x="626" y="236" width="40" height="168" rx="14"/>
-  <path d="M206 478C206 470 214 466 224 466C300 466 340 458 372 458L788 458Q804 458 804 474L804 534Q804 550 788 550C724 550 676 572 652 612L644 646L712 680Q726 688 726 704L726 778Q726 794 710 794L314 794Q298 794 298 778L298 704Q298 688 312 680L380 646L372 612C356 580 320 560 276 546C232 532 206 506 206 478Z"/>`;
-const CX = 505;
+  <rect x="210" y="286" width="590" height="48" rx="16"/>
+  <rect x="268" y="168" width="88" height="280" rx="16"/>
+  <rect x="668" y="168" width="88" height="280" rx="16"/>
+  <path d="M190 470C190 460 200 454 214 454C292 454 336 444 372 444L798 444Q818 444 818 464L818 536Q818 556 798 556C728 556 676 582 650 628L640 668L720 708Q736 718 736 738L736 802Q736 822 716 822L308 822Q288 822 288 802L288 738Q288 718 304 708L384 668L374 628C356 590 314 566 262 550C210 534 190 504 190 470Z"/>`;
+const CX = 504;
 const CY = 495;
-// Distance from the mark's centre to its farthest corner (the plates' top corners).
-const REACH = 392;
+// Distance from the mark's centre to its farthest corner (anvil base corners).
+const REACH = 454;
+
+// Small mark (favicon / mono / badge): anvil + thick bar only — harder edges, no plate gaps.
+const MARK_SMALL = `
+  <rect x="180" y="268" width="664" height="72" rx="4"/>
+  <path d="M190 468C190 454 204 444 222 444H802C820 444 834 458 834 476V554C834 572 820 586 802 586C720 586 664 624 636 686L622 732L748 794V852C748 870 734 884 716 884H308C290 884 276 870 276 852V794L402 732L388 686C362 614 300 578 222 578C204 578 190 564 190 546V468Z"/>`;
+const CX_SMALL = 507;
+const CY_SMALL = 576;
 
 // Default: the app's own tokens (globals.css: --color-bg, --grad-a/b/c, --color-accent).
 // Themes: the colours scripts/make-theme-icons.py used, matching THEMES in src/lib/themes.ts.
@@ -66,17 +73,20 @@ const PALETTES = {
 const TINT_STOPS = ["#ffffff", "#f2f2f2", "#d9d9d9"];
 
 /** The mark scaled by `s` about its centre and moved to the middle of a 1024 canvas. */
-function placed(s, fill) {
-  return `<g fill="${fill}" transform="translate(512 512) scale(${s}) translate(${-CX} ${-CY})">${MARK}</g>`;
+function placed(s, fill, { small = false } = {}) {
+  const mark = small ? MARK_SMALL : MARK;
+  const cx = small ? CX_SMALL : CX;
+  const cy = small ? CY_SMALL : CY;
+  return `<g fill="${fill}" transform="translate(512 512) scale(${s}) translate(${-cx} ${-cy})">${mark}</g>`;
 }
 
 function defs(p, stops = p.stops) {
   return `<defs>
-    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="206" y1="196" x2="804" y2="794">
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="190" y1="168" x2="818" y2="822">
       <stop offset="0" stop-color="${stops[0]}"/><stop offset=".55" stop-color="${stops[1]}"/><stop offset="1" stop-color="${stops[2]}"/>
     </linearGradient>
     <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="512" cy="0" r="920">
-      <stop offset="0" stop-color="${p.glow}" stop-opacity=".34"/><stop offset="1" stop-color="${p.glow}" stop-opacity="0"/>
+      <stop offset="0" stop-color="${p.glow}" stop-opacity=".28"/><stop offset="1" stop-color="${p.glow}" stop-opacity="0"/>
     </radialGradient>
   </defs>`;
 }
@@ -85,19 +95,20 @@ function defs(p, stops = p.stops) {
  * One icon as SVG on a 1024 canvas.
  * kind: full (background and mark), mark (mark only, transparent), tint (grey mark, transparent),
  * mono (white mark, transparent). `scale` shrinks the mark for safe zones; `radius` rounds the corners.
+ * `small` swaps in the favicon silhouette (anvil + thick bar).
  */
-function svg(p, { kind = "full", scale = 1, radius = 0 } = {}) {
+function svg(p, { kind = "full", scale = 1, radius = 0, small = false } = {}) {
   const bg =
     kind === "full"
       ? `<rect width="1024" height="1024" rx="${radius}" fill="${p.bg}"/><rect width="1024" height="1024" rx="${radius}" fill="url(#glow)"/>`
       : "";
   const fill = kind === "mono" ? "#ffffff" : "url(#g)";
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">${defs(p, kind === "tint" ? TINT_STOPS : p.stops)}${bg}${placed(scale, fill)}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">${defs(p, kind === "tint" ? TINT_STOPS : p.stops)}${bg}${placed(scale, fill, { small })}</svg>`;
 }
 
 /** Splash: the mark small in the middle of a plain background, any aspect ratio. */
 function splash(p, w, h) {
-  const s = (Math.min(w, h) * 0.26) / 598;
+  const s = (Math.min(w, h) * 0.26) / 628;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${defs(p)}<rect width="${w}" height="${h}" fill="${p.bg}"/><g transform="translate(${w / 2} ${h / 2}) scale(${s}) translate(${-CX} ${-CY})"><g fill="url(#g)">${MARK}</g></g></svg>`;
 }
 
@@ -214,7 +225,8 @@ const STARTUP = [
 
 /** Notification badge and iOS startup images for the installed web app. */
 async function webPwa(p) {
-  await png(svg(p, { kind: "mono", scale: 0.9 }), path.join(PUB, "icon-badge.png"), 96);
+  // Badge is tiny in the status tray — use the small silhouette.
+  await png(svg(p, { kind: "mono", scale: 0.9, small: true }), path.join(PUB, "icon-badge.png"), 96);
   const dir = path.join(PUB, "splash");
   fs.mkdirSync(dir, { recursive: true });
   for (const s of STARTUP) await png(splash(p, s.w, s.h), path.join(dir, s.file), [s.w, s.h], { opaque: true });
@@ -244,11 +256,11 @@ async function main() {
     return;
   }
 
-  // Web.
+  // Web. Large mark for store/home assets; small mark for favicon, Safari pinned tab, and badge.
   write(path.join(PUB, "icon.svg"), svg(p, { radius: 224 }).replace(/ width="1024" height="1024"/, "") + "\n");
   write(
     path.join(PUB, "icon-mono.svg"),
-    svg(p, { kind: "mono" })
+    svg(p, { kind: "mono", small: true })
       .replace(/ width="1024" height="1024"/, "")
       .replace("#ffffff", "#000000") + "\n",
   );
@@ -260,8 +272,13 @@ async function main() {
   const tmp = fs.mkdtempSync(path.join(ROOT, ".icons-"));
   try {
     const sizes = [16, 32, 48];
-    for (const s of sizes) await png(svg(p, { radius: 224, scale: 1.12 }), path.join(tmp, `${s}.png`), s);
-    execFileSync("convert", [...sizes.map((s) => path.join(tmp, `${s}.png`)), path.join(PUB, "favicon.ico")]);
+    // Favicon uses the small silhouette, scaled up slightly so the anvil fills the tile.
+    for (const s of sizes) await png(svg(p, { radius: 224, scale: 1.08, small: true }), path.join(tmp, `${s}.png`), s);
+    const convert = process.env.IM_CONVERT || (fs.existsSync("/opt/homebrew/bin/magick") ? "/opt/homebrew/bin/magick" : "convert");
+    const args = convert.endsWith("magick")
+      ? ["convert", ...sizes.map((s) => path.join(tmp, `${s}.png`)), path.join(PUB, "favicon.ico")]
+      : [...sizes.map((s) => path.join(tmp, `${s}.png`)), path.join(PUB, "favicon.ico")];
+    execFileSync(convert, args);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
