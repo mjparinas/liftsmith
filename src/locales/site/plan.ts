@@ -87,15 +87,15 @@ const en: PlanText = {
   },
   end: {
     title: "Two hundred plans, ranked for you",
-    body: "Search, like favourites so they stay on top, and open any day in {app}. A free starter shelf; Pro unlocks the rest.",
+    body: "Search, like favourites so they stay on top, and open any day in {app}. About thirty free starters; Pro unlocks the rest.",
   },
   index: {
     title: "Official workout plans from Liftsmith",
     description:
-      "About two hundred ready-made workouts and multi-week programs: search in the app, like favourites to the top, and see who each plan is best for. Free starter shelf; Pro for the rest.",
+      "About two hundred ready-made workouts and multi-week programs: search in the app, like favourites to the top, and see who each plan is best for. About thirty free starters; Pro for the rest.",
     h1: "Official Plans",
     intro:
-      "Ready-made workouts and multi-week programs from Liftsmith. Each page lists every day. Open one in the app to like it, save it and train.",
+      "Ready-made workouts and multi-week programs from Liftsmith. Each page lists every day. Open one in the app to like it, save it and train. About thirty plans stay free.",
     free: "Free starter shelf",
     more: "More plans (Pro in the app)",
     perWeek: "{n} days a week",

@@ -4,6 +4,15 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.planFreeShelf.title": "More free Official Plans",
+  "wn.c.planFreeShelf.body":
+    "The free starter shelf is about thirty named workouts and multi-week programs so you can browse real variety before Pro.",
+  "wn.c.librarySeed.title": "From Liftsmith in the routine library",
+  "wn.c.librarySeed.body":
+    "Official single-day templates now show under From Liftsmith in Browse routines, with their own pages on the website.",
+  "wn.c.planSaves.title": "See how often a plan is saved",
+  "wn.c.planSaves.body":
+    "Once a few people have saved an Official Plan to their routines, the count shows on the card and detail.",
   "wn.c.libraryLevel.title": "Level filters in the routine library",
   "wn.c.libraryLevel.body":
     "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
@@ -469,6 +478,15 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.planFreeShelf.title": "Más planes oficiales gratis",
+  "wn.c.planFreeShelf.body":
+    "La estantería gratis tiene unos treinta entrenamientos y programas de varias semanas con nombre, para que veas variedad de verdad antes de Pro.",
+  "wn.c.librarySeed.title": "De Liftsmith en la biblioteca de rutinas",
+  "wn.c.librarySeed.body":
+    "Las plantillas oficiales de un día aparecen bajo De Liftsmith al explorar rutinas, con su propia página en la web.",
+  "wn.c.planSaves.title": "Cuántas veces se guarda un plan",
+  "wn.c.planSaves.body":
+    "Cuando varias personas han guardado un plan oficial en sus rutinas, el número aparece en la tarjeta y en el detalle.",
   "wn.c.libraryLevel.title": "Level filters in the routine library",
   "wn.c.libraryLevel.body":
     "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
@@ -944,6 +962,15 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.planFreeShelf.title": "Plus de programmes officiels gratuits",
+  "wn.c.planFreeShelf.body":
+    "La vitrine gratuite compte environ trente séances et programmes de plusieurs semaines nommés, pour parcourir une vraie variété avant Pro.",
+  "wn.c.librarySeed.title": "Par Liftsmith dans la bibliothèque",
+  "wn.c.librarySeed.body":
+    "Les modèles officiels d’un jour apparaissent sous Par Liftsmith en parcourant les routines, avec leur propre page sur le site.",
+  "wn.c.planSaves.title": "Voir combien de fois un plan est enregistré",
+  "wn.c.planSaves.body":
+    "Dès que quelques personnes ont enregistré un plan officiel dans leurs routines, le compte s’affiche sur la carte et le détail.",
   "wn.c.libraryLevel.title": "Level filters in the routine library",
   "wn.c.libraryLevel.body":
     "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
@@ -1423,6 +1450,15 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.planFreeShelf.title": "Mehr kostenlose offizielle Pläne",
+  "wn.c.planFreeShelf.body":
+    "Das gratis Einstiegsregal hat etwa dreißig benannte Workouts und Mehrwochenprogramme, damit du vor Pro echte Auswahl siehst.",
+  "wn.c.librarySeed.title": "Von Liftsmith in der Routinen-Bibliothek",
+  "wn.c.librarySeed.body":
+    "Offizielle Eintages-Vorlagen erscheinen unter Von Liftsmith beim Durchsuchen von Routinen, mit eigener Seite auf der Website.",
+  "wn.c.planSaves.title": "Sehen, wie oft ein Plan gespeichert wird",
+  "wn.c.planSaves.body":
+    "Sobald einige Leute einen offiziellen Plan in ihren Routinen gespeichert haben, zeigt die Karte und die Detailansicht die Zahl.",
   "wn.c.libraryLevel.title": "Level filters in the routine library",
   "wn.c.libraryLevel.body":
     "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
@@ -1896,6 +1932,15 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.planFreeShelf.title": "Più piani ufficiali gratis",
+  "wn.c.planFreeShelf.body":
+    "Lo scaffale gratis ha circa trenta allenamenti e programmi di più settimane con nome, così puoi vedere vera varietà prima di Pro.",
+  "wn.c.librarySeed.title": "Da Liftsmith nella libreria di routine",
+  "wn.c.librarySeed.body":
+    "I modelli ufficiali di un giorno compaiono sotto Da Liftsmith in Sfoglia routine, con la loro pagina sul sito.",
+  "wn.c.planSaves.title": "Quante volte è salvato un piano",
+  "wn.c.planSaves.body":
+    "Quando alcune persone hanno salvato un piano ufficiale nelle loro routine, il conteggio appare sulla scheda e nel dettaglio.",
   "wn.c.libraryLevel.title": "Level filters in the routine library",
   "wn.c.libraryLevel.body":
     "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
@@ -2370,6 +2415,15 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.planFreeShelf.title": "無料の公式プランが増えました",
+  "wn.c.planFreeShelf.body":
+    "無料の入門棚には、名前付きのワークアウトと複数週プログラムが約30あり、Proの前に本物の選択肢を見られます。",
+  "wn.c.librarySeed.title": "ルーティンライブラリの「Liftsmithから」",
+  "wn.c.librarySeed.body":
+    "公式の1日テンプレートが、ルーティンを探す画面の「Liftsmithから」に表示され、ウェブサイトにも専用ページがあります。",
+  "wn.c.planSaves.title": "プランの保存回数が見える",
+  "wn.c.planSaves.body":
+    "公式プランを数人がルーティンに保存すると、カードと詳細に回数が表示されます。",
   "wn.c.libraryLevel.title": "Level filters in the routine library",
   "wn.c.libraryLevel.body":
     "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
@@ -2828,6 +2882,15 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.planFreeShelf.title": "Mais planos oficiais grátis",
+  "wn.c.planFreeShelf.body":
+    "A prateleira grátis tem cerca de trinta treinos e programas de várias semanas com nome, para veres variedade a sério antes do Pro.",
+  "wn.c.librarySeed.title": "Da Liftsmith na biblioteca de rotinas",
+  "wn.c.librarySeed.body":
+    "Os modelos oficiais de um dia aparecem em Da Liftsmith ao explorar rotinas, com a própria página no site.",
+  "wn.c.planSaves.title": "Ver quantas vezes um plano é guardado",
+  "wn.c.planSaves.body":
+    "Quando algumas pessoas guardaram um plano oficial nas rotinas, a contagem aparece no cartão e no detalhe.",
   "wn.c.libraryLevel.title": "Level filters in the routine library",
   "wn.c.libraryLevel.body":
     "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
@@ -3296,6 +3359,15 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.planFreeShelf.title": "무료 공식 플랜이 더 많아졌어요",
+  "wn.c.planFreeShelf.body":
+    "무료 입문 선반에는 이름이 있는 운동과 여러 주 프로그램이 약 30개 있어, Pro 전에 진짜 선택지를 둘러볼 수 있어요.",
+  "wn.c.librarySeed.title": "루틴 라이브러리의 Liftsmith에서",
+  "wn.c.librarySeed.body":
+    "공식 하루 템플릿이 루틴 찾아보기에서 Liftsmith 아래에 나타나고, 웹사이트에도 전용 페이지가 있어요.",
+  "wn.c.planSaves.title": "플랜이 얼마나 저장됐는지 보기",
+  "wn.c.planSaves.body":
+    "몇 명이 공식 플랜을 루틴에 저장하면, 카드와 상세에 횟수가 보여요.",
   "wn.c.libraryLevel.title": "Level filters in the routine library",
   "wn.c.libraryLevel.body":
     "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
@@ -3741,6 +3813,15 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.planFreeShelf.title": "Więcej darmowych oficjalnych planów",
+  "wn.c.planFreeShelf.body":
+    "Darmowa półka startowa ma około trzydziestu nazwanych treningów i programów wielotygodniowych, żebyś przed Pro mógł przeglądać prawdziwy wybór.",
+  "wn.c.librarySeed.title": "Od Liftsmith w bibliotece rutyn",
+  "wn.c.librarySeed.body":
+    "Oficjalne jednodniowe szablony pojawiają się pod Od Liftsmith w Przeglądaj rutyny, z własną stroną w serwisie.",
+  "wn.c.planSaves.title": "Ile razy plan został zapisany",
+  "wn.c.planSaves.body":
+    "Gdy kilka osób zapisze oficjalny plan w swoich rutynach, liczba pojawia się na karcie i w szczegółach.",
   "wn.c.libraryLevel.title": "Level filters in the routine library",
   "wn.c.libraryLevel.body":
     "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
@@ -4207,6 +4288,15 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.planFreeShelf.title": "Daha fazla ücretsiz resmi plan",
+  "wn.c.planFreeShelf.body":
+    "Ücretsiz başlangıç rafında yaklaşık otuz adlı antrenman ve çok haftalık program var; Pro’dan önce gerçek çeşitliliğe bakabilirsin.",
+  "wn.c.librarySeed.title": "Rutin kütüphanesinde Liftsmith’ten",
+  "wn.c.librarySeed.body":
+    "Resmi tek günlük şablonlar Rutinlere göz at’ta Liftsmith’ten altında görünür; web sitesinde kendi sayfaları da vardır.",
+  "wn.c.planSaves.title": "Bir planın kaç kez kaydedildiğini gör",
+  "wn.c.planSaves.body":
+    "Birkaç kişi resmi bir planı rutinlerine kaydettiğinde sayı kartta ve ayrıntıda görünür.",
   "wn.c.libraryLevel.title": "Level filters in the routine library",
   "wn.c.libraryLevel.body":
     "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",

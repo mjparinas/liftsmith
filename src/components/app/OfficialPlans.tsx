@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { track } from "@/lib/analytics";
 import { can } from "@/lib/entitlements";
@@ -26,6 +26,7 @@ import {
   type PlanSort,
   type RankedPlan,
 } from "@/lib/officialPlans";
+import { fetchPlanStats, type PlanStat } from "@/lib/planStats";
 import { useApp } from "@/lib/store";
 
 import { Icon } from "./icons";
@@ -101,7 +102,20 @@ function TagRow({ tags }: { tags: PlanCardTag[] }) {
   );
 }
 
-function PlanCard({ p, onOpen, onToggleLike }: { p: RankedPlan; onOpen: () => void; onToggleLike: () => void }) {
+/** Show save counts once a few people have saved (same idea as library star thresholds). */
+const SAVES_SHOWN = 3;
+
+function PlanCard({
+  p,
+  onOpen,
+  onToggleLike,
+  saves,
+}: {
+  p: RankedPlan;
+  onOpen: () => void;
+  onToggleLike: () => void;
+  saves?: number;
+}) {
   const locked = !canOpenPlan(p);
   const tags = cardTags(p);
   return (
@@ -124,6 +138,9 @@ function PlanCard({ p, onOpen, onToggleLike }: { p: RankedPlan; onOpen: () => vo
             ) : null}
           </span>
           <span className="mt-0.5 block text-xs text-faint">{facts(p)}</span>
+          {saves != null && saves >= SAVES_SHOWN && (
+            <span className="mt-0.5 block text-xs text-faint">{t("opl.savesCount", { count: saves })}</span>
+          )}
           <span className="mt-1.5 block text-sm text-muted">{p.about}</span>
           <TagRow tags={tags} />
         </button>
@@ -155,8 +172,19 @@ function PlanBrowse() {
   const [days, setDays] = useState<number | null>(null);
   const [fits, setFits] = useState(true);
   const [sort, setSort] = useState<PlanSort>("forYou");
+  const [stats, setStats] = useState<Record<string, PlanStat>>({});
   // Clock once on mount so ranking age stays pure during render (react-hooks/purity).
   const [now] = useState(() => Date.now());
+
+  useEffect(() => {
+    let alive = true;
+    void fetchPlanStats().then((s) => {
+      if (alive) setStats(s);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   const list = useMemo(
     () =>
@@ -274,7 +302,12 @@ function PlanBrowse() {
         <ul className="desk-cols mt-4 grid gap-3">
           {list.map((p) => (
             <li key={p.id}>
-              <PlanCard p={p} onOpen={() => go("plans", p.id)} onToggleLike={() => toggle(p.id)} />
+              <PlanCard
+                p={p}
+                onOpen={() => go("plans", p.id)}
+                onToggleLike={() => toggle(p.id)}
+                saves={stats[p.id]?.saves}
+              />
             </li>
           ))}
         </ul>
@@ -295,8 +328,21 @@ function PlanDetail({ id }: { id: string }) {
   const p = getOfficialPlan(id);
   const [openDay, setOpenDay] = useState<number | null>(null);
   const [saved, setSaved] = useState(false);
+  const [saves, setSaves] = useState<number | null>(null);
   const liked = !!profile.likedPlans?.includes(id);
   const back = { label: t("opl.title"), onClick: () => go("plans") };
+
+  useEffect(() => {
+    if (!getOfficialPlan(id)) return;
+    track("feature", { name: "plan_open", detail: id });
+    let alive = true;
+    void fetchPlanStats().then((s) => {
+      if (alive) setSaves(s[id]?.saves ?? 0);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [id]);
 
   if (!p) {
     return (
@@ -321,6 +367,7 @@ function PlanDetail({ id }: { id: string }) {
     haptic("success");
     setSaved(true);
     track("feature", { name: "plan_save", detail: p.id });
+    setSaves((n) => (n == null ? 1 : n + 1));
   };
 
   return (
@@ -328,6 +375,9 @@ function PlanDetail({ id }: { id: string }) {
       <ScreenHeader back={back} kicker={t("opl.kicker")} title={p.title} />
       <div className="mt-2 flex flex-wrap items-center gap-2">
         <span className="text-xs text-faint">{facts(p)}</span>
+        {saves != null && saves >= SAVES_SHOWN && (
+          <span className="text-xs text-faint">{t("opl.savesCount", { count: saves })}</span>
+        )}
         {p.tier === "pro" && <ProTag />}
         <button
           type="button"

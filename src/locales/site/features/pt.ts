@@ -416,12 +416,12 @@ export const pt: FeaturesText = {
     },
     "routine-library": {
       name: "Biblioteca de rotinas",
-      body: "Busque rotinas que outras pessoas publicaram por objetivo, palavras e o que a sua academia tem, salve uma com um toque e avalie com estrelas. Publique a sua pelo editor, com ou sem seu nome, e ela ganha uma página própria no site. Só os exercícios e as séries são publicados, nunca suas cargas ou anotações.",
+      body: "Busque rotinas que outras pessoas publicaram por objetivo, palavras e o que a sua academia tem, salve uma com um toque e avalie com estrelas. Os modelos oficiais de um dia aparecem em Da Liftsmith. Publique a sua pelo editor, com ou sem seu nome, e ela ganha uma página própria no site. Só os exercícios e as séries são publicados, nunca suas cargas ou anotações.",
       note: "Publicar exige uma conta e 18 anos. Qualquer pessoa pode navegar.",
     },
     "official-plans": {
       name: "Biblioteca de planos oficiais",
-      body: "Cerca de duzentos treinos e programas de várias semanas da Liftsmith, cada um com uma descrição curta e etiquetas. Filtre por glúteos, peito, braços e mais, curta os favoritos (ficam no topo) e guarde um dia. Ordenados pela sua experiência, objetivo e preferências — e os planos populares ficam perto do topo. Uma prateleira grátis; o resto é Pro.",
+      body: "Cerca de duzentos treinos e programas de várias semanas da Liftsmith, cada um com uma descrição curta e etiquetas. Filtre por glúteos, peito, braços e mais, curta os favoritos (ficam no topo) e guarde um dia. Ordenados pela sua experiência, objetivo e preferências — e os planos populares ficam perto do topo. Cerca de trinta starters grátis; o resto é Pro. Quando um plano tem alguns guardados, a contagem pode aparecer no cartão.",
       proPart: "O Pro libera o catálogo completo além dos planos grátis.",
       note: "Os programas fixos clássicos com progressão própria continuam grátis em Programas clássicos.",
     },

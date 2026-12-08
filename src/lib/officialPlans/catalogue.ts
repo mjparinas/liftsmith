@@ -259,7 +259,7 @@ const freeWorkouts: [string, string, string, typeof PUSH_DAY, PlanFocus[], numbe
   [
     "glute-focus-free",
     "Glute focus session",
-    "Hip thrusts, hinges and split squats.",
+    "Hip thrusts, hinges and split squats aimed at glute growth.",
     GLUTE_DAY,
     ["glutes", "legs", "hypertrophy"],
     93,
@@ -268,7 +268,7 @@ const freeWorkouts: [string, string, string, typeof PUSH_DAY, PlanFocus[], numbe
   [
     "machine-full-session",
     "Machine full body session",
-    "One trip through the machine circuit.",
+    "A guided full-body circuit on machines.",
     FULL_MACHINE,
     ["fullBody", "machine"],
     80,
@@ -277,7 +277,7 @@ const freeWorkouts: [string, string, string, typeof PUSH_DAY, PlanFocus[], numbe
   [
     "home-bodyweight-session",
     "Home bodyweight session",
-    "No barbell needed.",
+    "Push, pull, lunges and hinges with no machines needed.",
     HOME_BW,
     ["fullBody", "bodyweight", "home"],
     82,
