@@ -94,10 +94,7 @@ function parseTopExercise(b: Record<string, unknown>): ForgedPublicPayload["topE
 }
 
 /** Build the public snapshot from a derived Forged story. */
-export function toPublicPayload(
-  f: Forged,
-  opts: { weights: boolean; name: string | null; unit?: Unit },
-): ForgedPublicPayload {
+export function toPublicPayload(f: Forged, opts: { weights: boolean; name: string | null; unit?: Unit }): ForgedPublicPayload {
   const hours = Math.round(f.seconds / 360) / 10;
   const showWeights = opts.weights;
   return {
@@ -109,22 +106,16 @@ export function toPublicPayload(
     workoutsByMonth: [...f.workoutsByMonth],
     bestMonth: f.bestMonth,
     longestStreakWeeks: f.longestStreakWeeks,
-    ...(f.longestStreakRange
-      ? { streakStart: f.longestStreakRange.start, streakEnd: f.longestStreakRange.end }
-      : {}),
+    ...(f.longestStreakRange ? { streakStart: f.longestStreakRange.start, streakEnd: f.longestStreakRange.end } : {}),
     prs: f.prs.length,
     improved: f.improved.map((row) => ({
       name: row.name.slice(0, 80),
       pct: Math.round((row.gain / Math.max(row.fromE1rm, 0.01)) * 100),
-      ...(showWeights
-        ? { fromE1rm: Math.round(row.fromE1rm * 10) / 10, toE1rm: Math.round(row.toE1rm * 10) / 10 }
-        : {}),
+      ...(showWeights ? { fromE1rm: Math.round(row.fromE1rm * 10) / 10, toE1rm: Math.round(row.toE1rm * 10) / 10 } : {}),
     })),
     persona: f.persona,
     topExerciseName: f.topExercise?.name.slice(0, 80),
-    ...(f.topExercise
-      ? { topExercise: { id: f.topExercise.id, name: f.topExercise.name.slice(0, 80), sets: f.topExercise.sets } }
-      : {}),
+    ...(f.topExercise ? { topExercise: { id: f.topExercise.id, name: f.topExercise.name.slice(0, 80), sets: f.topExercise.sets } } : {}),
     likeA: showWeights ? f.likeA : null,
     showWeights,
     name: opts.name ? opts.name.slice(0, 40) : null,

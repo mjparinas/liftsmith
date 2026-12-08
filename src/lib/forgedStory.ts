@@ -64,9 +64,7 @@ export function storyFromForged(f: Forged, unit: Unit, showWeights = true): Forg
 /** Older slim payloads omit juice fields; charts simply stay off until republished. */
 export function storyFromPublic(p: ForgedPublicPayload): ForgedStoryView {
   const unit: Unit = p.unit === "lb" ? "lb" : "kg";
-  const top =
-    p.topExercise ??
-    (p.topExerciseName ? { id: "", name: p.topExerciseName, sets: 0 } : null);
+  const top = p.topExercise ?? (p.topExerciseName ? { id: "", name: p.topExerciseName, sets: 0 } : null);
   return {
     year: p.year,
     eligible: true,
@@ -79,8 +77,7 @@ export function storyFromPublic(p: ForgedPublicPayload): ForgedStoryView {
     daysByMonth: p.daysByMonth ?? Array.from({ length: 12 }, () => []),
     bestMonth: p.bestMonth,
     longestStreakWeeks: p.longestStreakWeeks,
-    longestStreakRange:
-      p.streakStart != null && p.streakEnd != null ? { start: p.streakStart, end: p.streakEnd } : null,
+    longestStreakRange: p.streakStart != null && p.streakEnd != null ? { start: p.streakStart, end: p.streakEnd } : null,
     prs: p.prs,
     improved: p.improved.map((row) => ({
       name: row.name,
