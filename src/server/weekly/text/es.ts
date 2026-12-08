@@ -1395,7 +1395,7 @@ export const emails: Record<string, Words> = {
     intro:
       "Each December through mid-January, Liftsmith turns your logged workouts into a short flipbook story — and a New Year challenge you can pick before 31 January.",
     points: [
-      "Today shows a card when Forged is ready; open it for page-by-page beats: showing up, volume, personal bests and how you trained.",
+      "Today keeps a Forged card for a week from 26 December; open it for page-by-page beats: showing up, volume, personal bests and how you trained. ✕ dismisses it.",
       "With five or more workouts in the calendar year, the full story fills in. Share story cards from the last pages or post a link if you want one.",
       "The New Year challenge runs from 1 December through 31 January: choose 4, 8 or 12 workouts. Workouts you already logged from 1 December still count if you join late.",
       "Finish your goal and you earn the season badge. A recap email on 27 December opens straight into Forged when you have enough sessions.",

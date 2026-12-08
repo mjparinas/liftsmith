@@ -111,7 +111,7 @@ Melvin, 2026-11-15: "all share functionality should include the users share link
 ### Year in lifting as story cards (item 5, 2026-11-12)
 
 - The recap's share sheet (`Recap.tsx`, month or year) offers the **summary** card plus highlight cards (workouts, lifted, PRs, most-done lift) for story size. Same privacy as every card ([Sharing](sharing.md)).
-- **Forged** (2026-12-07): the late-December year experience is now the **Forged** flipbook (`#/forged/YYYY`, [Forged](forged.md)): Today card (26 Dec–14 Jan), share cards, New Year challenge (4/8/12), and year branch on the `recap` email. Pure web code: Android, iOS and the web app get it together.
+- **Forged** (2026-12-07): the late-December year experience is now the **Forged** flipbook (`#/forged/YYYY`, [Forged](forged.md)): Today card for the first week (26 Dec–1 Jan; dismiss with ✕, opening does not hide it), share cards, New Year challenge (4/8/12), and year branch on the `recap` email. Pure web code: Android, iOS and the web app get it together.
 
 ### "You asked, we built it" (item 6, 2026-11-12)
 

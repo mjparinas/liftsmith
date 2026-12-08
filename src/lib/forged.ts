@@ -33,7 +33,7 @@ export type Forged = Recap & {
   eligible: boolean;
 };
 
-/** True from 26 December through 14 January (local calendar days, inclusive). */
+/** True from 26 December through 14 January (local calendar days, inclusive). Flipbook, Progress and email. */
 export function forgedSeasonOpen(now: number): boolean {
   const d = new Date(now);
   const m = d.getMonth();
@@ -41,6 +41,26 @@ export function forgedSeasonOpen(now: number): boolean {
   if (m === 11 && day >= 26) return true;
   if (m === 0 && day <= 14) return true;
   return false;
+}
+
+/**
+ * Days the Forged card stays on Today from 26 December (Melvin, 2026-12-07: "Forged should stay on the home
+ * screen for a week"). Dec 26–31 plus 1 January = seven calendar days. Opening the story does not dismiss it;
+ * ✕ does. The longer season still opens the flipbook from Progress and email.
+ */
+export const FORGED_HOME_DAYS = 7;
+
+/** True for the first FORGED_HOME_DAYS of the season (26 Dec onward), when the Today card stays up. */
+export function forgedHomeOpen(now: number): boolean {
+  if (!forgedSeasonOpen(now)) return false;
+  const d = new Date(now);
+  const start = new Date(d.getFullYear(), 11, 26);
+  if (d.getMonth() === 0) start.setFullYear(d.getFullYear() - 1);
+  start.setHours(0, 0, 0, 0);
+  const today = new Date(d);
+  today.setHours(0, 0, 0, 0);
+  const days = Math.round((today.getTime() - start.getTime()) / DAY);
+  return days >= 0 && days < FORGED_HOME_DAYS;
 }
 
 /** Calendar year the Forged story is for: December 26 onward is the ending year; 1–14 January is the year before. */
