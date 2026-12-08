@@ -2725,8 +2725,7 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.forgedLiftedFit.body":
     "年のまとめ画面で大きなポンド合計が省略記号で切れなくなりました。他の画面のボリュームと同じ短縮（36.9k lb、1.2M lb）で、Liftedタイルが読みやすくなります。",
   "wn.c.forgedTurnBack.title": "Forgedを両方向にめくれる",
-  "wn.c.forgedTurnBack.body":
-    "右にスワイプするか「前のページ」で年のストーリーを戻せます。ページ左端からのスワイプもきちんと戻ります。",
+  "wn.c.forgedTurnBack.body": "右にスワイプするか「前のページ」で年のストーリーを戻せます。ページ左端からのスワイプもきちんと戻ります。",
   "wn.c.forgedChallengeCta.title": "新しい年を鍛えるが目立つ",
   "wn.c.forgedChallengeCta.body":
     "Forgedのまとめでは「新しい年を鍛える」がメインボタンになり、新年チャレンジへ一タップで進めます。共有と公開リンクはその下です。",
