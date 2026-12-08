@@ -14,9 +14,13 @@ updates:
       - dependency-name: "@capgo/*"
         update-types: [version-update:semver-major]
     groups:
+      # First match wins: Capacitor stays in its own group so a catch-all minor/patch PR never mixes in a
+      # plugin that needs `npx cap sync` and the native jobs (and a scarce macOS runner) on its own.
       capacitor:
         patterns: ["@capacitor/*", "@capacitor-community/*", "@capgo/*"]
-      minor-and-patch: { update-types: [minor, patch] }
+      minor-and-patch:
+        update-types: [minor, patch]
+        exclude-patterns: ["@capacitor/*", "@capacitor-community/*", "@capgo/*"]
   - package-ecosystem: github-actions
     directory: /
     target-branch: staging
