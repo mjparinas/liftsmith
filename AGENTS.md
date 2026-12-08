@@ -248,6 +248,7 @@ One file per topic in `docs/decisions/`, A to Z. Add a line when you add a topic
 - [AI assistant: Claude and other assistants read the lifter's training, read-only, through our MCP server](docs/decisions/ai-assistant.md) (`src/server/assistantAuth.ts`, `assistantClient.ts`, `assistantMcp.ts`, `assistantTools.ts`, `assistantData.ts`, `assistantSnapshot.ts`, `assistantPlan.ts`, `src/lib/assistant.ts`, `AssistantConsent.tsx`, `Connections.tsx` `AssistantCard`)
 - [Admin AI helpers](docs/decisions/admin-ai.md) (`src/server/ai.ts`, `src/server/aiHelpers.ts`, `src/app/api/admin/ai/route.api.ts`, `Ai.tsx`, `GymAi.tsx`)
 - [Accounts and sign-in](docs/decisions/accounts-and-sign-in.md) (`Account.tsx`, `src/lib/auth.ts`, `AccountSignInPlugin.java`, `AccountSignInPlugin.swift`)
+- [Additional integrations (candidates, parked)](docs/decisions/additional-integrations.md)
 - [Analytics and the admin panel](docs/decisions/analytics-and-the-admin-panel.md) (`src/lib/analytics.ts`, `src/components/SiteBeacon.tsx`, `src/server/db.ts`, `src/lib/analyticsSchema.ts`)
 - [App size](docs/decisions/app-size.md) (`scripts/native-web.mjs`, `package.json` `capacitor:copy:after`)
 - [App versions: a bump with every feature, one source in package.json](docs/decisions/app-versions.md) (`scripts/bump-version.mjs`, `src/lib/build.ts`, `appNews.ts`, `appVersion.test.ts`)
