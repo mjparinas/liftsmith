@@ -5,7 +5,7 @@ import type { Stats } from "./derive";
 import { num, t } from "./i18n";
 import { epley, TIMED } from "./progression";
 import type { AppEvent, SetEvent, Unit } from "./types";
-import { fmtVolume, fromKg } from "./units";
+import { fmtVolume } from "./units";
 
 // Lifetime tonnage, anniversaries, workout-count milestones and comebacks: small moments derived from
 // the event log, never stored (like game.ts). Celebrations only; the badges for tonnage and comebacks

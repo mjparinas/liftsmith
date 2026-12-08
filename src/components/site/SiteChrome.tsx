@@ -48,7 +48,16 @@ export { navFor, type NavLink } from "./nav";
 
 export const NAV: readonly NavLink[] = navFor("en");
 
-export function SiteHeader({ lang = "en", quietStart = false }: { lang?: SiteLang; quietStart?: boolean }) {
+export function SiteHeader({
+  lang = "en",
+  quietStart = false,
+  startHref = APP_PATH,
+}: {
+  lang?: SiteLang;
+  quietStart?: boolean;
+  /** Overrides the header's start link (a public Forged page carries the sharer's invite). */
+  startHref?: string;
+}) {
   const t = siteText(lang).chrome;
   const nav = navFor(lang);
   return (
@@ -68,7 +77,7 @@ export function SiteHeader({ lang = "en", quietStart = false }: { lang?: SiteLan
           {/* Below 400 px there's no room beside the logo, so Sign in moves into the menu (one or the other shows). */}
           <SignInLink label={t.signIn} className="hidden min-[400px]:inline-flex" />
           <Link
-            href={APP_PATH}
+            href={startHref}
             prefetch={false}
             data-cta="header"
             className={`press inline-flex min-h-11 items-center whitespace-nowrap rounded-xl px-3 sm:ml-1 sm:px-4 ${quietStart ? "hover:bg-surface" : "btn-primary"}`}

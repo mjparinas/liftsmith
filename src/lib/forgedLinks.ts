@@ -1,6 +1,6 @@
 "use client";
 
-// Opt-in public Forged flipbook links (server: src/server/forgedLinks.ts; docs/decisions/forged.md).
+// Opt-in public Forged flipbook links (server: src/server/forgedLinks.ts; page: src/app/forged/[id]/).
 import { api, AuthError, readAccount } from "./auth";
 import type { ForgedPublicPayload } from "./forgedPublic";
 import { currentLang, t } from "./i18n";
