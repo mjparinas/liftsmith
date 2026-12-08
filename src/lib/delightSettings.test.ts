@@ -173,14 +173,19 @@ describe("predictive back for sheets", () => {
 
   it("tells Android when the first sheet opens and the last one closes", () => {
     const setSheetOpen = vi.fn(() => Promise.resolve());
-    const addListener = vi.fn(() => Promise.resolve({}));
+    // Android's bridge returns the handle itself (nativeListen.ts); a Promise-only .catch crashed What's new.
+    const addListener = vi.fn(() => ({ remove: vi.fn() }));
     vi.stubGlobal("Capacitor", {
       isNativePlatform: () => true,
       getPlatform: () => "android",
       Plugins: { SystemBack: { setSheetOpen, addListener } },
     });
-    const stopA = followBack(() => true);
-    const stopB = followBack(() => true);
+    let stopA!: () => void;
+    let stopB!: () => void;
+    expect(() => {
+      stopA = followBack(() => true);
+      stopB = followBack(() => true);
+    }).not.toThrow();
     expect(setSheetOpen).toHaveBeenCalledTimes(1);
     expect(addListener).toHaveBeenCalledTimes(1);
     stopB();
