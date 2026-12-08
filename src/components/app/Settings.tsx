@@ -437,12 +437,14 @@ function TrainingGroup() {
       {/* On desktop the sidebar has Programs (App.tsx), so the row is a phone thing. */}
       {!desktop && (
         <Section title={t("settings.program")}>
-          <NavRow
-            title={programName(profile.planSource?.kind === "program" ? profile.planSource.id : undefined) ?? t("settings.adaptive")}
-            sub={t("settings.change")}
-            onClick={() => go("programs")}
-          />
-          <NavRow title={t("opl.browse")} sub={t("opl.introShort")} icon="layers" onClick={() => go("plans")} />
+          <div className="space-y-3">
+            <NavRow
+              title={programName(profile.planSource?.kind === "program" ? profile.planSource.id : undefined) ?? t("settings.adaptive")}
+              sub={t("settings.change")}
+              onClick={() => go("programs")}
+            />
+            <NavRow title={t("opl.browse")} sub={t("opl.introShort")} icon="layers" onClick={() => go("plans")} />
+          </div>
         </Section>
       )}
       {desktop && (
