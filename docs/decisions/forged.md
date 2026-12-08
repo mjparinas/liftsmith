@@ -33,6 +33,7 @@ The flipbook stays; every page now moves and shows more. This widens two earlier
 - **Sparks** burst from the year on the cover and from the personal-best count; joining the New Year challenge gets confetti and applause.
 - **Sounds** (`juice.ts`): `page`, `count`, `drum` and `applause` (filtered-noise claps made on the device, nothing downloaded). All follow the Sounds switch; the celebration ones are silent in Lean mode.
 - **Fixed on the way**: the invisible page-turn areas covered the outer thirds of the Share, Copy link and goal buttons, so those pages now turn by swipe, arrow keys or their own buttons; Space on a focused button presses it instead of turning the page; month names follow the app's language.
+- **Swipe back and Previous** (Melvin, 2026-12-08): a rightward swipe that starts on the left hit-zone still turns back (those zones are marked `data-page-turn` so they don't cancel the swipe); a visible **Previous page** sits beside Next once you're past the cover, and alone on Share / challenge. On the summary page **Forge the new year** is the primary button (Share and Copy public link stay as ghost actions under it). Summary tiles never truncate the lifted total — pound figures use the same short volume form as elsewhere (`fmtVolume`: 36.9k lb, 1.2M lb; kg still reads as tonnes via `fmtTonnage`).
 - **Lean mode and reduced motion** keep every page and graphic, finished and still: no count-up, turn, embers, confetti or drum-roll wait.
 - The public `/forged/<id>/` page is unchanged (no scripts).
 
