@@ -680,6 +680,7 @@ export function Workout() {
   const barbell = ex?.load === "barbell";
   const bar = ex && barbell ? barFor(ex, gym) : null;
   const loading = ex && bar ? withBumpers(loadBar(fromKg(active.weight, unit), bar.weight, gym.plates, ex.oneEnd), gym.bumper) : null;
+  const bellWeight = ex?.load === "dumbbell" ? fromKg(active.weight, unit) : null;
   const finish = (COSMETICS.find((c) => c.id === profile.cosmetics?.plates)?.value ?? "classic") as PlateFinish;
 
   return (
@@ -906,6 +907,7 @@ export function Workout() {
                 hrTrend={active.hr}
                 loading={loading}
                 unit={unit}
+                bellWeight={bellWeight}
                 // Keeps moving during rest too (Melvin, 2026-11-17), so the next set's lift is on show (docs/decisions/speed.md).
                 paused={infoOpen || swapOpen || endOpen}
                 className="h-full"
@@ -1171,7 +1173,16 @@ export function Workout() {
       <Sheet open={infoOpen} onClose={() => setInfoOpen(false)} title={ex?.name ?? ""}>
         {ex && (
           <div className="space-y-4">
-            <LiftDemo exerciseId={ex.id} body={bodyFor(profile.sex)} shape={shape} bpm={bpm} loading={loading} unit={unit} controls />
+            <LiftDemo
+              exerciseId={ex.id}
+              body={bodyFor(profile.sex)}
+              shape={shape}
+              bpm={bpm}
+              loading={loading}
+              unit={unit}
+              bellWeight={bellWeight}
+              controls
+            />
             <FavouriteButton exerciseId={ex.id} />
             <SetHints ex={ex} />
             <GripHint ex={ex} />

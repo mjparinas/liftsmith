@@ -434,6 +434,9 @@ export const en = {
   "wn.c.plateFaceSmall.title": "Logo and weight on every plate",
   "wn.c.plateFaceSmall.body":
     "The figure's barbell plates — including 10, 5 and 2.5 lb and the matching kilogram change plates — now show curved LIFTSMITH and the weight. Light-coloured plates use dark ink so the stamps stay easy to read.",
+  "wn.c.hexDumbbells.title": "Hex dumbbells with weight stamps",
+  "wn.c.hexDumbbells.body":
+    "The 3D figure's dumbbells are rubber hexes now. The white stamp on a flat shows the weight you're lifting, and the heads grow as the load goes up.",
 } as const;
 
 type Key = keyof typeof en;
@@ -881,6 +884,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.plateFaceSmall.title": "Logo y peso en cada disco",
   "wn.c.plateFaceSmall.body":
     "Los discos de la barra de la figura — también 10, 5 y 2,5 lb y los discos de cambio en kilos — muestran ahora LIFTSMITH curvado y el peso. Los discos claros usan tinta oscura para que se lean bien.",
+  "wn.c.hexDumbbells.title": "Mancuernas hexagonales con el peso",
+  "wn.c.hexDumbbells.body":
+    "Las mancuernas de la figura 3D son hexágonos de goma. El sello blanco en una cara muestra el peso que levantas, y las cabezas crecen al subir la carga.",
 };
 
 export const fr: Partial<Record<Key, Message>> = {
@@ -1330,6 +1336,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.plateFaceSmall.title": "Logo et poids sur chaque disque",
   "wn.c.plateFaceSmall.body":
     "Les disques de la barre de la silhouette — y compris 10, 5 et 2,5 lb et les disques de changement en kilos — affichent maintenant LIFTSMITH en arc et le poids. Les disques clairs utilisent une encre foncée pour rester lisibles.",
+  "wn.c.hexDumbbells.title": "Haltères hexagonales avec le poids",
+  "wn.c.hexDumbbells.body":
+    "Les haltères de la figure 3D sont des hexagones en caoutchouc. Le tampon blanc sur une face montre le poids que tu soulèves, et les têtes grossissent quand la charge monte.",
 };
 
 export const de: Partial<Record<Key, Message>> = {
@@ -1773,6 +1782,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.plateFaceSmall.title": "Logo und Gewicht auf jeder Scheibe",
   "wn.c.plateFaceSmall.body":
     "Die Hantel-Scheiben der Figur — auch 10, 5 und 2,5 lb und die passenden Wechsel-Scheiben in Kilo — zeigen jetzt gebogenes LIFTSMITH und das Gewicht. Helle Scheiben nutzen dunkle Schrift, damit die Stempel gut lesbar bleiben.",
+  "wn.c.hexDumbbells.title": "Sechskant-Hanteln mit Gewichtsstempel",
+  "wn.c.hexDumbbells.body":
+    "Die Kurzhanteln der 3D-Figur sind jetzt Gummi-Sechskante. Der weiße Stempel auf einer Fläche zeigt dein Gewicht, und die Köpfe werden größer, wenn die Last steigt.",
 };
 
 export const it: Partial<Record<Key, Message>> = {
@@ -2217,6 +2229,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.plateFaceSmall.title": "Logo e peso su ogni disco",
   "wn.c.plateFaceSmall.body":
     "I dischi del bilanciere della figura — anche 10, 5 e 2,5 lb e i dischi di cambio in chili — mostrano ora LIFTSMITH curvo e il peso. I dischi chiari usano inchiostro scuro così i timbri restano leggibili.",
+  "wn.c.hexDumbbells.title": "Manubri esagonali con il peso",
+  "wn.c.hexDumbbells.body":
+    "I manubri della figura 3D sono esagoni di gomma. Il timbro bianco su una faccia mostra il peso che sollevi, e le teste crescono quando aumenta il carico.",
 };
 
 export const ja: Partial<Record<Key, Message>> = {
@@ -2646,6 +2661,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.plateFaceSmall.title": "すべてのプレートにロゴと重量",
   "wn.c.plateFaceSmall.body":
     "フィギュアのバーベルプレート（10・5・2.5 lbやキロのチェンジプレートも含む）に、弧を描くLIFTSMITHと重量が表示されます。明るい色のプレートは暗いインクで、読みやすく保ちます。",
+  "wn.c.hexDumbbells.title": "重量スタンプ付き六角ダンベル",
+  "wn.c.hexDumbbells.body":
+    "3Dフィギュアのダンベルはゴムの六角になりました。面の白いスタンプに持ち上げている重量が示され、負荷が上がるとヘッドも大きくなります。",
 };
 
 export const pt: Partial<Record<Key, Message>> = {
@@ -3084,6 +3102,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.plateFaceSmall.title": "Logo e peso em cada disco",
   "wn.c.plateFaceSmall.body":
     "Os discos da barra da figura — incluindo 10, 5 e 2,5 lb e os discos de mudança em quilos — mostram agora LIFTSMITH em arco e o peso. Os discos claros usam tinta escura para os carimbos continuarem legíveis.",
+  "wn.c.hexDumbbells.title": "Halteres hexagonais com o peso",
+  "wn.c.hexDumbbells.body":
+    "Os halteres da figura 3D são hexágonos de borracha. O carimbo branco numa face mostra o peso que levantas, e as cabeças crescem quando a carga sobe.",
 };
 
 export const ko: Partial<Record<Key, Message>> = {
@@ -3499,6 +3520,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.plateFaceSmall.title": "모든 원판에 로고와 중량",
   "wn.c.plateFaceSmall.body":
     "피규어 바벨 원판 — 10·5·2.5 lb와 킬로그램 체인지 원판 포함 — 에 곡선 LIFTSMITH와 중량이 표시됩니다. 밝은 원판은 어두운 잉크를 써서 읽기 쉽게 유지합니다.",
+  "wn.c.hexDumbbells.title": "중량 스탬프가 있는 육각 덤벨",
+  "wn.c.hexDumbbells.body":
+    "3D 피규어의 덤벨이 고무 육각이 되었습니다. 면의 흰 스탬프에 드는 무게가 보이고, 부하가 커질수록 헤드도 커집니다.",
 };
 
 export const pl: Partial<Record<Key, Message>> = {
@@ -3935,6 +3959,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.plateFaceSmall.title": "Logo i ciężar na każdym talerzu",
   "wn.c.plateFaceSmall.body":
     "Talerze sztangi na figurze — także 10, 5 i 2,5 lb oraz odpowiadające talerze zmianowe w kilogramach — pokazują teraz wygięte LIFTSMITH i ciężar. Jasne talerze mają ciemny atrament, żeby stemple były czytelne.",
+  "wn.c.hexDumbbells.title": "Hantle heksagonalne z ciężarem",
+  "wn.c.hexDumbbells.body":
+    "Hantle na figurze 3D to gumowe sześciokąty. Biały stempel na ściance pokazuje ciężar, a głowice rosną wraz z obciążeniem.",
 };
 
 export const tr: Partial<Record<Key, Message>> = {
@@ -4373,4 +4400,7 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.plateFaceSmall.title": "Her plakada logo ve ağırlık",
   "wn.c.plateFaceSmall.body":
     "Figürün barbell plakaları — 10, 5 ve 2,5 lb ile kilogram değişim plakaları dahil — artık kavisli LIFTSMITH ve ağırlığı gösteriyor. Açık renkli plakalarda damgaların okunaklı kalması için koyu mürekkep kullanılır.",
+  "wn.c.hexDumbbells.title": "Ağırlıklı altıgen dambıllar",
+  "wn.c.hexDumbbells.body":
+    "3D figürün dambılları artık kauçuk altıgen. Bir yüzdeki beyaz damga kaldırdığın ağırlığı gösterir ve yük arttıkça başlar büyür.",
 };

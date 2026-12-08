@@ -4,9 +4,12 @@ import { loadBar, plateStyle, withBumpers } from "@/lib/plates";
 
 import {
   barDiscs,
+  bellHeadSize,
+  bellKey,
   DECORATIVE,
   DECORATIVE_SMALL,
   DECORATIVE_TRAP,
+  decorativeBellWeight,
   discSize,
   loadingKey,
   poleDiscs,
@@ -213,5 +216,37 @@ describe("landmine pole discs", () => {
     expect(many).toHaveLength(POLE_SEGMENTS);
     // shaft (4) + per disc: two 16-seg rings + 8 thickness edges
     expect(POLE_SEGMENTS).toBe(4 + (16 + 16 + 8) * POLE_MAX_PLATES);
+  });
+});
+
+describe("hex dumbbell size", () => {
+  it("grows the head as the weight goes up", () => {
+    const light = bellHeadSize(5, "lb");
+    const mid = bellHeadSize(20, "lb");
+    const heavy = bellHeadSize(70, "lb");
+    expect(mid.r).toBeGreaterThan(light.r);
+    expect(heavy.r).toBeGreaterThan(mid.r);
+    expect(heavy.w).toBeGreaterThan(light.w);
+    expect(heavy.handle).toBeGreaterThan(light.handle);
+  });
+
+  it("stops the handle at each head's inner face so chrome never enters the stamp", () => {
+    for (const w of [5, 20, 45, 70, 100]) {
+      const s = bellHeadSize(w, "lb");
+      expect(s.handle / 2).toBeLessThanOrEqual(s.z - s.w / 2);
+    }
+  });
+
+  it("stamps the weight number and unit", () => {
+    expect(bellHeadSize(12.5, "kg")).toMatchObject({ labelNum: "12.5", labelUnit: "kg" });
+    expect(bellHeadSize(45, "lb")).toMatchObject({ labelNum: "45", labelUnit: "lb" });
+  });
+
+  it("keys rebuilds on weight and unit, with a decorative default", () => {
+    expect(decorativeBellWeight("kg")).toBe(10);
+    expect(decorativeBellWeight("lb")).toBe(20);
+    expect(bellKey(20, "lb")).toBe("lb:20");
+    expect(bellKey(null, "kg")).toBe("d:kg");
+    expect(bellKey(20, "lb")).not.toBe(bellKey(45, "lb"));
   });
 });
