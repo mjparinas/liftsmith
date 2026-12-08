@@ -66,4 +66,11 @@ describe("CI native builds", () => {
     expect(yml).toContain("scripts/ci-native.mjs");
     expect(yml).toContain("needs.changes.outputs.stamp != 'false'");
   });
+
+  it("fails CI passed when a needed job is abandoned (no runner), not only failure or cancelled", () => {
+    const yml = readFileSync(join(__dirname, "../../.github/workflows/ci.yml"), "utf8");
+    expect(yml).toContain("contains(needs.*.result, 'abandoned')");
+    expect(yml).toContain("contains(needs.*.result, 'failure')");
+    expect(yml).toContain("contains(needs.*.result, 'cancelled')");
+  });
 });

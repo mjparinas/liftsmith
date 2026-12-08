@@ -367,7 +367,10 @@ jobs:
       - name: Every job succeeded
         run: |
           echo '${{ toJSON(needs) }}'
-          if [ "${{ needs.changes.result }}" != "success" ] || [ "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}" = "true" ]; then
+          # success and skipped are fine. failure and cancelled are not. abandoned is GitHub's result when no
+          # runner showed up (macOS arm64 often waits out the queue on Dependabot PRs that touch package-lock and
+          # need the iOS job); treating it as green used to stamp "CI passed tree" without an iOS build.
+          if [ "${{ needs.changes.result }}" != "success" ] || [ "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'abandoned') }}" = "true" ]; then
             exit 1
           fi
       # Lets later runs on the same tree finish at once (see "changes"). A pull request's status goes on its head
