@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 
 import { bodyFor, LiftDemo } from "@/components/demo/LiftDemo";
 import { BRAND } from "@/lib/brand";
-import { forged, forgedYear, type Forged, type ForgedPersonaId } from "@/lib/forged";
+import { forged, forgedYear, forgedYearLabel, monthRibbonTone, type Forged, type ForgedPersonaId } from "@/lib/forged";
 import { createForgedLink, forgedLinkError } from "@/lib/forgedLinks";
 import { toPublicPayload } from "@/lib/forgedPublic";
 import { date, num, t } from "@/lib/i18n";
@@ -51,23 +51,32 @@ function parseYear(arg: string | undefined, now: number): number {
   return forgedYear(now);
 }
 
-function MonthRibbon({ active, best }: { active: number | null; best: number | null }) {
+function MonthRibbon({ year, byMonth, best }: { year: number; byMonth: readonly number[] | null; best: number | null }) {
   return (
-    <div className="flex gap-0.5" aria-hidden>
-      {Array.from({ length: 12 }, (_, i) => (
-        <span
-          key={i}
-          className="h-1.5 flex-1 rounded-full transition-colors duration-500"
-          style={{
-            background:
-              best === i
-                ? "var(--color-ember)"
-                : active !== null && i <= active
-                  ? "color-mix(in srgb, var(--color-accent) 55%, transparent)"
-                  : "var(--color-raised)",
-          }}
-        />
-      ))}
+    <div role="img" aria-label={t("forged.monthRibbon")}>
+      <div className="mb-1 flex justify-between text-[0.65rem] font-semibold uppercase tracking-wider text-faint">
+        <span>{date(new Date(year, 0, 1), { month: "short" })}</span>
+        <span>{date(new Date(year, 11, 1), { month: "short" })}</span>
+      </div>
+      <div className="flex gap-0.5" aria-hidden>
+        {Array.from({ length: 12 }, (_, i) => {
+          const tone = monthRibbonTone(i, byMonth, best);
+          return (
+            <span
+              key={i}
+              className="h-1.5 flex-1 rounded-full"
+              style={{
+                background:
+                  tone === "best"
+                    ? "var(--color-ember)"
+                    : tone === "active"
+                      ? "color-mix(in srgb, var(--color-accent) 55%, transparent)"
+                      : "var(--color-raised)",
+              }}
+            />
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -76,13 +85,15 @@ function LogPage({
   children,
   tint,
   backdrop,
-  ribbonMonth,
+  year,
+  byMonth,
   bestMonth,
 }: {
   children: ReactNode;
   tint?: string;
   backdrop: BackdropKind;
-  ribbonMonth: number | null;
+  year: number;
+  byMonth: readonly number[] | null;
   bestMonth: number | null;
 }) {
   return (
@@ -96,7 +107,7 @@ function LogPage({
     >
       <Backdrop kind={backdrop} />
       <div className="relative mb-4">
-        <MonthRibbon active={ribbonMonth} best={bestMonth} />
+        <MonthRibbon year={year} byMonth={byMonth} best={bestMonth} />
       </div>
       <div className="fg-seq relative flex flex-1 flex-col">{children}</div>
     </div>
@@ -144,17 +155,18 @@ function PersonaPage({
 
 function shareItems(f: Forged, unit: "kg" | "lb"): Shareable[] {
   const kicker = t("forged.kicker");
+  const year = forgedYearLabel(f.year);
   const base = { kicker, footer: BRAND.name, tiles: [] as [string, string][], lines: [] as string[] };
   return [
     {
       id: `forged-${f.year}-summary`,
       kind: "recap",
-      label: t("forged.summary", { year: String(f.year) }),
+      label: t("forged.summary", { year }),
       figure: f.topExercise?.id,
       file: `liftsmith-forged-${f.year}`,
       card: (o) => ({
         kicker,
-        headline: t("forged.summary", { year: String(f.year) }),
+        headline: t("forged.summary", { year }),
         tiles: [
           [t("recap.card.workouts"), num(f.workouts)],
           ...(o.weights ? ([[t("recap.card.lifted"), fmtTonnage(f.volumeKg, unit)]] as [string, string][]) : []),
@@ -175,7 +187,7 @@ function shareItems(f: Forged, unit: "kg" | "lb"): Shareable[] {
       file: `liftsmith-forged-${f.year}-workouts`,
       card: (o) => ({
         ...base,
-        headline: String(f.year),
+        headline: year,
         big: { value: num(f.workouts), label: t("forged.workouts") },
         lines: f.longestStreakWeeks > 1 ? [t("forged.streak", { n: f.longestStreakWeeks })] : [],
         name: o.name,
@@ -189,7 +201,7 @@ function shareItems(f: Forged, unit: "kg" | "lb"): Shareable[] {
       file: `liftsmith-forged-${f.year}-lifted`,
       card: (o) => ({
         ...base,
-        headline: String(f.year),
+        headline: year,
         big: o.weights
           ? { value: fmtTonnage(f.volumeKg, unit), label: t("recap.card.lifted") }
           : { value: num(f.sets), label: t("recap.card.sets") },
@@ -274,9 +286,12 @@ export function ForgedScreen({ arg }: { arg?: string }) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      // Space on a focused button presses that button; only a bare Space turns the page.
-      const onControl = e.target instanceof HTMLElement && !!e.target.closest("button, a, input, [role='radio']");
-      if (e.key === "ArrowRight" || (e.key === " " && !onControl)) {
+      // Don't steal Space/arrows from buttons, radios or fields on share/challenge.
+      const el = e.target;
+      if (el instanceof HTMLElement && el.closest("button, a, input, textarea, select, [role='radio'], [contenteditable='true']")) {
+        if (e.key !== "Escape") return;
+      }
+      if (e.key === "ArrowRight" || e.key === " ") {
         e.preventDefault();
         goPage(1);
       }
@@ -291,20 +306,28 @@ export function ForgedScreen({ arg }: { arg?: string }) {
   });
 
   const touchX = useRef<number | null>(null);
+  const touchOnControl = useRef(false);
   const onTouchStart = (e: React.TouchEvent) => {
     touchX.current = e.changedTouches[0]?.clientX ?? null;
+    const start = e.target;
+    touchOnControl.current = start instanceof Element && !!start.closest("button, a, input, textarea, select, [role='radio']");
   };
   const onTouchEnd = (e: React.TouchEvent) => {
     const x0 = touchX.current;
     const x1 = e.changedTouches[0]?.clientX;
+    const fromControl = touchOnControl.current;
     touchX.current = null;
-    if (x0 == null || x1 == null) return;
+    touchOnControl.current = false;
+    if (fromControl || x0 == null || x1 == null) return;
     const dx = x1 - x0;
     if (Math.abs(dx) < 48) return;
     goPage(dx < 0 ? 1 : -1);
   };
 
   const persona = f.persona as ForgedPersonaId;
+  const yearLabel = forgedYearLabel(f.year);
+  /** Same Jan–Dec activity ribbon on every rich page — not a page scrubber. */
+  const pageProps = { year: f.year, byMonth: f.workoutsByMonth as readonly number[], bestMonth: f.bestMonth };
   const items = shareItems(f, unit);
   const weight = (kg: number) => fmtNum(fromKg(kg, unit));
   const hoursText = (n: number) => num(n / 10);
@@ -351,13 +374,13 @@ export function ForgedScreen({ arg }: { arg?: string }) {
 
         <div key={cur} className={dir > 0 ? "fg-next" : "fg-prev"}>
           {cur === "cover" && (
-            <LogPage tint="var(--color-accent)" backdrop="embers" ribbonMonth={null} bestMonth={f.bestMonth}>
+            <LogPage tint="var(--color-accent)" backdrop="embers" {...pageProps}>
               <p className="pt-10 text-xs font-semibold uppercase tracking-wider text-muted">{t("forged.kicker")}</p>
               <h1 className="display mt-3 text-6xl font-extrabold leading-none tracking-tight">
                 Forged
                 <br />
                 <span ref={stampRef} className="fg-stamp text-accent">
-                  {f.year}
+                  {yearLabel}
                 </span>
               </h1>
               <p className="mt-5 text-lg text-muted">{t("forged.coverLine")}</p>
@@ -372,14 +395,14 @@ export function ForgedScreen({ arg }: { arg?: string }) {
           )}
 
           {cur === "thin" && (
-            <LogPage backdrop="embers" ribbonMonth={null} bestMonth={null}>
+            <LogPage backdrop="embers" year={f.year} byMonth={null} bestMonth={null}>
               <EmptyState icon="trophy" mascot="curious" title={t("forged.thinTitle")} body={t("forged.thinBody")} />
             </LogPage>
           )}
 
           {cur === "showed" && (
-            <LogPage tint="var(--color-cyan)" backdrop="calendar" ribbonMonth={2} bestMonth={f.bestMonth}>
-              <h2 className="text-xl font-bold">{t("forged.showedUp", { year: String(f.year) })}</h2>
+            <LogPage tint="var(--color-cyan)" backdrop="calendar" {...pageProps}>
+              <h2 className="text-xl font-bold">{t("forged.showedUp", { year: yearLabel })}</h2>
               <div>
                 <p className="display mt-3 text-7xl font-extrabold leading-none tracking-tight">
                   <Count value={f.workouts} />
@@ -422,7 +445,7 @@ export function ForgedScreen({ arg }: { arg?: string }) {
           )}
 
           {cur === "lifted" && (
-            <LogPage tint="var(--color-violet)" backdrop="plates" ribbonMonth={f.bestMonth} bestMonth={f.bestMonth}>
+            <LogPage tint="var(--color-violet)" backdrop="plates" {...pageProps}>
               <h2 className="text-xl font-bold">{t("forged.lifted")}</h2>
               <div>
                 <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-muted">{t("forged.volumeLabel")}</p>
@@ -449,7 +472,7 @@ export function ForgedScreen({ arg }: { arg?: string }) {
           )}
 
           {cur === "signature" && f.topExercise && (
-            <LogPage tint="var(--color-mint)" backdrop="aurora" ribbonMonth={6} bestMonth={f.bestMonth}>
+            <LogPage tint="var(--color-mint)" backdrop="aurora" {...pageProps}>
               <h2 className="text-xl font-bold">{t("forged.signature")}</h2>
               <p className="text-muted">{t("forged.signatureLine")}</p>
               <div className="mt-2 h-64">
@@ -472,7 +495,7 @@ export function ForgedScreen({ arg }: { arg?: string }) {
           )}
 
           {cur === "stronger" && (
-            <LogPage tint="var(--color-ember)" backdrop="rays" ribbonMonth={8} bestMonth={f.bestMonth}>
+            <LogPage tint="var(--color-ember)" backdrop="rays" {...pageProps}>
               <h2 className="text-xl font-bold">{t("forged.stronger")}</h2>
               <p ref={prRef} className="display mt-3 text-4xl font-extrabold tracking-tight">
                 {t("forged.prs", { n: num(prCount) })}
@@ -513,16 +536,16 @@ export function ForgedScreen({ arg }: { arg?: string }) {
           )}
 
           {cur === "persona" && (
-            <LogPage tint="var(--grad-c)" backdrop="spotlight" ribbonMonth={10} bestMonth={f.bestMonth}>
+            <LogPage tint="var(--grad-c)" backdrop="spotlight" {...pageProps}>
               <PersonaPage persona={persona} revealed={revealed} onReveal={reveal} strip={strip} />
             </LogPage>
           )}
 
           {cur === "share" && (
-            <LogPage tint="var(--color-accent)" backdrop="stars" ribbonMonth={11} bestMonth={f.bestMonth}>
+            <LogPage tint="var(--color-accent)" backdrop="stars" {...pageProps}>
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <h2 className="display text-3xl font-extrabold tracking-tight">{t("forged.summary", { year: String(f.year) })}</h2>
+                  <h2 className="display text-3xl font-extrabold tracking-tight">{t("forged.summary", { year: yearLabel })}</h2>
                   <p className="mt-1 font-semibold text-accent">{t(`forged.persona.${persona}`)}</p>
                 </div>
                 <Mascot mood="happy" size={64} />
@@ -582,7 +605,7 @@ export function ForgedScreen({ arg }: { arg?: string }) {
           )}
 
           {cur === "challenge" && (
-            <LogPage tint="var(--color-violet)" backdrop="stars" ribbonMonth={11} bestMonth={null}>
+            <LogPage tint="var(--color-violet)" backdrop="stars" year={f.year} byMonth={null} bestMonth={null}>
               <h2 className="text-2xl font-extrabold tracking-tight">{t("ych.title")}</h2>
               {ch ? (
                 <div>
