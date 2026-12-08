@@ -416,6 +416,9 @@ export const en = {
   "wn.c.forged.title": "Forged: your year in lifting",
   "wn.c.forged.body":
     "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+  "wn.c.forgedShot.title": "Screenshots on Forged stay open",
+  "wn.c.forgedShot.body":
+    "Taking a screenshot during Forged no longer trips the screen on Android. Share cards open as usual, and the year reads as 2026 instead of 2,026.",
 } as const;
 
 type Key = keyof typeof en;
@@ -845,6 +848,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.forged.title": "Forged: your year in lifting",
   "wn.c.forged.body":
     "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+  "wn.c.forgedShot.title": "Screenshots on Forged stay open",
+  "wn.c.forgedShot.body":
+    "Taking a screenshot during Forged no longer trips the screen on Android. Share cards open as usual, and the year reads as 2026 instead of 2,026.",
 };
 
 export const fr: Partial<Record<Key, Message>> = {
@@ -1276,6 +1282,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.forged.title": "Forged: your year in lifting",
   "wn.c.forged.body":
     "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+  "wn.c.forgedShot.title": "Screenshots on Forged stay open",
+  "wn.c.forgedShot.body":
+    "Taking a screenshot during Forged no longer trips the screen on Android. Share cards open as usual, and the year reads as 2026 instead of 2,026.",
 };
 
 export const de: Partial<Record<Key, Message>> = {
@@ -1701,6 +1710,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.forged.title": "Forged: your year in lifting",
   "wn.c.forged.body":
     "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+  "wn.c.forgedShot.title": "Screenshots on Forged stay open",
+  "wn.c.forgedShot.body":
+    "Taking a screenshot during Forged no longer trips the screen on Android. Share cards open as usual, and the year reads as 2026 instead of 2,026.",
 };
 
 export const it: Partial<Record<Key, Message>> = {
@@ -2127,6 +2139,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.forged.title": "Forged: your year in lifting",
   "wn.c.forged.body":
     "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+  "wn.c.forgedShot.title": "Screenshots on Forged stay open",
+  "wn.c.forgedShot.body":
+    "Taking a screenshot during Forged no longer trips the screen on Android. Share cards open as usual, and the year reads as 2026 instead of 2,026.",
 };
 
 export const ja: Partial<Record<Key, Message>> = {
@@ -2539,6 +2554,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.forged.title": "Forged: your year in lifting",
   "wn.c.forged.body":
     "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+  "wn.c.forgedShot.title": "Screenshots on Forged stay open",
+  "wn.c.forgedShot.body":
+    "Taking a screenshot during Forged no longer trips the screen on Android. Share cards open as usual, and the year reads as 2026 instead of 2,026.",
 };
 
 export const pt: Partial<Record<Key, Message>> = {
@@ -2959,6 +2977,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.forged.title": "Forged: your year in lifting",
   "wn.c.forged.body":
     "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+  "wn.c.forgedShot.title": "Screenshots on Forged stay open",
+  "wn.c.forgedShot.body":
+    "Taking a screenshot during Forged no longer trips the screen on Android. Share cards open as usual, and the year reads as 2026 instead of 2,026.",
 };
 
 export const ko: Partial<Record<Key, Message>> = {
@@ -3357,6 +3378,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.forged.title": "Forged: your year in lifting",
   "wn.c.forged.body":
     "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+  "wn.c.forgedShot.title": "Screenshots on Forged stay open",
+  "wn.c.forgedShot.body":
+    "Taking a screenshot during Forged no longer trips the screen on Android. Share cards open as usual, and the year reads as 2026 instead of 2,026.",
 };
 
 export const pl: Partial<Record<Key, Message>> = {
@@ -3775,6 +3799,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.forged.title": "Forged: your year in lifting",
   "wn.c.forged.body":
     "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+  "wn.c.forgedShot.title": "Screenshots on Forged stay open",
+  "wn.c.forgedShot.body":
+    "Taking a screenshot during Forged no longer trips the screen on Android. Share cards open as usual, and the year reads as 2026 instead of 2,026.",
 };
 
 export const tr: Partial<Record<Key, Message>> = {
@@ -4196,4 +4223,7 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.forged.title": "Forged: your year in lifting",
   "wn.c.forged.body":
     "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+  "wn.c.forgedShot.title": "Screenshots on Forged stay open",
+  "wn.c.forgedShot.body":
+    "Taking a screenshot during Forged no longer trips the screen on Android. Share cards open as usual, and the year reads as 2026 instead of 2,026.",
 };
