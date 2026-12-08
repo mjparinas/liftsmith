@@ -1278,11 +1278,12 @@ export const emails: Record<string, Words> = {
     intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",
     points: [
       "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
-      "Search by words like PPL, glutes or full body. Sort For you, Popular or New, and turn on Fits my gym.",
-      "Each card says who it is best for. Tap the star to like a plan; liked ones always float to the top.",
+      "Each plan has a one-sentence description and tags. Filter by glutes, chest, arms, legs and more under the search box.",
+      "Search by words like PPL or full body. Sort For you, Popular or New, and turn on Fits my gym.",
+      "Tap the star to like a plan; liked ones always float to the top. Popular and trendy plans stay near the top too.",
       "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
     ],
-    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
+    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you — and editorial popularity keeps high-demand plans visible.",
   },
   "lifetime-pro": {
     title: "Pro enquanto o serviço existir",
@@ -1402,5 +1403,17 @@ export const emails: Record<string, Words> = {
       "Lean mode and reduce motion keep the pages but calm the motion.",
     ],
     dyk: "A separate page at the end invites you into the challenge — the story and the commitment stay apart on purpose.",
+  },
+  "quiet-moments": {
+    title: "Momentos calmos que ainda dizem o que fazer a seguir",
+    intro:
+      "Nem cada final é um recorde. Treinos comuns e dias de descanso agora têm uma linha calma que aponta para a frente — sem taps nem chrome de jogo a mais.",
+    points: [
+      "Depois de um treino comum, Concluído nomeia que músculo estará pronto (ou vai liderar) no teu próximo dia de treino, sob o título.",
+      "O Que vem a seguir mantém o detalhe completo de recuperação e Bloquear a próxima sessão por baixo.",
+      "Num dia de descanso planeado, Hoje diz Recuperar também é treinar, oferece Alongue hoje e nomeia o teu próximo treino a partir da agenda.",
+      "Sem culpa de sequência nos dias de descanso: as notas do coach continuam quando há algo a fazer.",
+    ],
+    dyk: "O modo Simples só corta movimento e confetti — estas linhas continuam a aparecer.",
   },
 };

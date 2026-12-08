@@ -1277,12 +1277,13 @@ export const emails: Record<string, Words> = {
     title: "Doscientos planes, ordenados para ti",
     intro: "Explora entrenamientos y programas de varias semanas de Liftsmith. Marca con Me gusta los que quieras: se quedan arriba.",
     points: [
-      "Abre Ajustes › Programa › Ver planes, o Programas › Planes de Liftsmith.",
-      "Busca con palabras como PPL, glúteos o cuerpo completo. Ordena Para ti, Populares o Nuevos, y activa Cabe en mi gimnasio.",
-      "Cada tarjeta dice para quién es. Toca la estrella para marcarlo; los marcados se quedan arriba.",
-      "Hay una estantería gratis para todos. Pro abre el resto del catálogo.",
+      "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
+      "Each plan has a one-sentence description and tags. Filter by glutes, chest, arms, legs and more under the search box.",
+      "Search by words like PPL or full body. Sort For you, Popular or New, and turn on Fits my gym.",
+      "Tap the star to like a plan; liked ones always float to the top. Popular and trendy plans stay near the top too.",
+      "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
     ],
-    dyk: "Para ti ordena suavemente según tu experiencia, objetivo y preferencias — por ejemplo planes de glúteos cuando encajan contigo.",
+    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you — and editorial popularity keeps high-demand plans visible.",
   },
   "lifetime-pro": {
     title: "Pro mientras exista el servicio",
@@ -1402,5 +1403,17 @@ export const emails: Record<string, Words> = {
       "Lean mode and reduce motion keep the pages but calm the motion.",
     ],
     dyk: "A separate page at the end invites you into the challenge — the story and the commitment stay apart on purpose.",
+  },
+  "quiet-moments": {
+    title: "Momentos tranquilos que aún dicen qué hacer después",
+    intro:
+      "No cada final es un récord. Los entrenamientos normales y los días de descanso ahora tienen una línea calmada que apunta adelante, sin taps ni chrome de juego extra.",
+    points: [
+      "Tras un entrenamiento corriente, Hecho nombra qué músculo estará listo (o llevará) en tu próximo día de entrenamiento, bajo el titular.",
+      "Qué sigue sigue con el detalle completo de recuperación y Bloquear la próxima sesión debajo.",
+      "En un día de descanso planificado, Hoy dice Recuperarse también es entrenar, ofrece Estira hoy y nombra tu próximo día desde el horario.",
+      "Sin culpa de racha en los días de descanso: las notas del coach siguen cuando hay algo que hacer.",
+    ],
+    dyk: "El modo Ligero solo corta el movimiento y el confeti: estas líneas se siguen viendo.",
   },
 };

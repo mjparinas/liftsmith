@@ -1281,11 +1281,12 @@ export const emails: Record<string, Words> = {
     intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",
     points: [
       "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
-      "Search by words like PPL, glutes or full body. Sort For you, Popular or New, and turn on Fits my gym.",
-      "Each card says who it is best for. Tap the star to like a plan; liked ones always float to the top.",
+      "Each plan has a one-sentence description and tags. Filter by glutes, chest, arms, legs and more under the search box.",
+      "Search by words like PPL or full body. Sort For you, Popular or New, and turn on Fits my gym.",
+      "Tap the star to like a plan; liked ones always float to the top. Popular and trendy plans stay near the top too.",
       "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
     ],
-    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
+    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you — and editorial popularity keeps high-demand plans visible.",
   },
   "lifetime-pro": {
     title: "Pro für die Laufzeit des Dienstes",
@@ -1405,5 +1406,17 @@ export const emails: Record<string, Words> = {
       "Lean mode and reduce motion keep the pages but calm the motion.",
     ],
     dyk: "A separate page at the end invites you into the challenge — the story and the commitment stay apart on purpose.",
+  },
+  "quiet-moments": {
+    title: "Ruhige Momente, die trotzdem sagen, was als Nächstes dran ist",
+    intro:
+      "Nicht jedes Ende ist ein Rekord. Gewöhnliche Einheiten und Ruhetage bekommen jetzt eine ruhige Zeile, die nach vorne zeigt — ohne Extra-Tipps oder Game-Chrome.",
+    points: [
+      "Nach einem normalen Training nennt Fertig unter der Überschrift, welcher Muskel am nächsten Trainingstag bereit ist (oder führt).",
+      "Was als Nächstes hält weiter die volle Erholungsdetail und Nächste Einheit festlegen darunter.",
+      "An einem geplanten Ruhetag sagt Heute Erholung ist die Arbeit, bietet Heute dehnen und nennt deinen nächsten Trainingstag aus dem Plan.",
+      "Kein Serien-Schuldgefühl an Ruhetagen: Coach-Notizen bleiben, wenn etwas zu tun ist.",
+    ],
+    dyk: "Lean-Modus schneidet nur Bewegung und Konfetti weg — diese Zeilen bleiben.",
   },
 };

@@ -527,21 +527,126 @@ for (const p of proPrograms) {
 
 // Generate many Pro specialty workouts and short programs to reach ~200
 const specialtyDays = [
-  { key: "push", day: PUSH_DAY, focus: ["push", "chest", "shoulders"] as PlanFocus[], goal: "muscle" as const },
-  { key: "pull", day: PULL_DAY, focus: ["pull", "back"] as PlanFocus[], goal: "muscle" as const },
-  { key: "legs", day: LEGS_DAY, focus: ["legs", "glutes"] as PlanFocus[], goal: "muscle" as const },
-  { key: "glutes", day: GLUTE_DAY, focus: ["glutes", "legs", "hypertrophy"] as PlanFocus[], goal: "muscle" as const },
-  { key: "chest-arms", day: CHEST_ARMS, focus: ["chest", "arms", "hypertrophy"] as PlanFocus[], goal: "muscle" as const },
-  { key: "back-arms", day: BACK_ARMS, focus: ["back", "arms", "hypertrophy"] as PlanFocus[], goal: "muscle" as const },
-  { key: "shoulders", day: SHOULDERS, focus: ["shoulders", "arms"] as PlanFocus[], goal: "muscle" as const },
-  { key: "squat", day: POWER_SQUAT, focus: ["powerlifting", "legs", "strength"] as PlanFocus[], goal: "strength" as const },
-  { key: "bench", day: POWER_BENCH, focus: ["powerlifting", "chest", "strength"] as PlanFocus[], goal: "strength" as const },
-  { key: "deadlift", day: POWER_DEAD, focus: ["powerlifting", "back", "strength"] as PlanFocus[], goal: "strength" as const },
-  { key: "upper", day: UPPER_A, focus: ["upperLower", "hypertrophy"] as PlanFocus[], goal: "muscle" as const },
-  { key: "lower", day: LOWER_A, focus: ["upperLower", "legs", "glutes"] as PlanFocus[], goal: "muscle" as const },
-  { key: "home", day: HOME_BW, focus: ["home", "bodyweight"] as PlanFocus[], goal: "fitness" as const },
-  { key: "machine", day: FULL_MACHINE, focus: ["machine", "fullBody"] as PlanFocus[], goal: "fitness" as const },
-  { key: "express", day: BUSY_FULL, focus: ["busy", "fullBody", "dumbbell"] as PlanFocus[], goal: "fitness" as const },
+  {
+    key: "push",
+    day: PUSH_DAY,
+    focus: ["push", "chest", "shoulders"] as PlanFocus[],
+    goal: "muscle" as const,
+    about: "Chest, shoulders and triceps in one ready push session.",
+    fad: 8,
+  },
+  {
+    key: "pull",
+    day: PULL_DAY,
+    focus: ["pull", "back"] as PlanFocus[],
+    goal: "muscle" as const,
+    about: "Back, hinges and biceps in one ready pull session.",
+    fad: 6,
+  },
+  {
+    key: "legs",
+    day: LEGS_DAY,
+    focus: ["legs", "glutes"] as PlanFocus[],
+    goal: "muscle" as const,
+    about: "Squats, hinges, lunges and calves for a full lower-body day.",
+    fad: 12,
+  },
+  {
+    key: "glutes",
+    day: GLUTE_DAY,
+    focus: ["glutes", "legs", "hypertrophy"] as PlanFocus[],
+    goal: "muscle" as const,
+    about: "Hip thrusts, hinges and split squats aimed at glute growth.",
+    fad: 28,
+  },
+  {
+    key: "chest-arms",
+    day: CHEST_ARMS,
+    focus: ["chest", "arms", "hypertrophy"] as PlanFocus[],
+    goal: "muscle" as const,
+    about: "Presses, flies and arm work for chest and arm size.",
+    fad: 26,
+  },
+  {
+    key: "back-arms",
+    day: BACK_ARMS,
+    focus: ["back", "arms", "hypertrophy"] as PlanFocus[],
+    goal: "muscle" as const,
+    about: "Rows, pulldowns and curls for a thicker back and arms.",
+    fad: 10,
+  },
+  {
+    key: "shoulders",
+    day: SHOULDERS,
+    focus: ["shoulders", "arms"] as PlanFocus[],
+    goal: "muscle" as const,
+    about: "Presses and raises for wider, stronger shoulders.",
+    fad: 14,
+  },
+  {
+    key: "squat",
+    day: POWER_SQUAT,
+    focus: ["powerlifting", "legs", "strength"] as PlanFocus[],
+    goal: "strength" as const,
+    about: "Heavy squat focus with supporting lower-body work.",
+    fad: 4,
+  },
+  {
+    key: "bench",
+    day: POWER_BENCH,
+    focus: ["powerlifting", "chest", "strength"] as PlanFocus[],
+    goal: "strength" as const,
+    about: "Heavy bench focus with pressing accessories.",
+    fad: 6,
+  },
+  {
+    key: "deadlift",
+    day: POWER_DEAD,
+    focus: ["powerlifting", "back", "strength"] as PlanFocus[],
+    goal: "strength" as const,
+    about: "Heavy deadlift focus with hinges and rows.",
+    fad: 4,
+  },
+  {
+    key: "upper",
+    day: UPPER_A,
+    focus: ["upperLower", "hypertrophy"] as PlanFocus[],
+    goal: "muscle" as const,
+    about: "A complete upper-body day for an upper/lower week.",
+    fad: 8,
+  },
+  {
+    key: "lower",
+    day: LOWER_A,
+    focus: ["upperLower", "legs", "glutes"] as PlanFocus[],
+    goal: "muscle" as const,
+    about: "A complete lower-body day for an upper/lower week.",
+    fad: 10,
+  },
+  {
+    key: "home",
+    day: HOME_BW,
+    focus: ["home", "bodyweight"] as PlanFocus[],
+    goal: "fitness" as const,
+    about: "Push, pull, lunges and hinges with no machines needed.",
+    fad: 10,
+  },
+  {
+    key: "machine",
+    day: FULL_MACHINE,
+    focus: ["machine", "fullBody"] as PlanFocus[],
+    goal: "fitness" as const,
+    about: "A guided full-body circuit on machines.",
+    fad: 6,
+  },
+  {
+    key: "express",
+    day: BUSY_FULL,
+    focus: ["busy", "fullBody", "dumbbell"] as PlanFocus[],
+    goal: "fitness" as const,
+    about: "Four compounds when you only have about half an hour.",
+    fad: 12,
+  },
 ];
 
 const levels: PlanLevel[] = ["beginner", "intermediate", "advanced"];
@@ -567,12 +672,12 @@ let n = 0;
 for (const s of specialtyDays) {
   for (const level of levels) {
     n += 1;
-    const pop = 40 + ((n * 7) % 45);
+    const pop = Math.min(96, 42 + ((n * 7) % 40) + s.fad);
     add(
       workout({
         id: `${s.key}-${level}-${n}`,
         title: `${level[0]!.toUpperCase()}${level.slice(1)} ${s.key.replace("-", " ")} session`,
-        about: `A ${level} ${s.key.replace("-", " ")} workout with ready set counts. Save it and reuse it in your own week.`,
+        about: s.about,
         forWhom: who[s.key]!,
         goal: s.goal,
         level,
@@ -686,21 +791,30 @@ const extras: OfficialPlan[] = [
 for (const p of extras) add(p);
 
 // Top up to at least 200 with numbered Pro full-body variants
+const variantAbout = [
+  "Barbell full body with squat, press and row patterns.",
+  "A second barbell full-body day with hinge and overhead work.",
+  "Dumbbell full body when the racks are taken.",
+  "A second dumbbell full-body day with lunges and presses.",
+  "Machine full body with simple, guided load choices.",
+  "A short dumbbell full body when time is tight.",
+];
 let i = 0;
 while (out.length < 200) {
   i += 1;
   const level = levels[i % 3]!;
-  const daySet = [FULL_A_BB, FULL_B_BB, FULL_A_DB, FULL_B_DB, FULL_MACHINE, BUSY_FULL][i % 6]!;
+  const dayIdx = i % 6;
+  const daySet = [FULL_A_BB, FULL_B_BB, FULL_A_DB, FULL_B_DB, FULL_MACHINE, BUSY_FULL][dayIdx]!;
   add(
     workout({
       id: `full-variant-${i}`,
       title: `Full body variant ${i}`,
-      about: "Another full-body template with the same movement pattern and a fresh id for browsing variety.",
+      about: variantAbout[dayIdx]!,
       forWhom: "Lifters who want more full-body options that still fit a typical gym.",
       goal: i % 2 ? "muscle" : "strength",
       level,
       tier: "pro",
-      focus: ["fullBody", level === "beginner" ? "strength" : "hypertrophy"],
+      focus: ["fullBody", level === "beginner" ? "strength" : "hypertrophy", dayIdx >= 4 ? "busy" : dayIdx >= 2 ? "dumbbell" : "barbell"],
       popularity: 30 + (i % 40),
       day: daySet,
     }),
