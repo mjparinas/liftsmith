@@ -8,6 +8,7 @@ import { useEffect, useMemo, useState, type CSSProperties } from "react";
 
 import { canCheckIn, checkinText, sendCheckin } from "@/lib/buddy";
 import { exercise } from "@/lib/exercises";
+import { forged, forgedSeasonOpen, forgedYear } from "@/lib/forged";
 import { COSMETICS } from "@/lib/game";
 import { lastWorkout, repeatPlan } from "@/lib/ghost";
 import { date, t as tr } from "@/lib/i18n";
@@ -30,6 +31,7 @@ import { newlyUnlocked, unlockContext } from "@/lib/themes";
 import { MUSCLE_LABEL, type Muscle } from "@/lib/types";
 import { fmtNum, fromKg } from "@/lib/units";
 import { useNow } from "@/lib/useNow";
+import { yearChallenge } from "@/lib/yearChallenge";
 import type { MessageKey } from "@/locales/en";
 
 import { SECTION_LABEL } from "../titles";
@@ -182,7 +184,7 @@ export function SeasonalTeaser() {
   );
 }
 
-/** Anniversary, welcome back, new theme and seasonal challenge cards. */
+/** Anniversary, Forged, welcome back, new theme and seasonal challenge cards. */
 export function TodayMoments() {
   const { stats, events, profile, setProfile, active } = useApp();
   const now = useNow(60_000);
@@ -196,13 +198,61 @@ export function TodayMoments() {
   const fresh = newlyUnlocked(profile.delight?.seenThemes ?? [], uctx);
   const freshSkins = newlyUnlockedSkins(profile.delight?.seenSkins ?? [], uctx);
   const seasonal = seasonalChallenges(events, now);
+  const y = forgedYear(now);
+  const forgedKey = `forged-${y}`;
+  const showForged = forgedSeasonOpen(now) && !seen.includes(forgedKey) && forged(events, y, now).workouts >= 1;
+  const ych = yearChallenge(events, now);
+  // Forged owns Today first; after dismiss/open, the New Year challenge card may show.
+  const showYch = !!ych && !showForged && (ych.joined || !seen.includes(`ych-${ych.seasonYear}`));
   if (active) return null;
   const showAnniv = !!(anniv && !seen.includes(annivKey));
   // Cards only: no non-card teaser here (SeasonalTeaser sits with the extras).
-  if (!showAnniv && !moments.length && !fresh.length && !freshSkins.length && !seasonal.length) return null;
+  if (!showAnniv && !showForged && !showYch && !moments.length && !fresh.length && !freshSkins.length && !seasonal.length) return null;
   const dismiss = (id: string) => setProfile({ delight: { ...profile.delight, seenMoments: [...seen.slice(-40), `${id}:${day}`] } });
   return (
     <div className="mt-4 space-y-3">
+      {showForged && (
+        <button
+          type="button"
+          data-testid="forged-today"
+          onClick={() => {
+            haptic("tick");
+            setProfile({ delight: { ...profile.delight, seenMoments: [...seen.slice(-40), forgedKey] } });
+            go("forged", String(y));
+          }}
+          className="press card-tint flex w-full items-center gap-3 p-4 text-left"
+          style={{ ["--tint" as string]: "var(--color-violet)" }}
+        >
+          <Badge icon="trophy" tint="var(--color-violet)" />
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold">{tr("forged.cardTitle", { year: y })}</span>
+            <span className="block text-sm text-muted">{tr("forged.cardBody")}</span>
+          </span>
+        </button>
+      )}
+      {showYch && ych && (
+        <button
+          type="button"
+          data-testid="ych-today"
+          onClick={() => {
+            haptic("tick");
+            if (!ych.joined) setProfile({ delight: { ...profile.delight, seenMoments: [...seen.slice(-40), `ych-${ych.seasonYear}`] } });
+            go("forged", String(forgedYear(now)));
+          }}
+          className="press card-tint flex w-full items-center gap-3 p-4 text-left"
+          style={{ ["--tint" as string]: "var(--color-ember)" }}
+        >
+          <Badge icon="flame" tint="var(--color-ember)" />
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold">{tr("ych.cardTitle")}</span>
+            <span className="block text-sm text-muted">
+              {ych.joined && ych.goal
+                ? `${tr("ych.progress", { n: ych.progress, goal: ych.goal })}${ych.daysLeft ? tr("ych.daysLeft", { count: ych.daysLeft }) : ""}`
+                : tr("ych.cardJoin", { year: ych.seasonYear })}
+            </span>
+          </span>
+        </button>
+      )}
       {showAnniv && (
         <AnniversaryCard
           a={anniv!}
@@ -512,17 +562,20 @@ export function RecapAndPhotos() {
   const p = suggestedPeriod(now);
   const [shareOpen, setShareOpen] = useState(false);
   const canShare = stats.sessions.length > 0;
+  const yearStory = p.kind === "year";
   return (
     <div className="desk-span mt-3 space-y-3">
       <div className="grid grid-cols-2 gap-3">
         <button
           type="button"
-          onClick={() => go("recap", p.kind === "year" ? `y${new Date(p.start).getFullYear()}` : `m${p.start}`)}
+          onClick={() => (yearStory ? go("forged", String(new Date(p.start).getFullYear())) : go("recap", `m${p.start}`))}
           className="press card p-4 text-left"
         >
-          <Badge icon={p.kind === "year" ? "trophy" : "calendar"} tint="var(--color-violet)" />
-          <span className="mt-2 block font-semibold">{p.kind === "year" ? tr("x.year") : tr("x.month")}</span>
-          <span className="block text-xs text-muted">{tr("x.highlights")}</span>
+          <Badge icon={yearStory ? "trophy" : "calendar"} tint="var(--color-violet)" />
+          <span className="mt-2 block font-semibold">
+            {yearStory ? tr("forged.summary", { year: new Date(p.start).getFullYear() }) : tr("x.month")}
+          </span>
+          <span className="block text-xs text-muted">{yearStory ? tr("forged.cardBody") : tr("x.highlights")}</span>
         </button>
         <button type="button" onClick={() => go("photos")} className="press card p-4 text-left">
           <Badge icon="camera" tint="var(--color-cyan)" />

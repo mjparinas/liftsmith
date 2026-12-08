@@ -1319,6 +1319,29 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Seu assistente também pode explicar melhor uma nota do coach ou uma semana de deload, com os seus próprios números.",
   },
+  "done-today-widget": {
+    title: "Feito por hoje nos seus widgets",
+    intro:
+      "Terminou o treino de hoje? Os widgets da tela inicial param de oferecer o mesmo treino e mostram Feito por hoje, com quando é a próxima vez.",
+    points: [
+      "O widget mostra Feito por hoje, com o próximo dia de treino e os músculos que os exercícios de hoje já terão recuperado até lá.",
+      "O botão abre o app na parte do que vem a seguir.",
+      "O bloco das Configurações rápidas mostra Feito hoje, e o controle do iPhone e os mostradores do relógio também mostram Feito.",
+      "Ele segue a mesma regra do cartão de treino concluído em Hoje, então widgets e app nunca se contradizem.",
+    ],
+    dyk: "Toque em Treinar de novo em Hoje e os widgets voltam a oferecer o plano.",
+  },
+  "checkin-replies": {
+    title: "Responda ao check-in de um amigo na academia com um toque",
+    intro: "Se você tem 18 anos ou mais e um amigo faz check-in na academia, responda com um toque no app. Ele recebe na hora.",
+    points: [
+      "O check-in aparece no topo do app com três respostas: Tô indo, Manda ver! ou Fica pra próxima.",
+      "As respostas são frases prontas, então não há nada para digitar.",
+      "Seu amigo recebe como notificação e como uma linha na aba Atividade.",
+      "Depois que você responde, o aviso mostra qual você enviou, até você fechá-lo com o ✕.",
+    ],
+    dyk: "Check-ins nunca chegam a menores de 18 anos nem saem deles.",
+  },
   "lock-screen-live": {
     title: "Seu treino fica na tela de bloqueio",
     intro:
@@ -1366,5 +1389,18 @@ export const emails: Record<string, Words> = {
       "Instalar pelo navegador mostra capturas reais e traz para a frente uma janela já aberta.",
     ],
     dyk: "As teclas de mídia continuam da sua música: não tomamos a Media Session do navegador, então Spotify e o resto seguem funcionando.",
+  },
+  forged: {
+    title: "Forged: your year in lifting",
+    intro:
+      "Each December through mid-January, Liftsmith turns your logged workouts into a short flipbook story — and a New Year challenge you can pick before 31 January.",
+    points: [
+      "Today shows a card when Forged is ready; open it for page-by-page beats: showing up, volume, personal bests and how you trained.",
+      "With five or more workouts in the calendar year, the full story fills in. Share story cards from the last pages or post a link if you want one.",
+      "The New Year challenge runs from 1 December through 31 January: choose 4, 8 or 12 workouts. Workouts you already logged from 1 December still count if you join late.",
+      "Finish your goal and you earn the season badge. A recap email on 27 December opens straight into Forged when you have enough sessions.",
+      "Lean mode and reduce motion keep the pages but calm the motion.",
+    ],
+    dyk: "A separate page at the end invites you into the challenge — the story and the commitment stay apart on purpose.",
   },
 };

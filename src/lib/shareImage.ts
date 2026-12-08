@@ -369,23 +369,21 @@ function drawSplit(
 }
 
 /**
- * The app mark, drawn from the same shapes as public/icon-mono.svg (a 1024 grid; the mark spans about 600 of it),
+ * The app mark, drawn from the same shapes as public/icon.svg (a 1024 grid; the large mark spans about 628 of it),
  * filled with the accent and a size × size box at (x, y). False where the canvas has no Path2D (tests).
  */
 function drawMark(c: CanvasRenderingContext2D, x: number, y: number, size: number, colour: string): boolean {
   if (typeof Path2D === "undefined" || typeof c.roundRect !== "function") return false;
   c.save();
   c.translate(x, y);
-  const k = size / 600;
+  const k = size / 628;
   c.scale(k, k);
-  c.translate(-206, -196);
+  c.translate(-190, -168);
   c.fillStyle = colour;
   const rects: [number, number, number, number, number][] = [
-    [226, 302, 572, 36, 18],
-    [280, 196, 68, 248, 20],
-    [676, 196, 68, 248, 20],
-    [358, 236, 40, 168, 14],
-    [626, 236, 40, 168, 14],
+    [210, 286, 590, 48, 16],
+    [268, 168, 88, 280, 16],
+    [668, 168, 88, 280, 16],
   ];
   for (const [rx, ry, rw, rh, rr] of rects) {
     c.beginPath();
@@ -394,7 +392,7 @@ function drawMark(c: CanvasRenderingContext2D, x: number, y: number, size: numbe
   }
   c.fill(
     new Path2D(
-      "M206 478C206 470 214 466 224 466C300 466 340 458 372 458L788 458Q804 458 804 474L804 534Q804 550 788 550C724 550 676 572 652 612L644 646L712 680Q726 688 726 704L726 778Q726 794 710 794L314 794Q298 794 298 778L298 704Q298 688 312 680L380 646L372 612C356 580 320 560 276 546C232 532 206 506 206 478Z",
+      "M190 470C190 460 200 454 214 454C292 454 336 444 372 444L798 444Q818 444 818 464L818 536Q818 556 798 556C728 556 676 582 650 628L640 668L720 708Q736 718 736 738L736 802Q736 822 716 822L308 822Q288 822 288 802L288 738Q288 718 304 708L384 668L374 628C356 590 314 566 262 550C210 534 190 504 190 470Z",
     ),
   );
   c.restore();

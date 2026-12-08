@@ -1315,6 +1315,29 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Asystent może też dokładniej wyjaśnić notatkę trenera albo tydzień deloadu, na twoich własnych liczbach.",
   },
+  "done-today-widget": {
+    title: "Dziś gotowe, na Twoich widżetach",
+    intro:
+      "Skończyłeś dzisiejszy trening? Widżety na ekranie głównym przestają proponować ten sam trening i pokazują Dziś gotowe oraz kiedy wracasz.",
+    points: [
+      "Widżet pokazuje Dziś gotowe, z następnym dniem treningowym i partiami, które dzisiejsze ćwiczenia zdążą zregenerować.",
+      "Jego przycisk otwiera aplikację na tym, co dalej.",
+      "Kafelek Szybkich ustawień pokazuje Dziś gotowe, a sterowanie na iPhonie i tarcze zegarka też mówią Gotowe.",
+      "Obowiązuje ta sama zasada co karta po treningu na ekranie Dziś, więc widżety i aplikacja zawsze się zgadzają.",
+    ],
+    dyk: "Stuknij Trenuj ponownie na ekranie Dziś, a widżety znów proponują plan.",
+  },
+  "checkin-replies": {
+    title: "Odpowiedz na meldunek znajomego z siłowni jednym dotknięciem",
+    intro: "Jeśli masz 18 lat lub więcej i znajomy melduje się na siłowni, odpowiedz jednym dotknięciem w aplikacji. Dostaje to od razu.",
+    points: [
+      "Jego meldunek pojawia się na górze aplikacji z trzema odpowiedziami: Już jadę, Dawaj! albo Następnym razem.",
+      "Odpowiedzi są gotowe, nic nie trzeba wpisywać.",
+      "Znajomy dostaje to jako powiadomienie i jako wpis w swojej Aktywności.",
+      "Po odpowiedzi powiadomienie pokazuje, którą wysłałeś, aż zamkniesz je przyciskiem ✕.",
+    ],
+    dyk: "Meldunki nigdy nie trafiają do osób poniżej 18 lat ani od nich nie pochodzą.",
+  },
   "lock-screen-live": {
     title: "Twój trening zostaje na ekranie blokady",
     intro:
@@ -1362,5 +1385,18 @@ export const emails: Record<string, Words> = {
       "Instalacja z przeglądarki pokazuje prawdziwe zrzuty i przywraca już otwarte okno.",
     ],
     dyk: "Klawisze multimediów zostają przy muzyce: nie przejęliśmy Media Session przeglądarki, więc Spotify i reszta działają dalej.",
+  },
+  forged: {
+    title: "Forged: your year in lifting",
+    intro:
+      "Each December through mid-January, Liftsmith turns your logged workouts into a short flipbook story — and a New Year challenge you can pick before 31 January.",
+    points: [
+      "Today shows a card when Forged is ready; open it for page-by-page beats: showing up, volume, personal bests and how you trained.",
+      "With five or more workouts in the calendar year, the full story fills in. Share story cards from the last pages or post a link if you want one.",
+      "The New Year challenge runs from 1 December through 31 January: choose 4, 8 or 12 workouts. Workouts you already logged from 1 December still count if you join late.",
+      "Finish your goal and you earn the season badge. A recap email on 27 December opens straight into Forged when you have enough sessions.",
+      "Lean mode and reduce motion keep the pages but calm the motion.",
+    ],
+    dyk: "A separate page at the end invites you into the challenge — the story and the commitment stay apart on purpose.",
   },
 };

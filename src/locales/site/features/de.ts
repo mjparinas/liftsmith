@@ -277,6 +277,10 @@ export const de: FeaturesText = {
       body: "Handy vergessen? Trag das Training hinterher ein, und es zählt wie jedes andere.",
     },
     recap: { name: "Monatsrückblick", body: "Ein kurzer Blick zurück auf deinen Monat, bereit zum Teilen." },
+    forged: {
+      name: "Forged year story",
+      body: "From 26 December through mid-January, your year in lifting unfolds page by page: workouts, volume, personal bests and how you trained. Share story cards or a link. Pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+    },
     anniversary: {
       name: "Dein Trainingsjahrestag",
       body: "Jedes Jahr am Tag deines ersten Trainings stellt Heute Tag eins neben heute: Trainings, Sätze, bewegtes Gewicht und die Übung, die am meisten gewachsen ist, mit einer Karte zum Teilen. Sie bleibt eine Woche.",

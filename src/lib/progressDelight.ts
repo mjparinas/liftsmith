@@ -1,8 +1,6 @@
 import type { Streak } from "./game";
 import { t } from "./i18n";
-import { bandOf } from "./recovery";
 import { LIFT_TITLES, type TitleId } from "./titles";
-import { MUSCLES, type Muscle } from "./types";
 
 // Small pure pieces of the delight pass on Progress, Body and Awards (2026-12-07; docs/decisions/delightful-extras.md).
 // All derived from what the screens already work out, never stored.
@@ -26,14 +24,6 @@ export function streakRecord(
 export function nextLiftTitle(stars: number): TitleId | null {
   const hit = (Object.entries(LIFT_TITLES) as [TitleId, number][]).find(([, at]) => at === stars + 1);
   return hit ? hit[0] : null;
-}
-
-/** Muscles recovered enough to train today (the Fresh and Ready bands): a count, never which ones. */
-export function readyToday(rec: Record<Muscle, number>): number {
-  return MUSCLES.filter((m) => {
-    const b = bandOf(rec[m]).band;
-    return b === "fresh" || b === "ready";
-  }).length;
 }
 
 const TOD_LINE = { early: "dlp.recap.early", lunch: "dlp.recap.lunch", evening: "dlp.recap.evening", night: "dlp.recap.night" } as const;

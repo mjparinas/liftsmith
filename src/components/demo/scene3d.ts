@@ -3,6 +3,7 @@ import {
   BoxGeometry,
   BufferAttribute,
   BufferGeometry,
+  CanvasTexture,
   Color,
   CylinderGeometry,
   DoubleSide,
@@ -12,6 +13,7 @@ import {
   Group,
   IcosahedronGeometry,
   Line,
+  LinearFilter,
   LineBasicMaterial,
   LineDashedMaterial,
   LineSegments,
@@ -19,6 +21,7 @@ import {
   Mesh,
   MeshBasicMaterial,
   PerspectiveCamera,
+  PlaneGeometry,
   ShaderMaterial,
   Scene as T3Scene,
   TorusGeometry,
@@ -255,6 +258,161 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
     }
     return mat;
   };
+  /**
+   * Bumper-plate face (Melvin, 2026-12-07): curved LIFTSMITH on top and bottom, white number over KG/LB on
+   * each side with bars above and below (left upright, right upside down) — same layout as a real plate.
+   */
+  const plateLabelMats = new Map<string, MeshBasicMaterial>();
+  const plateLabelMat = (num: string, unit: string) => {
+    const key = `${num}\0${unit}`;
+    let mat = plateLabelMats.get(key);
+    if (!mat) {
+      const size = 1024;
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      if (ctx) {
+        ctx.clearRect(0, 0, size, size);
+        const cx = size / 2;
+        const cy = size / 2;
+        const R = size / 2;
+        const unitText = unit.toUpperCase();
+        const font = (px: number) => `800 ${px}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
+        const inkBounds = (text: string, px: number) => {
+          const m = ctx.measureText(text);
+          const w = Math.max(1, m.width);
+          const up = m.actualBoundingBoxAscent ?? px * 0.75;
+          const down = m.actualBoundingBoxDescent ?? px * 0.15;
+          return { w, h: up + down, up };
+        };
+        const numPx = Math.round(size * 0.115);
+        const unitPx = Math.round(size * 0.078);
+        // Absolute outline: units use a lighter stroke so the black ring matches the digits (not heavier).
+        const numOutline = Math.max(1.5, numPx * 0.04);
+        const unitOutline = Math.max(1, numOutline * 0.55);
+        const paint = (text: string, x: number, y: number, outline: number) => {
+          ctx.lineJoin = "round";
+          ctx.miterLimit = 2;
+          ctx.lineWidth = outline;
+          ctx.strokeStyle = "rgba(0,0,0,0.4)";
+          ctx.strokeText(text, x, y);
+          ctx.fillText(text, x, y);
+        };
+        /** Brand along an arc; feet toward the rim, tops toward the hub (like a real bumper). */
+        const drawBrandArc = (atAngle: number) => {
+          const text = "LIFTSMITH";
+          const brandPx = Math.round(size * 0.14);
+          const brandR = R * 0.8;
+          ctx.font = font(brandPx);
+          ctx.fillStyle = "#ffffff";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "top";
+          const chars = [...text];
+          const widths = chars.map((ch) => ctx.measureText(ch).width);
+          const total = widths.reduce((s, w) => s + w, 0);
+          const pad = brandPx * 0.09;
+          const span = (total + pad * (chars.length - 1)) / brandR;
+          let ang = atAngle - span / 2;
+          ctx.save();
+          ctx.translate(cx, cy);
+          for (let i = 0; i < chars.length; i++) {
+            const w = widths[i]!;
+            ang += w / 2 / brandR;
+            ctx.save();
+            ctx.rotate(ang);
+            // Local +y is toward the hub after translate(0, -brandR).
+            ctx.translate(0, -brandR);
+            // Fill only (no strokeText — miters put black "horns" on M). Light blur rounds sharp M peaks.
+            ctx.filter = "blur(0.8px)";
+            ctx.fillText(chars[i]!, 0, 0);
+            ctx.filter = "none";
+            ctx.fillText(chars[i]!, 0, 0);
+            ctx.restore();
+            ang += w / 2 / brandR + pad / brandR;
+          }
+          ctx.restore();
+        };
+        // Canvas +y is down: angle 0 is the top of the plate, π the bottom.
+        drawBrandArc(0);
+        drawBrandArc(Math.PI);
+
+        // Side weight stamps — mid band, bars above and below.
+        const midR = R * 0.58;
+        const gap = size * 0.01;
+        const barGap = size * 0.018;
+        const barH = Math.max(3, size * 0.012);
+        const drawStack = () => {
+          ctx.fillStyle = "#ffffff";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "alphabetic";
+          ctx.font = font(numPx);
+          const nb = inkBounds(num, numPx);
+          ctx.font = font(unitPx);
+          const ub = inkBounds(unitText, unitPx);
+          const stackH = nb.h + gap + ub.h;
+          const numBaseline = -stackH / 2 + nb.up;
+          const unitBaseline = -stackH / 2 + nb.h + gap + ub.up;
+          const barW = nb.w * 1.08;
+          // Bars above and below the weight (Melvin, 2026-12-07).
+          ctx.fillRect(-barW / 2, -stackH / 2 - barGap - barH, barW, barH);
+          ctx.fillRect(-barW / 2, stackH / 2 + barGap, barW, barH);
+          ctx.font = font(numPx);
+          paint(num, 0, numBaseline, numOutline);
+          // KG/LB centered under the number; slight negative tracking so L/B and K/G don't look gappy.
+          ctx.font = font(unitPx);
+          const unitChars = [...unitText];
+          const unitWidths = unitChars.map((ch) => ctx.measureText(ch).width);
+          const unitPad = -unitPx * 0.08;
+          const unitW = unitWidths.reduce((s, w) => s + w, 0) + unitPad * (unitChars.length - 1);
+          let ux = -unitW / 2;
+          for (let i = 0; i < unitChars.length; i++) {
+            const w = unitWidths[i]!;
+            paint(unitChars[i]!, ux + w / 2, unitBaseline, unitOutline);
+            ux += w + unitPad;
+          }
+        };
+        ctx.save();
+        ctx.translate(cx - midR, cy);
+        drawStack();
+        ctx.restore();
+        ctx.save();
+        ctx.translate(cx + midR, cy);
+        ctx.rotate(Math.PI);
+        drawStack();
+        ctx.restore();
+      }
+      // Clear RGB under transparent pixels so mip/filter fringes stay white, not black (M "horns").
+      const px = ctx?.getImageData(0, 0, size, size);
+      if (px) {
+        for (let i = 0; i < px.data.length; i += 4) {
+          if (px.data[i + 3]! === 0) {
+            px.data[i] = 255;
+            px.data[i + 1] = 255;
+            px.data[i + 2] = 255;
+          }
+        }
+        ctx!.putImageData(px, 0, 0);
+      }
+      const map = keep(new CanvasTexture(canvas));
+      map.generateMipmaps = false;
+      map.minFilter = LinearFilter;
+      map.magFilter = LinearFilter;
+      map.premultiplyAlpha = true;
+      map.needsUpdate = true;
+      mat = keep(
+        new MeshBasicMaterial({
+          map,
+          transparent: true,
+          premultipliedAlpha: true,
+          depthWrite: false,
+          toneMapped: false,
+        }),
+      );
+      plateLabelMats.set(key, mat);
+    }
+    return mat;
+  };
   const propMat = keep(
     new LineBasicMaterial({
       color: new Color(DEMO_COLOURS.steel),
@@ -482,8 +640,9 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
   /**
    * A weight plate: calculator-coloured fill with a thin steel rim so it still reads on the hologram stage.
    * `track` keeps geometries for the figure lifetime (dumbbell heads); sleeve rebuilds dispose themselves.
+   * Optional `label` stamps the weight ("10 kg" / "25 lb") on both flat faces.
    */
-  const plateZ = (r: number, w: number, seg: number, z: number, color: string, track = true) => {
+  const plateZ = (r: number, w: number, seg: number, z: number, color: string, track = true, label?: { num: string; unit: string }) => {
     const g = new CylinderGeometry(r, r, w, seg, 1);
     g.rotateX(Math.PI / 2);
     const eg = new EdgesGeometry(g, 18);
@@ -497,6 +656,19 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
     mesh.renderOrder = 2;
     disc.add(mesh);
     disc.add(new LineSegments(eg, steelMat));
+    if (label) {
+      // Both faces so the side stamps stay readable when the lifter turns the figure.
+      const mat = plateLabelMat(label.num, label.unit);
+      const face = r * 2.02;
+      for (const side of [-1, 1] as const) {
+        const pg = track ? keep(new PlaneGeometry(face, face)) : new PlaneGeometry(face, face);
+        const stamp = new Mesh(pg, mat);
+        stamp.position.z = side * (w / 2 + 0.0015);
+        if (side < 0) stamp.rotation.y = Math.PI;
+        stamp.renderOrder = 3;
+        disc.add(stamp);
+      }
+    }
     return disc;
   };
   /** Clear rebuilt plate discs without touching the shaft (and hex frame on a trap bar). */
@@ -509,7 +681,10 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
   const fillSleeve = (plates: Group, discs: readonly DemoDisc[], oneEnd: boolean, collarZ: number) => {
     const sides = oneEnd ? [1] : [-1, 1];
     for (const sg of sides) {
-      for (const d of discs) plates.add(plateZ(d.r, d.w, 36, sg * d.z, d.color, false));
+      for (const d of discs) {
+        const label = d.labelNum && d.labelUnit ? { num: d.labelNum, unit: d.labelUnit } : undefined;
+        plates.add(plateZ(d.r, d.w, 36, sg * d.z, d.color, false, label));
+      }
       // Silver collar next to the plates (Melvin, 2026-12-01).
       plates.add(plateZ(0.03, 0.04, 12, sg * (collarZ - 0.03), PLATE_FILL.silver, false));
     }

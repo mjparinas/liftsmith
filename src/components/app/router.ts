@@ -16,6 +16,7 @@ export const ROUTES = [
   "feedback",
   "achievements",
   "recap",
+  "forged",
   "photos",
   "programs",
   "injuries",

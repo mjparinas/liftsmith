@@ -71,6 +71,7 @@ describe("Settings › Reminders on the web", () => {
         "kinds",
         "lang",
         "lastMonth",
+        "lastYear",
         "lastWorkoutAt",
         "next",
         "pro",

@@ -13,6 +13,9 @@ export const en = {
   "wn.c.widgetDone.title": "Done for today on the widget",
   "wn.c.widgetDone.body":
     "After your workout the widgets, the Quick Settings tile, the iPhone control and your watch say Done for today and when you're back, instead of offering the same workout again.",
+  "wn.c.plateFaceLabels.title": "Weights on the 3D plates",
+  "wn.c.plateFaceLabels.body":
+    "The figure's barbell plates now look like real bumpers — curved LIFTSMITH on the face, and your weight stamped on each side with bars above and below.",
   "wn.c.restReasons.title": "Every change explained",
   "wn.c.restReasons.body":
     "When a rating moves your next set, Next up says why during rest, How did it feel? tells you what changes next time, and stretch holds count down their last seconds.",
@@ -34,6 +37,9 @@ export const en = {
   "wn.c.plateLabels.title": "Weights labelled on both sides",
   "wn.c.plateLabels.body":
     "During a workout, every plate on the bar graphic shows its number on both the left and the right — including 5 lb and 2.5 lb plates.",
+  "wn.c.iconMark.title": "A clearer app icon",
+  "wn.c.iconMark.body":
+    "The home-screen mark is a softer anvil with one plate on each side of the bar, and the tiny favicon uses a harder anvil-and-bar silhouette so it still reads in a browser tab.",
   "wn.c.lockScreenDone.title": "Workout done on the lock screen",
   "wn.c.lockScreenDone.body":
     "After Finish, the Android notification and the iPhone Live Activity show Workout done with your time, sets, volume and new bests for a few minutes, then clear themselves. Discard still takes the card down at once.",
@@ -407,6 +413,9 @@ export const en = {
   "wn.c.gymWidgets.title": "Website widgets for gyms",
   "wn.c.gymWidgets.body":
     "Own a gym on Liftsmith? Put your class schedule, your equipment or a Find us on Liftsmith badge on your own website with one line of code, from your gym's page in the app. They update on their own.",
+  "wn.c.forged.title": "Forged: your year in lifting",
+  "wn.c.forged.body":
+    "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
 } as const;
 
 type Key = keyof typeof en;
@@ -421,6 +430,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.widgetDone.title": "Hecho por hoy en el widget",
   "wn.c.widgetDone.body":
     "Tras entrenar, los widgets, el mosaico de Ajustes rápidos, el control del iPhone y tu reloj dicen Hecho por hoy y cuándo vuelves, en lugar de ofrecerte el mismo entrenamiento.",
+  "wn.c.plateFaceLabels.title": "Pesos en los discos 3D",
+  "wn.c.plateFaceLabels.body":
+    "Los discos de la barra de la figura ahora muestran su peso en la cara — 10 kg o 25 lb, según la unidad en la que levantas — para que la pila de colores se lea con facilidad mientras entrenas.",
   "wn.c.restReasons.title": "Cada cambio, explicado",
   "wn.c.restReasons.body":
     "Si una valoración cambia tu próxima serie, A continuación explica por qué durante el descanso, ¿Qué tal fue? te dice qué cambia la próxima vez, y los estiramientos cuentan sus últimos segundos.",
@@ -442,6 +454,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.plateLabels.title": "Pesos etiquetados en ambos lados",
   "wn.c.plateLabels.body":
     "Durante un entrenamiento, cada disco del gráfico de la barra muestra su número a la izquierda y a la derecha, incluidos los de 5 lb y 2.5 lb.",
+  "wn.c.iconMark.title": "Un icono de app más claro",
+  "wn.c.iconMark.body":
+    "El icono de la pantalla de inicio es un yunque más suave con un disco a cada lado de la barra, y el favicon diminuto usa una silueta más dura de yunque y barra para que se lea en una pestaña del navegador.",
   "wn.c.lockScreenDone.title": "Entrenamiento terminado en la pantalla de bloqueo",
   "wn.c.lockScreenDone.body":
     "Tras Finalizar, la notificación de Android y la Live Activity de iPhone muestran Entrenamiento terminado con tu tiempo, series, volumen y marcas nuevas unos minutos, y luego se quitan solas. Descartar sigue quitando la tarjeta al momento.",
@@ -827,6 +842,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.gymWidgets.title": "Widgets web para gimnasios",
   "wn.c.gymWidgets.body":
     "¿Tienes un gimnasio en Liftsmith? Pon tu horario de clases, tu equipamiento o una insignia de Encuéntranos en Liftsmith en tu propia web con una línea de código, desde la página de tu gimnasio en la app. Se actualizan solos.",
+  "wn.c.forged.title": "Forged: your year in lifting",
+  "wn.c.forged.body":
+    "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
 };
 
 export const fr: Partial<Record<Key, Message>> = {
@@ -839,6 +857,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.widgetDone.title": "Terminé pour aujourd'hui sur le widget",
   "wn.c.widgetDone.body":
     "Après la séance, les widgets, la tuile des réglages rapides, la commande de l'iPhone et votre montre affichent Terminé pour aujourd'hui et votre prochain jour, au lieu de reproposer la même séance.",
+  "wn.c.plateFaceLabels.title": "Poids sur les disques 3D",
+  "wn.c.plateFaceLabels.body":
+    "Les disques de la barre de la silhouette affichent maintenant leur poids sur la face — 10 kg ou 25 lb, selon l'unité que vous utilisez — pour lire facilement la pile colorée pendant la séance.",
   "wn.c.restReasons.title": "Chaque changement expliqué",
   "wn.c.restReasons.body":
     "Quand une note modifie votre prochaine série, À suivre explique pourquoi pendant le repos, Comment c'était ? dit ce qui change la prochaine fois, et les étirements décomptent leurs dernières secondes.",
@@ -860,6 +881,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.plateLabels.title": "Poids indiqués des deux côtés",
   "wn.c.plateLabels.body":
     "Pendant une séance, chaque disque du graphique de barre affiche son chiffre à gauche et à droite — y compris les plaques de 5 lb et 2.5 lb.",
+  "wn.c.iconMark.title": "Une icône d’app plus claire",
+  "wn.c.iconMark.body":
+    "L’icône d’accueil est une enclume plus douce avec un disque de chaque côté de la barre, et le minuscule favicon utilise une silhouette plus nette d’enclume et de barre pour rester lisible dans un onglet.",
   "wn.c.lockScreenDone.title": "Séance terminée sur l’écran de verrouillage",
   "wn.c.lockScreenDone.body":
     "Après Terminer, la notification Android et la Live Activity iPhone affichent Séance terminée avec votre temps, vos séries, le volume et les nouveaux records pendant quelques minutes, puis disparaissent. Jeter retire toujours la carte tout de suite.",
@@ -1249,6 +1273,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.gymWidgets.title": "Des widgets web pour les salles",
   "wn.c.gymWidgets.body":
     "Vous gérez une salle sur Liftsmith ? Affichez votre horaire des cours, votre équipement ou un badge Retrouvez-nous sur Liftsmith sur votre propre site avec une ligne de code, depuis la page de votre salle dans l’app. Ils se mettent à jour tout seuls.",
+  "wn.c.forged.title": "Forged: your year in lifting",
+  "wn.c.forged.body":
+    "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
 };
 
 export const de: Partial<Record<Key, Message>> = {
@@ -1261,6 +1288,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.widgetDone.title": "Für heute fertig im Widget",
   "wn.c.widgetDone.body":
     "Nach dem Training zeigen Widgets, die Schnelleinstellungs-Kachel, die iPhone-Steuerung und deine Uhr Für heute fertig und wann es weitergeht, statt dasselbe Training noch einmal anzubieten.",
+  "wn.c.plateFaceLabels.title": "Gewichte auf den 3D-Scheiben",
+  "wn.c.plateFaceLabels.body":
+    "Die Hantel-Scheiben der Figur zeigen jetzt ihr Gewicht auf der Fläche — 10 kg oder 25 lb, je nach deiner Einheit — damit der farbige Stapel während des Trainings leicht lesbar ist.",
   "wn.c.restReasons.title": "Jede Änderung erklärt",
   "wn.c.restReasons.body":
     "Wenn eine Bewertung deinen nächsten Satz ändert, sagt Als Nächstes in der Pause warum, Wie war's? sagt, was sich nächstes Mal ändert, und Dehnungen zählen ihre letzten Sekunden herunter.",
@@ -1281,6 +1311,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.plateLabels.title": "Gewichte auf beiden Seiten beschriftet",
   "wn.c.plateLabels.body":
     "Während eines Trainings zeigt jede Scheibe auf der Hantelgrafik ihre Zahl links und rechts — auch 5-lb- und 2.5-lb-Scheiben.",
+  "wn.c.iconMark.title": "Ein klareres App-Symbol",
+  "wn.c.iconMark.body":
+    "Das Startbildschirm-Symbol ist ein weicherer Amboss mit einer Scheibe auf jeder Seite der Stange, und das winzige Favicon nutzt eine härtere Amboss-und-Stange-Silhouette, damit es im Browser-Tab lesbar bleibt.",
   "wn.c.lockScreenDone.title": "Training fertig auf dem Sperrbildschirm",
   "wn.c.lockScreenDone.body":
     "Nach Beenden zeigen die Android-Benachrichtigung und die iPhone-Live-Activity Training fertig mit Zeit, Sätzen, Volumen und neuen Bestleistungen einige Minuten lang, dann verschwinden sie. Verwerfen nimmt die Karte weiterhin sofort weg.",
@@ -1665,6 +1698,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.gymWidgets.title": "Website-Widgets für Studios",
   "wn.c.gymWidgets.body":
     "Du betreibst ein Studio auf Liftsmith? Zeig deinen Kursplan, deine Geräte oder ein „Finde uns auf Liftsmith“-Abzeichen mit einer Zeile Code auf deiner eigenen Website, direkt von der Seite deines Studios in der App. Sie bleiben von selbst aktuell.",
+  "wn.c.forged.title": "Forged: your year in lifting",
+  "wn.c.forged.body":
+    "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
 };
 
 export const it: Partial<Record<Key, Message>> = {
@@ -1677,6 +1713,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.widgetDone.title": "Fatto per oggi nel widget",
   "wn.c.widgetDone.body":
     "Dopo l'allenamento, i widget, il riquadro delle impostazioni rapide, il controllo dell'iPhone e l'orologio dicono Fatto per oggi e quando torni, invece di riproporre lo stesso allenamento.",
+  "wn.c.plateFaceLabels.title": "Pesi sui dischi 3D",
+  "wn.c.plateFaceLabels.body":
+    "I dischi del bilanciere della figura mostrano ora il peso sulla faccia — 10 kg o 25 lb, secondo l'unità in cui sollevi — così lo stack colorato si legge facilmente mentre ti alleni.",
   "wn.c.restReasons.title": "Ogni cambio spiegato",
   "wn.c.restReasons.body":
     "Quando una valutazione cambia la prossima serie, Prossimo spiega perché durante il recupero, Com'è andata? dice cosa cambia la prossima volta, e gli allungamenti contano gli ultimi secondi.",
@@ -1698,6 +1737,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.plateLabels.title": "Pesi etichettati su entrambi i lati",
   "wn.c.plateLabels.body":
     "Durante un allenamento, ogni disco sul grafico del bilanciere mostra il suo numero a sinistra e a destra — anche i dischi da 5 lb e 2.5 lb.",
+  "wn.c.iconMark.title": "Un’icona dell’app più chiara",
+  "wn.c.iconMark.body":
+    "L’icona della schermata Home è un’incudine più morbida con un disco per lato del bilanciere, e il minuscolo favicon usa una silhouette più netta di incudine e barra così resta leggibile in una scheda del browser.",
   "wn.c.lockScreenDone.title": "Allenamento finito sulla schermata di blocco",
   "wn.c.lockScreenDone.body":
     "Dopo Fine, la notifica Android e la Live Activity iPhone mostrano Allenamento finito con tempo, serie, volume e nuovi record per alcuni minuti, poi spariscono da sole. Scarta toglie ancora subito la scheda.",
@@ -2082,6 +2124,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.gymWidgets.title": "Widget web per le palestre",
   "wn.c.gymWidgets.body":
     "Gestisci una palestra su Liftsmith? Metti l’orario dei corsi, l’attrezzatura o un badge Trovaci su Liftsmith sul tuo sito con una riga di codice, dalla pagina della palestra nell’app. Si aggiornano da soli.",
+  "wn.c.forged.title": "Forged: your year in lifting",
+  "wn.c.forged.body":
+    "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
 };
 
 export const ja: Partial<Record<Key, Message>> = {
@@ -2093,6 +2138,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.widgetDone.title": "ウィジェットに「今日は完了」",
   "wn.c.widgetDone.body":
     "ワークアウトの後は、ウィジェット、クイック設定タイル、iPhoneのコントロール、ウォッチが同じワークアウトを勧めず、「今日は完了」と次の日を表示します。",
+  "wn.c.plateFaceLabels.title": "3Dプレートに重量表示",
+  "wn.c.plateFaceLabels.body":
+    "フィギュアのバーベルプレートの面に、使っている単位どおり「10 kg」や「25 lb」と重量が入り、色分けされたプレートがトレーニング中にすぐ読めます。",
   "wn.c.restReasons.title": "すべての変更に理由を",
   "wn.c.restReasons.body":
     "評価で次のセットが変わると、休憩中に「次は」が理由を表示し、「どうだった？」は次回何が変わるかを伝え、ストレッチは最後の数秒をカウントします。",
@@ -2113,6 +2161,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.plateLabels.title": "バーの左右両方に重量表示",
   "wn.c.plateLabels.body":
     "ワークアウト中、バーのグラフィックのプレートすべてに、左と右の両方で数字が表示されます（5 lbと2.5 lbプレートも含む）。",
+  "wn.c.iconMark.title": "アプリアイコンがはっきり",
+  "wn.c.iconMark.body":
+    "ホーム画面のマークは柔らかい金床にバー両側1枚ずつのプレート。小さなファビコンは金床とバーだけのシルエットで、ブラウザのタブでも読み取れます。",
   "wn.c.lockScreenDone.title": "ロック画面に「ワークアウト完了」",
   "wn.c.lockScreenDone.body":
     "終了のあと、Androidの通知とiPhoneのライブアクティビティが時間・セット・ボリューム・新しい自己ベスト付きで「ワークアウト完了」を数分表示し、その後自分で消えます。破棄はこれまでどおりすぐ消えます。",
@@ -2485,6 +2536,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.gymWidgets.title": "ジム向けウェブサイトウィジェット",
   "wn.c.gymWidgets.body":
     "Liftsmithにジムを登録していますか？アプリのジムのページから、クラスのスケジュール、設備、「Liftsmithで見る」バッジを、コード1行で自分のウェブサイトに表示できます。内容は自動で最新になります。",
+  "wn.c.forged.title": "Forged: your year in lifting",
+  "wn.c.forged.body":
+    "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
 };
 
 export const pt: Partial<Record<Key, Message>> = {
@@ -2497,6 +2551,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.widgetDone.title": "Feito por hoje no widget",
   "wn.c.widgetDone.body":
     "Depois do treino, os widgets, o bloco de Configurações rápidas, o controle do iPhone e o relógio mostram Feito por hoje e quando você volta, em vez de oferecer o mesmo treino de novo.",
+  "wn.c.plateFaceLabels.title": "Pesos nos discos 3D",
+  "wn.c.plateFaceLabels.body":
+    "Os discos da barra da figura agora mostram o peso na face — 10 kg ou 25 lb, conforme a unidade em que você levanta — para a pilha colorida ser fácil de ler enquanto treina.",
   "wn.c.restReasons.title": "Cada mudança explicada",
   "wn.c.restReasons.body":
     "Quando uma avaliação muda sua próxima série, A seguir explica o porquê no descanso, Como foi? diz o que muda da próxima vez, e os alongamentos contam os últimos segundos.",
@@ -2518,6 +2575,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.plateLabels.title": "Pesos marcados dos dois lados",
   "wn.c.plateLabels.body":
     "Durante um treino, cada anilha no gráfico da barra mostra o número à esquerda e à direita — inclusive as de 5 lb e 2.5 lb.",
+  "wn.c.iconMark.title": "Um ícone do app mais claro",
+  "wn.c.iconMark.body":
+    "O ícone do ecrã inicial é uma bigorna mais suave com um disco de cada lado da barra, e o favicon minúsculo usa uma silhueta mais dura de bigorna e barra para continuar legível num separador do browser.",
   "wn.c.lockScreenDone.title": "Treino concluído na tela de bloqueio",
   "wn.c.lockScreenDone.body":
     "Depois de Concluir, a notificação do Android e a Live Activity do iPhone mostram Treino concluído com tempo, séries, volume e novos recordes por alguns minutos e depois saem sozinhas. Descartar ainda tira o cartão na hora.",
@@ -2896,6 +2956,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.gymWidgets.title": "Widgets de site para academias",
   "wn.c.gymWidgets.body":
     "Tem uma academia no Liftsmith? Coloque a grade de aulas, os equipamentos ou um selo Encontre a gente no Liftsmith no seu próprio site com uma linha de código, pela página da academia no app. Eles se atualizam sozinhos.",
+  "wn.c.forged.title": "Forged: your year in lifting",
+  "wn.c.forged.body":
+    "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
 };
 
 export const ko: Partial<Record<Key, Message>> = {
@@ -2907,6 +2970,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.widgetDone.title": "위젯에 오늘 완료",
   "wn.c.widgetDone.body":
     "운동 후에는 위젯, 빠른 설정 타일, iPhone 제어, 워치가 같은 운동을 다시 권하지 않고 오늘 완료와 다음 운동일을 보여 줘요.",
+  "wn.c.plateFaceLabels.title": "3D 원판에 무게 표시",
+  "wn.c.plateFaceLabels.body":
+    "피규어 바벨 원판 면에 쓰는 단위대로 10 kg 또는 25 lb가 찍혀, 색으로 구분된 원판을 운동 중에 바로 읽을 수 있어요.",
   "wn.c.restReasons.title": "모든 변경에 이유를",
   "wn.c.restReasons.body":
     "평가로 다음 세트가 바뀌면 휴식 중 다음 세트에 이유가 표시되고, 어땠나요?는 다음에 무엇이 바뀌는지 알려 주며, 스트레칭은 마지막 몇 초를 세어 줘요.",
@@ -2926,6 +2992,9 @@ export const ko: Partial<Record<Key, Message>> = {
     "시작 로고가 부드럽게 자리 잡고, Android 14 이상에서는 시트가 뒤로 제스처를 따라오며, 테마 변경은 부드럽게 전환돼요.",
   "wn.c.plateLabels.title": "양쪽 모두에 중량 표시",
   "wn.c.plateLabels.body": "운동 중 바벨 그래픽의 모든 원판에 왼쪽과 오른쪽 모두 숫자가 표시돼요 — 5 lb와 2.5 lb 원판 포함.",
+  "wn.c.iconMark.title": "더 또렷한 앱 아이콘",
+  "wn.c.iconMark.body":
+    "홈 화면 마크는 부드러운 모루에 바 양옆 원판 하나씩이고, 작은 파비콘은 모루와 바 실루엣으로 브라우저 탭에서도 읽힙니다.",
   "wn.c.lockScreenDone.title": "잠금 화면에 운동 완료",
   "wn.c.lockScreenDone.body":
     "끝내기 후 Android 알림과 iPhone 라이브 액티비티가 시간·세트·볼륨·새 최고기록과 함께 운동 완료를 몇 분 보여 준 뒤 스스로 사라집니다. 버리기는 여전히 바로 치웁니다.",
@@ -3285,6 +3354,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.gymWidgets.title": "체육관용 웹사이트 위젯",
   "wn.c.gymWidgets.body":
     "Liftsmith에 체육관이 있나요? 앱의 체육관 페이지에서 코드 한 줄로 수업 일정, 장비 또는 'Liftsmith에서 보기' 배지를 내 웹사이트에 넣을 수 있습니다. 내용은 자동으로 최신 상태가 됩니다.",
+  "wn.c.forged.title": "Forged: your year in lifting",
+  "wn.c.forged.body":
+    "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
 };
 
 export const pl: Partial<Record<Key, Message>> = {
@@ -3297,6 +3369,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.widgetDone.title": "Na dziś gotowe w widżecie",
   "wn.c.widgetDone.body":
     "Po treningu widżety, kafelek szybkich ustawień, sterowanie na iPhonie i zegarek pokazują Na dziś gotowe i kiedy wracasz, zamiast proponować ten sam trening.",
+  "wn.c.plateFaceLabels.title": "Ciężary na talerzach 3D",
+  "wn.c.plateFaceLabels.body":
+    "Talerze sztangi na figurze pokazują teraz ciężar na powierzchni — 10 kg lub 25 lb, zgodnie z jednostką, w której ćwiczysz — żeby kolorowy stos było łatwo odczytać podczas treningu.",
   "wn.c.restReasons.title": "Każda zmiana wyjaśniona",
   "wn.c.restReasons.body":
     "Gdy ocena zmienia następną serię, Następne podaje powód w przerwie, Jak poszło? mówi, co zmieni się następnym razem, a rozciąganie odlicza ostatnie sekundy.",
@@ -3318,6 +3393,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.plateLabels.title": "Ciężary opisane po obu stronach",
   "wn.c.plateLabels.body":
     "Podczas treningu każdy talerz na grafice sztangi pokazuje swoją liczbę z lewej i z prawej — także talerze 5 lb i 2.5 lb.",
+  "wn.c.iconMark.title": "Wyraźniejsza ikona aplikacji",
+  "wn.c.iconMark.body":
+    "Ikona na ekranie głównym to łagodniejsze kowadło z jednym talerzem po każdej stronie gryfu, a malutka favicona używa twardszej sylwetki kowadła i gryfu, żeby czytać się w karcie przeglądarki.",
   "wn.c.lockScreenDone.title": "Trening gotowy na ekranie blokady",
   "wn.c.lockScreenDone.body":
     "Po Zakończ powiadomienie Androida i Live Activity iPhone’a pokazują Trening gotowy z czasem, seriami, objętością i nowymi rekordami przez kilka minut, a potem same znikają. Odrzuć nadal zdejmuje kartę od razu.",
@@ -3694,6 +3772,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.gymWidgets.title": "Widżety na stronę dla siłowni",
   "wn.c.gymWidgets.body":
     "Masz siłownię w Liftsmith? Umieść grafik zajęć, sprzęt albo odznakę „Znajdź nas w Liftsmith” na swojej stronie jedną linijką kodu, prosto ze strony siłowni w aplikacji. Aktualizują się same.",
+  "wn.c.forged.title": "Forged: your year in lifting",
+  "wn.c.forged.body":
+    "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
 };
 
 export const tr: Partial<Record<Key, Message>> = {
@@ -3706,6 +3787,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.widgetDone.title": "Widget'ta bugünlük bitti",
   "wn.c.widgetDone.body":
     "Antrenmandan sonra widget'lar, Hızlı Ayarlar kutucuğu, iPhone denetimi ve saatin aynı antrenmanı yeniden önermek yerine Bugünlük bitti ve ne zaman döneceğini gösteriyor.",
+  "wn.c.plateFaceLabels.title": "3D plakalarda ağırlık",
+  "wn.c.plateFaceLabels.body":
+    "Figürün barbell plakalarının yüzünde artık ağırlık yazılı — kaldırdığın birime göre 10 kg veya 25 lb — böylece renkli yığını antrenman sırasında kolayca okursun.",
   "wn.c.restReasons.title": "Her değişiklik açıklanıyor",
   "wn.c.restReasons.body":
     "Bir değerlendirme sonraki setini değiştirdiğinde Sıradaki dinlenirken nedenini söylüyor, Nasıldı? bir dahaki sefere neyin değişeceğini anlatıyor, esneme tutuşları da son saniyelerini sayıyor.",
@@ -3727,6 +3811,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.plateLabels.title": "Ağırlıklar her iki tarafta da yazılı",
   "wn.c.plateLabels.body":
     "Antrenman sırasında bar grafiğindeki her plaka, solda ve sağda numarasını gösterir — 5 lb ve 2.5 lb plakalar dahil.",
+  "wn.c.iconMark.title": "Daha net bir uygulama simgesi",
+  "wn.c.iconMark.body":
+    "Ana ekran işareti, çubuğun her yanında bir plaka olan daha yumuşak bir örs; küçük favicon ise tarayıcı sekmesinde okunabilsin diye daha sert bir örs-ve-çubuk silüeti kullanır.",
   "wn.c.lockScreenDone.title": "Kilit ekranında antrenman bitti",
   "wn.c.lockScreenDone.body":
     "Bitir’den sonra Android bildirimi ve iPhone Canlı Etkinlik, süre, set, hacim ve yeni rekorlarla Antrenman bitti’yi birkaç dakika gösterir, sonra kendiliğinden kalkar. At atmayı hâlâ hemen kaldırır.",
@@ -4106,4 +4193,7 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.gymWidgets.title": "Salonlar için web sitesi widget'ları",
   "wn.c.gymWidgets.body":
     "Liftsmith'te bir salonunuz mu var? Uygulamadaki salon sayfanızdan tek satır kodla ders programınızı, ekipmanınızı ya da Bizi Liftsmith'te bulun rozetini kendi web sitenize koyun. Kendiliğinden güncel kalırlar.",
+  "wn.c.forged.title": "Forged: your year in lifting",
+  "wn.c.forged.body":
+    "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
 };

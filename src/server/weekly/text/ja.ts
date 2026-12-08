@@ -1312,6 +1312,29 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "コーチのメモやディロードについても、あなた自身の数字を使ってアシスタントが詳しく説明してくれます。",
   },
+  "done-today-widget": {
+    title: "ウィジェットでも今日は完了",
+    intro:
+      "今日のワークアウトは終わりましたか？ホーム画面のウィジェットは同じワークアウトを再びすすめず、「今日は完了」と次の予定を表示します。",
+    points: [
+      "ウィジェットには「今日は完了」と、次のトレーニング日、今日の種目で次までに回復する筋肉が出ます。",
+      "ボタンを押すとアプリが開き、次にやることが表示されます。",
+      "クイック設定タイルは「今日は完了」、iPhoneのコントロールとウォッチの文字盤は「完了」と表示します。",
+      "今日画面の完了カードと同じルールなので、ウィジェットとアプリの表示は必ず一致します。",
+    ],
+    dyk: "今日画面でもう一度トレーニングを始めると、ウィジェットにもプランが戻ります。",
+  },
+  "checkin-replies": {
+    title: "友達のジムでのチェックインに1タップで返信",
+    intro: "18歳以上で、友達がジムでチェックインしたら、アプリから1タップで返信できます。相手にはすぐ届きます。",
+    points: [
+      "友達のチェックインがアプリの上部に出て、「今向かってる」「がんばって！」「また今度」の3つから返信できます。",
+      "返信は決まった言葉なので、入力する必要はありません。",
+      "相手にはプッシュ通知と、アクティビティの1行として届きます。",
+      "返信すると、✕で閉じるまで送った返信が表示されます。",
+    ],
+    dyk: "チェックインは18歳未満の人に届くことも、18歳未満の人から届くこともありません。",
+  },
   "lock-screen-live": {
     title: "ロック画面にワークアウトが残る",
     intro:
@@ -1358,5 +1381,18 @@ export const emails: Record<string, Words> = {
       "ブラウザからのインストールでは実画面のスクリーンショットが表示され、既に開いているウィンドウが前面に戻ります。",
     ],
     dyk: "メディアキーは音楽アプリのままです。ブラウザの Media Session は使っていないので、Spotify などもそのまま動きます。",
+  },
+  forged: {
+    title: "Forged: your year in lifting",
+    intro:
+      "Each December through mid-January, Liftsmith turns your logged workouts into a short flipbook story — and a New Year challenge you can pick before 31 January.",
+    points: [
+      "Today shows a card when Forged is ready; open it for page-by-page beats: showing up, volume, personal bests and how you trained.",
+      "With five or more workouts in the calendar year, the full story fills in. Share story cards from the last pages or post a link if you want one.",
+      "The New Year challenge runs from 1 December through 31 January: choose 4, 8 or 12 workouts. Workouts you already logged from 1 December still count if you join late.",
+      "Finish your goal and you earn the season badge. A recap email on 27 December opens straight into Forged when you have enough sessions.",
+      "Lean mode and reduce motion keep the pages but calm the motion.",
+    ],
+    dyk: "A separate page at the end invites you into the challenge — the story and the commitment stay apart on purpose.",
   },
 };

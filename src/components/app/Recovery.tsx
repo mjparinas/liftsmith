@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { BodyMap, Swatch } from "@/components/BodyMap";
 import { Info } from "@/components/Info";
+import { track } from "@/lib/analytics";
 import { blockWeek, muscleSets, weekStart } from "@/lib/block";
 import { can } from "@/lib/entitlements";
 import { weeklySets } from "@/lib/generator";
@@ -11,7 +12,6 @@ import { relative, t } from "@/lib/i18n";
 import { haptic, sound } from "@/lib/juice";
 import { isDesktop } from "@/lib/layout";
 import { outsideName, recentOutside } from "@/lib/outside";
-import { readyToday } from "@/lib/progressDelight";
 import { bandOf, recovery } from "@/lib/recovery";
 import { useApp } from "@/lib/store";
 import { MUSCLE_LABEL, MUSCLES, type Muscle } from "@/lib/types";
@@ -82,10 +82,13 @@ function Muscles() {
   const done = weeklySets(events, weekStart(profile, now));
   const list = [...MUSCLES].sort((a, b) => rec[a] - rec[b]);
   const [picked, setPicked] = useState<Muscle | null>(null);
+  // The preview's one view a lifter without Pro sees (pro_preview in the admin Features list).
+  useEffect(() => {
+    if (!can("recoveryMap")) track("feature", { name: "pro_preview", detail: "recovery:figure:shown" });
+  }, []);
   if (!can("recoveryMap")) {
-    // A teaser from the lifter's own recovery: how many muscles are ready, never which ones. The figure is drawn
-    // greyed with every muscle alike, so the map itself stays Pro.
-    const ready = events.some((e) => e.type === "set") ? readyToday(rec) : null;
+    // The locked map shows the figure greyed with every muscle alike, and no count: how many muscles are ready is
+    // the recovery model's own answer, so it stays Pro (docs/decisions/money.md "Previews show the lifter's own inputs").
     return (
       <div className="card mt-4 p-4">
         <div aria-hidden className="pointer-events-none opacity-40 grayscale [&>div>*:not(:first-child)]:hidden">
@@ -95,13 +98,15 @@ function Muscles() {
           <p className="font-semibold">{t("recovery.locked.title")}</p>
           <ProTag />
         </div>
-        {ready !== null && (
-          <p className="num mt-1 text-sm font-medium" data-testid="recovery-ready">
-            {ready > 0 ? t("dlp.rec.ready", { count: ready }) : t("dlp.rec.none")}
-          </p>
-        )}
+
         <p className="mt-1 text-sm text-muted">{t("recovery.locked.body")}</p>
-        <Button className="mt-4 w-full" onClick={() => go("pro", "recovery")}>
+        <Button
+          className="mt-4 w-full"
+          onClick={() => {
+            track("feature", { name: "pro_preview", detail: "recovery:figure:tap" });
+            go("pro", "recovery");
+          }}
+        >
           {t("pro.settings.see")}
         </Button>
       </div>

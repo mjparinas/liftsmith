@@ -162,6 +162,7 @@ describe("recap", () => {
     expect(suggestedPeriod(new Date("2026-11-03T12:00").getTime())).toMatchObject({ kind: "month", start: new Date(2026, 9, 1).getTime() });
     expect(suggestedPeriod(new Date("2026-12-28T12:00").getTime()).kind).toBe("year");
     expect(suggestedPeriod(new Date("2027-01-04T12:00").getTime())).toMatchObject({ kind: "year", start: new Date(2026, 0, 1).getTime() });
+    expect(suggestedPeriod(new Date("2027-01-14T12:00").getTime())).toMatchObject({ kind: "year", start: new Date(2026, 0, 1).getTime() });
     expect(suggestedPeriod(NOW)).toMatchObject({ kind: "month", start: new Date(2026, 10, 1).getTime() });
   });
 });

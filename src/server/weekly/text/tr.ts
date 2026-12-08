@@ -1314,6 +1314,30 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Asistanın bir koç notunu ya da deload haftasını da kendi sayılarınla daha ayrıntılı açıklayabilir.",
   },
+  "done-today-widget": {
+    title: "Bugünlük bitti, widget’larda da",
+    intro:
+      "Bugünkü antrenmanı bitirdin mi? Ana ekran widget’ları aynı antrenmanı yeniden önermeyi bırakır, Bugünlük bitti yazar ve bir sonrakinin ne zaman olduğunu gösterir.",
+    points: [
+      "Widget, bir sonraki antrenman gününü ve bugünkü hareketlerin o güne kadar toparlanacak kaslarını gösterir.",
+      "Düğmesi uygulamayı sıradakinin olduğu yerde açar.",
+      "Hızlı Ayarlar kutucuğu Bugünlük bitti yazar; iPhone kontrolü ve saat yüzleri de Bitti gösterir.",
+      "Bugün’deki bitti kartıyla aynı kuralı kullanır, bu yüzden widget’lar ve uygulama hiçbir zaman çelişmez.",
+    ],
+    dyk: "Bugün’deki “Yine antrenman yap” düğmesine dokunursan widget’lar planı yeniden önerir.",
+  },
+  "checkin-replies": {
+    title: "Bir arkadaşının salon check-in’ine tek dokunuşla cevap ver",
+    intro:
+      "18 yaşında ya da daha büyüksen, bir arkadaşın salonda check-in yaptığında uygulamadan tek dokunuşla cevap verebilirsin. Hemen haber alır.",
+    points: [
+      "Check-in uygulamanın en üstünde üç cevapla görünür: Yoldayım, Göster kendini! veya Bir dahaki sefere.",
+      "Cevaplar hazır kelimeler, yazacak bir şey yok.",
+      "Arkadaşın bunu bildirim olarak ve Etkinlik’inde bir satır olarak alır.",
+      "Cevap verdikten sonra, ✕ ile kapatana kadar hangisini gönderdiğini gösterir.",
+    ],
+    dyk: "Check-in’ler 18 yaşın altındaki hiç kimseye gitmez ve hiç kimseden gelmez.",
+  },
   "lock-screen-live": {
     title: "Antrenmanın kilit ekranında kalır",
     intro:
@@ -1360,5 +1384,18 @@ export const emails: Record<string, Words> = {
       "Tarayıcıdan kurulum gerçek ekran görüntüleri gösterir ve açık pencereyi öne getirir.",
     ],
     dyk: "Medya tuşları müziğinde kalır: tarayıcı Media Session’ını almadık, Spotify ve diğerleri çalışmaya devam eder.",
+  },
+  forged: {
+    title: "Forged: your year in lifting",
+    intro:
+      "Each December through mid-January, Liftsmith turns your logged workouts into a short flipbook story — and a New Year challenge you can pick before 31 January.",
+    points: [
+      "Today shows a card when Forged is ready; open it for page-by-page beats: showing up, volume, personal bests and how you trained.",
+      "With five or more workouts in the calendar year, the full story fills in. Share story cards from the last pages or post a link if you want one.",
+      "The New Year challenge runs from 1 December through 31 January: choose 4, 8 or 12 workouts. Workouts you already logged from 1 December still count if you join late.",
+      "Finish your goal and you earn the season badge. A recap email on 27 December opens straight into Forged when you have enough sessions.",
+      "Lean mode and reduce motion keep the pages but calm the motion.",
+    ],
+    dyk: "A separate page at the end invites you into the challenge — the story and the commitment stay apart on purpose.",
   },
 };

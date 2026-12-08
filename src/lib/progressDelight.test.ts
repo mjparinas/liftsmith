@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { nextLiftTitle, PREVIEW_POINTS, previewLine, readyToday, recapNext, streakRecord } from "./progressDelight";
-import { MUSCLES, type Muscle } from "./types";
+import { nextLiftTitle, PREVIEW_POINTS, previewLine, recapNext, streakRecord } from "./progressDelight";
 
 const streak = (over: Partial<Parameters<typeof streakRecord>[0]>) => ({
   weeks: 3,
@@ -35,16 +34,6 @@ describe("the title the next mastery star unlocks", () => {
     expect(nextLiftTitle(2)).toBe("title-specialist");
     expect(nextLiftTitle(3)).toBe("title-master");
     expect(nextLiftTitle(4)).toBeNull();
-  });
-});
-
-describe("the locked recovery teaser", () => {
-  it("counts the muscles ready to train, never more", () => {
-    const rec = Object.fromEntries(MUSCLES.map((m) => [m, 100])) as Record<Muscle, number>;
-    expect(readyToday(rec)).toBe(MUSCLES.length);
-    rec[MUSCLES[0]!] = 10;
-    rec[MUSCLES[1]!] = 10;
-    expect(readyToday(rec)).toBe(MUSCLES.length - 2);
   });
 });
 
