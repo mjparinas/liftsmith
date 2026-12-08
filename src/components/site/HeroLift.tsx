@@ -15,6 +15,7 @@ import { burst } from "@/components/app/burst";
 import type { Frame, Loop, Scene } from "@/components/demo/engine";
 import { lerpV, type Vec } from "@/lib/demo/rig";
 import { EXERCISE_BY_ID } from "@/lib/exercises";
+import type { Loading } from "@/lib/plates";
 import type { Muscle } from "@/lib/types";
 import { probeWebGL } from "@/lib/webgl";
 
@@ -28,6 +29,12 @@ const load = (s: (typeof HERO_PROGRAM)[number], u: SiteUnit) => (u === "kg" ? s.
 /** What the lap's finished sets add up to before step `i`. */
 const bankedBefore = (i: number, u: SiteUnit) => HERO_PROGRAM.slice(0, i).reduce((sum, s) => sum + load(s, u) * s.reps, 0);
 const fmt = (n: number, locale: string) => Math.round(n).toLocaleString(locale);
+
+/** Real sleeve loading for the hero's 3D bar so plates get LIFTSMITH + weight (not the blank decorative stack). */
+function heroBarLoad(step: number, u: SiteUnit, kgSides: number[][], lbSides: number[][]): Loading {
+  const perSide = (u === "kg" ? kgSides : lbSides)[step] ?? [];
+  return { total: load(HERO_PROGRAM[step]!, u), perSide, exact: true };
+}
 
 const LABEL_W = 104;
 
@@ -163,6 +170,8 @@ export function HeroLift({ labels, plates: platesByStep, platesLb, words: w, nam
           if (u !== shownUnit) {
             shownUnit = u;
             shown = total; // a switch of units shows the new number at once rather than counting to it
+            // Swap the bar's real plates (and their face stamps) to the other unit's stack.
+            loop?.update({ loading: heroBarLoad(i, u, platesByStep, platesLb), unit: u });
           }
           shown += (total - shown) * Math.min(1, dt * 6);
           if (repEl.current) repEl.current.textContent = `${reps}`;
@@ -260,6 +269,7 @@ export function HeroLift({ labels, plates: platesByStep, platesLb, words: w, nam
         };
 
         const first = HERO_PROGRAM[0];
+        const startUnit = getSiteUnit();
         loop = startLoop(
           canvas.current,
           scene,
@@ -276,6 +286,8 @@ export function HeroLift({ labels, plates: platesByStep, platesLb, words: w, nam
             bpm: 96,
             fps: 30,
             maxDpr: 1.5,
+            loading: heroBarLoad(0, startUnit, platesByStep, platesLb),
+            unit: startUnit,
           },
           (english) => {
             const label = w.phases[english] ?? english;
@@ -296,10 +308,17 @@ export function HeroLift({ labels, plates: platesByStep, platesLb, words: w, nam
               reps = 0;
               prevEffort = 0;
               const n = HERO_PROGRAM[i];
+              const u = getSiteUnit();
               setBest(false);
               setStep(i);
               for (const el of Object.values(labelEls.current)) if (el) el.style.opacity = "0";
-              loop?.update({ exerciseId: n.id, body: n.body, view: n.view });
+              loop?.update({
+                exerciseId: n.id,
+                body: n.body,
+                view: n.view,
+                loading: heroBarLoad(i, u, platesByStep, platesLb),
+                unit: u,
+              });
             }, 900);
           },
         );
