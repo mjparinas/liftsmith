@@ -4,9 +4,12 @@ import { loadBar, plateStyle, withBumpers } from "@/lib/plates";
 
 import {
   barDiscs,
+  bellHeadSize,
+  bellKey,
   DECORATIVE,
   DECORATIVE_SMALL,
   DECORATIVE_TRAP,
+  decorativeBellWeight,
   discSize,
   loadingKey,
   poleDiscs,
@@ -65,10 +68,15 @@ describe("bumper plates", () => {
 describe("barPlates", () => {
   it("keeps a decorative stack when no loading is passed", () => {
     expect(barDiscs(null, null, false)).toEqual([...DECORATIVE]);
-    expect(barDiscs(undefined, "lb", true)).toEqual([...DECORATIVE_SMALL]);
     expect(trapDiscs(null, "kg")).toEqual([...DECORATIVE_TRAP]);
     expect(poleDiscs(null, "lb")).toBeNull();
     expect(poleRadii(null, "lb")).toBeNull();
+    // Pound demos get the same sizes with lb face stamps (not the kg decorative export).
+    const smallLb = barDiscs(undefined, "lb", true);
+    expect(smallLb).toHaveLength(DECORATIVE_SMALL.length);
+    expect(smallLb.map((d) => d.labelNum)).toEqual(["25", "10", "5"]);
+    expect(smallLb.map((d) => d.labelUnit)).toEqual(["lb", "lb", "lb"]);
+    expect(loadingKey(null, "lb")).toBe("deco:lb");
   });
 
   it("stacks two 45 lb plates per side for 225 on a 45 lb bar", () => {
@@ -81,6 +89,7 @@ describe("barPlates", () => {
     expect(discs[0]!.color).toBe("#2f6fdb"); // 45 lb = blue, same as the plate calculator
     expect(discs[0]!.labelNum).toBe("45");
     expect(discs[0]!.labelUnit).toBe("lb");
+    expect(discs[0]!.labelInk).toBe("light");
     expect(loadingKey(loading, "lb")).toBe("lb:0:45,45");
   });
 
@@ -96,19 +105,28 @@ describe("barPlates", () => {
     );
     expect(discs.map((d) => d.labelNum)).toEqual(["20", "20"]);
     expect(discs.map((d) => d.labelUnit)).toEqual(["kg", "kg"]);
-    expect(sleeveStack([10], "kg", 0.5)[0]).toMatchObject({ labelNum: "10", labelUnit: "kg" });
+    expect(sleeveStack([10], "kg", 0.5)[0]).toMatchObject({ labelNum: "10", labelUnit: "kg", labelInk: "dark" });
   });
 
-  it("leaves tiny change plates unlabelled (same cut-off as the 2D graphic)", () => {
-    const discs = sleeveStack([25, 2.5, 1.25], "kg", 0.5);
+  it("stamps 10 / 5 / 2.5 lb (and matching kg change plates) with dark ink on light faces", () => {
+    const lb = sleeveStack([10, 5, 2.5], "lb", 0.5);
+    expect(lb.map((d) => d.labelNum)).toEqual(["10", "5", "2.5"]);
+    expect(lb.map((d) => d.labelInk)).toEqual(["dark", "light", "dark"]); // white, black, silver
+    const kg = sleeveStack([5, 2.5, 1.25], "kg", 0.5);
+    expect(kg.map((d) => d.labelNum)).toEqual(["5", "2.5", "1.25"]);
+    expect(kg.map((d) => d.labelInk)).toEqual(["dark", "light", "dark"]); // white, black, silver
+  });
+
+  it("leaves only the tiniest change plates unlabelled (same cut-off as the 2D graphic)", () => {
+    const discs = sleeveStack([25, 0.5], "kg", 0.5);
     expect(discs[0]).toMatchObject({ labelNum: "25", labelUnit: "kg" });
     expect(discs[1]!.labelNum).toBeUndefined();
-    expect(discs[2]!.labelNum).toBeUndefined();
   });
 
-  it("colours decorative discs like competition plates (red, blue, yellow)", () => {
+  it("colours decorative discs like competition plates and stamps logo weights", () => {
     expect(DECORATIVE.map((d) => d.color)).toEqual(["#d33b3b", "#2f6fdb", "#e7b416"]);
-    expect(DECORATIVE.every((d) => !d.labelNum)).toBe(true);
+    expect(DECORATIVE.map((d) => d.labelNum)).toEqual(["25", "20", "15"]);
+    expect(DECORATIVE.map((d) => d.labelInk)).toEqual(["light", "light", "dark"]); // yellow needs dark ink
   });
 
   // Melvin, 2026-12-01: plates on the curl bar (and every sleeve) had visible gaps between them.
@@ -198,5 +216,37 @@ describe("landmine pole discs", () => {
     expect(many).toHaveLength(POLE_SEGMENTS);
     // shaft (4) + per disc: two 16-seg rings + 8 thickness edges
     expect(POLE_SEGMENTS).toBe(4 + (16 + 16 + 8) * POLE_MAX_PLATES);
+  });
+});
+
+describe("hex dumbbell size", () => {
+  it("grows the head as the weight goes up", () => {
+    const light = bellHeadSize(5, "lb");
+    const mid = bellHeadSize(20, "lb");
+    const heavy = bellHeadSize(70, "lb");
+    expect(mid.r).toBeGreaterThan(light.r);
+    expect(heavy.r).toBeGreaterThan(mid.r);
+    expect(heavy.w).toBeGreaterThan(light.w);
+    expect(heavy.handle).toBeGreaterThan(light.handle);
+  });
+
+  it("stops the handle at each head's inner face so chrome never enters the stamp", () => {
+    for (const w of [5, 20, 45, 70, 100]) {
+      const s = bellHeadSize(w, "lb");
+      expect(s.handle / 2).toBeLessThanOrEqual(s.z - s.w / 2);
+    }
+  });
+
+  it("stamps the weight number and unit", () => {
+    expect(bellHeadSize(12.5, "kg")).toMatchObject({ labelNum: "12.5", labelUnit: "kg" });
+    expect(bellHeadSize(45, "lb")).toMatchObject({ labelNum: "45", labelUnit: "lb" });
+  });
+
+  it("keys rebuilds on weight and unit, with a decorative default", () => {
+    expect(decorativeBellWeight("kg")).toBe(10);
+    expect(decorativeBellWeight("lb")).toBe(20);
+    expect(bellKey(20, "lb")).toBe("lb:20");
+    expect(bellKey(null, "kg")).toBe("d:kg");
+    expect(bellKey(20, "lb")).not.toBe(bellKey(45, "lb"));
   });
 });

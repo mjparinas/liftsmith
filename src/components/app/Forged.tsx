@@ -98,7 +98,7 @@ function LogPage({
 }) {
   return (
     <div
-      className="card relative flex min-h-[32rem] flex-col overflow-hidden p-5"
+      className="card relative flex h-full min-h-0 flex-1 flex-col overflow-hidden p-5"
       style={{
         background: tint
           ? `linear-gradient(165deg, color-mix(in srgb, ${tint} 34%, var(--color-surface)), var(--color-surface) 55%, color-mix(in srgb, var(--color-violet) 14%, var(--color-surface)))`
@@ -106,10 +106,10 @@ function LogPage({
       }}
     >
       <Backdrop kind={backdrop} />
-      <div className="relative mb-4">
+      <div className="relative mb-4 shrink-0">
         <MonthRibbon year={year} byMonth={byMonth} best={bestMonth} />
       </div>
-      <div className="fg-seq relative flex flex-1 flex-col">{children}</div>
+      <div className="fg-seq relative flex min-h-0 flex-1 flex-col">{children}</div>
     </div>
   );
 }
@@ -340,9 +340,12 @@ export function ForgedScreen({ arg }: { arg?: string }) {
     </div>
   );
 
+  // Fill the viewport above the tab bar and Next button so the log page isn't a short card with empty space under it.
+  const fill = "min-h-[calc(100dvh-var(--nav-h,5.5rem)-max(12px,env(safe-area-inset-top,0px))-1.5rem)]";
+
   return (
-    <div className="pb-2" data-testid="forged">
-      <div className="flex items-center justify-between gap-2">
+    <div className={`flex ${fill} flex-col pb-2`} data-testid="forged">
+      <div className="flex shrink-0 items-center justify-between gap-2">
         <button type="button" className="press text-sm text-muted" onClick={() => go("today")}>
           {t("forged.back")}
         </button>
@@ -354,7 +357,7 @@ export function ForgedScreen({ arg }: { arg?: string }) {
         </button>
       </div>
 
-      <div className="fg-stage relative mt-3" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+      <div className="fg-stage relative mt-3 flex min-h-0 flex-1 flex-col" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         {!interactive && (
           <>
             <button
@@ -372,7 +375,7 @@ export function ForgedScreen({ arg }: { arg?: string }) {
           </>
         )}
 
-        <div key={cur} className={dir > 0 ? "fg-next" : "fg-prev"}>
+        <div key={cur} className={`flex min-h-0 flex-1 flex-col ${dir > 0 ? "fg-next" : "fg-prev"}`}>
           {cur === "cover" && (
             <LogPage tint="var(--color-accent)" backdrop="embers" {...pageProps}>
               <p className="pt-10 text-xs font-semibold uppercase tracking-wider text-muted">{t("forged.kicker")}</p>
@@ -697,7 +700,7 @@ export function ForgedScreen({ arg }: { arg?: string }) {
       </div>
 
       {page < pages.length - 1 && !interactive && (
-        <Button className="mt-4 w-full" onClick={() => goPage(1)}>
+        <Button className="mt-4 w-full shrink-0" onClick={() => goPage(1)}>
           {t("forged.next")}
         </Button>
       )}

@@ -425,6 +425,18 @@ export const en = {
   "wn.c.forgedJuice.title": "Forged comes alive",
   "wn.c.forgedJuice.body":
     "Your year story now moves: numbers count up, a dot for every day you trained, charts that grow, a 3D figure doing your signature lift, moving backdrops, and a drum roll, confetti and applause when it reveals how you trained.",
+  "wn.c.forgedHome.title": "Forged stays on Today for a week",
+  "wn.c.forgedHome.body":
+    "From 26 December through 1 January the Forged card stays on Today. Opening your year story does not hide it — tap ✕ when you are done. After that week the New Year challenge can take the spot.",
+  "wn.c.forgedFill.title": "Forged fills the screen",
+  "wn.c.forgedFill.body":
+    "Each page of your year story grows to fill the screen above Next page, so there is no empty strip under a short card.",
+  "wn.c.plateFaceSmall.title": "Logo and weight on every plate",
+  "wn.c.plateFaceSmall.body":
+    "The figure's barbell plates — including 10, 5 and 2.5 lb and the matching kilogram change plates — now show curved LIFTSMITH and the weight. Light-coloured plates use dark ink so the stamps stay easy to read.",
+  "wn.c.hexDumbbells.title": "Hex dumbbells with weight stamps",
+  "wn.c.hexDumbbells.body":
+    "The 3D figure's dumbbells are rubber hexes now. The white stamp on a flat shows the weight you're lifting, and the heads grow as the load goes up.",
 } as const;
 
 type Key = keyof typeof en;
@@ -863,6 +875,18 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.forgedJuice.title": "Forged cobra vida",
   "wn.c.forgedJuice.body":
     "Tu historia del año ahora se mueve: números que suben, un punto por cada día que entrenaste, gráficas que crecen, una figura 3D haciendo tu ejercicio estrella, fondos animados, y redoble, confeti y aplausos cuando revela cómo entrenaste.",
+  "wn.c.forgedHome.title": "Forged se queda en Hoy una semana",
+  "wn.c.forgedHome.body":
+    "Del 26 de diciembre al 1 de enero la tarjeta de Forged se queda en Hoy. Abrir tu historia del año no la oculta: toca ✕ cuando termines. Después de esa semana el reto de Año Nuevo puede ocupar el sitio.",
+  "wn.c.forgedFill.title": "Forged llena la pantalla",
+  "wn.c.forgedFill.body":
+    "Cada página de tu historia del año crece para llenar la pantalla encima de Siguiente, sin una franja vacía bajo una tarjeta corta.",
+  "wn.c.plateFaceSmall.title": "Logo y peso en cada disco",
+  "wn.c.plateFaceSmall.body":
+    "Los discos de la barra de la figura — también 10, 5 y 2,5 lb y los discos de cambio en kilos — muestran ahora LIFTSMITH curvado y el peso. Los discos claros usan tinta oscura para que se lean bien.",
+  "wn.c.hexDumbbells.title": "Mancuernas hexagonales con el peso",
+  "wn.c.hexDumbbells.body":
+    "Las mancuernas de la figura 3D son hexágonos de goma. El sello blanco en una cara muestra el peso que levantas, y las cabezas crecen al subir la carga.",
 };
 
 export const fr: Partial<Record<Key, Message>> = {
@@ -1303,6 +1327,18 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.forgedJuice.title": "Forged prend vie",
   "wn.c.forgedJuice.body":
     "L'histoire de ton année s'anime : des chiffres qui grimpent, un point pour chaque jour d'entraînement, des graphiques qui grandissent, une figure 3D qui exécute ton exercice fétiche, des fonds animés, puis roulement de tambour, confettis et applaudissements quand elle révèle comment tu t'es entraîné.",
+  "wn.c.forgedHome.title": "Forged reste une semaine sur Aujourd'hui",
+  "wn.c.forgedHome.body":
+    "Du 26 décembre au 1er janvier, la carte Forged reste sur Aujourd'hui. Ouvrir ton histoire de l'année ne la masque pas — touche ✕ quand tu as fini. Après cette semaine, le défi du Nouvel An peut prendre la place.",
+  "wn.c.forgedFill.title": "Forged remplit l'écran",
+  "wn.c.forgedFill.body":
+    "Chaque page de ton histoire de l'année grandit pour remplir l'écran au-dessus de Page suivante, sans bande vide sous une carte trop courte.",
+  "wn.c.plateFaceSmall.title": "Logo et poids sur chaque disque",
+  "wn.c.plateFaceSmall.body":
+    "Les disques de la barre de la silhouette — y compris 10, 5 et 2,5 lb et les disques de changement en kilos — affichent maintenant LIFTSMITH en arc et le poids. Les disques clairs utilisent une encre foncée pour rester lisibles.",
+  "wn.c.hexDumbbells.title": "Haltères hexagonales avec le poids",
+  "wn.c.hexDumbbells.body":
+    "Les haltères de la figure 3D sont des hexagones en caoutchouc. Le tampon blanc sur une face montre le poids que tu soulèves, et les têtes grossissent quand la charge monte.",
 };
 
 export const de: Partial<Record<Key, Message>> = {
@@ -1737,6 +1773,18 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.forgedJuice.title": "Forged wird lebendig",
   "wn.c.forgedJuice.body":
     "Deine Jahresgeschichte bewegt sich jetzt: Zahlen zählen hoch, ein Punkt für jeden Trainingstag, wachsende Diagramme, eine 3D-Figur bei deiner Lieblingsübung, bewegte Hintergründe und dazu Trommelwirbel, Konfetti und Applaus, wenn sie zeigt, wie du trainiert hast.",
+  "wn.c.forgedHome.title": "Forged bleibt eine Woche auf Heute",
+  "wn.c.forgedHome.body":
+    "Vom 26. Dezember bis zum 1. Januar bleibt die Forged-Karte auf Heute. Deine Jahresgeschichte zu öffnen blendet sie nicht aus — tippe ✕, wenn du fertig bist. Danach kann die Neujahrs-Challenge den Platz einnehmen.",
+  "wn.c.forgedFill.title": "Forged füllt den Bildschirm",
+  "wn.c.forgedFill.body":
+    "Jede Seite deiner Jahresgeschichte wächst und füllt den Bildschirm über Nächste Seite, ohne leeren Streifen unter einer kurzen Karte.",
+  "wn.c.plateFaceSmall.title": "Logo und Gewicht auf jeder Scheibe",
+  "wn.c.plateFaceSmall.body":
+    "Die Hantel-Scheiben der Figur — auch 10, 5 und 2,5 lb und die passenden Wechsel-Scheiben in Kilo — zeigen jetzt gebogenes LIFTSMITH und das Gewicht. Helle Scheiben nutzen dunkle Schrift, damit die Stempel gut lesbar bleiben.",
+  "wn.c.hexDumbbells.title": "Sechskant-Hanteln mit Gewichtsstempel",
+  "wn.c.hexDumbbells.body":
+    "Die Kurzhanteln der 3D-Figur sind jetzt Gummi-Sechskante. Der weiße Stempel auf einer Fläche zeigt dein Gewicht, und die Köpfe werden größer, wenn die Last steigt.",
 };
 
 export const it: Partial<Record<Key, Message>> = {
@@ -2172,6 +2220,18 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.forgedJuice.title": "Forged prende vita",
   "wn.c.forgedJuice.body":
     "La storia del tuo anno ora si muove: numeri che salgono, un punto per ogni giorno di allenamento, grafici che crescono, una figura 3D che esegue il tuo esercizio simbolo, sfondi animati, e rullo di tamburi, coriandoli e applausi quando rivela come ti sei allenato.",
+  "wn.c.forgedHome.title": "Forged resta su Oggi per una settimana",
+  "wn.c.forgedHome.body":
+    "Dal 26 dicembre al 1 gennaio la scheda Forged resta su Oggi. Aprire la storia dell'anno non la nasconde: tocca ✕ quando hai finito. Dopo quella settimana la sfida di Capodanno può prendere il posto.",
+  "wn.c.forgedFill.title": "Forged riempie lo schermo",
+  "wn.c.forgedFill.body":
+    "Ogni pagina della storia dell'anno cresce per riempire lo schermo sopra Pagina successiva, senza una striscia vuota sotto una scheda corta.",
+  "wn.c.plateFaceSmall.title": "Logo e peso su ogni disco",
+  "wn.c.plateFaceSmall.body":
+    "I dischi del bilanciere della figura — anche 10, 5 e 2,5 lb e i dischi di cambio in chili — mostrano ora LIFTSMITH curvo e il peso. I dischi chiari usano inchiostro scuro così i timbri restano leggibili.",
+  "wn.c.hexDumbbells.title": "Manubri esagonali con il peso",
+  "wn.c.hexDumbbells.body":
+    "I manubri della figura 3D sono esagoni di gomma. Il timbro bianco su una faccia mostra il peso che sollevi, e le teste crescono quando aumenta il carico.",
 };
 
 export const ja: Partial<Record<Key, Message>> = {
@@ -2593,6 +2653,17 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.forgedJuice.title": "Forgedが動き出します",
   "wn.c.forgedJuice.body":
     "1年のストーリーが動くようになりました。カウントアップする数字、トレーニングした日ごとのドット、伸びるグラフ、あなたの代表種目を行う3Dフィギュア、動く背景。トレーニングのタイプを発表するときは、ドラムロールと紙吹雪と拍手でお祝いします。",
+  "wn.c.forgedHome.title": "ForgedはTodayに1週間残ります",
+  "wn.c.forgedHome.body":
+    "12月26日から1月1日まで、ForgedのカードはTodayに残ります。年のストーリーを開いても消えません。終わったら✕をタップ。その週のあとは新年チャレンジがその場所に出ます。",
+  "wn.c.forgedFill.title": "Forgedが画面いっぱいに",
+  "wn.c.forgedFill.body": "年のストーリーの各ページが「次のページ」の上まで画面を埋めるので、短いカードの下に空きが出ません。",
+  "wn.c.plateFaceSmall.title": "すべてのプレートにロゴと重量",
+  "wn.c.plateFaceSmall.body":
+    "フィギュアのバーベルプレート（10・5・2.5 lbやキロのチェンジプレートも含む）に、弧を描くLIFTSMITHと重量が表示されます。明るい色のプレートは暗いインクで、読みやすく保ちます。",
+  "wn.c.hexDumbbells.title": "重量スタンプ付き六角ダンベル",
+  "wn.c.hexDumbbells.body":
+    "3Dフィギュアのダンベルはゴムの六角になりました。面の白いスタンプに持ち上げている重量が示され、負荷が上がるとヘッドも大きくなります。",
 };
 
 export const pt: Partial<Record<Key, Message>> = {
@@ -3022,6 +3093,18 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.forgedJuice.title": "O Forged ganhou vida",
   "wn.c.forgedJuice.body":
     "A história do seu ano agora se move: números que sobem, um ponto para cada dia de treino, gráficos que crescem, uma figura 3D fazendo o seu exercício principal, fundos animados, e rufar de tambores, confete e aplausos quando revela como você treinou.",
+  "wn.c.forgedHome.title": "Forged fica em Hoje por uma semana",
+  "wn.c.forgedHome.body":
+    "De 26 de dezembro a 1 de janeiro o cartão Forged fica em Hoje. Abrir a história do ano não o esconde — toque ✕ quando terminar. Depois dessa semana o desafio de Ano Novo pode ocupar o lugar.",
+  "wn.c.forgedFill.title": "Forged preenche o ecrã",
+  "wn.c.forgedFill.body":
+    "Cada página da história do ano cresce para preencher o ecrã acima de Página seguinte, sem uma faixa vazia sob um cartão curto.",
+  "wn.c.plateFaceSmall.title": "Logo e peso em cada disco",
+  "wn.c.plateFaceSmall.body":
+    "Os discos da barra da figura — incluindo 10, 5 e 2,5 lb e os discos de mudança em quilos — mostram agora LIFTSMITH em arco e o peso. Os discos claros usam tinta escura para os carimbos continuarem legíveis.",
+  "wn.c.hexDumbbells.title": "Halteres hexagonais com o peso",
+  "wn.c.hexDumbbells.body":
+    "Os halteres da figura 3D são hexágonos de borracha. O carimbo branco numa face mostra o peso que levantas, e as cabeças crescem quando a carga sobe.",
 };
 
 export const ko: Partial<Record<Key, Message>> = {
@@ -3429,6 +3512,17 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.forgedJuice.title": "Forged가 살아 움직입니다",
   "wn.c.forgedJuice.body":
     "한 해의 이야기가 이제 움직입니다. 올라가는 숫자, 운동한 날마다 찍히는 점, 자라나는 차트, 대표 운동을 하는 3D 피규어, 움직이는 배경, 그리고 훈련 유형을 공개할 때의 드럼 소리와 색종이, 박수까지.",
+  "wn.c.forgedHome.title": "Forged가 Today에 일주일 남습니다",
+  "wn.c.forgedHome.body":
+    "12월 26일부터 1월 1일까지 Forged 카드가 Today에 남습니다. 연말 스토리를 열어도 사라지지 않아요. 끝나면 ✕를 누르세요. 그 주가 지나면 새해 챌린지가 그 자리를 차지할 수 있습니다.",
+  "wn.c.forgedFill.title": "Forged가 화면을 채웁니다",
+  "wn.c.forgedFill.body": "연말 스토리의 각 페이지가 다음 페이지 위까지 화면을 채워, 짧은 카드 아래 빈 공간이 남지 않습니다.",
+  "wn.c.plateFaceSmall.title": "모든 원판에 로고와 중량",
+  "wn.c.plateFaceSmall.body":
+    "피규어 바벨 원판 — 10·5·2.5 lb와 킬로그램 체인지 원판 포함 — 에 곡선 LIFTSMITH와 중량이 표시됩니다. 밝은 원판은 어두운 잉크를 써서 읽기 쉽게 유지합니다.",
+  "wn.c.hexDumbbells.title": "중량 스탬프가 있는 육각 덤벨",
+  "wn.c.hexDumbbells.body":
+    "3D 피규어의 덤벨이 고무 육각이 되었습니다. 면의 흰 스탬프에 드는 무게가 보이고, 부하가 커질수록 헤드도 커집니다.",
 };
 
 export const pl: Partial<Record<Key, Message>> = {
@@ -3856,6 +3950,18 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.forgedJuice.title": "Forged ożywa",
   "wn.c.forgedJuice.body":
     "Historia Twojego roku teraz się rusza: liczby rosną, kropka za każdy dzień treningu, wykresy, które rosną, figura 3D wykonująca Twoje popisowe ćwiczenie, ruchome tła, a do tego werble, konfetti i brawa, gdy pokazuje, jak trenowałeś.",
+  "wn.c.forgedHome.title": "Forged zostaje na Dzisiaj przez tydzień",
+  "wn.c.forgedHome.body":
+    "Od 26 grudnia do 1 stycznia karta Forged zostaje na Dzisiaj. Otwarcie historii roku jej nie ukrywa — stuknij ✕, gdy skończysz. Po tym tygodniu wyzwanie noworoczne może zająć to miejsce.",
+  "wn.c.forgedFill.title": "Forged wypełnia ekran",
+  "wn.c.forgedFill.body":
+    "Każda strona historii roku rośnie i wypełnia ekran nad przyciskiem Następna strona, bez pustego paska pod krótką kartą.",
+  "wn.c.plateFaceSmall.title": "Logo i ciężar na każdym talerzu",
+  "wn.c.plateFaceSmall.body":
+    "Talerze sztangi na figurze — także 10, 5 i 2,5 lb oraz odpowiadające talerze zmianowe w kilogramach — pokazują teraz wygięte LIFTSMITH i ciężar. Jasne talerze mają ciemny atrament, żeby stemple były czytelne.",
+  "wn.c.hexDumbbells.title": "Hantle heksagonalne z ciężarem",
+  "wn.c.hexDumbbells.body":
+    "Hantle na figurze 3D to gumowe sześciokąty. Biały stempel na ściance pokazuje ciężar, a głowice rosną wraz z obciążeniem.",
 };
 
 export const tr: Partial<Record<Key, Message>> = {
@@ -4286,4 +4392,15 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.forgedJuice.title": "Forged canlanıyor",
   "wn.c.forgedJuice.body":
     "Yıl hikâyen artık hareketli: yukarı sayan rakamlar, antrenman yaptığın her gün için bir nokta, büyüyen grafikler, imza hareketini yapan 3D figür, hareketli arka planlar ve nasıl antrenman yaptığını açıklarken davul sesi, konfeti ve alkış.",
+  "wn.c.forgedHome.title": "Forged Bugün'de bir hafta kalır",
+  "wn.c.forgedHome.body":
+    "26 Aralık'tan 1 Ocak'a kadar Forged kartı Bugün'de kalır. Yıl hikâyeni açmak onu gizlemez — bitince ✕'e dokun. O haftadan sonra Yeni Yıl meydan okuması yeri alabilir.",
+  "wn.c.forgedFill.title": "Forged ekranı doldurur",
+  "wn.c.forgedFill.body": "Yıl hikâyenin her sayfası Sonraki sayfa'nın üstünde ekranı doldurur; kısa bir kartın altında boş şerit kalmaz.",
+  "wn.c.plateFaceSmall.title": "Her plakada logo ve ağırlık",
+  "wn.c.plateFaceSmall.body":
+    "Figürün barbell plakaları — 10, 5 ve 2,5 lb ile kilogram değişim plakaları dahil — artık kavisli LIFTSMITH ve ağırlığı gösteriyor. Açık renkli plakalarda damgaların okunaklı kalması için koyu mürekkep kullanılır.",
+  "wn.c.hexDumbbells.title": "Ağırlıklı altıgen dambıllar",
+  "wn.c.hexDumbbells.body":
+    "3D figürün dambılları artık kauçuk altıgen. Bir yüzdeki beyaz damga kaldırdığın ağırlığı gösterir ve yük arttıkça başlar büyür.",
 };

@@ -30,7 +30,16 @@ import {
   type Object3D,
 } from "three";
 
-import { barDiscs, loadingKey, poleDiscs, trapDiscs, type DemoDisc } from "@/lib/demo/barPlates";
+import {
+  barDiscs,
+  bellHeadSize,
+  bellKey,
+  decorativeBellWeight,
+  loadingKey,
+  poleDiscs,
+  trapDiscs,
+  type DemoDisc,
+} from "@/lib/demo/barPlates";
 import { partIndices, REGIONS } from "@/lib/demo/mesh";
 import {
   anchorAt,
@@ -50,7 +59,8 @@ import {
   type RopeProp,
   type Vec,
 } from "@/lib/demo/rig";
-import { PLATE_FILL } from "@/lib/plates";
+import { PLATE_FILL, PLATE_INK_FILL } from "@/lib/plates";
+import type { Unit } from "@/lib/types";
 
 import { DEMO_COLOURS, demoSkinFamily, demoSkinPreset, figureColour, figureSkin, type DemoSkin } from "./colours";
 import type { Frame, Scene } from "./engine";
@@ -259,12 +269,13 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
     return mat;
   };
   /**
-   * Bumper-plate face (Melvin, 2026-12-07): curved LIFTSMITH on top and bottom, white number over KG/LB on
+   * Bumper-plate face (Melvin, 2026-12-07): curved LIFTSMITH on top and bottom, number over KG/LB on
    * each side with bars above and below (left upright, right upside down) — same layout as a real plate.
+   * Ink is light on dark plates and dark on yellow/white/silver so the stamps stay readable.
    */
   const plateLabelMats = new Map<string, MeshBasicMaterial>();
-  const plateLabelMat = (num: string, unit: string) => {
-    const key = `${num}\0${unit}`;
+  const plateLabelMat = (num: string, unit: string, ink: "dark" | "light" = "light") => {
+    const key = `${num}\0${unit}\0${ink}`;
     let mat = plateLabelMats.get(key);
     if (!mat) {
       const size = 1024;
@@ -272,6 +283,10 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
       canvas.width = size;
       canvas.height = size;
       const ctx = canvas.getContext("2d");
+      const fillHex = PLATE_INK_FILL[ink];
+      // Outline opposite the fill so light plates (yellow, white) and dark ones both keep contrast.
+      const outlineRgba = ink === "dark" ? "rgba(255,255,255,0.55)" : "rgba(0,0,0,0.4)";
+      const clearRgb = ink === "dark" ? ([11, 14, 18] as const) : ([255, 255, 255] as const);
       if (ctx) {
         ctx.clearRect(0, 0, size, size);
         const cx = size / 2;
@@ -288,15 +303,16 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
         };
         const numPx = Math.round(size * 0.115);
         const unitPx = Math.round(size * 0.078);
-        // Absolute outline: units use a lighter stroke so the black ring matches the digits (not heavier).
+        // Absolute outline: units use a lighter stroke so the ring matches the digits (not heavier).
         const numOutline = Math.max(1.5, numPx * 0.04);
         const unitOutline = Math.max(1, numOutline * 0.55);
         const paint = (text: string, x: number, y: number, outline: number) => {
           ctx.lineJoin = "round";
           ctx.miterLimit = 2;
           ctx.lineWidth = outline;
-          ctx.strokeStyle = "rgba(0,0,0,0.4)";
+          ctx.strokeStyle = outlineRgba;
           ctx.strokeText(text, x, y);
+          ctx.fillStyle = fillHex;
           ctx.fillText(text, x, y);
         };
         /** Brand along an arc; feet toward the rim, tops toward the hub (like a real bumper). */
@@ -305,7 +321,7 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
           const brandPx = Math.round(size * 0.14);
           const brandR = R * 0.8;
           ctx.font = font(brandPx);
-          ctx.fillStyle = "#ffffff";
+          ctx.fillStyle = fillHex;
           ctx.textAlign = "center";
           ctx.textBaseline = "top";
           const chars = [...text];
@@ -343,7 +359,7 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
         const barGap = size * 0.018;
         const barH = Math.max(3, size * 0.012);
         const drawStack = () => {
-          ctx.fillStyle = "#ffffff";
+          ctx.fillStyle = fillHex;
           ctx.textAlign = "center";
           ctx.textBaseline = "alphabetic";
           ctx.font = font(numPx);
@@ -382,14 +398,14 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
         drawStack();
         ctx.restore();
       }
-      // Clear RGB under transparent pixels so mip/filter fringes stay white, not black (M "horns").
+      // Clear RGB under transparent pixels so mip/filter fringes match the ink, not the wrong tone.
       const px = ctx?.getImageData(0, 0, size, size);
       if (px) {
         for (let i = 0; i < px.data.length; i += 4) {
           if (px.data[i + 3]! === 0) {
-            px.data[i] = 255;
-            px.data[i + 1] = 255;
-            px.data[i + 2] = 255;
+            px.data[i] = clearRgb[0];
+            px.data[i + 1] = clearRgb[1];
+            px.data[i + 2] = clearRgb[2];
           }
         }
         ctx!.putImageData(px, 0, 0);
@@ -410,6 +426,56 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
         }),
       );
       plateLabelMats.set(key, mat);
+    }
+    return mat;
+  };
+  /**
+   * Hex-dumbbell side stamp (experiment, Melvin 2026-12-07): white "20LB" / "10KG" in a recessed
+   * rectangle on one flat of the black hex head — same place real rubber hexes put the weight.
+   */
+  const dumbbellLabelMats = new Map<string, MeshBasicMaterial>();
+  const dumbbellLabelMat = (num: string, unit: string) => {
+    const key = `${num}\0${unit}`;
+    let mat = dumbbellLabelMats.get(key);
+    if (!mat) {
+      const size = 512;
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      if (ctx) {
+        // Opaque black face — a transparent stamp would show the silver handle buried inside the head.
+        ctx.fillStyle = "#1a1a1a";
+        ctx.fillRect(0, 0, size, size);
+        const cx = size / 2;
+        const cy = size / 2;
+        const text = `${num}${unit.toUpperCase()}`;
+        const frameW = size * 0.86;
+        const frameH = size * 0.5;
+        ctx.strokeStyle = "rgba(255,255,255,0.7)";
+        ctx.lineWidth = Math.max(3, size * 0.02);
+        ctx.strokeRect(cx - frameW / 2, cy - frameH / 2, frameW, frameH);
+        // Longer stamps ("100LB") shrink so the digits still fit; the plane itself grows with the head.
+        const fontPx = Math.round(size * (text.length <= 3 ? 0.36 : text.length === 4 ? 0.3 : text.length === 5 ? 0.25 : 0.21));
+        ctx.font = `800 ${fontPx}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
+        ctx.fillStyle = "#ffffff";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(text, cx, cy + fontPx * 0.04);
+      }
+      const map = keep(new CanvasTexture(canvas));
+      map.generateMipmaps = false;
+      map.minFilter = LinearFilter;
+      map.magFilter = LinearFilter;
+      map.needsUpdate = true;
+      mat = keep(
+        new MeshBasicMaterial({
+          map,
+          depthWrite: true,
+          toneMapped: false,
+        }),
+      );
+      dumbbellLabelMats.set(key, mat);
     }
     return mat;
   };
@@ -639,10 +705,18 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
   };
   /**
    * A weight plate: calculator-coloured fill with a thin steel rim so it still reads on the hologram stage.
-   * `track` keeps geometries for the figure lifetime (dumbbell heads); sleeve rebuilds dispose themselves.
-   * Optional `label` stamps the weight ("10 kg" / "25 lb") on both flat faces.
+   * `track` keeps geometries for the figure lifetime; sleeve rebuilds dispose themselves.
+   * Optional `label` stamps LIFTSMITH + the weight on both flat faces (ink dark or light for contrast).
    */
-  const plateZ = (r: number, w: number, seg: number, z: number, color: string, track = true, label?: { num: string; unit: string }) => {
+  const plateZ = (
+    r: number,
+    w: number,
+    seg: number,
+    z: number,
+    color: string,
+    track = true,
+    label?: { num: string; unit: string; ink?: "dark" | "light" },
+  ) => {
     const g = new CylinderGeometry(r, r, w, seg, 1);
     g.rotateX(Math.PI / 2);
     const eg = new EdgesGeometry(g, 18);
@@ -658,7 +732,7 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
     disc.add(new LineSegments(eg, steelMat));
     if (label) {
       // Both faces so the side stamps stay readable when the lifter turns the figure.
-      const mat = plateLabelMat(label.num, label.unit);
+      const mat = plateLabelMat(label.num, label.unit, label.ink ?? "light");
       const face = r * 2.02;
       for (const side of [-1, 1] as const) {
         const pg = track ? keep(new PlaneGeometry(face, face)) : new PlaneGeometry(face, face);
@@ -671,6 +745,50 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
     }
     return disc;
   };
+  /**
+   * Rubber hex dumbbell head: 6-sided prism along the handle, white weight on one side flat
+   * (like a real hex). The handle stops at the inner face (`bellHeadSize`), so chrome never
+   * crosses the stamped face.
+   */
+  const hexBellHead = (r: number, w: number, z: number, label: { num: string; unit: string }) => {
+    // 6 radial segments → flat hex; rotate so a flat sits on +Y for the stamp.
+    const g = new CylinderGeometry(r, r, w, 6, 1);
+    g.rotateX(Math.PI / 2);
+    g.rotateZ(Math.PI / 6);
+    const eg = new EdgesGeometry(g, 1);
+    const head = new Group();
+    head.position.z = z;
+    const mesh = new Mesh(g, plateMatFor(PLATE_FILL.black));
+    mesh.renderOrder = 2;
+    head.add(mesh);
+    head.add(new LineSegments(eg, steelMat));
+    // Side flat only — never the end face the handle points at. Opaque black slab under the
+    // stamp so the silver grip can't show through the label.
+    const flatR = r * Math.cos(Math.PI / 6);
+    const slabW = r * 1.15;
+    const slabH = w * 0.92;
+    const backing = new Mesh(new BoxGeometry(slabW, 0.005, slabH), plateMatFor(PLATE_FILL.black));
+    backing.position.set(0, flatR + 0.0025, 0);
+    backing.renderOrder = 2;
+    head.add(backing);
+    const stamp = new Mesh(new PlaneGeometry(slabW, slabH), dumbbellLabelMat(label.num, label.unit));
+    stamp.position.set(0, flatR + 0.0055, 0);
+    stamp.rotation.x = -Math.PI / 2;
+    stamp.renderOrder = 3;
+    head.add(stamp);
+    return head;
+  };
+  /** Silver handle for a rebuildable dumbbell (disposed with the heads). */
+  const bellHandle = (r: number, len: number) => {
+    const g = new CylinderGeometry(r, r, len, 12, 1);
+    g.rotateX(Math.PI / 2);
+    const shaft = new Group();
+    const mesh = new Mesh(g, plateMatFor(PLATE_FILL.silver));
+    mesh.renderOrder = 2;
+    shaft.add(mesh);
+    shaft.add(new LineSegments(new EdgesGeometry(g, 18), steelMat));
+    return shaft;
+  };
   /** Clear rebuilt plate discs without touching the shaft (and hex frame on a trap bar). */
   const clearPlates = (plates: Group) => {
     for (const c of [...plates.children]) {
@@ -682,7 +800,7 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
     const sides = oneEnd ? [1] : [-1, 1];
     for (const sg of sides) {
       for (const d of discs) {
-        const label = d.labelNum && d.labelUnit ? { num: d.labelNum, unit: d.labelUnit } : undefined;
+        const label = d.labelNum && d.labelUnit ? { num: d.labelNum, unit: d.labelUnit, ink: d.labelInk ?? "light" } : undefined;
         plates.add(plateZ(d.r, d.w, 36, sg * d.z, d.color, false, label));
       }
       // Silver collar next to the plates (Melvin, 2026-12-01).
@@ -742,12 +860,25 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
     // machine levers set plate: 0 — never paint the lifter's bar plates on them
     return props.map((p) => (p.kind === "pole" && p.plate !== 0 ? { ...p, plates: discs, plate: undefined } : p));
   };
-  const makeDumbbell = () => {
-    const g = new Group();
-    // Silver handle, black heads (Melvin, 2026-12-01).
-    g.add(silverShaftZ(0.02, 0.3, 12, 0));
-    for (const sg of [-1, 1]) g.add(plateZ(0.07, 0.05, 12, sg * 0.1, PLATE_FILL.black));
-    return g;
+  const bells = [new Group(), new Group()];
+  let bellLoadKey = "\0";
+  /** Silver handle + black hex heads; size and white stamp follow one-hand weight (experiment, Melvin 2026-12-07). */
+  const rebuildBells = (f: Frame) => {
+    const unit: Unit = f.s.unit === "kg" ? "kg" : "lb";
+    const weight = f.s.bellWeight != null && Number.isFinite(f.s.bellWeight) ? f.s.bellWeight : decorativeBellWeight(unit);
+    const key = bellKey(weight, unit);
+    if (key === bellLoadKey) return;
+    bellLoadKey = key;
+    const size = bellHeadSize(weight, unit);
+    const label = { num: size.labelNum, unit: size.labelUnit };
+    for (const g of bells) {
+      for (const c of [...g.children]) {
+        g.remove(c);
+        disposeLoadChild(c);
+      }
+      g.add(bellHandle(size.handleR, size.handle));
+      for (const sg of [-1, 1] as const) g.add(hexBellHead(size.r, size.w, sg * size.z, label));
+    }
   };
   // Purple kettlebell, higher subdiv so the bell reads round (Melvin, 2026-12-01) — every load:"kettlebell" motion.
   const makeKettlebell = () => {
@@ -771,7 +902,6 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
     g.add(handleRim);
     return g;
   };
-  const bells = [makeDumbbell(), makeDumbbell()];
   const kbs = [makeKettlebell(), makeKettlebell()];
   // Ab wheel: red tire (stands out on the dark stage) with a steel axle — shared by every
   // load:"wheel" motion (ab-wheel, standing/side rollout, and the ring cousins that reuse it).
@@ -1125,6 +1255,7 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
       }
       if (f.changed) {
         rebuildBars(f);
+        rebuildBells(f);
         buildProps(withPoleLoad(f.motion.props?.(f.body) ?? [], f));
         const a = pathGeo.attributes.position.array as Float32Array;
         f.path.forEach((p, i) => {

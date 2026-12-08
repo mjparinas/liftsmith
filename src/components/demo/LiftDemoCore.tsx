@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-import { loadingKey } from "@/lib/demo/barPlates";
+import { bellKey, loadingKey } from "@/lib/demo/barPlates";
 import { DANCE_ID, tapStreak } from "@/lib/demo/dance";
 import type { Body, BodyKey } from "@/lib/demo/rig";
 import { EXERCISES } from "@/lib/exercises";
@@ -68,8 +68,10 @@ export interface LiftDemoProps {
   lean?: number;
   /** Real bar loading for the figure's plates (workout screen); leave out for the decorative stack. */
   loading?: Loading | null;
-  /** Gym unit paired with `loading`. */
+  /** Gym unit paired with `loading` and dumbbell stamps. */
   unit?: Unit | null;
+  /** One dumbbell's weight in the gym unit; sizes hex heads and the white stamp. */
+  bellWeight?: number | null;
   /**
    * Surface style for the 3D figure: translucent flesh over the hologram wire (`hybrid`, the default),
    * opaque lit skin (`matte`), or the cyan hologram (`holo`).
@@ -167,6 +169,7 @@ export function LiftDemoCore({
   lean,
   loading = null,
   unit = null,
+  bellWeight = null,
   skin,
   className = "",
   bare = false,
@@ -237,9 +240,10 @@ export function LiftDemoCore({
     lean: lean ?? 0,
     loading,
     unit,
+    bellWeight,
     skin,
   };
-  const loadSig = loadingKey(loading, unit);
+  const loadSig = `${loadingKey(loading, unit)}|${bellKey(bellWeight, unit)}`;
   const latest = useRef(settings);
   const onDoneRef = useRef(onDone);
   useEffect(() => {

@@ -16,6 +16,9 @@ export interface StillOptions {
   body: BodyKey;
   width: number;
   height: number;
+  /** One dumbbell's weight in `unit` (hex head size + stamp). */
+  bellWeight?: number | null;
+  unit?: "kg" | "lb" | null;
 }
 
 /** How far through the rep to freeze: halfway through the phase with the most effort. */
@@ -63,6 +66,8 @@ export async function figureStill(o: StillOptions): Promise<HTMLCanvasElement | 
       playing: false,
       fps: 1,
       highlight: undefined,
+      bellWeight: o.bellWeight ?? null,
+      unit: o.unit ?? null,
     };
     const aspect = o.width / o.height;
     scene.resize(o.width, o.height, 1);
