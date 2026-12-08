@@ -24,9 +24,7 @@ describe("ensureLibrarySeed", () => {
     const second = await ensureLibrarySeed(1_700_000_000_100);
     expect(second.upserted).toBe(second.total);
 
-    const [n] = await query<{ c: number }>("SELECT COUNT(*) AS c FROM library_routines WHERE account_id = ?", [
-      LIBRARY_SEED_ACCOUNT,
-    ]);
+    const [n] = await query<{ c: number }>("SELECT COUNT(*) AS c FROM library_routines WHERE account_id = ?", [LIBRARY_SEED_ACCOUNT]);
     expect(Number(n?.c)).toBe(librarySeedRows().length);
   });
 });

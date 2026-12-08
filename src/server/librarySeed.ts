@@ -1,11 +1,6 @@
 // Upserts the checked-in Official library seed so `/routines/` can index and the app's From Liftsmith filter has rows.
 // docs/decisions/routine-library.md; named-program discovery Phase B.
-import {
-  LIBRARY_SEED_ACCOUNT,
-  LIBRARY_SEED_AUTHOR,
-  librarySeedRows,
-  type LibrarySeedRow,
-} from "@/lib/librarySeed";
+import { LIBRARY_SEED_ACCOUNT, LIBRARY_SEED_AUTHOR, librarySeedRows, type LibrarySeedRow } from "@/lib/librarySeed";
 
 import { batch, query, run } from "./db";
 import { forgetLibraryCache } from "./routineLibrary";

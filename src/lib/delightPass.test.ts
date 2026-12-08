@@ -160,9 +160,7 @@ describe("rest day next line", () => {
 
 describe("secret found toast", () => {
   it("names only secret badges that unlocked", () => {
-    expect(newSecrets([{ a: { secret: true, name: "Night owl" } }, { a: { secret: false, name: "Showing up" } }])).toEqual([
-      "Night owl",
-    ]);
+    expect(newSecrets([{ a: { secret: true, name: "Night owl" } }, { a: { secret: false, name: "Showing up" } }])).toEqual(["Night owl"]);
     expect(newSecrets([{ a: { secret: false, name: "Showing up" } }])).toEqual([]);
     expect(secretFoundLine("Night owl")).toBe("You found a secret: Night owl");
   });

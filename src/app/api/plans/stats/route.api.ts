@@ -5,8 +5,5 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   const stats = await loadPlanStats();
-  return Response.json(
-    { stats },
-    { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" } },
-  );
+  return Response.json({ stats }, { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" } });
 }

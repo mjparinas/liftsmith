@@ -1,6 +1,6 @@
 import { OFFICIAL_PLANS, type OfficialPlan, type PlanGoal } from "./officialPlans";
-import { encodeRoutine } from "./routineShare";
 import { routineEquipment, routineMinutes, type Goal as LibraryGoal } from "./routineLibrary";
+import { encodeRoutine } from "./routineShare";
 
 // Official single-day library seed (docs/decisions/routine-library.md, named-program discovery Phase B).
 // Rows are upserted by the server under author "Liftsmith" so `#/library` and `/routines/` leave empty/noindex.
@@ -45,7 +45,14 @@ const levelOf = (p: OfficialPlan): LibrarySeedLevel => (p.level === "any" ? "beg
 /** Official plan goals match the library's goal enum 1:1. */
 const goalOf = (g: PlanGoal): LibrarySeedGoal => g;
 
-function rowFrom(key: string, title: string, about: string, goal: LibrarySeedGoal, level: LibrarySeedLevel, items: { exerciseId: string; sets: number }[]): LibrarySeedRow {
+function rowFrom(
+  key: string,
+  title: string,
+  about: string,
+  goal: LibrarySeedGoal,
+  level: LibrarySeedLevel,
+  items: { exerciseId: string; sets: number }[],
+): LibrarySeedRow {
   const routine = { name: title, items };
   return {
     id: seedLibraryId(key),
@@ -89,16 +96,7 @@ export function librarySeedRows(plans: readonly OfficialPlan[] = OFFICIAL_PLANS)
     if (p.kind !== "program") continue;
     const day = p.days[0];
     if (!day) continue;
-    add(
-      rowFrom(
-        `${p.id}-day1`,
-        `${p.title} · ${day.name}`,
-        p.about,
-        goalOf(p.goal),
-        levelOf(p),
-        day.items,
-      ),
-    );
+    add(rowFrom(`${p.id}-day1`, `${p.title} · ${day.name}`, p.about, goalOf(p.goal), levelOf(p), day.items));
   }
 
   // Cap at 30; prefer workouts already added first (they come first in `out`).

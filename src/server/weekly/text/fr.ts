@@ -1282,7 +1282,8 @@ export const emails: Record<string, Words> = {
   },
   "official-plans": {
     title: "Deux cents programmes, classés pour vous",
-    intro: "Parcourez des séances et programmes de plusieurs semaines prêts chez Liftsmith. Aimez ceux que vous voulez — ils restent en haut.",
+    intro:
+      "Parcourez des séances et programmes de plusieurs semaines prêts chez Liftsmith. Aimez ceux que vous voulez — ils restent en haut.",
     points: [
       "Ouvrez Réglages › Programme › Parcourir les programmes, ou Programmes › Plans Liftsmith.",
       "Environ trente starters gratuits sont ouverts à tous. Pro débloque le reste du catalogue.",

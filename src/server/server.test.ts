@@ -117,15 +117,8 @@ describe("collecting usage events", () => {
       {},
       NOW,
     );
-    await storeBatch(
-      batch([{ id: "ev-plansave1", name: "feature", at: NOW, props: { name: "plan_save", detail: planId } }]),
-      {},
-      NOW,
-    );
-    const [row] = await query<{ saves: number; opens: number }>(
-      "SELECT saves, opens FROM official_plan_stats WHERE plan_id = ?",
-      [planId],
-    );
+    await storeBatch(batch([{ id: "ev-plansave1", name: "feature", at: NOW, props: { name: "plan_save", detail: planId } }]), {}, NOW);
+    const [row] = await query<{ saves: number; opens: number }>("SELECT saves, opens FROM official_plan_stats WHERE plan_id = ?", [planId]);
     expect(row).toEqual({ saves: 1, opens: 1 });
   });
 

@@ -105,17 +105,7 @@ function TagRow({ tags }: { tags: PlanCardTag[] }) {
 /** Show save counts once a few people have saved (same idea as library star thresholds). */
 const SAVES_SHOWN = 3;
 
-function PlanCard({
-  p,
-  onOpen,
-  onToggleLike,
-  saves,
-}: {
-  p: RankedPlan;
-  onOpen: () => void;
-  onToggleLike: () => void;
-  saves?: number;
-}) {
+function PlanCard({ p, onOpen, onToggleLike, saves }: { p: RankedPlan; onOpen: () => void; onToggleLike: () => void; saves?: number }) {
   const locked = !canOpenPlan(p);
   const tags = cardTags(p);
   return (
@@ -302,12 +292,7 @@ function PlanBrowse() {
         <ul className="desk-cols mt-4 grid gap-3">
           {list.map((p) => (
             <li key={p.id}>
-              <PlanCard
-                p={p}
-                onOpen={() => go("plans", p.id)}
-                onToggleLike={() => toggle(p.id)}
-                saves={stats[p.id]?.saves}
-              />
+              <PlanCard p={p} onOpen={() => go("plans", p.id)} onToggleLike={() => toggle(p.id)} saves={stats[p.id]?.saves} />
             </li>
           ))}
         </ul>
@@ -375,9 +360,7 @@ function PlanDetail({ id }: { id: string }) {
       <ScreenHeader back={back} kicker={t("opl.kicker")} title={p.title} />
       <div className="mt-2 flex flex-wrap items-center gap-2">
         <span className="text-xs text-faint">{facts(p)}</span>
-        {saves != null && saves >= SAVES_SHOWN && (
-          <span className="text-xs text-faint">{t("opl.savesCount", { count: saves })}</span>
-        )}
+        {saves != null && saves >= SAVES_SHOWN && <span className="text-xs text-faint">{t("opl.savesCount", { count: saves })}</span>}
         {p.tier === "pro" && <ProTag />}
         <button
           type="button"

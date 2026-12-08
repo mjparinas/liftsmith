@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 
 import { isLibraryId } from "@/server/routineLibrary";
 
-import { decodeRoutine } from "./routineShare";
-import { isFromLiftsmith } from "./routineLibrary";
 import { LIBRARY_SEED_AUTHOR, librarySeedRows, seedLibraryId } from "./librarySeed";
+import { isFromLiftsmith } from "./routineLibrary";
+import { decodeRoutine } from "./routineShare";
 
 describe("librarySeed", () => {
   it("builds 20–30 From Liftsmith days with real exercises and stable ids", () => {

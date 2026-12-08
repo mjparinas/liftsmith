@@ -22,7 +22,6 @@ import { nextUp } from "@/lib/nextUp";
 import { deloadWorkout } from "@/lib/phaseMoments";
 import { maybeAskRating } from "@/lib/rateApp";
 import { doneItems } from "@/lib/routines";
-import { toast } from "@/lib/toast";
 import {
   CHALLENGE_POINTS,
   currentSeason,
@@ -40,6 +39,7 @@ import { useApp } from "@/lib/store";
 import { currentKg } from "@/lib/tdee";
 import { LIFT_TITLES, type TitleId } from "@/lib/titles";
 import { titleLine } from "@/lib/titleText";
+import { toast } from "@/lib/toast";
 import { fmtNum, fmtVolume, fromKg } from "@/lib/units";
 import { isUnlocked, justUnlocked, unlockCount, type UnlockId } from "@/lib/unlocks";
 import { useCountUp } from "@/lib/useCountUp";
