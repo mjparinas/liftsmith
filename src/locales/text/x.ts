@@ -162,7 +162,10 @@ export const fr: Partial<Record<Key, Message>> = {
   "x.sameOn": "Comme la dernière fois",
   "x.sameOff": "Comme la dernière fois",
   "x.routines": "Routines enregistrées",
-  "x.routinesHint": { one: "1 enregistrée · choisissez-la pour aujourd’hui", other: "{count} enregistrées · choisissez-en une pour aujourd’hui" },
+  "x.routinesHint": {
+    one: "1 enregistrée · choisissez-la pour aujourd’hui",
+    other: "{count} enregistrées · choisissez-en une pour aujourd’hui",
+  },
   "x.routinesHintEmpty": "Utilisez une séance fixe à la place du plan du jour",
   "x.routinesInUse": "En cours · touchez pour changer",
   "x.checkIn": "Prévenir",
