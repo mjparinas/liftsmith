@@ -50,7 +50,7 @@ import {
   type RopeProp,
   type Vec,
 } from "@/lib/demo/rig";
-import { PLATE_FILL } from "@/lib/plates";
+import { PLATE_FILL, PLATE_INK_FILL } from "@/lib/plates";
 
 import { DEMO_COLOURS, demoSkinFamily, demoSkinPreset, figureColour, figureSkin, type DemoSkin } from "./colours";
 import type { Frame, Scene } from "./engine";
@@ -259,12 +259,13 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
     return mat;
   };
   /**
-   * Bumper-plate face (Melvin, 2026-12-07): curved LIFTSMITH on top and bottom, white number over KG/LB on
-   * each side with bars above and below (left upright, right upside down) — same layout as a real plate.
+   * Bumper-plate face (Melvin, 2026-12-07): curved LIFTSMITH on top and bottom, number over KG/LB on each
+   * side with bars above and below (left upright, right upside down) — same layout as a real plate. Ink
+   * follows the plate colour (dark on white/yellow/green, white on red/blue), matching the 2D graphic.
    */
   const plateLabelMats = new Map<string, MeshBasicMaterial>();
-  const plateLabelMat = (num: string, unit: string) => {
-    const key = `${num}\0${unit}`;
+  const plateLabelMat = (num: string, unit: string, ink: string) => {
+    const key = `${num}\0${unit}\0${ink}`;
     let mat = plateLabelMats.get(key);
     if (!mat) {
       const size = 1024;
@@ -272,6 +273,7 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
       canvas.width = size;
       canvas.height = size;
       const ctx = canvas.getContext("2d");
+      const darkInk = ink.toLowerCase() !== PLATE_INK_FILL.light.toLowerCase();
       if (ctx) {
         ctx.clearRect(0, 0, size, size);
         const cx = size / 2;
@@ -288,15 +290,18 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
         };
         const numPx = Math.round(size * 0.115);
         const unitPx = Math.round(size * 0.078);
-        // Absolute outline: units use a lighter stroke so the black ring matches the digits (not heavier).
+        // Absolute outline: units use a lighter stroke so the ring matches the digits (not heavier).
         const numOutline = Math.max(1.5, numPx * 0.04);
         const unitOutline = Math.max(1, numOutline * 0.55);
+        // Light plates: soft light halo; dark plates: soft dark halo (keeps M peaks from ringing wrong).
+        const outlineStroke = darkInk ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.4)";
         const paint = (text: string, x: number, y: number, outline: number) => {
           ctx.lineJoin = "round";
           ctx.miterLimit = 2;
           ctx.lineWidth = outline;
-          ctx.strokeStyle = "rgba(0,0,0,0.4)";
+          ctx.strokeStyle = outlineStroke;
           ctx.strokeText(text, x, y);
+          ctx.fillStyle = ink;
           ctx.fillText(text, x, y);
         };
         /** Brand along an arc; feet toward the rim, tops toward the hub (like a real bumper). */
@@ -305,7 +310,7 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
           const brandPx = Math.round(size * 0.14);
           const brandR = R * 0.8;
           ctx.font = font(brandPx);
-          ctx.fillStyle = "#ffffff";
+          ctx.fillStyle = ink;
           ctx.textAlign = "center";
           ctx.textBaseline = "top";
           const chars = [...text];
@@ -343,7 +348,7 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
         const barGap = size * 0.018;
         const barH = Math.max(3, size * 0.012);
         const drawStack = () => {
-          ctx.fillStyle = "#ffffff";
+          ctx.fillStyle = ink;
           ctx.textAlign = "center";
           ctx.textBaseline = "alphabetic";
           ctx.font = font(numPx);
@@ -382,14 +387,15 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
         drawStack();
         ctx.restore();
       }
-      // Clear RGB under transparent pixels so mip/filter fringes stay white, not black (M "horns").
+      // Clear RGB under transparent pixels so mip/filter fringes match the ink (not the opposite colour).
       const px = ctx?.getImageData(0, 0, size, size);
       if (px) {
+        const clear = darkInk ? 0 : 255;
         for (let i = 0; i < px.data.length; i += 4) {
           if (px.data[i + 3]! === 0) {
-            px.data[i] = 255;
-            px.data[i + 1] = 255;
-            px.data[i + 2] = 255;
+            px.data[i] = clear;
+            px.data[i + 1] = clear;
+            px.data[i + 2] = clear;
           }
         }
         ctx!.putImageData(px, 0, 0);
@@ -642,7 +648,15 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
    * `track` keeps geometries for the figure lifetime (dumbbell heads); sleeve rebuilds dispose themselves.
    * Optional `label` stamps the weight ("10 kg" / "25 lb") on both flat faces.
    */
-  const plateZ = (r: number, w: number, seg: number, z: number, color: string, track = true, label?: { num: string; unit: string }) => {
+  const plateZ = (
+    r: number,
+    w: number,
+    seg: number,
+    z: number,
+    color: string,
+    track = true,
+    label?: { num: string; unit: string; ink: string },
+  ) => {
     const g = new CylinderGeometry(r, r, w, seg, 1);
     g.rotateX(Math.PI / 2);
     const eg = new EdgesGeometry(g, 18);
@@ -658,7 +672,7 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
     disc.add(new LineSegments(eg, steelMat));
     if (label) {
       // Both faces so the side stamps stay readable when the lifter turns the figure.
-      const mat = plateLabelMat(label.num, label.unit);
+      const mat = plateLabelMat(label.num, label.unit, label.ink);
       const face = r * 2.02;
       for (const side of [-1, 1] as const) {
         const pg = track ? keep(new PlaneGeometry(face, face)) : new PlaneGeometry(face, face);
@@ -682,7 +696,10 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
     const sides = oneEnd ? [1] : [-1, 1];
     for (const sg of sides) {
       for (const d of discs) {
-        const label = d.labelNum && d.labelUnit ? { num: d.labelNum, unit: d.labelUnit } : undefined;
+        const label =
+          d.labelNum && d.labelUnit
+            ? { num: d.labelNum, unit: d.labelUnit, ink: d.labelInk ?? PLATE_INK_FILL.light }
+            : undefined;
         plates.add(plateZ(d.r, d.w, 36, sg * d.z, d.color, false, label));
       }
       // Silver collar next to the plates (Melvin, 2026-12-01).

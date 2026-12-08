@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { loadBar, plateStyle, withBumpers } from "@/lib/plates";
+import { loadBar, PLATE_INK_FILL, plateStyle, withBumpers } from "@/lib/plates";
 
 import {
   barDiscs,
@@ -81,7 +81,21 @@ describe("barPlates", () => {
     expect(discs[0]!.color).toBe("#2f6fdb"); // 45 lb = blue, same as the plate calculator
     expect(discs[0]!.labelNum).toBe("45");
     expect(discs[0]!.labelUnit).toBe("lb");
+    expect(discs[0]!.labelInk).toBe(PLATE_INK_FILL.light); // blue plate
     expect(loadingKey(loading, "lb")).toBe("lb:0:45,45");
+  });
+
+  it("stamps dark ink on white 10 lb plates so the face stays readable", () => {
+    // Iron 10 lb plates are below the face-label cut-off; bumper 10 lb plates are full size.
+    const ten = sleeveStack([10], "lb", 0.5, 1, true)[0]!;
+    expect(ten).toMatchObject({
+      labelNum: "10",
+      labelUnit: "lb",
+      labelInk: PLATE_INK_FILL.dark,
+      color: "#ececec",
+    });
+    expect(sleeveStack([5], "kg", 0.5, 1, true)[0]!.labelInk).toBe(PLATE_INK_FILL.dark); // 5 kg white
+    expect(sleeveStack([15], "kg", 0.5)[0]!.labelInk).toBe(PLATE_INK_FILL.dark); // yellow
   });
 
   it("stamps kilograms on plate faces when the gym is metric", () => {
@@ -96,7 +110,12 @@ describe("barPlates", () => {
     );
     expect(discs.map((d) => d.labelNum)).toEqual(["20", "20"]);
     expect(discs.map((d) => d.labelUnit)).toEqual(["kg", "kg"]);
-    expect(sleeveStack([10], "kg", 0.5)[0]).toMatchObject({ labelNum: "10", labelUnit: "kg" });
+    expect(sleeveStack([10], "kg", 0.5)[0]).toMatchObject({
+      labelNum: "10",
+      labelUnit: "kg",
+      labelInk: PLATE_INK_FILL.dark, // green plate uses dark ink
+    });
+    expect(sleeveStack([20], "kg", 0.5)[0]!.labelInk).toBe(PLATE_INK_FILL.light); // blue
   });
 
   it("leaves tiny change plates unlabelled (same cut-off as the 2D graphic)", () => {

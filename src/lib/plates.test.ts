@@ -1,6 +1,15 @@
 import { describe, expect, it } from "vitest";
 
-import { loadBar, nearestLoads, PLATE_FILL, plateFill, plateStyle, smallestJump } from "./plates";
+import {
+  loadBar,
+  nearestLoads,
+  PLATE_FILL,
+  PLATE_INK_FILL,
+  plateFill,
+  plateInk,
+  plateStyle,
+  smallestJump,
+} from "./plates";
 
 // Loading the bar and drawing each plate (mutation run, 2026-11-13: the plate picture and some of the
 // solver's tie rules weren't checked).
@@ -137,6 +146,11 @@ describe("plateStyle", () => {
     expect(plateStyle(25, "kg")).toMatchObject({ hue: "red", fill: "var(--plate-red)", text: "var(--plate-ink-light)" });
     expect(plateStyle(15, "kg")).toMatchObject({ hue: "yellow", text: "var(--plate-ink-dark)" });
     expect(plateStyle(45, "lb")).toMatchObject({ hue: "blue" });
+    // White 10 lb / 5 kg plates need dark ink (same rule the 3D face stamps use).
+    expect(plateStyle(10, "lb")).toMatchObject({ hue: "white", text: "var(--plate-ink-dark)" });
+    expect(plateStyle(5, "kg")).toMatchObject({ hue: "white", text: "var(--plate-ink-dark)" });
+    expect(plateInk(10, "lb")).toBe("dark");
+    expect(PLATE_INK_FILL.dark).toBe("#0b0e12");
   });
 
   it("exposes the same hex fills the calculator CSS tokens use (for the 3D demo)", () => {

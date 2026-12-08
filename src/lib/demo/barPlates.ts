@@ -1,4 +1,4 @@
-import { PLATE_FILL, plateFill, plateStyle, type Loading } from "@/lib/plates";
+import { PLATE_FILL, PLATE_INK_FILL, plateFill, plateInk, plateStyle, type Loading } from "@/lib/plates";
 import type { Unit } from "@/lib/types";
 
 import type { PoleDisc } from "./rig";
@@ -16,11 +16,14 @@ export interface DemoDisc {
   /**
    * Weight number stamped on the plate face ("10", "25"), when the disc is big enough to read (same cut-off
    * as the 2D plate graphic). Drawn like a real plate: number over unit, once on each side of the face
-   * (left upright, right upside down), white ink. Decorative stacks leave this out.
+   * (left upright, right upside down), dark ink on light plates and white on dark ones. Decorative stacks
+   * leave this out.
    */
   labelNum?: string;
   /** Gym unit under `labelNum` ("kg" / "lb"); rendered uppercase, tight under the number. */
   labelUnit?: Unit;
+  /** Hex ink for the face stamp (`PLATE_INK_FILL`); dark on white/yellow/green, white on red/blue/black. */
+  labelInk?: string;
 }
 
 /** Weight number for a plate face; point decimals, no language catalogues (site demos import this). */
@@ -96,7 +99,13 @@ export function sleeveStack(perSide: readonly number[], unit: Unit, collarZ: num
       w,
       z,
       color,
-      ...(tall ? { labelNum: plateFaceNum(weight), labelUnit: unit } : {}),
+      ...(tall
+        ? {
+            labelNum: plateFaceNum(weight),
+            labelUnit: unit,
+            labelInk: PLATE_INK_FILL[plateInk(weight, unit)],
+          }
+        : {}),
     });
     z += w / 2 + GAP;
   }

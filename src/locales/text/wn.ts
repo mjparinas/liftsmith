@@ -425,6 +425,9 @@ export const en = {
   "wn.c.forgedJuice.title": "Forged comes alive",
   "wn.c.forgedJuice.body":
     "Your year story now moves: numbers count up, a dot for every day you trained, charts that grow, a 3D figure doing your signature lift, moving backdrops, and a drum roll, confetti and applause when it reveals how you trained.",
+  "wn.c.plateWhiteInk.title": "White plates are readable",
+  "wn.c.plateWhiteInk.body":
+    "The LIFTSMITH and weight stamps on white 10 lb and 5 kg plates — and other light plates — are dark now, so they no longer disappear into the plate.",
 } as const;
 
 type Key = keyof typeof en;
@@ -863,6 +866,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.forgedJuice.title": "Forged cobra vida",
   "wn.c.forgedJuice.body":
     "Tu historia del año ahora se mueve: números que suben, un punto por cada día que entrenaste, gráficas que crecen, una figura 3D haciendo tu ejercicio estrella, fondos animados, y redoble, confeti y aplausos cuando revela cómo entrenaste.",
+  "wn.c.plateWhiteInk.title": "Los discos blancos se leen bien",
+  "wn.c.plateWhiteInk.body":
+    "Las marcas LIFTSMITH y el peso en los discos blancos de 10 lb y 5 kg — y en otros claros — ahora van en oscuro, así que ya no se pierden en el disco.",
 };
 
 export const fr: Partial<Record<Key, Message>> = {
@@ -1303,6 +1309,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.forgedJuice.title": "Forged prend vie",
   "wn.c.forgedJuice.body":
     "L'histoire de ton année s'anime : des chiffres qui grimpent, un point pour chaque jour d'entraînement, des graphiques qui grandissent, une figure 3D qui exécute ton exercice fétiche, des fonds animés, puis roulement de tambour, confettis et applaudissements quand elle révèle comment tu t'es entraîné.",
+  "wn.c.plateWhiteInk.title": "Les disques blancs se lisent",
+  "wn.c.plateWhiteInk.body":
+    "Les inscriptions LIFTSMITH et le poids sur les disques blancs de 10 lb et 5 kg — et les autres disques clairs — sont maintenant sombres, pour ne plus disparaître dans le disque.",
 };
 
 export const de: Partial<Record<Key, Message>> = {
@@ -1737,6 +1746,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.forgedJuice.title": "Forged wird lebendig",
   "wn.c.forgedJuice.body":
     "Deine Jahresgeschichte bewegt sich jetzt: Zahlen zählen hoch, ein Punkt für jeden Trainingstag, wachsende Diagramme, eine 3D-Figur bei deiner Lieblingsübung, bewegte Hintergründe und dazu Trommelwirbel, Konfetti und Applaus, wenn sie zeigt, wie du trainiert hast.",
+  "wn.c.plateWhiteInk.title": "Weiße Scheiben sind lesbar",
+  "wn.c.plateWhiteInk.body":
+    "Die LIFTSMITH- und Gewichtsmarkierungen auf weißen 10-lb- und 5-kg-Scheiben — und anderen hellen Scheiben — sind jetzt dunkel, damit sie nicht mehr im Scheibenkörper verschwinden.",
 };
 
 export const it: Partial<Record<Key, Message>> = {
@@ -2172,6 +2184,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.forgedJuice.title": "Forged prende vita",
   "wn.c.forgedJuice.body":
     "La storia del tuo anno ora si muove: numeri che salgono, un punto per ogni giorno di allenamento, grafici che crescono, una figura 3D che esegue il tuo esercizio simbolo, sfondi animati, e rullo di tamburi, coriandoli e applausi quando rivela come ti sei allenato.",
+  "wn.c.plateWhiteInk.title": "I dischi bianchi si leggono",
+  "wn.c.plateWhiteInk.body":
+    "Le scritte LIFTSMITH e il peso sui dischi bianchi da 10 lb e 5 kg — e sugli altri chiari — ora sono scure, così non spariscono più nel disco.",
 };
 
 export const ja: Partial<Record<Key, Message>> = {
@@ -2593,6 +2608,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.forgedJuice.title": "Forgedが動き出します",
   "wn.c.forgedJuice.body":
     "1年のストーリーが動くようになりました。カウントアップする数字、トレーニングした日ごとのドット、伸びるグラフ、あなたの代表種目を行う3Dフィギュア、動く背景。トレーニングのタイプを発表するときは、ドラムロールと紙吹雪と拍手でお祝いします。",
+  "wn.c.plateWhiteInk.title": "白いプレートが読める",
+  "wn.c.plateWhiteInk.body":
+    "白い10 lb・5 kgプレート（ほかの明るい色も）のLIFTSMITHと重量表示が暗い色になり、プレートに埋もれなくなりました。",
 };
 
 export const pt: Partial<Record<Key, Message>> = {
@@ -3022,6 +3040,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.forgedJuice.title": "O Forged ganhou vida",
   "wn.c.forgedJuice.body":
     "A história do seu ano agora se move: números que sobem, um ponto para cada dia de treino, gráficos que crescem, uma figura 3D fazendo o seu exercício principal, fundos animados, e rufar de tambores, confete e aplausos quando revela como você treinou.",
+  "wn.c.plateWhiteInk.title": "Anilhas brancas legíveis",
+  "wn.c.plateWhiteInk.body":
+    "As marcas LIFTSMITH e o peso nas anilhas brancas de 10 lb e 5 kg — e nas outras claras — agora são escuros, para não sumirem no disco.",
 };
 
 export const ko: Partial<Record<Key, Message>> = {
@@ -3429,6 +3450,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.forgedJuice.title": "Forged가 살아 움직입니다",
   "wn.c.forgedJuice.body":
     "한 해의 이야기가 이제 움직입니다. 올라가는 숫자, 운동한 날마다 찍히는 점, 자라나는 차트, 대표 운동을 하는 3D 피규어, 움직이는 배경, 그리고 훈련 유형을 공개할 때의 드럼 소리와 색종이, 박수까지.",
+  "wn.c.plateWhiteInk.title": "흰색 원판이 잘 보여요",
+  "wn.c.plateWhiteInk.body":
+    "흰색 10 lb·5 kg 원판과 다른 밝은 원판의 LIFTSMITH·무게 표시가 이제 어두운 색이라 원판에 묻히지 않아요.",
 };
 
 export const pl: Partial<Record<Key, Message>> = {
@@ -3856,6 +3880,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.forgedJuice.title": "Forged ożywa",
   "wn.c.forgedJuice.body":
     "Historia Twojego roku teraz się rusza: liczby rosną, kropka za każdy dzień treningu, wykresy, które rosną, figura 3D wykonująca Twoje popisowe ćwiczenie, ruchome tła, a do tego werble, konfetti i brawa, gdy pokazuje, jak trenowałeś.",
+  "wn.c.plateWhiteInk.title": "Białe talerze są czytelne",
+  "wn.c.plateWhiteInk.body":
+    "Nadruki LIFTSMITH i waga na białych talerzach 10 lb i 5 kg — oraz innych jasnych — są teraz ciemne, więc nie giną na talerzu.",
 };
 
 export const tr: Partial<Record<Key, Message>> = {
@@ -4286,4 +4313,7 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.forgedJuice.title": "Forged canlanıyor",
   "wn.c.forgedJuice.body":
     "Yıl hikâyen artık hareketli: yukarı sayan rakamlar, antrenman yaptığın her gün için bir nokta, büyüyen grafikler, imza hareketini yapan 3D figür, hareketli arka planlar ve nasıl antrenman yaptığını açıklarken davul sesi, konfeti ve alkış.",
+  "wn.c.plateWhiteInk.title": "Beyaz plakalar okunuyor",
+  "wn.c.plateWhiteInk.body":
+    "Beyaz 10 lb ve 5 kg plakalardaki — ve diğer açık renkli plakalardaki — LIFTSMITH ve ağırlık yazıları artık koyu, böylece plakada kaybolmuyor.",
 };
