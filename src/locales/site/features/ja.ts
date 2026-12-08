@@ -272,6 +272,10 @@ export const ja: FeaturesText = {
       body: "スマートフォンを忘れても大丈夫。あとから記録すれば、ほかと同じようにカウントされます。",
     },
     recap: { name: "月間まとめ", body: "その月を短く振り返るまとめ。そのままシェアできます。" },
+    forged: {
+      name: "Forged year story",
+      body: "From 26 December through mid-January, your year in lifting unfolds page by page: workouts, volume, personal bests and how you trained. Share story cards or a link. Pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+    },
     anniversary: {
       name: "トレーニング記念日",
       body: "毎年、最初のワークアウトの日に、今日の画面で初日と今日を並べて表示します。ワークアウト数、セット数、総重量、最も伸びた種目を、シェアできるカード付きで。1週間表示されます。",

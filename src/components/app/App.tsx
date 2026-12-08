@@ -89,6 +89,7 @@ import { Photos } from "./Photos";
 import { Pro } from "./Pro";
 import { Programs } from "./Programs";
 import { ProWelcome } from "./ProWelcome";
+import { ForgedScreen } from "./Forged";
 import { Recap } from "./Recap";
 import { Recovery } from "./Recovery";
 import { Remix } from "./Remix";
@@ -433,7 +434,8 @@ export function App() {
     const offTap = onReminderTap((r, oneLift) => {
       // Just 1 lift on the notification: Today starts it once the plan is ready (oneLiftQueue.ts).
       if (oneLift) useOneLiftQueue.getState().queue();
-      go(oneLift ? "today" : parse(`#/${r}`).route);
+      const dest = parse(`#/${r}`);
+      go(oneLift ? "today" : dest.route, oneLift ? undefined : dest.arg);
     });
     // Friends pushes carry the whole hash (#/friends, #/routine/<code>).
     const offPush = onPushTap((h) => {
@@ -556,6 +558,7 @@ export function App() {
     feedback: <Feedback />,
     achievements: <Achievements />,
     recap: <Recap arg={arg} />,
+    forged: <ForgedScreen arg={arg} />,
     photos: <Photos />,
     programs: <Programs />,
     injuries: <Injuries openRehab={arg === "rehab"} />,

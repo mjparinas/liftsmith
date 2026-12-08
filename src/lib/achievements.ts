@@ -4,6 +4,7 @@ import { weekOf, type Stats } from "./derive";
 import { EXERCISE_BY_ID } from "./exercises";
 import { num, t, translated } from "./i18n";
 import { monthsFinished } from "./monthly";
+import { yearChallengesFinished } from "./yearChallenge";
 import { gradedSet, TIMED } from "./progression";
 import { MUSCLES, type AppEvent, type Muscle, type Profile, type SessionStartEvent, type SetEvent } from "./types";
 import { fromKg } from "./units";
@@ -123,6 +124,15 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     category: "consistency",
     tiers: [1, 3, 6, 12],
     value: (c) => monthsFinished(c.stats.sessions),
+  },
+  {
+    id: "year-challenge",
+    name: "New Year forge",
+    detail: "Finish {n} New Year challenge(s)",
+    icon: "🎆",
+    category: "consistency",
+    tiers: [1, 3, 5],
+    value: (c) => yearChallengesFinished(c.events),
   },
   {
     id: "hours",

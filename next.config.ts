@@ -67,6 +67,7 @@ const nextConfig: NextConfig = {
           { source: "/invite/:code/", destination: "/api/invite/?code=:code" },
           { source: "/w/:id/card.jpg", destination: "/api/share/image/?id=:id" },
           { source: "/w/:id/", destination: "/api/share/page/?id=:id" },
+          { source: "/forged/:id/", destination: "/api/forged/page/?id=:id" },
           // Public profiles (www.getliftsmith.com/u/<handle>/) and the sitemap of them (src/server/publicProfile.ts).
           { source: "/u/:handle/", destination: "/api/people/page/?handle=:handle" },
           { source: "/sitemap-people.xml", destination: "/api/people/sitemap/" },
@@ -119,6 +120,7 @@ const nextConfig: NextConfig = {
           // Gym widgets: any site may frame them, and they run nothing (gymWidgets.ts).
           { source: "/embed/gym/:path*", headers: [{ key: "Content-Security-Policy", value: WIDGET_CSP }] },
           { source: "/w/:path*", headers: [{ key: "Content-Security-Policy", value: SHARE_PAGE_CSP }] },
+          { source: "/forged/:path*", headers: [{ key: "Content-Security-Policy", value: SHARE_PAGE_CSP }] },
           { source: "/u/:path*", headers: [{ key: "Content-Security-Policy", value: SHARE_PAGE_CSP }] },
           // /gyms/ itself runs its map script (src/server/gymsNear.ts); the pages under it run none.
           { source: "/gyms/", headers: [{ key: "Content-Security-Policy", value: GYMS_INDEX_CSP }] },

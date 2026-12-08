@@ -966,3 +966,5 @@ Did you know? Team links now work when an athlete signs in after opening them, s
 **New, 2026-12-05.** "Milestones get their moment" (`milestones`): first workout and count headlines, plate and body-weight clubs named in the PR banner and on Done, finished deload / block / program cards with what comes next, Lean keeping the cards, and saves that say so ([Delightful extras](delightful-extras.md) "Milestone moments"), in every language, without a screenshot (`shot: false`; the end screen varies with what happened).
 
 **New, 2026-12-05.** "More from the desktop web app" (`web-desk-pwa`): keyboard search, rest in the tab title, floating rest timer, richer install; Media Session declined so music keeps the media keys ([Desktop layout](desktop-layout.md)), in every language, without a screenshot (`shot: false`).
+
+**New, 2026-12-07.** "Forged: your year in lifting" (`forged`): flipbook year story from 26 December through mid-January, share cards, New Year challenge (4/8/12 by 31 January) and a 27 December recap email that opens Forged ([Forged](forged.md)), in every language, without a screenshot (`shot: false`) until weekly shots exist.

@@ -330,6 +330,10 @@ export const pl: FeaturesText = {
       name: "Podsumowanie miesiąca",
       body: "Krótkie spojrzenie wstecz na twój miesiąc, gotowe do udostępnienia.",
     },
+    forged: {
+      name: "Forged year story",
+      body: "From 26 December through mid-January, your year in lifting unfolds page by page: workouts, volume, personal bests and how you trained. Share story cards or a link. Pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+    },
     anniversary: {
       name: "Twoja rocznica treningów",
       body: "Co roku w dniu twojego pierwszego treningu ekran Dziś zestawia dzień pierwszy z dzisiejszym: treningi, serie, łączny ciężar i ćwiczenie, które urosło najbardziej, z kartą do udostępnienia. Zostaje przez tydzień.",

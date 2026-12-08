@@ -247,6 +247,8 @@ export const WEEKLY: WeeklyEmail[] = [
   // New, 2026-12-05: richer lock-screen live workout (Workout done, in-place Log set, segmented progress)
   // (docs/decisions/workout-screen.md). No picture: needs a phone lock screen / Live Activity capture.
   L("lock-screen-live", "free", "settings/workout", { fresh: "2026-12-08", shot: false }),
+  // New, 2026-12-07: Forged year story and New Year challenge (docs/decisions/forged.md). No screenshot until forged shots exist.
+  L("forged", "free", "forged", { fresh: "2026-12-07", shot: false }),
 ];
 
 /** Pro's prices, as the emails say them (docs/decisions/money.md). */

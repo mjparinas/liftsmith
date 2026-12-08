@@ -266,6 +266,7 @@ One file per topic in `docs/decisions/`, A to Z. Add a line when you add a topic
 - [Desktop layout](docs/decisions/desktop-layout.md) (`src/lib/layout.ts`, `App.tsx` `Sidebar`, `globals.css` `desk:`)
 - [Database reads: keeping Turso's rows-read bill down](docs/decisions/database-reads.md) (`src/server/db.ts`, `sync.ts` `checkQuota`, `gymPlaces.ts` `keptList`, `adminData.ts` `adminMetrics`)
 - [Delightful extras](docs/decisions/delightful-extras.md) (`achievements.ts`, `moments.ts`, `recap.ts`, `shareImage.ts`)
+- [Forged (year story) and New Year challenge](docs/decisions/forged.md) (`forged.ts`, `Forged.tsx`, `yearChallenge.ts`)
 - [Engagement and juice](docs/decisions/engagement-and-juice.md) (`game.ts`, `achievements.ts`, `shareImage.ts`)
 - [Features page](docs/decisions/features-page.md) (`src/content/features.ts`, `FeaturesView.tsx`, `features.test.ts`)
 - [Features that unlock as you train](docs/decisions/unlocks.md) (`src/lib/unlocks.ts`, `useUnlocked.ts`, `Done.tsx` `NewForYou`, `TodayGame.tsx`)

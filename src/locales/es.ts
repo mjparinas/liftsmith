@@ -119,6 +119,7 @@ import * as pw from "./text/pw";
 import * as quest from "./text/quest";
 import * as quote from "./text/quote";
 import * as rarity from "./text/rarity";
+import * as forged from "./text/forged";
 import * as recap from "./text/recap";
 import * as recovery from "./text/recovery";
 import * as remix from "./text/remix";
@@ -282,6 +283,7 @@ export const es: Partial<Record<MessageKey, Message>> = {
   ...quest.es,
   ...quote.es,
   ...rarity.es,
+  ...forged.es,
   ...recap.es,
   ...recovery.es,
   ...remix.es,

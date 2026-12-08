@@ -12,6 +12,8 @@ export const en = {
   "ach.training-weeks.d": "Train in {n} different weeks",
   "ach.monthly": "Monthly challenger",
   "ach.monthly.d": { one: "Finish {n} monthly challenge", other: "Finish {n} monthly challenges" },
+  "ach.year-challenge": "New Year forge",
+  "ach.year-challenge.d": { one: "Finish {n} New Year challenge", other: "Finish {n} New Year challenges" },
   "ach.hours": "Time under the bar",
   "ach.hours.d": "Spend {n} hours lifting",
   "ach.early": "Early bird",

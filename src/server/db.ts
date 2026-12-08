@@ -423,6 +423,17 @@ const SCHEMA = [
     image BLOB NOT NULL
   )`,
   `CREATE INDEX IF NOT EXISTS share_links_account ON share_links (account_id, created_at)`,
+  // Public Forged year flipbook links (forgedLinks.ts): sanitized snapshot JSON, deleted with the account.
+  `CREATE TABLE IF NOT EXISTS forged_links (
+    id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    year INTEGER NOT NULL,
+    lang TEXT NOT NULL DEFAULT 'en',
+    name TEXT NOT NULL DEFAULT '',
+    payload TEXT NOT NULL
+  )`,
+  `CREATE INDEX IF NOT EXISTS forged_links_account ON forged_links (account_id, created_at)`,
   // Gyms lifters chose to list so others nearby can add their setup (gymDirectory.ts). Position kept at 0.01°
   // (about 1 km) only. Deleted with the account.
   `CREATE TABLE IF NOT EXISTS public_gyms (

@@ -121,6 +121,7 @@ import * as pw from "./text/pw";
 import * as quest from "./text/quest";
 import * as quote from "./text/quote";
 import * as rarity from "./text/rarity";
+import * as forged from "./text/forged";
 import * as recap from "./text/recap";
 import * as recovery from "./text/recovery";
 import * as remix from "./text/remix";
@@ -284,6 +285,7 @@ export const en = {
   ...quest.en,
   ...quote.en,
   ...rarity.en,
+  ...forged.en,
   ...recap.en,
   ...recovery.en,
   ...remix.en,

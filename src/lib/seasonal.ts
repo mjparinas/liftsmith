@@ -24,7 +24,6 @@ export interface SeasonalDef {
 }
 
 const ROWS: Omit<SeasonalDef, "name" | "detail">[] = [
-  { id: "new-year", emoji: "🎆", from: [0, 1], to: [0, 7], goal: 3, measure: "workouts" },
   { id: "valentine", emoji: "💘", from: [1, 10], to: [1, 16], goal: 60, measure: "sets" },
   { id: "spring", emoji: "🌱", from: [2, 20], to: [3, 2], goal: 6, measure: "workouts" },
   { id: "solstice", emoji: "☀️", from: [5, 18], to: [5, 24], goal: 4, measure: "days" },

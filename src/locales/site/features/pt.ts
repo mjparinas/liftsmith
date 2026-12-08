@@ -330,6 +330,10 @@ export const pt: FeaturesText = {
       name: "Resumo mensal",
       body: "Um olhar rápido sobre o seu mês, pronto para compartilhar.",
     },
+    forged: {
+      name: "Forged year story",
+      body: "From 26 December through mid-January, your year in lifting unfolds page by page: workouts, volume, personal bests and how you trained. Share story cards or a link. Pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+    },
     anniversary: {
       name: "Seu aniversário de treino",
       body: "Todo ano, no dia do seu primeiro treino, Hoje coloca o primeiro dia ao lado de hoje: treinos, séries, total levantado e o exercício que mais cresceu, com um card para compartilhar. Fica por uma semana.",

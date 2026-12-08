@@ -119,6 +119,7 @@ import * as pw from "./text/pw";
 import * as quest from "./text/quest";
 import * as quote from "./text/quote";
 import * as rarity from "./text/rarity";
+import * as forged from "./text/forged";
 import * as recap from "./text/recap";
 import * as recovery from "./text/recovery";
 import * as remix from "./text/remix";
@@ -280,6 +281,7 @@ export const tr: Partial<Record<MessageKey, Message>> = {
   ...quest.tr,
   ...quote.tr,
   ...rarity.tr,
+  ...forged.tr,
   ...recap.tr,
   ...recovery.tr,
   ...remix.tr,

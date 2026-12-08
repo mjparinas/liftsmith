@@ -34,12 +34,12 @@ export function periodLabel(p: Period): string {
 
 /**
  * The recap to offer now: last month's in the first 7 days of a month, last year's from 26 December to
- * 7 January (year in review season), otherwise the month so far.
+ * 14 January (year in review / Forged season), otherwise the month so far.
  */
 export function suggestedPeriod(now: number): Period {
   const d = new Date(now);
   if (d.getMonth() === 11 && d.getDate() >= 26) return yearOf(now);
-  if (d.getMonth() === 0 && d.getDate() <= 7) return yearOf(new Date(d.getFullYear() - 1, 6, 1).getTime());
+  if (d.getMonth() === 0 && d.getDate() <= 14) return yearOf(new Date(d.getFullYear() - 1, 6, 1).getTime());
   if (d.getDate() <= 7) return monthOf(new Date(d.getFullYear(), d.getMonth() - 1, 15).getTime());
   return monthOf(now);
 }
