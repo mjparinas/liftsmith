@@ -431,9 +431,9 @@ export const en = {
   "wn.c.forgedFill.title": "Forged fills the screen",
   "wn.c.forgedFill.body":
     "Each page of your year story grows to fill the screen above Next page, so there is no empty strip under a short card.",
-  "wn.c.plateWhiteInk.title": "White plates are readable",
-  "wn.c.plateWhiteInk.body":
-    "The LIFTSMITH and weight stamps on white 10 lb and 5 kg plates — and other light plates — are dark now, so they no longer disappear into the plate.",
+  "wn.c.plateFaceSmall.title": "Logo and weight on every plate",
+  "wn.c.plateFaceSmall.body":
+    "The figure's barbell plates — including 10, 5 and 2.5 lb and the matching kilogram change plates — now show curved LIFTSMITH and the weight. Light-coloured plates use dark ink so the stamps stay easy to read.",
 } as const;
 
 type Key = keyof typeof en;
@@ -878,9 +878,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.forgedFill.title": "Forged llena la pantalla",
   "wn.c.forgedFill.body":
     "Cada página de tu historia del año crece para llenar la pantalla encima de Siguiente, sin una franja vacía bajo una tarjeta corta.",
-  "wn.c.plateWhiteInk.title": "Los discos blancos se leen bien",
-  "wn.c.plateWhiteInk.body":
-    "Las marcas LIFTSMITH y el peso en los discos blancos de 10 lb y 5 kg — y en otros claros — ahora van en oscuro, así que ya no se pierden en el disco.",
+  "wn.c.plateFaceSmall.title": "Logo y peso en cada disco",
+  "wn.c.plateFaceSmall.body":
+    "Los discos de la barra de la figura — también 10, 5 y 2,5 lb y los discos de cambio en kilos — muestran ahora LIFTSMITH curvado y el peso. Los discos claros usan tinta oscura para que se lean bien.",
 };
 
 export const fr: Partial<Record<Key, Message>> = {
@@ -1327,9 +1327,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.forgedFill.title": "Forged remplit l'écran",
   "wn.c.forgedFill.body":
     "Chaque page de ton histoire de l'année grandit pour remplir l'écran au-dessus de Page suivante, sans bande vide sous une carte trop courte.",
-  "wn.c.plateWhiteInk.title": "Les disques blancs se lisent",
-  "wn.c.plateWhiteInk.body":
-    "Les inscriptions LIFTSMITH et le poids sur les disques blancs de 10 lb et 5 kg — et les autres disques clairs — sont maintenant sombres, pour ne plus disparaître dans le disque.",
+  "wn.c.plateFaceSmall.title": "Logo et poids sur chaque disque",
+  "wn.c.plateFaceSmall.body":
+    "Les disques de la barre de la silhouette — y compris 10, 5 et 2,5 lb et les disques de changement en kilos — affichent maintenant LIFTSMITH en arc et le poids. Les disques clairs utilisent une encre foncée pour rester lisibles.",
 };
 
 export const de: Partial<Record<Key, Message>> = {
@@ -1770,9 +1770,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.forgedFill.title": "Forged füllt den Bildschirm",
   "wn.c.forgedFill.body":
     "Jede Seite deiner Jahresgeschichte wächst und füllt den Bildschirm über Nächste Seite, ohne leeren Streifen unter einer kurzen Karte.",
-  "wn.c.plateWhiteInk.title": "Weiße Scheiben sind lesbar",
-  "wn.c.plateWhiteInk.body":
-    "Die LIFTSMITH- und Gewichtsmarkierungen auf weißen 10-lb- und 5-kg-Scheiben — und anderen hellen Scheiben — sind jetzt dunkel, damit sie nicht mehr im Scheibenkörper verschwinden.",
+  "wn.c.plateFaceSmall.title": "Logo und Gewicht auf jeder Scheibe",
+  "wn.c.plateFaceSmall.body":
+    "Die Hantel-Scheiben der Figur — auch 10, 5 und 2,5 lb und die passenden Wechsel-Scheiben in Kilo — zeigen jetzt gebogenes LIFTSMITH und das Gewicht. Helle Scheiben nutzen dunkle Schrift, damit die Stempel gut lesbar bleiben.",
 };
 
 export const it: Partial<Record<Key, Message>> = {
@@ -2214,9 +2214,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.forgedFill.title": "Forged riempie lo schermo",
   "wn.c.forgedFill.body":
     "Ogni pagina della storia dell'anno cresce per riempire lo schermo sopra Pagina successiva, senza una striscia vuota sotto una scheda corta.",
-  "wn.c.plateWhiteInk.title": "I dischi bianchi si leggono",
-  "wn.c.plateWhiteInk.body":
-    "Le scritte LIFTSMITH e il peso sui dischi bianchi da 10 lb e 5 kg — e sugli altri chiari — ora sono scure, così non spariscono più nel disco.",
+  "wn.c.plateFaceSmall.title": "Logo e peso su ogni disco",
+  "wn.c.plateFaceSmall.body":
+    "I dischi del bilanciere della figura — anche 10, 5 e 2,5 lb e i dischi di cambio in chili — mostrano ora LIFTSMITH curvo e il peso. I dischi chiari usano inchiostro scuro così i timbri restano leggibili.",
 };
 
 export const ja: Partial<Record<Key, Message>> = {
@@ -2643,9 +2643,9 @@ export const ja: Partial<Record<Key, Message>> = {
     "12月26日から1月1日まで、ForgedのカードはTodayに残ります。年のストーリーを開いても消えません。終わったら✕をタップ。その週のあとは新年チャレンジがその場所に出ます。",
   "wn.c.forgedFill.title": "Forgedが画面いっぱいに",
   "wn.c.forgedFill.body": "年のストーリーの各ページが「次のページ」の上まで画面を埋めるので、短いカードの下に空きが出ません。",
-  "wn.c.plateWhiteInk.title": "白いプレートが読める",
-  "wn.c.plateWhiteInk.body":
-    "白い10 lb・5 kgプレート（ほかの明るい色も）のLIFTSMITHと重量表示が暗い色になり、プレートに埋もれなくなりました。",
+  "wn.c.plateFaceSmall.title": "すべてのプレートにロゴと重量",
+  "wn.c.plateFaceSmall.body":
+    "フィギュアのバーベルプレート（10・5・2.5 lbやキロのチェンジプレートも含む）に、弧を描くLIFTSMITHと重量が表示されます。明るい色のプレートは暗いインクで、読みやすく保ちます。",
 };
 
 export const pt: Partial<Record<Key, Message>> = {
@@ -3081,9 +3081,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.forgedFill.title": "Forged preenche o ecrã",
   "wn.c.forgedFill.body":
     "Cada página da história do ano cresce para preencher o ecrã acima de Página seguinte, sem uma faixa vazia sob um cartão curto.",
-  "wn.c.plateWhiteInk.title": "Anilhas brancas legíveis",
-  "wn.c.plateWhiteInk.body":
-    "As marcas LIFTSMITH e o peso nas anilhas brancas de 10 lb e 5 kg — e nas outras claras — agora são escuros, para não sumirem no disco.",
+  "wn.c.plateFaceSmall.title": "Logo e peso em cada disco",
+  "wn.c.plateFaceSmall.body":
+    "Os discos da barra da figura — incluindo 10, 5 e 2,5 lb e os discos de mudança em quilos — mostram agora LIFTSMITH em arco e o peso. Os discos claros usam tinta escura para os carimbos continuarem legíveis.",
 };
 
 export const ko: Partial<Record<Key, Message>> = {
@@ -3496,8 +3496,9 @@ export const ko: Partial<Record<Key, Message>> = {
     "12월 26일부터 1월 1일까지 Forged 카드가 Today에 남습니다. 연말 스토리를 열어도 사라지지 않아요. 끝나면 ✕를 누르세요. 그 주가 지나면 새해 챌린지가 그 자리를 차지할 수 있습니다.",
   "wn.c.forgedFill.title": "Forged가 화면을 채웁니다",
   "wn.c.forgedFill.body": "연말 스토리의 각 페이지가 다음 페이지 위까지 화면을 채워, 짧은 카드 아래 빈 공간이 남지 않습니다.",
-  "wn.c.plateWhiteInk.title": "흰색 원판이 잘 보여요",
-  "wn.c.plateWhiteInk.body": "흰색 10 lb·5 kg 원판과 다른 밝은 원판의 LIFTSMITH·무게 표시가 이제 어두운 색이라 원판에 묻히지 않아요.",
+  "wn.c.plateFaceSmall.title": "모든 원판에 로고와 중량",
+  "wn.c.plateFaceSmall.body":
+    "피규어 바벨 원판 — 10·5·2.5 lb와 킬로그램 체인지 원판 포함 — 에 곡선 LIFTSMITH와 중량이 표시됩니다. 밝은 원판은 어두운 잉크를 써서 읽기 쉽게 유지합니다.",
 };
 
 export const pl: Partial<Record<Key, Message>> = {
@@ -3931,9 +3932,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.forgedFill.title": "Forged wypełnia ekran",
   "wn.c.forgedFill.body":
     "Każda strona historii roku rośnie i wypełnia ekran nad przyciskiem Następna strona, bez pustego paska pod krótką kartą.",
-  "wn.c.plateWhiteInk.title": "Białe talerze są czytelne",
-  "wn.c.plateWhiteInk.body":
-    "Nadruki LIFTSMITH i waga na białych talerzach 10 lb i 5 kg — oraz innych jasnych — są teraz ciemne, więc nie giną na talerzu.",
+  "wn.c.plateFaceSmall.title": "Logo i ciężar na każdym talerzu",
+  "wn.c.plateFaceSmall.body":
+    "Talerze sztangi na figurze — także 10, 5 i 2,5 lb oraz odpowiadające talerze zmianowe w kilogramach — pokazują teraz wygięte LIFTSMITH i ciężar. Jasne talerze mają ciemny atrament, żeby stemple były czytelne.",
 };
 
 export const tr: Partial<Record<Key, Message>> = {
@@ -4369,7 +4370,7 @@ export const tr: Partial<Record<Key, Message>> = {
     "26 Aralık'tan 1 Ocak'a kadar Forged kartı Bugün'de kalır. Yıl hikâyeni açmak onu gizlemez — bitince ✕'e dokun. O haftadan sonra Yeni Yıl meydan okuması yeri alabilir.",
   "wn.c.forgedFill.title": "Forged ekranı doldurur",
   "wn.c.forgedFill.body": "Yıl hikâyenin her sayfası Sonraki sayfa'nın üstünde ekranı doldurur; kısa bir kartın altında boş şerit kalmaz.",
-  "wn.c.plateWhiteInk.title": "Beyaz plakalar okunuyor",
-  "wn.c.plateWhiteInk.body":
-    "Beyaz 10 lb ve 5 kg plakalardaki — ve diğer açık renkli plakalardaki — LIFTSMITH ve ağırlık yazıları artık koyu, böylece plakada kaybolmuyor.",
+  "wn.c.plateFaceSmall.title": "Her plakada logo ve ağırlık",
+  "wn.c.plateFaceSmall.body":
+    "Figürün barbell plakaları — 10, 5 ve 2,5 lb ile kilogram değişim plakaları dahil — artık kavisli LIFTSMITH ve ağırlığı gösteriyor. Açık renkli plakalarda damgaların okunaklı kalması için koyu mürekkep kullanılır.",
 };

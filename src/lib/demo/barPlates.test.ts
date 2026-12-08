@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { loadBar, PLATE_INK_FILL, plateStyle, withBumpers } from "@/lib/plates";
+import { loadBar, plateStyle, withBumpers } from "@/lib/plates";
 
 import {
   barDiscs,
@@ -65,10 +65,15 @@ describe("bumper plates", () => {
 describe("barPlates", () => {
   it("keeps a decorative stack when no loading is passed", () => {
     expect(barDiscs(null, null, false)).toEqual([...DECORATIVE]);
-    expect(barDiscs(undefined, "lb", true)).toEqual([...DECORATIVE_SMALL]);
     expect(trapDiscs(null, "kg")).toEqual([...DECORATIVE_TRAP]);
     expect(poleDiscs(null, "lb")).toBeNull();
     expect(poleRadii(null, "lb")).toBeNull();
+    // Pound demos get the same sizes with lb face stamps (not the kg decorative export).
+    const smallLb = barDiscs(undefined, "lb", true);
+    expect(smallLb).toHaveLength(DECORATIVE_SMALL.length);
+    expect(smallLb.map((d) => d.labelNum)).toEqual(["25", "10", "5"]);
+    expect(smallLb.map((d) => d.labelUnit)).toEqual(["lb", "lb", "lb"]);
+    expect(loadingKey(null, "lb")).toBe("deco:lb");
   });
 
   it("stacks two 45 lb plates per side for 225 on a 45 lb bar", () => {
@@ -81,21 +86,8 @@ describe("barPlates", () => {
     expect(discs[0]!.color).toBe("#2f6fdb"); // 45 lb = blue, same as the plate calculator
     expect(discs[0]!.labelNum).toBe("45");
     expect(discs[0]!.labelUnit).toBe("lb");
-    expect(discs[0]!.labelInk).toBe(PLATE_INK_FILL.light); // blue plate
+    expect(discs[0]!.labelInk).toBe("light");
     expect(loadingKey(loading, "lb")).toBe("lb:0:45,45");
-  });
-
-  it("stamps dark ink on white 10 lb plates so the face stays readable", () => {
-    // Iron 10 lb plates are below the face-label cut-off; bumper 10 lb plates are full size.
-    const ten = sleeveStack([10], "lb", 0.5, 1, true)[0]!;
-    expect(ten).toMatchObject({
-      labelNum: "10",
-      labelUnit: "lb",
-      labelInk: PLATE_INK_FILL.dark,
-      color: "#ececec",
-    });
-    expect(sleeveStack([5], "kg", 0.5, 1, true)[0]!.labelInk).toBe(PLATE_INK_FILL.dark); // 5 kg white
-    expect(sleeveStack([15], "kg", 0.5)[0]!.labelInk).toBe(PLATE_INK_FILL.dark); // yellow
   });
 
   it("stamps kilograms on plate faces when the gym is metric", () => {
@@ -110,24 +102,28 @@ describe("barPlates", () => {
     );
     expect(discs.map((d) => d.labelNum)).toEqual(["20", "20"]);
     expect(discs.map((d) => d.labelUnit)).toEqual(["kg", "kg"]);
-    expect(sleeveStack([10], "kg", 0.5)[0]).toMatchObject({
-      labelNum: "10",
-      labelUnit: "kg",
-      labelInk: PLATE_INK_FILL.dark, // green plate uses dark ink
-    });
-    expect(sleeveStack([20], "kg", 0.5)[0]!.labelInk).toBe(PLATE_INK_FILL.light); // blue
+    expect(sleeveStack([10], "kg", 0.5)[0]).toMatchObject({ labelNum: "10", labelUnit: "kg", labelInk: "dark" });
   });
 
-  it("leaves tiny change plates unlabelled (same cut-off as the 2D graphic)", () => {
-    const discs = sleeveStack([25, 2.5, 1.25], "kg", 0.5);
+  it("stamps 10 / 5 / 2.5 lb (and matching kg change plates) with dark ink on light faces", () => {
+    const lb = sleeveStack([10, 5, 2.5], "lb", 0.5);
+    expect(lb.map((d) => d.labelNum)).toEqual(["10", "5", "2.5"]);
+    expect(lb.map((d) => d.labelInk)).toEqual(["dark", "light", "dark"]); // white, black, silver
+    const kg = sleeveStack([5, 2.5, 1.25], "kg", 0.5);
+    expect(kg.map((d) => d.labelNum)).toEqual(["5", "2.5", "1.25"]);
+    expect(kg.map((d) => d.labelInk)).toEqual(["dark", "light", "dark"]); // white, black, silver
+  });
+
+  it("leaves only the tiniest change plates unlabelled (same cut-off as the 2D graphic)", () => {
+    const discs = sleeveStack([25, 0.5], "kg", 0.5);
     expect(discs[0]).toMatchObject({ labelNum: "25", labelUnit: "kg" });
     expect(discs[1]!.labelNum).toBeUndefined();
-    expect(discs[2]!.labelNum).toBeUndefined();
   });
 
-  it("colours decorative discs like competition plates (red, blue, yellow)", () => {
+  it("colours decorative discs like competition plates and stamps logo weights", () => {
     expect(DECORATIVE.map((d) => d.color)).toEqual(["#d33b3b", "#2f6fdb", "#e7b416"]);
-    expect(DECORATIVE.every((d) => !d.labelNum)).toBe(true);
+    expect(DECORATIVE.map((d) => d.labelNum)).toEqual(["25", "20", "15"]);
+    expect(DECORATIVE.map((d) => d.labelInk)).toEqual(["light", "light", "dark"]); // yellow needs dark ink
   });
 
   // Melvin, 2026-12-01: plates on the curl bar (and every sleeve) had visible gaps between them.

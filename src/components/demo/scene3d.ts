@@ -259,12 +259,12 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
     return mat;
   };
   /**
-   * Bumper-plate face (Melvin, 2026-12-07): curved LIFTSMITH on top and bottom, number over KG/LB on each
-   * side with bars above and below (left upright, right upside down) — same layout as a real plate. Ink
-   * follows the plate colour (dark on white/yellow/green, white on red/blue), matching the 2D graphic.
+   * Bumper-plate face (Melvin, 2026-12-07): curved LIFTSMITH on top and bottom, number over KG/LB on
+   * each side with bars above and below (left upright, right upside down) — same layout as a real plate.
+   * Ink is light on dark plates and dark on yellow/white/silver so the stamps stay readable.
    */
   const plateLabelMats = new Map<string, MeshBasicMaterial>();
-  const plateLabelMat = (num: string, unit: string, ink: string) => {
+  const plateLabelMat = (num: string, unit: string, ink: "dark" | "light" = "light") => {
     const key = `${num}\0${unit}\0${ink}`;
     let mat = plateLabelMats.get(key);
     if (!mat) {
@@ -273,7 +273,10 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
       canvas.width = size;
       canvas.height = size;
       const ctx = canvas.getContext("2d");
-      const darkInk = ink.toLowerCase() !== PLATE_INK_FILL.light.toLowerCase();
+      const fillHex = PLATE_INK_FILL[ink];
+      // Outline opposite the fill so light plates (yellow, white) and dark ones both keep contrast.
+      const outlineRgba = ink === "dark" ? "rgba(255,255,255,0.55)" : "rgba(0,0,0,0.4)";
+      const clearRgb = ink === "dark" ? ([11, 14, 18] as const) : ([255, 255, 255] as const);
       if (ctx) {
         ctx.clearRect(0, 0, size, size);
         const cx = size / 2;
@@ -293,15 +296,13 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
         // Absolute outline: units use a lighter stroke so the ring matches the digits (not heavier).
         const numOutline = Math.max(1.5, numPx * 0.04);
         const unitOutline = Math.max(1, numOutline * 0.55);
-        // Light plates: soft light halo; dark plates: soft dark halo (keeps M peaks from ringing wrong).
-        const outlineStroke = darkInk ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.4)";
         const paint = (text: string, x: number, y: number, outline: number) => {
           ctx.lineJoin = "round";
           ctx.miterLimit = 2;
           ctx.lineWidth = outline;
-          ctx.strokeStyle = outlineStroke;
+          ctx.strokeStyle = outlineRgba;
           ctx.strokeText(text, x, y);
-          ctx.fillStyle = ink;
+          ctx.fillStyle = fillHex;
           ctx.fillText(text, x, y);
         };
         /** Brand along an arc; feet toward the rim, tops toward the hub (like a real bumper). */
@@ -310,7 +311,7 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
           const brandPx = Math.round(size * 0.14);
           const brandR = R * 0.8;
           ctx.font = font(brandPx);
-          ctx.fillStyle = ink;
+          ctx.fillStyle = fillHex;
           ctx.textAlign = "center";
           ctx.textBaseline = "top";
           const chars = [...text];
@@ -348,7 +349,7 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
         const barGap = size * 0.018;
         const barH = Math.max(3, size * 0.012);
         const drawStack = () => {
-          ctx.fillStyle = ink;
+          ctx.fillStyle = fillHex;
           ctx.textAlign = "center";
           ctx.textBaseline = "alphabetic";
           ctx.font = font(numPx);
@@ -387,15 +388,14 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
         drawStack();
         ctx.restore();
       }
-      // Clear RGB under transparent pixels so mip/filter fringes match the ink (not the opposite colour).
+      // Clear RGB under transparent pixels so mip/filter fringes match the ink, not the wrong tone.
       const px = ctx?.getImageData(0, 0, size, size);
       if (px) {
-        const clear = darkInk ? 0 : 255;
         for (let i = 0; i < px.data.length; i += 4) {
           if (px.data[i + 3]! === 0) {
-            px.data[i] = clear;
-            px.data[i + 1] = clear;
-            px.data[i + 2] = clear;
+            px.data[i] = clearRgb[0];
+            px.data[i + 1] = clearRgb[1];
+            px.data[i + 2] = clearRgb[2];
           }
         }
         ctx!.putImageData(px, 0, 0);
@@ -646,7 +646,7 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
   /**
    * A weight plate: calculator-coloured fill with a thin steel rim so it still reads on the hologram stage.
    * `track` keeps geometries for the figure lifetime (dumbbell heads); sleeve rebuilds dispose themselves.
-   * Optional `label` stamps the weight ("10 kg" / "25 lb") on both flat faces.
+   * Optional `label` stamps LIFTSMITH + the weight on both flat faces (ink dark or light for contrast).
    */
   const plateZ = (
     r: number,
@@ -655,7 +655,7 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
     z: number,
     color: string,
     track = true,
-    label?: { num: string; unit: string; ink: string },
+    label?: { num: string; unit: string; ink?: "dark" | "light" },
   ) => {
     const g = new CylinderGeometry(r, r, w, seg, 1);
     g.rotateX(Math.PI / 2);
@@ -672,7 +672,7 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
     disc.add(new LineSegments(eg, steelMat));
     if (label) {
       // Both faces so the side stamps stay readable when the lifter turns the figure.
-      const mat = plateLabelMat(label.num, label.unit, label.ink);
+      const mat = plateLabelMat(label.num, label.unit, label.ink ?? "light");
       const face = r * 2.02;
       for (const side of [-1, 1] as const) {
         const pg = track ? keep(new PlaneGeometry(face, face)) : new PlaneGeometry(face, face);
@@ -697,7 +697,7 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
     for (const sg of sides) {
       for (const d of discs) {
         const label =
-          d.labelNum && d.labelUnit ? { num: d.labelNum, unit: d.labelUnit, ink: d.labelInk ?? PLATE_INK_FILL.light } : undefined;
+          d.labelNum && d.labelUnit ? { num: d.labelNum, unit: d.labelUnit, ink: d.labelInk ?? "light" } : undefined;
         plates.add(plateZ(d.r, d.w, 36, sg * d.z, d.color, false, label));
       }
       // Silver collar next to the plates (Melvin, 2026-12-01).
