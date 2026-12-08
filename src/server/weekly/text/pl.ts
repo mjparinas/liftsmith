@@ -1399,4 +1399,16 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "A separate page at the end invites you into the challenge — the story and the commitment stay apart on purpose.",
   },
+  "quiet-moments": {
+    title: "Ciche chwile, które i tak mówią, co dalej",
+    intro:
+      "Nie każde zakończenie to rekord. Zwykłe treningi i dni wolne mają teraz spokojną linię skierowaną w przód — bez dodatkowych stuknięć ani grywalizacji.",
+    points: [
+      "Po zwykłym treningu Gotowe pod nagłówkiem mówi, który mięsień będzie gotowy (lub poprowadzi) w następnym dniu treningowym.",
+      "Co dalej nadal ma pełne szczegóły regeneracji i Zablokuj następną sesję poniżej.",
+      "W zaplanowany dzień wolny Dzisiaj mówi Regeneracja to też praca, oferuje Rozciągnij się dziś i podaje następny dzień treningowy z planu.",
+      "Bez winy za serię w dni wolne: notatki trenera zostają, gdy jest coś do zrobienia.",
+    ],
+    dyk: "Tryb Uproszczony ucina tylko ruch i konfetti — te linie nadal widać.",
+  },
 };

@@ -6,7 +6,7 @@ import { Info } from "@/components/Info";
 import { SECTION_LABEL } from "@/components/titles";
 import { TIER_LABEL, unlocked } from "@/lib/achievements";
 import { track } from "@/lib/analytics";
-import { goalMetNow } from "@/lib/delightPass";
+import { goalMetNow, newSecrets, ordinaryDoneLine, secretFoundLine } from "@/lib/delightPass";
 import { derive } from "@/lib/derive";
 import { exercise } from "@/lib/exercises";
 import { COSMETICS, crates, game, RARITY_LABEL, titleOf, type Cosmetic } from "@/lib/game";
@@ -18,9 +18,11 @@ import { sessionMilestones } from "@/lib/liftMilestones";
 import { mastered, starsGained } from "@/lib/mastery";
 import { doneHeadline, doneMoments, doneMood } from "@/lib/moments";
 import { thisMonth } from "@/lib/monthly";
+import { nextUp } from "@/lib/nextUp";
 import { deloadWorkout } from "@/lib/phaseMoments";
 import { maybeAskRating } from "@/lib/rateApp";
 import { doneItems } from "@/lib/routines";
+import { toast } from "@/lib/toast";
 import {
   CHALLENGE_POINTS,
   currentSeason,
@@ -320,6 +322,9 @@ export function Done() {
   const head = doneHeadline(stats, prs.length, profile.name);
   const big = head.kind === "first" || head.kind === "count";
   const strong = useMemo(() => (s ? sessionMilestones(events, s.sessionId, currentKg(events, profile)).length > 0 : false), [s?.sessionId]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Ordinary days get a calm next-muscle line from recovery when there is one; milestones and bests keep theirs.
+  const next = useMemo(() => (s ? nextUp(events, s.sessionId, profile, now) : null), [s?.sessionId, now]); // eslint-disable-line react-hooks/exhaustive-deps
+  const sub = head.kind === "plain" ? ordinaryDoneLine(next, s?.start) : head.sub;
   // The mascot reacts to the day: a best, a level or a milestone; back from a break; a deload; an ordinary day.
   const mood = doneMood({
     prs: prs.length,
@@ -339,6 +344,14 @@ export function Done() {
     else sound.fanfare();
     if (badges.length) setTimeout(() => sound.badge(), 1100);
     else if (questsDone.length || goalMet) setTimeout(() => sound.done(), 1100);
+    // Secret badges announce themselves once found (still off Features and weekly tips). Keep it simple still hears it.
+    const secrets = newSecrets(badges);
+    const secretToast = secrets.length
+      ? setTimeout(() => {
+          toast(secretFoundLine(secrets[0]!), { ms: 3600 });
+          haptic("celebrate");
+        }, 1600)
+      : undefined;
     if (voice.enabled && s) say(doneCue(s.sets, s.volume, profile.unit));
     // A store rating prompt at a happy moment, once the celebration has played (src/lib/rateApp.ts).
     const first = stats.sessions[stats.sessions.length - 1];
@@ -354,7 +367,10 @@ export function Done() {
           });
         }, 3500)
       : undefined;
-    return () => clearTimeout(ask);
+    return () => {
+      clearTimeout(ask);
+      clearTimeout(secretToast);
+    };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!s)
@@ -389,7 +405,11 @@ export function Done() {
       <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight" data-headline={head.kind}>
         {head.title}
       </h1>
-      {head.sub && <p className="mx-auto mt-1 max-w-sm text-muted">{head.sub}</p>}
+      {sub && (
+        <p className="mx-auto mt-1 max-w-sm text-muted" data-testid={head.kind === "plain" ? "done-ordinary-line" : undefined}>
+          {sub}
+        </p>
+      )}
       {goalMet && (
         <p
           className="mx-auto mt-2 flex w-fit max-w-sm items-center gap-1.5 rounded-full bg-mint/12 px-3 py-1 text-sm font-semibold text-mint"

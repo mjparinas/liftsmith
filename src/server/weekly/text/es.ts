@@ -1403,4 +1403,16 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "A separate page at the end invites you into the challenge — the story and the commitment stay apart on purpose.",
   },
+  "quiet-moments": {
+    title: "Momentos tranquilos que aún dicen qué hacer después",
+    intro:
+      "No cada final es un récord. Los entrenamientos normales y los días de descanso ahora tienen una línea calmada que apunta adelante, sin taps ni chrome de juego extra.",
+    points: [
+      "Tras un entrenamiento corriente, Hecho nombra qué músculo estará listo (o llevará) en tu próximo día de entrenamiento, bajo el titular.",
+      "Qué sigue sigue con el detalle completo de recuperación y Bloquear la próxima sesión debajo.",
+      "En un día de descanso planificado, Hoy dice Recuperarse también es entrenar, ofrece Estira hoy y nombra tu próximo día desde el horario.",
+      "Sin culpa de racha en los días de descanso: las notas del coach siguen cuando hay algo que hacer.",
+    ],
+    dyk: "El modo Ligero solo corta el movimiento y el confeti: estas líneas se siguen viendo.",
+  },
 };

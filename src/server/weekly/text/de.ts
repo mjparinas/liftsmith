@@ -1406,4 +1406,16 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "A separate page at the end invites you into the challenge — the story and the commitment stay apart on purpose.",
   },
+  "quiet-moments": {
+    title: "Ruhige Momente, die trotzdem sagen, was als Nächstes dran ist",
+    intro:
+      "Nicht jedes Ende ist ein Rekord. Gewöhnliche Einheiten und Ruhetage bekommen jetzt eine ruhige Zeile, die nach vorne zeigt — ohne Extra-Tipps oder Game-Chrome.",
+    points: [
+      "Nach einem normalen Training nennt Fertig unter der Überschrift, welcher Muskel am nächsten Trainingstag bereit ist (oder führt).",
+      "Was als Nächstes hält weiter die volle Erholungsdetail und Nächste Einheit festlegen darunter.",
+      "An einem geplanten Ruhetag sagt Heute Erholung ist die Arbeit, bietet Heute dehnen und nennt deinen nächsten Trainingstag aus dem Plan.",
+      "Kein Serien-Schuldgefühl an Ruhetagen: Coach-Notizen bleiben, wenn etwas zu tun ist.",
+    ],
+    dyk: "Lean-Modus schneidet nur Bewegung und Konfetti weg — diese Zeilen bleiben.",
+  },
 };
