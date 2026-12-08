@@ -1,10 +1,10 @@
-import { PLATE_FILL, plateFill, plateStyle, type Loading } from "@/lib/plates";
+import { PLATE_FILL, PLATE_LABEL_MIN_HEIGHT, plateFill, plateInk, plateStyle, type Loading } from "@/lib/plates";
 import type { Unit } from "@/lib/types";
 
 import type { PoleDisc } from "./rig";
 
 // Turns a real bar loading (`loadBar`) into disc sizes and sleeve positions for the 3D/2D demos.
-// Without a loading the demos keep their fixed decorative stack.
+// Without a loading the demos keep their fixed decorative stack — still stamped with logo + weight.
 
 /** A disc on one sleeve: radius and thickness in demo metres, centre at ±z from the bar middle. */
 export interface DemoDisc {
@@ -15,12 +15,14 @@ export interface DemoDisc {
   color: string;
   /**
    * Weight number stamped on the plate face ("10", "25"), when the disc is big enough to read (same cut-off
-   * as the 2D plate graphic). Drawn like a real plate: number over unit, once on each side of the face
-   * (left upright, right upside down), white ink. Decorative stacks leave this out.
+   * as the 2D plate graphic). Drawn like a real plate: curved LIFTSMITH, number over unit on each side
+   * (left upright, right upside down). Ink follows the plate colour (`labelInk`) so yellow/white stay readable.
    */
   labelNum?: string;
   /** Gym unit under `labelNum` ("kg" / "lb"); rendered uppercase, tight under the number. */
   labelUnit?: Unit;
+  /** Face stamp ink: dark on light plates (yellow, white, silver…), light on dark ones. */
+  labelInk?: "dark" | "light";
 }
 
 /** Weight number for a plate face; point decimals, no language catalogues (site demos import this). */
@@ -29,20 +31,52 @@ export function plateFaceNum(weight: number): string {
   return Number.isInteger(r) ? String(r) : String(r);
 }
 
+/** Stamp logo + weight onto a disc when the drawn height is readable (`PLATE_LABEL_MIN_HEIGHT`). */
+function withFace(
+  weight: number,
+  unit: Unit,
+  disc: Omit<DemoDisc, "labelNum" | "labelUnit" | "labelInk">,
+  bumper = false,
+): DemoDisc {
+  if (plateStyle(weight, unit, bumper).height < PLATE_LABEL_MIN_HEIGHT) return disc;
+  return {
+    ...disc,
+    labelNum: plateFaceNum(weight),
+    labelUnit: unit,
+    labelInk: plateInk(weight, unit),
+  };
+}
+
+/** Competition sizes matching the decorative stack's red / blue / yellow (or red / blue on a trap bar). */
+const DECO_KG = [25, 20, 15] as const;
+const DECO_LB = [55, 45, 35] as const;
+const DECO_SMALL_KG = [10, 5, 2.5] as const;
+const DECO_SMALL_LB = [25, 10, 5] as const;
+const DECO_TRAP_KG = [25, 20] as const;
+const DECO_TRAP_LB = [55, 45] as const;
+
+function stampDecorative(
+  discs: readonly Omit<DemoDisc, "labelNum" | "labelUnit" | "labelInk">[],
+  weights: readonly number[],
+  unit: Unit,
+): DemoDisc[] {
+  return discs.map((d, i) => withFace(weights[i] ?? weights[weights.length - 1]!, unit, d));
+}
+
 /** Decorative three-disc look when the workout hasn't passed a real loading (competition colours). Plates sit flush — no gaps (Melvin, 2026-12-01). */
-export const DECORATIVE: readonly DemoDisc[] = [
+const DECORATIVE_BARE: readonly Omit<DemoDisc, "labelNum" | "labelUnit" | "labelInk">[] = [
   { r: 0.225, w: 0.05, z: 0.5 + 0.05 / 2, color: PLATE_FILL.red },
   { r: 0.19, w: 0.035, z: 0.5 + 0.05 + 0.035 / 2, color: PLATE_FILL.blue },
   { r: 0.14, w: 0.025, z: 0.5 + 0.05 + 0.035 + 0.025 / 2, color: PLATE_FILL.yellow },
 ];
 
 /** Small-bar decorative stack (curls / skull crushers), flush from the collar. */
-export const DECORATIVE_SMALL: readonly DemoDisc[] = (() => {
+const DECORATIVE_SMALL_BARE: readonly Omit<DemoDisc, "labelNum" | "labelUnit" | "labelInk">[] = (() => {
   const scaleR = 0.55,
     scaleW = 0.6,
     collar = 0.42;
   let z = collar;
-  return DECORATIVE.map((d) => {
+  return DECORATIVE_BARE.map((d) => {
     const w = d.w * scaleW;
     z += w / 2;
     const disc = { r: d.r * scaleR, w, z, color: d.color };
@@ -52,10 +86,15 @@ export const DECORATIVE_SMALL: readonly DemoDisc[] = (() => {
 })();
 
 /** Trap-bar decorative stack (two discs per sleeve), flush. */
-export const DECORATIVE_TRAP: readonly DemoDisc[] = [
+const DECORATIVE_TRAP_BARE: readonly Omit<DemoDisc, "labelNum" | "labelUnit" | "labelInk">[] = [
   { r: 0.225, w: 0.05, z: 0.42 + 0.05 / 2, color: PLATE_FILL.red },
   { r: 0.19, w: 0.035, z: 0.42 + 0.05 + 0.035 / 2, color: PLATE_FILL.blue },
 ];
+
+/** Labelled decorative stacks (kg). Exported for tests that assert colour / flush layout. */
+export const DECORATIVE: readonly DemoDisc[] = stampDecorative(DECORATIVE_BARE, DECO_KG, "kg");
+export const DECORATIVE_SMALL: readonly DemoDisc[] = stampDecorative(DECORATIVE_SMALL_BARE, DECO_SMALL_KG, "kg");
+export const DECORATIVE_TRAP: readonly DemoDisc[] = stampDecorative(DECORATIVE_TRAP_BARE, DECO_TRAP_KG, "kg");
 
 const MAX_DISCS = 8;
 /** No air between plates on the sleeve — they sit face to face (Melvin, 2026-12-01). */
@@ -63,7 +102,7 @@ const GAP = 0;
 
 /** Stable key so the scene rebuilds only when the stack or unit actually changes. */
 export function loadingKey(loading?: Loading | null, unit?: Unit | null): string {
-  if (!loading || !unit) return "";
+  if (!loading || !unit) return unit ? `deco:${unit}` : "";
   return `${unit}:${loading.oneEnd ? 1 : 0}:${loading.perSide.join(",")}${loading.bumper ? ":b" : ""}`;
 }
 
@@ -128,24 +167,25 @@ export function sleeveStack(perSide: readonly number[], unit: Unit, collarZ: num
   let z = collarZ;
   for (const weight of perSide.slice(0, MAX_DISCS)) {
     const { r, w, color } = discSize(weight, unit, scale, bumper);
-    // Same readability cut-off as PlateBar (height > 48): tiny change plates stay unlabelled.
-    const tall = plateStyle(weight, unit, bumper).height > 48;
     z += w / 2;
-    out.push({
-      r,
-      w,
-      z,
-      color,
-      ...(tall ? { labelNum: plateFaceNum(weight), labelUnit: unit } : {}),
-    });
+    out.push(withFace(weight, unit, { r, w, z, color }, bumper));
     z += w / 2 + GAP;
   }
   return out;
 }
 
+/** Decorative discs for the current gym unit (logo + weight on every readable face). */
+function decorativeFor(unit: Unit | null | undefined, kind: "full" | "small" | "trap"): DemoDisc[] {
+  const u = unit ?? "kg";
+  if (kind === "trap") return stampDecorative(DECORATIVE_TRAP_BARE, u === "lb" ? DECO_TRAP_LB : DECO_TRAP_KG, u);
+  if (kind === "small") return stampDecorative(DECORATIVE_SMALL_BARE, u === "lb" ? DECO_SMALL_LB : DECO_SMALL_KG, u);
+  return stampDecorative(DECORATIVE_BARE, u === "lb" ? DECO_LB : DECO_KG, u);
+}
+
 /** Discs for a full olympic / ez bar, or the decorative default when loading is missing. */
 export function barDiscs(loading: Loading | null | undefined, unit: Unit | null | undefined, small: boolean): DemoDisc[] {
-  if (!loading || !unit) return small ? [...DECORATIVE_SMALL] : [...DECORATIVE];
+  if (!loading) return decorativeFor(unit, small ? "small" : "full");
+  if (!unit) return decorativeFor("kg", small ? "small" : "full");
   const collar = small ? 0.42 : 0.5;
   const scale = small ? 0.55 : 1;
   return sleeveStack(loading.perSide, unit, collar, scale, !!loading.bumper);
@@ -153,7 +193,8 @@ export function barDiscs(loading: Loading | null | undefined, unit: Unit | null 
 
 /** Discs for a trap bar sleeve. */
 export function trapDiscs(loading: Loading | null | undefined, unit: Unit | null | undefined): DemoDisc[] {
-  if (!loading || !unit) return [...DECORATIVE_TRAP];
+  if (!loading) return decorativeFor(unit, "trap");
+  if (!unit) return decorativeFor("kg", "trap");
   return sleeveStack(loading.perSide, unit, 0.42, 1, !!loading.bumper);
 }
 
