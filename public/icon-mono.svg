@@ -1,14 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><defs>
-    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="206" y1="196" x2="804" y2="794">
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="190" y1="168" x2="818" y2="822">
       <stop offset="0" stop-color="#5b9cff"/><stop offset=".55" stop-color="#7f8bff"/><stop offset="1" stop-color="#9b86ff"/>
     </linearGradient>
     <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="512" cy="0" r="920">
-      <stop offset="0" stop-color="#4c8dff" stop-opacity=".34"/><stop offset="1" stop-color="#4c8dff" stop-opacity="0"/>
+      <stop offset="0" stop-color="#4c8dff" stop-opacity=".28"/><stop offset="1" stop-color="#4c8dff" stop-opacity="0"/>
     </radialGradient>
-  </defs><g fill="#000000" transform="translate(512 512) scale(1) translate(-505 -495)">
-  <rect x="226" y="302" width="572" height="36" rx="18"/>
-  <rect x="280" y="196" width="68" height="248" rx="20"/>
-  <rect x="676" y="196" width="68" height="248" rx="20"/>
-  <rect x="358" y="236" width="40" height="168" rx="14"/>
-  <rect x="626" y="236" width="40" height="168" rx="14"/>
-  <path d="M206 478C206 470 214 466 224 466C300 466 340 458 372 458L788 458Q804 458 804 474L804 534Q804 550 788 550C724 550 676 572 652 612L644 646L712 680Q726 688 726 704L726 778Q726 794 710 794L314 794Q298 794 298 778L298 704Q298 688 312 680L380 646L372 612C356 580 320 560 276 546C232 532 206 506 206 478Z"/></g></svg>
+  </defs><g fill="#000000" transform="translate(512 512) scale(1) translate(-507 -576)">
+  <rect x="180" y="268" width="664" height="72" rx="4"/>
+  <path d="M190 468C190 454 204 444 222 444H802C820 444 834 458 834 476V554C834 572 820 586 802 586C720 586 664 624 636 686L622 732L748 794V852C748 870 734 884 716 884H308C290 884 276 870 276 852V794L402 732L388 686C362 614 300 578 222 578C204 578 190 564 190 546V468Z"/></g></svg>

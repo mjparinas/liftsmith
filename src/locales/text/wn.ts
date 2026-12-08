@@ -37,6 +37,9 @@ export const en = {
   "wn.c.plateLabels.title": "Weights labelled on both sides",
   "wn.c.plateLabels.body":
     "During a workout, every plate on the bar graphic shows its number on both the left and the right — including 5 lb and 2.5 lb plates.",
+  "wn.c.iconMark.title": "A clearer app icon",
+  "wn.c.iconMark.body":
+    "The home-screen mark is a softer anvil with one plate on each side of the bar, and the tiny favicon uses a harder anvil-and-bar silhouette so it still reads in a browser tab.",
   "wn.c.lockScreenDone.title": "Workout done on the lock screen",
   "wn.c.lockScreenDone.body":
     "After Finish, the Android notification and the iPhone Live Activity show Workout done with your time, sets, volume and new bests for a few minutes, then clear themselves. Discard still takes the card down at once.",
@@ -451,6 +454,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.plateLabels.title": "Pesos etiquetados en ambos lados",
   "wn.c.plateLabels.body":
     "Durante un entrenamiento, cada disco del gráfico de la barra muestra su número a la izquierda y a la derecha, incluidos los de 5 lb y 2.5 lb.",
+  "wn.c.iconMark.title": "Un icono de app más claro",
+  "wn.c.iconMark.body":
+    "El icono de la pantalla de inicio es un yunque más suave con un disco a cada lado de la barra, y el favicon diminuto usa una silueta más dura de yunque y barra para que se lea en una pestaña del navegador.",
   "wn.c.lockScreenDone.title": "Entrenamiento terminado en la pantalla de bloqueo",
   "wn.c.lockScreenDone.body":
     "Tras Finalizar, la notificación de Android y la Live Activity de iPhone muestran Entrenamiento terminado con tu tiempo, series, volumen y marcas nuevas unos minutos, y luego se quitan solas. Descartar sigue quitando la tarjeta al momento.",
@@ -875,6 +881,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.plateLabels.title": "Poids indiqués des deux côtés",
   "wn.c.plateLabels.body":
     "Pendant une séance, chaque disque du graphique de barre affiche son chiffre à gauche et à droite — y compris les plaques de 5 lb et 2.5 lb.",
+  "wn.c.iconMark.title": "Une icône d’app plus claire",
+  "wn.c.iconMark.body":
+    "L’icône d’accueil est une enclume plus douce avec un disque de chaque côté de la barre, et le minuscule favicon utilise une silhouette plus nette d’enclume et de barre pour rester lisible dans un onglet.",
   "wn.c.lockScreenDone.title": "Séance terminée sur l’écran de verrouillage",
   "wn.c.lockScreenDone.body":
     "Après Terminer, la notification Android et la Live Activity iPhone affichent Séance terminée avec votre temps, vos séries, le volume et les nouveaux records pendant quelques minutes, puis disparaissent. Jeter retire toujours la carte tout de suite.",
@@ -1302,6 +1311,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.plateLabels.title": "Gewichte auf beiden Seiten beschriftet",
   "wn.c.plateLabels.body":
     "Während eines Trainings zeigt jede Scheibe auf der Hantelgrafik ihre Zahl links und rechts — auch 5-lb- und 2.5-lb-Scheiben.",
+  "wn.c.iconMark.title": "Ein klareres App-Symbol",
+  "wn.c.iconMark.body":
+    "Das Startbildschirm-Symbol ist ein weicherer Amboss mit einer Scheibe auf jeder Seite der Stange, und das winzige Favicon nutzt eine härtere Amboss-und-Stange-Silhouette, damit es im Browser-Tab lesbar bleibt.",
   "wn.c.lockScreenDone.title": "Training fertig auf dem Sperrbildschirm",
   "wn.c.lockScreenDone.body":
     "Nach Beenden zeigen die Android-Benachrichtigung und die iPhone-Live-Activity Training fertig mit Zeit, Sätzen, Volumen und neuen Bestleistungen einige Minuten lang, dann verschwinden sie. Verwerfen nimmt die Karte weiterhin sofort weg.",
@@ -1725,6 +1737,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.plateLabels.title": "Pesi etichettati su entrambi i lati",
   "wn.c.plateLabels.body":
     "Durante un allenamento, ogni disco sul grafico del bilanciere mostra il suo numero a sinistra e a destra — anche i dischi da 5 lb e 2.5 lb.",
+  "wn.c.iconMark.title": "Un’icona dell’app più chiara",
+  "wn.c.iconMark.body":
+    "L’icona della schermata Home è un’incudine più morbida con un disco per lato del bilanciere, e il minuscolo favicon usa una silhouette più netta di incudine e barra così resta leggibile in una scheda del browser.",
   "wn.c.lockScreenDone.title": "Allenamento finito sulla schermata di blocco",
   "wn.c.lockScreenDone.body":
     "Dopo Fine, la notifica Android e la Live Activity iPhone mostrano Allenamento finito con tempo, serie, volume e nuovi record per alcuni minuti, poi spariscono da sole. Scarta toglie ancora subito la scheda.",
@@ -2146,6 +2161,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.plateLabels.title": "バーの左右両方に重量表示",
   "wn.c.plateLabels.body":
     "ワークアウト中、バーのグラフィックのプレートすべてに、左と右の両方で数字が表示されます（5 lbと2.5 lbプレートも含む）。",
+  "wn.c.iconMark.title": "アプリアイコンがはっきり",
+  "wn.c.iconMark.body":
+    "ホーム画面のマークは柔らかい金床にバー両側1枚ずつのプレート。小さなファビコンは金床とバーだけのシルエットで、ブラウザのタブでも読み取れます。",
   "wn.c.lockScreenDone.title": "ロック画面に「ワークアウト完了」",
   "wn.c.lockScreenDone.body":
     "終了のあと、Androidの通知とiPhoneのライブアクティビティが時間・セット・ボリューム・新しい自己ベスト付きで「ワークアウト完了」を数分表示し、その後自分で消えます。破棄はこれまでどおりすぐ消えます。",
@@ -2557,6 +2575,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.plateLabels.title": "Pesos marcados dos dois lados",
   "wn.c.plateLabels.body":
     "Durante um treino, cada anilha no gráfico da barra mostra o número à esquerda e à direita — inclusive as de 5 lb e 2.5 lb.",
+  "wn.c.iconMark.title": "Um ícone do app mais claro",
+  "wn.c.iconMark.body":
+    "O ícone do ecrã inicial é uma bigorna mais suave com um disco de cada lado da barra, e o favicon minúsculo usa uma silhueta mais dura de bigorna e barra para continuar legível num separador do browser.",
   "wn.c.lockScreenDone.title": "Treino concluído na tela de bloqueio",
   "wn.c.lockScreenDone.body":
     "Depois de Concluir, a notificação do Android e a Live Activity do iPhone mostram Treino concluído com tempo, séries, volume e novos recordes por alguns minutos e depois saem sozinhas. Descartar ainda tira o cartão na hora.",
@@ -2971,6 +2992,9 @@ export const ko: Partial<Record<Key, Message>> = {
     "시작 로고가 부드럽게 자리 잡고, Android 14 이상에서는 시트가 뒤로 제스처를 따라오며, 테마 변경은 부드럽게 전환돼요.",
   "wn.c.plateLabels.title": "양쪽 모두에 중량 표시",
   "wn.c.plateLabels.body": "운동 중 바벨 그래픽의 모든 원판에 왼쪽과 오른쪽 모두 숫자가 표시돼요 — 5 lb와 2.5 lb 원판 포함.",
+  "wn.c.iconMark.title": "더 또렷한 앱 아이콘",
+  "wn.c.iconMark.body":
+    "홈 화면 마크는 부드러운 모루에 바 양옆 원판 하나씩이고, 작은 파비콘은 모루와 바 실루엣으로 브라우저 탭에서도 읽힙니다.",
   "wn.c.lockScreenDone.title": "잠금 화면에 운동 완료",
   "wn.c.lockScreenDone.body":
     "끝내기 후 Android 알림과 iPhone 라이브 액티비티가 시간·세트·볼륨·새 최고기록과 함께 운동 완료를 몇 분 보여 준 뒤 스스로 사라집니다. 버리기는 여전히 바로 치웁니다.",
@@ -3369,6 +3393,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.plateLabels.title": "Ciężary opisane po obu stronach",
   "wn.c.plateLabels.body":
     "Podczas treningu każdy talerz na grafice sztangi pokazuje swoją liczbę z lewej i z prawej — także talerze 5 lb i 2.5 lb.",
+  "wn.c.iconMark.title": "Wyraźniejsza ikona aplikacji",
+  "wn.c.iconMark.body":
+    "Ikona na ekranie głównym to łagodniejsze kowadło z jednym talerzem po każdej stronie gryfu, a malutka favicona używa twardszej sylwetki kowadła i gryfu, żeby czytać się w karcie przeglądarki.",
   "wn.c.lockScreenDone.title": "Trening gotowy na ekranie blokady",
   "wn.c.lockScreenDone.body":
     "Po Zakończ powiadomienie Androida i Live Activity iPhone’a pokazują Trening gotowy z czasem, seriami, objętością i nowymi rekordami przez kilka minut, a potem same znikają. Odrzuć nadal zdejmuje kartę od razu.",
@@ -3784,6 +3811,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.plateLabels.title": "Ağırlıklar her iki tarafta da yazılı",
   "wn.c.plateLabels.body":
     "Antrenman sırasında bar grafiğindeki her plaka, solda ve sağda numarasını gösterir — 5 lb ve 2.5 lb plakalar dahil.",
+  "wn.c.iconMark.title": "Daha net bir uygulama simgesi",
+  "wn.c.iconMark.body":
+    "Ana ekran işareti, çubuğun her yanında bir plaka olan daha yumuşak bir örs; küçük favicon ise tarayıcı sekmesinde okunabilsin diye daha sert bir örs-ve-çubuk silüeti kullanır.",
   "wn.c.lockScreenDone.title": "Kilit ekranında antrenman bitti",
   "wn.c.lockScreenDone.body":
     "Bitir’den sonra Android bildirimi ve iPhone Canlı Etkinlik, süre, set, hacim ve yeni rekorlarla Antrenman bitti’yi birkaç dakika gösterir, sonra kendiliğinden kalkar. At atmayı hâlâ hemen kaldırır.",

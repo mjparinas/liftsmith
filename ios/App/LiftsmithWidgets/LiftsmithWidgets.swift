@@ -107,38 +107,37 @@ struct WidgetSurface: View {
     }
 }
 
-/// The app mark (anvil with a loaded barbell, public/icon.svg; same shapes as scripts/make-icons.mjs).
+/// The app mark (soft anvil with a one-plate loaded barbell, public/icon.svg; same shapes as scripts/make-icons.mjs).
 struct LiftsmithMark: Shape {
     func path(in rect: CGRect) -> Path {
         var p = Path()
-        for (x, y, w, h, r) in [(226.0, 302.0, 572.0, 36.0, 18.0), (280, 196, 68, 248, 20), (676, 196, 68, 248, 20),
-                                (358, 236, 40, 168, 14), (626, 236, 40, 168, 14)] {
+        for (x, y, w, h, r) in [(210.0, 286.0, 590.0, 48.0, 16.0), (268, 168, 88, 280, 16), (668, 168, 88, 280, 16)] {
             p.addRoundedRect(in: CGRect(x: x, y: y, width: w, height: h), cornerSize: CGSize(width: r, height: r))
         }
-        p.move(to: CGPoint(x: 206, y: 478))
-        p.addCurve(to: CGPoint(x: 224, y: 466), control1: CGPoint(x: 206, y: 470), control2: CGPoint(x: 214, y: 466))
-        p.addCurve(to: CGPoint(x: 372, y: 458), control1: CGPoint(x: 300, y: 466), control2: CGPoint(x: 340, y: 458))
-        p.addLine(to: CGPoint(x: 788, y: 458))
-        p.addQuadCurve(to: CGPoint(x: 804, y: 474), control: CGPoint(x: 804, y: 458))
-        p.addLine(to: CGPoint(x: 804, y: 534))
-        p.addQuadCurve(to: CGPoint(x: 788, y: 550), control: CGPoint(x: 804, y: 550))
-        p.addCurve(to: CGPoint(x: 652, y: 612), control1: CGPoint(x: 724, y: 550), control2: CGPoint(x: 676, y: 572))
-        p.addLine(to: CGPoint(x: 644, y: 646))
-        p.addLine(to: CGPoint(x: 712, y: 680))
-        p.addQuadCurve(to: CGPoint(x: 726, y: 704), control: CGPoint(x: 726, y: 688))
-        p.addLine(to: CGPoint(x: 726, y: 778))
-        p.addQuadCurve(to: CGPoint(x: 710, y: 794), control: CGPoint(x: 726, y: 794))
-        p.addLine(to: CGPoint(x: 314, y: 794))
-        p.addQuadCurve(to: CGPoint(x: 298, y: 778), control: CGPoint(x: 298, y: 794))
-        p.addLine(to: CGPoint(x: 298, y: 704))
-        p.addQuadCurve(to: CGPoint(x: 312, y: 680), control: CGPoint(x: 298, y: 688))
-        p.addLine(to: CGPoint(x: 380, y: 646))
-        p.addLine(to: CGPoint(x: 372, y: 612))
-        p.addCurve(to: CGPoint(x: 276, y: 546), control1: CGPoint(x: 356, y: 580), control2: CGPoint(x: 320, y: 560))
-        p.addCurve(to: CGPoint(x: 206, y: 478), control1: CGPoint(x: 232, y: 532), control2: CGPoint(x: 206, y: 506))
+        p.move(to: CGPoint(x: 190, y: 470))
+        p.addCurve(to: CGPoint(x: 214, y: 454), control1: CGPoint(x: 190, y: 460), control2: CGPoint(x: 200, y: 454))
+        p.addCurve(to: CGPoint(x: 372, y: 444), control1: CGPoint(x: 292, y: 454), control2: CGPoint(x: 336, y: 444))
+        p.addLine(to: CGPoint(x: 798, y: 444))
+        p.addQuadCurve(to: CGPoint(x: 818, y: 464), control: CGPoint(x: 818, y: 444))
+        p.addLine(to: CGPoint(x: 818, y: 536))
+        p.addQuadCurve(to: CGPoint(x: 798, y: 556), control: CGPoint(x: 818, y: 556))
+        p.addCurve(to: CGPoint(x: 650, y: 628), control1: CGPoint(x: 728, y: 556), control2: CGPoint(x: 676, y: 582))
+        p.addLine(to: CGPoint(x: 640, y: 668))
+        p.addLine(to: CGPoint(x: 720, y: 708))
+        p.addQuadCurve(to: CGPoint(x: 736, y: 738), control: CGPoint(x: 736, y: 718))
+        p.addLine(to: CGPoint(x: 736, y: 802))
+        p.addQuadCurve(to: CGPoint(x: 716, y: 822), control: CGPoint(x: 736, y: 822))
+        p.addLine(to: CGPoint(x: 308, y: 822))
+        p.addQuadCurve(to: CGPoint(x: 288, y: 802), control: CGPoint(x: 288, y: 822))
+        p.addLine(to: CGPoint(x: 288, y: 738))
+        p.addQuadCurve(to: CGPoint(x: 304, y: 708), control: CGPoint(x: 288, y: 718))
+        p.addLine(to: CGPoint(x: 384, y: 668))
+        p.addLine(to: CGPoint(x: 374, y: 628))
+        p.addCurve(to: CGPoint(x: 262, y: 550), control1: CGPoint(x: 356, y: 590), control2: CGPoint(x: 314, y: 566))
+        p.addCurve(to: CGPoint(x: 190, y: 470), control1: CGPoint(x: 210, y: 534), control2: CGPoint(x: 190, y: 504))
         p.closeSubpath()
-        let s = min(rect.width, rect.height) / 598
-        return p.applying(CGAffineTransform(translationX: -206, y: -196)
+        let s = min(rect.width, rect.height) / 628
+        return p.applying(CGAffineTransform(translationX: -190, y: -168)
             .concatenating(CGAffineTransform(scaleX: s, y: s))
             .concatenating(CGAffineTransform(translationX: rect.minX, y: rect.minY)))
     }

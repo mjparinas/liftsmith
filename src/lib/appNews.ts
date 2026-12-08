@@ -52,15 +52,15 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
 export const RELEASES: readonly AppRelease[] = [
   {
     version: "0.63.0",
-    day: "2026-12-07",
+    day: "2026-12-16",
     headline: "Forged turns your year into a story you can share, plus a New Year challenge with a badge when you finish",
     changes: [{ id: "forged", kind: "new", icon: "sparkle", route: "forged" }],
   },
   {
-    version: "0.62.0",
+    version: "0.62.1",
     day: "2026-12-15",
     headline:
-      "The app notices more: a met weekly goal, what a save earned, a friend following back, and plate weights stamped on the 3D bar",
+      "The app notices more: a met weekly goal, plate weights on the 3D bar, a clearer anvil-and-barbell mark, and a friend following back",
     changes: [
       { id: "goalMoments", kind: "new", icon: "flame" },
       { id: "widgetDone", kind: "new", icon: "check", gate: "native" },
@@ -71,6 +71,7 @@ export const RELEASES: readonly AppRelease[] = [
       { id: "friendsWarmth", kind: "new", icon: "people", unlock: "friends", route: "friends" },
       { id: "settingsSay", kind: "better", icon: "bell" },
       { id: "androidFeel", kind: "better", icon: "sparkle", gate: "native" },
+      { id: "iconMark", kind: "better", icon: "sparkle" },
       { id: "crossBodyCurl", kind: "fixed", icon: "dumbbell" },
       { id: "plateLabels", kind: "fixed", icon: "dumbbell" },
     ],
