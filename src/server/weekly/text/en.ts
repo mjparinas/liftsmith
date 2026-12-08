@@ -1334,6 +1334,29 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Your assistant can also explain a coach's note or a deload in more detail, using your own numbers.",
   },
+  "done-today-widget": {
+    title: "Done for today on your widgets",
+    intro:
+      "Finished today's workout? Your home-screen widgets stop offering the same one again and say Done for today, with when you're due back.",
+    points: [
+      "The widget says Done for today, with your next training day and the muscles today's lifts will have ready by then.",
+      "Its button opens the app and shows what's next.",
+      "The Quick Settings tile says Done today, and the iPhone control and watch faces say Done too.",
+      "It uses the same rule as the finished-workout card on Today, so the widgets and the app always agree.",
+    ],
+    dyk: "Tap Train again on Today and the widgets offer the plan again.",
+  },
+  "checkin-replies": {
+    title: "Answer a friend's gym check-in in one tap",
+    intro: "If you're 18 or over and a friend checks in at the gym, reply from the app with a single tap. They hear straight away.",
+    points: [
+      "Their check-in shows at the top of the app with three replies: On my way, Get it! or Next time.",
+      "The replies are fixed words, so there's nothing to type.",
+      "Your friend gets it as a push, and as a line in their Activity.",
+      "After you reply, the notice says which one you sent, until you close it with ✕.",
+    ],
+    dyk: "Check-ins never go to anyone under 18, or come from them.",
+  },
   "lock-screen-live": {
     title: "Your workout stays on the lock screen",
     intro:

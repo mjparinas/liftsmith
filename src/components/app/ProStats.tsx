@@ -1,7 +1,8 @@
 "use client";
 
-import { useId } from "react";
+import { useEffect, useId } from "react";
 
+import { track } from "@/lib/analytics";
 import { t } from "@/lib/i18n";
 import { previewLine } from "@/lib/progressDelight";
 
@@ -21,7 +22,9 @@ const SAMPLE = { d: LINE, endY: 24 };
 /**
  * `own` draws the faded line from the lifter's own numbers instead (one per session, oldest first; delight pass,
  * 2026-12-07), named "Your Bench press, 9 sessions", once there are three. Still faded, without axes or values, so the
- * chart itself stays Pro.
+ * chart itself stays Pro. The lifter's own line is blurred too: it shows that there's a shape, not which way it goes
+ * (docs/decisions/money.md "Previews show the lifter's own inputs"). Shown and taps go to the `feature` event as
+ * `pro_preview`, with `<from>:own|sample:shown|tap`, so the admin Features list counts them.
  */
 export function ProStats({
   from,
@@ -35,10 +38,17 @@ export function ProStats({
   const what = useId();
   const mine = own ? previewLine(own.values) : null;
   const line = mine ?? SAMPLE;
+  const where = `${from}:${mine ? "own" : "sample"}`;
+  useEffect(() => {
+    track("feature", { name: "pro_preview", detail: `${where}:shown` });
+  }, [where]);
   return (
     <button
       type="button"
-      onClick={() => go("pro", from)}
+      onClick={() => {
+        track("feature", { name: "pro_preview", detail: `${where}:tap` });
+        go("pro", from);
+      }}
       // Named like every other Pro card ("Advanced stats, a Pro feature: see Pro"); what it adds is its description.
       aria-label={t("pro.locked", { what: t("pro.ft.advancedStats") })}
       aria-describedby={what}
@@ -56,7 +66,7 @@ export function ProStats({
         </span>
       )}
       {/* Faded so it reads as a preview: the lifter's own shape when there's enough, a sample otherwise. */}
-      <span className="relative mt-3 block h-20 opacity-45" aria-hidden>
+      <span className={`relative mt-3 block h-20 opacity-45${mine ? " blur-md" : ""}`} aria-hidden>
         <svg viewBox="0 0 100 70" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden>
           <path d={`${line.d} L100,70 L0,70 Z`} fill="var(--grad-a)" fillOpacity={0.18} stroke="none" />
           <path

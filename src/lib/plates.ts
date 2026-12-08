@@ -156,6 +156,20 @@ const INK: Record<PlateHue, "dark" | "light"> = {
 };
 
 /**
+ * Ink tone for a plate's weight number (2D graphic and 3D face labels). Matches `--plate-ink-*`.
+ * Hex values for WebGL live in `PLATE_INK_FILL` (the 3D stage has no CSS variables).
+ */
+export function plateInk(weight: number, unit: "kg" | "lb"): "dark" | "light" {
+  return INK[hueFor(weight, unit)];
+}
+
+/** Solid ink colours matching `--plate-ink-dark` / `--plate-ink-light` (WebGL can't read CSS tokens). */
+export const PLATE_INK_FILL: Record<"dark" | "light", string> = {
+  dark: "#0b0e12",
+  light: "#ffffff",
+};
+
+/**
  * Hex fills matching `--plate-*` in globals.css (dark theme). The 3D demo stage is always dark, so
  * WebGL materials use these instead of CSS variables.
  */

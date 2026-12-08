@@ -13,6 +13,20 @@ export interface DemoDisc {
   z: number;
   /** Solid fill from the plate calculator palette (`PLATE_FILL`). */
   color: string;
+  /**
+   * Weight number stamped on the plate face ("10", "25"), when the disc is big enough to read (same cut-off
+   * as the 2D plate graphic). Drawn like a real plate: number over unit, once on each side of the face
+   * (left upright, right upside down), white ink. Decorative stacks leave this out.
+   */
+  labelNum?: string;
+  /** Gym unit under `labelNum` ("kg" / "lb"); rendered uppercase, tight under the number. */
+  labelUnit?: Unit;
+}
+
+/** Weight number for a plate face; point decimals, no language catalogues (site demos import this). */
+export function plateFaceNum(weight: number): string {
+  const r = Math.round(weight * 100) / 100;
+  return Number.isInteger(r) ? String(r) : String(r);
 }
 
 /** Decorative three-disc look when the workout hasn't passed a real loading (competition colours). Plates sit flush — no gaps (Melvin, 2026-12-01). */
@@ -74,8 +88,16 @@ export function sleeveStack(perSide: readonly number[], unit: Unit, collarZ: num
   let z = collarZ;
   for (const weight of perSide.slice(0, MAX_DISCS)) {
     const { r, w, color } = discSize(weight, unit, scale, bumper);
+    // Same readability cut-off as PlateBar (height > 48): tiny change plates stay unlabelled.
+    const tall = plateStyle(weight, unit, bumper).height > 48;
     z += w / 2;
-    out.push({ r, w, z, color });
+    out.push({
+      r,
+      w,
+      z,
+      color,
+      ...(tall ? { labelNum: plateFaceNum(weight), labelUnit: unit } : {}),
+    });
     z += w / 2 + GAP;
   }
   return out;
