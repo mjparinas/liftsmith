@@ -21,7 +21,7 @@ Melvin, 2026-12-07: a Spotify-/Fitbod-Flex-style year experience with Liftsmith 
 
 ## Built
 
-Shipping in this change: derive (`forged.ts`), flipbook UI (`Forged.tsx`), Today + Progress entry, New Year challenge join/progress + badge, story share cards via ShareSheet (`/w/<id>/`), opt-in public multi-page flipbook at `/forged/<id>/` (sanitized snapshot in `forgedPublic.ts`, `forgedLinks.ts`, CSS radio pages, no scripts), Dec 27 `recap` year email/push, locales, features, What’s new 0.62.0, weekly tip.
+Shipping in this change: derive (`forged.ts`), flipbook UI (`Forged.tsx`), Today + Progress entry, New Year challenge join/progress + badge, story share cards via ShareSheet (`/w/<id>/`), opt-in public multi-page flipbook at `/forged/<id>/` (sanitized snapshot in `forgedPublic.ts`, `forgedLinks.ts`, CSS radio pages, no scripts), Dec 27 `recap` year email/push, locales, features, What’s new 0.63.0, weekly tip.
 
 ## See also
 

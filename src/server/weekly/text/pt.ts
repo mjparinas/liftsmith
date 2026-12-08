@@ -1319,6 +1319,29 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Seu assistente também pode explicar melhor uma nota do coach ou uma semana de deload, com os seus próprios números.",
   },
+  "done-today-widget": {
+    title: "Feito por hoje nos seus widgets",
+    intro:
+      "Terminou o treino de hoje? Os widgets da tela inicial param de oferecer o mesmo treino e mostram Feito por hoje, com quando é a próxima vez.",
+    points: [
+      "O widget mostra Feito por hoje, com o próximo dia de treino e os músculos que os exercícios de hoje já terão recuperado até lá.",
+      "O botão abre o app na parte do que vem a seguir.",
+      "O bloco das Configurações rápidas mostra Feito hoje, e o controle do iPhone e os mostradores do relógio também mostram Feito.",
+      "Ele segue a mesma regra do cartão de treino concluído em Hoje, então widgets e app nunca se contradizem.",
+    ],
+    dyk: "Toque em Treinar de novo em Hoje e os widgets voltam a oferecer o plano.",
+  },
+  "checkin-replies": {
+    title: "Responda ao check-in de um amigo na academia com um toque",
+    intro: "Se você tem 18 anos ou mais e um amigo faz check-in na academia, responda com um toque no app. Ele recebe na hora.",
+    points: [
+      "O check-in aparece no topo do app com três respostas: Tô indo, Manda ver! ou Fica pra próxima.",
+      "As respostas são frases prontas, então não há nada para digitar.",
+      "Seu amigo recebe como notificação e como uma linha na aba Atividade.",
+      "Depois que você responde, o aviso mostra qual você enviou, até você fechá-lo com o ✕.",
+    ],
+    dyk: "Check-ins nunca chegam a menores de 18 anos nem saem deles.",
+  },
   "lock-screen-live": {
     title: "Seu treino fica na tela de bloqueio",
     intro:

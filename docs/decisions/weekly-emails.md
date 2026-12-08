@@ -967,4 +967,8 @@ Did you know? Team links now work when an athlete signs in after opening them, s
 
 **New, 2026-12-05.** "More from the desktop web app" (`web-desk-pwa`): keyboard search, rest in the tab title, floating rest timer, richer install; Media Session declined so music keeps the media keys ([Desktop layout](desktop-layout.md)), in every language, without a screenshot (`shot: false`).
 
+**New, 2026-12-07.** "Done for today on your widgets" (`done-today-widget`): after today's workout the home-screen widgets, the Quick Settings tile, the iPhone control and the watch faces say Done for today with when you're back, and the button opens the app ([Delightful extras](delightful-extras.md), [Platform deltas](platform-deltas.md)), in every language, without a screenshot (`shot: false`): the widgets are native, and the demo lifter never reaches a finished day.
+
+**New, 2026-12-07.** "Answer a friend's gym check-in in one tap" (`checkin-replies`): On my way, Get it! or Next time on a friend's check-in, sent to them as a push and in Activity ([Friends](friends.md)), in every language, without a screenshot (`shot: false`): a check-in only exists between two signed-in friends.
+
 **New, 2026-12-07.** "Forged: your year in lifting" (`forged`): flipbook year story from 26 December through mid-January, share cards, New Year challenge (4/8/12 by 31 January) and a 27 December recap email that opens Forged ([Forged](forged.md)), in every language, without a screenshot (`shot: false`) until weekly shots exist.

@@ -1646,6 +1646,60 @@ function curl(o: { load: Load; grip?: number; posture?: ArmPosture; hold?: Hold;
   };
 }
 
+/**
+ * Cross-body / pinwheel hammer curl: one arm at a time, curling the dumbbell across toward the
+ * opposite shoulder (Melvin, 2026-12-07: both arms were curling straight up like a regular hammer curl).
+ */
+function crossBodyCurl(): Motion {
+  const grip = 0.23;
+  // Same stroke as a curl, remapped into each half of the cycle the way alternate() does for
+  // db-alternating-curl: 0→0.5 left, 0.5→1 right.
+  const phases: PhaseRow[] = [
+    [0.6, 0, 0, "Hang", 0.35],
+    [1.1, 0, 0.25, "Curl · 1s", 1],
+    [0.45, 0.25, 0.25, "Squeeze", 0.8],
+    [1.6, 0.25, 0.5, "Lower · 2s", 0.55],
+    [0.6, 0.5, 0.5, "Hang", 0.35],
+    [1.1, 0.5, 0.75, "Curl · 1s", 1],
+    [0.45, 0.75, 0.75, "Squeeze", 0.8],
+    [1.6, 0.75, 1, "Lower · 2s", 0.55],
+  ];
+  const depthOf = (x: number) => (x <= 0.25 ? x * 4 : x <= 0.5 ? 2 - x * 4 : 0);
+  return {
+    plates: 0.55,
+    phases,
+    load: "dumbbell",
+    hold: "each",
+    stance: 0.13,
+    grip,
+    pose(B, d) {
+      const hip = V(0.03, standY(B));
+      const sh = torsoAt(B, hip, 0);
+      const uL = d < 0.5 ? depthOf(d) : 0;
+      const uR = d >= 0.5 ? depthOf(d - 0.5) : 0;
+      const hangAt = (sgn: number): Vec => {
+        const elbow = V(sh[0] - 0.02, sh[1] - B.upper * 0.98);
+        const h = swing(elbow, B.fore * 0.98, 8);
+        return V(h[0], h[1], sgn * grip);
+      };
+      // Elbow pinned at the side; the hand arcs up and across the chest toward the opposite shoulder.
+      const curlAt = (sgn: number, u: number): Vec => {
+        const elbow = V(sh[0] - 0.02, sh[1] - B.upper * 0.98, sgn * 0.05);
+        const h = swing(elbow, B.fore * 0.98, lerp(8, 130, u));
+        return V(h[0] + 0.05 * u, h[1], lerp(sgn * grip, -sgn * 0.14, u));
+      };
+      const pole = (sgn: number, u: number): Vec => (u > 0 ? V(-0.55, -0.15, -sgn * lerp(0.3, 0.85, u)) : V(-1, -0.2, sgn * 0.3));
+      return {
+        hip,
+        sh,
+        hand: per(uL > 0 ? curlAt(-1, uL) : hangAt(-1), uR > 0 ? curlAt(1, uR) : hangAt(1)),
+        elbowPole: per(pole(-1, uL), pole(1, uR)),
+        headBlend: 1,
+      };
+    },
+  };
+}
+
 function pushdown(o: { band?: boolean }): Motion {
   return {
     phases: TEMPO.liftFirst("Push down · 1s", "Return · 2s", "Set", "Lockout"),
@@ -7509,13 +7563,13 @@ const MOTIONS: Record<string, () => Motion> = {
   "kb-dead-stop-row": () => bentRow({ load: "kettlebell", lean: 62, oneArm: true, grip: 0.18 }),
   "spider-curl": () => curl({ load: "barbell", grip: 0.17, posture: "spider" }),
   "db-spider-curl": () => curl({ load: "dumbbell", grip: 0.22, posture: "spider" }),
-  "db-cross-body-curl": () => curl({ load: "dumbbell", grip: 0.23 }),
+  "db-cross-body-curl": crossBodyCurl,
   // Separate D-handles: load none so no bar spans the hands; two cables from behind.
   "behind-body-cable-curl": () => curl({ load: "none", grip: 0.18, cable: "low", behind: true }),
   "high-cable-curl": () => curl({ load: "handle", grip: 0.18, cable: "low" }),
   "rope-hammer-curl": () => curl({ load: "handle", grip: 0.14, cable: "low" }),
   "db-21s": () => curl({ load: "dumbbell", grip: 0.22 }),
-  "pinwheel-curl": () => curl({ load: "dumbbell", grip: 0.23 }),
+  "pinwheel-curl": crossBodyCurl,
   "band-concentration-curl": () => curl({ load: "none", posture: "seatedThighs" }),
   "chin-up-negative": () => hanging({ grip: 0.2, chin: true }),
   "reverse-db-curl": () => curl({ load: "dumbbell", grip: 0.22 }),

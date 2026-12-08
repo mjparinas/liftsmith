@@ -1314,6 +1314,30 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Asistanın bir koç notunu ya da deload haftasını da kendi sayılarınla daha ayrıntılı açıklayabilir.",
   },
+  "done-today-widget": {
+    title: "Bugünlük bitti, widget’larda da",
+    intro:
+      "Bugünkü antrenmanı bitirdin mi? Ana ekran widget’ları aynı antrenmanı yeniden önermeyi bırakır, Bugünlük bitti yazar ve bir sonrakinin ne zaman olduğunu gösterir.",
+    points: [
+      "Widget, bir sonraki antrenman gününü ve bugünkü hareketlerin o güne kadar toparlanacak kaslarını gösterir.",
+      "Düğmesi uygulamayı sıradakinin olduğu yerde açar.",
+      "Hızlı Ayarlar kutucuğu Bugünlük bitti yazar; iPhone kontrolü ve saat yüzleri de Bitti gösterir.",
+      "Bugün’deki bitti kartıyla aynı kuralı kullanır, bu yüzden widget’lar ve uygulama hiçbir zaman çelişmez.",
+    ],
+    dyk: "Bugün’deki “Yine antrenman yap” düğmesine dokunursan widget’lar planı yeniden önerir.",
+  },
+  "checkin-replies": {
+    title: "Bir arkadaşının salon check-in’ine tek dokunuşla cevap ver",
+    intro:
+      "18 yaşında ya da daha büyüksen, bir arkadaşın salonda check-in yaptığında uygulamadan tek dokunuşla cevap verebilirsin. Hemen haber alır.",
+    points: [
+      "Check-in uygulamanın en üstünde üç cevapla görünür: Yoldayım, Göster kendini! veya Bir dahaki sefere.",
+      "Cevaplar hazır kelimeler, yazacak bir şey yok.",
+      "Arkadaşın bunu bildirim olarak ve Etkinlik’inde bir satır olarak alır.",
+      "Cevap verdikten sonra, ✕ ile kapatana kadar hangisini gönderdiğini gösterir.",
+    ],
+    dyk: "Check-in’ler 18 yaşın altındaki hiç kimseye gitmez ve hiç kimseden gelmez.",
+  },
   "lock-screen-live": {
     title: "Antrenmanın kilit ekranında kalır",
     intro:
