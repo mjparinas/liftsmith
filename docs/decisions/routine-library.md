@@ -19,9 +19,10 @@ editor), text in `src/locales/text/rl.ts`.
 - **Publishing the same routine again updates it** (matched by its code, or by the id the card already knows), so a
   shared page link keeps working. 30 routines per account.
 - **Browse** (`#/library`, from Programs › From lifters and the Routines sheet's "Find one in the library"): search by
-  words (accents ignored), goal chips, Top or New, and **Fits my gym** (only routines the active gym has every piece of
-  equipment for). One routine (`#/library/<id>`) is the shared-routine preview with Save, then stars, Share its page and
-  Report.
+  words (accents ignored), goal and **level** chips (like Official Plans), Top or New, **From Liftsmith** (client filter
+  on routines whose shown author is Liftsmith), and **Fits my gym** (only routines the active gym has every piece of
+  equipment for). Routines published under the name Liftsmith show a small **From Liftsmith** badge on the card and
+  detail. One routine (`#/library/<id>`) is the shared-routine preview with Save, then stars, Share its page and Report.
 - **Stars, only from lifters who saved it.** 1 to 5, one rating per lifter, changeable, 0 takes it back; never on your
   own routine; shown once three lifters have rated (like coach and program reviews). Saves count once per lifter, never
   the publisher's own. No written reviews: routines are small, and reviews would need their own moderation.

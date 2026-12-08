@@ -130,6 +130,12 @@ export const en = {
   "gloss.coachPrograms.title": "Coaches' programs",
   "gloss.coachPrograms.body":
     "A program is a few routines a coach or personal trainer put together, with how many weeks to run it. Its days save to your routines, and your own progression picks the weights and reps.\nFree programs work in every app. Paid ones are bought on the Liftsmith website, and the money goes to the coach, who handles receipts and refunds through Stripe. Once you have one, it's yours on every device you sign in on.",
+  "gloss.standingProgram.title": "Standing plan",
+  "gloss.standingProgram.body":
+    "How most of your days are planned: Adaptive, or a classic program with its own progression rules (Classic 5×5, Training max waves, and the rest).\nYou pick it once in Programs. A saved routine or Official Plan day can replace today without leaving that plan — that session does not count as a program day, so the next day stays next.",
+  "gloss.workoutTemplate.title": "Workout template",
+  "gloss.workoutTemplate.body":
+    "A list of exercises and set counts you save to your routines. Official Plans and the routine library are templates: your own progression fills in the weights.\nThey are not the same as a standing program with built-in rules. Use a template any day from Today; your standing program keeps its place.",
   "gloss.schoolTeams.title": "School teams",
   "gloss.schoolTeams.body":
     "High school coaches get Pro free once they confirm an email address from their school or district. Their athletes aged 13 to 18 get Pro free too, for as long as they're on the team.\nThe coach sees your workouts, not your body data. Teammates see only your first name and how many workouts and sets you did this week.",
@@ -144,6 +150,12 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "gloss.standingProgram.title": "Standing plan",
+  "gloss.standingProgram.body":
+    "How most of your days are planned: Adaptive, or a classic program with its own progression rules (Classic 5×5, Training max waves, and the rest).\nYou pick it once in Programs. A saved routine or Official Plan day can replace today without leaving that plan — that session does not count as a program day, so the next day stays next.",
+  "gloss.workoutTemplate.title": "Workout template",
+  "gloss.workoutTemplate.body":
+    "A list of exercises and set counts you save to your routines. Official Plans and the routine library are templates: your own progression fills in the weights.\nThey are not the same as a standing program with built-in rules. Use a template any day from Today; your standing program keeps its place.",
   "gloss.barPath.title": "Trayectoria de la barra",
   "gloss.barPath.body":
     "La línea que sigue la barra en cada repetición, vista de perfil. En sentadilla, peso muerto y press militar funciona mejor si sube y baja casi recta sobre el centro del pie.\nTras la serie, la repetición muestra la que vale la pena ver: la línea azul es la barra y la discontinua sube recta desde donde empezó. Si la barra se desvió hacia delante o hacia atrás en una cuarta parte de tus repeticiones o más, recibes un consejo. Es una lectura aproximada con una sola cámara (en la sentadilla tus hombros hacen de barra y en los demás ejercicios tus manos), así que no dice nada salvo que esté claro.",
@@ -282,6 +294,12 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "gloss.standingProgram.title": "Standing plan",
+  "gloss.standingProgram.body":
+    "How most of your days are planned: Adaptive, or a classic program with its own progression rules (Classic 5×5, Training max waves, and the rest).\nYou pick it once in Programs. A saved routine or Official Plan day can replace today without leaving that plan — that session does not count as a program day, so the next day stays next.",
+  "gloss.workoutTemplate.title": "Workout template",
+  "gloss.workoutTemplate.body":
+    "A list of exercises and set counts you save to your routines. Official Plans and the routine library are templates: your own progression fills in the weights.\nThey are not the same as a standing program with built-in rules. Use a template any day from Today; your standing program keeps its place.",
   "gloss.barPath.title": "Trajectoire de la barre",
   "gloss.barPath.body":
     "La ligne que suit la barre à chaque répétition, vue de profil. Au squat, au soulevé de terre et au développé militaire, elle fonctionne le mieux en montant et descendant presque droit au-dessus du milieu du pied.\nAprès la série, la relecture montre la répétition qui vaut le coup d'œil : la ligne bleue est la barre, la ligne pointillée monte droit depuis son point de départ. Si la barre a dévié vers l'avant ou l'arrière sur un quart de vos répétitions ou plus, vous recevez un conseil. C'est une lecture approximative avec une seule caméra (vos épaules remplacent la barre au squat, vos mains pour les autres exercices), elle ne dit donc rien sauf si c'est net.",
@@ -420,6 +438,12 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "gloss.standingProgram.title": "Standing plan",
+  "gloss.standingProgram.body":
+    "How most of your days are planned: Adaptive, or a classic program with its own progression rules (Classic 5×5, Training max waves, and the rest).\nYou pick it once in Programs. A saved routine or Official Plan day can replace today without leaving that plan — that session does not count as a program day, so the next day stays next.",
+  "gloss.workoutTemplate.title": "Workout template",
+  "gloss.workoutTemplate.body":
+    "A list of exercises and set counts you save to your routines. Official Plans and the routine library are templates: your own progression fills in the weights.\nThey are not the same as a standing program with built-in rules. Use a template any day from Today; your standing program keeps its place.",
   "gloss.barPath.title": "Stangenweg",
   "gloss.barPath.body":
     "Die Linie, die die Stange bei jeder Wiederholung nimmt, von der Seite gesehen. Bei Kniebeugen, Kreuzheben und Schulterdrücken läuft sie am besten fast gerade auf und ab über der Fußmitte.\nNach dem Satz zeigt die Wiedergabe die Wiederholung, die sich lohnt: Die blaue Linie ist die Stange, die gestrichelte geht gerade nach oben von dort, wo sie startete. Ist die Stange bei einem Viertel deiner Wiederholungen oder mehr nach vorn oder hinten abgewichen, bekommst du einen Tipp. Es ist eine grobe Messung mit einer Kamera (bei Kniebeugen stehen deine Schultern für die Stange, bei den anderen Übungen deine Hände), deshalb sagt sie nur etwas, wenn es eindeutig ist.",
@@ -558,6 +582,12 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "gloss.standingProgram.title": "Standing plan",
+  "gloss.standingProgram.body":
+    "How most of your days are planned: Adaptive, or a classic program with its own progression rules (Classic 5×5, Training max waves, and the rest).\nYou pick it once in Programs. A saved routine or Official Plan day can replace today without leaving that plan — that session does not count as a program day, so the next day stays next.",
+  "gloss.workoutTemplate.title": "Workout template",
+  "gloss.workoutTemplate.body":
+    "A list of exercises and set counts you save to your routines. Official Plans and the routine library are templates: your own progression fills in the weights.\nThey are not the same as a standing program with built-in rules. Use a template any day from Today; your standing program keeps its place.",
   "gloss.barPath.title": "Traiettoria del bilanciere",
   "gloss.barPath.body":
     "La linea che segue il bilanciere a ogni ripetizione, vista di lato. In squat, stacco e lento avanti funziona meglio se sale e scende quasi dritta sopra il centro del piede.\nDopo la serie, il replay mostra la ripetizione da guardare: la linea blu è il bilanciere, quella tratteggiata sale dritta da dove è partito. Se il bilanciere si è spostato in avanti o indietro in un quarto delle ripetizioni o più, ricevi un consiglio. È una lettura approssimativa da una sola fotocamera (nello squat le spalle fanno da bilanciere, negli altri esercizi le mani), quindi resta in silenzio se non è chiaro.",
@@ -696,6 +726,12 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "gloss.standingProgram.title": "Standing plan",
+  "gloss.standingProgram.body":
+    "How most of your days are planned: Adaptive, or a classic program with its own progression rules (Classic 5×5, Training max waves, and the rest).\nYou pick it once in Programs. A saved routine or Official Plan day can replace today without leaving that plan — that session does not count as a program day, so the next day stays next.",
+  "gloss.workoutTemplate.title": "Workout template",
+  "gloss.workoutTemplate.body":
+    "A list of exercises and set counts you save to your routines. Official Plans and the routine library are templates: your own progression fills in the weights.\nThey are not the same as a standing program with built-in rules. Use a template any day from Today; your standing program keeps its place.",
   "gloss.barPath.title": "バーの軌道",
   "gloss.barPath.body":
     "横から見た、各レップでバーが通るライン。スクワット、デッドリフト、ショルダープレスでは、足の中央の真上をほぼまっすぐ上下するのが理想です。\nセット後のリプレイでは、見ておきたいレップを再生します。青い線がバー、点線はスタート位置からの真上のラインです。レップの4分の1以上でバーが前か後ろにずれていれば、ひとこと助言します。カメラ1台での大まかな読み取りなので（スクワットでは肩、ほかの種目では手をバーとみなします）、はっきりしないときは何も言いません。",
@@ -834,6 +870,12 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "gloss.standingProgram.title": "Standing plan",
+  "gloss.standingProgram.body":
+    "How most of your days are planned: Adaptive, or a classic program with its own progression rules (Classic 5×5, Training max waves, and the rest).\nYou pick it once in Programs. A saved routine or Official Plan day can replace today without leaving that plan — that session does not count as a program day, so the next day stays next.",
+  "gloss.workoutTemplate.title": "Workout template",
+  "gloss.workoutTemplate.body":
+    "A list of exercises and set counts you save to your routines. Official Plans and the routine library are templates: your own progression fills in the weights.\nThey are not the same as a standing program with built-in rules. Use a template any day from Today; your standing program keeps its place.",
   "gloss.barPath.title": "Trajetória da barra",
   "gloss.barPath.body":
     "A linha que a barra faz em cada rep, vista de lado. No agachamento, no levantamento terra e no desenvolvimento, o ideal é ela subir e descer quase reta sobre o meio do pé.\nDepois da série, o replay mostra a rep que vale a pena ver: a linha azul é a barra, e a tracejada sobe reta de onde ela começou. Se a barra foi para a frente ou para trás em um quarto das suas reps ou mais, você recebe uma dica. É uma leitura aproximada de uma câmera só (seus ombros fazem o papel da barra no agachamento, e suas mãos nos outros exercícios), então ela só fala quando está claro.",
@@ -972,6 +1014,12 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "gloss.standingProgram.title": "Standing plan",
+  "gloss.standingProgram.body":
+    "How most of your days are planned: Adaptive, or a classic program with its own progression rules (Classic 5×5, Training max waves, and the rest).\nYou pick it once in Programs. A saved routine or Official Plan day can replace today without leaving that plan — that session does not count as a program day, so the next day stays next.",
+  "gloss.workoutTemplate.title": "Workout template",
+  "gloss.workoutTemplate.body":
+    "A list of exercises and set counts you save to your routines. Official Plans and the routine library are templates: your own progression fills in the weights.\nThey are not the same as a standing program with built-in rules. Use a template any day from Today; your standing program keeps its place.",
   "gloss.barPath.title": "바 경로",
   "gloss.barPath.body":
     "옆에서 본, 반복마다 바가 움직이는 선이에요. 스쿼트, 데드리프트, 오버헤드 프레스에서는 발 중앙 위로 거의 수직으로 오르내릴 때 가장 좋아요.\n세트가 끝나면 다시 볼 만한 반복을 재생해요. 파란 선이 바이고, 점선은 시작 지점에서 수직으로 올린 선이에요. 반복의 4분의 1 이상에서 바가 앞이나 뒤로 흐르면 팁을 하나 알려 드려요. 카메라 한 대로 대략 읽는 것이라(스쿼트에서는 어깨, 다른 리프트에서는 손을 바 대신 봐요) 확실할 때만 알려 드려요.",
@@ -1109,6 +1157,12 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "gloss.standingProgram.title": "Standing plan",
+  "gloss.standingProgram.body":
+    "How most of your days are planned: Adaptive, or a classic program with its own progression rules (Classic 5×5, Training max waves, and the rest).\nYou pick it once in Programs. A saved routine or Official Plan day can replace today without leaving that plan — that session does not count as a program day, so the next day stays next.",
+  "gloss.workoutTemplate.title": "Workout template",
+  "gloss.workoutTemplate.body":
+    "A list of exercises and set counts you save to your routines. Official Plans and the routine library are templates: your own progression fills in the weights.\nThey are not the same as a standing program with built-in rules. Use a template any day from Today; your standing program keeps its place.",
   "gloss.barPath.title": "Bar yolu",
   "gloss.barPath.body":
     "Barın her tekrarda izlediği çizgi, yandan bakınca. Squat, deadlift ve overhead press'te en iyisi, ayağının ortası üzerinde aşağı yukarı dümdüz inip çıkmasıdır.\nSetten sonra tekrar oynatma, görülmeye değer tekrarı gösterir: mavi çizgi bar, kesikli çizgi ise başladığı yerden dümdüz yukarısıdır. Bar tekrarlarının dörtte birinde ya da daha fazlasında öne veya arkaya kaydıysa bir ipucu alırsın. Tek kameradan kaba bir okuma (squat'ta omuzların, diğer hareketlerde ellerin barın yerine geçer), bu yüzden net olmadıkça sessiz kalır.",
@@ -1246,6 +1300,12 @@ export const tr: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "gloss.standingProgram.title": "Standing plan",
+  "gloss.standingProgram.body":
+    "How most of your days are planned: Adaptive, or a classic program with its own progression rules (Classic 5×5, Training max waves, and the rest).\nYou pick it once in Programs. A saved routine or Official Plan day can replace today without leaving that plan — that session does not count as a program day, so the next day stays next.",
+  "gloss.workoutTemplate.title": "Workout template",
+  "gloss.workoutTemplate.body":
+    "A list of exercises and set counts you save to your routines. Official Plans and the routine library are templates: your own progression fills in the weights.\nThey are not the same as a standing program with built-in rules. Use a template any day from Today; your standing program keeps its place.",
   "gloss.barPath.title": "Tor sztangi",
   "gloss.barPath.body":
     "Linia, którą sztanga pokonuje w każdym powtórzeniu, widziana z boku. W przysiadach, martwym ciągu i wyciskaniu nad głowę najlepiej, gdy idzie mniej więcej pionowo w górę i w dół nad środkiem stopy.\nPo serii powtórka pokazuje powtórzenie, które warto zobaczyć: niebieska linia to sztanga, a przerywana to pion od miejsca startu. Jeśli sztanga uciekła do przodu lub do tyłu w co najmniej jednej czwartej powtórzeń, dostaniesz jedną wskazówkę. To przybliżony odczyt z jednej kamery (w przysiadzie sztangę zastępują barki, w innych ćwiczeniach dłonie), więc odzywa się tylko, gdy wszystko jest jasne.",

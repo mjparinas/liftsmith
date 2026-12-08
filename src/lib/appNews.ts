@@ -51,6 +51,16 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.67.0",
+    day: "2026-12-17",
+    headline: "Find Official Plans by days, kind and tags — and keep a standing program while you do a one-off day",
+    changes: [
+      { id: "planFilters", kind: "new", icon: "search", route: "plans" },
+      { id: "programVsRoutine", kind: "better", icon: "layers", route: "today" },
+      { id: "libraryLevel", kind: "better", icon: "search", route: "library" },
+    ],
+  },
+  {
     version: "0.66.0",
     day: "2026-12-16",
     headline: "Quiet moments that say more: ordinary finishes, rest days, Forged, and clearer Plans",

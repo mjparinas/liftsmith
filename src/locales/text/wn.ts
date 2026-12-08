@@ -4,6 +4,15 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.libraryLevel.title": "Level filters in the routine library",
+  "wn.c.libraryLevel.body":
+    "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
+  "wn.c.planFilters.title": "Filter Official Plans your way",
+  "wn.c.planFilters.body":
+    "Browse plans by workout or multi-week program, days a week and tags — glutes, chest, arms and more — on top of goal, level and Fits my gym. A card points you to standing programs when you want built-in progression.",
+  "wn.c.programVsRoutine.title": "Standing plan vs a workout for today",
+  "wn.c.programVsRoutine.body":
+    "On a classic program, Today now offers Do a different workout today — pick a saved routine or arms blast without advancing that program. Official Plans and the library say Template, and Programs marks Built-in progression so the two stay distinct.",
   "wn.c.planTags.title": "Plans with descriptions and tags",
   "wn.c.planTags.body":
     "Browse plans now shows a short description and tags on every card. Filter by glutes, chest, arms and more under search — still ranked for you, with popular plans near the top.",
@@ -460,6 +469,15 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.libraryLevel.title": "Level filters in the routine library",
+  "wn.c.libraryLevel.body":
+    "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
+  "wn.c.planFilters.title": "Filter Official Plans your way",
+  "wn.c.planFilters.body":
+    "Browse plans by workout or multi-week program, days a week and tags — glutes, chest, arms and more — on top of goal, level and Fits my gym. A card points you to standing programs when you want built-in progression.",
+  "wn.c.programVsRoutine.title": "Plan fijo frente a un entrenamiento de hoy",
+  "wn.c.programVsRoutine.body":
+    "En un programa clásico, Hoy ofrece Haz otro entrenamiento hoy: elige una rutina guardada o un día de brazos sin avanzar ese programa. Los planes oficiales y la biblioteca dicen Plantilla, y Programas marca Progresión integrada para que no se confundan.",
   "wn.c.planTags.title": "Planes con descripción y etiquetas",
   "wn.c.planTags.body":
     "Ver planes muestra una descripción corta y etiquetas en cada tarjeta. Filtra por glúteos, pecho, brazos y más bajo la búsqueda — sigue ordenado para ti, con los planes populares cerca de arriba.",
@@ -926,6 +944,15 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.libraryLevel.title": "Level filters in the routine library",
+  "wn.c.libraryLevel.body":
+    "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
+  "wn.c.planFilters.title": "Filter Official Plans your way",
+  "wn.c.planFilters.body":
+    "Browse plans by workout or multi-week program, days a week and tags — glutes, chest, arms and more — on top of goal, level and Fits my gym. A card points you to standing programs when you want built-in progression.",
+  "wn.c.programVsRoutine.title": "Plan de base et séance du jour",
+  "wn.c.programVsRoutine.body":
+    "Sur un programme classique, Aujourd’hui propose Faire une autre séance — choisissez une routine enregistrée sans avancer ce programme. Les plans officiels et la bibliothèque disent Modèle, et Programmes marque Progression intégrée.",
   "wn.c.planTags.title": "Programmes avec descriptions et tags",
   "wn.c.planTags.body":
     "Parcourir les programmes montre une courte description et des tags sur chaque carte. Filtrez par fessiers, pectoraux, bras et plus sous la recherche — toujours classés pour vous, avec les plans populaires bien visibles.",
@@ -1396,6 +1423,15 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.libraryLevel.title": "Level filters in the routine library",
+  "wn.c.libraryLevel.body":
+    "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
+  "wn.c.planFilters.title": "Filter Official Plans your way",
+  "wn.c.planFilters.body":
+    "Browse plans by workout or multi-week program, days a week and tags — glutes, chest, arms and more — on top of goal, level and Fits my gym. A card points you to standing programs when you want built-in progression.",
+  "wn.c.programVsRoutine.title": "Dauerplan und Training nur für heute",
+  "wn.c.programVsRoutine.body":
+    "Bei einem klassischen Programm bietet Heute Jetzt etwas anderes trainieren — wähle eine gespeicherte Routine, ohne das Programm voranzuschieben. Offizielle Pläne und die Bibliothek sagen Vorlage, Programme markiert Eingebaute Progression.",
   "wn.c.planTags.title": "Pläne mit Beschreibung und Tags",
   "wn.c.planTags.body":
     "Pläne durchsuchen zeigt jetzt eine kurze Beschreibung und Tags auf jeder Karte. Filtere unter der Suche nach Gesäß, Brust, Armen und mehr — weiterhin für dich sortiert, mit beliebten Plänen oben.",
@@ -1860,6 +1896,15 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.libraryLevel.title": "Level filters in the routine library",
+  "wn.c.libraryLevel.body":
+    "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
+  "wn.c.planFilters.title": "Filter Official Plans your way",
+  "wn.c.planFilters.body":
+    "Browse plans by workout or multi-week program, days a week and tags — glutes, chest, arms and more — on top of goal, level and Fits my gym. A card points you to standing programs when you want built-in progression.",
+  "wn.c.programVsRoutine.title": "Piano fisso e allenamento solo per oggi",
+  "wn.c.programVsRoutine.body":
+    "Su un programma classico, Oggi offre Fai un altro allenamento oggi — scegli una routine salvata senza far avanzare quel programma. I piani ufficiali e la libreria dicono Modello, e Programmi marca Progressione integrata.",
   "wn.c.planTags.title": "Piani con descrizione e tag",
   "wn.c.planTags.body":
     "Sfoglia i piani mostra una breve descrizione e i tag su ogni scheda. Filtra per glutei, petto, braccia e altro sotto la ricerca — ancora ordinati per te, con i piani popolari in evidenza.",
@@ -2325,6 +2370,15 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.libraryLevel.title": "Level filters in the routine library",
+  "wn.c.libraryLevel.body":
+    "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
+  "wn.c.planFilters.title": "Filter Official Plans your way",
+  "wn.c.planFilters.body":
+    "Browse plans by workout or multi-week program, days a week and tags — glutes, chest, arms and more — on top of goal, level and Fits my gym. A card points you to standing programs when you want built-in progression.",
+  "wn.c.programVsRoutine.title": "常設プランと今日だけのワークアウト",
+  "wn.c.programVsRoutine.body":
+    "クラシックプログラム中でも、今日は別のワークアウトを選べます。保存したルーティンを使ってもプログラムの日は進みません。公式プランとライブラリは「テンプレート」、プログラムは「組み込みの進行」と表示します。",
   "wn.c.planTags.title": "説明とタグ付きのプラン",
   "wn.c.planTags.body":
     "プラン一覧の各カードに短い説明とタグが付きました。検索の下でお尻・胸・腕などで絞り込み。あなた向けの並びはそのまま、人気プランも上に出ます。",
@@ -2774,6 +2828,15 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.libraryLevel.title": "Level filters in the routine library",
+  "wn.c.libraryLevel.body":
+    "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
+  "wn.c.planFilters.title": "Filter Official Plans your way",
+  "wn.c.planFilters.body":
+    "Browse plans by workout or multi-week program, days a week and tags — glutes, chest, arms and more — on top of goal, level and Fits my gym. A card points you to standing programs when you want built-in progression.",
+  "wn.c.programVsRoutine.title": "Plano fixo vs treino só para hoje",
+  "wn.c.programVsRoutine.body":
+    "Num programa clássico, Hoje oferece Faz outro treino hoje — escolhe uma rotina guardada sem avançar esse programa. Os planos oficiais e a biblioteca dizem Modelo, e Programas marca Progressão integrada.",
   "wn.c.planTags.title": "Planos com descrição e etiquetas",
   "wn.c.planTags.body":
     "Ver planos mostra uma descrição curta e etiquetas em cada cartão. Filtre por glúteos, peito, braços e mais sob a pesquisa — ainda ordenados para si, com planos populares perto do topo.",
@@ -3233,6 +3296,15 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.libraryLevel.title": "Level filters in the routine library",
+  "wn.c.libraryLevel.body":
+    "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
+  "wn.c.planFilters.title": "Filter Official Plans your way",
+  "wn.c.planFilters.body":
+    "Browse plans by workout or multi-week program, days a week and tags — glutes, chest, arms and more — on top of goal, level and Fits my gym. A card points you to standing programs when you want built-in progression.",
+  "wn.c.programVsRoutine.title": "기본 플랜과 오늘만의 운동",
+  "wn.c.programVsRoutine.body":
+    "클래식 프로그램 중에도 오늘 다른 운동하기가 보여, 저장한 루틴을 써도 프로그램 날짜는 넘어가지 않습니다. 공식 플랜과 라이브러리는 템플릿, 프로그램은 내장 진행으로 표시합니다.",
   "wn.c.planTags.title": "설명과 태그가 있는 플랜",
   "wn.c.planTags.body":
     "플랜 둘러보기의 각 카드에 짧은 설명과 태그가 붙습니다. 검색 아래에서 둔근·가슴·팔 등으로 걸러 보세요. 맞춤 정렬은 그대로이고 인기 플랜도 위에 둡니다.",
@@ -3669,6 +3741,15 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.libraryLevel.title": "Level filters in the routine library",
+  "wn.c.libraryLevel.body":
+    "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
+  "wn.c.planFilters.title": "Filter Official Plans your way",
+  "wn.c.planFilters.body":
+    "Browse plans by workout or multi-week program, days a week and tags — glutes, chest, arms and more — on top of goal, level and Fits my gym. A card points you to standing programs when you want built-in progression.",
+  "wn.c.programVsRoutine.title": "Stały plan i trening tylko na dziś",
+  "wn.c.programVsRoutine.body":
+    "Przy klasycznym programie Dziś oferuje Zrób inny trening dziś — wybierz zapisaną rutynę bez przesuwania tego programu. Oficjalne plany i biblioteka mówią Szablon, a Programy oznaczają Wbudowaną progresję.",
   "wn.c.planTags.title": "Plany z opisem i tagami",
   "wn.c.planTags.body":
     "Przeglądaj plany pokazuje krótki opis i tagi na każdej karcie. Filtruj po pośladkach, klatce, rękach i więcej pod wyszukiwarką — nadal sortowane dla Ciebie, z popularnymi planami wysoko.",
@@ -4126,6 +4207,15 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.libraryLevel.title": "Level filters in the routine library",
+  "wn.c.libraryLevel.body":
+    "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
+  "wn.c.planFilters.title": "Filter Official Plans your way",
+  "wn.c.planFilters.body":
+    "Browse plans by workout or multi-week program, days a week and tags — glutes, chest, arms and more — on top of goal, level and Fits my gym. A card points you to standing programs when you want built-in progression.",
+  "wn.c.programVsRoutine.title": "Sabit plan ve sadece bugünlük antrenman",
+  "wn.c.programVsRoutine.body":
+    "Klasik bir programdayken Bugün, Bugün başka bir antrenman yap sunar — kaydedilmiş bir rutin seçsen de program günü ilerlemez. Resmi planlar ve kütüphane Şablon der; Programlar Yerleşik ilerleme işaretler.",
   "wn.c.planTags.title": "Açıklama ve etiketli planlar",
   "wn.c.planTags.body":
     "Planlara göz at her kartta kısa bir açıklama ve etiketler gösterir. Aramanın altında kalça, göğüs, kollar ve daha fazlasına göre filtrele — sana göre sıralama devam eder, popüler planlar da üstte kalır.",

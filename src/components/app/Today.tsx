@@ -205,7 +205,12 @@ export function Today() {
   // "Train again", or picking a plan (a routine, "Same as last time", a past workout), brings the plan back.
   const againAt = useApp((st) => st.againAt);
   const trainAgain = useApp((st) => st.trainAgain);
+  const routineId = useApp((st) => st.routineId);
   const gym = gyms.find((g) => g.id === profile.activeGymId) ?? gyms[0];
+  // Standing program from Settings › Program. A one-off routine clears preview.program but keeps planSource.
+  const standingProgramName =
+    profile.planSource?.kind === "program" ? programName(profile.planSource.id) : null;
+  const oneOffOnProgram = !!standingProgramName && !!routineId && !preview?.program;
   // Equipment reported broken or missing at this real gym: the plan leaves it out, and says so (gymExtrasApi.ts).
   const outAt = useOutOfOrder((st) => (gym?.placeId ? st.byPlace[gym.placeId] : undefined));
   const broken = [...new Set((outAt ?? []).map((x) => x.equipment))].filter((e) => gym?.equipment.includes(e));
@@ -386,6 +391,18 @@ export function Today() {
           >
             <Icon name="layers" size={15} className="text-accent" />
             {programName(preview.program.id)} · {preview.program.dayName}
+          </button>
+        )}
+        {oneOffOnProgram && (
+          <button
+            type="button"
+            onClick={() => go("programs")}
+            disabled={desktop}
+            data-testid="today-program-kept"
+            className="press inline-flex disabled:cursor-default items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5"
+          >
+            <Icon name="layers" size={15} className="text-accent" />
+            {t("td.programKept", { program: standingProgramName! })}
           </button>
         )}
         {preview && fixed && (
@@ -644,7 +661,9 @@ export function Today() {
                 <FitAroundCalendar />
               </div>
             )}
-            {!fixed && !resting && <PlanExtras />}
+            {/* Also on fixed programs: a one-off routine (arms blast, hotel day) replaces today and does not
+                advance the standing program (programs.md). Hiding this row made that path undiscoverable. */}
+            {!resting && <PlanExtras />}
             {oneLiftOffer && (
               <section
                 className="card-tint animate-rise mt-4 flex items-start gap-3 p-4"

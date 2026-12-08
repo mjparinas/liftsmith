@@ -52,6 +52,11 @@ describe("official plans catalogue", () => {
     }
   });
 
+  it("has no numbered filler: every plan has its own title", () => {
+    expect(new Set(OFFICIAL_PLANS.map((p) => p.title)).size).toBe(OFFICIAL_PLANS.length);
+    for (const p of OFFICIAL_PLANS) expect(p.title).not.toMatch(/variant/i);
+  });
+
   it("has unique ids", () => {
     expect(new Set(OFFICIAL_PLANS.map((p) => p.id)).size).toBe(OFFICIAL_PLANS.length);
   });
@@ -112,6 +117,44 @@ describe("rankOfficialPlans", () => {
       sort: "popular",
     });
     expect(hits.some((p) => p.id === "beginner-barbell-full")).toBe(true);
+  });
+
+  it("filters by kind, days a week and focus", () => {
+    const workouts = rankOfficialPlans({
+      q: "",
+      goal: null,
+      level: null,
+      kind: "workout",
+      have: null,
+      sort: "popular",
+      liked: [],
+    });
+    expect(workouts.length).toBeGreaterThan(0);
+    expect(workouts.every((p) => p.kind === "workout")).toBe(true);
+
+    const three = rankOfficialPlans({
+      q: "",
+      goal: null,
+      level: null,
+      days: 3,
+      have: null,
+      sort: "popular",
+      liked: [],
+    });
+    expect(three.length).toBeGreaterThan(0);
+    expect(three.every((p) => p.daysPerWeek === 3)).toBe(true);
+
+    const glutes = rankOfficialPlans({
+      q: "",
+      goal: null,
+      level: null,
+      focus: "glutes",
+      have: null,
+      sort: "popular",
+      liked: [],
+    });
+    expect(glutes.length).toBeGreaterThan(0);
+    expect(glutes.every((p) => p.focus.includes("glutes"))).toBe(true);
   });
 });
 

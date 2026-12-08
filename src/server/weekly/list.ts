@@ -227,7 +227,8 @@ export const WEEKLY: WeeklyEmail[] = [
   // (docs/decisions/stats-and-recovery-map.md "Forge Score").
   L("forge-score", "free", "stats", { fresh: "2026-12-04", shot: false }),
   // New, 2026-12-05: Official Plans library (~200 plans, likes, For you ranking) (docs/decisions/official-plans.md).
-  L("official-plans", "both", "plans", { fresh: "2026-12-05" }),
+  // Extended 2026-12-17: kind / days / focus filters + standing plan vs template clarity.
+  L("official-plans", "both", "plans", { fresh: "2026-12-17" }),
   // New, 2026-12-04: connect your own AI assistant, read-only (docs/decisions/ai-assistant.md). No picture: Connected
   // apps' AI assistants only shows the lifter's own connections. Never names the assistant (no other app's name).
   L("ai-assistant", "pro", "connections", { fresh: "2026-12-05", shot: false }),

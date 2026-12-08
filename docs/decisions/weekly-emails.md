@@ -974,3 +974,5 @@ Did you know? Team links now work when an athlete signs in after opening them, s
 **New, 2026-12-07.** "Forged: your year in lifting" (`forged`): flipbook year story from 26 December through mid-January, Today card for the first week, share cards, New Year challenge (4/8/12 by 31 January) and a 27 December recap email that opens Forged ([Forged](forged.md)), in every language, without a screenshot (`shot: false`) until weekly shots exist.
 
 **New, 2026-12-08.** "Quiet moments that still say what to do next" (`quiet-moments`): ordinary Done names the next ready muscle, rest days say Recovery is the work with the next training day, secrets stay off this list ([Delightful extras](delightful-extras.md) "Quiet moments pass"), in every language, without a screenshot (`shot: false`).
+
+**New, 2026-12-17.** "Two hundred plans, ranked for you" (`official-plans`) extends with filter chips (workout vs program, days a week, tags), Template wording, and a Did you know that standing programs keep built-in rules while Official Plans use your progression ([Official Plans](official-plans.md)); `fresh` moved so it goes next again. Screenshot unchanged.

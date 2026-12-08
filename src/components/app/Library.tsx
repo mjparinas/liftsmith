@@ -12,6 +12,8 @@ import { liveRead } from "@/lib/liveRead";
 import {
   browseLibrary,
   GOALS,
+  isFromLiftsmith,
+  LEVELS,
   libraryPageUrl,
   loadLibraryRoutine,
   noteSave,
@@ -20,6 +22,7 @@ import {
   REPORT_REASONS,
   searchPath,
   type Goal,
+  type Level,
   type LibraryRoutine,
   type LibraryView,
   type ReportReason,
@@ -61,6 +64,12 @@ export function factsLine(r: Pick<LibraryRoutine, "goal" | "level" | "minutes" |
   ].join(" · ");
 }
 
+function FromLiftsmithBadge() {
+  return (
+    <span className="rounded-full bg-accent/15 px-1.5 py-0.5 text-xs font-semibold leading-none text-accent">{t("rl.fromLiftsmithBadge")}</span>
+  );
+}
+
 function Stars({ r }: { r: Pick<LibraryRoutine, "rating" | "saves"> }) {
   const avg = r.rating.average;
   if (avg === null && !r.saves) return null;
@@ -79,9 +88,13 @@ function Stars({ r }: { r: Pick<LibraryRoutine, "rating" | "saves"> }) {
 }
 
 function RoutineCard({ r }: { r: LibraryRoutine }) {
+  const liftsmith = isFromLiftsmith(r);
   return (
     <button type="button" onClick={() => go("library", r.id)} className="press card w-full p-4 text-left" data-testid="library-routine">
-      <span className="block font-semibold break-words">{r.title}</span>
+      <span className="flex flex-wrap items-center gap-2">
+        <span className="font-semibold break-words">{r.title}</span>
+        {liftsmith && <FromLiftsmithBadge />}
+      </span>
       <span className="mt-0.5 block text-xs text-faint">{t("rl.by", { name: r.by || t("rl.aLifter") })}</span>
       <span className="mt-0.5 block text-xs text-faint">{factsLine(r)}</span>
       {r.about && <span className="mt-1 line-clamp-2 block text-sm text-muted">{r.about}</span>}
@@ -96,6 +109,8 @@ function LibraryBrowse() {
   const [text, setText] = useState("");
   const [q, setQ] = useState("");
   const [goal, setGoal] = useState<Goal | null>(null);
+  const [level, setLevel] = useState<Level | null>(null);
+  const [fromLiftsmith, setFromLiftsmith] = useState(false);
   const [fits, setFits] = useState(true);
   const [sort, setSort] = useState<Sort>("top");
   const [list, setList] = useState<LibraryRoutine[] | null>(null);
@@ -108,7 +123,7 @@ function LibraryBrowse() {
     return () => clearTimeout(id);
   }, [text]);
 
-  const search: Search = useMemo(() => ({ q, goal, have: fits && gym ? gym.equipment : null, sort }), [q, goal, fits, gym, sort]);
+  const search: Search = useMemo(() => ({ q, goal, level, have: fits && gym ? gym.equipment : null, sort }), [q, goal, level, fits, gym, sort]);
   const path = searchPath(search);
   const error = failed === path;
   useEffect(() => {
@@ -123,10 +138,11 @@ function LibraryBrowse() {
     };
   }, [search, path]);
 
-  const filtered = !!(q || goal || fits);
+  const shown = useMemo(() => (list && fromLiftsmith ? list.filter(isFromLiftsmith) : list), [list, fromLiftsmith]);
+  const filtered = !!(q || goal || level || fromLiftsmith || fits);
   return (
     <div className="pb-2">
-      <ScreenHeader back={back} kicker={t("rl.kicker")} title={t("rl.title")} />
+      <ScreenHeader back={back} kicker={t("rl.kicker")} title={t("rl.title")} info="workoutTemplate" />
       <p className="mt-1 text-sm text-muted">{t("rl.intro")}</p>
       <div className="desk-col mt-4">
         <label className="sr-only" htmlFor="library-search">
@@ -152,6 +168,21 @@ function LibraryBrowse() {
             </Chip>
           ))}
         </div>
+        <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label={t("rl.level")}>
+          <Chip active={!level} onClick={() => setLevel(null)}>
+            {t("rl.allLevels")}
+          </Chip>
+          {LEVELS.filter((l) => l !== "any").map((l) => (
+            <Chip key={l} active={level === l} onClick={() => setLevel(level === l ? null : l)}>
+              {t(`cpg.level.${l}`)}
+            </Chip>
+          ))}
+        </div>
+        <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label={t("rl.fromLiftsmithBadge")}>
+          <Chip active={fromLiftsmith} onClick={() => setFromLiftsmith(!fromLiftsmith)}>
+            {t("rl.fromLiftsmithBadge")}
+          </Chip>
+        </div>
         <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label={t("rl.sortBy")}>
           <Chip active={sort === "top"} onClick={() => setSort("top")}>
             {t("rl.sort.top")}
@@ -168,15 +199,15 @@ function LibraryBrowse() {
       </div>
       {!list && !error && <Skeleton className="mt-4 h-28" />}
       {error && !list && <EmptyState icon="offline" mascot="sleepy" title={t("rl.offline")} body={t("rl.offlineBody")} />}
-      {list?.length === 0 &&
+      {shown?.length === 0 &&
         (filtered ? (
           <EmptyState icon="search" title={t("rl.none")} body={t("rl.noneBody")} />
         ) : (
           <EmptyState icon="layers" title={t("rl.empty")} body={t("rl.emptyBody")} />
         ))}
-      {!!list?.length && (
+      {!!shown?.length && (
         <ul className="desk-cols mt-4 grid gap-3">
-          {list.map((r) => (
+          {shown.map((r) => (
             <li key={r.id}>
               <RoutineCard r={r} />
             </li>
@@ -233,9 +264,15 @@ function LibraryDetail({ id }: { id: string }) {
     if (me) void noteSave(r.id).catch(() => null);
   };
   const needs = r.equipment.filter((e): e is Equipment => e in EQUIPMENT_LABEL).map((e) => EQUIPMENT_LABEL[e]);
+  const liftsmith = isFromLiftsmith(r);
   const header = (
     <>
       <ScreenHeader back={libBack} kicker={t("rl.by", { name: r.by || t("rl.aLifter") })} title={r.title} />
+      {liftsmith && (
+        <p className="mt-2">
+          <FromLiftsmithBadge />
+        </p>
+      )}
       <section className="card mt-4 p-4">
         <p className="text-sm font-medium">{factsLine(r)}</p>
         <Stars r={r} />
