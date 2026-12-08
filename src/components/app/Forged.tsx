@@ -5,26 +5,25 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import { BRAND } from "@/lib/brand";
 import { forged, forgedYear, type Forged, type ForgedPersonaId } from "@/lib/forged";
+import { createForgedLink, forgedLinkError } from "@/lib/forgedLinks";
+import { toPublicPayload } from "@/lib/forgedPublic";
 import { date, num, t } from "@/lib/i18n";
+import { withInvite } from "@/lib/inviteLink";
 import { confetti, haptic, oops, sound } from "@/lib/juice";
 import { fmtTonnage } from "@/lib/moments";
 import type { Shareable } from "@/lib/shareCards";
+import { copyText } from "@/lib/shareLinks";
 import { useApp } from "@/lib/store";
+import { toast } from "@/lib/toast";
 import { fmtNum, fromKg } from "@/lib/units";
 import { useCountUp } from "@/lib/useCountUp";
 import { useNow } from "@/lib/useNow";
 import { GOALS, yearChallenge, type YearChallengeGoal } from "@/lib/yearChallenge";
 
 import { go } from "./router";
-import { createForgedLink, forgedLinkError } from "@/lib/forgedLinks";
-import { toPublicPayload } from "@/lib/forgedPublic";
-import { withInvite } from "@/lib/inviteLink";
-import { copyText } from "@/lib/shareLinks";
-import { toast } from "@/lib/toast";
-
-import { ShareSheet, loadPrefs } from "./ShareSheet";
-import { useShareInvite } from "./useShareInvite";
+import { loadPrefs, ShareSheet } from "./ShareSheet";
 import { Button, EmptyState } from "./ui";
+import { useShareInvite } from "./useShareInvite";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
 
@@ -112,10 +111,9 @@ function shareItems(f: Forged, unit: "kg" | "lb"): Shareable[] {
           ...(o.weights ? ([[t("recap.card.lifted"), fmtTonnage(f.volumeKg, unit)]] as [string, string][]) : []),
           [t("recap.card.prs"), num(f.prs.length)],
         ],
-        lines: [
-          t(`forged.persona.${f.persona}` as const),
-          o.weights && f.likeA ? t("forged.liftedLike", { thing: f.likeA }) : null,
-        ].filter((x): x is string => !!x),
+        lines: [t(`forged.persona.${f.persona}` as const), o.weights && f.likeA ? t("forged.liftedLike", { thing: f.likeA }) : null].filter(
+          (x): x is string => !!x,
+        ),
         footer: BRAND.name,
         name: o.name,
       }),
@@ -168,9 +166,11 @@ export function ForgedScreen({ arg }: { arg?: string }) {
   const hours = Math.round(f.seconds / 360) / 10;
   const unit = profile.unit;
 
-  const pages = f.eligible
-    ? (["cover", "showed", "lifted", "stronger", "persona", "share", "challenge"] as const)
-    : (["thin", "challenge"] as const);
+  const pages = useMemo(
+    () =>
+      f.eligible ? (["cover", "showed", "lifted", "stronger", "persona", "share", "challenge"] as const) : (["thin", "challenge"] as const),
+    [f.eligible],
+  );
 
   const goPage = (delta: number) => {
     haptic("select");
@@ -182,7 +182,7 @@ export function ForgedScreen({ arg }: { arg?: string }) {
       celebrated.current = true;
       haptic("celebrate");
       sound.badge();
-      confetti();
+      void confetti();
     }
   }, [page, pages]);
 
@@ -269,12 +269,7 @@ export function ForgedScreen({ arg }: { arg?: string }) {
 
         {pages[page] === "thin" && (
           <LogPage ribbonMonth={null} bestMonth={null}>
-            <EmptyState
-              icon="trophy"
-              mascot="curious"
-              title={t("forged.thinTitle")}
-              body={t("forged.thinBody")}
-            />
+            <EmptyState icon="trophy" mascot="curious" title={t("forged.thinTitle")} body={t("forged.thinBody")} />
           </LogPage>
         )}
 

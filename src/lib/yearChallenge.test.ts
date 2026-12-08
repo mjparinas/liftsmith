@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 
 import { makeSet } from "@/test/factories";
 
-import { yearChallenge, yearChallengeOpen, yearChallengeWindow, yearChallengesFinished } from "./yearChallenge";
 import type { AppEvent, SetEvent } from "./types";
+import { yearChallenge, yearChallengeOpen, yearChallengesFinished, yearChallengeWindow } from "./yearChallenge";
 
 const D = 86400_000;
 

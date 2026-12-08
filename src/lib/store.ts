@@ -20,8 +20,8 @@ import { planSlice, type PlanSlice } from "./store/plan";
 import { routinesSlice, type RoutinesSlice } from "./store/routines";
 import { ACTIVE_KEY, persistActive, uid, type Ctx } from "./store/shared";
 import { thirtySlice, type ThirtySlice } from "./store/thirty";
-import { yearChallengeSlice, type YearChallengeSlice } from "./store/yearChallenge";
 import { workoutSlice, type Active, type WorkoutSlice } from "./store/workout";
+import { yearChallengeSlice, type YearChallengeSlice } from "./store/yearChallenge";
 import { clearSearch } from "./systemSearch";
 import { lastWeighInKg } from "./tdee";
 import { minutesForToday } from "./training";
@@ -35,7 +35,8 @@ export { AUTO_END_MS, hrWindow, partNow, REST_PAUSE_SEC, stretching, swappedActi
 // Each area's state and actions live in its own slice under src/lib/store/ (workout, plan, injuries,
 // health, routines, history, thirty); this file puts them together and keeps loading, sync, backup and erase.
 
-export interface State extends WorkoutSlice, PlanSlice, InjuriesSlice, HealthSlice, RoutinesSlice, HistorySlice, ThirtySlice, YearChallengeSlice {
+export interface State
+  extends WorkoutSlice, PlanSlice, InjuriesSlice, HealthSlice, RoutinesSlice, HistorySlice, ThirtySlice, YearChallengeSlice {
   ready: boolean;
   events: AppEvent[];
   profile: Profile;

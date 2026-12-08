@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { parsePublicPayload, toPublicPayload } from "@/lib/forgedPublic";
 import { forged } from "@/lib/forged";
+import { parsePublicPayload, toPublicPayload } from "@/lib/forgedPublic";
 import { makeSet } from "@/test/factories";
 
 import { deleteAccount } from "./accounts";
@@ -12,8 +12,8 @@ import {
   forgedUrl,
   getForgedLink,
   LIMITS,
-  pageHtml,
   PAGE_CSP,
+  pageHtml,
   parseCreateRequest,
 } from "./forgedLinks";
 

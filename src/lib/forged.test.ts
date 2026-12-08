@@ -2,16 +2,9 @@ import { describe, expect, it } from "vitest";
 
 import { makeSet } from "@/test/factories";
 
-import {
-  FORGED_MIN_WORKOUTS,
-  forged,
-  forgedSeasonOpen,
-  forgedYear,
-} from "./forged";
+import { forged, FORGED_MIN_WORKOUTS, forgedSeasonOpen, forgedYear } from "./forged";
 import { suggestedPeriod } from "./recap";
 import type { SetEvent } from "./types";
-
-const D = 86400_000;
 
 function nightWorkout(year: number, month: number, day: number, id: string): SetEvent[] {
   const t = new Date(year, month, day, 22, 0).getTime();

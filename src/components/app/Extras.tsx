@@ -8,6 +8,7 @@ import { useEffect, useMemo, useState, type CSSProperties } from "react";
 
 import { canCheckIn, checkinText, sendCheckin } from "@/lib/buddy";
 import { exercise } from "@/lib/exercises";
+import { forged, forgedSeasonOpen, forgedYear } from "@/lib/forged";
 import { COSMETICS } from "@/lib/game";
 import { lastWorkout, repeatPlan } from "@/lib/ghost";
 import { date, t as tr } from "@/lib/i18n";
@@ -16,10 +17,8 @@ import { milestoneMoment, sessionMilestones } from "@/lib/liftMilestones";
 import { useLiveStandards } from "@/lib/liveStandards";
 import { anniversaryLook, doneMoments, fmtTonnage, todayMoments, type AnniversaryLook, type LiftSet, type Moment } from "@/lib/moments";
 import { phaseMoments } from "@/lib/phaseMoments";
-import { forged, forgedSeasonOpen, forgedYear } from "@/lib/forged";
 import { suggestedPeriod } from "@/lib/recap";
 import { nextSeasonal, seasonalChallenges } from "@/lib/seasonal";
-import { yearChallenge } from "@/lib/yearChallenge";
 import { anniversaryShare, forgeScoreShare } from "@/lib/shareCards";
 import { newlyUnlockedSkins } from "@/lib/skins";
 import { social, socialError, useSocial } from "@/lib/social";
@@ -32,6 +31,7 @@ import { newlyUnlocked, unlockContext } from "@/lib/themes";
 import { MUSCLE_LABEL, type Muscle } from "@/lib/types";
 import { fmtNum, fromKg } from "@/lib/units";
 import { useNow } from "@/lib/useNow";
+import { yearChallenge } from "@/lib/yearChallenge";
 import type { MessageKey } from "@/locales/en";
 
 import { SECTION_LABEL } from "../titles";
@@ -200,18 +200,14 @@ export function TodayMoments() {
   const seasonal = seasonalChallenges(events, now);
   const y = forgedYear(now);
   const forgedKey = `forged-${y}`;
-  const showForged =
-    forgedSeasonOpen(now) &&
-    !seen.includes(forgedKey) &&
-    forged(events, y, now).workouts >= 1;
+  const showForged = forgedSeasonOpen(now) && !seen.includes(forgedKey) && forged(events, y, now).workouts >= 1;
   const ych = yearChallenge(events, now);
   // Forged owns Today first; after dismiss/open, the New Year challenge card may show.
   const showYch = !!ych && !showForged && (ych.joined || !seen.includes(`ych-${ych.seasonYear}`));
   if (active) return null;
   const showAnniv = !!(anniv && !seen.includes(annivKey));
   // Cards only: no non-card teaser here (SeasonalTeaser sits with the extras).
-  if (!showAnniv && !showForged && !showYch && !moments.length && !fresh.length && !freshSkins.length && !seasonal.length)
-    return null;
+  if (!showAnniv && !showForged && !showYch && !moments.length && !fresh.length && !freshSkins.length && !seasonal.length) return null;
   const dismiss = (id: string) => setProfile({ delight: { ...profile.delight, seenMoments: [...seen.slice(-40), `${id}:${day}`] } });
   return (
     <div className="mt-4 space-y-3">
@@ -240,8 +236,7 @@ export function TodayMoments() {
           data-testid="ych-today"
           onClick={() => {
             haptic("tick");
-            if (!ych.joined)
-              setProfile({ delight: { ...profile.delight, seenMoments: [...seen.slice(-40), `ych-${ych.seasonYear}`] } });
+            if (!ych.joined) setProfile({ delight: { ...profile.delight, seenMoments: [...seen.slice(-40), `ych-${ych.seasonYear}`] } });
             go("forged", String(forgedYear(now)));
           }}
           className="press card-tint flex w-full items-center gap-3 p-4 text-left"
@@ -573,15 +568,13 @@ export function RecapAndPhotos() {
       <div className="grid grid-cols-2 gap-3">
         <button
           type="button"
-          onClick={() =>
-            yearStory
-              ? go("forged", String(new Date(p.start).getFullYear()))
-              : go("recap", `m${p.start}`)
-          }
+          onClick={() => (yearStory ? go("forged", String(new Date(p.start).getFullYear())) : go("recap", `m${p.start}`))}
           className="press card p-4 text-left"
         >
           <Badge icon={yearStory ? "trophy" : "calendar"} tint="var(--color-violet)" />
-          <span className="mt-2 block font-semibold">{yearStory ? tr("forged.summary", { year: new Date(p.start).getFullYear() }) : tr("x.month")}</span>
+          <span className="mt-2 block font-semibold">
+            {yearStory ? tr("forged.summary", { year: new Date(p.start).getFullYear() }) : tr("x.month")}
+          </span>
           <span className="block text-xs text-muted">{yearStory ? tr("forged.cardBody") : tr("x.highlights")}</span>
         </button>
         <button type="button" onClick={() => go("photos")} className="press card p-4 text-left">

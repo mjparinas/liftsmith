@@ -9,7 +9,7 @@ export interface YearChallengeSlice {
 }
 
 export function yearChallengeSlice(c: Ctx): YearChallengeSlice {
-  const { get, commit } = c;
+  const { commit } = c;
   return {
     joinYearChallenge(goal) {
       if (!(GOALS as readonly number[]).includes(goal)) return false;

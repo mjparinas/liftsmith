@@ -280,8 +280,8 @@ describe("recaps, bests and the first workout (email)", () => {
     );
     expect(email?.title).toBe("Forged 2026 is ready");
     expect(email?.route).toBe("forged/2026");
-    const push = plan(input({ lastYear, lastWorkoutAt: dec27 - DAY }), dec27, addDays(dec27, 1, TZ), "push").find(
-      (x) => x.key.includes(":forged"),
+    const push = plan(input({ lastYear, lastWorkoutAt: dec27 - DAY }), dec27, addDays(dec27, 1, TZ), "push").find((x) =>
+      x.key.includes(":forged"),
     );
     expect(push?.route).toBe("forged/2026");
     const thin = plan(

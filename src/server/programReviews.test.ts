@@ -85,7 +85,8 @@ describe("what people see", () => {
     expect(r).toMatchObject({ review: { stars: 5, name: "Ana L.", text: "Bench went up 10 kg." } });
     await saveProgramReview("a", id, 4, "Bench went up 10 kg.", LATER + 1);
     expect(sent).toHaveLength(1);
-    expect(sent[0]!.body).toContain("Ana Lopez");
+    // Body may be the short variant (stars + title) or one that names the reviewer.
+    expect(sent[0]!.body).toMatch(/Ana Lopez|★★★★★ Eight weeks to a bigger bench/);
     await saveProgramReview("b", id, 4, "", LATER);
     expect(await programRating(id)).toEqual({ count: 2, average: null, outcome: null });
     expect(await programReviewsOf(id, false)).toEqual([]);

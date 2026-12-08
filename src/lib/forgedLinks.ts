@@ -2,8 +2,8 @@
 
 // Opt-in public Forged flipbook links (server: src/server/forgedLinks.ts; docs/decisions/forged.md).
 import { api, AuthError, readAccount } from "./auth";
-import { currentLang, t } from "./i18n";
 import type { ForgedPublicPayload } from "./forgedPublic";
+import { currentLang, t } from "./i18n";
 
 export interface ForgedLink {
   id: string;

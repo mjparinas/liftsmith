@@ -1,6 +1,6 @@
 // Opt-in public Forged year flipbook (docs/decisions/forged.md). Plain HTML, CSS-only pages, no scripts.
-import { isMsgLang, type MsgLang } from "@/lib/messageText";
 import { parsePublicPayload, type ForgedPublicPayload } from "@/lib/forgedPublic";
+import { isMsgLang, type MsgLang } from "@/lib/messageText";
 import { SHARE_PAGE_CSP } from "@/lib/securityHeaders";
 import { APP_PATH, SITE_URL } from "@/lib/site";
 import { localPath } from "@/lib/siteLang";
@@ -9,8 +9,8 @@ import * as forgedText from "@/locales/text/forged";
 import * as link from "@/locales/text/link";
 
 import { query, rateLimit, run } from "./db";
-import { esc, framePage, GONE_MASCOT, say as sayPub } from "./siteFrame";
 import { isId, newId } from "./shareLinks";
+import { esc, framePage, GONE_MASCOT, say as sayPub } from "./siteFrame";
 
 export { isId };
 
@@ -47,9 +47,7 @@ const FORGED_CATALOG: Record<MsgLang, Partial<Record<ForgedKey, unknown>>> = {
   tr: forgedText.tr,
 };
 const sayForged = (lang: MsgLang, key: ForgedKey, vars: Record<string, string | number> = {}) =>
-  String(FORGED_CATALOG[lang][key] ?? forgedText.en[key]).replace(/\{(\w+)\}/g, (all, k: string) =>
-    k in vars ? String(vars[k]) : all,
-  );
+  String(FORGED_CATALOG[lang][key] ?? forgedText.en[key]).replace(/\{(\w+)\}/g, (all, k: string) => (k in vars ? String(vars[k]) : all));
 
 type LinkKey = keyof typeof link.en;
 const LINK_CATALOG: Record<MsgLang, Partial<Record<LinkKey, unknown>>> = {
@@ -71,9 +69,7 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 
 export function idFrom(req: Request): string {
   const u = new URL(req.url);
-  const found = [...u.searchParams.getAll("id"), /\/forged\/([^/]+)/.exec(u.pathname)?.[1] ?? ""].map((x) =>
-    x.replace(/\/+$/, ""),
-  );
+  const found = [...u.searchParams.getAll("id"), /\/forged\/([^/]+)/.exec(u.pathname)?.[1] ?? ""].map((x) => x.replace(/\/+$/, ""));
   return found.find(isId) ?? "";
 }
 
@@ -170,9 +166,7 @@ export async function getForgedLink(id: string): Promise<ForgedLinkRow | null> {
 }
 
 export async function listForgedLinks(accountId: string): Promise<ForgedLinkRow[]> {
-  const rows = await query<DbRow>(`SELECT ${COLS} FROM forged_links WHERE account_id = ? ORDER BY created_at DESC`, [
-    accountId,
-  ]);
+  const rows = await query<DbRow>(`SELECT ${COLS} FROM forged_links WHERE account_id = ? ORDER BY created_at DESC`, [accountId]);
   return rows.map(toRow).filter((x): x is ForgedLinkRow => x !== null);
 }
 
@@ -183,11 +177,7 @@ export async function deleteForgedLink(accountId: string, id: string): Promise<b
 function ribbon(active: number | null, best: number | null): string {
   return MONTHS.map((m, i) => {
     const bg =
-      best === i
-        ? "var(--ember)"
-        : active !== null && i <= active
-          ? "color-mix(in srgb, var(--accent) 55%, transparent)"
-          : "var(--raised)";
+      best === i ? "var(--ember)" : active !== null && i <= active ? "color-mix(in srgb, var(--accent) 55%, transparent)" : "var(--raised)";
     return `<span class="ribbon-seg" style="background:${bg}" title="${esc(m)}"></span>`;
   }).join("");
 }
@@ -201,13 +191,7 @@ function monthGrid(payload: ForgedPublicPayload): string {
     .join("");
 }
 
-function pageShell(
-  index: number,
-  total: number,
-  ribbonMonth: number | null,
-  payload: ForgedPublicPayload,
-  inner: string,
-): string {
+function pageShell(index: number, total: number, ribbonMonth: number | null, payload: ForgedPublicPayload, inner: string): string {
   return `<section class="forge-page" id="forge-page-${index}" aria-label="${esc(String(index + 1))}">
 <div class="ribbon" aria-hidden="true">${ribbon(ribbonMonth, payload.bestMonth)}</div>
 <div class="forge-page-body">${inner}</div>
@@ -313,9 +297,10 @@ ${improved ? `<div class="gains"><p class="forge-small muted">${esc(sayForged(la
     ),
   );
 
-  const inputs = Array.from({ length: total }, (_, i) => `<input type="radio" name="forge-pg" id="forge-pg-${i}" class="forge-pg"${i === 0 ? " checked" : ""}>`).join(
-    "",
-  );
+  const inputs = Array.from(
+    { length: total },
+    (_, i) => `<input type="radio" name="forge-pg" id="forge-pg-${i}" class="forge-pg"${i === 0 ? " checked" : ""}>`,
+  ).join("");
 
   return `<div class="forge-book">${inputs}<div class="forge-deck">${pages.join("")}</div></div>`;
 }

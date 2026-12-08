@@ -29,9 +29,7 @@ export function yearChallengeOpen(now: number): boolean {
 }
 
 export function latestYearChallengeJoin(events: readonly AppEvent[], seasonYear: number): YearChallengeJoinEvent | null {
-  const joins = dedupe(events).filter(
-    (e): e is YearChallengeJoinEvent => e.type === "yearChallengeJoin" && e.seasonYear === seasonYear,
-  );
+  const joins = dedupe(events).filter((e): e is YearChallengeJoinEvent => e.type === "yearChallengeJoin" && e.seasonYear === seasonYear);
   if (!joins.length) return null;
   return joins.reduce((a, b) => (b.at >= a.at ? b : a));
 }
@@ -44,7 +42,9 @@ function progressWorkouts(events: readonly AppEvent[], start: number, end: numbe
 /** Distinct season years where the lifter joined and met their chosen goal (achievements). */
 export function yearChallengesFinished(events: readonly AppEvent[]): number {
   const seasons = new Set(
-    dedupe(events).filter((e): e is YearChallengeJoinEvent => e.type === "yearChallengeJoin").map((j) => j.seasonYear),
+    dedupe(events)
+      .filter((e): e is YearChallengeJoinEvent => e.type === "yearChallengeJoin")
+      .map((j) => j.seasonYear),
   );
   let done = 0;
   for (const seasonYear of seasons) {

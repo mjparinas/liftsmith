@@ -4,10 +4,10 @@ import { weekOf, type Stats } from "./derive";
 import { EXERCISE_BY_ID } from "./exercises";
 import { num, t, translated } from "./i18n";
 import { monthsFinished } from "./monthly";
-import { yearChallengesFinished } from "./yearChallenge";
 import { gradedSet, TIMED } from "./progression";
 import { MUSCLES, type AppEvent, type Muscle, type Profile, type SessionStartEvent, type SetEvent } from "./types";
 import { fromKg } from "./units";
+import { yearChallengesFinished } from "./yearChallenge";
 
 // Achievements: tiered badges with progress toward the next tier, plus secret ones whose name and goal
 // stay hidden until earned. Everything is derived from the event log (never stored), so every device

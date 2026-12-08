@@ -19,14 +19,7 @@ export type ForgedPublicPayload = {
   name: string | null;
 };
 
-const PERSONAS = new Set<ForgedPersonaId>([
-  "consistency",
-  "volume",
-  "prHunter",
-  "comeback",
-  "nightOwl",
-  "allRounder",
-]);
+const PERSONAS = new Set<ForgedPersonaId>(["consistency", "volume", "prHunter", "comeback", "nightOwl", "allRounder"]);
 
 const clean = (s: unknown, max: number) =>
   typeof s === "string"
@@ -78,8 +71,7 @@ export function parsePublicPayload(body: unknown): ForgedPublicPayload | { error
   if (!Array.isArray(months) || months.length !== 12) return { error: "Bad request." };
   const workoutsByMonth = months.map((m) => Math.round(num(m, 0, 500)));
   const bestRaw = b.bestMonth;
-  const bestMonth =
-    bestRaw === null || bestRaw === undefined ? null : Math.min(11, Math.max(0, Math.round(num(bestRaw, 0, 11))));
+  const bestMonth = bestRaw === null || bestRaw === undefined ? null : Math.min(11, Math.max(0, Math.round(num(bestRaw, 0, 11))));
   const improvedIn = Array.isArray(b.improved) ? b.improved.slice(0, 5) : [];
   const improved: ForgedPublicPayload["improved"] = [];
   for (const row of improvedIn) {
