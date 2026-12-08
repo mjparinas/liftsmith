@@ -1,6 +1,6 @@
 {
   "name": "liftsmith",
-  "version": "0.63.1",
+  "version": "0.63.2",
   "private": true,
   "scripts": {
     "predev": "node scripts/mediapipe.mjs && node scripts/leaflet.mjs && node scripts/piper.mjs",
@@ -80,7 +80,7 @@
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
-    "fake-indexeddb": "^6.2.8",
+    "fake-indexeddb": "^6.2.9",
     "fast-check": "^4.11.0",
     "jsdom": "^31.0.1",
     "playwright": "^1.65.2",

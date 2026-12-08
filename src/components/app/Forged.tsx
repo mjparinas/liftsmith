@@ -33,15 +33,7 @@ function parseYear(arg: string | undefined, now: number): number {
   return forgedYear(now);
 }
 
-function MonthRibbon({
-  year,
-  byMonth,
-  best,
-}: {
-  year: number;
-  byMonth: readonly number[] | null;
-  best: number | null;
-}) {
+function MonthRibbon({ year, byMonth, best }: { year: number; byMonth: readonly number[] | null; best: number | null }) {
   return (
     <div role="img" aria-label={t("forged.monthRibbon")}>
       <div className="mb-1 flex justify-between text-[0.65rem] font-semibold uppercase tracking-wider text-faint">
@@ -209,6 +201,11 @@ export function ForgedScreen({ arg }: { arg?: string }) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      // Don't steal Space/arrows from buttons, radios or fields on share/challenge.
+      const el = e.target;
+      if (el instanceof HTMLElement && el.closest("button, a, input, textarea, select, [role='radio'], [contenteditable='true']")) {
+        if (e.key !== "Escape") return;
+      }
       if (e.key === "ArrowRight" || e.key === " ") {
         e.preventDefault();
         goPage(1);
@@ -224,14 +221,19 @@ export function ForgedScreen({ arg }: { arg?: string }) {
   });
 
   const touchX = useRef<number | null>(null);
+  const touchOnControl = useRef(false);
   const onTouchStart = (e: React.TouchEvent) => {
     touchX.current = e.changedTouches[0]?.clientX ?? null;
+    const start = e.target;
+    touchOnControl.current = start instanceof Element && !!start.closest("button, a, input, textarea, select, [role='radio']");
   };
   const onTouchEnd = (e: React.TouchEvent) => {
     const x0 = touchX.current;
     const x1 = e.changedTouches[0]?.clientX;
+    const fromControl = touchOnControl.current;
     touchX.current = null;
-    if (x0 == null || x1 == null) return;
+    touchOnControl.current = false;
+    if (fromControl || x0 == null || x1 == null) return;
     const dx = x1 - x0;
     if (Math.abs(dx) < 48) return;
     goPage(dx < 0 ? 1 : -1);
@@ -243,7 +245,9 @@ export function ForgedScreen({ arg }: { arg?: string }) {
   /** Same Jan–Dec activity ribbon on every rich page — not a page scrubber. */
   const yearRibbon = f.workoutsByMonth;
   const pageProps = { year: f.year, byMonth: yearRibbon as readonly number[], bestMonth: f.bestMonth };
-
+  // Share and challenge own the taps; side hit-zones would steal the buttons underneath.
+  const pageId = pages[page];
+  const edgeTurns = pageId !== "share" && pageId !== "challenge";
   return (
     <div className="pb-2" data-testid="forged">
       <div className="flex items-center justify-between gap-2">
@@ -259,18 +263,22 @@ export function ForgedScreen({ arg }: { arg?: string }) {
       </div>
 
       <div className="relative mt-3" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-        <button
-          type="button"
-          className="absolute inset-y-0 left-0 z-10 w-1/3 cursor-w-resize opacity-0"
-          aria-label={t("forged.prev")}
-          onClick={() => goPage(-1)}
-        />
-        <button
-          type="button"
-          className="absolute inset-y-0 right-0 z-10 w-1/3 cursor-e-resize opacity-0"
-          aria-label={t("forged.next")}
-          onClick={() => goPage(1)}
-        />
+        {edgeTurns && (
+          <>
+            <button
+              type="button"
+              className="absolute inset-y-0 left-0 z-10 w-1/3 cursor-w-resize opacity-0"
+              aria-label={t("forged.prev")}
+              onClick={() => goPage(-1)}
+            />
+            <button
+              type="button"
+              className="absolute inset-y-0 right-0 z-10 w-1/3 cursor-e-resize opacity-0"
+              aria-label={t("forged.next")}
+              onClick={() => goPage(1)}
+            />
+          </>
+        )}
 
         {pages[page] === "cover" && (
           <LogPage tint="var(--color-accent)" {...pageProps}>
@@ -291,7 +299,7 @@ export function ForgedScreen({ arg }: { arg?: string }) {
 
         {pages[page] === "showed" && (
           <LogPage tint="var(--color-cyan)" {...pageProps}>
-            <h2 className="text-xl font-bold">{t("forged.showedUp", { year: yearLabel })}</h2>
+            <h2 className="text-xl font-bold">{t("forged.showedUp", { year: yearLabel })}</h2>{" "}
             <div className="mt-6">
               <BigNum value={f.workouts} label={t("forged.workouts")} />
             </div>
@@ -379,7 +387,7 @@ export function ForgedScreen({ arg }: { arg?: string }) {
 
         {pages[page] === "share" && (
           <LogPage tint="var(--color-accent)" {...pageProps}>
-            <h2 className="display text-3xl font-extrabold">{t("forged.summary", { year: yearLabel })}</h2>
+            <h2 className="display text-3xl font-extrabold">{t("forged.summary", { year: yearLabel })}</h2>{" "}
             <ul className="mt-4 space-y-1 text-sm text-muted">
               <li>
                 {num(f.workouts)} {t("forged.workouts")}
@@ -445,7 +453,7 @@ export function ForgedScreen({ arg }: { arg?: string }) {
                     to: date(ch.end - 1, { month: "short", day: "numeric", year: "numeric" }),
                   })}
                 </p>
-                <p className="mt-3 text-sm">{t("ych.body", { year: ch.seasonYear })}</p>
+                <p className="mt-3 text-sm">{t("ych.body", { year: String(ch.seasonYear) })}</p>
                 {ch.joined && ch.goal ? (
                   <div className="mt-6">
                     <p className="display text-3xl font-bold">
