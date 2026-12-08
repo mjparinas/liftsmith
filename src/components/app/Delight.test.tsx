@@ -167,6 +167,16 @@ describe("Today and Progress extras", () => {
     expect(await screen.findByRole("heading", { name: "Stretching" })).toBeInTheDocument();
   });
 
+  it("shows saved routines as a clear Today row that opens the sheet", async () => {
+    const user = userEvent.setup();
+    await onboard(user);
+    const row = screen.getByTestId("today-routines");
+    expect(row).toHaveTextContent("Saved routines");
+    expect(row).toHaveTextContent("Use a fixed workout instead of today's plan");
+    await user.click(row);
+    expect(await screen.findByRole("heading", { name: "Routines" })).toBeInTheDocument();
+  });
+
   it("adds cardio after the lifting on Today, with its machine and minutes", async () => {
     const user = userEvent.setup();
     await onboard(user);
