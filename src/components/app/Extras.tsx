@@ -372,11 +372,7 @@ export function PlanExtras() {
     }
   };
   const count = routines.length;
-  const routinesHint = routine
-    ? tr("x.routinesInUse")
-    : count
-      ? tr("x.routinesHint", { count })
-      : tr("x.routinesHintEmpty");
+  const routinesHint = routine ? tr("x.routinesInUse") : count ? tr("x.routinesHint", { count }) : tr("x.routinesHintEmpty");
   return (
     <div className="mt-3 space-y-2">
       {last && (
