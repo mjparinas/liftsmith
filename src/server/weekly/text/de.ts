@@ -1278,13 +1278,14 @@ export const emails: Record<string, Words> = {
   },
   "official-plans": {
     title: "Zweihundert Pläne, für dich sortiert",
-    intro: "Durchsuche fertige Workouts und Mehrwochenprogramme von Liftsmith. Markiere die, die dir gefallen — sie bleiben oben.",
+    intro:
+      "Durchsuche fertige Workouts und Mehrwochenprogramme von Liftsmith — auch Trap Bar, leise Wohnung und kurze Sessions. Markiere die, die dir gefallen — sie bleiben oben.",
     points: [
       "Öffne Einstellungen › Programm › Pläne durchsuchen, oder Programme › Pläne von Liftsmith.",
-      "Etwa dreißig gratis Starter sind für alle offen. Pro schaltet den Rest des Katalogs frei.",
-      "Filtere nach Workout oder Programm, Tagen pro Woche und Tags (Gesäß, Brust, Arme und mehr), plus Passt zu meinem Studio.",
+      "Im gratis Regal: Ganzkörper mit Trap Bar, eine leise Wohnungs-Session und ein Zwanzig-Minuten-Ganzkörper; Pro schaltet nur Rack, Landmine-Ecke und mehr frei.",
+      "Filtere nach Workout oder Programm, Tagen pro Woche und Tags, plus Passt zu meinem Studio — Für dich und Beliebt heben Pläne an, die andere gespeichert haben.",
       "Speichere einen Tag in deine Routinen und nutze ihn jederzeit von Heute — ohne einen Dauerplan mit eingebauter Progression zu verlassen.",
-      "Offizielle Eintages-Vorlagen erscheinen auch unter Von Liftsmith in Routinen durchsuchen, und beliebte Speicherzahlen auf den Karten.",
+      "Öffentliche Planseiten zeigen die Speicherzahl, sobald ein paar Leute gespeichert haben, und Eintages-Vorlagen erscheinen auch unter Von Liftsmith in Routinen durchsuchen.",
     ],
     dyk: "Klassisches 5×5 und Trainingsmax-Wellen sind Dauerprogramme mit eigenen Regeln. Offizielle Pläne sind Vorlagen, die deine Progression nutzen.",
   },

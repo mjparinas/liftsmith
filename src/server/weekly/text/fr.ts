@@ -1283,13 +1283,13 @@ export const emails: Record<string, Words> = {
   "official-plans": {
     title: "Deux cents programmes, classés pour vous",
     intro:
-      "Parcourez des séances et programmes de plusieurs semaines prêts chez Liftsmith. Aimez ceux que vous voulez — ils restent en haut.",
+      "Parcourez des séances et programmes de plusieurs semaines chez Liftsmith — aussi trap bar, appartement discret et sessions courtes. Aimez ceux que vous voulez — ils restent en haut.",
     points: [
       "Ouvrez Réglages › Programme › Parcourir les programmes, ou Programmes › Plans Liftsmith.",
-      "Environ trente starters gratuits sont ouverts à tous. Pro débloque le reste du catalogue.",
-      "Filtrez par séance ou programme, jours par semaine et tags (fessiers, pectoraux, bras…), plus Adapté à ma salle.",
+      "La vitrine gratuite inclut un full body trap bar, une séance d’appartement silencieux et un full body de vingt minutes ; Pro débloque rack seul, coin landmine et plus.",
+      "Filtrez par séance ou programme, jours par semaine et tags, plus Adapté à ma salle — Pour vous et Populaires boostent les plans que d’autres ont enregistrés.",
       "Enregistrez une journée dans vos routines et utilisez-la n’importe quel jour depuis Aujourd’hui — sans quitter un programme fixe à progression intégrée.",
-      "Les modèles officiels d’un jour apparaissent aussi sous Par Liftsmith dans Parcourir les routines, et les enregistrements populaires s’affichent sur les cartes.",
+      "Les pages publiques affichent le nombre d’enregistrements dès qu’il y en a quelques-uns, et les modèles d’un jour apparaissent aussi sous Par Liftsmith dans Parcourir les routines.",
     ],
     dyk: "Le 5×5 classique et les vagues de max d’entraînement sont des programmes fixes avec leurs propres règles. Les plans officiels sont des modèles qui utilisent votre progression.",
   },

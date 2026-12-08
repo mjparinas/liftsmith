@@ -1271,13 +1271,14 @@ export const emails: Record<string, Words> = {
   },
   "official-plans": {
     title: "İki yüz plan, sana göre sıralı",
-    intro: "Liftsmith’ten hazır antrenman ve çok haftalık programlara göz at. İstediklerini beğen — üstte kalırlar.",
+    intro:
+      "Liftsmith’ten hazır antrenman ve çok haftalık programlara göz at — trap bar, sessiz ev ve kısa seanslar da var. İstediklerini beğen — üstte kalırlar.",
     points: [
       "Ayarlar › Program › Planlara göz at’ı veya Programlar › Liftsmith planlarını aç.",
-      "Yaklaşık otuz ücretsiz başlangıç herkese açık. Pro katalogun geri kalanını açar.",
-      "Antrenman veya program, haftada gün ve etiketlere (kalça, göğüs, kollar…) göre filtrele; Salonuma uyar da var.",
+      "Ücretsiz rafta trap bar full body, sessiz daire seansı ve yirmi dakikalık full body var; Pro rack-only, landmine köşesi ve daha fazlasını açar.",
+      "Antrenman veya program, haftada gün ve etiketlere göre filtrele; Salonuma uyar da var — Senin için ve Popüler, başkalarının kaydettiği planları hafifçe öne çıkarır.",
       "Bir günü rutinlerine kaydet ve Bugün’den istediğin gün kullan — yerleşik ilerlemeli sabit programdan çıkmazsın.",
-      "Resmi tek günlük şablonlar Rutinlere göz at’ta Liftsmith’ten altında da görünür; popüler kayıt sayıları kartlarda çıkar.",
+      "Herkese açık plan sayfaları birkaç kişi kaydedince sayıyı gösterir; tek günlük şablonlar Rutinlere göz at’ta Liftsmith’ten altında da görünür.",
     ],
     dyk: "Klasik 5×5 ve antrenman maks dalgaları kendi kuralları olan sabit programlardır. Resmi planlar senin ilerlemeni kullanan şablonlardır.",
   },

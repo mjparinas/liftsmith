@@ -195,8 +195,9 @@ function PlanBrowse() {
         priorities: profile.training?.priorities,
         daysPerWeek: profile.daysPerWeek,
         minutes: profile.minutes,
+        usage: stats,
       }),
-    [text, goal, level, kind, days, focus, fits, gym, sort, profile, now],
+    [text, goal, level, kind, days, focus, fits, gym, sort, profile, now, stats],
   );
 
   const toggle = (id: string) => {

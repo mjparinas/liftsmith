@@ -421,7 +421,7 @@ export const tr: FeaturesText = {
     },
     "official-plans": {
       name: "Resmi plan kitaplığı",
-      body: "Liftsmith’ten yaklaşık iki yüz antrenman ve çok haftalık program; her birinin kısa açıklaması ve etiketleri var. Kalça, göğüs, kollar ve daha fazlasına göre filtrele, favorilere beğen (üste kalır) ve bir gün kaydet. Deneyim, hedef ve tercihlerine göre sıralanır — popüler planlar da üstte kalır. Yaklaşık otuz ücretsiz başlangıç; geri kalanı Pro. Bir plan birkaç kez kaydedildiğinde sayı kartta görünebilir.",
+      body: "Liftsmith’ten yaklaşık iki yüz antrenman ve çok haftalık program; her birinin kısa açıklaması ve etiketleri var — trap bar, sessiz ev ve kısa seans gibi ekipmana özel günler de dahil. Kalça, göğüs, kollar ve daha fazlasına göre filtrele, favorilere beğen (üste kalır) ve bir gün kaydet. Deneyim, hedef ve tercihlerine göre sıralanır — kayıt sayıları Popüler ve Senin için’e yardım eder. Yaklaşık otuz ücretsiz başlangıç; geri kalanı Pro. Bir plan birkaç kez kaydedildiğinde sayı kartta ve herkese açık sayfada görünebilir.",
       proPart: "Pro, ücretsiz başlangıçların ötesindeki tüm kataloğu açar.",
       note: "Kendi ilerlemesi olan klasik sabit programlar ücretsiz kalır.",
     },

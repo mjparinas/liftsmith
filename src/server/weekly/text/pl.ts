@@ -1272,13 +1272,14 @@ export const emails: Record<string, Words> = {
   },
   "official-plans": {
     title: "Dwieście planów, ułożonych dla ciebie",
-    intro: "Przeglądaj gotowe treningi i programy wielotygodniowe od Liftsmith. Polub te, które chcesz — zostają na górze.",
+    intro:
+      "Przeglądaj gotowe treningi i programy wielotygodniowe od Liftsmith — też trap bar, ciche mieszkanie i krótkie sesje. Polub te, które chcesz — zostają na górze.",
     points: [
       "Otwórz Ustawienia › Program › Przeglądaj plany albo Programy › Plany od Liftsmith.",
-      "Około trzydziestu darmowych starterów jest otwartych dla wszystkich. Pro odblokowuje resztę katalogu.",
-      "Filtruj według treningu lub programu, dni w tygodniu i tagów (pośladki, klatka, ręce i więcej), plus Pasuje do mojej siłowni.",
+      "Darmowa półka ma full body z trap barem, cichą sesję w mieszkaniu i dwudziestominutowy full body; Pro odblokowuje sam rack, róg landmine i więcej.",
+      "Filtruj według treningu lub programu, dni w tygodniu i tagów, plus Pasuje do mojej siłowni — Dla ciebie i Popularne lekko podbijają plany zapisane przez innych.",
       "Zapisz dzień w rutynach i używaj go dowolnego dnia z Dziś — bez opuszczania stałego programu z wbudowaną progresją.",
-      "Oficjalne jednodniowe szablony widać też pod Od Liftsmith w Przeglądaj rutyny, a popularne liczby zapisów na kartach.",
+      "Publiczne strony planów pokazują liczbę zapisów, gdy kilka osób już zapisało, a jednodniowe szablony widać też pod Od Liftsmith w Przeglądaj rutyny.",
     ],
     dyk: "Klasyczny 5×5 i fale maksimum treningowego to stałe programy z własnymi regułami. Oficjalne plany to szablony, które używają twojej progresji.",
   },

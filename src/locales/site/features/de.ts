@@ -368,7 +368,7 @@ export const de: FeaturesText = {
     },
     "official-plans": {
       name: "Offizielle Pläne",
-      body: "Etwa zweihundert Liftsmith-Workouts und Mehrwochenprogramme, jedes mit kurzer Beschreibung und Tags. Filtere nach Gesäß, Brust, Armen und mehr, markiere Favoriten (sie bleiben oben) und speichere einen Tag. Sortiert nach Erfahrung, Ziel und Vorlieben — und beliebte Pläne bleiben oben. Etwa dreißig gratis Starter; der Rest ist Pro. Sobald ein Plan ein paar Speicherungen hat, kann die Zahl auf der Karte stehen.",
+      body: "Etwa zweihundert Liftsmith-Workouts und Mehrwochenprogramme, jedes mit kurzer Beschreibung und Tags — auch gerätespezifische Tage wie Trap Bar, leise Wohnung und kurze Sessions. Filtere nach Gesäß, Brust, Armen und mehr, markiere Favoriten (sie bleiben oben) und speichere einen Tag. Sortiert nach Erfahrung, Ziel und Vorlieben — Speicherzahlen helfen Beliebt und Für dich. Etwa dreißig gratis Starter; der Rest ist Pro. Sobald ein Plan ein paar Speicherungen hat, kann die Zahl auf der Karte und der öffentlichen Seite stehen.",
       proPart: "Pro schaltet den ganzen Katalog jenseits der Gratis-Starter frei.",
       note: "Klassische Festprogramme mit eigener Progression bleiben unter Klassische Programme kostenlos.",
     },

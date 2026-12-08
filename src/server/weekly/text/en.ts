@@ -1290,13 +1290,14 @@ export const emails: Record<string, Words> = {
   },
   "official-plans": {
     title: "Two hundred plans, ranked for you",
-    intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",
+    intro:
+      "Browse ready-made workouts and multi-week programs from Liftsmith — including trap-bar, quiet-home and short sessions. Like the ones you want — they stay at the top.",
     points: [
       "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
-      "About thirty free starters are open to everyone. Pro unlocks the rest of the catalogue.",
-      "Filter by workout vs program, days a week and tags (glutes, chest, arms and more), plus Fits my gym.",
+      "The free shelf includes trap-bar full body, a quiet apartment session and a twenty-minute full body; Pro unlocks rack-only, landmine corner and more.",
+      "Filter by workout vs program, days a week and tags, plus Fits my gym — For you and Popular soft-boost plans others have saved.",
       "Save a day to your routines and use it any day from Today — it won't leave a standing program with built-in progression.",
-      "Official single-day templates also show under From Liftsmith in Browse routines, and popular save counts appear on plan cards.",
+      "Public plan pages show the save count once a few people have saved, and single-day templates also appear under From Liftsmith in Browse routines.",
     ],
     dyk: "Classic 5×5 and Training max waves are standing programs with their own rules. Official Plans are templates that use your progression.",
   },
