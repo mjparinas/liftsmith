@@ -596,7 +596,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       {
         id: "official-plans",
         name: "Official Plans library",
-        body: "About two hundred Liftsmith workouts and multi-week programs you can search, like (liked ones stay at the top) and save. Ranked for your experience, goal and preferences — for example glute-focused plans surface more often when that fits you. A free starter shelf; the rest is Pro.",
+        body: "About two hundred Liftsmith workouts and multi-week programs, each with a short description and tags. Filter by glutes, chest, arms and more, like favourites (they stay at the top) and save a day. Ranked for your experience, goal and preferences — and popular plans stay near the top. A free starter shelf; the rest is Pro.",
         tier: "both",
         pro: "planLibrary",
         proPart: "Pro unlocks the full catalogue beyond the free starters.",

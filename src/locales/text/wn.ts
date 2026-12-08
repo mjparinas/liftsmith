@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.planTags.title": "Plans with descriptions and tags",
+  "wn.c.planTags.body":
+    "Browse plans now shows a short description and tags on every card. Filter by glutes, chest, arms and more under search — still ranked for you, with popular plans near the top.",
   "wn.c.quietMoments.title": "Quiet moments that say more",
   "wn.c.quietMoments.body":
     "An ordinary Done finish names which muscle is ready next, and rest days say recovery is the work with your next training day — no extra taps.",
@@ -457,6 +460,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.planTags.title": "Planes con descripción y etiquetas",
+  "wn.c.planTags.body":
+    "Ver planes muestra una descripción corta y etiquetas en cada tarjeta. Filtra por glúteos, pecho, brazos y más bajo la búsqueda — sigue ordenado para ti, con los planes populares cerca de arriba.",
   "wn.c.quietMoments.title": "Momentos tranquilos que dicen más",
   "wn.c.quietMoments.body":
     "Un Hecho corriente nombra qué músculo estará listo después, y los días de descanso dicen que recuperarse también es entrenar con tu próximo día, sin taps de más.",
@@ -920,6 +926,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.planTags.title": "Programmes avec descriptions et tags",
+  "wn.c.planTags.body":
+    "Parcourir les programmes montre une courte description et des tags sur chaque carte. Filtrez par fessiers, pectoraux, bras et plus sous la recherche — toujours classés pour vous, avec les plans populaires bien visibles.",
   "wn.c.quietMoments.title": "Des moments calmes qui en disent plus",
   "wn.c.quietMoments.body":
     "Un Terminé ordinaire nomme le muscle prêt ensuite, et les jours de repos disent que récupérer, c'est aussi s'entraîner avec votre prochaine séance — sans taps en plus.",
@@ -1387,6 +1396,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.planTags.title": "Pläne mit Beschreibung und Tags",
+  "wn.c.planTags.body":
+    "Pläne durchsuchen zeigt jetzt eine kurze Beschreibung und Tags auf jeder Karte. Filtere unter der Suche nach Gesäß, Brust, Armen und mehr — weiterhin für dich sortiert, mit beliebten Plänen oben.",
   "wn.c.quietMoments.title": "Ruhige Momente, die mehr sagen",
   "wn.c.quietMoments.body":
     "Ein gewöhnliches Fertig nennt den Muskel, der als Nächstes bereit ist, und Ruhetage sagen, dass Erholung die Arbeit ist, mit deinem nächsten Trainingstag — ohne Extra-Tipps.",
@@ -1848,6 +1860,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.planTags.title": "Piani con descrizione e tag",
+  "wn.c.planTags.body":
+    "Sfoglia i piani mostra una breve descrizione e i tag su ogni scheda. Filtra per glutei, petto, braccia e altro sotto la ricerca — ancora ordinati per te, con i piani popolari in evidenza.",
   "wn.c.quietMoments.title": "Momenti quieti che dicono di più",
   "wn.c.quietMoments.body":
     "Un Fatto ordinario nomina il muscolo pronto dopo, e i giorni di riposo dicono che recuperare è il lavoro con il prossimo allenamento — senza tap in più.",
@@ -2310,6 +2325,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.planTags.title": "説明とタグ付きのプラン",
+  "wn.c.planTags.body":
+    "プラン一覧の各カードに短い説明とタグが付きました。検索の下でお尻・胸・腕などで絞り込み。あなた向けの並びはそのまま、人気プランも上に出ます。",
   "wn.c.quietMoments.title": "静かな瞬間がもう少し伝える",
   "wn.c.quietMoments.body":
     "ふつうの完了でも次に回復する筋肉を伝え、休養日は「回復もトレーニング」と次の日を示します。タップは増えません。",
@@ -2756,6 +2774,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.planTags.title": "Planos com descrição e etiquetas",
+  "wn.c.planTags.body":
+    "Ver planos mostra uma descrição curta e etiquetas em cada cartão. Filtre por glúteos, peito, braços e mais sob a pesquisa — ainda ordenados para si, com planos populares perto do topo.",
   "wn.c.quietMoments.title": "Momentos calmos que dizem mais",
   "wn.c.quietMoments.body":
     "Um Concluído comum nomeia o músculo pronto a seguir, e os dias de descanso dizem que recuperar é o trabalho com o teu próximo treino — sem taps a mais.",
@@ -3212,6 +3233,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.planTags.title": "설명과 태그가 있는 플랜",
+  "wn.c.planTags.body":
+    "플랜 둘러보기의 각 카드에 짧은 설명과 태그가 붙습니다. 검색 아래에서 둔근·가슴·팔 등으로 걸러 보세요. 맞춤 정렬은 그대로이고 인기 플랜도 위에 둡니다.",
   "wn.c.quietMoments.title": "조용한 순간이 더 말해 줘요",
   "wn.c.quietMoments.body":
     "평범한 완료도 다음에 회복될 근육을 말하고, 휴식일은 회복도 훈련이라며 다음 운동일을 보여 줘요. 탭은 늘어나지 않아요.",
@@ -3645,6 +3669,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.planTags.title": "Plany z opisem i tagami",
+  "wn.c.planTags.body":
+    "Przeglądaj plany pokazuje krótki opis i tagi na każdej karcie. Filtruj po pośladkach, klatce, rękach i więcej pod wyszukiwarką — nadal sortowane dla Ciebie, z popularnymi planami wysoko.",
   "wn.c.quietMoments.title": "Ciche chwile, które mówią więcej",
   "wn.c.quietMoments.body":
     "Zwykłe Gotowe mówi, który mięsień będzie gotowy dalej, a dni wolne mówią, że regeneracja to praca, z następnym dniem treningu — bez dodatkowych stuknięć.",
@@ -4099,6 +4126,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.planTags.title": "Açıklama ve etiketli planlar",
+  "wn.c.planTags.body":
+    "Planlara göz at her kartta kısa bir açıklama ve etiketler gösterir. Aramanın altında kalça, göğüs, kollar ve daha fazlasına göre filtrele — sana göre sıralama devam eder, popüler planlar da üstte kalır.",
   "wn.c.quietMoments.title": "Daha çok söyleyen sakin anlar",
   "wn.c.quietMoments.body":
     "Sıradan bir Bitti bir sonraki hazır kası söyler, dinlenme günleri toparlanmanın da iş olduğunu ve sonraki antrenman gününü gösterir — ekstra dokunuş yok.",

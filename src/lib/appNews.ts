@@ -51,10 +51,11 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.65.0",
+    version: "0.66.0",
     day: "2026-12-16",
-    headline: "Quiet moments that say more: ordinary finishes, rest days, and Forged",
+    headline: "Quiet moments that say more: ordinary finishes, rest days, Forged, and clearer Plans",
     changes: [
+      { id: "planTags", kind: "better", icon: "layers", route: "plans" },
       { id: "quietMoments", kind: "better", icon: "sparkle", route: "today" },
       { id: "musicIdle", kind: "fixed", icon: "speaker", gate: "native", route: "today" },
       { id: "forged", kind: "new", icon: "sparkle", route: "forged" },
