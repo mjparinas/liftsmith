@@ -362,7 +362,7 @@ export const it: FeaturesText = {
     },
     "official-plans": {
       name: "Libreria di piani ufficiali",
-      body: "Circa duecento allenamenti e programmi di più settimane Liftsmith da cercare, mettere tra i preferiti (restano in alto) e salvare. Ordinati per esperienza, obiettivo e preferenze. Uno scaffale gratis per iniziare; il resto è Pro.",
+      body: "Circa duecento allenamenti e programmi di più settimane Liftsmith, ognuno con una breve descrizione e tag. Filtra per glutei, petto, braccia e altro, metti Mi piace ai preferiti (restano in alto) e salva un giorno. Ordinati per esperienza, obiettivo e preferenze — e i piani popolari restano in evidenza. Uno scaffale gratis; il resto è Pro.",
       proPart: "Pro sblocca l’intero catalogo oltre i piani gratis.",
       note: "I programmi fissi classici con la loro progressione restano gratis in Programmi classici.",
     },

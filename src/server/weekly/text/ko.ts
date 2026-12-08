@@ -1269,11 +1269,12 @@ export const emails: Record<string, Words> = {
     intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",
     points: [
       "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
-      "Search by words like PPL, glutes or full body. Sort For you, Popular or New, and turn on Fits my gym.",
-      "Each card says who it is best for. Tap the star to like a plan; liked ones always float to the top.",
+      "Each plan has a one-sentence description and tags. Filter by glutes, chest, arms, legs and more under the search box.",
+      "Search by words like PPL or full body. Sort For you, Popular or New, and turn on Fits my gym.",
+      "Tap the star to like a plan; liked ones always float to the top. Popular and trendy plans stay near the top too.",
       "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
     ],
-    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
+    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you — and editorial popularity keeps high-demand plans visible.",
   },
   "lifetime-pro": {
     title: "서비스 기간 동안의 Pro",
@@ -1389,5 +1390,17 @@ export const emails: Record<string, Words> = {
       "Lean mode and reduce motion keep the pages but calm the motion.",
     ],
     dyk: "A separate page at the end invites you into the challenge — the story and the commitment stay apart on purpose.",
+  },
+  "quiet-moments": {
+    title: "다음에 뭘 할지 조용히 알려 주는 순간",
+    intro:
+      "매번이 기록 갱신은 아니에요. 평범한 운동과 휴식일에도 탭이나 게임 장식 없이, 앞을 가리키는 차분한 한 줄이 생겼어요.",
+    points: [
+      "평범한 운동 후 완료 제목 아래에, 다음 운동일에 회복되거나 주가 될 근육을 알려 줘요.",
+      "다음에에서는 회복 세부와 다음 세션 잠그기가 그대로 있어요.",
+      "계획된 휴식일에는 오늘이 회복도 훈련이라고 말하고, 오늘 스트레칭을 안내하며, 일정에서 다음 운동일을 보여 줘요.",
+      "휴식일에 연속 기록 죄책감은 없어요. 할 일이 있을 때만 코치 메모가 나와요.",
+    ],
+    dyk: "간결 모드는 움직임과 색종이만 줄여요. 이 문장들은 그대로 보여요.",
   },
 };

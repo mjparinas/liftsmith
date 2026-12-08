@@ -1,11 +1,49 @@
 import type { MessageKey } from "@/locales/en";
 
-import { t } from "./i18n";
-import type { Goal } from "./types";
+import { clockTime, date, inSentence, t } from "./i18n";
+import { dayPart } from "./moments";
+import type { NextUp } from "./nextUp";
+import { MUSCLE_LABEL, type Goal, type Muscle } from "./types";
 
 // Small moments from the delight pass (docs/decisions/delightful-extras.md): what each one says and when it shows.
 // Everything is derived from events and the profile except the device-only "seen" flags under `liftsmith.dlt.`,
 // which only stop a one-time moment from repeating on this device.
+
+/** A muscle name for the start of a sentence ("Quads", "chest and quads" → "Chest and quads"). */
+function muscleLead(ms: readonly Muscle[]): string {
+  const text = ms.map((m) => inSentence(MUSCLE_LABEL[m], true)).join(", ");
+  return text.charAt(0).toLocaleUpperCase() + text.slice(1);
+}
+
+/**
+ * Sub under an ordinary Done headline: which muscle is ready (or leads) on the next training day, else the
+ * time-of-day "session banked" line. NextUpCard still holds the full recovery detail below.
+ */
+export function ordinaryDoneLine(n: Pick<NextUp, "at" | "fresh" | "ready"> | null, startedAt?: number): string | undefined {
+  if (n) {
+    const day = date(n.at, { weekday: "long" });
+    const lead = n.fresh[0] ? [n.fresh[0]] : n.ready.slice(0, 1);
+    if (lead.length) return t("dlt.done.next", { muscle: muscleLead(lead), day });
+    return t("dlt.done.nextDay", { day });
+  }
+  if (startedAt !== undefined) return t(dayPart(new Date(startedAt).getHours()));
+  return undefined;
+}
+
+/** Rest day's one next-training line, from the schedule (Plan my week when set, else usual days). */
+export function restNextLine(at: number | null): string | null {
+  if (at === null) return null;
+  const d = new Date(at);
+  return t("dlt.rest.next", { day: date(d, { weekday: "long" }), time: clockTime(d.getHours(), d.getMinutes()) });
+}
+
+/** Toast when a secret badge unlocks: names it once it's earned (still never listed beforehand). */
+export const secretFoundLine = (name: string) => t("dlt.secret.found", { name });
+
+/** Secret achievements newly unlocked this workout (kept off Features and weekly tips on purpose). */
+export function newSecrets(badges: readonly { a: { secret: boolean; name: string } }[]): string[] {
+  return badges.filter((b) => b.a.secret).map((b) => b.a.name);
+}
 
 /** This workout closed the weekly goal: more days were needed before it and none after. */
 export const goalMetNow = (before: { needed: number }, after: { needed: number }) => before.needed > 0 && after.needed === 0;

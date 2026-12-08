@@ -421,7 +421,7 @@ export const pl: FeaturesText = {
     },
     "official-plans": {
       name: "Biblioteka oficjalnych planów",
-      body: "Około dwustu treningów i programów wielotygodniowych Liftsmith: szukaj, lub (zostają na górze) i zapisuj. Sortowane według doświadczenia, celu i preferencji. Darmowa półka na start; reszta to Pro.",
+      body: "Około dwustu treningów i programów wielotygodniowych Liftsmith, każdy z krótkim opisem i tagami. Filtruj po pośladkach, klatce, rękach i więcej, polub ulubione (zostają na górze) i zapisz dzień. Ranking według doświadczenia, celu i preferencji — popularne plany też zostają wysoko. Darmowa półka startowa; reszta to Pro.",
       proPart: "Pro odblokowuje cały katalog poza darmowymi startowymi.",
       note: "Klasyczne stałe programy z własną progresją nadal są darmowe.",
     },

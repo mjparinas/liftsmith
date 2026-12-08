@@ -1285,11 +1285,12 @@ export const emails: Record<string, Words> = {
     intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",
     points: [
       "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
-      "Search by words like PPL, glutes or full body. Sort For you, Popular or New, and turn on Fits my gym.",
-      "Each card says who it is best for. Tap the star to like a plan; liked ones always float to the top.",
+      "Each plan has a one-sentence description and tags. Filter by glutes, chest, arms, legs and more under the search box.",
+      "Search by words like PPL or full body. Sort For you, Popular or New, and turn on Fits my gym.",
+      "Tap the star to like a plan; liked ones always float to the top. Popular and trendy plans stay near the top too.",
       "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
     ],
-    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
+    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you — and editorial popularity keeps high-demand plans visible.",
   },
   "lifetime-pro": {
     title: "Pro pour la durée du service",
@@ -1410,5 +1411,17 @@ export const emails: Record<string, Words> = {
       "Lean mode and reduce motion keep the pages but calm the motion.",
     ],
     dyk: "A separate page at the end invites you into the challenge — the story and the commitment stay apart on purpose.",
+  },
+  "quiet-moments": {
+    title: "Des moments calmes qui disent encore quoi faire ensuite",
+    intro:
+      "Chaque fin n'est pas un record. Les séances ordinaires et les jours de repos ont maintenant une ligne calme tournée vers la suite, sans taps ni chrome de jeu en plus.",
+    points: [
+      "Après une séance ordinaire, Terminé nomme le muscle prêt (ou qui mènera) pour votre prochain jour d'entraînement, sous le titre.",
+      "Et ensuite garde le détail complet de récupération et Verrouiller la prochaine séance en dessous.",
+      "Un jour de repos prévu, Aujourd'hui dit Récupérer, c'est aussi s'entraîner, propose Étirez-vous aujourd'hui et nomme votre prochaine séance d'après l'emploi du temps.",
+      "Pas de culpabilité de série les jours de repos : les notes du coach restent quand il y a quelque chose à faire.",
+    ],
+    dyk: "Le mode Léger ne coupe que le mouvement et les confettis : ces lignes restent.",
   },
 };

@@ -1272,11 +1272,12 @@ export const emails: Record<string, Words> = {
     intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",
     points: [
       "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
-      "Search by words like PPL, glutes or full body. Sort For you, Popular or New, and turn on Fits my gym.",
-      "Each card says who it is best for. Tap the star to like a plan; liked ones always float to the top.",
+      "Each plan has a one-sentence description and tags. Filter by glutes, chest, arms, legs and more under the search box.",
+      "Search by words like PPL or full body. Sort For you, Popular or New, and turn on Fits my gym.",
+      "Tap the star to like a plan; liked ones always float to the top. Popular and trendy plans stay near the top too.",
       "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
     ],
-    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
+    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you — and editorial popularity keeps high-demand plans visible.",
   },
   "lifetime-pro": {
     title: "サービス提供期間中の Pro",
@@ -1394,5 +1395,17 @@ export const emails: Record<string, Words> = {
       "Lean mode and reduce motion keep the pages but calm the motion.",
     ],
     dyk: "A separate page at the end invites you into the challenge — the story and the commitment stay apart on purpose.",
+  },
+  "quiet-moments": {
+    title: "次に何をするかを静かに伝える瞬間",
+    intro:
+      "毎回が自己ベストではありません。ふつうのワークアウトと休養日にも、タップやゲーム表示を増やさず、先を示す落ち着いた一文がつきました。",
+    points: [
+      "ふつうのワークアウト後、完了の見出しの下に、次のトレーニング日に回復する（または主役になる）筋肉を示します。",
+      "「次は」にはこれまでどおり回復の詳細と、次のセッションのロックが残ります。",
+      "計画上の休養日は、今日に「回復もトレーニング」と表示し、今日のストレッチを案内し、予定から次のトレーニング日を示します。",
+      "休養日にストリークの罪悪感はありません。やるべきことがあるときだけコーチのメモが出ます。",
+    ],
+    dyk: "リーンモードが切るのは動きと紙吹雪だけ。これらの一文はそのまま残ります。",
   },
 };

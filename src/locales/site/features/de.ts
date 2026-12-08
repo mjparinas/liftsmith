@@ -368,7 +368,7 @@ export const de: FeaturesText = {
     },
     "official-plans": {
       name: "Offizielle Pläne",
-      body: "Etwa zweihundert Liftsmith-Workouts und Mehrwochenprogramme zum Suchen, Liken (bleiben oben) und Speichern. Sortiert nach Erfahrung, Ziel und Vorlieben. Eine kostenlose Startauswahl; der Rest ist Pro.",
+      body: "Etwa zweihundert Liftsmith-Workouts und Mehrwochenprogramme, jedes mit kurzer Beschreibung und Tags. Filtere nach Gesäß, Brust, Armen und mehr, markiere Favoriten (sie bleiben oben) und speichere einen Tag. Sortiert nach Erfahrung, Ziel und Vorlieben — und beliebte Pläne bleiben oben. Ein gratis Einstiegsregal; der Rest ist Pro.",
       proPart: "Pro schaltet den ganzen Katalog jenseits der Gratis-Starter frei.",
       note: "Klassische Festprogramme mit eigener Progression bleiben unter Klassische Programme kostenlos.",
     },
