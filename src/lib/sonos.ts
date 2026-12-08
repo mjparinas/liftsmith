@@ -162,10 +162,11 @@ export async function sonosSend(c: SonosCommand, retry = true): Promise<boolean>
   try {
     await api("/api/connect/sonos/player/", { token: account.token, body: { group: prefs.group, command: c } });
     useSonos.setState({ error: null });
-    // A new track or favourite takes a moment to show its name.
-    if (c.do === "next" || c.do === "previous" || c.do === "favourite") {
+    // A new track or favourite takes a moment to show its name; play/pause confirm so Today and the next
+    // workout don't keep a stale "playing" after Follow my workout pauses at the end.
+    if (c.do === "next" || c.do === "previous" || c.do === "favourite" || c.do === "play" || c.do === "pause") {
       clearTimeout(after);
-      after = setTimeout(() => void refreshSonos(), 1200);
+      after = setTimeout(() => void refreshSonos(), c.do === "play" || c.do === "pause" ? 400 : 1200);
     }
     return true;
   } catch (e) {

@@ -143,6 +143,21 @@ export function haptic(kind: HapticKind, force = false) {
 
 let ctx: AudioContext | null = null;
 let out: GainNode | null = null;
+/** Suspends the AudioContext once UI sounds finish, so Android doesn't treat our chimes as music still playing. */
+let idleAudio: ReturnType<typeof setTimeout> | undefined;
+
+function quietSoon(untilSec: number) {
+  if (!ctx) return;
+  clearTimeout(idleAudio);
+  // A short beat after the last note so Android's AudioPlaybackCallback sees silence (NowPlayingPlugin).
+  idleAudio = setTimeout(
+    () => {
+      if (ctx?.state === "running") void ctx.suspend();
+    },
+    Math.max(0, untilSec * 1000) + 500,
+  );
+}
+
 function audio(): AudioContext | null {
   if (typeof window === "undefined" || typeof AudioContext === "undefined") return null;
   try {
@@ -206,6 +221,7 @@ export function mallet(freq: number, start = 0, dur = 0.18, level = 0.5) {
     o.start(t);
     o.stop(t + dur + 0.05);
   }
+  quietSoon(start + dur + 0.05);
 }
 
 const phrase = (notes: [number, number, number?, number?][]) => notes.forEach(([f, at, dur, lvl]) => mallet(f, at, dur, lvl));
@@ -315,6 +331,7 @@ export const sound = {
       src.connect(band).connect(g).connect(out);
       src.start(t0 + at);
     }
+    quietSoon(0.05 + secs + 0.2);
   },
   /** A small pop: a sheet opening, a card flipping, a crate lid. */
   pop() {
