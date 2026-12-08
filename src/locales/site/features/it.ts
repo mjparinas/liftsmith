@@ -362,7 +362,7 @@ export const it: FeaturesText = {
     },
     "official-plans": {
       name: "Libreria di piani ufficiali",
-      body: "Circa duecento allenamenti e programmi di più settimane Liftsmith, ognuno con una breve descrizione e tag. Filtra per glutei, petto, braccia e altro, metti Mi piace ai preferiti (restano in alto) e salva un giorno. Ordinati per esperienza, obiettivo e preferenze — e i piani popolari restano in evidenza. Circa trenta starter gratis; il resto è Pro. Quando un piano ha alcuni salvataggi, il conteggio può comparire sulla scheda.",
+      body: "Circa duecento allenamenti e programmi di più settimane Liftsmith, ognuno con una breve descrizione e tag — anche giorni legati all’attrezzatura come trap bar, casa silenziosa e sessioni brevi. Filtra per glutei, petto, braccia e altro, metti Mi piace ai preferiti (restano in alto) e salva un giorno. Ordinati per esperienza, obiettivo e preferenze — i salvataggi aiutano Popolari e Per te. Circa trenta starter gratis; il resto è Pro. Quando un piano ha alcuni salvataggi, il conteggio può comparire sulla scheda e sulla pagina pubblica.",
       proPart: "Pro sblocca l’intero catalogo oltre i piani gratis.",
       note: "I programmi fissi classici con la loro progressione restano gratis in Programmi classici.",
     },

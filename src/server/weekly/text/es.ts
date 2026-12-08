@@ -1275,13 +1275,14 @@ export const emails: Record<string, Words> = {
   },
   "official-plans": {
     title: "Doscientos planes, ordenados para ti",
-    intro: "Explora entrenamientos y programas de varias semanas listos de Liftsmith. Marca los que quieras: se quedan arriba.",
+    intro:
+      "Explora entrenamientos y programas de varias semanas de Liftsmith — también barra trampa, piso silencioso y sesiones cortas. Marca los que quieras: se quedan arriba.",
     points: [
       "Abre Ajustes › Programa › Ver planes, o Programas › Planes de Liftsmith.",
-      "Unos treinta planes de inicio son gratis para todos. Pro abre el resto del catálogo.",
-      "Filtra por entrenamiento o programa, días a la semana y etiquetas (glúteos, pecho, brazos y más), más Cabe en mi gimnasio.",
+      "La estantería gratis incluye cuerpo completo con barra trampa, una sesión de piso silencioso y un cuerpo completo de veinte minutos; Pro abre solo rack, esquina landmine y más.",
+      "Filtra por entrenamiento o programa, días a la semana y etiquetas, más Cabe en mi gimnasio — Para ti y Populares impulsan planes que otros han guardado.",
       "Guarda un día en tus rutinas y úsalo cualquier día desde Hoy: no abandona un plan fijo con progresión integrada.",
-      "Las plantillas oficiales de un día también aparecen bajo De Liftsmith al explorar rutinas, y los guardados populares se ven en las tarjetas.",
+      "Las páginas públicas muestran el número de guardados cuando ya hay unos cuantos, y las plantillas de un día también aparecen bajo De Liftsmith al explorar rutinas.",
     ],
     dyk: "El 5×5 clásico y las ondas de máximo de entrenamiento son programas fijos con sus propias reglas. Los planes oficiales son plantillas que usan tu progresión.",
   },

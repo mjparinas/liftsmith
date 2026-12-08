@@ -4,6 +4,12 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.planPhaseC.title": "Plans for trap bars, quiet flats and twenty minutes",
+  "wn.c.planPhaseC.body":
+    "Browse plans adds trap-bar full body, a quiet apartment session and a twenty-minute full body on the free shelf, plus rack-only, landmine corner and single-leg lower rebuild for Pro.",
+  "wn.c.planUsageRank.title": "Popular plans learn from real saves",
+  "wn.c.planUsageRank.body":
+    "For you and Popular soft-boost plans other lifters have saved and opened, and public plan pages show the save count once a few people have saved.",
   "wn.c.planFreeShelf.title": "More free Official Plans",
   "wn.c.planFreeShelf.body":
     "The free starter shelf is about thirty named workouts and multi-week programs so you can browse real variety before Pro.",
@@ -477,6 +483,12 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.planPhaseC.title": "Planes para barra trampa, pisos silenciosos y veinte minutos",
+  "wn.c.planPhaseC.body":
+    "Ver planes añade cuerpo completo con barra trampa, una sesión de piso silencioso y un cuerpo completo de veinte minutos en la estantería gratis, más solo rack, esquina landmine y reconstrucción unilateral de piernas para Pro.",
+  "wn.c.planUsageRank.title": "Los planes populares aprenden de los guardados reales",
+  "wn.c.planUsageRank.body":
+    "Para ti y Populares impulsan con suavidad los planes que otros han guardado y abierto, y las páginas públicas muestran el número de guardados cuando ya hay unos cuantos.",
   "wn.c.planFreeShelf.title": "Más planes oficiales gratis",
   "wn.c.planFreeShelf.body":
     "La estantería gratis tiene unos treinta entrenamientos y programas de varias semanas con nombre, para que veas variedad de verdad antes de Pro.",
@@ -961,6 +973,12 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.planPhaseC.title": "Plans pour trap bar, appartements discrets et vingt minutes",
+  "wn.c.planPhaseC.body":
+    "Parcourir les programmes ajoute un full body trap bar, une séance d’appartement silencieux et un full body de vingt minutes sur la vitrine gratuite, plus rack seul, coin landmine et reconstruction unilatérale des jambes pour Pro.",
+  "wn.c.planUsageRank.title": "Les plans populaires apprennent des vrais enregistrements",
+  "wn.c.planUsageRank.body":
+    "Pour vous et Populaires boostent en douceur les plans que d’autres ont enregistrés et ouverts, et les pages publiques affichent le nombre d’enregistrements dès qu’il y en a quelques-uns.",
   "wn.c.planFreeShelf.title": "Plus de programmes officiels gratuits",
   "wn.c.planFreeShelf.body":
     "La vitrine gratuite compte environ trente séances et programmes de plusieurs semaines nommés, pour parcourir une vraie variété avant Pro.",
@@ -1449,6 +1467,12 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.planPhaseC.title": "Pläne für Trap Bar, leise Wohnungen und zwanzig Minuten",
+  "wn.c.planPhaseC.body":
+    "Pläne durchsuchen ergänzt Ganzkörper mit Trap Bar, eine leise Wohnungs-Session und ein Zwanzig-Minuten-Ganzkörper im gratis Regal, plus nur Rack, Landmine-Ecke und einbeiniger Unterkörper-Wiederaufbau für Pro.",
+  "wn.c.planUsageRank.title": "Beliebte Pläne lernen von echten Speicherungen",
+  "wn.c.planUsageRank.body":
+    "Für dich und Beliebt heben Pläne leicht an, die andere gespeichert und geöffnet haben, und öffentliche Planseiten zeigen die Speicherzahl, sobald ein paar Leute gespeichert haben.",
   "wn.c.planFreeShelf.title": "Mehr kostenlose offizielle Pläne",
   "wn.c.planFreeShelf.body":
     "Das gratis Einstiegsregal hat etwa dreißig benannte Workouts und Mehrwochenprogramme, damit du vor Pro echte Auswahl siehst.",
@@ -1931,6 +1955,12 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.planPhaseC.title": "Piani per trap bar, case silenziose e venti minuti",
+  "wn.c.planPhaseC.body":
+    "Sfoglia piani aggiunge full body con trap bar, una sessione da appartamento silenzioso e un full body da venti minuti sullo scaffale gratis, più solo rack, angolo landmine e ricostruzione unilaterale delle gambe per Pro.",
+  "wn.c.planUsageRank.title": "I piani popolari imparano dai salvataggi reali",
+  "wn.c.planUsageRank.body":
+    "Per te e Popolari spingono con delicatezza i piani che altri hanno salvato e aperto, e le pagine pubbliche mostrano il conteggio dei salvataggi quando ce ne sono alcuni.",
   "wn.c.planFreeShelf.title": "Più piani ufficiali gratis",
   "wn.c.planFreeShelf.body":
     "Lo scaffale gratis ha circa trenta allenamenti e programmi di più settimane con nome, così puoi vedere vera varietà prima di Pro.",
@@ -2413,6 +2443,12 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.planPhaseC.title": "トラップバー、静かな部屋、20分向けのプラン",
+  "wn.c.planPhaseC.body":
+    "プランを見るに、トラップバーの全身、静かなアパート向け、20分の全身が無料棚に加わり、Pro向けにラックのみ、ランドマインのコーナー、片脚の下半身再建も追加されます。",
+  "wn.c.planUsageRank.title": "人気プランは実際の保存から学ぶ",
+  "wn.c.planUsageRank.body":
+    "あなた向けと人気は、他の人が保存・開いたプランをやさしく押し上げ、公開プランページは数人が保存すると回数を表示します。",
   "wn.c.planFreeShelf.title": "無料の公式プランが増えました",
   "wn.c.planFreeShelf.body": "無料の入門棚には、名前付きのワークアウトと複数週プログラムが約30あり、Proの前に本物の選択肢を見られます。",
   "wn.c.librarySeed.title": "ルーティンライブラリの「Liftsmithから」",
@@ -2878,6 +2914,12 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.planPhaseC.title": "Planos para trap bar, casas silenciosas e vinte minutos",
+  "wn.c.planPhaseC.body":
+    "Ver planos acrescenta full body com trap bar, uma sessão de apartamento silencioso e um full body de vinte minutos na prateleira grátis, mais só rack, canto landmine e reconstrução unilateral das pernas para Pro.",
+  "wn.c.planUsageRank.title": "Os planos populares aprendem com guardados reais",
+  "wn.c.planUsageRank.body":
+    "Para ti e Populares reforçam suavemente os planos que outros guardaram e abriram, e as páginas públicas mostram a contagem quando já há alguns guardados.",
   "wn.c.planFreeShelf.title": "Mais planos oficiais grátis",
   "wn.c.planFreeShelf.body":
     "A prateleira grátis tem cerca de trinta treinos e programas de várias semanas com nome, para veres variedade a sério antes do Pro.",
@@ -3353,6 +3395,12 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.planPhaseC.title": "트랩바·조용한 집·20분용 플랜",
+  "wn.c.planPhaseC.body":
+    "플랜 찾아보기에 트랩바 전신, 조용한 아파트 세션, 20분 전신이 무료 선반에 추가되고, Pro용으로 랙만, 랜드마인 코너, 한 다리 하체 재건도 들어갑니다.",
+  "wn.c.planUsageRank.title": "인기 플랜이 실제 저장에서 배워요",
+  "wn.c.planUsageRank.body":
+    "나를 위한과 인기는 다른 사람이 저장·연 플랜을 살짝 올리고, 공개 플랜 페이지는 몇 명이 저장하면 횟수를 보여 줍니다.",
   "wn.c.planFreeShelf.title": "무료 공식 플랜이 더 많아졌어요",
   "wn.c.planFreeShelf.body":
     "무료 입문 선반에는 이름이 있는 운동과 여러 주 프로그램이 약 30개 있어, Pro 전에 진짜 선택지를 둘러볼 수 있어요.",
@@ -3805,6 +3853,12 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.planPhaseC.title": "Plany na trap bar, ciche mieszkania i dwadzieścia minut",
+  "wn.c.planPhaseC.body":
+    "Przeglądaj plany dodaje full body z trap barem, cichą sesję w mieszkaniu i dwudziestominutowy full body na darmowej półce, plus sam rack, róg landmine i jednostronną odbudowę nóg dla Pro.",
+  "wn.c.planUsageRank.title": "Popularne plany uczą się z prawdziwych zapisów",
+  "wn.c.planUsageRank.body":
+    "Dla ciebie i Popularne lekko podbijają plany, które inni zapisali i otworzyli, a publiczne strony planów pokazują liczbę zapisów, gdy kilka osób już zapisało.",
   "wn.c.planFreeShelf.title": "Więcej darmowych oficjalnych planów",
   "wn.c.planFreeShelf.body":
     "Darmowa półka startowa ma około trzydziestu nazwanych treningów i programów wielotygodniowych, żebyś przed Pro mógł przeglądać prawdziwy wybór.",
@@ -4278,6 +4332,12 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.planPhaseC.title": "Trap bar, sessiz evler ve yirmi dakika için planlar",
+  "wn.c.planPhaseC.body":
+    "Planlara göz at, ücretsiz rafa trap bar full body, sessiz daire seansı ve yirmi dakikalık full body ekler; Pro’ya rack-only, landmine köşesi ve tek bacak alt vücut yeniden inşası da gelir.",
+  "wn.c.planUsageRank.title": "Popüler planlar gerçek kayıtlardan öğrenir",
+  "wn.c.planUsageRank.body":
+    "Senin için ve Popüler, başkalarının kaydedip açtığı planları hafifçe öne çıkarır; herkese açık plan sayfaları birkaç kişi kaydedince sayıyı gösterir.",
   "wn.c.planFreeShelf.title": "Daha fazla ücretsiz resmi plan",
   "wn.c.planFreeShelf.body":
     "Ücretsiz başlangıç rafında yaklaşık otuz adlı antrenman ve çok haftalık program var; Pro’dan önce gerçek çeşitliliğe bakabilirsin.",

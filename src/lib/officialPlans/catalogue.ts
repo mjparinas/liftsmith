@@ -1681,6 +1681,63 @@ named(
   [d("Seated upper", "machine-chest-press 3, machine-row 3, machine-shoulder-press 3, pec-deck 2, machine-preacher-curl 2")],
 );
 
+// Phase C editorial cadence (2026-12-08): a few named plans for common dead ends —
+// trap-bar gyms, quiet home training, sub-20-minute sessions, rack-only homes, and unilateral lower work.
+named(
+  "Trap bar full body",
+  ["strength", "any", 81, "fullBody barbell strength legs"],
+  "Squat, hinge, shrug and carry patterns that keep the load in the middle of the body.",
+  "Gyms with a trap bar (hex bar) where a straight bar feels awkward.",
+  [d("Trap bar day", "trap-bar-deadlift 4, trap-bar-squat 3, trap-bar-shrug 3, trap-bar-carry 2, hanging-knee-raise 3")],
+  { free: true, aka: ["hex bar workout", "trap bar workout"] },
+);
+named(
+  "Quiet apartment session",
+  ["fitness", "any", 76, "fullBody home dumbbell bodyweight busy"],
+  "No drops, no slam: controlled dumbbells and floor work that stays neighbour-friendly.",
+  "Apartment lifters who need a full session without waking the floor below.",
+  [d("Quiet floor", "goblet-squat 3, db-floor-press 3, inverted-row 3, db-rdl 3, wall-sit 2, dead-bug 3")],
+  { free: true, aka: ["apartment workout", "quiet workout"] },
+);
+named(
+  "Twenty-minute full body",
+  ["fitness", "any", 84, "fullBody busy dumbbell"],
+  "Five big moves and you are done — built for a lunch gap or a late train.",
+  "Busy people who keep skipping longer workouts.",
+  [d("Twenty minutes", "goblet-squat 3, db-floor-press 3, db-bent-over-row 3, db-rdl 2, db-standing-press 2")],
+  { free: true, aka: ["20 minute workout", "quick full body"] },
+);
+named(
+  "Power rack only",
+  ["strength", "intermediate", 58, "fullBody barbell strength home"],
+  "Squats, pulls and presses that never leave the rack — no separate bench needed.",
+  "Home gyms that own a rack and a bar but not a flat bench.",
+  [
+    d("Squat and press", "back-squat 4, overhead-press 3, rack-pull 3, hanging-knee-raise 3"),
+    d("Hinge and row", "romanian-deadlift 4, barbell-row 4, front-squat 3, barbell-curl 2"),
+  ],
+  { weeks: 4, aka: ["rack only", "home rack"] },
+);
+named(
+  "Landmine corner session",
+  ["muscle", "any", 61, "fullBody barbell hypertrophy"],
+  "One bar in a landmine sleeve: presses, rows, squats and a twist.",
+  "Crowded floors where a landmine corner is freer than a rack.",
+  [d("Landmine", "landmine-squat 3, landmine-press 3, landmine-row 3, landmine-rdl 3, landmine-rotation 2")],
+  { aka: ["landmine workout"] },
+);
+named(
+  "Single-leg lower rebuild",
+  ["fitness", "intermediate", 55, "legs glutes strength"],
+  "Split squats, single-leg hinges and step-ups so each leg earns its share.",
+  "Lifters whose knees or hips prefer one-leg work after a flare or imbalance.",
+  [
+    d("Left bias", "bulgarian-split-squat 3, single-leg-rdl 3, step-up 3, single-leg-glute-bridge 3"),
+    d("Right bias", "reverse-lunge 3, single-leg-hip-thrust 3, lateral-lunge 3, single-leg-calf-raise 3"),
+  ],
+  { weeks: 4, aka: ["unilateral legs", "single leg workout"] },
+);
+
 export const OFFICIAL_PLANS: readonly OfficialPlan[] = out;
 export const OFFICIAL_BY_ID: ReadonlyMap<string, OfficialPlan> = new Map(out.map((p) => [p.id, p]));
 

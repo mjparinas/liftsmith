@@ -978,3 +978,5 @@ Did you know? Team links now work when an athlete signs in after opening them, s
 **New, 2026-12-17.** "Two hundred plans, ranked for you" (`official-plans`) extends with filter chips (workout vs program, days a week, tags), Template wording, and a Did you know that standing programs keep built-in rules while Official Plans use your progression ([Official Plans](official-plans.md)); `fresh` moved so it goes next again. Screenshot unchanged.
 
 **Updated 2026-12-08.** `official-plans` trimmed to five points (weekly max): ~30 free shelf / Pro for the rest, filters and tags, save a day without leaving a standing program, From Liftsmith library days and save counts on cards; `fresh` set to 2026-12-08 so it goes next again ([Official Plans](official-plans.md) Phase B).
+
+**Updated 2026-12-19.** `official-plans` folds in trap-bar / quiet-home / twenty-minute free plans, For you / Popular soft-boost from save counts, and public pages that can show saves; `fresh` set to 2026-12-19 so it goes next again ([Official Plans](official-plans.md) Phase C).

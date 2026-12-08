@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { PlanSaves } from "@/components/site/PlanSaves";
 import { Crumbs, CtaBanner, CtaInline, JsonLd, LinkGrid, SitePage } from "@/components/site/SiteChrome";
 import { LOCAL_GUIDES } from "@/content/exerciseGuides/i18n";
 import { BRAND } from "@/lib/brand";
@@ -107,6 +108,7 @@ export function PlanView({ lang, id }: { lang: SiteLang; id: string }) {
         <span className="font-semibold text-ink">{t.forWhom}: </span>
         {p.forWhom}
       </p>
+      <PlanSaves planId={p.id} lang={lang} />
       <dl className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
         {facts.map(([k, v]) => (
           <div key={k} className="card p-4">

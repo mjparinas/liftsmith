@@ -369,7 +369,7 @@ export const fr: FeaturesText = {
     },
     "official-plans": {
       name: "Bibliothèque de programmes officiels",
-      body: "Environ deux cents séances et programmes de plusieurs semaines Liftsmith, chacun avec une courte description et des tags. Filtrez par fessiers, pectoraux, bras et plus, aimez vos favoris (ils restent en haut) et enregistrez une journée. Classés selon votre expérience, objectif et préférences — et les plans populaires restent bien visibles. Environ trente starters gratuits ; le reste est Pro. Dès qu'un plan a quelques enregistrements, le compte peut s'afficher sur la carte.",
+      body: "Environ deux cents séances et programmes de plusieurs semaines Liftsmith, chacun avec une courte description et des tags — y compris des jours selon l’équipement (trap bar, appartement discret, sessions courtes). Filtrez par fessiers, pectoraux, bras et plus, aimez vos favoris (ils restent en haut) et enregistrez une journée. Classés selon votre expérience, objectif et préférences — les enregistrements aident Populaires et Pour vous. Environ trente starters gratuits ; le reste est Pro. Dès qu'un plan a quelques enregistrements, le compte peut s'afficher sur la carte et la page publique.",
       proPart: "Pro débloque tout le catalogue au-delà des programmes gratuits.",
       note: "Les programmes fixes classiques avec leur propre progression restent gratuits sous Programmes classiques.",
     },

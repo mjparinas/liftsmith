@@ -147,6 +147,8 @@ export interface PlanSearch {
   priorities?: readonly string[];
   daysPerWeek?: number;
   minutes?: number;
+  /** Global save/open counts (from `/api/plans/stats/`) soft-boost For you and Popular. */
+  usage?: Readonly<Record<string, { saves: number; opens: number }>>;
 }
 
 export interface RankedPlan extends OfficialPlan {

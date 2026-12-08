@@ -51,6 +51,15 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.69.0",
+    day: "2026-12-19",
+    headline: "More Official Plans for trap bars, quiet homes and short sessions — plus save counts that shape Popular",
+    changes: [
+      { id: "planPhaseC", kind: "new", icon: "layers", route: "plans" },
+      { id: "planUsageRank", kind: "better", icon: "search", route: "plans" },
+    ],
+  },
+  {
     version: "0.68.0",
     day: "2026-12-18",
     headline: "A bigger free Official Plans shelf, From Liftsmith days in the library, and save counts",

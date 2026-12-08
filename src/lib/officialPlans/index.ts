@@ -1,7 +1,7 @@
 export { canOpenPlan, planNeedsPro } from "./access";
 export { FREE_PLAN_COUNT, OFFICIAL_BY_ID, OFFICIAL_PLANS, PRO_PLAN_COUNT } from "./catalogue";
 export { isLikedPlan, toggleLikedPlan } from "./likes";
-export { getOfficialPlan, rankOfficialPlans } from "./rank";
+export { getOfficialPlan, rankOfficialPlans, usageBoost } from "./rank";
 export type {
   OfficialPlan,
   PlanDay,
