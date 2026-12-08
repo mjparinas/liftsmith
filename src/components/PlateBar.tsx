@@ -1,6 +1,6 @@
 "use client";
 
-import { plateStyle, type Loading } from "@/lib/plates";
+import { PLATE_LABEL_MIN_HEIGHT, plateStyle, type Loading } from "@/lib/plates";
 import type { Unit } from "@/lib/types";
 import { fmtNum } from "@/lib/units";
 
@@ -174,7 +174,7 @@ export function PlateBar({
                   {/* 2.5 lb / 1.25 kg and up: a number on every plate, both sleeves. Only the
                       tiniest change plates stay blank. The right sleeve is drawn mirrored, so
                       the number is flipped back so it stays upright. */}
-                  {s.height >= 37 && (
+                  {s.height >= PLATE_LABEL_MIN_HEIGHT && (
                     <text
                       x={x + s.width / 2}
                       y={cy + 3.5}

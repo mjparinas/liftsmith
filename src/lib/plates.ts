@@ -209,6 +209,12 @@ function hueFor(weight: number, unit: "kg" | "lb"): PlateHue {
 export const BUMPER_MIN_KG = 4.5;
 
 /**
+ * Smallest drawn plate height that still gets a weight number (2D bar graphic and 3D face stamps).
+ * Covers 5 lb / 2.5 lb and 5 kg / 2.5 kg / 1.25 kg; only the tiniest change plates stay blank.
+ */
+export const PLATE_LABEL_MIN_HEIGHT = 37;
+
+/**
  * How a plate is drawn: colours are CSS tokens (globals.css), so they follow light and dark mode. With `bumper`, a
  * full-size plate (`BUMPER_MIN_KG` and up) is the full height whatever it weighs, and heavier ones are thicker.
  */
