@@ -310,7 +310,8 @@ export function GainRow({
 }: {
   rank: number;
   name: string;
-  range: string;
+  /** Start → end in the lifter's unit. Left out when weights are hidden or the snapshot has no estimates. */
+  range?: string;
   from: number;
   to: number;
   pct: number;
@@ -341,7 +342,7 @@ export function GainRow({
           />
           <span className="absolute inset-y-0 w-0.5 bg-surface" style={{ left: `${Math.min(96, (from / Math.max(to, 0.01)) * 100)}%` }} />
         </span>
-        <span className="num mt-0.5 block text-xs text-muted">{range}</span>
+        {range ? <span className="num mt-0.5 block text-xs text-muted">{range}</span> : null}
       </span>
     </li>
   );
