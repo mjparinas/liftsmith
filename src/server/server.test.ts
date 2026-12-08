@@ -105,6 +105,23 @@ describe("collecting usage events", () => {
     expect(await query("SELECT * FROM events")).toHaveLength(1);
   });
 
+  it("counts Official Plans save and open feature events once", async () => {
+    const { FREE_PLAN_COUNT, OFFICIAL_PLANS } = await import("@/lib/officialPlans");
+    expect(FREE_PLAN_COUNT).toBeGreaterThan(0);
+    const planId = OFFICIAL_PLANS.find((p) => p.tier === "free")!.id;
+    await storeBatch(
+      batch([
+        { id: "ev-plansave1", name: "feature", at: NOW, props: { name: "plan_save", detail: planId } },
+        { id: "ev-planopen1", name: "feature", at: NOW, props: { name: "plan_open", detail: planId } },
+      ]),
+      {},
+      NOW,
+    );
+    await storeBatch(batch([{ id: "ev-plansave1", name: "feature", at: NOW, props: { name: "plan_save", detail: planId } }]), {}, NOW);
+    const [row] = await query<{ saves: number; opens: number }>("SELECT saves, opens FROM official_plan_stats WHERE plan_id = ?", [planId]);
+    expect(row).toEqual({ saves: 1, opens: 1 });
+  });
+
   it("reads only the country and region from the request", () => {
     expect(
       whereFrom(new Headers({ "x-vercel-ip-country": "ca", "x-vercel-ip-country-region": "ON", "x-vercel-ip-city": "Ottawa" })),

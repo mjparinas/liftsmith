@@ -1270,16 +1270,17 @@ export const emails: Record<string, Words> = {
     dyk: "Forge Score yaş ayarı aynı kartta: doğum yılın Senin verilerin’de olunca aç.",
   },
   "official-plans": {
-    title: "Two hundred plans, ranked for you",
-    intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",
+    title: "İki yüz plan, sana göre sıralı",
+    intro:
+      "Liftsmith’ten hazır antrenman ve çok haftalık programlara göz at — trap bar, sessiz ev ve kısa seanslar da var. İstediklerini beğen — üstte kalırlar.",
     points: [
-      "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
-      "Each plan has a one-sentence description and tags. Filter by glutes, chest, arms, legs and more under the search box.",
-      "Search by words like PPL or full body. Sort For you, Popular or New, and turn on Fits my gym.",
-      "Tap the star to like a plan; liked ones always float to the top. Popular and trendy plans stay near the top too.",
-      "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
+      "Ayarlar › Program › Planlara göz at’ı veya Programlar › Liftsmith planlarını aç.",
+      "Ücretsiz rafta trap bar full body, sessiz daire seansı ve yirmi dakikalık full body var; Pro rack-only, landmine köşesi ve daha fazlasını açar.",
+      "Antrenman veya program, haftada gün ve etiketlere göre filtrele; Salonuma uyar da var — Senin için ve Popüler, başkalarının kaydettiği planları hafifçe öne çıkarır.",
+      "Bir günü rutinlerine kaydet ve Bugün’den istediğin gün kullan — yerleşik ilerlemeli sabit programdan çıkmazsın.",
+      "Herkese açık plan sayfaları birkaç kişi kaydedince sayıyı gösterir; tek günlük şablonlar Rutinlere göz at’ta Liftsmith’ten altında da görünür.",
     ],
-    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you — and editorial popularity keeps high-demand plans visible.",
+    dyk: "Klasik 5×5 ve antrenman maks dalgaları kendi kuralları olan sabit programlardır. Resmi planlar senin ilerlemeni kullanan şablonlardır.",
   },
   "lifetime-pro": {
     title: "Hizmet sürdükçe Pro",

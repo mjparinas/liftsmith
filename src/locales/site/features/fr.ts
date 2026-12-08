@@ -364,12 +364,12 @@ export const fr: FeaturesText = {
     },
     "routine-library": {
       name: "Bibliothèque de routines",
-      body: "Cherchez les routines publiées par d'autres selon l'objectif, des mots et ce que votre salle propose, enregistrez-en une d'un geste et notez-la avec des étoiles. Publiez la vôtre depuis son éditeur, avec ou sans votre nom, et elle a sa propre page sur le site. Seuls les exercices et les séries sont partagés, jamais vos charges ni vos notes.",
+      body: "Cherchez les routines publiées par d'autres selon l'objectif, des mots et ce que votre salle propose, enregistrez-en une d'un geste et notez-la avec des étoiles. Les modèles officiels d'un jour apparaissent sous Par Liftsmith. Publiez la vôtre depuis son éditeur, avec ou sans votre nom, et elle a sa propre page sur le site. Seuls les exercices et les séries sont partagés, jamais vos charges ni vos notes.",
       note: "Publier demande un compte et 18 ans. Tout le monde peut parcourir.",
     },
     "official-plans": {
       name: "Bibliothèque de programmes officiels",
-      body: "Environ deux cents séances et programmes de plusieurs semaines Liftsmith, chacun avec une courte description et des tags. Filtrez par fessiers, pectoraux, bras et plus, aimez vos favoris (ils restent en haut) et enregistrez une journée. Classés selon votre expérience, objectif et préférences — et les plans populaires restent bien visibles. Une vitrine gratuite ; le reste est Pro.",
+      body: "Environ deux cents séances et programmes de plusieurs semaines Liftsmith, chacun avec une courte description et des tags — y compris des jours selon l’équipement (trap bar, appartement discret, sessions courtes). Filtrez par fessiers, pectoraux, bras et plus, aimez vos favoris (ils restent en haut) et enregistrez une journée. Classés selon votre expérience, objectif et préférences — les enregistrements aident Populaires et Pour vous. Environ trente starters gratuits ; le reste est Pro. Dès qu'un plan a quelques enregistrements, le compte peut s'afficher sur la carte et la page publique.",
       proPart: "Pro débloque tout le catalogue au-delà des programmes gratuits.",
       note: "Les programmes fixes classiques avec leur propre progression restent gratuits sous Programmes classiques.",
     },

@@ -177,6 +177,23 @@ describe("Today and Progress extras", () => {
     expect(await screen.findByRole("heading", { name: "Routines" })).toBeInTheDocument();
   });
 
+  it("on a standing program, Today still offers a one-off workout that keeps the program's place", async () => {
+    const user = userEvent.setup();
+    await onboard(user);
+    const { pickProgram } = await import("@/lib/programs");
+    await act(async () => {
+      const s = useApp.getState();
+      const gym = s.gyms[0]!;
+      s.setProfile({
+        planSource: pickProgram("waves", { profile: s.profile, gym, events: s.events, now: Date.now() }),
+      });
+    });
+    const row = await screen.findByTestId("today-routines");
+    expect(row).toHaveTextContent("Do a different workout today");
+    expect(row).toHaveTextContent("Training max waves");
+    expect(row).toHaveTextContent("keeps its next day");
+  });
+
   it("adds cardio after the lifting on Today, with its machine and minutes", async () => {
     const user = userEvent.setup();
     await onboard(user);

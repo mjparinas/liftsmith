@@ -1290,15 +1290,16 @@ export const emails: Record<string, Words> = {
   },
   "official-plans": {
     title: "Two hundred plans, ranked for you",
-    intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",
+    intro:
+      "Browse ready-made workouts and multi-week programs from Liftsmith — including trap-bar, quiet-home and short sessions. Like the ones you want — they stay at the top.",
     points: [
       "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
-      "Each plan has a one-sentence description and tags. Filter by glutes, chest, arms, legs and more under the search box.",
-      "Search by words like PPL or full body. Sort For you, Popular or New, and turn on Fits my gym.",
-      "Tap the star to like a plan; liked ones always float to the top. Popular and trendy plans stay near the top too.",
-      "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
+      "The free shelf includes trap-bar full body, a quiet apartment session and a twenty-minute full body; Pro unlocks rack-only, landmine corner and more.",
+      "Filter by workout vs program, days a week and tags, plus Fits my gym — For you and Popular soft-boost plans others have saved.",
+      "Save a day to your routines and use it any day from Today — it won't leave a standing program with built-in progression.",
+      "Public plan pages show the save count once a few people have saved, and single-day templates also appear under From Liftsmith in Browse routines.",
     ],
-    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you — and editorial popularity keeps high-demand plans visible.",
+    dyk: "Classic 5×5 and Training max waves are standing programs with their own rules. Official Plans are templates that use your progression.",
   },
   "lifetime-pro": {
     title: "Pro for the life of the service",

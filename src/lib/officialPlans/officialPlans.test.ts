@@ -4,7 +4,7 @@ import { EXERCISE_BY_ID } from "../exercises";
 import { canOpenPlan } from "./access";
 import { FREE_PLAN_COUNT, OFFICIAL_PLANS, PRO_PLAN_COUNT } from "./catalogue";
 import { toggleLikedPlan } from "./likes";
-import { rankOfficialPlans } from "./rank";
+import { rankOfficialPlans, usageBoost } from "./rank";
 import { cardTags } from "./tags";
 
 const baseSearch = {
@@ -19,7 +19,7 @@ const baseSearch = {
 describe("official plans catalogue", () => {
   it("has at least 200 plans and a free starter shelf", () => {
     expect(OFFICIAL_PLANS.length).toBeGreaterThanOrEqual(200);
-    expect(FREE_PLAN_COUNT).toBeGreaterThanOrEqual(15);
+    expect(FREE_PLAN_COUNT).toBeGreaterThanOrEqual(28);
     expect(PRO_PLAN_COUNT).toBeGreaterThan(FREE_PLAN_COUNT);
   });
 
@@ -52,12 +52,53 @@ describe("official plans catalogue", () => {
     }
   });
 
+  it("has no numbered filler: every plan has its own title", () => {
+    expect(new Set(OFFICIAL_PLANS.map((p) => p.title)).size).toBe(OFFICIAL_PLANS.length);
+    for (const p of OFFICIAL_PLANS) expect(p.title).not.toMatch(/variant/i);
+  });
+
   it("has unique ids", () => {
     expect(new Set(OFFICIAL_PLANS.map((p) => p.id)).size).toBe(OFFICIAL_PLANS.length);
+  });
+
+  it("includes Phase C dead-end plans for trap bar, quiet home and short sessions", () => {
+    const ids = new Set(OFFICIAL_PLANS.map((p) => p.id));
+    for (const id of [
+      "trap-bar-full-body",
+      "quiet-apartment-session",
+      "twenty-minute-full-body",
+      "power-rack-only",
+      "landmine-corner-session",
+      "single-leg-lower-rebuild",
+    ]) {
+      expect(ids.has(id), id).toBe(true);
+    }
+    expect(OFFICIAL_PLANS.find((p) => p.id === "trap-bar-full-body")!.aka).toContain("hex bar workout");
+  });
+});
+
+describe("usageBoost", () => {
+  it("grows slowly with saves and opens", () => {
+    expect(usageBoost(undefined)).toBe(0);
+    expect(usageBoost({ saves: 0, opens: 0 })).toBe(0);
+    expect(usageBoost({ saves: 9, opens: 0 })).toBeGreaterThan(usageBoost({ saves: 0, opens: 0 }));
+    expect(usageBoost({ saves: 99, opens: 0 })).toBeLessThan(usageBoost({ saves: 9, opens: 0 }) * 3);
   });
 });
 
 describe("rankOfficialPlans", () => {
+  it("soft-boosts Popular from global save counts", () => {
+    const a = OFFICIAL_PLANS.find((p) => p.tier === "free" && p.popularity < 90)!;
+    const b = OFFICIAL_PLANS.find((p) => p.tier === "free" && p.id !== a.id && p.popularity <= a.popularity)!;
+    const without = rankOfficialPlans({ ...baseSearch, sort: "popular" }).map((p) => p.id);
+    const withUsage = rankOfficialPlans({
+      ...baseSearch,
+      sort: "popular",
+      usage: { [b.id]: { saves: 500, opens: 2000 } },
+    }).map((p) => p.id);
+    expect(withUsage.indexOf(b.id)).toBeLessThan(without.indexOf(b.id));
+  });
+
   it("floats liked plans to the top", () => {
     const likedId = OFFICIAL_PLANS.find((p) => p.tier === "free")!.id;
     const ranked = rankOfficialPlans({
@@ -112,6 +153,32 @@ describe("rankOfficialPlans", () => {
       sort: "popular",
     });
     expect(hits.some((p) => p.id === "beginner-barbell-full")).toBe(true);
+  });
+
+  it("filters by kind, days a week and focus", () => {
+    const workouts = rankOfficialPlans({
+      ...baseSearch,
+      kind: "workout",
+      sort: "popular",
+    });
+    expect(workouts.length).toBeGreaterThan(0);
+    expect(workouts.every((p) => p.kind === "workout")).toBe(true);
+
+    const three = rankOfficialPlans({
+      ...baseSearch,
+      days: 3,
+      sort: "popular",
+    });
+    expect(three.length).toBeGreaterThan(0);
+    expect(three.every((p) => p.daysPerWeek === 3)).toBe(true);
+
+    const glutes = rankOfficialPlans({
+      ...baseSearch,
+      focus: "glutes",
+      sort: "popular",
+    });
+    expect(glutes.length).toBeGreaterThan(0);
+    expect(glutes.every((p) => p.focus.includes("glutes"))).toBe(true);
   });
 });
 

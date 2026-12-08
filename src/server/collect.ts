@@ -5,6 +5,7 @@ import { createHash, createHmac } from "node:crypto";
 import { referrerHost, type Batch, type PageView } from "@/lib/analyticsSchema";
 
 import { query, run, batch as runBatch } from "./db";
+import { notePlanStat } from "./planStats";
 
 const DAY = 86_400_000;
 
@@ -106,6 +107,15 @@ export async function storeBatch(b: Batch, where: Where, now = Date.now()): Prom
     }
   }
   await runBatch(stmts);
+  // Official Plans social proof: count plan_save / plan_open feature events once per event id.
+  for (const e of b.events) {
+    if (e.name !== "feature" || !e.props) continue;
+    const fname = e.props.name;
+    const detail = e.props.detail;
+    if (typeof fname !== "string" || typeof detail !== "string") continue;
+    if (fname === "plan_save") await notePlanStat(e.id, "save", detail);
+    else if (fname === "plan_open") await notePlanStat(e.id, "open", detail);
+  }
   if (a.asaToken) void resolveSearchAds(c.installId, a.asaToken);
   return { stored: b.events.length };
 }

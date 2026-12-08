@@ -1275,15 +1275,16 @@ export const emails: Record<string, Words> = {
   },
   "official-plans": {
     title: "Doscientos planes, ordenados para ti",
-    intro: "Explora entrenamientos y programas de varias semanas de Liftsmith. Marca con Me gusta los que quieras: se quedan arriba.",
+    intro:
+      "Explora entrenamientos y programas de varias semanas de Liftsmith — también barra trampa, piso silencioso y sesiones cortas. Marca los que quieras: se quedan arriba.",
     points: [
-      "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
-      "Each plan has a one-sentence description and tags. Filter by glutes, chest, arms, legs and more under the search box.",
-      "Search by words like PPL or full body. Sort For you, Popular or New, and turn on Fits my gym.",
-      "Tap the star to like a plan; liked ones always float to the top. Popular and trendy plans stay near the top too.",
-      "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
+      "Abre Ajustes › Programa › Ver planes, o Programas › Planes de Liftsmith.",
+      "La estantería gratis incluye cuerpo completo con barra trampa, una sesión de piso silencioso y un cuerpo completo de veinte minutos; Pro abre solo rack, esquina landmine y más.",
+      "Filtra por entrenamiento o programa, días a la semana y etiquetas, más Cabe en mi gimnasio — Para ti y Populares impulsan planes que otros han guardado.",
+      "Guarda un día en tus rutinas y úsalo cualquier día desde Hoy: no abandona un plan fijo con progresión integrada.",
+      "Las páginas públicas muestran el número de guardados cuando ya hay unos cuantos, y las plantillas de un día también aparecen bajo De Liftsmith al explorar rutinas.",
     ],
-    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you — and editorial popularity keeps high-demand plans visible.",
+    dyk: "El 5×5 clásico y las ondas de máximo de entrenamiento son programas fijos con sus propias reglas. Los planes oficiales son plantillas que usan tu progresión.",
   },
   "lifetime-pro": {
     title: "Pro mientras exista el servicio",

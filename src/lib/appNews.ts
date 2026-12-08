@@ -51,6 +51,35 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.69.0",
+    day: "2026-12-19",
+    headline: "More Official Plans for trap bars, quiet homes and short sessions — plus save counts that shape Popular",
+    changes: [
+      { id: "planPhaseC", kind: "new", icon: "layers", route: "plans" },
+      { id: "planUsageRank", kind: "better", icon: "search", route: "plans" },
+    ],
+  },
+  {
+    version: "0.68.0",
+    day: "2026-12-18",
+    headline: "A bigger free Official Plans shelf, From Liftsmith days in the library, and save counts",
+    changes: [
+      { id: "planFreeShelf", kind: "better", icon: "layers", route: "plans" },
+      { id: "librarySeed", kind: "new", icon: "search", route: "library" },
+      { id: "planSaves", kind: "new", icon: "star", route: "plans" },
+    ],
+  },
+  {
+    version: "0.67.0",
+    day: "2026-12-17",
+    headline: "Find Official Plans by days, kind and tags — and keep a standing program while you do a one-off day",
+    changes: [
+      { id: "planFilters", kind: "new", icon: "search", route: "plans" },
+      { id: "programVsRoutine", kind: "better", icon: "layers", route: "today" },
+      { id: "libraryLevel", kind: "better", icon: "search", route: "library" },
+    ],
+  },
+  {
     version: "0.66.0",
     day: "2026-12-16",
     headline: "Quiet moments that say more: ordinary finishes, rest days, Forged, and clearer Plans",

@@ -416,12 +416,12 @@ export const pl: FeaturesText = {
     },
     "routine-library": {
       name: "Biblioteka rutyn",
-      body: "Szukaj rutyn opublikowanych przez innych według celu, słów i sprzętu na twojej siłowni, zapisz jedną jednym dotknięciem i oceń ją gwiazdkami. Opublikuj własną z jej edytora, z imieniem lub bez, a dostanie własną stronę w serwisie. Wychodzą tylko ćwiczenia i serie, nigdy twoje ciężary ani notatki.",
+      body: "Szukaj rutyn opublikowanych przez innych według celu, słów i sprzętu na twojej siłowni, zapisz jedną jednym dotknięciem i oceń ją gwiazdkami. Oficjalne jednodniowe szablony pojawiają się pod Od Liftsmith. Opublikuj własną z jej edytora, z imieniem lub bez, a dostanie własną stronę w serwisie. Wychodzą tylko ćwiczenia i serie, nigdy twoje ciężary ani notatki.",
       note: "Publikowanie wymaga konta i ukończonych 18 lat. Przeglądać może każdy.",
     },
     "official-plans": {
       name: "Biblioteka oficjalnych planów",
-      body: "Około dwustu treningów i programów wielotygodniowych Liftsmith, każdy z krótkim opisem i tagami. Filtruj po pośladkach, klatce, rękach i więcej, polub ulubione (zostają na górze) i zapisz dzień. Ranking według doświadczenia, celu i preferencji — popularne plany też zostają wysoko. Darmowa półka startowa; reszta to Pro.",
+      body: "Około dwustu treningów i programów wielotygodniowych Liftsmith, każdy z krótkim opisem i tagami — też dni pod sprzęt, jak trap bar, ciche mieszkanie i krótkie sesje. Filtruj po pośladkach, klatce, rękach i więcej, polub ulubione (zostają na górze) i zapisz dzień. Ranking według doświadczenia, celu i preferencji — liczby zapisów pomagają Popularnym i Dla ciebie. Około trzydziestu darmowych starterów; reszta to Pro. Gdy plan ma kilka zapisów, liczba może pojawić się na karcie i publicznej stronie.",
       proPart: "Pro odblokowuje cały katalog poza darmowymi startowymi.",
       note: "Klasyczne stałe programy z własną progresją nadal są darmowe.",
     },

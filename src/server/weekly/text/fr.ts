@@ -1281,16 +1281,17 @@ export const emails: Record<string, Words> = {
     dyk: "L’ajustement selon l’âge du Forge Score est sur la même carte : activez-le une fois votre année de naissance dans Vos infos.",
   },
   "official-plans": {
-    title: "Two hundred plans, ranked for you",
-    intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",
+    title: "Deux cents programmes, classés pour vous",
+    intro:
+      "Parcourez des séances et programmes de plusieurs semaines chez Liftsmith — aussi trap bar, appartement discret et sessions courtes. Aimez ceux que vous voulez — ils restent en haut.",
     points: [
-      "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
-      "Each plan has a one-sentence description and tags. Filter by glutes, chest, arms, legs and more under the search box.",
-      "Search by words like PPL or full body. Sort For you, Popular or New, and turn on Fits my gym.",
-      "Tap the star to like a plan; liked ones always float to the top. Popular and trendy plans stay near the top too.",
-      "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
+      "Ouvrez Réglages › Programme › Parcourir les programmes, ou Programmes › Plans Liftsmith.",
+      "La vitrine gratuite inclut un full body trap bar, une séance d’appartement silencieux et un full body de vingt minutes ; Pro débloque rack seul, coin landmine et plus.",
+      "Filtrez par séance ou programme, jours par semaine et tags, plus Adapté à ma salle — Pour vous et Populaires boostent les plans que d’autres ont enregistrés.",
+      "Enregistrez une journée dans vos routines et utilisez-la n’importe quel jour depuis Aujourd’hui — sans quitter un programme fixe à progression intégrée.",
+      "Les pages publiques affichent le nombre d’enregistrements dès qu’il y en a quelques-uns, et les modèles d’un jour apparaissent aussi sous Par Liftsmith dans Parcourir les routines.",
     ],
-    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you — and editorial popularity keeps high-demand plans visible.",
+    dyk: "Le 5×5 classique et les vagues de max d’entraînement sont des programmes fixes avec leurs propres règles. Les plans officiels sont des modèles qui utilisent votre progression.",
   },
   "lifetime-pro": {
     title: "Pro pour la durée du service",

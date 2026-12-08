@@ -1277,16 +1277,17 @@ export const emails: Record<string, Words> = {
     dyk: "Die Altersanpassung für den Forge Score sitzt auf derselben Karte: schalte sie ein, sobald dein Geburtsjahr in Deine Daten steht.",
   },
   "official-plans": {
-    title: "Two hundred plans, ranked for you",
-    intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",
+    title: "Zweihundert Pläne, für dich sortiert",
+    intro:
+      "Durchsuche fertige Workouts und Mehrwochenprogramme von Liftsmith — auch Trap Bar, leise Wohnung und kurze Sessions. Markiere die, die dir gefallen — sie bleiben oben.",
     points: [
-      "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
-      "Each plan has a one-sentence description and tags. Filter by glutes, chest, arms, legs and more under the search box.",
-      "Search by words like PPL or full body. Sort For you, Popular or New, and turn on Fits my gym.",
-      "Tap the star to like a plan; liked ones always float to the top. Popular and trendy plans stay near the top too.",
-      "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
+      "Öffne Einstellungen › Programm › Pläne durchsuchen, oder Programme › Pläne von Liftsmith.",
+      "Im gratis Regal: Ganzkörper mit Trap Bar, eine leise Wohnungs-Session und ein Zwanzig-Minuten-Ganzkörper; Pro schaltet nur Rack, Landmine-Ecke und mehr frei.",
+      "Filtere nach Workout oder Programm, Tagen pro Woche und Tags, plus Passt zu meinem Studio — Für dich und Beliebt heben Pläne an, die andere gespeichert haben.",
+      "Speichere einen Tag in deine Routinen und nutze ihn jederzeit von Heute — ohne einen Dauerplan mit eingebauter Progression zu verlassen.",
+      "Öffentliche Planseiten zeigen die Speicherzahl, sobald ein paar Leute gespeichert haben, und Eintages-Vorlagen erscheinen auch unter Von Liftsmith in Routinen durchsuchen.",
     ],
-    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you — and editorial popularity keeps high-demand plans visible.",
+    dyk: "Klassisches 5×5 und Trainingsmax-Wellen sind Dauerprogramme mit eigenen Regeln. Offizielle Pläne sind Vorlagen, die deine Progression nutzen.",
   },
   "lifetime-pro": {
     title: "Pro für die Laufzeit des Dienstes",

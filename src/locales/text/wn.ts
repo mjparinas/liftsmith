@@ -4,6 +4,29 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.planPhaseC.title": "Plans for trap bars, quiet flats and twenty minutes",
+  "wn.c.planPhaseC.body":
+    "Browse plans adds trap-bar full body, a quiet apartment session and a twenty-minute full body on the free shelf, plus rack-only, landmine corner and single-leg lower rebuild for Pro.",
+  "wn.c.planUsageRank.title": "Popular plans learn from real saves",
+  "wn.c.planUsageRank.body":
+    "For you and Popular soft-boost plans other lifters have saved and opened, and public plan pages show the save count once a few people have saved.",
+  "wn.c.planFreeShelf.title": "More free Official Plans",
+  "wn.c.planFreeShelf.body":
+    "The free starter shelf is about thirty named workouts and multi-week programs so you can browse real variety before Pro.",
+  "wn.c.librarySeed.title": "From Liftsmith in the routine library",
+  "wn.c.librarySeed.body":
+    "Official single-day templates now show under From Liftsmith in Browse routines, with their own pages on the website.",
+  "wn.c.planSaves.title": "See how often a plan is saved",
+  "wn.c.planSaves.body": "Once a few people have saved an Official Plan to their routines, the count shows on the card and detail.",
+  "wn.c.libraryLevel.title": "Level filters in the routine library",
+  "wn.c.libraryLevel.body":
+    "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
+  "wn.c.planFilters.title": "Filter Official Plans your way",
+  "wn.c.planFilters.body":
+    "Browse plans by workout or multi-week program, days a week and tags — glutes, chest, arms and more — on top of goal, level and Fits my gym. A card points you to standing programs when you want built-in progression.",
+  "wn.c.programVsRoutine.title": "Standing plan vs a workout for today",
+  "wn.c.programVsRoutine.body":
+    "On a classic program, Today now offers Do a different workout today — pick a saved routine or arms blast without advancing that program. Official Plans and the library say Template, and Programs marks Built-in progression so the two stay distinct.",
   "wn.c.planTags.title": "Plans with descriptions and tags",
   "wn.c.planTags.body":
     "Browse plans now shows a short description and tags on every card. Filter by glutes, chest, arms and more under search — still ranked for you, with popular plans near the top.",
@@ -460,6 +483,30 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.planPhaseC.title": "Planes para barra trampa, pisos silenciosos y veinte minutos",
+  "wn.c.planPhaseC.body":
+    "Ver planes añade cuerpo completo con barra trampa, una sesión de piso silencioso y un cuerpo completo de veinte minutos en la estantería gratis, más solo rack, esquina landmine y reconstrucción unilateral de piernas para Pro.",
+  "wn.c.planUsageRank.title": "Los planes populares aprenden de los guardados reales",
+  "wn.c.planUsageRank.body":
+    "Para ti y Populares impulsan con suavidad los planes que otros han guardado y abierto, y las páginas públicas muestran el número de guardados cuando ya hay unos cuantos.",
+  "wn.c.planFreeShelf.title": "Más planes oficiales gratis",
+  "wn.c.planFreeShelf.body":
+    "La estantería gratis tiene unos treinta entrenamientos y programas de varias semanas con nombre, para que veas variedad de verdad antes de Pro.",
+  "wn.c.librarySeed.title": "De Liftsmith en la biblioteca de rutinas",
+  "wn.c.librarySeed.body":
+    "Las plantillas oficiales de un día aparecen bajo De Liftsmith al explorar rutinas, con su propia página en la web.",
+  "wn.c.planSaves.title": "Cuántas veces se guarda un plan",
+  "wn.c.planSaves.body":
+    "Cuando varias personas han guardado un plan oficial en sus rutinas, el número aparece en la tarjeta y en el detalle.",
+  "wn.c.libraryLevel.title": "Level filters in the routine library",
+  "wn.c.libraryLevel.body":
+    "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
+  "wn.c.planFilters.title": "Filter Official Plans your way",
+  "wn.c.planFilters.body":
+    "Browse plans by workout or multi-week program, days a week and tags — glutes, chest, arms and more — on top of goal, level and Fits my gym. A card points you to standing programs when you want built-in progression.",
+  "wn.c.programVsRoutine.title": "Plan fijo frente a un entrenamiento de hoy",
+  "wn.c.programVsRoutine.body":
+    "En un programa clásico, Hoy ofrece Haz otro entrenamiento hoy: elige una rutina guardada o un día de brazos sin avanzar ese programa. Los planes oficiales y la biblioteca dicen Plantilla, y Programas marca Progresión integrada para que no se confundan.",
   "wn.c.planTags.title": "Planes con descripción y etiquetas",
   "wn.c.planTags.body":
     "Ver planes muestra una descripción corta y etiquetas en cada tarjeta. Filtra por glúteos, pecho, brazos y más bajo la búsqueda — sigue ordenado para ti, con los planes populares cerca de arriba.",
@@ -926,6 +973,30 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.planPhaseC.title": "Plans pour trap bar, appartements discrets et vingt minutes",
+  "wn.c.planPhaseC.body":
+    "Parcourir les programmes ajoute un full body trap bar, une séance d’appartement silencieux et un full body de vingt minutes sur la vitrine gratuite, plus rack seul, coin landmine et reconstruction unilatérale des jambes pour Pro.",
+  "wn.c.planUsageRank.title": "Les plans populaires apprennent des vrais enregistrements",
+  "wn.c.planUsageRank.body":
+    "Pour vous et Populaires boostent en douceur les plans que d’autres ont enregistrés et ouverts, et les pages publiques affichent le nombre d’enregistrements dès qu’il y en a quelques-uns.",
+  "wn.c.planFreeShelf.title": "Plus de programmes officiels gratuits",
+  "wn.c.planFreeShelf.body":
+    "La vitrine gratuite compte environ trente séances et programmes de plusieurs semaines nommés, pour parcourir une vraie variété avant Pro.",
+  "wn.c.librarySeed.title": "Par Liftsmith dans la bibliothèque",
+  "wn.c.librarySeed.body":
+    "Les modèles officiels d’un jour apparaissent sous Par Liftsmith en parcourant les routines, avec leur propre page sur le site.",
+  "wn.c.planSaves.title": "Voir combien de fois un plan est enregistré",
+  "wn.c.planSaves.body":
+    "Dès que quelques personnes ont enregistré un plan officiel dans leurs routines, le compte s’affiche sur la carte et le détail.",
+  "wn.c.libraryLevel.title": "Level filters in the routine library",
+  "wn.c.libraryLevel.body":
+    "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
+  "wn.c.planFilters.title": "Filter Official Plans your way",
+  "wn.c.planFilters.body":
+    "Browse plans by workout or multi-week program, days a week and tags — glutes, chest, arms and more — on top of goal, level and Fits my gym. A card points you to standing programs when you want built-in progression.",
+  "wn.c.programVsRoutine.title": "Plan de base et séance du jour",
+  "wn.c.programVsRoutine.body":
+    "Sur un programme classique, Aujourd’hui propose Faire une autre séance — choisissez une routine enregistrée sans avancer ce programme. Les plans officiels et la bibliothèque disent Modèle, et Programmes marque Progression intégrée.",
   "wn.c.planTags.title": "Programmes avec descriptions et tags",
   "wn.c.planTags.body":
     "Parcourir les programmes montre une courte description et des tags sur chaque carte. Filtrez par fessiers, pectoraux, bras et plus sous la recherche — toujours classés pour vous, avec les plans populaires bien visibles.",
@@ -1396,6 +1467,30 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.planPhaseC.title": "Pläne für Trap Bar, leise Wohnungen und zwanzig Minuten",
+  "wn.c.planPhaseC.body":
+    "Pläne durchsuchen ergänzt Ganzkörper mit Trap Bar, eine leise Wohnungs-Session und ein Zwanzig-Minuten-Ganzkörper im gratis Regal, plus nur Rack, Landmine-Ecke und einbeiniger Unterkörper-Wiederaufbau für Pro.",
+  "wn.c.planUsageRank.title": "Beliebte Pläne lernen von echten Speicherungen",
+  "wn.c.planUsageRank.body":
+    "Für dich und Beliebt heben Pläne leicht an, die andere gespeichert und geöffnet haben, und öffentliche Planseiten zeigen die Speicherzahl, sobald ein paar Leute gespeichert haben.",
+  "wn.c.planFreeShelf.title": "Mehr kostenlose offizielle Pläne",
+  "wn.c.planFreeShelf.body":
+    "Das gratis Einstiegsregal hat etwa dreißig benannte Workouts und Mehrwochenprogramme, damit du vor Pro echte Auswahl siehst.",
+  "wn.c.librarySeed.title": "Von Liftsmith in der Routinen-Bibliothek",
+  "wn.c.librarySeed.body":
+    "Offizielle Eintages-Vorlagen erscheinen unter Von Liftsmith beim Durchsuchen von Routinen, mit eigener Seite auf der Website.",
+  "wn.c.planSaves.title": "Sehen, wie oft ein Plan gespeichert wird",
+  "wn.c.planSaves.body":
+    "Sobald einige Leute einen offiziellen Plan in ihren Routinen gespeichert haben, zeigt die Karte und die Detailansicht die Zahl.",
+  "wn.c.libraryLevel.title": "Level filters in the routine library",
+  "wn.c.libraryLevel.body":
+    "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
+  "wn.c.planFilters.title": "Filter Official Plans your way",
+  "wn.c.planFilters.body":
+    "Browse plans by workout or multi-week program, days a week and tags — glutes, chest, arms and more — on top of goal, level and Fits my gym. A card points you to standing programs when you want built-in progression.",
+  "wn.c.programVsRoutine.title": "Dauerplan und Training nur für heute",
+  "wn.c.programVsRoutine.body":
+    "Bei einem klassischen Programm bietet Heute Jetzt etwas anderes trainieren — wähle eine gespeicherte Routine, ohne das Programm voranzuschieben. Offizielle Pläne und die Bibliothek sagen Vorlage, Programme markiert Eingebaute Progression.",
   "wn.c.planTags.title": "Pläne mit Beschreibung und Tags",
   "wn.c.planTags.body":
     "Pläne durchsuchen zeigt jetzt eine kurze Beschreibung und Tags auf jeder Karte. Filtere unter der Suche nach Gesäß, Brust, Armen und mehr — weiterhin für dich sortiert, mit beliebten Plänen oben.",
@@ -1860,6 +1955,29 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.planPhaseC.title": "Piani per trap bar, case silenziose e venti minuti",
+  "wn.c.planPhaseC.body":
+    "Sfoglia piani aggiunge full body con trap bar, una sessione da appartamento silenzioso e un full body da venti minuti sullo scaffale gratis, più solo rack, angolo landmine e ricostruzione unilaterale delle gambe per Pro.",
+  "wn.c.planUsageRank.title": "I piani popolari imparano dai salvataggi reali",
+  "wn.c.planUsageRank.body":
+    "Per te e Popolari spingono con delicatezza i piani che altri hanno salvato e aperto, e le pagine pubbliche mostrano il conteggio dei salvataggi quando ce ne sono alcuni.",
+  "wn.c.planFreeShelf.title": "Più piani ufficiali gratis",
+  "wn.c.planFreeShelf.body":
+    "Lo scaffale gratis ha circa trenta allenamenti e programmi di più settimane con nome, così puoi vedere vera varietà prima di Pro.",
+  "wn.c.librarySeed.title": "Da Liftsmith nella libreria di routine",
+  "wn.c.librarySeed.body": "I modelli ufficiali di un giorno compaiono sotto Da Liftsmith in Sfoglia routine, con la loro pagina sul sito.",
+  "wn.c.planSaves.title": "Quante volte è salvato un piano",
+  "wn.c.planSaves.body":
+    "Quando alcune persone hanno salvato un piano ufficiale nelle loro routine, il conteggio appare sulla scheda e nel dettaglio.",
+  "wn.c.libraryLevel.title": "Level filters in the routine library",
+  "wn.c.libraryLevel.body":
+    "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
+  "wn.c.planFilters.title": "Filter Official Plans your way",
+  "wn.c.planFilters.body":
+    "Browse plans by workout or multi-week program, days a week and tags — glutes, chest, arms and more — on top of goal, level and Fits my gym. A card points you to standing programs when you want built-in progression.",
+  "wn.c.programVsRoutine.title": "Piano fisso e allenamento solo per oggi",
+  "wn.c.programVsRoutine.body":
+    "Su un programma classico, Oggi offre Fai un altro allenamento oggi — scegli una routine salvata senza far avanzare quel programma. I piani ufficiali e la libreria dicono Modello, e Programmi marca Progressione integrata.",
   "wn.c.planTags.title": "Piani con descrizione e tag",
   "wn.c.planTags.body":
     "Sfoglia i piani mostra una breve descrizione e i tag su ogni scheda. Filtra per glutei, petto, braccia e altro sotto la ricerca — ancora ordinati per te, con i piani popolari in evidenza.",
@@ -2325,6 +2443,28 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.planPhaseC.title": "トラップバー、静かな部屋、20分向けのプラン",
+  "wn.c.planPhaseC.body":
+    "プランを見るに、トラップバーの全身、静かなアパート向け、20分の全身が無料棚に加わり、Pro向けにラックのみ、ランドマインのコーナー、片脚の下半身再建も追加されます。",
+  "wn.c.planUsageRank.title": "人気プランは実際の保存から学ぶ",
+  "wn.c.planUsageRank.body":
+    "あなた向けと人気は、他の人が保存・開いたプランをやさしく押し上げ、公開プランページは数人が保存すると回数を表示します。",
+  "wn.c.planFreeShelf.title": "無料の公式プランが増えました",
+  "wn.c.planFreeShelf.body": "無料の入門棚には、名前付きのワークアウトと複数週プログラムが約30あり、Proの前に本物の選択肢を見られます。",
+  "wn.c.librarySeed.title": "ルーティンライブラリの「Liftsmithから」",
+  "wn.c.librarySeed.body":
+    "公式の1日テンプレートが、ルーティンを探す画面の「Liftsmithから」に表示され、ウェブサイトにも専用ページがあります。",
+  "wn.c.planSaves.title": "プランの保存回数が見える",
+  "wn.c.planSaves.body": "公式プランを数人がルーティンに保存すると、カードと詳細に回数が表示されます。",
+  "wn.c.libraryLevel.title": "Level filters in the routine library",
+  "wn.c.libraryLevel.body":
+    "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
+  "wn.c.planFilters.title": "Filter Official Plans your way",
+  "wn.c.planFilters.body":
+    "Browse plans by workout or multi-week program, days a week and tags — glutes, chest, arms and more — on top of goal, level and Fits my gym. A card points you to standing programs when you want built-in progression.",
+  "wn.c.programVsRoutine.title": "常設プランと今日だけのワークアウト",
+  "wn.c.programVsRoutine.body":
+    "クラシックプログラム中でも、今日は別のワークアウトを選べます。保存したルーティンを使ってもプログラムの日は進みません。公式プランとライブラリは「テンプレート」、プログラムは「組み込みの進行」と表示します。",
   "wn.c.planTags.title": "説明とタグ付きのプラン",
   "wn.c.planTags.body":
     "プラン一覧の各カードに短い説明とタグが付きました。検索の下でお尻・胸・腕などで絞り込み。あなた向けの並びはそのまま、人気プランも上に出ます。",
@@ -2774,6 +2914,28 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.planPhaseC.title": "Planos para trap bar, casas silenciosas e vinte minutos",
+  "wn.c.planPhaseC.body":
+    "Ver planos acrescenta full body com trap bar, uma sessão de apartamento silencioso e um full body de vinte minutos na prateleira grátis, mais só rack, canto landmine e reconstrução unilateral das pernas para Pro.",
+  "wn.c.planUsageRank.title": "Os planos populares aprendem com guardados reais",
+  "wn.c.planUsageRank.body":
+    "Para ti e Populares reforçam suavemente os planos que outros guardaram e abriram, e as páginas públicas mostram a contagem quando já há alguns guardados.",
+  "wn.c.planFreeShelf.title": "Mais planos oficiais grátis",
+  "wn.c.planFreeShelf.body":
+    "A prateleira grátis tem cerca de trinta treinos e programas de várias semanas com nome, para veres variedade a sério antes do Pro.",
+  "wn.c.librarySeed.title": "Da Liftsmith na biblioteca de rotinas",
+  "wn.c.librarySeed.body": "Os modelos oficiais de um dia aparecem em Da Liftsmith ao explorar rotinas, com a própria página no site.",
+  "wn.c.planSaves.title": "Ver quantas vezes um plano é guardado",
+  "wn.c.planSaves.body": "Quando algumas pessoas guardaram um plano oficial nas rotinas, a contagem aparece no cartão e no detalhe.",
+  "wn.c.libraryLevel.title": "Level filters in the routine library",
+  "wn.c.libraryLevel.body":
+    "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
+  "wn.c.planFilters.title": "Filter Official Plans your way",
+  "wn.c.planFilters.body":
+    "Browse plans by workout or multi-week program, days a week and tags — glutes, chest, arms and more — on top of goal, level and Fits my gym. A card points you to standing programs when you want built-in progression.",
+  "wn.c.programVsRoutine.title": "Plano fixo vs treino só para hoje",
+  "wn.c.programVsRoutine.body":
+    "Num programa clássico, Hoje oferece Faz outro treino hoje — escolhe uma rotina guardada sem avançar esse programa. Os planos oficiais e a biblioteca dizem Modelo, e Programas marca Progressão integrada.",
   "wn.c.planTags.title": "Planos com descrição e etiquetas",
   "wn.c.planTags.body":
     "Ver planos mostra uma descrição curta e etiquetas em cada cartão. Filtre por glúteos, peito, braços e mais sob a pesquisa — ainda ordenados para si, com planos populares perto do topo.",
@@ -3233,6 +3395,28 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.planPhaseC.title": "트랩바·조용한 집·20분용 플랜",
+  "wn.c.planPhaseC.body":
+    "플랜 찾아보기에 트랩바 전신, 조용한 아파트 세션, 20분 전신이 무료 선반에 추가되고, Pro용으로 랙만, 랜드마인 코너, 한 다리 하체 재건도 들어갑니다.",
+  "wn.c.planUsageRank.title": "인기 플랜이 실제 저장에서 배워요",
+  "wn.c.planUsageRank.body":
+    "나를 위한과 인기는 다른 사람이 저장·연 플랜을 살짝 올리고, 공개 플랜 페이지는 몇 명이 저장하면 횟수를 보여 줍니다.",
+  "wn.c.planFreeShelf.title": "무료 공식 플랜이 더 많아졌어요",
+  "wn.c.planFreeShelf.body":
+    "무료 입문 선반에는 이름이 있는 운동과 여러 주 프로그램이 약 30개 있어, Pro 전에 진짜 선택지를 둘러볼 수 있어요.",
+  "wn.c.librarySeed.title": "루틴 라이브러리의 Liftsmith에서",
+  "wn.c.librarySeed.body": "공식 하루 템플릿이 루틴 찾아보기에서 Liftsmith 아래에 나타나고, 웹사이트에도 전용 페이지가 있어요.",
+  "wn.c.planSaves.title": "플랜이 얼마나 저장됐는지 보기",
+  "wn.c.planSaves.body": "몇 명이 공식 플랜을 루틴에 저장하면, 카드와 상세에 횟수가 보여요.",
+  "wn.c.libraryLevel.title": "Level filters in the routine library",
+  "wn.c.libraryLevel.body":
+    "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
+  "wn.c.planFilters.title": "Filter Official Plans your way",
+  "wn.c.planFilters.body":
+    "Browse plans by workout or multi-week program, days a week and tags — glutes, chest, arms and more — on top of goal, level and Fits my gym. A card points you to standing programs when you want built-in progression.",
+  "wn.c.programVsRoutine.title": "기본 플랜과 오늘만의 운동",
+  "wn.c.programVsRoutine.body":
+    "클래식 프로그램 중에도 오늘 다른 운동하기가 보여, 저장한 루틴을 써도 프로그램 날짜는 넘어가지 않습니다. 공식 플랜과 라이브러리는 템플릿, 프로그램은 내장 진행으로 표시합니다.",
   "wn.c.planTags.title": "설명과 태그가 있는 플랜",
   "wn.c.planTags.body":
     "플랜 둘러보기의 각 카드에 짧은 설명과 태그가 붙습니다. 검색 아래에서 둔근·가슴·팔 등으로 걸러 보세요. 맞춤 정렬은 그대로이고 인기 플랜도 위에 둡니다.",
@@ -3669,6 +3853,28 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.planPhaseC.title": "Plany na trap bar, ciche mieszkania i dwadzieścia minut",
+  "wn.c.planPhaseC.body":
+    "Przeglądaj plany dodaje full body z trap barem, cichą sesję w mieszkaniu i dwudziestominutowy full body na darmowej półce, plus sam rack, róg landmine i jednostronną odbudowę nóg dla Pro.",
+  "wn.c.planUsageRank.title": "Popularne plany uczą się z prawdziwych zapisów",
+  "wn.c.planUsageRank.body":
+    "Dla ciebie i Popularne lekko podbijają plany, które inni zapisali i otworzyli, a publiczne strony planów pokazują liczbę zapisów, gdy kilka osób już zapisało.",
+  "wn.c.planFreeShelf.title": "Więcej darmowych oficjalnych planów",
+  "wn.c.planFreeShelf.body":
+    "Darmowa półka startowa ma około trzydziestu nazwanych treningów i programów wielotygodniowych, żebyś przed Pro mógł przeglądać prawdziwy wybór.",
+  "wn.c.librarySeed.title": "Od Liftsmith w bibliotece rutyn",
+  "wn.c.librarySeed.body": "Oficjalne jednodniowe szablony pojawiają się pod Od Liftsmith w Przeglądaj rutyny, z własną stroną w serwisie.",
+  "wn.c.planSaves.title": "Ile razy plan został zapisany",
+  "wn.c.planSaves.body": "Gdy kilka osób zapisze oficjalny plan w swoich rutynach, liczba pojawia się na karcie i w szczegółach.",
+  "wn.c.libraryLevel.title": "Level filters in the routine library",
+  "wn.c.libraryLevel.body":
+    "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
+  "wn.c.planFilters.title": "Filter Official Plans your way",
+  "wn.c.planFilters.body":
+    "Browse plans by workout or multi-week program, days a week and tags — glutes, chest, arms and more — on top of goal, level and Fits my gym. A card points you to standing programs when you want built-in progression.",
+  "wn.c.programVsRoutine.title": "Stały plan i trening tylko na dziś",
+  "wn.c.programVsRoutine.body":
+    "Przy klasycznym programie Dziś oferuje Zrób inny trening dziś — wybierz zapisaną rutynę bez przesuwania tego programu. Oficjalne plany i biblioteka mówią Szablon, a Programy oznaczają Wbudowaną progresję.",
   "wn.c.planTags.title": "Plany z opisem i tagami",
   "wn.c.planTags.body":
     "Przeglądaj plany pokazuje krótki opis i tagi na każdej karcie. Filtruj po pośladkach, klatce, rękach i więcej pod wyszukiwarką — nadal sortowane dla Ciebie, z popularnymi planami wysoko.",
@@ -4126,6 +4332,29 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.planPhaseC.title": "Trap bar, sessiz evler ve yirmi dakika için planlar",
+  "wn.c.planPhaseC.body":
+    "Planlara göz at, ücretsiz rafa trap bar full body, sessiz daire seansı ve yirmi dakikalık full body ekler; Pro’ya rack-only, landmine köşesi ve tek bacak alt vücut yeniden inşası da gelir.",
+  "wn.c.planUsageRank.title": "Popüler planlar gerçek kayıtlardan öğrenir",
+  "wn.c.planUsageRank.body":
+    "Senin için ve Popüler, başkalarının kaydedip açtığı planları hafifçe öne çıkarır; herkese açık plan sayfaları birkaç kişi kaydedince sayıyı gösterir.",
+  "wn.c.planFreeShelf.title": "Daha fazla ücretsiz resmi plan",
+  "wn.c.planFreeShelf.body":
+    "Ücretsiz başlangıç rafında yaklaşık otuz adlı antrenman ve çok haftalık program var; Pro’dan önce gerçek çeşitliliğe bakabilirsin.",
+  "wn.c.librarySeed.title": "Rutin kütüphanesinde Liftsmith’ten",
+  "wn.c.librarySeed.body":
+    "Resmi tek günlük şablonlar Rutinlere göz at’ta Liftsmith’ten altında görünür; web sitesinde kendi sayfaları da vardır.",
+  "wn.c.planSaves.title": "Bir planın kaç kez kaydedildiğini gör",
+  "wn.c.planSaves.body": "Birkaç kişi resmi bir planı rutinlerine kaydettiğinde sayı kartta ve ayrıntıda görünür.",
+  "wn.c.libraryLevel.title": "Level filters in the routine library",
+  "wn.c.libraryLevel.body":
+    "Browse routines by beginner, intermediate or advanced, and spot From Liftsmith when official days are published under that name.",
+  "wn.c.planFilters.title": "Filter Official Plans your way",
+  "wn.c.planFilters.body":
+    "Browse plans by workout or multi-week program, days a week and tags — glutes, chest, arms and more — on top of goal, level and Fits my gym. A card points you to standing programs when you want built-in progression.",
+  "wn.c.programVsRoutine.title": "Sabit plan ve sadece bugünlük antrenman",
+  "wn.c.programVsRoutine.body":
+    "Klasik bir programdayken Bugün, Bugün başka bir antrenman yap sunar — kaydedilmiş bir rutin seçsen de program günü ilerlemez. Resmi planlar ve kütüphane Şablon der; Programlar Yerleşik ilerleme işaretler.",
   "wn.c.planTags.title": "Açıklama ve etiketli planlar",
   "wn.c.planTags.body":
     "Planlara göz at her kartta kısa bir açıklama ve etiketler gösterir. Aramanın altında kalça, göğüs, kollar ve daha fazlasına göre filtrele — sana göre sıralama devam eder, popüler planlar da üstte kalır.",

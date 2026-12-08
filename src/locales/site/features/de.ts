@@ -363,12 +363,12 @@ export const de: FeaturesText = {
     },
     "routine-library": {
       name: "Routinen-Bibliothek",
-      body: "Durchsuche Routinen, die andere veröffentlicht haben, nach Ziel, Stichwort und dem, was dein Studio hat, speichere eine mit einem Tippen und bewerte sie mit Sternen. Veröffentliche deine eigene aus ihrem Editor, mit oder ohne deinen Namen, und sie bekommt eine eigene Seite auf der Website. Nur Übungen und Sätze gehen raus, nie deine Gewichte oder Notizen.",
+      body: "Durchsuche Routinen, die andere veröffentlicht haben, nach Ziel, Stichwort und dem, was dein Studio hat, speichere eine mit einem Tippen und bewerte sie mit Sternen. Offizielle Eintages-Vorlagen erscheinen unter Von Liftsmith. Veröffentliche deine eigene aus ihrem Editor, mit oder ohne deinen Namen, und sie bekommt eine eigene Seite auf der Website. Nur Übungen und Sätze gehen raus, nie deine Gewichte oder Notizen.",
       note: "Zum Veröffentlichen brauchst du ein Konto und musst 18 sein. Stöbern kann jeder.",
     },
     "official-plans": {
       name: "Offizielle Pläne",
-      body: "Etwa zweihundert Liftsmith-Workouts und Mehrwochenprogramme, jedes mit kurzer Beschreibung und Tags. Filtere nach Gesäß, Brust, Armen und mehr, markiere Favoriten (sie bleiben oben) und speichere einen Tag. Sortiert nach Erfahrung, Ziel und Vorlieben — und beliebte Pläne bleiben oben. Ein gratis Einstiegsregal; der Rest ist Pro.",
+      body: "Etwa zweihundert Liftsmith-Workouts und Mehrwochenprogramme, jedes mit kurzer Beschreibung und Tags — auch gerätespezifische Tage wie Trap Bar, leise Wohnung und kurze Sessions. Filtere nach Gesäß, Brust, Armen und mehr, markiere Favoriten (sie bleiben oben) und speichere einen Tag. Sortiert nach Erfahrung, Ziel und Vorlieben — Speicherzahlen helfen Beliebt und Für dich. Etwa dreißig gratis Starter; der Rest ist Pro. Sobald ein Plan ein paar Speicherungen hat, kann die Zahl auf der Karte und der öffentlichen Seite stehen.",
       proPart: "Pro schaltet den ganzen Katalog jenseits der Gratis-Starter frei.",
       note: "Klassische Festprogramme mit eigener Progression bleiben unter Klassische Programme kostenlos.",
     },
