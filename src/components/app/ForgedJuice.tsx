@@ -310,7 +310,8 @@ export function GainRow({
 }: {
   rank: number;
   name: string;
-  range: string;
+  /** Start → end in the lifter's unit. Left out when weights are hidden or the snapshot has no estimates. */
+  range?: string;
   from: number;
   to: number;
   pct: number;
@@ -341,7 +342,7 @@ export function GainRow({
           />
           <span className="absolute inset-y-0 w-0.5 bg-surface" style={{ left: `${Math.min(96, (from / Math.max(to, 0.01)) * 100)}%` }} />
         </span>
-        <span className="num mt-0.5 block text-xs text-muted">{range}</span>
+        {range ? <span className="num mt-0.5 block text-xs text-muted">{range}</span> : null}
       </span>
     </li>
   );
@@ -373,7 +374,8 @@ export function StatTile({ icon, token, value, label }: { icon: IconName; token:
       <span className="grid size-8 place-items-center rounded-lg" style={{ background: mix(token, 22), color: `var(${token})` }}>
         <Icon name={icon} size={18} />
       </span>
-      <p className="display mt-2 truncate text-xl font-extrabold">{value}</p>
+      {/* No truncate: tonnage in lb ("36,970 lb") must stay readable in a third-width tile. */}
+      <p className="display mt-2 break-words text-lg font-extrabold leading-tight tracking-tight">{value}</p>
       <p className="truncate text-xs text-muted">{label}</p>
     </div>
   );

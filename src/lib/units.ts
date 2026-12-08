@@ -28,12 +28,14 @@ export function fmtNum(n: number): string {
 
 /**
  * Total lifted (volume): the plain number under 1,000 ("0 kg", "640 lb"), then thousands with one decimal
- * ("12.4k kg", in each language's own way). Rounded before the check, so 999.6 reads "1k", never "1,000".
+ * ("12.4k kg") and millions ("1.2M lb"), in each language's own way. Rounded before the check, so 999.6
+ * reads "1k", never "1,000".
  */
 export function fmtVolume(kg: number, unit: Unit): string {
   const v = Math.max(0, Math.round(fromKg(kg, unit)));
   if (v < 1000) return `${num(v)} ${unit}`;
-  return t("progress.volumeK", { n: fmtNum(Math.round(v / 100) / 10), unit });
+  if (v < 1_000_000) return t("progress.volumeK", { n: fmtNum(Math.round(v / 100) / 10), unit });
+  return t("progress.volumeM", { n: fmtNum(Math.round(v / 100_000) / 10), unit });
 }
 
 /** Body weight for display: to 0.1 kg or lb ("142 lb", "64.4 kg"). One rounding for every screen that shows it. */

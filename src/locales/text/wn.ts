@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.musicIdle.title": "Music controls match what's playing",
+  "wn.c.musicIdle.body":
+    "After a workout, Today no longer says Music playing when only the app's own chimes ran. When Sonos pauses at the end, the app also reads the speaker again so it doesn't stay stuck on playing.",
   "wn.c.crossBodyCurl.title": "Cross-body hammer curl looks right",
   "wn.c.crossBodyCurl.body":
     "The how-to figure now curls one arm at a time across the body toward the opposite shoulder, instead of both arms curling straight up.",
@@ -431,6 +434,15 @@ export const en = {
   "wn.c.forgedFill.title": "Forged fills the screen",
   "wn.c.forgedFill.body":
     "Each page of your year story grows to fill the screen above Next page, so there is no empty strip under a short card.",
+  "wn.c.forgedLiftedFit.title": "Forged shows a short lifted total",
+  "wn.c.forgedLiftedFit.body":
+    "On the year summary, big pound totals no longer end in an ellipsis. They shorten the same way as volume elsewhere — 36.9k lb, 1.2M lb — so the Lifted tile stays readable.",
+  "wn.c.forgedTurnBack.title": "Turn Forged pages both ways",
+  "wn.c.forgedTurnBack.body":
+    "Swipe right or tap Previous page to go back through your year story. Swiping from the left edge of a page turns back as it should.",
+  "wn.c.forgedChallengeCta.title": "Forge the new year stands out",
+  "wn.c.forgedChallengeCta.body":
+    "On the Forged summary, Forge the new year is the main button so the New Year challenge is one clear tap away. Share and the public link sit underneath.",
   "wn.c.plateFaceSmall.title": "Logo and weight on every plate",
   "wn.c.plateFaceSmall.body":
     "The figure's barbell plates — including 10, 5 and 2.5 lb and the matching kilogram change plates — now show curved LIFTSMITH and the weight. Light-coloured plates use dark ink so the stamps stay easy to read.",
@@ -442,6 +454,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.musicIdle.title": "Los controles de música coinciden con lo que suena",
+  "wn.c.musicIdle.body":
+    "Después de un entrenamiento, Hoy ya no dice Suena música cuando solo sonaron los avisos de la app. Cuando Sonos se pausa al terminar, la app vuelve a leer el altavoz para no quedarse en reproduciendo.",
   "wn.c.crossBodyCurl.title": "El curl martillo cruzado se ve bien",
   "wn.c.crossBodyCurl.body":
     "La figura ahora flexiona un brazo cada vez cruzando el cuerpo hacia el hombro contrario, en lugar de subir los dos brazos en línea recta.",
@@ -881,6 +896,15 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.forgedFill.title": "Forged llena la pantalla",
   "wn.c.forgedFill.body":
     "Cada página de tu historia del año crece para llenar la pantalla encima de Siguiente, sin una franja vacía bajo una tarjeta corta.",
+  "wn.c.forgedLiftedFit.title": "Forged muestra un total levantado corto",
+  "wn.c.forgedLiftedFit.body":
+    "En el resumen del año, los totales grandes en libras ya no terminan en puntos suspensivos. Se acortan como el volumen en el resto de la app — 36,9 mil lb, 1,2 M lb — para que la casilla Levantado se lea bien.",
+  "wn.c.forgedTurnBack.title": "Pasa Forged en ambos sentidos",
+  "wn.c.forgedTurnBack.body":
+    "Desliza a la derecha o toca Página anterior para volver atrás en tu historia del año. Deslizar desde el borde izquierdo también vuelve atrás.",
+  "wn.c.forgedChallengeCta.title": "Forjar el año nuevo destaca",
+  "wn.c.forgedChallengeCta.body":
+    "En el resumen de Forged, Forjar el año nuevo es el botón principal para llegar al reto de Año Nuevo de un toque. Compartir y el enlace público quedan debajo.",
   "wn.c.plateFaceSmall.title": "Logo y peso en cada disco",
   "wn.c.plateFaceSmall.body":
     "Los discos de la barra de la figura — también 10, 5 y 2,5 lb y los discos de cambio en kilos — muestran ahora LIFTSMITH curvado y el peso. Los discos claros usan tinta oscura para que se lean bien.",
@@ -890,6 +914,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.musicIdle.title": "Les commandes musique suivent ce qui joue",
+  "wn.c.musicIdle.body":
+    "Après une séance, Aujourd'hui ne dit plus Musique en cours quand seuls les sons de l'app ont joué. Quand Sonos se met en pause à la fin, l'app relit aussi l'enceinte pour ne pas rester bloquée sur lecture.",
   "wn.c.crossBodyCurl.title": "Le curl marteau croisé est correct",
   "wn.c.crossBodyCurl.body":
     "La figure courbe maintenant un bras à la fois en travers du corps vers l’épaule opposée, au lieu des deux bras qui montent tout droit.",
@@ -1333,6 +1360,15 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.forgedFill.title": "Forged remplit l'écran",
   "wn.c.forgedFill.body":
     "Chaque page de ton histoire de l'année grandit pour remplir l'écran au-dessus de Page suivante, sans bande vide sous une carte trop courte.",
+  "wn.c.forgedLiftedFit.title": "Forged affiche un total soulevé court",
+  "wn.c.forgedLiftedFit.body":
+    "Sur le résumé de l'année, les gros totaux en livres ne finissent plus par des points de suspension. Ils se raccourcissent comme le volume ailleurs — 36,9 k lb, 1,2 M lb — pour garder la case Soulevé lisible.",
+  "wn.c.forgedTurnBack.title": "Tourne Forged dans les deux sens",
+  "wn.c.forgedTurnBack.body":
+    "Glisse vers la droite ou touche Page précédente pour revenir dans ton histoire de l'année. Un glissement depuis le bord gauche revient aussi en arrière.",
+  "wn.c.forgedChallengeCta.title": "Forger la nouvelle année se voit",
+  "wn.c.forgedChallengeCta.body":
+    "Sur le résumé Forged, Forger la nouvelle année est le bouton principal pour rejoindre le défi du Nouvel An d'un tap. Partager et le lien public restent en dessous.",
   "wn.c.plateFaceSmall.title": "Logo et poids sur chaque disque",
   "wn.c.plateFaceSmall.body":
     "Les disques de la barre de la silhouette — y compris 10, 5 et 2,5 lb et les disques de changement en kilos — affichent maintenant LIFTSMITH en arc et le poids. Les disques clairs utilisent une encre foncée pour rester lisibles.",
@@ -1342,6 +1378,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.musicIdle.title": "Musiksteuerung zeigt, was wirklich läuft",
+  "wn.c.musicIdle.body":
+    "Nach dem Training sagt Heute nicht mehr Musik läuft, wenn nur die App-Töne liefen. Pausiert Sonos am Ende, liest die App den Lautsprecher erneut, damit es nicht auf Wiedergabe hängen bleibt.",
   "wn.c.crossBodyCurl.title": "Diagonale Hammercurls sehen richtig aus",
   "wn.c.crossBodyCurl.body":
     "Die Figur curl jetzt einen Arm nach dem anderen quer über den Körper zur gegenüberliegenden Schulter, statt beide Arme gerade hochzuziehen.",
@@ -1779,6 +1818,15 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.forgedFill.title": "Forged füllt den Bildschirm",
   "wn.c.forgedFill.body":
     "Jede Seite deiner Jahresgeschichte wächst und füllt den Bildschirm über Nächste Seite, ohne leeren Streifen unter einer kurzen Karte.",
+  "wn.c.forgedLiftedFit.title": "Forged zeigt eine kurze gehobene Summe",
+  "wn.c.forgedLiftedFit.body":
+    "In der Jahresübersicht enden große Pfund-Summen nicht mehr mit Auslassungspunkten. Sie kürzen sich wie Volumen sonst auch — 36,9 Tsd. lb, 1,2 Mio. lb — damit die Kachel Gehoben lesbar bleibt.",
+  "wn.c.forgedTurnBack.title": "Forged-Seiten in beide Richtungen",
+  "wn.c.forgedTurnBack.body":
+    "Wische nach rechts oder tippe auf Vorherige Seite, um in deiner Jahresgeschichte zurückzugehen. Ein Wisch vom linken Rand blättert ebenfalls zurück.",
+  "wn.c.forgedChallengeCta.title": "Das neue Jahr schmieden steht vorn",
+  "wn.c.forgedChallengeCta.body":
+    "In der Forged-Übersicht ist Das neue Jahr schmieden der Hauptbutton, damit die Neujahrs-Challenge einen klaren Tip entfernt ist. Teilen und der öffentliche Link liegen darunter.",
   "wn.c.plateFaceSmall.title": "Logo und Gewicht auf jeder Scheibe",
   "wn.c.plateFaceSmall.body":
     "Die Hantel-Scheiben der Figur — auch 10, 5 und 2,5 lb und die passenden Wechsel-Scheiben in Kilo — zeigen jetzt gebogenes LIFTSMITH und das Gewicht. Helle Scheiben nutzen dunkle Schrift, damit die Stempel gut lesbar bleiben.",
@@ -1788,6 +1836,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.musicIdle.title": "I controlli musica seguono ciò che suona",
+  "wn.c.musicIdle.body":
+    "Dopo un allenamento, Oggi non dice più Musica in riproduzione quando hanno suonato solo i segnali dell'app. Quando Sonos va in pausa alla fine, l'app rilegge anche l'altoparlante così non resta bloccata su riproduzione.",
   "wn.c.crossBodyCurl.title": "Il curl a martello incrociato si vede bene",
   "wn.c.crossBodyCurl.body":
     "La figura ora flette un braccio alla volta portando il manubrio verso la spalla opposta, invece di alzare entrambi i bracci dritti.",
@@ -2226,6 +2277,15 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.forgedFill.title": "Forged riempie lo schermo",
   "wn.c.forgedFill.body":
     "Ogni pagina della storia dell'anno cresce per riempire lo schermo sopra Pagina successiva, senza una striscia vuota sotto una scheda corta.",
+  "wn.c.forgedLiftedFit.title": "Forged mostra un totale sollevato corto",
+  "wn.c.forgedLiftedFit.body":
+    "Nel riepilogo dell'anno i grandi totali in libbre non finiscono più con i puntini. Si accorciano come il volume altrove — 36,9k lb, 1,2M lb — così la tessera Sollevato resta leggibile.",
+  "wn.c.forgedTurnBack.title": "Sfoglia Forged in entrambi i sensi",
+  "wn.c.forgedTurnBack.body":
+    "Scorri a destra o tocca Pagina precedente per tornare indietro nella storia dell'anno. Anche uno swipe dal bordo sinistro torna indietro.",
+  "wn.c.forgedChallengeCta.title": "Forgia il nuovo anno spicca",
+  "wn.c.forgedChallengeCta.body":
+    "Nel riepilogo Forged, Forgia il nuovo anno è il pulsante principale per arrivare alla sfida di Capodanno con un tocco. Condividi e il link pubblico restano sotto.",
   "wn.c.plateFaceSmall.title": "Logo e peso su ogni disco",
   "wn.c.plateFaceSmall.body":
     "I dischi del bilanciere della figura — anche 10, 5 e 2,5 lb e i dischi di cambio in chili — mostrano ora LIFTSMITH curvo e il peso. I dischi chiari usano inchiostro scuro così i timbri restano leggibili.",
@@ -2235,6 +2295,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.musicIdle.title": "音楽コントロールが再生状態と一致",
+  "wn.c.musicIdle.body":
+    "ワークアウト後、アプリ自身の効果音だけが鳴ったときに「音楽を再生中」と今日に残らなくなりました。Sonos が終了時に一時停止したあともスピーカーを読み直し、再生中のまま固まりません。",
   "wn.c.crossBodyCurl.title": "クロスボディ・ハンマーカールが正しく動く",
   "wn.c.crossBodyCurl.body": "ハウツーのフィギュアは、両腕をまっすぐ上げるのではなく、片腕ずつ反対の肩へ体を横切ってカールします。",
   "wn.c.goalMoments.title": "がんばりにちゃんと気づきます",
@@ -2658,6 +2721,14 @@ export const ja: Partial<Record<Key, Message>> = {
     "12月26日から1月1日まで、ForgedのカードはTodayに残ります。年のストーリーを開いても消えません。終わったら✕をタップ。その週のあとは新年チャレンジがその場所に出ます。",
   "wn.c.forgedFill.title": "Forgedが画面いっぱいに",
   "wn.c.forgedFill.body": "年のストーリーの各ページが「次のページ」の上まで画面を埋めるので、短いカードの下に空きが出ません。",
+  "wn.c.forgedLiftedFit.title": "Forgedが短い挙上合計を表示",
+  "wn.c.forgedLiftedFit.body":
+    "年のまとめ画面で大きなポンド合計が省略記号で切れなくなりました。他の画面のボリュームと同じ短縮（36.9k lb、1.2M lb）で、Liftedタイルが読みやすくなります。",
+  "wn.c.forgedTurnBack.title": "Forgedを両方向にめくれる",
+  "wn.c.forgedTurnBack.body": "右にスワイプするか「前のページ」で年のストーリーを戻せます。ページ左端からのスワイプもきちんと戻ります。",
+  "wn.c.forgedChallengeCta.title": "新しい年を鍛えるが目立つ",
+  "wn.c.forgedChallengeCta.body":
+    "Forgedのまとめでは「新しい年を鍛える」がメインボタンになり、新年チャレンジへ一タップで進めます。共有と公開リンクはその下です。",
   "wn.c.plateFaceSmall.title": "すべてのプレートにロゴと重量",
   "wn.c.plateFaceSmall.body":
     "フィギュアのバーベルプレート（10・5・2.5 lbやキロのチェンジプレートも含む）に、弧を描くLIFTSMITHと重量が表示されます。明るい色のプレートは暗いインクで、読みやすく保ちます。",
@@ -2667,6 +2738,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.musicIdle.title": "Os controlos de música batem certo com o que toca",
+  "wn.c.musicIdle.body":
+    "Depois de um treino, Hoje já não diz Música tocando quando só tocaram os sons da app. Quando o Sonos pausa no fim, a app também volta a ler a coluna para não ficar presa em a tocar.",
   "wn.c.crossBodyCurl.title": "A rosca martelo cruzada ficou certa",
   "wn.c.crossBodyCurl.body":
     "A figura agora flexiona um braço de cada vez cruzando o corpo em direção ao ombro oposto, em vez de subir os dois braços em linha reta.",
@@ -3099,6 +3173,15 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.forgedFill.title": "Forged preenche o ecrã",
   "wn.c.forgedFill.body":
     "Cada página da história do ano cresce para preencher o ecrã acima de Página seguinte, sem uma faixa vazia sob um cartão curto.",
+  "wn.c.forgedLiftedFit.title": "Forged mostra um total levantado curto",
+  "wn.c.forgedLiftedFit.body":
+    "No resumo do ano, totais grandes em libras já não terminam em reticências. Encurtam-se como o volume no resto da app — 36,9 mil lb, 1,2 M lb — para o mosaico Levantado ficar legível.",
+  "wn.c.forgedTurnBack.title": "Passa Forged nos dois sentidos",
+  "wn.c.forgedTurnBack.body":
+    "Desliza para a direita ou toca Página anterior para voltar atrás na história do ano. Deslizar a partir da margem esquerda também volta atrás.",
+  "wn.c.forgedChallengeCta.title": "Forjar o ano novo destaca-se",
+  "wn.c.forgedChallengeCta.body":
+    "No resumo do Forged, Forjar o ano novo é o botão principal para chegares ao desafio de Ano Novo com um toque. Partilhar e a ligação pública ficam por baixo.",
   "wn.c.plateFaceSmall.title": "Logo e peso em cada disco",
   "wn.c.plateFaceSmall.body":
     "Os discos da barra da figura — incluindo 10, 5 e 2,5 lb e os discos de mudança em quilos — mostram agora LIFTSMITH em arco e o peso. Os discos claros usam tinta escura para os carimbos continuarem legíveis.",
@@ -3108,6 +3191,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.musicIdle.title": "음악 컨트롤이 재생 상태와 맞음",
+  "wn.c.musicIdle.body":
+    "운동이 끝난 뒤 앱 자체 알림음만 났을 때 오늘에 '음악 재생 중'이 남지 않습니다. Sonos가 끝날 때 일시정지하면 스피커를 다시 읽어 재생 중으로 고정되지 않습니다.",
   "wn.c.crossBodyCurl.title": "크로스 바디 해머 컬이 맞게 보여요",
   "wn.c.crossBodyCurl.body": "시연 피규어가 이제 양팔을 곧게 올리는 대신, 한 팔씩 몸을 가로질러 반대쪽 어깨 쪽으로 컬해요.",
   "wn.c.goalMoments.title": "당신의 성과를 알아봐요",
@@ -3517,6 +3603,15 @@ export const ko: Partial<Record<Key, Message>> = {
     "12월 26일부터 1월 1일까지 Forged 카드가 Today에 남습니다. 연말 스토리를 열어도 사라지지 않아요. 끝나면 ✕를 누르세요. 그 주가 지나면 새해 챌린지가 그 자리를 차지할 수 있습니다.",
   "wn.c.forgedFill.title": "Forged가 화면을 채웁니다",
   "wn.c.forgedFill.body": "연말 스토리의 각 페이지가 다음 페이지 위까지 화면을 채워, 짧은 카드 아래 빈 공간이 남지 않습니다.",
+  "wn.c.forgedLiftedFit.title": "Forged가 짧은 들어 올린 합계를 표시",
+  "wn.c.forgedLiftedFit.body":
+    "연말 요약에서 큰 파운드 합계가 더 이상 줄임표로 잘리지 않습니다. 다른 곳의 볼륨처럼 짧게 줄여 — 36.9k lb, 1.2M lb — Lifted 타일을 읽기 쉽게 유지합니다.",
+  "wn.c.forgedTurnBack.title": "Forged 페이지를 양방향으로",
+  "wn.c.forgedTurnBack.body":
+    "오른쪽으로 밀거나 이전 페이지를 눌러 연말 스토리를 되돌릴 수 있습니다. 페이지 왼쪽 끝에서 밀어도 제대로 돌아갑니다.",
+  "wn.c.forgedChallengeCta.title": "새해를 단련하기가 돋보입니다",
+  "wn.c.forgedChallengeCta.body":
+    "Forged 요약에서 새해를 단련하기가 메인 버튼이라 새해 챌린지로 한 번에 갈 수 있습니다. 공유와 공개 링크는 그 아래에 있습니다.",
   "wn.c.plateFaceSmall.title": "모든 원판에 로고와 중량",
   "wn.c.plateFaceSmall.body":
     "피규어 바벨 원판 — 10·5·2.5 lb와 킬로그램 체인지 원판 포함 — 에 곡선 LIFTSMITH와 중량이 표시됩니다. 밝은 원판은 어두운 잉크를 써서 읽기 쉽게 유지합니다.",
@@ -3526,6 +3621,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.musicIdle.title": "Sterowanie muzyką zgadza się z odtwarzaniem",
+  "wn.c.musicIdle.body":
+    "Po treningu Dzisiaj nie mówi już Muzyka gra, gdy grały tylko dźwięki aplikacji. Gdy Sonos pauzuje na końcu, aplikacja ponownie odczytuje głośnik, żeby nie utknąć na odtwarzaniu.",
   "wn.c.crossBodyCurl.title": "Uginanie młotkowe przed tułowiem wygląda dobrze",
   "wn.c.crossBodyCurl.body":
     "Figurka ugina teraz jedną rękę na raz po skosie do przeciwnego barku, zamiast unosić obie ręce prosto w górę.",
@@ -3956,6 +4054,15 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.forgedFill.title": "Forged wypełnia ekran",
   "wn.c.forgedFill.body":
     "Każda strona historii roku rośnie i wypełnia ekran nad przyciskiem Następna strona, bez pustego paska pod krótką kartą.",
+  "wn.c.forgedLiftedFit.title": "Forged pokazuje krótką podniesioną sumę",
+  "wn.c.forgedLiftedFit.body":
+    "W podsumowaniu roku duże sumy w funtach nie kończą się już wielokropkiem. Skracają się jak objętość gdzie indziej — 36,9 tys. lb, 1,2 mln lb — by kafelek Podniesione był czytelny.",
+  "wn.c.forgedTurnBack.title": "Przewracaj Forged w obie strony",
+  "wn.c.forgedTurnBack.body":
+    "Przesuń w prawo lub stuknij Poprzednia strona, by wrócić w historii roku. Przesunięcie od lewej krawędzi też wraca wstecz.",
+  "wn.c.forgedChallengeCta.title": "Wykuj nowy rok wyróżnia się",
+  "wn.c.forgedChallengeCta.body":
+    "W podsumowaniu Forged Wykuj nowy rok to główny przycisk, by jednym stuknięciem wejść w wyzwanie noworoczne. Udostępnij i publiczny link są poniżej.",
   "wn.c.plateFaceSmall.title": "Logo i ciężar na każdym talerzu",
   "wn.c.plateFaceSmall.body":
     "Talerze sztangi na figurze — także 10, 5 i 2,5 lb oraz odpowiadające talerze zmianowe w kilogramach — pokazują teraz wygięte LIFTSMITH i ciężar. Jasne talerze mają ciemny atrament, żeby stemple były czytelne.",
@@ -3965,6 +4072,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.musicIdle.title": "Müzik kontrolleri çalanla uyumlu",
+  "wn.c.musicIdle.body":
+    "Antrenmandan sonra yalnızca uygulamanın kendi sesleri çaldığında Bugün artık Müzik çalıyor demiyor. Sonos sonda duraklatınca uygulama hoparlörü yeniden okuyor, böylece çalıyor diye takılı kalmıyor.",
   "wn.c.crossBodyCurl.title": "Çapraz hammer curl doğru görünüyor",
   "wn.c.crossBodyCurl.body":
     "Nasıl yapılır figürü artık iki kolu dik kaldırmak yerine, bir kolu sırayla gövdeyi çaprazlayarak karşı omuza doğru kıvırıyor.",
@@ -4397,6 +4507,15 @@ export const tr: Partial<Record<Key, Message>> = {
     "26 Aralık'tan 1 Ocak'a kadar Forged kartı Bugün'de kalır. Yıl hikâyeni açmak onu gizlemez — bitince ✕'e dokun. O haftadan sonra Yeni Yıl meydan okuması yeri alabilir.",
   "wn.c.forgedFill.title": "Forged ekranı doldurur",
   "wn.c.forgedFill.body": "Yıl hikâyenin her sayfası Sonraki sayfa'nın üstünde ekranı doldurur; kısa bir kartın altında boş şerit kalmaz.",
+  "wn.c.forgedLiftedFit.title": "Forged kısa kaldırılan toplam gösterir",
+  "wn.c.forgedLiftedFit.body":
+    "Yıl özetinde büyük pound toplamları artık üç nokta ile kesilmiyor. Başka yerlerdeki hacim gibi kısalır — 36,9 bin lb, 1,2 Mn lb — böylece Kaldırılan kutusu okunaklı kalır.",
+  "wn.c.forgedTurnBack.title": "Forged sayfalarını iki yöne çevir",
+  "wn.c.forgedTurnBack.body":
+    "Yıl hikâyesinde geri gitmek için sağa kaydır veya Önceki sayfa'ya dokun. Sayfanın sol kenarından kaydırmak da geri çevirir.",
+  "wn.c.forgedChallengeCta.title": "Yeni yılı dövmek öne çıkar",
+  "wn.c.forgedChallengeCta.body":
+    "Forged özetinde Yeni yılı dövmek ana düğmedir; Yeni Yıl mücadelesine bir dokunuşla gidersin. Paylaş ve genel bağlantı altında kalır.",
   "wn.c.plateFaceSmall.title": "Her plakada logo ve ağırlık",
   "wn.c.plateFaceSmall.body":
     "Figürün barbell plakaları — 10, 5 ve 2,5 lb ile kilogram değişim plakaları dahil — artık kavisli LIFTSMITH ve ağırlığı gösteriyor. Açık renkli plakalarda damgaların okunaklı kalması için koyu mürekkep kullanılır.",

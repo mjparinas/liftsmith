@@ -159,4 +159,52 @@ describe("followWorkout", () => {
     expect(posts).toEqual([]);
     off();
   });
+
+  it("pauses at the end and reads Sonos again so playing isn't left stale", async () => {
+    const nowPlaying = {
+      group: "G1",
+      playing: true,
+      volume: 40,
+      muted: false,
+      track: "Lift Off",
+      artist: null,
+      image: null,
+      source: null,
+      canSkip: true,
+      canSkipBack: true,
+    };
+    useSonos.setState({
+      prefs,
+      state: {
+        groups: [{ id: "G1", name: "Garage", household: "H", playing: true }],
+        favourites: [],
+        now: nowPlaying,
+      },
+      error: null,
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_url: string, init?: RequestInit) => {
+        if (init?.body) posts.push(JSON.parse(String(init.body)));
+        return new Response(
+          JSON.stringify({
+            groups: [{ id: "G1", name: "Garage", household: "H", playing: false }],
+            favourites: [],
+            now: { ...nowPlaying, playing: false },
+          }),
+          { status: 200 },
+        );
+      }),
+    );
+    const store = create<{ active: Active | null }>(() => ({ active: active() }));
+    const off = followWorkout(store);
+    store.setState({ active: null });
+    await vi.advanceTimersByTimeAsync(0);
+    expect(posts).toEqual([{ group: "G1", command: { do: "pause" } }]);
+    expect(useSonos.getState().state?.now?.playing).toBe(false);
+    await vi.advanceTimersByTimeAsync(400);
+    expect(useSonos.getState().state?.now?.playing).toBe(false);
+    expect(useSonos.getState().state?.groups[0]?.playing).toBe(false);
+    off();
+  });
 });

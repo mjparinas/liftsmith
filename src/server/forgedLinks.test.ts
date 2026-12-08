@@ -9,11 +9,11 @@ import { query, resetDb } from "./db";
 import {
   createForgedLink,
   deleteForgedLink,
+  forgedPageMeta,
+  forgedPageRedirect,
   forgedUrl,
   getForgedLink,
   LIMITS,
-  PAGE_CSP,
-  pageHtml,
   parseCreateRequest,
 } from "./forgedLinks";
 
@@ -41,6 +41,8 @@ describe("forged public payload", () => {
     expect(payload.improved.every((r) => !("exerciseId" in r))).toBe(true);
     expect(payload.showWeights).toBe(true);
     expect(payload.volumeKg).toBeGreaterThan(0);
+    expect(payload.unit).toBe("kg");
+    expect(JSON.stringify(payload).length).toBeLessThanOrEqual(LIMITS.payload);
   });
 
   it("parse refuses bad shapes and trims text", () => {
@@ -111,23 +113,24 @@ describe("forged links", () => {
 });
 
 describe("forged public page", () => {
-  it("renders flipbook markup without scripts", async () => {
+  it("names the story for the interactive page and keeps the old address working", async () => {
     const payload = samplePayload();
     const parsed = parseCreateRequest({ lang: "en", payload });
     if ("error" in parsed) throw new Error("bad payload");
     await createForgedLink("acct-1", parsed, NOW, "abcdefghij");
-    const html = pageHtml(await getForgedLink("abcdefghij"));
-    expect(html).toContain('name="robots" content="noindex"');
-    expect(html).toContain('type="radio"');
-    expect(html).toContain("forge-page-0");
-    expect(html).toContain("Forged");
-    expect(html).not.toMatch(/<script/i);
-    expect(PAGE_CSP).toContain("default-src 'none'");
-    expect(html).toContain('href="/app/');
+    const meta = forgedPageMeta(await getForgedLink("abcdefghij"));
+    expect(meta.title).toContain("Forged");
+    expect(meta.description.length).toBeGreaterThan(0);
+    expect(meta.url).toContain("/forged/abcdefghij/");
+    expect(LIMITS.payload).toBeGreaterThanOrEqual(32_768);
+    expect(forgedPageRedirect("https://www.getliftsmith.com/api/forged/page/?id=abcdefghij&invite=ABCDEFGH")).toBe(
+      "/forged/abcdefghij/?invite=ABCDEFGH",
+    );
+    expect(forgedPageRedirect("https://www.getliftsmith.com/forged/abcdefghij/")).toBe("/forged/abcdefghij/");
+    expect(forgedPageRedirect("https://www.getliftsmith.com/api/forged/page/?id=nope")).toBeNull();
   });
 
   it("says a deleted link is gone", () => {
-    const gone = pageHtml(null);
-    expect(gone).toContain("This link was removed");
+    expect(forgedPageMeta(null).title).toContain("This link was removed");
   });
 });
