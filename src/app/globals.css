@@ -707,6 +707,51 @@ input, textarea { caret-color: var(--color-accent); }
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
 }
 
+/* Forged year story (docs/decisions/forged.md "Juice"): page turns, content arriving in turn, charts that grow and
+   draw, and a moving backdrop per page. Lean mode and reduced motion end them all at once (the rules below); the
+   embers' resting state is invisible, so a calm page has none. */
+.fg-stage { perspective: 60rem; }
+.fg-next { animation: fg-next 460ms var(--ease-out-expo) both; transform-origin: left center; }
+.fg-prev { animation: fg-prev 460ms var(--ease-out-expo) both; transform-origin: right center; }
+@keyframes fg-next { from { opacity: 0; transform: translateX(2rem) rotateY(-14deg) scale(0.96); } }
+@keyframes fg-prev { from { opacity: 0; transform: translateX(-2rem) rotateY(14deg) scale(0.96); } }
+.fg-seq > * { animation: fg-rise 520ms var(--ease-out-expo) 120ms both; }
+.fg-seq > :nth-child(2) { animation-delay: 260ms; }
+.fg-seq > :nth-child(3) { animation-delay: 400ms; }
+.fg-seq > :nth-child(4) { animation-delay: 540ms; }
+.fg-seq > :nth-child(5) { animation-delay: 680ms; }
+.fg-seq > :nth-child(6) { animation-delay: 820ms; }
+.fg-seq > :nth-child(n + 7) { animation-delay: 960ms; }
+@keyframes fg-rise { from { opacity: 0; transform: translateY(1rem); } }
+.fg-stamp { display: inline-block; animation: fg-stamp 700ms var(--ease-bounce) 380ms both; }
+@keyframes fg-stamp { 0% { opacity: 0; transform: scale(2.4) rotate(-10deg); } 55% { opacity: 1; } }
+.fg-bar { transform-origin: bottom; animation: fg-grow 700ms var(--ease-bounce) both; }
+@keyframes fg-grow { from { transform: scaleY(0); } }
+.fg-fill { transform-origin: left; animation: fg-growx 1000ms var(--ease-out-expo) 500ms both; }
+@keyframes fg-growx { from { transform: scaleX(0); } }
+.fg-draw { stroke-dasharray: 1; animation: fg-draw 1500ms ease-out 400ms both; }
+@keyframes fg-draw { from { stroke-dashoffset: 1; } }
+.fg-dot { animation: fg-dot 420ms var(--ease-bounce) both; }
+@keyframes fg-dot { from { transform: scale(0); } }
+.fg-fade { animation: fg-fade 800ms ease-out 1300ms both; }
+@keyframes fg-fade { from { opacity: 0; } }
+.fg-ember { position: absolute; bottom: -0.5rem; border-radius: 999px; opacity: 0; animation: fg-ember linear infinite; }
+@keyframes fg-ember { 0% { transform: none; opacity: 0; } 8% { opacity: 0.9; } 100% { transform: translate(var(--dx, 0), -34rem) scale(0.2); opacity: 0; } }
+.fg-spin { animation: fg-spin 70s linear infinite; }
+.fg-spin-back { animation: fg-spin 90s linear infinite reverse; }
+.fg-ring { animation: fg-spin 16s linear infinite; }
+@keyframes fg-spin { to { transform: rotate(1turn); } }
+.fg-drift { animation: fg-drift 12s ease-in-out infinite alternate; }
+@keyframes fg-drift { to { transform: translate(var(--tx, 2rem), var(--ty, -1.5rem)) scale(1.15); } }
+.fg-pan { animation: fg-pan 14s linear infinite; }
+@keyframes fg-pan { to { background-position: 44px 44px; } }
+.fg-glow { animation: fg-glow 2.8s ease-in-out infinite alternate; }
+@keyframes fg-glow { from { opacity: 0.55; } }
+.calm .fg-seq > *, .calm .fg-stamp, .calm .fg-bar, .calm .fg-fill, .calm .fg-draw, .calm .fg-fade, .calm .fg-dot { animation-delay: 0ms !important; }
+@media (prefers-reduced-motion: reduce) {
+  .fg-seq > *, .fg-stamp, .fg-bar, .fg-fill, .fg-draw, .fg-fade, .fg-dot { animation-delay: 0ms !important; }
+}
+
 /* Calm mode (Settings › Motion): the same as the system's reduced-motion setting, for this app only. */
 .calm *, .calm *::before, .calm *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
 

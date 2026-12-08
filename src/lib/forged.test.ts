@@ -38,6 +38,9 @@ describe("forged", () => {
     const f = forged(evs, 2026, now);
     expect(f.eligible).toBe(true);
     expect(f.workouts).toBe(FORGED_MIN_WORKOUTS);
+    expect(f.daysByMonth[0]).toEqual([3, 10, 17, 24, 31]);
+    expect(f.daysByMonth[1]).toEqual([]);
+    expect(f.muscles[0]).toEqual({ muscle: "chest", sets: 15, share: 1 });
     expect(f.workoutsByMonth.reduce((a, b) => a + b, 0)).toBe(FORGED_MIN_WORKOUTS);
     expect(f.volumeByMonth[0]).toBeGreaterThan(0);
     expect(f.bestMonth).toBe(0);

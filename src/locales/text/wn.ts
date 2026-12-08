@@ -422,6 +422,9 @@ export const en = {
   "wn.c.forgedShot.title": "Screenshots on Forged stay open",
   "wn.c.forgedShot.body":
     "Taking a screenshot during Forged no longer trips the screen on Android. Share cards open as usual, and the year reads as 2026 instead of 2,026.",
+  "wn.c.forgedJuice.title": "Forged comes alive",
+  "wn.c.forgedJuice.body":
+    "Your year story now moves: numbers count up, a dot for every day you trained, charts that grow, a 3D figure doing your signature lift, moving backdrops, and a drum roll, confetti and applause when it reveals how you trained.",
 } as const;
 
 type Key = keyof typeof en;
@@ -857,6 +860,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.forgedShot.title": "Screenshots on Forged stay open",
   "wn.c.forgedShot.body":
     "Taking a screenshot during Forged no longer trips the screen on Android. Share cards open as usual, and the year reads as 2026 instead of 2,026.",
+  "wn.c.forgedJuice.title": "Forged cobra vida",
+  "wn.c.forgedJuice.body":
+    "Tu historia del año ahora se mueve: números que suben, un punto por cada día que entrenaste, gráficas que crecen, una figura 3D haciendo tu ejercicio estrella, fondos animados, y redoble, confeti y aplausos cuando revela cómo entrenaste.",
 };
 
 export const fr: Partial<Record<Key, Message>> = {
@@ -1294,6 +1300,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.forgedShot.title": "Screenshots on Forged stay open",
   "wn.c.forgedShot.body":
     "Taking a screenshot during Forged no longer trips the screen on Android. Share cards open as usual, and the year reads as 2026 instead of 2,026.",
+  "wn.c.forgedJuice.title": "Forged prend vie",
+  "wn.c.forgedJuice.body":
+    "L'histoire de ton année s'anime : des chiffres qui grimpent, un point pour chaque jour d'entraînement, des graphiques qui grandissent, une figure 3D qui exécute ton exercice fétiche, des fonds animés, puis roulement de tambour, confettis et applaudissements quand elle révèle comment tu t'es entraîné.",
 };
 
 export const de: Partial<Record<Key, Message>> = {
@@ -1725,6 +1734,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.forgedShot.title": "Screenshots on Forged stay open",
   "wn.c.forgedShot.body":
     "Taking a screenshot during Forged no longer trips the screen on Android. Share cards open as usual, and the year reads as 2026 instead of 2,026.",
+  "wn.c.forgedJuice.title": "Forged wird lebendig",
+  "wn.c.forgedJuice.body":
+    "Deine Jahresgeschichte bewegt sich jetzt: Zahlen zählen hoch, ein Punkt für jeden Trainingstag, wachsende Diagramme, eine 3D-Figur bei deiner Lieblingsübung, bewegte Hintergründe und dazu Trommelwirbel, Konfetti und Applaus, wenn sie zeigt, wie du trainiert hast.",
 };
 
 export const it: Partial<Record<Key, Message>> = {
@@ -2157,6 +2169,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.forgedShot.title": "Screenshots on Forged stay open",
   "wn.c.forgedShot.body":
     "Taking a screenshot during Forged no longer trips the screen on Android. Share cards open as usual, and the year reads as 2026 instead of 2,026.",
+  "wn.c.forgedJuice.title": "Forged prende vita",
+  "wn.c.forgedJuice.body":
+    "La storia del tuo anno ora si muove: numeri che salgono, un punto per ogni giorno di allenamento, grafici che crescono, una figura 3D che esegue il tuo esercizio simbolo, sfondi animati, e rullo di tamburi, coriandoli e applausi quando rivela come ti sei allenato.",
 };
 
 export const ja: Partial<Record<Key, Message>> = {
@@ -2575,6 +2590,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.forgedShot.title": "Screenshots on Forged stay open",
   "wn.c.forgedShot.body":
     "Taking a screenshot during Forged no longer trips the screen on Android. Share cards open as usual, and the year reads as 2026 instead of 2,026.",
+  "wn.c.forgedJuice.title": "Forgedが動き出します",
+  "wn.c.forgedJuice.body":
+    "1年のストーリーが動くようになりました。カウントアップする数字、トレーニングした日ごとのドット、伸びるグラフ、あなたの代表種目を行う3Dフィギュア、動く背景。トレーニングのタイプを発表するときは、ドラムロールと紙吹雪と拍手でお祝いします。",
 };
 
 export const pt: Partial<Record<Key, Message>> = {
@@ -3001,6 +3019,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.forgedShot.title": "Screenshots on Forged stay open",
   "wn.c.forgedShot.body":
     "Taking a screenshot during Forged no longer trips the screen on Android. Share cards open as usual, and the year reads as 2026 instead of 2,026.",
+  "wn.c.forgedJuice.title": "O Forged ganhou vida",
+  "wn.c.forgedJuice.body":
+    "A história do seu ano agora se move: números que sobem, um ponto para cada dia de treino, gráficos que crescem, uma figura 3D fazendo o seu exercício principal, fundos animados, e rufar de tambores, confete e aplausos quando revela como você treinou.",
 };
 
 export const ko: Partial<Record<Key, Message>> = {
@@ -3405,6 +3426,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.forgedShot.title": "Screenshots on Forged stay open",
   "wn.c.forgedShot.body":
     "Taking a screenshot during Forged no longer trips the screen on Android. Share cards open as usual, and the year reads as 2026 instead of 2,026.",
+  "wn.c.forgedJuice.title": "Forged가 살아 움직입니다",
+  "wn.c.forgedJuice.body":
+    "한 해의 이야기가 이제 움직입니다. 올라가는 숫자, 운동한 날마다 찍히는 점, 자라나는 차트, 대표 운동을 하는 3D 피규어, 움직이는 배경, 그리고 훈련 유형을 공개할 때의 드럼 소리와 색종이, 박수까지.",
 };
 
 export const pl: Partial<Record<Key, Message>> = {
@@ -3829,6 +3853,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.forgedShot.title": "Screenshots on Forged stay open",
   "wn.c.forgedShot.body":
     "Taking a screenshot during Forged no longer trips the screen on Android. Share cards open as usual, and the year reads as 2026 instead of 2,026.",
+  "wn.c.forgedJuice.title": "Forged ożywa",
+  "wn.c.forgedJuice.body":
+    "Historia Twojego roku teraz się rusza: liczby rosną, kropka za każdy dzień treningu, wykresy, które rosną, figura 3D wykonująca Twoje popisowe ćwiczenie, ruchome tła, a do tego werble, konfetti i brawa, gdy pokazuje, jak trenowałeś.",
 };
 
 export const tr: Partial<Record<Key, Message>> = {
@@ -4256,4 +4283,7 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.forgedShot.title": "Screenshots on Forged stay open",
   "wn.c.forgedShot.body":
     "Taking a screenshot during Forged no longer trips the screen on Android. Share cards open as usual, and the year reads as 2026 instead of 2,026.",
+  "wn.c.forgedJuice.title": "Forged canlanıyor",
+  "wn.c.forgedJuice.body":
+    "Yıl hikâyen artık hareketli: yukarı sayan rakamlar, antrenman yaptığın her gün için bir nokta, büyüyen grafikler, imza hareketini yapan 3D figür, hareketli arka planlar ve nasıl antrenman yaptığını açıklarken davul sesi, konfeti ve alkış.",
 };

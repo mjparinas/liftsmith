@@ -50,6 +50,16 @@ export const en = {
   "forged.shareHint": "Story cards and a link, if you want one.",
   "forged.toChallenge": "Forge the new year",
   "forged.monthRibbon": "Months of the year, lit when you trained; ember is your strongest month",
+  "forged.swipe": "Tap or swipe to turn the page",
+  "forged.monthLine": "{month}: {n} workouts",
+  "forged.volumeLabel": "Total lifted",
+  "forged.muscles": "Where the work went",
+  "forged.signature": "Your signature lift",
+  "forged.signatureLine": "The one you kept coming back to.",
+  "forged.signatureSets": "{n} sets this year",
+  "forged.fromTo": "{from} → {to} {unit}",
+  "forged.reveal": "Working it out…",
+  "forged.stat.hours": "Hours",
 } as const;
 
 type Key = keyof typeof en;
@@ -57,12 +67,111 @@ type Key = keyof typeof en;
 /** Temporary English stand-ins until each language is filled; missing keys still fall back to `en`. */
 const copy = en as Partial<Record<Key, Message>>;
 
-export const es: Partial<Record<Key, Message>> = { ...copy };
-export const fr: Partial<Record<Key, Message>> = { ...copy };
-export const de: Partial<Record<Key, Message>> = { ...copy };
-export const it: Partial<Record<Key, Message>> = { ...copy };
-export const ja: Partial<Record<Key, Message>> = { ...copy };
-export const pt: Partial<Record<Key, Message>> = { ...copy };
-export const ko: Partial<Record<Key, Message>> = { ...copy };
-export const tr: Partial<Record<Key, Message>> = { ...copy };
-export const pl: Partial<Record<Key, Message>> = { ...copy };
+export const es: Partial<Record<Key, Message>> = {
+  ...copy,
+  "forged.swipe": "Toca o desliza para pasar la página",
+  "forged.monthLine": "{month}: {n} entrenamientos",
+  "forged.volumeLabel": "Total levantado",
+  "forged.muscles": "Adónde fue el trabajo",
+  "forged.signature": "Tu ejercicio estrella",
+  "forged.signatureLine": "Al que siempre volviste.",
+  "forged.signatureSets": "{n} series este año",
+  "forged.reveal": "Calculando…",
+  "forged.stat.hours": "Horas",
+};
+export const fr: Partial<Record<Key, Message>> = {
+  ...copy,
+  "forged.swipe": "Touche ou balaie pour tourner la page",
+  "forged.monthLine": "{month} : {n} séances",
+  "forged.volumeLabel": "Total soulevé",
+  "forged.muscles": "Où est allé le travail",
+  "forged.signature": "Ton exercice fétiche",
+  "forged.signatureLine": "Celui auquel tu es toujours revenu.",
+  "forged.signatureSets": "{n} séries cette année",
+  "forged.reveal": "Calcul en cours…",
+  "forged.stat.hours": "Heures",
+};
+export const de: Partial<Record<Key, Message>> = {
+  ...copy,
+  "forged.swipe": "Tippen oder wischen zum Umblättern",
+  "forged.monthLine": "{month}: {n} Workouts",
+  "forged.volumeLabel": "Insgesamt bewegt",
+  "forged.muscles": "Wohin die Arbeit ging",
+  "forged.signature": "Deine Lieblingsübung",
+  "forged.signatureLine": "Zu der du immer wieder zurückkamst.",
+  "forged.signatureSets": "{n} Sätze in diesem Jahr",
+  "forged.reveal": "Wird ausgewertet …",
+  "forged.stat.hours": "Stunden",
+};
+export const it: Partial<Record<Key, Message>> = {
+  ...copy,
+  "forged.swipe": "Tocca o scorri per voltare pagina",
+  "forged.monthLine": "{month}: {n} allenamenti",
+  "forged.volumeLabel": "Totale sollevato",
+  "forged.muscles": "Dove è andato il lavoro",
+  "forged.signature": "Il tuo esercizio simbolo",
+  "forged.signatureLine": "Quello a cui sei sempre tornato.",
+  "forged.signatureSets": "{n} serie quest'anno",
+  "forged.reveal": "Sto calcolando…",
+  "forged.stat.hours": "Ore",
+};
+export const ja: Partial<Record<Key, Message>> = {
+  ...copy,
+  "forged.swipe": "タップまたはスワイプでページをめくる",
+  "forged.monthLine": "{month}：ワークアウト{n}回",
+  "forged.volumeLabel": "総挙上量",
+  "forged.muscles": "どこを鍛えたか",
+  "forged.signature": "あなたの代表種目",
+  "forged.signatureLine": "何度も戻ってきた種目です。",
+  "forged.signatureSets": "今年{n}セット",
+  "forged.reveal": "集計中…",
+  "forged.stat.hours": "時間",
+};
+export const pt: Partial<Record<Key, Message>> = {
+  ...copy,
+  "forged.swipe": "Toque ou deslize para virar a página",
+  "forged.monthLine": "{month}: {n} treinos",
+  "forged.volumeLabel": "Total levantado",
+  "forged.muscles": "Para onde foi o trabalho",
+  "forged.signature": "Seu exercício principal",
+  "forged.signatureLine": "Aquele ao qual você sempre voltou.",
+  "forged.signatureSets": "{n} séries neste ano",
+  "forged.reveal": "Calculando…",
+  "forged.stat.hours": "Horas",
+};
+export const ko: Partial<Record<Key, Message>> = {
+  ...copy,
+  "forged.swipe": "탭하거나 밀어서 페이지 넘기기",
+  "forged.monthLine": "{month}: 운동 {n}회",
+  "forged.volumeLabel": "총 들어 올린 무게",
+  "forged.muscles": "어디를 단련했나",
+  "forged.signature": "나의 대표 운동",
+  "forged.signatureLine": "계속 다시 찾은 운동입니다.",
+  "forged.signatureSets": "올해 {n}세트",
+  "forged.reveal": "계산 중…",
+  "forged.stat.hours": "시간",
+};
+export const tr: Partial<Record<Key, Message>> = {
+  ...copy,
+  "forged.swipe": "Sayfayı çevirmek için dokun veya kaydır",
+  "forged.monthLine": "{month}: {n} antrenman",
+  "forged.volumeLabel": "Toplam kaldırılan",
+  "forged.muscles": "Emek nereye gitti",
+  "forged.signature": "İmza hareketin",
+  "forged.signatureLine": "Hep geri döndüğün hareket.",
+  "forged.signatureSets": "Bu yıl {n} set",
+  "forged.reveal": "Hesaplanıyor…",
+  "forged.stat.hours": "Saat",
+};
+export const pl: Partial<Record<Key, Message>> = {
+  ...copy,
+  "forged.swipe": "Dotknij lub przesuń, aby przewrócić stronę",
+  "forged.monthLine": "{month}: treningi: {n}",
+  "forged.volumeLabel": "Łącznie podniesione",
+  "forged.muscles": "Gdzie poszła praca",
+  "forged.signature": "Twoje popisowe ćwiczenie",
+  "forged.signatureLine": "To, do którego ciągle wracasz.",
+  "forged.signatureSets": "Serie w tym roku: {n}",
+  "forged.reveal": "Obliczam…",
+  "forged.stat.hours": "Godziny",
+};
