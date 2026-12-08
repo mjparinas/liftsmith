@@ -40,7 +40,6 @@ import {
   trapDiscs,
   type DemoDisc,
 } from "@/lib/demo/barPlates";
-import type { Unit } from "@/lib/types";
 import { partIndices, REGIONS } from "@/lib/demo/mesh";
 import {
   anchorAt,
@@ -61,6 +60,7 @@ import {
   type Vec,
 } from "@/lib/demo/rig";
 import { PLATE_FILL, PLATE_INK_FILL } from "@/lib/plates";
+import type { Unit } from "@/lib/types";
 
 import { DEMO_COLOURS, demoSkinFamily, demoSkinPreset, figureColour, figureSkin, type DemoSkin } from "./colours";
 import type { Frame, Scene } from "./engine";
@@ -800,8 +800,7 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
     const sides = oneEnd ? [1] : [-1, 1];
     for (const sg of sides) {
       for (const d of discs) {
-        const label =
-          d.labelNum && d.labelUnit ? { num: d.labelNum, unit: d.labelUnit, ink: d.labelInk ?? "light" } : undefined;
+        const label = d.labelNum && d.labelUnit ? { num: d.labelNum, unit: d.labelUnit, ink: d.labelInk ?? "light" } : undefined;
         plates.add(plateZ(d.r, d.w, 36, sg * d.z, d.color, false, label));
       }
       // Silver collar next to the plates (Melvin, 2026-12-01).

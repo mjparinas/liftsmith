@@ -28,7 +28,10 @@ await page.waitForFunction(
   { timeout: 180_000 },
 );
 
-await page.locator("section").nth(0).screenshot({ path: path.join(OUT, "live.png") });
+await page
+  .locator("section")
+  .nth(0)
+  .screenshot({ path: path.join(OUT, "live.png") });
 const figures = page.locator("figure");
 const n = await figures.count();
 for (let i = 0; i < n; i++) {

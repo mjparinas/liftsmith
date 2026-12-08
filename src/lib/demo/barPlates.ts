@@ -32,12 +32,7 @@ export function plateFaceNum(weight: number): string {
 }
 
 /** Stamp logo + weight onto a disc when the drawn height is readable (`PLATE_LABEL_MIN_HEIGHT`). */
-function withFace(
-  weight: number,
-  unit: Unit,
-  disc: Omit<DemoDisc, "labelNum" | "labelUnit" | "labelInk">,
-  bumper = false,
-): DemoDisc {
+function withFace(weight: number, unit: Unit, disc: Omit<DemoDisc, "labelNum" | "labelUnit" | "labelInk">, bumper = false): DemoDisc {
   if (plateStyle(weight, unit, bumper).height < PLATE_LABEL_MIN_HEIGHT) return disc;
   return {
     ...disc,

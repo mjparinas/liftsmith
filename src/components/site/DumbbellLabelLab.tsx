@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 
-import { figureStill } from "@/components/demo/still";
 import { LiftDemoCore } from "@/components/demo/LiftDemoCore";
+import { figureStill } from "@/components/demo/still";
 import type { Unit } from "@/lib/types";
 
 const EXERCISE = { id: "lateral-raise", name: "Lateral raise" };
@@ -24,7 +24,7 @@ export function DumbbellLabelLab() {
 
   useEffect(() => {
     let cancelled = false;
-    (async () => {
+    void (async () => {
       const out: { key: string; label: string; url: string | null }[] = [];
       for (const s of WEIGHTS) {
         const c = await figureStill({
@@ -62,16 +62,7 @@ export function DumbbellLabelLab() {
             </button>
           ))}
         </div>
-        <LiftDemoCore
-          exerciseId={EXERCISE.id}
-          bellWeight={live.w}
-          unit={live.unit}
-          controls
-          bodyToggle
-          labels={{}}
-          fps={30}
-          maxDpr={1.5}
-        />
+        <LiftDemoCore exerciseId={EXERCISE.id} bellWeight={live.w} unit={live.unit} controls bodyToggle labels={{}} fps={30} maxDpr={1.5} />
       </section>
       <section>
         <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-muted">Still frames by weight</h2>
