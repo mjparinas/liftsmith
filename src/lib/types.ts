@@ -1164,6 +1164,14 @@ export interface ThirtyLeaveEvent extends EventBase {
   joinId: string;
 }
 
+/** Joined the New Year workout challenge (yearChallenge.ts); goal is finished workouts Dec 1 – 31 Jan. */
+export interface YearChallengeJoinEvent extends EventBase {
+  type: "yearChallengeJoin";
+  /** January calendar year that names the season. */
+  seasonYear: number;
+  goal: 4 | 8 | 12;
+}
+
 // Every event kind, one per line so two changes adding an event don't touch the same line.
 export type AppEvent =
   | ProEvent
@@ -1196,4 +1204,5 @@ export type AppEvent =
   | OutsideEvent
   | ThirtyJoinEvent
   | ThirtyDayEvent
-  | ThirtyLeaveEvent;
+  | ThirtyLeaveEvent
+  | YearChallengeJoinEvent;

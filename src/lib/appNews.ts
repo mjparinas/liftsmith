@@ -51,6 +51,12 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.63.0",
+    day: "2026-12-16",
+    headline: "Forged turns your year into a story you can share, plus a New Year challenge with a badge when you finish",
+    changes: [{ id: "forged", kind: "new", icon: "sparkle", route: "forged" }],
+  },
+  {
     version: "0.62.1",
     day: "2026-12-15",
     headline:

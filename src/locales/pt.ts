@@ -59,6 +59,7 @@ import * as fit from "./text/fit";
 import * as fix from "./text/fix";
 import * as fmt from "./text/fmt";
 import * as food from "./text/food";
+import * as forged from "./text/forged";
 import * as friends from "./text/friends";
 import * as fs from "./text/fs";
 import * as ft from "./text/ft";
@@ -168,6 +169,7 @@ import * as wk from "./text/wk";
 import * as wn from "./text/wn";
 import * as workout from "./text/workout";
 import * as x from "./text/x";
+import * as ych from "./text/ych";
 
 export const pt: Partial<Record<MessageKey, Message>> = {
   ...a11y.pt,
@@ -280,6 +282,8 @@ export const pt: Partial<Record<MessageKey, Message>> = {
   ...quest.pt,
   ...quote.pt,
   ...rarity.pt,
+  ...forged.pt,
+  ...ych.pt,
   ...recap.pt,
   ...recovery.pt,
   ...remix.pt,

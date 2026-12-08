@@ -86,7 +86,14 @@ describe("barPlates", () => {
 
   it("stamps kilograms on plate faces when the gym is metric", () => {
     // 100 on a 20 kg bar → 40 per side → 20 + 20 (no small change plates).
-    const discs = barDiscs(loadBar(100, 20, [{ weight: 20, count: 4 }, { weight: 10, count: 2 }]), "kg", false);
+    const discs = barDiscs(
+      loadBar(100, 20, [
+        { weight: 20, count: 4 },
+        { weight: 10, count: 2 },
+      ]),
+      "kg",
+      false,
+    );
     expect(discs.map((d) => d.labelNum)).toEqual(["20", "20"]);
     expect(discs.map((d) => d.labelUnit)).toEqual(["kg", "kg"]);
     expect(sleeveStack([10], "kg", 0.5)[0]).toMatchObject({ labelNum: "10", labelUnit: "kg" });

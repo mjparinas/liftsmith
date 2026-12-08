@@ -12,8 +12,8 @@ import {
   GridHelper,
   Group,
   IcosahedronGeometry,
-  LinearFilter,
   Line,
+  LinearFilter,
   LineBasicMaterial,
   LineDashedMaterial,
   LineSegments,
@@ -364,8 +364,7 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
           const unitChars = [...unitText];
           const unitWidths = unitChars.map((ch) => ctx.measureText(ch).width);
           const unitPad = -unitPx * 0.08;
-          const unitW =
-            unitWidths.reduce((s, w) => s + w, 0) + unitPad * (unitChars.length - 1);
+          const unitW = unitWidths.reduce((s, w) => s + w, 0) + unitPad * (unitChars.length - 1);
           let ux = -unitW / 2;
           for (let i = 0; i < unitChars.length; i++) {
             const w = unitWidths[i]!;
@@ -643,15 +642,7 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
    * `track` keeps geometries for the figure lifetime (dumbbell heads); sleeve rebuilds dispose themselves.
    * Optional `label` stamps the weight ("10 kg" / "25 lb") on both flat faces.
    */
-  const plateZ = (
-    r: number,
-    w: number,
-    seg: number,
-    z: number,
-    color: string,
-    track = true,
-    label?: { num: string; unit: string },
-  ) => {
+  const plateZ = (r: number, w: number, seg: number, z: number, color: string, track = true, label?: { num: string; unit: string }) => {
     const g = new CylinderGeometry(r, r, w, seg, 1);
     g.rotateX(Math.PI / 2);
     const eg = new EdgesGeometry(g, 18);

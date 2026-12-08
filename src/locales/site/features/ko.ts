@@ -329,6 +329,10 @@ export const ko: FeaturesText = {
       name: "월간 요약",
       body: "한 달을 짧게 돌아보는 요약. 바로 공유할 수 있어요.",
     },
+    forged: {
+      name: "Forged year story",
+      body: "From 26 December through mid-January, your year in lifting unfolds page by page: workouts, volume, personal bests and how you trained. Share story cards or a link. Pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+    },
     anniversary: {
       name: "운동 기념일",
       body: "매년 첫 운동을 한 날이 되면 오늘 화면에 첫날과 오늘을 나란히 보여 줘요: 운동 횟수, 세트 수, 총 무게, 가장 많이 늘어난 운동과 공유용 카드까지. 일주일 동안 표시돼요.",
