@@ -7,10 +7,10 @@ Melvin asked to close the named-programs gap (competitor audit / [named-programs
 ## What it is
 
 - **~200 first-party plans** in `src/lib/officialPlans/` (workouts and multi-week programs), checked into the app — not UGC DB rows.
-- Browse at `#/plans` (`OfficialPlans.tsx`): search, goal/level chips, **kind** (workout vs program), **days a week**, **focus** chips, Fits my gym, sort **For you** / **Popular** / **New**. A card at the foot links to standing programs with built-in progression.
-- Each card shows a **Best for** line (`forWhom`).
+- Browse at `#/plans` (`OfficialPlans.tsx`): search, **quick tag filters** (glutes, chest, arms, legs, back, shoulders, full body, home, short sessions, muscle, strength, powerlifting), goal/level chips, **kind** (workout vs program), **days a week**, Fits my gym, sort **For you** / **Popular** / **New**. A card at the foot links to standing programs with built-in progression.
+- Each card shows a **one-sentence description** (`about`), up to three **tags** from the plan's focus list, and the detail page keeps **Best for** (`forWhom`). Titles and copy stay generic — famous methodologies appear only in `aka` for search.
 - **Like** (star) stores the plan id on `profile.likedPlans` (synced). Liked plans always rank at the top.
-- **For you** soft-boosts by experience, training goal, sex-linked focus (glutes/legs vs chest/arms), age band (teens / 60+), priorities, schedule and gym equipment. Never hides valid results.
+- **For you** soft-boosts by experience, training goal, sex-linked focus (glutes/legs vs chest/arms), age band (teens / 60+), priorities, schedule and gym equipment, on top of editorial **popularity** (trendy / high-demand plans such as glute and chest-and-arms blocks sit higher). Never hides valid results.
 - **Free vs Pro:** a starter shelf is free; the rest needs Pro feature `planLibrary`. Classic built-in engines in `programs.ts` stay free and unchanged.
 - Save days to the lifter's routines (`saveShared`). Progression stays the lifter's own.
 - **Templates, not engines** (Melvin, 2026-12-17). Cards and the browse intro say **Template**; saving does not replace a standing program with built-in rules. Glossary `workoutTemplate` and Programs' **Built-in progression** badge keep the two apart.

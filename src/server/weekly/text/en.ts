@@ -1294,6 +1294,7 @@ export const emails: Record<string, Words> = {
     points: [
       "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
       "Filter by workout vs multi-week program, days a week and focus (full body, PPL, home, glutes and more), plus Fits my gym.",
+      "Each plan has a one-sentence description and tags. Filter by glutes, chest, arms, legs and more under the search box.",
       "Each card says Template and who it is best for. Tap the star to like a plan; liked ones always float to the top.",
       "Save a day to your routines and use it any day from Today — it won't count as a day of a standing program with built-in progression.",
       "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
@@ -1417,5 +1418,17 @@ export const emails: Record<string, Words> = {
       "Lean mode and reduce motion keep the pages but calm the motion.",
     ],
     dyk: "A separate page at the end invites you into the challenge — the story and the commitment stay apart on purpose.",
+  },
+  "quiet-moments": {
+    title: "Quiet moments that still say what to do next",
+    intro:
+      "Not every finish is a personal best. Ordinary workouts and rest days now get a calm line that points forward — without adding taps or game chrome.",
+    points: [
+      "After a regular workout, Done names which muscle is ready (or will lead) on your next training day, under the headline.",
+      "What's next still holds the full recovery detail and Lock in next session underneath.",
+      "On a planned rest day, Today says Recovery is the work, offers Stretch today, and names your next training day from the schedule.",
+      "No streak guilt on rest days: Coach's notes still show when something needs doing.",
+    ],
+    dyk: "Lean mode only cuts motion and confetti — these lines still show.",
   },
 };

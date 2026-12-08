@@ -1276,6 +1276,7 @@ export const emails: Record<string, Words> = {
     points: [
       "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
       "Filter by workout vs multi-week program, days a week and focus (full body, PPL, home, glutes and more), plus Fits my gym.",
+      "Each plan has a one-sentence description and tags. Filter by glutes, chest, arms, legs and more under the search box.",
       "Each card says Template and who it is best for. Tap the star to like a plan; liked ones always float to the top.",
       "Save a day to your routines and use it any day from Today — it won't count as a day of a standing program with built-in progression.",
       "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
@@ -1399,5 +1400,17 @@ export const emails: Record<string, Words> = {
       "Lean mode and reduce motion keep the pages but calm the motion.",
     ],
     dyk: "A separate page at the end invites you into the challenge — the story and the commitment stay apart on purpose.",
+  },
+  "quiet-moments": {
+    title: "Ciche chwile, które i tak mówią, co dalej",
+    intro:
+      "Nie każde zakończenie to rekord. Zwykłe treningi i dni wolne mają teraz spokojną linię skierowaną w przód — bez dodatkowych stuknięć ani grywalizacji.",
+    points: [
+      "Po zwykłym treningu Gotowe pod nagłówkiem mówi, który mięsień będzie gotowy (lub poprowadzi) w następnym dniu treningowym.",
+      "Co dalej nadal ma pełne szczegóły regeneracji i Zablokuj następną sesję poniżej.",
+      "W zaplanowany dzień wolny Dzisiaj mówi Regeneracja to też praca, oferuje Rozciągnij się dziś i podaje następny dzień treningowy z planu.",
+      "Bez winy za serię w dni wolne: notatki trenera zostają, gdy jest coś do zrobienia.",
+    ],
+    dyk: "Tryb Uproszczony ucina tylko ruch i konfetti — te linie nadal widać.",
   },
 };

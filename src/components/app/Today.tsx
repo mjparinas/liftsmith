@@ -66,10 +66,10 @@ import { SaveNudge } from "./Saving";
 import { CoolDownCard, SplitBar, StretchLibraryCard, TodayParts } from "./Stretch";
 import { CALL_STYLE, FEEL_HUE, HUE, muscleHue } from "./theme";
 import { ThirtyTodayCards } from "./ThirtyDay";
-import { FirstWorkoutCard, ProgramPicked } from "./TodayDelight";
+import { FirstWorkoutCard, ProgramPicked, RestDayCard } from "./TodayDelight";
 import { TodayGame } from "./TodayGame";
 import { CoachNoteToday } from "./Trainer";
-import { Button, Chip, CountDot, EmptyState, LinkToggle, ProBadge, ProTag, Ring, Section } from "./ui";
+import { Button, Chip, CountDot, LinkToggle, ProBadge, ProTag, Ring, Section } from "./ui";
 
 export function Flame({ weeks, freezes = 0 }: { weeks: number; freezes?: number }) {
   const lit = weeks > 0;
@@ -889,20 +889,7 @@ export function Today() {
             ) : (
               <>
                 {!active && <CoachProgramChip />}
-                <div className="card mt-6">
-                  <EmptyState
-                    icon="moon"
-                    mascot="sleepy"
-                    tint="var(--color-cyan)"
-                    title={t("td.restDay")}
-                    body={t("td.restBody")}
-                    action={
-                      <Button kind="ghost" icon="stretch" onClick={() => go("stretch", "rest")}>
-                        {t("str.restCard")}
-                      </Button>
-                    }
-                  />
-                </div>
+                <RestDayCard />
               </>
             )}
           </div>

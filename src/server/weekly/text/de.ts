@@ -1282,6 +1282,7 @@ export const emails: Record<string, Words> = {
     points: [
       "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
       "Filter by workout vs multi-week program, days a week and focus (full body, PPL, home, glutes and more), plus Fits my gym.",
+      "Each plan has a one-sentence description and tags. Filter by glutes, chest, arms, legs and more under the search box.",
       "Each card says Template and who it is best for. Tap the star to like a plan; liked ones always float to the top.",
       "Save a day to your routines and use it any day from Today — it won't count as a day of a standing program with built-in progression.",
       "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
@@ -1406,5 +1407,17 @@ export const emails: Record<string, Words> = {
       "Lean mode and reduce motion keep the pages but calm the motion.",
     ],
     dyk: "A separate page at the end invites you into the challenge — the story and the commitment stay apart on purpose.",
+  },
+  "quiet-moments": {
+    title: "Ruhige Momente, die trotzdem sagen, was als Nächstes dran ist",
+    intro:
+      "Nicht jedes Ende ist ein Rekord. Gewöhnliche Einheiten und Ruhetage bekommen jetzt eine ruhige Zeile, die nach vorne zeigt — ohne Extra-Tipps oder Game-Chrome.",
+    points: [
+      "Nach einem normalen Training nennt Fertig unter der Überschrift, welcher Muskel am nächsten Trainingstag bereit ist (oder führt).",
+      "Was als Nächstes hält weiter die volle Erholungsdetail und Nächste Einheit festlegen darunter.",
+      "An einem geplanten Ruhetag sagt Heute Erholung ist die Arbeit, bietet Heute dehnen und nennt deinen nächsten Trainingstag aus dem Plan.",
+      "Kein Serien-Schuldgefühl an Ruhetagen: Coach-Notizen bleiben, wenn etwas zu tun ist.",
+    ],
+    dyk: "Lean-Modus schneidet nur Bewegung und Konfetti weg — diese Zeilen bleiben.",
   },
 };

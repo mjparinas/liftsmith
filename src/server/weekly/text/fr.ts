@@ -1286,6 +1286,7 @@ export const emails: Record<string, Words> = {
     points: [
       "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
       "Filter by workout vs multi-week program, days a week and focus (full body, PPL, home, glutes and more), plus Fits my gym.",
+      "Each plan has a one-sentence description and tags. Filter by glutes, chest, arms, legs and more under the search box.",
       "Each card says Template and who it is best for. Tap the star to like a plan; liked ones always float to the top.",
       "Save a day to your routines and use it any day from Today — it won't count as a day of a standing program with built-in progression.",
       "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
@@ -1411,5 +1412,17 @@ export const emails: Record<string, Words> = {
       "Lean mode and reduce motion keep the pages but calm the motion.",
     ],
     dyk: "A separate page at the end invites you into the challenge — the story and the commitment stay apart on purpose.",
+  },
+  "quiet-moments": {
+    title: "Des moments calmes qui disent encore quoi faire ensuite",
+    intro:
+      "Chaque fin n'est pas un record. Les séances ordinaires et les jours de repos ont maintenant une ligne calme tournée vers la suite, sans taps ni chrome de jeu en plus.",
+    points: [
+      "Après une séance ordinaire, Terminé nomme le muscle prêt (ou qui mènera) pour votre prochain jour d'entraînement, sous le titre.",
+      "Et ensuite garde le détail complet de récupération et Verrouiller la prochaine séance en dessous.",
+      "Un jour de repos prévu, Aujourd'hui dit Récupérer, c'est aussi s'entraîner, propose Étirez-vous aujourd'hui et nomme votre prochaine séance d'après l'emploi du temps.",
+      "Pas de culpabilité de série les jours de repos : les notes du coach restent quand il y a quelque chose à faire.",
+    ],
+    dyk: "Le mode Léger ne coupe que le mouvement et les confettis : ces lignes restent.",
   },
 };

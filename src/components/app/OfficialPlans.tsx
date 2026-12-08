@@ -9,12 +9,16 @@ import { t } from "@/lib/i18n";
 import { haptic, sound } from "@/lib/juice";
 import {
   canOpenPlan,
+  cardTags,
+  focusLabelKey,
   getOfficialPlan,
   PLAN_GOALS,
   PLAN_LEVELS,
+  PLAN_TAG_FILTERS,
   rankOfficialPlans,
   toggleLikedPlan,
   type OfficialPlan,
+  type PlanCardTag,
   type PlanFocus,
   type PlanGoal,
   type PlanKind,
@@ -30,24 +34,10 @@ import { Button, Chip, EmptyState, InlineSwitch, ProTag, ScreenHeader, Sheet } f
 
 /** Days-per-week chips that cover most of the catalogue without drowning the row. */
 const DAY_CHIPS = [1, 2, 3, 4, 5, 6] as const;
-/** Focus chips shown in the browser (subset of PLAN_FOCI — the rest stay search-only). */
-const FOCUS_CHIPS = [
-  "fullBody",
-  "ppl",
-  "upperLower",
-  "home",
-  "barbell",
-  "dumbbell",
-  "machine",
-  "bodyweight",
-  "glutes",
-  "arms",
-  "powerlifting",
-  "busy",
-] as const satisfies readonly PlanFocus[];
 
 // Official Plans shelf (#/plans): ~200 first-party workouts and multi-week programs with search,
-// For you / Popular / New sort, likes that pin to the top, and free vs Pro. docs/decisions/official-plans.md
+// tag filters, For you / Popular / New sort, likes that pin to the top, and free vs Pro.
+// docs/decisions/official-plans.md
 
 export function OfficialPlans({ arg }: { arg?: string }) {
   return arg ? <PlanDetail id={arg} /> : <PlanBrowse />;
@@ -94,8 +84,26 @@ function facts(p: OfficialPlan): string {
   return bits.join(" · ");
 }
 
+function TagRow({ tags }: { tags: PlanCardTag[] }) {
+  if (!tags.length) return null;
+  return (
+    <span className="mt-2 flex flex-wrap gap-1" role="list" aria-label={t("opl.tags")}>
+      {tags.map((tag) => (
+        <span
+          key={tag}
+          role="listitem"
+          className="rounded-full border border-line bg-raised px-2 py-0.5 text-[0.7rem] font-medium text-muted"
+        >
+          {t(focusLabelKey(tag))}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 function PlanCard({ p, onOpen, onToggleLike }: { p: RankedPlan; onOpen: () => void; onToggleLike: () => void }) {
   const locked = !canOpenPlan(p);
+  const tags = cardTags(p);
   return (
     <div className="card w-full p-4" data-testid="official-plan">
       <div className="flex items-start gap-2">
@@ -116,10 +124,8 @@ function PlanCard({ p, onOpen, onToggleLike }: { p: RankedPlan; onOpen: () => vo
             ) : null}
           </span>
           <span className="mt-0.5 block text-xs text-faint">{facts(p)}</span>
-          <span className="mt-1 block text-sm text-muted">
-            <span className="font-medium text-ink">{t("opl.forWhom")}: </span>
-            {p.forWhom}
-          </span>
+          <span className="mt-1.5 block text-sm text-muted">{p.about}</span>
+          <TagRow tags={tags} />
         </button>
         <button
           type="button"
@@ -142,11 +148,11 @@ function PlanBrowse() {
   const { profile, gyms, setProfile } = useApp();
   const gym = gyms.find((g) => g.id === profile.activeGymId) ?? gyms[0];
   const [text, setText] = useState("");
+  const [focus, setFocus] = useState<PlanFocus | null>(null);
   const [goal, setGoal] = useState<PlanGoal | null>(null);
   const [level, setLevel] = useState<PlanLevel | null>(null);
   const [kind, setKind] = useState<PlanKind | null>(null);
   const [days, setDays] = useState<number | null>(null);
-  const [focus, setFocus] = useState<PlanFocus | null>(null);
   const [fits, setFits] = useState(true);
   const [sort, setSort] = useState<PlanSort>("forYou");
   // Clock once on mount so ranking age stays pure during render (react-hooks/purity).
@@ -198,6 +204,16 @@ function PlanBrowse() {
           maxLength={80}
           className="w-full rounded-xl border border-line bg-raised px-3 py-3 text-base outline-none focus:border-accent"
         />
+        <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label={t("opl.tags")}>
+          <Chip active={!focus} onClick={() => setFocus(null)}>
+            {t("opl.allTags")}
+          </Chip>
+          {PLAN_TAG_FILTERS.map((tag) => (
+            <Chip key={tag} active={focus === tag} onClick={() => setFocus(focus === tag ? null : tag)}>
+              {t(focusLabelKey(tag))}
+            </Chip>
+          ))}
+        </div>
         <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label={t("opl.goal")}>
           <Chip active={!goal} onClick={() => setGoal(null)}>
             {t("opl.allGoals")}
@@ -236,16 +252,6 @@ function PlanBrowse() {
           {DAY_CHIPS.map((d) => (
             <Chip key={d} active={days === d} onClick={() => setDays(days === d ? null : d)}>
               {t("opl.days", { count: d })}
-            </Chip>
-          ))}
-        </div>
-        <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label={t("opl.focus")}>
-          <Chip active={!focus} onClick={() => setFocus(null)}>
-            {t("opl.allFocus")}
-          </Chip>
-          {FOCUS_CHIPS.map((f) => (
-            <Chip key={f} active={focus === f} onClick={() => setFocus(focus === f ? null : f)}>
-              {t(`opl.focus.${f}`)}
             </Chip>
           ))}
         </div>
@@ -307,6 +313,7 @@ function PlanDetail({ id }: { id: string }) {
   }
 
   const allowed = canOpenPlan(p);
+  const tags = cardTags(p, 6);
   const saveAll = () => {
     if (!allowed) return go("pro", "plans");
     savePlanDays(p, saveShared);
@@ -336,6 +343,7 @@ function PlanDetail({ id }: { id: string }) {
         </button>
       </div>
       <p className="mt-3 text-sm text-muted">{p.about}</p>
+      <TagRow tags={tags} />
       <p className="mt-2 text-sm text-muted">
         <span className="font-medium text-ink">{t("opl.forWhom")}: </span>
         {p.forWhom}

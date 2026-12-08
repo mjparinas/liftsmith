@@ -1273,6 +1273,7 @@ export const emails: Record<string, Words> = {
     points: [
       "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
       "Filter by workout vs multi-week program, days a week and focus (full body, PPL, home, glutes and more), plus Fits my gym.",
+      "Each plan has a one-sentence description and tags. Filter by glutes, chest, arms, legs and more under the search box.",
       "Each card says Template and who it is best for. Tap the star to like a plan; liked ones always float to the top.",
       "Save a day to your routines and use it any day from Today — it won't count as a day of a standing program with built-in progression.",
       "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
@@ -1395,5 +1396,17 @@ export const emails: Record<string, Words> = {
       "Lean mode and reduce motion keep the pages but calm the motion.",
     ],
     dyk: "A separate page at the end invites you into the challenge — the story and the commitment stay apart on purpose.",
+  },
+  "quiet-moments": {
+    title: "次に何をするかを静かに伝える瞬間",
+    intro:
+      "毎回が自己ベストではありません。ふつうのワークアウトと休養日にも、タップやゲーム表示を増やさず、先を示す落ち着いた一文がつきました。",
+    points: [
+      "ふつうのワークアウト後、完了の見出しの下に、次のトレーニング日に回復する（または主役になる）筋肉を示します。",
+      "「次は」にはこれまでどおり回復の詳細と、次のセッションのロックが残ります。",
+      "計画上の休養日は、今日に「回復もトレーニング」と表示し、今日のストレッチを案内し、予定から次のトレーニング日を示します。",
+      "休養日にストリークの罪悪感はありません。やるべきことがあるときだけコーチのメモが出ます。",
+    ],
+    dyk: "リーンモードが切るのは動きと紙吹雪だけ。これらの一文はそのまま残ります。",
   },
 };

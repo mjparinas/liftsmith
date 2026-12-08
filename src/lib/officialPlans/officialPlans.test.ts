@@ -5,6 +5,16 @@ import { canOpenPlan } from "./access";
 import { FREE_PLAN_COUNT, OFFICIAL_PLANS, PRO_PLAN_COUNT } from "./catalogue";
 import { toggleLikedPlan } from "./likes";
 import { rankOfficialPlans } from "./rank";
+import { cardTags } from "./tags";
+
+const baseSearch = {
+  q: "",
+  goal: null,
+  level: null,
+  focus: null,
+  have: null,
+  liked: [] as string[],
+};
 
 describe("official plans catalogue", () => {
   it("has at least 200 plans and a free starter shelf", () => {
@@ -16,6 +26,17 @@ describe("official plans catalogue", () => {
   it("never uses trademarked titles", () => {
     for (const p of OFFICIAL_PLANS) {
       expect(p.title).not.toMatch(/starting strength|5\/3\/1|stronglifts|madcow|gzcl|ice cream|nsuns/i);
+      expect(p.about).not.toMatch(/starting strength|5\/3\/1|stronglifts|madcow|gzcl|ice cream|nsuns/i);
+    }
+  });
+
+  it("gives every plan a short description, tags and popularity", () => {
+    for (const p of OFFICIAL_PLANS) {
+      expect(p.about.trim().length, p.id).toBeGreaterThan(12);
+      expect(p.about.length, p.id).toBeLessThan(180);
+      expect(p.focus.length, p.id).toBeGreaterThan(0);
+      expect(p.popularity, p.id).toBeGreaterThan(0);
+      expect(cardTags(p).length, p.id).toBeGreaterThan(0);
     }
   });
 
@@ -45,10 +66,7 @@ describe("rankOfficialPlans", () => {
   it("floats liked plans to the top", () => {
     const likedId = OFFICIAL_PLANS.find((p) => p.tier === "free")!.id;
     const ranked = rankOfficialPlans({
-      q: "",
-      goal: null,
-      level: null,
-      have: null,
+      ...baseSearch,
       sort: "popular",
       liked: [likedId],
     });
@@ -58,21 +76,13 @@ describe("rankOfficialPlans", () => {
 
   it("boosts glute plans for female profiles and chest/arms for male", () => {
     const female = rankOfficialPlans({
-      q: "",
-      goal: null,
-      level: null,
-      have: null,
+      ...baseSearch,
       sort: "forYou",
-      liked: [],
       sex: "female",
     });
     const male = rankOfficialPlans({
-      q: "",
-      goal: null,
-      level: null,
-      have: null,
+      ...baseSearch,
       sort: "forYou",
-      liked: [],
       sex: "male",
     });
     const fTop = female.slice(0, 15).filter((p) => p.focus.includes("glutes")).length;
@@ -81,14 +91,30 @@ describe("rankOfficialPlans", () => {
     expect(mTop).toBeGreaterThan(0);
   });
 
+  it("filters by focus tag", () => {
+    const glutes = rankOfficialPlans({
+      ...baseSearch,
+      focus: "glutes",
+      sort: "popular",
+    });
+    expect(glutes.length).toBeGreaterThan(0);
+    expect(glutes.every((p) => p.focus.includes("glutes"))).toBe(true);
+  });
+
+  it("surfaces high-popularity plans near the top on Popular", () => {
+    const ranked = rankOfficialPlans({
+      ...baseSearch,
+      sort: "popular",
+    });
+    const top = ranked.slice(0, 10);
+    expect(top.every((p) => p.popularity >= 80)).toBe(true);
+  });
+
   it("matches search aliases without putting them in the title", () => {
     const hits = rankOfficialPlans({
+      ...baseSearch,
       q: "starting strength",
-      goal: null,
-      level: null,
-      have: null,
       sort: "popular",
-      liked: [],
     });
     expect(hits.some((p) => p.id === "beginner-barbell-full")).toBe(true);
   });

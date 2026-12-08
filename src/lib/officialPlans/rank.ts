@@ -23,8 +23,9 @@ function textHit(p: OfficialPlan, q: string): number {
 }
 
 /**
- * Rank official plans: liked first, then search match, editorial popularity, and soft profile boosts
- * (experience, goal, sex-linked focus, age band, gym fit, schedule).
+ * Rank official plans: liked first, then search match, editorial popularity (including
+ * trendy / high-demand plans), and soft profile boosts (experience, goal, sex-linked
+ * focus, age band, gym fit, schedule).
  */
 export function rankOfficialPlans(search: PlanSearch, plans: readonly OfficialPlan[] = OFFICIAL_PLANS): RankedPlan[] {
   const liked = new Set(search.liked);
@@ -41,7 +42,10 @@ export function rankOfficialPlans(search: PlanSearch, plans: readonly OfficialPl
     const hit = textHit(p, search.q);
     if (search.q.trim() && hit < 0) continue;
 
-    let score = p.popularity + hit;
+    // Popularity is the base so editorial “fads” and high-demand plans surface before soft boosts.
+    let score = p.popularity * 1.35 + hit;
+    if (p.popularity >= 90) score += 10;
+    else if (p.popularity >= 85) score += 5;
     let matchWhy: string | undefined;
 
     if (liked.has(p.id)) {
@@ -107,7 +111,8 @@ export function rankOfficialPlans(search: PlanSearch, plans: readonly OfficialPl
       // Stable faux recency: later catalogue entries count as newer.
       score = plans.indexOf(p) + (liked.has(p.id) ? 10_000 : 0) + hit;
     } else if (search.sort === "popular") {
-      score = p.popularity + (liked.has(p.id) ? 10_000 : 0) + hit * 0.25;
+      score = p.popularity * 2 + (liked.has(p.id) ? 10_000 : 0) + hit * 0.25;
+      if (p.popularity >= 90) score += 8;
     }
 
     scored.push({ ...p, score, liked: liked.has(p.id), matchWhy });

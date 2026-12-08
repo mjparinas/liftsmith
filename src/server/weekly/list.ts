@@ -257,6 +257,9 @@ export const WEEKLY: WeeklyEmail[] = [
   L("checkin-replies", "free", "friends", { fresh: "2026-12-07", shot: false }),
   // New, 2026-12-07: Forged year story and New Year challenge (docs/decisions/forged.md). No screenshot until forged shots exist.
   L("forged", "free", "forged", { fresh: "2026-12-07", shot: false }),
+  // New, 2026-12-08: ordinary Done line and rest-day card (docs/decisions/delightful-extras.md "Quiet moments pass").
+  // Secrets stay off weekly tips on purpose. No picture: Done and rest day vary with the schedule.
+  L("quiet-moments", "free", "today", { fresh: "2026-12-08", shot: false }),
 ];
 
 /** Pro's prices, as the emails say them (docs/decisions/money.md). */

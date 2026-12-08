@@ -1275,6 +1275,7 @@ export const emails: Record<string, Words> = {
     points: [
       "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
       "Filter by workout vs multi-week program, days a week and focus (full body, PPL, home, glutes and more), plus Fits my gym.",
+      "Each plan has a one-sentence description and tags. Filter by glutes, chest, arms, legs and more under the search box.",
       "Each card says Template and who it is best for. Tap the star to like a plan; liked ones always float to the top.",
       "Save a day to your routines and use it any day from Today — it won't count as a day of a standing program with built-in progression.",
       "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
@@ -1398,5 +1399,17 @@ export const emails: Record<string, Words> = {
       "Lean mode and reduce motion keep the pages but calm the motion.",
     ],
     dyk: "A separate page at the end invites you into the challenge — the story and the commitment stay apart on purpose.",
+  },
+  "quiet-moments": {
+    title: "Sonraki adımı yine söyleyen sakin anlar",
+    intro:
+      "Her bitiş kişisel rekor değil. Sıradan antrenmanlar ve dinlenme günleri artık ekstra dokunuş veya oyun süsü olmadan ileriye bakan sakin bir satır alıyor.",
+    points: [
+      "Sıradan bir antrenmandan sonra Bitti, başlığın altında sonraki antrenman gününde hangi kasın hazır (veya önde) olacağını söyler.",
+      "Sırada hâlâ tam toparlanma ayrıntısı ve Sonraki seansı kilitle altında durur.",
+      "Planlı dinlenme gününde Bugün Toparlanmak da işin parçası der, Bugün esne sunar ve programdan sonraki antrenman gününü adlandırır.",
+      "Dinlenme günlerinde seri suçluluğu yok: yapılacak bir şey varken koç notları durur.",
+    ],
+    dyk: "Sade mod yalnızca hareketi ve konfetiyi keser — bu satırlar görünmeye devam eder.",
   },
 };

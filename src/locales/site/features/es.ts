@@ -361,7 +361,7 @@ export const es: FeaturesText = {
     },
     "official-plans": {
       name: "Biblioteca de planes oficiales",
-      body: "Unos doscientos entrenamientos y programas de varias semanas de Liftsmith: búscalos, márcalos con Me gusta (se quedan arriba) y guárdalos. Ordenados según tu experiencia, objetivo y preferencias. Una estantería gratis para empezar; el resto es Pro.",
+      body: "Unos doscientos entrenamientos y programas de varias semanas de Liftsmith, cada uno con una descripción corta y etiquetas. Filtra por glúteos, pecho, brazos y más, marca favoritos (se quedan arriba) y guarda un día. Ordenados según tu experiencia, objetivo y preferencias — y los planes populares se quedan cerca de arriba. Una estantería gratis; el resto es Pro.",
       proPart: "Pro abre el catálogo completo más allá de los planes gratis.",
       note: "Los programas fijos clásicos con su propia progresión siguen siendo gratis en Programas clásicos.",
     },
