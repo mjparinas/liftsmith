@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import { BRAND } from "@/lib/brand";
-import { forged, forgedYear, type Forged, type ForgedPersonaId } from "@/lib/forged";
+import { forged, forgedYear, forgedYearLabel, monthRibbonTone, type Forged, type ForgedPersonaId } from "@/lib/forged";
 import { createForgedLink, forgedLinkError } from "@/lib/forgedLinks";
 import { toPublicPayload } from "@/lib/forgedPublic";
 import { date, num, t } from "@/lib/i18n";
@@ -33,23 +33,41 @@ function parseYear(arg: string | undefined, now: number): number {
   return forgedYear(now);
 }
 
-function MonthRibbon({ active, best }: { active: number | null; best: number | null }) {
+function MonthRibbon({
+  year,
+  byMonth,
+  best,
+}: {
+  year: number;
+  byMonth: readonly number[] | null;
+  best: number | null;
+}) {
   return (
-    <div className="flex gap-0.5" aria-hidden>
-      {MONTHS.map((m, i) => (
-        <span
-          key={m}
-          className="h-1.5 flex-1 rounded-full"
-          style={{
-            background:
-              best === i
-                ? "var(--color-ember)"
-                : active !== null && i <= active
-                  ? "color-mix(in srgb, var(--color-accent) 55%, transparent)"
-                  : "var(--color-raised)",
-          }}
-        />
-      ))}
+    <div role="img" aria-label={t("forged.monthRibbon")}>
+      <div className="mb-1 flex justify-between text-[0.65rem] font-semibold uppercase tracking-wider text-faint">
+        <span>{date(new Date(year, 0, 1), { month: "short" })}</span>
+        <span>{date(new Date(year, 11, 1), { month: "short" })}</span>
+      </div>
+      <div className="flex gap-0.5" aria-hidden>
+        {MONTHS.map((m, i) => {
+          const tone = monthRibbonTone(i, byMonth, best);
+          return (
+            <span
+              key={m}
+              title={m}
+              className="h-1.5 flex-1 rounded-full"
+              style={{
+                background:
+                  tone === "best"
+                    ? "var(--color-ember)"
+                    : tone === "active"
+                      ? "color-mix(in srgb, var(--color-accent) 55%, transparent)"
+                      : "var(--color-raised)",
+              }}
+            />
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -67,12 +85,14 @@ function BigNum({ value, label }: { value: number; label: string }) {
 function LogPage({
   children,
   tint,
-  ribbonMonth,
+  year,
+  byMonth,
   bestMonth,
 }: {
   children: ReactNode;
   tint?: string;
-  ribbonMonth: number | null;
+  year: number;
+  byMonth: readonly number[] | null;
   bestMonth: number | null;
 }) {
   return (
@@ -86,7 +106,7 @@ function LogPage({
     >
       <div className="pointer-events-none absolute inset-y-3 left-0 w-px bg-[repeating-linear-gradient(to_bottom,transparent,transparent_6px,color-mix(in_srgb,var(--color-ink)_12%,transparent)_6px,color-mix(in_srgb,var(--color-ink)_12%,transparent)_7px)] opacity-40" />
       <div className="mb-4">
-        <MonthRibbon active={ribbonMonth} best={bestMonth} />
+        <MonthRibbon year={year} byMonth={byMonth} best={bestMonth} />
       </div>
       <div className="flex flex-1 flex-col">{children}</div>
     </div>
@@ -95,17 +115,18 @@ function LogPage({
 
 function shareItems(f: Forged, unit: "kg" | "lb"): Shareable[] {
   const kicker = t("forged.kicker");
+  const year = forgedYearLabel(f.year);
   const base = { kicker, footer: BRAND.name, tiles: [] as [string, string][], lines: [] as string[] };
   return [
     {
       id: `forged-${f.year}-summary`,
       kind: "recap",
-      label: t("forged.summary", { year: f.year }),
+      label: t("forged.summary", { year }),
       figure: f.topExercise?.id,
       file: `liftsmith-forged-${f.year}`,
       card: (o) => ({
         kicker,
-        headline: t("forged.summary", { year: f.year }),
+        headline: t("forged.summary", { year }),
         tiles: [
           [t("recap.card.workouts"), num(f.workouts)],
           ...(o.weights ? ([[t("recap.card.lifted"), fmtTonnage(f.volumeKg, unit)]] as [string, string][]) : []),
@@ -126,7 +147,7 @@ function shareItems(f: Forged, unit: "kg" | "lb"): Shareable[] {
       file: `liftsmith-forged-${f.year}-workouts`,
       card: (o) => ({
         ...base,
-        headline: String(f.year),
+        headline: year,
         big: { value: num(f.workouts), label: t("forged.workouts") },
         lines: f.longestStreakWeeks > 1 ? [t("forged.streak", { n: f.longestStreakWeeks })] : [],
         name: o.name,
@@ -140,7 +161,7 @@ function shareItems(f: Forged, unit: "kg" | "lb"): Shareable[] {
       file: `liftsmith-forged-${f.year}-lifted`,
       card: (o) => ({
         ...base,
-        headline: String(f.year),
+        headline: year,
         big: o.weights
           ? { value: fmtTonnage(f.volumeKg, unit), label: t("recap.card.lifted") }
           : { value: num(f.sets), label: t("recap.card.sets") },
@@ -216,17 +237,12 @@ export function ForgedScreen({ arg }: { arg?: string }) {
     goPage(dx < 0 ? 1 : -1);
   };
 
-  const ribbonFor = (id: (typeof pages)[number]): number | null => {
-    if (id === "cover" || id === "thin") return null;
-    if (id === "showed") return 2;
-    if (id === "lifted") return f.bestMonth;
-    if (id === "stronger") return 8;
-    if (id === "persona") return 10;
-    return 11;
-  };
-
   const persona = f.persona as ForgedPersonaId;
   const items = shareItems(f, unit);
+  const yearLabel = forgedYearLabel(f.year);
+  /** Same Jan–Dec activity ribbon on every rich page — not a page scrubber. */
+  const yearRibbon = f.workoutsByMonth;
+  const pageProps = { year: f.year, byMonth: yearRibbon as readonly number[], bestMonth: f.bestMonth };
 
   return (
     <div className="pb-2" data-testid="forged">
@@ -257,10 +273,10 @@ export function ForgedScreen({ arg }: { arg?: string }) {
         />
 
         {pages[page] === "cover" && (
-          <LogPage tint="var(--color-accent)" ribbonMonth={null} bestMonth={f.bestMonth}>
+          <LogPage tint="var(--color-accent)" {...pageProps}>
             <p className="text-xs font-semibold uppercase tracking-wider text-muted">{t("forged.kicker")}</p>
             <h1 className="display mt-3 text-5xl font-extrabold tracking-tight">
-              Forged <span className="text-accent">{f.year}</span>
+              Forged <span className="text-accent">{yearLabel}</span>
             </h1>
             <p className="mt-4 text-muted">{t("forged.coverLine")}</p>
             <p className="mt-auto pt-8 text-sm text-faint">{BRAND.name}</p>
@@ -268,14 +284,14 @@ export function ForgedScreen({ arg }: { arg?: string }) {
         )}
 
         {pages[page] === "thin" && (
-          <LogPage ribbonMonth={null} bestMonth={null}>
+          <LogPage year={f.year} byMonth={null} bestMonth={null}>
             <EmptyState icon="trophy" mascot="curious" title={t("forged.thinTitle")} body={t("forged.thinBody")} />
           </LogPage>
         )}
 
         {pages[page] === "showed" && (
-          <LogPage tint="var(--color-cyan)" ribbonMonth={ribbonFor("showed")} bestMonth={f.bestMonth}>
-            <h2 className="text-xl font-bold">{t("forged.showedUp", { year: f.year })}</h2>
+          <LogPage tint="var(--color-cyan)" {...pageProps}>
+            <h2 className="text-xl font-bold">{t("forged.showedUp", { year: yearLabel })}</h2>
             <div className="mt-6">
               <BigNum value={f.workouts} label={t("forged.workouts")} />
             </div>
@@ -314,7 +330,7 @@ export function ForgedScreen({ arg }: { arg?: string }) {
         )}
 
         {pages[page] === "lifted" && (
-          <LogPage tint="var(--color-violet)" ribbonMonth={ribbonFor("lifted")} bestMonth={f.bestMonth}>
+          <LogPage tint="var(--color-violet)" {...pageProps}>
             <h2 className="text-xl font-bold">{t("forged.lifted")}</h2>
             <div className="mt-6">
               <p className="display text-4xl font-extrabold">{fmtTonnage(f.volumeKg, unit)}</p>
@@ -329,7 +345,7 @@ export function ForgedScreen({ arg }: { arg?: string }) {
         )}
 
         {pages[page] === "stronger" && (
-          <LogPage tint="var(--color-ember)" ribbonMonth={ribbonFor("stronger")} bestMonth={f.bestMonth}>
+          <LogPage tint="var(--color-ember)" {...pageProps}>
             <h2 className="text-xl font-bold">{t("forged.stronger")}</h2>
             <p className="mt-4 display text-4xl font-extrabold">{t("forged.prs", { n: num(f.prs.length) })}</p>
             {f.improved.length > 0 && (
@@ -354,7 +370,7 @@ export function ForgedScreen({ arg }: { arg?: string }) {
         )}
 
         {pages[page] === "persona" && (
-          <LogPage tint="var(--grad-c)" ribbonMonth={ribbonFor("persona")} bestMonth={f.bestMonth}>
+          <LogPage tint="var(--grad-c)" {...pageProps}>
             <p className="text-xs font-semibold uppercase tracking-wider text-muted">{t("forged.persona.kicker")}</p>
             <h2 className="display mt-3 text-4xl font-extrabold">{t(`forged.persona.${persona}`)}</h2>
             <p className="mt-3 text-lg text-muted">{t(`forged.persona.${persona}.d`)}</p>
@@ -362,8 +378,8 @@ export function ForgedScreen({ arg }: { arg?: string }) {
         )}
 
         {pages[page] === "share" && (
-          <LogPage tint="var(--color-accent)" ribbonMonth={11} bestMonth={f.bestMonth}>
-            <h2 className="display text-3xl font-extrabold">{t("forged.summary", { year: f.year })}</h2>
+          <LogPage tint="var(--color-accent)" {...pageProps}>
+            <h2 className="display text-3xl font-extrabold">{t("forged.summary", { year: yearLabel })}</h2>
             <ul className="mt-4 space-y-1 text-sm text-muted">
               <li>
                 {num(f.workouts)} {t("forged.workouts")}
@@ -419,7 +435,7 @@ export function ForgedScreen({ arg }: { arg?: string }) {
         )}
 
         {pages[page] === "challenge" && (
-          <LogPage tint="var(--color-violet)" ribbonMonth={11} bestMonth={null}>
+          <LogPage tint="var(--color-violet)" year={f.year} byMonth={null} bestMonth={null}>
             <h2 className="text-2xl font-extrabold tracking-tight">{t("ych.title")}</h2>
             {ch ? (
               <>

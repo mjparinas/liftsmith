@@ -46,6 +46,25 @@ export function forgedYear(now: number): number {
   return d.getFullYear();
 }
 
+/** Year for `t()` / message placeholders: never go through `num()` (that turns 2026 into "2,026"). */
+export function forgedYearLabel(year: number): string {
+  return String(year);
+}
+
+/**
+ * Tone for one month on the Jan–Dec ribbon. Lit months had workouts; ember is best volume.
+ * Not page progress — the flipbook’s “Page N of M” covers that.
+ */
+export function monthRibbonTone(
+  monthIndex: number,
+  byMonth: readonly number[] | null,
+  best: number | null,
+): "best" | "active" | "idle" {
+  if (best === monthIndex) return "best";
+  if (byMonth && (byMonth[monthIndex] ?? 0) > 0) return "active";
+  return "idle";
+}
+
 function workingSets(events: readonly AppEvent[], start: number, end: number): SetEvent[] {
   return dedupe(events).filter((e): e is SetEvent => e.type === "set" && e.at >= start && e.at < end);
 }
