@@ -49,7 +49,7 @@ export const en = {
   "forged.publishNeedAccount": "Sign in to publish a public link.",
   "forged.shareHint": "Story cards and a link, if you want one.",
   "forged.toChallenge": "Forge the new year",
-  "forged.monthRibbon": "Year",
+  "forged.monthRibbon": "Months of the year, lit when you trained; ember is your strongest month",
 } as const;
 
 type Key = keyof typeof en;

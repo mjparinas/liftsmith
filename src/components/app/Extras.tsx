@@ -8,7 +8,7 @@ import { useEffect, useMemo, useState, type CSSProperties } from "react";
 
 import { canCheckIn, checkinText, sendCheckin } from "@/lib/buddy";
 import { exercise } from "@/lib/exercises";
-import { forged, forgedSeasonOpen, forgedYear } from "@/lib/forged";
+import { forged, forgedSeasonOpen, forgedYear, forgedYearLabel } from "@/lib/forged";
 import { COSMETICS } from "@/lib/game";
 import { lastWorkout, repeatPlan } from "@/lib/ghost";
 import { date, t as tr } from "@/lib/i18n";
@@ -225,7 +225,7 @@ export function TodayMoments() {
         >
           <Badge icon="trophy" tint="var(--color-violet)" />
           <span className="min-w-0 flex-1">
-            <span className="block font-semibold">{tr("forged.cardTitle", { year: String(y) })}</span>
+            <span className="block font-semibold">{tr("forged.cardTitle", { year: forgedYearLabel(y) })}</span>{" "}
             <span className="block text-sm text-muted">{tr("forged.cardBody")}</span>
           </span>
         </button>
@@ -248,7 +248,7 @@ export function TodayMoments() {
             <span className="block text-sm text-muted">
               {ych.joined && ych.goal
                 ? `${tr("ych.progress", { n: ych.progress, goal: ych.goal })}${ych.daysLeft ? tr("ych.daysLeft", { count: ych.daysLeft }) : ""}`
-                : tr("ych.cardJoin", { year: String(ych.seasonYear) })}
+                : tr("ych.cardJoin", { year: forgedYearLabel(ych.seasonYear) })}{" "}
             </span>
           </span>
         </button>
@@ -573,7 +573,7 @@ export function RecapAndPhotos() {
         >
           <Badge icon={yearStory ? "trophy" : "calendar"} tint="var(--color-violet)" />
           <span className="mt-2 block font-semibold">
-            {yearStory ? tr("forged.summary", { year: String(new Date(p.start).getFullYear()) }) : tr("x.month")}
+            {yearStory ? tr("forged.summary", { year: forgedYearLabel(new Date(p.start).getFullYear()) }) : tr("x.month")}{" "}
           </span>
           <span className="block text-xs text-muted">{yearStory ? tr("forged.cardBody") : tr("x.highlights")}</span>
         </button>
