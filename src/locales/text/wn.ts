@@ -416,6 +416,9 @@ export const en = {
   "wn.c.forged.title": "Forged: your year in lifting",
   "wn.c.forged.body":
     "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+  "wn.c.forgedRibbon.title": "Forged's month ribbon is the year",
+  "wn.c.forgedRibbon.body":
+    "The ticks at the top are January through December: months you trained light up, and ember marks your strongest month — not how far you are through the pages. Years no longer show a comma like 2,026.",
 } as const;
 
 type Key = keyof typeof en;
@@ -845,6 +848,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.forged.title": "Forged: your year in lifting",
   "wn.c.forged.body":
     "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+  "wn.c.forgedRibbon.title": "La cinta de meses de Forged es el año",
+  "wn.c.forgedRibbon.body":
+    "Las marcas de arriba son de enero a diciembre: se encienden los meses en los que entrenaste, y el ámbar marca tu mes más fuerte — no el avance de las páginas. Los años ya no llevan coma como 2.026.",
 };
 
 export const fr: Partial<Record<Key, Message>> = {
@@ -1276,6 +1282,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.forged.title": "Forged: your year in lifting",
   "wn.c.forged.body":
     "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+  "wn.c.forgedRibbon.title": "Le ruban des mois de Forged, c'est l'année",
+  "wn.c.forgedRibbon.body":
+    "Les traits en haut vont de janvier à décembre : les mois où vous avez entraîné s'allument, et l'ambre marque votre mois le plus fort — pas l'avancement des pages. Les années n'affichent plus de virgule comme 2 026.",
 };
 
 export const de: Partial<Record<Key, Message>> = {
@@ -1701,6 +1710,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.forged.title": "Forged: your year in lifting",
   "wn.c.forged.body":
     "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+  "wn.c.forgedRibbon.title": "Das Monatsband in Forged ist das Jahr",
+  "wn.c.forgedRibbon.body":
+    "Die Striche oben sind Januar bis Dezember: Monate mit Training leuchten, Bernstein markiert deinen stärksten Monat — nicht den Seitenfortschritt. Jahre erscheinen nicht mehr mit Tausendertrenner wie 2.026.",
 };
 
 export const it: Partial<Record<Key, Message>> = {
@@ -2127,6 +2139,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.forged.title": "Forged: your year in lifting",
   "wn.c.forged.body":
     "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+  "wn.c.forgedRibbon.title": "Il nastro dei mesi di Forged è l'anno",
+  "wn.c.forgedRibbon.body":
+    "I trattini in alto sono da gennaio a dicembre: si accendono i mesi in cui ti sei allenato e l'ambra indica il mese più forte — non a che punto sei nelle pagine. Gli anni non mostrano più la virgola come 2.026.",
 };
 
 export const ja: Partial<Record<Key, Message>> = {
@@ -2539,6 +2554,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.forged.title": "Forged: your year in lifting",
   "wn.c.forged.body":
     "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+  "wn.c.forgedRibbon.title": "Forgedの月リボンは一年分",
+  "wn.c.forgedRibbon.body":
+    "上の目盛りは1月から12月。トレーニングした月が点灯し、最強の月はアンバーで示します。ページの進み具合ではありません。年号に「2,026」のようなカンマは付きません。",
 };
 
 export const pt: Partial<Record<Key, Message>> = {
@@ -2959,6 +2977,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.forged.title": "Forged: your year in lifting",
   "wn.c.forged.body":
     "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+  "wn.c.forgedRibbon.title": "A faixa de meses do Forged é o ano",
+  "wn.c.forgedRibbon.body":
+    "Os tracinhos no topo são de janeiro a dezembro: acendem os meses em que você treinou, e o âmbar marca o mês mais forte — não o progresso das páginas. Os anos não mostram mais vírgula como 2.026.",
 };
 
 export const ko: Partial<Record<Key, Message>> = {
@@ -3357,6 +3378,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.forged.title": "Forged: your year in lifting",
   "wn.c.forged.body":
     "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+  "wn.c.forgedRibbon.title": "Forged 월 리본은 한 해입니다",
+  "wn.c.forgedRibbon.body":
+    "위 눈금은 1월부터 12월까지입니다. 운동한 달이 켜지고, 가장 강한 달은 앰버로 표시됩니다. 페이지 진행이 아닙니다. 연도에 2,026처럼 쉼표가 붙지 않습니다.",
 };
 
 export const pl: Partial<Record<Key, Message>> = {
@@ -3775,6 +3799,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.forged.title": "Forged: your year in lifting",
   "wn.c.forged.body":
     "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+  "wn.c.forgedRibbon.title": "Wstęga miesięcy w Forged to rok",
+  "wn.c.forgedRibbon.body":
+    "Kreski u góry to styczeń–grudzień: świecą miesiące z treningami, a bursztyn oznacza najmocniejszy miesiąc — nie postęp stron. Lata nie mają już przecinka jak 2 026.",
 };
 
 export const tr: Partial<Record<Key, Message>> = {
@@ -4196,4 +4223,7 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.forged.title": "Forged: your year in lifting",
   "wn.c.forged.body":
     "From 26 December through mid-January, open a flipbook built from your logged workouts — volume, personal bests and how you trained. Share story cards, pick a New Year challenge (4, 8 or 12 workouts by 31 January) and earn the badge when you finish.",
+  "wn.c.forgedRibbon.title": "Forged ay şeridi yılı gösterir",
+  "wn.c.forgedRibbon.body":
+    "Üstteki çizgiler Ocak’tan Aralık’a: antrenman yaptığın aylar yanar, kehribar en güçlü ayını gösterir — sayfa ilerlemesini değil. Yıllar artık 2.026 gibi bir ayraç göstermez.",
 };
