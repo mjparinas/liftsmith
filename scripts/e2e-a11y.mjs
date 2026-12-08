@@ -169,7 +169,9 @@ if (runs("app"))
     await page.getByRole("dialog").getByRole("button").filter({ hasText: /press/i }).first().click();
     await scan("log a past workout");
     await page.goto(`${server.url}/app/#/programs`);
-    await page.getByRole("heading", { name: "Programs", exact: true }).waitFor();
+    // Name is not exact: ScreenHeader's glossary "i" sits inside the h1, so the accessible
+    // name is "Programs What is Standing plan?" (added with Official Plans discovery).
+    await page.getByRole("heading", { name: /^Programs/ }).waitFor();
     await scan("programs");
     await page.getByRole("button", { name: /Tiered progression/ }).click();
     await page.getByRole("dialog").waitFor();
