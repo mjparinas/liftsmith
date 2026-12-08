@@ -42,7 +42,7 @@ Used on the gym floor (often one-handed, gloves, poor reception), on lock screen
 - Maker is not named in public surfaces (website, apps, store listing, blog bylines); about page says independent developer.
 - Voice: plain words, action over stats; every recommendation says why in a short line; jargon gets glossary "i" entries.
 - Canadian English spelling in all user-facing English.
-- App mark: anvil with a loaded barbell (original); mascot: original kettlebell, only in quiet empty/setup moments.
+- App mark: soft anvil with a one-plate loaded barbell (original; harder anvil+bar silhouette for favicon/mono/badge); mascot: original kettlebell, only in quiet empty/setup moments.
 - Binding product principles from owner (Melvin) live in AGENTS.md and `docs/decisions/` — treat those as product authority alongside this file.
 
 ## Evidence on Hand
