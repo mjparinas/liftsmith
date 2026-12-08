@@ -4,7 +4,7 @@ import { EXERCISE_BY_ID } from "./exercises";
 import { TIMED } from "./progression";
 import { recap, yearOf, type Recap } from "./recap";
 import { setVolume } from "./sides";
-import type { AppEvent, SetEvent } from "./types";
+import type { AppEvent, Muscle, SetEvent } from "./types";
 
 // Forged year story (docs/decisions/forged.md). Built on recap plus month grids, streaks, strength gains and a persona.
 // Derived from events, never stored.
@@ -20,6 +20,10 @@ export type Forged = Recap & {
   year: number;
   workoutsByMonth: number[];
   volumeByMonth: number[];
+  /** For each month, the days of the month (1–31, ascending) with a workout: the dot calendar on "Showed up". */
+  daysByMonth: number[][];
+  /** The four muscles with the most sets (a set counts for each of its exercise's primary muscles), as shares of all of them. */
+  muscles: { muscle: Muscle; sets: number; share: number }[];
   /** Index 0–11 of the highest-volume month, or null when there is no volume. */
   bestMonth: number | null;
   longestStreakWeeks: number;
@@ -54,11 +58,14 @@ function monthGrids(sets: readonly SetEvent[], year: number) {
   const workoutsByMonth = Array.from({ length: 12 }, () => 0);
   const volumeByMonth = Array.from({ length: 12 }, () => 0);
   const sessionsByMonth = Array.from({ length: 12 }, () => new Set<string>());
+  const dayMap = new Map<string, number>();
   for (const s of sets) {
     const m = new Date(s.at).getFullYear();
     if (m !== year) continue;
     const i = new Date(s.at).getMonth();
     sessionsByMonth[i]!.add(s.sessionId);
+    // A session belongs to the day of its first set, so one that runs past midnight is still one dot.
+    dayMap.set(s.sessionId, Math.min(dayMap.get(s.sessionId) ?? Infinity, s.at));
     volumeByMonth[i]! += setVolume(s);
   }
   for (let i = 0; i < 12; i++) workoutsByMonth[i] = sessionsByMonth[i]!.size;
@@ -71,7 +78,25 @@ function monthGrids(sets: readonly SetEvent[], year: number) {
     }
   }
   if (bestVol <= 0) bestMonth = null;
-  return { workoutsByMonth, volumeByMonth, bestMonth };
+  const daySets = Array.from({ length: 12 }, () => new Set<number>());
+  for (const at of dayMap.values()) daySets[new Date(at).getMonth()]!.add(new Date(at).getDate());
+  const daysByMonth = daySets.map((d) => [...d].sort((a, b) => a - b));
+  return { workoutsByMonth, volumeByMonth, bestMonth, daysByMonth };
+}
+
+function muscleShares(sets: readonly SetEvent[]): Forged["muscles"] {
+  const by = new Map<Muscle, number>();
+  let total = 0;
+  for (const s of sets) {
+    for (const m of EXERCISE_BY_ID.get(s.exerciseId)?.primary ?? []) {
+      by.set(m, (by.get(m) ?? 0) + 1);
+      total++;
+    }
+  }
+  return [...by.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, 4)
+    .map(([muscle, n]) => ({ muscle, sets: n, share: n / total }));
 }
 
 function longestWeekStreak(sessionStarts: number[], periodStart: number, periodEnd: number) {
@@ -180,6 +205,7 @@ export function forged(events: readonly AppEvent[], year: number, now: number): 
     ...grids,
     longestStreakWeeks: streak.weeks,
     longestStreakRange: streak.range,
+    muscles: muscleShares(sets),
     improved: improvedLifts(sets),
     persona: personaFor(base, sessionStarts),
     eligible,

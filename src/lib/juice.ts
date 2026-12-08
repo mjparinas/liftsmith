@@ -261,6 +261,61 @@ export const sound = {
             ],
       );
   },
+  /** A page of the Forged year story turning: a soft falling pair, quieter than a pop. */
+  page() {
+    if (feel.sound)
+      phrase([
+        [NOTE.E5, 0, 0.05, 0.16],
+        [NOTE.A4, 0.035, 0.09, 0.14],
+      ]);
+  },
+  /** A big number counting up (Forged): a quick quiet run climbing the scale while the digits roll. */
+  count() {
+    if (!party()) return;
+    [NOTE.A4, NOTE.B4, NOTE.Cs5, NOTE.E5, NOTE.Fs5, NOTE.A5, NOTE.B5, NOTE.Cs6, NOTE.E6].forEach((f, i) =>
+      mallet(f, 0.15 + i * 0.11, i === 8 ? 0.3 : 0.07, i === 8 ? 0.4 : 0.16 + i * 0.015),
+    );
+  },
+  /** A drum roll before a reveal (Forged's persona): low notes speeding up and getting louder. */
+  drum() {
+    if (!party()) return;
+    let at = 0;
+    for (let i = 0; i < 16; i++) {
+      mallet(i % 2 ? NOTE.A3 : NOTE.E4, at, 0.07, 0.2 + i * 0.02);
+      at += 0.1 - i * 0.003;
+    }
+  },
+  /**
+   * A room clapping (Forged's persona reveal and joining the New Year challenge; Melvin, 2026-12-07: "celebration or
+   * clapping sounds"). The one sound that isn't the mallet: many short bursts of filtered noise, swelling in and
+   * trailing off, made on the device like the rest (nothing to download).
+   */
+  applause(secs = 2.6) {
+    if (!party()) return;
+    const a = audio();
+    if (!a || !out) return;
+    const len = Math.floor(a.sampleRate * 0.03);
+    const buf = a.createBuffer(1, len, a.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+    const t0 = a.currentTime + 0.05;
+    const claps = Math.floor(secs * 40);
+    for (let i = 0; i < claps; i++) {
+      const at = Math.random() * secs;
+      const swell = Math.min(1, at / 0.3) * Math.min(1, (secs - at) / (secs * 0.55));
+      const src = a.createBufferSource();
+      src.buffer = buf;
+      src.playbackRate.value = 0.8 + Math.random() * 0.6;
+      const band = a.createBiquadFilter();
+      band.type = "bandpass";
+      band.frequency.value = 1100 + Math.random() * 1500;
+      band.Q.value = 0.9;
+      const g = a.createGain();
+      g.gain.value = 0.2 * swell * (0.5 + Math.random() * 0.5);
+      src.connect(band).connect(g).connect(out);
+      src.start(t0 + at);
+    }
+  },
   /** A small pop: a sheet opening, a card flipping, a crate lid. */
   pop() {
     if (feel.sound) mallet(NOTE.A5, 0, 0.07, 0.3);
