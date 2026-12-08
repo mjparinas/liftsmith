@@ -188,6 +188,18 @@ describe("predictive back for sheets", () => {
     expect(setSheetOpen).toHaveBeenLastCalledWith({ open: false });
   });
 
+  it("does not throw when Android's addListener returns the handle itself (screenshot share sheet)", () => {
+    const setSheetOpen = vi.fn(() => Promise.resolve());
+    const addListener = vi.fn(() => ({ remove: vi.fn() }));
+    vi.stubGlobal("Capacitor", {
+      isNativePlatform: () => true,
+      getPlatform: () => "android",
+      Plugins: { SystemBack: { setSheetOpen, addListener } },
+    });
+    expect(() => followBack(() => true)).not.toThrow();
+    expect(addListener).toHaveBeenCalledTimes(1);
+  });
+
   it("moves the sheet a third of its height at most", () => {
     expect(backOffset(0, 600)).toBe(0);
     expect(backOffset(0.5, 600)).toBe(99);

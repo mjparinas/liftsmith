@@ -6,6 +6,7 @@
 // back on cancel. Older Android sends only the commit, which closes it as back always has. iOS and the web never call
 // this (no back gesture with progress), so their sheets are unchanged.
 import { handleBack } from "./back";
+import type { ListenerHandle } from "./nativeListen";
 
 export type BackPhase = "start" | "progress" | "cancel" | "commit";
 /** Returns whether the sheet took the step (it is the newest thing open); otherwise a commit goes to back.ts. */
@@ -13,7 +14,11 @@ type Follower = (phase: BackPhase, progress: number) => boolean;
 
 type SystemBack = {
   setSheetOpen?: (o: { open: boolean }) => Promise<void>;
-  addListener?: (event: "sheetBack", fn: (e: { phase?: string; progress?: number }) => void) => Promise<unknown>;
+  // Android's bridge returns the handle itself; iOS / registerPlugin return a promise of it (nativeListen.ts).
+  addListener?: (
+    event: "sheetBack",
+    fn: (e: { phase?: string; progress?: number }) => void,
+  ) => ListenerHandle | Promise<ListenerHandle>;
 };
 type Cap = { isNativePlatform?: () => boolean; getPlatform?: () => string; Plugins?: { SystemBack?: SystemBack } };
 
@@ -43,13 +48,15 @@ export function backStep(phase: BackPhase, progress: number): boolean {
 function listen(p: SystemBack) {
   if (listening || !p.addListener) return;
   listening = true;
-  void p
-    .addListener("sheetBack", (e) => {
+  // Promise.resolve so Android's plain handle doesn't throw "catch is not a function" when a sheet opens
+  // (screenshot share on Forged crashed that way, 2026-12-07).
+  void Promise.resolve(
+    p.addListener("sheetBack", (e) => {
       if (isPhase(e.phase)) backStep(e.phase, e.progress ?? 0);
-    })
-    .catch(() => {
-      listening = false;
-    });
+    }),
+  ).catch(() => {
+    listening = false;
+  });
 }
 
 /** A sheet that follows the back gesture while it's the newest open. Returns the unregister function. */
