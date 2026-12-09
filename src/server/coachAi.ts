@@ -80,6 +80,17 @@ export interface Usage {
   monthUsed: number;
   dayTurns: number;
   dayMicros: number;
+  dayInputTokens: number;
+  dayOutputTokens: number;
+  dayCacheRead: number;
+  dayCacheWrite: number;
+}
+
+export interface TokenUsage {
+  input?: number;
+  output?: number;
+  cacheRead?: number;
+  cacheWrite?: number;
 }
 
 const periods = (now: number) => {
@@ -90,25 +101,61 @@ const periods = (now: number) => {
 /** The account's taste, month and day rows: three primary-key lookups in one statement. */
 export async function usageOf(accountId: string, now = Date.now()): Promise<Usage> {
   const p = periods(now);
-  const rows = await query<{ period: string; count: number; micros: number }>(
-    "SELECT period, count, micros FROM coach_ai_usage WHERE account_id = ? AND period IN (?, ?, ?)",
+  const rows = await query<{
+    period: string;
+    count: number;
+    micros: number;
+    input_tokens: number;
+    output_tokens: number;
+    cache_read: number;
+    cache_write: number;
+  }>(
+    "SELECT period, count, micros, input_tokens, output_tokens, cache_read, cache_write FROM coach_ai_usage WHERE account_id = ? AND period IN (?, ?, ?)",
     [accountId, p.day, p.month, p.taste],
   );
   const row = (k: string) => rows.find((r) => r.period === k);
+  const day = row(p.day);
   return {
     tasteUsed: Number(row(p.taste)?.count ?? 0),
     monthUsed: Number(row(p.month)?.count ?? 0),
-    dayTurns: Number(row(p.day)?.count ?? 0),
-    dayMicros: Number(row(p.day)?.micros ?? 0),
+    dayTurns: Number(day?.count ?? 0),
+    dayMicros: Number(day?.micros ?? 0),
+    dayInputTokens: Number(day?.input_tokens ?? 0),
+    dayOutputTokens: Number(day?.output_tokens ?? 0),
+    dayCacheRead: Number(day?.cache_read ?? 0),
+    dayCacheWrite: Number(day?.cache_write ?? 0),
   };
 }
 
-const BUMP = `INSERT INTO coach_ai_usage (account_id, period, count, micros, updated_at) VALUES (?, ?, ?, ?, ?)
+const BUMP = `INSERT INTO coach_ai_usage (account_id, period, count, micros, input_tokens, output_tokens, cache_read, cache_write, updated_at)
+  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
   ON CONFLICT(account_id, period) DO UPDATE SET count = MAX(0, coach_ai_usage.count + excluded.count),
-  micros = coach_ai_usage.micros + excluded.micros, updated_at = excluded.updated_at RETURNING count`;
+  micros = coach_ai_usage.micros + excluded.micros,
+  input_tokens = coach_ai_usage.input_tokens + excluded.input_tokens,
+  output_tokens = coach_ai_usage.output_tokens + excluded.output_tokens,
+  cache_read = coach_ai_usage.cache_read + excluded.cache_read,
+  cache_write = coach_ai_usage.cache_write + excluded.cache_write,
+  updated_at = excluded.updated_at RETURNING count`;
 
-async function bump(accountId: string, period: string, count: number, micros: number, now: number): Promise<number> {
-  const [r] = await query<{ count: number }>(BUMP, [accountId, period, count, micros, now]);
+async function bump(
+  accountId: string,
+  period: string,
+  count: number,
+  micros: number,
+  now: number,
+  tokens: TokenUsage = {},
+): Promise<number> {
+  const [r] = await query<{ count: number }>(BUMP, [
+    accountId,
+    period,
+    count,
+    micros,
+    Math.max(0, Math.floor(tokens.input ?? 0)),
+    Math.max(0, Math.floor(tokens.output ?? 0)),
+    Math.max(0, Math.floor(tokens.cacheRead ?? 0)),
+    Math.max(0, Math.floor(tokens.cacheWrite ?? 0)),
+    now,
+  ]);
   return Number(r?.count ?? 0);
 }
 
@@ -133,9 +180,14 @@ export async function releaseTurn(accountId: string, source: CreditSource, now =
   await bump(accountId, p.day, -1, 0, now);
 }
 
-/** Adds what a turn cost to the day (millionths of a dollar). */
-export async function addCoachSpend(accountId: string, micros: number, now = Date.now()): Promise<void> {
-  await bump(accountId, periods(now).day, 0, Math.max(0, Math.ceil(micros)), now);
+/** Adds what a turn cost to the day (millionths of a dollar) and its token counts. */
+export async function addCoachSpend(
+  accountId: string,
+  micros: number,
+  now = Date.now(),
+  tokens: TokenUsage = {},
+): Promise<void> {
+  await bump(accountId, periods(now).day, 0, Math.max(0, Math.ceil(micros)), now, tokens);
 }
 
 // ---------- Who may ask ----------
@@ -660,7 +712,13 @@ export async function coachTurn(accountId: string, r: CoachRequest, deps: TurnDe
     if (e instanceof Anthropic.APIError || e instanceof Anthropic.APIConnectionError) throw new CoachError("model", 502);
     throw e;
   }
-  await addCoachSpend(accountId, costMicros(COACH_MODEL, res.usage), now).catch((e: unknown) => console.error("coach ai spend", e));
+  const u = res.usage;
+  await addCoachSpend(accountId, costMicros(COACH_MODEL, u), now, {
+    input: u?.input_tokens ?? undefined,
+    output: u?.output_tokens ?? undefined,
+    cacheRead: u?.cache_read_input_tokens ?? undefined,
+    cacheWrite: u?.cache_creation_input_tokens ?? undefined,
+  }).catch((e: unknown) => console.error("coach ai spend", e));
 
   const text = (res.content ?? [])
     .filter((b): b is Anthropic.Beta.BetaTextBlock => b.type === "text")

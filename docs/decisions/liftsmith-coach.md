@@ -31,7 +31,7 @@ Earlier parking as “not now” in [Workouts from other apps](outside-workouts.
 
 - **1 credit** = one Haiku coach turn (v1 is Haiku-only).
 - Soft warn near **80%** of the monthly pool; hard stop at 0.
-- Hard caps on every paid tier: **15 turns / Pacific day** and **$3 / account / Pacific day** server spend (`coach_ai_spend` ledger, not admin `aiDailyCap`).
+- Hard caps on every paid tier: **15 turns / Pacific day** and **$3 / account / Pacific day** server spend (`coach_ai_usage` ledger, not admin `aiDailyCap`). Admin › AI shows coach $ / tokens / credits left per account ([Admin AI helpers](admin-ai.md)).
 - Free taste messages count against the 5, not the monthly pool.
 
 ## Model and safety

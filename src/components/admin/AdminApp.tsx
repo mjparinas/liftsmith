@@ -14,6 +14,7 @@ import type { InboxItem } from "@/server/inbox";
 
 import { AdminAuthCard, AdminShell } from "./AdminChrome";
 import { AskAiButton, AskAiPanel } from "./Ai";
+import { AiSpend } from "./AiSpend";
 import { Automations } from "./Automations";
 import { BingSearch } from "./BingSearch";
 import { BarList, Card, CohortTable, fmtDay, fmtInt, fmtPct, fmtUsd, Funnel, LineChart, StackedBars, Table, Tile } from "./charts";
@@ -722,6 +723,14 @@ export function AdminApp() {
       {tab === "Seasons" && <Seasons admin={isAdmin} />}
       {tab === "Pins" && <Pins admin={isAdmin} />}
       {tab === "Automations" && <Automations admin={isAdmin} />}
+      {tab === "AI" && (
+        <AiSpend
+          goUser={(q) => {
+            if (!q.includes("@") && /^[A-Za-z0-9_-]{8,64}$/.test(q)) navigate({ tab: "Users", open: q });
+            else navigate({ tab: "Users", open: null, q });
+          }}
+        />
+      )}
       {tab === "System" && <System admin={isAdmin} maintenance={maintenance} />}
       {tab === "Log" && <Log />}
     </>
