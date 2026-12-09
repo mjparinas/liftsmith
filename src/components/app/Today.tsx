@@ -320,10 +320,11 @@ export function Today() {
   return (
     <div className="pb-28">
       <header className="pt-3">
-        <div className="flex items-center justify-between gap-3">
+        {/* Greeting owns its own line so Coach / streak / level / AI / Settings never truncate it (Option A, 2026-12-09). */}
+        <p className="truncate text-sm font-medium text-muted">{hello}</p>
+        <div className="mt-2 flex items-center justify-between gap-2">
+          {/* "Coached by Sam" under the greeting (Melvin, 2026-11-13); a tap opens their coach. */}
           <div className="min-w-0">
-            <p className="truncate text-sm font-medium text-muted">{hello}</p>
-            {/* "Coached by Sam" by the lifter's name (Melvin, 2026-11-13); a tap opens their coach. */}
             <TodayCoachBadge />
           </div>
           <div className="flex shrink-0 items-center gap-2">
@@ -343,14 +344,14 @@ export function Today() {
               aria-label={t("td.settings")}
               onClick={() => go("settings")}
               // The desktop sidebar has Settings (App.tsx), so the gear would be a second way there.
-              // size-12 matches the coach chip so the header row keeps one control band.
+              // size-12 matches the AI chip so the utility row keeps one control band.
               className="press grid desk:hidden size-12 place-items-center rounded-full border border-line bg-surface text-muted hover:text-ink"
             >
               <Icon name="settings" size={18} />
             </button>
           </div>
         </div>
-        <div className="mt-1 flex items-center gap-2.5">
+        <div className="mt-1.5 flex items-center gap-2.5">
           <h1 className={SCREEN_TITLE}>{resting ? t("today.doneTitle") : t("td.title")}</h1>
           {member && <ProBadge />}
         </div>
@@ -1129,9 +1130,9 @@ function FitAroundCalendar() {
 }
 
 /**
- * The coaching badge under the greeting, as the way to the lifter's coach (or to a coach's clients). Unread messages
- * put a red count on it (Melvin, 2026-11-19: "make it clear where the notifications are coming from"), the same
- * number that's part of the app icon's badge (iconBadge.ts).
+ * The coaching badge on Today's utility row (left of streak / level / AI / Settings), as the way to the lifter's
+ * coach (or to a coach's clients). Unread messages put a red count on it (Melvin, 2026-11-19: "make it clear where
+ * the notifications are coming from"), the same number that's part of the app icon's badge (iconBadge.ts).
  */
 function TodayCoachBadge() {
   const shown = useCoachNotes((s) => s.who.coaches.length > 0 || s.who.clients > 0);

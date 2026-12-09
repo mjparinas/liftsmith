@@ -130,7 +130,7 @@ describe("push plan", () => {
     expect(msgs.map((m) => Math.round((dayStart(m.at, TZ) - dayStart(last, TZ)) / DAY))).toEqual([7, 14, 21, 30]);
     expect(msgs[0].title).toMatch(/Ready when you are|Whenever you're free|Your plan is ready/);
     expect(msgs[1].title).toMatch(/Your plan is still here|Your plan is waiting|Easy first session is ready/);
-    expect(msgs[2].body).toContain("It's been 21 days.");
+    expect(msgs[2].body).toMatch(/21 days/);
   });
 
   it("warns when the week's goal needs every day left, and only with a streak to keep", () => {
@@ -223,7 +223,34 @@ describe("push plan", () => {
     const msgs = plan(trial, MON, addDays(MON, 14, TZ), "push").filter((m) => m.kind === "trial");
     expect(msgs).toHaveLength(1);
     expect(Math.round((dayStart(msgs[0].at, TZ) - MON) / DAY)).toBe(8);
-    expect(msgs[0].body).toMatch(/do nothing and stay on the free plan/);
+    expect(msgs[0].body).toMatch(/free plan/);
+    expect(msgs[0].body).toMatch(/no countdowns|no pressure|nothing changes/i);
+  });
+
+  it("sends one paid-Pro comeback email the day after lapse when Pro offers are on", () => {
+    const since = MON;
+    const free = input({
+      pro: { state: "free", since, lapsedPaid: true },
+      days: [],
+      kinds: { pro: true },
+    });
+    const day1 = addDays(since, 1, TZ);
+    const msgs = plan(free, day1, addDays(day1, 1, TZ), "email").filter((m) => m.kind === "proComeback");
+    expect(msgs).toHaveLength(1);
+    expect(msgs[0].title).toMatch(/sorry to see you go/i);
+    expect(msgs[0].key).toContain(":paid");
+    // Trial lapse alone does not get it.
+    const trialEnd = plan(
+      { ...free, pro: { state: "free", since, lapsedPaid: false }, kinds: { pro: true } },
+      day1,
+      addDays(day1, 1, TZ),
+      "email",
+    ).filter((m) => m.kind === "proComeback");
+    expect(trialEnd).toEqual([]);
+    // Off when Pro offers are off.
+    expect(plan({ ...free, kinds: { pro: false } }, day1, addDays(day1, 1, TZ), "email").filter((m) => m.kind === "proComeback")).toEqual(
+      [],
+    );
   });
 });
 

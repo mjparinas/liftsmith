@@ -266,7 +266,7 @@ describe("scheduling", () => {
   });
 
   it("caps email at one a day, three a week and one Pro email a fortnight", () => {
-    const s = (day: number, kind: "reminder" | "pro" = "reminder") => ({
+    const s = (day: number, kind: "reminder" | "pro" | "proComeback" = "reminder") => ({
       subId: ID,
       key: `${kind}:${day}`,
       kind,
@@ -281,6 +281,7 @@ describe("scheduling", () => {
     expect(capped({ kind: "missed", at: at(8) }, [s(0), s(2), s(4)], TZ)).toBe(false);
     expect(capped({ kind: "pro", at: at(10) }, [s(0, "pro")], TZ)).toBe(true);
     expect(capped({ kind: "pro", at: at(15) }, [s(0, "pro")], TZ)).toBe(false);
+    expect(capped({ kind: "proComeback", at: at(10) }, [s(0, "proComeback")], TZ)).toBe(true);
     expect(capped({ kind: "missed", at: at(0) }, [{ ...s(0), status: "cancelled" }], TZ)).toBe(false);
   });
 
