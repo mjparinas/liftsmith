@@ -14,7 +14,7 @@ Earlier parking as “not now” in [Workouts from other apps](outside-workouts.
 
 - In-app name: **Liftsmith coach** (UI, What's new, features page).
 - External MCP card stays **Connect an AI assistant**.
-- Voice: terse Liftsmith coach — action + why. No named persona (no “Mal”).
+- Voice: sharp, calm gym coach who knows the log — action + why, a little dry humour when it fits; never cheerleading, corporate, or a named persona (no “Mal”).
 - Copy must keep **Liftsmith coach** (AI) distinct from **Your coach** (human).
 
 ## Who can use it
@@ -69,17 +69,18 @@ Writes are proposed as structured `proposedActions[]`. The client applies them w
 
 ### Confirm setting (`profile.coachConfirm`)
 
-- **`ask`** (default): every write shows a confirm card with why.
-- **`approve`**: apply proposed writes immediately (with Undo where we can reverse).
-- **`deny`**: chat answers only; no write proposals applied.
+UI labels (Settings › Liftsmith coach › When it suggests a change): **Ask first** / **Apply right away** / **Never change**.
 
-Settings › Liftsmith coach (or Connected apps / Help as wired): the three-way control.
+- **`ask`** (default): every write shows Apply and No thanks with why.
+- **`approve`**: apply proposed writes immediately; Undo appears when they can be reversed.
+- **`deny`**: answers only; no app changes (pending suggestions are labeled answers-only).
 
 ## UX
 
-- Reuse the **messenger pattern**: desktop dock like [`ChatDock.tsx`](../../src/components/app/ChatDock.tsx) with a **Liftsmith coach** thread; phone/tablet/native get a **minimizable bubble / sheet** reachable from anywhere (hidden or quiet during an active set’s primary chrome when that would fight Log set).
-- Not only a Today chip — always reachable when the feature is available.
-- One control per destination (no second button that opens the same chat).
+- Reuse the **messenger pattern**: desktop dock like [`ChatDock.tsx`](../../src/components/app/ChatDock.tsx) with a **Liftsmith coach** thread; phone/tablet/native get a **sheet** opened from a labeled launcher — **Today’s header chip** (so it never fights Start workout) and a **left labeled chip** above the tab bar on other tab screens (hidden during stretch / coaching chat, and whenever the tab bar is gone so it never fights Log set).
+- Not only a Today chip — always reachable when the feature is available (Settings › Liftsmith coach too).
+- One control per destination (no second button that opens the same chat; no floating FAB over Start).
+- Confirm cards: **one pending Apply at a time**; the model proposes at most one write per turn.
 
 ## Architecture
 
@@ -96,10 +97,10 @@ API key stays on the server. Product spend is `coach_ai_*` admin_settings / tabl
 ### As built (2026-12-08)
 
 - **Shared rules** (`src/lib/coachAiRules.ts`, pure, used by both sides): credit maths (`creditState`: a paid pool wins, then the one-time taste after a finished workout, then the day caps), the confirm modes, the allow-lists (labs, settings keys, screens, stretch modes), and `validateAction`, which turns whatever the model sent into a typed `CoachAction` or nothing. `injectionRisk` and `wrapLifterText` mark the lifter's words as data.
-- **Server** (`src/server/coachAi.ts`, `src/app/api/coach-ai/route.api.ts`): GET is the status and credits; POST is one turn, in this order: the `liftsmithCoach` flag, adult (`isMinor`), `ANTHROPIC_API_KEY`, a rate limit of 8 a minute, the snapshot (`snapshotFor` with the lifter's share switches), credits, an atomic reserve (`coach_ai_usage`, one upsert with `RETURNING`, given back if the model call fails), Haiku with the tools (none in Never mode), the spend, then the reply with at most four validated `proposedActions`. Errors are codes (`off`, `minor`, `config`, `rate`, `credits`, `model`, `busy`) the chat words itself.
+- **Server** (`src/server/coachAi.ts`, `src/app/api/coach-ai/route.api.ts`): GET is the status and credits; POST is one turn, in this order: the `liftsmithCoach` flag, adult (`isMinor`), `ANTHROPIC_API_KEY`, a rate limit of 8 a minute, the snapshot (`snapshotFor` with the lifter's share switches), credits, an atomic reserve (`coach_ai_usage`, one upsert with `RETURNING`, given back if the model call fails), Haiku with the tools (none in Never mode), the spend, then the reply with at most one validated `proposedAction`. Errors are codes (`off`, `minor`, `config`, `rate`, `credits`, `model`, `busy`) the chat words itself.
 - **The Pass** (`src/server/coachAiPass.ts`, `src/app/api/coach-ai/pass/route.api.ts`): [Money](money.md) "Coach AI Pass".
 - **Client** (`src/lib/coachAi.ts`): the chat on the device per account (`ls.coachAi.chat.<account>`, wiped on sign-out) **and** the full transcript on the account (`coach_ai_messages`, kept until Clear chat or account delete). Open pulls the newest **30** (`GET /api/coach-ai/?history=1`); scroll up or Show earlier loads another **30** (`&before=`); each turn is saved after Haiku answers; Apply / dismiss / Undo update the stored action state. Account-only: never shared with a human coach, never in MCP. Today's plan and settings go as `state` each turn (the server can't rebuild today's plan). `applyAction` is the one place an action runs, through the store's own methods. Undo puts back exactly the profile keys, routine and call the action changed.
-- **UI:** `CoachAiChat.tsx` (thread, cards, credits, out-of-credits upsell; the kettlebell mascot is the coach's avatar beside its messages), `CoachAiBubble.tsx` (phones and tablets: a kettlebell bubble over the tab bar on every screen but the stretch player and Coaching's chat, folding to a slim edge tab; it waits for the first finished workout; the sheet uses Sheet's `pin` so only the message list scrolls and the composer clears the phone's nav bar), the `ai:coach` window in `ChatDock.tsx` (desktop, with its own kettlebell launcher), and Settings › Liftsmith coach (`#/settings/coach`, `CoachAiSettings.tsx`; in the settings search), there for signed-in adults from the start.
+- **UI:** `CoachAiChat.tsx` (thread, cards, credits, out-of-credits upsell; the kettlebell mascot is the coach's avatar beside its messages; empty state is title + one line + two try prompts with today's ask highlighted; Never mode labels pending suggestions as answers-only; Undo after auto-apply lasts `UNDO_MS` of visible time and pauses while the app is backgrounded; Pass buy buttons stay ≥48 dp; Apply is single-flight; on phones Apply / No thanks stack full-width for one thumb and large text, side-by-side from `sm`; sheet height tracks the visual viewport so the Android keyboard doesn't cover Send; phone IME Return is a new line, Enter-to-send only on desktop), `CoachAiBubble.tsx` (phones and tablets: Today's header AI chip, elsewhere a left labeled chip above the tab bar with landscape safe-area max-width and taller `--coach-chip` clearance; opens a pinned sheet; waits for the first finished workout), `CoachDiscover.tsx` (compact one-shot tip on Today and a New-for-you row on Done when Awards open — Ask opens the real chat; Got it dismisses; `liftsmith.coachTip`), the `ai:coach` window in `ChatDock.tsx` (desktop, height capped to the viewport; its own kettlebell launcher), and Settings › Liftsmith coach (`#/settings/coach`, `CoachAiSettings.tsx`; in the settings search), there for signed-in adults from the start.
 - **Analytics:** `feature` with `name: "coach_ai_action"` and `detail: "<tool>:<applied|dismissed|failed|undone>"`, never the arguments or the words.
 
 ## Shipping checklist (same change as code)

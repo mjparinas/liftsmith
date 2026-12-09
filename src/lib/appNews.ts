@@ -51,6 +51,18 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.71.2",
+    day: "2026-12-24",
+    headline: "Liftsmith coach sits in the header, and talks like a gym coach",
+    changes: [
+      { id: "coachLauncher", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
+      { id: "coachTone", kind: "better", icon: "chat", gate: "adult", route: "today" },
+      { id: "coachDiscover", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
+      { id: "coachHarden", kind: "fixed", icon: "sparkle", gate: "adult", route: "today" },
+      { id: "coachAdapt", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
+    ],
+  },
+  {
     version: "0.71.1",
     day: "2026-12-23",
     headline: "Liftsmith coach’s sheet clears the phone’s nav bar",

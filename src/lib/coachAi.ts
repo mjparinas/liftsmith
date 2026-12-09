@@ -599,7 +599,8 @@ export async function decide(messageId: string, actionId: string, yes: boolean, 
     useCoachChat.setState({
       undo: {
         label: a.why,
-        until: Date.now() + 8_000,
+        // Visible time only: CoachAiChat pauses the timer while the app is backgrounded (gym app-switch).
+        until: Date.now() + UNDO_MS,
         run: () => {
           run();
           mark("undone");
@@ -621,6 +622,41 @@ export function setCoachConfirm(v: "ask" | "approve" | "deny"): void {
 export function setCoachShare(k: keyof CoachShare, on: boolean): void {
   const p = useApp.getState().profile;
   useApp.getState().setProfile({ coachShare: { ...p.coachShare, [k]: on } });
+}
+
+/** How long Undo stays after an auto-applied change (visible time; the chat pauses it while hidden). */
+export const UNDO_MS = 15_000;
+
+/**
+ * Clears Undo when its window ends. Counts only time the document is visible, so switching apps in the gym
+ * doesn't burn the whole window before the lifter can tap Undo.
+ */
+export function armUndoClear(until: number, clear: () => void): () => void {
+  let remaining = Math.max(0, until - Date.now());
+  let deadline = Date.now() + remaining;
+  let timer: number | undefined;
+  const arm = () => {
+    if (typeof document !== "undefined" && document.hidden) return;
+    remaining = Math.max(0, deadline - Date.now());
+    if (timer) window.clearTimeout(timer);
+    timer = window.setTimeout(clear, remaining);
+  };
+  const onVis = () => {
+    if (document.hidden) {
+      if (timer) window.clearTimeout(timer);
+      timer = undefined;
+      remaining = Math.max(0, deadline - Date.now());
+    } else {
+      deadline = Date.now() + remaining;
+      arm();
+    }
+  };
+  if (typeof document !== "undefined") document.addEventListener("visibilitychange", onVis);
+  arm();
+  return () => {
+    if (timer) window.clearTimeout(timer);
+    if (typeof document !== "undefined") document.removeEventListener("visibilitychange", onVis);
+  };
 }
 
 /** The Pass's prices for the paywall (the stores' and Stripe's own prices win once they're live). */

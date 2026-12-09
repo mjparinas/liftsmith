@@ -1,0 +1,41 @@
+// @vitest-environment jsdom
+// Liftsmith coach launcher on phones: Today gets a header chip; other tabs get a left labeled chip — never a FAB over Start.
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { useAccount } from "@/lib/auth";
+import { useApp } from "@/lib/store";
+
+import { CoachAiBubble, TodayCoachAiChip } from "./CoachAiBubble";
+
+vi.mock("./useUnlocked", () => ({ useUnlocked: () => true }));
+vi.mock("@/lib/coachAi", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/coachAi")>();
+  return { ...actual, coachAvailable: () => true };
+});
+
+beforeEach(() => {
+  useAccount.setState({ account: { token: "t", id: "acct-1", email: "a@example.com", providers: ["email"], via: "email" } });
+  useApp.setState({ profile: { ...useApp.getState().profile, birthYear: 1990 } });
+});
+afterEach(cleanup);
+
+describe("Liftsmith coach launcher", () => {
+  it("keeps Today clear of the floating chip", () => {
+    render(<CoachAiBubble route="today" />);
+    expect(screen.queryByTestId("coach-ai-bubble")).toBeNull();
+  });
+
+  it("shows a labeled chip on other tab screens and reserves scroll clearance", () => {
+    render(<CoachAiBubble route="progress" />);
+    expect(screen.getByTestId("coach-ai-bubble")).toBeTruthy();
+    expect(screen.getByText("Liftsmith coach")).toBeTruthy();
+    expect(document.documentElement.style.getPropertyValue("--coach-chip")).toBe("4.75rem");
+  });
+
+  it("offers an AI chip for Today's header", () => {
+    render(<TodayCoachAiChip />);
+    expect(screen.getByTestId("coach-ai-today")).toBeTruthy();
+    expect(screen.getByText("AI")).toBeTruthy();
+  });
+});

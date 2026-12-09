@@ -1,15 +1,16 @@
 "use client";
 
-// Liftsmith coach on phones and tablets (docs/decisions/liftsmith-coach.md): the kettlebell mascot as a round bubble at
-// the bottom right on every screen with the tab bar, which opens the chat in a sheet. It folds into a slim tab on the
-// screen's edge (Minimize in the sheet), and stays folded until tapped again. On the desktop layout the chat lives in
-// the chat dock instead (ChatDock.tsx). Never over a workout, setup or the paywall: those screens have no tab bar.
+// Liftsmith coach on phones and tablets (docs/decisions/liftsmith-coach.md): a labeled chip above the tab bar on
+// every screen but Today (Today puts it in the header so it never fights Start workout), opening the chat in a sheet.
+// On the desktop layout the chat lives in the chat dock instead (ChatDock.tsx). Never over a workout, setup or the
+// paywall: those screens have no tab bar.
 import { useEffect, useState } from "react";
 
 import { useAccount } from "@/lib/auth";
 import { coachAvailable } from "@/lib/coachAi";
 import { t } from "@/lib/i18n";
 import { haptic, sound } from "@/lib/juice";
+import { useKeyboardViewport } from "@/lib/keyboard";
 import { useApp } from "@/lib/store";
 
 import { CoachAiChat } from "./CoachAiChat";
@@ -18,7 +19,6 @@ import type { Route } from "./router";
 import { Sheet } from "./ui";
 import { useUnlocked } from "./useUnlocked";
 
-const MIN_KEY = "ls.coachAi.min";
 /** The event Settings › Liftsmith coach sends to open the chat (the bubble's sheet, or the dock's window on desktop). */
 export const OPEN_COACH = "ls:openCoach";
 export function openCoach(): void {
@@ -36,85 +36,81 @@ export function useCoachOn(): boolean {
   return unlocked && coachAvailable({ birthYear }, signedIn);
 }
 
-function readMin(): boolean {
-  try {
-    return localStorage.getItem(MIN_KEY) === "1";
-  } catch {
-    return false;
-  }
+function openIt(): void {
+  haptic("tick");
+  sound.pop();
+  openCoach();
+}
+
+/** Today's header control: labeled so it reads as AI coach, not a mute kettlebell, and clear of Start workout. */
+export function TodayCoachAiChip() {
+  const on = useCoachOn();
+  if (!on) return null;
+  return (
+    <button
+      type="button"
+      onClick={openIt}
+      aria-label={t("lsc.open")}
+      // Desktop opens Liftsmith coach from the chat dock only (one control, one destination).
+      className="press flex min-h-12 min-w-12 items-center gap-1.5 rounded-full border border-line bg-surface pl-1.5 pr-2.5 desk:hidden"
+      data-testid="coach-ai-today"
+    >
+      <Mascot mood="curious" size={26} className="mb-0.5 shrink-0" />
+      <span className="text-xs font-semibold tracking-wide text-ink">{t("lsc.ai")}</span>
+    </button>
+  );
 }
 
 export function CoachAiBubble({ route }: { route: Route }) {
   const on = useCoachOn();
   const [open, setOpen] = useState(false);
-  const [min, setMin] = useState(() => (typeof window === "undefined" ? false : readMin()));
-  const fold = (v: boolean) => {
-    setMin(v);
-    try {
-      localStorage.setItem(MIN_KEY, v ? "1" : "0");
-    } catch {
-      // Blocked storage: it unfolds again next launch.
-    }
-  };
+  // Keep the pinned sheet inside the visible viewport while the Android / iOS keyboard is up (same path as CoachChat).
+  useKeyboardViewport(open);
   useEffect(() => {
     const onOpen = () => setOpen(true);
     window.addEventListener(OPEN_COACH, onOpen);
     return () => window.removeEventListener(OPEN_COACH, onOpen);
   }, []);
-  // Settings › Liftsmith coach opens the sheet even before the bubble has appeared.
+  // Non-Today chip floats above the tab bar: reserve space in .clear-nav so lists don't end under it.
+  const showChip = on && route !== "today" && !open;
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!showChip) {
+      root.style.removeProperty("--coach-chip");
+      return;
+    }
+    // Tall enough for largest text + labeled chip so lists clear it in portrait and landscape.
+    root.style.setProperty("--coach-chip", "4.75rem");
+    return () => root.style.removeProperty("--coach-chip");
+  }, [showChip]);
+  // Settings › Liftsmith coach opens the sheet even before the launcher has appeared.
   const sheet = (
     <Sheet open={open} onClose={() => setOpen(false)} title={t("lsc.name")} pin>
       <div className="-mx-5 flex min-h-0 flex-1 flex-col" data-no-swipe>
         <CoachAiChat mode="sheet" onNavigate={() => setOpen(false)} />
       </div>
-      {on && !min && (
-        <button
-          type="button"
-          onClick={() => {
-            fold(true);
-            setOpen(false);
-          }}
-          className="press mt-1 min-h-11 w-full shrink-0 text-sm text-muted hover:text-ink"
-        >
-          {t("lsc.minimize")}
-        </button>
-      )}
     </Sheet>
   );
-  if (!on) return sheet;
-  // Today's Start button sits on the tab bar, so the bubble rides above it there.
-  const lift = route === "today" ? "5.5rem" : "1rem";
-  const openIt = () => {
-    haptic("tick");
-    sound.pop();
-    setOpen(true);
-  };
+  // Today owns Start in the thumb zone: its header chip is the one launcher there. Elsewhere, a left labeled chip
+  // stays reachable without sitting on the primary action.
+  if (!on || route === "today") return sheet;
   return (
     <>
-      {min ? (
-        <button
-          type="button"
-          onClick={() => {
-            fold(false);
-            openIt();
-          }}
-          aria-label={t("lsc.open")}
-          className="press fixed right-0 z-30 flex h-14 w-6 items-center justify-center rounded-l-xl border border-r-0 border-line bg-surface text-violet shadow-[var(--shadow)]"
-          style={{ bottom: `calc(var(--nav-h) + ${lift})` }}
-          data-testid="coach-ai-tab"
-        >
-          <Mascot mood="curious" size={22} className="-my-1" />
-        </button>
-      ) : (
+      {showChip && (
         <button
           type="button"
           onClick={openIt}
           aria-label={t("lsc.open")}
-          className="press fixed right-4 z-30 flex size-14 items-center justify-center rounded-full border border-line bg-surface shadow-[var(--shadow)]"
-          style={{ bottom: `calc(var(--nav-h) + ${lift})` }}
+          className="press fixed z-30 flex min-h-12 max-w-[min(calc(100%-2rem-env(safe-area-inset-left,0px)-env(safe-area-inset-right,0px)),14rem)] items-center gap-2 rounded-full border border-line bg-surface pl-2.5 pr-3.5 shadow-[var(--shadow)]"
+          style={{
+            // Thumb-left on phones/tablets, clear of Start; landscape cutouts on both edges shrink the max width.
+            left: "max(1rem, env(safe-area-inset-left, 0px))",
+            bottom: "calc(var(--nav-h) + 0.75rem)",
+          }}
           data-testid="coach-ai-bubble"
         >
-          <Mascot mood="curious" size={44} className="-my-1" />
+          <Mascot mood="curious" size={28} className="mb-0.5 shrink-0" />
+          <span className="truncate text-sm font-semibold leading-none">{t("lsc.name")}</span>
         </button>
       )}
       {sheet}

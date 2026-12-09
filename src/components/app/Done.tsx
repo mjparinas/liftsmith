@@ -68,6 +68,7 @@ import { SaveDoneAsRoutine } from "./Routines";
 import { SeasonMedal } from "./Season";
 import { SendToFriend } from "./SendToFriend";
 import { ShareSheet } from "./ShareSheet";
+import { CoachUnlockCard } from "./CoachDiscover";
 import { CoolDownCard } from "./Stretch";
 import { HUE } from "./theme";
 import { TrialDone } from "./TrialMoments";
@@ -490,7 +491,10 @@ export function Done() {
       <PrReplayButton prs={prs} />
       {/* Milestones sit with the bests, above what's next, and show in Lean mode and with the game chrome off. */}
       <DoneMoments />
-      <NewForYou ids={chrome ? opened : opened.filter((id) => id === "friends")} />
+      <NewForYou
+        ids={chrome ? opened : opened.filter((id) => id === "friends")}
+        coach={opened.includes("awards")}
+      />
       <TrialDone sessionId={s.sessionId} />
       <NextUpCard sessionId={s.sessionId} />
       <CoolDownCard />
@@ -646,31 +650,35 @@ const UNLOCK_GO: Record<UnlockId, () => void> = {
 };
 
 /** "New for you": what this workout unlocked, each with one line on why it helps and a button to it (unlocks.ts). */
-function NewForYou({ ids }: { ids: readonly UnlockId[] }) {
-  if (!ids.length) return null;
+function NewForYou({ ids, coach }: { ids: readonly UnlockId[]; coach?: boolean }) {
+  // Liftsmith coach shares the awards gate; its card stays even when Keep it simple hides game unlock rows.
+  if (!ids.length && !coach) return null;
   return (
     <section className="mt-4 text-left" aria-label={t("unl.new")}>
       <h2 className={`mb-2 ${SECTION_LABEL}`}>{t("unl.new")}</h2>
-      <ul className="space-y-3">
-        {ids.map((id, i) => (
-          <li
-            key={id}
-            className="card card-tint animate-rise flex items-start gap-3 p-4"
-            style={{ "--tint": HUE.violet, animationDelay: `${400 + i * 150}ms`, animationFillMode: "both" } as CSSProperties}
-          >
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-violet/15 text-violet" aria-hidden>
-              <Icon name={UNLOCK_ICON[id]} size={20} />
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="font-semibold">{t(`unl.${id}.title`)}</p>
-              <p className="mt-0.5 text-sm text-muted">{t(`unl.${id}.body`)}</p>
-              <Button kind="ghost" className="mt-2" onClick={UNLOCK_GO[id]}>
-                {t(`unl.${id}.go`)}
-              </Button>
-            </div>
-          </li>
-        ))}
-      </ul>
+      {ids.length > 0 && (
+        <ul className="space-y-3">
+          {ids.map((id, i) => (
+            <li
+              key={id}
+              className="card card-tint animate-rise flex items-start gap-3 p-4"
+              style={{ "--tint": HUE.violet, animationDelay: `${400 + i * 150}ms`, animationFillMode: "both" } as CSSProperties}
+            >
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-violet/15 text-violet" aria-hidden>
+                <Icon name={UNLOCK_ICON[id]} size={20} />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="font-semibold">{t(`unl.${id}.title`)}</p>
+                <p className="mt-0.5 text-sm text-muted">{t(`unl.${id}.body`)}</p>
+                <Button kind="ghost" className="mt-2" onClick={UNLOCK_GO[id]}>
+                  {t(`unl.${id}.go`)}
+                </Button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+      {coach && <CoachUnlockCard awardsJustOpened />}
     </section>
   );
 }

@@ -4,6 +4,21 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.coachLauncher.title": "Coach lives by the header, not Start",
+  "wn.c.coachLauncher.body":
+    "On phones, Liftsmith coach is an AI chip in Today’s header and a labeled chip on other tabs — clear of Start workout — with the keyboard keeping the send box in view.",
+  "wn.c.coachTone.title": "Coach sounds like a coach",
+  "wn.c.coachTone.body":
+    "Liftsmith coach answers with a sharper gym-floor voice: direct, a little dry humour, action then why — still no named persona, and still one change to confirm at a time.",
+  "wn.c.coachDiscover.title": "Coach shows up when Awards open",
+  "wn.c.coachDiscover.body":
+    "After your first workout, Done and Today offer Ask for Liftsmith coach. The empty chat keeps two prompts — today’s plan first — and changes wait for Apply.",
+  "wn.c.coachHarden.title": "Coach Undo survives app-switching",
+  "wn.c.coachHarden.body":
+    "After an auto-applied change, Undo stays for longer and pauses while the app is in the background. Never mode says answers-only on suggestion cards, and Pass buy taps stay full-size.",
+  "wn.c.coachAdapt.title": "Coach confirms fit one thumb",
+  "wn.c.coachAdapt.body":
+    "On the phone, Apply and No thanks stack full-width for one-handed taps and larger text. The floating chip clears landscape cutouts, and the desktop coach window stays on short screens.",
   "wn.c.coachSheetSafe.title": "Coach chat clears the nav bar",
   "wn.c.coachSheetSafe.body":
     "On phones, Liftsmith coach’s sheet no longer scrolls as a whole or sits under Android’s buttons — the messages scroll inside, and the send box stays above the system bar.",
@@ -498,6 +513,21 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+    "wn.c.coachLauncher.title": "El coach vive en la cabecera, no en Empezar",
+  "wn.c.coachLauncher.body":
+    "En el teléfono, Coach Liftsmith es un chip de IA en la cabecera de Hoy y un chip con nombre en otras pestañas — lejos de Empezar el entrenamiento — y el teclado mantiene a la vista el cuadro de envío.",
+  "wn.c.coachTone.title": "El coach suena a coach",
+  "wn.c.coachTone.body":
+    "Coach Liftsmith responde con una voz más de gimnasio: directa, con un poco de humor seco, acción y luego el porqué — sin persona con nombre, y un solo cambio a confirmar cada vez.",
+  "wn.c.coachDiscover.title": "El coach aparece cuando se abren los logros",
+  "wn.c.coachDiscover.body":
+    "Tras tu primer entrenamiento, Hecho y Hoy ofrecen Preguntar a Coach Liftsmith. El chat vacío deja dos sugerencias — primero el plan de hoy — y los cambios esperan Aplicar.",
+  "wn.c.coachHarden.title": "Deshacer del coach aguanta el cambio de app",
+  "wn.c.coachHarden.body":
+    "Tras un cambio aplicado solo, Deshacer dura más y se pausa con la app en segundo plano. En Nunca, las tarjetas dicen solo respuestas, y Comprar el Pass sigue a tamaño completo.",
+  "wn.c.coachAdapt.title": "Confirmaciones del coach a un pulgar",
+  "wn.c.coachAdapt.body":
+    "En el teléfono, Aplicar y No, gracias van a ancho completo para un solo pulgar y texto grande. El chip flotante respeta los recortes en horizontal, y la ventana de escritorio cabe en pantallas bajas.",
   "wn.c.coachSheetSafe.title": "El chat del coach deja libre la barra",
   "wn.c.coachSheetSafe.body":
     "En el teléfono, la hoja de Coach Liftsmith ya no se desplaza entera ni queda bajo los botones de Android: los mensajes se desplazan dentro y el cuadro de envío queda por encima de la barra del sistema.",
@@ -1003,6 +1033,21 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+    "wn.c.coachLauncher.title": "Le coach est dans l’en-tête, pas sur Démarrer",
+  "wn.c.coachLauncher.body":
+    "Sur téléphone, Coach Liftsmith est une pastille IA dans l’en-tête d’Aujourd’hui et une pastille nommée sur les autres onglets — loin de Démarrer l’entraînement — et le clavier garde la zone d’envoi visible.",
+  "wn.c.coachTone.title": "Le coach a une voix de coach",
+  "wn.c.coachTone.body":
+    "Coach Liftsmith répond avec une voix plus salle de sport : directe, un peu d’humour sec, l’action puis le pourquoi — toujours sans persona nommée, et un seul changement à confirmer à la fois.",
+  "wn.c.coachDiscover.title": "Le coach apparaît quand les Récompenses s’ouvrent",
+  "wn.c.coachDiscover.body":
+    "Après votre première séance, Terminé et Aujourd’hui vous montrent Coach Liftsmith : demandez pourquoi le plan du jour est ainsi, et rien ne change tant que vous n’avez pas touché Appliquer.",
+  "wn.c.coachHarden.title": "Annuler du coach survit au changement d’app",
+  "wn.c.coachHarden.body":
+    "Après un changement auto-appliqué, Annuler dure plus longtemps et se met en pause en arrière-plan. En Jamais, les cartes disent réponses seulement, et Acheter le Pass reste pleine taille.",
+  "wn.c.coachAdapt.title": "Confirmations coach pour un pouce",
+  "wn.c.coachAdapt.body":
+    "Sur téléphone, Appliquer et Non merci s’empilent en pleine largeur pour un seul pouce et un grand texte. La pastille flottante respecte les encoches en paysage, et la fenêtre bureau tient sur les écrans bas.",
   "wn.c.coachSheetSafe.title": "Le chat coach laisse la barre libre",
   "wn.c.coachSheetSafe.body":
     "Sur téléphone, la fiche Coach Liftsmith ne défile plus d’un bloc et ne passe plus sous les boutons Android : seuls les messages défilent, et la zone d’envoi reste au-dessus de la barre système.",
@@ -1512,6 +1557,21 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+    "wn.c.coachLauncher.title": "Coach sitzt in der Kopfzeile, nicht auf Start",
+  "wn.c.coachLauncher.body":
+    "Am Telefon ist der Liftsmith-Coach ein KI-Chip in der Heute-Kopfzeile und ein beschrifteter Chip auf anderen Tabs — weg von Training starten — und die Tastatur hält das Sendefeld im Blick.",
+  "wn.c.coachTone.title": "Der Coach klingt wie ein Coach",
+  "wn.c.coachTone.body":
+    "Der Liftsmith-Coach antwortet schärfer wie im Gym: direkt, etwas trockener Humor, Handlung dann Warum — weiterhin ohne Persona-Namen, und nur eine Änderung zum Bestätigen auf einmal.",
+  "wn.c.coachDiscover.title": "Der Coach erscheint, wenn Awards aufgehen",
+  "wn.c.coachDiscover.body":
+    "Nach dem ersten Training weisen Fertig und Heute auf den Liftsmith-Coach: frag, warum der heutige Plan so aussieht — nichts ändert sich, bis du Übernehmen tippst.",
+  "wn.c.coachHarden.title": "Coach-Rückgängig übersteht App-Wechsel",
+  "wn.c.coachHarden.body":
+    "Nach einer automatisch übernommenen Änderung bleibt Rückgängig länger und pausiert im Hintergrund. Bei Nie sagen Karten nur Antworten, und Pass-Kauf bleibt groß genug.",
+  "wn.c.coachAdapt.title": "Coach-Bestätigen für einen Daumen",
+  "wn.c.coachAdapt.body":
+    "Am Telefon stapeln sich Übernehmen und Nein danke über die volle Breite für einen Daumen und großen Text. Der Chip respektiert Landscape-Ausschnitte, und das Desktop-Fenster bleibt auf kurzen Bildschirmen sichtbar.",
   "wn.c.coachSheetSafe.title": "Coach-Chat bleibt über der Leiste",
   "wn.c.coachSheetSafe.body":
     "Auf dem Telefon scrollt das Liftsmith-Coach-Sheet nicht mehr als Ganzes und liegt nicht unter den Android-Tasten — nur die Nachrichten scrollen, und das Sendefeld bleibt über der Systemleiste.",
@@ -2015,6 +2075,21 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+    "wn.c.coachLauncher.title": "Il coach sta nell’intestazione, non su Inizia",
+  "wn.c.coachLauncher.body":
+    "Sul telefono, Coach Liftsmith è un chip IA nell’intestazione di Oggi e un chip con nome nelle altre schede — lontano da Inizia allenamento — e la tastiera tiene in vista la casella di invio.",
+  "wn.c.coachTone.title": "Il coach parla da coach",
+  "wn.c.coachTone.body":
+    "Coach Liftsmith risponde con una voce più da palestra: diretta, un po’ di umorismo secco, azione poi perché — ancora senza persona con nome, e una sola modifica da confermare alla volta.",
+  "wn.c.coachDiscover.title": "Il coach compare quando si aprono i Premi",
+  "wn.c.coachDiscover.body":
+    "Dopo il primo allenamento, Fatto e Oggi ti indicano Coach Liftsmith: chiedi perché il piano di oggi è così, e nulla cambia finché non tocchi Applica.",
+  "wn.c.coachHarden.title": "Annulla del coach sopravvive al cambio app",
+  "wn.c.coachHarden.body":
+    "Dopo una modifica auto-applicata, Annulla dura di più e si mette in pausa in background. In Mai le schede dicono solo risposte, e Compra il Pass resta a piena misura.",
+  "wn.c.coachAdapt.title": "Conferme coach per un pollice",
+  "wn.c.coachAdapt.body":
+    "Sul telefono, Applica e No, grazie si impilano a tutta larghezza per un pollice e testo grande. Il chip rispetta i ritagli in orizzontale e la finestra desktop resta nei display bassi.",
   "wn.c.coachSheetSafe.title": "La chat coach lascia libera la barra",
   "wn.c.coachSheetSafe.body":
     "Sul telefono, il foglio di Coach Liftsmith non scorre più intero e non resta sotto i pulsanti Android: scorrono solo i messaggi e il box di invio resta sopra la barra di sistema.",
@@ -2518,6 +2593,21 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+    "wn.c.coachLauncher.title": "コーチは開始ボタンではなくヘッダーに",
+  "wn.c.coachLauncher.body":
+    "スマホでは Liftsmith コーチが「今日」のヘッダーの AI チップと、他タブの名前付きチップになり、ワークアウト開始とぶつかりません。キーボードでも送信欄が見えます。",
+  "wn.c.coachTone.title": "コーチらしい話し方に",
+  "wn.c.coachTone.body":
+    "Liftsmith コーチはジムらしい口調で答えます。率直で少し辛口、行動してから理由。名前付きの人格はなく、確認する変更は一度にひとつです。",
+  "wn.c.coachDiscover.title": "アワードが開くとコーチが出ます",
+  "wn.c.coachDiscover.body":
+    "最初のワークアウトのあと、完了と今日が Liftsmith コーチを案内します。今日のプランの理由を聞き、適用を押すまで何も変わりません。",
+  "wn.c.coachHarden.title": "コーチの取り消しはアプリ切替に耐える",
+  "wn.c.coachHarden.body":
+    "自動適用のあと「取り消し」は長めに残り、バックグラウンドでは止まります。「しない」ではカードに回答のみと出し、Pass購入は十分な大きさのままです。",
+  "wn.c.coachAdapt.title": "コーチ確認が片手向けに",
+  "wn.c.coachAdapt.body":
+    "スマホでは適用とやめておくが全幅で縦に並び、片手と大きな文字向けです。フローティングチップは横向きの切り欠きを避け、デスクトップの窓は低い画面でも収まります。",
   "wn.c.coachSheetSafe.title": "コーチチャットがナビの下に隠れない",
   "wn.c.coachSheetSafe.body":
     "スマホで Liftsmith コーチのシート全体がスクロールしたり、Android のボタンに隠れたりしなくなりました。メッセージだけが動き、送信欄はシステムバーの上に残ります。",
@@ -3003,6 +3093,21 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+    "wn.c.coachLauncher.title": "O coach fica no cabeçalho, não no Começar",
+  "wn.c.coachLauncher.body":
+    "No telemóvel, o Coach Liftsmith é um chip de IA no cabeçalho de Hoje e um chip com nome noutras separadores — longe de Começar o treino — e o teclado mantém a caixa de envio à vista.",
+  "wn.c.coachTone.title": "O coach soa a coach",
+  "wn.c.coachTone.body":
+    "O Coach Liftsmith responde com uma voz mais de ginásio: direta, um pouco de humor seco, ação e depois o porquê — sem persona com nome, e só uma alteração a confirmar de cada vez.",
+  "wn.c.coachDiscover.title": "O coach aparece quando os Prémios abrem",
+  "wn.c.coachDiscover.body":
+    "Depois do primeiro treino, Concluído e Hoje apontam para o Coach Liftsmith: pergunta por que o plano de hoje é assim, e nada muda até tocares em Aplicar.",
+  "wn.c.coachHarden.title": "Desfazer do coach aguenta mudar de app",
+  "wn.c.coachHarden.body":
+    "Depois de uma alteração auto-aplicada, Desfazer dura mais e pausa em segundo plano. Em Nunca, os cartões dizem só respostas, e Comprar o Pass mantém o tamanho completo.",
+  "wn.c.coachAdapt.title": "Confirmações do coach a um polegar",
+  "wn.c.coachAdapt.body":
+    "No telemóvel, Aplicar e Não, obrigado empilham em largura total para um polegar e texto grande. O chip respeita recortes em paisagem e a janela de secretária cabe em ecrãs baixos.",
   "wn.c.coachSheetSafe.title": "O chat do coach deixa a barra livre",
   "wn.c.coachSheetSafe.body":
     "No telemóvel, a folha do Coach Liftsmith já não desliza toda nem fica sob os botões do Android — só as mensagens deslizam, e a caixa de envio fica acima da barra do sistema.",
@@ -3499,6 +3604,21 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+    "wn.c.coachLauncher.title": "코치는 시작이 아니라 헤더에",
+  "wn.c.coachLauncher.body":
+    "휴대폰에서 Liftsmith 코치는 오늘 화면 헤더의 AI 칩과 다른 탭의 이름 있는 칩으로 보여요. 운동 시작 버튼과 겹치지 않고, 키보드가 올라와도 보내기 칸이 보입니다.",
+  "wn.c.coachTone.title": "코치답게 말해요",
+  "wn.c.coachTone.body":
+    "Liftsmith 코치가 체육관 코치처럼 더 또렷하게 답해요. 직설적이고 건조한 유머, 행동 다음에 이유. 이름 있는 페르소나는 없고, 한 번에 확인할 변경은 하나예요.",
+  "wn.c.coachDiscover.title": "어워드가 열리면 코치가 나타나요",
+  "wn.c.coachDiscover.body":
+    "첫 운동 뒤 완료와 오늘 화면이 Liftsmith 코치를 가리켜요. 오늘 플랜이 왜 이런지 물어보고, 적용을 누르기 전에는 아무것도 바뀌지 않아요.",
+  "wn.c.coachHarden.title": "코치 실행 취소가 앱 전환에도 버텨요",
+  "wn.c.coachHarden.body":
+    "자동 적용 뒤 실행 취소가 더 오래 남고, 백그라운드에서는 멈춘 채로 기다려요. 안 함 모드에서는 카드에 답변만이라고 뜨고, Pass 구매 버튼은 충분한 크기를 유지해요.",
+  "wn.c.coachAdapt.title": "코치 확인이 한 엄지에 맞게",
+  "wn.c.coachAdapt.body":
+    "휴대폰에서는 적용과 괜찮아요가 한 엄지와 큰 글씨에 맞게 세로로 꽉 차요. 떠 있는 칩은 가로 컷아웃을 피하고, 데스크톱 창은 낮은 화면에도 남아요.",
   "wn.c.coachSheetSafe.title": "코치 채팅이 내비 바에 가리지 않아요",
   "wn.c.coachSheetSafe.body":
     "휴대폰에서 Liftsmith 코치 시트가 통째로 스크롤되거나 안드로이드 버튼 아래로 들어가지 않습니다. 메시지만 스크롤되고 입력창은 시스템 바 위에 남습니다.",
@@ -3970,6 +4090,21 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+    "wn.c.coachLauncher.title": "Coach jest w nagłówku, nie przy Start",
+  "wn.c.coachLauncher.body":
+    "Na telefonie Coach Liftsmith to chip AI w nagłówku Dziś i podpisany chip na innych kartach — z dala od Start treningu — a klawiatura trzyma pole wysyłania w widoku.",
+  "wn.c.coachTone.title": "Coach brzmi jak coach",
+  "wn.c.coachTone.body":
+    "Coach Liftsmith odpowiada ostrzej, jak na siłowni: bezpośrednio, z suchym humorem, działanie, potem dlaczego — nadal bez nazwanej persony i z jedną zmianą do potwierdzenia naraz.",
+  "wn.c.coachDiscover.title": "Coach pojawia się, gdy otwierają się Nagrody",
+  "wn.c.coachDiscover.body":
+    "Po pierwszym treningu Gotowe i Dziś wskazują Coacha Liftsmith: zapytaj, dlaczego dzisiejszy plan tak wygląda — nic się nie zmienia, dopóki nie stukniesz Zastosuj.",
+  "wn.c.coachHarden.title": "Cofnij coacha przetrwa przełączanie aplikacji",
+  "wn.c.coachHarden.body":
+    "Po automatycznej zmianie Cofnij trwa dłużej i pauzuje w tle. W Nigdy karty mówią tylko odpowiedzi, a Kup Pass zostaje pełnowymiarowy.",
+  "wn.c.coachAdapt.title": "Potwierdzenia coacha pod jeden kciuk",
+  "wn.c.coachAdapt.body":
+    "Na telefonie Zastosuj i Nie, dziękuję układają się na pełną szerokość pod jeden kciuk i większy tekst. Pływający chip omija wycięcia w poziomie, a okno pulpitu mieści się na niskich ekranach.",
   "wn.c.coachSheetSafe.title": "Czat coacha omija pasek nawigacji",
   "wn.c.coachSheetSafe.body":
     "Na telefonie arkusz Coach Liftsmith nie przewija się już w całości i nie chowa się pod przyciskami Androida — przewijają się tylko wiadomości, a pole wysyłania zostaje nad paskiem systemowym.",
@@ -4464,6 +4599,21 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+    "wn.c.coachLauncher.title": "Koç Başlat’ta değil, üst çubukta",
+  "wn.c.coachLauncher.body":
+    "Telefonda Liftsmith koçu, Bugün üst çubuğundaki bir YZ çipi ve diğer sekmelerde adlı bir çip — Antrenmanı başlat’tan uzak — ve klavye gönder kutusunu görünür tutuyor.",
+  "wn.c.coachTone.title": "Koç gibi konuşuyor",
+  "wn.c.coachTone.body":
+    "Liftsmith koçu daha salona özgü bir sesle yanıtlıyor: net, biraz kuru mizah, önce eylem sonra neden — hâlâ adlı bir persona yok ve her seferinde onaylanacak tek bir değişiklik var.",
+  "wn.c.coachDiscover.title": "Ödüller açılınca koç görünür",
+  "wn.c.coachDiscover.body":
+    "İlk antrenmandan sonra Bitti ve Bugün, Liftsmith koçunu gösterir: bugünkü planın neden böyle olduğunu sor; Uygula’ya basana kadar hiçbir şey değişmez.",
+  "wn.c.coachHarden.title": "Koç Geri al, uygulama değiştirmeye dayanır",
+  "wn.c.coachHarden.body":
+    "Otomatik uygulanan bir değişiklikten sonra Geri al daha uzun kalır ve arka planda durur. Asla modunda kartlar yalnız yanıt der; Pass satın alma boyutu yeterince büyük kalır.",
+  "wn.c.coachAdapt.title": "Koç onayları tek başparmak için",
+  "wn.c.coachAdapt.body":
+    "Telefonda Uygula ve Hayır, teşekkürler tek başparmak ve büyük yazı için tam genişlikte üst üste biner. Yüzen çip yatay kesikleri sakınır; masaüstü penceresi kısa ekranlarda kalır.",
   "wn.c.coachSheetSafe.title": "Koç sohbeti gezinme çubuğunun üstünde",
   "wn.c.coachSheetSafe.body":
     "Telefonda Liftsmith koç sayfası artık bütün olarak kaydırılmıyor ve Android düğmelerinin altında kalmıyor — yalnızca iletiler kayıyor, gönder kutusu sistem çubuğunun üstünde duruyor.",
