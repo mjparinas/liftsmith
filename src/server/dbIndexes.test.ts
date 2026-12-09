@@ -636,7 +636,7 @@ const CASES: { name: string; sql: string; uses: string[]; noScan: string[] }[] =
   },
   {
     name: "Liftsmith coach: an account's credits for the day, month and taste (coachAi.ts usageOf)",
-    sql: "SELECT period, count, micros FROM coach_ai_usage WHERE account_id = ? AND period IN (?, ?, ?)",
+    sql: "SELECT period, count, micros, input_tokens, output_tokens, cache_read, cache_write FROM coach_ai_usage WHERE account_id = ? AND period IN (?, ?, ?)",
     uses: ["sqlite_autoindex_coach_ai_usage_1"],
     noScan: ["coach_ai_usage"],
   },

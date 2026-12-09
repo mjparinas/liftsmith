@@ -1,15 +1,15 @@
 "use client";
 
-// Liftsmith coach in the app (docs/decisions/liftsmith-coach.md): the chat kept on this device, a turn sent to the
-// server (POST /api/coach-ai/), the credits line, and the one place a proposed action is applied, with the same store
-// methods the screens use. The server only proposes; nothing here runs without the lifter's confirm setting
-// (`profile.coachConfirm`): "ask" waits for a tap on the card, "approve" applies at once (with Undo where the change
-// can be put back), "deny" never applies anything.
+// Liftsmith coach in the app (docs/decisions/liftsmith-coach.md): the chat kept on this device, a turn streamed from
+// the server (POST /api/coach-ai/ as NDJSON), the credits line, and the one place a proposed action is applied, with
+// the same store methods the screens use. The server only proposes; nothing here runs without the lifter's confirm
+// setting (`profile.coachConfirm`): "ask" waits for a tap on the card, "approve" applies at once (with Undo where the
+// change can be put back), "deny" never applies anything.
 import { create } from "zustand";
 
 import { track } from "./analytics";
 import { planSnapshot } from "./assistant";
-import { api, AuthError, readAccount } from "./auth";
+import { api, apiUrl, AuthError, readAccount } from "./auth";
 import {
   cleanProposal,
   COACH_AI,
@@ -26,6 +26,7 @@ import { flag } from "./flags";
 import { currentLang } from "./i18n";
 import { activeInjuries } from "./injury";
 import { labOn, setLab } from "./labs";
+import { noteOffline, noteOnline } from "./net";
 import { canOpenPlan, OFFICIAL_BY_ID } from "./officialPlans";
 import { pickProgram, PROGRAM_BY_ID, type ProgramId } from "./programs";
 import { dayKey } from "./random";
@@ -200,10 +201,10 @@ export async function loadEarlierChat(): Promise<boolean> {
   }
 }
 
-function setMessages(f: (m: ChatMessage[]) => ChatMessage[]) {
+function setMessages(f: (m: ChatMessage[]) => ChatMessage[], persist = true) {
   const messages = f(useCoachChat.getState().messages).slice(-KEEP);
   useCoachChat.setState({ messages });
-  writeChat(messages);
+  if (persist) writeChat(messages);
 }
 
 /** Clears the chat on this device and on the account. */
@@ -300,9 +301,71 @@ function historyOf(list: readonly ChatMessage[]) {
     }));
 }
 
+type StreamEvent =
+  | { type: "delta"; text?: string }
+  | { type: "done"; reply?: string; proposedActions?: unknown[]; credits?: CreditState; assistantId?: string }
+  | { type: "error"; error?: string; credits?: CreditState };
+
+function asSendError(code: string | undefined, status = 0): SendError {
+  if (code === "credits") void refreshCoachStatus();
+  if ((["off", "minor", "config", "rate", "credits", "busy", "model"] as const).includes(code as never)) return code as SendError;
+  if (status === 401) return "signedOut";
+  return "model";
+}
+
+/** Reads NDJSON from the coach turn: paints each `delta`, then finishes on `done` (or an `error` line). */
+async function readCoachStream(
+  res: Response,
+  assistantId: string,
+  onDelta: (text: string) => void,
+): Promise<{ reply: string; proposedActions: unknown[]; credits?: CreditState; assistantId: string }> {
+  if (!res.body) throw new AuthError("model", res.status);
+  const reader = res.body.getReader();
+  const dec = new TextDecoder();
+  let buf = "";
+  let reply = "";
+  let proposedActions: unknown[] = [];
+  let credits: CreditState | undefined;
+  let id = assistantId;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let nl: number;
+    while ((nl = buf.indexOf("\n")) >= 0) {
+      const line = buf.slice(0, nl).trim();
+      buf = buf.slice(nl + 1);
+      if (!line) continue;
+      let ev: StreamEvent;
+      try {
+        ev = JSON.parse(line) as StreamEvent;
+      } catch {
+        continue;
+      }
+      if (ev.type === "delta" && typeof ev.text === "string" && ev.text) {
+        reply += ev.text;
+        onDelta(ev.text);
+      } else if (ev.type === "done") {
+        reply = String(ev.reply ?? reply);
+        proposedActions = Array.isArray(ev.proposedActions) ? ev.proposedActions : [];
+        credits = ev.credits;
+        if (ev.assistantId) id = ev.assistantId;
+      } else if (ev.type === "error") {
+        if (ev.credits) {
+          const status = useCoachChat.getState().status;
+          if (status) useCoachChat.setState({ status: { ...status, credits: ev.credits } });
+        }
+        throw new AuthError(asSendError(ev.error), res.status || 502);
+      }
+    }
+  }
+  if (!reply && !proposedActions.length) throw new AuthError("model", 502);
+  return { reply, proposedActions, credits, assistantId: id };
+}
+
 /**
- * Sends the lifter's message and adds the coach's reply. Actions arrive pending; in approve mode they're applied here
- * at once. Answers what went wrong (the chat shows the line for it), or null.
+ * Sends the lifter's message and streams the coach's reply into the thread as it arrives. Actions arrive pending; in
+ * approve mode they're applied here at once. Answers what went wrong (the chat shows the line for it), or null.
  */
 export async function sendCoach(text: string, nav: Nav, now = Date.now()): Promise<SendError | null> {
   const message = text.trim().slice(0, 2_000);
@@ -315,40 +378,82 @@ export async function sendCoach(text: string, nav: Nav, now = Date.now()): Promi
   useCoachChat.setState({ busy: true });
   const { profile } = useApp.getState();
   const confirm = confirmMode(profile.coachConfirm);
+  let started = false;
   try {
-    const r = await api<{ reply: string; proposedActions: unknown[]; credits: CreditState; assistantId?: string }>("/api/coach-ai/", {
-      token: token(),
-      body: {
-        message,
-        userId,
-        assistantId,
-        history: historyOf(before),
-        confirm,
-        share: profile.coachShare ?? {},
-        lang: currentLang(),
-        state: appState(now),
-      },
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      noteOffline();
+      throw new AuthError("offline");
+    }
+    let res: Response;
+    try {
+      res = await fetch(apiUrl("/api/coach-ai/"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token()}` },
+        body: JSON.stringify({
+          message,
+          userId,
+          assistantId,
+          history: historyOf(before),
+          confirm,
+          share: profile.coachShare ?? {},
+          lang: currentLang(),
+          state: appState(now),
+        }),
+      });
+    } catch {
+      noteOffline();
+      throw new AuthError("offline");
+    }
+    noteOnline();
+    const type = res.headers.get("content-type") ?? "";
+    // Setup refusals (credits, minor, …) stay plain JSON; a successful turn is NDJSON.
+    if (!type.includes("ndjson")) {
+      const body = (await res.json().catch(() => ({}))) as { error?: string; credits?: CreditState; signedOut?: boolean };
+      if (body.credits) {
+        const status = useCoachChat.getState().status;
+        if (status) useCoachChat.setState({ status: { ...status, credits: body.credits } });
+      }
+      if (!res.ok) throw new AuthError(body.error ?? `HTTP ${res.status}`, res.status, res.status === 401 && body.signedOut === true);
+      throw new AuthError("model", res.status);
+    }
+    if (!res.ok) {
+      const body = (await res.json().catch(() => ({}))) as { error?: string; signedOut?: boolean };
+      throw new AuthError(body.error ?? `HTTP ${res.status}`, res.status, res.status === 401 && body.signedOut === true);
+    }
+    const r = await readCoachStream(res, assistantId, (delta) => {
+      // Paint live; persist only when the turn finishes so every token isn't a localStorage write.
+      if (!started) {
+        started = true;
+        setMessages((m) => [...m, { id: assistantId, role: "assistant", text: delta, at: Date.now() }], false);
+      } else {
+        setMessages((m) => m.map((msg) => (msg.id === assistantId ? { ...msg, text: msg.text + delta } : msg)), false);
+      }
     });
     const actions: ChatAction[] = (r.proposedActions ?? [])
       .map(cleanProposal)
       .filter((a): a is ProposedAction => !!a)
       .map((a) => ({ ...a, state: "pending" as const }));
     const id = r.assistantId || assistantId;
-    setMessages((m) => [
-      ...m,
-      { id, role: "assistant", text: String(r.reply ?? ""), at: Date.now(), ...(actions.length ? { actions } : {}) },
-    ]);
+    setMessages((m) => {
+      const has = m.some((msg) => msg.id === assistantId || msg.id === id);
+      if (!has)
+        return [...m, { id, role: "assistant", text: String(r.reply ?? ""), at: Date.now(), ...(actions.length ? { actions } : {}) }];
+      return m.map((msg) =>
+        msg.id === assistantId || msg.id === id
+          ? { ...msg, id, text: String(r.reply ?? msg.text), ...(actions.length ? { actions } : { actions: undefined }) }
+          : msg,
+      );
+    });
     const status = useCoachChat.getState().status;
     if (status && r.credits) useCoachChat.setState({ status: { ...status, credits: r.credits } });
     if (confirm === "approve") for (const a of actions) await decide(id, a.id, true, nav);
     return null;
   } catch (e) {
+    if (started) setMessages((m) => m.filter((msg) => msg.id !== assistantId)); // persist: drop the half-written bubble
     if (e instanceof AuthError) {
       if (e.message === "offline") return "offline";
       if (e.status === 401) return "signedOut";
-      const code = e.message as SendError;
-      if (code === "credits") void refreshCoachStatus();
-      return (["off", "minor", "config", "rate", "credits", "busy", "model"] as const).includes(code as never) ? code : "model";
+      return asSendError(e.message, e.status);
     }
     return "model";
   } finally {
@@ -599,7 +704,8 @@ export async function decide(messageId: string, actionId: string, yes: boolean, 
     useCoachChat.setState({
       undo: {
         label: a.why,
-        until: Date.now() + 8_000,
+        // Visible time only: CoachAiChat pauses the timer while the app is backgrounded (gym app-switch).
+        until: Date.now() + UNDO_MS,
         run: () => {
           run();
           mark("undone");
@@ -621,6 +727,41 @@ export function setCoachConfirm(v: "ask" | "approve" | "deny"): void {
 export function setCoachShare(k: keyof CoachShare, on: boolean): void {
   const p = useApp.getState().profile;
   useApp.getState().setProfile({ coachShare: { ...p.coachShare, [k]: on } });
+}
+
+/** How long Undo stays after an auto-applied change (visible time; the chat pauses it while hidden). */
+export const UNDO_MS = 15_000;
+
+/**
+ * Clears Undo when its window ends. Counts only time the document is visible, so switching apps in the gym
+ * doesn't burn the whole window before the lifter can tap Undo.
+ */
+export function armUndoClear(until: number, clear: () => void): () => void {
+  let remaining = Math.max(0, until - Date.now());
+  let deadline = Date.now() + remaining;
+  let timer: number | undefined;
+  const arm = () => {
+    if (typeof document !== "undefined" && document.hidden) return;
+    remaining = Math.max(0, deadline - Date.now());
+    if (timer) window.clearTimeout(timer);
+    timer = window.setTimeout(clear, remaining);
+  };
+  const onVis = () => {
+    if (document.hidden) {
+      if (timer) window.clearTimeout(timer);
+      timer = undefined;
+      remaining = Math.max(0, deadline - Date.now());
+    } else {
+      deadline = Date.now() + remaining;
+      arm();
+    }
+  };
+  if (typeof document !== "undefined") document.addEventListener("visibilitychange", onVis);
+  arm();
+  return () => {
+    if (timer) window.clearTimeout(timer);
+    if (typeof document !== "undefined") document.removeEventListener("visibilitychange", onVis);
+  };
 }
 
 /** The Pass's prices for the paywall (the stores' and Stripe's own prices win once they're live). */

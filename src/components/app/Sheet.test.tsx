@@ -166,4 +166,28 @@ describe("Sheet", () => {
     });
     expect(onClose).toHaveBeenCalledTimes(1);
   });
+
+  it("keeps a pinned sheet from scrolling as a whole, with room for the phone's nav bar", () => {
+    render(
+      <Sheet open onClose={() => {}} title="Liftsmith coach" pin>
+        <p>Chat</p>
+      </Sheet>,
+    );
+    const sheet = screen.getByTestId("sheet");
+    expect(sheet.className).toMatch(/overflow-hidden/);
+    expect(sheet.className).not.toMatch(/overflow-y-auto/);
+    expect(sheet.className).toMatch(/safe-area-inset-bottom/);
+    expect(sheet.className).toMatch(/flex-col/);
+  });
+
+  it("still scrolls tall sheets when they are not pinned", () => {
+    render(
+      <Sheet open onClose={() => {}} title="Notes">
+        <p>Body</p>
+      </Sheet>,
+    );
+    const sheet = screen.getByTestId("sheet");
+    expect(sheet.className).toMatch(/overflow-y-auto/);
+    expect(sheet.className).toMatch(/safe-area-inset-bottom/);
+  });
 });

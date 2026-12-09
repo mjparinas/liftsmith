@@ -101,13 +101,21 @@ export async function aiStatus(now = Date.now()): Promise<AiStatus> {
 }
 
 /** Adds one request's cost to the day, in one statement per row, so parallel requests can't lose each other's. */
-async function addSpend(micros: number, now: number) {
+async function addSpend(micros: number, now: number, model: AiModel, usage: Partial<Anthropic.Beta.BetaUsage> | undefined) {
   const day = aiDay(now);
   const add = `INSERT INTO admin_settings (key, value, updated_at) VALUES (?, ?, ?)
     ON CONFLICT (key) DO UPDATE SET value = CAST(CAST(admin_settings.value AS INTEGER) + CAST(excluded.value AS INTEGER) AS TEXT), updated_at = excluded.updated_at`;
+  // Totals for the day's cap, plus a per-model breakdown for Admin › AI (spend, calls, tokens).
+  const short = model === AI_MODEL.fast ? "haiku" : "sonnet";
   await batch([
     { sql: add, args: [`ai_spend:${day}`, String(micros), now] },
     { sql: add, args: [`ai_calls:${day}`, "1", now] },
+    { sql: add, args: [`ai_m:${short}:spend:${day}`, String(micros), now] },
+    { sql: add, args: [`ai_m:${short}:calls:${day}`, "1", now] },
+    { sql: add, args: [`ai_m:${short}:in:${day}`, String(usage?.input_tokens ?? 0), now] },
+    { sql: add, args: [`ai_m:${short}:out:${day}`, String(usage?.output_tokens ?? 0), now] },
+    { sql: add, args: [`ai_m:${short}:cache_r:${day}`, String(usage?.cache_read_input_tokens ?? 0), now] },
+    { sql: add, args: [`ai_m:${short}:cache_w:${day}`, String(usage?.cache_creation_input_tokens ?? 0), now] },
   ]);
 }
 
@@ -160,7 +168,7 @@ export async function askClaude(r: AiRequest): Promise<string> {
     if (e instanceof Anthropic.APIError) throw new AiError(`Anthropic answered ${String(e.status)}.`);
     throw e;
   }
-  await addSpend(costMicros(model, res.usage), now).catch((e: unknown) => console.error("ai spend", e));
+  await addSpend(costMicros(model, res.usage), now, model, res.usage).catch((e: unknown) => console.error("ai spend", e));
   if (res.stop_reason === "refusal") throw new AiError("Claude wouldn't answer this one.");
   if (res.stop_reason === "max_tokens") throw new AiError("The answer ran too long. Try again.");
   const text = (res.content ?? [])

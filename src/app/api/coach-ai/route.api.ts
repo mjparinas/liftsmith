@@ -2,13 +2,22 @@
 // GET  /api/coach-ai/: whether the coach is on for this account and its credits (the Settings row and the chat's
 //      footer). Signed in only. With ?history=1, one page of the account transcript (newest CHAT_PAGE; &before=<ms>
 //      for older).
-// POST /api/coach-ai/ {message, history?, confirm?, share?, lang?, state?, userId?, assistantId?}: one turn. Answers
-//      {reply, proposedActions, creditsLeft, credits, userId, assistantId}; the phone applies an action only after the
-//      lifter's confirm setting. Or {action:"state", messageId, actionId, state} to record Apply / No thanks / Undo.
+// POST /api/coach-ai/ {message, history?, confirm?, share?, lang?, state?, userId?, assistantId?}: one turn as NDJSON
+//      lines (`delta` text, then `done` with reply + proposedActions + credits, or `error`). The phone paints the
+//      reply as it arrives and applies an action only after the lifter's confirm setting. Or
+//      {action:"state", messageId, actionId, state} to record Apply / No thanks / Undo.
 // DELETE /api/coach-ai/: clears the account chat transcript (Settings › Clear chat).
 // Refusals carry a code the app explains: off, minor, config, rate, credits (with `credits`), busy, model.
-import { preflight, readJson, reply, signedIn } from "@/server/accountHttp";
-import { clearCoachChat, CoachError, coachStatus, coachTurn, loadCoachChat, parseCoachRequest, setCoachChatAction } from "@/server/coachAi";
+import { cors, preflight, readJson, reply, signedIn } from "@/server/accountHttp";
+import {
+  clearCoachChat,
+  CoachError,
+  coachStatus,
+  coachTurnNdjson,
+  loadCoachChat,
+  parseCoachRequest,
+  setCoachChatAction,
+} from "@/server/coachAi";
 import { coachAiPrices } from "@/server/coachAiPass";
 import { stripeConfig } from "@/server/stripe";
 
@@ -48,7 +57,7 @@ export async function POST(req: Request) {
   const r = parseCoachRequest(body);
   if (!r) return reply(req, 400, { error: "Write a message" });
   try {
-    return reply(req, 200, await coachTurn(s.accountId, r));
+    return await coachTurnNdjson(s.accountId, r, cors(req.headers.get("origin")));
   } catch (e) {
     if (e instanceof CoachError) return reply(req, e.status, { error: e.code, ...(e.credits ? { credits: e.credits } : {}) });
     console.error("coach ai", e);

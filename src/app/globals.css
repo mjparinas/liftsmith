@@ -620,8 +620,13 @@ div[lang="pl"], div[lang="tr"] { hyphens: auto; overflow-wrap: anywhere; }
 .safe-bottom { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
 .safe-top { padding-top: max(12px, env(safe-area-inset-top)); }
 /* Screens with the tab bar: room for the bar (its measured height, --nav-h, set by TabBar in App.tsx)
-   plus a little air, so the last card scrolls clear of it. The fallback covers the first paint. */
-.clear-nav { padding-bottom: calc(var(--nav-h, calc(4.5rem + max(12px, env(safe-area-inset-bottom)))) + 1.5rem); }
+   plus a little air, so the last card scrolls clear of it. The fallback covers the first paint.
+   --coach-chip (CoachAiBubble) clears the labeled Liftsmith coach launcher on non-Today tabs. */
+.clear-nav {
+  padding-bottom: calc(
+    var(--nav-h, calc(4.5rem + max(12px, env(safe-area-inset-bottom)))) + 1.5rem + var(--coach-chip, 0px)
+  );
+}
 /* On the desktop layout the chat dock's bar (ChatDock.tsx, 3 rem) sits at the bottom right, so the end of a page clears it. */
 [data-layout="desktop"] .clear-nav { padding-bottom: 5rem; }
 /* Toasts (Toaster.tsx): above the tab bar on screens, near the bottom over a sheet, never under the phone's bottom bar. */
@@ -669,6 +674,13 @@ div[lang="pl"], div[lang="tr"] { hyphens: auto; overflow-wrap: anywhere; }
    web (src/lib/keyboard.ts), and the tab bar steps aside while the keyboard is up. */
 .vv-pane { position: fixed; z-index: 10; inset-inline: 0; top: var(--vv-top, 0px); height: var(--vv-h, 100dvh); margin-inline: auto; display: flex; flex-direction: column; padding-top: max(12px, env(safe-area-inset-top)); padding-bottom: calc(var(--nav-h, calc(4.5rem + max(12px, env(safe-area-inset-bottom)))) + 0.5rem); }
 html[data-keyboard] .tab-bar { display: none; }
+/* Pinned coach sheet: while the IME is up, drop home-indicator padding so Send sits on the keyboard (Android gym use). */
+html[data-keyboard] [data-testid="sheet"][data-sheet-pin] {
+  padding-bottom: 0.75rem;
+}
+html[data-keyboard] [data-testid="sheet"][data-sheet-pin] [data-sheet-handle] {
+  display: none;
+}
 .status-scrim { position: fixed; inset: 0 0 auto 0; z-index: 45; height: env(safe-area-inset-top); background: color-mix(in srgb, var(--color-bg) 92%, transparent); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); pointer-events: none; }
 
 input[type="range"].slider { -webkit-appearance: none; appearance: none; height: 8px; border-radius: 999px; background: linear-gradient(90deg, var(--grad-a), var(--grad-c)) 0 / var(--fill, 50%) 100% no-repeat, var(--color-line); }

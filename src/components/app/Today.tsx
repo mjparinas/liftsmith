@@ -44,7 +44,9 @@ import { callWhy, itemWhy, itemWhyWithoutLoad, pairWhy, sharedLoadNote, whyConte
 import type { MessageKey } from "@/locales/en";
 
 import { useGame } from "./Achievements";
+import { TodayCoachAiChip } from "./CoachAiBubble";
 import { ScheduleToday } from "./CoachCalendar";
+import { CoachDiscoverTip } from "./CoachDiscover";
 import { CoachBadge } from "./CoachHome";
 import { CheckInChip, PlanExtras, SeasonalTeaser, TodayMoments } from "./Extras";
 import { loadText, repsText, setText } from "./format";
@@ -298,6 +300,8 @@ export function Today() {
       {/* The physio's rehab on a day without lifting; beside the lifting it's the Rehab row in the parts. */}
       {!active && (resting || !(preview && preview.items.length > 0)) && <RehabToday />}
       {!active && <CoachNotes limit={2} />}
+      {/* First-show tip after awards unlock: Ask opens the real coach chat (CoachDiscover.tsx). */}
+      {!active && <CoachDiscoverTip />}
       {/* Plan my week (weekPlan.ts): the offer to plan, or this week's plan with today's time and gym. */}
       {!active && <WeekPlanCard />}
     </>
@@ -327,17 +331,20 @@ export function Today() {
             {(streak.weeks > 0 || streak.freezes > 0) && <Flame weeks={streak.weeks} freezes={streak.freezes} />}
             {/* Plain text, not a button: the Awards tab is the one way to Awards (UX audit, 2026-11-13). */}
             <span
-              className="num inline-flex h-9 items-center rounded-full border border-violet/40 bg-violet/12 px-2.5 text-sm font-bold text-violet"
+              className="num inline-flex h-12 items-center rounded-full border border-violet/40 bg-violet/12 px-2.5 text-sm font-bold text-violet"
               title={t("td.lvlTitle", { title: lvl.title, into: lvl.into, span: lvl.span, next: lvl.next ?? t("td.max") })}
             >
               {t("td.lv", { n: lvl.level })}
             </span>
+            {/* Liftsmith coach lives here on Today so it never fights Start workout (CoachAiBubble.tsx). */}
+            <TodayCoachAiChip />
             <button
               type="button"
               aria-label={t("td.settings")}
               onClick={() => go("settings")}
               // The desktop sidebar has Settings (App.tsx), so the gear would be a second way there.
-              className="press grid desk:hidden h-9 w-9 place-items-center rounded-full border border-line bg-surface text-muted hover:text-ink"
+              // size-12 matches the coach chip so the header row keeps one control band.
+              className="press grid desk:hidden size-12 place-items-center rounded-full border border-line bg-surface text-muted hover:text-ink"
             >
               <Icon name="settings" size={18} />
             </button>

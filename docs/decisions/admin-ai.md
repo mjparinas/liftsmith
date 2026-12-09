@@ -24,7 +24,8 @@ Every helper only reads and suggests (one exception since 2026-11-16, the gym im
 
 - **Flags › Admin AI helpers** (`aiHelpers`, on by default) is the kill switch: off stops every AI request at once, the digest included.
 - **Flags › AI daily cap (US$)** (`aiDailyCap`, default 2) is the most the helpers spend in a Pacific day. It's a typed dollar amount, not a list (Melvin, 2026-11-19: "instead of ai daily cap being a dropdown, make it an input box. if it exceeds 50 dollars, there should be an, are you sure?"): any amount from $0.01 to $1,000 in whole cents (`amount` on the flag, checked by `allowed` on the server too), and over $50 (`confirmAbove`) the Flags tab asks "Are you sure?" with Yes, save and Cancel before it saves. Once reached, every helper says so until midnight Pacific. $4 a day for the 25 days left on the credit is the $100.
-- Spend is counted from each response's token usage at list prices into two `admin_settings` rows per day (`ai_spend:<day>` in millionths of a dollar, `ai_calls:<day>`), added in one statement each so parallel requests don't lose each other's. A check reads four rows by their keys. Each helper's line on the panel shows today's spend against the cap.
+- Spend is counted from each response's token usage at list prices into two `admin_settings` rows per day (`ai_spend:<day>` in millionths of a dollar, `ai_calls:<day>`), added in one statement each so parallel requests don't lose each other's, plus per-model counters (`ai_m:haiku|sonnet:spend|calls|in|out|cache_r|cache_w:<day>`) for Admin › AI. A check reads four rows by their keys. Each helper's line on the panel shows today's spend against the cap.
+- **Admin › AI** (Melvin, 2026-12-08: expose spend, tokens, models, credits left, by user): Running group tab (`AiSpend.tsx`, `/api/admin/ai-spend/`, `aiSpendReport.ts`) shows combined Anthropic $ today and this Pacific month, 30-day coach vs admin spend, Liftsmith coach (Haiku model, credits, tokens, pools, top accounts with credits left and a jump to Users), and admin helpers (cap, per-model $ / calls / tokens). Staff may read; nothing writes. Coach token columns on `coach_ai_usage` fill in on new turns; older rows show credits and $ only.
 - Each use is in the audit log (`ai.triage`, `ai.triagePlace`, `ai.gymFill`, `ai.gymFillSave`, `ai.gymDupes`, `ai.page`, `inbox.draft`). Only admins run helpers; support staff see the state.
 
 ## Setup
@@ -33,7 +34,7 @@ Every helper only reads and suggests (one exception since 2026-11-16, the gym im
 
 ## Code
 
-`src/server/ai.ts` (the one door: status, cap, pricing, `askClaude`), `src/server/aiHelpers.ts` (the prompts and checks), `src/server/replyDraft.ts` (Inbox), `src/app/api/admin/ai/route.api.ts`, `src/components/admin/Ai.tsx` (status, suggestion box, Ask AI's button and panel), `src/lib/adminTabs.ts`, `GymAi.tsx`, and the buttons in `Reports.tsx`, `GymPlaceReports.tsx` and `GymPlaces.tsx`. Tests: `src/server/ai.test.ts`, `src/components/admin/AskAi.test.tsx`, `AskAiTabs.test.tsx`.
+`src/server/ai.ts` (the one door: status, cap, pricing, `askClaude`), `src/server/aiHelpers.ts` (the prompts and checks), `src/server/replyDraft.ts` (Inbox), `src/app/api/admin/ai/route.api.ts`, `src/app/api/admin/ai-spend/route.api.ts`, `src/server/aiSpendReport.ts`, `src/components/admin/Ai.tsx` (status, suggestion box, Ask AI's button and panel), `src/components/admin/AiSpend.tsx`, `src/lib/adminTabs.ts`, `GymAi.tsx`, and the buttons in `Reports.tsx`, `GymPlaceReports.tsx` and `GymPlaces.tsx`. Tests: `src/server/ai.test.ts`, `src/server/aiSpendReport.test.ts`, `src/components/admin/AskAi.test.tsx`, `AskAiTabs.test.tsx`.
 
 ## Privacy
 
