@@ -11,7 +11,9 @@
 // after the lifter's confirm setting (`profile.coachConfirm`). Payments, messages to people, account changes, food
 // logging and the cycle or pregnancy are not here, and never will be.
 import type { LabFlag } from "./labs";
-import { BODY_PARTS, MUSCLES, type BodyPart, type Muscle } from "./types";
+import { BODY_PARTS, MUSCLES, type BodyPart, type CoachConfirm, type CoachShare, type Muscle } from "./types";
+
+export type { CoachConfirm, CoachShare };
 
 // ---------- Credits and caps ----------
 
@@ -86,16 +88,8 @@ export const monthOfDay = (day: string): string => day.slice(0, 7);
 
 // ---------- The confirm setting ----------
 
-export type CoachConfirm = "ask" | "approve" | "deny";
 export const CONFIRM_MODES: readonly CoachConfirm[] = ["ask", "approve", "deny"];
 export const confirmMode = (v: unknown): CoachConfirm => (v === "approve" || v === "deny" ? v : "ask");
-
-/** What the coach may read beyond training, each off until the lifter turns it on (as an assistant's consent). */
-export interface CoachShare {
-  body?: boolean;
-  recovery?: boolean;
-  injuries?: boolean;
-}
 
 // ---------- Actions ----------
 
