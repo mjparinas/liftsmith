@@ -1319,6 +1319,18 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Tu asistente también puede explicarte con más detalle una nota del entrenador o una semana de descarga, con tus propios números.",
   },
+  "liftsmith-coach": {
+    title: "Te presentamos a Coach Liftsmith",
+    intro:
+      "Coach Liftsmith es un coach al que puedes escribir dentro de la app. Conoce tu entrenamiento y puede hacer cambios en tu plan, pero solo los que tú apruebes.",
+    points: [
+      "Pregunta por qué el entrenamiento de hoy es así, qué hacer con un hombro dolorido o cómo meter una sesión en 30 minutos.",
+      "Puede planificar tu semana, guardar una rutina, anotar una lesión, empezar una descarga o empezar tu entrenamiento. Cada cambio aparece como una tarjeta que apruebas antes.",
+      "Se ciñe a ti, a tu entrenamiento, a la recuperación y a consejos de nutrición. Para todo lo demás, un no amable.",
+      "Pro incluye 20 mensajes al mes, y tu primer entrenamiento terminado desbloquea 5 gratis para probarlo.",
+    ],
+    dyk: "En Ajustes › Coach Liftsmith eliges si los cambios te preguntan antes, se aplican con Deshacer o no se hacen nunca.",
+  },
   "done-today-widget": {
     title: "Hecho por hoy en tus widgets",
     intro:

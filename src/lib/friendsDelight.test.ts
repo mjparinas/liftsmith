@@ -65,7 +65,7 @@ describe("newest chat bubble", () => {
     expect(s).toBe(NEWEST_START);
     s = stepNewest(s, true, "m3");
     expect(s.newest).toBeNull();
-    // A poll with nothing new (or Load earlier, which adds above) leaves it alone.
+    // A poll with nothing new (or Show earlier messages, which adds above) leaves it alone.
     expect(stepNewest(s, true, "m3")).toBe(s);
     s = stepNewest(s, true, "m4");
     expect(s.newest).toBe("m4");

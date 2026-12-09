@@ -730,6 +730,13 @@ export const fr: FeaturesText = {
       body: "Connectez Claude ou un autre assistant IA à votre compte et posez-lui des questions sur votre entraînement : comment a évolué votre développé couché ce mois-ci, la séance du jour et pourquoi, quels muscles manquent de séries cette semaine. Il peut seulement lire, ne modifie jamais rien, et reçoit les mêmes chiffres que l’appli. Vous choisissez s’il voit aussi la masse grasse, la récupération ou les blessures, et vous le déconnectez quand vous voulez dans Réglages › Apps connectées.",
       note: "Vous ajoutez Liftsmith dans votre assistant et l’autorisez sur le site de Liftsmith. Nécessite un compte ; pas pour les moins de 18 ans.",
     },
+    "liftsmith-coach": {
+      name: "Coach Liftsmith",
+      body: "Un coach IA dans l’appli qui connaît votre entraînement. Demandez-lui pourquoi la séance du jour est ainsi, que faire d’un genou douloureux ou comment caser une séance courte, et il peut planifier votre semaine, noter une blessure, enregistrer une routine, lancer votre séance ou changer le choix du jour. Chaque changement affiche une carte que vous confirmez d’abord, sauf si vous choisissez de les appliquer tout de suite.",
+      proPart:
+        "Sans Pro, vous avez 5 messages après votre première séance ; Pro donne 20 crédits par mois, et le Coach AI Pass en ajoute 150.",
+      note: "Nécessite un compte et une connexion ; pas pour les moins de 18 ans. Il s’en tient à l’entraînement, la santé, les conseils nutritionnels et l’exercice, et ne touche jamais aux paiements, aux messages ni à votre cycle.",
+    },
     "health-save": {
       name: "Séances enregistrées dans votre appli santé",
       body: "Chaque séance terminée est enregistrée dans Health Connect ou Apple Santé comme séance de musculation, avec les calories et le pouls.",

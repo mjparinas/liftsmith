@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.liftsmithCoach.title": "Meet Liftsmith coach",
+  "wn.c.liftsmithCoach.body":
+    "Tap the coach bubble to ask about your training: why today looks the way it does, a sore knee, a short session. It can plan your week, save a routine or start your workout, and you confirm every change. 5 free messages after your first workout; Pro gets 20 a month.",
   "wn.c.musicIdle.title": "Music controls match what's playing",
   "wn.c.musicIdle.body":
     "After a workout, Today no longer says Music playing when only the app's own chimes ran. When Sonos pauses at the end, the app also reads the speaker again so it doesn't stay stuck on playing.",
@@ -454,6 +457,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.liftsmithCoach.title": "Te presentamos a Coach Liftsmith",
+  "wn.c.liftsmithCoach.body":
+    "Toca la burbuja del coach para preguntar sobre tu entrenamiento: por qué hoy es así, una rodilla dolorida, una sesión corta. Puede planificar tu semana, guardar una rutina o empezar tu entrenamiento, y tú confirmas cada cambio. 5 mensajes gratis tras tu primer entrenamiento; Pro tiene 20 al mes.",
   "wn.c.musicIdle.title": "Los controles de música coinciden con lo que suena",
   "wn.c.musicIdle.body":
     "Después de un entrenamiento, Hoy ya no dice Suena música cuando solo sonaron los avisos de la app. Cuando Sonos se pausa al terminar, la app vuelve a leer el altavoz para no quedarse en reproduciendo.",
@@ -914,6 +920,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.liftsmithCoach.title": "Voici Coach Liftsmith",
+  "wn.c.liftsmithCoach.body":
+    "Touchez la bulle du coach pour poser vos questions sur l’entraînement : pourquoi la séance du jour est ainsi, un genou douloureux, une séance courte. Il peut planifier votre semaine, enregistrer une routine ou lancer votre séance, et vous confirmez chaque changement. 5 messages gratuits après votre première séance ; Pro en donne 20 par mois.",
   "wn.c.musicIdle.title": "Les commandes musique suivent ce qui joue",
   "wn.c.musicIdle.body":
     "Après une séance, Aujourd'hui ne dit plus Musique en cours quand seuls les sons de l'app ont joué. Quand Sonos se met en pause à la fin, l'app relit aussi l'enceinte pour ne pas rester bloquée sur lecture.",
@@ -1378,6 +1387,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.liftsmithCoach.title": "Das ist der Liftsmith-Coach",
+  "wn.c.liftsmithCoach.body":
+    "Tippe auf die Coach-Blase und frag nach deinem Training: warum heute so aussieht, wie es aussieht, ein schmerzendes Knie, eine kurze Einheit. Er kann deine Woche planen, eine Routine speichern oder dein Training starten, und du bestätigst jede Änderung. 5 kostenlose Nachrichten nach deinem ersten Training; mit Pro 20 im Monat.",
   "wn.c.musicIdle.title": "Musiksteuerung zeigt, was wirklich läuft",
   "wn.c.musicIdle.body":
     "Nach dem Training sagt Heute nicht mehr Musik läuft, wenn nur die App-Töne liefen. Pausiert Sonos am Ende, liest die App den Lautsprecher erneut, damit es nicht auf Wiedergabe hängen bleibt.",
@@ -1836,6 +1848,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.liftsmithCoach.title": "Ecco Coach Liftsmith",
+  "wn.c.liftsmithCoach.body":
+    "Tocca la bolla del coach per chiedere del tuo allenamento: perché oggi è così, un ginocchio dolorante, una sessione breve. Può pianificare la settimana, salvare una routine o avviare l’allenamento, e confermi tu ogni modifica. 5 messaggi gratuiti dopo il primo allenamento; con Pro 20 al mese.",
   "wn.c.musicIdle.title": "I controlli musica seguono ciò che suona",
   "wn.c.musicIdle.body":
     "Dopo un allenamento, Oggi non dice più Musica in riproduzione quando hanno suonato solo i segnali dell'app. Quando Sonos va in pausa alla fine, l'app rilegge anche l'altoparlante così non resta bloccata su riproduzione.",
@@ -2295,6 +2310,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.liftsmithCoach.title": "Liftsmithコーチが登場",
+  "wn.c.liftsmithCoach.body":
+    "コーチのバブルをタップして、トレーニングについて質問できます。今日の内容の理由、膝の痛み、短時間のセッションなど。今週の予定を立てたり、ルーティンを保存したり、ワークアウトを始めたりでき、変更はすべてあなたが確認します。最初のワークアウト後に無料メッセージ5件、Proなら毎月20件。",
   "wn.c.musicIdle.title": "音楽コントロールが再生状態と一致",
   "wn.c.musicIdle.body":
     "ワークアウト後、アプリ自身の効果音だけが鳴ったときに「音楽を再生中」と今日に残らなくなりました。Sonos が終了時に一時停止したあともスピーカーを読み直し、再生中のまま固まりません。",
@@ -2738,6 +2756,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.liftsmithCoach.title": "Conheça o Coach Liftsmith",
+  "wn.c.liftsmithCoach.body":
+    "Toque na bolha do coach para perguntar sobre seu treino: por que o de hoje está assim, um joelho dolorido, uma sessão curta. Ele pode planejar sua semana, salvar uma rotina ou começar seu treino, e você confirma cada mudança. 5 mensagens grátis depois do primeiro treino; o Pro tem 20 por mês.",
   "wn.c.musicIdle.title": "Os controlos de música batem certo com o que toca",
   "wn.c.musicIdle.body":
     "Depois de um treino, Hoje já não diz Música tocando quando só tocaram os sons da app. Quando o Sonos pausa no fim, a app também volta a ler a coluna para não ficar presa em a tocar.",
@@ -3191,6 +3212,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.liftsmithCoach.title": "Liftsmith 코치를 만나 보세요",
+  "wn.c.liftsmithCoach.body":
+    "코치 버블을 눌러 운동에 대해 물어보세요. 오늘 운동이 왜 이런지, 아픈 무릎, 짧은 세션까지요. 이번 주 계획을 세우고, 루틴을 저장하고, 운동을 시작할 수 있으며, 모든 변경은 직접 확인해요. 첫 운동 후 무료 메시지 5개, Pro는 매달 20개.",
   "wn.c.musicIdle.title": "음악 컨트롤이 재생 상태와 맞음",
   "wn.c.musicIdle.body":
     "운동이 끝난 뒤 앱 자체 알림음만 났을 때 오늘에 '음악 재생 중'이 남지 않습니다. Sonos가 끝날 때 일시정지하면 스피커를 다시 읽어 재생 중으로 고정되지 않습니다.",
@@ -3621,6 +3645,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.liftsmithCoach.title": "Poznaj Coacha Liftsmith",
+  "wn.c.liftsmithCoach.body":
+    "Stuknij dymek coacha i zapytaj o trening: dlaczego dziś wygląda tak, a nie inaczej, co z bolącym kolanem, jak zmieścić krótką sesję. Może zaplanować tydzień, zapisać zestaw lub zacząć trening, a każdą zmianę zatwierdzasz ty. 5 darmowych wiadomości po pierwszym treningu; Pro daje 20 miesięcznie.",
   "wn.c.musicIdle.title": "Sterowanie muzyką zgadza się z odtwarzaniem",
   "wn.c.musicIdle.body":
     "Po treningu Dzisiaj nie mówi już Muzyka gra, gdy grały tylko dźwięki aplikacji. Gdy Sonos pauzuje na końcu, aplikacja ponownie odczytuje głośnik, żeby nie utknąć na odtwarzaniu.",
@@ -4072,6 +4099,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.liftsmithCoach.title": "Liftsmith Koçu ile tanış",
+  "wn.c.liftsmithCoach.body":
+    "Antrenmanını sormak için koç balonuna dokun: bugünkü antrenman neden böyle, ağrıyan bir diz, kısa bir seans. Haftanı planlayabilir, bir rutin kaydedebilir ya da antrenmanını başlatabilir; her değişikliği sen onaylarsın. İlk antrenmanından sonra 5 ücretsiz mesaj; Pro'da ayda 20.",
   "wn.c.musicIdle.title": "Müzik kontrolleri çalanla uyumlu",
   "wn.c.musicIdle.body":
     "Antrenmandan sonra yalnızca uygulamanın kendi sesleri çaldığında Bugün artık Müzik çalıyor demiyor. Sonos sonda duraklatınca uygulama hoparlörü yeniden okuyor, böylece çalıyor diye takılı kalmıyor.",

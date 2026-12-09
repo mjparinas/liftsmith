@@ -1315,6 +1315,18 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Asystent może też dokładniej wyjaśnić notatkę trenera albo tydzień deloadu, na twoich własnych liczbach.",
   },
+  "liftsmith-coach": {
+    title: "Poznaj Coacha Liftsmith",
+    intro:
+      "Coach Liftsmith to coach, do którego piszesz w aplikacji. Zna twój trening i może zmieniać twój plan, ale tylko tak, jak zatwierdzisz.",
+    points: [
+      "Zapytaj, dlaczego dzisiejszy trening wygląda tak, a nie inaczej, co zrobić z bolącym barkiem albo jak zmieścić sesję w 30 minutach.",
+      "Może zaplanować tydzień, zapisać zestaw, zapisać kontuzję, zacząć deload lub zacząć trening. Każda zmiana pojawia się jako karta, którą najpierw zatwierdzasz.",
+      "Trzyma się ciebie, twojego treningu, regeneracji i porad żywieniowych. Na resztę grzecznie odmawia.",
+      "Pro obejmuje 20 wiadomości miesięcznie, a pierwszy ukończony trening odblokowuje 5 darmowych na próbę.",
+    ],
+    dyk: "W Ustawienia › Coach Liftsmith wybierasz, czy zmiany najpierw pytają, wchodzą od razu z opcją Cofnij, czy nigdy nie są wprowadzane.",
+  },
   "done-today-widget": {
     title: "Dziś gotowe, na Twoich widżetach",
     intro:

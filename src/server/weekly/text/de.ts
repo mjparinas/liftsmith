@@ -1322,6 +1322,18 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Dein Assistent kann dir auch eine Coach-Notiz oder eine Deload-Woche genauer erklären, mit deinen eigenen Zahlen.",
   },
+  "liftsmith-coach": {
+    title: "Das ist der Liftsmith-Coach",
+    intro:
+      "Der Liftsmith-Coach ist ein Coach, dem du in der App schreiben kannst. Er kennt dein Training und kann deinen Plan ändern, aber nur so, wie du es freigibst.",
+    points: [
+      "Frag, warum das heutige Training so aussieht, was du bei einer schmerzenden Schulter tun sollst oder wie eine Einheit in 30 Minuten passt.",
+      "Er kann deine Woche planen, eine Routine speichern, eine Verletzung eintragen, eine Deload-Woche starten oder dein Training beginnen. Jede Änderung erscheint als Karte, die du zuerst freigibst.",
+      "Er bleibt bei dir, deinem Training, der Erholung und Ernährungstipps. Alles andere bekommt ein freundliches Nein.",
+      "Pro enthält 20 Nachrichten im Monat, und dein erstes abgeschlossenes Training schaltet 5 kostenlose zum Ausprobieren frei.",
+    ],
+    dyk: "Unter Einstellungen › Liftsmith-Coach wählst du, ob Änderungen erst fragen, mit Rückgängig übernommen werden oder nie passieren.",
+  },
   "done-today-widget": {
     title: "Heute fertig, auf deinen Widgets",
     intro:

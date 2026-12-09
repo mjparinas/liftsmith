@@ -61,6 +61,7 @@ const FROM: Record<string, { feature?: Feature; back: Route }> = {
   coaching: { feature: "coaching", back: "trainer" },
   voiceAmy: { feature: "voiceAmy", back: "settings" },
   assistantLink: { feature: "assistantLink", back: "connections" },
+  liftsmithCoach: { feature: "liftsmithCoach", back: "settings" },
   settings: { back: "settings" },
   // Back from Stripe Checkout on the web (src/server/stripe.ts RETURN_URLS).
   paid: { back: "today" },

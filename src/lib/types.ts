@@ -445,6 +445,14 @@ export interface Profile {
    */
   connections?: { stravaPost?: boolean };
   /**
+   * Liftsmith coach (coachAiRules.ts, docs/decisions/liftsmith-coach.md): what happens to the actions it proposes.
+   * "ask" (missing) shows a confirm card for each, "approve" applies them at once with Undo where it can, "deny" keeps
+   * the chat to words only.
+   */
+  coachConfirm?: import("./coachAiRules").CoachConfirm;
+  /** What Liftsmith coach may read beyond training (each off unless turned on), as an AI assistant's consent. */
+  coachShare?: import("./coachAiRules").CoachShare;
+  /**
    * Count workouts from other apps (Settings › Connected apps; outside.ts): read runs, rides, sports and classes
    * from Health Connect or Apple Health into recovery and the plan. When it was turned on (ms), or missing when
    * off. The time goes into each imported workout's id, because a deleted event id is never synced again: turning

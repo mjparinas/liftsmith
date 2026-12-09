@@ -84,6 +84,7 @@ import * as lab from "./text/lab";
 import * as league from "./text/league";
 import * as lift from "./text/lift";
 import * as link from "./text/link";
+import * as lsc from "./text/lsc";
 import * as lvl from "./text/lvl";
 import * as map from "./text/map";
 import * as mom from "./text/mom";
@@ -245,6 +246,7 @@ export const fr: Partial<Record<MessageKey, Message>> = {
   ...lab.fr,
   ...league.fr,
   ...link.fr,
+  ...lsc.fr,
   ...lvl.fr,
   ...map.fr,
   ...mom.fr,

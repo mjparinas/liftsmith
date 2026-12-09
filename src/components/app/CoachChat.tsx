@@ -285,14 +285,11 @@ export function ChatThread({ id, mode = "screen" }: { id: string; mode?: ChatMod
     ro.observe(el);
     return () => ro.disconnect();
   }, [inBox]);
-  const onScroll = () => {
-    const el = box.current;
-    if (el) atEnd.current = el.scrollHeight - el.scrollTop - el.clientHeight < 48;
-  };
-
+  const loadingOlder = useRef(false);
   const older = async () => {
     const first = list?.[0];
-    if (!first) return;
+    if (!first || loadingOlder.current) return;
+    loadingOlder.current = true;
     try {
       const r = await loadMessages(id, { before: first.at });
       // Older messages go above the ones being read, so keep those where they are on screen.
@@ -304,7 +301,16 @@ export function ChatThread({ id, mode = "screen" }: { id: string; mode?: ChatMod
     } catch (e) {
       oops();
       setError(trainerError(e));
+    } finally {
+      loadingOlder.current = false;
     }
+  };
+  const onScroll = () => {
+    const el = box.current;
+    if (!el) return;
+    atEnd.current = el.scrollHeight - el.scrollTop - el.clientHeight < 48;
+    // Near the top with older messages left: load the next page (Show earlier still works for keyboard).
+    if (more && inBox && el.scrollTop < 72) void older();
   };
 
   const deliver = async (body: string, sticker?: StickerId, gif?: string) => {

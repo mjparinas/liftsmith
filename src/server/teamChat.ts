@@ -24,8 +24,8 @@ const n = (v: unknown) => Number(v ?? 0);
 const HOUR = 3_600_000;
 
 export const TEAM_CHAT = {
-  /** Messages a page holds. */
-  page: 50,
+  /** Messages a page holds (Show earlier / scroll up loads another). Full history kept. */
+  page: 30,
   /** Longest message. */
   max: 500,
   /** Messages per account per day. */
@@ -124,7 +124,7 @@ async function toMessage(
 }
 
 /**
- * A page of a team's chat, oldest first: the newest messages, those before `before` (Load earlier), or only those
+ * A page of a team's chat, oldest first: the newest messages, those before `before` (Show earlier messages), or only those
  * after `after` (asking what's new while the chat is open). Reading the newest marks it read.
  */
 export async function teamChat(accountId: string, b: Record<string, unknown>, now = Date.now()): Promise<Result> {

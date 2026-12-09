@@ -729,6 +729,13 @@ export const de: FeaturesText = {
       body: "Verbinde Claude oder einen anderen KI-Assistenten mit deinem Konto und frag ihn nach deinem Training: wie dein Bankdrücken diesen Monat lief, das heutige Training und warum, welchen Muskeln diese Woche Sätze fehlen. Er kann nur lesen, ändert nie etwas und bekommt dieselben Zahlen wie die App. Du bestimmst, ob er auch Körperfett, Erholung oder Verletzungen sieht, und trennst ihn jederzeit unter Einstellungen › Verbundene Apps.",
       note: "Du fügst Liftsmith in deinem Assistenten hinzu und erlaubst es auf der Liftsmith-Website. Braucht ein Konto; nicht für unter 18-Jährige.",
     },
+    "liftsmith-coach": {
+      name: "Liftsmith-Coach",
+      body: "Ein KI-Coach in der App, der dein Training kennt. Frag ihn, warum das heutige Training so aussieht, was du bei einem schmerzenden Knie tun sollst oder wie eine kurze Einheit hineinpasst, und er kann deine Woche planen, eine Verletzung eintragen, eine Routine speichern, dein Training starten oder die heutige Entscheidung ändern. Jede Änderung zeigt zuerst eine Karte, die du bestätigst, außer du lässt sie sofort übernehmen.",
+      proPart:
+        "Ohne Pro bekommst du nach deinem ersten Training 5 Nachrichten; Pro bringt 20 Credits im Monat, und der Coach AI Pass legt 150 drauf.",
+      note: "Braucht ein Konto und eine Verbindung; nicht für unter 18-Jährige. Er bleibt bei Training, Gesundheit, Ernährungstipps und Bewegung und kümmert sich nie um Zahlungen, Nachrichten oder deinen Zyklus.",
+    },
     "health-save": {
       name: "Trainings in deiner Gesundheits-App",
       body: "Jedes beendete Training wird als Krafttraining in Health Connect oder Apple Health gespeichert, mit Kalorien und Puls.",

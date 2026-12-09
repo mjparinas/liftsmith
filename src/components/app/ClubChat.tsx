@@ -1,7 +1,7 @@
 "use client";
 
 // A club's chat (Melvin, 2026-11-17: community gap 1; docs/decisions/friends.md "Club chat and crew sessions"). Opens
-// from the club sheet's Chat chip: the newest messages, Load earlier, a box to write in and Send, plus GIFs (2026-12-04).
+// from the club sheet's Chat chip: the newest messages, Show earlier messages, a box to write in and Send, plus GIFs (2026-12-04).
 // While it's on screen and the app is in front it asks for new messages every 15 seconds (never in the background,
 // docs/decisions/battery.md); pushes cover the rest. Each message from someone else has Report, and the writer or the
 // club's starter can delete.
@@ -41,6 +41,8 @@ export function ClubChat({ club }: { club: ClubDetail }) {
   const [ready, setReady] = useState(false);
   const last = useRef(0);
   const end = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const loadingOlder = useRef(false);
 
   useEffect(() => {
     let live = true;
@@ -91,19 +93,29 @@ export function ClubChat({ club }: { club: ClubDetail }) {
   useEffect(() => {
     end.current?.scrollIntoView?.({ block: "nearest" });
   }, [messages?.length]);
-  // Only a message that arrives after the chat opened animates in, never the first page or Load earlier.
+  // Only a message that arrives after the chat opened animates in, never the first page or Show earlier.
   const newest = useNewestBubble(messages !== null, messages?.at(-1)?.id);
 
   const earlier = async () => {
     const first = messages?.[0];
-    if (!first) return;
+    if (!first || loadingOlder.current) return;
+    loadingOlder.current = true;
     try {
       const r = await social<Page>("clubChat", { id: club.id, before: first.at });
+      const el = box.current;
+      const below = el ? el.scrollHeight - el.scrollTop : 0;
       setMessages((have) => mergeMessages(have ?? [], r.messages));
       setMore(r.more);
+      if (el) requestAnimationFrame(() => (el.scrollTop = el.scrollHeight - below));
     } catch (e) {
       setNote(socialError(e));
+    } finally {
+      loadingOlder.current = false;
     }
+  };
+  const onScroll = () => {
+    const el = box.current;
+    if (more && el && el.scrollTop < 72) void earlier();
   };
 
   const deliver = async (payload: { text?: string; gif?: string }) => {
@@ -163,10 +175,18 @@ export function ClubChat({ club }: { club: ClubDetail }) {
         <>
           {more && (
             <Button kind="quiet" className="w-full" onClick={() => void earlier()}>
-              {t("crew.earlier")}
+              {t("trn.older")}
             </Button>
           )}
-          <ol className="mt-1 space-y-2" aria-label={t("crew.chat")}>
+          <div
+            ref={box}
+            onScroll={onScroll}
+            className="mt-1 max-h-[min(50vh,24rem)] min-h-0 overflow-y-auto overscroll-contain"
+            role="region"
+            tabIndex={0}
+            aria-label={t("crew.chat")}
+          >
+          <ol className="space-y-2" aria-label={t("crew.chat")}>
             {messages.map((m) => (
               <li
                 key={m.id}
@@ -204,6 +224,7 @@ export function ClubChat({ club }: { club: ClubDetail }) {
             ))}
           </ol>
           <div ref={end} />
+          </div>
         </>
       ) : (
         <EmptyState icon="chat" title={t("crew.chatNone")} body={t("crew.chatNoneBody")} />

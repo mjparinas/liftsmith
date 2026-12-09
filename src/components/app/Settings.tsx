@@ -16,6 +16,7 @@ import { useAccount } from "@/lib/auth";
 import { entActive, useBilling } from "@/lib/billing";
 import { BRAND } from "@/lib/brand";
 import { COMMIT, versionLabel } from "@/lib/build";
+import { coachAvailable } from "@/lib/coachAi";
 import { coachingNav } from "@/lib/coachMode";
 import { communityOn } from "@/lib/community";
 import { weekOf } from "@/lib/derive";
@@ -45,6 +46,7 @@ import { useNow } from "@/lib/useNow";
 
 import { BodyStats } from "./BodyStats";
 import { CalendarSettings } from "./CalendarSettings";
+import { CoachAiSettingsPage } from "./CoachAiSettings";
 import { CycleSettings } from "./CycleSettings";
 import { DelightSettings } from "./DelightSettings";
 import { HandsFree } from "./HandsFree";
@@ -274,6 +276,7 @@ export function Settings() {
     if (anchor) document.getElementById(anchor)?.scrollIntoView?.({ block: "start" });
   }, [anchor]);
   if (arg === "labs") return <LabsPage />;
+  if (arg === "coach") return <CoachAiSettingsPage />;
   if (group) return <GroupPage group={group} />;
   return (
     <div className="pb-2">
@@ -291,6 +294,10 @@ function SettingsMain() {
   const inNav = useCoachNotes((s) => !!coachingNav(s.who.role));
   const more = useUnlocked("more");
   const staff = useAccount((s) => !!s.account?.staff);
+  const coachOn = coachAvailable(
+    profile,
+    useAccount((s) => !!s.account),
+  );
   const goal = t(`goal.${profile.goal}`);
   const program = programName(profile.planSource?.kind === "program" ? profile.planSource.id : undefined) ?? t("settings.adaptive");
   const sums: Record<Group, string> = {
@@ -311,6 +318,13 @@ function SettingsMain() {
       <div className="mt-2">
         <NavRow title={t("conn.row")} sub={t("conn.rowNote")} icon="link" onClick={() => go("connections")} />
       </div>
+      {/* Liftsmith coach (docs/decisions/liftsmith-coach.md): signed-in adults, from the start (the floating bubble waits
+          for the first workout). */}
+      {coachOn && (
+        <div className="mt-2">
+          <NavRow title={t("lsc.name")} sub={t("lsc.set.row")} icon="sparkle" onClick={() => go("settings", "coach")} />
+        </div>
+      )}
       {/* On desktop, a trainer, coach or physio has their item in the sidebar (App.tsx), so the row goes. */}
       {!(desktop && inNav) && (
         <div className="mt-2">

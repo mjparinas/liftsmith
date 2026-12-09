@@ -256,6 +256,9 @@ export const WEEKLY: WeeklyEmail[] = [
   L("checkin-replies", "free", "friends", { fresh: "2026-12-07", shot: false }),
   // New, 2026-12-07: Forged year story and New Year challenge (docs/decisions/forged.md). No screenshot until forged shots exist.
   L("forged", "free", "forged", { fresh: "2026-12-07", shot: false }),
+  // New, 2026-12-08: Liftsmith coach, the in-app AI coach with confirmed actions and monthly credits
+  // (docs/decisions/liftsmith-coach.md). No picture: the chat only exists for a signed-in adult with credits.
+  L("liftsmith-coach", "both", "today", { fresh: "2026-12-08", shot: false }),
 ];
 
 /** Pro's prices, as the emails say them (docs/decisions/money.md). */

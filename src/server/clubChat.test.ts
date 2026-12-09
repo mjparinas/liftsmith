@@ -95,9 +95,9 @@ describe("club chat", () => {
   });
 
   it("asks for only what's new after a time, and pages back with before", async () => {
-    for (let i = 0; i < 55; i++) await say("acc-a", `m${i}`, NOW + i);
+    for (let i = 0; i < 35; i++) await say("acc-a", `m${i}`, NOW + i);
     const first = (await call("acc-b", "clubChat", { id: club }, NOW + 100)).body as { messages: ClubMessage[]; more: boolean };
-    expect(first.messages).toHaveLength(50);
+    expect(first.messages).toHaveLength(30);
     expect(first.messages[0]!.body).toBe("m5");
     expect(first.more).toBe(true);
     const back = (await call("acc-b", "clubChat", { id: club, before: first.messages[0]!.at }, NOW + 100)).body as {
@@ -105,7 +105,7 @@ describe("club chat", () => {
     };
     expect(back.messages.map((m) => m.body)).toEqual(["m0", "m1", "m2", "m3", "m4"]);
     await say("acc-c", "new one", NOW + 200);
-    const next = (await call("acc-b", "clubChat", { id: club, after: NOW + 54 }, NOW + 300)).body as { messages: ClubMessage[] };
+    const next = (await call("acc-b", "clubChat", { id: club, after: NOW + 34 }, NOW + 300)).body as { messages: ClubMessage[] };
     expect(next.messages.map((m) => m.body)).toEqual(["new one"]);
   });
 

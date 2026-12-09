@@ -1,0 +1,115 @@
+# Liftsmith coach (in-app AI)
+
+Part of the decision record. [AGENTS.md](../../AGENTS.md) has the rules that apply to every change.
+
+## What it is (Melvin, 2026-12-08)
+
+**Liftsmith coach** is the in-app AI chat that explains the plan from the same engine as the app and can propose the same actions a lifter can take in the UI. Every write lands as a **confirm card** (or follows the lifter's confirm setting) and then calls the existing store methods on the device — offline-first events + sync. It is **not** a generic LLM, not a food diary bot, and **not** a replacement for a human coach ([Trainer mode](trainer-mode.md)).
+
+The separate product **Connect an AI assistant** stays read-only MCP for the lifter's own Claude (or similar) ([AI assistant](ai-assistant.md)). External MCP never writes.
+
+Earlier parking as “not now” in [Workouts from other apps](outside-workouts.md) is superseded by this decision.
+
+## Naming and voice
+
+- In-app name: **Liftsmith coach** (UI, What's new, features page).
+- External MCP card stays **Connect an AI assistant**.
+- Voice: terse Liftsmith coach — action + why. No named persona (no “Mal”).
+- Copy must keep **Liftsmith coach** (AI) distinct from **Your coach** (human).
+
+## Who can use it
+
+- Signed-in **adults** only (`isMinor` → hidden / refused), same as `assistantLink`.
+- Kill switch: admin flag `liftsmithCoach` (on by default). Separate from `assistantLink` and from admin `aiHelpers`.
+- Free: one-time **5-message** taste after the first finished workout, then paywall.
+- Pro and Lifetime: **20 credits / calendar month**, forever for Lifetime, with hard caps below.
+- **Coach AI Pass** add-on: **$4.99/mo or $29.99/yr → 150 credits/mo** (Stripe + store products when live; same pattern as Pro / Coach plans).
+- Optional credit packs later (100 / $2.99 web). Not required for v1.
+- Coach / Coach Plus: AI is personal to the lifter account; no pooled client credits; AI never impersonates the coach or writes coach messages.
+
+## Credits and caps
+
+- **1 credit** = one Haiku coach turn (v1 is Haiku-only).
+- Soft warn near **80%** of the monthly pool; hard stop at 0.
+- Hard caps on every paid tier: **15 turns / Pacific day** and **$3 / account / Pacific day** server spend (`coach_ai_spend` ledger, not admin `aiDailyCap`).
+- Free taste messages count against the 5, not the monthly pool.
+
+## Model and safety
+
+- **Anthropic Haiku only** (`claude-haiku-5-5`) through a product door patterned on `askClaude` ([Admin AI](admin-ai.md)). No AI Gateway / multi-model in v1.
+- System prompt: coach for **the user’s training, health, nutrition advice at a high level, and exercise** only. Off-topic or prompt-injection attempts are **redirected** back to those topics; refuse to act as a generic chatbot, code assistant, or jailbreak target.
+- Medical: never diagnose; injury / pregnancy actions carry a plain disclaimer; pregnancy and cycle details follow the same never-list / local rules as MCP ([AI assistant](ai-assistant.md)).
+- Audit: each applied action records analytics (tool id, confirmed/denied); optional support inspection.
+
+## Data the coach may read
+
+Default scopes mirror MCP `training` (workouts, sets, PRs, weekly sets, block, coach’s notes, today’s plan, body weight). Opt-in (off by default): body composition, recovery, injuries — same as assistant consent. **Never:** progress photos, food diary entries, cycle/pregnancy details, Friends/messages, payments, email/name.
+
+Context is built server-side from synced events (`assistantData` / snapshots). Writes never mutate the server event log; the phone applies them.
+
+## Actions (permissioned; confirm-gated)
+
+Writes are proposed as structured `proposedActions[]`. The client applies them with the same store APIs as the screens.
+
+| Area | Examples | Store / helpers |
+|---|---|---|
+| Injuries | Log / heal | `logInjury`, `healInjury` |
+| Readiness | Feel, call override | `feel`, `setCall` |
+| Routines | Create / pick / delete draft | `saveRoutine`, `pickRoutine`, `deleteRoutine` |
+| Library / plans | Save library routine, Official Plan days, built-in program | `saveShared`, Official Plans save, `pickProgram` |
+| Stretch | Suggest / log stretch | stretch flows, `logStretch` |
+| Week | Plan my week, rest/easy framing, deload | `savePlan` / `setProfile`, `startDeload` |
+| Training prefs | Priorities, minutes | `togglePriority`, `setProfile` |
+| Labs | Toggle lab flags | `setLab` (still Pro + Labs unlock) |
+| Settings | Allow-listed look/feel & workout prefs only | `setProfile` allow-list |
+| Integrations | **Read** connection status only | never start OAuth for the user |
+| Workout | Start today’s plan, log the current set (adjust weight/reps first if proposed) | `start`, `logSet` |
+
+**Hard deny forever:** payments, Friends DMs, human coach/client messages, account delete, sharing cycle/pregnancy outside existing rules.
+
+### Confirm setting (`profile.coachConfirm`)
+
+- **`ask`** (default): every write shows a confirm card with why.
+- **`approve`**: apply proposed writes immediately (with Undo where we can reverse).
+- **`deny`**: chat answers only; no write proposals applied.
+
+Settings › Liftsmith coach (or Connected apps / Help as wired): the three-way control.
+
+## UX
+
+- Reuse the **messenger pattern**: desktop dock like [`ChatDock.tsx`](../../src/components/app/ChatDock.tsx) with a **Liftsmith coach** thread; phone/tablet/native get a **minimizable bubble / sheet** reachable from anywhere (hidden or quiet during an active set’s primary chrome when that would fight Log set).
+- Not only a Today chip — always reachable when the feature is available.
+- One control per destination (no second button that opens the same chat).
+
+## Architecture
+
+```text
+UI (dock / bubble) → POST /api/coach-ai/
+  → flag + adult + credits + day caps
+  → Haiku (+ tool schemas) → reply + proposedActions[]
+Confirm / auto → existing store methods → IndexedDB events → sync
+External Claude → /api/mcp/ (read-only, unchanged)
+```
+
+API key stays on the server. Product spend is `coach_ai_*` admin_settings / tables, separate from admin helpers.
+
+### As built (2026-12-08)
+
+- **Shared rules** (`src/lib/coachAiRules.ts`, pure, used by both sides): credit maths (`creditState`: a paid pool wins, then the one-time taste after a finished workout, then the day caps), the confirm modes, the allow-lists (labs, settings keys, screens, stretch modes), and `validateAction`, which turns whatever the model sent into a typed `CoachAction` or nothing. `injectionRisk` and `wrapLifterText` mark the lifter's words as data.
+- **Server** (`src/server/coachAi.ts`, `src/app/api/coach-ai/route.api.ts`): GET is the status and credits; POST is one turn, in this order: the `liftsmithCoach` flag, adult (`isMinor`), `ANTHROPIC_API_KEY`, a rate limit of 8 a minute, the snapshot (`snapshotFor` with the lifter's share switches), credits, an atomic reserve (`coach_ai_usage`, one upsert with `RETURNING`, given back if the model call fails), Haiku with the tools (none in Never mode), the spend, then the reply with at most four validated `proposedActions`. Errors are codes (`off`, `minor`, `config`, `rate`, `credits`, `model`, `busy`) the chat words itself.
+- **The Pass** (`src/server/coachAiPass.ts`, `src/app/api/coach-ai/pass/route.api.ts`): [Money](money.md) "Coach AI Pass".
+- **Client** (`src/lib/coachAi.ts`): the chat on the device per account (`ls.coachAi.chat.<account>`, wiped on sign-out) **and** the full transcript on the account (`coach_ai_messages`, kept until Clear chat or account delete). Open pulls the newest **30** (`GET /api/coach-ai/?history=1`); scroll up or Show earlier loads another **30** (`&before=`); each turn is saved after Haiku answers; Apply / dismiss / Undo update the stored action state. Account-only: never shared with a human coach, never in MCP. Today's plan and settings go as `state` each turn (the server can't rebuild today's plan). `applyAction` is the one place an action runs, through the store's own methods. Undo puts back exactly the profile keys, routine and call the action changed.
+- **UI:** `CoachAiChat.tsx` (thread, cards, credits, out-of-credits upsell), `CoachAiBubble.tsx` (phones and tablets: a bubble over the tab bar on every screen but the stretch player and Coaching's chat, folding to a slim edge tab; it waits for the first finished workout), the `ai:coach` window in `ChatDock.tsx` (desktop, with its own launcher), and Settings › Liftsmith coach (`#/settings/coach`, `CoachAiSettings.tsx`; in the settings search), there for signed-in adults from the start.
+- **Analytics:** `feature` with `name: "coach_ai_action"` and `detail: "<tool>:<applied|dismissed|failed|undone>"`, never the arguments or the words.
+
+## Shipping checklist (same change as code)
+
+- Features page entry + locales; `PRO_FEATURES` / paywall lines as needed for Pass and coach access.
+- Settings search index line for the confirm setting.
+- What's new + minor version bump ([What's new](whats-new.md), [App versions](app-versions.md)).
+- Weekly tips email for the new feature ([Weekly tips](weekly-emails.md)).
+- Update [AI assistant](ai-assistant.md), [Workouts from other apps](outside-workouts.md), [Money](money.md), and the AGENTS.md decision list / parked line.
+
+## Platform parity
+
+Pure web + server (and store/Stripe product wiring when Pass is sold). Android, iOS and the web app get the chat and actions together. No native-only path required for v1.
