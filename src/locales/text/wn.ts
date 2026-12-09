@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.todayGreeting.title": "Good morning fits on Today",
+  "wn.c.todayGreeting.body":
+    "The greeting on Today gets its own line, so Coach, streak, level, AI and Settings no longer cut it off on a phone.",
   "wn.c.coachLauncher.title": "Coach lives by the header, not Start",
   "wn.c.coachLauncher.body":
     "On phones, Liftsmith coach is an AI chip in Today’s header and a labeled chip on other tabs — clear of Start workout — with the keyboard keeping the send box in view.",
@@ -516,6 +519,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.todayGreeting.title": "Buenos días cabe en Hoy",
+  "wn.c.todayGreeting.body":
+    "El saludo de Hoy tiene su propia línea, así que Coach, racha, nivel, IA y Ajustes ya no lo cortan en el teléfono.",
   "wn.c.coachLauncher.title": "El coach vive en la cabecera, no en Empezar",
   "wn.c.coachLauncher.body":
     "En el teléfono, Coach Liftsmith es un chip de IA en la cabecera de Hoy y un chip con nombre en otras pestañas — lejos de Empezar el entrenamiento — y el teclado mantiene a la vista el cuadro de envío.",
@@ -1039,6 +1045,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.todayGreeting.title": "Bonjour tient sur Aujourd’hui",
+  "wn.c.todayGreeting.body":
+    "Le salut d’Aujourd’hui a sa propre ligne : Coach, série, niveau, IA et Réglages ne le coupent plus sur le téléphone.",
   "wn.c.coachLauncher.title": "Le coach est dans l’en-tête, pas sur Démarrer",
   "wn.c.coachLauncher.body":
     "Sur téléphone, Coach Liftsmith est une pastille IA dans l’en-tête d’Aujourd’hui et une pastille nommée sur les autres onglets — loin de Démarrer l’entraînement — et le clavier garde la zone d’envoi visible.",
@@ -1566,6 +1575,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.todayGreeting.title": "Guten Morgen passt auf Heute",
+  "wn.c.todayGreeting.body":
+    "Die Begrüßung auf Heute hat eine eigene Zeile, damit Coach, Serie, Level, KI und Einstellungen sie auf dem Telefon nicht mehr abschneiden.",
   "wn.c.coachLauncher.title": "Coach sitzt in der Kopfzeile, nicht auf Start",
   "wn.c.coachLauncher.body":
     "Am Telefon ist der Liftsmith-Coach ein KI-Chip in der Heute-Kopfzeile und ein beschrifteter Chip auf anderen Tabs — weg von Training starten — und die Tastatur hält das Sendefeld im Blick.",
@@ -2087,6 +2099,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.todayGreeting.title": "Buongiorno sta su Oggi",
+  "wn.c.todayGreeting.body":
+    "Il saluto su Oggi ha una riga tutta sua, così Coach, serie, livello, IA e Impostazioni non lo tagliano più sul telefono.",
   "wn.c.coachLauncher.title": "Il coach sta nell’intestazione, non su Inizia",
   "wn.c.coachLauncher.body":
     "Sul telefono, Coach Liftsmith è un chip IA nell’intestazione di Oggi e un chip con nome nelle altre schede — lontano da Inizia allenamento — e la tastiera tiene in vista la casella di invio.",
@@ -2608,6 +2623,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.todayGreeting.title": "今日のあいさつが切れない",
+  "wn.c.todayGreeting.body":
+    "今日のあいさつは専用の行に置かれ、コーチ・連続・レベル・AI・設定がスマホで文字を切らなくなりました。",
   "wn.c.coachLauncher.title": "コーチは開始ボタンではなくヘッダーに",
   "wn.c.coachLauncher.body":
     "スマホでは Liftsmith コーチが「今日」のヘッダーの AI チップと、他タブの名前付きチップになり、ワークアウト開始とぶつかりません。キーボードでも送信欄が見えます。",
@@ -3111,6 +3129,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.todayGreeting.title": "Bom dia cabe em Hoje",
+  "wn.c.todayGreeting.body":
+    "A saudação em Hoje tem a sua própria linha, para Coach, sequência, nível, IA e Definições já não a cortarem no telemóvel.",
   "wn.c.coachLauncher.title": "O coach fica no cabeçalho, não no Começar",
   "wn.c.coachLauncher.body":
     "No telemóvel, o Coach Liftsmith é um chip de IA no cabeçalho de Hoje e um chip com nome noutras separadores — longe de Começar o treino — e o teclado mantém a caixa de envio à vista.",
@@ -3625,6 +3646,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.todayGreeting.title": "오늘 인사말이 잘리지 않음",
+  "wn.c.todayGreeting.body":
+    "오늘의 인사말은 전용 줄에 두고, 코치·연속·레벨·AI·설정이 휴대폰에서 더 이상 자르지 않습니다.",
   "wn.c.coachLauncher.title": "코치는 시작이 아니라 헤더에",
   "wn.c.coachLauncher.body":
     "휴대폰에서 Liftsmith 코치는 오늘 화면 헤더의 AI 칩과 다른 탭의 이름 있는 칩으로 보여요. 운동 시작 버튼과 겹치지 않고, 키보드가 올라와도 보내기 칸이 보입니다.",
@@ -4114,6 +4138,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.todayGreeting.title": "Dzień dobry mieści się na Dziś",
+  "wn.c.todayGreeting.body":
+    "Powitanie na Dziś ma własną linię, więc Coach, seria, poziom, AI i Ustawienia nie ucinają go już na telefonie.",
   "wn.c.coachLauncher.title": "Coach jest w nagłówku, nie przy Start",
   "wn.c.coachLauncher.body":
     "Na telefonie Coach Liftsmith to chip AI w nagłówku Dziś i podpisany chip na innych kartach — z dala od Start treningu — a klawiatura trzyma pole wysyłania w widoku.",
@@ -4626,6 +4653,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.todayGreeting.title": "Günaydın Bugün’e sığıyor",
+  "wn.c.todayGreeting.body":
+    "Bugün’deki selamlama kendi satırında; Koç, seri, seviye, YZ ve Ayarlar telefonda artık kesmiyor.",
   "wn.c.coachLauncher.title": "Koç Başlat’ta değil, üst çubukta",
   "wn.c.coachLauncher.body":
     "Telefonda Liftsmith koçu, Bugün üst çubuğundaki bir YZ çipi ve diğer sekmelerde adlı bir çip — Antrenmanı başlat’tan uzak — ve klavye gönder kutusunu görünür tutuyor.",
