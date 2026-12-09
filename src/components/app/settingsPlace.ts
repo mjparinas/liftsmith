@@ -27,6 +27,7 @@ export const PLACE_TITLE: Record<Place, MessageKey> = {
   injuries: "settings.g.training",
   feedback: "settings.g.help",
   community: "settings.g.help",
+  help: "settings.g.help",
   pro: "settings.title",
 };
 
@@ -55,6 +56,8 @@ export function openPlace(place: Place) {
     case "feedback":
     case "community":
       return go(place);
+    case "help":
+      return go("settings");
   }
 }
 

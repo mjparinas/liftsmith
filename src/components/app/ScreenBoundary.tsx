@@ -4,6 +4,7 @@ import { Component, type ReactNode } from "react";
 
 import { recordError } from "@/lib/diag";
 import { t } from "@/lib/i18n";
+import { noteRatingCool } from "@/lib/rateApp";
 
 import { Button, EmptyState } from "./ui";
 
@@ -23,7 +24,12 @@ export class ScreenBoundary extends Component<{ children: ReactNode }, { broke: 
   componentDidCatch(error: unknown) {
     const detail = error instanceof Error ? `${error.name}: ${error.message}\n${error.stack ?? ""}` : String(error);
     recordError(`Screen: ${detail}`);
-    this.setState((s) => ({ broke: false, failed: s.failed + 1, detail }));
+    this.setState((s) => {
+      const failed = s.failed + 1;
+      // Cool off store-rating asks once the crash screen is shown (rateApp.ts).
+      if (failed >= 2) noteRatingCool("crash");
+      return { broke: false, failed, detail };
+    });
   }
 
   render() {

@@ -1443,4 +1443,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Lean mode only cuts motion and confetti — these lines still show.",
   },
+  "dyk-rate": {
+    title: "Did you know? Rate Liftsmith when you're ready",
+    intro: "Store ratings help other lifters find the app. We ask at happy moments — and you can open the listing yourself.",
+    points: [
+      "After a PR, weekly goal, season tier, workout milestone or 30-day challenge mark, the phone apps may show the store's own rating prompt.",
+      "We never ask mid-set, and we wait after a discarded workout, feedback, a closed Pro screen or a trial that just ended.",
+      "Settings › Help › Rate Liftsmith opens the store listing whenever you want to leave a rating.",
+      "We never ask for a good rating or reward a review.",
+    ],
+    dyk: "Apple and Google decide whether the in-app prompt appears; Rate Liftsmith always opens the listing.",
+  },
 };

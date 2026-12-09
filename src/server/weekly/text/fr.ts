@@ -1437,4 +1437,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Le mode Léger ne coupe que le mouvement et les confettis : ces lignes restent.",
   },
+  "dyk-rate": {
+    title: "Le saviez-vous ? Notez Liftsmith quand vous voulez",
+    intro: "Les avis aident d’autres sportifs à trouver l’app. Nous demandons aux bons moments — et vous pouvez ouvrir la fiche vous-même.",
+    points: [
+      "Après un record, l’objectif de la semaine, un palier de saison, un jalon d’entraînements ou une étape du défi 30 jours, les apps téléphone peuvent afficher l’invite du store.",
+      "Jamais en plein set, et nous attendons après un entraînement abandonné, un avis envoyé, un écran Pro fermé ou un essai terminé.",
+      "Réglages › Aide › Noter Liftsmith ouvre la fiche du store quand vous voulez laisser un avis.",
+      "Nous ne demandons jamais une bonne note et ne récompensons pas un avis.",
+    ],
+    dyk: "Apple et Google décident si l’invite apparaît ; Noter Liftsmith ouvre toujours la fiche.",
+  },
 };

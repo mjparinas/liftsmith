@@ -18,6 +18,7 @@ import { cardioItem, extraOffer, rehabItems, type ExtraOffer } from "../partExtr
 import { pickWeights } from "../pickWeights";
 import { bodyMode } from "../pregnancy";
 import { target } from "../progression";
+import { noteRatingCool } from "../rateApp";
 import { moveItem } from "../reorder";
 import { doLater, fitToTime } from "../replan";
 import { creditGiver } from "../routineGift";
@@ -1199,6 +1200,8 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
       // (effort has no sessionId). Stats, PRs, XP, crates and streaks are derived again from what's left.
       const ids = workoutEventIds(get().events, a.sessionId);
       track("workout_discard", { sets: get().events.filter((e) => e.type === "set" && e.sessionId === a.sessionId).length });
+      // Cool off store-rating asks after a discarded workout (rateApp.ts).
+      noteRatingCool("discard");
       const gone = new Set(ids);
       const events = get().events.filter((e) => !gone.has(e.id));
       set({ events, stats: derive(events, Date.now()), active: null, undoable: null });

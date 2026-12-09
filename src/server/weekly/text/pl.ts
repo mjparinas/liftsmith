@@ -1425,4 +1425,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Tryb Uproszczony ucina tylko ruch i konfetti — te linie nadal widać.",
   },
+  "dyk-rate": {
+    title: "Czy wiesz? Oceń Liftsmith, kiedy chcesz",
+    intro: "Oceny w sklepie pomagają innym lifterom znaleźć aplikację. Prosimy w dobrych chwilach — a listę możesz otworzyć sam.",
+    points: [
+      "Po rekordzie, celu tygodnia, poziomie sezonu, kamieniu milowym treningów lub dniu wyzwania 30-dniowego aplikacje na telefon mogą pokazać monit sklepu.",
+      "Nigdy w środku serii, a po odrzuconym treningu, feedbacku, zamkniętym ekranie Pro lub zakończonym okresie próbnym czekamy.",
+      "Ustawienia › Pomoc › Oceń Liftsmith otwiera stronę w sklepie, gdy chcesz zostawić ocenę.",
+      "Nigdy nie prosimy o dobrą ocenę i nie nagradzamy recenzji.",
+    ],
+    dyk: "Apple i Google decydują, czy monit się pojawi; Oceń Liftsmith zawsze otwiera stronę.",
+  },
 };

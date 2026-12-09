@@ -51,6 +51,15 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.71.0",
+    day: "2026-12-22",
+    headline: "Rate Liftsmith from Help, and store rating asks wait for happier milestones",
+    changes: [
+      { id: "rateMoments", kind: "better", icon: "star", gate: "native", route: "settings" },
+      { id: "rateSettings", kind: "new", icon: "star", route: "settings" },
+    ],
+  },
+  {
     version: "0.70.0",
     day: "2026-12-21",
     headline: "Liftsmith coach: an AI coach in the app that knows your training and suggests changes you confirm",

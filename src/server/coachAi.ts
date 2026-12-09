@@ -233,7 +233,14 @@ export interface StoredChatMessage {
 
 const ACTION_STATES = new Set(["pending", "applied", "dismissed", "failed", "undone"]);
 
-function rowToMessage(r: { id: string; role: string; text: string; at: number; actions: string | null; system: number }): StoredChatMessage | null {
+function rowToMessage(r: {
+  id: string;
+  role: string;
+  text: string;
+  at: number;
+  actions: string | null;
+  system: number;
+}): StoredChatMessage | null {
   if (r.role !== "user" && r.role !== "assistant") return null;
   let actions: unknown;
   if (r.actions) {
@@ -257,10 +264,7 @@ function rowToMessage(r: { id: string; role: string; text: string; at: number; a
  * One page of the account transcript (oldest first): the newest CHAT_PAGE, or those before `before`
  * (scroll up / Show earlier). `more` is true when older messages still exist.
  */
-export async function loadCoachChat(
-  accountId: string,
-  before?: number,
-): Promise<{ messages: StoredChatMessage[]; more: boolean }> {
+export async function loadCoachChat(accountId: string, before?: number): Promise<{ messages: StoredChatMessage[]; more: boolean }> {
   const older = typeof before === "number" && Number.isFinite(before) && before > 0;
   const rows = await query<{ id: string; role: string; text: string; at: number; actions: string | null; system: number }>(
     older
@@ -303,17 +307,12 @@ export async function clearCoachChat(accountId: string): Promise<void> {
 }
 
 /** Updates one proposed action's state after the lifter applies, dismisses or undoes it. */
-export async function setCoachChatAction(
-  accountId: string,
-  messageId: string,
-  actionId: string,
-  state: string,
-): Promise<boolean> {
+export async function setCoachChatAction(accountId: string, messageId: string, actionId: string, state: string): Promise<boolean> {
   if (!ACTION_STATES.has(state)) return false;
-  const [row] = await query<{ actions: string | null }>(
-    "SELECT actions FROM coach_ai_messages WHERE id = ? AND account_id = ?",
-    [messageId, accountId],
-  );
+  const [row] = await query<{ actions: string | null }>("SELECT actions FROM coach_ai_messages WHERE id = ? AND account_id = ?", [
+    messageId,
+    accountId,
+  ]);
   if (!row?.actions) return false;
   let list: unknown;
   try {
@@ -331,16 +330,12 @@ export async function setCoachChatAction(
     return { ...o, state };
   });
   if (!changed) return false;
-  await run("UPDATE coach_ai_messages SET actions = ? WHERE id = ? AND account_id = ?", [
-    JSON.stringify(next),
-    messageId,
-    accountId,
-  ]);
+  await run("UPDATE coach_ai_messages SET actions = ? WHERE id = ? AND account_id = ?", [JSON.stringify(next), messageId, accountId]);
   return true;
 }
 
 /** Rows to drop when an account is deleted or reset. */
-export function coachAiDeletes(accountId: string): { sql: string; args: unknown[] }[] {
+export function coachAiDeletes(accountId: string): { sql: string; args: string[] }[] {
   return [
     { sql: "DELETE FROM coach_ai_messages WHERE account_id = ?", args: [accountId] },
     { sql: "DELETE FROM coach_ai_usage WHERE account_id = ?", args: [accountId] },

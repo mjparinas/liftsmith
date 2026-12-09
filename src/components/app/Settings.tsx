@@ -29,6 +29,7 @@ import { installInfo, type InstallInfo } from "@/lib/installInfo";
 import { feel, isNative } from "@/lib/juice";
 import { labOn, LABS, setLab, type LabFlag } from "@/lib/labs";
 import { useDesktop } from "@/lib/layout";
+import { canRateInSettings, openStoreListing } from "@/lib/rateApp";
 import { BANDS } from "@/lib/recovery";
 import { deleteEmail } from "@/lib/reminders";
 import { screenshotsSupported } from "@/lib/screenshots";
@@ -354,6 +355,10 @@ function SettingsMain() {
         <div className="space-y-3">
           {communityOn() && <NavRow title={t("cmty.title")} sub={t("cmty.rowSub")} icon="lightbulb" onClick={() => go("community")} />}
           <NavRow title={t("settings.feedback")} onClick={() => go("feedback")} />
+          {/* User-initiated store listing (rateApp.ts); never the system prompt, and only when we have a URL. */}
+          {canRateInSettings() && (
+            <NavRow title={t("settings.rate")} sub={t("settings.rateSub")} icon="star" onClick={() => void openStoreListing()} />
+          )}
           {/* Staff only (adminLink.ts): the admin panel in an in-app browser tab, which asks for its own sign-in. */}
           {staff && <NavRow title={t("settings.admin")} sub={t("settings.adminSub")} icon="server" onClick={() => void openAdmin()} />}
           {/* The version and What's new (WhatsNew.tsx, docs/decisions/whats-new.md). */}
