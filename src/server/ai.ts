@@ -101,12 +101,7 @@ export async function aiStatus(now = Date.now()): Promise<AiStatus> {
 }
 
 /** Adds one request's cost to the day, in one statement per row, so parallel requests can't lose each other's. */
-async function addSpend(
-  micros: number,
-  now: number,
-  model: AiModel,
-  usage: Partial<Anthropic.Beta.BetaUsage> | undefined,
-) {
+async function addSpend(micros: number, now: number, model: AiModel, usage: Partial<Anthropic.Beta.BetaUsage> | undefined) {
   const day = aiDay(now);
   const add = `INSERT INTO admin_settings (key, value, updated_at) VALUES (?, ?, ?)
     ON CONFLICT (key) DO UPDATE SET value = CAST(CAST(admin_settings.value AS INTEGER) + CAST(excluded.value AS INTEGER) AS TEXT), updated_at = excluded.updated_at`;

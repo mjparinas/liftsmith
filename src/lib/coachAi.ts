@@ -10,7 +10,6 @@ import { create } from "zustand";
 import { track } from "./analytics";
 import { planSnapshot } from "./assistant";
 import { api, apiUrl, AuthError, readAccount } from "./auth";
-import { noteOffline, noteOnline } from "./net";
 import {
   cleanProposal,
   COACH_AI,
@@ -27,6 +26,7 @@ import { flag } from "./flags";
 import { currentLang } from "./i18n";
 import { activeInjuries } from "./injury";
 import { labOn, setLab } from "./labs";
+import { noteOffline, noteOnline } from "./net";
 import { canOpenPlan, OFFICIAL_BY_ID } from "./officialPlans";
 import { pickProgram, PROGRAM_BY_ID, type ProgramId } from "./programs";
 import { dayKey } from "./random";
@@ -436,7 +436,8 @@ export async function sendCoach(text: string, nav: Nav, now = Date.now()): Promi
     const id = r.assistantId || assistantId;
     setMessages((m) => {
       const has = m.some((msg) => msg.id === assistantId || msg.id === id);
-      if (!has) return [...m, { id, role: "assistant", text: String(r.reply ?? ""), at: Date.now(), ...(actions.length ? { actions } : {}) }];
+      if (!has)
+        return [...m, { id, role: "assistant", text: String(r.reply ?? ""), at: Date.now(), ...(actions.length ? { actions } : {}) }];
       return m.map((msg) =>
         msg.id === assistantId || msg.id === id
           ? { ...msg, id, text: String(r.reply ?? msg.text), ...(actions.length ? { actions } : { actions: undefined }) }

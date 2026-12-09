@@ -9,7 +9,15 @@
 // DELETE /api/coach-ai/: clears the account chat transcript (Settings › Clear chat).
 // Refusals carry a code the app explains: off, minor, config, rate, credits (with `credits`), busy, model.
 import { cors, preflight, readJson, reply, signedIn } from "@/server/accountHttp";
-import { clearCoachChat, CoachError, coachStatus, coachTurnNdjson, loadCoachChat, parseCoachRequest, setCoachChatAction } from "@/server/coachAi";
+import {
+  clearCoachChat,
+  CoachError,
+  coachStatus,
+  coachTurnNdjson,
+  loadCoachChat,
+  parseCoachRequest,
+  setCoachChatAction,
+} from "@/server/coachAi";
 import { coachAiPrices } from "@/server/coachAiPass";
 import { stripeConfig } from "@/server/stripe";
 

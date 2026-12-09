@@ -9,7 +9,7 @@ import { markCoachTipSeen, showCoachTip } from "@/lib/coachTip";
 import { t } from "@/lib/i18n";
 import { haptic, sound } from "@/lib/juice";
 
-import { useCoachOn, openCoach } from "./CoachAiBubble";
+import { openCoach, useCoachOn } from "./CoachAiBubble";
 import { Icon } from "./icons";
 import { Mascot } from "./Mascot";
 import { Button } from "./ui";
@@ -30,22 +30,18 @@ function dismiss() {
 export function CoachDiscoverTip() {
   const on = useCoachOn();
   const messages = useCoachChat((s) => s.messages);
-  const [show, setShow] = useState(false);
+  // Local dismiss so Got it / Ask now hide the card without setState inside an effect.
+  const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
     loadChat();
-    const hasMessages = useCoachChat.getState().messages.length > 0;
-    if (hasMessages) markCoachTipSeen();
-    setShow(showCoachTip({ coachOn: on, hasMessages }));
-  }, [on]);
+  }, []);
 
   useEffect(() => {
-    if (messages.length > 0) {
-      markCoachTipSeen();
-      setShow(false);
-    }
+    if (messages.length > 0) markCoachTipSeen();
   }, [messages.length]);
 
+  const show = !dismissed && showCoachTip({ coachOn: on, hasMessages: messages.length > 0 });
   if (!show) return null;
   return (
     <div
@@ -60,7 +56,7 @@ export function CoachDiscoverTip() {
         className="min-h-12 shrink-0"
         onClick={() => {
           askCoach();
-          setShow(false);
+          setDismissed(true);
         }}
       >
         {t("lsc.tip.ask")}
@@ -70,7 +66,7 @@ export function CoachDiscoverTip() {
         className="min-h-12 shrink-0"
         onClick={() => {
           dismiss();
-          setShow(false);
+          setDismissed(true);
         }}
       >
         {t("lsc.tip.gotIt")}
@@ -100,4 +96,3 @@ export function CoachUnlockCard({ awardsJustOpened }: { awardsJustOpened: boolea
     </div>
   );
 }
-

@@ -44,8 +44,8 @@ import { callWhy, itemWhy, itemWhyWithoutLoad, pairWhy, sharedLoadNote, whyConte
 import type { MessageKey } from "@/locales/en";
 
 import { useGame } from "./Achievements";
-import { ScheduleToday } from "./CoachCalendar";
 import { TodayCoachAiChip } from "./CoachAiBubble";
+import { ScheduleToday } from "./CoachCalendar";
 import { CoachDiscoverTip } from "./CoachDiscover";
 import { CoachBadge } from "./CoachHome";
 import { CheckInChip, PlanExtras, SeasonalTeaser, TodayMoments } from "./Extras";

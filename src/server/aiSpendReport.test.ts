@@ -22,12 +22,7 @@ beforeEach(async () => {
   await resetDb();
   pro.on.clear();
   vi.stubEnv("ANTHROPIC_API_KEY", "sk-test");
-  await run("INSERT INTO accounts (id, email, created_at, last_seen) VALUES (?, ?, ?, ?)", [
-    "acct-pro-1",
-    "pro@example.com",
-    NOW,
-    NOW,
-  ]);
+  await run("INSERT INTO accounts (id, email, created_at, last_seen) VALUES (?, ?, ?, ?)", ["acct-pro-1", "pro@example.com", NOW, NOW]);
   pro.on.add("acct-pro-1");
 });
 afterEach(() => vi.unstubAllEnvs());
