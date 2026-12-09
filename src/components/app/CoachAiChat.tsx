@@ -146,7 +146,9 @@ export function CoachAiChat({ mode, onNavigate }: { mode: "sheet" | "dock"; onNa
 
   const line = creditsLine(status);
   const blocked = !signedIn || !!line?.blocked;
-  const height = mode === "dock" ? "h-full" : "h-[min(70vh,36rem)]";
+  // Sheet mode fills the pinned sheet (CoachAiBubble): only the message list scrolls, so the composer stays above
+  // the phone's nav bar. Dock mode keeps a fixed window height from ChatDock.
+  const height = mode === "dock" ? "h-full" : "min-h-0 flex-1";
 
   return (
     <div className={`flex ${height} flex-col`} data-testid="coach-ai-chat">
@@ -203,7 +205,7 @@ export function CoachAiChat({ mode, onNavigate }: { mode: "sheet" | "dock"; onNa
           </button>
         </div>
       )}
-      <div className="border-t border-line/70 px-3 pb-3 pt-2">
+      <div className="shrink-0 border-t border-line/70 px-3 pb-3 pt-2">
         {!signedIn ? (
           <p className="py-2 text-sm text-muted">{t("lsc.set.signIn")}</p>
         ) : line?.blocked && status ? (

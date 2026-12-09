@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.coachSheetSafe.title": "Coach chat clears the nav bar",
+  "wn.c.coachSheetSafe.body":
+    "On phones, Liftsmith coach’s sheet no longer scrolls as a whole or sits under Android’s buttons — the messages scroll inside, and the send box stays above the system bar.",
   "wn.c.rateMoments.title": "Asked to rate after a win",
   "wn.c.rateMoments.body":
     "On the phone apps, the store's rating prompt can appear after a PR, weekly goal, season tier, workout milestone or 30-day challenge mark — never mid-set, and not right after a discarded workout, feedback, a closed paywall or a lapsed trial.",
@@ -495,6 +498,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.coachSheetSafe.title": "El chat del coach deja libre la barra",
+  "wn.c.coachSheetSafe.body":
+    "En el teléfono, la hoja de Coach Liftsmith ya no se desplaza entera ni queda bajo los botones de Android: los mensajes se desplazan dentro y el cuadro de envío queda por encima de la barra del sistema.",
   "wn.c.rateMoments.title": "Pedimos valoración tras un logro",
   "wn.c.rateMoments.body":
     "En las apps del teléfono, el aviso de valoración de la tienda puede aparecer tras un récord, el objetivo semanal, un nivel de temporada, un hito de entrenamientos o un día clave del reto de 30 días — nunca a mitad de serie, ni justo después de descartar un entrenamiento, enviar comentarios, cerrar Pro o acabar una prueba.",
@@ -997,6 +1003,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.coachSheetSafe.title": "Le chat coach laisse la barre libre",
+  "wn.c.coachSheetSafe.body":
+    "Sur téléphone, la fiche Coach Liftsmith ne défile plus d’un bloc et ne passe plus sous les boutons Android : seuls les messages défilent, et la zone d’envoi reste au-dessus de la barre système.",
   "wn.c.rateMoments.title": "Demande d’avis après une réussite",
   "wn.c.rateMoments.body":
     "Sur les apps téléphone, l’invite d’avis du store peut apparaître après un record, l’objectif de la semaine, un palier de saison, un jalon d’entraînements ou une étape du défi 30 jours — jamais en plein set, ni juste après un entraînement abandonné, un avis envoyé, un paywall fermé ou un essai terminé.",
@@ -1503,6 +1512,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.coachSheetSafe.title": "Coach-Chat bleibt über der Leiste",
+  "wn.c.coachSheetSafe.body":
+    "Auf dem Telefon scrollt das Liftsmith-Coach-Sheet nicht mehr als Ganzes und liegt nicht unter den Android-Tasten — nur die Nachrichten scrollen, und das Sendefeld bleibt über der Systemleiste.",
   "wn.c.rateMoments.title": "Bewertung nach einem Erfolg",
   "wn.c.rateMoments.body":
     "In den Telefon-Apps kann die Store-Bewertung nach einer Bestleistung, dem Wochenziel, einer Saisonstufe, einem Trainingsmeilenstein oder einem 30-Tage-Challenge-Tag erscheinen — nie mitten im Satz und nicht direkt nach einem verworfenen Training, Feedback, geschlossenem Paywall oder abgelaufenem Trial.",
@@ -2003,6 +2015,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.coachSheetSafe.title": "La chat coach lascia libera la barra",
+  "wn.c.coachSheetSafe.body":
+    "Sul telefono, il foglio di Coach Liftsmith non scorre più intero e non resta sotto i pulsanti Android: scorrono solo i messaggi e il box di invio resta sopra la barra di sistema.",
   "wn.c.rateMoments.title": "Chiediamo una valutazione dopo un risultato",
   "wn.c.rateMoments.body":
     "Nelle app telefono, la richiesta di valutazione dello store può comparire dopo un record, l’obiettivo settimanale, un livello di stagione, un traguardo di allenamenti o un giorno chiave della sfida 30 giorni — mai a metà serie, né subito dopo un allenamento scartato, un feedback, un paywall chiuso o una prova scaduta.",
@@ -2503,6 +2518,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.coachSheetSafe.title": "コーチチャットがナビの下に隠れない",
+  "wn.c.coachSheetSafe.body":
+    "スマホで Liftsmith コーチのシート全体がスクロールしたり、Android のボタンに隠れたりしなくなりました。メッセージだけが動き、送信欄はシステムバーの上に残ります。",
   "wn.c.rateMoments.title": "達成のあとに評価を尋ねます",
   "wn.c.rateMoments.body":
     "スマホアプリでは、自己ベスト、週間目標、シーズンの段位、ワークアウトの区切り、30日チャレンジの節目のあとにストアの評価ダイアログが出ることがあります。セットの途中や、破棄したワークアウト・フィードバック・閉じた有料画面・終了したトライアルの直後には出しません。",
@@ -2985,6 +3003,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.coachSheetSafe.title": "O chat do coach deixa a barra livre",
+  "wn.c.coachSheetSafe.body":
+    "No telemóvel, a folha do Coach Liftsmith já não desliza toda nem fica sob os botões do Android — só as mensagens deslizam, e a caixa de envio fica acima da barra do sistema.",
   "wn.c.rateMoments.title": "Pedimos avaliação depois de uma conquista",
   "wn.c.rateMoments.body":
     "Nos apps do telemóvel, o pedido de avaliação da loja pode aparecer depois de um recorde, da meta semanal, de um nível de temporada, de um marco de treinos ou de um dia-chave do desafio de 30 dias — nunca a meio de uma série, nem logo após descartar um treino, enviar feedback, fechar o ecrã Pro ou acabar um teste.",
@@ -3478,6 +3499,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.coachSheetSafe.title": "코치 채팅이 내비 바에 가리지 않아요",
+  "wn.c.coachSheetSafe.body":
+    "휴대폰에서 Liftsmith 코치 시트가 통째로 스크롤되거나 안드로이드 버튼 아래로 들어가지 않습니다. 메시지만 스크롤되고 입력창은 시스템 바 위에 남습니다.",
   "wn.c.rateMoments.title": "좋은 순간 뒤에 평가를 물어봐요",
   "wn.c.rateMoments.body":
     "폰 앱에서는 개인 최고, 주간 목표, 시즌 티어, 운동 횟수 이정표, 30일 챌린지 기념일 뒤에 스토어 평가 창이 뜰 수 있어요. 세트 도중이나, 운동을 버리거나 피드백을 보내거나 유료 화면을 닫거나 체험이 끝난 직후에는 묻지 않아요.",
@@ -3946,6 +3970,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.coachSheetSafe.title": "Czat coacha omija pasek nawigacji",
+  "wn.c.coachSheetSafe.body":
+    "Na telefonie arkusz Coach Liftsmith nie przewija się już w całości i nie chowa się pod przyciskami Androida — przewijają się tylko wiadomości, a pole wysyłania zostaje nad paskiem systemowym.",
   "wn.c.rateMoments.title": "Prośba o ocenę po sukcesie",
   "wn.c.rateMoments.body":
     "W aplikacjach na telefon monit sklepu może pojawić się po rekordzie, celu tygodnia, poziomie sezonu, kamieniu milowym treningów lub dniu wyzwania 30-dniowego — nigdy w środku serii ani tuż po odrzuconym treningu, feedbacku, zamkniętym paywallu czy zakończonym okresie próbnym.",
@@ -4437,6 +4464,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.coachSheetSafe.title": "Koç sohbeti gezinme çubuğunun üstünde",
+  "wn.c.coachSheetSafe.body":
+    "Telefonda Liftsmith koç sayfası artık bütün olarak kaydırılmıyor ve Android düğmelerinin altında kalmıyor — yalnızca iletiler kayıyor, gönder kutusu sistem çubuğunun üstünde duruyor.",
   "wn.c.rateMoments.title": "Bir başarıdan sonra puan isteriz",
   "wn.c.rateMoments.body":
     "Telefon uygulamalarında mağazanın puan penceresi bir rekor, haftalık hedef, sezon seviyesi, antrenman kilometre taşı veya 30 günlük meydan okuma gününden sonra çıkabilir — set sırasında asla; iptal edilen antrenman, geri bildirim, kapatılan Pro ekranı veya biten denemenin hemen ardından da değil.",
