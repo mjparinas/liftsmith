@@ -1735,9 +1735,16 @@ const SCHEMA = [
     period TEXT NOT NULL,
     count INTEGER NOT NULL DEFAULT 0,
     micros INTEGER NOT NULL DEFAULT 0,
+    input_tokens INTEGER NOT NULL DEFAULT 0,
+    output_tokens INTEGER NOT NULL DEFAULT 0,
+    cache_read INTEGER NOT NULL DEFAULT 0,
+    cache_write INTEGER NOT NULL DEFAULT 0,
     updated_at INTEGER NOT NULL,
     PRIMARY KEY (account_id, period)
   )`,
+  // Admin › AI: day rows are read by period prefix (aiSpendReport.ts). The primary key is (account_id, period), so a
+  // period-only scan still needs this; only staff hit it.
+  "CREATE INDEX IF NOT EXISTS coach_ai_usage_period ON coach_ai_usage (period)",
   // The Coach AI Pass bought on the web (coachAiPass.ts): one row per Stripe subscription, kept apart from
   // stripe_subscriptions so a Pass never counts as Pro.
   `CREATE TABLE IF NOT EXISTS coach_ai_passes (
@@ -1944,6 +1951,11 @@ const COLUMNS: [table: string, column: string, def: string][] = [
   ["coach_program_assigns", "tweaks", "TEXT NOT NULL DEFAULT ''"],
   ["coach_program_assigns", "own_weekdays", "INTEGER NOT NULL DEFAULT 0"],
   ["coach_program_assigns", "updated_at", "INTEGER NOT NULL DEFAULT 0"],
+  // Liftsmith coach token counts per period (Admin › AI; coachAi.ts). Older day rows stay at 0 until new turns.
+  ["coach_ai_usage", "input_tokens", "INTEGER NOT NULL DEFAULT 0"],
+  ["coach_ai_usage", "output_tokens", "INTEGER NOT NULL DEFAULT 0"],
+  ["coach_ai_usage", "cache_read", "INTEGER NOT NULL DEFAULT 0"],
+  ["coach_ai_usage", "cache_write", "INTEGER NOT NULL DEFAULT 0"],
 ];
 
 /**
