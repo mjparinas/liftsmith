@@ -22,9 +22,18 @@ function textHit(p: OfficialPlan, q: string): number {
   return hits ? (hits / parts.length) * 25 : -80;
 }
 
+/** Soft score from global save/open counts (log so a few thousand saves don't swamp editorial popularity). */
+export function usageBoost(usage: { saves: number; opens: number } | undefined): number {
+  if (!usage) return 0;
+  const saves = Math.max(0, usage.saves);
+  const opens = Math.max(0, usage.opens);
+  return Math.log10(1 + saves) * 8 + Math.log10(1 + opens) * 2;
+}
+
 /**
- * Rank official plans: liked first, then search match, editorial popularity, and soft profile boosts
- * (experience, goal, sex-linked focus, age band, gym fit, schedule).
+ * Rank official plans: liked first, then search match, editorial popularity (including
+ * trendy / high-demand plans), live save/open usage, and soft profile boosts (experience,
+ * goal, sex-linked focus, age band, gym fit, schedule).
  */
 export function rankOfficialPlans(search: PlanSearch, plans: readonly OfficialPlan[] = OFFICIAL_PLANS): RankedPlan[] {
   const liked = new Set(search.liked);
@@ -33,12 +42,20 @@ export function rankOfficialPlans(search: PlanSearch, plans: readonly OfficialPl
   for (const p of plans) {
     if (search.goal && p.goal !== search.goal) continue;
     if (search.level && search.level !== "any" && p.level !== "any" && p.level !== search.level) continue;
+    if (search.kind && p.kind !== search.kind) continue;
+    if (search.days != null && p.daysPerWeek !== search.days) continue;
+    if (search.focus && !p.focus.includes(search.focus)) continue;
     if (!fitsGym(p, search.have)) continue;
 
     const hit = textHit(p, search.q);
     if (search.q.trim() && hit < 0) continue;
 
-    let score = p.popularity + hit;
+    const used = usageBoost(search.usage?.[p.id]);
+
+    // Popularity is the base so editorial “fads” and high-demand plans surface before soft boosts.
+    let score = p.popularity * 1.35 + hit + used;
+    if (p.popularity >= 90) score += 10;
+    else if (p.popularity >= 85) score += 5;
     let matchWhy: string | undefined;
 
     if (liked.has(p.id)) {
@@ -104,7 +121,8 @@ export function rankOfficialPlans(search: PlanSearch, plans: readonly OfficialPl
       // Stable faux recency: later catalogue entries count as newer.
       score = plans.indexOf(p) + (liked.has(p.id) ? 10_000 : 0) + hit;
     } else if (search.sort === "popular") {
-      score = p.popularity + (liked.has(p.id) ? 10_000 : 0) + hit * 0.25;
+      score = p.popularity * 2 + used * 1.5 + (liked.has(p.id) ? 10_000 : 0) + hit * 0.25;
+      if (p.popularity >= 90) score += 8;
     }
 
     scored.push({ ...p, score, liked: liked.has(p.id), matchWhy });

@@ -1271,15 +1271,17 @@ export const emails: Record<string, Words> = {
     dyk: "Korekta wieku Forge Score jest na tej samej karcie: włącz ją, gdy rok urodzenia jest w Twoich danych.",
   },
   "official-plans": {
-    title: "Two hundred plans, ranked for you",
-    intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",
+    title: "Dwieście planów, ułożonych dla ciebie",
+    intro:
+      "Przeglądaj gotowe treningi i programy wielotygodniowe od Liftsmith — też trap bar, ciche mieszkanie i krótkie sesje. Polub te, które chcesz — zostają na górze.",
     points: [
-      "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
-      "Search by words like PPL, glutes or full body. Sort For you, Popular or New, and turn on Fits my gym.",
-      "Each card says who it is best for. Tap the star to like a plan; liked ones always float to the top.",
-      "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
+      "Otwórz Ustawienia › Program › Przeglądaj plany albo Programy › Plany od Liftsmith.",
+      "Darmowa półka ma full body z trap barem, cichą sesję w mieszkaniu i dwudziestominutowy full body; Pro odblokowuje sam rack, róg landmine i więcej.",
+      "Filtruj według treningu lub programu, dni w tygodniu i tagów, plus Pasuje do mojej siłowni — Dla ciebie i Popularne lekko podbijają plany zapisane przez innych.",
+      "Zapisz dzień w rutynach i używaj go dowolnego dnia z Dziś — bez opuszczania stałego programu z wbudowaną progresją.",
+      "Publiczne strony planów pokazują liczbę zapisów, gdy kilka osób już zapisało, a jednodniowe szablony widać też pod Od Liftsmith w Przeglądaj rutyny.",
     ],
-    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
+    dyk: "Klasyczny 5×5 i fale maksimum treningowego to stałe programy z własnymi regułami. Oficjalne plany to szablony, które używają twojej progresji.",
   },
   "lifetime-pro": {
     title: "Pro na czas działania usługi",
@@ -1410,5 +1412,17 @@ export const emails: Record<string, Words> = {
       "Lean mode and reduce motion keep the pages but calm the motion.",
     ],
     dyk: "A separate page at the end invites you into the challenge — the story and the commitment stay apart on purpose.",
+  },
+  "quiet-moments": {
+    title: "Ciche chwile, które i tak mówią, co dalej",
+    intro:
+      "Nie każde zakończenie to rekord. Zwykłe treningi i dni wolne mają teraz spokojną linię skierowaną w przód — bez dodatkowych stuknięć ani grywalizacji.",
+    points: [
+      "Po zwykłym treningu Gotowe pod nagłówkiem mówi, który mięsień będzie gotowy (lub poprowadzi) w następnym dniu treningowym.",
+      "Co dalej nadal ma pełne szczegóły regeneracji i Zablokuj następną sesję poniżej.",
+      "W zaplanowany dzień wolny Dzisiaj mówi Regeneracja to też praca, oferuje Rozciągnij się dziś i podaje następny dzień treningowy z planu.",
+      "Bez winy za serię w dni wolne: notatki trenera zostają, gdy jest coś do zrobienia.",
+    ],
+    dyk: "Tryb Uproszczony ucina tylko ruch i konfetti — te linie nadal widać.",
   },
 };

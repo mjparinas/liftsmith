@@ -53,6 +53,8 @@ const TERMS = [
   "coachPrograms",
   "strengthStandards",
   "season",
+  "standingProgram",
+  "workoutTemplate",
 ] as const;
 
 export type Term = (typeof TERMS)[number];

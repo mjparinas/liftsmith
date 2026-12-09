@@ -17,6 +17,7 @@ import { milestoneMoment, sessionMilestones } from "@/lib/liftMilestones";
 import { useLiveStandards } from "@/lib/liveStandards";
 import { anniversaryLook, doneMoments, fmtTonnage, todayMoments, type AnniversaryLook, type LiftSet, type Moment } from "@/lib/moments";
 import { phaseMoments } from "@/lib/phaseMoments";
+import { PROGRAM_BY_ID } from "@/lib/programs";
 import { suggestedPeriod } from "@/lib/recap";
 import { nextSeasonal, seasonalChallenges } from "@/lib/seasonal";
 import { anniversaryShare, forgeScoreShare } from "@/lib/shareCards";
@@ -388,7 +389,20 @@ export function PlanExtras() {
     }
   };
   const count = routines.length;
-  const routinesHint = routine ? tr("x.routinesInUse") : count ? tr("x.routinesHint", { count }) : tr("x.routinesHintEmpty");
+  // Standing program (Settings › Program): say clearly that a one-off workout keeps the next program day.
+  const standing = profile.planSource?.kind === "program" ? (PROGRAM_BY_ID.get(profile.planSource.id)?.name ?? null) : null;
+  const routinesTitle = routine ? routine.name : standing ? tr("x.routinesOther") : tr("x.routines");
+  const routinesHint = standing
+    ? routine
+      ? tr("x.routinesInUseProgram", { program: standing })
+      : count
+        ? tr("x.routinesHintProgram", { count, program: standing })
+        : tr("x.routinesHintProgramEmpty", { program: standing })
+    : routine
+      ? tr("x.routinesInUse")
+      : count
+        ? tr("x.routinesHint", { count })
+        : tr("x.routinesHintEmpty");
   return (
     <div className="mt-3 space-y-2">
       {last && (
@@ -422,7 +436,7 @@ export function PlanExtras() {
           <Icon name="layers" size={20} />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block truncate font-semibold">{routine ? routine.name : tr("x.routines")}</span>
+          <span className="block truncate font-semibold">{routinesTitle}</span>
           <span className="mt-0.5 block text-sm text-muted">{routinesHint}</span>
         </span>
         <Icon name="chevronRight" size={18} className="shrink-0 text-faint" aria-hidden />

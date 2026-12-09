@@ -1275,15 +1275,17 @@ export const emails: Record<string, Words> = {
     dyk: "La correzione per età del Forge Score è sulla stessa card: attivala quando l’anno di nascita è in I tuoi dati.",
   },
   "official-plans": {
-    title: "Two hundred plans, ranked for you",
-    intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",
+    title: "Duecento piani, ordinati per te",
+    intro:
+      "Sfoglia allenamenti e programmi di più settimane da Liftsmith — anche trap bar, casa silenziosa e sessioni brevi. Metti Mi piace a quelli che vuoi — restano in alto.",
     points: [
-      "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
-      "Search by words like PPL, glutes or full body. Sort For you, Popular or New, and turn on Fits my gym.",
-      "Each card says who it is best for. Tap the star to like a plan; liked ones always float to the top.",
-      "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
+      "Apri Impostazioni › Programma › Sfoglia piani, oppure Programmi › Piani da Liftsmith.",
+      "Lo scaffale gratis include full body con trap bar, una sessione da appartamento silenzioso e un full body da venti minuti; Pro sblocca solo rack, angolo landmine e altro.",
+      "Filtra per allenamento o programma, giorni a settimana e tag, più Adatto alla mia palestra — Per te e Popolari spingono i piani che altri hanno salvato.",
+      "Salva un giorno nelle tue routine e usalo quando vuoi da Oggi — senza lasciare un piano fisso con progressione integrata.",
+      "Le pagine pubbliche mostrano il conteggio dei salvataggi quando ce ne sono alcuni, e i modelli di un giorno compaiono anche sotto Da Liftsmith in Sfoglia routine.",
     ],
-    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
+    dyk: "Il 5×5 classico e le onde di massimale di allenamento sono programmi fissi con le loro regole. I piani ufficiali sono modelli che usano la tua progressione.",
   },
   "lifetime-pro": {
     title: "Pro per la durata del servizio",
@@ -1414,5 +1416,17 @@ export const emails: Record<string, Words> = {
       "Lean mode and reduce motion keep the pages but calm the motion.",
     ],
     dyk: "A separate page at the end invites you into the challenge — the story and the commitment stay apart on purpose.",
+  },
+  "quiet-moments": {
+    title: "Momenti quieti che dicono ancora cosa fare dopo",
+    intro:
+      "Non ogni fine è un record. Gli allenamenti ordinari e i giorni di riposo ora hanno una riga calma che punta avanti, senza tap o chrome di gioco in più.",
+    points: [
+      "Dopo un allenamento normale, Fatto nomina quale muscolo sarà pronto (o guiderà) nel prossimo giorno di allenamento, sotto il titolo.",
+      "Cosa c'è dopo tiene ancora il dettaglio completo del recupero e Blocca la prossima sessione sotto.",
+      "In un giorno di riposo pianificato, Oggi dice Recuperare è il lavoro, offre Allungati oggi e nomina il prossimo allenamento dal calendario.",
+      "Niente colpa per la serie nei giorni di riposo: le note del coach restano quando c'è qualcosa da fare.",
+    ],
+    dyk: "La modalità Essenziale taglia solo movimento e coriandoli: queste righe restano.",
   },
 };

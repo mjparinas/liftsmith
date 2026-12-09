@@ -227,7 +227,8 @@ export const WEEKLY: WeeklyEmail[] = [
   // (docs/decisions/stats-and-recovery-map.md "Forge Score").
   L("forge-score", "free", "stats", { fresh: "2026-12-04", shot: false }),
   // New, 2026-12-05: Official Plans library (~200 plans, likes, For you ranking) (docs/decisions/official-plans.md).
-  L("official-plans", "both", "plans", { fresh: "2026-12-05" }),
+  // Extended 2026-12-17: kind / days / focus filters + standing plan vs template clarity.
+  L("official-plans", "both", "plans", { fresh: "2026-12-19" }),
   // New, 2026-12-04: connect your own AI assistant, read-only (docs/decisions/ai-assistant.md). No picture: Connected
   // apps' AI assistants only shows the lifter's own connections. Never names the assistant (no other app's name).
   L("ai-assistant", "pro", "connections", { fresh: "2026-12-05", shot: false }),
@@ -256,6 +257,9 @@ export const WEEKLY: WeeklyEmail[] = [
   L("checkin-replies", "free", "friends", { fresh: "2026-12-07", shot: false }),
   // New, 2026-12-07: Forged year story and New Year challenge (docs/decisions/forged.md). No screenshot until forged shots exist.
   L("forged", "free", "forged", { fresh: "2026-12-07", shot: false }),
+  // New, 2026-12-08: ordinary Done line and rest-day card (docs/decisions/delightful-extras.md "Quiet moments pass").
+  // Secrets stay off weekly tips on purpose. No picture: Done and rest day vary with the schedule.
+  L("quiet-moments", "free", "today", { fresh: "2026-12-08", shot: false }),
   // New, 2026-12-08: Liftsmith coach, the in-app AI coach with confirmed actions and monthly credits
   // (docs/decisions/liftsmith-coach.md). No picture: the chat only exists for a signed-in adult with credits.
   L("liftsmith-coach", "both", "today", { fresh: "2026-12-08", shot: false }),

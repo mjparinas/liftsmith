@@ -1290,14 +1290,16 @@ export const emails: Record<string, Words> = {
   },
   "official-plans": {
     title: "Two hundred plans, ranked for you",
-    intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",
+    intro:
+      "Browse ready-made workouts and multi-week programs from Liftsmith — including trap-bar, quiet-home and short sessions. Like the ones you want — they stay at the top.",
     points: [
       "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
-      "Search by words like PPL, glutes or full body. Sort For you, Popular or New, and turn on Fits my gym.",
-      "Each card says who it is best for. Tap the star to like a plan; liked ones always float to the top.",
-      "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
+      "The free shelf includes trap-bar full body, a quiet apartment session and a twenty-minute full body; Pro unlocks rack-only, landmine corner and more.",
+      "Filter by workout vs program, days a week and tags, plus Fits my gym — For you and Popular soft-boost plans others have saved.",
+      "Save a day to your routines and use it any day from Today — it won't leave a standing program with built-in progression.",
+      "Public plan pages show the save count once a few people have saved, and single-day templates also appear under From Liftsmith in Browse routines.",
     ],
-    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
+    dyk: "Classic 5×5 and Training max waves are standing programs with their own rules. Official Plans are templates that use your progression.",
   },
   "lifetime-pro": {
     title: "Pro for the life of the service",
@@ -1428,5 +1430,17 @@ export const emails: Record<string, Words> = {
       "Lean mode and reduce motion keep the pages but calm the motion.",
     ],
     dyk: "A separate page at the end invites you into the challenge — the story and the commitment stay apart on purpose.",
+  },
+  "quiet-moments": {
+    title: "Quiet moments that still say what to do next",
+    intro:
+      "Not every finish is a personal best. Ordinary workouts and rest days now get a calm line that points forward — without adding taps or game chrome.",
+    points: [
+      "After a regular workout, Done names which muscle is ready (or will lead) on your next training day, under the headline.",
+      "What's next still holds the full recovery detail and Lock in next session underneath.",
+      "On a planned rest day, Today says Recovery is the work, offers Stretch today, and names your next training day from the schedule.",
+      "No streak guilt on rest days: Coach's notes still show when something needs doing.",
+    ],
+    dyk: "Lean mode only cuts motion and confetti — these lines still show.",
   },
 };

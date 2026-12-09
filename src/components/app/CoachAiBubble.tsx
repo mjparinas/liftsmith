@@ -1,9 +1,9 @@
 "use client";
 
-// Liftsmith coach on phones and tablets (docs/decisions/liftsmith-coach.md): a round bubble at the bottom right on every
-// screen with the tab bar, which opens the chat in a sheet. It folds into a slim tab on the screen's edge (Minimize in
-// the sheet), and stays folded until tapped again. On the desktop layout the chat lives in the chat dock instead
-// (ChatDock.tsx). Never over a workout, setup or the paywall: those screens have no tab bar.
+// Liftsmith coach on phones and tablets (docs/decisions/liftsmith-coach.md): the kettlebell mascot as a round bubble at
+// the bottom right on every screen with the tab bar, which opens the chat in a sheet. It folds into a slim tab on the
+// screen's edge (Minimize in the sheet), and stays folded until tapped again. On the desktop layout the chat lives in
+// the chat dock instead (ChatDock.tsx). Never over a workout, setup or the paywall: those screens have no tab bar.
 import { useEffect, useState } from "react";
 
 import { useAccount } from "@/lib/auth";
@@ -13,7 +13,7 @@ import { haptic, sound } from "@/lib/juice";
 import { useApp } from "@/lib/store";
 
 import { CoachAiChat } from "./CoachAiChat";
-import { Icon } from "./icons";
+import { Mascot } from "./Mascot";
 import type { Route } from "./router";
 import { Sheet } from "./ui";
 import { useUnlocked } from "./useUnlocked";
@@ -103,18 +103,18 @@ export function CoachAiBubble({ route }: { route: Route }) {
           style={{ bottom: `calc(var(--nav-h) + ${lift})` }}
           data-testid="coach-ai-tab"
         >
-          <Icon name="sparkle" size={16} />
+          <Mascot mood="curious" size={22} className="-my-1" />
         </button>
       ) : (
         <button
           type="button"
           onClick={openIt}
           aria-label={t("lsc.open")}
-          className="btn-primary press fixed right-4 z-30 flex size-14 items-center justify-center rounded-full shadow-[var(--shadow)]"
+          className="press fixed right-4 z-30 flex size-14 items-center justify-center rounded-full border border-line bg-surface shadow-[var(--shadow)]"
           style={{ bottom: `calc(var(--nav-h) + ${lift})` }}
           data-testid="coach-ai-bubble"
         >
-          <Icon name="sparkle" size={24} strokeWidth={2.4} />
+          <Mascot mood="curious" size={44} className="-my-1" />
         </button>
       )}
       {sheet}

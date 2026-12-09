@@ -9,7 +9,7 @@ export type PlanGoal = (typeof PLAN_GOALS)[number];
 export const PLAN_LEVELS = ["beginner", "intermediate", "advanced", "any"] as const;
 export type PlanLevel = (typeof PLAN_LEVELS)[number];
 
-/** Soft ranking tags used for search and profile matching. Never shown as trademarked program names. */
+/** Soft ranking tags used for search, filters and profile matching. Never shown as trademarked program names. */
 export const PLAN_FOCI = [
   "fullBody",
   "push",
@@ -37,6 +37,50 @@ export const PLAN_FOCI = [
   "ppl",
 ] as const;
 export type PlanFocus = (typeof PLAN_FOCI)[number];
+
+/**
+ * Quick filter chips under search on `#/plans`. Body areas and common intents people browse for.
+ * Labels live in `opl.focus.<id>` — never trademarked names.
+ */
+export const PLAN_TAG_FILTERS = [
+  "glutes",
+  "chest",
+  "arms",
+  "legs",
+  "back",
+  "shoulders",
+  "fullBody",
+  "home",
+  "busy",
+  "hypertrophy",
+  "strength",
+  "powerlifting",
+] as const satisfies readonly PlanFocus[];
+export type PlanTagFilter = (typeof PLAN_TAG_FILTERS)[number];
+
+/** Tags shown on plan cards (body areas first). Equipment/split tags stay for search and ranking. */
+export const PLAN_CARD_TAGS = [
+  "glutes",
+  "chest",
+  "arms",
+  "legs",
+  "back",
+  "shoulders",
+  "fullBody",
+  "push",
+  "pull",
+  "home",
+  "busy",
+  "hypertrophy",
+  "strength",
+  "powerlifting",
+  "machine",
+  "bodyweight",
+  "dumbbell",
+  "barbell",
+  "seniors",
+  "teens",
+] as const satisfies readonly PlanFocus[];
 
 export type PlanKind = "workout" | "program";
 export type PlanTier = "free" | "pro";
@@ -84,6 +128,12 @@ export interface PlanSearch {
   q: string;
   goal: PlanGoal | null;
   level: PlanLevel | null;
+  /** Hard filter: workout vs multi-week program. */
+  kind?: PlanKind | null;
+  /** Hard filter: days a week on the plan (exact). */
+  days?: number | null;
+  /** Quick tag filter (glutes, chest, arms…); null = any. */
+  focus: PlanFocus | null;
   /** Gym equipment for Fits my gym; null = ignore. */
   have: readonly Equipment[] | null;
   sort: PlanSort;
@@ -97,6 +147,8 @@ export interface PlanSearch {
   priorities?: readonly string[];
   daysPerWeek?: number;
   minutes?: number;
+  /** Global save/open counts (from `/api/plans/stats/`) soft-boost For you and Popular. */
+  usage?: Readonly<Record<string, { saves: number; opens: number }>>;
 }
 
 export interface RankedPlan extends OfficialPlan {

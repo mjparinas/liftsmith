@@ -20,6 +20,8 @@ export interface PlanText {
   free: string;
   pro: string;
   forWhom: string;
+  /** Social proof once a few people have saved; {n} is the count. */
+  saves: string;
   workoutsTitle: string;
   workoutsIntro: string;
   workoutKind: string;
@@ -65,6 +67,7 @@ const en: PlanText = {
   free: "Free",
   pro: "Pro",
   forWhom: "Best for",
+  saves: "Saved {n} times",
   workoutsTitle: "The workouts",
   workoutsIntro: "Save a day to your routines in {app}. Starting weights come from your own lifts.",
   workoutKind: "Single workout",
@@ -87,15 +90,15 @@ const en: PlanText = {
   },
   end: {
     title: "Two hundred plans, ranked for you",
-    body: "Search, like favourites so they stay on top, and open any day in {app}. A free starter shelf; Pro unlocks the rest.",
+    body: "Search, like favourites so they stay on top, and open any day in {app}. About thirty free starters; Pro unlocks the rest.",
   },
   index: {
     title: "Official workout plans from Liftsmith",
     description:
-      "About two hundred ready-made workouts and multi-week programs: search in the app, like favourites to the top, and see who each plan is best for. Free starter shelf; Pro for the rest.",
+      "About two hundred ready-made workouts and multi-week programs: search in the app, like favourites to the top, and see who each plan is best for. About thirty free starters; Pro for the rest.",
     h1: "Official Plans",
     intro:
-      "Ready-made workouts and multi-week programs from Liftsmith. Each page lists every day. Open one in the app to like it, save it and train.",
+      "Ready-made workouts and multi-week programs from Liftsmith. Each page lists every day. Open one in the app to like it, save it and train. About thirty plans stay free.",
     free: "Free starter shelf",
     more: "More plans (Pro in the app)",
     perWeek: "{n} days a week",
@@ -125,6 +128,7 @@ export const PLAN_TEXT: Record<SiteLang, PlanText> = {
     free: "Gratis",
     pro: "Pro",
     forWhom: "Ideal para",
+    saves: "Guardado {n} veces",
     workoutsTitle: "Los entrenamientos",
     workoutsIntro: "Guarda un día en tus rutinas en {app}. Los pesos de partida salen de tus propias marcas.",
     workoutKind: "Entrenamiento suelto",
@@ -182,6 +186,7 @@ export const PLAN_TEXT: Record<SiteLang, PlanText> = {
     free: "Gratuit",
     pro: "Pro",
     forWhom: "Idéal pour",
+    saves: "Enregistré {n} fois",
     workoutsTitle: "Les séances",
     workoutsIntro: "Enregistrez un jour dans vos routines dans {app}. Les charges de départ viennent de vos propres perfs.",
     workoutKind: "Séance unique",
@@ -239,6 +244,7 @@ export const PLAN_TEXT: Record<SiteLang, PlanText> = {
     free: "Kostenlos",
     pro: "Pro",
     forWhom: "Am besten für",
+    saves: "{n}-mal gespeichert",
     workoutsTitle: "Die Workouts",
     workoutsIntro: "Speichere einen Tag in deinen Routinen in {app}. Startgewichte kommen von deinen eigenen Leistungen.",
     workoutKind: "Einzelnes Workout",
@@ -296,6 +302,7 @@ export const PLAN_TEXT: Record<SiteLang, PlanText> = {
     free: "Gratis",
     pro: "Pro",
     forWhom: "Ideale per",
+    saves: "Salvato {n} volte",
     workoutsTitle: "Gli allenamenti",
     workoutsIntro: "Salva un giorno nelle tue routine in {app}. I pesi di partenza arrivano dai tuoi record.",
     workoutKind: "Allenamento singolo",
@@ -353,6 +360,7 @@ export const PLAN_TEXT: Record<SiteLang, PlanText> = {
     free: "無料",
     pro: "Pro",
     forWhom: "向いている人",
+    saves: "{n}回保存",
     workoutsTitle: "ワークアウト",
     workoutsIntro: "{app}で日をルーチンに保存。開始重量はあなたの記録から決まります。",
     workoutKind: "単発ワークアウト",
@@ -408,6 +416,7 @@ export const PLAN_TEXT: Record<SiteLang, PlanText> = {
     free: "Grátis",
     pro: "Pro",
     forWhom: "Ideal para",
+    saves: "Guardado {n} vezes",
     workoutsTitle: "Os treinos",
     workoutsIntro: "Salve um dia nas suas rotinas no {app}. Os pesos iniciais vêm dos seus próprios recordes.",
     workoutKind: "Treino avulso",
@@ -465,6 +474,7 @@ export const PLAN_TEXT: Record<SiteLang, PlanText> = {
     free: "무료",
     pro: "Pro",
     forWhom: "대상",
+    saves: "{n}번 저장됨",
     workoutsTitle: "워크아웃",
     workoutsIntro: "{app}에서 하루를 루틴에 저장하세요. 시작 중량은 본인 기록에서 나옵니다.",
     workoutKind: "단일 워크아웃",
@@ -520,6 +530,7 @@ export const PLAN_TEXT: Record<SiteLang, PlanText> = {
     free: "Za darmo",
     pro: "Pro",
     forWhom: "Najlepsze dla",
+    saves: "Zapisano {n} razy",
     workoutsTitle: "Treningi",
     workoutsIntro: "Zapisz dzień w swoich rutynach w {app}. Startowe ciężary biorą się z twoich wyników.",
     workoutKind: "Pojedynczy trening",
@@ -577,6 +588,7 @@ export const PLAN_TEXT: Record<SiteLang, PlanText> = {
     free: "Ücretsiz",
     pro: "Pro",
     forWhom: "En uygun",
+    saves: "{n} kez kaydedildi",
     workoutsTitle: "Antrenmanlar",
     workoutsIntro: "{app} içinde bir günü rutinlerinize kaydedin. Başlangıç ağırlıkları kendi rekorlarınızdan gelir.",
     workoutKind: "Tek antrenman",

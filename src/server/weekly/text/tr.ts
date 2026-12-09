@@ -1270,15 +1270,17 @@ export const emails: Record<string, Words> = {
     dyk: "Forge Score yaş ayarı aynı kartta: doğum yılın Senin verilerin’de olunca aç.",
   },
   "official-plans": {
-    title: "Two hundred plans, ranked for you",
-    intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",
+    title: "İki yüz plan, sana göre sıralı",
+    intro:
+      "Liftsmith’ten hazır antrenman ve çok haftalık programlara göz at — trap bar, sessiz ev ve kısa seanslar da var. İstediklerini beğen — üstte kalırlar.",
     points: [
-      "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
-      "Search by words like PPL, glutes or full body. Sort For you, Popular or New, and turn on Fits my gym.",
-      "Each card says who it is best for. Tap the star to like a plan; liked ones always float to the top.",
-      "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
+      "Ayarlar › Program › Planlara göz at’ı veya Programlar › Liftsmith planlarını aç.",
+      "Ücretsiz rafta trap bar full body, sessiz daire seansı ve yirmi dakikalık full body var; Pro rack-only, landmine köşesi ve daha fazlasını açar.",
+      "Antrenman veya program, haftada gün ve etiketlere göre filtrele; Salonuma uyar da var — Senin için ve Popüler, başkalarının kaydettiği planları hafifçe öne çıkarır.",
+      "Bir günü rutinlerine kaydet ve Bugün’den istediğin gün kullan — yerleşik ilerlemeli sabit programdan çıkmazsın.",
+      "Herkese açık plan sayfaları birkaç kişi kaydedince sayıyı gösterir; tek günlük şablonlar Rutinlere göz at’ta Liftsmith’ten altında da görünür.",
     ],
-    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
+    dyk: "Klasik 5×5 ve antrenman maks dalgaları kendi kuralları olan sabit programlardır. Resmi planlar senin ilerlemeni kullanan şablonlardır.",
   },
   "lifetime-pro": {
     title: "Hizmet sürdükçe Pro",
@@ -1409,5 +1411,17 @@ export const emails: Record<string, Words> = {
       "Lean mode and reduce motion keep the pages but calm the motion.",
     ],
     dyk: "A separate page at the end invites you into the challenge — the story and the commitment stay apart on purpose.",
+  },
+  "quiet-moments": {
+    title: "Sonraki adımı yine söyleyen sakin anlar",
+    intro:
+      "Her bitiş kişisel rekor değil. Sıradan antrenmanlar ve dinlenme günleri artık ekstra dokunuş veya oyun süsü olmadan ileriye bakan sakin bir satır alıyor.",
+    points: [
+      "Sıradan bir antrenmandan sonra Bitti, başlığın altında sonraki antrenman gününde hangi kasın hazır (veya önde) olacağını söyler.",
+      "Sırada hâlâ tam toparlanma ayrıntısı ve Sonraki seansı kilitle altında durur.",
+      "Planlı dinlenme gününde Bugün Toparlanmak da işin parçası der, Bugün esne sunar ve programdan sonraki antrenman gününü adlandırır.",
+      "Dinlenme günlerinde seri suçluluğu yok: yapılacak bir şey varken koç notları durur.",
+    ],
+    dyk: "Sade mod yalnızca hareketi ve konfetiyi keser — bu satırlar görünmeye devam eder.",
   },
 };

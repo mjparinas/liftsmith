@@ -1265,15 +1265,17 @@ export const emails: Record<string, Words> = {
     dyk: "Forge Score 나이 보정은 같은 카드에 있어요. 출생 연도를 ‘내 정보’에 넣으면 켤 수 있어요.",
   },
   "official-plans": {
-    title: "Two hundred plans, ranked for you",
-    intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",
+    title: "당신을 위해 정렬된 약 200개 플랜",
+    intro:
+      "Liftsmith의 준비된 운동과 여러 주 프로그램을 둘러보세요 — 트랩바, 조용한 집, 짧은 세션도 포함해요. 마음에 드는 것에 좋아요하면 맨 위에 고정됩니다.",
     points: [
-      "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
-      "Search by words like PPL, glutes or full body. Sort For you, Popular or New, and turn on Fits my gym.",
-      "Each card says who it is best for. Tap the star to like a plan; liked ones always float to the top.",
-      "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
+      "설정 › 프로그램 › 플랜 찾아보기, 또는 프로그램 › Liftsmith 플랜을 여세요.",
+      "무료 선반에는 트랩바 전신, 조용한 아파트 세션, 20분 전신이 있어요. Pro는 랙만, 랜드마인 코너 등을 엽니다.",
+      "운동/프로그램, 주당 일수, 태그, 내 헬스장에 맞게로 필터하세요 — 나를 위한과 인기는 다른 사람이 저장한 플랜을 살짝 올립니다.",
+      "하루를 루틴에 저장하고 오늘에서 언제든 쓰세요 — 내장 진행이 있는 기본 프로그램은 그대로 둡니다.",
+      "공개 플랜 페이지는 몇 명이 저장하면 횟수를 보여 주고, 하루 템플릿은 루틴 찾아보기의 Liftsmith에도 나타납니다.",
     ],
-    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
+    dyk: "클래식 5×5와 트레이닝 맥스 웨이브는 자체 규칙의 기본 프로그램입니다. 공식 플랜은 당신의 진행을 쓰는 템플릿입니다.",
   },
   "lifetime-pro": {
     title: "서비스 기간 동안의 Pro",
@@ -1401,5 +1403,16 @@ export const emails: Record<string, Words> = {
       "Lean mode and reduce motion keep the pages but calm the motion.",
     ],
     dyk: "A separate page at the end invites you into the challenge — the story and the commitment stay apart on purpose.",
+  },
+  "quiet-moments": {
+    title: "다음에 뭘 할지 조용히 알려 주는 순간",
+    intro: "매번이 기록 갱신은 아니에요. 평범한 운동과 휴식일에도 탭이나 게임 장식 없이, 앞을 가리키는 차분한 한 줄이 생겼어요.",
+    points: [
+      "평범한 운동 후 완료 제목 아래에, 다음 운동일에 회복되거나 주가 될 근육을 알려 줘요.",
+      "다음에에서는 회복 세부와 다음 세션 잠그기가 그대로 있어요.",
+      "계획된 휴식일에는 오늘이 회복도 훈련이라고 말하고, 오늘 스트레칭을 안내하며, 일정에서 다음 운동일을 보여 줘요.",
+      "휴식일에 연속 기록 죄책감은 없어요. 할 일이 있을 때만 코치 메모가 나와요.",
+    ],
+    dyk: "간결 모드는 움직임과 색종이만 줄여요. 이 문장들은 그대로 보여요.",
   },
 };

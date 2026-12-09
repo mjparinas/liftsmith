@@ -1268,15 +1268,17 @@ export const emails: Record<string, Words> = {
     dyk: "Forge Score の年齢補正は同じカードにあります。生年を「あなたのデータ」に入れると使えます。",
   },
   "official-plans": {
-    title: "Two hundred plans, ranked for you",
-    intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",
+    title: "あなた向けに並ぶ約200のプラン",
+    intro:
+      "Liftsmithの既製ワークアウトと複数週プログラムを探せます — トラップバー、静かな部屋、短いセッションも含みます。気に入ったものにいいねすると上に固定されます。",
     points: [
-      "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
-      "Search by words like PPL, glutes or full body. Sort For you, Popular or New, and turn on Fits my gym.",
-      "Each card says who it is best for. Tap the star to like a plan; liked ones always float to the top.",
-      "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
+      "設定 › プログラム › プランを見る、またはプログラム › Liftsmithのプランを開きます。",
+      "無料棚にはトラップバーの全身、静かなアパート向け、20分の全身があります。Proではラックのみ、ランドマインのコーナーなども開きます。",
+      "ワークアウト／プログラム、週あたりの日数、タグ、このジム向きで絞り込みます — あなた向けと人気は、他の人が保存したプランをやさしく押し上げます。",
+      "1日をルーティンに保存し、今日からいつでも使えます。組み込み進行の常設プログラムは離れません。",
+      "公開プランページは数人が保存すると回数を表示し、1日テンプレートはルーティンを探すの「Liftsmithから」にも出ます。",
     ],
-    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
+    dyk: "クラシック5×5やトレーニングマックス波は独自ルールの常設プログラムです。公式プランはあなたの進行を使うテンプレートです。",
   },
   "lifetime-pro": {
     title: "サービス提供期間中の Pro",
@@ -1406,5 +1408,17 @@ export const emails: Record<string, Words> = {
       "Lean mode and reduce motion keep the pages but calm the motion.",
     ],
     dyk: "A separate page at the end invites you into the challenge — the story and the commitment stay apart on purpose.",
+  },
+  "quiet-moments": {
+    title: "次に何をするかを静かに伝える瞬間",
+    intro:
+      "毎回が自己ベストではありません。ふつうのワークアウトと休養日にも、タップやゲーム表示を増やさず、先を示す落ち着いた一文がつきました。",
+    points: [
+      "ふつうのワークアウト後、完了の見出しの下に、次のトレーニング日に回復する（または主役になる）筋肉を示します。",
+      "「次は」にはこれまでどおり回復の詳細と、次のセッションのロックが残ります。",
+      "計画上の休養日は、今日に「回復もトレーニング」と表示し、今日のストレッチを案内し、予定から次のトレーニング日を示します。",
+      "休養日にストリークの罪悪感はありません。やるべきことがあるときだけコーチのメモが出ます。",
+    ],
+    dyk: "リーンモードが切るのは動きと紙吹雪だけ。これらの一文はそのまま残ります。",
   },
 };

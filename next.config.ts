@@ -58,9 +58,18 @@ const nextConfig: NextConfig = {
   ],
   // Creator links (www.getliftsmith.com/c/<code>/) all open the one /c/ page, which reads the code from the address.
   // Public share links (www.getliftsmith.com/w/<id>/ and its card image) are drawn by API routes (src/server/shareLinks.ts).
+  // Numbered Full body variant N fillers were removed 2026-12-08 (docs/decisions/official-plans.md); keep old URLs alive.
   ...(isStatic
     ? {}
     : {
+        redirects: async () => [
+          { source: "/plans/full-variant-:n/", destination: "/plans/", permanent: true },
+          {
+            source: "/:lang(es|fr|de|it|ja|pt|ko|pl|tr)/plans/full-variant-:n/",
+            destination: "/:lang/plans/",
+            permanent: true,
+          },
+        ],
         rewrites: async () => [
           { source: "/c/:code/", destination: "/c/" },
           // Invite links (www.getliftsmith.com/invite/<code>/) go on to the app's invite screen (src/app/api/invite/).

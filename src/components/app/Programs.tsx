@@ -73,59 +73,68 @@ export function Programs() {
   return (
     <div className="pb-2">
       {/* On desktop Programs is in the sidebar, a screen of its own, so it has nothing to go back to. */}
-      <ScreenHeader back={desktop ? undefined : { label: t("train.back"), onClick: () => go("settings") }} title={t("prog.title")} />
+      <ScreenHeader
+        back={desktop ? undefined : { label: t("train.back"), onClick: () => go("settings") }}
+        title={t("prog.title")}
+        info="standingProgram"
+      />
       <p className="mt-1 text-sm text-muted">{t("prog.intro")}</p>
 
-      <ul className="mt-4 space-y-3">
-        <li>
-          <button
-            type="button"
-            onClick={() => choose(null)}
-            aria-pressed={!currentId}
-            className={`press card w-full p-4 text-left ${!currentId ? "border-accent" : ""}`}
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-semibold">{t("prog.adaptive")}</span>
-              {!currentId && (
-                <span className="rounded-full bg-accent/15 px-2 py-0.5 text-xs font-semibold text-accent">{t("prog.current")}</span>
-              )}
-              {!can("adaptive") && <ProTag />}
-            </div>
-            <p className="mt-1 text-sm text-muted">{t("prog.adaptiveBlurb")}</p>
-          </button>
-        </li>
-        {PICKER_ORDER.map((p) => (
-          <li key={p.id}>
+      <Section title={t("prog.standing")} icon="layers">
+        <ul className="space-y-3">
+          <li>
             <button
               type="button"
-              onClick={() => {
-                haptic("tick");
-                setOpen(p);
-              }}
-              className={`press card w-full p-4 text-left ${currentId === p.id ? "border-accent" : ""}`}
+              onClick={() => choose(null)}
+              aria-pressed={!currentId}
+              className={`press card w-full p-4 text-left ${!currentId ? "border-accent" : ""}`}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-semibold">{p.name}</span>
-                <span className="flex shrink-0 gap-1.5">
-                  {currentId === p.id && (
-                    <span className="rounded-full bg-accent/15 px-2 py-0.5 text-xs font-semibold text-accent">{t("prog.current")}</span>
-                  )}
-                  <span
-                    className={`rounded-full px-2 py-0.5 text-xs font-semibold ${p.tier === "pro" ? "bg-warn/15 text-warn" : "bg-raised text-muted"}`}
-                  >
-                    {p.tier === "pro" ? t("prog.pro") : t("prog.free")}
-                  </span>
-                </span>
+                <span className="font-semibold">{t("prog.adaptive")}</span>
+                {!currentId && (
+                  <span className="rounded-full bg-accent/15 px-2 py-0.5 text-xs font-semibold text-accent">{t("prog.current")}</span>
+                )}
+                {!can("adaptive") && <ProTag />}
               </div>
-              <p className="mt-0.5 text-xs text-faint">
-                {level(p.level)} · {t("prog.perWeek", { count: p.daysPerWeek })}
-                {akaName(p.aka) ? ` · ${t("prog.aka", { name: akaName(p.aka)! })}` : ""}
-              </p>
-              <p className="mt-1 text-sm text-muted">{p.summary}</p>
+              <p className="mt-1 text-sm text-muted">{t("prog.adaptiveBlurb")}</p>
             </button>
           </li>
-        ))}
-      </ul>
+          {PICKER_ORDER.map((p) => (
+            <li key={p.id}>
+              <button
+                type="button"
+                onClick={() => {
+                  haptic("tick");
+                  setOpen(p);
+                }}
+                className={`press card w-full p-4 text-left ${currentId === p.id ? "border-accent" : ""}`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-semibold">{p.name}</span>
+                  <span className="flex shrink-0 gap-1.5">
+                    {currentId === p.id && (
+                      <span className="rounded-full bg-accent/15 px-2 py-0.5 text-xs font-semibold text-accent">{t("prog.current")}</span>
+                    )}
+                    {p.kind === "fixed" && (
+                      <span className="rounded-full bg-raised px-2 py-0.5 text-xs font-semibold text-muted">{t("prog.builtIn")}</span>
+                    )}
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-xs font-semibold ${p.tier === "pro" ? "bg-warn/15 text-warn" : "bg-raised text-muted"}`}
+                    >
+                      {p.tier === "pro" ? t("prog.pro") : t("prog.free")}
+                    </span>
+                  </span>
+                </div>
+                <p className="mt-0.5 text-xs text-faint">
+                  {level(p.level)} · {t("prog.perWeek", { count: p.daysPerWeek })}
+                  {akaName(p.aka) ? ` · ${t("prog.aka", { name: akaName(p.aka)! })}` : ""}
+                </p>
+                <p className="mt-1 text-sm text-muted">{p.summary}</p>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
       <FromLiftsmithPlans />
       <FromCoaches />
@@ -150,6 +159,8 @@ function Detail({ p, current, onStart }: { p: ProgramInfo; current: boolean; onS
   return (
     <div className="space-y-4">
       <p className="text-muted">{p.summary}</p>
+      {p.kind === "fixed" && <p className="rounded-xl bg-raised px-3 py-2 text-sm text-muted">{t("prog.builtInNote")}</p>}
+      <p className="text-sm text-muted">{t("prog.templatesNote")}</p>
       <ol className="space-y-2 text-sm">
         {p.how.map((h, i) => (
           <li key={h} className="flex gap-3">
@@ -200,7 +211,7 @@ const akaName = (aka: readonly string[]) => aka.find((a) => /^[A-Z0-9]/.test(a))
 /** Official Plans shelf (~200 first-party workouts and multi-week programs). */
 function FromLiftsmithPlans() {
   return (
-    <Section title={t("opl.fromLiftsmith")} icon="layers">
+    <Section title={t("opl.fromLiftsmith")} icon="layers" info="workoutTemplate">
       <DestRow title={t("opl.browse")} sub={t("opl.introShort")} icon="search" onClick={() => go("plans")} />
     </Section>
   );
@@ -237,7 +248,7 @@ function FromCoaches() {
 /** The public routine library (docs/decisions/routine-library.md): routines lifters published, to search and save. */
 function FromLifters() {
   return (
-    <Section title={t("rl.fromLifters")} icon="layers">
+    <Section title={t("rl.fromLifters")} icon="layers" info="workoutTemplate">
       <DestRow title={t("rl.title")} sub={t("rl.introShort")} icon="search" onClick={() => go("library")} />
     </Section>
   );

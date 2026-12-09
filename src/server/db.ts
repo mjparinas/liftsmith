@@ -1521,6 +1521,18 @@ const SCHEMA = [
     PRIMARY KEY (routine_id, account_id)
   )`,
   "CREATE INDEX IF NOT EXISTS library_ratings_account ON library_ratings (account_id)",
+  // Official Plans save/open counts (collect.ts + /api/plans/stats/; named-program discovery Phase B).
+  `CREATE TABLE IF NOT EXISTS official_plan_stats (
+    plan_id TEXT PRIMARY KEY,
+    saves INTEGER NOT NULL DEFAULT 0,
+    opens INTEGER NOT NULL DEFAULT 0
+  )`,
+  `CREATE TABLE IF NOT EXISTS official_plan_stat_events (
+    event_id TEXT PRIMARY KEY,
+    plan_id TEXT NOT NULL,
+    kind TEXT NOT NULL
+  )`,
+  "CREATE INDEX IF NOT EXISTS official_plan_stat_events_plan ON official_plan_stat_events (plan_id)",
   // Give a month, get a month (earnedPro.ts, docs/decisions/growth.md): who joined through whose invite, and the
   // Pro months it earned. One accept per friend ever; a month each once the friend has finished three workouts.
   `CREATE TABLE IF NOT EXISTS invite_accepts (

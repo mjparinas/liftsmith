@@ -22,6 +22,7 @@ import { OPEN_COACH, useCoachOn } from "./CoachAiBubble";
 import { CoachAiChat } from "./CoachAiChat";
 import { ChatThread } from "./CoachChat";
 import { Icon } from "./icons";
+import { Mascot } from "./Mascot";
 import { TeamChat } from "./TeamChat";
 
 /** Open windows at once; a third replaces the one opened longest ago. */
@@ -206,12 +207,11 @@ export function ChatDock({ hidden }: { hidden: boolean }) {
               >
                 {p ? (
                   <Initial person={p} />
+                ) : ai ? (
+                  <Mascot mood="curious" size={36} className="-my-1 shrink-0" />
                 ) : (
-                  <span
-                    aria-hidden
-                    className={`grid size-9 shrink-0 place-items-center rounded-full bg-raised ${ai ? "text-violet" : "text-ember"}`}
-                  >
-                    <Icon name={ai ? "sparkle" : "trophy"} size={18} />
+                  <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-raised text-ember">
+                    <Icon name="trophy" size={18} />
                   </span>
                 )}
                 <span className="min-w-0 flex-1">
@@ -257,7 +257,7 @@ export function ChatDock({ hidden }: { hidden: boolean }) {
           className="press flex min-h-12 items-center gap-2 rounded-t-2xl border border-b-0 border-line bg-surface px-4 font-semibold shadow-[0_-12px_40px_-12px_rgb(0_0_0/0.6)]"
           data-testid="coach-ai-launcher"
         >
-          <Icon name="sparkle" size={20} className="text-violet" />
+          <Mascot mood="curious" size={28} className="-my-1 shrink-0" />
           {t("lsc.name")}
         </button>
       )}

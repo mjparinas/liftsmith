@@ -1,16 +1,21 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 
-import { clearFlag, pickShows, readFlag, readPick, welcomeLines, writeFlag } from "@/lib/delightPass";
+import { nextStart, trainingDays } from "@/lib/calendar";
+import { clearFlag, pickShows, readFlag, readPick, restNextLine, welcomeLines, writeFlag } from "@/lib/delightPass";
 import { t } from "@/lib/i18n";
 import { haptic } from "@/lib/juice";
 import { useApp } from "@/lib/store";
+import { useNow } from "@/lib/useNow";
+import { nextPlanned } from "@/lib/weekPlan";
 
 import { Icon } from "./icons";
 import { Mascot } from "./Mascot";
 import { programName } from "./Programs";
+import { go } from "./router";
 import { HUE } from "./theme";
+import { Button, EmptyState } from "./ui";
 
 // Today's one-time cards from the delight pass (docs/decisions/delightful-extras.md): the first workout waiting
 // after setup, and the program just picked on Programs.
@@ -85,5 +90,40 @@ export function ProgramPicked() {
       <Icon name="layers" size={16} className="shrink-0 text-accent" />
       {t("dlt.prog.picked", { program: programName(id) ?? "" })}
     </p>
+  );
+}
+
+/**
+ * Planned rest day: recovery is the work, with Stretch today and when the next session is from the schedule.
+ * No streak guilt; Coach's notes above still show when something needs doing.
+ */
+export function RestDayCard() {
+  const { profile } = useApp();
+  const now = useNow(60_000);
+  const next = useMemo(() => {
+    const tomorrow = new Date(now);
+    tomorrow.setHours(24, 0, 0, 0);
+    const usual = (from: number) => nextStart(trainingDays(profile), profile.calendar?.time ?? "18:00", from);
+    return nextPlanned(profile, tomorrow.getTime(), now, usual);
+  }, [profile, now]);
+  const when = restNextLine(next);
+  return (
+    <div className="card mt-6" data-testid="today-rest-day">
+      <EmptyState
+        icon="moon"
+        mascot="sleepy"
+        tint="var(--color-cyan)"
+        title={t("dlt.rest.title")}
+        body={t("dlt.rest.body")}
+        action={
+          <div className="flex w-full flex-col items-center gap-2">
+            {when && <p className="text-sm text-muted">{when}</p>}
+            <Button kind="ghost" icon="stretch" onClick={() => go("stretch", "rest")}>
+              {t("str.restCard")}
+            </Button>
+          </div>
+        }
+      />
+    </div>
   );
 }

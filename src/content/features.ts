@@ -588,7 +588,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       {
         id: "routine-library",
         name: "Routine library",
-        body: "Search routines other lifters published by goal, words and what your gym has, save one in a tap and rate it with stars. Publish your own from its editor, with or without your name, and it gets its own page on the website. Only the exercises and sets go out, never your weights or notes.",
+        body: "Search routines other lifters published by goal, words and what your gym has, save one in a tap and rate it with stars. Official single-day templates appear under From Liftsmith. Publish your own from its editor, with or without your name, and it gets its own page on the website. Only the exercises and sets go out, never your weights or notes.",
         tier: "free",
         note: "Publishing needs an account and opens at 18. Anyone can browse.",
         added: "2026-11-19",
@@ -596,11 +596,11 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       {
         id: "official-plans",
         name: "Official Plans library",
-        body: "About two hundred Liftsmith workouts and multi-week programs you can search, like (liked ones stay at the top) and save. Ranked for your experience, goal and preferences — for example glute-focused plans surface more often when that fits you. A free starter shelf; the rest is Pro.",
+        body: "About two hundred Liftsmith workout templates, each with a short description and tags — including equipment-specific days like trap bar, quiet homes and short sessions. Filter by glutes, chest, arms and more, or by kind and days a week; like favourites (they stay at the top) and save a day. Ranked for your experience, goal and preferences — save counts help Popular and For you. About thirty free starters; the rest is Pro. Once a plan has a few saves, the count can show on the card and public page. Using a saved day does not leave a standing program with built-in progression.",
         tier: "both",
         pro: "planLibrary",
         proPart: "Pro unlocks the full catalogue beyond the free starters.",
-        note: "Classic fixed programs with their own progression engines stay free under Classic programs.",
+        note: "Classic fixed programs with their own progression engines stay free under Classic programs. Official Plans are templates — your progression fills the weights.",
         added: "2026-12-05",
       },
       {

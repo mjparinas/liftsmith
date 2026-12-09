@@ -1274,15 +1274,17 @@ export const emails: Record<string, Words> = {
     dyk: "O ajuste de idade do Forge Score está no mesmo cartão: liga-o quando o ano de nascimento estiver em Os teus dados.",
   },
   "official-plans": {
-    title: "Two hundred plans, ranked for you",
-    intro: "Browse ready-made workouts and multi-week programs from Liftsmith. Like the ones you want — they stay at the top.",
+    title: "Duzentos planos, ordenados para ti",
+    intro:
+      "Explora treinos e programas de várias semanas da Liftsmith — também trap bar, casa silenciosa e sessões curtas. Gosta dos que quiseres — ficam no topo.",
     points: [
-      "Open Settings › Program › Browse plans, or Programs › Plans from Liftsmith.",
-      "Search by words like PPL, glutes or full body. Sort For you, Popular or New, and turn on Fits my gym.",
-      "Each card says who it is best for. Tap the star to like a plan; liked ones always float to the top.",
-      "A free starter shelf is open to everyone. Pro unlocks the rest of the catalogue.",
+      "Abre Definições › Programa › Ver planos, ou Programas › Planos da Liftsmith.",
+      "A prateleira grátis inclui full body com trap bar, uma sessão de apartamento silencioso e um full body de vinte minutos; o Pro abre só rack, canto landmine e mais.",
+      "Filtra por treino ou programa, dias por semana e etiquetas, mais Cabe no meu ginásio — Para ti e Populares reforçam planos que outros guardaram.",
+      "Guarda um dia nas tuas rotinas e usa-o qualquer dia a partir de Hoje — sem sair de um plano fixo com progressão integrada.",
+      "As páginas públicas mostram a contagem quando já há alguns guardados, e os modelos de um dia também aparecem em Da Liftsmith ao explorar rotinas.",
     ],
-    dyk: "For you soft-ranks plans from your experience, goal and preferences — for example glute-focused plans when that fits you.",
+    dyk: "O 5×5 clássico e as ondas de máximo de treino são programas fixos com as suas regras. Os planos oficiais são modelos que usam a tua progressão.",
   },
   "lifetime-pro": {
     title: "Pro enquanto o serviço existir",
@@ -1414,5 +1416,17 @@ export const emails: Record<string, Words> = {
       "Lean mode and reduce motion keep the pages but calm the motion.",
     ],
     dyk: "A separate page at the end invites you into the challenge — the story and the commitment stay apart on purpose.",
+  },
+  "quiet-moments": {
+    title: "Momentos calmos que ainda dizem o que fazer a seguir",
+    intro:
+      "Nem cada final é um recorde. Treinos comuns e dias de descanso agora têm uma linha calma que aponta para a frente — sem taps nem chrome de jogo a mais.",
+    points: [
+      "Depois de um treino comum, Concluído nomeia que músculo estará pronto (ou vai liderar) no teu próximo dia de treino, sob o título.",
+      "O Que vem a seguir mantém o detalhe completo de recuperação e Bloquear a próxima sessão por baixo.",
+      "Num dia de descanso planeado, Hoje diz Recuperar também é treinar, oferece Alongue hoje e nomeia o teu próximo treino a partir da agenda.",
+      "Sem culpa de sequência nos dias de descanso: as notas do coach continuam quando há algo a fazer.",
+    ],
+    dyk: "O modo Simples só corta movimento e confetti — estas linhas continuam a aparecer.",
   },
 };

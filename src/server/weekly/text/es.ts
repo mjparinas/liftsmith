@@ -1275,14 +1275,16 @@ export const emails: Record<string, Words> = {
   },
   "official-plans": {
     title: "Doscientos planes, ordenados para ti",
-    intro: "Explora entrenamientos y programas de varias semanas de Liftsmith. Marca con Me gusta los que quieras: se quedan arriba.",
+    intro:
+      "Explora entrenamientos y programas de varias semanas de Liftsmith — también barra trampa, piso silencioso y sesiones cortas. Marca los que quieras: se quedan arriba.",
     points: [
       "Abre Ajustes › Programa › Ver planes, o Programas › Planes de Liftsmith.",
-      "Busca con palabras como PPL, glúteos o cuerpo completo. Ordena Para ti, Populares o Nuevos, y activa Cabe en mi gimnasio.",
-      "Cada tarjeta dice para quién es. Toca la estrella para marcarlo; los marcados se quedan arriba.",
-      "Hay una estantería gratis para todos. Pro abre el resto del catálogo.",
+      "La estantería gratis incluye cuerpo completo con barra trampa, una sesión de piso silencioso y un cuerpo completo de veinte minutos; Pro abre solo rack, esquina landmine y más.",
+      "Filtra por entrenamiento o programa, días a la semana y etiquetas, más Cabe en mi gimnasio — Para ti y Populares impulsan planes que otros han guardado.",
+      "Guarda un día en tus rutinas y úsalo cualquier día desde Hoy: no abandona un plan fijo con progresión integrada.",
+      "Las páginas públicas muestran el número de guardados cuando ya hay unos cuantos, y las plantillas de un día también aparecen bajo De Liftsmith al explorar rutinas.",
     ],
-    dyk: "Para ti ordena suavemente según tu experiencia, objetivo y preferencias — por ejemplo planes de glúteos cuando encajan contigo.",
+    dyk: "El 5×5 clásico y las ondas de máximo de entrenamiento son programas fijos con sus propias reglas. Los planes oficiales son plantillas que usan tu progresión.",
   },
   "lifetime-pro": {
     title: "Pro mientras exista el servicio",
@@ -1414,5 +1416,17 @@ export const emails: Record<string, Words> = {
       "Lean mode and reduce motion keep the pages but calm the motion.",
     ],
     dyk: "A separate page at the end invites you into the challenge — the story and the commitment stay apart on purpose.",
+  },
+  "quiet-moments": {
+    title: "Momentos tranquilos que aún dicen qué hacer después",
+    intro:
+      "No cada final es un récord. Los entrenamientos normales y los días de descanso ahora tienen una línea calmada que apunta adelante, sin taps ni chrome de juego extra.",
+    points: [
+      "Tras un entrenamiento corriente, Hecho nombra qué músculo estará listo (o llevará) en tu próximo día de entrenamiento, bajo el titular.",
+      "Qué sigue sigue con el detalle completo de recuperación y Bloquear la próxima sesión debajo.",
+      "En un día de descanso planificado, Hoy dice Recuperarse también es entrenar, ofrece Estira hoy y nombra tu próximo día desde el horario.",
+      "Sin culpa de racha en los días de descanso: las notas del coach siguen cuando hay algo que hacer.",
+    ],
+    dyk: "El modo Ligero solo corta el movimiento y el confeti: estas líneas se siguen viendo.",
   },
 };

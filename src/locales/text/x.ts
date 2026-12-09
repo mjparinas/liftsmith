@@ -26,9 +26,16 @@ export const en = {
   "x.sameOn": "Same as last time",
   "x.sameOff": "Same as last time",
   "x.routines": "Saved routines",
+  "x.routinesOther": "Do a different workout today",
   "x.routinesHint": { one: "1 saved · pick it for today", other: "{count} saved · pick one for today" },
   "x.routinesHintEmpty": "Use a fixed workout instead of today's plan",
+  "x.routinesHintProgram": {
+    one: "1 saved · won't count as a {program} day",
+    other: "{count} saved · won't count as a {program} day",
+  },
+  "x.routinesHintProgramEmpty": "Pick a one-off workout · {program} keeps its next day",
   "x.routinesInUse": "In use · tap to change",
+  "x.routinesInUseProgram": "In use · {program} keeps its place",
   "x.checkIn": "Check in",
   "x.checkInTitle": "Tell friends you’re at the gym",
   "x.checkInIntro": "Your friends get a notification, and a note in Liftsmith until they close it.",
@@ -95,9 +102,16 @@ export const es: Partial<Record<Key, Message>> = {
   "x.sameOn": "Igual que la última vez",
   "x.sameOff": "Igual que la última vez",
   "x.routines": "Rutinas guardadas",
+  "x.routinesOther": "Haz otro entrenamiento hoy",
   "x.routinesHint": { one: "1 guardada · elígela para hoy", other: "{count} guardadas · elige una para hoy" },
   "x.routinesHintEmpty": "Usa un entrenamiento fijo en lugar del plan de hoy",
+  "x.routinesHintProgram": {
+    one: "1 guardada · no cuenta como día de {program}",
+    other: "{count} guardadas · no cuentan como día de {program}",
+  },
+  "x.routinesHintProgramEmpty": "Elige un entrenamiento suelto · {program} mantiene el siguiente día",
   "x.routinesInUse": "En uso · toca para cambiar",
+  "x.routinesInUseProgram": "En uso · {program} mantiene su sitio",
   "x.checkIn": "Avisar",
   "x.checkInTitle": "Avisa a tus amigos de que estás en el gimnasio",
   "x.checkInIntro": "Tus amigos reciben una notificación y un aviso en Liftsmith hasta que lo cierren.",
@@ -140,6 +154,13 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "x.routinesOther": "Do a different workout today",
+  "x.routinesHintProgram": {
+    one: "1 saved · won't count as a {program} day",
+    other: "{count} saved · won't count as a {program} day",
+  },
+  "x.routinesHintProgramEmpty": "Pick a one-off workout · {program} keeps its next day",
+  "x.routinesInUseProgram": "In use · {program} keeps its place",
   "x.dismiss": "Fermer",
   "x.updateNew": "Une nouvelle version de Liftsmith est sortie",
   "x.updateNewBody": "Mettez à jour pour les derniers correctifs et fonctionnalités.",
@@ -210,6 +231,13 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "x.routinesOther": "Do a different workout today",
+  "x.routinesHintProgram": {
+    one: "1 saved · won't count as a {program} day",
+    other: "{count} saved · won't count as a {program} day",
+  },
+  "x.routinesHintProgramEmpty": "Pick a one-off workout · {program} keeps its next day",
+  "x.routinesInUseProgram": "In use · {program} keeps its place",
   "x.dismiss": "Schließen",
   "x.updateNew": "Eine neue Version von Liftsmith ist da",
   "x.updateNewBody": "Aktualisiere für die neuesten Korrekturen und Funktionen.",
@@ -277,6 +305,13 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "x.routinesOther": "Do a different workout today",
+  "x.routinesHintProgram": {
+    one: "1 saved · won't count as a {program} day",
+    other: "{count} saved · won't count as a {program} day",
+  },
+  "x.routinesHintProgramEmpty": "Pick a one-off workout · {program} keeps its next day",
+  "x.routinesInUseProgram": "In use · {program} keeps its place",
   "x.dismiss": "Ignora",
   "x.updateNew": "È uscita una nuova versione di Liftsmith",
   "x.updateNewBody": "Aggiorna per avere le ultime correzioni e funzioni.",
@@ -344,6 +379,13 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "x.routinesOther": "Do a different workout today",
+  "x.routinesHintProgram": {
+    one: "1 saved · won't count as a {program} day",
+    other: "{count} saved · won't count as a {program} day",
+  },
+  "x.routinesHintProgramEmpty": "Pick a one-off workout · {program} keeps its next day",
+  "x.routinesInUseProgram": "In use · {program} keeps its place",
   "x.dismiss": "閉じる",
   "x.updateNew": "Liftsmith の新しいバージョンがあります",
   "x.updateNewBody": "アップデートすると最新の修正と機能が使えます。",
@@ -409,6 +451,13 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "x.routinesOther": "Do a different workout today",
+  "x.routinesHintProgram": {
+    one: "1 saved · won't count as a {program} day",
+    other: "{count} saved · won't count as a {program} day",
+  },
+  "x.routinesHintProgramEmpty": "Pick a one-off workout · {program} keeps its next day",
+  "x.routinesInUseProgram": "In use · {program} keeps its place",
   "x.dismiss": "Dispensar",
   "x.updateNew": "Uma nova versão do Liftsmith saiu",
   "x.updateNewBody": "Atualize para ter as correções e novidades mais recentes.",
@@ -479,6 +528,13 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "x.routinesOther": "Do a different workout today",
+  "x.routinesHintProgram": {
+    one: "1 saved · won't count as a {program} day",
+    other: "{count} saved · won't count as a {program} day",
+  },
+  "x.routinesHintProgramEmpty": "Pick a one-off workout · {program} keeps its next day",
+  "x.routinesInUseProgram": "In use · {program} keeps its place",
   "x.dismiss": "닫기",
   "x.updateNew": "Liftsmith 새 버전이 나왔어요",
   "x.updateNewBody": "최신 수정 사항과 기능을 받으려면 업데이트하세요.",
@@ -546,6 +602,13 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "x.routinesOther": "Do a different workout today",
+  "x.routinesHintProgram": {
+    one: "1 saved · won't count as a {program} day",
+    other: "{count} saved · won't count as a {program} day",
+  },
+  "x.routinesHintProgramEmpty": "Pick a one-off workout · {program} keeps its next day",
+  "x.routinesInUseProgram": "In use · {program} keeps its place",
   "x.dismiss": "Kapat",
   "x.updateNew": "Liftsmith'in yeni sürümü çıktı",
   "x.updateNewBody": "En son düzeltmeler ve özellikler için güncelle.",
@@ -616,6 +679,13 @@ export const tr: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "x.routinesOther": "Do a different workout today",
+  "x.routinesHintProgram": {
+    one: "1 saved · won't count as a {program} day",
+    other: "{count} saved · won't count as a {program} day",
+  },
+  "x.routinesHintProgramEmpty": "Pick a one-off workout · {program} keeps its next day",
+  "x.routinesInUseProgram": "In use · {program} keeps its place",
   "x.dismiss": "Zamknij",
   "x.updateNew": "Jest nowa wersja Liftsmith",
   "x.updateNewBody": "Zaktualizuj, żeby mieć najnowsze poprawki i funkcje.",

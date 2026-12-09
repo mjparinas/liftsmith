@@ -92,7 +92,7 @@ export function SetCard({
           {t("workout.startRest", { time: restLabel(active.restReady) })}
         </Button>
       ) : null}
-      <div className="flex flex-col items-center gap-5">
+      <div className="flex w-full max-w-full flex-col items-center gap-5">
         {ex.load !== "bodyweight" && weightStep && <Stepper display={docked} big={big} {...weightStep} />}
         {ex.load !== "bodyweight" && unit !== profile.unit && active.weight > 0 && (
           // This gym's plates are in the other unit: show the weight in the lifter's unit too.

@@ -79,15 +79,22 @@ export function routineMinutes(r: Pick<Routine, "items" | "parts">): number {
 export interface Search {
   q: string;
   goal: Goal | null;
+  level: Level | null;
   /** The lifter's gym equipment, or null for every routine. */
   have: readonly string[] | null;
   sort: Sort;
+}
+
+/** Official library routines published with the author name Liftsmith (case-insensitive). */
+export function isFromLiftsmith(r: Pick<LibraryRoutine, "by">): boolean {
+  return r.by.trim().toLowerCase() === "liftsmith";
 }
 
 export function searchPath(s: Search): string {
   const q = new URLSearchParams();
   if (s.q.trim()) q.set("q", s.q.trim());
   if (s.goal) q.set("goal", s.goal);
+  if (s.level) q.set("level", s.level);
   if (s.have) q.set("have", [...s.have].join(","));
   if (s.sort === "new") q.set("sort", "new");
   const x = q.toString();

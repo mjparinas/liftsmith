@@ -32,6 +32,7 @@ import { PROGRAM_BY_ID } from "@/lib/programs";
 import { useApp } from "@/lib/store";
 
 import { Icon } from "./icons";
+import { Mascot } from "./Mascot";
 import { go } from "./router";
 import { Button } from "./ui";
 
@@ -188,7 +189,7 @@ export function CoachAiChat({ mode, onNavigate }: { mode: "sheet" | "dock"; onNa
         ))}
         {busy && (
           <p className="flex items-center gap-2 px-1 text-sm text-muted" role="status">
-            <Icon name="sparkle" size={16} className="animate-pulse text-violet" />
+            <Mascot mood="curious" size={28} className="-my-1 shrink-0" />
             {t("lsc.thinking")}
           </p>
         )}
@@ -246,13 +247,17 @@ export function CoachAiChat({ mode, onNavigate }: { mode: "sheet" | "dock"; onNa
 
 function Bubble({ m, confirm, nav }: { m: ChatMessage; confirm: "ask" | "approve" | "deny"; nav: Nav }) {
   const mine = m.role === "user";
+  const coach = !mine && !m.system;
   return (
     <div className={`flex flex-col ${mine ? "items-end" : "items-start"}`}>
       <p className="sr-only">{mine ? t("lsc.you") : t("lsc.name")}</p>
-      <div
-        className={`max-w-[88%] whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2 ${mine ? "bg-accent/15 text-ink" : m.system ? "border border-line text-muted" : "card"}`}
-      >
-        {m.text}
+      <div className={`flex max-w-[88%] items-end gap-2 ${mine ? "flex-row-reverse" : ""}`}>
+        {coach && <Mascot mood="curious" size={28} className="mb-0.5 shrink-0" />}
+        <div
+          className={`min-w-0 whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2 ${mine ? "bg-accent/15 text-ink" : m.system ? "border border-line text-muted" : "card"}`}
+        >
+          {m.text}
+        </div>
       </div>
       {!!m.actions?.length && (
         <ul className="mt-2 w-full max-w-[88%] space-y-2">

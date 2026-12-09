@@ -221,7 +221,13 @@ function useHoldRepeat(dir: 1 | -1, onStep: BumpStep) {
   };
 }
 
-const BUMP_SIZE = { lg: "h-14 w-14", md: "h-12 w-12", sm: "h-11 w-11" } as const;
+// Large bumps cap with vw so the workout steppers still fit a 360 px phone at the largest text size
+// (3.5 rem grows with root font size; 18 vw does not).
+const BUMP_SIZE = {
+  lg: "h-[min(3.5rem,18vw)] w-[min(3.5rem,18vw)]",
+  md: "h-12 w-12",
+  sm: "h-11 w-11",
+} as const;
 
 /**
  * The one − / + button: hold to repeat (`useHoldRepeat`). `label` names what it changes ("More
@@ -315,13 +321,13 @@ export function Stepper({
     );
   }
   return (
-    <div className="flex flex-col items-center">
-      <div className="flex items-center gap-6">
+    <div className="flex w-full max-w-full flex-col items-center">
+      <div className="flex max-w-full items-center justify-center gap-4">
         {!display && <Bump dir={-1} label={label} size="lg" onStep={step} />}
-        <div className="min-w-[3.6ch] text-center">
+        <div className="min-w-0 max-w-full text-center">
           <div
             key={key}
-            className={`display whitespace-nowrap ${big ? (display ? "text-[min(6rem,22vw)]" : "text-[min(4.75rem,15vw)]") : "text-[3.5rem]"} ${key ? "animate-nudge" : ""}`}
+            className={`display whitespace-nowrap ${big ? (display ? "text-[min(6rem,22vw)]" : "text-[min(4.75rem,15vw)]") : "text-[min(3.5rem,15vw)]"} ${key ? "animate-nudge" : ""}`}
           >
             {value}
           </div>

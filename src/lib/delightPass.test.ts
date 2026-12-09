@@ -7,10 +7,14 @@ import {
   clearFlag,
   feedbackLine,
   goalMetNow,
+  newSecrets,
   notePick,
+  ordinaryDoneLine,
   pickShows,
   readFlag,
   readPick,
+  restNextLine,
+  secretFoundLine,
   thirtyMark,
   weekKept,
   welcomeLines,
@@ -19,6 +23,7 @@ import {
 import { derive } from "./derive";
 import { setLanguage } from "./i18n";
 import { dayPart, doneHeadline } from "./moments";
+import type { NextUp } from "./nextUp";
 
 const D = 86400_000;
 const NOW = new Date("2026-11-11T18:00:00").getTime();
@@ -129,5 +134,34 @@ describe("Done headline on an ordinary day", () => {
       "dlt.done.night",
       "dlt.done.night",
     ]);
+  });
+});
+
+describe("ordinary Done line", () => {
+  const thursday = new Date("2026-11-12T18:00:00").getTime();
+  const base: NextUp = { at: thursday, ready: ["chest"], waiting: [], fresh: ["quads"] };
+  it("prefers a fresh muscle on the next day, then a ready one, then the day alone", () => {
+    expect(ordinaryDoneLine(base)).toBe("Quads ready Thursday.");
+    expect(ordinaryDoneLine({ ...base, fresh: [] })).toBe("Chest ready Thursday.");
+    expect(ordinaryDoneLine({ ...base, fresh: [], ready: [] })).toBe("Next up: Thursday.");
+  });
+  it("falls back to the time-of-day banked line when there's no next-up", () => {
+    expect(ordinaryDoneLine(null, new Date("2026-11-11T07:30:00").getTime())).toBe("Morning session banked.");
+    expect(ordinaryDoneLine(null)).toBeUndefined();
+  });
+});
+
+describe("rest day next line", () => {
+  it("names the next training day and time, or nothing when the schedule is empty", () => {
+    expect(restNextLine(new Date("2026-11-12T18:00:00").getTime())).toMatch(/^Next training: Thursday at /);
+    expect(restNextLine(null)).toBeNull();
+  });
+});
+
+describe("secret found toast", () => {
+  it("names only secret badges that unlocked", () => {
+    expect(newSecrets([{ a: { secret: true, name: "Night owl" } }, { a: { secret: false, name: "Showing up" } }])).toEqual(["Night owl"]);
+    expect(newSecrets([{ a: { secret: false, name: "Showing up" } }])).toEqual([]);
+    expect(secretFoundLine("Night owl")).toBe("You found a secret: Night owl");
   });
 });
