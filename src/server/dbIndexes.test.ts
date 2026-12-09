@@ -634,6 +634,36 @@ const CASES: { name: string; sql: string; uses: string[]; noScan: string[] }[] =
     uses: ["assistant_codes_expiry"],
     noScan: ["assistant_codes"],
   },
+  {
+    name: "Liftsmith coach: an account's credits for the day, month and taste (coachAi.ts usageOf)",
+    sql: "SELECT period, count, micros FROM coach_ai_usage WHERE account_id = ? AND period IN (?, ?, ?)",
+    uses: ["sqlite_autoindex_coach_ai_usage_1"],
+    noScan: ["coach_ai_usage"],
+  },
+  {
+    name: "Liftsmith coach: account chat transcript page (coachAi.ts loadCoachChat)",
+    sql: "SELECT id, role, text, at, actions, system FROM coach_ai_messages WHERE account_id = ? ORDER BY at DESC, id DESC LIMIT ?",
+    uses: ["coach_ai_messages_account_at"],
+    noScan: ["coach_ai_messages"],
+  },
+  {
+    name: "Liftsmith coach: older chat page (coachAi.ts loadCoachChat before)",
+    sql: "SELECT id, role, text, at, actions, system FROM coach_ai_messages WHERE account_id = ? AND at < ? ORDER BY at DESC, id DESC LIMIT ?",
+    uses: ["coach_ai_messages_account_at"],
+    noScan: ["coach_ai_messages"],
+  },
+  {
+    name: "Liftsmith coach: a web Coach AI Pass (coachAiPass.ts hasCoachAiPass)",
+    sql: "SELECT status, period_end FROM coach_ai_passes WHERE account_id = ?",
+    uses: ["coach_ai_passes_account"],
+    noScan: ["coach_ai_passes"],
+  },
+  {
+    name: "Liftsmith coach: a store Coach AI Pass on the account's installs (coachAiPass.ts hasCoachAiPass)",
+    sql: "SELECT COUNT(*) AS n FROM account_installs ai JOIN coach_ai_store c ON c.app_user_id = ai.install_id WHERE ai.account_id = ? AND c.active = 1 AND (c.expires_at IS NULL OR c.expires_at > ?) AND ai.at = (SELECT MAX(o.at) FROM account_installs o WHERE o.install_id = ai.install_id)",
+    uses: ["sqlite_autoindex_coach_ai_store_1"],
+    noScan: ["coach_ai_store", "account_installs"],
+  },
 ];
 
 describe("queries on growing tables use an index", () => {

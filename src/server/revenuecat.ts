@@ -10,6 +10,7 @@ import { timingSafeEqual } from "node:crypto";
 
 import { higherTier, tierFromStore, type CoachTier } from "@/lib/coachPlans";
 
+import { isCoachAiStore, storeStorePass } from "./coachAiPass";
 import { claimFromStore } from "./creators";
 import { batch } from "./db";
 
@@ -133,8 +134,15 @@ export async function storeRcEvent(e: RcEvent, now = Date.now()): Promise<"store
       ],
     });
   }
+  // The Coach AI Pass (coachAiPass.ts) is an add-on to Liftsmith coach's credits, never Pro: its own table, not `entitlements`.
+  const pass = isCoachAiStore(e.entitlement_ids, e.product_id);
+  if (pass && user && (k || e.type === "PRODUCT_CHANGE" || e.type === "SUBSCRIPTION_EXTENDED" || e.type === "BILLING_ISSUE")) {
+    const expires = e.expiration_at_ms ?? null;
+    const on = !(k?.kind === "expire" || k?.kind === "refund") && (expires == null || expires > now);
+    await storeStorePass(user, on, expires, at);
+  }
   // Everything that changes access updates the install's entitlement.
-  if (user && (k || e.type === "PRODUCT_CHANGE" || e.type === "SUBSCRIPTION_EXTENDED" || e.type === "BILLING_ISSUE")) {
+  if (!pass && user && (k || e.type === "PRODUCT_CHANGE" || e.type === "SUBSCRIPTION_EXTENDED" || e.type === "BILLING_ISSUE")) {
     const expires = e.expiration_at_ms ?? null;
     const active = k?.kind === "expire" || k?.kind === "refund" ? 0 : expires == null || expires > now ? 1 : 0;
     stmts.push({
@@ -157,7 +165,7 @@ export async function storeRcEvent(e: RcEvent, now = Date.now()): Promise<"store
       ],
     });
   }
-  await batch(stmts);
+  if (stmts.length) await batch(stmts);
   await claimFromStore(user, e.subscriber_attributes?.creator_code?.value, at);
-  return stmts.length ? "stored" : "ignored";
+  return stmts.length || pass ? "stored" : "ignored";
 }

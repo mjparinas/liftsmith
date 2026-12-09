@@ -1726,6 +1726,49 @@ const SCHEMA = [
   )`,
   // An account's events by time (assistantData.ts pages workouts by date, and reads a span of days).
   "CREATE INDEX IF NOT EXISTS sync_events_account_at ON sync_events (account_id, at)",
+  // Liftsmith coach's ledger (coachAi.ts, docs/decisions/liftsmith-coach.md), one row per account and period, each read
+  // and written by its key: `m:<YYYY-MM>` credits used in a Pacific month, `d:<YYYY-MM-DD>` turns and model spend
+  // (millionths of a dollar) in a Pacific day, and `taste` the free taste's messages, ever. Separate from the admin
+  // helpers' spend (ai.ts), so lifters' chats never eat the admins' cap.
+  `CREATE TABLE IF NOT EXISTS coach_ai_usage (
+    account_id TEXT NOT NULL,
+    period TEXT NOT NULL,
+    count INTEGER NOT NULL DEFAULT 0,
+    micros INTEGER NOT NULL DEFAULT 0,
+    updated_at INTEGER NOT NULL,
+    PRIMARY KEY (account_id, period)
+  )`,
+  // The Coach AI Pass bought on the web (coachAiPass.ts): one row per Stripe subscription, kept apart from
+  // stripe_subscriptions so a Pass never counts as Pro.
+  `CREATE TABLE IF NOT EXISTS coach_ai_passes (
+    id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL,
+    status TEXT NOT NULL,
+    period_end INTEGER,
+    updated_at INTEGER NOT NULL
+  )`,
+  "CREATE INDEX IF NOT EXISTS coach_ai_passes_account ON coach_ai_passes (account_id)",
+  // The Coach AI Pass from Google Play or the App Store, per install (RevenueCat's `coach_ai` entitlement), kept apart
+  // from `entitlements` so a Pass never counts as Pro. An install counts for the account that synced from it last.
+  `CREATE TABLE IF NOT EXISTS coach_ai_store (
+    app_user_id TEXT PRIMARY KEY,
+    active INTEGER NOT NULL,
+    expires_at INTEGER,
+    updated_at INTEGER NOT NULL
+  )`,
+  // Liftsmith coach chat transcript per account (coachAi.ts): the lifter's words and the coach's replies with
+  // proposed actions, so the thread comes back on another phone. Account-only; wiped on Clear chat, account reset
+  // and account delete. Never shared with a human coach or MCP.
+  `CREATE TABLE IF NOT EXISTS coach_ai_messages (
+    id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL,
+    role TEXT NOT NULL,
+    text TEXT NOT NULL,
+    at INTEGER NOT NULL,
+    actions TEXT,
+    system INTEGER NOT NULL DEFAULT 0
+  )`,
+  "CREATE INDEX IF NOT EXISTS coach_ai_messages_account_at ON coach_ai_messages (account_id, at)",
 ];
 
 /**

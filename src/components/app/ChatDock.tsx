@@ -18,8 +18,11 @@ import type { LivePerson } from "@/lib/trainer";
 import { useNow } from "@/lib/useNow";
 
 import { MyStatusButton, presenceText, StatusDot } from "./ChatStatus";
+import { OPEN_COACH, useCoachOn } from "./CoachAiBubble";
+import { CoachAiChat } from "./CoachAiChat";
 import { ChatThread } from "./CoachChat";
 import { Icon } from "./icons";
+import { Mascot } from "./Mascot";
 import { TeamChat } from "./TeamChat";
 
 /** Open windows at once; a third replaces the one opened longest ago. */
@@ -62,6 +65,8 @@ type Opened = { id: string; title?: string };
 /** The dock window id for a team's chat (Melvin, 2026-11-26: "when the coach clicks on team chat, it opens it up in the messages"). */
 export const teamWin = (team: string) => `tc:${team}`;
 const teamOf = (id: string) => (id.startsWith("tc:") ? id.slice(3) : null);
+/** Liftsmith coach's window (docs/decisions/liftsmith-coach.md): the AI chat, beside the people ones. */
+export const COACH_WIN = "ai:coach";
 
 /** Opens a window for `id` (or unfolds it), keeping at most DOCK_WINDOWS, the newest on the right next to the list. */
 export function openWin(wins: readonly Win[], id: string, folded = false, title?: string): Win[] {
@@ -112,6 +117,7 @@ export function ChatDock({ hidden }: { hidden: boolean }) {
   const me = useAccount((s) => s.account?.id ?? null);
   const desktop = useDesktop();
   const on = desktop && !!me;
+  const coachOn = useCoachOn();
   useLivePoll(me, on, true);
   useUnreadTitle(on);
   const live = useLive((s) => s.live);
@@ -139,7 +145,13 @@ export function ChatDock({ hidden }: { hidden: boolean }) {
       save({ open: true, wins: openWin(savedRef.current.wins, id, false, title) });
     };
     window.addEventListener(OPEN_EVENT, onOpen);
-    return () => window.removeEventListener(OPEN_EVENT, onOpen);
+    // Settings › Liftsmith coach's Open button.
+    const onCoach = () => save({ ...savedRef.current, wins: openWin(savedRef.current.wins, COACH_WIN) });
+    window.addEventListener(OPEN_COACH, onCoach);
+    return () => {
+      window.removeEventListener(OPEN_EVENT, onOpen);
+      window.removeEventListener(OPEN_COACH, onCoach);
+    };
   }, []);
 
   // Someone writes: their window opens, folded, with its count (once per new message).
@@ -160,9 +172,10 @@ export function ChatDock({ hidden }: { hidden: boolean }) {
 
   const byId = new Map((live?.people ?? []).map((p) => [p.id, p]));
   // A team's chat needs no one in the list; a person's window only while they're still there.
-  const wins = saved.wins.filter((w) => (teamOf(w.id) ? !!w.title : byId.has(w.id)));
+  const wins = saved.wins.filter((w) => (w.id === COACH_WIN ? coachOn : teamOf(w.id) ? !!w.title : byId.has(w.id)));
   const list = !!live && live.people.length > 0;
-  if (!on || hidden || (!list && wins.length === 0)) return null;
+  const coachLauncher = coachOn && !wins.some((w) => w.id === COACH_WIN);
+  if (!on || hidden || (!list && wins.length === 0 && !coachLauncher)) return null;
   const people = [...(live?.people ?? [])].sort(
     (a, b) => b.unread - a.unread || (b.last?.at ?? 0) - (a.last?.at ?? 0) || (a.name || "").localeCompare(b.name || ""),
   );
@@ -175,9 +188,10 @@ export function ChatDock({ hidden }: { hidden: boolean }) {
   return (
     <section aria-label={t("trn.dock")} className="chat-dock fixed bottom-0 right-6 z-30 flex items-end gap-3" data-testid="chat-dock">
       {wins.map((w) => {
+        const ai = w.id === COACH_WIN;
         const team = teamOf(w.id);
-        const p = team ? null : byId.get(w.id)!;
-        const name = team ? (w.title ?? t("mt.chat")) : p?.name || t("trn.noName");
+        const p = team || ai ? null : byId.get(w.id)!;
+        const name = ai ? t("lsc.name") : team ? (w.title ?? t("mt.chat")) : p?.name || t("trn.noName");
         return (
           <div
             key={w.id}
@@ -193,6 +207,8 @@ export function ChatDock({ hidden }: { hidden: boolean }) {
               >
                 {p ? (
                   <Initial person={p} />
+                ) : ai ? (
+                  <Mascot mood="curious" size={36} className="-my-1 shrink-0" />
                 ) : (
                   <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-raised text-ember">
                     <Icon name="trophy" size={18} />
@@ -201,7 +217,7 @@ export function ChatDock({ hidden }: { hidden: boolean }) {
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-semibold">{name}</span>
                   <span className="block truncate text-xs text-muted">
-                    {!p ? t("mt.chat") : p.typing ? t("trn.typingShort") : presenceText(p.presence, now)}
+                    {ai ? t("lsc.ai") : !p ? t("mt.chat") : p.typing ? t("trn.typingShort") : presenceText(p.presence, now)}
                   </span>
                 </span>
                 {w.folded && p && <Count n={p.unread} label={t("trn.unread", { count: p.unread })} />}
@@ -218,12 +234,33 @@ export function ChatDock({ hidden }: { hidden: boolean }) {
             </div>
             {!w.folded && (
               <div className="h-[26rem]">
-                {team ? <TeamChat key={w.id} id={team} mode="dock" /> : <ChatThread key={w.id} id={w.id} mode="dock" />}
+                {ai ? (
+                  <CoachAiChat mode="dock" />
+                ) : team ? (
+                  <TeamChat key={w.id} id={team} mode="dock" />
+                ) : (
+                  <ChatThread key={w.id} id={w.id} mode="dock" />
+                )}
               </div>
             )}
           </div>
         );
       })}
+      {coachLauncher && (
+        <button
+          type="button"
+          onClick={() => {
+            haptic("select");
+            sound.pop();
+            save({ ...saved, wins: openWin(saved.wins, COACH_WIN) });
+          }}
+          className="press flex min-h-12 items-center gap-2 rounded-t-2xl border border-b-0 border-line bg-surface px-4 font-semibold shadow-[0_-12px_40px_-12px_rgb(0_0_0/0.6)]"
+          data-testid="coach-ai-launcher"
+        >
+          <Mascot mood="curious" size={28} className="-my-1 shrink-0" />
+          {t("lsc.name")}
+        </button>
+      )}
       {list && live && (
         <div className="flex w-72 flex-col overflow-hidden rounded-t-2xl border border-b-0 border-line bg-surface shadow-[0_-12px_40px_-12px_rgb(0_0_0/0.6)]">
           <button

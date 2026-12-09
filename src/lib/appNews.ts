@@ -51,6 +51,12 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.70.0",
+    day: "2026-12-21",
+    headline: "Liftsmith coach: an AI coach in the app that knows your training and suggests changes you confirm",
+    changes: [{ id: "liftsmithCoach", kind: "new", icon: "sparkle", gate: "adult", route: "today" }],
+  },
+  {
     version: "0.69.2",
     day: "2026-12-20",
     headline: "Largest text no longer pushes the workout sideways",

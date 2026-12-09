@@ -120,6 +120,9 @@ export const en = {
   "pro.ft.assistantLink": "Connect an AI assistant",
   "pro.fb.assistantLink":
     "Ask your own AI assistant about your workouts, lifts and weekly sets. It can only read, never changes anything, and you choose what it sees.",
+  "pro.ft.liftsmithCoach": "Liftsmith coach: 20 credits a month",
+  "pro.fb.liftsmithCoach":
+    "Ask the in-app AI coach about your training and let it plan your week, log an injury or change today's workout, every change confirmed by you.",
   "pro.status.school":
     "Pro comes with your account because you coach a high school team with a confirmed school address. There is nothing to buy or manage.",
   "pro.status.team": "Pro comes with your account because you're on a high school team. There is nothing to buy or manage.",
@@ -248,6 +251,9 @@ export const es: Partial<Record<Key, Message>> = {
   "pro.ft.assistantLink": "Conecta un asistente de IA",
   "pro.fb.assistantLink":
     "Pregunta a tu propio asistente de IA por tus entrenamientos, ejercicios y series de la semana. Solo puede leer, nunca cambia nada, y tú eliges qué ve.",
+  "pro.ft.liftsmithCoach": "Coach Liftsmith: 20 créditos al mes",
+  "pro.fb.liftsmithCoach":
+    "Pregunta al coach de IA de la app por tu entrenamiento y deja que planifique tu semana, anote una lesión o cambie el entrenamiento de hoy, siempre con tu confirmación.",
   "pro.status.school":
     "Pro viene con tu cuenta porque entrenas a un equipo de secundaria con una dirección escolar confirmada. No hay nada que comprar ni gestionar.",
   "pro.status.team": "Pro viene con tu cuenta porque estás en un equipo de secundaria. No hay nada que comprar ni gestionar.",
@@ -379,6 +385,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "pro.ft.assistantLink": "Connecter un assistant IA",
   "pro.fb.assistantLink":
     "Interrogez votre propre assistant IA sur vos séances, vos exercices et vos séries de la semaine. Il peut seulement lire, ne modifie jamais rien, et vous choisissez ce qu’il voit.",
+  "pro.ft.liftsmithCoach": "Coach Liftsmith : 20 crédits par mois",
+  "pro.fb.liftsmithCoach":
+    "Interrogez le coach IA de l’appli sur votre entraînement et laissez-le planifier votre semaine, noter une blessure ou changer la séance du jour, chaque changement confirmé par vous.",
   "pro.status.school":
     "Pro est inclus avec votre compte parce que vous entraînez une équipe d’école secondaire avec une adresse scolaire confirmée. Il n’y a rien à acheter ni à gérer.",
   "pro.status.team":
@@ -507,6 +516,9 @@ export const de: Partial<Record<Key, Message>> = {
   "pro.ft.assistantLink": "KI-Assistenten verbinden",
   "pro.fb.assistantLink":
     "Frag deinen eigenen KI-Assistenten nach deinen Trainings, Übungen und Wochensätzen. Er kann nur lesen, ändert nie etwas, und du bestimmst, was er sieht.",
+  "pro.ft.liftsmithCoach": "Liftsmith-Coach: 20 Credits im Monat",
+  "pro.fb.liftsmithCoach":
+    "Frag den KI-Coach in der App nach deinem Training und lass ihn deine Woche planen, eine Verletzung eintragen oder das heutige Training ändern, jede Änderung von dir bestätigt.",
   "pro.status.school":
     "Pro ist in deinem Konto enthalten, weil du ein Schulteam mit bestätigter Schuladresse trainierst. Du musst nichts kaufen oder verwalten.",
   "pro.status.team": "Pro ist in deinem Konto enthalten, weil du in einem Schulteam bist. Du musst nichts kaufen oder verwalten.",
@@ -633,6 +645,9 @@ export const it: Partial<Record<Key, Message>> = {
   "pro.ft.assistantLink": "Collega un assistente IA",
   "pro.fb.assistantLink":
     "Chiedi al tuo assistente IA dei tuoi allenamenti, degli esercizi e delle serie della settimana. Può solo leggere, non cambia mai nulla, e scegli tu cosa vede.",
+  "pro.ft.liftsmithCoach": "Coach Liftsmith: 20 crediti al mese",
+  "pro.fb.liftsmithCoach":
+    "Chiedi al coach IA dell’app del tuo allenamento e lascia che pianifichi la settimana, registri un infortunio o cambi l’allenamento di oggi, con ogni modifica confermata da te.",
   "pro.status.school":
     "Pro è incluso nel tuo account perché alleni una squadra delle superiori con un indirizzo scolastico confermato. Non c’è nulla da comprare o gestire.",
   "pro.status.team": "Pro è incluso nel tuo account perché fai parte di una squadra delle superiori. Non c’è nulla da comprare o gestire.",
@@ -757,6 +772,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "pro.ft.assistantLink": "AIアシスタントと連携",
   "pro.fb.assistantLink":
     "自分のAIアシスタントに、ワークアウトや種目、今週のセット数について質問できます。読み取り専用で何も変更せず、見せる内容はあなたが選べます。",
+  "pro.ft.liftsmithCoach": "Liftsmithコーチ：毎月20クレジット",
+  "pro.fb.liftsmithCoach":
+    "アプリ内のAIコーチにトレーニングについて質問し、今週の予定づくり、ケガの記録、今日のワークアウトの変更を任せられます。変更はすべてあなたが確認してから反映されます。",
   "pro.status.school": "学校のアドレスを確認した高校のコーチなので、アカウントに Pro が含まれます。購入や管理は不要です。",
   "pro.status.team": "高校のチームに参加しているので、アカウントに Pro が含まれます。購入や管理は不要です。",
 };
@@ -881,6 +899,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "pro.ft.assistantLink": "Conecte um assistente de IA",
   "pro.fb.assistantLink":
     "Pergunte ao seu próprio assistente de IA sobre seus treinos, exercícios e séries da semana. Ele só pode ler, nunca muda nada, e você escolhe o que ele vê.",
+  "pro.ft.liftsmithCoach": "Coach Liftsmith: 20 créditos por mês",
+  "pro.fb.liftsmithCoach":
+    "Pergunte ao coach de IA do app sobre seu treino e deixe ele planejar sua semana, registrar uma lesão ou mudar o treino de hoje, com cada mudança confirmada por você.",
   "pro.status.school":
     "O Pro vem com a sua conta porque você treina uma equipe de ensino médio com um endereço escolar confirmado. Não há nada para comprar ou gerenciar.",
   "pro.status.team":
@@ -1001,6 +1022,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "pro.ft.assistantLink": "AI 어시스턴트 연결",
   "pro.fb.assistantLink":
     "내 AI 어시스턴트에게 운동, 종목, 이번 주 세트 수를 물어보세요. 읽기만 할 수 있고 아무것도 바꾸지 않으며, 무엇을 볼지는 직접 정해요.",
+  "pro.ft.liftsmithCoach": "Liftsmith 코치: 매달 20크레딧",
+  "pro.fb.liftsmithCoach":
+    "앱 속 AI 코치에게 운동을 물어보고, 이번 주 계획, 부상 기록, 오늘 운동 변경을 맡겨 보세요. 모든 변경은 직접 확인한 뒤에 적용돼요.",
   "pro.status.school": "확인된 학교 주소로 고등학교 팀을 코칭하고 있어서 Pro가 계정에 포함돼 있어요. 구매하거나 관리할 건 없어요.",
   "pro.status.team": "고등학교 팀 소속이라 Pro가 계정에 포함돼 있어요. 구매하거나 관리할 건 없어요.",
 };
@@ -1125,6 +1149,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "pro.ft.assistantLink": "Yapay zekâ asistanı bağla",
   "pro.fb.assistantLink":
     "Kendi yapay zekâ asistanına antrenmanlarını, hareketlerini ve haftalık setlerini sor. Yalnızca okuyabilir, hiçbir şeyi değiştirmez; neyi göreceğini sen seçersin.",
+  "pro.ft.liftsmithCoach": "Liftsmith Koçu: ayda 20 kredi",
+  "pro.fb.liftsmithCoach":
+    "Uygulamadaki yapay zekâ koçuna antrenmanını sor; haftanı planlasın, sakatlık kaydetsin ya da bugünkü antrenmanı değiştirsin. Her değişikliği sen onaylarsın.",
   "pro.status.school":
     "Onaylanmış bir okul adresiyle bir lise takımına koçluk yaptığın için Pro hesabınla birlikte gelir. Satın alacak ya da yönetecek bir şey yok.",
   "pro.status.team": "Bir lise takımında olduğun için Pro hesabınla birlikte gelir. Satın alacak ya da yönetecek bir şey yok.",
@@ -1251,6 +1278,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "pro.ft.assistantLink": "Połącz asystenta AI",
   "pro.fb.assistantLink":
     "Pytaj własnego asystenta AI o treningi, ćwiczenia i serie w tym tygodniu. Może tylko czytać, niczego nie zmienia, a ty wybierasz, co widzi.",
+  "pro.ft.liftsmithCoach": "Coach Liftsmith: 20 kredytów miesięcznie",
+  "pro.fb.liftsmithCoach":
+    "Pytaj coacha AI w aplikacji o trening i pozwól mu zaplanować tydzień, zapisać kontuzję lub zmienić dzisiejszy trening. Każdą zmianę zatwierdzasz ty.",
   "pro.status.school":
     "Pro masz w ramach konta, bo trenujesz szkolną drużynę z potwierdzonym adresem szkoły. Nie musisz niczego kupować ani niczym zarządzać.",
   "pro.status.team": "Pro masz w ramach konta, bo jesteś w szkolnej drużynie. Nie musisz niczego kupować ani niczym zarządzać.",

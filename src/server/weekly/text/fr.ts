@@ -1328,6 +1328,18 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Votre assistant peut aussi vous expliquer plus en détail une note du coach ou une semaine de décharge, avec vos propres chiffres.",
   },
+  "liftsmith-coach": {
+    title: "Voici Coach Liftsmith",
+    intro:
+      "Coach Liftsmith est un coach à qui vous pouvez écrire dans l’appli. Il connaît votre entraînement et peut modifier votre plan, mais seulement avec votre accord.",
+    points: [
+      "Demandez pourquoi la séance du jour est ainsi, que faire d’une épaule douloureuse ou comment faire tenir une séance en 30 minutes.",
+      "Il peut planifier votre semaine, enregistrer une routine, noter une blessure, lancer une décharge ou démarrer votre séance. Chaque changement apparaît sous forme de carte à approuver d’abord.",
+      "Il s’en tient à vous, votre entraînement, la récupération et les conseils nutritionnels. Pour le reste, c’est un non poli.",
+      "Pro comprend 20 messages par mois, et votre première séance terminée en débloque 5 gratuits pour l’essayer.",
+    ],
+    dyk: "Réglages › Coach Liftsmith vous laisse choisir si les changements demandent d’abord, s’appliquent avec Annuler ou ne sont jamais faits.",
+  },
   "done-today-widget": {
     title: "Fini pour aujourd’hui sur tes widgets",
     intro:

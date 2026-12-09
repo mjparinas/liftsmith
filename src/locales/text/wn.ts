@@ -4,7 +4,10 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
-  "wn.c.planPhaseC.title": "Plans for trap bars, quiet flats and twenty minutes",
+  "wn.c.liftsmithCoach.title": "Meet Liftsmith coach",
+  "wn.c.liftsmithCoach.body":
+    "Tap the coach bubble to ask about your training: why today looks the way it does, a sore knee, a short session. It can plan your week, save a routine or start your workout, and you confirm every change. 5 free messages after your first workout; Pro gets 20 a month.",
+"wn.c.planPhaseC.title": "Plans for trap bars, quiet flats and twenty minutes",
   "wn.c.planPhaseC.body":
     "Browse plans adds trap-bar full body, a quiet apartment session and a twenty-minute full body on the free shelf, plus rack-only, landmine corner and single-leg lower rebuild for Pro.",
   "wn.c.planUsageRank.title": "Popular plans learn from real saves",
@@ -486,7 +489,10 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
-  "wn.c.planPhaseC.title": "Planes para barra trampa, pisos silenciosos y veinte minutos",
+  "wn.c.liftsmithCoach.title": "Te presentamos a Coach Liftsmith",
+  "wn.c.liftsmithCoach.body":
+    "Toca la burbuja del coach para preguntar sobre tu entrenamiento: por qué hoy es así, una rodilla dolorida, una sesión corta. Puede planificar tu semana, guardar una rutina o empezar tu entrenamiento, y tú confirmas cada cambio. 5 mensajes gratis tras tu primer entrenamiento; Pro tiene 20 al mes.",
+"wn.c.planPhaseC.title": "Planes para barra trampa, pisos silenciosos y veinte minutos",
   "wn.c.planPhaseC.body":
     "Ver planes añade cuerpo completo con barra trampa, una sesión de piso silencioso y un cuerpo completo de veinte minutos en la estantería gratis, más solo rack, esquina landmine y reconstrucción unilateral de piernas para Pro.",
   "wn.c.planUsageRank.title": "Los planes populares aprenden de los guardados reales",
@@ -979,7 +985,10 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
-  "wn.c.planPhaseC.title": "Plans pour trap bar, appartements discrets et vingt minutes",
+  "wn.c.liftsmithCoach.title": "Voici Coach Liftsmith",
+  "wn.c.liftsmithCoach.body":
+    "Touchez la bulle du coach pour poser vos questions sur l’entraînement : pourquoi la séance du jour est ainsi, un genou douloureux, une séance courte. Il peut planifier votre semaine, enregistrer une routine ou lancer votre séance, et vous confirmez chaque changement. 5 messages gratuits après votre première séance ; Pro en donne 20 par mois.",
+"wn.c.planPhaseC.title": "Plans pour trap bar, appartements discrets et vingt minutes",
   "wn.c.planPhaseC.body":
     "Parcourir les programmes ajoute un full body trap bar, une séance d’appartement silencieux et un full body de vingt minutes sur la vitrine gratuite, plus rack seul, coin landmine et reconstruction unilatérale des jambes pour Pro.",
   "wn.c.planUsageRank.title": "Les plans populaires apprennent des vrais enregistrements",
@@ -1476,7 +1485,10 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
-  "wn.c.planPhaseC.title": "Pläne für Trap Bar, leise Wohnungen und zwanzig Minuten",
+  "wn.c.liftsmithCoach.title": "Das ist der Liftsmith-Coach",
+  "wn.c.liftsmithCoach.body":
+    "Tippe auf die Coach-Blase und frag nach deinem Training: warum heute so aussieht, wie es aussieht, ein schmerzendes Knie, eine kurze Einheit. Er kann deine Woche planen, eine Routine speichern oder dein Training starten, und du bestätigst jede Änderung. 5 kostenlose Nachrichten nach deinem ersten Training; mit Pro 20 im Monat.",
+"wn.c.planPhaseC.title": "Pläne für Trap Bar, leise Wohnungen und zwanzig Minuten",
   "wn.c.planPhaseC.body":
     "Pläne durchsuchen ergänzt Ganzkörper mit Trap Bar, eine leise Wohnungs-Session und ein Zwanzig-Minuten-Ganzkörper im gratis Regal, plus nur Rack, Landmine-Ecke und einbeiniger Unterkörper-Wiederaufbau für Pro.",
   "wn.c.planUsageRank.title": "Beliebte Pläne lernen von echten Speicherungen",
@@ -1967,7 +1979,10 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
-  "wn.c.planPhaseC.title": "Piani per trap bar, case silenziose e venti minuti",
+  "wn.c.liftsmithCoach.title": "Ecco Coach Liftsmith",
+  "wn.c.liftsmithCoach.body":
+    "Tocca la bolla del coach per chiedere del tuo allenamento: perché oggi è così, un ginocchio dolorante, una sessione breve. Può pianificare la settimana, salvare una routine o avviare l’allenamento, e confermi tu ogni modifica. 5 messaggi gratuiti dopo il primo allenamento; con Pro 20 al mese.",
+"wn.c.planPhaseC.title": "Piani per trap bar, case silenziose e venti minuti",
   "wn.c.planPhaseC.body":
     "Sfoglia piani aggiunge full body con trap bar, una sessione da appartamento silenzioso e un full body da venti minuti sullo scaffale gratis, più solo rack, angolo landmine e ricostruzione unilaterale delle gambe per Pro.",
   "wn.c.planUsageRank.title": "I piani popolari imparano dai salvataggi reali",
@@ -2458,7 +2473,10 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
-  "wn.c.planPhaseC.title": "トラップバー、静かな部屋、20分向けのプラン",
+  "wn.c.liftsmithCoach.title": "Liftsmithコーチが登場",
+  "wn.c.liftsmithCoach.body":
+    "コーチのバブルをタップして、トレーニングについて質問できます。今日の内容の理由、膝の痛み、短時間のセッションなど。今週の予定を立てたり、ルーティンを保存したり、ワークアウトを始めたりでき、変更はすべてあなたが確認します。最初のワークアウト後に無料メッセージ5件、Proなら毎月20件。",
+"wn.c.planPhaseC.title": "トラップバー、静かな部屋、20分向けのプラン",
   "wn.c.planPhaseC.body":
     "プランを見るに、トラップバーの全身、静かなアパート向け、20分の全身が無料棚に加わり、Pro向けにラックのみ、ランドマインのコーナー、片脚の下半身再建も追加されます。",
   "wn.c.planUsageRank.title": "人気プランは実際の保存から学ぶ",
@@ -2931,7 +2949,10 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
-  "wn.c.planPhaseC.title": "Planos para trap bar, casas silenciosas e vinte minutos",
+  "wn.c.liftsmithCoach.title": "Conheça o Coach Liftsmith",
+  "wn.c.liftsmithCoach.body":
+    "Toque na bolha do coach para perguntar sobre seu treino: por que o de hoje está assim, um joelho dolorido, uma sessão curta. Ele pode planejar sua semana, salvar uma rotina ou começar seu treino, e você confirma cada mudança. 5 mensagens grátis depois do primeiro treino; o Pro tem 20 por mês.",
+"wn.c.planPhaseC.title": "Planos para trap bar, casas silenciosas e vinte minutos",
   "wn.c.planPhaseC.body":
     "Ver planos acrescenta full body com trap bar, uma sessão de apartamento silencioso e um full body de vinte minutos na prateleira grátis, mais só rack, canto landmine e reconstrução unilateral das pernas para Pro.",
   "wn.c.planUsageRank.title": "Os planos populares aprendem com guardados reais",
@@ -3415,7 +3436,10 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
-  "wn.c.planPhaseC.title": "트랩바·조용한 집·20분용 플랜",
+  "wn.c.liftsmithCoach.title": "Liftsmith 코치를 만나 보세요",
+  "wn.c.liftsmithCoach.body":
+    "코치 버블을 눌러 운동에 대해 물어보세요. 오늘 운동이 왜 이런지, 아픈 무릎, 짧은 세션까지요. 이번 주 계획을 세우고, 루틴을 저장하고, 운동을 시작할 수 있으며, 모든 변경은 직접 확인해요. 첫 운동 후 무료 메시지 5개, Pro는 매달 20개.",
+"wn.c.planPhaseC.title": "트랩바·조용한 집·20분용 플랜",
   "wn.c.planPhaseC.body":
     "플랜 찾아보기에 트랩바 전신, 조용한 아파트 세션, 20분 전신이 무료 선반에 추가되고, Pro용으로 랙만, 랜드마인 코너, 한 다리 하체 재건도 들어갑니다.",
   "wn.c.planUsageRank.title": "인기 플랜이 실제 저장에서 배워요",
@@ -3875,7 +3899,10 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
-  "wn.c.planPhaseC.title": "Plany na trap bar, ciche mieszkania i dwadzieścia minut",
+  "wn.c.liftsmithCoach.title": "Poznaj Coacha Liftsmith",
+  "wn.c.liftsmithCoach.body":
+    "Stuknij dymek coacha i zapytaj o trening: dlaczego dziś wygląda tak, a nie inaczej, co z bolącym kolanem, jak zmieścić krótką sesję. Może zaplanować tydzień, zapisać zestaw lub zacząć trening, a każdą zmianę zatwierdzasz ty. 5 darmowych wiadomości po pierwszym treningu; Pro daje 20 miesięcznie.",
+"wn.c.planPhaseC.title": "Plany na trap bar, ciche mieszkania i dwadzieścia minut",
   "wn.c.planPhaseC.body":
     "Przeglądaj plany dodaje full body z trap barem, cichą sesję w mieszkaniu i dwudziestominutowy full body na darmowej półce, plus sam rack, róg landmine i jednostronną odbudowę nóg dla Pro.",
   "wn.c.planUsageRank.title": "Popularne plany uczą się z prawdziwych zapisów",
@@ -4357,7 +4384,10 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
-  "wn.c.planPhaseC.title": "Trap bar, sessiz evler ve yirmi dakika için planlar",
+  "wn.c.liftsmithCoach.title": "Liftsmith Koçu ile tanış",
+  "wn.c.liftsmithCoach.body":
+    "Antrenmanını sormak için koç balonuna dokun: bugünkü antrenman neden böyle, ağrıyan bir diz, kısa bir seans. Haftanı planlayabilir, bir rutin kaydedebilir ya da antrenmanını başlatabilir; her değişikliği sen onaylarsın. İlk antrenmanından sonra 5 ücretsiz mesaj; Pro'da ayda 20.",
+"wn.c.planPhaseC.title": "Trap bar, sessiz evler ve yirmi dakika için planlar",
   "wn.c.planPhaseC.body":
     "Planlara göz at, ücretsiz rafa trap bar full body, sessiz daire seansı ve yirmi dakikalık full body ekler; Pro’ya rack-only, landmine köşesi ve tek bacak alt vücut yeniden inşası da gelir.",
   "wn.c.planUsageRank.title": "Popüler planlar gerçek kayıtlardan öğrenir",

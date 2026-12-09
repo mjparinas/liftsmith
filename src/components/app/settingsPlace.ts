@@ -18,6 +18,7 @@ export const PLACE_TITLE: Record<Place, MessageKey> = {
   body: "settings.g.body",
   data: "settings.g.data",
   labs: "lab.row",
+  coach: "settings.title",
   plan: "train.title",
   account: "settings.title",
   gym: "settings.title",
@@ -40,6 +41,8 @@ export function openPlace(place: Place) {
       return go("settings", place);
     case "labs":
       return can("labs") ? go("settings", "labs") : go("pro", "labs");
+    case "coach":
+      return go("settings", "coach");
     case "plan":
       return go("training");
     case "pro":
