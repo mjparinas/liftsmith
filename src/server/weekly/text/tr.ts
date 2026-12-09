@@ -1316,6 +1316,18 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Asistanın bir koç notunu ya da deload haftasını da kendi sayılarınla daha ayrıntılı açıklayabilir.",
   },
+  "liftsmith-coach": {
+    title: "Liftsmith Koçu ile tanış",
+    intro:
+      "Liftsmith Koçu, uygulamanın içinden mesaj atabileceğin bir koç. Antrenmanını bilir ve planında değişiklik yapabilir, ama yalnızca senin onayladıklarını.",
+    points: [
+      "Bugünkü antrenmanın neden böyle olduğunu, ağrıyan bir omuzla ne yapacağını ya da bir seansı 30 dakikaya nasıl sığdıracağını sor.",
+      "Haftanı planlayabilir, bir rutin kaydedebilir, sakatlık kaydedebilir, deload başlatabilir ya da antrenmanını başlatabilir. Her değişiklik önce onaylaman için bir kart olarak görünür.",
+      "Sen, antrenmanın, toparlanman ve beslenme tavsiyeleriyle sınırlı kalır. Geri kalan her şeye kibarca hayır der.",
+      "Pro ayda 20 mesaj içerir, ilk tamamladığın antrenman da denemen için 5 ücretsiz mesajın kilidini açar.",
+    ],
+    dyk: "Ayarlar › Liftsmith Koçu'nda değişikliklerin önce sorup sormayacağını, Geri al ile hemen uygulanıp uygulanmayacağını ya da hiç yapılmayacağını seçersin.",
+  },
   "done-today-widget": {
     title: "Bugünlük bitti, widget’larda da",
     intro:
@@ -1411,5 +1423,16 @@ export const emails: Record<string, Words> = {
       "Dinlenme günlerinde seri suçluluğu yok: yapılacak bir şey varken koç notları durur.",
     ],
     dyk: "Sade mod yalnızca hareketi ve konfetiyi keser — bu satırlar görünmeye devam eder.",
+  },
+  "dyk-rate": {
+    title: "Biliyor muydun? İstediğinde Liftsmith’i değerlendir",
+    intro: "Mağaza puanları başka sporcuların uygulamayı bulmasına yardım eder. İyi anlarda sorarız — listeyi sen de açabilirsin.",
+    points: [
+      "Bir rekor, haftalık hedef, sezon seviyesi, antrenman kilometre taşı veya 30 günlük meydan okuma gününden sonra telefon uygulamaları mağazanın puan penceresini gösterebilir.",
+      "Set sırasında asla; iptal edilen antrenman, geri bildirim, kapatılan Pro ekranı veya biten denemenin hemen ardından da bekleriz.",
+      "Ayarlar › Yardım › Liftsmith’i değerlendir, puan bırakmak istediğinde mağaza sayfasını açar.",
+      "İyi bir puan istemeyiz ve incelemeyi ödüllendirmeyiz.",
+    ],
+    dyk: "Pencerenin çıkıp çıkmayacağına Apple ve Google karar verir; Liftsmith’i değerlendir her zaman sayfayı açar.",
   },
 };

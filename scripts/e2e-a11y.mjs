@@ -861,7 +861,8 @@ if (runs("app"))
     await page.reload();
     // Light mode: every main screen again, so the light tokens pass contrast too.
     await page.goto(`${server.url}/app/#/settings/look`);
-    await page.getByRole("button", { name: "Light", exact: true }).click();
+    await page.getByRole("heading", { name: "Look and feel" }).waitFor();
+    await page.getByRole("group", { name: "Appearance" }).getByRole("button", { name: "Light", exact: true }).click();
     await page.waitForFunction(() => document.documentElement.dataset.theme === "light");
     await scan("light settings look");
     await page.goto(`${server.url}/app/#/settings`);
@@ -1102,7 +1103,8 @@ if (runs("more"))
       fail.push("desktop: no desktop layout at 1440 wide");
     for (const theme of ["Dark", "Light"]) {
       await dp.goto(`${server.url}/app/#/settings/look`);
-      await dp.getByRole("button", { name: theme, exact: true }).click();
+      await dp.getByRole("heading", { name: "Look and feel" }).waitFor();
+      await dp.getByRole("group", { name: "Appearance" }).getByRole("button", { name: theme, exact: true }).click();
       for (const tab of ["today", "recovery", "stats", "friends", "achievements", "settings"]) {
         await dp.goto(`${server.url}/app/#/${tab}`);
         await dp.getByRole("heading", { level: 1 }).first().waitFor();

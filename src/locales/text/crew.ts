@@ -9,7 +9,6 @@ export const en = {
   "crew.chatNoneBody": "Messages here go to everyone in the club. Plan a time, cheer each other on. Anyone can report a message.",
   "crew.write": "Message the club",
   "crew.send": "Send",
-  "crew.earlier": "Load earlier messages",
   "crew.notify": "Notify me",
   "crew.notifyNote": "New messages and crew sessions from this club. At most one chat push an hour.",
   "crew.notifyGym":
@@ -58,7 +57,6 @@ export const es: Partial<Record<Key, Message>> = {
   "crew.chatNoneBody": "Los mensajes de aquí llegan a todo el club. Quedad a una hora, animaos. Cualquiera puede denunciar un mensaje.",
   "crew.write": "Escribe al club",
   "crew.send": "Enviar",
-  "crew.earlier": "Cargar mensajes anteriores",
   "crew.notify": "Avisarme",
   "crew.notifyNote": "Mensajes nuevos y sesiones en grupo de este club. Como mucho un aviso del chat por hora.",
   "crew.notifyGym":
@@ -106,7 +104,6 @@ export const fr: Partial<Record<Key, Message>> = {
   "crew.chatNoneBody": "Les messages d’ici vont à tout le club. Fixez une heure, encouragez-vous. Tout le monde peut signaler un message.",
   "crew.write": "Écrire au club",
   "crew.send": "Envoyer",
-  "crew.earlier": "Charger les messages plus anciens",
   "crew.notify": "Me prévenir",
   "crew.notifyNote": "Nouveaux messages et séances en groupe de ce club. Au plus une notification de discussion par heure.",
   "crew.notifyGym":
@@ -154,7 +151,6 @@ export const de: Partial<Record<Key, Message>> = {
   "crew.chatNoneBody": "Nachrichten hier gehen an alle im Club. Verabredet euch, feuert euch an. Jede Nachricht kann gemeldet werden.",
   "crew.write": "Dem Club schreiben",
   "crew.send": "Senden",
-  "crew.earlier": "Ältere Nachrichten laden",
   "crew.notify": "Benachrichtigen",
   "crew.notifyNote": "Neue Nachrichten und Crew-Trainings aus diesem Club. Höchstens eine Chat-Mitteilung pro Stunde.",
   "crew.notifyGym":
@@ -203,7 +199,6 @@ export const it: Partial<Record<Key, Message>> = {
   "crew.chatNoneBody": "I messaggi qui arrivano a tutto il club. Fissate un orario, incoraggiatevi. Chiunque può segnalare un messaggio.",
   "crew.write": "Scrivi al club",
   "crew.send": "Invia",
-  "crew.earlier": "Carica i messaggi precedenti",
   "crew.notify": "Avvisami",
   "crew.notifyNote": "Nuovi messaggi e allenamenti di gruppo di questo club. Al massimo una notifica della chat all’ora.",
   "crew.notifyGym":
@@ -252,7 +247,6 @@ export const ja: Partial<Record<Key, Message>> = {
     "ここでのメッセージはクラブ全員に届きます。時間を決めたり、励まし合ったりしましょう。メッセージは誰でも報告できます。",
   "crew.write": "クラブにメッセージ",
   "crew.send": "送信",
-  "crew.earlier": "以前のメッセージを読み込む",
   "crew.notify": "通知する",
   "crew.notifyNote": "このクラブの新しいメッセージとクルーセッション。チャットの通知は1時間に1回まで。",
   "crew.notifyGym":
@@ -301,7 +295,6 @@ export const pt: Partial<Record<Key, Message>> = {
     "As mensagens aqui vão para todo mundo do clube. Marquem um horário, incentivem uns aos outros. Qualquer pessoa pode denunciar uma mensagem.",
   "crew.write": "Mande uma mensagem ao clube",
   "crew.send": "Enviar",
-  "crew.earlier": "Carregar mensagens anteriores",
   "crew.notify": "Me avisar",
   "crew.notifyNote": "Mensagens novas e treinos em grupo deste clube. No máximo um aviso do chat por hora.",
   "crew.notifyGym":
@@ -348,7 +341,6 @@ export const ko: Partial<Record<Key, Message>> = {
   "crew.chatNoneBody": "여기 메시지는 클럽의 모든 사람에게 전달돼요. 시간을 정하고 서로 응원해 주세요. 누구나 메시지를 신고할 수 있어요.",
   "crew.write": "클럽에 메시지 보내기",
   "crew.send": "보내기",
-  "crew.earlier": "이전 메시지 불러오기",
   "crew.notify": "알림 받기",
   "crew.notifyNote": "이 클럽의 새 메시지와 크루 운동 알림이에요. 채팅 알림은 한 시간에 한 번까지만 보내요.",
   "crew.notifyGym":
@@ -396,7 +388,6 @@ export const tr: Partial<Record<Key, Message>> = {
     "Buradaki mesajlar kulüpteki herkese gider. Bir saat belirleyin, birbirinizi destekleyin. Herkes bir mesajı şikayet edebilir.",
   "crew.write": "Kulübe mesaj yaz",
   "crew.send": "Gönder",
-  "crew.earlier": "Önceki mesajları yükle",
   "crew.notify": "Bana haber ver",
   "crew.notifyNote": "Bu kulüpten yeni mesajlar ve ekip antrenmanları. Sohbetten saatte en fazla bir bildirim.",
   "crew.notifyGym":
@@ -445,7 +436,6 @@ export const pl: Partial<Record<Key, Message>> = {
     "Wiadomości tutaj trafiają do wszystkich w klubie. Umówcie się na godzinę, dopingujcie się. Każdy może zgłosić wiadomość.",
   "crew.write": "Napisz do klubu",
   "crew.send": "Wyślij",
-  "crew.earlier": "Wczytaj starsze wiadomości",
   "crew.notify": "Powiadamiaj mnie",
   "crew.notifyNote": "Nowe wiadomości i treningi ekipy z tego klubu. Najwyżej jedno powiadomienie z czatu na godzinę.",
   "crew.notifyGym":

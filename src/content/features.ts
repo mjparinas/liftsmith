@@ -1307,6 +1307,16 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         added: "2026-12-04",
       },
       {
+        id: "liftsmith-coach",
+        name: "Liftsmith coach",
+        body: "An AI coach inside the app that knows your training. Ask why today looks the way it does, what to do about a sore knee or how to fit a short session in, and it can plan your week, log an injury, save a routine, start your workout or change today's call. Every change shows a card you confirm first, unless you choose to apply them at once.",
+        tier: "both",
+        proPart: "Free lifters get 5 messages after their first workout; Pro gets 20 credits a month, and the Coach AI Pass adds 150.",
+        pro: "liftsmithCoach",
+        note: "Needs an account and a connection; not for lifters under 18. It stays on training, health, nutrition advice and exercise, and never handles payments, messages or your cycle.",
+        added: "2026-12-08",
+      },
+      {
         id: "health-save",
         name: "Workouts saved to your health app",
         body: "Each finished workout is saved to Health Connect or Apple Health as a strength workout, with calories and heart rate.",

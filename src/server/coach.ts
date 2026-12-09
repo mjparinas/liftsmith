@@ -42,7 +42,8 @@ export const COACH_LIMITS = {
   /** Characters in one chat message, messages sent per account per hour, and how many a thread loads at once. */
   message: 1000,
   messagesPerHour: 120,
-  page: 100,
+  /** Newest messages loaded at once; Show earlier / scroll up loads another page of this size. Full history kept. */
+  page: 30,
   /** A client with no workout this long is "quiet", and their coach is told once. */
   quietMs: 7 * 86_400_000,
   /** How far back a coach sees a sharing client's food days. */

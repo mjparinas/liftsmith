@@ -1324,6 +1324,18 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Dein Assistent kann dir auch eine Coach-Notiz oder eine Deload-Woche genauer erklären, mit deinen eigenen Zahlen.",
   },
+  "liftsmith-coach": {
+    title: "Das ist der Liftsmith-Coach",
+    intro:
+      "Der Liftsmith-Coach ist ein Coach, dem du in der App schreiben kannst. Er kennt dein Training und kann deinen Plan ändern, aber nur so, wie du es freigibst.",
+    points: [
+      "Frag, warum das heutige Training so aussieht, was du bei einer schmerzenden Schulter tun sollst oder wie eine Einheit in 30 Minuten passt.",
+      "Er kann deine Woche planen, eine Routine speichern, eine Verletzung eintragen, eine Deload-Woche starten oder dein Training beginnen. Jede Änderung erscheint als Karte, die du zuerst freigibst.",
+      "Er bleibt bei dir, deinem Training, der Erholung und Ernährungstipps. Alles andere bekommt ein freundliches Nein.",
+      "Pro enthält 20 Nachrichten im Monat, und dein erstes abgeschlossenes Training schaltet 5 kostenlose zum Ausprobieren frei.",
+    ],
+    dyk: "Unter Einstellungen › Liftsmith-Coach wählst du, ob Änderungen erst fragen, mit Rückgängig übernommen werden oder nie passieren.",
+  },
   "done-today-widget": {
     title: "Heute fertig, auf deinen Widgets",
     intro:
@@ -1419,5 +1431,17 @@ export const emails: Record<string, Words> = {
       "Kein Serien-Schuldgefühl an Ruhetagen: Coach-Notizen bleiben, wenn etwas zu tun ist.",
     ],
     dyk: "Lean-Modus schneidet nur Bewegung und Konfetti weg — diese Zeilen bleiben.",
+  },
+  "dyk-rate": {
+    title: "Schon gewusst? Liftsmith bewerten, wenn du willst",
+    intro:
+      "Store-Bewertungen helfen anderen Liftern, die App zu finden. Wir fragen in guten Momenten — und du kannst den Eintrag selbst öffnen.",
+    points: [
+      "Nach einer Bestleistung, dem Wochenziel, einer Saisonstufe, einem Trainingsmeilenstein oder einem 30-Tage-Challenge-Tag können die Telefon-Apps die Store-Bewertung zeigen.",
+      "Nie mitten im Satz, und wir warten nach einem verworfenen Training, Feedback, geschlossenem Pro-Bildschirm oder abgelaufenem Trial.",
+      "Einstellungen › Hilfe › Liftsmith bewerten öffnet den Store-Eintrag, wenn du bewerten möchtest.",
+      "Wir bitten nie um eine gute Bewertung und belohnen keine Rezension.",
+    ],
+    dyk: "Apple und Google entscheiden, ob die Abfrage erscheint; Liftsmith bewerten öffnet immer den Eintrag.",
   },
 };

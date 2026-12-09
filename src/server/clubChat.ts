@@ -34,8 +34,8 @@ const s = (v: unknown) => (v == null ? "" : String(v));
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
 
-/** Messages a page of the chat holds. */
-export const CHAT_PAGE = 50;
+/** Messages a page of the chat holds (Show earlier / scroll up loads another). Full history kept. */
+export const CHAT_PAGE = 30;
 /** Per account per day. */
 export const CHAT_DAILY = { say: 300, crew: 10, going: 200 };
 /** A chat push to one member waits at least this long after the last one from the same club. */
@@ -100,7 +100,7 @@ function toMessage(viewer: string, owner: string, r: Row): ClubMessage {
 }
 
 /**
- * A page of the club's chat, oldest first: the newest `CHAT_PAGE` messages, or those before `before` (Load earlier),
+ * A page of the club's chat, oldest first: the newest `CHAT_PAGE` messages, or those before `before` (Show earlier messages),
  * or only those after `after` (the screen asking for what's new while it's open). Reading the newest marks the chat
  * read, so its unread count and pushes start again from now.
  */

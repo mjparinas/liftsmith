@@ -348,7 +348,7 @@ export const SETTINGS: Setting[] = [
     label: "Admin AI helpers",
     group: "Admin panel",
     need: "optional",
-    what: "Claude in the admin panel: report suggestions, gym details and duplicates, Ask AI on every tab, Inbox drafts and the digest's summary (Flags › Admin AI helpers and AI daily cap).",
+    what: "Claude in the admin panel (report suggestions, gym details and duplicates, Ask AI on every tab, Inbox drafts and the digest's summary; Flags › Admin AI helpers and AI daily cap) and Liftsmith coach in the app (its own credits and a $3 a day cap per account, never the admin cap; Flags › Liftsmith coach).",
   },
   // Sign-in
   {
@@ -388,6 +388,14 @@ export const SETTINGS: Setting[] = [
     group: "Payments",
     need: "recommended",
     what: "With any of the four missing, the web app sells nothing and stays unlocked.",
+  },
+  {
+    names: ["STRIPE_PRICE_COACH_AI_MONTHLY", "STRIPE_PRICE_COACH_AI_ANNUAL"],
+    all: true,
+    label: "Stripe Coach AI Pass (Liftsmith coach credits on the web)",
+    group: "Payments",
+    need: "optional",
+    what: "$4.99 a month or $29.99 a year for 150 more Liftsmith coach credits. Without both, the web shows the Pass as Coming soon. Kept out of Pro: it never unlocks Pro features.",
   },
   {
     names: ["STRIPE_PRICE_LIFETIME"],

@@ -22,6 +22,7 @@ import { connectHealth, healthAvailable, readBodyStats, readHints } from "@/lib/
 import { t } from "@/lib/i18n";
 import { haptic } from "@/lib/juice";
 import { KNOWN_LIFTS } from "@/lib/progression";
+import { noteRatingCool } from "@/lib/rateApp";
 import { keepStorage } from "@/lib/saving";
 import { useApp } from "@/lib/store";
 import { tooYoung } from "@/lib/teen";
@@ -690,6 +691,7 @@ export function Onboarding({ rerun = false }: { rerun?: boolean }) {
               className="mt-2 w-full"
               onClick={() => {
                 track("paywall_close", { from: "setup" });
+                noteRatingCool("paywall");
                 finish(declineTrial(offerDays ?? trialDays, Date.now()));
               }}
             >

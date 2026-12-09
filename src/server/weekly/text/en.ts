@@ -1336,6 +1336,18 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Your assistant can also explain a coach's note or a deload in more detail, using your own numbers.",
   },
+  "liftsmith-coach": {
+    title: "Meet Liftsmith coach",
+    intro:
+      "Liftsmith coach is a coach you can message inside the app. It knows your training and can make changes to your plan, but only the ones you approve.",
+    points: [
+      "Ask why today's workout looks the way it does, what to do about a sore shoulder, or how to fit a session into 30 minutes.",
+      "It can plan your week, save a routine, log an injury, start a deload or start your workout. Each change shows up as a card for you to approve first.",
+      "It sticks to you, your training, recovery and nutrition advice. Anything else gets a polite no.",
+      "Pro includes 20 messages a month, and your first finished workout unlocks 5 free ones to try it.",
+    ],
+    dyk: "Settings › Liftsmith coach lets you choose whether changes ask first, apply with an Undo, or are never made at all.",
+  },
   "done-today-widget": {
     title: "Done for today on your widgets",
     intro:
@@ -1430,5 +1442,16 @@ export const emails: Record<string, Words> = {
       "No streak guilt on rest days: Coach's notes still show when something needs doing.",
     ],
     dyk: "Lean mode only cuts motion and confetti — these lines still show.",
+  },
+  "dyk-rate": {
+    title: "Did you know? Rate Liftsmith when you're ready",
+    intro: "Store ratings help other lifters find the app. We ask at happy moments — and you can open the listing yourself.",
+    points: [
+      "After a PR, weekly goal, season tier, workout milestone or 30-day challenge mark, the phone apps may show the store's own rating prompt.",
+      "We never ask mid-set, and we wait after a discarded workout, feedback, a closed Pro screen or a trial that just ended.",
+      "Settings › Help › Rate Liftsmith opens the store listing whenever you want to leave a rating.",
+      "We never ask for a good rating or reward a review.",
+    ],
+    dyk: "Apple and Google decide whether the in-app prompt appears; Rate Liftsmith always opens the listing.",
   },
 };

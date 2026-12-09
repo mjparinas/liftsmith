@@ -61,6 +61,7 @@ import { Achievements, useGame } from "./Achievements";
 import { AssistantConsent } from "./AssistantConsent";
 import { ChatDock } from "./ChatDock";
 import { CheckinToasts } from "./CheckinToasts";
+import { CoachAiBubble } from "./CoachAiBubble";
 import { CoachProgramScreen } from "./CoachProgram";
 import { Community } from "./Community";
 import { Connections } from "./Connections";
@@ -635,6 +636,9 @@ export function App() {
       {sidebar ? <Sidebar route={route} /> : showNav && <TabBar route={route} />}
       {/* Coach chat's dock, bottom right on the desktop layout (ChatDock.tsx); not over a workout or Coaching's own chat. */}
       {sidebar && <ChatDock hidden={route === "trainer" && (arg === "messages" || !!arg?.startsWith("m."))} />}
+      {/* Liftsmith coach on phones and tablets: a bubble over the tab bar that opens the chat (CoachAiBubble.tsx); not on
+          the stretch player or Coaching's own chat. On desktop it is a window in the dock above. */}
+      {!sidebar && showNav && route !== "stretch" && !(route === "trainer" && !!arg?.startsWith("m.")) && <CoachAiBubble route={route} />}
       {/* The desktop web app's keyboard: search, the shortcuts list and G then a letter (DeskKeys.tsx). */}
       <DeskKeys />
       <Toaster />

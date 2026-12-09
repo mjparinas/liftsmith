@@ -791,6 +791,12 @@ export const pt: FeaturesText = {
       body: "Conecte o Claude ou outro assistente de IA à sua conta e pergunte sobre seu treino: como foi seu supino neste mês, o treino de hoje e o porquê, quais músculos estão com poucas séries nesta semana. Ele só pode ler, nunca muda nada e recebe os mesmos números do app. Você escolhe se ele também vê gordura corporal, recuperação ou lesões, e desconecta quando quiser em Ajustes › Apps conectados.",
       note: "Você adiciona o Liftsmith no seu assistente e autoriza no site do Liftsmith. Precisa de uma conta; não é para menores de 18 anos.",
     },
+    "liftsmith-coach": {
+      name: "Coach Liftsmith",
+      body: "Um coach de IA dentro do app que conhece seu treino. Pergunte por que o treino de hoje está assim, o que fazer com um joelho dolorido ou como encaixar uma sessão curta, e ele pode planejar sua semana, registrar uma lesão, salvar uma rotina, começar seu treino ou mudar a decisão do dia. Cada mudança mostra um cartão que você confirma antes, a não ser que escolha aplicá-las na hora.",
+      proPart: "Sem o Pro, você tem 5 mensagens depois do primeiro treino; o Pro tem 20 créditos por mês, e o Coach AI Pass soma mais 150.",
+      note: "Precisa de uma conta e de conexão; não é para menores de 18 anos. Ele fica em treino, saúde, dicas de nutrição e exercício, e nunca mexe com pagamentos, mensagens ou seu ciclo.",
+    },
     "health-save": {
       name: "Treinos salvos no seu app de saúde",
       body: "Cada treino concluído é salvo no Health Connect ou no Apple Saúde como treino de força, com calorias e frequência cardíaca.",

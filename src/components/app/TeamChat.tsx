@@ -123,7 +123,7 @@ export function TeamChat({ id, mode = "screen" }: { id: string; mode?: "screen" 
     if (inBox && el) el.scrollTop = el.scrollHeight;
     else end.current?.scrollIntoView?.({ block: "nearest" });
   }, [list?.length, inBox]);
-  // Only a message that arrives after the chat opened animates in, never the first page or Load earlier.
+  // Only a message that arrives after the chat opened animates in, never the first page or Show earlier.
   const newest = useNewestBubble(list !== null, list?.at(-1)?.id);
 
   // The box grows with what's typed, up to its max height.
@@ -134,16 +134,27 @@ export function TeamChat({ id, mode = "screen" }: { id: string; mode?: "screen" 
     el.style.height = `${el.scrollHeight}px`;
   }, [text]);
 
+  const loadingOlder = useRef(false);
   const earlier = async () => {
     const first = list?.[0];
-    if (!first) return;
+    if (!first || loadingOlder.current) return;
+    loadingOlder.current = true;
     try {
       const r = await loadTeamChat(id, { before: first.at });
+      const el = box.current;
+      const below = el ? el.scrollHeight - el.scrollTop : 0;
       setList((have) => mergeTeamMessages(have ?? [], r.messages));
       setMore(r.more);
+      if (inBox && el) requestAnimationFrame(() => (el.scrollTop = el.scrollHeight - below));
     } catch (e) {
       setError(teamError(e));
+    } finally {
+      loadingOlder.current = false;
     }
+  };
+  const onScroll = () => {
+    const el = box.current;
+    if (more && inBox && el && el.scrollTop < 72) void earlier();
   };
 
   const send = useCallback(
@@ -217,11 +228,12 @@ export function TeamChat({ id, mode = "screen" }: { id: string; mode?: "screen" 
       )}
       {more && (
         <Button kind="quiet" className="mt-2 shrink-0 self-center" onClick={() => void earlier()}>
-          {t("crew.earlier")}
+          {t("trn.older")}
         </Button>
       )}
       <div
         ref={box}
+        onScroll={inBox ? onScroll : undefined}
         className={`${dock ? "mt-1" : "mt-3"} flex-1 ${inBox ? "min-h-0 overflow-y-auto overscroll-contain [mask-image:linear-gradient(to_bottom,transparent,black_1rem)]" : ""}`}
         {...(inBox ? { role: "region", tabIndex: 0, "aria-label": t("mt.chatOf", { team: name || t("mt.chat") }) } : {})}
       >

@@ -8,6 +8,7 @@ import { accessFor, type Access } from "./access";
 import { seesAdminRow } from "./adminAuth";
 import { assistantDeletes, isAssistantToken } from "./assistantAuth";
 import { coachCleanup } from "./coach";
+import { coachAiDeletes } from "./coachAi";
 import { forgetCoachPay } from "./coachPay";
 import { programCleanup } from "./coachPrograms";
 import { communityCleanup } from "./community";
@@ -339,6 +340,8 @@ export async function deleteAccount(accountId: string, revoke: (refresh: string)
     ...communityCleanup(accountId),
     // Connected AI assistants (assistantAuth.ts): their links, tokens, and the plan and summaries kept for them.
     ...assistantDeletes(accountId),
+    // Liftsmith coach chat, credits and Pass rows (coachAi.ts).
+    ...coachAiDeletes(accountId),
     { sql: "DELETE FROM accounts WHERE id = ?", args: [accountId] },
   ]);
 }
@@ -370,6 +373,9 @@ export async function resetAccount(accountId: string): Promise<void> {
     ...gymDeletes(accountId),
     // Connected AI assistants end too: they were connected to the data that's gone (assistantAuth.ts).
     ...assistantDeletes(accountId),
+    // Liftsmith coach transcript and usage (Pass purchases stay with billing; wipe messages and taste/month counters).
+    { sql: "DELETE FROM coach_ai_messages WHERE account_id = ?", args: [accountId] },
+    { sql: "DELETE FROM coach_ai_usage WHERE account_id = ?", args: [accountId] },
   ]);
 }
 

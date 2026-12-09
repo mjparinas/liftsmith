@@ -22,6 +22,7 @@ import { PRO_FEATURES, type Feature } from "@/lib/entitlements";
 import { date, t } from "@/lib/i18n";
 import { haptic, isNative, oops } from "@/lib/juice";
 import { proSinceImpact, proSinceLine, proStart } from "@/lib/proSince";
+import { noteRatingCool } from "@/lib/rateApp";
 import { SITE_URL } from "@/lib/site";
 import { useApp } from "@/lib/store";
 import type { BuyPlan } from "@/lib/trial";
@@ -61,6 +62,7 @@ const FROM: Record<string, { feature?: Feature; back: Route }> = {
   coaching: { feature: "coaching", back: "trainer" },
   voiceAmy: { feature: "voiceAmy", back: "settings" },
   assistantLink: { feature: "assistantLink", back: "connections" },
+  liftsmithCoach: { feature: "liftsmithCoach", back: "settings" },
   settings: { back: "settings" },
   // Back from Stripe Checkout on the web (src/server/stripe.ts RETURN_URLS).
   paid: { back: "today" },
@@ -300,12 +302,17 @@ export function Pro() {
   const from = proFrom(arg);
   const fromWebPricing = arg === "pricing" && !isNative();
   const back = from.back;
-  // Back steps back through the app's history; on a fresh launch, the screen this was opened for.
-  const leave = () => (historyDepth() > 0 ? goBack() : go(back));
   const now = useNow(60_000);
   const viaAccount = useAccount((s) => !!s.account?.pro);
   const proVia = useAccount((s) => s.account?.proVia ?? null);
   const active = live && (entActive(ent, now) || viaAccount);
+  // Back steps back through the app's history; on a fresh launch, the screen this was opened for.
+  // Closing the paywall without Pro cools off a store-rating ask (rateApp.ts).
+  const leave = () => {
+    if (!active) noteRatingCool("paywall");
+    if (historyDepth() > 0) goBack();
+    else go(back);
+  };
   const on = (ms: number) => date(ms, { day: "numeric", month: "long", year: "numeric" });
   const [manageFailed, setManageFailed] = useState(false);
   // Back from Stripe Checkout (#/pro/paid): wait for the webhook to reach the account, then the thank-you.

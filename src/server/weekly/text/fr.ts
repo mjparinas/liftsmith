@@ -1328,6 +1328,18 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Votre assistant peut aussi vous expliquer plus en détail une note du coach ou une semaine de décharge, avec vos propres chiffres.",
   },
+  "liftsmith-coach": {
+    title: "Voici Coach Liftsmith",
+    intro:
+      "Coach Liftsmith est un coach à qui vous pouvez écrire dans l’appli. Il connaît votre entraînement et peut modifier votre plan, mais seulement avec votre accord.",
+    points: [
+      "Demandez pourquoi la séance du jour est ainsi, que faire d’une épaule douloureuse ou comment faire tenir une séance en 30 minutes.",
+      "Il peut planifier votre semaine, enregistrer une routine, noter une blessure, lancer une décharge ou démarrer votre séance. Chaque changement apparaît sous forme de carte à approuver d’abord.",
+      "Il s’en tient à vous, votre entraînement, la récupération et les conseils nutritionnels. Pour le reste, c’est un non poli.",
+      "Pro comprend 20 messages par mois, et votre première séance terminée en débloque 5 gratuits pour l’essayer.",
+    ],
+    dyk: "Réglages › Coach Liftsmith vous laisse choisir si les changements demandent d’abord, s’appliquent avec Annuler ou ne sont jamais faits.",
+  },
   "done-today-widget": {
     title: "Fini pour aujourd’hui sur tes widgets",
     intro:
@@ -1424,5 +1436,16 @@ export const emails: Record<string, Words> = {
       "Pas de culpabilité de série les jours de repos : les notes du coach restent quand il y a quelque chose à faire.",
     ],
     dyk: "Le mode Léger ne coupe que le mouvement et les confettis : ces lignes restent.",
+  },
+  "dyk-rate": {
+    title: "Le saviez-vous ? Notez Liftsmith quand vous voulez",
+    intro: "Les avis aident d’autres sportifs à trouver l’app. Nous demandons aux bons moments — et vous pouvez ouvrir la fiche vous-même.",
+    points: [
+      "Après un record, l’objectif de la semaine, un palier de saison, un jalon d’entraînements ou une étape du défi 30 jours, les apps téléphone peuvent afficher l’invite du store.",
+      "Jamais en plein set, et nous attendons après un entraînement abandonné, un avis envoyé, un écran Pro fermé ou un essai terminé.",
+      "Réglages › Aide › Noter Liftsmith ouvre la fiche du store quand vous voulez laisser un avis.",
+      "Nous ne demandons jamais une bonne note et ne récompensons pas un avis.",
+    ],
+    dyk: "Apple et Google décident si l’invite apparaît ; Noter Liftsmith ouvre toujours la fiche.",
   },
 };

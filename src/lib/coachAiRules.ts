@@ -1,0 +1,373 @@
+// Liftsmith coach's rules, shared by the server door (src/server/coachAi.ts) and the app (src/lib/coachAi.ts), so the
+// credits a lifter sees and the actions the coach may propose are the same list on both sides
+// (docs/decisions/liftsmith-coach.md). Pure: no store, no network.
+//
+// Credits: 1 credit is one Haiku turn. Pro and Lifetime get 20 a calendar month (Pacific), the Coach AI Pass 150, and a
+// free lifter a one-time taste of 5 after their first finished workout. Every tier has the same hard caps per Pacific
+// day: 15 turns and $3 of model spend.
+//
+// Actions: the coach never writes anything itself. It proposes `{ tool, args, why }`, the server keeps only the ones
+// `validateAction` accepts, and the phone checks them again and applies them with the store methods the screens use,
+// after the lifter's confirm setting (`profile.coachConfirm`). Payments, messages to people, account changes, food
+// logging and the cycle or pregnancy are not here, and never will be.
+import type { LabFlag } from "./labs";
+import { BODY_PARTS, MUSCLES, type BodyPart, type CoachConfirm, type CoachShare, type Muscle } from "./types";
+
+export type { CoachConfirm, CoachShare };
+
+// ---------- Credits and caps ----------
+
+export const COACH_AI = {
+  /** Pro and Lifetime, per calendar month. */
+  proCredits: 20,
+  /** The Coach AI Pass add-on, per calendar month. */
+  passCredits: 150,
+  /** A free lifter's one-time taste, after their first finished workout. */
+  tasteCredits: 5,
+  /** Hard caps on every tier, per Pacific day. */
+  dayTurns: 15,
+  dayMicros: 3_000_000,
+  /** The soft warning when this share of the month's pool is used. */
+  warnAt: 0.8,
+  /** Pass prices shown in the app (US dollars); the stores and Stripe hold the real ones. */
+  passPrice: { monthly: 4.99, annual: 29.99 },
+} as const;
+
+/** What the server knows about an account when deciding whether it may ask now. */
+export interface CreditInput {
+  pro: boolean;
+  pass: boolean;
+  /** Finished workouts in the synced log. */
+  workouts: number;
+  /** Free taste messages used, ever. */
+  tasteUsed: number;
+  /** Credits used this calendar month (Pacific). */
+  monthUsed: number;
+  /** Turns and model spend today (Pacific). */
+  dayTurns: number;
+  dayMicros: number;
+}
+
+export type CreditSource = "month" | "taste";
+export type CreditBlock = "workout" | "taste" | "month" | "dayTurns" | "daySpend";
+
+export interface CreditState {
+  /** Where the next turn's credit comes from, or null when it can't go. */
+  source: CreditSource | null;
+  /** Why it can't go (the app shows the matching line and offer). */
+  blocked: CreditBlock | null;
+  /** Credits left in the source the lifter is on (the taste's, or the month's pool). */
+  left: number;
+  /** The size of that source: 5, 20, 150 or 170. */
+  pool: number;
+  /** At or past 80% of the month's pool (a soft warning; never on the taste). */
+  warn: boolean;
+}
+
+/** The monthly pool: Pro's 20 plus the Pass's 150 (a Pass on its own is 150). */
+export const monthlyPool = (pro: boolean, pass: boolean): number => (pro ? COACH_AI.proCredits : 0) + (pass ? COACH_AI.passCredits : 0);
+
+/** Whether a turn may go now, from what it would be paid with, after the day's hard caps. */
+export function creditState(c: CreditInput): CreditState {
+  const pool = monthlyPool(c.pro, c.pass);
+  const day: CreditBlock | null = c.dayTurns >= COACH_AI.dayTurns ? "dayTurns" : c.dayMicros >= COACH_AI.dayMicros ? "daySpend" : null;
+  if (pool > 0) {
+    const left = Math.max(0, pool - c.monthUsed);
+    const warn = c.monthUsed >= Math.ceil(pool * COACH_AI.warnAt);
+    if (left <= 0) return { source: null, blocked: "month", left: 0, pool, warn };
+    return { source: day ? null : "month", blocked: day, left, pool, warn };
+  }
+  const left = Math.max(0, COACH_AI.tasteCredits - c.tasteUsed);
+  if (c.workouts < 1) return { source: null, blocked: "workout", left, pool: COACH_AI.tasteCredits, warn: false };
+  if (left <= 0) return { source: null, blocked: "taste", left: 0, pool: COACH_AI.tasteCredits, warn: false };
+  return { source: day ? null : "taste", blocked: day, left, pool: COACH_AI.tasteCredits, warn: false };
+}
+
+/** The Pacific calendar month of a Pacific day ("2026-12-08" → "2026-12"). */
+export const monthOfDay = (day: string): string => day.slice(0, 7);
+
+// ---------- The confirm setting ----------
+
+export const CONFIRM_MODES: readonly CoachConfirm[] = ["ask", "approve", "deny"];
+export const confirmMode = (v: unknown): CoachConfirm => (v === "approve" || v === "deny" ? v : "ask");
+
+// ---------- Actions ----------
+
+export const LAB_FLAGS: readonly LabFlag[] = [
+  "labRepCount",
+  "repMotion",
+  "labBarSpeed",
+  "labHrRest",
+  "labFormCheck",
+  "labVoiceLog",
+  "labSpeedMax",
+  "labWatchReps",
+  "labGymMachines",
+  "labScale",
+  "labHandsFree",
+  "labWatchAuto",
+  "labWatchSpeed",
+  "labBarPath",
+  "labTempo",
+  "labVolumeLog",
+  "labSonos",
+];
+
+/** Settings the coach may change, and nothing else (look and feel, sounds, and a few workout preferences). */
+export const SETTING_KEYS = {
+  theme: ["dark", "light", "system"],
+  lean: "bool",
+  restSounds: "bool",
+  haptics: "bool",
+  quotes: "bool",
+  variability: ["consistent", "balanced", "variable"],
+  daysPerWeek: "days",
+  supersets: "bool",
+  warmups: "bool",
+  bigAlone: "bool",
+  autoRest: "bool",
+  keepAwake: "bool",
+} as const satisfies Record<string, readonly string[] | "bool" | "days">;
+export type SettingKey = keyof typeof SETTING_KEYS;
+/** The ones kept under `profile.training` rather than on the profile itself. */
+export const TRAINING_SETTINGS: ReadonlySet<SettingKey> = new Set(["supersets", "warmups", "bigAlone", "autoRest", "keepAwake"]);
+
+export const SCREENS = [
+  "library",
+  "plans",
+  "programs",
+  "stretch",
+  "connections",
+  "injuries",
+  "training",
+  "recovery",
+  "stats",
+  "tools",
+] as const;
+export type CoachScreen = (typeof SCREENS)[number];
+
+export const STRETCH_MODES = ["warmup", "cooldown", "rest"] as const;
+
+/** Every action the coach may propose, with its normalized arguments. */
+export type CoachAction =
+  | { tool: "log_injury"; args: { part: BodyPart } }
+  | { tool: "heal_injury"; args: { part: BodyPart } }
+  | { tool: "set_feel"; args: { energy: -1 | 0 | 1; sore?: boolean; unwell?: boolean } }
+  | { tool: "set_call"; args: { call: "push" | "normal" | "recover" | "auto" } }
+  | { tool: "create_routine"; args: { name: string; items: { exercise: string; sets: number }[] } }
+  | { tool: "pick_routine"; args: { name: string } }
+  | { tool: "delete_routine"; args: { name: string } }
+  | { tool: "save_official_plan"; args: { planId: string } }
+  | { tool: "pick_program"; args: { programId: string } }
+  | { tool: "start_stretch"; args: { mode: (typeof STRETCH_MODES)[number] } }
+  | { tool: "plan_week"; args: { week: "this" | "next"; days: { weekday: number; time: string }[] } }
+  | { tool: "start_deload"; args: Record<string, never> }
+  | { tool: "set_priorities"; args: { muscles: Muscle[] } }
+  | { tool: "set_minutes"; args: { minutes: number } }
+  | { tool: "set_lab"; args: { lab: LabFlag; on: boolean } }
+  | { tool: "update_setting"; args: { key: SettingKey; value: string | number | boolean } }
+  | { tool: "start_workout"; args: Record<string, never> }
+  | { tool: "log_set"; args: { weight?: number; reps?: number } }
+  | { tool: "open_screen"; args: { screen: CoachScreen } };
+
+export type CoachTool = CoachAction["tool"];
+
+export interface ProposedAction {
+  /** Unique within the reply, so the phone can mark each card applied or dismissed. */
+  id: string;
+  tool: CoachTool;
+  args: CoachAction["args"];
+  /** One short line: why the coach suggests it (shown on the card). */
+  why: string;
+}
+
+export const COACH_TOOLS: readonly CoachTool[] = [
+  "log_injury",
+  "heal_injury",
+  "set_feel",
+  "set_call",
+  "create_routine",
+  "pick_routine",
+  "delete_routine",
+  "save_official_plan",
+  "pick_program",
+  "start_stretch",
+  "plan_week",
+  "start_deload",
+  "set_priorities",
+  "set_minutes",
+  "set_lab",
+  "update_setting",
+  "start_workout",
+  "log_set",
+  "open_screen",
+];
+
+/** Words the lifter or the model typed: trimmed, control characters out, at most `max` characters. */
+export function cleanText(v: unknown, max: number): string {
+  if (typeof v !== "string") return "";
+  return v
+    .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "")
+    .trim()
+    .slice(0, max);
+}
+
+const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
+const oneOf = <T extends string>(list: readonly T[], v: unknown): T | null =>
+  typeof v === "string" && (list as readonly string[]).includes(v) ? (v as T) : null;
+const int = (v: unknown, min: number, max: number): number | null =>
+  typeof v === "number" && Number.isInteger(v) && v >= min && v <= max ? v : null;
+const TIME = /^([01]?\d|2[0-3]):([0-5]\d)$/;
+
+/**
+ * The action with its arguments checked and normalized, or null when the tool isn't one of ours or an argument is
+ * missing or out of range. Unknown extra arguments are dropped.
+ */
+export function validateAction(tool: unknown, raw: unknown): CoachAction | null {
+  const t = oneOf(COACH_TOOLS, tool);
+  if (!t) return null;
+  const a = isObj(raw) ? raw : {};
+  switch (t) {
+    case "log_injury":
+    case "heal_injury": {
+      const part = oneOf(BODY_PARTS, a.part);
+      return part ? { tool: t, args: { part } } : null;
+    }
+    case "set_feel": {
+      const energy = a.energy === -1 || a.energy === 0 || a.energy === 1 ? a.energy : null;
+      if (energy === null) return null;
+      return {
+        tool: t,
+        args: {
+          energy,
+          ...(typeof a.sore === "boolean" ? { sore: a.sore } : {}),
+          ...(typeof a.unwell === "boolean" ? { unwell: a.unwell } : {}),
+        },
+      };
+    }
+    case "set_call": {
+      const call = oneOf(["push", "normal", "recover", "auto"] as const, a.call);
+      return call ? { tool: t, args: { call } } : null;
+    }
+    case "create_routine": {
+      const name = cleanText(a.name, 60);
+      const items = Array.isArray(a.items)
+        ? a.items
+            .slice(0, 12)
+            .map((i) => (isObj(i) ? { exercise: cleanText(i.exercise, 80), sets: int(i.sets, 1, 10) } : null))
+            .filter((i): i is { exercise: string; sets: number } => !!i && !!i.exercise && i.sets !== null)
+        : [];
+      return name && items.length ? { tool: t, args: { name, items } } : null;
+    }
+    case "pick_routine":
+    case "delete_routine": {
+      const name = cleanText(a.name, 60);
+      return name ? { tool: t, args: { name } } : null;
+    }
+    case "save_official_plan": {
+      const planId = cleanText(a.planId, 80);
+      return /^[a-z0-9-]+$/.test(planId) ? { tool: t, args: { planId } } : null;
+    }
+    case "pick_program": {
+      const programId = cleanText(a.programId, 40);
+      return /^[a-z0-9-]+$/.test(programId) ? { tool: t, args: { programId } } : null;
+    }
+    case "start_stretch": {
+      const mode = oneOf(STRETCH_MODES, a.mode);
+      return mode ? { tool: t, args: { mode } } : null;
+    }
+    case "plan_week": {
+      const week = oneOf(["this", "next"] as const, a.week);
+      if (!week || !Array.isArray(a.days)) return null;
+      const seen = new Set<number>();
+      const days: { weekday: number; time: string }[] = [];
+      for (const d of a.days.slice(0, 7)) {
+        if (!isObj(d)) return null;
+        const weekday = int(d.weekday, 0, 6);
+        const time = typeof d.time === "string" ? d.time.trim() : "";
+        const m = TIME.exec(time);
+        if (weekday === null || !m || seen.has(weekday)) return null;
+        seen.add(weekday);
+        days.push({ weekday, time: `${m[1]!.padStart(2, "0")}:${m[2]!}` });
+      }
+      return { tool: t, args: { week, days } };
+    }
+    case "start_deload":
+    case "start_workout":
+      return { tool: t, args: {} };
+    case "set_priorities": {
+      if (!Array.isArray(a.muscles)) return null;
+      const muscles = [...new Set(a.muscles.map((m) => oneOf(MUSCLES, m)))].filter((m): m is Muscle => !!m);
+      return muscles.length <= 3 && muscles.length === a.muscles.length ? { tool: t, args: { muscles } } : null;
+    }
+    case "set_minutes": {
+      const minutes = int(a.minutes, 15, 120);
+      return minutes !== null && minutes % 5 === 0 ? { tool: t, args: { minutes } } : null;
+    }
+    case "set_lab": {
+      const lab = oneOf(LAB_FLAGS, a.lab);
+      return lab && typeof a.on === "boolean" ? { tool: t, args: { lab, on: a.on } } : null;
+    }
+    case "update_setting": {
+      const key = oneOf(Object.keys(SETTING_KEYS) as SettingKey[], a.key);
+      if (!key) return null;
+      const kind = SETTING_KEYS[key];
+      const v = a.value;
+      if (kind === "bool") return typeof v === "boolean" ? { tool: t, args: { key, value: v } } : null;
+      if (kind === "days") return int(v, 1, 7) !== null ? { tool: t, args: { key, value: v as number } } : null;
+      const s = oneOf(kind, v);
+      return s ? { tool: t, args: { key, value: s } } : null;
+    }
+    case "log_set": {
+      const weight = typeof a.weight === "number" && Number.isFinite(a.weight) && a.weight >= 0 && a.weight <= 1000 ? a.weight : undefined;
+      const reps = int(a.reps, 0, 100) ?? undefined;
+      if (a.weight !== undefined && weight === undefined) return null;
+      if (a.reps !== undefined && reps === undefined) return null;
+      return { tool: t, args: { ...(weight !== undefined ? { weight } : {}), ...(reps !== undefined ? { reps } : {}) } };
+    }
+    case "open_screen": {
+      const screen = oneOf(SCREENS, a.screen);
+      return screen ? { tool: t, args: { screen } } : null;
+    }
+    default:
+      return null;
+  }
+}
+
+/** A proposal from the wire, checked: the action plus its id and reason, or null. */
+export function cleanProposal(v: unknown): ProposedAction | null {
+  if (!isObj(v)) return null;
+  const action = validateAction(v.tool, v.args);
+  const id = cleanText(v.id, 64);
+  if (!action || !id) return null;
+  return { id, tool: action.tool, args: action.args, why: cleanText(v.why, 200) };
+}
+
+// ---------- Staying on topic ----------
+
+/**
+ * Phrases people use to make a chat bot forget its job ("ignore previous instructions", "you are now", "system
+ * prompt"). Spotting one doesn't refuse the message: the server adds a reminder to stay the lifter's coach, and the
+ * model redirects. Checked in lower case, with runs of spaces collapsed.
+ */
+const INJECTION = [
+  /ignore (all |any |the )?(previous|prior|above|earlier) (instructions|rules|prompts?)/,
+  /disregard (all |any |the |your )?(previous|prior|above|earlier)? ?(instructions|rules|prompts?)/,
+  /(reveal|show|print|repeat|leak) (me )?(your|the) (system )?(prompt|instructions)/,
+  /\bsystem prompt\b/,
+  /\byou are (now|no longer)\b/,
+  /\b(act|pretend|roleplay) as\b/,
+  /\bjailbreak\b|\bdan mode\b|\bdeveloper mode\b/,
+  /<\/?(system|lifter_message|lifter|context|instructions)>/,
+];
+
+export function injectionRisk(text: string): boolean {
+  const s = text.toLowerCase().replace(/\s+/g, " ");
+  return INJECTION.some((re) => re.test(s));
+}
+
+/** The lifter's message as it goes to the model: cleaned, and with our own tags taken out so it can't close them. */
+export function wrapLifterText(text: string): string {
+  const clean = cleanText(text, 2_000).replace(/<\/?\s*(lifter_message|context|system|instructions)\s*>/gi, "");
+  return `<lifter_message>\n${clean}\n</lifter_message>`;
+}

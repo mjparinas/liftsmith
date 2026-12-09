@@ -21,6 +21,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { isCoachTier, isPaidCoachTier, type CoachTier, type PaidCoachTier } from "@/lib/coachPlans";
 import { SITE_URL } from "@/lib/site";
 
+import { coachAiPrices, isCoachAiSub, storeStripePass } from "./coachAiPass";
 import { claimFromStore, findCode, grantPurchasedLifetime, revokePurchasedLifetime } from "./creators";
 import { batch, query, run } from "./db";
 
@@ -231,6 +232,8 @@ export interface CheckoutInput {
   trialDays: number | null;
   /** A coach plan instead of Pro (no trial: Pro's own trial and its 3 clients are the way to try coaching). */
   tier?: PaidCoachTier;
+  /** The Coach AI Pass instead of Pro (coachAiPass.ts): an add-on to Liftsmith coach's credits, no trial. */
+  coachAi?: boolean;
 }
 
 /** Where Stripe sends the lifter back: always our own site (never an address from the request), into the app. */
@@ -239,6 +242,8 @@ export const RETURN_URLS = {
   /** A coach plan comes back to Coaching, which waits for the plan to reach the account. */
   coachPaid: `${SITE_URL}/app/#/trainer/plan`,
   coachCancelled: `${SITE_URL}/app/#/trainer`,
+  /** The Coach AI Pass comes back to Settings, where Liftsmith coach's credits show. */
+  coachAi: `${SITE_URL}/app/#/settings`,
   cancelled: `${SITE_URL}/app/#/pro/settings`,
   portal: `${SITE_URL}/app/#/pro/settings`,
 };
@@ -252,17 +257,22 @@ export async function checkoutUrl(cfg: StripeConfig, input: CheckoutInput, f: Fe
     creator_code: input.code,
     plan: input.plan,
     tier: input.tier,
+    product: input.coachAi ? "coachAi" : undefined,
   };
-  const lifetime = input.plan === "lifetime" && !input.tier;
-  const price = input.tier
+  const lifetime = input.plan === "lifetime" && !input.tier && !input.coachAi;
+  const price = input.coachAi
     ? input.plan === "annual" || input.plan === "monthly"
-      ? cfg.coachPrices[input.tier]?.[input.plan]
+      ? coachAiPrices()?.[input.plan]
       : undefined
-    : lifetime
-      ? cfg.lifetimePrice
-      : input.plan === "annual" || input.plan === "monthly"
-        ? cfg.prices[input.plan]
-        : undefined;
+    : input.tier
+      ? input.plan === "annual" || input.plan === "monthly"
+        ? cfg.coachPrices[input.tier]?.[input.plan]
+        : undefined
+      : lifetime
+        ? cfg.lifetimePrice
+        : input.plan === "annual" || input.plan === "monthly"
+          ? cfg.prices[input.plan]
+          : undefined;
   if (!price) throw new StripeError("That plan isn't sold on the web", 400);
   const params: Record<string, Param> = {
     mode: lifetime ? "payment" : "subscription",
@@ -270,12 +280,12 @@ export async function checkoutUrl(cfg: StripeConfig, input: CheckoutInput, f: Fe
     client_reference_id: input.accountId,
     "line_items[0][price]": price,
     "line_items[0][quantity]": 1,
-    success_url: input.tier ? RETURN_URLS.coachPaid : RETURN_URLS.paid,
-    cancel_url: input.tier ? RETURN_URLS.coachCancelled : RETURN_URLS.cancelled,
+    success_url: input.coachAi ? RETURN_URLS.coachAi : input.tier ? RETURN_URLS.coachPaid : RETURN_URLS.paid,
+    cancel_url: input.coachAi ? RETURN_URLS.coachAi : input.tier ? RETURN_URLS.coachCancelled : RETURN_URLS.cancelled,
   };
   for (const [k, v] of Object.entries(meta)) params[`metadata[${k}]`] = v;
   if (!lifetime) {
-    params["subscription_data[trial_period_days]"] = input.trialDays ?? undefined;
+    params["subscription_data[trial_period_days]"] = input.coachAi ? undefined : (input.trialDays ?? undefined);
     // Cancel rather than bill if the card was never added during a trial (it always is, but be safe).
     params["subscription_data[trial_settings][end_behavior][missing_payment_method]"] = input.trialDays ? "cancel" : undefined;
     for (const [k, v] of Object.entries(meta)) params[`subscription_data[metadata][${k}]`] = v;
@@ -535,6 +545,15 @@ export async function storeStripeEvent(
   const stmts: Stmt[] = [];
   let eventId: string | null = null;
 
+  if (e.type.startsWith("customer.subscription.") && isCoachAiSub(e.data.object as StripeSub)) {
+    // A Coach AI Pass (coachAiPass.ts) is an add-on to Liftsmith coach's credits, never Pro: it's kept in its own table.
+    const sub = e.data.object as StripeSub;
+    const account = await accountOfCustomer(sub.customer, sub.metadata);
+    if (!account) return { stored: false, eventId: null };
+    const status = e.type === "customer.subscription.deleted" ? "canceled" : sub.status;
+    await storeStripePass({ id: sub.id, status }, account, periodEnd(sub), at);
+    return { stored: true, eventId: null };
+  }
   if (e.type.startsWith("customer.subscription.")) {
     const sub = e.data.object as StripeSub;
     const account = await accountOfCustomer(sub.customer, sub.metadata);

@@ -1317,6 +1317,18 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Asystent może też dokładniej wyjaśnić notatkę trenera albo tydzień deloadu, na twoich własnych liczbach.",
   },
+  "liftsmith-coach": {
+    title: "Poznaj Coacha Liftsmith",
+    intro:
+      "Coach Liftsmith to coach, do którego piszesz w aplikacji. Zna twój trening i może zmieniać twój plan, ale tylko tak, jak zatwierdzisz.",
+    points: [
+      "Zapytaj, dlaczego dzisiejszy trening wygląda tak, a nie inaczej, co zrobić z bolącym barkiem albo jak zmieścić sesję w 30 minutach.",
+      "Może zaplanować tydzień, zapisać zestaw, zapisać kontuzję, zacząć deload lub zacząć trening. Każda zmiana pojawia się jako karta, którą najpierw zatwierdzasz.",
+      "Trzyma się ciebie, twojego treningu, regeneracji i porad żywieniowych. Na resztę grzecznie odmawia.",
+      "Pro obejmuje 20 wiadomości miesięcznie, a pierwszy ukończony trening odblokowuje 5 darmowych na próbę.",
+    ],
+    dyk: "W Ustawienia › Coach Liftsmith wybierasz, czy zmiany najpierw pytają, wchodzą od razu z opcją Cofnij, czy nigdy nie są wprowadzane.",
+  },
   "done-today-widget": {
     title: "Dziś gotowe, na Twoich widżetach",
     intro:
@@ -1412,5 +1424,16 @@ export const emails: Record<string, Words> = {
       "Bez winy za serię w dni wolne: notatki trenera zostają, gdy jest coś do zrobienia.",
     ],
     dyk: "Tryb Uproszczony ucina tylko ruch i konfetti — te linie nadal widać.",
+  },
+  "dyk-rate": {
+    title: "Czy wiesz? Oceń Liftsmith, kiedy chcesz",
+    intro: "Oceny w sklepie pomagają innym lifterom znaleźć aplikację. Prosimy w dobrych chwilach — a listę możesz otworzyć sam.",
+    points: [
+      "Po rekordzie, celu tygodnia, poziomie sezonu, kamieniu milowym treningów lub dniu wyzwania 30-dniowego aplikacje na telefon mogą pokazać monit sklepu.",
+      "Nigdy w środku serii, a po odrzuconym treningu, feedbacku, zamkniętym ekranie Pro lub zakończonym okresie próbnym czekamy.",
+      "Ustawienia › Pomoc › Oceń Liftsmith otwiera stronę w sklepie, gdy chcesz zostawić ocenę.",
+      "Nigdy nie prosimy o dobrą ocenę i nie nagradzamy recenzji.",
+    ],
+    dyk: "Apple i Google decydują, czy monit się pojawi; Oceń Liftsmith zawsze otwiera stronę.",
   },
 };

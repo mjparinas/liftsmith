@@ -1321,6 +1321,18 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Seu assistente também pode explicar melhor uma nota do coach ou uma semana de deload, com os seus próprios números.",
   },
+  "liftsmith-coach": {
+    title: "Conheça o Coach Liftsmith",
+    intro:
+      "O Coach Liftsmith é um coach com quem você conversa dentro do app. Ele conhece seu treino e pode mudar seu plano, mas só do jeito que você aprovar.",
+    points: [
+      "Pergunte por que o treino de hoje está assim, o que fazer com um ombro dolorido ou como encaixar uma sessão em 30 minutos.",
+      "Ele pode planejar sua semana, salvar uma rotina, registrar uma lesão, começar um deload ou começar seu treino. Cada mudança aparece como um cartão para você aprovar antes.",
+      "Ele fica em você, no seu treino, na recuperação e em dicas de nutrição. Para o resto, um não educado.",
+      "O Pro inclui 20 mensagens por mês, e seu primeiro treino concluído libera 5 grátis para experimentar.",
+    ],
+    dyk: "Em Ajustes › Coach Liftsmith você escolhe se as mudanças perguntam antes, são aplicadas com Desfazer ou nunca são feitas.",
+  },
   "done-today-widget": {
     title: "Feito por hoje nos seus widgets",
     intro:
@@ -1416,5 +1428,16 @@ export const emails: Record<string, Words> = {
       "Sem culpa de sequência nos dias de descanso: as notas do coach continuam quando há algo a fazer.",
     ],
     dyk: "O modo Simples só corta movimento e confetti — estas linhas continuam a aparecer.",
+  },
+  "dyk-rate": {
+    title: "Sabias? Avalia o Liftsmith quando quiseres",
+    intro: "As avaliações ajudam outros lifters a encontrar a app. Pedimos em bons momentos — e podes abrir a página tu.",
+    points: [
+      "Depois de um recorde, da meta semanal, de um nível de temporada, de um marco de treinos ou de um dia-chave do desafio de 30 dias, as apps do telemóvel podem mostrar o pedido da loja.",
+      "Nunca a meio de uma série, e esperamos após descartar um treino, enviar feedback, fechar o ecrã Pro ou acabar um teste.",
+      "Definições › Ajuda › Avaliar o Liftsmith abre a página da loja quando quiseres deixar uma avaliação.",
+      "Nunca pedimos uma boa avaliação nem recompensamos uma crítica.",
+    ],
+    dyk: "A Apple e a Google decidem se o pedido aparece; Avaliar o Liftsmith abre sempre a página.",
   },
 };

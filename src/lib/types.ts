@@ -234,6 +234,16 @@ export interface WeekPlan {
   setAt: number;
 }
 
+/** Liftsmith coach confirm mode (coachAiRules.ts, docs/decisions/liftsmith-coach.md). Kept here so Profile stays free of that module. */
+export type CoachConfirm = "ask" | "approve" | "deny";
+
+/** What Liftsmith coach may read beyond training (each off until turned on). */
+export interface CoachShare {
+  body?: boolean;
+  recovery?: boolean;
+  injuries?: boolean;
+}
+
 export interface Profile {
   name: string;
   goal: Goal;
@@ -444,6 +454,17 @@ export interface Profile {
    * means yes).
    */
   connections?: { stravaPost?: boolean };
+  /**
+   * Liftsmith coach (coachAiRules.ts, docs/decisions/liftsmith-coach.md): what happens to the actions it proposes.
+   * "ask" (missing) shows a confirm card for each, "approve" applies them at once with Undo where it can, "deny" keeps
+   * the chat to words only.
+   *
+   * Types live here (not imported from coachAiRules) so the engine typecheck stays a closed graph: coachAiRules pulls
+   * labs → entitlements → billing → the store, which noUncheckedIndexedAccess was never meant to cover.
+   */
+  coachConfirm?: CoachConfirm;
+  /** What Liftsmith coach may read beyond training (each off unless turned on), as an AI assistant's consent. */
+  coachShare?: CoachShare;
   /**
    * Count workouts from other apps (Settings › Connected apps; outside.ts): read runs, rides, sports and classes
    * from Health Connect or Apple Health into recovery and the plan. When it was turned on (ms), or missing when

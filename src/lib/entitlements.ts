@@ -29,6 +29,8 @@ import { hasPro } from "./billing";
 // Pro feature; being someone's client stays free for everyone.
 // Connect an AI assistant (Melvin, 2026-12-04; docs/decisions/ai-assistant.md): the lifter's own assistant reads their
 // training through the read-only MCP server; needs an account and an adult, and pauses (link kept) without Pro.
+// Liftsmith coach (Melvin, 2026-12-08; docs/decisions/liftsmith-coach.md): the in-app AI chat. Pro and Lifetime get 20
+// credits a month; free lifters get a one-time taste of 5 after their first workout (the server counts both).
 // One line per feature, so two changes adding one don't touch the same line. Every feature listed is Pro.
 export const PRO_FEATURES = [
   "adaptive",
@@ -45,6 +47,7 @@ export const PRO_FEATURES = [
   "coaching",
   "voiceAmy",
   "assistantLink",
+  "liftsmithCoach",
 ] as const;
 export type Feature = (typeof PRO_FEATURES)[number];
 const PRO: ReadonlySet<Feature> = new Set(PRO_FEATURES);
