@@ -410,6 +410,7 @@ export function Sheet({
   title,
   children,
   wide,
+  pin,
 }: {
   open: boolean;
   onClose: () => void;
@@ -417,10 +418,15 @@ export function Sheet({
   children: ReactNode;
   /** On the desktop layout, a wide dialog (the routine builder's two columns); phones are unchanged. */
   wide?: boolean;
+  /**
+   * The sheet itself doesn't scroll: children fill the panel and scroll inside (Liftsmith coach's chat). Keeps the
+   * composer and safe-area padding pinned above the phone's nav bar instead of nested under an outer scroller.
+   */
+  pin?: boolean;
 }) {
   if (!open) return null;
   return (
-    <SheetBody onClose={onClose} title={title} wide={wide}>
+    <SheetBody onClose={onClose} title={title} wide={wide} pin={pin}>
       {children}
     </SheetBody>
   );
@@ -440,7 +446,19 @@ const NO_SWIPE = "canvas, input[type=range], [data-no-swipe]";
  * outside, and Escape. On the desktop layout (layout.ts) it opens as a centred dialog instead, without
  * the handle, and closes by the ✕, clicking outside and Escape.
  */
-function SheetBody({ onClose, title, children, wide }: { onClose: () => void; title: string; children: ReactNode; wide?: boolean }) {
+function SheetBody({
+  onClose,
+  title,
+  children,
+  wide,
+  pin,
+}: {
+  onClose: () => void;
+  title: string;
+  children: ReactNode;
+  wide?: boolean;
+  pin?: boolean;
+}) {
   const box = useRef<HTMLDivElement>(null);
   const id = useId();
   const closeRef = useRef(onClose);
@@ -644,18 +662,22 @@ function SheetBody({ onClose, title, children, wide }: { onClose: () => void; ti
         aria-modal="true"
         aria-labelledby={`${id}-t`}
         data-testid="sheet"
-        className={`animate-rise safe-bottom max-h-[85dvh] w-full max-w-lg ${wide ? "desk:max-w-4xl" : ""} overflow-y-auto overscroll-contain rounded-t-3xl border-t border-line bg-surface px-5 pb-5 pt-2 shadow-[0_-20px_60px_-20px_rgb(0_0_0/0.8)] outline-none desk:max-h-[85dvh] desk:rounded-3xl desk:border desk:pt-4 desk:shadow-[0_30px_80px_-20px_rgb(0_0_0/0.8)]`}
+        className={`animate-rise max-h-[85dvh] w-full max-w-lg ${wide ? "desk:max-w-4xl" : ""} ${
+          pin
+            ? "flex h-[85dvh] flex-col overflow-hidden"
+            : "overflow-y-auto overscroll-contain"
+        } rounded-t-3xl border-t border-line bg-surface px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] pt-2 shadow-[0_-20px_60px_-20px_rgb(0_0_0/0.8)] outline-none desk:max-h-[85dvh] desk:rounded-3xl desk:border desk:pt-4 desk:shadow-[0_30px_80px_-20px_rgb(0_0_0/0.8)] ${pin ? "desk:h-auto" : ""}`}
         onClick={(e) => e.stopPropagation()}
       >
         <div
           data-sheet-handle
-          className="-mx-5 flex cursor-grab justify-center pb-2 pt-1 active:cursor-grabbing desk:hidden"
+          className="-mx-5 flex shrink-0 cursor-grab justify-center pb-2 pt-1 active:cursor-grabbing desk:hidden"
           style={{ touchAction: "none" }}
           aria-hidden="true"
         >
           <div className="h-1.5 w-10 rounded-full bg-line" />
         </div>
-        <div data-sheet-handle className="mb-3 flex items-start gap-2">
+        <div data-sheet-handle className="mb-3 flex shrink-0 items-start gap-2">
           <h2 id={`${id}-t`} className={`min-w-0 flex-1 pt-2 ${SHEET_TITLE}`}>
             {title}
           </h2>
@@ -683,7 +705,7 @@ function SheetBody({ onClose, title, children, wide }: { onClose: () => void; ti
             </svg>
           </button>
         </div>
-        {children}
+        {pin ? <div className="flex min-h-0 flex-1 flex-col">{children}</div> : children}
       </div>
     </div>,
     document.body,

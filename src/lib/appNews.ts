@@ -51,6 +51,12 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.71.1",
+    day: "2026-12-23",
+    headline: "Liftsmith coach’s sheet clears the phone’s nav bar",
+    changes: [{ id: "coachSheetSafe", kind: "fixed", icon: "sparkle", gate: "adult", route: "today" }],
+  },
+  {
     version: "0.71.0",
     day: "2026-12-22",
     headline: "Rate Liftsmith from Help, and store rating asks wait for happier milestones",

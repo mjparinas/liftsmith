@@ -75,4 +75,16 @@ describe("Liftsmith coach's chat", () => {
     show([{ ...deload, actions: deload.actions!.map((a) => ({ ...a, state: "pending" as const })) }]);
     expect(screen.queryByRole("button", { name: "Apply" })).toBeNull();
   });
+
+  it("fills a pinned sheet instead of using a fixed tall block that would nest-scroll", () => {
+    const { container } = render(
+      <div className="flex h-[40rem] flex-col">
+        <CoachAiChat mode="sheet" />
+      </div>,
+    );
+    const root = container.querySelector('[data-testid="coach-ai-chat"]');
+    expect(root?.className).toMatch(/flex-1/);
+    expect(root?.className).toMatch(/min-h-0/);
+    expect(root?.className).not.toMatch(/70vh/);
+  });
 });
