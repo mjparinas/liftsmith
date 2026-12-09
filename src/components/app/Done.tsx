@@ -6,6 +6,7 @@ import { Info } from "@/components/Info";
 import { SECTION_LABEL } from "@/components/titles";
 import { TIER_LABEL, unlocked } from "@/lib/achievements";
 import { track } from "@/lib/analytics";
+import { storePro } from "@/lib/billing";
 import { goalMetNow, newSecrets, ordinaryDoneLine, secretFoundLine } from "@/lib/delightPass";
 import { derive } from "@/lib/derive";
 import { exercise } from "@/lib/exercises";
@@ -20,7 +21,6 @@ import { doneHeadline, doneMoments, doneMood } from "@/lib/moments";
 import { thisMonth } from "@/lib/monthly";
 import { nextUp } from "@/lib/nextUp";
 import { deloadWorkout } from "@/lib/phaseMoments";
-import { storePro } from "@/lib/billing";
 import { maybeAskRating, trialLapsedRecently } from "@/lib/rateApp";
 import { doneItems } from "@/lib/routines";
 import {

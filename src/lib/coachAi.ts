@@ -86,8 +86,11 @@ function writeChat(list: ChatMessage[]) {
 function parseStored(list: unknown): ChatMessage[] {
   if (!Array.isArray(list)) return [];
   return list
-    .filter((m): m is ChatMessage => !!m && typeof m === "object" && typeof (m as ChatMessage).id === "string" && typeof (m as ChatMessage).text === "string")
-    .map((m) => ({
+    .filter(
+      (m): m is ChatMessage =>
+        !!m && typeof m === "object" && typeof (m as ChatMessage).id === "string" && typeof (m as ChatMessage).text === "string",
+    )
+    .map((m): ChatMessage => ({
       id: m.id,
       role: m.role === "user" ? "user" : "assistant",
       text: String(m.text),
@@ -178,10 +181,7 @@ export async function loadEarlierChat(): Promise<boolean> {
   if (!before) return false;
   useCoachChat.setState({ loadingOlder: true });
   try {
-    const r = await api<{ messages?: unknown; more?: boolean }>(
-      `/api/coach-ai/?history=1&before=${before}`,
-      { token: token() },
-    );
+    const r = await api<{ messages?: unknown; more?: boolean }>(`/api/coach-ai/?history=1&before=${before}`, { token: token() });
     const older = parseStored(r.messages);
     const nextMore = r.more === true;
     if (older.length) {
@@ -316,22 +316,19 @@ export async function sendCoach(text: string, nav: Nav, now = Date.now()): Promi
   const { profile } = useApp.getState();
   const confirm = confirmMode(profile.coachConfirm);
   try {
-    const r = await api<{ reply: string; proposedActions: unknown[]; credits: CreditState; assistantId?: string }>(
-      "/api/coach-ai/",
-      {
-        token: token(),
-        body: {
-          message,
-          userId,
-          assistantId,
-          history: historyOf(before),
-          confirm,
-          share: profile.coachShare ?? {},
-          lang: currentLang(),
-          state: appState(now),
-        },
+    const r = await api<{ reply: string; proposedActions: unknown[]; credits: CreditState; assistantId?: string }>("/api/coach-ai/", {
+      token: token(),
+      body: {
+        message,
+        userId,
+        assistantId,
+        history: historyOf(before),
+        confirm,
+        share: profile.coachShare ?? {},
+        lang: currentLang(),
+        state: appState(now),
       },
-    );
+    });
     const actions: ChatAction[] = (r.proposedActions ?? [])
       .map(cleanProposal)
       .filter((a): a is ProposedAction => !!a)

@@ -55,18 +55,12 @@ export interface RatingMoment {
 }
 
 /** A finished workout (or challenge day) that just went well. */
-export function isHappyRatingMoment(m: Pick<
-  RatingMoment,
-  | "prs"
-  | "levelUp"
-  | "badges"
-  | "goalMet"
-  | "earnedBack"
-  | "seasonTierUp"
-  | "seasonChallenge"
-  | "workoutMilestone"
-  | "challengeMilestone"
->): boolean {
+export function isHappyRatingMoment(
+  m: Pick<
+    RatingMoment,
+    "prs" | "levelUp" | "badges" | "goalMet" | "earnedBack" | "seasonTierUp" | "seasonChallenge" | "workoutMilestone" | "challengeMilestone"
+  >,
+): boolean {
   return (
     m.prs > 0 ||
     m.levelUp ||

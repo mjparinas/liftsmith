@@ -1434,7 +1434,8 @@ export const emails: Record<string, Words> = {
   },
   "dyk-rate": {
     title: "Schon gewusst? Liftsmith bewerten, wenn du willst",
-    intro: "Store-Bewertungen helfen anderen Liftern, die App zu finden. Wir fragen in guten Momenten — und du kannst den Eintrag selbst öffnen.",
+    intro:
+      "Store-Bewertungen helfen anderen Liftern, die App zu finden. Wir fragen in guten Momenten — und du kannst den Eintrag selbst öffnen.",
     points: [
       "Nach einer Bestleistung, dem Wochenziel, einer Saisonstufe, einem Trainingsmeilenstein oder einem 30-Tage-Challenge-Tag können die Telefon-Apps die Store-Bewertung zeigen.",
       "Nie mitten im Satz, und wir warten nach einem verworfenen Training, Feedback, geschlossenem Pro-Bildschirm oder abgelaufenem Trial.",

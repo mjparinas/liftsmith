@@ -223,7 +223,8 @@ describe("the chat dock", () => {
     live = { ...live, people: [] };
     render(<ChatDock hidden={false} />);
     await act(async () => {});
-    expect(screen.queryByTestId("chat-dock")).toBeNull();
+    // Liftsmith coach's launcher can keep the dock up with an empty list; no person or team window yet.
+    expect(screen.queryByTestId("chat-window")).toBeNull();
     act(() => openInDock(teamWin("t1"), "School squad"));
     expect(await screen.findByText("Gym at 4?")).toBeInTheDocument();
   });

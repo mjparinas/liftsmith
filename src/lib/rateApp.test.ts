@@ -2,13 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { DAY, NOW } from "@/test/factories";
 
-import {
-  isHappyRatingMoment,
-  RATING_COOL_DAYS,
-  shouldAskRating,
-  trialLapsedRecently,
-  type RatingMoment,
-} from "./rateApp";
+import { isHappyRatingMoment, RATING_COOL_DAYS, shouldAskRating, trialLapsedRecently, type RatingMoment } from "./rateApp";
 
 const happy: RatingMoment = {
   workouts: 5,
@@ -74,12 +68,8 @@ describe("trialLapsedRecently", () => {
   });
 
   it("is true for a profile trial that ended recently and never subscribed", () => {
-    expect(
-      trialLapsedRecently(NOW, null, { startedAt: NOW - 20 * DAY, days: 14, subscribed: false }),
-    ).toBe(true);
-    expect(
-      trialLapsedRecently(NOW, null, { startedAt: NOW - 20 * DAY, days: 14, subscribed: true }),
-    ).toBe(false);
+    expect(trialLapsedRecently(NOW, null, { startedAt: NOW - 20 * DAY, days: 14, subscribed: false })).toBe(true);
+    expect(trialLapsedRecently(NOW, null, { startedAt: NOW - 20 * DAY, days: 14, subscribed: true })).toBe(false);
     expect(trialLapsedRecently(NOW, null, { startedAt: NOW - 5 * DAY, days: 14 })).toBe(false);
   });
 });
