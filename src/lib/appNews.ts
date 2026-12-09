@@ -51,10 +51,11 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.71.3",
+    version: "0.71.4",
     day: "2026-12-24",
-    headline: "Liftsmith coach sits clearer on the phone, and Today’s greeting fits",
+    headline: "Liftsmith coach sits clearer on the phone, and dumbbell good mornings look right",
     changes: [
+      { id: "dbGoodMorning", kind: "fixed", icon: "dumbbell", route: "exercise/db-good-morning" },
       { id: "todayGreeting", kind: "fixed", icon: "today", route: "today" },
       { id: "coachStream", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
       { id: "coachLauncher", kind: "better", icon: "sparkle", gate: "adult", route: "today" },

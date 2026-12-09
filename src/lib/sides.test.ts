@@ -31,6 +31,7 @@ describe("implements and sides", () => {
     expect(implementsFor(exercise("bulgarian-split-squat"))).toBe(2);
     expect(implementsFor(exercise("db-row"))).toBe(1);
     expect(implementsFor(exercise("goblet-squat"))).toBe(1);
+    expect(implementsFor(exercise("db-good-morning"))).toBe(1);
     expect(implementsFor(exercise("db-overhead-extension"))).toBe(1);
     expect(implementsFor(exercise("kb-swing"))).toBe(1);
     expect(implementsFor(exercise("bench-press"))).toBe(1);

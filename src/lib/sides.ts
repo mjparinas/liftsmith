@@ -61,6 +61,7 @@ const ONE_DUMBBELL: ReadonlySet<string> = new Set([
   "db-overhead-squat-single",
   "db-single-leg-rdl",
   "db-lateral-lunge",
+  "db-good-morning",
 ]);
 /** Exercises done one side at a time, with reps logged per side. */
 const PER_SIDE: ReadonlySet<string> = new Set([
