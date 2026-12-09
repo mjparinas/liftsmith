@@ -50,6 +50,7 @@ import type { MessageKey } from "@/locales/en";
 
 import { Badge, RARITY_COLOUR, StreakCard, TIER_COLOUR, useGame } from "./Achievements";
 import { burst } from "./burst";
+import { CoachUnlockCard } from "./CoachDiscover";
 import { WorkoutNoteCard } from "./EditWorkout";
 import { DoneMoments } from "./Extras";
 import { clock } from "./format";
@@ -68,7 +69,6 @@ import { SaveDoneAsRoutine } from "./Routines";
 import { SeasonMedal } from "./Season";
 import { SendToFriend } from "./SendToFriend";
 import { ShareSheet } from "./ShareSheet";
-import { CoachUnlockCard } from "./CoachDiscover";
 import { CoolDownCard } from "./Stretch";
 import { HUE } from "./theme";
 import { TrialDone } from "./TrialMoments";
@@ -491,10 +491,7 @@ export function Done() {
       <PrReplayButton prs={prs} />
       {/* Milestones sit with the bests, above what's next, and show in Lean mode and with the game chrome off. */}
       <DoneMoments />
-      <NewForYou
-        ids={chrome ? opened : opened.filter((id) => id === "friends")}
-        coach={opened.includes("awards")}
-      />
+      <NewForYou ids={chrome ? opened : opened.filter((id) => id === "friends")} coach={opened.includes("awards")} />
       <TrialDone sessionId={s.sessionId} />
       <NextUpCard sessionId={s.sessionId} />
       <CoolDownCard />

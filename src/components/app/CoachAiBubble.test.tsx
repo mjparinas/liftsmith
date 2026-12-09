@@ -27,7 +27,7 @@ describe("Liftsmith coach launcher", () => {
   });
 
   it("shows a labeled chip on other tab screens and reserves scroll clearance", () => {
-    render(<CoachAiBubble route="progress" />);
+    render(<CoachAiBubble route="stats" />);
     expect(screen.getByTestId("coach-ai-bubble")).toBeTruthy();
     expect(screen.getByText("Liftsmith coach")).toBeTruthy();
     expect(document.documentElement.style.getPropertyValue("--coach-chip")).toBe("4.75rem");

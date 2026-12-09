@@ -81,7 +81,9 @@ export function CoachAiBubble({ route }: { route: Route }) {
     }
     // Tall enough for largest text + labeled chip so lists clear it in portrait and landscape.
     root.style.setProperty("--coach-chip", "4.75rem");
-    return () => root.style.removeProperty("--coach-chip");
+    return () => {
+      root.style.removeProperty("--coach-chip");
+    };
   }, [showChip]);
   // Settings › Liftsmith coach opens the sheet even before the launcher has appeared.
   const sheet = (

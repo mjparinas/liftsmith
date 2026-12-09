@@ -664,9 +664,7 @@ function SheetBody({
         data-testid="sheet"
         data-sheet-pin={pin ? "" : undefined}
         className={`animate-rise max-h-[min(85dvh,var(--vv-h,85dvh))] w-full max-w-lg ${wide ? "desk:max-w-4xl" : ""} ${
-          pin
-            ? "flex h-[min(85dvh,var(--vv-h,85dvh))] flex-col overflow-hidden"
-            : "overflow-y-auto overscroll-contain"
+          pin ? "flex h-[min(85dvh,var(--vv-h,85dvh))] flex-col overflow-hidden" : "overflow-y-auto overscroll-contain"
         } rounded-t-3xl border-t border-line bg-surface px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] pt-2 shadow-[0_-20px_60px_-20px_rgb(0_0_0/0.8)] outline-none desk:max-h-[85dvh] desk:rounded-3xl desk:border desk:pt-4 desk:shadow-[0_30px_80px_-20px_rgb(0_0_0/0.8)] ${pin ? "desk:h-auto desk:max-h-[85dvh]" : ""}`}
         onClick={(e) => e.stopPropagation()}
       >

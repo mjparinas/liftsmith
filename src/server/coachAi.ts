@@ -181,12 +181,7 @@ export async function releaseTurn(accountId: string, source: CreditSource, now =
 }
 
 /** Adds what a turn cost to the day (millionths of a dollar) and its token counts. */
-export async function addCoachSpend(
-  accountId: string,
-  micros: number,
-  now = Date.now(),
-  tokens: TokenUsage = {},
-): Promise<void> {
+export async function addCoachSpend(accountId: string, micros: number, now = Date.now(), tokens: TokenUsage = {}): Promise<void> {
   await bump(accountId, periods(now).day, 0, Math.max(0, Math.ceil(micros)), now, tokens);
 }
 
@@ -681,9 +676,7 @@ export interface TurnDeps {
 }
 
 export type CoachStreamEvent =
-  | { type: "delta"; text: string }
-  | ({ type: "done" } & CoachReply)
-  | { type: "error"; error: CoachError["code"]; credits?: CreditState };
+  { type: "delta"; text: string } | ({ type: "done" } & CoachReply) | { type: "error"; error: CoachError["code"]; credits?: CreditState };
 
 interface OpenTurn {
   now: number;
@@ -737,11 +730,7 @@ function modelBody(snap: Snapshot, r: CoachRequest): ModelBody {
 }
 
 /** One Haiku call: streams text when the client supports it, otherwise a single create (tests). */
-async function runModel(
-  anthropic: Anthropic,
-  body: ModelBody,
-  onText?: (delta: string) => void,
-): Promise<Anthropic.Beta.BetaMessage> {
+async function runModel(anthropic: Anthropic, body: ModelBody, onText?: (delta: string) => void): Promise<Anthropic.Beta.BetaMessage> {
   const messages = anthropic.beta.messages;
   if (typeof messages.stream === "function") {
     const stream = messages.stream(body);
@@ -757,12 +746,7 @@ function mapModelError(e: unknown): CoachError | unknown {
   return e;
 }
 
-async function finishTurn(
-  accountId: string,
-  r: CoachRequest,
-  open: OpenTurn,
-  res: Anthropic.Beta.BetaMessage,
-): Promise<CoachReply> {
+async function finishTurn(accountId: string, r: CoachRequest, open: OpenTurn, res: Anthropic.Beta.BetaMessage): Promise<CoachReply> {
   const { now, snap, workouts, status, credits } = open;
   const u = res.usage;
   await addCoachSpend(accountId, costMicros(COACH_MODEL, u), now, {
@@ -827,12 +811,7 @@ export async function coachTurn(accountId: string, r: CoachRequest, deps: TurnDe
  * Same turn as coachTurn, but as NDJSON lines the phone can paint as they arrive: `delta` text chunks, then `done`
  * with the full reply and actions, or `error` if the model fails after the stream has started.
  */
-export async function coachTurnNdjson(
-  accountId: string,
-  r: CoachRequest,
-  headers: HeadersInit,
-  deps: TurnDeps = {},
-): Promise<Response> {
+export async function coachTurnNdjson(accountId: string, r: CoachRequest, headers: HeadersInit, deps: TurnDeps = {}): Promise<Response> {
   const now = deps.now ?? Date.now();
   if (!deps.client && !aiConfigured()) throw new CoachError("config", 503);
   const open = await openTurn(accountId, r, now);
@@ -847,7 +826,8 @@ export async function coachTurnNdjson(
       } catch (e) {
         await releaseTurn(accountId, open.credits.source, now).catch(() => undefined);
         const mapped = mapModelError(e);
-        if (mapped instanceof CoachError) send({ type: "error", error: mapped.code, ...(mapped.credits ? { credits: mapped.credits } : {}) });
+        if (mapped instanceof CoachError)
+          send({ type: "error", error: mapped.code, ...(mapped.credits ? { credits: mapped.credits } : {}) });
         else {
           console.error("coach ai", e);
           send({ type: "error", error: "model" });

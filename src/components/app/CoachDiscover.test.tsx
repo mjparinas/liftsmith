@@ -17,10 +17,9 @@ vi.mock("@/lib/coachAi", async (importOriginal) => {
     ...actual,
     coachAvailable: () => true,
     loadChat: () => undefined,
-    useCoachChat: Object.assign(
-      (sel: (s: { messages: unknown[] }) => unknown) => sel({ messages: [] }),
-      { getState: () => ({ messages: [] }) },
-    ),
+    useCoachChat: Object.assign((sel: (s: { messages: unknown[] }) => unknown) => sel({ messages: [] }), {
+      getState: () => ({ messages: [] }),
+    }),
   };
 });
 

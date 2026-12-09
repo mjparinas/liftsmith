@@ -35,12 +35,13 @@ export function AiSpend({ goUser }: { goUser: (q: string) => void }) {
   const [round, setRound] = useState(0);
   useEffect(() => {
     let live = true;
-    setError(null);
+    // Clear error only from the promise so setState stays out of the effect body (react-hooks/set-state-in-effect).
     fetch("/api/admin/ai-spend/")
       .then(async (r) => {
         const j = (await r.json().catch(() => ({}))) as AiSpendReport & { error?: string };
         if (!live) return;
         if (!r.ok) return setError(j.error ?? `Answered ${r.status}.`);
+        setError(null);
         setData(j);
       })
       .catch(() => live && setError("Didn't load."));
@@ -55,7 +56,15 @@ export function AiSpend({ goUser }: { goUser: (q: string) => void }) {
         <p className="text-sm text-bad" role="alert">
           {error}
         </p>
-        <button type="button" className="press mt-2 rounded-lg border border-line px-3 py-1.5 text-sm" onClick={() => setRound((n) => n + 1)}>
+        <button
+          type="button"
+          className="press mt-2 rounded-lg border border-line px-3 py-1.5 text-sm"
+          onClick={() => {
+            setError(null);
+            setData(null);
+            setRound((n) => n + 1);
+          }}
+        >
           Try again
         </button>
       </section>
@@ -82,12 +91,19 @@ export function AiSpend({ goUser }: { goUser: (q: string) => void }) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <p className="max-w-3xl text-sm text-muted">
-          Anthropic API spend for Liftsmith coach (Haiku, per-account credits) and Admin AI helpers (Haiku + Sonnet, shared daily
-          cap). Same <code className="text-xs">ANTHROPIC_API_KEY</code>
-          {data.configured ? " is set" : " is missing"}. Token counts start on new turns after this panel shipped; older rows show
-          spend and credits only.
+          Anthropic API spend for Liftsmith coach (Haiku, per-account credits) and Admin AI helpers (Haiku + Sonnet, shared daily cap). Same{" "}
+          <code className="text-xs">ANTHROPIC_API_KEY</code>
+          {data.configured ? " is set" : " is missing"}. Token counts start on new turns after this panel shipped; older rows show spend and
+          credits only.
         </p>
-        <button type="button" className="press rounded-lg border border-line px-3 py-1.5 text-sm" onClick={() => setRound((n) => n + 1)}>
+        <button
+          type="button"
+          className="press rounded-lg border border-line px-3 py-1.5 text-sm"
+          onClick={() => {
+            setError(null);
+            setRound((n) => n + 1);
+          }}
+        >
           Refresh
         </button>
       </div>
@@ -127,7 +143,11 @@ export function AiSpend({ goUser }: { goUser: (q: string) => void }) {
           subtitle={`${data.coach.model} · $${data.coach.price.inputPerM}/M in · $${data.coach.price.outputPerM}/M out · cache reads $${data.coach.price.cacheReadPerM}/M`}
         >
           <div className="grid grid-cols-2 gap-3">
-            <Tile label="Credits this month" value={fmtInt(data.coach.month.credits)} sub={`${fmtInt(data.coach.month.accounts)} accounts`} />
+            <Tile
+              label="Credits this month"
+              value={fmtInt(data.coach.month.credits)}
+              sub={`${fmtInt(data.coach.month.accounts)} accounts`}
+            />
             <Tile label="Spend this month" value={fmtUsd(data.coach.month.spendUsd, 2)} sub={tokenLine(data.coach.month.tokens)} />
             <Tile label="Turns today" value={fmtInt(data.coach.today.turns)} sub={tokenLine(data.coach.today.tokens)} />
             <Tile
@@ -151,7 +171,11 @@ export function AiSpend({ goUser }: { goUser: (q: string) => void }) {
 
         <Card title="Admin AI helpers" subtitle="Shared aiDailyCap. Per-model token rows fill in as new helper calls land.">
           <div className="grid grid-cols-2 gap-3">
-            <Tile label="Today" value={fmtUsd(data.admin.today.spendUsd, 4)} sub={`${fmtInt(data.admin.today.calls)} of $${data.admin.cap}`} />
+            <Tile
+              label="Today"
+              value={fmtUsd(data.admin.today.spendUsd, 4)}
+              sub={`${fmtInt(data.admin.today.calls)} of $${data.admin.cap}`}
+            />
             <Tile label="Key" value={data.configured ? "Set" : "Missing"} sub={data.admin.on ? "Helpers on" : "Helpers switched off"} />
           </div>
           {data.admin.byModel.length === 0 ? (
@@ -174,7 +198,10 @@ export function AiSpend({ goUser }: { goUser: (q: string) => void }) {
         </Card>
       </div>
 
-      <Card title="Coach spend by account" subtitle="Top accounts this Pacific month (credits used, or free taste). Open Users to inspect one.">
+      <Card
+        title="Coach spend by account"
+        subtitle="Top accounts this Pacific month (credits used, or free taste). Open Users to inspect one."
+      >
         <Table
           columns={["Account", "Pool", "Credits left", "Month used", "Month $", "Today", "Tokens (month)"]}
           rows={data.coach.topUsers.map((u) => [

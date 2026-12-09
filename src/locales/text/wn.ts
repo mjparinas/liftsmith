@@ -516,7 +516,7 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
-    "wn.c.coachLauncher.title": "El coach vive en la cabecera, no en Empezar",
+  "wn.c.coachLauncher.title": "El coach vive en la cabecera, no en Empezar",
   "wn.c.coachLauncher.body":
     "En el teléfono, Coach Liftsmith es un chip de IA en la cabecera de Hoy y un chip con nombre en otras pestañas — lejos de Empezar el entrenamiento — y el teclado mantiene a la vista el cuadro de envío.",
   "wn.c.coachTone.title": "El coach suena a coach",
@@ -1039,7 +1039,7 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
-    "wn.c.coachLauncher.title": "Le coach est dans l’en-tête, pas sur Démarrer",
+  "wn.c.coachLauncher.title": "Le coach est dans l’en-tête, pas sur Démarrer",
   "wn.c.coachLauncher.body":
     "Sur téléphone, Coach Liftsmith est une pastille IA dans l’en-tête d’Aujourd’hui et une pastille nommée sur les autres onglets — loin de Démarrer l’entraînement — et le clavier garde la zone d’envoi visible.",
   "wn.c.coachTone.title": "Le coach a une voix de coach",
@@ -1566,7 +1566,7 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
-    "wn.c.coachLauncher.title": "Coach sitzt in der Kopfzeile, nicht auf Start",
+  "wn.c.coachLauncher.title": "Coach sitzt in der Kopfzeile, nicht auf Start",
   "wn.c.coachLauncher.body":
     "Am Telefon ist der Liftsmith-Coach ein KI-Chip in der Heute-Kopfzeile und ein beschrifteter Chip auf anderen Tabs — weg von Training starten — und die Tastatur hält das Sendefeld im Blick.",
   "wn.c.coachTone.title": "Der Coach klingt wie ein Coach",
@@ -2087,7 +2087,7 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
-    "wn.c.coachLauncher.title": "Il coach sta nell’intestazione, non su Inizia",
+  "wn.c.coachLauncher.title": "Il coach sta nell’intestazione, non su Inizia",
   "wn.c.coachLauncher.body":
     "Sul telefono, Coach Liftsmith è un chip IA nell’intestazione di Oggi e un chip con nome nelle altre schede — lontano da Inizia allenamento — e la tastiera tiene in vista la casella di invio.",
   "wn.c.coachTone.title": "Il coach parla da coach",
@@ -2608,7 +2608,7 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
-    "wn.c.coachLauncher.title": "コーチは開始ボタンではなくヘッダーに",
+  "wn.c.coachLauncher.title": "コーチは開始ボタンではなくヘッダーに",
   "wn.c.coachLauncher.body":
     "スマホでは Liftsmith コーチが「今日」のヘッダーの AI チップと、他タブの名前付きチップになり、ワークアウト開始とぶつかりません。キーボードでも送信欄が見えます。",
   "wn.c.coachTone.title": "コーチらしい話し方に",
@@ -3111,7 +3111,7 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
-    "wn.c.coachLauncher.title": "O coach fica no cabeçalho, não no Começar",
+  "wn.c.coachLauncher.title": "O coach fica no cabeçalho, não no Começar",
   "wn.c.coachLauncher.body":
     "No telemóvel, o Coach Liftsmith é um chip de IA no cabeçalho de Hoje e um chip com nome noutras separadores — longe de Começar o treino — e o teclado mantém a caixa de envio à vista.",
   "wn.c.coachTone.title": "O coach soa a coach",
@@ -3625,7 +3625,7 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
-    "wn.c.coachLauncher.title": "코치는 시작이 아니라 헤더에",
+  "wn.c.coachLauncher.title": "코치는 시작이 아니라 헤더에",
   "wn.c.coachLauncher.body":
     "휴대폰에서 Liftsmith 코치는 오늘 화면 헤더의 AI 칩과 다른 탭의 이름 있는 칩으로 보여요. 운동 시작 버튼과 겹치지 않고, 키보드가 올라와도 보내기 칸이 보입니다.",
   "wn.c.coachTone.title": "코치답게 말해요",
@@ -4114,7 +4114,7 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
-    "wn.c.coachLauncher.title": "Coach jest w nagłówku, nie przy Start",
+  "wn.c.coachLauncher.title": "Coach jest w nagłówku, nie przy Start",
   "wn.c.coachLauncher.body":
     "Na telefonie Coach Liftsmith to chip AI w nagłówku Dziś i podpisany chip na innych kartach — z dala od Start treningu — a klawiatura trzyma pole wysyłania w widoku.",
   "wn.c.coachTone.title": "Coach brzmi jak coach",
@@ -4626,7 +4626,7 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
-    "wn.c.coachLauncher.title": "Koç Başlat’ta değil, üst çubukta",
+  "wn.c.coachLauncher.title": "Koç Başlat’ta değil, üst çubukta",
   "wn.c.coachLauncher.body":
     "Telefonda Liftsmith koçu, Bugün üst çubuğundaki bir YZ çipi ve diğer sekmelerde adlı bir çip — Antrenmanı başlat’tan uzak — ve klavye gönder kutusunu görünür tutuyor.",
   "wn.c.coachTone.title": "Koç gibi konuşuyor",

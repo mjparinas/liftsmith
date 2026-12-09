@@ -1,7 +1,7 @@
 // Admin › AI: one answer for Anthropic spend across Liftsmith coach and the admin helpers (docs/decisions/admin-ai.md,
 // docs/decisions/liftsmith-coach.md). Coach usage is per-account in coach_ai_usage (credits, $ and tokens); admin helpers
 // keep day totals and per-model counters in admin_settings. Nothing here changes a cap or a credit.
-import { COACH_AI, creditState, monthOfDay, monthlyPool } from "@/lib/coachAiRules";
+import { COACH_AI, creditState, monthlyPool, monthOfDay } from "@/lib/coachAiRules";
 
 import { accessFor } from "./access";
 import { AI_MODEL, aiConfigured, aiDay, aiStatus } from "./ai";
@@ -188,10 +188,7 @@ async function topCoachAccounts(month: string, day: string, now: number): Promis
   const users: CoachUserSpend[] = [];
   for (const id of ids) {
     const email = emailOf.get(id) ?? null;
-    const [pro, pass] = await Promise.all([
-      accessFor(id, email, now).then((a) => a.pro),
-      hasCoachAiPass(id, now),
-    ]);
+    const [pro, pass] = await Promise.all([accessFor(id, email, now).then((a) => a.pro), hasCoachAiPass(id, now)]);
     const monthUsed = monthUsedOf.get(id) ?? 0;
     const tasteUsed = tasteOf.get(id) ?? 0;
     const d = dayOf.get(id);
@@ -226,10 +223,7 @@ async function topCoachAccounts(month: string, day: string, now: number): Promis
   return users;
 }
 
-function adminModelFromKeys(
-  day: string,
-  rows: { key: string; value: string }[],
-): ModelSpend[] {
+function adminModelFromKeys(day: string, rows: { key: string; value: string }[]): ModelSpend[] {
   const models: { short: string; model: string; label: string }[] = [
     { short: "haiku", model: AI_MODEL.fast, label: "Haiku 5.5" },
     { short: "sonnet", model: AI_MODEL.write, label: "Sonnet 5.5" },

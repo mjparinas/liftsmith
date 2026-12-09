@@ -127,9 +127,7 @@ describe("Liftsmith coach's chat", () => {
     show([]);
     expect(screen.getByTestId("coach-empty")).toBeTruthy();
     expect(screen.getByText(/Suggested changes wait for your Apply/i)).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Why is today's workout like this?" }).className).toMatch(
-      /border-accent/,
-    );
+    expect(screen.getByRole("button", { name: "Why is today's workout like this?" }).className).toMatch(/border-accent/);
     expect(screen.getByRole("button", { name: "I only have 30 minutes today" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Plan my week" })).toBeNull();
   });
