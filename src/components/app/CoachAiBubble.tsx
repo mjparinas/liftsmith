@@ -63,8 +63,8 @@ export function CoachAiBubble({ route }: { route: Route }) {
   }, []);
   // Settings › Liftsmith coach opens the sheet even before the bubble has appeared.
   const sheet = (
-    <Sheet open={open} onClose={() => setOpen(false)} title={t("lsc.name")}>
-      <div className="-mx-5" data-no-swipe>
+    <Sheet open={open} onClose={() => setOpen(false)} title={t("lsc.name")} pin>
+      <div className="-mx-5 flex min-h-0 flex-1 flex-col" data-no-swipe>
         <CoachAiChat mode="sheet" onNavigate={() => setOpen(false)} />
       </div>
       {on && !min && (
@@ -74,7 +74,7 @@ export function CoachAiBubble({ route }: { route: Route }) {
             fold(true);
             setOpen(false);
           }}
-          className="press mt-1 min-h-11 w-full text-sm text-muted hover:text-ink"
+          className="press mt-1 min-h-11 w-full shrink-0 text-sm text-muted hover:text-ink"
         >
           {t("lsc.minimize")}
         </button>
