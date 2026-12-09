@@ -51,7 +51,13 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.69.0",
+    version: "0.69.2",
+    day: "2026-12-20",
+    headline: "Largest text no longer pushes the workout sideways",
+    changes: [{ id: "workoutLargeText", kind: "fixed", icon: "dumbbell", route: "today" }],
+  },
+  {
+    version: "0.69.1",
     day: "2026-12-19",
     headline: "More Official Plans for trap bars, quiet homes and short sessions — plus save counts that shape Popular",
     changes: [

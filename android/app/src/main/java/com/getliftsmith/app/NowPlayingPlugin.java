@@ -117,15 +117,32 @@ public class NowPlayingPlugin extends Plugin {
     }
 
     /**
+     * Client UID for an active playback config. {@link AudioPlaybackConfiguration#getClientUid()} is API 31+;
+     * call it through reflection so release builds still compile when the platform stub on the runner is incomplete,
+     * and so we never reference the method on API 29–30 where it does not exist (the old Q gate was too early).
+     */
+    private static Integer clientUid(AudioPlaybackConfiguration c) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return null;
+        try {
+            Object uid = AudioPlaybackConfiguration.class.getMethod("getClientUid").invoke(c);
+            return uid instanceof Integer ? (Integer) uid : null;
+        } catch (ReflectiveOperationException e) {
+            return null;
+        }
+    }
+
+    /**
      * True when another app is playing music. Our own WebView UI sounds (rest chimes, Log set, the end-of-workout
      * phrase) keep an AudioContext open and make {@link AudioManager#isMusicActive()} stay true, which used to leave
      * "Music playing" on Today after a workout with nothing actually playing (and after Sonos had paused).
      */
     private boolean otherMusicActive() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        // getClientUid is API 31 (S). Below that we can't tell our WebView from Spotify.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             final int me = Process.myUid();
             for (AudioPlaybackConfiguration c : audio().getActivePlaybackConfigurations()) {
-                if (c.getClientUid() == me) continue;
+                Integer uid = clientUid(c);
+                if (uid != null && uid == me) continue;
                 final int usage = c.getAudioAttributes().getUsage();
                 if (usage == AudioAttributes.USAGE_MEDIA
                         || usage == AudioAttributes.USAGE_GAME
@@ -135,7 +152,7 @@ public class NowPlayingPlugin extends Plugin {
             }
             return false;
         }
-        // API 26–28 can't name the client: keep the old signal, and juice.ts suspends the AudioContext when idle.
+        // API 26–30 can't name the client: keep the old signal, and juice.ts suspends the AudioContext when idle.
         return audio().isMusicActive();
     }
 
