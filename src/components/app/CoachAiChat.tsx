@@ -102,9 +102,10 @@ export function CoachAiChat({ mode, onNavigate }: { mode: "sheet" | "dock"; onNa
     loadChat();
     void refreshCoachStatus();
   }, []);
+  const lastText = messages.at(-1)?.text;
   useEffect(() => {
     if (atEnd.current) end.current?.scrollIntoView?.({ block: "end" });
-  }, [messages.length, busy]);
+  }, [messages.length, lastText, busy]);
   // Grow with what's typed (same path as human CoachChat), then scroll inside the field.
   useEffect(() => {
     const el = input.current;
@@ -220,7 +221,7 @@ export function CoachAiChat({ mode, onNavigate }: { mode: "sheet" | "dock"; onNa
         {messages.map((m) => (
           <Bubble key={m.id} m={m} confirm={confirm} nav={nav} activePendingId={activePendingId} />
         ))}
-        {busy && (
+        {busy && messages.at(-1)?.role !== "assistant" && (
           <p className="flex items-center gap-2 px-1 text-sm text-muted" role="status">
             <Mascot mood="curious" size={28} className="mb-0.5 shrink-0" />
             {t("lsc.thinking")}

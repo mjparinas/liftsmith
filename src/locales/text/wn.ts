@@ -19,6 +19,9 @@ export const en = {
   "wn.c.coachAdapt.title": "Coach confirms fit one thumb",
   "wn.c.coachAdapt.body":
     "On the phone, Apply and No thanks stack full-width for one-handed taps and larger text. The floating chip clears landscape cutouts, and the desktop coach window stays on short screens.",
+  "wn.c.coachStream.title": "Coach answers as it goes",
+  "wn.c.coachStream.body":
+    "Liftsmith coach types its reply into the chat as it writes, instead of waiting for the whole answer. Suggested changes still show when the reply is finished, and you confirm them the same way.",
   "wn.c.coachSheetSafe.title": "Coach chat clears the nav bar",
   "wn.c.coachSheetSafe.body":
     "On phones, Liftsmith coach’s sheet no longer scrolls as a whole or sits under Android’s buttons — the messages scroll inside, and the send box stays above the system bar.",
@@ -528,6 +531,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.coachAdapt.title": "Confirmaciones del coach a un pulgar",
   "wn.c.coachAdapt.body":
     "En el teléfono, Aplicar y No, gracias van a ancho completo para un solo pulgar y texto grande. El chip flotante respeta los recortes en horizontal, y la ventana de escritorio cabe en pantallas bajas.",
+  "wn.c.coachStream.title": "El coach responde sobre la marcha",
+  "wn.c.coachStream.body":
+    "Coach Liftsmith escribe su respuesta en el chat a medida que la redacta, en vez de esperar a tenerla completa. Los cambios sugeridos siguen apareciendo al terminar, y los confirmas igual.",
   "wn.c.coachSheetSafe.title": "El chat del coach deja libre la barra",
   "wn.c.coachSheetSafe.body":
     "En el teléfono, la hoja de Coach Liftsmith ya no se desplaza entera ni queda bajo los botones de Android: los mensajes se desplazan dentro y el cuadro de envío queda por encima de la barra del sistema.",
@@ -1048,6 +1054,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.coachAdapt.title": "Confirmations coach pour un pouce",
   "wn.c.coachAdapt.body":
     "Sur téléphone, Appliquer et Non merci s’empilent en pleine largeur pour un seul pouce et un grand texte. La pastille flottante respecte les encoches en paysage, et la fenêtre bureau tient sur les écrans bas.",
+  "wn.c.coachStream.title": "Le coach répond au fur et à mesure",
+  "wn.c.coachStream.body":
+    "Coach Liftsmith tape sa réponse dans le chat pendant qu'il l'écrit, au lieu d'attendre la réponse entière. Les changements proposés apparaissent toujours à la fin, et vous les confirmez comme avant.",
   "wn.c.coachSheetSafe.title": "Le chat coach laisse la barre libre",
   "wn.c.coachSheetSafe.body":
     "Sur téléphone, la fiche Coach Liftsmith ne défile plus d’un bloc et ne passe plus sous les boutons Android : seuls les messages défilent, et la zone d’envoi reste au-dessus de la barre système.",
@@ -1572,6 +1581,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.coachAdapt.title": "Coach-Bestätigen für einen Daumen",
   "wn.c.coachAdapt.body":
     "Am Telefon stapeln sich Übernehmen und Nein danke über die volle Breite für einen Daumen und großen Text. Der Chip respektiert Landscape-Ausschnitte, und das Desktop-Fenster bleibt auf kurzen Bildschirmen sichtbar.",
+  "wn.c.coachStream.title": "Der Coach antwortet während er schreibt",
+  "wn.c.coachStream.body":
+    "Der Liftsmith-Coach tippt seine Antwort in den Chat, während er sie schreibt, statt auf die ganze Antwort zu warten. Vorgeschlagene Änderungen erscheinen weiterhin erst am Ende, und du bestätigst sie wie bisher.",
   "wn.c.coachSheetSafe.title": "Coach-Chat bleibt über der Leiste",
   "wn.c.coachSheetSafe.body":
     "Auf dem Telefon scrollt das Liftsmith-Coach-Sheet nicht mehr als Ganzes und liegt nicht unter den Android-Tasten — nur die Nachrichten scrollen, und das Sendefeld bleibt über der Systemleiste.",
@@ -2090,6 +2102,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.coachAdapt.title": "Conferme coach per un pollice",
   "wn.c.coachAdapt.body":
     "Sul telefono, Applica e No, grazie si impilano a tutta larghezza per un pollice e testo grande. Il chip rispetta i ritagli in orizzontale e la finestra desktop resta nei display bassi.",
+  "wn.c.coachStream.title": "Il coach risponde mentre scrive",
+  "wn.c.coachStream.body":
+    "Coach Liftsmith digita la risposta nella chat mentre la scrive, invece di aspettare la risposta intera. Le modifiche suggerite compaiono ancora a fine messaggio, e le confermi come prima.",
   "wn.c.coachSheetSafe.title": "La chat coach lascia libera la barra",
   "wn.c.coachSheetSafe.body":
     "Sul telefono, il foglio di Coach Liftsmith non scorre più intero e non resta sotto i pulsanti Android: scorrono solo i messaggi e il box di invio resta sopra la barra di sistema.",
@@ -2608,6 +2623,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.coachAdapt.title": "コーチ確認が片手向けに",
   "wn.c.coachAdapt.body":
     "スマホでは適用とやめておくが全幅で縦に並び、片手と大きな文字向けです。フローティングチップは横向きの切り欠きを避け、デスクトップの窓は低い画面でも収まります。",
+  "wn.c.coachStream.title": "コーチが書きながら答えます",
+  "wn.c.coachStream.body":
+    "Liftsmithコーチは、答えが全部そろうまで待たず、書きながらチャットに表示します。提案する変更はこれまでどおり返答の最後に出てきて、同じように確認します。",
   "wn.c.coachSheetSafe.title": "コーチチャットがナビの下に隠れない",
   "wn.c.coachSheetSafe.body":
     "スマホで Liftsmith コーチのシート全体がスクロールしたり、Android のボタンに隠れたりしなくなりました。メッセージだけが動き、送信欄はシステムバーの上に残ります。",
@@ -3108,6 +3126,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.coachAdapt.title": "Confirmações do coach a um polegar",
   "wn.c.coachAdapt.body":
     "No telemóvel, Aplicar e Não, obrigado empilham em largura total para um polegar e texto grande. O chip respeita recortes em paisagem e a janela de secretária cabe em ecrãs baixos.",
+  "wn.c.coachStream.title": "O coach responde enquanto escreve",
+  "wn.c.coachStream.body":
+    "O Coach Liftsmith digita a resposta no chat enquanto escreve, em vez de esperar a resposta completa. As alterações sugeridas ainda aparecem no fim, e você confirma do mesmo jeito.",
   "wn.c.coachSheetSafe.title": "O chat do coach deixa a barra livre",
   "wn.c.coachSheetSafe.body":
     "No telemóvel, a folha do Coach Liftsmith já não desliza toda nem fica sob os botões do Android — só as mensagens deslizam, e a caixa de envio fica acima da barra do sistema.",
@@ -3619,6 +3640,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.coachAdapt.title": "코치 확인이 한 엄지에 맞게",
   "wn.c.coachAdapt.body":
     "휴대폰에서는 적용과 괜찮아요가 한 엄지와 큰 글씨에 맞게 세로로 꽉 차요. 떠 있는 칩은 가로 컷아웃을 피하고, 데스크톱 창은 낮은 화면에도 남아요.",
+  "wn.c.coachStream.title": "코치가 쓰면서 답합니다",
+  "wn.c.coachStream.body":
+    "Liftsmith 코치는 답변 전체를 기다리지 않고, 쓰는 대로 채팅에 표시합니다. 제안하는 변경은 여전히 답변이 끝날 때 나타나며, 확인 방식은 같습니다.",
   "wn.c.coachSheetSafe.title": "코치 채팅이 내비 바에 가리지 않아요",
   "wn.c.coachSheetSafe.body":
     "휴대폰에서 Liftsmith 코치 시트가 통째로 스크롤되거나 안드로이드 버튼 아래로 들어가지 않습니다. 메시지만 스크롤되고 입력창은 시스템 바 위에 남습니다.",
@@ -4105,6 +4129,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.coachAdapt.title": "Potwierdzenia coacha pod jeden kciuk",
   "wn.c.coachAdapt.body":
     "Na telefonie Zastosuj i Nie, dziękuję układają się na pełną szerokość pod jeden kciuk i większy tekst. Pływający chip omija wycięcia w poziomie, a okno pulpitu mieści się na niskich ekranach.",
+  "wn.c.coachStream.title": "Coach odpowiada w trakcie pisania",
+  "wn.c.coachStream.body":
+    "Coach Liftsmith wpisuje odpowiedź na czacie w miarę pisania, zamiast czekać na całość. Sugerowane zmiany nadal pojawiają się na końcu i potwierdzasz je tak samo.",
   "wn.c.coachSheetSafe.title": "Czat coacha omija pasek nawigacji",
   "wn.c.coachSheetSafe.body":
     "Na telefonie arkusz Coach Liftsmith nie przewija się już w całości i nie chowa się pod przyciskami Androida — przewijają się tylko wiadomości, a pole wysyłania zostaje nad paskiem systemowym.",
@@ -4614,6 +4641,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.coachAdapt.title": "Koç onayları tek başparmak için",
   "wn.c.coachAdapt.body":
     "Telefonda Uygula ve Hayır, teşekkürler tek başparmak ve büyük yazı için tam genişlikte üst üste biner. Yüzen çip yatay kesikleri sakınır; masaüstü penceresi kısa ekranlarda kalır.",
+  "wn.c.coachStream.title": "Koç yazdıkça yanıtlar",
+  "wn.c.coachStream.body":
+    "Liftsmith Koçu cevabın tamamını beklemek yerine yazarken sohbete yazar. Önerilen değişiklikler yine cevap bitince çıkar ve aynı şekilde onaylarsın.",
   "wn.c.coachSheetSafe.title": "Koç sohbeti gezinme çubuğunun üstünde",
   "wn.c.coachSheetSafe.body":
     "Telefonda Liftsmith koç sayfası artık bütün olarak kaydırılmıyor ve Android düğmelerinin altında kalmıyor — yalnızca iletiler kayıyor, gönder kutusu sistem çubuğunun üstünde duruyor.",

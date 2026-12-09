@@ -33,6 +33,7 @@ export const TAB_ICONS: Record<string, IconName> = {
   Flags: "toggle",
   Seasons: "flame",
   Automations: "sparkle",
+  AI: "bolt",
   System: "server",
   Log: "list",
 };
@@ -46,7 +47,7 @@ export const TAB_GROUPS: readonly { label: string; tabs: readonly string[]; coll
     collapse: true,
   },
   { label: "People", tabs: ["Users", "Installs"] },
-  { label: "Running", tabs: ["Flags", "Seasons", "Automations", "System", "Log"], collapse: true },
+  { label: "Running", tabs: ["Flags", "Seasons", "Automations", "AI", "System", "Log"], collapse: true },
 ];
 
 /** The app icon (public/icon.svg), the same file as the favicon and the site header's mark. */

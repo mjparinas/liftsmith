@@ -21,6 +21,7 @@ export const ADMIN_TABS = [
   "Flags",
   "Seasons",
   "Automations",
+  "AI",
   "System",
   "Log",
 ] as const;

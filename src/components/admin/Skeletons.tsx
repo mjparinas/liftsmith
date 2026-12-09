@@ -300,6 +300,14 @@ export function TabSkeleton({ tab }: { tab: string }) {
       case "Flags":
       case "Seasons":
         return <CardBones body="rows" />;
+      case "AI":
+        return (
+          <>
+            <TileBones n={4} cols="grid-cols-2 md:grid-cols-4" />
+            <CardBones body="chart" />
+            <CardBones body="table" />
+          </>
+        );
       case "Users":
       case "Installs":
       case "Log":

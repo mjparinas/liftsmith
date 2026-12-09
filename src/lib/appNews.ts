@@ -53,8 +53,9 @@ export const RELEASES: readonly AppRelease[] = [
   {
     version: "0.71.2",
     day: "2026-12-24",
-    headline: "Liftsmith coach sits in the header, and talks like a gym coach",
+    headline: "Liftsmith coach sits clearer on the phone, and answers as it writes",
     changes: [
+      { id: "coachStream", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
       { id: "coachLauncher", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
       { id: "coachTone", kind: "better", icon: "chat", gate: "adult", route: "today" },
       { id: "coachDiscover", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
