@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Today header options</title>
+<style>
+  :root {
+    --ls-bg: #0b0f1a;
+    --ls-surface: #141a28;
+    --ls-raised: #1a2234;
+    --ls-line: rgba(255,255,255,0.1);
+    --ls-ink: #f2f5fb;
+    --ls-muted: #9aa6bd;
+    --ls-faint: #6b7790;
+    --ls-accent: #4c8dff;
+    --ls-violet: #a78bfa;
+    --ls-ember: #ff8a3d;
+    --ls-grad: linear-gradient(135deg, #4c8dff, #7c5cff);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--foreground);
+  }
+  h1 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 8px 0 6px;
+  }
+  .lead {
+    color: var(--muted);
+    font-size: 0.92rem;
+    max-width: 40rem;
+    line-height: 1.45;
+    margin: 0 0 20px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 700px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .card.rec {
+    border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 25%, transparent);
+  }
+  .meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .opt {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .name {
+    font-size: 1.02rem;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .why {
+    margin: 4px 0 12px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .phone {
+    background: var(--ls-bg);
+    color: var(--ls-ink);
+    border-radius: 16px;
+    border: 1px solid var(--ls-line);
+    padding: 14px;
+    width: 100%;
+    max-width: 360px;
+  }
+  .title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .title {
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    margin: 0;
+    line-height: 1.1;
+    color: var(--ls-ink);
+  }
+  .pro {
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--ls-violet);
+    border: 1px solid rgba(167,139,250,0.45);
+    background: rgba(167,139,250,0.12);
+    border-radius: 999px;
+    padding: 3px 7px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 999px;
+    border: 1px solid var(--ls-line);
+    background: var(--ls-raised);
+    color: var(--ls-ink);
+    font-size: 0.76rem;
+    font-weight: 700;
+    height: 36px;
+    padding: 0 10px;
+    white-space: nowrap;
+  }
+  .chip.sm { height: 32px; font-size: 0.72rem; padding: 0 9px; }
+  .chip.icon {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+  .chip.violet {
+    border-color: rgba(167,139,250,0.4);
+    background: rgba(167,139,250,0.12);
+    color: var(--ls-violet);
+  }
+  .chip.ember {
+    border-color: rgba(255,138,61,0.4);
+    background: rgba(255,138,61,0.12);
+    color: var(--ls-ember);
+  }
+  .chip.ghost { color: var(--ls-muted); }
+  .dot {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--ls-grad);
+    display: grid; place-items: center;
+    font-size: 0.55rem; font-weight: 800; color: #0b0f1a;
+  }
+  .greet {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ls-muted);
+  }
+  .greet.cut {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 88px;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .stack { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 100%;
+    border-radius: 999px;
+    border: 1px solid rgba(167,139,250,0.4);
+    background: rgba(167,139,250,0.12);
+    color: var(--ls-violet);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 8px;
+  }
+  .now {
+    outline: 2px dashed rgba(255,100,100,0.45);
+    outline-offset: 2px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--primary-foreground, #fff);
+    background: var(--primary);
+    border-radius: 6px;
+    padding: 2px 7px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .trade {
+    margin: 12px 0 0;
+    font-size: 0.74rem;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+  .gym {
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--ls-line);
+    background: var(--ls-raised);
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-size: 0.76rem;
+    color: var(--ls-ink);
+  }
+  .pin { color: var(--ls-accent); }
+  .coach-link {
+    all: unset;
+    color: var(--ls-violet);
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+  <h1>Today header — six layout options</h1>
+  <p class="lead">
+    Greeting, Coach, streak, level, AI, and Settings currently fight one band, so “Good morning” truncates.
+    Pick a letter; I’ll implement it on the real Today screen.
+  </p>
+
+  <div class="grid">
+    <section class="card">
+      <div class="meta"><span class="opt">Current</span></div>
+      <h2 class="name">Crowded single band</h2>
+      <p class="why">Greeting shares the row with four shrink-0 chips; Coach sits under a truncated hello.</p>
+      <div class="phone now">
+        <div class="row">
+          <div class="stack" style="flex:1">
+            <p class="greet cut">Good morning, Melvin</p>
+            <span class="badge">⚑ Coach · Mel…</span>
+          </div>
+          <div class="actions">
+            <span class="chip sm ember">🔥 2</span>
+            <span class="chip sm violet">Lv 12</span>
+            <span class="chip sm"><span class="dot">AI</span> AI</span>
+            <span class="chip icon ghost">⚙</span>
+          </div>
+        </div>
+        <div class="title-row"><h3 class="title">Today's workout</h3><span class="pro">PRO</span></div>
+        <span class="gym"><span class="pin">📍</span> Home · you're here</span>
+      </div>
+      <p class="trade">Baseline only — fails the greeting.</p>
+    </section>
+
+    <section class="card rec">
+      <div class="meta"><span class="opt">Option A <span class="tag">Recommended</span></span></div>
+      <h2 class="name">Greeting owns the line</h2>
+      <p class="why">Hello gets a full-width row. Utilities on the next row. Title stays third.</p>
+      <div class="phone">
+        <p class="greet">Good morning, Melvin</p>
+        <div class="row" style="margin-top:10px">
+          <span class="badge">⚑ Coach · Melvin</span>
+          <div class="actions">
+            <span class="chip sm ember">🔥 2</span>
+            <span class="chip sm violet">Lv 12</span>
+            <span class="chip sm"><span class="dot">AI</span> AI</span>
+            <span class="chip icon ghost">⚙</span>
+          </div>
+        </div>
+        <div class="title-row"><h3 class="title">Today's workout</h3><span class="pro">PRO</span></div>
+        <span class="gym"><span class="pin">📍</span> Home · you're here</span>
+      </div>
+      <p class="trade">+~40px height. Clearest fix; keeps every control visible.</p>
+    </section>
+
+    <section class="card">
+      <div class="meta"><span class="opt">Option B</span></div>
+      <h2 class="name">Icon tray</h2>
+      <p class="why">Full greeting. Equal 40px icon buttons; AI drops the label; Coach becomes a flag icon.</p>
+      <div class="phone">
+        <div class="row">
+          <p class="greet" style="flex:1; min-width:0">Good morning, Melvin</p>
+          <div class="actions">
+            <span class="chip icon violet">⚑</span>
+            <span class="chip icon ember">🔥</span>
+            <span class="chip icon violet" style="font-size:0.68rem">12</span>
+            <span class="chip icon"><span class="dot">AI</span></span>
+            <span class="chip icon ghost">⚙</span>
+          </div>
+        </div>
+        <div class="title-row"><h3 class="title">Today's workout</h3><span class="pro">PRO</span></div>
+        <span class="gym"><span class="pin">📍</span> Home · you're here</span>
+      </div>
+      <p class="trade">One band. Coach name hidden; needs strong aria-labels.</p>
+    </section>
+
+    <section class="card">
+      <div class="meta"><span class="opt">Option C</span></div>
+      <h2 class="name">Split identity / status</h2>
+      <p class="why">Greeting + Coach left; AI + Settings right. Streak &amp; level move beside the title.</p>
+      <div class="phone">
+        <div class="row">
+          <div class="stack" style="flex:1; min-width:0">
+            <p class="greet">Good morning, Melvin</p>
+            <span class="badge">⚑ Coach · Melvin</span>
+          </div>
+          <div class="actions">
+            <span class="chip sm"><span class="dot">AI</span> AI</span>
+            <span class="chip icon ghost">⚙</span>
+          </div>
+        </div>
+        <div class="title-row" style="justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0">
+            <h3 class="title">Today's workout</h3><span class="pro">PRO</span>
+          </div>
+          <div class="actions">
+            <span class="chip sm ember">🔥 2</span>
+            <span class="chip sm violet">Lv 12</span>
+          </div>
+        </div>
+        <span class="gym"><span class="pin">📍</span> Home · you're here</span>
+      </div>
+      <p class="trade">Clear hierarchy. Title row gets busy on small phones / long locales.</p>
+    </section>
+
+    <section class="card">
+      <div class="meta"><span class="opt">Option D</span></div>
+      <h2 class="name">Primary actions only</h2>
+      <p class="why">Header: greeting + AI + Settings. Coach as a text link. Streak/level leave the header.</p>
+      <div class="phone">
+        <div class="row">
+          <div class="stack" style="flex:1; min-width:0">
+            <p class="greet">Good morning, Melvin</p>
+            <button class="coach-link" type="button">Coach · Melvin ›</button>
+          </div>
+          <div class="actions">
+            <span class="chip sm"><span class="dot">AI</span> AI</span>
+            <span class="chip icon ghost">⚙</span>
+          </div>
+        </div>
+        <div class="title-row"><h3 class="title">Today's workout</h3><span class="pro">PRO</span></div>
+        <span class="gym"><span class="pin">📍</span> Home · you're here</span>
+      </div>
+      <p class="trade">Calmest. Streak/level only on This week / Awards (already exist).</p>
+    </section>
+
+    <section class="card">
+      <div class="meta"><span class="opt">Option E</span></div>
+      <h2 class="name">Compact status cluster</h2>
+      <p class="why">One combined flame+level pill, then AI + Settings. Coach under greeting.</p>
+      <div class="phone">
+        <div class="row">
+          <div class="stack" style="flex:1; min-width:0">
+            <p class="greet">Good morning, Melvin</p>
+            <span class="badge">⚑ Coach · Melvin</span>
+          </div>
+          <div class="actions">
+            <span class="chip sm" style="border-color:rgba(255,138,61,0.35); gap:8px">
+              <span style="color:var(--ls-ember)">🔥 2</span>
+              <span style="width:1px;height:14px;background:var(--ls-line)"></span>
+              <span style="color:var(--ls-violet)">Lv 12</span>
+            </span>
+            <span class="chip sm"><span class="dot">AI</span> AI</span>
+            <span class="chip icon ghost">⚙</span>
+          </div>
+        </div>
+        <div class="title-row"><h3 class="title">Today's workout</h3><span class="pro">PRO</span></div>
+        <span class="gym"><span class="pin">📍</span> Home · you're here</span>
+      </div>
+      <p class="trade">Fewer pills. Long names can still squeeze the cluster on 320px.</p>
+    </section>
+
+    <section class="card">
+      <div class="meta"><span class="opt">Option F</span></div>
+      <h2 class="name">Scroll chip strip</h2>
+      <p class="why">Full greeting. Horizontally scrollable chip strip underneath — never truncates hello.</p>
+      <div class="phone">
+        <p class="greet">Good morning, Melvin</p>
+        <div style="margin-top:10px; display:flex; gap:6px; overflow:hidden; mask-image:linear-gradient(90deg,#000 78%,transparent)">
+          <span class="badge" style="flex-shrink:0">⚑ Coach · Melvin</span>
+          <span class="chip sm ember">🔥 2</span>
+          <span class="chip sm violet">Lv 12</span>
+          <span class="chip sm"><span class="dot">AI</span> AI</span>
+          <span class="chip icon ghost">⚙</span>
+        </div>
+        <div class="title-row"><h3 class="title">Today's workout</h3><span class="pro">PRO</span></div>
+        <span class="gym"><span class="pin">📍</span> Home · you're here</span>
+      </div>
+      <p class="trade">Scales to long locales. Off-screen chips hurt discoverability.</p>
+    </section>
+  </div>
+</body>
+</html>
