@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.coachStream.title": "Coach answers as it goes",
+  "wn.c.coachStream.body":
+    "Liftsmith coach types its reply into the chat as it writes, instead of waiting for the whole answer. Suggested changes still show when the reply is finished, and you confirm them the same way.",
   "wn.c.rateMoments.title": "Asked to rate after a win",
   "wn.c.rateMoments.body":
     "On the phone apps, the store's rating prompt can appear after a PR, weekly goal, season tier, workout milestone or 30-day challenge mark — never mid-set, and not right after a discarded workout, feedback, a closed paywall or a lapsed trial.",
@@ -495,6 +498,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.coachStream.title": "El coach responde sobre la marcha",
+  "wn.c.coachStream.body":
+    "Coach Liftsmith escribe su respuesta en el chat a medida que la redacta, en vez de esperar a tenerla completa. Los cambios sugeridos siguen apareciendo al terminar, y los confirmas igual.",
   "wn.c.rateMoments.title": "Pedimos valoración tras un logro",
   "wn.c.rateMoments.body":
     "En las apps del teléfono, el aviso de valoración de la tienda puede aparecer tras un récord, el objetivo semanal, un nivel de temporada, un hito de entrenamientos o un día clave del reto de 30 días — nunca a mitad de serie, ni justo después de descartar un entrenamiento, enviar comentarios, cerrar Pro o acabar una prueba.",
@@ -997,6 +1003,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.coachStream.title": "Le coach répond au fur et à mesure",
+  "wn.c.coachStream.body":
+    "Coach Liftsmith tape sa réponse dans le chat pendant qu'il l'écrit, au lieu d'attendre la réponse entière. Les changements proposés apparaissent toujours à la fin, et vous les confirmez comme avant.",
   "wn.c.rateMoments.title": "Demande d’avis après une réussite",
   "wn.c.rateMoments.body":
     "Sur les apps téléphone, l’invite d’avis du store peut apparaître après un record, l’objectif de la semaine, un palier de saison, un jalon d’entraînements ou une étape du défi 30 jours — jamais en plein set, ni juste après un entraînement abandonné, un avis envoyé, un paywall fermé ou un essai terminé.",
@@ -1503,6 +1512,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.coachStream.title": "Der Coach antwortet während er schreibt",
+  "wn.c.coachStream.body":
+    "Der Liftsmith-Coach tippt seine Antwort in den Chat, während er sie schreibt, statt auf die ganze Antwort zu warten. Vorgeschlagene Änderungen erscheinen weiterhin erst am Ende, und du bestätigst sie wie bisher.",
   "wn.c.rateMoments.title": "Bewertung nach einem Erfolg",
   "wn.c.rateMoments.body":
     "In den Telefon-Apps kann die Store-Bewertung nach einer Bestleistung, dem Wochenziel, einer Saisonstufe, einem Trainingsmeilenstein oder einem 30-Tage-Challenge-Tag erscheinen — nie mitten im Satz und nicht direkt nach einem verworfenen Training, Feedback, geschlossenem Paywall oder abgelaufenem Trial.",
@@ -2003,6 +2015,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.coachStream.title": "Il coach risponde mentre scrive",
+  "wn.c.coachStream.body":
+    "Coach Liftsmith digita la risposta nella chat mentre la scrive, invece di aspettare la risposta intera. Le modifiche suggerite compaiono ancora a fine messaggio, e le confermi come prima.",
   "wn.c.rateMoments.title": "Chiediamo una valutazione dopo un risultato",
   "wn.c.rateMoments.body":
     "Nelle app telefono, la richiesta di valutazione dello store può comparire dopo un record, l’obiettivo settimanale, un livello di stagione, un traguardo di allenamenti o un giorno chiave della sfida 30 giorni — mai a metà serie, né subito dopo un allenamento scartato, un feedback, un paywall chiuso o una prova scaduta.",
@@ -2503,6 +2518,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.coachStream.title": "コーチが書きながら答えます",
+  "wn.c.coachStream.body":
+    "Liftsmithコーチは、答えが全部そろうまで待たず、書きながらチャットに表示します。提案する変更はこれまでどおり返答の最後に出てきて、同じように確認します。",
   "wn.c.rateMoments.title": "達成のあとに評価を尋ねます",
   "wn.c.rateMoments.body":
     "スマホアプリでは、自己ベスト、週間目標、シーズンの段位、ワークアウトの区切り、30日チャレンジの節目のあとにストアの評価ダイアログが出ることがあります。セットの途中や、破棄したワークアウト・フィードバック・閉じた有料画面・終了したトライアルの直後には出しません。",
@@ -2985,6 +3003,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.coachStream.title": "O coach responde enquanto escreve",
+  "wn.c.coachStream.body":
+    "O Coach Liftsmith digita a resposta no chat enquanto escreve, em vez de esperar a resposta completa. As alterações sugeridas ainda aparecem no fim, e você confirma do mesmo jeito.",
   "wn.c.rateMoments.title": "Pedimos avaliação depois de uma conquista",
   "wn.c.rateMoments.body":
     "Nos apps do telemóvel, o pedido de avaliação da loja pode aparecer depois de um recorde, da meta semanal, de um nível de temporada, de um marco de treinos ou de um dia-chave do desafio de 30 dias — nunca a meio de uma série, nem logo após descartar um treino, enviar feedback, fechar o ecrã Pro ou acabar um teste.",
@@ -3478,6 +3499,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.coachStream.title": "코치가 쓰면서 답합니다",
+  "wn.c.coachStream.body":
+    "Liftsmith 코치는 답변 전체를 기다리지 않고, 쓰는 대로 채팅에 표시합니다. 제안하는 변경은 여전히 답변이 끝날 때 나타나며, 확인 방식은 같습니다.",
   "wn.c.rateMoments.title": "좋은 순간 뒤에 평가를 물어봐요",
   "wn.c.rateMoments.body":
     "폰 앱에서는 개인 최고, 주간 목표, 시즌 티어, 운동 횟수 이정표, 30일 챌린지 기념일 뒤에 스토어 평가 창이 뜰 수 있어요. 세트 도중이나, 운동을 버리거나 피드백을 보내거나 유료 화면을 닫거나 체험이 끝난 직후에는 묻지 않아요.",
@@ -3946,6 +3970,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.coachStream.title": "Coach odpowiada w trakcie pisania",
+  "wn.c.coachStream.body":
+    "Coach Liftsmith wpisuje odpowiedź na czacie w miarę pisania, zamiast czekać na całość. Sugerowane zmiany nadal pojawiają się na końcu i potwierdzasz je tak samo.",
   "wn.c.rateMoments.title": "Prośba o ocenę po sukcesie",
   "wn.c.rateMoments.body":
     "W aplikacjach na telefon monit sklepu może pojawić się po rekordzie, celu tygodnia, poziomie sezonu, kamieniu milowym treningów lub dniu wyzwania 30-dniowego — nigdy w środku serii ani tuż po odrzuconym treningu, feedbacku, zamkniętym paywallu czy zakończonym okresie próbnym.",
@@ -4437,6 +4464,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.coachStream.title": "Koç yazdıkça yanıtlar",
+  "wn.c.coachStream.body":
+    "Liftsmith Koçu cevabın tamamını beklemek yerine yazarken sohbete yazar. Önerilen değişiklikler yine cevap bitince çıkar ve aynı şekilde onaylarsın.",
   "wn.c.rateMoments.title": "Bir başarıdan sonra puan isteriz",
   "wn.c.rateMoments.body":
     "Telefon uygulamalarında mağazanın puan penceresi bir rekor, haftalık hedef, sezon seviyesi, antrenman kilometre taşı veya 30 günlük meydan okuma gününden sonra çıkabilir — set sırasında asla; iptal edilen antrenman, geri bildirim, kapatılan Pro ekranı veya biten denemenin hemen ardından da değil.",

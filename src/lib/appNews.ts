@@ -51,10 +51,11 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.71.0",
+    version: "0.71.1",
     day: "2026-12-22",
-    headline: "Rate Liftsmith from Help, and store rating asks wait for happier milestones",
+    headline: "Rate Liftsmith from Help, and the coach answers as it writes",
     changes: [
+      { id: "coachStream", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
       { id: "rateMoments", kind: "better", icon: "star", gate: "native", route: "settings" },
       { id: "rateSettings", kind: "new", icon: "star", route: "settings" },
     ],

@@ -95,9 +95,10 @@ export function CoachAiChat({ mode, onNavigate }: { mode: "sheet" | "dock"; onNa
     loadChat();
     void refreshCoachStatus();
   }, []);
+  const lastText = messages.at(-1)?.text;
   useEffect(() => {
     if (atEnd.current) end.current?.scrollIntoView?.({ block: "end" });
-  }, [messages.length, busy]);
+  }, [messages.length, lastText, busy]);
   // Undo shows for a few seconds after a change applied on its own.
   useEffect(() => {
     if (!undo) return;
@@ -187,7 +188,7 @@ export function CoachAiChat({ mode, onNavigate }: { mode: "sheet" | "dock"; onNa
         {messages.map((m) => (
           <Bubble key={m.id} m={m} confirm={confirm} nav={nav} />
         ))}
-        {busy && (
+        {busy && messages.at(-1)?.role !== "assistant" && (
           <p className="flex items-center gap-2 px-1 text-sm text-muted" role="status">
             <Mascot mood="curious" size={28} className="-my-1 shrink-0" />
             {t("lsc.thinking")}
