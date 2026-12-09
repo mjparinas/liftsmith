@@ -2519,7 +2519,8 @@ export const it: Partial<Record<Key, Message>> = {
 
 export const ja: Partial<Record<Key, Message>> = {
   "wn.c.coachSheetSafe.title": "コーチチャットがナビの下に隠れない",
-  "wn.c.coachSheetSafe.body": "スマホで Liftsmith コーチのシート全体がスクロールしたり、Android のボタンに隠れたりしなくなりました。メッセージだけが動き、送信欄はシステムバーの上に残ります。",
+  "wn.c.coachSheetSafe.body":
+    "スマホで Liftsmith コーチのシート全体がスクロールしたり、Android のボタンに隠れたりしなくなりました。メッセージだけが動き、送信欄はシステムバーの上に残ります。",
   "wn.c.rateMoments.title": "達成のあとに評価を尋ねます",
   "wn.c.rateMoments.body":
     "スマホアプリでは、自己ベスト、週間目標、シーズンの段位、ワークアウトの区切り、30日チャレンジの節目のあとにストアの評価ダイアログが出ることがあります。セットの途中や、破棄したワークアウト・フィードバック・閉じた有料画面・終了したトライアルの直後には出しません。",
@@ -3499,7 +3500,8 @@ export const pt: Partial<Record<Key, Message>> = {
 
 export const ko: Partial<Record<Key, Message>> = {
   "wn.c.coachSheetSafe.title": "코치 채팅이 내비 바에 가리지 않아요",
-  "wn.c.coachSheetSafe.body": "휴대폰에서 Liftsmith 코치 시트가 통째로 스크롤되거나 안드로이드 버튼 아래로 들어가지 않습니다. 메시지만 스크롤되고 입력창은 시스템 바 위에 남습니다.",
+  "wn.c.coachSheetSafe.body":
+    "휴대폰에서 Liftsmith 코치 시트가 통째로 스크롤되거나 안드로이드 버튼 아래로 들어가지 않습니다. 메시지만 스크롤되고 입력창은 시스템 바 위에 남습니다.",
   "wn.c.rateMoments.title": "좋은 순간 뒤에 평가를 물어봐요",
   "wn.c.rateMoments.body":
     "폰 앱에서는 개인 최고, 주간 목표, 시즌 티어, 운동 횟수 이정표, 30일 챌린지 기념일 뒤에 스토어 평가 창이 뜰 수 있어요. 세트 도중이나, 운동을 버리거나 피드백을 보내거나 유료 화면을 닫거나 체험이 끝난 직후에는 묻지 않아요.",
