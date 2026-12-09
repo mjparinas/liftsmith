@@ -273,7 +273,7 @@ export function MessageSettings() {
                 </Button>
               )}
               <div className="mt-1 divide-y divide-line border-t border-line">
-                {EMAIL_KINDS.map((k) => (
+                {EMAIL_KINDS.filter((k) => k !== "proComeback").map((k) => (
                   <Toggle
                     key={k}
                     id={`email-${k}`}

@@ -13,7 +13,8 @@ export const en = {
   "msgKind.milestone": "Milestones",
   "msgKind.milestone.blurb": "Your first workout, and streaks of 4, 8, 12, 26 and 52 weeks.",
   "msgKind.pro": "Pro offers",
-  "msgKind.pro.blurb": "Now and then what Pro adds. Never more than one every two weeks.",
+  "msgKind.pro.blurb":
+    "Now and then what Pro adds, plus one welcome-back note after a paid subscription ends. Never more than one every two weeks.",
   "msgKind.tour": "Getting started tips",
   "msgKind.tour.blurb": "One email a day for your first eight days, each about one thing the app does.",
   "msgKind.weekly": "Weekly tips",

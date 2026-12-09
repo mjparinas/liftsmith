@@ -32,7 +32,7 @@ import {
 } from "@/lib/messages";
 import { isMsgLang, say } from "@/lib/messageText";
 
-import { confirmMail, messageMail, welcomeMail, type Footer, type Mail } from "./reminderEmails";
+import { confirmMail, messageMail, proComebackMail, welcomeMail, type Footer, type Mail } from "./reminderEmails";
 import { nextTour, NO_TOUR_FLAGS, tourMail, type TourFlags } from "./tour";
 import { nextWeekly, NO_FACTS, weeklyMail, weeklyStart, type WeeklyFacts } from "./weekly/send";
 
@@ -190,7 +190,8 @@ export function checkBody(b: unknown): { ok: true; body: SubBody } | { ok: false
   let pro: ProState;
   if (p?.state === "pro") pro = { state: "pro" };
   else if (p?.state === "trial" && num(p.endsAt)) pro = { state: "trial", endsAt: p.endsAt as number };
-  else if (p?.state === "free" && num(p.since)) pro = { state: "free", since: p.since as number };
+  else if (p?.state === "free" && num(p.since))
+    pro = { state: "free", since: p.since as number, ...(p.lapsedPaid === true ? { lapsedPaid: true as const } : {}) };
   else return { ok: false, error: "Bad pro" };
   return {
     ok: true,
@@ -503,7 +504,11 @@ export function capped(m: Pick<Message, "kind" | "at">, sends: readonly Send[], 
   const live = sends.filter((s) => s.status !== "cancelled" && s.kind !== "welcome" && !filler(s));
   if (live.some((s) => dateKey(s.sendAt, tz) === dateKey(m.at, tz))) return true;
   if (live.filter((s) => s.sendAt > m.at - 7 * DAY && s.sendAt <= m.at).length >= CAPS.perWeek) return true;
-  if (m.kind === "pro" && live.some((s) => s.kind === "pro" && Math.abs(m.at - s.sendAt) < CAPS.proEvery)) return true;
+  if (
+    (m.kind === "pro" || m.kind === "proComeback") &&
+    live.some((s) => (s.kind === "pro" || s.kind === "proComeback") && Math.abs(m.at - s.sendAt) < CAPS.proEvery)
+  )
+    return true;
   return false;
 }
 
@@ -516,8 +521,10 @@ async function deliver(
   now: number,
 ): Promise<boolean> {
   const later = m.at - now > 60_000;
+  const mailBody =
+    m.kind === "proComeback" ? proComebackMail(m, footer(env, sub.id), sub.plan.lang) : messageMail(m, footer(env, sub.id), sub.plan.lang);
   const r = await mail.send({
-    ...messageMail(m, footer(env, sub.id), sub.plan.lang),
+    ...mailBody,
     to: sub.email,
     idempotencyKey: `${sub.id}-${m.key}`,
     scheduledAt: later ? m.at : undefined,
@@ -560,7 +567,7 @@ export async function schedule(sub: Sub, store: Store, mail: Mailer, env: Env, n
   const tz = sub.plan.tz;
   const msgs = plan({ ...sub.plan, kinds: sub.kinds }, now, now + WINDOW, "email").filter(
     // No promotional email to under-18s (Pro offers; the tour below).
-    (m) => KIND_INFO[m.kind].email && !(sub.plan.teen && m.kind === "pro"),
+    (m) => KIND_INFO[m.kind].email && !(sub.plan.teen && (m.kind === "pro" || m.kind === "proComeback")),
   );
   const keys = new Set(msgs.map((m) => m.key));
   // The tour and the weekly tips aren't planned here, so they're never cancelled for being missing from the plan

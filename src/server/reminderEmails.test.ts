@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { C, codeMail, confirmMail, L, LIGHT_SHEET, messageMail, page, plainMail, welcomeMail } from "./reminderEmails";
+import { C, codeMail, confirmMail, L, LIGHT_SHEET, messageMail, page, plainMail, proComebackMail, welcomeMail } from "./reminderEmails";
 
 const footer = { unsubscribeUrl: "https://example.com/u", postalAddress: "1 Main St" };
 
@@ -12,6 +12,13 @@ describe("reminder emails in the lifter's language", () => {
     expect(m.html).toContain(
       '<a href="https://example.com/u" class="e-faint" style="color:#808c9d">Unsubscribe from all Liftsmith emails</a>',
     );
+  });
+
+  it("a paid-Pro comeback email names COMEBACK and signs off from the team", () => {
+    const m = proComebackMail({ title: "We're sorry to see you go", body: "Your paid Pro subscription has ended." }, footer, "en");
+    expect(m.text).toContain("COMEBACK");
+    expect(m.text).toContain("The Liftsmith team");
+    expect(m.text).toContain("See Pro");
   });
 
   it("Spanish and French for every part of the email", () => {

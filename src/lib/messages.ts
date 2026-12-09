@@ -26,6 +26,7 @@ export type MessageKind =
   | "streak"
   | "milestone"
   | "pro"
+  | "proComeback"
   | "tour"
   | "weekly"
   | "trial"
@@ -53,8 +54,15 @@ export const KIND_INFO: Record<MessageKind, { label: string; blurb: string; push
   milestone: { label: "Milestones", blurb: "Your first workout, and streaks of 4, 8, 12, 26 and 52 weeks.", push: false, email: true },
   pro: {
     label: "Pro offers",
-    blurb: "Now and then what Pro adds. Never more than one every two weeks.",
+    blurb: "Now and then what Pro adds, plus one welcome-back note after a paid subscription ends. Never more than one every two weeks.",
     push: true,
+    email: true,
+  },
+  // Email only; uses the Pro offers switch. One note a day after paid Pro lapses, with promo code COMEBACK (Melvin must create it in the stores).
+  proComeback: {
+    label: "Pro comeback",
+    blurb: "After a paid Pro subscription ends, one welcome-back email.",
+    push: false,
     email: true,
   },
   // Two days before a free trial ends: what it means for you, on by default because it's about your account.
@@ -106,6 +114,7 @@ export const DEFAULT_ON: Record<MessageKind, boolean> = {
   streak: true,
   milestone: true,
   pro: false,
+  proComeback: false,
   tour: true,
   weekly: true,
   trial: true,
@@ -130,8 +139,8 @@ export interface Totals {
 export type ProState =
   | { state: "pro" }
   | { state: "trial"; endsAt: number }
-  /** No Pro: declined the trial, or the trial ended. `since` is when that happened. */
-  | { state: "free"; since: number };
+  /** No Pro: declined the trial, or the trial or subscription ended. `since` is when that happened. */
+  | { state: "free"; since: number; /** Paid Pro lapsed or was cancelled (not a trial that ended). */ lapsedPaid?: boolean };
 
 export interface PlanInput {
   /** IANA time zone, e.g. "America/Toronto". */
@@ -242,6 +251,8 @@ export const REMINDER_HOURS = { min: 6, max: 21 } as const;
 const COMEBACK_DAYS = [7, 14, 21, 30];
 /** Days after the trial ends or is declined that a Pro offer goes out. Four in all, then none. */
 export const PRO_OFFER_DAYS = [3, 17, 31, 59];
+/** One welcome-back email this many local days after paid Pro access ends (uses the Pro offers switch). */
+export const PRO_COMEBACK_DAY = 1;
 export const MILESTONE_WEEKS = [4, 8, 12, 26, 52];
 
 // --- Time zones, with no library: the offset of `tz` at an instant, from Intl. ---
@@ -356,7 +367,9 @@ const PRO_FEATURES = ["rmd.pro1", "rmd.pro2", "rmd.pro3", "rmd.pro4"] as const;
  */
 export function plan(input: PlanInput, from: number, to: number, channel: Channel): Message[] {
   const { tz, lang } = input;
-  const on = (k: MessageKind) => KIND_INFO[k][channel] && (input.kinds[k] ?? DEFAULT_ON[k]);
+  const kindOn = (k: MessageKind) =>
+    (k === "proComeback" ? input.kinds.pro : input.kinds[k]) ?? DEFAULT_ON[k === "proComeback" ? "pro" : k];
+  const on = (k: MessageKind) => KIND_INFO[k][channel] && kindOn(k);
   const email = channel === "email";
   /** Push-only rotating wording; email keeps one line per kind. */
   const psay = (key: Parameters<typeof say>[1], vars: Record<string, string | number>, seed: string) =>
@@ -670,7 +683,19 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
         );
     }
     if (input.pro.state === "free") {
-      const n = PRO_OFFER_DAYS.indexOf(Math.round((day - dayStart(input.pro.since, tz)) / DAY));
+      const sinceDay = dayStart(input.pro.since, tz);
+      const daysSince = Math.round((day - sinceDay) / DAY);
+      if (input.pro.lapsedPaid && daysSince === PRO_COMEBACK_DAY) {
+        add(
+          "proComeback",
+          atTime(day, "12:00", tz),
+          say(lang, "rmd.comebackCancel"),
+          say(lang, "rmd.comebackCancelBody"),
+          "settings",
+          `:paid${input.pro.since}`,
+        );
+      }
+      const n = PRO_OFFER_DAYS.indexOf(daysSince);
       const offer = PRO_FEATURES[n];
       if (offer)
         add(
@@ -682,8 +707,8 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
         );
     }
 
-    // One a day: the reminder (the lifter asked for it) wins, then the physio's rehab, then the trial ending, recaps, streak, season, missed, Pro.
-    const order: MessageKind[] = ["reminder", "rehab", "trial", "recap", "streak", "season", "missed", "pro"];
+    // One a day: the reminder (the lifter asked for it) wins, then the physio's rehab, then the trial ending, recaps, streak, season, missed, Pro comeback, Pro.
+    const order: MessageKind[] = ["reminder", "rehab", "trial", "recap", "streak", "season", "missed", "proComeback", "pro"];
     const best = candidates.sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind))[0];
     // A season day that's also a reminder day says the season in the reminder, so it isn't lost to the one-a-day rule
     // (a season starts on the first day of the week, which is the weekly email's day too). A streak warning comes first.

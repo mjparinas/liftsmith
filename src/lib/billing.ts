@@ -477,7 +477,7 @@ export function manageUrl(ent: Entitlement | null = useBilling.getState().ent): 
 export function storePro(now: number, s: Pick<BillingState, "live" | "ent"> = useBilling.getState()): ProState | undefined {
   if (!s.live || !s.ent) return undefined;
   if (entActive(s.ent, now)) return s.ent.trial && s.ent.expiresAt ? { state: "trial", endsAt: s.ent.expiresAt } : { state: "pro" };
-  return s.ent.expiresAt ? { state: "free", since: s.ent.expiresAt } : undefined;
+  return s.ent.expiresAt ? { state: "free", since: s.ent.expiresAt, lapsedPaid: !s.ent.trial } : undefined;
 }
 
 // ---------- The web app: Stripe ----------
