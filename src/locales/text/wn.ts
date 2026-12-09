@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.retentionEmail.title": "Clearer reminder emails",
+  "wn.c.retentionEmail.body":
+    "Trial-ending, win-back and Pro comeback emails now sound more human: plain words, no fake urgency, and an optional welcome-back code after paid Pro ends when you turn on Pro offers.",
   "wn.c.todayGreeting.title": "Good morning fits on Today",
   "wn.c.todayGreeting.body":
     "The greeting on Today gets its own line, so Coach, streak, level, AI and Settings no longer cut it off on a phone.",
@@ -519,6 +522,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.retentionEmail.title": "Correos de recordatorio más claros",
+  "wn.c.retentionEmail.body":
+    "Los correos de fin de prueba, de recuperación y de vuelta a Pro suenan más humanos: palabras directas, sin urgencia falsa y un código opcional si activaste las ofertas de Pro.",
   "wn.c.todayGreeting.title": "Buenos días cabe en Hoy",
   "wn.c.todayGreeting.body":
     "El saludo de Hoy tiene su propia línea, así que Coach, racha, nivel, IA y Ajustes ya no lo cortan en el teléfono.",
@@ -1045,6 +1051,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.retentionEmail.title": "Des e-mails de rappel plus clairs",
+  "wn.c.retentionEmail.body":
+    "Les e-mails de fin d'essai, de retour et de comeback Pro sont plus humains : des mots simples, pas de fausse urgence, et un code optionnel si les offres Pro sont activées.",
   "wn.c.todayGreeting.title": "Bonjour tient sur Aujourd’hui",
   "wn.c.todayGreeting.body":
     "Le salut d’Aujourd’hui a sa propre ligne : Coach, série, niveau, IA et Réglages ne le coupent plus sur le téléphone.",
@@ -1575,6 +1584,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.retentionEmail.title": "Klarere Erinnerungs-E-Mails",
+  "wn.c.retentionEmail.body":
+    "E-Mails vor Testende, Win-back und Pro-Comeback klingen menschlicher: klare Worte, keine künstliche Eile, optional ein Willkommen-zurück-Code bei Pro-Angeboten.",
   "wn.c.todayGreeting.title": "Guten Morgen passt auf Heute",
   "wn.c.todayGreeting.body":
     "Die Begrüßung auf Heute hat eine eigene Zeile, damit Coach, Serie, Level, KI und Einstellungen sie auf dem Telefon nicht mehr abschneiden.",
@@ -2099,6 +2111,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.retentionEmail.title": "Email di promemoria più chiare",
+  "wn.c.retentionEmail.body":
+    "Le email di fine prova, rientro e ritorno Pro sono più umane: parole semplici, niente urgenza falsa e un codice opzionale se hai attivato le offerte Pro.",
   "wn.c.todayGreeting.title": "Buongiorno sta su Oggi",
   "wn.c.todayGreeting.body":
     "Il saluto su Oggi ha una riga tutta sua, così Coach, serie, livello, IA e Impostazioni non lo tagliano più sul telefono.",
@@ -2623,9 +2638,11 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.retentionEmail.title": "より分かりやすいリマインダーメール",
+  "wn.c.retentionEmail.body":
+    "お試し終了、復帰、Proカムバックのメールがより自然に。偽の緊迫感はなく、Proオファーをオンにしている場合はウェルカムバックコードを案内します。",
   "wn.c.todayGreeting.title": "今日のあいさつが切れない",
-  "wn.c.todayGreeting.body":
-    "今日のあいさつは専用の行に置かれ、コーチ・連続・レベル・AI・設定がスマホで文字を切らなくなりました。",
+  "wn.c.todayGreeting.body": "今日のあいさつは専用の行に置かれ、コーチ・連続・レベル・AI・設定がスマホで文字を切らなくなりました。",
   "wn.c.coachLauncher.title": "コーチは開始ボタンではなくヘッダーに",
   "wn.c.coachLauncher.body":
     "スマホでは Liftsmith コーチが「今日」のヘッダーの AI チップと、他タブの名前付きチップになり、ワークアウト開始とぶつかりません。キーボードでも送信欄が見えます。",
@@ -3129,6 +3146,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.retentionEmail.title": "E-mails de lembrete mais claros",
+  "wn.c.retentionEmail.body":
+    "Os e-mails de fim de avaliação, regresso e comeback Pro soam mais humanos: palavras simples, sem urgência falsa e um código opcional se tiveres ofertas Pro ativas.",
   "wn.c.todayGreeting.title": "Bom dia cabe em Hoje",
   "wn.c.todayGreeting.body":
     "A saudação em Hoje tem a sua própria linha, para Coach, sequência, nível, IA e Definições já não a cortarem no telemóvel.",
@@ -3646,9 +3666,11 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.retentionEmail.title": "더 명확한 알림 이메일",
+  "wn.c.retentionEmail.body":
+    "체험 종료, 복귀, Pro 복귀 이메일이 더 자연스럽게 바뀌었어요. 가짜 긴박함은 없고, Pro 혜택을 켠 경우 환영 복귀 코드를 안내해요.",
   "wn.c.todayGreeting.title": "오늘 인사말이 잘리지 않음",
-  "wn.c.todayGreeting.body":
-    "오늘의 인사말은 전용 줄에 두고, 코치·연속·레벨·AI·설정이 휴대폰에서 더 이상 자르지 않습니다.",
+  "wn.c.todayGreeting.body": "오늘의 인사말은 전용 줄에 두고, 코치·연속·레벨·AI·설정이 휴대폰에서 더 이상 자르지 않습니다.",
   "wn.c.coachLauncher.title": "코치는 시작이 아니라 헤더에",
   "wn.c.coachLauncher.body":
     "휴대폰에서 Liftsmith 코치는 오늘 화면 헤더의 AI 칩과 다른 탭의 이름 있는 칩으로 보여요. 운동 시작 버튼과 겹치지 않고, 키보드가 올라와도 보내기 칸이 보입니다.",
@@ -4138,6 +4160,10 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.retentionEmail.title": "Jaśniejsze e-maile z przypomnieniami",
+  "wn.c.retentionEmail.body":
+    "Maile o końcu okresu próbnego, powrocie i comebacku Pro brzmią bardziej po ludzku: prosto, bez fałszywej presji i z opcjonalnym kodem powitalnym przy ofertach Pro.",
+
   "wn.c.todayGreeting.title": "Dzień dobry mieści się na Dziś",
   "wn.c.todayGreeting.body":
     "Powitanie na Dziś ma własną linię, więc Coach, seria, poziom, AI i Ustawienia nie ucinają go już na telefonie.",
@@ -4653,9 +4679,11 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.retentionEmail.title": "Daha net hatırlatma e-postaları",
+  "wn.c.retentionEmail.body":
+    "Deneme bitişi, geri dönüş ve Pro geri dönüş e-postaları daha insancıl: sade sözler, sahte aciliyet yok; Pro teklifleri açıksa isteğe bağlı geri dönüş kodu.",
   "wn.c.todayGreeting.title": "Günaydın Bugün’e sığıyor",
-  "wn.c.todayGreeting.body":
-    "Bugün’deki selamlama kendi satırında; Koç, seri, seviye, YZ ve Ayarlar telefonda artık kesmiyor.",
+  "wn.c.todayGreeting.body": "Bugün’deki selamlama kendi satırında; Koç, seri, seviye, YZ ve Ayarlar telefonda artık kesmiyor.",
   "wn.c.coachLauncher.title": "Koç Başlat’ta değil, üst çubukta",
   "wn.c.coachLauncher.body":
     "Telefonda Liftsmith koçu, Bugün üst çubuğundaki bir YZ çipi ve diğer sekmelerde adlı bir çip — Antrenmanı başlat’tan uzak — ve klavye gönder kutusunu görünür tutuyor.",

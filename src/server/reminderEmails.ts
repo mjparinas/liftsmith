@@ -264,6 +264,7 @@ export const EMAIL_ICONS: Record<MessageKind, EmailIcon> = {
   streak: "flame",
   milestone: "medal",
   pro: "sparkle",
+  proComeback: "sparkle",
   trial: "sparkle",
   tour: "bell",
   weekly: "bell",
@@ -274,13 +275,26 @@ export const EMAIL_ICONS: Record<MessageKind, EmailIcon> = {
   season: "flag",
 };
 
+/** After paid Pro lapses: empathy, hope, the COMEBACK promo code and a team sign-off (Melvin must create COMEBACK in each store). */
+export function proComebackMail(m: { title: string; body: string }, footer: Footer, lang?: MsgLang): Mail {
+  return brandedMail(lang, {
+    title: m.title,
+    paras: [m.body, say(lang, "rmd.comebackCancelHope")],
+    after: [say(lang, "rmd.comebackCancelCode", { code: "COMEBACK" }), say(lang, "rmd.comebackCancelSignoff", { brand: BRAND.name })],
+    cta: { label: say(lang, "rmd.mail.seePro"), url: appUrl("settings") },
+    footer,
+    why: say(lang, "rmd.mail.whyPro"),
+    icon: "sparkle",
+  });
+}
+
 /** A planned message (messages.ts) or a milestone, as an email. Streak warnings and milestones show the streak card. */
 export function messageMail(
   m: { title: string; body: string; route?: string; kind: string; streak?: StreakStat },
   footer: Footer,
   lang?: MsgLang,
 ): Mail {
-  const pro = m.kind === "pro" || m.kind === "trial";
+  const pro = m.kind === "pro" || m.kind === "proComeback" || m.kind === "trial";
   // Recaps, bests, friends, seasons and milestones point at what they're about, not today's workout.
   const elsewhere = m.kind === "recap" || m.kind === "records" || m.kind === "friends" || m.kind === "season" || m.kind === "milestone";
   const cta = pro
