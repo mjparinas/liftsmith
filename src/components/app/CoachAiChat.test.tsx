@@ -61,6 +61,14 @@ describe("Liftsmith coach's chat", () => {
     expect(screen.queryByRole("button", { name: "Apply" })).toBeNull();
   });
 
+  it("stacks Apply under No thanks on the phone sheet for one-handed taps", () => {
+    render(<CoachAiChat mode="sheet" />);
+    show([deload]);
+    const apply = screen.getByRole("button", { name: "Apply" });
+    expect(apply.className).toMatch(/w-full/);
+    expect(apply.parentElement?.className).toMatch(/flex-col/);
+  });
+
   it("leaves the app alone on No thanks", async () => {
     render(<CoachAiChat mode="dock" />);
     show([{ ...deload, actions: deload.actions!.map((a) => ({ ...a, state: "pending" as const })) }]);
@@ -69,11 +77,12 @@ describe("Liftsmith coach's chat", () => {
     expect(screen.getByText("Skipped")).toBeTruthy();
   });
 
-  it("shows no buttons when the lifter chose Never", () => {
+  it("shows no buttons when the lifter chose Never, and says why", () => {
     useApp.setState({ profile: { ...useApp.getState().profile, coachConfirm: "deny" } });
     render(<CoachAiChat mode="dock" />);
     show([{ ...deload, actions: deload.actions!.map((a) => ({ ...a, state: "pending" as const })) }]);
     expect(screen.queryByRole("button", { name: "Apply" })).toBeNull();
+    expect(screen.getByText(/Answers only/i)).toBeTruthy();
   });
 
   it("fills a pinned sheet instead of using a fixed tall block that would nest-scroll", () => {
@@ -86,5 +95,42 @@ describe("Liftsmith coach's chat", () => {
     expect(root?.className).toMatch(/flex-1/);
     expect(root?.className).toMatch(/min-h-0/);
     expect(root?.className).not.toMatch(/70vh/);
+  });
+
+  it("asks for only the first pending change when several wait", () => {
+    render(<CoachAiChat mode="dock" />);
+    show([
+      {
+        ...deload,
+        actions: [
+          { id: "a1", tool: "start_deload", args: {}, why: "First.", state: "pending" },
+          { id: "a2", tool: "set_minutes", args: { minutes: 30 }, why: "Second.", state: "pending" },
+        ],
+      },
+    ]);
+    expect(screen.getAllByRole("button", { name: "Apply" })).toHaveLength(1);
+    expect(screen.getByText("Answer the change above first")).toBeTruthy();
+  });
+
+  it("keeps Enter as a new line on the phone (Send is the tap)", async () => {
+    const sendCoach = vi.spyOn(await import("@/lib/coachAi"), "sendCoach").mockResolvedValue(null);
+    render(<CoachAiChat mode="sheet" />);
+    const box = screen.getByPlaceholderText("Ask about your training");
+    await userEvent.type(box, "hi{Enter}");
+    expect(sendCoach).not.toHaveBeenCalled();
+    expect((box as HTMLTextAreaElement).value).toContain("\n");
+    sendCoach.mockRestore();
+  });
+
+  it("leads an empty chat with two tries and a highlighted first ask", () => {
+    render(<CoachAiChat mode="dock" />);
+    show([]);
+    expect(screen.getByTestId("coach-empty")).toBeTruthy();
+    expect(screen.getByText(/Suggested changes wait for your Apply/i)).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Why is today's workout like this?" }).className).toMatch(
+      /border-accent/,
+    );
+    expect(screen.getByRole("button", { name: "I only have 30 minutes today" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Plan my week" })).toBeNull();
   });
 });

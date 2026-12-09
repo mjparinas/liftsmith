@@ -233,7 +233,8 @@ export function ChatDock({ hidden }: { hidden: boolean }) {
               </button>
             </div>
             {!w.folded && (
-              <div className="h-[26rem]">
+              // Short laptop windows: don't push the dock off-screen; phones never see this dock.
+              <div className="h-[min(26rem,calc(100dvh-8rem))] min-h-64">
                 {ai ? (
                   <CoachAiChat mode="dock" />
                 ) : team ? (
