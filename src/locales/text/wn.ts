@@ -10,6 +10,9 @@ export const en = {
   "wn.c.planUsageRank.title": "Popular plans learn from real saves",
   "wn.c.planUsageRank.body":
     "For you and Popular soft-boost plans other lifters have saved and opened, and public plan pages show the save count once a few people have saved.",
+  "wn.c.workoutLargeText.title": "Largest text stays on screen",
+  "wn.c.workoutLargeText.body":
+    "On the workout screen, weight and rep steppers no longer push the page sideways when Text size is set to Largest.",
   "wn.c.planFreeShelf.title": "More free Official Plans",
   "wn.c.planFreeShelf.body":
     "The free starter shelf is about thirty named workouts and multi-week programs so you can browse real variety before Pro.",
@@ -489,6 +492,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.planUsageRank.title": "Los planes populares aprenden de los guardados reales",
   "wn.c.planUsageRank.body":
     "Para ti y Populares impulsan con suavidad los planes que otros han guardado y abierto, y las páginas públicas muestran el número de guardados cuando ya hay unos cuantos.",
+  "wn.c.workoutLargeText.title": "El texto más grande se queda en pantalla",
+  "wn.c.workoutLargeText.body":
+    "En el entrenamiento, los selectores de peso y repeticiones ya no empujan la página de lado cuando el tamaño de texto es el más grande.",
   "wn.c.planFreeShelf.title": "Más planes oficiales gratis",
   "wn.c.planFreeShelf.body":
     "La estantería gratis tiene unos treinta entrenamientos y programas de varias semanas con nombre, para que veas variedad de verdad antes de Pro.",
@@ -979,6 +985,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.planUsageRank.title": "Les plans populaires apprennent des vrais enregistrements",
   "wn.c.planUsageRank.body":
     "Pour vous et Populaires boostent en douceur les plans que d’autres ont enregistrés et ouverts, et les pages publiques affichent le nombre d’enregistrements dès qu’il y en a quelques-uns.",
+  "wn.c.workoutLargeText.title": "Le plus grand texte reste à l’écran",
+  "wn.c.workoutLargeText.body":
+    "Sur l’écran d’entraînement, les molettes de poids et de reps ne font plus défiler la page sur le côté quand la taille du texte est au maximum.",
   "wn.c.planFreeShelf.title": "Plus de programmes officiels gratuits",
   "wn.c.planFreeShelf.body":
     "La vitrine gratuite compte environ trente séances et programmes de plusieurs semaines nommés, pour parcourir une vraie variété avant Pro.",
@@ -1473,6 +1482,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.planUsageRank.title": "Beliebte Pläne lernen von echten Speicherungen",
   "wn.c.planUsageRank.body":
     "Für dich und Beliebt heben Pläne leicht an, die andere gespeichert und geöffnet haben, und öffentliche Planseiten zeigen die Speicherzahl, sobald ein paar Leute gespeichert haben.",
+  "wn.c.workoutLargeText.title": "Größter Text bleibt auf dem Schirm",
+  "wn.c.workoutLargeText.body":
+    "Auf dem Trainingsbildschirm schieben Gewichts- und Wiederholungsregler die Seite bei größter Schrift nicht mehr seitwärts.",
   "wn.c.planFreeShelf.title": "Mehr kostenlose offizielle Pläne",
   "wn.c.planFreeShelf.body":
     "Das gratis Einstiegsregal hat etwa dreißig benannte Workouts und Mehrwochenprogramme, damit du vor Pro echte Auswahl siehst.",
@@ -1961,6 +1973,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.planUsageRank.title": "I piani popolari imparano dai salvataggi reali",
   "wn.c.planUsageRank.body":
     "Per te e Popolari spingono con delicatezza i piani che altri hanno salvato e aperto, e le pagine pubbliche mostrano il conteggio dei salvataggi quando ce ne sono alcuni.",
+  "wn.c.workoutLargeText.title": "Il testo più grande resta a schermo",
+  "wn.c.workoutLargeText.body":
+    "Nella schermata allenamento, i selettori di peso e ripetizioni non spingono più la pagina di lato con la dimensione testo al massimo.",
   "wn.c.planFreeShelf.title": "Più piani ufficiali gratis",
   "wn.c.planFreeShelf.body":
     "Lo scaffale gratis ha circa trenta allenamenti e programmi di più settimane con nome, così puoi vedere vera varietà prima di Pro.",
@@ -2449,6 +2464,8 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.planUsageRank.title": "人気プランは実際の保存から学ぶ",
   "wn.c.planUsageRank.body":
     "あなた向けと人気は、他の人が保存・開いたプランをやさしく押し上げ、公開プランページは数人が保存すると回数を表示します。",
+  "wn.c.workoutLargeText.title": "最大文字でも横にはみ出さない",
+  "wn.c.workoutLargeText.body": "文字サイズを最大にしても、ワークアウト画面の重量・回数ステッパーでページが横にずれなくなりました。",
   "wn.c.planFreeShelf.title": "無料の公式プランが増えました",
   "wn.c.planFreeShelf.body": "無料の入門棚には、名前付きのワークアウトと複数週プログラムが約30あり、Proの前に本物の選択肢を見られます。",
   "wn.c.librarySeed.title": "ルーティンライブラリの「Liftsmithから」",
@@ -2920,6 +2937,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.planUsageRank.title": "Os planos populares aprendem com guardados reais",
   "wn.c.planUsageRank.body":
     "Para ti e Populares reforçam suavemente os planos que outros guardaram e abriram, e as páginas públicas mostram a contagem quando já há alguns guardados.",
+  "wn.c.workoutLargeText.title": "O texto maior fica na tela",
+  "wn.c.workoutLargeText.body":
+    "Na tela do treino, os controles de peso e reps não empurram mais a página para o lado com o tamanho de texto no máximo.",
   "wn.c.planFreeShelf.title": "Mais planos oficiais grátis",
   "wn.c.planFreeShelf.body":
     "A prateleira grátis tem cerca de trinta treinos e programas de várias semanas com nome, para veres variedade a sério antes do Pro.",
@@ -3401,6 +3421,8 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.planUsageRank.title": "인기 플랜이 실제 저장에서 배워요",
   "wn.c.planUsageRank.body":
     "나를 위한과 인기는 다른 사람이 저장·연 플랜을 살짝 올리고, 공개 플랜 페이지는 몇 명이 저장하면 횟수를 보여 줍니다.",
+  "wn.c.workoutLargeText.title": "가장 큰 글자도 화면에 맞춰요",
+  "wn.c.workoutLargeText.body": "글자 크기를 최대로 해도 운동 화면의 무게·횟수 조절이 페이지를 옆으로 밀지 않습니다.",
   "wn.c.planFreeShelf.title": "무료 공식 플랜이 더 많아졌어요",
   "wn.c.planFreeShelf.body":
     "무료 입문 선반에는 이름이 있는 운동과 여러 주 프로그램이 약 30개 있어, Pro 전에 진짜 선택지를 둘러볼 수 있어요.",
@@ -3859,6 +3881,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.planUsageRank.title": "Popularne plany uczą się z prawdziwych zapisów",
   "wn.c.planUsageRank.body":
     "Dla ciebie i Popularne lekko podbijają plany, które inni zapisali i otworzyli, a publiczne strony planów pokazują liczbę zapisów, gdy kilka osób już zapisało.",
+  "wn.c.workoutLargeText.title": "Największy tekst zostaje na ekranie",
+  "wn.c.workoutLargeText.body":
+    "Na ekranie treningu regulatory ciężaru i powtórzeń nie przesuwają już strony w bok przy największym tekście.",
   "wn.c.planFreeShelf.title": "Więcej darmowych oficjalnych planów",
   "wn.c.planFreeShelf.body":
     "Darmowa półka startowa ma około trzydziestu nazwanych treningów i programów wielotygodniowych, żebyś przed Pro mógł przeglądać prawdziwy wybór.",
@@ -4338,6 +4363,8 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.planUsageRank.title": "Popüler planlar gerçek kayıtlardan öğrenir",
   "wn.c.planUsageRank.body":
     "Senin için ve Popüler, başkalarının kaydedip açtığı planları hafifçe öne çıkarır; herkese açık plan sayfaları birkaç kişi kaydedince sayıyı gösterir.",
+  "wn.c.workoutLargeText.title": "En büyük yazı ekranda kalır",
+  "wn.c.workoutLargeText.body": "Yazı boyutu En büyükken antrenman ekranındaki ağırlık ve tekrar adımları sayfayı yana kaydırmıyor.",
   "wn.c.planFreeShelf.title": "Daha fazla ücretsiz resmi plan",
   "wn.c.planFreeShelf.body":
     "Ücretsiz başlangıç rafında yaklaşık otuz adlı antrenman ve çok haftalık program var; Pro’dan önce gerçek çeşitliliğe bakabilirsin.",

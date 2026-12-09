@@ -698,11 +698,11 @@ export function Workout() {
     >
       <PrMoment />
       <CheerRain sessionId={active.sessionId} startedAt={active.startedAt} />
-      <header className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pt-1">
+      <header className="flex max-w-full flex-wrap items-center justify-between gap-x-2 gap-y-1 pt-1">
         <button
           type="button"
           onClick={() => go("today")}
-          className="press -ml-2 inline-flex min-h-11 items-center gap-0.5 rounded-full pl-1 pr-2 text-muted hover:text-ink"
+          className="press -ml-2 inline-flex min-h-11 min-w-0 items-center gap-0.5 rounded-full pl-1 pr-2 text-muted hover:text-ink"
         >
           <Icon name="chevronLeft" size={20} />
           {t("nav.back.today")}
@@ -713,7 +713,7 @@ export function Workout() {
             {t("workout.setsDone", { done: setsLogged, total: totalSets })}
           </span>
         </div>
-        <div className="flex min-w-0 flex-1 basis-0 flex-wrap items-center justify-end gap-2">
+        <div className="flex min-w-0 flex-1 basis-[min(100%,8rem)] flex-wrap items-center justify-end gap-2">
           {bpm ? (
             <span className="num flex min-h-9 items-center gap-1 rounded-full border border-heart/40 bg-surface px-2.5 text-sm font-bold text-heart">
               <span className="animate-beat inline-flex" style={beatStyle(bpm)}>
