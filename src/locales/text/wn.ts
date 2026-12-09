@@ -4,6 +4,12 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.rateMoments.title": "Asked to rate after a win",
+  "wn.c.rateMoments.body":
+    "On the phone apps, the store's rating prompt can appear after a PR, weekly goal, season tier, workout milestone or 30-day challenge mark — never mid-set, and not right after a discarded workout, feedback, a closed paywall or a lapsed trial.",
+  "wn.c.rateSettings.title": "Rate Liftsmith in Help",
+  "wn.c.rateSettings.body":
+    "Settings › Help › Rate Liftsmith opens the store listing when you want to leave a rating. We never ask for stars or reward a review.",
   "wn.c.liftsmithCoach.title": "Meet Liftsmith coach",
   "wn.c.liftsmithCoach.body":
     "Tap the coach bubble to ask about your training: why today looks the way it does, a sore knee, a short session. It can plan your week, save a routine or start your workout, and you confirm every change. 5 free messages after your first workout; Pro gets 20 a month.",
@@ -489,6 +495,12 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+    "wn.c.rateMoments.title": "Pedimos valoración tras un logro",
+  "wn.c.rateMoments.body":
+    "En las apps del teléfono, el aviso de valoración de la tienda puede aparecer tras un récord, el objetivo semanal, un nivel de temporada, un hito de entrenamientos o un día clave del reto de 30 días — nunca a mitad de serie, ni justo después de descartar un entrenamiento, enviar comentarios, cerrar Pro o acabar una prueba.",
+  "wn.c.rateSettings.title": "Valorar Liftsmith en Ayuda",
+  "wn.c.rateSettings.body":
+    "Ajustes › Ayuda › Valorar Liftsmith abre la ficha de la tienda cuando quieras dejar una valoración. Nunca pedimos estrellas ni recompensamos una reseña.",
   "wn.c.liftsmithCoach.title": "Te presentamos a Coach Liftsmith",
   "wn.c.liftsmithCoach.body":
     "Toca la burbuja del coach para preguntar sobre tu entrenamiento: por qué hoy es así, una rodilla dolorida, una sesión corta. Puede planificar tu semana, guardar una rutina o empezar tu entrenamiento, y tú confirmas cada cambio. 5 mensajes gratis tras tu primer entrenamiento; Pro tiene 20 al mes.",
@@ -985,6 +997,12 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+    "wn.c.rateMoments.title": "Demande d’avis après une réussite",
+  "wn.c.rateMoments.body":
+    "Sur les apps téléphone, l’invite d’avis du store peut apparaître après un record, l’objectif de la semaine, un palier de saison, un jalon d’entraînements ou une étape du défi 30 jours — jamais en plein set, ni juste après un entraînement abandonné, un avis envoyé, un paywall fermé ou un essai terminé.",
+  "wn.c.rateSettings.title": "Noter Liftsmith dans Aide",
+  "wn.c.rateSettings.body":
+    "Réglages › Aide › Noter Liftsmith ouvre la fiche du store quand vous voulez laisser un avis. Nous ne demandons jamais d’étoiles et ne récompensons pas un avis.",
   "wn.c.liftsmithCoach.title": "Voici Coach Liftsmith",
   "wn.c.liftsmithCoach.body":
     "Touchez la bulle du coach pour poser vos questions sur l’entraînement : pourquoi la séance du jour est ainsi, un genou douloureux, une séance courte. Il peut planifier votre semaine, enregistrer une routine ou lancer votre séance, et vous confirmez chaque changement. 5 messages gratuits après votre première séance ; Pro en donne 20 par mois.",
@@ -1485,6 +1503,12 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+    "wn.c.rateMoments.title": "Bewertung nach einem Erfolg",
+  "wn.c.rateMoments.body":
+    "In den Telefon-Apps kann die Store-Bewertung nach einer Bestleistung, dem Wochenziel, einer Saisonstufe, einem Trainingsmeilenstein oder einem 30-Tage-Challenge-Tag erscheinen — nie mitten im Satz und nicht direkt nach einem verworfenen Training, Feedback, geschlossenem Paywall oder abgelaufenem Trial.",
+  "wn.c.rateSettings.title": "Liftsmith bewerten unter Hilfe",
+  "wn.c.rateSettings.body":
+    "Einstellungen › Hilfe › Liftsmith bewerten öffnet den Store-Eintrag, wenn du bewerten möchtest. Wir bitten nie um Sterne und belohnen keine Bewertung.",
   "wn.c.liftsmithCoach.title": "Das ist der Liftsmith-Coach",
   "wn.c.liftsmithCoach.body":
     "Tippe auf die Coach-Blase und frag nach deinem Training: warum heute so aussieht, wie es aussieht, ein schmerzendes Knie, eine kurze Einheit. Er kann deine Woche planen, eine Routine speichern oder dein Training starten, und du bestätigst jede Änderung. 5 kostenlose Nachrichten nach deinem ersten Training; mit Pro 20 im Monat.",
@@ -1979,6 +2003,12 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+    "wn.c.rateMoments.title": "Chiediamo una valutazione dopo un risultato",
+  "wn.c.rateMoments.body":
+    "Nelle app telefono, la richiesta di valutazione dello store può comparire dopo un record, l’obiettivo settimanale, un livello di stagione, un traguardo di allenamenti o un giorno chiave della sfida 30 giorni — mai a metà serie, né subito dopo un allenamento scartato, un feedback, un paywall chiuso o una prova scaduta.",
+  "wn.c.rateSettings.title": "Valuta Liftsmith in Aiuto",
+  "wn.c.rateSettings.body":
+    "Impostazioni › Aiuto › Valuta Liftsmith apre la scheda dello store quando vuoi lasciare una valutazione. Non chiediamo mai stelle e non premiamo una recensione.",
   "wn.c.liftsmithCoach.title": "Ecco Coach Liftsmith",
   "wn.c.liftsmithCoach.body":
     "Tocca la bolla del coach per chiedere del tuo allenamento: perché oggi è così, un ginocchio dolorante, una sessione breve. Può pianificare la settimana, salvare una routine o avviare l’allenamento, e confermi tu ogni modifica. 5 messaggi gratuiti dopo il primo allenamento; con Pro 20 al mese.",
@@ -2473,6 +2503,12 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+    "wn.c.rateMoments.title": "達成のあとに評価を尋ねます",
+  "wn.c.rateMoments.body":
+    "スマホアプリでは、自己ベスト、週間目標、シーズンの段位、ワークアウトの区切り、30日チャレンジの節目のあとにストアの評価ダイアログが出ることがあります。セットの途中や、破棄したワークアウト・フィードバック・閉じた有料画面・終了したトライアルの直後には出しません。",
+  "wn.c.rateSettings.title": "ヘルプからLiftsmithを評価",
+  "wn.c.rateSettings.body":
+    "設定 › ヘルプ › Liftsmithを評価で、ストアのページを開けます。星の評価を求めたり、レビューに報酬を出すことはありません。",
   "wn.c.liftsmithCoach.title": "Liftsmithコーチが登場",
   "wn.c.liftsmithCoach.body":
     "コーチのバブルをタップして、トレーニングについて質問できます。今日の内容の理由、膝の痛み、短時間のセッションなど。今週の予定を立てたり、ルーティンを保存したり、ワークアウトを始めたりでき、変更はすべてあなたが確認します。最初のワークアウト後に無料メッセージ5件、Proなら毎月20件。",
@@ -2949,6 +2985,12 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+    "wn.c.rateMoments.title": "Pedimos avaliação depois de uma conquista",
+  "wn.c.rateMoments.body":
+    "Nos apps do telemóvel, o pedido de avaliação da loja pode aparecer depois de um recorde, da meta semanal, de um nível de temporada, de um marco de treinos ou de um dia-chave do desafio de 30 dias — nunca a meio de uma série, nem logo após descartar um treino, enviar feedback, fechar o ecrã Pro ou acabar um teste.",
+  "wn.c.rateSettings.title": "Avaliar o Liftsmith em Ajuda",
+  "wn.c.rateSettings.body":
+    "Definições › Ajuda › Avaliar o Liftsmith abre a página da loja quando quiseres deixar uma avaliação. Nunca pedimos estrelas nem recompensamos uma crítica.",
   "wn.c.liftsmithCoach.title": "Conheça o Coach Liftsmith",
   "wn.c.liftsmithCoach.body":
     "Toque na bolha do coach para perguntar sobre seu treino: por que o de hoje está assim, um joelho dolorido, uma sessão curta. Ele pode planejar sua semana, salvar uma rotina ou começar seu treino, e você confirma cada mudança. 5 mensagens grátis depois do primeiro treino; o Pro tem 20 por mês.",
@@ -3436,6 +3478,12 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+    "wn.c.rateMoments.title": "좋은 순간 뒤에 평가를 물어봐요",
+  "wn.c.rateMoments.body":
+    "폰 앱에서는 개인 최고, 주간 목표, 시즌 티어, 운동 횟수 이정표, 30일 챌린지 기념일 뒤에 스토어 평가 창이 뜰 수 있어요. 세트 도중이나, 운동을 버리거나 피드백을 보내거나 유료 화면을 닫거나 체험이 끝난 직후에는 묻지 않아요.",
+  "wn.c.rateSettings.title": "도움말에서 Liftsmith 평가",
+  "wn.c.rateSettings.body":
+    "설정 › 도움말 › Liftsmith 평가하기로 스토어 목록을 열 수 있어요. 별점을 부탁하거나 리뷰에 보상을 주지 않아요.",
   "wn.c.liftsmithCoach.title": "Liftsmith 코치를 만나 보세요",
   "wn.c.liftsmithCoach.body":
     "코치 버블을 눌러 운동에 대해 물어보세요. 오늘 운동이 왜 이런지, 아픈 무릎, 짧은 세션까지요. 이번 주 계획을 세우고, 루틴을 저장하고, 운동을 시작할 수 있으며, 모든 변경은 직접 확인해요. 첫 운동 후 무료 메시지 5개, Pro는 매달 20개.",
@@ -3899,6 +3947,12 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+    "wn.c.rateMoments.title": "Prośba o ocenę po sukcesie",
+  "wn.c.rateMoments.body":
+    "W aplikacjach na telefon monit sklepu może pojawić się po rekordzie, celu tygodnia, poziomie sezonu, kamieniu milowym treningów lub dniu wyzwania 30-dniowego — nigdy w środku serii ani tuż po odrzuconym treningu, feedbacku, zamkniętym paywallu czy zakończonym okresie próbnym.",
+  "wn.c.rateSettings.title": "Oceń Liftsmith w Pomocy",
+  "wn.c.rateSettings.body":
+    "Ustawienia › Pomoc › Oceń Liftsmith otwiera stronę w sklepie, gdy chcesz zostawić ocenę. Nigdy nie prosimy o gwiazdki i nie nagradzamy recenzji.",
   "wn.c.liftsmithCoach.title": "Poznaj Coacha Liftsmith",
   "wn.c.liftsmithCoach.body":
     "Stuknij dymek coacha i zapytaj o trening: dlaczego dziś wygląda tak, a nie inaczej, co z bolącym kolanem, jak zmieścić krótką sesję. Może zaplanować tydzień, zapisać zestaw lub zacząć trening, a każdą zmianę zatwierdzasz ty. 5 darmowych wiadomości po pierwszym treningu; Pro daje 20 miesięcznie.",
@@ -4384,6 +4438,12 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+    "wn.c.rateMoments.title": "Bir başarıdan sonra puan isteriz",
+  "wn.c.rateMoments.body":
+    "Telefon uygulamalarında mağazanın puan penceresi bir rekor, haftalık hedef, sezon seviyesi, antrenman kilometre taşı veya 30 günlük meydan okuma gününden sonra çıkabilir — set sırasında asla; iptal edilen antrenman, geri bildirim, kapatılan Pro ekranı veya biten denemenin hemen ardından da değil.",
+  "wn.c.rateSettings.title": "Yardım’dan Liftsmith’i değerlendir",
+  "wn.c.rateSettings.body":
+    "Ayarlar › Yardım › Liftsmith’i değerlendir, puan bırakmak istediğinde mağaza sayfasını açar. Asla yıldız istemeyiz ve incelemeyi ödüllendirmeyiz.",
   "wn.c.liftsmithCoach.title": "Liftsmith Koçu ile tanış",
   "wn.c.liftsmithCoach.body":
     "Antrenmanını sormak için koç balonuna dokun: bugünkü antrenman neden böyle, ağrıyan bir diz, kısa bir seans. Haftanı planlayabilir, bir rutin kaydedebilir ya da antrenmanını başlatabilir; her değişikliği sen onaylarsın. İlk antrenmanından sonra 5 ücretsiz mesaj; Pro'da ayda 20.",

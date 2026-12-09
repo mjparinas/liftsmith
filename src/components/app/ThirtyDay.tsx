@@ -5,11 +5,13 @@
 // #/challenge/<id>~<level>), and Today shows the day that's due with a one-tap Done. Engine: src/lib/thirtyDay.ts.
 import { useMemo, useState } from "react";
 
+import { storePro } from "@/lib/billing";
 import { thirtyMark } from "@/lib/delightPass";
 import { exercise } from "@/lib/exercises";
 import { date, inSentence, t } from "@/lib/i18n";
 import { confetti, haptic, sound } from "@/lib/juice";
 import { bodyMode, modeAvoids } from "@/lib/pregnancy";
+import { maybeAskRating, trialLapsedRecently } from "@/lib/rateApp";
 import { useApp } from "@/lib/store";
 import {
   activeThirty,
@@ -226,6 +228,33 @@ function celebrate(el: HTMLElement | null, run: ThirtyRun, day: number) {
     sound.log();
     burst(el, { count: 10, reach: 60 });
     toast(t("c30.doneToast", { n: day }), { action: undo });
+  }
+  // Store rating at a challenge milestone (rateApp.ts), after the celebration has played.
+  if (day === 30 || mark) {
+    const { stats, profile } = useApp.getState();
+    const first = stats.sessions[stats.sessions.length - 1];
+    if (first) {
+      const at = Date.now();
+      const pro = profile.pro;
+      setTimeout(() => {
+        void maybeAskRating({
+          workouts: stats.sessions.length,
+          firstAt: first.start,
+          prs: 0,
+          levelUp: false,
+          badges: 0,
+          challengeMilestone: true,
+          trialLapsed: trialLapsedRecently(
+            at,
+            storePro(at),
+            pro?.trialStartedAt && pro.trialDays
+              ? { startedAt: pro.trialStartedAt, days: pro.trialDays, subscribed: pro.subscribed }
+              : null,
+          ),
+          now: at,
+        });
+      }, 3500);
+    }
   }
 }
 

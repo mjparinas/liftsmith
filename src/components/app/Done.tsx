@@ -20,7 +20,8 @@ import { doneHeadline, doneMoments, doneMood } from "@/lib/moments";
 import { thisMonth } from "@/lib/monthly";
 import { nextUp } from "@/lib/nextUp";
 import { deloadWorkout } from "@/lib/phaseMoments";
-import { maybeAskRating } from "@/lib/rateApp";
+import { storePro } from "@/lib/billing";
+import { maybeAskRating, trialLapsedRecently } from "@/lib/rateApp";
 import { doneItems } from "@/lib/routines";
 import {
   CHALLENGE_POINTS,
@@ -357,13 +358,27 @@ export function Done() {
     const first = stats.sessions[stats.sessions.length - 1];
     const ask = first
       ? setTimeout(() => {
+          const at = Date.now();
+          const pro = useApp.getState().profile.pro;
           void maybeAskRating({
             workouts: stats.sessions.length,
             firstAt: first.start,
             prs: prs.length,
             levelUp,
             badges: badges.length,
-            now: Date.now(),
+            goalMet,
+            earnedBack: !!after.streak.earnedNow,
+            seasonTierUp: !!season && season.gain.to > season.gain.from,
+            seasonChallenge: !!season && season.finished.length > 0,
+            workoutMilestone: head.kind === "count",
+            trialLapsed: trialLapsedRecently(
+              at,
+              storePro(at),
+              pro?.trialStartedAt && pro.trialDays
+                ? { startedAt: pro.trialStartedAt, days: pro.trialDays, subscribed: pro.subscribed }
+                : null,
+            ),
+            now: at,
           });
         }, 3500)
       : undefined;

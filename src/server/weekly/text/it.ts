@@ -1429,4 +1429,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "La modalità Essenziale taglia solo movimento e coriandoli: queste righe restano.",
   },
+  "dyk-rate": {
+    title: "Lo sapevi? Valuta Liftsmith quando vuoi",
+    intro: "Le valutazioni aiutano altri lifter a trovare l’app. Chiediamo nei momenti giusti — e puoi aprire tu la scheda.",
+    points: [
+      "Dopo un record, l’obiettivo settimanale, un livello di stagione, un traguardo di allenamenti o un giorno chiave della sfida 30 giorni, le app telefono possono mostrare la richiesta dello store.",
+      "Mai a metà serie, e aspettiamo dopo un allenamento scartato, un feedback, uno schermo Pro chiuso o una prova scaduta.",
+      "Impostazioni › Aiuto › Valuta Liftsmith apre la scheda dello store quando vuoi lasciare una valutazione.",
+      "Non chiediamo mai una buona valutazione e non premiamo una recensione.",
+    ],
+    dyk: "Apple e Google decidono se compare la richiesta; Valuta Liftsmith apre sempre la scheda.",
+  },
 };

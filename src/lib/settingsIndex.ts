@@ -26,6 +26,7 @@ export type Place =
   | "injuries"
   | "feedback"
   | "community"
+  | "help"
   | "pro";
 
 export interface SettingRef {
@@ -51,6 +52,7 @@ export const SETTINGS_INDEX: SettingRef[] = [
   S("trn.row", "trainer", ["trn.rowNote"]),
   S("settings.injuries", "injuries"),
   S("settings.feedback", "feedback"),
+  S("settings.rate", "help", ["settings.rateSub"]),
   S("cmty.title", "community"),
   // Training
   S("settings.program", "training"),

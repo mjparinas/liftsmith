@@ -8,6 +8,7 @@ import { diagnostics, diagPreview } from "@/lib/diag";
 import { buildFeedback, MAX_MESSAGE, sendFeedback, shrinkImage, type FeedbackKind } from "@/lib/feedback";
 import { t } from "@/lib/i18n";
 import { haptic } from "@/lib/juice";
+import { noteRatingCool } from "@/lib/rateApp";
 
 import { Icon } from "./icons";
 import { go } from "./router";
@@ -30,6 +31,7 @@ export function Feedback() {
     setState("sending");
     const ok = await sendFeedback(buildFeedback({ kind, message, email, screenshot: shot, includeDiag }));
     track("feedback_sent", { kind });
+    noteRatingCool("feedback");
     haptic("success");
     setState(ok ? "sent" : "queued");
   };

@@ -1429,4 +1429,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "El modo Ligero solo corta el movimiento y el confeti: estas líneas se siguen viendo.",
   },
+  "dyk-rate": {
+    title: "¿Sabías que? Valora Liftsmith cuando quieras",
+    intro: "Las valoraciones ayudan a que otros lifters encuentren la app. Pedimos en momentos buenos — y puedes abrir la ficha tú.",
+    points: [
+      "Tras un récord, el objetivo semanal, un nivel de temporada, un hito de entrenamientos o un día clave del reto de 30 días, las apps del teléfono pueden mostrar el aviso de la tienda.",
+      "Nunca a mitad de serie, y esperamos tras descartar un entrenamiento, enviar comentarios, cerrar Pro o acabar una prueba.",
+      "Ajustes › Ayuda › Valorar Liftsmith abre la ficha de la tienda cuando quieras dejar una valoración.",
+      "Nunca pedimos una buena valoración ni recompensamos una reseña.",
+    ],
+    dyk: "Apple y Google deciden si aparece el aviso; Valorar Liftsmith siempre abre la ficha.",
+  },
 };

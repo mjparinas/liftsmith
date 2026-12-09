@@ -263,6 +263,8 @@ export const WEEKLY: WeeklyEmail[] = [
   // New, 2026-12-08: Liftsmith coach, the in-app AI coach with confirmed actions and monthly credits
   // (docs/decisions/liftsmith-coach.md). No picture: the chat only exists for a signed-in adult with credits.
   L("liftsmith-coach", "both", "today", { fresh: "2026-12-08", shot: false }),
+  // New, 2026-12-08: Rate Liftsmith in Help and happier store-rating moments (docs/decisions/growth.md).
+  L("dyk-rate", "free", "settings", { roundup: true, fresh: "2026-12-08", shot: false }),
 ];
 
 /** Pro's prices, as the emails say them (docs/decisions/money.md). */

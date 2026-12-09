@@ -1424,4 +1424,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Sade mod yalnızca hareketi ve konfetiyi keser — bu satırlar görünmeye devam eder.",
   },
+  "dyk-rate": {
+    title: "Biliyor muydun? İstediğinde Liftsmith’i değerlendir",
+    intro: "Mağaza puanları başka sporcuların uygulamayı bulmasına yardım eder. İyi anlarda sorarız — listeyi sen de açabilirsin.",
+    points: [
+      "Bir rekor, haftalık hedef, sezon seviyesi, antrenman kilometre taşı veya 30 günlük meydan okuma gününden sonra telefon uygulamaları mağazanın puan penceresini gösterebilir.",
+      "Set sırasında asla; iptal edilen antrenman, geri bildirim, kapatılan Pro ekranı veya biten denemenin hemen ardından da bekleriz.",
+      "Ayarlar › Yardım › Liftsmith’i değerlendir, puan bırakmak istediğinde mağaza sayfasını açar.",
+      "İyi bir puan istemeyiz ve incelemeyi ödüllendirmeyiz.",
+    ],
+    dyk: "Pencerenin çıkıp çıkmayacağına Apple ve Google karar verir; Liftsmith’i değerlendir her zaman sayfayı açar.",
+  },
 };

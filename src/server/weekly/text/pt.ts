@@ -1429,4 +1429,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "O modo Simples só corta movimento e confetti — estas linhas continuam a aparecer.",
   },
+  "dyk-rate": {
+    title: "Sabias? Avalia o Liftsmith quando quiseres",
+    intro: "As avaliações ajudam outros lifters a encontrar a app. Pedimos em bons momentos — e podes abrir a página tu.",
+    points: [
+      "Depois de um recorde, da meta semanal, de um nível de temporada, de um marco de treinos ou de um dia-chave do desafio de 30 dias, as apps do telemóvel podem mostrar o pedido da loja.",
+      "Nunca a meio de uma série, e esperamos após descartar um treino, enviar feedback, fechar o ecrã Pro ou acabar um teste.",
+      "Definições › Ajuda › Avaliar o Liftsmith abre a página da loja quando quiseres deixar uma avaliação.",
+      "Nunca pedimos uma boa avaliação nem recompensamos uma crítica.",
+    ],
+    dyk: "A Apple e a Google decidem se o pedido aparece; Avaliar o Liftsmith abre sempre a página.",
+  },
 };
