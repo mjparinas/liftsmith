@@ -266,7 +266,7 @@ describe("scheduling", () => {
   });
 
   it("caps email at one a day, three a week and one Pro email a fortnight", () => {
-    const s = (day: number, kind: "reminder" | "pro" = "reminder") => ({
+    const s = (day: number, kind: "reminder" | "pro" | "proComeback" = "reminder") => ({
       subId: ID,
       key: `${kind}:${day}`,
       kind,

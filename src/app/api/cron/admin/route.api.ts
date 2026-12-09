@@ -8,6 +8,7 @@ import { alertQuiet } from "@/server/coach";
 import { sendDueCheckins } from "@/server/coachForms";
 import { pingIndexNow } from "@/server/indexnow";
 import { ensureLibrarySeed } from "@/server/librarySeed";
+import { ensurePromoSeed } from "@/server/promoSeed";
 import { trackJob } from "@/server/monitor";
 import { authorized } from "@/server/revenuecat";
 import { liftExpired } from "@/server/socialModeration";
@@ -32,6 +33,7 @@ export async function GET(req: Request) {
     const standards = await refreshStandards().catch(() => -1);
     // Official From Liftsmith library days (librarySeed.ts) so /routines/ stays indexed.
     const librarySeed = await ensureLibrarySeed().catch((e: Error) => ({ upserted: -1, total: 0, error: e.message }));
+    const promoSeed = await ensurePromoSeed().catch((e: Error) => ({ upserted: -1, total: 0, error: e.message }));
     return Response.json({
       down: watch.down,
       alerted: watch.alerted,
@@ -42,6 +44,7 @@ export async function GET(req: Request) {
       lifted,
       standards,
       librarySeed,
+      promoSeed,
     });
   });
 }

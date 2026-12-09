@@ -104,7 +104,9 @@ export const KIND_INFO: Record<MessageKind, { label: string; blurb: string; push
 };
 
 export const KINDS = Object.keys(KIND_INFO) as MessageKind[];
-export const PUSH_KINDS = KINDS.filter((k) => KIND_INFO[k].push);
+/** Kinds the lifter toggles in Settings; paid Pro comeback follows the Pro offers switch. */
+export type SettingsToggleKind = Exclude<MessageKind, "proComeback">;
+export const PUSH_KINDS = KINDS.filter((k) => KIND_INFO[k].push) as SettingsToggleKind[];
 export const EMAIL_KINDS = KINDS.filter((k) => KIND_INFO[k].email);
 
 /** On unless the lifter turned them off. Pro offers are off until they turn them on (store rules and GDPR). */
