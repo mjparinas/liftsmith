@@ -5,8 +5,8 @@
 // slip past them. Then one request to Haiku with the coach's fixed instructions and tool schemas (cached), the
 // lifter's derived summary (the same one a connected assistant reads, assistantSnapshot.ts, with the scopes the lifter
 // turned on) and what the phone sent about right now (today's plan, the workout, routines). The answer is words plus
-// proposed actions; nothing here writes the lifter's data. The phone applies an action after the lifter's confirm
-// setting, with the store methods the screens use.
+// proposed actions over an NDJSON stream (`delta` then `done`); nothing here writes the lifter's data. The phone
+// applies an action after the lifter's confirm setting, with the store methods the screens use.
 //
 // Spend is kept per account in coach_ai_usage, never in the admin helpers' `ai_spend` rows (ai.ts), so lifters' chats
 // never use up the admins' cap, and the admins' helpers never block a lifter.
@@ -671,14 +671,27 @@ export interface CoachReply {
 export interface TurnDeps {
   client?: Anthropic;
   now?: number;
+  /** Text deltas as the model writes (streaming clients and the NDJSON route). */
+  onText?: (delta: string) => void;
 }
 
-/** Answers one turn, or throws a CoachError the route turns into a status and a code the app explains. */
-export async function coachTurn(accountId: string, r: CoachRequest, deps: TurnDeps = {}): Promise<CoachReply> {
-  const now = deps.now ?? Date.now();
+export type CoachStreamEvent =
+  | { type: "delta"; text: string }
+  | ({ type: "done" } & CoachReply)
+  | { type: "error"; error: CoachError["code"]; credits?: CreditState };
+
+interface OpenTurn {
+  now: number;
+  snap: Snapshot;
+  workouts: number;
+  status: Awaited<ReturnType<typeof coachStatus>>;
+  credits: CreditState & { source: CreditSource };
+}
+
+/** Flag, adult, rate limit and credit reserve. Throws CoachError before any model call. */
+async function openTurn(accountId: string, r: CoachRequest, now: number): Promise<OpenTurn> {
   if (!(await coachAiOn())) throw new CoachError("off", 403);
   if (await isMinor(accountId, now)) throw new CoachError("minor", 403);
-  if (!deps.client && !aiConfigured()) throw new CoachError("config", 503);
   if (!(await rateLimit(`coachai:${accountId}`, 8, 60_000, now).catch(() => true))) throw new CoachError("rate", 429);
 
   const snap = await snapshotFor(accountId, r.scopes, now);
@@ -691,27 +704,61 @@ export async function coachTurn(accountId: string, r: CoachRequest, deps: TurnDe
     const fresh = (await coachStatus(accountId, workouts, now)).credits;
     throw new CoachError("credits", 402, fresh);
   }
+  return { now, snap, workouts, status, credits: credits as CreditState & { source: CreditSource } };
+}
 
-  const anthropic = deps.client ?? new Anthropic({ maxRetries: 1, timeout: 45_000 });
-  let res: Anthropic.Beta.BetaMessage;
-  try {
-    res = await anthropic.beta.messages.create({
-      model: COACH_MODEL,
-      max_tokens: 1_200,
-      output_config: { effort: "low" },
-      system: [
-        { type: "text", text: COACH_SYSTEM, cache_control: { type: "ephemeral" } },
-        { type: "text", text: contextBlock(snap, r) },
-      ],
-      ...(r.confirm === "deny" ? {} : { tools: COACH_TOOL_SCHEMAS, tool_choice: { type: "auto" as const } }),
-      messages: coachMessages(r.history, r.message),
-    });
-  } catch (e) {
-    await releaseTurn(accountId, credits.source, now).catch(() => undefined);
-    if (e instanceof Anthropic.RateLimitError) throw new CoachError("busy", 429);
-    if (e instanceof Anthropic.APIError || e instanceof Anthropic.APIConnectionError) throw new CoachError("model", 502);
-    throw e;
+type ModelBody = {
+  model: string;
+  max_tokens: number;
+  output_config: { effort: "low" };
+  system: Anthropic.Beta.BetaTextBlockParam[];
+  messages: Anthropic.Beta.BetaMessageParam[];
+  tools?: typeof COACH_TOOL_SCHEMAS;
+  tool_choice?: { type: "auto" };
+};
+
+function modelBody(snap: Snapshot, r: CoachRequest): ModelBody {
+  return {
+    model: COACH_MODEL,
+    max_tokens: 1_200,
+    output_config: { effort: "low" },
+    system: [
+      { type: "text", text: COACH_SYSTEM, cache_control: { type: "ephemeral" } },
+      { type: "text", text: contextBlock(snap, r) },
+    ],
+    ...(r.confirm === "deny" ? {} : { tools: COACH_TOOL_SCHEMAS, tool_choice: { type: "auto" as const } }),
+    messages: coachMessages(r.history, r.message),
+  };
+}
+
+/** One Haiku call: streams text when the client supports it, otherwise a single create (tests). */
+async function runModel(
+  anthropic: Anthropic,
+  body: ModelBody,
+  onText?: (delta: string) => void,
+): Promise<Anthropic.Beta.BetaMessage> {
+  const messages = anthropic.beta.messages;
+  if (typeof messages.stream === "function") {
+    const stream = messages.stream(body);
+    if (onText) stream.on("text", (delta) => onText(delta));
+    return await stream.finalMessage();
   }
+  return (await messages.create(body)) as Anthropic.Beta.BetaMessage;
+}
+
+function mapModelError(e: unknown): CoachError | unknown {
+  if (e instanceof Anthropic.RateLimitError) return new CoachError("busy", 429);
+  if (e instanceof Anthropic.APIError || e instanceof Anthropic.APIConnectionError) return new CoachError("model", 502);
+  return e;
+}
+
+async function finishTurn(
+  accountId: string,
+  r: CoachRequest,
+  open: OpenTurn,
+  res: Anthropic.Beta.BetaMessage,
+): Promise<CoachReply> {
+  const { now, snap, workouts, status, credits } = open;
   const u = res.usage;
   await addCoachSpend(accountId, costMicros(COACH_MODEL, u), now, {
     input: u?.input_tokens ?? undefined,
@@ -752,4 +799,65 @@ export async function coachTurn(accountId: string, r: CoachRequest, deps: TurnDe
     { id: r.assistantId, text: reply, at: now + 1, actions: proposedActions },
   ).catch((e: unknown) => console.error("coach ai chat save", e));
   return { reply, proposedActions, creditsLeft: after.left, credits: after, userId: r.userId, assistantId: r.assistantId };
+}
+
+/** Answers one turn, or throws a CoachError the route turns into a status and a code the app explains. */
+export async function coachTurn(accountId: string, r: CoachRequest, deps: TurnDeps = {}): Promise<CoachReply> {
+  const now = deps.now ?? Date.now();
+  if (!deps.client && !aiConfigured()) throw new CoachError("config", 503);
+  const open = await openTurn(accountId, r, now);
+  const anthropic = deps.client ?? new Anthropic({ maxRetries: 1, timeout: 45_000 });
+  let res: Anthropic.Beta.BetaMessage;
+  try {
+    res = await runModel(anthropic, modelBody(open.snap, r), deps.onText);
+  } catch (e) {
+    await releaseTurn(accountId, open.credits.source, now).catch(() => undefined);
+    const mapped = mapModelError(e);
+    throw mapped;
+  }
+  return finishTurn(accountId, r, open, res);
+}
+
+/**
+ * Same turn as coachTurn, but as NDJSON lines the phone can paint as they arrive: `delta` text chunks, then `done`
+ * with the full reply and actions, or `error` if the model fails after the stream has started.
+ */
+export async function coachTurnNdjson(
+  accountId: string,
+  r: CoachRequest,
+  headers: HeadersInit,
+  deps: TurnDeps = {},
+): Promise<Response> {
+  const now = deps.now ?? Date.now();
+  if (!deps.client && !aiConfigured()) throw new CoachError("config", 503);
+  const open = await openTurn(accountId, r, now);
+  const anthropic = deps.client ?? new Anthropic({ maxRetries: 1, timeout: 45_000 });
+  const enc = new TextEncoder();
+  const body = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      const send = (ev: CoachStreamEvent) => controller.enqueue(enc.encode(`${JSON.stringify(ev)}\n`));
+      try {
+        const res = await runModel(anthropic, modelBody(open.snap, r), (text) => send({ type: "delta", text }));
+        send({ type: "done", ...(await finishTurn(accountId, r, open, res)) });
+      } catch (e) {
+        await releaseTurn(accountId, open.credits.source, now).catch(() => undefined);
+        const mapped = mapModelError(e);
+        if (mapped instanceof CoachError) send({ type: "error", error: mapped.code, ...(mapped.credits ? { credits: mapped.credits } : {}) });
+        else {
+          console.error("coach ai", e);
+          send({ type: "error", error: "model" });
+        }
+      } finally {
+        controller.close();
+      }
+    },
+  });
+  return new Response(body, {
+    status: 200,
+    headers: {
+      "Content-Type": "application/x-ndjson; charset=utf-8",
+      "Cache-Control": "no-store",
+      ...headers,
+    },
+  });
 }

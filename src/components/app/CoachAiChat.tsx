@@ -95,9 +95,10 @@ export function CoachAiChat({ mode, onNavigate }: { mode: "sheet" | "dock"; onNa
     loadChat();
     void refreshCoachStatus();
   }, []);
+  const lastText = messages.at(-1)?.text;
   useEffect(() => {
     if (atEnd.current) end.current?.scrollIntoView?.({ block: "end" });
-  }, [messages.length, busy]);
+  }, [messages.length, lastText, busy]);
   // Undo shows for a few seconds after a change applied on its own.
   useEffect(() => {
     if (!undo) return;
@@ -146,7 +147,9 @@ export function CoachAiChat({ mode, onNavigate }: { mode: "sheet" | "dock"; onNa
 
   const line = creditsLine(status);
   const blocked = !signedIn || !!line?.blocked;
-  const height = mode === "dock" ? "h-full" : "h-[min(70vh,36rem)]";
+  // Sheet mode fills the pinned sheet (CoachAiBubble): only the message list scrolls, so the composer stays above
+  // the phone's nav bar. Dock mode keeps a fixed window height from ChatDock.
+  const height = mode === "dock" ? "h-full" : "min-h-0 flex-1";
 
   return (
     <div className={`flex ${height} flex-col`} data-testid="coach-ai-chat">
@@ -187,7 +190,7 @@ export function CoachAiChat({ mode, onNavigate }: { mode: "sheet" | "dock"; onNa
         {messages.map((m) => (
           <Bubble key={m.id} m={m} confirm={confirm} nav={nav} />
         ))}
-        {busy && (
+        {busy && messages.at(-1)?.role !== "assistant" && (
           <p className="flex items-center gap-2 px-1 text-sm text-muted" role="status">
             <Mascot mood="curious" size={28} className="-my-1 shrink-0" />
             {t("lsc.thinking")}
@@ -203,7 +206,7 @@ export function CoachAiChat({ mode, onNavigate }: { mode: "sheet" | "dock"; onNa
           </button>
         </div>
       )}
-      <div className="border-t border-line/70 px-3 pb-3 pt-2">
+      <div className="shrink-0 border-t border-line/70 px-3 pb-3 pt-2">
         {!signedIn ? (
           <p className="py-2 text-sm text-muted">{t("lsc.set.signIn")}</p>
         ) : line?.blocked && status ? (

@@ -9,7 +9,7 @@ vi.mock("./access", async (orig) => ({
   accessFor: async (accountId: string) => ({ pro: pro.on.has(accountId), via: pro.on.has(accountId) ? "web" : null, sub: null }),
 }));
 
-const { CoachError, coachTurn, parseCoachRequest, proposalsFrom, usageOf } = await import("./coachAi");
+const { CoachError, coachTurn, coachTurnNdjson, parseCoachRequest, proposalsFrom, usageOf } = await import("./coachAi");
 const { resetDb, run } = await import("./db");
 
 const NOW = Date.UTC(2026, 11, 8, 18);
@@ -40,20 +40,37 @@ async function workout(accountId: string, at = NOW - 86_400_000) {
   await ev({ type: "sessionEnd", at: at + 300_000, sessionId, seconds: 300 });
 }
 
-/** A model that answers with `content`, or throws `fail`; it records what it was sent. */
+/** A model that answers with `content`, or throws `fail`; it records what it was sent. Supports `.stream()` like production. */
 function fakeModel(content: unknown[], fail?: Error) {
   const sent: Record<string, unknown>[] = [];
-  const client = {
-    beta: {
-      messages: {
-        create: async (body: Record<string, unknown>) => {
-          sent.push(body);
-          if (fail) throw fail;
-          return { content, stop_reason: "end_turn", usage: { input_tokens: 2_000, output_tokens: 200 } };
-        },
+  const message = { content, stop_reason: "end_turn", usage: { input_tokens: 2_000, output_tokens: 200 } };
+  const create = async (body: Record<string, unknown>) => {
+    sent.push(body);
+    if (fail) throw fail;
+    return message;
+  };
+  const stream = (body: Record<string, unknown>) => {
+    sent.push(body);
+    const listeners: Record<string, ((...args: unknown[]) => void)[]> = {};
+    const api = {
+      on(ev: string, fn: (...args: unknown[]) => void) {
+        (listeners[ev] ??= []).push(fn);
+        return api;
       },
-    },
-  } as unknown as Anthropic;
+      async finalMessage() {
+        if (fail) throw fail;
+        const text = (content as { type?: string; text?: string }[])
+          .filter((b) => b.type === "text")
+          .map((b) => b.text ?? "")
+          .join("");
+        for (const fn of listeners.text ?? []) fn(text, text);
+        for (const fn of listeners.finalMessage ?? []) fn(message);
+        return message;
+      },
+    };
+    return api;
+  };
+  const client = { beta: { messages: { create, stream } } } as unknown as Anthropic;
   return { client, sent };
 }
 
@@ -200,5 +217,30 @@ describe("Liftsmith coach: the request", () => {
     expect(r.history.length).toBeLessThanOrEqual(12);
     expect(r.scopes).toEqual(expect.arrayContaining(["training", "body", "injuries"]));
     expect(r.scopes).not.toContain("recovery");
+  });
+});
+
+describe("Liftsmith coach: streaming", () => {
+  it("writes text deltas then a done line over NDJSON", async () => {
+    await account("p", { pro: true });
+    const m = fakeModel([{ type: "text", text: "Rest well tonight." }]);
+    const res = await coachTurnNdjson("p", ask("hi"), {}, { client: m.client, now: NOW });
+    expect(res.headers.get("content-type")).toMatch(/ndjson/);
+    const lines = (await res.text())
+      .trim()
+      .split("\n")
+      .map((l) => JSON.parse(l) as { type: string; text?: string; reply?: string });
+    expect(lines.some((l) => l.type === "delta" && l.text === "Rest well tonight.")).toBe(true);
+    const done = lines.find((l) => l.type === "done");
+    expect(done?.reply).toBe("Rest well tonight.");
+  });
+
+  it("calls onText while coachTurn runs", async () => {
+    await account("p", { pro: true });
+    const m = fakeModel([{ type: "text", text: "Go easy." }]);
+    const chunks: string[] = [];
+    const r = await coachTurn("p", ask("hi"), { client: m.client, now: NOW, onText: (t) => chunks.push(t) });
+    expect(chunks.join("")).toBe("Go easy.");
+    expect(r.reply).toBe("Go easy.");
   });
 });
