@@ -1,5 +1,6 @@
-import { COMEBACK_PROMO_CODE } from "@/lib/promoSeed";
 import { describe, expect, it } from "vitest";
+
+import { COMEBACK_PROMO_CODE } from "@/lib/promoSeed";
 
 import { loadCreators } from "./creators";
 import { resetDb } from "./db";
