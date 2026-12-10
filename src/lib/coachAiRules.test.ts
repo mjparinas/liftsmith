@@ -30,7 +30,9 @@ describe("Liftsmith coach credits", () => {
   it("waits for a free lifter's first finished workout, then gives a one-time taste of 5", () => {
     expect(credits({})).toMatchObject({ source: null, blocked: "workout", left: 5 });
     expect(credits({ workouts: 1 })).toMatchObject({ source: "taste", blocked: null, left: 5, pool: 5, warn: false });
-    expect(credits({ workouts: 3, tasteUsed: 4 })).toMatchObject({ source: "taste", left: 1 });
+    expect(credits({ workouts: 3, tasteUsed: 3 })).toMatchObject({ source: "taste", left: 2, warn: true });
+    expect(credits({ workouts: 3, tasteUsed: 4 })).toMatchObject({ source: "taste", left: 1, warn: true });
+    expect(credits({ workouts: 3, tasteUsed: 2 })).toMatchObject({ source: "taste", left: 3, warn: false });
     expect(credits({ workouts: 3, tasteUsed: 5 })).toMatchObject({ source: null, blocked: "taste", left: 0 });
   });
 
@@ -38,7 +40,8 @@ describe("Liftsmith coach credits", () => {
     expect(credits({ pro: true })).toMatchObject({ source: "month", left: 20, pool: 20, warn: false });
     expect(credits({ pro: true, monthUsed: 15 })).toMatchObject({ source: "month", left: 5, warn: false });
     expect(credits({ pro: true, monthUsed: 16 })).toMatchObject({ source: "month", left: 4, warn: true });
-    expect(credits({ pro: true, monthUsed: 20 })).toMatchObject({ source: null, blocked: "month", left: 0 });
+    expect(credits({ pro: true, monthUsed: 18 })).toMatchObject({ source: "month", left: 2, warn: true });
+    expect(credits({ pro: true, monthUsed: 20 })).toMatchObject({ source: null, blocked: "month", left: 0, warn: false });
     // A paid pool needs no finished workout, and the taste doesn't add to it.
     expect(credits({ pro: true, workouts: 0, tasteUsed: 0 }).source).toBe("month");
   });

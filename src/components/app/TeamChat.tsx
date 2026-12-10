@@ -6,9 +6,10 @@
 // the desktop layout it's a page with the send box stuck to the bottom. While it's on screen and the app is in front it
 // asks for new messages every 15 seconds (never in the background, docs/decisions/battery.md); pushes cover the rest.
 // The coach can delete any message, an athlete their own.
-import { useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 
 import { track } from "@/lib/analytics";
+import { showsChatDay } from "@/lib/chatTime";
 import { date, t } from "@/lib/i18n";
 import { haptic, oops, sound } from "@/lib/juice";
 import { useKeyboardViewport } from "@/lib/keyboard";
@@ -18,6 +19,7 @@ import { refreshCoachNotes } from "@/lib/trainer";
 import { isVisible, onVisibility } from "@/lib/visibility";
 
 import { Avatar } from "./AvatarFace";
+import { ChatDayPill } from "./ChatDay";
 import { backToCoaching } from "./CoachChat";
 import { Icon } from "./icons";
 import { Button, EmptyState, ScreenHeader, Sheet } from "./ui";
@@ -243,42 +245,42 @@ export function TeamChat({ id, mode = "screen" }: { id: string; mode?: "screen" 
           <EmptyState icon="chat" title={t("mt.chatNone")} body={coach ? t("mt.chatNoneCoach") : t("mt.chatNoneBody")} />
         ) : (
           <ol className="space-y-2 pt-3" aria-live="polite" aria-label={inBox ? undefined : t("mt.chat")}>
-            {list.map((m) => (
-              <li
-                key={m.id}
-                className={`flex items-end gap-2 ${m.mine ? "flex-row-reverse" : ""} ${m.id === newest ? "animate-rise" : ""}`}
-              >
-                {!m.mine && <Avatar name={who(m)} avatar={m.avatar} size={32} />}
-                <div
-                  className={`min-w-0 max-w-[85%] rounded-2xl px-4 py-2 ${m.mine ? "bg-accent/15" : m.coach ? "card card-tint" : "card"}`}
-                  style={m.coach && !m.mine ? { ["--tint" as string]: "var(--color-violet)" } : undefined}
-                  role="group"
-                  aria-label={t("trn.chatLine", { who: who(m), date: stamp(m.at) })}
-                >
-                  {!m.mine && (
-                    <p className="flex items-center gap-1.5 text-xs font-semibold">
-                      <span className="truncate">{who(m)}</span>
-                      {m.coach && (
-                        <span className="shrink-0 rounded-full bg-violet/15 px-1.5 py-0.5 text-[0.6875rem] text-violet">
-                          {t("mt.coachTag")}
-                        </span>
-                      )}
-                    </p>
-                  )}
-                  <p className="whitespace-pre-line break-words">{m.body}</p>
-                  <p className="mt-1 text-right text-xs text-muted">{stamp(m.at)}</p>
-                </div>
-                {m.canDelete && (
-                  <button
-                    type="button"
-                    aria-label={t("crew.options", { name: who(m) })}
-                    onClick={() => setOptions(m)}
-                    className="press grid h-11 w-11 shrink-0 place-items-center rounded-xl text-muted hover:text-ink"
+            {list.map((m, i) => (
+              <Fragment key={m.id}>
+                {showsChatDay(list[i - 1]?.at, m.at) && <ChatDayPill at={m.at} item />}
+                <li className={`flex items-end gap-2 ${m.mine ? "flex-row-reverse" : ""} ${m.id === newest ? "animate-rise" : ""}`}>
+                  {!m.mine && <Avatar name={who(m)} avatar={m.avatar} size={32} />}
+                  <div
+                    className={`min-w-0 max-w-[85%] rounded-2xl px-4 py-2 ${m.mine ? "bg-accent/15" : m.coach ? "card card-tint" : "card"}`}
+                    style={m.coach && !m.mine ? { ["--tint" as string]: "var(--color-violet)" } : undefined}
+                    role="group"
+                    aria-label={t("trn.chatLine", { who: who(m), date: stamp(m.at) })}
                   >
-                    <Icon name="more" size={18} />
-                  </button>
-                )}
-              </li>
+                    {!m.mine && (
+                      <p className="flex items-center gap-1.5 text-xs font-semibold">
+                        <span className="truncate">{who(m)}</span>
+                        {m.coach && (
+                          <span className="shrink-0 rounded-full bg-violet/15 px-1.5 py-0.5 text-[0.6875rem] text-violet">
+                            {t("mt.coachTag")}
+                          </span>
+                        )}
+                      </p>
+                    )}
+                    <p className="whitespace-pre-line break-words">{m.body}</p>
+                    <p className="mt-1 text-right text-xs text-muted">{stamp(m.at)}</p>
+                  </div>
+                  {m.canDelete && (
+                    <button
+                      type="button"
+                      aria-label={t("crew.options", { name: who(m) })}
+                      onClick={() => setOptions(m)}
+                      className="press grid h-11 w-11 shrink-0 place-items-center rounded-xl text-muted hover:text-ink"
+                    >
+                      <Icon name="more" size={18} />
+                    </button>
+                  )}
+                </li>
+              </Fragment>
             ))}
           </ol>
         )}

@@ -4,6 +4,12 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.chatTimes.title": "Chat times and day marks",
+  "wn.c.chatTimes.body":
+    "Chats, including Liftsmith Coach, show when each message was sent, and a date in the middle when a new day starts.",
+  "wn.c.coachCreditsSoon.title": "Coach warns before credits run out",
+  "wn.c.coachCreditsSoon.body":
+    "Liftsmith Coach’s chat shows a warning when this month’s credits, or the free messages, are running out soon.",
   "wn.c.coachStats.title": "Coach updates your stats",
   "wn.c.coachStats.body":
     "Ask Liftsmith Coach to log a weigh-in or change your goal, experience, height, age, sex or units. It still shows a confirm card first — never pregnancy, cycle, name or privacy switches.",
@@ -531,6 +537,12 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.chatTimes.title": "Hora y día en los chats",
+  "wn.c.chatTimes.body":
+    "Los chats, incluido el coach Liftsmith, muestran cuándo se envió cada mensaje y una fecha en el centro cuando empieza un día nuevo.",
+  "wn.c.coachCreditsSoon.title": "El coach avisa antes de quedarse sin créditos",
+  "wn.c.coachCreditsSoon.body":
+    "El chat de Coach Liftsmith muestra un aviso cuando los créditos de este mes, o los mensajes gratis, se están acabando.",
   "wn.c.coachStats.title": "El coach actualiza tus datos",
   "wn.c.coachStats.body":
     "Pide a Coach Liftsmith que anote un peso o cambie tu objetivo, experiencia, altura, edad, sexo o unidades. Sigue mostrando una tarjeta de confirmación primero: nunca embarazo, ciclo, nombre ni ajustes de privacidad.",
@@ -1069,6 +1081,12 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.chatTimes.title": "Heure et jour dans les chats",
+  "wn.c.chatTimes.body":
+    "Les chats, y compris le coach Liftsmith, indiquent l'heure d'envoi de chaque message et une date au centre quand un nouveau jour commence.",
+  "wn.c.coachCreditsSoon.title": "Le coach prévient avant la fin des crédits",
+  "wn.c.coachCreditsSoon.body":
+    "Le chat du coach Liftsmith affiche un avertissement quand les crédits du mois, ou les messages gratuits, vont bientôt manquer.",
   "wn.c.coachStats.title": "Le coach met à jour vos stats",
   "wn.c.coachStats.body":
     "Demandez à Coach Liftsmith de noter un poids ou de changer votre objectif, expérience, taille, âge, sexe ou unités. Il montre toujours une carte de confirmation d’abord — jamais grossesse, cycle, nom ou réglages de confidentialité.",
@@ -1611,6 +1629,12 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.chatTimes.title": "Uhrzeit und Tag in Chats",
+  "wn.c.chatTimes.body":
+    "Chats, auch der Liftsmith-Coach, zeigen, wann jede Nachricht gesendet wurde, und in der Mitte ein Datum, wenn ein neuer Tag beginnt.",
+  "wn.c.coachCreditsSoon.title": "Coach warnt, bevor Credits ausgehen",
+  "wn.c.coachCreditsSoon.body":
+    "Der Chat des Liftsmith-Coachs zeigt eine Warnung, wenn die Credits dieses Monats oder die kostenlosen Nachrichten bald ausgehen.",
   "wn.c.coachStats.title": "Coach aktualisiert deine Werte",
   "wn.c.coachStats.body":
     "Lass den Liftsmith-Coach ein Gewicht eintragen oder Ziel, Erfahrung, Größe, Alter, Geschlecht oder Einheiten ändern. Er zeigt weiter zuerst eine Bestätigungskarte — nie Schwangerschaft, Zyklus, Name oder Datenschutz-Schalter.",
@@ -2147,6 +2171,12 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.chatTimes.title": "Orario e giorno nelle chat",
+  "wn.c.chatTimes.body":
+    "Le chat, compreso il coach Liftsmith, mostrano quando è stato inviato ogni messaggio e una data al centro quando inizia un nuovo giorno.",
+  "wn.c.coachCreditsSoon.title": "Il coach avvisa prima che finiscano i crediti",
+  "wn.c.coachCreditsSoon.body":
+    "La chat di Coach Liftsmith mostra un avviso quando i crediti di questo mese, o i messaggi gratuiti, stanno per finire.",
   "wn.c.coachStats.title": "Il coach aggiorna le tue misure",
   "wn.c.coachStats.body":
     "Chiedi a Coach Liftsmith di registrare un peso o di cambiare obiettivo, esperienza, altezza, età, sesso o unità. Mostra ancora prima una scheda di conferma — mai gravidanza, ciclo, nome o interruttori sulla privacy.",
@@ -2683,6 +2713,10 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.chatTimes.title": "チャットの時刻と日付",
+  "wn.c.chatTimes.body": "Liftsmith Coachを含むチャットに、各メッセージの送信時刻と、日付が変わる位置の中央に日付が出ます。",
+  "wn.c.coachCreditsSoon.title": "クレジットが尽きる前にコーチが知らせる",
+  "wn.c.coachCreditsSoon.body": "Liftsmith Coachのチャットは、今月のクレジットや無料メッセージがもうすぐなくなると警告します。",
   "wn.c.coachStats.title": "コーチが体のデータを更新",
   "wn.c.coachStats.body":
     "Liftsmithコーチに体重の記録や、目標・経験・身長・年齢・性別・単位の変更を頼めます。これまでどおり先に確認カードが出ます。妊娠、生理、名前、プライバシー設定は扱いません。",
@@ -3199,6 +3233,12 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.chatTimes.title": "Hora e dia nas conversas",
+  "wn.c.chatTimes.body":
+    "As conversas, incluindo o Coach Liftsmith, mostram quando cada mensagem foi enviada e uma data no meio quando começa um dia novo.",
+  "wn.c.coachCreditsSoon.title": "O coach avisa antes dos créditos acabarem",
+  "wn.c.coachCreditsSoon.body":
+    "O chat do Coach Liftsmith mostra um aviso quando os créditos deste mês, ou as mensagens grátis, estão acabando.",
   "wn.c.coachStats.title": "O coach atualiza seus dados",
   "wn.c.coachStats.body":
     "Peça ao Coach Liftsmith para registrar um peso ou mudar meta, experiência, altura, idade, sexo ou unidades. Ele ainda mostra um cartão de confirmação antes — nunca gravidez, ciclo, nome ou interruptores de privacidade.",
@@ -3728,6 +3768,10 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.chatTimes.title": "채팅 시각과 날짜",
+  "wn.c.chatTimes.body": "Liftsmith Coach를 포함한 채팅에 각 메시지가 보내진 시각이 보이고, 날짜가 바뀌면 가운데에 날짜가 표시됩니다.",
+  "wn.c.coachCreditsSoon.title": "크레딧이 떨어지기 전에 코치가 알려 줘요",
+  "wn.c.coachCreditsSoon.body": "Liftsmith Coach 채팅은 이번 달 크레딧이나 무료 메시지가 곧 떨어질 때 경고를 보여 줘요.",
   "wn.c.coachStats.title": "코치가 내 수치를 업데이트해요",
   "wn.c.coachStats.body":
     "Liftsmith 코치에게 체중 기록이나 목표, 경험, 키, 나이, 성별, 단위 변경을 요청하세요. 여전히 먼저 확인 카드가 나와요. 임신, 생리, 이름, 개인정보 설정은 다루지 않아요.",
@@ -4230,6 +4274,12 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.chatTimes.title": "Godzina i dzień na czatach",
+  "wn.c.chatTimes.body":
+    "Czaty, w tym Coach Liftsmith, pokazują, kiedy wysłano każdą wiadomość, oraz datę pośrodku, gdy zaczyna się nowy dzień.",
+  "wn.c.coachCreditsSoon.title": "Coach ostrzega, zanim skończą się kredyty",
+  "wn.c.coachCreditsSoon.body":
+    "Czat Coacha Liftsmith pokazuje ostrzeżenie, gdy kredyty na ten miesiąc albo darmowe wiadomości wkrótce się skończą.",
   "wn.c.coachStats.title": "Coach aktualizuje twoje dane",
   "wn.c.coachStats.body":
     "Poproś Coacha Liftsmith o zapisanie wagi albo o zmianę celu, doświadczenia, wzrostu, wieku, płci lub jednostek. Nadal najpierw pokazuje kartę potwierdzenia — nigdy ciąży, cyklu, imienia ani przełączników prywatności.",
@@ -4758,6 +4808,11 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.chatTimes.title": "Sohbetlerde saat ve gün",
+  "wn.c.chatTimes.body":
+    "Liftsmith Coach dahil sohbetler her iletinin gönderildiği saati ve yeni bir gün başladığında ortada tarihi gösterir.",
+  "wn.c.coachCreditsSoon.title": "Koç, krediler bitmeden uyarır",
+  "wn.c.coachCreditsSoon.body": "Liftsmith Koçu sohbeti, bu ayın kredileri veya ücretsiz mesajlar yakında bitecekken bir uyarı gösterir.",
   "wn.c.coachStats.title": "Koç istatistiklerini günceller",
   "wn.c.coachStats.body":
     "Liftsmith Koçu’ndan kilo kaydetmesini ya da hedefini, deneyimini, boyunu, yaşını, cinsiyetini veya birimlerini değiştirmesini iste. Hâlâ önce onay kartı gösterir — asla gebelik, döngü, ad veya gizlilik anahtarları değil.",

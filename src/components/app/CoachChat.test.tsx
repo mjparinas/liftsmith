@@ -156,6 +156,24 @@ describe("a chat thread", () => {
     expect(calls.find((c) => c.body?.action === "send")?.body).toMatchObject({ text: "Squats\nfelt good" });
   });
 
+  it("keeps a message's time and adds a centred day pill when the day changes", async () => {
+    const first = new Date(2027, 0, 1, 9, 41).getTime();
+    const nextDay = new Date(2027, 0, 2, 8, 0).getTime();
+    thread = {
+      ...thread,
+      typing: false,
+      messages: [
+        { id: "day-m1", from: "k1", text: "How did squats feel?", at: first },
+        { id: "day-m2", from: "me", text: "Heavy but good", at: nextDay },
+      ],
+    };
+    render(<ChatThread id="k1" />);
+    expect(await screen.findByText("Heavy but good")).toBeInTheDocument();
+    const days = screen.getAllByTestId("chat-day").filter((el) => /2027/.test(el.textContent ?? ""));
+    expect(days.length).toBeGreaterThanOrEqual(2);
+    expect(days[0]?.textContent).not.toBe(days[1]?.textContent);
+  });
+
   it("merges new messages in order, without doubles", () => {
     const a = { id: "a", from: "k1", text: "a", at: 1 };
     const b = { id: "b", from: "me", text: "b", at: 2 };

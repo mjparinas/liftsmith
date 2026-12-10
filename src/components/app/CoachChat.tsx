@@ -9,11 +9,12 @@
 // is (online, with a client, on vacation and the rest, src/lib/coachStatus.ts), when they've seen your newest message,
 // when they're typing, and an emoji, sticker and GIF tray; voice messages (2026-12-04) hold-to-record beside Send; and
 // on a desktop it opens in the chat dock (ChatDock.tsx).
-import { useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 
 import { track } from "@/lib/analytics";
 import { AuthError, useAccount } from "@/lib/auth";
 import { chimeFor, clearUnread } from "@/lib/chatLive";
+import { showsChatDay } from "@/lib/chatTime";
 import { date, t, tFor } from "@/lib/i18n";
 import { haptic, oops, sound } from "@/lib/juice";
 import { useKeyboardViewport } from "@/lib/keyboard";
@@ -37,6 +38,7 @@ import { isVisible, onVisibility } from "@/lib/visibility";
 import { loadVoiceSend, openVoiceUrl, sendVoice, VOICE_MAX, voiceProblem, voiceRecorderType, voiceStamp } from "@/lib/voiceMessage";
 import type { MessageKey } from "@/locales/en";
 
+import { ChatDayPill } from "./ChatDay";
 import { GifBubble, GifTray } from "./ChatGif";
 import { presenceText, StatusDot } from "./ChatStatus";
 import { Icon } from "./icons";
@@ -543,45 +545,48 @@ export function ChatThread({ id, mode = "screen" }: { id: string; mode?: ChatMod
               )}
             </li>
           ) : (
-            list.map((m) => {
+            list.map((m, i) => {
               const mine = m.from === me;
               const label = t("trn.chatLine", { who: mine ? t("trn.you") : who, date: stamp(m.at) });
               // The newest only: a sticker, GIF or voice clip pops, words rise.
               const pop = m.id === newest ? "animate-pop" : "";
               const rise = m.id === newest && !m.voice && !m.gif && !m.sticker ? "animate-rise" : "";
               return (
-                <li key={m.id} className={`flex flex-col ${mine ? "items-end" : "items-start"} ${rise}`}>
-                  {m.voice ? (
-                    <div className={pop} aria-label={label} role="group">
-                      <VoiceBubble id={m.id} secs={m.voice.secs} mine={mine} />
-                      <p className="mt-1 text-right text-xs text-muted">{stamp(m.at)}</p>
-                    </div>
-                  ) : m.gif ? (
-                    <div className={pop} aria-label={label} role="group">
-                      <GifBubble gif={m.gif} size={mode === "dock" ? 160 : 220} />
-                      <p className="mt-1 text-right text-xs text-muted">{stamp(m.at)}</p>
-                    </div>
-                  ) : m.sticker ? (
-                    <div className={pop} aria-label={label} role="group">
-                      <StickerArt id={m.sticker} size={mode === "dock" ? 88 : 112} />
-                      <p className="mt-1 text-right text-xs text-muted">{stamp(m.at)}</p>
-                    </div>
-                  ) : (
-                    <div
-                      className={`max-w-[85%] rounded-2xl px-4 py-2 ${mine ? "bg-accent/15 text-ink" : "card"}`}
-                      aria-label={label}
-                      role="group"
-                    >
-                      <p className="whitespace-pre-line break-words">{m.text}</p>
-                      <p className="mt-1 text-right text-xs text-muted">{stamp(m.at)}</p>
-                    </div>
-                  )}
-                  {mineLast?.id === m.id && (
-                    <p className="mt-0.5 px-1 text-xs text-muted" data-testid="chat-receipt">
-                      {seen >= m.at ? t("trn.seen", { time: date(seen, { hour: "numeric", minute: "2-digit" }) }) : t("trn.sent")}
-                    </p>
-                  )}
-                </li>
+                <Fragment key={m.id}>
+                  {showsChatDay(list[i - 1]?.at, m.at) && <ChatDayPill at={m.at} item />}
+                  <li className={`flex flex-col ${mine ? "items-end" : "items-start"} ${rise}`}>
+                    {m.voice ? (
+                      <div className={pop} aria-label={label} role="group">
+                        <VoiceBubble id={m.id} secs={m.voice.secs} mine={mine} />
+                        <p className="mt-1 text-right text-xs text-muted">{stamp(m.at)}</p>
+                      </div>
+                    ) : m.gif ? (
+                      <div className={pop} aria-label={label} role="group">
+                        <GifBubble gif={m.gif} size={mode === "dock" ? 160 : 220} />
+                        <p className="mt-1 text-right text-xs text-muted">{stamp(m.at)}</p>
+                      </div>
+                    ) : m.sticker ? (
+                      <div className={pop} aria-label={label} role="group">
+                        <StickerArt id={m.sticker} size={mode === "dock" ? 88 : 112} />
+                        <p className="mt-1 text-right text-xs text-muted">{stamp(m.at)}</p>
+                      </div>
+                    ) : (
+                      <div
+                        className={`max-w-[85%] rounded-2xl px-4 py-2 ${mine ? "bg-accent/15 text-ink" : "card"}`}
+                        aria-label={label}
+                        role="group"
+                      >
+                        <p className="whitespace-pre-line break-words">{m.text}</p>
+                        <p className="mt-1 text-right text-xs text-muted">{stamp(m.at)}</p>
+                      </div>
+                    )}
+                    {mineLast?.id === m.id && (
+                      <p className="mt-0.5 px-1 text-xs text-muted" data-testid="chat-receipt">
+                        {seen >= m.at ? t("trn.seen", { time: date(seen, { hour: "numeric", minute: "2-digit" }) }) : t("trn.sent")}
+                      </p>
+                    )}
+                  </li>
+                </Fragment>
               );
             })
           )}
