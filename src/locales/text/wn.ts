@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.dbGoodMorning.title": "Dumbbell good mornings look right",
+  "wn.c.dbGoodMorning.body":
+    "The how-to holds one dumbbell at the chest, and the weight is for that one bell — not a pair hanging by the knees.",
   "wn.c.retentionEmail.title": "Clearer reminder emails",
   "wn.c.retentionEmail.body":
     "Trial-ending, win-back and Pro comeback emails now sound more human: plain words, no fake urgency, and an optional welcome-back code after paid Pro ends when you turn on Pro offers.",
@@ -522,6 +525,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.dbGoodMorning.title": "Los buenos días con mancuerna se ven bien",
+  "wn.c.dbGoodMorning.body":
+    "La demo sujeta una mancuerna al pecho, y el peso es de esa sola mancuerna — no un par colgando junto a las rodillas.",
   "wn.c.retentionEmail.title": "Correos de recordatorio más claros",
   "wn.c.retentionEmail.body":
     "Los correos de fin de prueba, de recuperación y de vuelta a Pro suenan más humanos: palabras directas, sin urgencia falsa y un código opcional si activaste las ofertas de Pro.",
@@ -1051,6 +1057,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.dbGoodMorning.title": "Le good morning à l’haltère a l’air juste",
+  "wn.c.dbGoodMorning.body":
+    "La démo tient un haltère contre la poitrine, et le poids est pour cet haltère seul — pas une paire qui pend près des genoux.",
   "wn.c.retentionEmail.title": "Des e-mails de rappel plus clairs",
   "wn.c.retentionEmail.body":
     "Les e-mails de fin d'essai, de retour et de comeback Pro sont plus humains : des mots simples, pas de fausse urgence, et un code optionnel si les offres Pro sont activées.",
@@ -1584,6 +1593,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.dbGoodMorning.title": "Kurzhantel-Good-Mornings sehen richtig aus",
+  "wn.c.dbGoodMorning.body":
+    "Die Anleitung hält eine Kurzhantel vor der Brust, und das Gewicht gilt für diese eine Hantel — nicht für ein Paar, das an den Knien hängt.",
   "wn.c.retentionEmail.title": "Klarere Erinnerungs-E-Mails",
   "wn.c.retentionEmail.body":
     "E-Mails vor Testende, Win-back und Pro-Comeback klingen menschlicher: klare Worte, keine künstliche Eile, optional ein Willkommen-zurück-Code bei Pro-Angeboten.",
@@ -2111,6 +2123,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.dbGoodMorning.title": "Il good morning con manubrio sembra giusto",
+  "wn.c.dbGoodMorning.body":
+    "La guida tiene un manubrio al petto, e il peso è di quel solo manubrio — non una coppia che pende alle ginocchia.",
   "wn.c.retentionEmail.title": "Email di promemoria più chiare",
   "wn.c.retentionEmail.body":
     "Le email di fine prova, rientro e ritorno Pro sono più umane: parole semplici, niente urgenza falsa e un codice opzionale se hai attivato le offerte Pro.",
@@ -2638,6 +2653,8 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.dbGoodMorning.title": "ダンベル・グッドモーニングが正しく見える",
+  "wn.c.dbGoodMorning.body": "やり方ではダンベル1つを胸の前で持ち、重さはその1つ分です。膝のそばにぶら下がる左右1本ずつではありません。",
   "wn.c.retentionEmail.title": "より分かりやすいリマインダーメール",
   "wn.c.retentionEmail.body":
     "お試し終了、復帰、Proカムバックのメールがより自然に。偽の緊迫感はなく、Proオファーをオンにしている場合はウェルカムバックコードを案内します。",
@@ -3146,6 +3163,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.dbGoodMorning.title": "O good morning com halter parece certo",
+  "wn.c.dbGoodMorning.body":
+    "A demonstração segura um halter no peito, e o peso é desse único halter — não um par a pendurar junto dos joelhos.",
   "wn.c.retentionEmail.title": "E-mails de lembrete mais claros",
   "wn.c.retentionEmail.body":
     "Os e-mails de fim de avaliação, regresso e comeback Pro soam mais humanos: palavras simples, sem urgência falsa e um código opcional se tiveres ofertas Pro ativas.",
@@ -3666,6 +3686,8 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.dbGoodMorning.title": "덤벨 굿모닝이 맞게 보여요",
+  "wn.c.dbGoodMorning.body": "가이드는 덤벨 하나를 가슴에 들고, 무게는 그 하나 기준이에요. 무릎 옆에 양손에 하나씩 늘어뜨린 게 아닙니다.",
   "wn.c.retentionEmail.title": "더 명확한 알림 이메일",
   "wn.c.retentionEmail.body":
     "체험 종료, 복귀, Pro 복귀 이메일이 더 자연스럽게 바뀌었어요. 가짜 긴박함은 없고, Pro 혜택을 켠 경우 환영 복귀 코드를 안내해요.",
@@ -4160,6 +4182,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.dbGoodMorning.title": "Good morning z hantlem wygląda dobrze",
+  "wn.c.dbGoodMorning.body":
+    "Instrukcja trzyma jeden hantel przy klatce, a ciężar dotyczy tego jednego hantla — nie pary zwisającej przy kolanach.",
   "wn.c.retentionEmail.title": "Jaśniejsze e-maile z przypomnieniami",
   "wn.c.retentionEmail.body":
     "Maile o końcu okresu próbnego, powrocie i comebacku Pro brzmią bardziej po ludzku: prosto, bez fałszywej presji i z opcjonalnym kodem powitalnym przy ofertach Pro.",
@@ -4679,6 +4704,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.dbGoodMorning.title": "Dambıllı good morning doğru görünüyor",
+  "wn.c.dbGoodMorning.body":
+    "Nasıl yapılır bir dambılı göğüste tutuyor ve ağırlık o tek dambıl için — dizlerin yanında asılı bir çift değil.",
   "wn.c.retentionEmail.title": "Daha net hatırlatma e-postaları",
   "wn.c.retentionEmail.body":
     "Deneme bitişi, geri dönüş ve Pro geri dönüş e-postaları daha insancıl: sade sözler, sahte aciliyet yok; Pro teklifleri açıksa isteğe bağlı geri dönüş kodu.",

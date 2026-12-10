@@ -247,7 +247,10 @@ export function CoachAiChat({ mode, onNavigate }: { mode: "sheet" | "dock"; onNa
           <OutOfCredits status={status} nav={nav} />
         ) : (
           <form onSubmit={onSubmit} className="flex items-end gap-2">
-            <label className="flex min-h-12 min-w-0 flex-1 items-end rounded-2xl border border-line bg-surface px-3.5 focus-within:border-accent/60">
+            {/* Focus ring lives on the rounded label (same pattern as CoachChat); kill the global
+                :focus-visible outline + bg box-shadow on the rectangular textarea so they don't
+                draw a sharp black box around the pill. */}
+            <label className="flex min-h-12 min-w-0 flex-1 items-end rounded-2xl border border-line bg-surface px-3.5 focus-within:border-accent focus-within:outline focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-accent/40">
               <span className="sr-only">{t("lsc.placeholder")}</span>
               <textarea
                 ref={input}
@@ -259,7 +262,7 @@ export function CoachAiChat({ mode, onNavigate }: { mode: "sheet" | "dock"; onNa
                 autoComplete="off"
                 autoCorrect="on"
                 placeholder={t("lsc.placeholder")}
-                className="max-h-32 min-h-12 w-full resize-none bg-transparent py-3 text-base leading-snug text-ink placeholder:text-faint focus-visible:outline-none!"
+                className="max-h-32 min-h-12 w-full resize-none bg-transparent py-3 text-base leading-snug text-ink placeholder:text-faint focus-visible:shadow-none! focus-visible:outline-none!"
               />
             </label>
             <button

@@ -315,7 +315,11 @@ function deadlift(o: { trap?: boolean; deficit?: number } = {}): Motion {
   };
 }
 
-function rdl(o: { load: Load; hold?: Hold; single?: boolean }): Motion {
+/**
+ * Romanian deadlift / good morning hinge. `at: "chest"` keeps one bell at the chest (dumbbell and
+ * kettlebell good mornings), instead of hanging the arms like a deadlift.
+ */
+function rdl(o: { load: Load; hold?: Hold; single?: boolean; at?: "hang" | "chest" }): Motion {
   return {
     phases: TEMPO.lowerFirst("Hips back · 2s", "Stand · 1s", "Tall", "Stretch"),
     load: o.load,
@@ -330,17 +334,32 @@ function rdl(o: { load: Load; hold?: Hold; single?: boolean }): Motion {
       const hipY = standY(B, hipX, bend);
       const hip = V(hipX, hipY);
       const sh = torsoAt(B, hip, lean);
-      const handY = sh[1] - reach(B) * 0.97;
-      const bar = V(sh[0] + 0.01, handY);
-      const pose: Pose = {
-        hip,
-        sh,
-        hand: o.load === "barbell" ? bar : V(bar[0], bar[1], 0.19),
-        bar: o.load === "barbell" ? bar : undefined,
-        elbowPole: V(-1, 0, 0),
-        kneePole: V(1, 0, 0.2),
-        headBlend: 0.1,
-      };
+      let pose: Pose;
+      if (o.at === "chest") {
+        // one bell hugged at the chest (dumbbell / kettlebell good morning); stay on the
+        // torso even when hinged flat, so don't drop the hands in world Y
+        const c = onTorso(hip, sh, lean, 0.82, 0.18);
+        pose = {
+          hip,
+          sh,
+          hand: V(c[0], c[1], 0.06),
+          elbowPole: V(0.2, -1, 0.3),
+          kneePole: V(1, 0, 0.2),
+          headBlend: 0.1,
+        };
+      } else {
+        const handY = sh[1] - reach(B) * 0.97;
+        const bar = V(sh[0] + 0.01, handY);
+        pose = {
+          hip,
+          sh,
+          hand: o.load === "barbell" ? bar : V(bar[0], bar[1], 0.19),
+          bar: o.load === "barbell" ? bar : undefined,
+          elbowPole: V(-1, 0, 0),
+          kneePole: V(1, 0, 0.2),
+          headBlend: 0.1,
+        };
+      }
       if (o.single) {
         const u = norm(sub(sh, hip));
         pose.ankle = per(V(0, ANKLE_H, -0.09), add(V(hip[0], hip[1], 0.1), mul(u, -legMax(B) * 0.98)));
@@ -7756,7 +7775,7 @@ const MOTIONS: Record<string, () => Motion> = {
   "wide-inverted-row": () => leanRow({ angle: 32, handY: 0.95 }),
   "weighted-back-extension": backExtension,
   "back-extension-hold": backExtension,
-  "kb-good-morning": () => rdl({ load: "kettlebell", hold: "centre" }),
+  "kb-good-morning": () => rdl({ load: "kettlebell", hold: "centre", at: "chest" }),
   "snatch-grip-rdl": () => rdl({ load: "barbell" }),
   "incline-db-shrug": inclineShrug,
   "band-shrug": shrug,
@@ -8045,7 +8064,7 @@ const MOTIONS: Record<string, () => Motion> = {
   "db-cossack-squat": cossack,
   "db-skater-squat": () => lunge({ hands: "dumbbells", lean: 10 }),
   "db-jump-squat": jumpSquat,
-  "db-good-morning": () => rdl({ load: "dumbbell", hold: "centre" }),
+  "db-good-morning": () => rdl({ load: "dumbbell", hold: "centre", at: "chest" }),
   "db-single-leg-hip-thrust": () => bridge({ bench: true, single: true, onHips: true }),
   "db-single-leg-glute-bridge": () => bridge({ single: true, onHips: true }),
   "db-frog-pump": () => bridge({}),

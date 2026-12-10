@@ -51,10 +51,13 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.72.0",
+    version: "0.72.1",
     day: "2026-12-25",
-    headline: "Trial, win-back and Pro comeback emails read clearer and kinder",
-    changes: [{ id: "retentionEmail", kind: "better", icon: "bell", route: "settings" }],
+    headline: "Clearer reminder emails, and dumbbell good mornings look right",
+    changes: [
+      { id: "dbGoodMorning", kind: "fixed", icon: "dumbbell", route: "exercise/db-good-morning" },
+      { id: "retentionEmail", kind: "better", icon: "bell", route: "settings" },
+    ],
   },
   {
     version: "0.71.3",

@@ -994,6 +994,22 @@ describe("kneeling, seated and chest-down moves, and machines", () => {
       expect(j.ankleL[0], id).toBeGreaterThan(j.hipC[0] + 0.2);
     }
   });
+  it("holds one dumbbell or kettlebell at the chest on a good morning, not hanging like an RDL", () => {
+    for (const id of ["db-good-morning", "kb-good-morning"] as const) {
+      expect(motionFor(id).hold, id).toBe("centre");
+      for (const d of [0, 0.5, 1]) {
+        const J = at(id, d);
+        const lo = Math.min(J.hipC[1], J.shC[1]);
+        const hi = Math.max(J.hipC[1], J.shC[1]);
+        // hands stay on the torso (chest), not hanging past the knees
+        expect(J.handR[1], `${id} ${d}`).toBeGreaterThan(lo - 0.08);
+        expect(J.handR[1], `${id} ${d}`).toBeLessThan(hi + 0.08);
+        expect(Math.abs(J.handR[0] - J.shC[0]), `${id} ${d}`).toBeLessThan(0.25);
+        // clearly higher than a dumbbell RDL at the same depth
+        expect(J.handR[1], `${id} ${d}`).toBeGreaterThan(at("db-rdl", d).handR[1] + 0.25);
+      }
+    }
+  });
   it("sits seated moves on a bench and lays spider curls chest-down", () => {
     for (const id of ["seated-db-curl", "db-seated-calf-raise", "seated-calf-raise", "seated-good-morning", "db-seated-rear-delt-raise"]) {
       expect(at(id).hipC[1], id).toBeLessThan(0.6);
