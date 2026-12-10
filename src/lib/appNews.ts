@@ -53,7 +53,7 @@ export const RELEASES: readonly AppRelease[] = [
   {
     version: "0.73.0",
     day: "2026-12-26",
-    headline: "Liftsmith coach can update your stats and log a weigh-in",
+    headline: "Liftsmith Coach can update your stats and log a weigh-in",
     changes: [{ id: "coachStats", kind: "better", icon: "sparkle", gate: "adult", route: "today" }],
   },
   {

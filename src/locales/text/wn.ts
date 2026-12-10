@@ -6,7 +6,7 @@ import type { Message } from "@/lib/i18n";
 export const en = {
   "wn.c.coachStats.title": "Coach updates your stats",
   "wn.c.coachStats.body":
-    "Ask Liftsmith coach to log a weigh-in or change your goal, experience, height, age, sex or units. It still shows a confirm card first — never pregnancy, cycle, name or privacy switches.",
+    "Ask Liftsmith Coach to log a weigh-in or change your goal, experience, height, age, sex or units. It still shows a confirm card first — never pregnancy, cycle, name or privacy switches.",
   "wn.c.dbGoodMorning.title": "Dumbbell good mornings look right",
   "wn.c.dbGoodMorning.body":
     "The how-to holds one dumbbell at the chest, and the weight is for that one bell — not a pair hanging by the knees.",
