@@ -6,8 +6,8 @@
 "NSHealthUpdateUsageDescription" = "Liftsmith は完了したワークアウトをカロリーと心拍数とともにヘルスケアに保存します。";
 "NSCalendarsFullAccessUsageDescription" = "Liftsmith はトレーニング日をカレンダーに追加し、オンにした場合は予定の空き時間を見て、その日に収まるワークアウトを提案します。読み取るのは時間だけで、予定の内容は読みません。";
 "NSCalendarsUsageDescription" = "Liftsmith はトレーニング日をカレンダーに追加し、オンにした場合は予定の空き時間を見て、その日に収まるワークアウトを提案します。読み取るのは時間だけで、予定の内容は読みません。";
-"NSMicrophoneUsageDescription" = "Labs で音声でセットを記録をオンにすると、マイクをタップしたときに Liftsmith が聞き取り、「100キロで8回」のようにセットを言えます。音声はこの iPhone 上で認識され、録音や送信はされません。";
-"NSSpeechRecognitionUsageDescription" = "Liftsmith は話した内容をこの iPhone 上で記録済みのセットにします。音声が録音や送信されることはありません。";
+"NSMicrophoneUsageDescription" = "Liftsmith は、コーチチャットで音声メッセージを送るために長押ししたとき、Liftsmith Coach に音声で聞くとき、また Labs で音声でセットを記録をオンにして「100キロで8回」のようにセットを言うときにマイクを使います。音声メッセージはそのコーチまたはクライアントにだけ送られます。音声での質問と Labs の音声は、この iPhone 上で認識されます。音声はこの iPhone から出ず、録音や送信はされません。";
+"NSSpeechRecognitionUsageDescription" = "Liftsmith は話した内容を、この iPhone 上で記録済みのセット、または Liftsmith Coach への質問にします。音声が録音や送信されることはありません。";
 
 /* Home-screen quick actions (UIApplicationShortcutItems in Info.plist). */
 "Start workout" = "ワークアウトを開始";
@@ -16,3 +16,5 @@
 "Log the current set as planned" = "予定どおり現在のセットを記録";
 "+30 s rest" = "休憩 +30秒";
 "Add 30 seconds to the rest timer" = "休憩タイマーに30秒追加";
+"Liftsmith Coach" = "Liftsmith Coach";
+"Open the coach chat" = "コーチのチャットを開く";

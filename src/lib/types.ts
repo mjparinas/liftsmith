@@ -242,6 +242,8 @@ export interface CoachShare {
   body?: boolean;
   recovery?: boolean;
   injuries?: boolean;
+  /** Daily protein and calorie totals from Health, off by default. Not food logging. */
+  food?: boolean;
 }
 
 export interface Profile {

@@ -93,7 +93,7 @@ export function CoachAiSettingsPage() {
           <Section title={t("lsc.set.share")}>
             <p className="text-sm text-muted">{t("lsc.set.shareHelp")}</p>
             <div className="mt-2 space-y-1">
-              {(["body", "recovery", "injuries"] as const).map((k) => (
+              {(["body", "recovery", "injuries", "food"] as const).map((k) => (
                 <InlineSwitch key={k} label={t(`lsc.set.${k}`)} on={share[k] === true} onChange={(v) => setCoachShare(k, v)} />
               ))}
             </div>

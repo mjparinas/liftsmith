@@ -10,6 +10,8 @@ import { useAccount } from "@/lib/auth";
 import { showsChatDay } from "@/lib/chatTime";
 import {
   armUndoClear,
+  coachFollowUps,
+  coachTries,
   decide,
   loadChat,
   loadEarlierChat,
@@ -18,6 +20,7 @@ import {
   passCheckout,
   refreshCoachStatus,
   sendCoach,
+  stopCoach,
   useCoachChat,
   type ChatAction,
   type ChatMessage,
@@ -33,6 +36,7 @@ import { LABS } from "@/lib/labs";
 import { useDesktop } from "@/lib/layout";
 import { OFFICIAL_BY_ID } from "@/lib/officialPlans";
 import { PROGRAM_BY_ID } from "@/lib/programs";
+import { listen, speechAvailable, stopListening } from "@/lib/speech";
 import { useApp } from "@/lib/store";
 
 import { CARD_TITLE } from "../titles";
@@ -82,6 +86,28 @@ export function actionLabel(a: Pick<ChatAction, "tool" | "args">): string {
       const id = String(args.exercise ?? "");
       return t("lsc.act.move_exercise", { name: EXERCISE_BY_ID.get(id)?.name ?? id });
     }
+    case "set_gym":
+      return t("lsc.act.set_gym", { name: String(args.name ?? "") });
+    case "rate_pain":
+      return t("lsc.act.rate_pain", { part: PART_LABEL[args.part as keyof typeof PART_LABEL] ?? String(args.part) });
+    case "set_injury_rule":
+      return t("lsc.act.set_injury_rule", { part: PART_LABEL[args.part as keyof typeof PART_LABEL] ?? String(args.part) });
+    case "start_return":
+      return t("lsc.act.start_return", { part: PART_LABEL[args.part as keyof typeof PART_LABEL] ?? String(args.part) });
+    case "edit_routine":
+    case "save_today_routine":
+      return t(`lsc.act.${a.tool}`, { name: String(args.name ?? "") });
+    case "star_exercise":
+    case "mark_unavailable": {
+      const id = String(args.exercise ?? "");
+      return t(`lsc.act.${a.tool}`, { name: EXERCISE_BY_ID.get(id)?.name ?? id });
+    }
+    case "save_library_routine":
+      return t("lsc.act.save_library_routine", { name: String(args.title ?? "") });
+    case "fix_plateau": {
+      const id = String(args.exercise ?? "");
+      return id ? t("lsc.act.fix_plateau", { name: EXERCISE_BY_ID.get(id)?.name ?? id }) : t("lsc.act.fix_plateauAny");
+    }
     default:
       return t(`lsc.act.${a.tool}`);
   }
@@ -102,9 +128,6 @@ function creditsLine(s: CoachStatus | null): { text: string; blocked: boolean; s
 
 const usd = (n: number) => num(n, { style: "currency", currency: "USD" });
 
-// Two tries only: today's plan is the aha; short-on-time is the next most common ask. Type anything else.
-const TRIES = ["today", "short"] as const;
-
 export function CoachAiChat({ mode, onNavigate }: { mode: "sheet" | "dock"; onNavigate?: () => void }) {
   const signedIn = useAccount((s) => !!s.account);
   const messages = useCoachChat((s) => s.messages);
@@ -113,9 +136,12 @@ export function CoachAiChat({ mode, onNavigate }: { mode: "sheet" | "dock"; onNa
   const busy = useCoachChat((s) => s.busy);
   const status = useCoachChat((s) => s.status);
   const undo = useCoachChat((s) => s.undo);
+  const lastFailed = useCoachChat((s) => s.lastFailed);
   const confirm = useApp((s) => confirmMode(s.profile.coachConfirm));
   const desktop = useDesktop();
   const [text, setText] = useState("");
+  const [listening, setListening] = useState(false);
+  const [copied, setCopied] = useState<string | null>(null);
   const end = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
@@ -180,7 +206,37 @@ export function CoachAiChat({ mode, onNavigate }: { mode: "sheet" | "dock"; onNa
     const err = await sendCoach(words, nav);
     if (err) {
       sound.error();
+      setText(words);
       noteInChat(err === "credits" ? (creditsLine(useCoachChat.getState().status)?.text ?? t("lsc.err.model")) : t(`lsc.err.${err}`));
+    }
+  };
+  const askVoice = async () => {
+    if (busy || listening) {
+      stopListening();
+      setListening(false);
+      return;
+    }
+    if (!(await speechAvailable())) {
+      noteInChat(t("lsc.voice.off"));
+      return;
+    }
+    setListening(true);
+    try {
+      const heard = await listen([]);
+      const said = heard.guesses[0]?.trim();
+      if (said) void send(said);
+    } catch {
+      noteInChat(t("lsc.voice.off"));
+    } finally {
+      setListening(false);
+    }
+  };
+  const copyReply = async (id: string, words: string) => {
+    try {
+      await navigator.clipboard.writeText(words);
+      setCopied(id);
+    } catch {
+      noteInChat(t("lsc.copyFail"));
     }
   };
   const onSubmit = (e: FormEvent) => {
@@ -223,19 +279,19 @@ export function CoachAiChat({ mode, onNavigate }: { mode: "sheet" | "dock"; onNa
             <p className={CARD_TITLE}>{t("lsc.empty.title")}</p>
             <p className="mt-1.5 text-sm leading-snug text-muted">{t("lsc.empty.body")}</p>
             {!blocked && (
-              // One primary try (today), one secondary — no chip wall.
+              // One primary try, one secondary — no chip wall. The pair follows the moment.
               <div className="mt-4 flex flex-col gap-2" role="group" aria-label={t("lsc.empty.title")}>
-                {TRIES.map((k, i) => (
+                {coachTries().map((k, i) => (
                   <button
                     key={k}
                     type="button"
                     disabled={busy}
-                    onClick={() => void send(t(`lsc.try.${k}`))}
+                    onClick={() => void send(t(`lsc.try.${k}` as const))}
                     className={`press min-h-12 w-full rounded-2xl border px-3.5 py-3 text-left text-sm font-medium leading-snug text-ink hover:border-accent/40 disabled:opacity-40 ${
                       i === 0 ? "border-accent/50 bg-accent/10" : "border-line bg-surface"
                     }`}
                   >
-                    {t(`lsc.try.${k}`)}
+                    {t(`lsc.try.${k}` as const)}
                   </button>
                 ))}
               </div>
@@ -245,9 +301,28 @@ export function CoachAiChat({ mode, onNavigate }: { mode: "sheet" | "dock"; onNa
         {messages.map((m, i) => (
           <Fragment key={m.id}>
             {showsChatDay(messages[i - 1]?.at, m.at) && <ChatDayPill at={m.at} />}
-            <Bubble m={m} confirm={confirm} nav={nav} activePendingId={activePendingId} />
+            <Bubble m={m} confirm={confirm} nav={nav} activePendingId={activePendingId} copied={copied} onCopy={copyReply} />
           </Fragment>
         ))}
+        {!busy && !blocked && messages.at(-1)?.role === "assistant" && !messages.at(-1)?.system && !activePendingId && (
+          <div className="flex flex-col gap-2" role="group" aria-label={t("lsc.follow")}>
+            {coachFollowUps().map((k) => (
+              <button
+                key={k}
+                type="button"
+                onClick={() => void send(t(`lsc.try.${k}` as const))}
+                className="press min-h-12 w-full rounded-2xl border border-line bg-surface px-3.5 py-2 text-left text-sm font-medium text-ink"
+              >
+                {t(`lsc.try.${k}` as const)}
+              </button>
+            ))}
+          </div>
+        )}
+        {lastFailed && !busy && (
+          <Button kind="ghost" className="self-start" onClick={() => void send(lastFailed)}>
+            {t("lsc.retry")}
+          </Button>
+        )}
         {busy && messages.at(-1)?.role !== "assistant" && (
           <p className="flex items-center gap-2 px-1 text-sm text-muted" role="status">
             <Mascot mood="curious" size={28} className="mb-0.5 shrink-0" />
@@ -277,6 +352,16 @@ export function CoachAiChat({ mode, onNavigate }: { mode: "sheet" | "dock"; onNa
         </div>
       )}
       <div className="shrink-0 space-y-2 border-t border-line/70 px-3 pb-3 pt-2">
+        <button
+          type="button"
+          className="press min-h-11 self-start text-sm font-semibold text-accent"
+          onClick={() => {
+            onNavigate?.();
+            go("settings", "coach");
+          }}
+        >
+          {t("lsc.settingsLink")}
+        </button>
         {!signedIn ? (
           <p className="py-2 text-sm text-muted">{t("lsc.set.signIn")}</p>
         ) : line?.blocked && status ? (
@@ -302,13 +387,34 @@ export function CoachAiChat({ mode, onNavigate }: { mode: "sheet" | "dock"; onNa
               />
             </label>
             <button
-              type="submit"
-              disabled={busy || !text.trim()}
-              aria-label={t("lsc.send")}
-              className="btn-primary press flex size-12 shrink-0 items-center justify-center rounded-2xl disabled:opacity-40"
+              type="button"
+              onClick={() => void askVoice()}
+              disabled={busy && !listening}
+              aria-label={listening ? t("lsc.voice.stop") : t("lsc.voice")}
+              aria-pressed={listening}
+              className="press flex size-12 shrink-0 items-center justify-center rounded-2xl border border-line bg-surface disabled:opacity-40"
             >
-              <Icon name="send" size={20} />
+              <Icon name="mic" size={20} />
             </button>
+            {busy ? (
+              <button
+                type="button"
+                onClick={() => stopCoach()}
+                aria-label={t("lsc.stop")}
+                className="press flex size-12 shrink-0 items-center justify-center rounded-2xl border border-line bg-surface"
+              >
+                <Icon name="stop" size={20} />
+              </button>
+            ) : (
+              <button
+                type="submit"
+                disabled={busy || !text.trim()}
+                aria-label={t("lsc.send")}
+                className="btn-primary press flex size-12 shrink-0 items-center justify-center rounded-2xl disabled:opacity-40"
+              >
+                <Icon name="send" size={20} />
+              </button>
+            )}
           </form>
         )}
         {/* Meta sits under the composer as support, not competing for the same row as Send. */}
@@ -326,11 +432,15 @@ function Bubble({
   confirm,
   nav,
   activePendingId,
+  copied,
+  onCopy,
 }: {
   m: ChatMessage;
   confirm: "ask" | "approve" | "deny";
   nav: Nav;
   activePendingId?: string;
+  copied: string | null;
+  onCopy: (id: string, words: string) => void;
 }) {
   const mine = m.role === "user";
   const coach = !mine && !m.system;
@@ -346,6 +456,11 @@ function Bubble({
           <ChatTime at={m.at} align="end" />
         </div>
       </div>
+      {coach && m.text && (
+        <button type="button" className="press mt-1 min-h-11 px-1 text-xs font-semibold text-muted" onClick={() => onCopy(m.id, m.text)}>
+          {copied === m.id ? t("lsc.copied") : t("lsc.copy")}
+        </button>
+      )}
       {!!m.actions?.length && (
         <ul className="mt-2.5 w-full max-w-[88%] space-y-2">
           {m.actions.map((a) => (

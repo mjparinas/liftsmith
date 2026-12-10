@@ -6,8 +6,8 @@
 "NSHealthUpdateUsageDescription" = "Liftsmith enregistre vos séances terminées, les calories et la fréquence cardiaque dans Santé.";
 "NSCalendarsFullAccessUsageDescription" = "Liftsmith ajoute vos jours d’entraînement à votre calendrier et, si vous l’activez, regarde quand vous êtes occupé pour proposer une séance qui tient dans votre emploi du temps. Il ne regarde que les horaires, jamais le contenu de vos événements.";
 "NSCalendarsUsageDescription" = "Liftsmith ajoute vos jours d’entraînement à votre calendrier et, si vous l’activez, regarde quand vous êtes occupé pour proposer une séance qui tient dans votre emploi du temps. Il ne regarde que les horaires, jamais le contenu de vos événements.";
-"NSMicrophoneUsageDescription" = "Si vous activez la saisie des séries à la voix dans Labs, Liftsmith écoute quand vous touchez le micro pour que vous disiez une série, comme « 100 pour 8 ». La parole est reconnue sur cet iPhone et n'est jamais enregistrée ni envoyée.";
-"NSSpeechRecognitionUsageDescription" = "Liftsmith transforme ce que vous dites en série enregistrée, sur cet iPhone. Votre voix n'est jamais enregistrée ni envoyée.";
+"NSMicrophoneUsageDescription" = "Liftsmith utilise le micro quand vous maintenez pour envoyer un message vocal dans le chat du coach, quand vous demandez à Coach Liftsmith à voix haute et, si vous activez la saisie des séries à la voix dans Labs, pour dire une série, comme « 100 pour 8 ». Les messages vocaux ne sont envoyés qu’à ce coach ou à ce client. La demande vocale et la parole de Labs sont reconnues sur cet iPhone ; l’audio reste sur le téléphone et n’est jamais enregistré ni envoyé.";
+"NSSpeechRecognitionUsageDescription" = "Liftsmith transforme ce que vous dites en série enregistrée ou en question pour Coach Liftsmith, sur cet iPhone. Votre voix n'est jamais enregistrée ni envoyée.";
 
 /* Home-screen quick actions (UIApplicationShortcutItems in Info.plist). */
 "Start workout" = "Commencer la séance";
@@ -16,3 +16,5 @@
 "Log the current set as planned" = "Enregistrer la série en cours comme prévu";
 "+30 s rest" = "+30 s de repos";
 "Add 30 seconds to the rest timer" = "Ajouter 30 secondes au minuteur de repos";
+"Liftsmith Coach" = "Coach Liftsmith";
+"Open the coach chat" = "Ouvrir le chat du coach";

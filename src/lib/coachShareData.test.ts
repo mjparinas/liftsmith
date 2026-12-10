@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { bodyShare, injuriesShare, recoveryShare, redactPlanForShare } from "./coachShareData";
+import { bodyShare, foodShare, injuriesShare, recoveryShare, redactPlanForShare } from "./coachShareData";
+import { defaultProfile } from "./defaults";
+import { derive } from "./derive";
+import { foodTargets } from "./foodTargets";
 import type { AppEvent } from "./types";
 
 const NOW = Date.UTC(2026, 11, 9, 18);
@@ -31,6 +34,32 @@ describe("recoveryShare", () => {
       health("sleep", "2026-12-09", 8, NOW),
     ];
     expect(recoveryShare(events, { now: NOW }).days[0]).toEqual({ day: "2026-12-09", sleepHours: 8 });
+  });
+
+  it("includes a counted outside workout so yesterday's ride can explain today", () => {
+    const events: AppEvent[] = [
+      health("sleep", "2026-12-09", 8, NOW),
+      { type: "outside", id: "hw-1", at: NOW - DAY, kind: "ride", seconds: 5400, distanceM: 32000 },
+    ];
+    const r = recoveryShare(events, { now: NOW, dayOf: () => "2026-12-08" });
+    expect(r.outside).toEqual([{ day: "2026-12-08", kind: "ride", minutes: 90, distanceKm: 32 }]);
+  });
+});
+
+describe("foodShare", () => {
+  it("sends daily protein and calorie totals with the same targets as coach's notes", () => {
+    const events: AppEvent[] = [
+      { type: "health", id: "k", at: NOW - DAY, metric: "kcalIn", day: "2026-12-08", value: 2400 },
+      { type: "health", id: "p", at: NOW - DAY, metric: "protein", day: "2026-12-08", value: 150 },
+      { type: "health", id: "c", at: NOW - DAY, metric: "carbs", day: "2026-12-08", value: 250 },
+      { type: "health", id: "f", at: NOW - DAY, metric: "fat", day: "2026-12-08", value: 70 },
+    ];
+    const profile = { ...defaultProfile(NOW), birthYear: 1990, bodyweight: 80 };
+    const share = foodShare(events, profile, NOW);
+    const targets = foodTargets(events, derive(events, NOW).sessions, profile, NOW);
+    expect(share.days).toEqual([{ day: "2026-12-08", protein: 150, kcal: 2400 }]);
+    expect(share.targets.protein).toBe(targets.protein);
+    expect(share.targets.kcal).toBe(targets.kcal);
   });
 });
 

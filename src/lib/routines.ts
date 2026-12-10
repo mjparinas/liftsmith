@@ -115,10 +115,10 @@ export function partDefaults(
 /** The routine's warm-up or cool-down part, if it has one. */
 export const routinePart = (r: Pick<Routine, "parts"> | undefined, kind: RoutinePart["kind"]) => r?.parts?.find((p) => p.kind === kind);
 
-/** One exercise row: sane sets, a physio's reps and cue only on a rehab program, and a coach's rep range otherwise. */
+/** One exercise row: sane sets, a physio's reps on a rehab program, a rep range otherwise, and a short cue. */
 function tidyItem(i: RoutineItem, rehab: boolean): RoutineItem {
   const reps = rehab ? cleanReps(i.reps) : undefined;
-  const cue = rehab ? cleanCue(i.cue) : undefined;
+  const cue = cleanCue(i.cue);
   const range = rehab ? undefined : cleanRange(i.reps, i.repsTo);
   return {
     exerciseId: i.exerciseId,
@@ -248,7 +248,7 @@ export function planFromRoutine(
           : { ...goal, weight: roundLoad(goal.weight * 0.9, ex, gym).kg, note: t("note.deloadLighter") };
     else if (phase === "peak" && !ex.cardio) goal = { ...goal, note: t("note.coachPeak") };
     const reps = routine.rehab ? cleanReps(i.reps) : undefined;
-    const cue = routine.rehab ? cleanCue(i.cue) : undefined;
+    const cue = cleanCue(i.cue);
     return {
       exerciseId: ex.id,
       sets: ex.cardio ? i.sets : phaseSets(i.sets, phase),

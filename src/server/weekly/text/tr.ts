@@ -1322,7 +1322,7 @@ export const emails: Record<string, Words> = {
       "Liftsmith Koçu, uygulamanın içinden mesaj atabileceğin bir koç. Antrenmanını bilir ve planında değişiklik yapabilir, ama yalnızca senin onayladıklarını.",
     points: [
       "Bugünkü antrenmanın neden böyle olduğunu, bir hareketin geçen ay nasıl gittiğini ya da bir seansı 30 dakikaya nasıl sığdıracağını sor. Setler arasında dinlenme ekranından sorabilirsin.",
-      "Haftanı planlayabilir, bir rutin kaydedebilir, sakatlık kaydedebilir, deload başlatabilir ya da antrenmanını başlatabilir. Her değişiklik önce onaylaman için bir kart olarak görünür.",
+      "Haftanı planlayabilir, bir rutin veya kütüphane rutini kaydedebilir, sakatlık kaydedebilir, salonu değiştirebilir, bir rutini düzenleyebilir, deload başlatabilir ya da antrenmanını başlatabilir. Her değişiklik önce onaylaman için bir kart olarak görünür.",
       "Kilo kaydetmesini ya da hedefini, deneyimini, boyunu, yaşını, cinsiyetini veya birimlerini güncellemesini iste — diğer her şeydeki gibi aynı onay kartı çıkar.",
       "Sen, antrenmanın, toparlanman ve beslenme tavsiyeleriyle sınırlı kalır. Geri kalan her şeye kibarca hayır der.",
       "Pro ayda 20 mesaj içerir, ilk tamamladığın antrenman da denemen için 5 ücretsiz mesajın kilidini açar.",

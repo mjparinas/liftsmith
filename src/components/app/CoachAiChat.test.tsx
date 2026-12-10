@@ -173,4 +173,22 @@ describe("Liftsmith coach's chat", () => {
     expect(screen.getByRole("button", { name: "I only have 30 minutes today" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Plan my week" })).toBeNull();
   });
+
+  it("links to confirm and share settings, and offers copy and voice", () => {
+    render(<CoachAiChat mode="dock" />);
+    show([{ id: "c1", role: "assistant", text: "Keep the planned squat day.", at: 1 }]);
+    expect(screen.getByRole("button", { name: "Confirm and share settings" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Copy" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Ask by voice" })).toBeTruthy();
+  });
+
+  it("copies a reply", async () => {
+    const writeText = vi.fn(async () => undefined);
+    Object.assign(navigator, { clipboard: { writeText } });
+    render(<CoachAiChat mode="dock" />);
+    show([{ id: "c1", role: "assistant", text: "Keep the planned squat day.", at: 1 }]);
+    await userEvent.click(screen.getByRole("button", { name: "Copy" }));
+    expect(writeText).toHaveBeenCalledWith("Keep the planned squat day.");
+    expect(screen.getByRole("button", { name: "Copied" })).toBeTruthy();
+  });
 });

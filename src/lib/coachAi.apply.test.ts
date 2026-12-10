@@ -12,8 +12,15 @@ const nav = () => {};
 beforeEach(async () => {
   localStorage.clear();
   await useApp.getState().reset();
-  useApp.getState().addGym("commercial");
-  useApp.getState().setProfile({ onboarded: true, unit: "lb", bodyweight: toKg(145, "lb"), goal: "muscle", experience: "new" });
+  const gymId = useApp.getState().addGym("commercial");
+  useApp.getState().setProfile({
+    onboarded: true,
+    unit: "lb",
+    bodyweight: toKg(145, "lb"),
+    goal: "muscle",
+    experience: "new",
+    activeGymId: gymId,
+  });
 });
 
 describe("coach applyAction characteristics", () => {
@@ -112,10 +119,120 @@ describe("coach applyAction mid-workout", () => {
     ).toEqual(["bench-press", "lat-pulldown", "seated-cable-row"]);
   });
 
+  it("rates how a lift felt only between sets", () => {
+    expect(applyAction({ tool: "rate_exercise", args: { rating: 1 } }, nav)).toEqual({ ok: false, why: "busy" });
+    const a = useApp.getState().active!;
+    useApp.setState({ active: { ...a, restUntil: Date.now() + 60_000 } });
+    expect(applyAction({ tool: "rate_exercise", args: { rating: -1 } }, nav).ok).toBe(true);
+    expect(useApp.getState().events.some((e) => e.type === "feedback" && e.rating === -1)).toBe(true);
+  });
+
+  it("rates reps left and adds a note only between sets", () => {
+    expect(applyAction({ tool: "rate_reps_left", args: { rir: 2 } }, nav)).toEqual({ ok: false, why: "busy" });
+    expect(applyAction({ tool: "add_exercise_note", args: { text: "Seat 4" } }, nav)).toEqual({ ok: false, why: "busy" });
+    useApp.getState().logSet();
+    const a = useApp.getState().active!;
+    useApp.setState({ active: { ...a, restUntil: Date.now() + 60_000 } });
+    expect(applyAction({ tool: "rate_reps_left", args: { rir: 2 } }, nav).ok).toBe(true);
+    expect(useApp.getState().events.some((e) => e.type === "effort" && e.rir === 2)).toBe(true);
+    expect(applyAction({ tool: "add_exercise_note", args: { text: "Seat 4" } }, nav).ok).toBe(true);
+    expect(useApp.getState().events.some((e) => e.type === "note" && e.text === "Seat 4")).toBe(true);
+  });
+
   it("runs Machine taken when Pro is on", () => {
     const before = useApp.getState().active!.plan.items[0]!.exerciseId;
     const r = applyAction({ tool: "taken_swap", args: {} }, nav);
     if (r.ok) expect(useApp.getState().active!.plan.items[0]!.exerciseId).not.toBe(before);
     else expect(r).toEqual({ ok: false, why: "notFound" });
+  });
+});
+
+describe("coach applyAction plan changes", () => {
+  it("switches gyms by name, and refuses while a workout is running", async () => {
+    const home = useApp.getState().addGym("home");
+    const commercial = useApp.getState().gyms.find((g) => g.id !== home)!.id;
+    useApp.getState().setProfile({ activeGymId: commercial });
+    const r = applyAction({ tool: "set_gym", args: { name: "Home gym" } }, nav);
+    expect(r.ok).toBe(true);
+    expect(useApp.getState().profile.activeGymId).toBe(home);
+    useApp.getState().replan();
+    useApp.getState().start();
+    expect(applyAction({ tool: "set_gym", args: { name: "Commercial gym" } }, nav)).toEqual({ ok: false, why: "busy" });
+  });
+
+  it("stars an exercise and saves today's plan as a routine", () => {
+    expect(applyAction({ tool: "star_exercise", args: { exercise: "bench-press" } }, nav).ok).toBe(true);
+    expect(useApp.getState().profile.training?.favourites ?? []).toContain("bench-press");
+    useApp.getState().replan();
+    expect(applyAction({ tool: "save_today_routine", args: { name: "Today" } }, nav).ok).toBe(true);
+    expect(useApp.getState().profile.routines?.some((r) => r.name === "Today")).toBe(true);
+  });
+
+  it("keeps reps, rest and a cue on a new routine", () => {
+    const r = applyAction(
+      {
+        tool: "create_routine",
+        args: { name: "Push", items: [{ exercise: "bench-press", sets: 3, reps: 8, rest: 120, cue: "Pause" }] },
+      },
+      nav,
+    );
+    expect(r.ok).toBe(true);
+    const saved = useApp.getState().profile.routines?.find((x) => x.name === "Push");
+    expect(saved?.items[0]).toMatchObject({ exerciseId: "bench-press", sets: 3, reps: 8, repsTo: 8, cue: "Pause" });
+    expect(useApp.getState().profile.training?.exercises?.["bench-press"]?.rest).toBe(120);
+  });
+
+  it("refuses a rating when no workout is running", async () => {
+    useApp.setState({ active: null });
+    expect(applyAction({ tool: "rate_reps_left", args: { rir: 2 } }, nav)).toEqual({ ok: false, why: "noWorkout" });
+    expect(applyAction({ tool: "add_exercise_note", args: { text: "Seat 4" } }, nav)).toEqual({ ok: false, why: "noWorkout" });
+  });
+
+  it("edits a saved routine", () => {
+    expect(applyAction({ tool: "create_routine", args: { name: "Push", items: [{ exercise: "bench-press", sets: 3 }] } }, nav).ok).toBe(
+      true,
+    );
+    expect(
+      applyAction(
+        {
+          tool: "edit_routine",
+          args: { name: "Push", newName: "Push day", items: [{ exercise: "bench-press", sets: 4, reps: 6, repsTo: 8 }] },
+        },
+        nav,
+      ).ok,
+    ).toBe(true);
+    const saved = useApp.getState().profile.routines?.find((x) => x.name === "Push day");
+    expect(saved?.items[0]).toMatchObject({ exerciseId: "bench-press", sets: 4, reps: 6, repsTo: 8 });
+  });
+
+  it("locks the next session, starts Just 1 lift, and marks a lift unavailable here", () => {
+    useApp.getState().replan();
+    expect(applyAction({ tool: "lock_next_session", args: {} }, nav).ok).toBe(true);
+    expect(useApp.getState().profile.nextCommit?.at).toBeGreaterThan(Date.now());
+    expect(applyAction({ tool: "lock_next_session", args: { clear: true } }, nav).ok).toBe(true);
+    expect(useApp.getState().profile.nextCommit).toBeUndefined();
+
+    useApp.getState().start();
+    expect(applyAction({ tool: "mark_unavailable", args: { exercise: "lat-pulldown" } }, nav).ok).toBe(true);
+    expect(useApp.getState().events.some((e) => e.type === "swap" && e.avoid && e.from === "lat-pulldown")).toBe(true);
+    useApp.getState().discard();
+
+    useApp.getState().replan();
+    expect(applyAction({ tool: "start_one_lift", args: {} }, nav).ok).toBe(true);
+    expect(useApp.getState().active?.plan.items).toHaveLength(1);
+    expect(applyAction({ tool: "start_one_lift", args: {} }, nav)).toEqual({ ok: false, why: "busy" });
+  });
+
+  it("rates pain and sets an injury rule, and waits before a graded return", () => {
+    useApp.getState().logInjury("knee");
+    expect(applyAction({ tool: "rate_pain", args: { part: "knee", score: 4 } }, nav).ok).toBe(true);
+    expect(useApp.getState().events.some((e) => e.type === "pain" && e.score === 4)).toBe(true);
+    expect(applyAction({ tool: "set_injury_rule", args: { part: "knee", action: "skip" } }, nav).ok).toBe(true);
+    expect(useApp.getState().events.some((e) => e.type === "injuryRule" && e.action === "skip")).toBe(true);
+    expect(applyAction({ tool: "start_return", args: { part: "knee" } }, nav)).toEqual({ ok: false, why: "notFound" });
+  });
+
+  it("refuses a plateau fix when that note is not showing", () => {
+    expect(applyAction({ tool: "fix_plateau", args: { exercise: "bench-press" } }, nav)).toEqual({ ok: false, why: "notFound" });
   });
 });

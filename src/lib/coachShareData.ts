@@ -1,9 +1,13 @@
 // Compact recovery, body and injury summaries for Liftsmith coach (same shapes as MCP get_recovery /
 // get_body_composition / get_injuries). Built only when the lifter turned that share switch on; pure over
 // events so the phone and the server stay in step (docs/decisions/liftsmith-coach.md).
+import { derive } from "./derive";
+import { foodTargets } from "./foodTargets";
 import { activeInjuries, injuries, PART_LABEL } from "./injury";
 import { fromCm, lengthUnit } from "./measure";
-import type { AppEvent, Unit } from "./types";
+import { foodDays } from "./nutrition";
+import { recentOutside } from "./outside";
+import type { AppEvent, Profile, Unit } from "./types";
 import { weightIn } from "./unitMath";
 
 const DAY_MS = 86_400_000;
@@ -38,9 +42,23 @@ export interface CoachCheckIn {
   unwell?: boolean;
 }
 
+export interface CoachOutsideShare {
+  day: string;
+  kind: string;
+  minutes: number;
+  distanceKm?: number;
+}
+
 export interface CoachRecoveryShare {
   days: CoachRecoveryDay[];
   checkIns: CoachCheckIn[];
+  /** Workouts from other apps, so a long ride yesterday can explain today's plan. */
+  outside?: CoachOutsideShare[];
+}
+
+export interface CoachFoodShare {
+  days: { day: string; protein?: number; kcal?: number }[];
+  targets: { protein: number; kcal?: number };
 }
 
 export interface CoachBodyShare {
@@ -115,7 +133,33 @@ export function recoveryShare(
 
   checkIns.sort((a, b) => b.at - a.at);
 
-  return { days: outDays, checkIns: checkIns.slice(0, 20) };
+  const dayOf = opts.dayOf ?? ((at: number) => new Date(at).toISOString().slice(0, 10));
+  const outside = recentOutside(events, now, 7)
+    .slice(0, 12)
+    .map((e) => ({
+      day: dayOf(e.at),
+      kind: e.kind,
+      minutes: Math.max(1, Math.round(e.seconds / 60)),
+      ...(e.distanceM ? { distanceKm: round1(e.distanceM / 1000) } : {}),
+    }));
+
+  return { days: outDays, checkIns: checkIns.slice(0, 20), ...(outside.length ? { outside } : {}) };
+}
+
+/** Daily protein and calorie totals plus the same targets coach's notes use. */
+export function foodShare(events: readonly AppEvent[], profile: Profile, now: number): CoachFoodShare {
+  const days = foodDays(events, now, 14)
+    .slice(-7)
+    .map((d) => ({
+      day: d.day,
+      ...(d.protein !== undefined ? { protein: Math.round(d.protein) } : {}),
+      ...(d.kcal !== undefined ? { kcal: Math.round(d.kcal) } : {}),
+    }));
+  const targets = foodTargets(events, derive(events, now).sessions, profile, now);
+  return {
+    days,
+    targets: { protein: targets.protein, ...(targets.kcal ? { kcal: targets.kcal } : {}) },
+  };
 }
 
 /** Body fat, tape measurements and weigh-ins with fat when the body share is on. */

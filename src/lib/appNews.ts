@@ -53,8 +53,10 @@ export const RELEASES: readonly AppRelease[] = [
   {
     version: "0.76.0",
     day: "2026-12-26",
-    headline: "Liftsmith Coach can look up a lift, change a workout, and answer between sets",
+    headline: "Liftsmith Coach can change more of the plan, and the chat is easier to use",
     changes: [
+      { id: "coachMore", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
+      { id: "coachChat", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
       { id: "coachHistory", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
       { id: "coachWorkout", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
       { id: "coachRestAsk", kind: "new", icon: "sparkle", gate: "adult", route: "today" },
