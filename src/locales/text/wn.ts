@@ -7,6 +7,9 @@ export const en = {
   "wn.c.coachStats.title": "Coach updates your stats",
   "wn.c.coachStats.body":
     "Ask Liftsmith Coach to log a weigh-in or change your goal, experience, height, age, sex or units. It still shows a confirm card first — never pregnancy, cycle, name or privacy switches.",
+  "wn.c.coachRecovery.title": "Coach sees sleep, HRV and injuries you share",
+  "wn.c.coachRecovery.body":
+    "With those switches on in Liftsmith coach settings, the coach can answer from your Oura or health readings, body numbers and logged injuries with pain — not only that a connection is linked.",
   "wn.c.dbGoodMorning.title": "Dumbbell good mornings look right",
   "wn.c.dbGoodMorning.body":
     "The how-to holds one dumbbell at the chest, and the weight is for that one bell — not a pair hanging by the knees.",
@@ -531,6 +534,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.coachStats.title": "El coach actualiza tus datos",
   "wn.c.coachStats.body":
     "Pide a Coach Liftsmith que anote un peso o cambie tu objetivo, experiencia, altura, edad, sexo o unidades. Sigue mostrando una tarjeta de confirmación primero: nunca embarazo, ciclo, nombre ni ajustes de privacidad.",
+  "wn.c.coachRecovery.title": "El coach ve sueño, VFC y lesiones que compartes",
+  "wn.c.coachRecovery.body":
+    "Con esos interruptores en Ajustes del coach Liftsmith, el coach responde con tus lecturas de Oura o salud, números corporales y lesiones con dolor — no solo que hay una conexión.",
   "wn.c.dbGoodMorning.title": "Los buenos días con mancuerna se ven bien",
   "wn.c.dbGoodMorning.body":
     "La demo sujeta una mancuerna al pecho, y el peso es de esa sola mancuerna — no un par colgando junto a las rodillas.",
@@ -1066,6 +1072,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.coachStats.title": "Le coach met à jour vos stats",
   "wn.c.coachStats.body":
     "Demandez à Coach Liftsmith de noter un poids ou de changer votre objectif, expérience, taille, âge, sexe ou unités. Il montre toujours une carte de confirmation d’abord — jamais grossesse, cycle, nom ou réglages de confidentialité.",
+  "wn.c.coachRecovery.title": "Le coach voit sommeil, VFC et blessures que tu partages",
+  "wn.c.coachRecovery.body":
+    "Avec ces interrupteurs dans les réglages du coach Liftsmith, le coach répond avec tes lectures Oura ou santé, chiffres corporels et blessures avec douleur — pas seulement qu’un lien est connecté.",
   "wn.c.dbGoodMorning.title": "Le good morning à l’haltère a l’air juste",
   "wn.c.dbGoodMorning.body":
     "La démo tient un haltère contre la poitrine, et le poids est pour cet haltère seul — pas une paire qui pend près des genoux.",
@@ -1605,6 +1614,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.coachStats.title": "Coach aktualisiert deine Werte",
   "wn.c.coachStats.body":
     "Lass den Liftsmith-Coach ein Gewicht eintragen oder Ziel, Erfahrung, Größe, Alter, Geschlecht oder Einheiten ändern. Er zeigt weiter zuerst eine Bestätigungskarte — nie Schwangerschaft, Zyklus, Name oder Datenschutz-Schalter.",
+  "wn.c.coachRecovery.title": "Coach sieht Schlaf, HRV und Verletzungen, die du teilst",
+  "wn.c.coachRecovery.body":
+    "Mit diesen Schaltern in den Liftsmith-Coach-Einstellungen antwortet der Coach mit Oura- oder Gesundheitswerten, Körperzahlen und Verletzungen mit Schmerz — nicht nur, dass eine Verbindung da ist.",
   "wn.c.dbGoodMorning.title": "Kurzhantel-Good-Mornings sehen richtig aus",
   "wn.c.dbGoodMorning.body":
     "Die Anleitung hält eine Kurzhantel vor der Brust, und das Gewicht gilt für diese eine Hantel — nicht für ein Paar, das an den Knien hängt.",
@@ -2138,6 +2150,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.coachStats.title": "Il coach aggiorna le tue misure",
   "wn.c.coachStats.body":
     "Chiedi a Coach Liftsmith di registrare un peso o di cambiare obiettivo, esperienza, altezza, età, sesso o unità. Mostra ancora prima una scheda di conferma — mai gravidanza, ciclo, nome o interruttori sulla privacy.",
+  "wn.c.coachRecovery.title": "Il coach vede sonno, HRV e infortuni che condividi",
+  "wn.c.coachRecovery.body":
+    "Con quegli interruttori nelle impostazioni del coach Liftsmith, il coach risponde con letture Oura o salute, numeri del corpo e infortuni con dolore — non solo che c’è un collegamento.",
   "wn.c.dbGoodMorning.title": "Il good morning con manubrio sembra giusto",
   "wn.c.dbGoodMorning.body":
     "La guida tiene un manubrio al petto, e il peso è di quel solo manubrio — non una coppia che pende alle ginocchia.",
@@ -2671,6 +2686,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.coachStats.title": "コーチが体のデータを更新",
   "wn.c.coachStats.body":
     "Liftsmithコーチに体重の記録や、目標・経験・身長・年齢・性別・単位の変更を頼めます。これまでどおり先に確認カードが出ます。妊娠、生理、名前、プライバシー設定は扱いません。",
+  "wn.c.coachRecovery.title": "共有した睡眠・HRV・ケガをコーチが見ます",
+  "wn.c.coachRecovery.body":
+    "Liftsmithコーチ設定でそれらのスイッチをオンにすると、コーチはOuraやヘルスケアの数値、体の数値、痛み付きのケガで答えます。接続済みとだけは言いません。",
   "wn.c.dbGoodMorning.title": "ダンベル・グッドモーニングが正しく見える",
   "wn.c.dbGoodMorning.body": "やり方ではダンベル1つを胸の前で持ち、重さはその1つ分です。膝のそばにぶら下がる左右1本ずつではありません。",
   "wn.c.retentionEmail.title": "より分かりやすいリマインダーメール",
@@ -3184,6 +3202,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.coachStats.title": "O coach atualiza seus dados",
   "wn.c.coachStats.body":
     "Peça ao Coach Liftsmith para registrar um peso ou mudar meta, experiência, altura, idade, sexo ou unidades. Ele ainda mostra um cartão de confirmação antes — nunca gravidez, ciclo, nome ou interruptores de privacidade.",
+  "wn.c.coachRecovery.title": "O coach vê sono, VFC e lesões que partilhas",
+  "wn.c.coachRecovery.body":
+    "Com esses interruptores nas definições do coach Liftsmith, o coach responde com leituras da Oura ou da saúde, números do corpo e lesões com dor — não só que há uma ligação.",
   "wn.c.dbGoodMorning.title": "O good morning com halter parece certo",
   "wn.c.dbGoodMorning.body":
     "A demonstração segura um halter no peito, e o peso é desse único halter — não um par a pendurar junto dos joelhos.",
@@ -3710,6 +3731,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.coachStats.title": "코치가 내 수치를 업데이트해요",
   "wn.c.coachStats.body":
     "Liftsmith 코치에게 체중 기록이나 목표, 경험, 키, 나이, 성별, 단위 변경을 요청하세요. 여전히 먼저 확인 카드가 나와요. 임신, 생리, 이름, 개인정보 설정은 다루지 않아요.",
+  "wn.c.coachRecovery.title": "공유한 수면·HRV·부상을 코치가 봅니다",
+  "wn.c.coachRecovery.body":
+    "Liftsmith 코치 설정에서 그 스위치들을 켜 두면 코치가 Oura나 건강 수치, 몸 수치, 통증이 있는 부상으로 답합니다. 연결만 됐다고 말하지 않아요.",
   "wn.c.dbGoodMorning.title": "덤벨 굿모닝이 맞게 보여요",
   "wn.c.dbGoodMorning.body": "가이드는 덤벨 하나를 가슴에 들고, 무게는 그 하나 기준이에요. 무릎 옆에 양손에 하나씩 늘어뜨린 게 아닙니다.",
   "wn.c.retentionEmail.title": "더 명확한 알림 이메일",
@@ -4209,6 +4233,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.coachStats.title": "Coach aktualizuje twoje dane",
   "wn.c.coachStats.body":
     "Poproś Coacha Liftsmith o zapisanie wagi albo o zmianę celu, doświadczenia, wzrostu, wieku, płci lub jednostek. Nadal najpierw pokazuje kartę potwierdzenia — nigdy ciąży, cyklu, imienia ani przełączników prywatności.",
+  "wn.c.coachRecovery.title": "Coach widzi sen, HRV i kontuzje, które udostępniasz",
+  "wn.c.coachRecovery.body":
+    "Gdy te przełączniki są włączone w ustawieniach coacha Liftsmith, coach odpowiada na podstawie odczytów Oura lub zdrowia, liczb ciała i kontuzji z bólem — nie tylko, że jest połączenie.",
   "wn.c.dbGoodMorning.title": "Good morning z hantlem wygląda dobrze",
   "wn.c.dbGoodMorning.body":
     "Instrukcja trzyma jeden hantel przy klatce, a ciężar dotyczy tego jednego hantla — nie pary zwisającej przy kolanach.",
@@ -4734,6 +4761,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.coachStats.title": "Koç istatistiklerini günceller",
   "wn.c.coachStats.body":
     "Liftsmith Koçu’ndan kilo kaydetmesini ya da hedefini, deneyimini, boyunu, yaşını, cinsiyetini veya birimlerini değiştirmesini iste. Hâlâ önce onay kartı gösterir — asla gebelik, döngü, ad veya gizlilik anahtarları değil.",
+  "wn.c.coachRecovery.title": "Koç paylaştığın uyku, HRV ve sakatlıkları görür",
+  "wn.c.coachRecovery.body":
+    "Liftsmith koç ayarlarında bu anahtarlar açıkken koç Oura veya sağlık okumaların, vücut sayıların ve ağrılı sakatlıklarınla yanıt verir — yalnızca bağlantı var demez.",
   "wn.c.dbGoodMorning.title": "Dambıllı good morning doğru görünüyor",
   "wn.c.dbGoodMorning.body":
     "Nasıl yapılır bir dambılı göğüste tutuyor ve ağırlık o tek dambıl için — dizlerin yanında asılı bir çift değil.",

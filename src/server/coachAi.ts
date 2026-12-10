@@ -4,7 +4,8 @@
 // the free taste) and the day's hard caps (15 turns, $3) are reserved in one statement each, so parallel turns can't
 // slip past them. Then one request to Haiku with the coach's fixed instructions and tool schemas (cached), the
 // lifter's derived summary (the same one a connected assistant reads, assistantSnapshot.ts, with the scopes the lifter
-// turned on) and what the phone sent about right now (today's plan, the workout, routines). The answer is words plus
+// turned on — including sleep/HRV when recovery is on, and body fat when body is on) and what the phone sent about
+// right now (today's plan, the workout, routines, and the same opt-in readings from the device). The answer is words plus
 // proposed actions over an NDJSON stream (`delta` then `done`); nothing here writes the lifter's data. The phone
 // applies an action after the lifter's confirm setting, with the store methods the screens use.
 //
@@ -32,6 +33,7 @@ import {
   type CreditState,
   type ProposedAction,
 } from "@/lib/coachAiRules";
+import { bodyShare, injuriesShare, recoveryShare } from "@/lib/coachShareData";
 import { allowed, FLAGS } from "@/lib/flags";
 import { LANGS } from "@/lib/i18n";
 import { OFFICIAL_PLANS } from "@/lib/officialPlans";
@@ -41,11 +43,13 @@ import { BODY_PARTS, MUSCLES } from "@/lib/types";
 import { accessFor } from "./access";
 import { AI_MODEL, aiConfigured, aiDay, costMicros } from "./ai";
 import type { Scope } from "./assistantAuth";
-import { findExercise } from "./assistantData";
+import { dayIn, eventsBetween, findExercise, lifterOf } from "./assistantData";
 import { snapshotFor, type Snapshot } from "./assistantSnapshot";
 import { hasCoachAiPass } from "./coachAiPass";
 import { batch, query, rateLimit, run } from "./db";
 import { isMinor } from "./teams";
+
+const DAY_MS = 86_400_000;
 
 /** v1 is Haiku only (Melvin, 2026-12-08). */
 export const COACH_MODEL = AI_MODEL.fast;
@@ -418,8 +422,10 @@ Voice. Sound like a sharp, calm gym coach who already knows their log — direct
 fits, never cheerleading, never corporate, never a helpdesk. Lead with the action (or the clear answer), then the why,
 in a sentence or two. Prefer "you" and concrete next steps over abstractions. No persona name (never call yourself Mal
 or any other name), no emojis, no markdown headings, no filler openers ("Great question", "Certainly", "As an AI").
-Use the numbers in <context>, never invent numbers. The app's engine plans the workouts; explain its plan and suggest
-changes through the tools, don't write long programs in text.
+Use the numbers in <context> and <app_state>, never invent numbers. When the lifter shares recovery, body or injuries,
+those sections hold sleep/HRV, body fat/measurements or logged pain — if a section is missing, that switch is off.
+The app's engine plans the workouts; explain its plan and suggest changes through the tools, don't write long programs
+in text.
 
 Stay on topic. If the lifter asks about anything else (coding, homework, news, politics, other apps, writing, general
 trivia, role-play), say in one short sentence that you only help with their training, health and exercise, and offer
@@ -594,8 +600,37 @@ export const COACH_TOOL_SCHEMAS: ToolSchema[] = [
 export const SCHEMA_ORDER: CoachTool[] = COACH_TOOL_SCHEMAS.map((s) => s.name as CoachTool);
 if (SCHEMA_ORDER.length !== COACH_TOOLS.length) throw new Error("Liftsmith Coach: a tool has no schema");
 
+/** Opt-in recovery / body / injury numbers from synced events (same allow-list as MCP). Empty when those scopes are off. */
+export async function shareContext(
+  accountId: string,
+  scopes: readonly Scope[],
+  now: number,
+): Promise<{
+  recovery?: ReturnType<typeof recoveryShare>;
+  body?: ReturnType<typeof bodyShare>;
+  injuries?: ReturnType<typeof injuriesShare>;
+}> {
+  const wantRecovery = scopes.includes("recovery");
+  const wantBody = scopes.includes("body");
+  const wantInjuries = scopes.includes("injuries");
+  if (!wantRecovery && !wantBody && !wantInjuries) return {};
+  // Injuries need a long window (start dates and history); body 90 days; recovery 14.
+  const days = wantInjuries ? 730 : wantBody ? 90 : 14;
+  const [events, l] = await Promise.all([eventsBetween(accountId, scopes, now - days * DAY_MS, now + DAY_MS), lifterOf(accountId, now)]);
+  const dayOf = (at: number) => dayIn(at, l.tz);
+  return {
+    ...(wantRecovery ? { recovery: recoveryShare(events, { now, days: 14, dayOf }) } : {}),
+    ...(wantBody ? { body: bodyShare(events, { unit: l.unit, now, days: 90, dayOf }) } : {}),
+    ...(wantInjuries ? { injuries: injuriesShare(events, { now, dayOf }) } : {}),
+  };
+}
+
 /** The per-turn context: the lifter's summary under their scopes, and what the phone sent. */
-export function contextBlock(snap: Snapshot, r: Pick<CoachRequest, "lang" | "confirm" | "scopes" | "state">): string {
+export function contextBlock(
+  snap: Snapshot,
+  r: Pick<CoachRequest, "lang" | "confirm" | "scopes" | "state">,
+  share: Awaited<ReturnType<typeof shareContext>> = {},
+): string {
   const summary = {
     overview: snap.overview,
     thisWeek: (snap.weekly as { thisWeek?: unknown }).thisWeek,
@@ -613,6 +648,10 @@ export function contextBlock(snap: Snapshot, r: Pick<CoachRequest, "lang" | "con
       sets: w.sets,
       exercises: w.exercises.slice(0, 8).map((id) => snap.names[id] ?? id),
     })),
+    // Sleep, HRV, body fat and injuries only when the lifter turned those switches on (coachShare).
+    ...(share.recovery ? { recovery: share.recovery } : {}),
+    ...(share.body ? { body: share.body } : {}),
+    ...(share.injuries ? { injuries: share.injuries } : {}),
   };
   return [
     `<context>`,
@@ -704,6 +743,7 @@ export type CoachStreamEvent =
 interface OpenTurn {
   now: number;
   snap: Snapshot;
+  share: Awaited<ReturnType<typeof shareContext>>;
   workouts: number;
   status: Awaited<ReturnType<typeof coachStatus>>;
   credits: CreditState & { source: CreditSource };
@@ -716,6 +756,7 @@ async function openTurn(accountId: string, r: CoachRequest, now: number): Promis
   if (!(await rateLimit(`coachai:${accountId}`, 8, 60_000, now).catch(() => true))) throw new CoachError("rate", 429);
 
   const snap = await snapshotFor(accountId, r.scopes, now);
+  const share = await shareContext(accountId, r.scopes, now);
   const workouts = Number((snap.overview.totals as { workouts?: number } | undefined)?.workouts ?? 0);
   const status = await coachStatus(accountId, workouts, now);
   const { credits } = status;
@@ -725,7 +766,7 @@ async function openTurn(accountId: string, r: CoachRequest, now: number): Promis
     const fresh = (await coachStatus(accountId, workouts, now)).credits;
     throw new CoachError("credits", 402, fresh);
   }
-  return { now, snap, workouts, status, credits: credits as CreditState & { source: CreditSource } };
+  return { now, snap, share, workouts, status, credits: credits as CreditState & { source: CreditSource } };
 }
 
 type ModelBody = {
@@ -738,14 +779,14 @@ type ModelBody = {
   tool_choice?: { type: "auto" };
 };
 
-function modelBody(snap: Snapshot, r: CoachRequest): ModelBody {
+function modelBody(snap: Snapshot, r: CoachRequest, share: Awaited<ReturnType<typeof shareContext>> = {}): ModelBody {
   return {
     model: COACH_MODEL,
     max_tokens: 1_200,
     output_config: { effort: "low" },
     system: [
       { type: "text", text: COACH_SYSTEM, cache_control: { type: "ephemeral" } },
-      { type: "text", text: contextBlock(snap, r) },
+      { type: "text", text: contextBlock(snap, r, share) },
     ],
     ...(r.confirm === "deny" ? {} : { tools: COACH_TOOL_SCHEMAS, tool_choice: { type: "auto" as const } }),
     messages: coachMessages(r.history, r.message),
@@ -821,7 +862,7 @@ export async function coachTurn(accountId: string, r: CoachRequest, deps: TurnDe
   const anthropic = deps.client ?? new Anthropic({ maxRetries: 1, timeout: 45_000 });
   let res: Anthropic.Beta.BetaMessage;
   try {
-    res = await runModel(anthropic, modelBody(open.snap, r), deps.onText);
+    res = await runModel(anthropic, modelBody(open.snap, r, open.share), deps.onText);
   } catch (e) {
     await releaseTurn(accountId, open.credits.source, now).catch(() => undefined);
     const mapped = mapModelError(e);
@@ -844,7 +885,7 @@ export async function coachTurnNdjson(accountId: string, r: CoachRequest, header
     async start(controller) {
       const send = (ev: CoachStreamEvent) => controller.enqueue(enc.encode(`${JSON.stringify(ev)}\n`));
       try {
-        const res = await runModel(anthropic, modelBody(open.snap, r), (text) => send({ type: "delta", text }));
+        const res = await runModel(anthropic, modelBody(open.snap, r, open.share), (text) => send({ type: "delta", text }));
         send({ type: "done", ...(await finishTurn(accountId, r, open, res)) });
       } catch (e) {
         await releaseTurn(accountId, open.credits.source, now).catch(() => undefined);

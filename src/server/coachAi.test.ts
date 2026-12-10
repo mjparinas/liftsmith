@@ -9,8 +9,10 @@ vi.mock("./access", async (orig) => ({
   accessFor: async (accountId: string) => ({ pro: pro.on.has(accountId), via: pro.on.has(accountId) ? "web" : null, sub: null }),
 }));
 
-const { CoachError, coachTurn, coachTurnNdjson, parseCoachRequest, proposalsFrom, usageOf } = await import("./coachAi");
+const { CoachError, coachTurn, coachTurnNdjson, contextBlock, parseCoachRequest, proposalsFrom, shareContext, usageOf } =
+  await import("./coachAi");
 const { resetDb, run } = await import("./db");
+const { snapshotFor } = await import("./assistantSnapshot");
 
 const NOW = Date.UTC(2026, 11, 8, 18);
 
@@ -217,6 +219,111 @@ describe("Liftsmith coach: the request", () => {
     expect(r.history.length).toBeLessThanOrEqual(12);
     expect(r.scopes).toEqual(expect.arrayContaining(["training", "body", "injuries"]));
     expect(r.scopes).not.toContain("recovery");
+  });
+});
+
+describe("Liftsmith coach: recovery and body in context", () => {
+  it("puts sleep and HRV in the context when recovery is shared", async () => {
+    await account("rec");
+    await run("INSERT INTO sync_events (account_id, id, at, body, session) VALUES (?, ?, ?, ?, 'device')", [
+      "rec",
+      "h1",
+      NOW,
+      JSON.stringify({ type: "health", id: "h1", at: NOW, metric: "hrv", day: "2026-12-08", value: 52 }),
+    ]);
+    await run("INSERT INTO sync_events (account_id, id, at, body, session) VALUES (?, ?, ?, ?, 'device')", [
+      "rec",
+      "h2",
+      NOW - 3_600_000,
+      JSON.stringify({ type: "health", id: "h2", at: NOW - 3_600_000, metric: "sleep", day: "2026-12-08", value: 7.5 }),
+    ]);
+    const share = await shareContext("rec", ["training", "recovery"], NOW);
+    expect(share.recovery?.days[0]).toMatchObject({ day: "2026-12-08", hrvMs: 52, sleepHours: 7.5 });
+    const snap = await snapshotFor("rec", ["training", "recovery"], NOW);
+    const block = contextBlock(snap, { lang: "en", confirm: "ask", scopes: ["training", "recovery"], state: "{}" }, share);
+    expect(block).toContain('"hrvMs":52');
+    expect(block).toContain('"sleepHours":7.5');
+  });
+
+  it("omits recovery readings when the switch is off", async () => {
+    await account("no");
+    await run("INSERT INTO sync_events (account_id, id, at, body, session) VALUES (?, ?, ?, ?, 'device')", [
+      "no",
+      "h1",
+      NOW,
+      JSON.stringify({ type: "health", id: "h1", at: NOW, metric: "hrv", day: "2026-12-08", value: 52 }),
+    ]);
+    const share = await shareContext("no", ["training"], NOW);
+    expect(share.recovery).toBeUndefined();
+    const snap = await snapshotFor("no", ["training"], NOW);
+    expect(contextBlock(snap, { lang: "en", confirm: "ask", scopes: ["training"], state: "{}" }, share)).not.toContain("hrvMs");
+  });
+
+  it("puts injuries and pain in the context when injuries are shared", async () => {
+    await account("inj");
+    await run("INSERT INTO sync_events (account_id, id, at, body, session) VALUES (?, ?, ?, ?, 'device')", [
+      "inj",
+      "i1",
+      NOW - 86_400_000,
+      JSON.stringify({ type: "injury", id: "i1", at: NOW - 86_400_000, injuryId: "sh1", part: "shoulder" }),
+    ]);
+    await run("INSERT INTO sync_events (account_id, id, at, body, session) VALUES (?, ?, ?, ?, 'device')", [
+      "inj",
+      "p1",
+      NOW,
+      JSON.stringify({ type: "pain", id: "p1", at: NOW, injuryId: "sh1", score: 3 }),
+    ]);
+    const share = await shareContext("inj", ["training", "injuries"], NOW);
+    expect(share.injuries?.injuries[0]).toMatchObject({ active: true, painLast30Days: [{ score: 3 }] });
+    const snap = await snapshotFor("inj", ["training", "injuries"], NOW);
+    const block = contextBlock(snap, { lang: "en", confirm: "ask", scopes: ["training", "injuries"], state: "{}" }, share);
+    expect(block).toContain('"score":3');
+    expect(block).toContain("painScale");
+  });
+
+  it("puts body fat and measurements in the context when body is shared", async () => {
+    await account("bod");
+    await run("INSERT INTO sync_events (account_id, id, at, body, session) VALUES (?, ?, ?, ?, 'device')", [
+      "bod",
+      "bw1",
+      NOW,
+      JSON.stringify({ type: "bodyweight", id: "bw1", at: NOW, kg: 82, bodyFat: 17.5 }),
+    ]);
+    await run("INSERT INTO sync_events (account_id, id, at, body, session) VALUES (?, ?, ?, ?, 'device')", [
+      "bod",
+      "m1",
+      NOW,
+      JSON.stringify({ type: "measure", id: "m1", at: NOW, site: "waist", cm: 86 }),
+    ]);
+    const share = await shareContext("bod", ["training", "body"], NOW);
+    expect(share.body?.bodyFat[0]).toMatchObject({ pct: 17.5 });
+    expect(share.body?.measurements[0]).toMatchObject({ site: "waist", value: 86 });
+    const snap = await snapshotFor("bod", ["training", "body"], NOW);
+    const block = contextBlock(snap, { lang: "en", confirm: "ask", scopes: ["training", "body"], state: "{}" }, share);
+    expect(block).toContain('"pct":17.5');
+    expect(block).toContain('"site":"waist"');
+  });
+
+  it("includes every opted-in share and omits the rest", async () => {
+    await account("all");
+    for (const [id, body] of [
+      ["h1", { type: "health", id: "h1", at: NOW, metric: "hrv", day: "2026-12-08", value: 40 }],
+      ["bw1", { type: "bodyweight", id: "bw1", at: NOW, kg: 80, bodyFat: 16 }],
+      ["i1", { type: "injury", id: "i1", at: NOW, injuryId: "k1", part: "knee" }],
+    ] as const) {
+      await run("INSERT INTO sync_events (account_id, id, at, body, session) VALUES (?, ?, ?, ?, 'device')", [
+        "all",
+        id,
+        NOW,
+        JSON.stringify(body),
+      ]);
+    }
+    const all = await shareContext("all", ["training", "body", "recovery", "injuries"], NOW);
+    expect(all.recovery?.days[0]).toMatchObject({ hrvMs: 40 });
+    expect(all.body?.bodyFat[0]).toMatchObject({ pct: 16 });
+    expect(all.injuries?.injuries[0]).toMatchObject({ active: true });
+    const none = await shareContext("all", ["training"], NOW);
+    expect(none).toEqual({});
   });
 });
 
