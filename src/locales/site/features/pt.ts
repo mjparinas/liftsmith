@@ -793,7 +793,7 @@ export const pt: FeaturesText = {
     },
     "liftsmith-coach": {
       name: "Coach Liftsmith",
-      body: "Um coach de IA dentro do app que conhece seu treino. Pergunte por que o treino de hoje está assim, o que fazer com um joelho dolorido ou como encaixar uma sessão curta, e ele pode planejar sua semana, registrar uma lesão, salvar uma rotina, começar seu treino ou mudar a decisão do dia. Cada mudança mostra um cartão que você confirma antes, a não ser que escolha aplicá-las na hora.",
+      body: "Um coach de IA dentro do app que conhece seu treino. Pergunte por que o treino de hoje está assim, o que fazer com um joelho dolorido ou como encaixar uma sessão curta, e ele pode planejar sua semana, registrar uma lesão, salvar uma rotina, registrar um peso, atualizar seus dados, começar seu treino ou mudar a decisão do dia. Cada mudança mostra um cartão que você confirma antes, a não ser que escolha aplicá-las na hora.",
       proPart: "Sem o Pro, você tem 5 mensagens depois do primeiro treino; o Pro tem 20 créditos por mês, e o Coach AI Pass soma mais 150.",
       note: "Precisa de uma conta e de conexão; não é para menores de 18 anos. Ele fica em treino, saúde, dicas de nutrição e exercício, e nunca mexe com pagamentos, mensagens ou seu ciclo.",
     },

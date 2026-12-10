@@ -51,6 +51,12 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.73.0",
+    day: "2026-12-26",
+    headline: "Liftsmith coach can update your stats and log a weigh-in",
+    changes: [{ id: "coachStats", kind: "better", icon: "sparkle", gate: "adult", route: "today" }],
+  },
+  {
     version: "0.72.1",
     day: "2026-12-25",
     headline: "Clearer reminder emails, and dumbbell good mornings look right",

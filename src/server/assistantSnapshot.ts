@@ -69,6 +69,7 @@ export function buildSnapshot(events: readonly AppEvent[], l: Lifter, now: numbe
     const weighIn = lastWeighInKg(events);
     const last = stats.sessions[0];
 
+    const age = profile.birthYear ? new Date(now).getFullYear() - profile.birthYear : undefined;
     const overview = {
       unit,
       weekStartsOn: l.weekStart === 0 ? "Sunday" : "Monday",
@@ -76,6 +77,9 @@ export function buildSnapshot(events: readonly AppEvent[], l: Lifter, now: numbe
       today: dayIn(now, l.tz),
       goal: profile.goal,
       experience: profile.experience,
+      ...(profile.sex ? { sex: profile.sex } : {}),
+      ...(age !== undefined ? { age } : {}),
+      ...(profile.heightCm ? { heightCm: Math.round(profile.heightCm) } : {}),
       workoutsPerWeekGoal: profile.daysPerWeek,
       usualMinutes: profile.minutes,
       streak: {

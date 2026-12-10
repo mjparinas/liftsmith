@@ -9,9 +9,21 @@
 // Actions: the coach never writes anything itself. It proposes `{ tool, args, why }`, the server keeps only the ones
 // `validateAction` accepts, and the phone checks them again and applies them with the store methods the screens use,
 // after the lifter's confirm setting (`profile.coachConfirm`). Payments, messages to people, account changes, food
-// logging and the cycle or pregnancy are not here, and never will be.
+// logging and the cycle or pregnancy are not here, and never will be. Lifter characteristics it may propose (confirm-
+// gated): body weight / optional body fat, goal, experience, sex, age, height and units — never name, email, privacy
+// switches, coachConfirm/coachShare, known maxes, tape, fitness tests, pregnancy or cycle.
 import type { LabFlag } from "./labs";
-import { BODY_PARTS, MUSCLES, type BodyPart, type CoachConfirm, type CoachShare, type Muscle } from "./types";
+import {
+  BODY_PARTS,
+  MUSCLES,
+  type BodyPart,
+  type CoachConfirm,
+  type CoachShare,
+  type Experience,
+  type Goal,
+  type Muscle,
+  type Unit,
+} from "./types";
 
 export type { CoachConfirm, CoachShare };
 
@@ -148,6 +160,11 @@ export type CoachScreen = (typeof SCREENS)[number];
 
 export const STRETCH_MODES = ["warmup", "cooldown", "rest"] as const;
 
+export const GOALS: readonly Goal[] = ["muscle", "strength", "general"];
+export const EXPERIENCES: readonly Experience[] = ["new", "intermediate", "advanced"];
+export const UNITS: readonly Unit[] = ["kg", "lb"];
+export const SEXES = ["male", "female"] as const;
+
 /** Every action the coach may propose, with its normalized arguments. */
 export type CoachAction =
   | { tool: "log_injury"; args: { part: BodyPart } }
@@ -166,6 +183,18 @@ export type CoachAction =
   | { tool: "set_minutes"; args: { minutes: number } }
   | { tool: "set_lab"; args: { lab: LabFlag; on: boolean } }
   | { tool: "update_setting"; args: { key: SettingKey; value: string | number | boolean } }
+  | { tool: "log_weigh_in"; args: { weight: number; bodyFat?: number } }
+  | {
+      tool: "update_stats";
+      args: {
+        goal?: Goal;
+        experience?: Experience;
+        sex?: (typeof SEXES)[number];
+        age?: number;
+        heightCm?: number;
+        unit?: Unit;
+      };
+    }
   | { tool: "start_workout"; args: Record<string, never> }
   | { tool: "log_set"; args: { weight?: number; reps?: number } }
   | { tool: "open_screen"; args: { screen: CoachScreen } };
@@ -198,6 +227,8 @@ export const COACH_TOOLS: readonly CoachTool[] = [
   "set_minutes",
   "set_lab",
   "update_setting",
+  "log_weigh_in",
+  "update_stats",
   "start_workout",
   "log_set",
   "open_screen",
@@ -317,6 +348,51 @@ export function validateAction(tool: unknown, raw: unknown): CoachAction | null 
       if (kind === "days") return int(v, 1, 7) !== null ? { tool: t, args: { key, value: v as number } } : null;
       const s = oneOf(kind, v);
       return s ? { tool: t, args: { key, value: s } } : null;
+    }
+    case "log_weigh_in": {
+      // Weight is in the lifter's unit (same as log_set). Bounds cover a real human weigh-in in kg or lb.
+      const weight =
+        typeof a.weight === "number" && Number.isFinite(a.weight) && a.weight >= 20 && a.weight <= 700
+          ? Math.round(a.weight * 10) / 10
+          : null;
+      if (weight === null) return null;
+      const bodyFat =
+        typeof a.bodyFat === "number" && Number.isFinite(a.bodyFat) && a.bodyFat >= 3 && a.bodyFat <= 60
+          ? Math.round(a.bodyFat * 10) / 10
+          : undefined;
+      if (a.bodyFat !== undefined && bodyFat === undefined) return null;
+      return { tool: t, args: { weight, ...(bodyFat !== undefined ? { bodyFat } : {}) } };
+    }
+    case "update_stats": {
+      const goal = a.goal !== undefined ? oneOf(GOALS, a.goal) : undefined;
+      if (a.goal !== undefined && !goal) return null;
+      const experience = a.experience !== undefined ? oneOf(EXPERIENCES, a.experience) : undefined;
+      if (a.experience !== undefined && !experience) return null;
+      const sex = a.sex !== undefined ? oneOf(SEXES, a.sex) : undefined;
+      if (a.sex !== undefined && !sex) return null;
+      const age = a.age !== undefined ? int(a.age, 13, 100) : undefined;
+      if (a.age !== undefined && age === null) return null;
+      const heightCm =
+        typeof a.heightCm === "number" && Number.isFinite(a.heightCm) && a.heightCm >= 100 && a.heightCm <= 250
+          ? Math.round(a.heightCm * 10) / 10
+          : a.heightCm !== undefined
+            ? null
+            : undefined;
+      if (heightCm === null) return null;
+      const unit = a.unit !== undefined ? oneOf(UNITS, a.unit) : undefined;
+      if (a.unit !== undefined && !unit) return null;
+      if (!goal && !experience && !sex && age === undefined && heightCm === undefined && !unit) return null;
+      return {
+        tool: t,
+        args: {
+          ...(goal ? { goal } : {}),
+          ...(experience ? { experience } : {}),
+          ...(sex ? { sex } : {}),
+          ...(age !== undefined && age !== null ? { age } : {}),
+          ...(heightCm !== undefined ? { heightCm } : {}),
+          ...(unit ? { unit } : {}),
+        },
+      };
     }
     case "log_set": {
       const weight = typeof a.weight === "number" && Number.isFinite(a.weight) && a.weight >= 0 && a.weight <= 1000 ? a.weight : undefined;
