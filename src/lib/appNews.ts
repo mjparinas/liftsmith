@@ -59,6 +59,7 @@ export const RELEASES: readonly AppRelease[] = [
       { id: "coachCreditsSoon", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
       { id: "coachStats", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
       { id: "coachRecovery", kind: "fixed", icon: "sparkle", gate: "adult", route: "settings/coach" },
+      { id: "coachFacts", kind: "fixed", icon: "sparkle", gate: "adult", route: "today" },
     ],
   },
   {
