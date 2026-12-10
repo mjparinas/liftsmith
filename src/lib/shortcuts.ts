@@ -1,5 +1,6 @@
 "use client";
 
+import { requestCoachOpen } from "./coachAi";
 import { useApp } from "./store";
 import { holdForLog } from "./timerRun";
 
@@ -15,9 +16,9 @@ import { holdForLog } from "./timerRun";
 
 /** "taken" is the watch's Machine taken (takenSwap.ts): it reaches the app through the same action event, but no link or
  *  system shortcut sends it, so it isn't in SHORTCUT_ACTIONS. */
-export type ShortcutAction = "start" | "log" | "add30" | "muscles" | "taken";
-/** "muscles" opens Body's muscle view: the Recovery widget's tap (2026-11-15). */
-export const SHORTCUT_ACTIONS: readonly ShortcutAction[] = ["start", "log", "add30", "muscles"];
+export type ShortcutAction = "start" | "log" | "add30" | "muscles" | "taken" | "coach";
+/** "muscles" opens Body's muscle view: the Recovery widget's tap (2026-11-15). "coach" opens Liftsmith Coach. */
+export const SHORTCUT_ACTIONS: readonly ShortcutAction[] = ["start", "log", "add30", "muscles", "coach"];
 
 export const isShortcut = (a: unknown): a is ShortcutAction => typeof a === "string" && (SHORTCUT_ACTIONS as readonly string[]).includes(a);
 
@@ -31,6 +32,11 @@ export function runShortcut(action: ShortcutAction, at?: number): "workout" | "t
   const s = useApp.getState();
   if (!s.ready || !s.profile.onboarded) return "today";
   if (action === "muscles") return "recovery";
+  if (action === "coach") {
+    // The chat listens for this, and a cold start keeps the request until the launcher mounts.
+    requestCoachOpen();
+    return "today";
+  }
   if (action === "start") {
     if (!s.active) s.start();
     return useApp.getState().active ? "workout" : "today";

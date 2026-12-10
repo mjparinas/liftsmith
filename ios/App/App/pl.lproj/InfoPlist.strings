@@ -6,8 +6,8 @@
 "NSHealthUpdateUsageDescription" = "Liftsmith zapisuje w aplikacji Zdrowie twoje ukończone treningi, kalorie i tętno.";
 "NSCalendarsFullAccessUsageDescription" = "Liftsmith dodaje twoje dni treningowe do kalendarza i, jeśli to włączysz, sprawdza, kiedy nie masz czasu, żeby zaproponować trening, który się zmieści. Patrzy tylko na godziny, nigdy na to, czego dotyczą twoje wydarzenia.";
 "NSCalendarsUsageDescription" = "Liftsmith dodaje twoje dni treningowe do kalendarza i, jeśli to włączysz, sprawdza, kiedy nie masz czasu, żeby zaproponować trening, który się zmieści. Patrzy tylko na godziny, nigdy na to, czego dotyczą twoje wydarzenia.";
-"NSMicrophoneUsageDescription" = "Jeśli włączysz zapisywanie serii głosem w Laboratorium, Liftsmith słucha po stuknięciu mikrofonu, a ty podajesz serię, na przykład „100 na 8”. Mowa jest rozpoznawana na tym iPhonie i nigdy nie jest nagrywana ani wysyłana.";
-"NSSpeechRecognitionUsageDescription" = "Liftsmith zamienia to, co mówisz, w zapisaną serię, na tym iPhonie. Twój głos nigdy nie jest nagrywany ani wysyłany.";
+"NSMicrophoneUsageDescription" = "Liftsmith używa mikrofonu, gdy przytrzymujesz, żeby wysłać wiadomość głosową na czacie z coachem, gdy pytasz Coacha Liftsmith głosem oraz, jeśli włączysz zapisywanie serii głosem w Laboratorium, żeby podać serię, na przykład „100 na 8”. Wiadomości głosowe trafiają tylko do tego coacha lub klienta. Pytanie głosowe i mowa z Laboratorium są rozpoznawane na tym iPhonie; dźwięk zostaje na telefonie i nigdy nie jest nagrywany ani wysyłany.";
+"NSSpeechRecognitionUsageDescription" = "Liftsmith zamienia to, co mówisz, w zapisaną serię albo w pytanie do Coacha Liftsmith, na tym iPhonie. Twój głos nigdy nie jest nagrywany ani wysyłany.";
 
 /* Home-screen quick actions (UIApplicationShortcutItems in Info.plist). */
 "Start workout" = "Rozpocznij trening";
@@ -16,3 +16,5 @@
 "Log the current set as planned" = "Zapisz bieżącą serię zgodnie z planem";
 "+30 s rest" = "+30 s przerwy";
 "Add 30 seconds to the rest timer" = "Dodaj 30 sekund do timera przerwy";
+"Liftsmith Coach" = "Coach Liftsmith";
+"Open the coach chat" = "Otwórz czat coacha";

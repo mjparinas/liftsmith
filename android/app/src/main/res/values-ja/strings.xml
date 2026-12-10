@@ -6,6 +6,8 @@
     <string name="shortcut_log_long">今のセットを予定どおり記録</string>
     <string name="shortcut_rest_short">休憩 +30 秒</string>
     <string name="shortcut_rest_long">休憩タイマーに 30 秒追加</string>
+    <string name="shortcut_coach_short">Liftsmith Coach</string>
+    <string name="shortcut_coach_long">Liftsmith Coachを開く</string>
     <string name="widget_description">今日のワークアウトとその理由、今週の目標、コーチのメモ。開始ボタン付き</string>
     <string name="channel_live">ワークアウト中</string>
     <string name="channel_live_desc">トレーニング中の休憩タイマー、次のセット、心拍数</string>

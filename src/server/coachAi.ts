@@ -43,7 +43,7 @@ import { allowed, FLAGS } from "@/lib/flags";
 import { LANGS } from "@/lib/i18n";
 import { OFFICIAL_PLANS } from "@/lib/officialPlans";
 import { PROGRAMS } from "@/lib/programs";
-import { BODY_PARTS, MUSCLES } from "@/lib/types";
+import { BODY_PARTS, MUSCLES, type AppEvent } from "@/lib/types";
 
 import { accessFor } from "./access";
 import { AI_MODEL, aiConfigured, aiDay, costMicros } from "./ai";
@@ -65,7 +65,7 @@ export const HISTORY_MAX = 12;
 export const CHAT_PAGE = 30;
 const HISTORY_CHARS = 1_500;
 /** The phone's own state for the turn, as JSON, at most this long. */
-const STATE_CHARS = 12_000;
+const STATE_CHARS = 16_000;
 /** Proposed actions kept from one answer. */
 const ACTIONS_MAX = 1;
 
@@ -429,7 +429,8 @@ fits, never cheerleading, never corporate, never a helpdesk. Lead with the actio
 in a sentence or two. Prefer "you" and concrete next steps over abstractions. No persona name (never call yourself Mal
 or any other name), no emojis, no markdown headings, no filler openers ("Great question", "Certainly", "As an AI").
 Use the numbers in <context> and <app_state>, never invent numbers. If a number is not in those blocks, say you
-don't have it. Today's exercises are only the items in app_state.today, in that order. The last workout is
+don't have it. Name the numbers an answer used, for example the last three bench sessions or this week's sets for
+a muscle. Today's exercises are only the items in app_state.today, in that order. The last workout is
 recentWorkouts[0]; never list those exercises as today's plan. Readiness is app_state.readiness.score when it is
 there. Earlier replies are not current facts: the plan changes after an applied action, and a past reply can be
 stale. Answer the current question from this turn's facts. Do not correct, apologise for, or restate an earlier
@@ -439,8 +440,14 @@ dismissed means it did not happen. Say what you are proposing; do not say it is 
 You can log body weight with log_weigh_in (the weight is in the lifter's unit). "Set my weight" is a weigh-in.
 When the lifter shares recovery, body or injuries, those sections hold sleep/HRV, body fat/measurements or logged
 pain. If recovery is not shared, sleep and HRV stay private: say they turn on in Settings › Liftsmith Coach ›
-Sleep, HRV and check-ins. Do not send them to another app for readings Liftsmith already holds. If recovery is
-shared and there is no sleep or HRV reading, say there isn't one yet.
+Sleep, HRV and check-ins. If body is not shared, body fat and measurements stay private: say they turn on in
+Settings › Liftsmith Coach › Body fat and measurements. If injuries are not shared, injuries and pain stay private:
+say they turn on in Settings › Liftsmith Coach › Injuries and pain. Never turn those switches, or the confirm
+setting, on or off yourself. Do not send them to another app for readings Liftsmith already holds. If recovery is
+shared and there is no sleep or HRV reading, say there isn't one yet. When recovery is shared, outside workouts in
+that section (a ride, run or class from another app) can explain today's plan. Daily protein and calorie totals
+are only in app_state.food when the food switch is on; they use the same targets as coach's notes. Never log food.
+If food is not shared, say daily protein and calorie totals turn on in Settings › Liftsmith Coach.
 The app's engine plans the workouts; explain its plan and suggest changes through the tools, don't write long programs
 in text.
 
@@ -470,8 +477,15 @@ clearly helps right now, at most one action at a time. You can log a weigh-in (l
 current lift, taken_swap works around busy equipment, later_exercise moves the current lift after the next one,
 short_on_time fits the rest of the session into the minutes left, add_exercise adds one at the end, and
 move_exercise reorders what is still to come. Use those only while app_state.workout is set. If they are short on
-time and no workout is running, set_minutes changes the usual length instead. Never propose payments, messages to people,
-account changes, privacy switches, pregnancy or cycle settings, name or email, sign-ins to other services, or deleting
+time and no workout is running, set_minutes changes the usual length instead. set_gym switches to one of their gyms
+by name, and not during a workout. rate_pain, set_injury_rule and start_return work an injury they already logged.
+create_routine and edit_routine may set reps, rest, supersets (group) and a short cue. save_today_routine saves
+today's plan as a routine. star_exercise stars a lift. mark_unavailable marks a lift as not available at this gym.
+save_library_routine saves a public library routine by title. Between sets only, rate_exercise, rate_reps_left and
+add_exercise_note record how it felt, reps left, or a note. lock_next_session locks in the next session.
+start_one_lift starts Just 1 lift. fix_plateau starts a three-week plateau fix only when that note is showing.
+Never propose payments, messages to people, account changes, privacy switches, the coach's own confirm or share
+switches, pregnancy or cycle settings, name or email, sign-ins to other services, or deleting
 anything except a routine they named. Connected services in <app_state> are read-only: you can say what's connected,
 and open the Connected apps screen. If <app_state> says actions are off, don't call change tools; lookups are still
 allowed. Tell them where in the app to do a change when actions are off.
@@ -517,7 +531,7 @@ export const COACH_TOOL_SCHEMAS: ToolSchema[] = [
   ),
   tool(
     "create_routine",
-    "Save a new routine (a fixed workout) the lifter can pick on Today.",
+    "Save a new routine (a fixed workout) the lifter can pick on Today. Items may include reps, rest seconds, a superset group and a short cue.",
     {
       name: { type: "string", maxLength: 60 },
       items: {
@@ -525,7 +539,15 @@ export const COACH_TOOL_SCHEMAS: ToolSchema[] = [
         maxItems: 12,
         items: {
           type: "object",
-          properties: { exercise: { type: "string" }, sets: { type: "integer", minimum: 1, maximum: 10 } },
+          properties: {
+            exercise: { type: "string" },
+            sets: { type: "integer", minimum: 1, maximum: 10 },
+            reps: { type: "integer", minimum: 1, maximum: 120 },
+            repsTo: { type: "integer", minimum: 1, maximum: 120 },
+            rest: { type: "integer", minimum: 15, maximum: 600 },
+            group: { type: "string" },
+            cue: { type: "string" },
+          },
           required: ["exercise", "sets"],
         },
       },
@@ -645,6 +667,85 @@ export const COACH_TOOL_SCHEMAS: ToolSchema[] = [
     { exercise: { type: "string" }, before: { type: "string" } },
     ["exercise"],
   ),
+  tool("set_gym", "Switch to one of the lifter's gyms, by name. Not during a workout.", { name: { type: "string" } }, ["name"]),
+  tool(
+    "rate_pain",
+    "Rate pain for an active injury, 0 none to 10 worst.",
+    { part: { type: "string", enum: [...BODY_PARTS] }, score: { type: "integer", minimum: 0, maximum: 10 } },
+    ["part", "score"],
+  ),
+  tool(
+    "set_injury_rule",
+    "Set what an active injury does to exercises: skip, light (keep it lighter), or ok (it does not hurt).",
+    {
+      part: { type: "string", enum: [...BODY_PARTS] },
+      action: { type: "string", enum: ["skip", "light", "ok"] },
+      exercise: { type: "string" },
+      pct: { type: "integer", minimum: 20, maximum: 100 },
+    },
+    ["part", "action"],
+  ),
+  tool("start_return", "Start a graded return for an active injury.", { part: { type: "string", enum: [...BODY_PARTS] } }, ["part"]),
+  tool(
+    "edit_routine",
+    "Edit one of the lifter's routines: a new name, or new items with sets, reps, rest, supersets or a cue.",
+    {
+      name: { type: "string" },
+      newName: { type: "string" },
+      items: {
+        type: "array",
+        maxItems: 12,
+        items: {
+          type: "object",
+          properties: {
+            exercise: { type: "string" },
+            sets: { type: "integer", minimum: 1, maximum: 10 },
+            reps: { type: "integer" },
+            repsTo: { type: "integer" },
+            rest: { type: "integer" },
+            group: { type: "string" },
+            cue: { type: "string" },
+          },
+          required: ["exercise", "sets"],
+        },
+      },
+    },
+    ["name"],
+  ),
+  tool("save_today_routine", "Save today's plan as a routine with this name.", { name: { type: "string" } }, ["name"]),
+  tool(
+    "star_exercise",
+    "Star an exercise so the plan picks it more often, or unstar it with on false.",
+    { exercise: { type: "string" }, on: { type: "boolean" } },
+    ["exercise"],
+  ),
+  tool("mark_unavailable", "Mark an exercise as not available at this gym for the next two weeks.", { exercise: { type: "string" } }, [
+    "exercise",
+  ]),
+  tool("save_library_routine", "Save a public library routine by its title.", { title: { type: "string" } }, ["title"]),
+  tool(
+    "rate_exercise",
+    "Between sets only: rate how the exercise felt. -1 too hard, 0 about right, 1 too easy.",
+    { rating: { type: "integer", enum: [-1, 0, 1] } },
+    ["rating"],
+  ),
+  tool(
+    "rate_reps_left",
+    "Between sets only: rate reps left on the last set, 0 to 4.",
+    { rir: { type: "integer", minimum: 0, maximum: 4 } },
+    ["rir"],
+  ),
+  tool(
+    "add_exercise_note",
+    "Between sets only: add a short note to the current exercise, or to the named one.",
+    { text: { type: "string" }, exercise: { type: "string" } },
+    ["text"],
+  ),
+  tool("lock_next_session", "Lock in the next training session, or clear that lock with clear true.", { clear: { type: "boolean" } }),
+  tool("start_one_lift", "Start Just 1 lift from today's plan.", {}),
+  tool("fix_plateau", "Start the three-week plateau fix when that note is showing. Name the exercise when more than one is stalled.", {
+    exercise: { type: "string" },
+  }),
 ];
 
 const lookupTool = (name: CoachLookup, description: string, properties: Record<string, unknown>, required: string[] = []): ToolSchema => ({
@@ -728,6 +829,25 @@ function clipJson(v: unknown): string {
   return s.length > LOOKUP_CHARS ? `${s.slice(0, LOOKUP_CHARS)}…` : s;
 }
 
+/** Outside workouts stay out of the assistant allow-list. The coach reads them only with the recovery share. */
+async function outsideForCoach(accountId: string, from: number, to: number): Promise<AppEvent[]> {
+  const rows = await query<{ body: string | null }>(
+    "SELECT body FROM sync_events WHERE account_id = ? AND at >= ? AND at < ? AND body IS NOT NULL ORDER BY at",
+    [accountId, from, to],
+  );
+  const out: AppEvent[] = [];
+  for (const row of rows) {
+    if (row.body == null) continue;
+    try {
+      const e = JSON.parse(String(row.body)) as AppEvent;
+      if (e && e.type === "outside") out.push(e);
+    } catch {
+      // Skip a body that isn't an event.
+    }
+  }
+  return out;
+}
+
 /** Opt-in recovery / body / injury numbers from synced events (same allow-list as MCP). Empty when those scopes are off. */
 export async function shareContext(
   accountId: string,
@@ -744,10 +864,16 @@ export async function shareContext(
   if (!wantRecovery && !wantBody && !wantInjuries) return {};
   // Injuries need a long window (start dates and history); body 90 days; recovery 14.
   const days = wantInjuries ? 730 : wantBody ? 90 : 14;
-  const [events, l] = await Promise.all([eventsBetween(accountId, scopes, now - days * DAY_MS, now + DAY_MS), lifterOf(accountId, now)]);
+  const from = now - days * DAY_MS;
+  const to = now + DAY_MS;
+  const [events, l, outside] = await Promise.all([
+    eventsBetween(accountId, scopes, from, to),
+    lifterOf(accountId, now),
+    wantRecovery ? outsideForCoach(accountId, now - 7 * DAY_MS, to) : Promise.resolve([]),
+  ]);
   const dayOf = (at: number) => dayIn(at, l.tz);
   return {
-    ...(wantRecovery ? { recovery: recoveryShare(events, { now, days: 14, dayOf }) } : {}),
+    ...(wantRecovery ? { recovery: recoveryShare([...events, ...outside], { now, days: 14, dayOf }) } : {}),
     ...(wantBody ? { body: bodyShare(events, { unit: l.unit, now, days: 90, dayOf }) } : {}),
     ...(wantInjuries ? { injuries: injuriesShare(events, { now, dayOf }) } : {}),
   };
@@ -859,8 +985,13 @@ export function contextBlock(
     r.scopes.includes("recovery")
       ? "Recovery is shared: use sleep and HRV from the recovery section when they are there."
       : "Recovery is not shared. Sleep and HRV stay private until Settings › Liftsmith Coach › Sleep, HRV and check-ins is on.",
-    r.scopes.includes("body") ? "Body composition is shared." : "Body composition is not shared.",
-    r.scopes.includes("injuries") ? "Injuries are shared." : "Injuries are not shared.",
+    r.scopes.includes("body")
+      ? "Body composition is shared."
+      : "Body composition is not shared. Say so when the question needs it, and point at Settings › Liftsmith Coach › Body fat and measurements. Do not change that switch.",
+    r.scopes.includes("injuries")
+      ? "Injuries are shared."
+      : "Injuries are not shared. Say so when the question needs it, and point at Settings › Liftsmith Coach › Injuries and pain. Do not change that switch.",
+    "Daily protein and calorie totals are shared only when app_state.food is present. If they are not, say so when the question needs them and point at the food switch in Settings › Liftsmith Coach. Do not change that switch.",
   ];
   return [
     `<context>`,
@@ -910,10 +1041,38 @@ export function proposalsFrom(
       // Names to ids: the lifter's own logged exercises first, then the library. Unknown ones are left out.
       const items = action.args.items.flatMap((i) => {
         const id = findExercise(i.exercise, names);
-        return id ? [{ exercise: id, sets: i.sets }] : [];
+        return id ? [{ ...i, exercise: id }] : [];
       });
       if (!items.length) continue;
       action.args = { ...action.args, items };
+    }
+    if (action.tool === "edit_routine" && action.args.items) {
+      const items = action.args.items.flatMap((i) => {
+        const id = findExercise(i.exercise, names);
+        return id ? [{ ...i, exercise: id }] : [];
+      });
+      if (!items.length) continue;
+      action.args = { ...action.args, items };
+    }
+    if (action.tool === "star_exercise" || action.tool === "mark_unavailable") {
+      const id = findExercise(action.args.exercise, names);
+      if (!id) continue;
+      action.args = { ...action.args, exercise: id };
+    }
+    if (action.tool === "set_injury_rule" && action.args.exercise) {
+      const id = findExercise(action.args.exercise, names);
+      if (!id) continue;
+      action.args = { ...action.args, exercise: id };
+    }
+    if (action.tool === "add_exercise_note" && action.args.exercise) {
+      const id = findExercise(action.args.exercise, names);
+      if (!id) continue;
+      action.args = { ...action.args, exercise: id };
+    }
+    if (action.tool === "fix_plateau" && action.args.exercise) {
+      const id = findExercise(action.args.exercise, names);
+      if (!id) continue;
+      action.args = { ...action.args, exercise: id };
     }
     if (action.tool === "swap_exercise") {
       const id = findExercise(action.args.to, names);

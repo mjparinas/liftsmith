@@ -11,6 +11,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { useAccount } from "@/lib/auth";
 import { unreadTotal, useLive, useLivePoll, useUnreadTitle } from "@/lib/chatLive";
+import { coachOpenWaiting, loadChat, takeCoachOpen, useCoachChat } from "@/lib/coachAi";
 import { t } from "@/lib/i18n";
 import { haptic, sound } from "@/lib/juice";
 import { useDesktop } from "@/lib/layout";
@@ -24,6 +25,7 @@ import { ChatThread } from "./CoachChat";
 import { Icon } from "./icons";
 import { Mascot } from "./Mascot";
 import { TeamChat } from "./TeamChat";
+import { CountDot } from "./ui";
 
 /** Open windows at once; a third replaces the one opened longest ago. */
 export const DOCK_WINDOWS = 2;
@@ -146,7 +148,11 @@ export function ChatDock({ hidden }: { hidden: boolean }) {
     };
     window.addEventListener(OPEN_EVENT, onOpen);
     // Settings › Liftsmith coach's Open button.
-    const onCoach = () => save({ ...savedRef.current, wins: openWin(savedRef.current.wins, COACH_WIN) });
+    const onCoach = () => {
+      takeCoachOpen();
+      save({ ...savedRef.current, wins: openWin(savedRef.current.wins, COACH_WIN) });
+    };
+    if (coachOpenWaiting()) onCoach();
     window.addEventListener(OPEN_COACH, onCoach);
     return () => {
       window.removeEventListener(OPEN_EVENT, onOpen);
@@ -175,6 +181,10 @@ export function ChatDock({ hidden }: { hidden: boolean }) {
   const wins = saved.wins.filter((w) => (w.id === COACH_WIN ? coachOn : teamOf(w.id) ? !!w.title : byId.has(w.id)));
   const list = !!live && live.people.length > 0;
   const coachLauncher = coachOn && !wins.some((w) => w.id === COACH_WIN);
+  const coachPending = useCoachChat((s) => s.messages.some((m) => m.actions?.some((a) => a.state === "pending")));
+  useEffect(() => {
+    if (coachOn) loadChat();
+  }, [coachOn]);
   if (!on || hidden || (!list && wins.length === 0 && !coachLauncher)) return null;
   const people = [...(live?.people ?? [])].sort(
     (a, b) => b.unread - a.unread || (b.last?.at ?? 0) - (a.last?.at ?? 0) || (a.name || "").localeCompare(b.name || ""),
@@ -255,9 +265,11 @@ export function ChatDock({ hidden }: { hidden: boolean }) {
             sound.pop();
             save({ ...saved, wins: openWin(saved.wins, COACH_WIN) });
           }}
-          className="press flex min-h-12 items-center gap-2 rounded-t-2xl border border-b-0 border-line bg-surface px-4 font-semibold shadow-[0_-12px_40px_-12px_rgb(0_0_0/0.6)]"
+          className="press relative flex min-h-12 items-center gap-2 rounded-t-2xl border border-b-0 border-line bg-surface px-4 font-semibold shadow-[0_-12px_40px_-12px_rgb(0_0_0/0.6)]"
           data-testid="coach-ai-launcher"
+          aria-label={coachPending ? t("lsc.openWaiting") : t("lsc.open")}
         >
+          {coachPending && <CountDot n={1} className="absolute -right-1 -top-1" />}
           <Mascot mood="curious" size={28} className="-my-1 shrink-0" />
           {t("lsc.name")}
         </button>

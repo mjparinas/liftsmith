@@ -53,6 +53,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         case "com.getliftsmith.app.start": action = "start"
         case "com.getliftsmith.app.log": action = "log"
         case "com.getliftsmith.app.add30": action = "add30"
+        case "com.getliftsmith.app.coach": action = "coach"
         default: return false
         }
         ShortcutInbox.send(action)

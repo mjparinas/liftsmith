@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from "vitest";
 
+import { coachOpenWaiting, takeCoachOpen } from "./coachAi";
 import { defaultProfile } from "./defaults";
 import { isShortcut, linkAction, runShortcut } from "./shortcuts";
 import { useApp } from "./store";
@@ -38,6 +39,15 @@ describe("shortcuts", () => {
     const until = useApp.getState().active!.restUntil!;
     runShortcut("add30");
     expect(useApp.getState().active!.restUntil).toBe(until + 30_000);
+  });
+
+  it("opens Liftsmith Coach from a shortcut or deep link without starting a workout", () => {
+    takeCoachOpen();
+    expect(runShortcut("coach")).toBe("today");
+    expect(useApp.getState().active).toBeNull();
+    expect(coachOpenWaiting()).toBe(true);
+    expect(takeCoachOpen()).toBe(true);
+    expect(linkAction("?do=coach")).toBe("coach");
   });
 
   it("opens Body's muscle view from the Recovery widget without starting anything", () => {

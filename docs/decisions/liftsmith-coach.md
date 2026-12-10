@@ -43,9 +43,9 @@ Earlier parking as “not now” in [Workouts from other apps](outside-workouts.
 
 ## Data the coach may read
 
-Default scopes mirror MCP `training` (workouts, sets, PRs, weekly sets, block, coach’s notes, today’s plan, body weight). Opt-in (off by default): body composition, recovery, injuries — same as assistant consent. **Never:** progress photos, food diary entries, cycle/pregnancy details, Friends/messages, payments, email/name.
+Default scopes mirror MCP `training` (workouts, sets, PRs, weekly sets, block, coach’s notes, today’s plan, body weight). Opt-in (off by default): body composition, recovery, injuries, and daily protein and calorie totals from Health — same as assistant consent, plus food totals. **Never:** progress photos, food diary entries, cycle/pregnancy details, Friends/messages, payments, email/name. Food logging stays out of the app. When recovery, body, injuries or food are off, the answer says so and points at the matching switch in Settings › Liftsmith Coach. The coach must not flip those switches.
 
-Context is built server-side from synced events (`assistantData` / snapshots). When **recovery** is on, sleep, HRV, resting heart rate, breathing, steps, VO₂ max and feel check-ins go into the turn (same shape as MCP `get_recovery`); when **body** is on, body fat, tape and weigh-ins with fat go in; when **injuries** is on, logged injuries with recent pain scores go in (same shape as MCP `get_injuries`). The phone also sends those opt-in readings in `app_state` from local events (so a fresh Oura pull or a pain rating Body already shows reaches the coach before sync finishes). Writes never mutate the server event log; the phone applies them.
+Context is built server-side from synced events (`assistantData` / snapshots). When **recovery** is on, sleep, HRV, resting heart rate, breathing, steps, VO₂ max and feel check-ins go into the turn (same shape as MCP `get_recovery`), plus recent counted outside workouts so a long ride yesterday can explain today’s plan. When **body** is on, body fat, tape and weigh-ins with fat go in; when **injuries** is on, logged injuries with recent pain scores go in (same shape as MCP `get_injuries`). When **food** is on, the phone sends up to seven finished days of protein and calorie totals with the same targets coach’s notes use. The phone also sends those opt-in readings in `app_state` from local events (so a fresh Oura pull or a pain rating Body already shows reaches the coach before sync finishes). Writes never mutate the server event log; the phone applies them. Answers name the numbers they used, for example the last three bench sessions or this week’s sets for a muscle.
 
 ## Actions (permissioned; confirm-gated)
 
@@ -53,10 +53,13 @@ Writes are proposed as structured `proposedActions[]`. The client applies them w
 
 | Area | Examples | Store / helpers |
 |---|---|---|
-| Injuries | Log / heal | `logInjury`, `healInjury` |
+| Injuries | Log / heal, rate pain, skip / light / ok rule, graded return | `logInjury`, `healInjury`, `ratePain`, `setInjuryRule`, `startReturn` |
 | Readiness | Feel, call override | `feel`, `setCall` |
-| Routines | Create / pick / delete draft | `saveRoutine`, `pickRoutine`, `deleteRoutine` |
+| Routines | Create / pick / delete, edit, save today’s plan, star, mark unavailable here | `saveRoutine`, `pickRoutine`, `deleteRoutine`, `toggleFavourite`, `markUnavailable` |
 | Library / plans | Save library routine, Official Plan days, built-in program | `saveShared`, Official Plans save, `pickProgram` |
+| Gym | Switch the active gym by name, not during a workout | `setProfile({ activeGymId })` |
+| Between sets | Rate how an exercise felt, rate reps left, add a note | `feedback`, `rateEffort`, `addNote` |
+| Session | Lock in the next session, start Just 1 lift, start a three-week plateau fix when that note is showing | `nextCommit`, `startOneLift`, `fixPlateau` |
 | Stretch | Suggest / log stretch | stretch flows, `logStretch` |
 | Week | Plan my week, rest/easy framing, deload | `savePlan` / `setProfile`, `startDeload` |
 | Training prefs | Priorities, minutes | `togglePriority`, `setProfile` |
@@ -82,6 +85,12 @@ UI labels (Settings › Liftsmith Coach › When it suggests a change): **Ask fi
 - Not only a Today chip — always reachable when the feature is available (Settings › Liftsmith Coach too).
 - One control per destination (no second button that opens the same chat; no floating FAB over Start).
 - Confirm cards: **one pending Apply at a time**; the model proposes at most one write per turn.
+- The chat sheet has a small Settings link for confirm mode and the share switches (`#/settings/coach`).
+- The launcher shows a mark while a confirm card is still waiting.
+- A reply can be copied, and a long answer can be stopped. Words already on screen stay.
+- Voice ask uses on-device speech. Audio stays on the phone; only the transcript is sent.
+- Follow-up asks sit under the latest answer. A failed send keeps the typed question and offers Retry. Empty-state tries follow the moment (rest, a stall, a finished workout, or the usual two).
+- A home-screen shortcut and deep link open the chat: `?do=coach`, `#/coach`, the web manifest shortcut, Android `liftsmith://coach`, and the iOS home-screen item and App Shortcut.
 
 ## Architecture
 
@@ -104,6 +113,7 @@ API key stays on the server. Product spend is `coach_ai_*` admin_settings / tabl
 - **Credits running out soon** (2026-12-10): when the month's pool is past 80% used, or 2 or fewer credits or free messages remain, the chat shows a warning with how many are left, while sending still works.
 - **Answers stay on this turn's facts** (2026-12-10): the phone sends Today's readiness score with the plan. The turn lists today's exercises, the picked routine and the last workout as separate facts. Earlier replies are marked as past replies, and each action says whether it was applied, skipped or still waiting. A trailing correction of an earlier answer is dropped, so one invented number does not keep rewriting later replies. Sleep and HRV stay behind the recovery switch; when it is off, the coach says so and points at Settings › Liftsmith Coach. "Set my weight" is a weigh-in.
 - **Lookups, mid-workout changes and rest Ask** (2026-12-10): within one turn the coach may call read-only lookups (`lookup_exercise_history`, `lookup_workouts`, `lookup_weekly_sets`) that reuse the MCP tools, still one credit, still no server writes. During a workout it can propose swap, Machine taken, later, short on time, add or move as confirm cards. Ask Liftsmith Coach appears on the workout screen only during rest.
+- **Gym, injuries, routines and chat controls** (2026-12-10): the turn includes the active gym. Confirm cards can switch gyms, rate pain, set a skip / light / ok rule, start a graded return, edit a routine (reps, rest, supersets, cues), save today’s plan, star an exercise, mark one unavailable here, and save a library routine. Between sets only, the coach can rate how an exercise felt, rate reps left, or add a note. It can lock in the next session, start Just 1 lift, or start a three-week plateau fix when that note is showing. The chat can copy, stop, ask by voice, retry, offer follow-ups, link to coach settings, mark a waiting confirm card, and open from a shortcut or deep link.
 - **The Pass** (`src/server/coachAiPass.ts`, `src/app/api/coach-ai/pass/route.api.ts`): [Money](money.md) "Coach AI Pass".
 - **Client** (`src/lib/coachAi.ts`): the chat on the device per account (`ls.coachAi.chat.<account>`, wiped on sign-out) **and** the full transcript on the account (`coach_ai_messages`, kept until Clear chat or account delete). Open pulls the newest **30** (`GET /api/coach-ai/?history=1`); scroll up or Show earlier loads another **30** (`&before=`); `sendCoach` reads the NDJSON stream and grows the assistant bubble on each `delta`, then attaches actions on `done`; each turn is saved on the account when Haiku finishes; Apply / dismiss / Undo update the stored action state. Account-only: never shared with a human coach, never in MCP. Today's plan and settings go as `state` each turn (the server can't rebuild today's plan). `applyAction` is the one place an action runs, through the store's own methods. Undo puts back exactly the profile keys, routine and call the action changed.
 - **UI:** `CoachAiChat.tsx` (thread, cards, credits, out-of-credits upsell; the kettlebell mascot is the coach's avatar beside its messages; empty state is title + one line + two try prompts with today's ask highlighted; Never mode labels pending suggestions as answers-only; Undo after auto-apply lasts `UNDO_MS` of visible time and pauses while the app is backgrounded; Pass buy buttons stay ≥48 dp; Apply is single-flight; on phones Apply / No thanks stack full-width for one thumb and large text, side-by-side from `sm`; sheet height tracks the visual viewport so the Android keyboard doesn't cover Send; phone IME Return is a new line, Enter-to-send only on desktop; streaming reply grows in the bubble until `done`), `CoachAiBubble.tsx` (phones and tablets: Today's header AI chip, elsewhere a left labeled chip above the tab bar with landscape safe-area max-width and taller `--coach-chip` clearance; opens a pinned sheet; waits for the first finished workout), `CoachDiscover.tsx` (compact one-shot tip on Today and a New-for-you row on Done when Awards open — Ask opens the real chat; Got it dismisses; `liftsmith.coachTip`), the `ai:coach` window in `ChatDock.tsx` (desktop, height capped to the viewport; its own kettlebell launcher), and Settings › Liftsmith Coach (`#/settings/coach`, `CoachAiSettings.tsx`; in the settings search), there for signed-in adults from the start.
@@ -119,4 +129,4 @@ API key stays on the server. Product spend is `coach_ai_*` admin_settings / tabl
 
 ## Platform parity
 
-Pure web + server (and store/Stripe product wiring when Pass is sold). Android, iOS and the web app get the chat and actions together. No native-only path required for v1.
+Pure web + server (and store/Stripe product wiring when Pass is sold). Android, iOS and the web app get the chat and actions together. Home-screen shortcuts use each platform’s own launcher entry; the web app uses the manifest shortcut and `?do=coach`. Voice ask uses each device’s on-device recognizer, and stays unavailable where speech would leave the phone.

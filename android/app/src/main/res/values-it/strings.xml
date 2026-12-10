@@ -6,6 +6,8 @@
     <string name="shortcut_log_long">Registra la serie in corso come previsto</string>
     <string name="shortcut_rest_short">+30 s di riposo</string>
     <string name="shortcut_rest_long">Aggiungi 30 secondi al riposo</string>
+    <string name="shortcut_coach_short">Coach Liftsmith</string>
+    <string name="shortcut_coach_long">Apri Coach Liftsmith</string>
     <string name="widget_description">L\'allenamento di oggi e il perché, il tuo obiettivo settimanale e la nota del coach, con Inizia</string>
     <string name="channel_live">Allenamento in corso</string>
     <string name="channel_live_desc">Timer di riposo, serie successiva e frequenza cardiaca mentre ti alleni</string>

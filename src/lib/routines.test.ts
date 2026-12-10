@@ -36,7 +36,7 @@ describe("routines", () => {
     expect(cleanRoutine({ ...r, name: "   " }).name).toBe("My routine");
   });
 
-  it("clamps a physio's reps and trims a cue, and drops them when it isn't rehab", () => {
+  it("clamps a physio's reps and trims a cue, and keeps the cue when it isn't rehab", () => {
     const rehab = cleanRoutine({
       ...routine([{ exerciseId: "wall-sit", sets: 2, reps: 400, cue: "  Hold the wall.  " }]),
       rehab: true,
@@ -47,7 +47,7 @@ describe("routines", () => {
     expect(rehab.rehabPart).toBe("knee");
     const plain = cleanRoutine({ ...rehab, rehab: undefined, rehabPart: "knee", perWeek: 9 });
     expect(plain.items[0]).not.toHaveProperty("reps");
-    expect(plain.items[0]).not.toHaveProperty("cue");
+    expect(plain.items[0]).toHaveProperty("cue", "Hold the wall.");
     expect(plain.rehabPart).toBeUndefined();
     expect(plain.perWeek).toBeUndefined();
   });
@@ -90,7 +90,7 @@ describe("routines", () => {
     expect(out.plan.items[0]!.target.note).toBe("Soft knees");
     const plain = planFromRoutine(base, { ...r, rehab: undefined }, [], profile, gym, NOW)!;
     expect(plain.plan.items[0]!.target.reps).not.toBe(4);
-    expect(plain.plan.items[0]!.target.note).not.toBe("Soft knees");
+    expect(plain.plan.items[0]!.target.note).toBe("Soft knees");
   });
 
   it("keeps a coach's rep range on a plain routine, and uses it for the target", () => {
@@ -99,7 +99,7 @@ describe("routines", () => {
     expect(cleanRange(0, 5)).toBeUndefined();
     expect(cleanRange(5, 60)).toBeUndefined();
     const kept = cleanRoutine(routine([{ exerciseId: "bench-press", sets: 3, reps: 12, repsTo: 15, cue: "x" }]));
-    expect(kept.items[0]).toEqual({ exerciseId: "bench-press", sets: 3, reps: 12, repsTo: 15 });
+    expect(kept.items[0]).toEqual({ exerciseId: "bench-press", sets: 3, reps: 12, repsTo: 15, cue: "x" });
     // A single number without a range stays a physio's thing: dropped off a plain routine.
     expect(cleanRoutine(routine([{ exerciseId: "bench-press", sets: 3, reps: 12 }])).items[0]).not.toHaveProperty("reps");
     const gym = makeGym("commercial", "kg", "g");

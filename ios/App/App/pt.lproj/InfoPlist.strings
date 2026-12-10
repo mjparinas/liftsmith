@@ -6,8 +6,8 @@
 "NSHealthUpdateUsageDescription" = "O Liftsmith salva no Apple Saúde seus treinos concluídos, as calorias e a frequência cardíaca.";
 "NSCalendarsFullAccessUsageDescription" = "O Liftsmith adiciona seus dias de treino ao calendário e, se você ativar, vê quando você está ocupado para sugerir um treino que caiba na sua agenda. Ele só olha os horários, nunca do que tratam seus eventos.";
 "NSCalendarsUsageDescription" = "O Liftsmith adiciona seus dias de treino ao calendário e, se você ativar, vê quando você está ocupado para sugerir um treino que caiba na sua agenda. Ele só olha os horários, nunca do que tratam seus eventos.";
-"NSMicrophoneUsageDescription" = "Se você ativar o registro de séries por voz no Labs, o Liftsmith escuta quando você toca no microfone para você dizer uma série, como “100 por 8”. A fala é reconhecida neste iPhone e nunca é gravada nem enviada.";
-"NSSpeechRecognitionUsageDescription" = "O Liftsmith transforma o que você diz em uma série registrada, neste iPhone. Sua voz nunca é gravada nem enviada.";
+"NSMicrophoneUsageDescription" = "O Liftsmith usa o microfone quando você segura para enviar uma mensagem de voz no chat do coach, quando pergunta ao Coach Liftsmith por voz e, se você ativar o registro de séries por voz no Labs, para dizer uma série, como “100 por 8”. As mensagens de voz são enviadas só para aquele coach ou cliente. A pergunta por voz e a fala do Labs são reconhecidas neste iPhone; o áudio fica no celular e nunca é gravado nem enviado.";
+"NSSpeechRecognitionUsageDescription" = "O Liftsmith transforma o que você diz em uma série registrada ou em uma pergunta para o Coach Liftsmith, neste iPhone. Sua voz nunca é gravada nem enviada.";
 
 /* Home-screen quick actions (UIApplicationShortcutItems in Info.plist). */
 "Start workout" = "Começar treino";
@@ -16,3 +16,5 @@
 "Log the current set as planned" = "Registrar a série atual como planejado";
 "+30 s rest" = "+30 s de descanso";
 "Add 30 seconds to the rest timer" = "Adicionar 30 segundos ao timer de descanso";
+"Liftsmith Coach" = "Coach Liftsmith";
+"Open the coach chat" = "Abrir o chat do coach";

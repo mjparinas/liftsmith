@@ -6,6 +6,8 @@
     <string name="shortcut_log_long">Zapisz bieżącą serię zgodnie z planem</string>
     <string name="shortcut_rest_short">+30 s przerwy</string>
     <string name="shortcut_rest_long">Dodaj 30 sekund do przerwy</string>
+    <string name="shortcut_coach_short">Coach Liftsmith</string>
+    <string name="shortcut_coach_long">Otwórz Coacha Liftsmith</string>
     <string name="widget_description">Dzisiejszy trening i dlaczego taki, twój cel tygodniowy i notatka trenera, z przyciskiem Start</string>
     <string name="channel_live">Trening w toku</string>
     <string name="channel_live_desc">Przerwa, następna seria i tętno w trakcie treningu</string>

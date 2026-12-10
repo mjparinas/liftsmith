@@ -1,10 +1,11 @@
 // @vitest-environment jsdom
 // Liftsmith Coach launcher on phones: Today gets a header chip; other tabs get a left labeled chip — never a FAB over Start.
-import { cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useAccount } from "@/lib/auth";
+import { loadChat, useCoachChat } from "@/lib/coachAi";
 import { useApp } from "@/lib/store";
 
 import { CoachAiBubble, TodayCoachAiChip, WorkoutCoachAsk } from "./CoachAiBubble";
@@ -61,5 +62,24 @@ describe("Liftsmith Coach launcher", () => {
     );
     await userEvent.click(screen.getByTestId("coach-ai-rest"));
     expect(screen.getByRole("dialog", { name: "Liftsmith Coach" })).toBeTruthy();
+  });
+
+  it("marks the launcher when a confirm card is still waiting", () => {
+    loadChat();
+    render(<TodayCoachAiChip />);
+    act(() =>
+      useCoachChat.setState({
+        messages: [
+          {
+            id: "m1",
+            role: "assistant",
+            text: "An easier week will help.",
+            at: 1,
+            actions: [{ id: "a1", tool: "start_deload", args: {}, why: "Missed reps.", state: "pending" }],
+          },
+        ],
+      }),
+    );
+    expect(screen.getByRole("button", { name: "Open Liftsmith Coach, a change is waiting" })).toBeTruthy();
   });
 });

@@ -19,7 +19,7 @@ enum ShortcutInbox {
     /// Widget and Live Activity links: liftsmith://start, log, add30 and muscles (the Recovery widget). Returns whether the URL was ours.
     @discardableResult
     static func open(_ url: URL) -> Bool {
-        guard url.scheme == "liftsmith", let a = url.host, ["start", "log", "add30", "muscles"].contains(a) else { return false }
+        guard url.scheme == "liftsmith", let a = url.host, ["start", "log", "add30", "muscles", "coach"].contains(a) else { return false }
         send(a)
         return true
     }
@@ -99,6 +99,19 @@ struct AddRestIntent: AppIntent {
     @MainActor
     func perform() async throws -> some IntentResult {
         ShortcutInbox.send("add30")
+        return .result()
+    }
+}
+
+@available(iOS 16.0, *)
+struct OpenCoachIntent: AppIntent {
+    static let title: LocalizedStringResource = "Liftsmith Coach"
+    static let description: IntentDescription? = IntentDescription("Opens Liftsmith Coach.")
+    static let openAppWhenRun = true
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        ShortcutInbox.send("coach")
         return .result()
     }
 }

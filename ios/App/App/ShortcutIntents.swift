@@ -30,5 +30,11 @@ struct LiftsmithShortcuts: AppShortcutsProvider {
             shortTitle: "+30 s rest",
             systemImageName: "timer"
         )
+        AppShortcut(
+            intent: OpenCoachIntent(),
+            phrases: ["Open Liftsmith Coach in \(.applicationName)", "Ask \(.applicationName) Coach"],
+            shortTitle: "Liftsmith Coach",
+            systemImageName: "bubble.left"
+        )
     }
 }

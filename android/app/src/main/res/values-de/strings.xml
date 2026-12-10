@@ -6,6 +6,8 @@
     <string name="shortcut_log_long">Aktuellen Satz wie geplant eintragen</string>
     <string name="shortcut_rest_short">+30 s Pause</string>
     <string name="shortcut_rest_long">30 Sekunden zur Pause hinzufügen</string>
+    <string name="shortcut_coach_short">Liftsmith Coach</string>
+    <string name="shortcut_coach_long">Liftsmith Coach öffnen</string>
     <string name="widget_description">Dein heutiges Training und warum, dein Wochenziel und der Coach-Tipp, mit Start</string>
     <string name="channel_live">Training läuft</string>
     <string name="channel_live_desc">Pausentimer, nächster Satz und Herzfrequenz beim Training</string>

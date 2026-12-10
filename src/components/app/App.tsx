@@ -357,11 +357,12 @@ export function App() {
       else if (!isRoute(location.hash, to)) go(to);
     };
     const fromLink = linkAction(location.search);
-    if (fromLink) {
+    const fromHash = location.hash === "#/coach" || location.hash.startsWith("#/coach?");
+    if (fromLink || fromHash) {
       // Keep Next.js's own history state, or its router puts the old URL back.
-      history.replaceState(history.state, "", location.pathname + location.hash);
+      history.replaceState(history.state, "", location.pathname + (fromHash ? "#/today" : location.hash));
       sessionStorage.setItem("ls.resumed", "1");
-      run(fromLink);
+      run(fromLink ?? "coach");
     }
     return onSessionAction((a, at, data) => {
       // The watches' weight, reps and "How did it feel?" (workout/watchAdjust.ts); everything else is a shortcut.
