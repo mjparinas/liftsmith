@@ -19,6 +19,7 @@ import {
   type CreditState,
   type ProposedAction,
 } from "./coachAiRules";
+import { bodyShare, injuriesShare, recoveryShare, redactPlanForShare } from "./coachShareData";
 import { useCloud } from "./connections";
 import { can } from "./entitlements";
 import { EXERCISE_BY_ID } from "./exercises";
@@ -33,6 +34,7 @@ import { dayKey } from "./random";
 import { useApp } from "./store";
 import { uid } from "./store/shared";
 import { isTeen } from "./teen";
+import { dayOf } from "./twin";
 import type { Profile, Routine } from "./types";
 import { fromKg, toKg } from "./units";
 import { addLocalDays, atLocal, firstDayOf, savePlan, weekDays, weekOf } from "./weekPlan";
@@ -256,7 +258,8 @@ export function appState(now = Date.now()): Record<string, unknown> {
   return {
     unit,
     actions: confirmMode(profile.coachConfirm) === "deny" ? "off" : "on",
-    today: planSnapshot(now),
+    // Today's plan is always shared for training; callWhy / injury reasons follow the opt-in switches.
+    today: redactPlanForShare(planSnapshot(now), share),
     workout: active
       ? {
           exercise: item ? (EXERCISE_BY_ID.get(item.exerciseId)?.name ?? item.exerciseId) : null,
@@ -270,7 +273,10 @@ export function appState(now = Date.now()): Record<string, unknown> {
       .slice(0, 20)
       .map((r) => r.name),
     pickedRoutine: s.routineId ? ((profile.routines ?? []).find((r) => r.id === s.routineId)?.name ?? null) : null,
-    ...(share.injuries ? { activeInjuries: activeInjuries(events, now).map((i) => i.part) } : {}),
+    // Opt-in shares: Body › Health / Body / Injuries numbers the phone already has (before sync finishes).
+    ...(share.recovery ? { recovery: recoveryShare(events, { now, dayOf }) } : {}),
+    ...(share.body ? { body: bodyShare(events, { unit, now, dayOf }) } : {}),
+    ...(share.injuries ? { injuries: injuriesShare(events, { now, dayOf }) } : {}),
     settings: {
       minutes: profile.training?.minutes ?? profile.minutes,
       daysPerWeek: profile.daysPerWeek,

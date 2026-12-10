@@ -45,7 +45,7 @@ Earlier parking as “not now” in [Workouts from other apps](outside-workouts.
 
 Default scopes mirror MCP `training` (workouts, sets, PRs, weekly sets, block, coach’s notes, today’s plan, body weight). Opt-in (off by default): body composition, recovery, injuries — same as assistant consent. **Never:** progress photos, food diary entries, cycle/pregnancy details, Friends/messages, payments, email/name.
 
-Context is built server-side from synced events (`assistantData` / snapshots). Writes never mutate the server event log; the phone applies them.
+Context is built server-side from synced events (`assistantData` / snapshots). When **recovery** is on, sleep, HRV, resting heart rate, breathing, steps, VO₂ max and feel check-ins go into the turn (same shape as MCP `get_recovery`); when **body** is on, body fat, tape and weigh-ins with fat go in; when **injuries** is on, logged injuries with recent pain scores go in (same shape as MCP `get_injuries`). The phone also sends those opt-in readings in `app_state` from local events (so a fresh Oura pull or a pain rating Body already shows reaches the coach before sync finishes). Writes never mutate the server event log; the phone applies them.
 
 ## Actions (permissioned; confirm-gated)
 
