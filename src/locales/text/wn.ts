@@ -4,6 +4,8 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.teamSetup.title": "Team session setup stays open",
+  "wn.c.teamSetup.body": "Starting a team session stays on screen when there is no saved routine yet, and says what to do next.",
   "wn.c.coachHistory.title": "Coach looks up your lift history",
   "wn.c.coachHistory.body":
     "Ask Liftsmith Coach how a lift went last month or what you did last Tuesday. It reads the sets from your log for that answer.",
@@ -549,6 +551,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.teamSetup.title": "La preparación de la sesión de equipo se queda abierta",
+  "wn.c.teamSetup.body":
+    "Al empezar una sesión de equipo, la pantalla sigue abierta cuando aún no hay una rutina guardada, y dice qué hacer después.",
   "wn.c.coachHistory.title": "El coach consulta el historial de un ejercicio",
   "wn.c.coachHistory.body":
     "Pregunta a Coach Liftsmith cómo fue un ejercicio el mes pasado o qué hiciste el martes. Lee las series de tu registro para responder.",
@@ -1105,6 +1110,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.teamSetup.title": "La préparation de la séance d’équipe reste ouverte",
+  "wn.c.teamSetup.body":
+    "Le démarrage d’une séance d’équipe reste affiché quand aucune routine n’est encore enregistrée, et indique la suite.",
   "wn.c.coachHistory.title": "Le coach consulte l’historique d’un exercice",
   "wn.c.coachHistory.body":
     "Demandez à Coach Liftsmith comment un exercice s’est passé le mois dernier ou ce que vous avez fait mardi. Il lit les séries de votre journal pour répondre.",
@@ -1665,6 +1673,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.teamSetup.title": "Die Vorbereitung der Teamsitzung bleibt offen",
+  "wn.c.teamSetup.body":
+    "Eine Teamsitzung bleibt auf dem Bildschirm, wenn noch keine Routine gespeichert ist, und sagt, was als Nächstes zu tun ist.",
   "wn.c.coachHistory.title": "Coach liest den Verlauf einer Übung",
   "wn.c.coachHistory.body":
     "Frag den Liftsmith-Coach, wie eine Übung letzten Monat lief oder was du letzten Dienstag gemacht hast. Er liest die Sätze aus deinem Protokoll.",
@@ -2219,6 +2230,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.teamSetup.title": "La preparazione della sessione di squadra resta aperta",
+  "wn.c.teamSetup.body":
+    "L’avvio di una sessione di squadra resta sullo schermo quando non c’è ancora una routine salvata, e dice cosa fare dopo.",
   "wn.c.coachHistory.title": "Il coach consulta lo storico di un esercizio",
   "wn.c.coachHistory.body":
     "Chiedi a Coach Liftsmith com’è andato un esercizio il mese scorso o cosa hai fatto martedì. Legge le serie dal tuo registro per rispondere.",
@@ -2773,6 +2787,8 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.teamSetup.title": "チームセッションの準備画面が開いたままになります",
+  "wn.c.teamSetup.body": "保存したルーティンがまだないときも、チームセッションの開始画面はそのまま表示され、次にすることを伝えます。",
   "wn.c.coachHistory.title": "コーチが種目の履歴を調べます",
   "wn.c.coachHistory.body": "先月の種目の様子や、先週の火曜日に何をしたかをLiftsmithコーチに聞けます。回答のために記録のセットを読みます。",
   "wn.c.coachWorkout.title": "コーチが種目の変更と短縮ができます",
@@ -3303,6 +3319,8 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.teamSetup.title": "A preparação da sessão do time continua aberta",
+  "wn.c.teamSetup.body": "Começar uma sessão do time permanece na tela quando ainda não há uma rotina salva, e diz o que fazer em seguida.",
   "wn.c.coachHistory.title": "O coach consulta o histórico de um exercício",
   "wn.c.coachHistory.body":
     "Pergunte ao Coach Liftsmith como um exercício foi no mês passado ou o que você fez na terça. Ele lê as séries do seu registro para responder.",
@@ -3850,6 +3868,8 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.teamSetup.title": "팀 세션 준비 화면이 그대로 열려 있어요",
+  "wn.c.teamSetup.body": "저장한 루틴이 아직 없어도 팀 세션 시작 화면이 그대로 보이고, 다음에 할 일을 알려 줘요.",
   "wn.c.coachHistory.title": "코치가 운동 기록을 찾아봐요",
   "wn.c.coachHistory.body":
     "지난달 운동이 어땠는지, 지난 화요일에 무엇을 했는지 Liftsmith 코치에게 물어보세요. 답하려면 기록의 세트를 읽어요.",
@@ -4367,6 +4387,8 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.teamSetup.title": "Przygotowanie treningu drużyny zostaje na ekranie",
+  "wn.c.teamSetup.body": "Start treningu drużyny zostaje na ekranie, gdy nie ma jeszcze zapisanej rutyny, i mówi, co zrobić dalej.",
   "wn.c.coachHistory.title": "Coach sprawdza historię ćwiczenia",
   "wn.c.coachHistory.body":
     "Zapytaj Coacha Liftsmith, jak ćwiczenie poszło w zeszłym miesiącu albo co robiłeś w zeszły wtorek. Żeby odpowiedzieć, czyta serie z twojego dziennika.",
@@ -4913,6 +4935,8 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.teamSetup.title": "Takım seansı hazırlığı açık kalır",
+  "wn.c.teamSetup.body": "Kayıtlı bir rutin henüz yokken takım seansını başlatmak ekranda kalır ve sonra ne yapılacağını söyler.",
   "wn.c.coachHistory.title": "Koç bir hareketin geçmişine bakar",
   "wn.c.coachHistory.body":
     "Liftsmith Koçu’na bir hareketin geçen ay nasıl gittiğini ya da geçen salı ne yaptığını sor. Yanıt için kaydındaki setleri okur.",

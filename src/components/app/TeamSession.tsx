@@ -77,7 +77,9 @@ export default function TeamSession({ arg }: { arg?: string }) {
 
 function Setup({ team }: { team: string }) {
   const { data } = useTeams();
-  const routines = useApp((s) => s.profile.routines ?? []);
+  // Select the saved list itself: a fresh [] on every read looks like a store change and loops the screen.
+  const savedRoutines = useApp((s) => s.profile.routines);
+  const routines = savedRoutines ?? [];
   const goal = useApp((s) => s.profile.goal);
   const tm = data?.teams.find((x) => x.id === team);
   const members = data?.members[team] ?? [];
