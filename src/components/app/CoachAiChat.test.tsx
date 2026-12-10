@@ -47,6 +47,9 @@ describe("Liftsmith coach's chat", () => {
   it("names each change in plain words", () => {
     expect(actionLabel({ tool: "start_deload", args: {} })).toBe("Make this week a deload");
     expect(actionLabel({ tool: "set_minutes", args: { minutes: 30 } })).toBe("Workout length: 30 minutes");
+    expect(actionLabel({ tool: "swap_exercise", args: { to: "db-bench-press" } })).toBe("Swap to Dumbbell bench press");
+    expect(actionLabel({ tool: "short_on_time", args: { minutes: 30 } })).toBe("Fit the rest into 30 minutes");
+    expect(actionLabel({ tool: "later_exercise", args: {} })).toBe("Do this exercise later");
   });
 
   it("applies a change only when the lifter taps Apply", async () => {

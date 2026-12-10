@@ -51,15 +51,19 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.74.0",
+    version: "0.75.0",
     day: "2026-12-26",
-    headline: "Liftsmith Coach can update your stats, log a weigh-in, and see what you share",
+    headline: "Liftsmith Coach can look up a lift, change a workout, and answer between sets",
     changes: [
+      { id: "coachHistory", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
+      { id: "coachWorkout", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
+      { id: "coachRestAsk", kind: "new", icon: "sparkle", gate: "adult", route: "today" },
       { id: "chatTimes", kind: "better", icon: "chat" },
       { id: "coachCreditsSoon", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
       { id: "coachStats", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
       { id: "coachRecovery", kind: "fixed", icon: "sparkle", gate: "adult", route: "settings/coach" },
       { id: "coachFacts", kind: "fixed", icon: "sparkle", gate: "adult", route: "today" },
+      { id: "teamSetup", kind: "fixed", icon: "people", route: "team-session" },
     ],
   },
   {

@@ -979,6 +979,8 @@ Did you know? Team links now work when an athlete signs in after opening them, s
 
 **Updated 2026-12-09.** `liftsmith-coach` adds a point that it can log a weigh-in or update goal, experience, height, age, sex or units (same confirm card); still never pregnancy, cycle, name or privacy switches ([Liftsmith Coach](liftsmith-coach.md)).
 
+**Updated 2026-12-10.** `liftsmith-coach` says it can look up how a lift went, and that Ask Liftsmith Coach is there between sets ([Liftsmith Coach](liftsmith-coach.md)).
+
 **New, 2026-12-08.** "Did you know? Rate Liftsmith when you're ready" (`dyk-rate`, round-up): store rating asks at happier milestones (PR, weekly goal, season, workout or 30-day challenge), a cool-off after discard/feedback/paywall/crash/trial lapse, and Settings › Help › Rate Liftsmith opens the listing ([Growth](growth.md) "Wider moments, cool-off and Rate Liftsmith"), in every language, without a screenshot (`shot: false`).
 
 **New, 2026-12-17.** "Two hundred plans, ranked for you" (`official-plans`) extends with filter chips (workout vs program, days a week, tags), Template wording, and a Did you know that standing programs keep built-in rules while Official Plans use your progression ([Official Plans](official-plans.md)); `fresh` moved so it goes next again. Screenshot unchanged.

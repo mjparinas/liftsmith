@@ -2,8 +2,8 @@
 
 // Liftsmith coach on phones and tablets (docs/decisions/liftsmith-coach.md): a labeled chip above the tab bar on
 // every screen but Today (Today puts it in the header so it never fights Start workout), opening the chat in a sheet.
-// On the desktop layout the chat lives in the chat dock instead (ChatDock.tsx). Never over a workout, setup or the
-// paywall: those screens have no tab bar.
+// On the desktop layout the chat lives in the chat dock instead (ChatDock.tsx). Never a floating chip over a workout,
+// setup or the paywall: those screens have no tab bar. During a workout the rest-only Ask opens the same sheet.
 import { useEffect, useState } from "react";
 
 import { useAccount } from "@/lib/auth";
@@ -72,7 +72,7 @@ export function CoachAiBubble({ route }: { route: Route }) {
     return () => window.removeEventListener(OPEN_COACH, onOpen);
   }, []);
   // Non-Today chip floats above the tab bar: reserve space in .clear-nav so lists don't end under it.
-  const showChip = on && route !== "today" && !open;
+  const showChip = on && route !== "today" && route !== "workout" && !open;
   useEffect(() => {
     const root = document.documentElement;
     if (!showChip) {
@@ -94,8 +94,8 @@ export function CoachAiBubble({ route }: { route: Route }) {
     </Sheet>
   );
   // Today owns Start in the thumb zone: its header chip is the one launcher there. Elsewhere, a left labeled chip
-  // stays reachable without sitting on the primary action.
-  if (!on || route === "today") return sheet;
+  // stays reachable without sitting on the primary action. Workout uses the rest-only Ask, never a floating chip.
+  if (!on || route === "today" || route === "workout") return sheet;
   return (
     <>
       {showChip && (
@@ -117,5 +117,23 @@ export function CoachAiBubble({ route }: { route: Route }) {
       )}
       {sheet}
     </>
+  );
+}
+
+/** During rest only: Ask Liftsmith Coach, tucked away while a set is in progress so it never sits on Log set. */
+export function WorkoutCoachAsk({ resting, finished }: { resting: boolean; finished: boolean }) {
+  const on = useCoachOn();
+  if (!on || !resting || finished) return null;
+  return (
+    <button
+      type="button"
+      onClick={openIt}
+      aria-label={t("lsc.open")}
+      className="press mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border border-line bg-surface px-3.5 text-sm font-semibold text-ink"
+      data-testid="coach-ai-rest"
+    >
+      <Mascot mood="curious" size={26} className="mb-0.5 shrink-0" />
+      <span>{t("lsc.askRest")}</span>
+    </button>
   );
 }

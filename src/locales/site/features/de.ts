@@ -731,7 +731,7 @@ export const de: FeaturesText = {
     },
     "liftsmith-coach": {
       name: "Liftsmith-Coach",
-      body: "Ein KI-Coach in der App, der dein Training kennt. Frag ihn, warum das heutige Training so aussieht, was du bei einem schmerzenden Knie tun sollst oder wie eine kurze Einheit hineinpasst, und er kann deine Woche planen, eine Verletzung eintragen, eine Routine speichern, ein Gewicht eintragen, deine Werte aktualisieren, dein Training starten oder die heutige Entscheidung ändern. Jede Änderung zeigt zuerst eine Karte, die du bestätigst, außer du lässt sie sofort übernehmen.",
+      body: "Ein KI-Coach in der App, der dein Training kennt. Frag ihn, warum das heutige Training so aussieht, wie eine Übung letzten Monat lief, was du bei einem schmerzenden Knie tun sollst oder wie eine kurze Einheit hineinpasst. Er kann die Sätze einer Übung nachsehen, deine Woche planen, eine Verletzung eintragen, eine Routine speichern, ein Gewicht eintragen, deine Werte aktualisieren, dein Training starten, die heutige Entscheidung ändern oder während eines Trainings eine Übung tauschen und den Rest in deine Minuten packen. Zwischen den Sätzen öffnet Liftsmith-Coach fragen den Chat. Jede Änderung zeigt zuerst eine Karte, die du bestätigst, außer du lässt sie sofort übernehmen.",
       proPart:
         "Ohne Pro bekommst du nach deinem ersten Training 5 Nachrichten; Pro bringt 20 Credits im Monat, und der Coach AI Pass legt 150 drauf.",
       note: "Braucht ein Konto und eine Verbindung; nicht für unter 18-Jährige. Er bleibt bei Training, Gesundheit, Ernährungstipps und Bewegung und kümmert sich nie um Zahlungen, Nachrichten oder deinen Zyklus.",

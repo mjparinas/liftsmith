@@ -4,6 +4,17 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.teamSetup.title": "Team session setup stays open",
+  "wn.c.teamSetup.body": "Starting a team session stays on screen when there is no saved routine yet, and says what to do next.",
+  "wn.c.coachHistory.title": "Coach looks up your lift history",
+  "wn.c.coachHistory.body":
+    "Ask Liftsmith Coach how a lift went last month or what you did last Tuesday. It reads the sets from your log for that answer.",
+  "wn.c.coachWorkout.title": "Coach can swap and shorten a workout",
+  "wn.c.coachWorkout.body":
+    "During a workout it can propose a swap, a machine-taken change, or fitting the rest into the minutes you have. Each change still waits for Apply.",
+  "wn.c.coachRestAsk.title": "Ask Coach between sets",
+  "wn.c.coachRestAsk.body":
+    "During rest, Ask Liftsmith Coach opens the chat. It stays hidden while a set is in progress, so it never sits on Log set.",
   "wn.c.chatTimes.title": "Chat times and day marks",
   "wn.c.chatTimes.body":
     "Chats, including Liftsmith Coach, show when each message was sent, and a date in the middle when a new day starts.",
@@ -540,6 +551,18 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.teamSetup.title": "La preparación de la sesión de equipo se queda abierta",
+  "wn.c.teamSetup.body":
+    "Al empezar una sesión de equipo, la pantalla sigue abierta cuando aún no hay una rutina guardada, y dice qué hacer después.",
+  "wn.c.coachHistory.title": "El coach consulta el historial de un ejercicio",
+  "wn.c.coachHistory.body":
+    "Pregunta a Coach Liftsmith cómo fue un ejercicio el mes pasado o qué hiciste el martes. Lee las series de tu registro para responder.",
+  "wn.c.coachWorkout.title": "El coach puede cambiar y acortar un entrenamiento",
+  "wn.c.coachWorkout.body":
+    "Durante un entrenamiento puede proponer un cambio, otra máquina si la tuya está ocupada, o encajar el resto en los minutos que tienes. Cada cambio sigue esperando Aplicar.",
+  "wn.c.coachRestAsk.title": "Pregunta al coach entre series",
+  "wn.c.coachRestAsk.body":
+    "Durante el descanso, Preguntar a Coach Liftsmith abre el chat. Permanece oculto mientras haces una serie, para no tapar Anotar serie.",
   "wn.c.chatTimes.title": "Hora y día en los chats",
   "wn.c.chatTimes.body":
     "Los chats, incluido el coach Liftsmith, muestran cuándo se envió cada mensaje y una fecha en el centro cuando empieza un día nuevo.",
@@ -1087,6 +1110,18 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.teamSetup.title": "La préparation de la séance d’équipe reste ouverte",
+  "wn.c.teamSetup.body":
+    "Le démarrage d’une séance d’équipe reste affiché quand aucune routine n’est encore enregistrée, et indique la suite.",
+  "wn.c.coachHistory.title": "Le coach consulte l’historique d’un exercice",
+  "wn.c.coachHistory.body":
+    "Demandez à Coach Liftsmith comment un exercice s’est passé le mois dernier ou ce que vous avez fait mardi. Il lit les séries de votre journal pour répondre.",
+  "wn.c.coachWorkout.title": "Le coach peut changer et raccourcir une séance",
+  "wn.c.coachWorkout.body":
+    "Pendant une séance, il peut proposer un changement, une autre machine si la vôtre est prise, ou faire tenir le reste dans le temps qu’il vous reste. Chaque changement attend toujours Appliquer.",
+  "wn.c.coachRestAsk.title": "Demandez au coach entre les séries",
+  "wn.c.coachRestAsk.body":
+    "Pendant le repos, Demander à Coach Liftsmith ouvre le chat. Il reste masqué pendant une série, pour ne pas recouvrir Noter la série.",
   "wn.c.chatTimes.title": "Heure et jour dans les chats",
   "wn.c.chatTimes.body":
     "Les chats, y compris le coach Liftsmith, indiquent l'heure d'envoi de chaque message et une date au centre quand un nouveau jour commence.",
@@ -1638,6 +1673,18 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.teamSetup.title": "Die Vorbereitung der Teamsitzung bleibt offen",
+  "wn.c.teamSetup.body":
+    "Eine Teamsitzung bleibt auf dem Bildschirm, wenn noch keine Routine gespeichert ist, und sagt, was als Nächstes zu tun ist.",
+  "wn.c.coachHistory.title": "Coach liest den Verlauf einer Übung",
+  "wn.c.coachHistory.body":
+    "Frag den Liftsmith-Coach, wie eine Übung letzten Monat lief oder was du letzten Dienstag gemacht hast. Er liest die Sätze aus deinem Protokoll.",
+  "wn.c.coachWorkout.title": "Coach kann ein Training tauschen und kürzen",
+  "wn.c.coachWorkout.body":
+    "Während eines Trainings kann er einen Wechsel, eine Änderung bei belegtem Gerät oder das Packen des Rests in deine Minuten vorschlagen. Jede Änderung wartet weiter auf Übernehmen.",
+  "wn.c.coachRestAsk.title": "Coach zwischen den Sätzen fragen",
+  "wn.c.coachRestAsk.body":
+    "In der Pause öffnet Liftsmith-Coach fragen den Chat. Während eines Satzes bleibt er weg, damit er nicht auf Satz eintragen sitzt.",
   "wn.c.chatTimes.title": "Uhrzeit und Tag in Chats",
   "wn.c.chatTimes.body":
     "Chats, auch der Liftsmith-Coach, zeigen, wann jede Nachricht gesendet wurde, und in der Mitte ein Datum, wenn ein neuer Tag beginnt.",
@@ -2183,6 +2230,18 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.teamSetup.title": "La preparazione della sessione di squadra resta aperta",
+  "wn.c.teamSetup.body":
+    "L’avvio di una sessione di squadra resta sullo schermo quando non c’è ancora una routine salvata, e dice cosa fare dopo.",
+  "wn.c.coachHistory.title": "Il coach consulta lo storico di un esercizio",
+  "wn.c.coachHistory.body":
+    "Chiedi a Coach Liftsmith com’è andato un esercizio il mese scorso o cosa hai fatto martedì. Legge le serie dal tuo registro per rispondere.",
+  "wn.c.coachWorkout.title": "Il coach può cambiare e accorciare un allenamento",
+  "wn.c.coachWorkout.body":
+    "Durante un allenamento può proporre un cambio, un’altra macchina se la tua è occupata, o far stare il resto nei minuti che hai. Ogni modifica aspetta ancora Applica.",
+  "wn.c.coachRestAsk.title": "Chiedi al coach tra le serie",
+  "wn.c.coachRestAsk.body":
+    "Durante il recupero, Chiedi a Coach Liftsmith apre la chat. Resta nascosto durante una serie, così non copre Registra serie.",
   "wn.c.chatTimes.title": "Orario e giorno nelle chat",
   "wn.c.chatTimes.body":
     "Le chat, compreso il coach Liftsmith, mostrano quando è stato inviato ogni messaggio e una data al centro quando inizia un nuovo giorno.",
@@ -2728,6 +2787,15 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.teamSetup.title": "チームセッションの準備画面が開いたままになります",
+  "wn.c.teamSetup.body": "保存したルーティンがまだないときも、チームセッションの開始画面はそのまま表示され、次にすることを伝えます。",
+  "wn.c.coachHistory.title": "コーチが種目の履歴を調べます",
+  "wn.c.coachHistory.body": "先月の種目の様子や、先週の火曜日に何をしたかをLiftsmithコーチに聞けます。回答のために記録のセットを読みます。",
+  "wn.c.coachWorkout.title": "コーチが種目の変更と短縮ができます",
+  "wn.c.coachWorkout.body":
+    "ワークアウト中に、種目の変更、マシン使用中の入れ替え、残りを持ち時間に収める提案ができます。変更はこれまでどおり適用を待ちます。",
+  "wn.c.coachRestAsk.title": "セットの合間にコーチへ聞く",
+  "wn.c.coachRestAsk.body": "休憩中は「Liftsmithコーチに聞く」でチャットが開きます。セット中は隠れ、「セットを記録」に重なりません。",
   "wn.c.chatTimes.title": "チャットの時刻と日付",
   "wn.c.chatTimes.body": "Liftsmith Coachを含むチャットに、各メッセージの送信時刻と、日付が変わる位置の中央に日付が出ます。",
   "wn.c.coachCreditsSoon.title": "クレジットが尽きる前にコーチが知らせる",
@@ -3251,6 +3319,17 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.teamSetup.title": "A preparação da sessão do time continua aberta",
+  "wn.c.teamSetup.body": "Começar uma sessão do time permanece na tela quando ainda não há uma rotina salva, e diz o que fazer em seguida.",
+  "wn.c.coachHistory.title": "O coach consulta o histórico de um exercício",
+  "wn.c.coachHistory.body":
+    "Pergunte ao Coach Liftsmith como um exercício foi no mês passado ou o que você fez na terça. Ele lê as séries do seu registro para responder.",
+  "wn.c.coachWorkout.title": "O coach pode trocar e encurtar um treino",
+  "wn.c.coachWorkout.body":
+    "Durante um treino, ele pode propor uma troca, outra máquina se a sua estiver ocupada, ou encaixar o resto nos minutos que você tem. Cada mudança ainda espera Aplicar.",
+  "wn.c.coachRestAsk.title": "Pergunte ao coach entre as séries",
+  "wn.c.coachRestAsk.body":
+    "Durante o descanso, Perguntar ao Coach Liftsmith abre o chat. Ele fica oculto durante uma série, para não cobrir Registrar série.",
   "wn.c.chatTimes.title": "Hora e dia nas conversas",
   "wn.c.chatTimes.body":
     "As conversas, incluindo o Coach Liftsmith, mostram quando cada mensagem foi enviada e uma data no meio quando começa um dia novo.",
@@ -3789,6 +3868,16 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.teamSetup.title": "팀 세션 준비 화면이 그대로 열려 있어요",
+  "wn.c.teamSetup.body": "저장한 루틴이 아직 없어도 팀 세션 시작 화면이 그대로 보이고, 다음에 할 일을 알려 줘요.",
+  "wn.c.coachHistory.title": "코치가 운동 기록을 찾아봐요",
+  "wn.c.coachHistory.body":
+    "지난달 운동이 어땠는지, 지난 화요일에 무엇을 했는지 Liftsmith 코치에게 물어보세요. 답하려면 기록의 세트를 읽어요.",
+  "wn.c.coachWorkout.title": "코치가 운동을 바꾸고 줄일 수 있어요",
+  "wn.c.coachWorkout.body":
+    "운동 중에 교체, 사용 중인 머신 바꾸기, 남은 운동을 가진 시간에 맞추기를 제안할 수 있어요. 변경은 여전히 적용을 기다려요.",
+  "wn.c.coachRestAsk.title": "세트 사이에 코치에게 물어보기",
+  "wn.c.coachRestAsk.body": "휴식 중에는 Liftsmith 코치에게 물어보기로 채팅이 열려요. 세트 중에는 숨겨져 세트 기록 버튼을 가리지 않아요.",
   "wn.c.chatTimes.title": "채팅 시각과 날짜",
   "wn.c.chatTimes.body": "Liftsmith Coach를 포함한 채팅에 각 메시지가 보내진 시각이 보이고, 날짜가 바뀌면 가운데에 날짜가 표시됩니다.",
   "wn.c.coachCreditsSoon.title": "크레딧이 떨어지기 전에 코치가 알려 줘요",
@@ -4298,6 +4387,17 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.teamSetup.title": "Przygotowanie treningu drużyny zostaje na ekranie",
+  "wn.c.teamSetup.body": "Start treningu drużyny zostaje na ekranie, gdy nie ma jeszcze zapisanej rutyny, i mówi, co zrobić dalej.",
+  "wn.c.coachHistory.title": "Coach sprawdza historię ćwiczenia",
+  "wn.c.coachHistory.body":
+    "Zapytaj Coacha Liftsmith, jak ćwiczenie poszło w zeszłym miesiącu albo co robiłeś w zeszły wtorek. Żeby odpowiedzieć, czyta serie z twojego dziennika.",
+  "wn.c.coachWorkout.title": "Coach może zamienić i skrócić trening",
+  "wn.c.coachWorkout.body":
+    "W trakcie treningu może zaproponować zamianę, zmianę przy zajętym sprzęcie albo zmieszczenie reszty w minutach, które masz. Każda zmiana nadal czeka na Zastosuj.",
+  "wn.c.coachRestAsk.title": "Zapytaj coacha między seriami",
+  "wn.c.coachRestAsk.body":
+    "W przerwie Zapytaj Coacha Liftsmith otwiera czat. W trakcie serii jest schowany, więc nie zasłania Zapisz serię.",
   "wn.c.chatTimes.title": "Godzina i dzień na czatach",
   "wn.c.chatTimes.body":
     "Czaty, w tym Coach Liftsmith, pokazują, kiedy wysłano każdą wiadomość, oraz datę pośrodku, gdy zaczyna się nowy dzień.",
@@ -4835,6 +4935,17 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.teamSetup.title": "Takım seansı hazırlığı açık kalır",
+  "wn.c.teamSetup.body": "Kayıtlı bir rutin henüz yokken takım seansını başlatmak ekranda kalır ve sonra ne yapılacağını söyler.",
+  "wn.c.coachHistory.title": "Koç bir hareketin geçmişine bakar",
+  "wn.c.coachHistory.body":
+    "Liftsmith Koçu’na bir hareketin geçen ay nasıl gittiğini ya da geçen salı ne yaptığını sor. Yanıt için kaydındaki setleri okur.",
+  "wn.c.coachWorkout.title": "Koç antrenmanı değiştirebilir ve kısaltabilir",
+  "wn.c.coachWorkout.body":
+    "Antrenman sırasında bir değişiklik, dolu makine için başka bir hareket ya da kalanı elindeki dakikalara sığdırmayı önerebilir. Her değişiklik yine Uygula’yı bekler.",
+  "wn.c.coachRestAsk.title": "Setler arasında koça sor",
+  "wn.c.coachRestAsk.body":
+    "Dinlenirken Liftsmith Koçu’na sor sohbeti açar. Set sırasında gizli kalır, böylece Seti kaydet’in üstüne binmez.",
   "wn.c.chatTimes.title": "Sohbetlerde saat ve gün",
   "wn.c.chatTimes.body":
     "Liftsmith Coach dahil sohbetler her iletinin gönderildiği saati ve yeni bir gün başladığında ortada tarihi gösterir.",
