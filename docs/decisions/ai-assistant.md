@@ -6,7 +6,7 @@ Part of the decision record. [AGENTS.md](../../AGENTS.md) has the rules that app
 
 A lifter can connect their own AI assistant (Claude first) to Liftsmith and ask it about their own training: "how is my bench going", "why is today lighter", "what did I do last Tuesday". The assistant reads through our **MCP server** (`POST /api/mcp/`) and **only reads**: no tool logs, changes or deletes anything, and every tool says `readOnlyHint`. It is Pro (`assistantLink` in `PRO_FEATURES`), never for under-18s, and has its own admin kill switch (flag `assistantLink`, on by default).
 
-This is not the in-app **Liftsmith coach** chat ([Liftsmith coach](liftsmith-coach.md)): MCP stays **read-only**. Writes and confirm-gated actions live only in the in-app coach.
+This is not the in-app **Liftsmith Coach** chat ([Liftsmith Coach](liftsmith-coach.md)): MCP stays **read-only**. Writes and confirm-gated actions live only in the in-app coach.
 
 ## How a lifter connects
 

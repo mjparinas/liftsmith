@@ -120,7 +120,7 @@ export const en = {
   "pro.ft.assistantLink": "Connect an AI assistant",
   "pro.fb.assistantLink":
     "Ask your own AI assistant about your workouts, lifts and weekly sets. It can only read, never changes anything, and you choose what it sees.",
-  "pro.ft.liftsmithCoach": "Liftsmith coach: 20 credits a month",
+  "pro.ft.liftsmithCoach": "Liftsmith Coach: 20 credits a month",
   "pro.fb.liftsmithCoach":
     "Ask the in-app AI coach about your training and let it plan your week, log an injury or change today's workout, every change confirmed by you.",
   "pro.status.school":

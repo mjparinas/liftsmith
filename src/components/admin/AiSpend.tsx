@@ -1,6 +1,6 @@
 "use client";
 
-// Admin › AI: Anthropic spend for Liftsmith coach and the admin helpers (src/server/aiSpendReport.ts).
+// Admin › AI: Anthropic spend for Liftsmith Coach and the admin helpers (src/server/aiSpendReport.ts).
 import { useEffect, useState } from "react";
 
 import type { AiSpendReport, TokenTotals } from "@/server/aiSpendReport";
@@ -91,7 +91,7 @@ export function AiSpend({ goUser }: { goUser: (q: string) => void }) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <p className="max-w-3xl text-sm text-muted">
-          Anthropic API spend for Liftsmith coach (Haiku, per-account credits) and Admin AI helpers (Haiku + Sonnet, shared daily cap). Same{" "}
+          Anthropic API spend for Liftsmith Coach (Haiku, per-account credits) and Admin AI helpers (Haiku + Sonnet, shared daily cap). Same{" "}
           <code className="text-xs">ANTHROPIC_API_KEY</code>
           {data.configured ? " is set" : " is missing"}. Token counts start on new turns after this panel shipped; older rows show spend and
           credits only.
@@ -139,7 +139,7 @@ export function AiSpend({ goUser }: { goUser: (q: string) => void }) {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card
-          title="Liftsmith coach"
+          title="Liftsmith Coach"
           subtitle={`${data.coach.model} · $${data.coach.price.inputPerM}/M in · $${data.coach.price.outputPerM}/M out · cache reads $${data.coach.price.cacheReadPerM}/M`}
         >
           <div className="grid grid-cols-2 gap-3">

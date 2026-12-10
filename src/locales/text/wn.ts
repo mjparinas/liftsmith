@@ -6,7 +6,7 @@ import type { Message } from "@/lib/i18n";
 export const en = {
   "wn.c.coachStats.title": "Coach updates your stats",
   "wn.c.coachStats.body":
-    "Ask Liftsmith coach to log a weigh-in or change your goal, experience, height, age, sex or units. It still shows a confirm card first — never pregnancy, cycle, name or privacy switches.",
+    "Ask Liftsmith Coach to log a weigh-in or change your goal, experience, height, age, sex or units. It still shows a confirm card first — never pregnancy, cycle, name or privacy switches.",
   "wn.c.dbGoodMorning.title": "Dumbbell good mornings look right",
   "wn.c.dbGoodMorning.body":
     "The how-to holds one dumbbell at the chest, and the weight is for that one bell — not a pair hanging by the knees.",
@@ -18,13 +18,13 @@ export const en = {
     "The greeting on Today gets its own line, so Coach, streak, level, AI and Settings no longer cut it off on a phone.",
   "wn.c.coachLauncher.title": "Coach lives by the header, not Start",
   "wn.c.coachLauncher.body":
-    "On phones, Liftsmith coach is an AI chip in Today’s header and a labeled chip on other tabs — clear of Start workout — with the keyboard keeping the send box in view.",
+    "On phones, Liftsmith Coach is an AI chip in Today’s header and a labeled chip on other tabs — clear of Start workout — with the keyboard keeping the send box in view.",
   "wn.c.coachTone.title": "Coach sounds like a coach",
   "wn.c.coachTone.body":
-    "Liftsmith coach answers with a sharper gym-floor voice: direct, a little dry humour, action then why — still no named persona, and still one change to confirm at a time.",
+    "Liftsmith Coach answers with a sharper gym-floor voice: direct, a little dry humour, action then why — still no named persona, and still one change to confirm at a time.",
   "wn.c.coachDiscover.title": "Coach shows up when Awards open",
   "wn.c.coachDiscover.body":
-    "After your first workout, Done and Today offer Ask for Liftsmith coach. The empty chat keeps two prompts — today’s plan first — and changes wait for Apply.",
+    "After your first workout, Done and Today offer Ask for Liftsmith Coach. The empty chat keeps two prompts — today’s plan first — and changes wait for Apply.",
   "wn.c.coachHarden.title": "Coach Undo survives app-switching",
   "wn.c.coachHarden.body":
     "After an auto-applied change, Undo stays for longer and pauses while the app is in the background. Never mode says answers-only on suggestion cards, and Pass buy taps stay full-size.",
@@ -33,17 +33,17 @@ export const en = {
     "On the phone, Apply and No thanks stack full-width for one-handed taps and larger text. The floating chip clears landscape cutouts, and the desktop coach window stays on short screens.",
   "wn.c.coachStream.title": "Coach answers as it goes",
   "wn.c.coachStream.body":
-    "Liftsmith coach types its reply into the chat as it writes, instead of waiting for the whole answer. Suggested changes still show when the reply is finished, and you confirm them the same way.",
+    "Liftsmith Coach types its reply into the chat as it writes, instead of waiting for the whole answer. Suggested changes still show when the reply is finished, and you confirm them the same way.",
   "wn.c.coachSheetSafe.title": "Coach chat clears the nav bar",
   "wn.c.coachSheetSafe.body":
-    "On phones, Liftsmith coach’s sheet no longer scrolls as a whole or sits under Android’s buttons — the messages scroll inside, and the send box stays above the system bar.",
+    "On phones, Liftsmith Coach’s sheet no longer scrolls as a whole or sits under Android’s buttons — the messages scroll inside, and the send box stays above the system bar.",
   "wn.c.rateMoments.title": "Asked to rate after a win",
   "wn.c.rateMoments.body":
     "On the phone apps, the store's rating prompt can appear after a PR, weekly goal, season tier, workout milestone or 30-day challenge mark — never mid-set, and not right after a discarded workout, feedback, a closed paywall or a lapsed trial.",
   "wn.c.rateSettings.title": "Rate Liftsmith in Help",
   "wn.c.rateSettings.body":
     "Settings › Help › Rate Liftsmith opens the store listing when you want to leave a rating. We never ask for stars or reward a review.",
-  "wn.c.liftsmithCoach.title": "Meet Liftsmith coach",
+  "wn.c.liftsmithCoach.title": "Meet Liftsmith Coach",
   "wn.c.liftsmithCoach.body":
     "Tap the coach bubble to ask about your training: why today looks the way it does, a sore knee, a short session. It can plan your week, save a routine or start your workout, and you confirm every change. 5 free messages after your first workout; Pro gets 20 a month.",
   "wn.c.planPhaseC.title": "Plans for trap bars, quiet flats and twenty minutes",

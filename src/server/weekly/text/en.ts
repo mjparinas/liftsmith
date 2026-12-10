@@ -1337,9 +1337,9 @@ export const emails: Record<string, Words> = {
     dyk: "Your assistant can also explain a coach's note or a deload in more detail, using your own numbers.",
   },
   "liftsmith-coach": {
-    title: "Meet Liftsmith coach",
+    title: "Meet Liftsmith Coach",
     intro:
-      "Liftsmith coach is a coach you can message inside the app. It knows your training and can make changes to your plan, but only the ones you approve.",
+      "Liftsmith Coach is a coach you can message inside the app. It knows your training and can make changes to your plan, but only the ones you approve.",
     points: [
       "Ask why today's workout looks the way it does, what to do about a sore shoulder, or how to fit a session into 30 minutes.",
       "It can plan your week, save a routine, log an injury, start a deload or start your workout. Each change shows up as a card for you to approve first.",
@@ -1347,7 +1347,7 @@ export const emails: Record<string, Words> = {
       "It sticks to you, your training, recovery and nutrition advice. Anything else gets a polite no.",
       "Pro includes 20 messages a month, and your first finished workout unlocks 5 free ones to try it.",
     ],
-    dyk: "Settings › Liftsmith coach lets you choose whether changes ask first, apply with an Undo, or are never made at all.",
+    dyk: "Settings › Liftsmith Coach lets you choose whether changes ask first, apply with an Undo, or are never made at all.",
   },
   "done-today-widget": {
     title: "Done for today on your widgets",

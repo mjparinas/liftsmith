@@ -28,5 +28,5 @@ Gap item 1 from the 2026-11-17 gap analysis, picked by Melvin on 2026-11-19 with
 
 From the same gap list:
 
-- **"Ask the coach" / Liftsmith coach** (gap item 2): **built** as of 2026-12-08 — in-app permissioned AI chat with confirm-gated actions ([Liftsmith coach](liftsmith-coach.md)). Earlier “not now” (Melvin, 2026-11-19) is superseded. Read-only external MCP remains separate ([AI assistant](ai-assistant.md)).
+- **"Ask the coach" / Liftsmith Coach** (gap item 2): **built** as of 2026-12-08 — in-app permissioned AI chat with confirm-gated actions ([Liftsmith Coach](liftsmith-coach.md)). Earlier “not now” (Melvin, 2026-11-19) is superseded. Read-only external MCP remains separate ([AI assistant](ai-assistant.md)).
 - **Jump test readiness lab** (gap item 9: a jump test as a readiness check in Labs): declined (Melvin, 2026-11-19: "nah").

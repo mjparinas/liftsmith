@@ -53,7 +53,7 @@ export const RELEASES: readonly AppRelease[] = [
   {
     version: "0.73.0",
     day: "2026-12-26",
-    headline: "Liftsmith coach can update your stats and log a weigh-in",
+    headline: "Liftsmith Coach can update your stats and log a weigh-in",
     changes: [{ id: "coachStats", kind: "better", icon: "sparkle", gate: "adult", route: "today" }],
   },
   {
@@ -68,7 +68,7 @@ export const RELEASES: readonly AppRelease[] = [
   {
     version: "0.71.3",
     day: "2026-12-24",
-    headline: "Liftsmith coach sits clearer on the phone, and Today’s greeting fits",
+    headline: "Liftsmith Coach sits clearer on the phone, and Today’s greeting fits",
     changes: [
       { id: "todayGreeting", kind: "fixed", icon: "today", route: "today" },
       { id: "coachStream", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
@@ -82,7 +82,7 @@ export const RELEASES: readonly AppRelease[] = [
   {
     version: "0.71.1",
     day: "2026-12-23",
-    headline: "Liftsmith coach’s sheet clears the phone’s nav bar",
+    headline: "Liftsmith Coach’s sheet clears the phone’s nav bar",
     changes: [{ id: "coachSheetSafe", kind: "fixed", icon: "sparkle", gate: "adult", route: "today" }],
   },
   {
@@ -97,7 +97,7 @@ export const RELEASES: readonly AppRelease[] = [
   {
     version: "0.70.0",
     day: "2026-12-21",
-    headline: "Liftsmith coach: an AI coach in the app that knows your training and suggests changes you confirm",
+    headline: "Liftsmith Coach: an AI coach in the app that knows your training and suggests changes you confirm",
     changes: [{ id: "liftsmithCoach", kind: "new", icon: "sparkle", gate: "adult", route: "today" }],
   },
   {

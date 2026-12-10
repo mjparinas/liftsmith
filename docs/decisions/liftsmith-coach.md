@@ -1,10 +1,10 @@
-# Liftsmith coach (in-app AI)
+# Liftsmith Coach (in-app AI)
 
 Part of the decision record. [AGENTS.md](../../AGENTS.md) has the rules that apply to every change.
 
 ## What it is (Melvin, 2026-12-08)
 
-**Liftsmith coach** is the in-app AI chat that explains the plan from the same engine as the app and can propose the same actions a lifter can take in the UI. Every write lands as a **confirm card** (or follows the lifter's confirm setting) and then calls the existing store methods on the device — offline-first events + sync. It is **not** a generic LLM, not a food diary bot, and **not** a replacement for a human coach ([Trainer mode](trainer-mode.md)).
+**Liftsmith Coach** is the in-app AI chat that explains the plan from the same engine as the app and can propose the same actions a lifter can take in the UI. Every write lands as a **confirm card** (or follows the lifter's confirm setting) and then calls the existing store methods on the device — offline-first events + sync. It is **not** a generic LLM, not a food diary bot, and **not** a replacement for a human coach ([Trainer mode](trainer-mode.md)).
 
 The separate product **Connect an AI assistant** stays read-only MCP for the lifter's own Claude (or similar) ([AI assistant](ai-assistant.md)). External MCP never writes.
 
@@ -12,10 +12,10 @@ Earlier parking as “not now” in [Workouts from other apps](outside-workouts.
 
 ## Naming and voice
 
-- In-app name: **Liftsmith coach** (UI, What's new, features page).
+- In-app name: **Liftsmith Coach** (UI, What's new, features page).
 - External MCP card stays **Connect an AI assistant**.
 - Voice: sharp, calm gym coach who knows the log — action + why, a little dry humour when it fits; never cheerleading, corporate, or a named persona (no “Mal”).
-- Copy must keep **Liftsmith coach** (AI) distinct from **Your coach** (human).
+- Copy must keep **Liftsmith Coach** (AI) distinct from **Your coach** (human).
 
 ## Who can use it
 
@@ -70,7 +70,7 @@ Writes are proposed as structured `proposedActions[]`. The client applies them w
 
 ### Confirm setting (`profile.coachConfirm`)
 
-UI labels (Settings › Liftsmith coach › When it suggests a change): **Ask first** / **Apply right away** / **Never change**.
+UI labels (Settings › Liftsmith Coach › When it suggests a change): **Ask first** / **Apply right away** / **Never change**.
 
 - **`ask`** (default): every write shows Apply and No thanks with why.
 - **`approve`**: apply proposed writes immediately; Undo appears when they can be reversed.
@@ -78,8 +78,8 @@ UI labels (Settings › Liftsmith coach › When it suggests a change): **Ask fi
 
 ## UX
 
-- Reuse the **messenger pattern**: desktop dock like [`ChatDock.tsx`](../../src/components/app/ChatDock.tsx) with a **Liftsmith coach** thread; phone/tablet/native get a **sheet** opened from a labeled launcher — **Today’s header chip** (so it never fights Start workout) and a **left labeled chip** above the tab bar on other tab screens (hidden during stretch / coaching chat, and whenever the tab bar is gone so it never fights Log set).
-- Not only a Today chip — always reachable when the feature is available (Settings › Liftsmith coach too).
+- Reuse the **messenger pattern**: desktop dock like [`ChatDock.tsx`](../../src/components/app/ChatDock.tsx) with a **Liftsmith Coach** thread; phone/tablet/native get a **sheet** opened from a labeled launcher — **Today’s header chip** (so it never fights Start workout) and a **left labeled chip** above the tab bar on other tab screens (hidden during stretch / coaching chat, and whenever the tab bar is gone so it never fights Log set).
+- Not only a Today chip — always reachable when the feature is available (Settings › Liftsmith Coach too).
 - One control per destination (no second button that opens the same chat; no floating FAB over Start).
 - Confirm cards: **one pending Apply at a time**; the model proposes at most one write per turn.
 
@@ -102,7 +102,7 @@ API key stays on the server. Product spend is `coach_ai_*` admin_settings / tabl
 - **Streaming answers** (Melvin, 2026-12-08): the chat shows "Thinking…" until the first text chunk, then types the reply into the coach bubble; action cards still appear only on `done`, never mid-stream.
 - **The Pass** (`src/server/coachAiPass.ts`, `src/app/api/coach-ai/pass/route.api.ts`): [Money](money.md) "Coach AI Pass".
 - **Client** (`src/lib/coachAi.ts`): the chat on the device per account (`ls.coachAi.chat.<account>`, wiped on sign-out) **and** the full transcript on the account (`coach_ai_messages`, kept until Clear chat or account delete). Open pulls the newest **30** (`GET /api/coach-ai/?history=1`); scroll up or Show earlier loads another **30** (`&before=`); `sendCoach` reads the NDJSON stream and grows the assistant bubble on each `delta`, then attaches actions on `done`; each turn is saved on the account when Haiku finishes; Apply / dismiss / Undo update the stored action state. Account-only: never shared with a human coach, never in MCP. Today's plan and settings go as `state` each turn (the server can't rebuild today's plan). `applyAction` is the one place an action runs, through the store's own methods. Undo puts back exactly the profile keys, routine and call the action changed.
-- **UI:** `CoachAiChat.tsx` (thread, cards, credits, out-of-credits upsell; the kettlebell mascot is the coach's avatar beside its messages; empty state is title + one line + two try prompts with today's ask highlighted; Never mode labels pending suggestions as answers-only; Undo after auto-apply lasts `UNDO_MS` of visible time and pauses while the app is backgrounded; Pass buy buttons stay ≥48 dp; Apply is single-flight; on phones Apply / No thanks stack full-width for one thumb and large text, side-by-side from `sm`; sheet height tracks the visual viewport so the Android keyboard doesn't cover Send; phone IME Return is a new line, Enter-to-send only on desktop; streaming reply grows in the bubble until `done`), `CoachAiBubble.tsx` (phones and tablets: Today's header AI chip, elsewhere a left labeled chip above the tab bar with landscape safe-area max-width and taller `--coach-chip` clearance; opens a pinned sheet; waits for the first finished workout), `CoachDiscover.tsx` (compact one-shot tip on Today and a New-for-you row on Done when Awards open — Ask opens the real chat; Got it dismisses; `liftsmith.coachTip`), the `ai:coach` window in `ChatDock.tsx` (desktop, height capped to the viewport; its own kettlebell launcher), and Settings › Liftsmith coach (`#/settings/coach`, `CoachAiSettings.tsx`; in the settings search), there for signed-in adults from the start.
+- **UI:** `CoachAiChat.tsx` (thread, cards, credits, out-of-credits upsell; the kettlebell mascot is the coach's avatar beside its messages; empty state is title + one line + two try prompts with today's ask highlighted; Never mode labels pending suggestions as answers-only; Undo after auto-apply lasts `UNDO_MS` of visible time and pauses while the app is backgrounded; Pass buy buttons stay ≥48 dp; Apply is single-flight; on phones Apply / No thanks stack full-width for one thumb and large text, side-by-side from `sm`; sheet height tracks the visual viewport so the Android keyboard doesn't cover Send; phone IME Return is a new line, Enter-to-send only on desktop; streaming reply grows in the bubble until `done`), `CoachAiBubble.tsx` (phones and tablets: Today's header AI chip, elsewhere a left labeled chip above the tab bar with landscape safe-area max-width and taller `--coach-chip` clearance; opens a pinned sheet; waits for the first finished workout), `CoachDiscover.tsx` (compact one-shot tip on Today and a New-for-you row on Done when Awards open — Ask opens the real chat; Got it dismisses; `liftsmith.coachTip`), the `ai:coach` window in `ChatDock.tsx` (desktop, height capped to the viewport; its own kettlebell launcher), and Settings › Liftsmith Coach (`#/settings/coach`, `CoachAiSettings.tsx`; in the settings search), there for signed-in adults from the start.
 - **Analytics:** `feature` with `name: "coach_ai_action"` and `detail: "<tool>:<applied|dismissed|failed|undone>"`, never the arguments or the words.
 
 ## Shipping checklist (same change as code)

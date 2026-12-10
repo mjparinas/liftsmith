@@ -1308,7 +1308,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       },
       {
         id: "liftsmith-coach",
-        name: "Liftsmith coach",
+        name: "Liftsmith Coach",
         body: "An AI coach inside the app that knows your training. Ask why today looks the way it does, what to do about a sore knee or how to fit a short session in, and it can plan your week, log an injury, save a routine, log a weigh-in, update your stats, start your workout or change today's call. Every change shows a card you confirm first, unless you choose to apply them at once.",
         tier: "both",
         proPart: "Free lifters get 5 messages after their first workout; Pro gets 20 credits a month, and the Coach AI Pass adds 150.",

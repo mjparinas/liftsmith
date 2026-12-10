@@ -197,6 +197,9 @@ export function VersionRow() {
   return (
     <div className="card space-y-3 px-4 py-3">
       <div className="flex items-center gap-3">
+        <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-raised text-accent">
+          <Icon name="info" size={20} />
+        </span>
         <span className="min-w-0 flex-1">
           <span className="block font-semibold">{t("wn.row")}</span>
           <span className="block text-sm text-muted tabular-nums">{version}</span>

@@ -14,7 +14,7 @@ Melvin asked on 2026-11-10 whether Settings had too much. The audit found one lo
   - *Your data and privacy:* saving and backup, export sets CSV, import, usage stats (a switch, with the privacy link and install id), erase this device.
 - **Old deep links still land:** `#/settings/saving` opens Your data at Saving and backup; `#/settings/themes` and `#/settings/accessibility` open Look and feel at that section (`LEGACY`).
 - **Connected apps** (Health Connect, Apple Health, heart rate monitor, Strava and others) is its own page, `#/connections`, built in its own thread; Settings has one row for it.
-- **Every row on the Settings screen has its own icon** (UX audit, 2026-11-13): Account is a lock, Gyms a pin, Connected apps a link, Coaching people, Training a target, Workout a dumbbell, Look and feel a moon, Data and privacy layers and Labs a light bulb, so no two rows read as the same thing.
+- **Every row on the Settings screen has its own icon** (UX audit, 2026-11-13): Account is a lock, Gyms a pin, Connected apps a link, Coaching people, Training a target, Workout a dumbbell, Look and feel a moon, Data and privacy layers and Labs a light bulb, so no two rows read as the same thing. Help: Community chat, feedback mail, Rate a star, Admin a server, Version info. On Training, the current program is a flag and Browse plans layers; on Workout, Plan details is a list; on Body, the weigh-in is progress.
 
 ## What moved or merged
 
