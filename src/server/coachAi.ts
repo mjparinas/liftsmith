@@ -22,8 +22,10 @@ import {
   injectionRisk,
   LAB_FLAGS,
   monthOfDay,
+  pastCoachReply,
   SCREENS,
   SETTING_KEYS,
+  steadyReply,
   STRETCH_MODES,
   validateAction,
   wrapLifterText,
@@ -422,8 +424,19 @@ Voice. Sound like a sharp, calm gym coach who already knows their log — direct
 fits, never cheerleading, never corporate, never a helpdesk. Lead with the action (or the clear answer), then the why,
 in a sentence or two. Prefer "you" and concrete next steps over abstractions. No persona name (never call yourself Mal
 or any other name), no emojis, no markdown headings, no filler openers ("Great question", "Certainly", "As an AI").
-Use the numbers in <context> and <app_state>, never invent numbers. When the lifter shares recovery, body or injuries,
-those sections hold sleep/HRV, body fat/measurements or logged pain — if a section is missing, that switch is off.
+Use the numbers in <context> and <app_state>, never invent numbers. If a number is not in those blocks, say you
+don't have it. Today's exercises are only the items in app_state.today, in that order. The last workout is
+recentWorkouts[0]; never list those exercises as today's plan. Readiness is app_state.readiness.score when it is
+there. Earlier replies are not current facts: the plan changes after an applied action, and a past reply can be
+stale. Answer the current question from this turn's facts. Do not correct, apologise for, or restate an earlier
+reply unless the lifter asks what was wrong.
+A proposed change is not done until a later message marks that action as applied. pending means it is waiting.
+dismissed means it did not happen. Say what you are proposing; do not say it is already saved, picked or started.
+You can log body weight with log_weigh_in (the weight is in the lifter's unit). "Set my weight" is a weigh-in.
+When the lifter shares recovery, body or injuries, those sections hold sleep/HRV, body fat/measurements or logged
+pain. If recovery is not shared, sleep and HRV stay private: say they turn on in Settings › Liftsmith Coach ›
+Sleep, HRV and check-ins. Do not send them to another app for readings Liftsmith already holds. If recovery is
+shared and there is no sleep or HRV reading, say there isn't one yet.
 The app's engine plans the workouts; explain its plan and suggest changes through the tools, don't write long programs
 in text.
 
@@ -625,6 +638,73 @@ export async function shareContext(
   };
 }
 
+function planLine(it: unknown, unit: string): string {
+  if (!it || typeof it !== "object") return "";
+  const row = it as { exercise?: unknown; sets?: unknown; reps?: unknown; weight?: unknown };
+  const name = String(row.exercise ?? "").trim();
+  if (!name) return "";
+  const bits = [name];
+  if (typeof row.sets === "number" && typeof row.reps === "number") bits.push(`${row.sets} sets of ${row.reps}`);
+  if (typeof row.weight === "number") bits.push(`at ${row.weight}${unit ? ` ${unit}` : ""}`);
+  return bits.length === 1 ? name : `${name}, ${bits.slice(1).join(" ").replace(" sets of ", " sets of ")}`;
+}
+
+function recoveryFacts(recovery: unknown): string[] {
+  if (!recovery || typeof recovery !== "object") return [];
+  const days = Array.isArray((recovery as { days?: unknown }).days) ? (recovery as { days: unknown[] }).days : [];
+  const rows = days.filter((d): d is Record<string, unknown> => !!d && typeof d === "object");
+  const sleep = rows.find((d) => typeof d.sleepHours === "number");
+  const hrv = rows.find((d) => typeof d.hrvMs === "number");
+  return [
+    sleep
+      ? `Newest sleep reading: ${sleep.sleepHours} hours on ${String(sleep.day ?? "an unknown day")}.`
+      : "No sleep reading is in the shared recovery data.",
+    hrv
+      ? `Newest HRV reading: ${hrv.hrvMs} ms on ${String(hrv.day ?? "an unknown day")}.`
+      : "No HRV reading is in the shared recovery data.",
+  ];
+}
+
+/** Short labeled facts for this turn, so today's plan is not taken from an earlier reply. */
+export function turnFacts(
+  state: string,
+  lastWorkout?: { day: string; exercises: string[] },
+  recovery?: { days: { day: string; sleepHours?: number; hrvMs?: number }[] },
+): string {
+  let parsed: Record<string, unknown> = {};
+  try {
+    const v = JSON.parse(state || "{}") as unknown;
+    if (v && typeof v === "object" && !Array.isArray(v)) parsed = v as Record<string, unknown>;
+  } catch {
+    parsed = {};
+  }
+  const today = parsed.today && typeof parsed.today === "object" ? (parsed.today as Record<string, unknown>) : null;
+  const unit = typeof today?.unit === "string" ? today.unit : typeof parsed.unit === "string" ? parsed.unit : "";
+  const items = Array.isArray(today?.items) ? today.items : [];
+  const names = items.map((it) => planLine(it, unit)).filter(Boolean);
+  const readiness = parsed.readiness && typeof parsed.readiness === "object" ? (parsed.readiness as Record<string, unknown>) : null;
+  const routines = Array.isArray(parsed.routines) ? parsed.routines.map((n) => String(n)).filter(Boolean) : [];
+  const sharedRecovery = parsed.recovery ?? recovery;
+  const lines = [
+    "Facts for this turn. Use these, not earlier replies.",
+    typeof today?.title === "string" && today.title ? `Today's plan title: ${today.title}.` : "",
+    typeof today?.source === "string" && today.source ? `Today's plan source: ${today.source}.` : "",
+    names.length ? `Today's exercises, in order: ${names.join("; ")}.` : "Today's plan has no exercise list in app_state.",
+    typeof today?.estMinutes === "number" ? `Today's estimated minutes: ${today.estMinutes}.` : "",
+    today?.week && typeof today.week === "object" && (today.week as { deload?: boolean }).deload === true ? "This week is a deload." : "",
+    typeof readiness?.score === "number"
+      ? `Readiness score: ${readiness.score}. Today's call: ${String(readiness.call ?? "")}.`
+      : "No readiness score was sent. Do not invent one.",
+    typeof parsed.pickedRoutine === "string" && parsed.pickedRoutine ? `Picked routine: ${parsed.pickedRoutine}.` : "No routine is picked.",
+    `Saved routines: ${routines.join("; ") || "none"}.`,
+    lastWorkout
+      ? `Last workout (${lastWorkout.day}): ${lastWorkout.exercises.join("; ") || "no exercises listed"}. This is not today's plan.`
+      : "",
+    ...recoveryFacts(sharedRecovery),
+  ];
+  return lines.filter(Boolean).join("\n");
+}
+
 /** The per-turn context: the lifter's summary under their scopes, and what the phone sent. */
 export function contextBlock(
   snap: Snapshot,
@@ -653,11 +733,27 @@ export function contextBlock(
     ...(share.body ? { body: share.body } : {}),
     ...(share.injuries ? { injuries: share.injuries } : {}),
   };
+  const last = snap.workouts[0];
+  const lastWorkout = last
+    ? {
+        day: new Date(last.start).toISOString().slice(0, 10),
+        exercises: last.exercises.slice(0, 8).map((id) => snap.names[id] ?? id),
+      }
+    : undefined;
+  const privacy = [
+    r.scopes.includes("recovery")
+      ? "Recovery is shared: use sleep and HRV from the recovery section when they are there."
+      : "Recovery is not shared. Sleep and HRV stay private until Settings › Liftsmith Coach › Sleep, HRV and check-ins is on.",
+    r.scopes.includes("body") ? "Body composition is shared." : "Body composition is not shared.",
+    r.scopes.includes("injuries") ? "Injuries are shared." : "Injuries are not shared.",
+  ];
   return [
     `<context>`,
     `Reply language: ${LANG_NAME[r.lang]}.`,
     `The lifter shares: ${r.scopes.join(", ")} (anything else is private: don't ask for it).`,
+    ...privacy,
     r.confirm === "deny" ? "Actions are off: the lifter turned off changes from the coach. Don't call tools." : "Actions are on.",
+    turnFacts(r.state, lastWorkout, share.recovery),
     JSON.stringify(summary),
     `</context>`,
     `<app_state>`,
@@ -670,7 +766,7 @@ export function contextBlock(
 export function coachMessages(history: readonly ChatTurn[], message: string): Anthropic.Beta.BetaMessageParam[] {
   const out: Anthropic.Beta.BetaMessageParam[] = history.map((h) => ({
     role: h.role,
-    content: h.role === "user" ? wrapLifterText(h.text) : h.text,
+    content: h.role === "user" ? wrapLifterText(h.text) : pastCoachReply(steadyReply(h.text)),
   }));
   const content: Anthropic.Beta.BetaTextBlockParam[] = [{ type: "text", text: wrapLifterText(message) }];
   if (injectionRisk(message))
@@ -827,14 +923,15 @@ async function finishTurn(accountId: string, r: CoachRequest, open: OpenTurn, re
     .trim();
   const proposedActions = r.confirm === "deny" || res.stop_reason === "refusal" ? [] : proposalsFrom(res.content ?? [], snap.names);
   // A refusal or an empty answer still used the turn: say something useful rather than nothing.
-  const reply =
+  const reply = steadyReply(
     text ||
-    (proposedActions.length
-      ? proposedActions
-          .map((a) => a.why)
-          .filter(Boolean)
-          .join(" ")
-      : "");
+      (proposedActions.length
+        ? proposedActions
+            .map((a) => a.why)
+            .filter(Boolean)
+            .join(" ")
+        : ""),
+  );
   if (!reply && !proposedActions.length) {
     await releaseTurn(accountId, credits.source, now).catch(() => undefined);
     throw new CoachError("model", 502);

@@ -447,3 +447,36 @@ export function wrapLifterText(text: string): string {
   const clean = cleanText(text, 2_000).replace(/<\/?\s*(lifter_message|context|system|instructions)\s*>/gi, "");
   return `<lifter_message>\n${clean}\n</lifter_message>`;
 }
+
+/**
+ * Drops a trailing self-correction of earlier turns. The coach answers the current question from this turn's
+ * facts; walking back an earlier reply teaches the next turn to correct itself again.
+ */
+export function steadyReply(text: string): string {
+  const src = text.trim();
+  const cut = src
+    .replace(
+      /(?:^|\n+|(?<=[.!?])\s+)(?:I also need to correct|I need to correct (?:my earlier|two things|my last reply|that)|Before you rely on anything I['’]ve said|Before any of that, I need to fix|I also got today['’]s plan wrong|I also got .{0,48} wrong|I(?:['’]m| am) sorry for the mix-up|Sorry for the mix-up)[\s\S]*$/i,
+      "",
+    )
+    .trim();
+  return cut || src;
+}
+
+/** Past assistant text is a reply, not current data. Action markers say what the app actually did. */
+export function pastCoachReply(text: string): string {
+  const said = text.replace(/\[([a-z_]+): (pending|applied|dismissed|failed|undone)\]/g, (_m, tool: string, state: string) => {
+    const outcome =
+      state === "applied"
+        ? "the lifter applied this, so it happened"
+        : state === "dismissed"
+          ? "the lifter skipped this, so it did not happen"
+          : state === "pending"
+            ? "still waiting for the lifter, so it has not happened"
+            : state === "undone"
+              ? "the lifter undid this"
+              : "this change failed";
+    return `[${tool}: ${outcome}]`;
+  });
+  return `[past reply; current facts are in context and app_state] ${said}`;
+}
