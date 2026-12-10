@@ -8,7 +8,7 @@ import { trainingDays } from "@/lib/calendar";
 import { clockTime, date, list, t, weekday } from "@/lib/i18n";
 import { badgeSupported } from "@/lib/iconBadge";
 import { oops } from "@/lib/juice";
-import { clampTime, DEFAULT_ON, EMAIL_KINDS, PUSH_KINDS, type Message, type MessageKind } from "@/lib/messages";
+import { clampTime, DEFAULT_ON, EMAIL_KINDS, PUSH_KINDS, type Message, type SettingsToggleKind } from "@/lib/messages";
 import { resendPushToken } from "@/lib/push";
 import { askPush, deleteEmail, deviceTz, nextReminder, pushAllowed, pushSupported, syncEmail } from "@/lib/reminders";
 import { useApp } from "@/lib/store";
@@ -117,15 +117,15 @@ export function MessageSettings() {
       : usual.samples >= USUAL_MIN_STARTS
         ? t("msg.usualScattered", { time: picked })
         : t("msg.usualLearning", { time: picked });
-  const pushOn = (k: MessageKind) => prefs.push[k] ?? DEFAULT_ON[k];
+  const pushOn = (k: SettingsToggleKind) => prefs.push[k] ?? DEFAULT_ON[k];
   // The next workout reminder from the same planner schedulePush uses, so it changes as the settings do. Only while
   // workout reminders can reach this phone.
   const remindOn = native && !!allowed && pushOn("reminder");
   const preview = useMemo(() => (remindOn ? nextReminder(profile, stats, now, events) : null), [remindOn, profile, stats, now, events]);
   const email = prefs.email;
-  const emailOn = (k: MessageKind) => email?.kinds[k] ?? DEFAULT_ON[k];
+  const emailOn = (k: SettingsToggleKind) => email?.kinds[k] ?? DEFAULT_ON[k];
 
-  const setPush = async (k: MessageKind, v: boolean) => {
+  const setPush = async (k: SettingsToggleKind, v: boolean) => {
     if (v && !allowed) {
       const ok = await askPush();
       setAllowed(ok);
@@ -134,7 +134,7 @@ export function MessageSettings() {
     save({ push: { ...prefs.push, [k]: v } });
   };
 
-  const setEmailKind = (k: MessageKind, v: boolean) => {
+  const setEmailKind = (k: SettingsToggleKind, v: boolean) => {
     if (!email) return;
     save({ email: { ...email, kinds: { ...email.kinds, [k]: v } } });
   };
@@ -273,7 +273,7 @@ export function MessageSettings() {
                 </Button>
               )}
               <div className="mt-1 divide-y divide-line border-t border-line">
-                {EMAIL_KINDS.map((k) => (
+                {EMAIL_KINDS.filter((k): k is SettingsToggleKind => k !== "proComeback").map((k) => (
                   <Toggle
                     key={k}
                     id={`email-${k}`}

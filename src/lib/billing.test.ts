@@ -119,7 +119,16 @@ describe("Pro from the store", () => {
     expect(storePro(NOW, { live: false, ent: ent() })).toBeUndefined();
     expect(storePro(NOW, { live: true, ent: ent({ trial: true, expiresAt: NOW + DAY }) })).toEqual({ state: "trial", endsAt: NOW + DAY });
     expect(storePro(NOW, { live: true, ent: ent() })).toEqual({ state: "pro" });
-    expect(storePro(NOW, { live: true, ent: ent({ active: false, expiresAt: NOW - DAY }) })).toEqual({ state: "free", since: NOW - DAY });
+    expect(storePro(NOW, { live: true, ent: ent({ active: false, expiresAt: NOW - DAY }) })).toEqual({
+      state: "free",
+      since: NOW - DAY,
+      lapsedPaid: true,
+    });
+    expect(storePro(NOW, { live: true, ent: ent({ active: false, expiresAt: NOW - DAY, trial: true }) })).toEqual({
+      state: "free",
+      since: NOW - DAY,
+      lapsedPaid: false,
+    });
   });
 });
 
