@@ -507,6 +507,13 @@ const PROFILE_KEYS = [
   "daysPerWeek",
   "blockStart",
   "blockWeeks",
+  "goal",
+  "experience",
+  "sex",
+  "birthYear",
+  "heightCm",
+  "heightAt",
+  "unit",
 ] as const satisfies readonly (keyof Profile)[];
 
 function snapshot(): { profile: Partial<Profile>; routineId: string | null; call: ReturnType<typeof useApp.getState>["callOverride"] } {
@@ -644,6 +651,28 @@ export function applyAction(a: CoachAction, nav: Nav, now = Date.now()): ApplyRe
       if (k === "supersets" || k === "warmups" || k === "bigAlone" || k === "autoRest" || k === "keepAwake")
         s.setProfile({ training: { ...profile.training, [k]: value } });
       else s.setProfile({ [k]: value } as Partial<Profile>);
+      return done();
+    }
+    case "log_weigh_in": {
+      const unit = profile.unit === "lb" ? "lb" : "kg";
+      const kg = toKg(a.args.weight, unit);
+      if (!(kg >= 25 && kg <= 350)) return { ok: false, why: "notFound" };
+      s.logBodyweight(kg, a.args.bodyFat);
+      return { ok: true };
+    }
+    case "update_stats": {
+      const patch: Partial<Profile> = {};
+      if (a.args.goal) patch.goal = a.args.goal;
+      if (a.args.experience) patch.experience = a.args.experience;
+      if (a.args.sex) patch.sex = a.args.sex;
+      if (a.args.age !== undefined) patch.birthYear = new Date(now).getFullYear() - a.args.age;
+      if (a.args.heightCm !== undefined) {
+        patch.heightCm = a.args.heightCm;
+        patch.heightAt = now;
+      }
+      if (a.args.unit) patch.unit = a.args.unit;
+      if (!Object.keys(patch).length) return { ok: false, why: "notFound" };
+      s.setProfile(patch);
       return done();
     }
     case "start_workout":

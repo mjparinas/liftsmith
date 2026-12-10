@@ -143,6 +143,35 @@ describe("Liftsmith coach's actions", () => {
     expect(validateAction("update_setting", { key: "coachConfirm", value: "approve" })).toBeNull();
   });
 
+  it("logs a weigh-in in a sane range, with optional body fat", () => {
+    expect(validateAction("log_weigh_in", { weight: 150 })).toEqual({ tool: "log_weigh_in", args: { weight: 150 } });
+    expect(validateAction("log_weigh_in", { weight: 82.4, bodyFat: 18.5 })).toEqual({
+      tool: "log_weigh_in",
+      args: { weight: 82.4, bodyFat: 18.5 },
+    });
+    expect(validateAction("log_weigh_in", { weight: 10 })).toBeNull();
+    expect(validateAction("log_weigh_in", { weight: 80, bodyFat: 90 })).toBeNull();
+    expect(validateAction("log_weigh_in", {})).toBeNull();
+  });
+
+  it("updates only allow-listed characteristics, and needs at least one", () => {
+    expect(validateAction("update_stats", { goal: "strength", experience: "advanced" })).toEqual({
+      tool: "update_stats",
+      args: { goal: "strength", experience: "advanced" },
+    });
+    expect(validateAction("update_stats", { sex: "female", age: 30, heightCm: 165, unit: "lb" })?.args).toEqual({
+      sex: "female",
+      age: 30,
+      heightCm: 165,
+      unit: "lb",
+    });
+    expect(validateAction("update_stats", {})).toBeNull();
+    expect(validateAction("update_stats", { age: 12 })).toBeNull();
+    expect(validateAction("update_stats", { heightCm: 80 })).toBeNull();
+    expect(validateAction("update_stats", { goal: "shred" })).toBeNull();
+    expect(validateAction("update_stats", { unit: "st" })).toBeNull();
+  });
+
   it("logs a set only with a sane weight and reps", () => {
     expect(validateAction("log_set", {})).toEqual({ tool: "log_set", args: {} });
     expect(validateAction("log_set", { weight: 100, reps: 5 })).toEqual({ tool: "log_set", args: { weight: 100, reps: 5 } });

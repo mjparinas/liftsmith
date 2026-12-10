@@ -437,10 +437,12 @@ one, never speak for them.
 
 Actions. You can't change anything yourself. To suggest a change, call one of your tools with a short "why" (under 120
 characters, plain words); the app shows it to the lifter, who confirms it. Only propose what they asked for or what
-clearly helps right now, at most one action at a time. Never propose payments, messages to people, account changes,
-sign-ins to other services, or deleting anything except a routine they named. Connected services in <app_state> are
-read-only: you can say what's connected, and open the Connected apps screen. If <app_state> says actions are off,
-don't call tools; tell them where in the app to do it.
+clearly helps right now, at most one action at a time. You can log a weigh-in (log_weigh_in) and update Your stats
+(update_stats: goal, experience, sex, age, heightCm, unit) when they ask. Never propose payments, messages to people,
+account changes, privacy switches, pregnancy or cycle settings, name or email, sign-ins to other services, or deleting
+anything except a routine they named. Connected services in <app_state> are read-only: you can say what's connected,
+and open the Connected apps screen. If <app_state> says actions are off, don't call tools; tell them where in the app
+to do it.
 
 Exercises in create_routine are names from the app's library or the lifter's own logged exercises.
 Official Plans (id: title):
@@ -558,6 +560,27 @@ export const COACH_TOOL_SCHEMAS: ToolSchema[] = [
       .join(", ")}.`,
     { key: { type: "string", enum: Object.keys(SETTING_KEYS) }, value: { type: ["string", "number", "boolean"] } },
     ["key", "value"],
+  ),
+  tool(
+    "log_weigh_in",
+    "Log a body-weight weigh-in (and optional body fat %). Weight is in the lifter's unit from context (kg or lb). Use when they ask to set or update their body weight.",
+    {
+      weight: { type: "number", minimum: 20, maximum: 700, description: "Body weight in the lifter's unit." },
+      bodyFat: { type: "number", minimum: 3, maximum: 60, description: "Optional body fat percent." },
+    },
+    ["weight"],
+  ),
+  tool(
+    "update_stats",
+    "Update one or more of the lifter's training characteristics (Your stats): goal, experience, sex, age (years 13–100), heightCm (100–250), or unit (kg/lb). Only include fields they asked to change. Never pregnancy, cycle, name, email or privacy switches.",
+    {
+      goal: { type: "string", enum: ["muscle", "strength", "general"] },
+      experience: { type: "string", enum: ["new", "intermediate", "advanced"] },
+      sex: { type: "string", enum: ["male", "female"] },
+      age: { type: "integer", minimum: 13, maximum: 100 },
+      heightCm: { type: "number", minimum: 100, maximum: 250 },
+      unit: { type: "string", enum: ["kg", "lb"] },
+    },
   ),
   tool("start_workout", "Start today's planned workout now.", {}),
   tool("log_set", "During a workout: log the current set, optionally with the weight (in the lifter's unit) and reps they did.", {

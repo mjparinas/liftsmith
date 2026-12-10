@@ -1323,6 +1323,7 @@ export const emails: Record<string, Words> = {
     points: [
       "Bugünkü antrenmanın neden böyle olduğunu, ağrıyan bir omuzla ne yapacağını ya da bir seansı 30 dakikaya nasıl sığdıracağını sor.",
       "Haftanı planlayabilir, bir rutin kaydedebilir, sakatlık kaydedebilir, deload başlatabilir ya da antrenmanını başlatabilir. Her değişiklik önce onaylaman için bir kart olarak görünür.",
+      "Kilo kaydetmesini ya da hedefini, deneyimini, boyunu, yaşını, cinsiyetini veya birimlerini güncellemesini iste — diğer her şeydeki gibi aynı onay kartı çıkar.",
       "Sen, antrenmanın, toparlanman ve beslenme tavsiyeleriyle sınırlı kalır. Geri kalan her şeye kibarca hayır der.",
       "Pro ayda 20 mesaj içerir, ilk tamamladığın antrenman da denemen için 5 ücretsiz mesajın kilidini açar.",
     ],

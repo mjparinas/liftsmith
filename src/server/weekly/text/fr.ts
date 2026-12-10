@@ -1335,6 +1335,7 @@ export const emails: Record<string, Words> = {
     points: [
       "Demandez pourquoi la séance du jour est ainsi, que faire d’une épaule douloureuse ou comment faire tenir une séance en 30 minutes.",
       "Il peut planifier votre semaine, enregistrer une routine, noter une blessure, lancer une décharge ou démarrer votre séance. Chaque changement apparaît sous forme de carte à approuver d’abord.",
+      "Demandez-lui de noter un poids ou de mettre à jour votre objectif, votre expérience, votre taille, votre âge, votre sexe ou vos unités — même carte de confirmation que pour le reste.",
       "Il s’en tient à vous, votre entraînement, la récupération et les conseils nutritionnels. Pour le reste, c’est un non poli.",
       "Pro comprend 20 messages par mois, et votre première séance terminée en débloque 5 gratuits pour l’essayer.",
     ],

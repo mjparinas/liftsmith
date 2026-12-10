@@ -1331,6 +1331,7 @@ export const emails: Record<string, Words> = {
     points: [
       "Frag, warum das heutige Training so aussieht, was du bei einer schmerzenden Schulter tun sollst oder wie eine Einheit in 30 Minuten passt.",
       "Er kann deine Woche planen, eine Routine speichern, eine Verletzung eintragen, eine Deload-Woche starten oder dein Training beginnen. Jede Änderung erscheint als Karte, die du zuerst freigibst.",
+      "Lass ihn ein Gewicht eintragen oder Ziel, Erfahrung, Größe, Alter, Geschlecht oder Einheiten aktualisieren — dieselbe Bestätigungskarte wie bei allem anderen.",
       "Er bleibt bei dir, deinem Training, der Erholung und Ernährungstipps. Alles andere bekommt ein freundliches Nein.",
       "Pro enthält 20 Nachrichten im Monat, und dein erstes abgeschlossenes Training schaltet 5 kostenlose zum Ausprobieren frei.",
     ],

@@ -62,10 +62,11 @@ Writes are proposed as structured `proposedActions[]`. The client applies them w
 | Training prefs | Priorities, minutes | `togglePriority`, `setProfile` |
 | Labs | Toggle lab flags | `setLab` (still Pro + Labs unlock) |
 | Settings | Allow-listed look/feel & workout prefs only | `setProfile` allow-list |
+| Your stats | Body weight (weigh-in ± optional body fat), goal, experience, sex, age, height, units | `logBodyweight`, `setProfile` |
 | Integrations | **Read** connection status only | never start OAuth for the user |
 | Workout | Start today’s plan, log the current set (adjust weight/reps first if proposed) | `start`, `logSet` |
 
-**Hard deny forever:** payments, Friends DMs, human coach/client messages, account delete, sharing cycle/pregnancy outside existing rules.
+**Hard deny forever:** payments, Friends DMs, human coach/client messages, account delete, sharing cycle/pregnancy outside existing rules, name/email, privacy switches (`standards`, `gymStats`, `shotShare`), the coach’s own confirm/share switches, known maxes, tape measurements, fitness tests, pregnancy/cycle settings.
 
 ### Confirm setting (`profile.coachConfirm`)
 
@@ -96,7 +97,7 @@ API key stays on the server. Product spend is `coach_ai_*` admin_settings / tabl
 
 ### As built (2026-12-08)
 
-- **Shared rules** (`src/lib/coachAiRules.ts`, pure, used by both sides): credit maths (`creditState`: a paid pool wins, then the one-time taste after a finished workout, then the day caps), the confirm modes, the allow-lists (labs, settings keys, screens, stretch modes), and `validateAction`, which turns whatever the model sent into a typed `CoachAction` or nothing. `injectionRisk` and `wrapLifterText` mark the lifter's words as data.
+- **Shared rules** (`src/lib/coachAiRules.ts`, pure, used by both sides): credit maths (`creditState`: a paid pool wins, then the one-time taste after a finished workout, then the day caps), the confirm modes, the allow-lists (labs, settings keys, screens, stretch modes, Your stats / weigh-in), and `validateAction`, which turns whatever the model sent into a typed `CoachAction` or nothing. `injectionRisk` and `wrapLifterText` mark the lifter's words as data. Characteristics the coach may propose: `log_weigh_in` and `update_stats` (goal, experience, sex, age, heightCm, unit); still never pregnancy, cycle, name, email, privacy switches, coachConfirm/coachShare, known maxes, tape or fitness tests.
 - **Server** (`src/server/coachAi.ts`, `src/app/api/coach-ai/route.api.ts`): GET is the status and credits; POST is one turn, in this order: the `liftsmithCoach` flag, adult (`isMinor`), `ANTHROPIC_API_KEY`, a rate limit of 8 a minute, the snapshot (`snapshotFor` with the lifter's share switches), credits, an atomic reserve (`coach_ai_usage`, one upsert with `RETURNING`, given back if the model call fails), then a **streaming** Haiku call with the tools (none in Never mode). The phone gets NDJSON: `delta` text chunks as they arrive, then `done` with the trimmed reply, at most one validated `proposedAction`, and credits (or `error` if the model fails after the stream started). Setup refusals stay plain JSON with the same codes (`off`, `minor`, `config`, `rate`, `credits`, `model`, `busy`). Spend is recorded when the stream finishes.
 - **Streaming answers** (Melvin, 2026-12-08): the chat shows "Thinking…" until the first text chunk, then types the reply into the coach bubble; action cards still appear only on `done`, never mid-stream.
 - **The Pass** (`src/server/coachAiPass.ts`, `src/app/api/coach-ai/pass/route.api.ts`): [Money](money.md) "Coach AI Pass".

@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.coachStats.title": "Coach updates your stats",
+  "wn.c.coachStats.body":
+    "Ask Liftsmith coach to log a weigh-in or change your goal, experience, height, age, sex or units. It still shows a confirm card first — never pregnancy, cycle, name or privacy switches.",
   "wn.c.dbGoodMorning.title": "Dumbbell good mornings look right",
   "wn.c.dbGoodMorning.body":
     "The how-to holds one dumbbell at the chest, and the weight is for that one bell — not a pair hanging by the knees.",
@@ -525,6 +528,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.coachStats.title": "El coach actualiza tus datos",
+  "wn.c.coachStats.body":
+    "Pide a Coach Liftsmith que anote un peso o cambie tu objetivo, experiencia, altura, edad, sexo o unidades. Sigue mostrando una tarjeta de confirmación primero: nunca embarazo, ciclo, nombre ni ajustes de privacidad.",
   "wn.c.dbGoodMorning.title": "Los buenos días con mancuerna se ven bien",
   "wn.c.dbGoodMorning.body":
     "La demo sujeta una mancuerna al pecho, y el peso es de esa sola mancuerna — no un par colgando junto a las rodillas.",
@@ -1057,6 +1063,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.coachStats.title": "Le coach met à jour vos stats",
+  "wn.c.coachStats.body":
+    "Demandez à Coach Liftsmith de noter un poids ou de changer votre objectif, expérience, taille, âge, sexe ou unités. Il montre toujours une carte de confirmation d’abord — jamais grossesse, cycle, nom ou réglages de confidentialité.",
   "wn.c.dbGoodMorning.title": "Le good morning à l’haltère a l’air juste",
   "wn.c.dbGoodMorning.body":
     "La démo tient un haltère contre la poitrine, et le poids est pour cet haltère seul — pas une paire qui pend près des genoux.",
@@ -1593,6 +1602,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.coachStats.title": "Coach aktualisiert deine Werte",
+  "wn.c.coachStats.body":
+    "Lass den Liftsmith-Coach ein Gewicht eintragen oder Ziel, Erfahrung, Größe, Alter, Geschlecht oder Einheiten ändern. Er zeigt weiter zuerst eine Bestätigungskarte — nie Schwangerschaft, Zyklus, Name oder Datenschutz-Schalter.",
   "wn.c.dbGoodMorning.title": "Kurzhantel-Good-Mornings sehen richtig aus",
   "wn.c.dbGoodMorning.body":
     "Die Anleitung hält eine Kurzhantel vor der Brust, und das Gewicht gilt für diese eine Hantel — nicht für ein Paar, das an den Knien hängt.",
@@ -2123,6 +2135,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.coachStats.title": "Il coach aggiorna le tue misure",
+  "wn.c.coachStats.body":
+    "Chiedi a Coach Liftsmith di registrare un peso o di cambiare obiettivo, esperienza, altezza, età, sesso o unità. Mostra ancora prima una scheda di conferma — mai gravidanza, ciclo, nome o interruttori sulla privacy.",
   "wn.c.dbGoodMorning.title": "Il good morning con manubrio sembra giusto",
   "wn.c.dbGoodMorning.body":
     "La guida tiene un manubrio al petto, e il peso è di quel solo manubrio — non una coppia che pende alle ginocchia.",
@@ -2653,6 +2668,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.coachStats.title": "コーチが体のデータを更新",
+  "wn.c.coachStats.body":
+    "Liftsmithコーチに体重の記録や、目標・経験・身長・年齢・性別・単位の変更を頼めます。これまでどおり先に確認カードが出ます。妊娠、生理、名前、プライバシー設定は扱いません。",
   "wn.c.dbGoodMorning.title": "ダンベル・グッドモーニングが正しく見える",
   "wn.c.dbGoodMorning.body": "やり方ではダンベル1つを胸の前で持ち、重さはその1つ分です。膝のそばにぶら下がる左右1本ずつではありません。",
   "wn.c.retentionEmail.title": "より分かりやすいリマインダーメール",
@@ -3163,6 +3181,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.coachStats.title": "O coach atualiza seus dados",
+  "wn.c.coachStats.body":
+    "Peça ao Coach Liftsmith para registrar um peso ou mudar meta, experiência, altura, idade, sexo ou unidades. Ele ainda mostra um cartão de confirmação antes — nunca gravidez, ciclo, nome ou interruptores de privacidade.",
   "wn.c.dbGoodMorning.title": "O good morning com halter parece certo",
   "wn.c.dbGoodMorning.body":
     "A demonstração segura um halter no peito, e o peso é desse único halter — não um par a pendurar junto dos joelhos.",
@@ -3686,6 +3707,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.coachStats.title": "코치가 내 수치를 업데이트해요",
+  "wn.c.coachStats.body":
+    "Liftsmith 코치에게 체중 기록이나 목표, 경험, 키, 나이, 성별, 단위 변경을 요청하세요. 여전히 먼저 확인 카드가 나와요. 임신, 생리, 이름, 개인정보 설정은 다루지 않아요.",
   "wn.c.dbGoodMorning.title": "덤벨 굿모닝이 맞게 보여요",
   "wn.c.dbGoodMorning.body": "가이드는 덤벨 하나를 가슴에 들고, 무게는 그 하나 기준이에요. 무릎 옆에 양손에 하나씩 늘어뜨린 게 아닙니다.",
   "wn.c.retentionEmail.title": "더 명확한 알림 이메일",
@@ -4182,6 +4206,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.coachStats.title": "Coach aktualizuje twoje dane",
+  "wn.c.coachStats.body":
+    "Poproś Coacha Liftsmith o zapisanie wagi albo o zmianę celu, doświadczenia, wzrostu, wieku, płci lub jednostek. Nadal najpierw pokazuje kartę potwierdzenia — nigdy ciąży, cyklu, imienia ani przełączników prywatności.",
   "wn.c.dbGoodMorning.title": "Good morning z hantlem wygląda dobrze",
   "wn.c.dbGoodMorning.body":
     "Instrukcja trzyma jeden hantel przy klatce, a ciężar dotyczy tego jednego hantla — nie pary zwisającej przy kolanach.",
@@ -4704,6 +4731,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.coachStats.title": "Koç istatistiklerini günceller",
+  "wn.c.coachStats.body":
+    "Liftsmith Koçu’ndan kilo kaydetmesini ya da hedefini, deneyimini, boyunu, yaşını, cinsiyetini veya birimlerini değiştirmesini iste. Hâlâ önce onay kartı gösterir — asla gebelik, döngü, ad veya gizlilik anahtarları değil.",
   "wn.c.dbGoodMorning.title": "Dambıllı good morning doğru görünüyor",
   "wn.c.dbGoodMorning.body":
     "Nasıl yapılır bir dambılı göğüste tutuyor ve ağırlık o tek dambıl için — dizlerin yanında asılı bir çift değil.",

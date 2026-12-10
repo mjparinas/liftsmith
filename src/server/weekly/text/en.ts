@@ -1343,6 +1343,7 @@ export const emails: Record<string, Words> = {
     points: [
       "Ask why today's workout looks the way it does, what to do about a sore shoulder, or how to fit a session into 30 minutes.",
       "It can plan your week, save a routine, log an injury, start a deload or start your workout. Each change shows up as a card for you to approve first.",
+      "Ask it to log a weigh-in or update your goal, experience, height, age, sex or units — same confirm card as everything else.",
       "It sticks to you, your training, recovery and nutrition advice. Anything else gets a polite no.",
       "Pro includes 20 messages a month, and your first finished workout unlocks 5 free ones to try it.",
     ],

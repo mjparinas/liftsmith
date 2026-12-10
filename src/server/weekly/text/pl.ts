@@ -1324,6 +1324,7 @@ export const emails: Record<string, Words> = {
     points: [
       "Zapytaj, dlaczego dzisiejszy trening wygląda tak, a nie inaczej, co zrobić z bolącym barkiem albo jak zmieścić sesję w 30 minutach.",
       "Może zaplanować tydzień, zapisać zestaw, zapisać kontuzję, zacząć deload lub zacząć trening. Każda zmiana pojawia się jako karta, którą najpierw zatwierdzasz.",
+      "Poproś o zapisanie wagi albo o aktualizację celu, doświadczenia, wzrostu, wieku, płci lub jednostek — ta sama karta potwierdzenia co przy wszystkim innym.",
       "Trzyma się ciebie, twojego treningu, regeneracji i porad żywieniowych. Na resztę grzecznie odmawia.",
       "Pro obejmuje 20 wiadomości miesięcznie, a pierwszy ukończony trening odblokowuje 5 darmowych na próbę.",
     ],
