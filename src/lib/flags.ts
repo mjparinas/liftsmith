@@ -265,11 +265,11 @@ export const FLAGS = {
     description:
       "Lifters with Pro connect an AI assistant (Claude) that reads their training through MCP, read-only. Off: no new connections, and connected assistants are refused until it's back on.",
   },
-  /** Liftsmith coach, the in-app AI chat (docs/decisions/liftsmith-coach.md). Off hides it in the app and the server refuses every turn. */
+  /** Liftsmith Coach, the in-app AI chat (docs/decisions/liftsmith-coach.md). Off hides it in the app and the server refuses every turn. */
   liftsmithCoach: {
     default: true,
     options: [true, false] as const,
-    label: "Liftsmith coach (in-app AI)",
+    label: "Liftsmith Coach (in-app AI)",
     description:
       "The in-app AI chat that explains the plan and proposes actions the lifter confirms. Separate from AI assistant connections and admin AI helpers. Off: hidden in the app, and the server refuses every turn.",
   },

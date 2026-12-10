@@ -1,4 +1,4 @@
-// Liftsmith coach, the in-app AI chat (src/server/coachAi.ts, docs/decisions/liftsmith-coach.md). Server build only.
+// Liftsmith Coach, the in-app AI chat (src/server/coachAi.ts, docs/decisions/liftsmith-coach.md). Server build only.
 // GET  /api/coach-ai/: whether the coach is on for this account and its credits (the Settings row and the chat's
 //      footer). Signed in only. With ?history=1, one page of the account transcript (newest CHAT_PAGE; &before=<ms>
 //      for older).
@@ -39,7 +39,7 @@ export async function GET(req: Request) {
     }
     return reply(req, 200, base);
   } catch {
-    return reply(req, 503, { error: "Couldn't check Liftsmith coach. Try again in a moment." });
+    return reply(req, 503, { error: "Couldn't check Liftsmith Coach. Try again in a moment." });
   }
 }
 

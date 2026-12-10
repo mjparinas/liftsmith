@@ -352,9 +352,9 @@ function SettingsMain() {
         </div>
       )}
       <Section title={t("settings.g.help")}>
-        <div className="space-y-3">
-          {communityOn() && <NavRow title={t("cmty.title")} sub={t("cmty.rowSub")} icon="lightbulb" onClick={() => go("community")} />}
-          <NavRow title={t("settings.feedback")} onClick={() => go("feedback")} />
+        <div className="space-y-2">
+          {communityOn() && <NavRow title={t("cmty.title")} sub={t("cmty.rowSub")} icon="chat" onClick={() => go("community")} />}
+          <NavRow title={t("settings.feedback")} sub={t("settings.feedbackSub")} icon="mail" onClick={() => go("feedback")} />
           {/* User-initiated store listing (rateApp.ts); never the system prompt, and only when we have a URL. */}
           {canRateInSettings() && (
             <NavRow title={t("settings.rate")} sub={t("settings.rateSub")} icon="star" onClick={() => void openStoreListing()} />
@@ -460,6 +460,7 @@ function TrainingGroup() {
             <NavRow
               title={programName(profile.planSource?.kind === "program" ? profile.planSource.id : undefined) ?? t("settings.adaptive")}
               sub={t("settings.change")}
+              icon="flag"
               onClick={() => go("programs")}
             />
             <NavRow title={t("opl.browse")} sub={t("opl.introShort")} icon="layers" onClick={() => go("plans")} />
@@ -614,7 +615,7 @@ function WorkoutGroup() {
         <DelightSettings part="workout" />
       </Section>
       <Section title={t("train.title")}>
-        <NavRow title={t("settings.plan")} onClick={() => go("training")} />
+        <NavRow title={t("settings.plan")} icon="list" onClick={() => go("training")} />
       </Section>
     </>
   );
@@ -768,6 +769,7 @@ function BodyGroup() {
         <NavRow
           title={fmtBodyweight(currentKg(events, profile), profile.unit)}
           sub={t("settings.bw.log")}
+          icon="progress"
           onClick={() => go("stats", "bodyweight")}
         />
         <p className="mt-2 px-1 text-xs text-faint">{t("settings.bw.note")}</p>

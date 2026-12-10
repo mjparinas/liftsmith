@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Liftsmith coach launcher on phones: Today gets a header chip; other tabs get a left labeled chip — never a FAB over Start.
+// Liftsmith Coach launcher on phones: Today gets a header chip; other tabs get a left labeled chip — never a FAB over Start.
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -20,7 +20,7 @@ beforeEach(() => {
 });
 afterEach(cleanup);
 
-describe("Liftsmith coach launcher", () => {
+describe("Liftsmith Coach launcher", () => {
   it("keeps Today clear of the floating chip", () => {
     render(<CoachAiBubble route="today" />);
     expect(screen.queryByTestId("coach-ai-bubble")).toBeNull();
@@ -29,7 +29,7 @@ describe("Liftsmith coach launcher", () => {
   it("shows a labeled chip on other tab screens and reserves scroll clearance", () => {
     render(<CoachAiBubble route="stats" />);
     expect(screen.getByTestId("coach-ai-bubble")).toBeTruthy();
-    expect(screen.getByText("Liftsmith coach")).toBeTruthy();
+    expect(screen.getByText("Liftsmith Coach")).toBeTruthy();
     expect(document.documentElement.style.getPropertyValue("--coach-chip")).toBe("4.75rem");
   });
 
