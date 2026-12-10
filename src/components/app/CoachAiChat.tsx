@@ -4,9 +4,10 @@
 // (Apply / No thanks, or applied at once with Undo, or never, per Settings › Liftsmith coach), the credits line and
 // what to do when they run out. One view, used in the phone's sheet (CoachAiBubble.tsx) and the desktop chat dock
 // (ChatDock.tsx), so both always agree.
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { Fragment, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 
 import { useAccount } from "@/lib/auth";
+import { showsChatDay } from "@/lib/chatTime";
 import {
   armUndoClear,
   decide,
@@ -34,6 +35,7 @@ import { PROGRAM_BY_ID } from "@/lib/programs";
 import { useApp } from "@/lib/store";
 
 import { CARD_TITLE } from "../titles";
+import { ChatDayPill, ChatTime } from "./ChatDay";
 import { Icon } from "./icons";
 import { Mascot } from "./Mascot";
 import { go } from "./router";
@@ -70,14 +72,16 @@ export function actionLabel(a: Pick<ChatAction, "tool" | "args">): string {
   }
 }
 
-/** The credits line under the box, or why a message can't be sent right now. */
-function creditsLine(s: CoachStatus | null): { text: string; blocked: boolean } | null {
+/** The credits line under the box, a soon-out warning, or why a message can't be sent right now. */
+function creditsLine(s: CoachStatus | null): { text: string; blocked: boolean; soon?: boolean } | null {
   if (!s) return null;
   const c = s.credits;
   if (c.blocked) return { text: t(`lsc.block.${c.blocked}`), blocked: true };
-  // Taste and a low-credit warn earn a line; a healthy monthly pool stays quiet so the composer isn't chrome-heavy.
+  const soon = c.warn || (c.left > 0 && c.left <= 2);
+  if (soon && c.source === "taste") return { text: t("lsc.credits.soonTaste", { count: c.left }), blocked: false, soon: true };
+  if (soon) return { text: t("lsc.credits.soon", { count: c.left, pool: c.pool }), blocked: false, soon: true };
+  // Taste still names what's left; a healthy monthly pool stays quiet so the composer isn't chrome-heavy.
   if (c.source === "taste") return { text: t("lsc.credits.taste", { count: c.left }), blocked: false };
-  if (c.warn) return { text: t("lsc.credits.low", { count: c.left, pool: c.pool }), blocked: false };
   return null;
 }
 
@@ -223,8 +227,11 @@ export function CoachAiChat({ mode, onNavigate }: { mode: "sheet" | "dock"; onNa
             )}
           </div>
         )}
-        {messages.map((m) => (
-          <Bubble key={m.id} m={m} confirm={confirm} nav={nav} activePendingId={activePendingId} />
+        {messages.map((m, i) => (
+          <Fragment key={m.id}>
+            {showsChatDay(messages[i - 1]?.at, m.at) && <ChatDayPill at={m.at} />}
+            <Bubble m={m} confirm={confirm} nav={nav} activePendingId={activePendingId} />
+          </Fragment>
         ))}
         {busy && messages.at(-1)?.role !== "assistant" && (
           <p className="flex items-center gap-2 px-1 text-sm text-muted" role="status">
@@ -234,6 +241,15 @@ export function CoachAiChat({ mode, onNavigate }: { mode: "sheet" | "dock"; onNa
         )}
         <div ref={end} />
       </div>
+      {line?.soon && (
+        <p
+          role="status"
+          data-testid="coach-credits-soon"
+          className="mx-3 mb-2 rounded-2xl border border-warn/40 bg-warn/10 px-3 py-2 text-sm leading-snug text-warn"
+        >
+          {line.text}
+        </p>
+      )}
       {undo && (
         <div
           className="mx-3 mb-2 flex min-h-12 items-center gap-3 rounded-2xl border border-line bg-raised px-3 py-1.5 text-sm"
@@ -283,7 +299,7 @@ export function CoachAiChat({ mode, onNavigate }: { mode: "sheet" | "dock"; onNa
         {/* Meta sits under the composer as support, not competing for the same row as Send. */}
         <div className="flex flex-col gap-0.5 text-xs leading-snug text-muted">
           <p>{t("lsc.disclaimer")}</p>
-          {line && !line.blocked && <p className="tabular-nums">{line.text}</p>}
+          {line && !line.blocked && !line.soon && <p className="tabular-nums">{line.text}</p>}
         </div>
       </div>
     </div>
@@ -312,6 +328,7 @@ function Bubble({
           className={`min-w-0 whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2.5 leading-snug ${mine ? "bg-accent/15 text-ink" : m.system ? "border border-line text-sm text-muted" : "card"}`}
         >
           {m.text}
+          <ChatTime at={m.at} align="end" />
         </div>
       </div>
       {!!m.actions?.length && (
