@@ -32,7 +32,7 @@ import { canOpenPlan, OFFICIAL_BY_ID } from "./officialPlans";
 import { pickProgram, PROGRAM_BY_ID, type ProgramId } from "./programs";
 import { dayKey } from "./random";
 import { useApp } from "./store";
-import { uid } from "./store/shared";
+import { setsDone, uid } from "./store/shared";
 import { isTeen } from "./teen";
 import { dayOf } from "./twin";
 import type { Profile, Routine } from "./types";
@@ -269,6 +269,8 @@ export function appState(now = Date.now()): Record<string, unknown> {
           nextSet: { weight: Math.round(fromKg(active.weight, unit) * 10) / 10, reps: active.reps },
           resting: !!active.restUntil && active.restUntil > now,
           exercisesLeft: active.plan.items.length - active.index,
+          doneSets: item ? setsDone(events, active.sessionId, item.exerciseId) : 0,
+          coming: active.plan.items.slice(active.index + 1).map((i) => EXERCISE_BY_ID.get(i.exerciseId)?.name ?? i.exerciseId),
         }
       : null,
     routines: (profile.routines ?? [])
@@ -553,6 +555,32 @@ const byName = (list: readonly Routine[], name: string) => {
   return list.find((r) => r.name.toLowerCase() === n) ?? list.find((r) => r.name.toLowerCase().includes(n));
 };
 
+/** An exercise id from an id or a library / custom name the coach named. */
+function resolveExercise(q: string): string | null {
+  const raw = q.trim();
+  if (!raw) return null;
+  if (EXERCISE_BY_ID.has(raw)) return raw;
+  const want = raw.toLowerCase();
+  const all = [...EXERCISE_BY_ID.values()];
+  const exact = all.find((e) => e.name.toLowerCase() === want);
+  if (exact) return exact.id;
+  const part = all.filter((e) => e.name.toLowerCase().includes(want)).sort((a, b) => a.name.length - b.name.length);
+  return part[0]?.id ?? null;
+}
+
+function planIndex(exercise: string, from: number): number {
+  const a = useApp.getState().active;
+  if (!a) return -1;
+  const id = resolveExercise(exercise) ?? exercise;
+  const want = exercise.trim().toLowerCase();
+  return a.plan.items.findIndex((it, i) => {
+    if (i < from) return false;
+    if (it.exerciseId === id || it.exerciseId === exercise) return true;
+    const name = EXERCISE_BY_ID.get(it.exerciseId)?.name.toLowerCase() ?? "";
+    return name === want || name.includes(want);
+  });
+}
+
 /** Applies one action with the store's own methods. Never called for "deny". */
 export function applyAction(a: CoachAction, nav: Nav, now = Date.now()): ApplyResult {
   const s = useApp.getState();
@@ -706,6 +734,52 @@ export function applyAction(a: CoachAction, nav: Nav, now = Date.now()): ApplyRe
     case "open_screen":
       nav(a.args.screen);
       return { ok: true };
+    case "swap_exercise": {
+      if (!s.active) return { ok: false, why: "noWorkout" };
+      const to = resolveExercise(a.args.to);
+      if (!to) return { ok: false, why: "notFound" };
+      s.swap(to, !!a.args.avoid, !!a.args.taken);
+      return { ok: true };
+    }
+    case "taken_swap": {
+      if (!s.active) return { ok: false, why: "noWorkout" };
+      if (!can("replan")) return { ok: false, why: "pro" };
+      return s.takenSwap() ? { ok: true } : { ok: false, why: "notFound" };
+    }
+    case "short_on_time": {
+      if (!s.active) return { ok: false, why: "noWorkout" };
+      s.shortOnTime(a.args.minutes);
+      return { ok: true };
+    }
+    case "later_exercise": {
+      if (!s.active) return { ok: false, why: "noWorkout" };
+      const item = s.active.plan.items[s.active.index];
+      if (!item || setsDone(events, s.active.sessionId, item.exerciseId) > 0) return { ok: false, why: "notFound" };
+      if (s.active.index >= s.active.plan.items.length - 1) return { ok: false, why: "notFound" };
+      s.later();
+      return { ok: true };
+    }
+    case "add_exercise": {
+      if (!s.active) return { ok: false, why: "noWorkout" };
+      const id = resolveExercise(a.args.exercise);
+      if (!id) return { ok: false, why: "notFound" };
+      s.addExercise(id);
+      return { ok: true };
+    }
+    case "move_exercise": {
+      if (!s.active) return { ok: false, why: "noWorkout" };
+      const from = planIndex(a.args.exercise, s.active.index + 1);
+      if (from < 0) return { ok: false, why: "notFound" };
+      let to = s.active.plan.items.length - 1;
+      if (a.args.before) {
+        const before = planIndex(a.args.before, s.active.index + 1);
+        if (before < 0) return { ok: false, why: "notFound" };
+        to = before > from ? before - 1 : before;
+      }
+      if (to === from) return { ok: true };
+      s.moveExercise(from, to);
+      return { ok: true };
+    }
     default:
       return { ok: false, why: "notFound" };
   }

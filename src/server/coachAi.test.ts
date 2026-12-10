@@ -9,8 +9,18 @@ vi.mock("./access", async (orig) => ({
   accessFor: async (accountId: string) => ({ pro: pro.on.has(accountId), via: pro.on.has(accountId) ? "web" : null, sub: null }),
 }));
 
-const { CoachError, coachTurn, coachTurnNdjson, coachMessages, contextBlock, parseCoachRequest, proposalsFrom, shareContext, usageOf } =
-  await import("./coachAi");
+const {
+  CoachError,
+  coachTurn,
+  coachTurnNdjson,
+  coachMessages,
+  contextBlock,
+  parseCoachRequest,
+  proposalsFrom,
+  runCoachLookup,
+  shareContext,
+  usageOf,
+} = await import("./coachAi");
 const { resetDb, run } = await import("./db");
 const { snapshotFor } = await import("./assistantSnapshot");
 
@@ -67,6 +77,40 @@ function fakeModel(content: unknown[], fail?: Error) {
           .join("");
         for (const fn of listeners.text ?? []) fn(text, text);
         for (const fn of listeners.finalMessage ?? []) fn(message);
+        return message;
+      },
+    };
+    return api;
+  };
+  const client = { beta: { messages: { create, stream } } } as unknown as Anthropic;
+  return { client, sent };
+}
+
+/** A model that answers with the next content list on each call. */
+function fakeModelSeq(rounds: unknown[][]) {
+  const sent: Record<string, unknown>[] = [];
+  let i = 0;
+  const next = () => rounds[Math.min(i++, rounds.length - 1)]!;
+  const create = async (body: Record<string, unknown>) => {
+    sent.push(body);
+    return { content: next(), stop_reason: "end_turn", usage: { input_tokens: 2_000, output_tokens: 200 } };
+  };
+  const stream = (body: Record<string, unknown>) => {
+    sent.push(body);
+    const content = next();
+    const message = { content, stop_reason: "end_turn", usage: { input_tokens: 2_000, output_tokens: 200 } };
+    const listeners: Record<string, ((...args: unknown[]) => void)[]> = {};
+    const api = {
+      on(ev: string, fn: (...args: unknown[]) => void) {
+        (listeners[ev] ??= []).push(fn);
+        return api;
+      },
+      async finalMessage() {
+        const text = (content as { type?: string; text?: string }[])
+          .filter((b) => b.type === "text")
+          .map((b) => b.text ?? "")
+          .join("");
+        for (const fn of listeners.text ?? []) fn(text, text);
         return message;
       },
     };
@@ -168,15 +212,55 @@ describe("Liftsmith coach: what the model may do", () => {
     expect(r.proposedActions).toEqual([{ id: "t1", tool: "start_deload", args: {}, why: "Missed reps three workouts running." }]);
   });
 
-  it("sends no tools and returns no actions when the lifter chose Never", async () => {
+  it("sends only lookups and returns no actions when the lifter chose Never", async () => {
     await account("p", { pro: true });
     const m = fakeModel([
       { type: "text", text: "A deload would help." },
       { type: "tool_use", id: "t1", name: "start_deload", input: { why: "x" } },
     ]);
     const r = await coachTurn("p", ask("I'm wiped", { confirm: "deny" }), { client: m.client, now: NOW });
-    expect(m.sent[0]!.tools).toBeUndefined();
+    const names = ((m.sent[0]!.tools as { name: string }[]) ?? []).map((t) => t.name);
+    expect(names).toEqual(["lookup_exercise_history", "lookup_workouts", "lookup_weekly_sets"]);
     expect(r.proposedActions).toEqual([]);
+  });
+
+  it("looks up exercise history inside one turn and still spends one credit", async () => {
+    await account("p", { pro: true });
+    await workout("p");
+    const m = fakeModelSeq([
+      [{ type: "tool_use", id: "lk1", name: "lookup_exercise_history", input: { exercise: "bench press", sessions: 4 } }],
+      [{ type: "text", text: "Your last bench sessions were 80 kg for 8." }],
+    ]);
+    const chunks: string[] = [];
+    const r = await coachTurn("p", ask("How did my bench go last month?"), {
+      client: m.client,
+      now: NOW,
+      onText: (t) => chunks.push(t),
+    });
+    expect(m.sent).toHaveLength(2);
+    expect(chunks.join("")).toBe("Your last bench sessions were 80 kg for 8.");
+    expect(r.reply).toMatch(/80 kg/);
+    expect(r.creditsLeft).toBe(19);
+    const follow = JSON.stringify(m.sent[1]!.messages);
+    expect(follow).toContain("tool_result");
+    expect(follow).toContain("lk1");
+    const hist = await runCoachLookup("p", ["training"], NOW, "lookup_exercise_history", { exercise: "bench press" });
+    expect(hist).toMatchObject({ exercise: expect.any(String) });
+  });
+
+  it("keeps a mid-workout swap as a confirm card, and names the library lift", () => {
+    const out = proposalsFrom(
+      [
+        {
+          type: "tool_use",
+          id: "sw1",
+          name: "swap_exercise",
+          input: { to: "dumbbell bench press", why: "The bar is taken." },
+        } as unknown as Anthropic.Beta.BetaContentBlock,
+      ],
+      {},
+    );
+    expect(out[0]).toMatchObject({ tool: "swap_exercise", args: { to: "db-bench-press" } });
   });
 
   it("wraps the lifter's words as data and reminds the model of its job when they try to change it", async () => {

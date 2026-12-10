@@ -174,6 +174,24 @@ describe("Liftsmith coach's actions", () => {
     expect(validateAction("update_stats", { unit: "st" })).toBeNull();
   });
 
+  it("accepts mid-workout swaps, later, short-on-time, add and move", () => {
+    expect(validateAction("swap_exercise", { to: "Dumbbell bench press", taken: true })).toEqual({
+      tool: "swap_exercise",
+      args: { to: "Dumbbell bench press", taken: true },
+    });
+    expect(validateAction("swap_exercise", {})).toBeNull();
+    expect(validateAction("taken_swap", {})).toEqual({ tool: "taken_swap", args: {} });
+    expect(validateAction("later_exercise", {})).toEqual({ tool: "later_exercise", args: {} });
+    expect(validateAction("short_on_time", { minutes: 30 })).toEqual({ tool: "short_on_time", args: { minutes: 30 } });
+    expect(validateAction("short_on_time", { minutes: 3 })).toBeNull();
+    expect(validateAction("add_exercise", { exercise: "Plank" })).toEqual({ tool: "add_exercise", args: { exercise: "Plank" } });
+    expect(validateAction("move_exercise", { exercise: "Row", before: "Curl" })).toEqual({
+      tool: "move_exercise",
+      args: { exercise: "Row", before: "Curl" },
+    });
+    expect(validateAction("lookup_exercise_history", { exercise: "bench" })).toBeNull();
+  });
+
   it("logs a set only with a sane weight and reps", () => {
     expect(validateAction("log_set", {})).toEqual({ tool: "log_set", args: {} });
     expect(validateAction("log_set", { weight: 100, reps: 5 })).toEqual({ tool: "log_set", args: { weight: 100, reps: 5 } });

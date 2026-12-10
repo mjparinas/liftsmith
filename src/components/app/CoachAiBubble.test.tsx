@@ -1,12 +1,13 @@
 // @vitest-environment jsdom
 // Liftsmith Coach launcher on phones: Today gets a header chip; other tabs get a left labeled chip — never a FAB over Start.
 import { cleanup, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useAccount } from "@/lib/auth";
 import { useApp } from "@/lib/store";
 
-import { CoachAiBubble, TodayCoachAiChip } from "./CoachAiBubble";
+import { CoachAiBubble, TodayCoachAiChip, WorkoutCoachAsk } from "./CoachAiBubble";
 
 vi.mock("./useUnlocked", () => ({ useUnlocked: () => true }));
 vi.mock("@/lib/coachAi", async (importOriginal) => {
@@ -37,5 +38,28 @@ describe("Liftsmith Coach launcher", () => {
     render(<TodayCoachAiChip />);
     expect(screen.getByTestId("coach-ai-today")).toBeTruthy();
     expect(screen.getByText("AI")).toBeTruthy();
+  });
+
+  it("never floats a chip over a workout", () => {
+    render(<CoachAiBubble route="workout" />);
+    expect(screen.queryByTestId("coach-ai-bubble")).toBeNull();
+  });
+
+  it("shows Ask only during rest, and opens the chat from it", async () => {
+    const { rerender } = render(<WorkoutCoachAsk resting={false} finished={false} />);
+    expect(screen.queryByTestId("coach-ai-rest")).toBeNull();
+    rerender(<WorkoutCoachAsk resting finished={false} />);
+    expect(screen.getByTestId("coach-ai-rest")).toBeTruthy();
+    rerender(<WorkoutCoachAsk resting finished />);
+    expect(screen.queryByTestId("coach-ai-rest")).toBeNull();
+    cleanup();
+    render(
+      <>
+        <CoachAiBubble route="workout" />
+        <WorkoutCoachAsk resting finished={false} />
+      </>,
+    );
+    await userEvent.click(screen.getByTestId("coach-ai-rest"));
+    expect(screen.getByRole("dialog", { name: "Liftsmith Coach" })).toBeTruthy();
   });
 });

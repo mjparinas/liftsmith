@@ -64,6 +64,7 @@ import { pickBpm, type WatchReading } from "@/lib/watchHr";
 
 import { AutoCount, AutoCountButton, countable, countSource, loadCountPrefs, saveCountPrefs, type CountPrefs } from "./AutoCount";
 import { burst } from "./burst";
+import { WorkoutCoachAsk } from "./CoachAiBubble";
 import { MachineSettings, ReplanSheet, WhySheet } from "./CoachExtras";
 import { ExerciseBrowser } from "./ExerciseBrowser";
 import { clock, loadText, repsText, setText } from "./format";
@@ -1030,6 +1031,7 @@ export function Workout() {
               onWhy={() => setWhyOpen(true)}
             />
           )}
+          <WorkoutCoachAsk resting={resting} finished={!!finished} />
         </>
       ) : null}
 

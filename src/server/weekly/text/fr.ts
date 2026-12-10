@@ -1333,7 +1333,7 @@ export const emails: Record<string, Words> = {
     intro:
       "Coach Liftsmith est un coach à qui vous pouvez écrire dans l’appli. Il connaît votre entraînement et peut modifier votre plan, mais seulement avec votre accord.",
     points: [
-      "Demandez pourquoi la séance du jour est ainsi, que faire d’une épaule douloureuse ou comment faire tenir une séance en 30 minutes.",
+      "Demandez pourquoi la séance du jour est ainsi, comment un exercice s’est passé le mois dernier ou comment faire tenir une séance en 30 minutes. Entre les séries, vous pouvez demander depuis l’écran de repos.",
       "Il peut planifier votre semaine, enregistrer une routine, noter une blessure, lancer une décharge ou démarrer votre séance. Chaque changement apparaît sous forme de carte à approuver d’abord.",
       "Demandez-lui de noter un poids ou de mettre à jour votre objectif, votre expérience, votre taille, votre âge, votre sexe ou vos unités — même carte de confirmation que pour le reste.",
       "Il s’en tient à vous, votre entraînement, la récupération et les conseils nutritionnels. Pour le reste, c’est un non poli.",

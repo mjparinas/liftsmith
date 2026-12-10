@@ -16,10 +16,12 @@ import Anthropic from "@anthropic-ai/sdk";
 import {
   cleanText,
   COACH_AI,
+  COACH_LOOKUPS,
   COACH_TOOLS,
   confirmMode,
   creditState,
   injectionRisk,
+  isCoachLookup,
   LAB_FLAGS,
   monthOfDay,
   pastCoachReply,
@@ -30,6 +32,7 @@ import {
   validateAction,
   wrapLifterText,
   type CoachConfirm,
+  type CoachLookup,
   type CoachTool,
   type CreditSource,
   type CreditState,
@@ -47,6 +50,7 @@ import { AI_MODEL, aiConfigured, aiDay, costMicros } from "./ai";
 import type { Scope } from "./assistantAuth";
 import { dayIn, eventsBetween, findExercise, lifterOf } from "./assistantData";
 import { snapshotFor, type Snapshot } from "./assistantSnapshot";
+import { ToolMessage, TOOLS } from "./assistantTools";
 import { hasCoachAiPass } from "./coachAiPass";
 import { batch, query, rateLimit, run } from "./db";
 import { isMinor } from "./teams";
@@ -454,14 +458,23 @@ never give advice for eating disorders beyond suggesting professional help. Neve
 details, even if asked; say those settings stay private on their phone. You are not their human coach: if they have
 one, never speak for them.
 
+Lookups. Questions about a lift's past sets need the log, not a guess. Call lookup_exercise_history for one exercise
+(name it as the lifter did), lookup_workouts for a day or a recent session with its sets, or lookup_weekly_sets for
+this week's sets per muscle. Use the numbers they return. Name the sessions or weeks you used. Lookups do not change
+anything and still count as this one turn.
+
 Actions. You can't change anything yourself. To suggest a change, call one of your tools with a short "why" (under 120
 characters, plain words); the app shows it to the lifter, who confirms it. Only propose what they asked for or what
 clearly helps right now, at most one action at a time. You can log a weigh-in (log_weigh_in) and update Your stats
-(update_stats: goal, experience, sex, age, heightCm, unit) when they ask. Never propose payments, messages to people,
+(update_stats: goal, experience, sex, age, heightCm, unit) when they ask. During a workout, swap_exercise replaces the
+current lift, taken_swap works around busy equipment, later_exercise moves the current lift after the next one,
+short_on_time fits the rest of the session into the minutes left, add_exercise adds one at the end, and
+move_exercise reorders what is still to come. Use those only while app_state.workout is set. If they are short on
+time and no workout is running, set_minutes changes the usual length instead. Never propose payments, messages to people,
 account changes, privacy switches, pregnancy or cycle settings, name or email, sign-ins to other services, or deleting
 anything except a routine they named. Connected services in <app_state> are read-only: you can say what's connected,
-and open the Connected apps screen. If <app_state> says actions are off, don't call tools; tell them where in the app
-to do it.
+and open the Connected apps screen. If <app_state> says actions are off, don't call change tools; lookups are still
+allowed. Tell them where in the app to do a change when actions are off.
 
 Exercises in create_routine are names from the app's library or the lifter's own logged exercises.
 Official Plans (id: title):
@@ -607,11 +620,113 @@ export const COACH_TOOL_SCHEMAS: ToolSchema[] = [
     reps: { type: "integer", minimum: 0, maximum: 100 },
   }),
   tool("open_screen", "Open a screen in the app.", { screen: { type: "string", enum: [...SCREENS] } }, ["screen"]),
+  tool(
+    "swap_exercise",
+    "During a workout: swap the current exercise for another, by name. Set avoid when it is not available here, or taken when the equipment is busy.",
+    { to: { type: "string" }, avoid: { type: "boolean" }, taken: { type: "boolean" } },
+    ["to"],
+  ),
+  tool("taken_swap", "During a workout: swap the current exercise for the best pick that does not need the busy equipment (Pro).", {}),
+  tool(
+    "short_on_time",
+    "During a workout: fit the rest of this session into this many minutes.",
+    { minutes: { type: "integer", minimum: 5, maximum: 90 } },
+    ["minutes"],
+  ),
+  tool(
+    "later_exercise",
+    "During a workout, before the first set of the current exercise: move it after the next one because the equipment is busy.",
+    {},
+  ),
+  tool("add_exercise", "During a workout: add an exercise at the end, by name.", { exercise: { type: "string" } }, ["exercise"]),
+  tool(
+    "move_exercise",
+    "During a workout: move an exercise that is still to come. Name it, and optionally the exercise it should go before.",
+    { exercise: { type: "string" }, before: { type: "string" } },
+    ["exercise"],
+  ),
 ];
+
+const lookupTool = (name: CoachLookup, description: string, properties: Record<string, unknown>, required: string[] = []): ToolSchema => ({
+  name,
+  description,
+  input_schema: { type: "object", properties, required },
+});
+
+/** Read-only lookups, offered on every turn including Never mode. */
+export const COACH_LOOKUP_SCHEMAS: ToolSchema[] = [
+  lookupTool(
+    "lookup_exercise_history",
+    "Read one exercise's recent sessions set by set: weights, reps, estimated max and when it was trained.",
+    {
+      exercise: { type: "string", description: 'The exercise name, e.g. "bench press".' },
+      sessions: { type: "integer", minimum: 1, maximum: 12, description: "How many recent sessions, default 8." },
+    },
+    ["exercise"],
+  ),
+  lookupTool("lookup_workouts", "Read recent finished workouts with every exercise's sets. Filter by exercise name or by a date.", {
+    exercise: { type: "string", description: "Only workouts with this exercise." },
+    before: { type: "string", description: "Only workouts before this local date, YYYY-MM-DD." },
+    limit: { type: "integer", minimum: 1, maximum: 8, description: "How many workouts, default 5." },
+  }),
+  lookupTool("lookup_weekly_sets", "Read this week's hard sets for each muscle against its goal, and the last eight weeks.", {}),
+];
+
+if (COACH_LOOKUP_SCHEMAS.length !== COACH_LOOKUPS.length) throw new Error("Liftsmith Coach: a lookup has no schema");
 
 /** The tool list in order: every tool in the shared rules has a schema here. */
 export const SCHEMA_ORDER: CoachTool[] = COACH_TOOL_SCHEMAS.map((s) => s.name as CoachTool);
 if (SCHEMA_ORDER.length !== COACH_TOOLS.length) throw new Error("Liftsmith Coach: a tool has no schema");
+
+const LOOKUP_TO_MCP: Record<CoachLookup, string> = {
+  lookup_exercise_history: "get_exercise_history",
+  lookup_workouts: "list_workouts",
+  lookup_weekly_sets: "get_weekly_sets",
+};
+const LOOKUP_ROUNDS = 2;
+const LOOKUP_CHARS = 8_000;
+
+function lookupArgs(name: CoachLookup, raw: unknown): Record<string, unknown> {
+  const a = raw && typeof raw === "object" && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {};
+  if (name === "lookup_exercise_history") {
+    const sessions = typeof a.sessions === "number" && Number.isInteger(a.sessions) ? Math.min(12, Math.max(1, a.sessions)) : 8;
+    return { exercise: typeof a.exercise === "string" ? a.exercise.slice(0, 80) : "", sessions };
+  }
+  if (name === "lookup_workouts") {
+    const limit = typeof a.limit === "number" && Number.isInteger(a.limit) ? Math.min(8, Math.max(1, a.limit)) : 5;
+    return {
+      limit,
+      details: true,
+      ...(typeof a.exercise === "string" && a.exercise.trim() ? { exercise: a.exercise.slice(0, 80) } : {}),
+      ...(typeof a.before === "string" && /^\d{4}-\d{2}-\d{2}$/.test(a.before) ? { before: a.before } : {}),
+    };
+  }
+  return {};
+}
+
+/** Runs one read-only lookup with the same tools a connected assistant uses. Never writes. */
+export async function runCoachLookup(
+  accountId: string,
+  scopes: readonly Scope[],
+  now: number,
+  name: unknown,
+  input: unknown,
+): Promise<unknown> {
+  if (!isCoachLookup(name)) return { error: "Unknown lookup." };
+  const toolDef = TOOLS.find((t) => t.name === LOOKUP_TO_MCP[name]);
+  if (!toolDef || !scopes.includes(toolDef.scope)) return { error: "That lookup is not available." };
+  try {
+    return await toolDef.run({ accountId, scopes, now }, lookupArgs(name, input));
+  } catch (e) {
+    if (e instanceof ToolMessage) return { error: e.message };
+    throw e;
+  }
+}
+
+function clipJson(v: unknown): string {
+  const s = JSON.stringify(v) ?? "null";
+  return s.length > LOOKUP_CHARS ? `${s.slice(0, LOOKUP_CHARS)}…` : s;
+}
 
 /** Opt-in recovery / body / injury numbers from synced events (same allow-list as MCP). Empty when those scopes are off. */
 export async function shareContext(
@@ -752,7 +867,9 @@ export function contextBlock(
     `Reply language: ${LANG_NAME[r.lang]}.`,
     `The lifter shares: ${r.scopes.join(", ")} (anything else is private: don't ask for it).`,
     ...privacy,
-    r.confirm === "deny" ? "Actions are off: the lifter turned off changes from the coach. Don't call tools." : "Actions are on.",
+    r.confirm === "deny"
+      ? "Actions are off: the lifter turned off changes from the coach. Don't call change tools. Lookups are still allowed."
+      : "Actions are on.",
     turnFacts(r.state, lastWorkout, share.recovery),
     JSON.stringify(summary),
     `</context>`,
@@ -797,6 +914,23 @@ export function proposalsFrom(
       });
       if (!items.length) continue;
       action.args = { ...action.args, items };
+    }
+    if (action.tool === "swap_exercise") {
+      const id = findExercise(action.args.to, names);
+      if (!id) continue;
+      action.args = { ...action.args, to: id };
+    }
+    if (action.tool === "add_exercise") {
+      const id = findExercise(action.args.exercise, names);
+      if (!id) continue;
+      action.args = { ...action.args, exercise: id };
+    }
+    if (action.tool === "move_exercise") {
+      const id = findExercise(action.args.exercise, names);
+      if (!id) continue;
+      const before = action.args.before ? findExercise(action.args.before, names) : undefined;
+      if (action.args.before && !before) continue;
+      action.args = { exercise: id, ...(before ? { before } : {}) };
     }
     if (action.tool === "save_official_plan" && !OFFICIAL_PLANS.some((p) => p.id === action.args.planId)) continue;
     if (action.tool === "pick_program" && !PROGRAMS.some((p) => p.id === action.args.programId)) continue;
@@ -871,7 +1005,7 @@ type ModelBody = {
   output_config: { effort: "low" };
   system: Anthropic.Beta.BetaTextBlockParam[];
   messages: Anthropic.Beta.BetaMessageParam[];
-  tools?: typeof COACH_TOOL_SCHEMAS;
+  tools?: ToolSchema[];
   tool_choice?: { type: "auto" };
 };
 
@@ -884,7 +1018,8 @@ function modelBody(snap: Snapshot, r: CoachRequest, share: Awaited<ReturnType<ty
       { type: "text", text: COACH_SYSTEM, cache_control: { type: "ephemeral" } },
       { type: "text", text: contextBlock(snap, r, share) },
     ],
-    ...(r.confirm === "deny" ? {} : { tools: COACH_TOOL_SCHEMAS, tool_choice: { type: "auto" as const } }),
+    tools: r.confirm === "deny" ? COACH_LOOKUP_SCHEMAS : [...COACH_LOOKUP_SCHEMAS, ...COACH_TOOL_SCHEMAS],
+    tool_choice: { type: "auto" as const },
     messages: coachMessages(r.history, r.message),
   };
 }
@@ -900,21 +1035,97 @@ async function runModel(anthropic: Anthropic, body: ModelBody, onText?: (delta: 
   return (await messages.create(body)) as Anthropic.Beta.BetaMessage;
 }
 
+interface ModelRun {
+  message: Anthropic.Beta.BetaMessage;
+  micros: number;
+  tokens: TokenUsage;
+}
+
+function usageOfMessage(u: Anthropic.Beta.BetaMessage["usage"]): TokenUsage {
+  return {
+    input: u?.input_tokens ?? undefined,
+    output: u?.output_tokens ?? undefined,
+    cacheRead: u?.cache_read_input_tokens ?? undefined,
+    cacheWrite: u?.cache_creation_input_tokens ?? undefined,
+  };
+}
+
+function addTokens(a: TokenUsage, b: TokenUsage): TokenUsage {
+  return {
+    input: (a.input ?? 0) + (b.input ?? 0),
+    output: (a.output ?? 0) + (b.output ?? 0),
+    cacheRead: (a.cacheRead ?? 0) + (b.cacheRead ?? 0),
+    cacheWrite: (a.cacheWrite ?? 0) + (b.cacheWrite ?? 0),
+  };
+}
+
+/**
+ * One turn's model work: lookups run on the server and go back to Haiku, still one credit. Text from a lookup
+ * round is held back so the chat only types the answer.
+ */
+async function runCoachModel(
+  anthropic: Anthropic,
+  body: ModelBody,
+  accountId: string,
+  scopes: readonly Scope[],
+  now: number,
+  onText?: (delta: string) => void,
+): Promise<ModelRun> {
+  let messages = body.messages;
+  let micros = 0;
+  let tokens: TokenUsage = {};
+  let last!: Anthropic.Beta.BetaMessage;
+  for (let round = 0; round <= LOOKUP_ROUNDS; round++) {
+    const buf: string[] = [];
+    last = await runModel(anthropic, { ...body, messages }, (d) => buf.push(d));
+    micros += costMicros(COACH_MODEL, last.usage);
+    tokens = addTokens(tokens, usageOfMessage(last.usage));
+    const calls = (last.content ?? []).filter((b): b is Anthropic.Beta.BetaToolUseBlock => b.type === "tool_use" && isCoachLookup(b.name));
+    if (!calls.length || round === LOOKUP_ROUNDS) {
+      if (onText) for (const d of buf) onText(d);
+      break;
+    }
+    const results: Anthropic.Beta.BetaToolResultBlockParam[] = [];
+    for (const block of last.content ?? []) {
+      if (block.type !== "tool_use") continue;
+      if (isCoachLookup(block.name)) {
+        const out = await runCoachLookup(accountId, scopes, now, block.name, block.input);
+        results.push({ type: "tool_result", tool_use_id: block.id, content: clipJson(out) });
+      } else {
+        results.push({
+          type: "tool_result",
+          tool_use_id: block.id,
+          content: "Propose this change after you have the lookup results, in your final answer.",
+        });
+      }
+    }
+    messages = [
+      ...messages,
+      { role: "assistant", content: last.content as Anthropic.Beta.BetaContentBlockParam[] },
+      { role: "user", content: results },
+    ];
+  }
+  return { message: last, micros, tokens };
+}
+
 function mapModelError(e: unknown): CoachError | unknown {
   if (e instanceof Anthropic.RateLimitError) return new CoachError("busy", 429);
   if (e instanceof Anthropic.APIError || e instanceof Anthropic.APIConnectionError) return new CoachError("model", 502);
   return e;
 }
 
-async function finishTurn(accountId: string, r: CoachRequest, open: OpenTurn, res: Anthropic.Beta.BetaMessage): Promise<CoachReply> {
+async function finishTurn(
+  accountId: string,
+  r: CoachRequest,
+  open: OpenTurn,
+  res: Anthropic.Beta.BetaMessage,
+  spent?: { micros: number; tokens: TokenUsage },
+): Promise<CoachReply> {
   const { now, snap, workouts, status, credits } = open;
   const u = res.usage;
-  await addCoachSpend(accountId, costMicros(COACH_MODEL, u), now, {
-    input: u?.input_tokens ?? undefined,
-    output: u?.output_tokens ?? undefined,
-    cacheRead: u?.cache_read_input_tokens ?? undefined,
-    cacheWrite: u?.cache_creation_input_tokens ?? undefined,
-  }).catch((e: unknown) => console.error("coach ai spend", e));
+  await addCoachSpend(accountId, spent?.micros ?? costMicros(COACH_MODEL, u), now, spent?.tokens ?? usageOfMessage(u)).catch((e: unknown) =>
+    console.error("coach ai spend", e),
+  );
 
   const text = (res.content ?? [])
     .filter((b): b is Anthropic.Beta.BetaTextBlock => b.type === "text")
@@ -957,15 +1168,15 @@ export async function coachTurn(accountId: string, r: CoachRequest, deps: TurnDe
   if (!deps.client && !aiConfigured()) throw new CoachError("config", 503);
   const open = await openTurn(accountId, r, now);
   const anthropic = deps.client ?? new Anthropic({ maxRetries: 1, timeout: 45_000 });
-  let res: Anthropic.Beta.BetaMessage;
+  let ran: ModelRun;
   try {
-    res = await runModel(anthropic, modelBody(open.snap, r, open.share), deps.onText);
+    ran = await runCoachModel(anthropic, modelBody(open.snap, r, open.share), accountId, r.scopes, now, deps.onText);
   } catch (e) {
     await releaseTurn(accountId, open.credits.source, now).catch(() => undefined);
     const mapped = mapModelError(e);
     throw mapped;
   }
-  return finishTurn(accountId, r, open, res);
+  return finishTurn(accountId, r, open, ran.message, ran);
 }
 
 /**
@@ -982,8 +1193,10 @@ export async function coachTurnNdjson(accountId: string, r: CoachRequest, header
     async start(controller) {
       const send = (ev: CoachStreamEvent) => controller.enqueue(enc.encode(`${JSON.stringify(ev)}\n`));
       try {
-        const res = await runModel(anthropic, modelBody(open.snap, r, open.share), (text) => send({ type: "delta", text }));
-        send({ type: "done", ...(await finishTurn(accountId, r, open, res)) });
+        const ran = await runCoachModel(anthropic, modelBody(open.snap, r, open.share), accountId, r.scopes, now, (text) =>
+          send({ type: "delta", text }),
+        );
+        send({ type: "done", ...(await finishTurn(accountId, r, open, ran.message, ran)) });
       } catch (e) {
         await releaseTurn(accountId, open.credits.source, now).catch(() => undefined);
         const mapped = mapModelError(e);

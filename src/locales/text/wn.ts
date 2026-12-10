@@ -4,6 +4,15 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.coachHistory.title": "Coach looks up your lift history",
+  "wn.c.coachHistory.body":
+    "Ask Liftsmith Coach how a lift went last month or what you did last Tuesday. It reads the sets from your log for that answer.",
+  "wn.c.coachWorkout.title": "Coach can swap and shorten a workout",
+  "wn.c.coachWorkout.body":
+    "During a workout it can propose a swap, a machine-taken change, or fitting the rest into the minutes you have. Each change still waits for Apply.",
+  "wn.c.coachRestAsk.title": "Ask Coach between sets",
+  "wn.c.coachRestAsk.body":
+    "During rest, Ask Liftsmith Coach opens the chat. It stays hidden while a set is in progress, so it never sits on Log set.",
   "wn.c.coachStats.title": "Coach updates your stats",
   "wn.c.coachStats.body":
     "Ask Liftsmith Coach to log a weigh-in or change your goal, experience, height, age, sex or units. It still shows a confirm card first — never pregnancy, cycle, name or privacy switches.",
@@ -534,6 +543,15 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.coachHistory.title": "El coach consulta el historial de un ejercicio",
+  "wn.c.coachHistory.body":
+    "Pregunta a Coach Liftsmith cómo fue un ejercicio el mes pasado o qué hiciste el martes. Lee las series de tu registro para responder.",
+  "wn.c.coachWorkout.title": "El coach puede cambiar y acortar un entrenamiento",
+  "wn.c.coachWorkout.body":
+    "Durante un entrenamiento puede proponer un cambio, otra máquina si la tuya está ocupada, o encajar el resto en los minutos que tienes. Cada cambio sigue esperando Aplicar.",
+  "wn.c.coachRestAsk.title": "Pregunta al coach entre series",
+  "wn.c.coachRestAsk.body":
+    "Durante el descanso, Preguntar a Coach Liftsmith abre el chat. Permanece oculto mientras haces una serie, para no tapar Anotar serie.",
   "wn.c.coachStats.title": "El coach actualiza tus datos",
   "wn.c.coachStats.body":
     "Pide a Coach Liftsmith que anote un peso o cambie tu objetivo, experiencia, altura, edad, sexo o unidades. Sigue mostrando una tarjeta de confirmación primero: nunca embarazo, ciclo, nombre ni ajustes de privacidad.",
@@ -1075,6 +1093,15 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.coachHistory.title": "Le coach consulte l’historique d’un exercice",
+  "wn.c.coachHistory.body":
+    "Demandez à Coach Liftsmith comment un exercice s’est passé le mois dernier ou ce que vous avez fait mardi. Il lit les séries de votre journal pour répondre.",
+  "wn.c.coachWorkout.title": "Le coach peut changer et raccourcir une séance",
+  "wn.c.coachWorkout.body":
+    "Pendant une séance, il peut proposer un changement, une autre machine si la vôtre est prise, ou faire tenir le reste dans le temps qu’il vous reste. Chaque changement attend toujours Appliquer.",
+  "wn.c.coachRestAsk.title": "Demandez au coach entre les séries",
+  "wn.c.coachRestAsk.body":
+    "Pendant le repos, Demander à Coach Liftsmith ouvre le chat. Il reste masqué pendant une série, pour ne pas recouvrir Noter la série.",
   "wn.c.coachStats.title": "Le coach met à jour vos stats",
   "wn.c.coachStats.body":
     "Demandez à Coach Liftsmith de noter un poids ou de changer votre objectif, expérience, taille, âge, sexe ou unités. Il montre toujours une carte de confirmation d’abord — jamais grossesse, cycle, nom ou réglages de confidentialité.",
@@ -1620,6 +1647,15 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.coachHistory.title": "Coach liest den Verlauf einer Übung",
+  "wn.c.coachHistory.body":
+    "Frag den Liftsmith-Coach, wie eine Übung letzten Monat lief oder was du letzten Dienstag gemacht hast. Er liest die Sätze aus deinem Protokoll.",
+  "wn.c.coachWorkout.title": "Coach kann ein Training tauschen und kürzen",
+  "wn.c.coachWorkout.body":
+    "Während eines Trainings kann er einen Wechsel, eine Änderung bei belegtem Gerät oder das Packen des Rests in deine Minuten vorschlagen. Jede Änderung wartet weiter auf Übernehmen.",
+  "wn.c.coachRestAsk.title": "Coach zwischen den Sätzen fragen",
+  "wn.c.coachRestAsk.body":
+    "In der Pause öffnet Liftsmith-Coach fragen den Chat. Während eines Satzes bleibt er weg, damit er nicht auf Satz eintragen sitzt.",
   "wn.c.coachStats.title": "Coach aktualisiert deine Werte",
   "wn.c.coachStats.body":
     "Lass den Liftsmith-Coach ein Gewicht eintragen oder Ziel, Erfahrung, Größe, Alter, Geschlecht oder Einheiten ändern. Er zeigt weiter zuerst eine Bestätigungskarte — nie Schwangerschaft, Zyklus, Name oder Datenschutz-Schalter.",
@@ -2159,6 +2195,15 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.coachHistory.title": "Il coach consulta lo storico di un esercizio",
+  "wn.c.coachHistory.body":
+    "Chiedi a Coach Liftsmith com’è andato un esercizio il mese scorso o cosa hai fatto martedì. Legge le serie dal tuo registro per rispondere.",
+  "wn.c.coachWorkout.title": "Il coach può cambiare e accorciare un allenamento",
+  "wn.c.coachWorkout.body":
+    "Durante un allenamento può proporre un cambio, un’altra macchina se la tua è occupata, o far stare il resto nei minuti che hai. Ogni modifica aspetta ancora Applica.",
+  "wn.c.coachRestAsk.title": "Chiedi al coach tra le serie",
+  "wn.c.coachRestAsk.body":
+    "Durante il recupero, Chiedi a Coach Liftsmith apre la chat. Resta nascosto durante una serie, così non copre Registra serie.",
   "wn.c.coachStats.title": "Il coach aggiorna le tue misure",
   "wn.c.coachStats.body":
     "Chiedi a Coach Liftsmith di registrare un peso o di cambiare obiettivo, esperienza, altezza, età, sesso o unità. Mostra ancora prima una scheda di conferma — mai gravidanza, ciclo, nome o interruttori sulla privacy.",
@@ -2698,6 +2743,13 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.coachHistory.title": "コーチが種目の履歴を調べます",
+  "wn.c.coachHistory.body": "先月の種目の様子や、先週の火曜日に何をしたかをLiftsmithコーチに聞けます。回答のために記録のセットを読みます。",
+  "wn.c.coachWorkout.title": "コーチが種目の変更と短縮ができます",
+  "wn.c.coachWorkout.body":
+    "ワークアウト中に、種目の変更、マシン使用中の入れ替え、残りを持ち時間に収める提案ができます。変更はこれまでどおり適用を待ちます。",
+  "wn.c.coachRestAsk.title": "セットの合間にコーチへ聞く",
+  "wn.c.coachRestAsk.body": "休憩中は「Liftsmithコーチに聞く」でチャットが開きます。セット中は隠れ、「セットを記録」に重なりません。",
   "wn.c.coachStats.title": "コーチが体のデータを更新",
   "wn.c.coachStats.body":
     "Liftsmithコーチに体重の記録や、目標・経験・身長・年齢・性別・単位の変更を頼めます。これまでどおり先に確認カードが出ます。妊娠、生理、名前、プライバシー設定は扱いません。",
@@ -3217,6 +3269,15 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.coachHistory.title": "O coach consulta o histórico de um exercício",
+  "wn.c.coachHistory.body":
+    "Pergunte ao Coach Liftsmith como um exercício foi no mês passado ou o que você fez na terça. Ele lê as séries do seu registro para responder.",
+  "wn.c.coachWorkout.title": "O coach pode trocar e encurtar um treino",
+  "wn.c.coachWorkout.body":
+    "Durante um treino, ele pode propor uma troca, outra máquina se a sua estiver ocupada, ou encaixar o resto nos minutos que você tem. Cada mudança ainda espera Aplicar.",
+  "wn.c.coachRestAsk.title": "Pergunte ao coach entre as séries",
+  "wn.c.coachRestAsk.body":
+    "Durante o descanso, Perguntar ao Coach Liftsmith abre o chat. Ele fica oculto durante uma série, para não cobrir Registrar série.",
   "wn.c.coachStats.title": "O coach atualiza seus dados",
   "wn.c.coachStats.body":
     "Peça ao Coach Liftsmith para registrar um peso ou mudar meta, experiência, altura, idade, sexo ou unidades. Ele ainda mostra um cartão de confirmação antes — nunca gravidez, ciclo, nome ou interruptores de privacidade.",
@@ -3749,6 +3810,14 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.coachHistory.title": "코치가 운동 기록을 찾아봐요",
+  "wn.c.coachHistory.body":
+    "지난달 운동이 어땠는지, 지난 화요일에 무엇을 했는지 Liftsmith 코치에게 물어보세요. 답하려면 기록의 세트를 읽어요.",
+  "wn.c.coachWorkout.title": "코치가 운동을 바꾸고 줄일 수 있어요",
+  "wn.c.coachWorkout.body":
+    "운동 중에 교체, 사용 중인 머신 바꾸기, 남은 운동을 가진 시간에 맞추기를 제안할 수 있어요. 변경은 여전히 적용을 기다려요.",
+  "wn.c.coachRestAsk.title": "세트 사이에 코치에게 물어보기",
+  "wn.c.coachRestAsk.body": "휴식 중에는 Liftsmith 코치에게 물어보기로 채팅이 열려요. 세트 중에는 숨겨져 세트 기록 버튼을 가리지 않아요.",
   "wn.c.coachStats.title": "코치가 내 수치를 업데이트해요",
   "wn.c.coachStats.body":
     "Liftsmith 코치에게 체중 기록이나 목표, 경험, 키, 나이, 성별, 단위 변경을 요청하세요. 여전히 먼저 확인 카드가 나와요. 임신, 생리, 이름, 개인정보 설정은 다루지 않아요.",
@@ -4254,6 +4323,15 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.coachHistory.title": "Coach sprawdza historię ćwiczenia",
+  "wn.c.coachHistory.body":
+    "Zapytaj Coacha Liftsmith, jak ćwiczenie poszło w zeszłym miesiącu albo co robiłeś w zeszły wtorek. Żeby odpowiedzieć, czyta serie z twojego dziennika.",
+  "wn.c.coachWorkout.title": "Coach może zamienić i skrócić trening",
+  "wn.c.coachWorkout.body":
+    "W trakcie treningu może zaproponować zamianę, zmianę przy zajętym sprzęcie albo zmieszczenie reszty w minutach, które masz. Każda zmiana nadal czeka na Zastosuj.",
+  "wn.c.coachRestAsk.title": "Zapytaj coacha między seriami",
+  "wn.c.coachRestAsk.body":
+    "W przerwie Zapytaj Coacha Liftsmith otwiera czat. W trakcie serii jest schowany, więc nie zasłania Zapisz serię.",
   "wn.c.coachStats.title": "Coach aktualizuje twoje dane",
   "wn.c.coachStats.body":
     "Poproś Coacha Liftsmith o zapisanie wagi albo o zmianę celu, doświadczenia, wzrostu, wieku, płci lub jednostek. Nadal najpierw pokazuje kartę potwierdzenia — nigdy ciąży, cyklu, imienia ani przełączników prywatności.",
@@ -4785,6 +4863,15 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.coachHistory.title": "Koç bir hareketin geçmişine bakar",
+  "wn.c.coachHistory.body":
+    "Liftsmith Koçu’na bir hareketin geçen ay nasıl gittiğini ya da geçen salı ne yaptığını sor. Yanıt için kaydındaki setleri okur.",
+  "wn.c.coachWorkout.title": "Koç antrenmanı değiştirebilir ve kısaltabilir",
+  "wn.c.coachWorkout.body":
+    "Antrenman sırasında bir değişiklik, dolu makine için başka bir hareket ya da kalanı elindeki dakikalara sığdırmayı önerebilir. Her değişiklik yine Uygula’yı bekler.",
+  "wn.c.coachRestAsk.title": "Setler arasında koça sor",
+  "wn.c.coachRestAsk.body":
+    "Dinlenirken Liftsmith Koçu’na sor sohbeti açar. Set sırasında gizli kalır, böylece Seti kaydet’in üstüne binmez.",
   "wn.c.coachStats.title": "Koç istatistiklerini günceller",
   "wn.c.coachStats.body":
     "Liftsmith Koçu’ndan kilo kaydetmesini ya da hedefini, deneyimini, boyunu, yaşını, cinsiyetini veya birimlerini değiştirmesini iste. Hâlâ önce onay kartı gösterir — asla gebelik, döngü, ad veya gizlilik anahtarları değil.",

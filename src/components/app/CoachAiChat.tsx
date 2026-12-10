@@ -24,6 +24,7 @@ import {
   type Nav,
 } from "@/lib/coachAi";
 import { confirmMode } from "@/lib/coachAiRules";
+import { EXERCISE_BY_ID } from "@/lib/exercises";
 import { num, t } from "@/lib/i18n";
 import { PART_LABEL } from "@/lib/injury";
 import { haptic, isNative, sound } from "@/lib/juice";
@@ -64,6 +65,20 @@ export function actionLabel(a: Pick<ChatAction, "tool" | "args">): string {
       const unit = useApp.getState().profile.unit === "lb" ? "lb" : "kg";
       const w = Number(args.weight);
       return t("lsc.act.log_weigh_in", { weight: `${Number.isFinite(w) ? w : args.weight} ${unit}` });
+    }
+    case "swap_exercise": {
+      const id = String(args.to ?? "");
+      return t("lsc.act.swap_exercise", { name: EXERCISE_BY_ID.get(id)?.name ?? id });
+    }
+    case "short_on_time":
+      return t("lsc.act.short_on_time", { count: Number(args.minutes) });
+    case "add_exercise": {
+      const id = String(args.exercise ?? "");
+      return t("lsc.act.add_exercise", { name: EXERCISE_BY_ID.get(id)?.name ?? id });
+    }
+    case "move_exercise": {
+      const id = String(args.exercise ?? "");
+      return t("lsc.act.move_exercise", { name: EXERCISE_BY_ID.get(id)?.name ?? id });
     }
     default:
       return t(`lsc.act.${a.tool}`);

@@ -197,7 +197,13 @@ export type CoachAction =
     }
   | { tool: "start_workout"; args: Record<string, never> }
   | { tool: "log_set"; args: { weight?: number; reps?: number } }
-  | { tool: "open_screen"; args: { screen: CoachScreen } };
+  | { tool: "open_screen"; args: { screen: CoachScreen } }
+  | { tool: "swap_exercise"; args: { to: string; avoid?: boolean; taken?: boolean } }
+  | { tool: "taken_swap"; args: Record<string, never> }
+  | { tool: "short_on_time"; args: { minutes: number } }
+  | { tool: "later_exercise"; args: Record<string, never> }
+  | { tool: "add_exercise"; args: { exercise: string } }
+  | { tool: "move_exercise"; args: { exercise: string; before?: string } };
 
 export type CoachTool = CoachAction["tool"];
 
@@ -232,7 +238,19 @@ export const COACH_TOOLS: readonly CoachTool[] = [
   "start_workout",
   "log_set",
   "open_screen",
+  "swap_exercise",
+  "taken_swap",
+  "short_on_time",
+  "later_exercise",
+  "add_exercise",
+  "move_exercise",
 ];
+
+/** Read-only lookups the coach may call inside one turn. They never become confirm cards. */
+export const COACH_LOOKUPS = ["lookup_exercise_history", "lookup_workouts", "lookup_weekly_sets"] as const;
+export type CoachLookup = (typeof COACH_LOOKUPS)[number];
+export const isCoachLookup = (name: unknown): name is CoachLookup =>
+  typeof name === "string" && (COACH_LOOKUPS as readonly string[]).includes(name);
 
 /** Words the lifter or the model typed: trimmed, control characters out, at most `max` characters. */
 export function cleanText(v: unknown, max: number): string {
@@ -404,6 +422,36 @@ export function validateAction(tool: unknown, raw: unknown): CoachAction | null 
     case "open_screen": {
       const screen = oneOf(SCREENS, a.screen);
       return screen ? { tool: t, args: { screen } } : null;
+    }
+    case "swap_exercise": {
+      const to = cleanText(a.to, 80);
+      if (!to) return null;
+      return {
+        tool: t,
+        args: {
+          to,
+          ...(typeof a.avoid === "boolean" ? { avoid: a.avoid } : {}),
+          ...(typeof a.taken === "boolean" ? { taken: a.taken } : {}),
+        },
+      };
+    }
+    case "taken_swap":
+    case "later_exercise":
+      return { tool: t, args: {} };
+    case "short_on_time": {
+      const minutes = int(a.minutes, 5, 90);
+      return minutes !== null ? { tool: t, args: { minutes } } : null;
+    }
+    case "add_exercise": {
+      const exercise = cleanText(a.exercise, 80);
+      return exercise ? { tool: t, args: { exercise } } : null;
+    }
+    case "move_exercise": {
+      const exercise = cleanText(a.exercise, 80);
+      if (!exercise) return null;
+      const before = a.before !== undefined ? cleanText(a.before, 80) : undefined;
+      if (a.before !== undefined && !before) return null;
+      return { tool: t, args: { exercise, ...(before ? { before } : {}) } };
     }
     default:
       return null;

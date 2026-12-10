@@ -732,7 +732,7 @@ export const fr: FeaturesText = {
     },
     "liftsmith-coach": {
       name: "Coach Liftsmith",
-      body: "Un coach IA dans l’appli qui connaît votre entraînement. Demandez-lui pourquoi la séance du jour est ainsi, que faire d’un genou douloureux ou comment caser une séance courte, et il peut planifier votre semaine, noter une blessure, enregistrer une routine, noter un poids, mettre à jour vos stats, lancer votre séance ou changer le choix du jour. Chaque changement affiche une carte que vous confirmez d’abord, sauf si vous choisissez de les appliquer tout de suite.",
+      body: "Un coach IA dans l’appli qui connaît votre entraînement. Demandez-lui pourquoi la séance du jour est ainsi, comment un exercice s’est passé le mois dernier, que faire d’un genou douloureux ou comment caser une séance courte. Il peut consulter les séries d’un exercice, planifier votre semaine, noter une blessure, enregistrer une routine, noter un poids, mettre à jour vos stats, lancer votre séance, changer le choix du jour ou, pendant une séance, changer un exercice et faire tenir le reste dans le temps qu’il vous reste. Entre les séries, Demander à Coach Liftsmith ouvre le chat. Chaque changement affiche une carte que vous confirmez d’abord, sauf si vous choisissez de les appliquer tout de suite.",
       proPart:
         "Sans Pro, vous avez 5 messages après votre première séance ; Pro donne 20 crédits par mois, et le Coach AI Pass en ajoute 150.",
       note: "Nécessite un compte et une connexion ; pas pour les moins de 18 ans. Il s’en tient à l’entraînement, la santé, les conseils nutritionnels et l’exercice, et ne touche jamais aux paiements, aux messages ni à votre cycle.",
