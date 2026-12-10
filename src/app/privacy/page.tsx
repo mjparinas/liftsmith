@@ -262,11 +262,14 @@ export default function Privacy() {
           may read, and tap Allow. From then on, each time you ask it about your training, the assistant asks our server and we send it, at
           your request: your workouts and sets, exercise history, estimated one-rep maxes and bests, weekly sets per muscle against your
           target, your streak and weekly goal, your training block week and deload, coach&apos;s notes, body weight, and today&apos;s plan
-          with its reasons (while an assistant is connected, your phone sends us today&apos;s plan so it can be read). Only if you switch
-          them on when you allow it: body fat and tape measurements; recovery readings (sleep, heart rate variability, resting heart rate
-          and your readiness check-in); and injuries and pain ratings. It&apos;s never sent cycle logs, pregnancy or postpartum dates,
-          progress photos, food, messages with a coach or in a club, anything about your friends or other people, or your email address. The
-          assistant can only read: nothing it does changes your account.
+          with its reasons (while an assistant is connected, your phone sends us today&apos;s plan so it can be read), custom exercises,
+          gyms and equipment without a saved position, stretches, and progress numbers such as Forge Score. Only if you switch them on when
+          you allow it: body fat, tape measurements and fitness tests; recovery readings (sleep, heart rate variability, resting heart rate,
+          your readiness check-in, workout heart rate, workouts from other apps and fitness age); injuries, their rules, graded returns and
+          pain ratings; and daily food totals (calories, protein, carbs and fat) a food app wrote to Health Connect or Apple Health, with
+          your targets. It&apos;s never sent cycle logs, pregnancy or postpartum dates, progress photos, messages with a coach or in a club,
+          anything about your friends or other people, or your email address. Food stays off unless you turn it on. The assistant can only
+          read: nothing it does changes your account.
         </p>
         <p className="mt-2">
           What we send goes to the company that runs the assistant (for Claude, that&apos;s Anthropic) and is handled under that

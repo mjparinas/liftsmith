@@ -2,15 +2,24 @@
 // writes to the account or anywhere else (the only write a call makes is the link's "last read" time and the rate
 // limit's count). Each tool names the scope it needs; a link without it doesn't see the tool. Answers are compact
 // JSON in the lifter's unit and time zone, at most about 40,000 characters, and long lists come in pages.
-import { activeInjuries, injuries, PART_LABEL } from "@/lib/injury";
-import { fromCm, lengthUnit } from "@/lib/measure";
-import { TIMED } from "@/lib/progression";
-import type { AppEvent, SetEvent } from "@/lib/types";
+import type { AppEvent } from "@/lib/types";
 import { weightIn } from "@/lib/unitMath";
 
 import type { Scope } from "./assistantAuth";
-import { dayIn, eventsBetween, findExercise, inZone, lifterOf, timeIn } from "./assistantData";
+import { dayIn, eventsBetween, findExercise, gymsOf, lifterOf, timeIn } from "./assistantData";
 import { todaysPlan } from "./assistantPlan";
+import {
+  bodyRead,
+  customExercisesRead,
+  foodRead,
+  gymsRead,
+  injuriesRead,
+  progressRead,
+  recoveryRead,
+  stretchesRead,
+  trainingContext,
+  workoutDetail,
+} from "./assistantReads";
 import { snapshotFor, type Snapshot, type WorkoutRow } from "./assistantSnapshot";
 
 export const MAX_CHARS = 40_000;
@@ -45,41 +54,6 @@ const daysArg = (lo: number, hi: number, d: number) => ({
   description: `How many days back, ${lo} to ${hi}.`,
 });
 
-/** The sets of one workout, grouped by exercise in the order done (warm-ups left out), with the lifter's notes. */
-function workoutDetail(row: WorkoutRow, events: readonly AppEvent[], snap: Snapshot) {
-  const w = (kg: number) => weightIn(kg, snap.unit);
-  const sets = events.filter((e): e is SetEvent => e.type === "set" && e.sessionId === row.sessionId);
-  const byEx = new Map<string, SetEvent[]>();
-  for (const s of sets) byEx.set(s.exerciseId, [...(byEx.get(s.exerciseId) ?? []), s]);
-  let name = "";
-  let note = "";
-  const exNotes = new Map<string, string>();
-  const ratings = new Map<string, number>();
-  for (const e of events) {
-    if (e.type === "sessionNote" && e.sessionId === row.sessionId) {
-      name = e.name ?? name;
-      note = e.text ?? note;
-    } else if (e.type === "note" && e.sessionId === row.sessionId) exNotes.set(e.exerciseId, e.text);
-    else if (e.type === "feedback" && e.sessionId === row.sessionId) ratings.set(e.exerciseId, e.rating);
-  }
-  const feel = (r: number | undefined) => (r === -1 ? "too hard" : r === 1 ? "too easy" : r === 0 ? "about right" : undefined);
-  return {
-    ...(name ? { name } : {}),
-    ...(note ? { note: note.slice(0, 500) } : {}),
-    exercises: [...byEx].map(([id, list]) => {
-      const timed = TIMED.has(id);
-      return {
-        exercise: snap.names[id] ?? id,
-        // [weight, reps] per set; for holds, carries and cardio the second number is seconds.
-        sets: list.map((s) => [w(s.weight), s.reps, ...(s.tag ? [s.tag] : [])]),
-        ...(timed ? { secondsNotReps: true } : {}),
-        ...(exNotes.get(id) ? { note: exNotes.get(id)!.slice(0, 300) } : {}),
-        ...(feel(ratings.get(id)) ? { felt: feel(ratings.get(id)) } : {}),
-      };
-    }),
-  };
-}
-
 const summaryOf = (r: WorkoutRow, snap: Snapshot) => ({
   start: timeIn(r.start, snap.tz),
   minutes: Math.round(r.seconds / 60),
@@ -103,6 +77,9 @@ async function listWorkouts(ctx: ToolContext, a: Record<string, unknown>) {
   }
   const page = rows.slice(0, limit);
   let events: AppEvent[] = [];
+  const detailOpts = details
+    ? { scopes: ctx.scopes, gyms: await gymsOf(ctx.accountId), routines: (await lifterOf(ctx.accountId, ctx.now)).profile.routines }
+    : null;
   if (details && page.length) {
     const from = Math.min(...page.map((r) => r.start)) - 60_000;
     const to = Math.max(...page.map((r) => r.start + r.seconds * 1000)) + 3 * 3_600_000;
@@ -113,7 +90,9 @@ async function listWorkouts(ctx: ToolContext, a: Record<string, unknown>) {
   for (const r of page) {
     const item = {
       ...summaryOf(r, snap),
-      ...(details ? workoutDetail(r, events, snap) : { exercises: r.exercises.map((id) => snap.names[id] ?? id) }),
+      ...(details && detailOpts
+        ? workoutDetail(r, events, snap, detailOpts)
+        : { exercises: r.exercises.map((id) => snap.names[id] ?? id) }),
     };
     size += JSON.stringify(item).length;
     if (out.length && size > MAX_CHARS - 2_000) break;
@@ -140,14 +119,25 @@ async function exerciseHistory(ctx: ToolContext, a: Record<string, unknown>) {
   const spans = await Promise.all(
     rows.map((r) => eventsBetween(ctx.accountId, ctx.scopes, r.start - 60_000, r.start + r.seconds * 1000 + 3 * 3_600_000)),
   );
+  const detailOpts = {
+    scopes: ctx.scopes,
+    gyms: await gymsOf(ctx.accountId),
+    routines: (await lifterOf(ctx.accountId, ctx.now)).profile.routines,
+  };
+  const custom = (await customExercisesRead(ctx.accountId, ctx.scopes)).exercises.find((e) => e.name === (snap.names[id] ?? id));
   return {
     exercise: snap.names[id] ?? id,
     unit: snap.unit,
     ...(best ? { estimatedMax: { ...best, id: undefined } } : {}),
+    ...(custom ? { custom: true, primary: custom.primary, secondary: custom.secondary, load: custom.load } : {}),
     timesTrained: snap.workouts.filter((r) => r.exercises.includes(id)).length,
     sessions: rows.map((r, i) => {
-      const d = workoutDetail(r, spans[i] ?? [], snap);
-      return { start: timeIn(r.start, snap.tz), ...d.exercises.find((e) => e.exercise === (snap.names[id] ?? id)) };
+      const d = workoutDetail(r, spans[i] ?? [], snap, detailOpts);
+      return {
+        start: timeIn(r.start, snap.tz),
+        ...(d.name ? { workout: d.name } : {}),
+        ...d.exercises.find((e) => e.exercise === (snap.names[id] ?? id)),
+      };
     }),
   };
 }
@@ -168,76 +158,15 @@ async function bodyWeight(ctx: ToolContext, a: Record<string, unknown>) {
 }
 
 async function bodyComposition(ctx: ToolContext, a: Record<string, unknown>) {
-  const days = intArg(a.days, 7, 730, 180);
-  const l = await lifterOf(ctx.accountId, ctx.now);
-  const events = await eventsBetween(ctx.accountId, ctx.scopes, ctx.now - days * DAY, ctx.now + DAY);
-  const len = lengthUnit(l.unit);
-  return {
-    lengthUnit: len,
-    bodyFat: events.flatMap((e) => (e.type === "bodyweight" && e.bodyFat !== undefined ? [{ on: dayIn(e.at, l.tz), pct: e.bodyFat }] : [])),
-    measurements: events.flatMap((e) =>
-      e.type === "measure" ? [{ on: dayIn(e.at, l.tz), site: e.site, value: Math.round(fromCm(e.cm, l.unit) * 10) / 10 }] : [],
-    ),
-  };
+  return bodyRead(ctx.accountId, ctx.scopes, ctx.now, intArg(a.days, 7, 730, 180));
 }
 
-const HEALTH_LABEL: Record<string, string> = {
-  sleep: "sleepHours",
-  hrv: "hrvMs",
-  restingHr: "restingHeartRate",
-  breathing: "breathingRate",
-  steps: "steps",
-  vo2max: "vo2max",
-};
-
 async function recoveryReadings(ctx: ToolContext, a: Record<string, unknown>) {
-  const days = intArg(a.days, 1, 90, 14);
-  const l = await lifterOf(ctx.accountId, ctx.now);
-  const events = await eventsBetween(ctx.accountId, ctx.scopes, ctx.now - days * DAY, ctx.now + DAY);
-  // The newest reading of each metric per day wins (as on the phone, a re-read day keeps its latest number).
-  const byDay = new Map<string, Record<string, number>>();
-  for (const e of events) {
-    if (e.type !== "health") continue;
-    const key = HEALTH_LABEL[e.metric];
-    if (!key) continue;
-    byDay.set(e.day, { ...(byDay.get(e.day) ?? {}), [key]: Math.round(e.value * 10) / 10 });
-  }
-  return {
-    days: [...byDay].sort(([x], [y]) => (x < y ? 1 : -1)).map(([day, v]) => ({ day, ...v })),
-    checkIns: events.flatMap((e) =>
-      e.type === "feel"
-        ? [
-            {
-              at: timeIn(e.at, l.tz),
-              energy: e.energy === -1 ? "low" : e.energy === 1 ? "great" : "okay",
-              ...(e.sore ? { sore: true } : {}),
-              ...(e.unwell ? { unwell: true } : {}),
-            },
-          ]
-        : [],
-    ),
-  };
+  return recoveryRead(ctx.accountId, ctx.scopes, ctx.now, intArg(a.days, 1, 90, 14));
 }
 
 async function injuryList(ctx: ToolContext) {
-  const l = await lifterOf(ctx.accountId, ctx.now);
-  const events = await eventsBetween(ctx.accountId, ctx.scopes, ctx.now - 730 * DAY, ctx.now + DAY);
-  return inZone(l, () => {
-    const active = new Set(activeInjuries(events, ctx.now).map((i) => i.id));
-    return {
-      injuries: injuries(events, ctx.now)
-        .slice(0, 20)
-        .map((i) => ({
-          part: PART_LABEL[i.part],
-          since: dayIn(i.since, l.tz),
-          active: active.has(i.id),
-          ...(i.healedAt ? { healed: dayIn(i.healedAt, l.tz) } : {}),
-          ...(i.returning ? { gradedReturn: true } : {}),
-          painLast30Days: i.pain.filter((p) => p.at >= ctx.now - 30 * DAY).map((p) => ({ on: dayIn(p.at, l.tz), score: p.score })),
-          painScale: "0 none to 10 worst",
-        })),
-    };
-  });
+  return injuriesRead(ctx.accountId, ctx.scopes, ctx.now);
 }
 
 /** Every tool, in the order an assistant sees them. */
@@ -277,7 +206,7 @@ export const TOOLS: readonly ToolDef[] = [
     name: "list_workouts",
     title: "Workouts",
     description:
-      "Finished workouts, newest first, with every exercise's sets as [weight, reps]. Up to 20 a page: pass nextCursor back as cursor for older ones, or before (YYYY-MM-DD) to start from a date. Filter by exercise name. details=false gives just the summary lines.",
+      "Finished workouts, newest first, with every exercise's sets as [weight, reps], planned weight and reps, warm-ups, swaps, stretches, gym, the day's call and notes. Up to 20 a page: pass nextCursor back as cursor for older ones, or before (YYYY-MM-DD) to start from a date. Filter by exercise name. details=false gives just the summary lines. Heart rate is included only when recovery is shared; a lighter injury load only when injuries are shared.",
     scope: "training",
     inputSchema: {
       type: "object",
@@ -296,7 +225,7 @@ export const TOOLS: readonly ToolDef[] = [
     name: "get_exercise_history",
     title: "Exercise history",
     description:
-      "One exercise's history: best and today's estimated one-rep max, the heaviest weight for each rep count, and its last sessions set by set.",
+      "One exercise's history: best and today's estimated one-rep max, the heaviest weight for each rep count, and its last sessions set by set, including custom exercises the lifter made.",
     scope: "training",
     inputSchema: {
       type: "object",
@@ -350,7 +279,8 @@ export const TOOLS: readonly ToolDef[] = [
   {
     name: "get_body_composition",
     title: "Body fat and measurements",
-    description: "Body fat readings and tape measurements (waist, hips, arms and more), shared by the lifter's choice.",
+    description:
+      "Body fat readings, tape measurements (waist, hips, arms and more) and fitness tests (dead hang, one-leg stand, chair stand), shared by the lifter's choice.",
     scope: "body",
     inputSchema: { type: "object", properties: { days: daysArg(7, 730, 180) }, additionalProperties: false },
     run: bodyComposition,
@@ -359,7 +289,7 @@ export const TOOLS: readonly ToolDef[] = [
     name: "get_recovery",
     title: "Recovery readings",
     description:
-      "Sleep, HRV, resting heart rate, breathing rate, steps and VO2 max by day from the lifter's health app, and their pre-workout check-ins, shared by the lifter's choice.",
+      "Sleep, HRV, resting heart rate, breathing rate, steps and VO2 max by day from the lifter's health app, pre-workout check-ins, workouts from other apps, and fitness age, shared by the lifter's choice.",
     scope: "recovery",
     inputSchema: { type: "object", properties: { days: daysArg(1, 90, 14) }, additionalProperties: false },
     run: recoveryReadings,
@@ -368,10 +298,62 @@ export const TOOLS: readonly ToolDef[] = [
     name: "get_injuries",
     title: "Injuries and pain",
     description:
-      "Injuries the lifter logged (active and healed) and their pain ratings over the last 30 days, shared by the lifter's choice.",
+      "Injuries the lifter logged (active and healed), what each one does to exercises, graded return, and pain ratings, shared by the lifter's choice.",
     scope: "injuries",
     inputSchema: noArgs,
     run: injuryList,
+  },
+  {
+    name: "get_training_context",
+    title: "Training context",
+    description:
+      "How the lifter's plan is set up: adaptive, a program, a routine or a coach program; priorities, favourites, rest and rep preferences, known maxes, goals with their forecast, plateau fixes, saved routines, this week's planned days, the active gym and the training block.",
+    scope: "training",
+    inputSchema: noArgs,
+    run: async (ctx) => trainingContext(ctx.accountId, ctx.scopes, ctx.now),
+  },
+  {
+    name: "get_gyms",
+    title: "Gyms and equipment",
+    description:
+      "The lifter's gyms: name, equipment, bars, plates, dumbbells, kettlebells and machine step. Saved positions are never included.",
+    scope: "training",
+    inputSchema: noArgs,
+    run: async (ctx) => gymsRead(ctx.accountId, ctx.now),
+  },
+  {
+    name: "get_progress",
+    title: "Progress",
+    description:
+      "Derived progress: Forge Score and the lift to bring up, DOTS when squat, bench and deadlift all have a max, lift mastery stars, muscle recovery, recent lift trends with the next target and why, and stretch days.",
+    scope: "training",
+    inputSchema: noArgs,
+    run: async (ctx) => progressRead(ctx.accountId, ctx.scopes, ctx.now),
+  },
+  {
+    name: "get_stretches",
+    title: "Stretches",
+    description: "Stretch sessions over the last days (30 by default): when, whether warm-up or cool-down, and how long.",
+    scope: "training",
+    inputSchema: { type: "object", properties: { days: daysArg(1, 180, 30) }, additionalProperties: false },
+    run: async (ctx, a) => stretchesRead(ctx.accountId, ctx.scopes, ctx.now, intArg(a.days, 1, 180, 30)),
+  },
+  {
+    name: "get_custom_exercises",
+    title: "Custom exercises",
+    description: "Exercises the lifter made: name, the muscles they work, how they are loaded, and whether they are a compound.",
+    scope: "training",
+    inputSchema: noArgs,
+    run: async (ctx) => customExercisesRead(ctx.accountId, ctx.scopes),
+  },
+  {
+    name: "get_food",
+    title: "Food totals",
+    description:
+      "Daily calories, protein, carbs and fat a food app wrote to Health Connect or Apple Health, the week's average, the lifter's targets, and recent TDEE snapshots. Shared only when the lifter turns food on.",
+    scope: "food",
+    inputSchema: { type: "object", properties: { days: daysArg(7, 90, 21) }, additionalProperties: false },
+    run: async (ctx, a) => foodRead(ctx.accountId, ctx.scopes, ctx.now, intArg(a.days, 7, 90, 21)),
   },
 ];
 

@@ -1311,7 +1311,7 @@ export const emails: Record<string, Words> = {
     points: [
       "Bir hareketin bu ay nasıl gittiğini, bugünkü antrenmanı ve nedenini ya da bu hafta hangi kasların seti eksik olduğunu sor.",
       "Yalnızca okuyabilir. Yaptığı hiçbir şey antrenmanlarını, planını ya da ayarlarını değiştirmez.",
-      "Neyi göreceğini sen seçersin: varsayılan olarak antrenmanın; vücut yağı, toparlanma ya da sakatlıklar yalnızca sen açarsan. Döngü kayıtları, fotoğraflar, beslenme ve mesajlar asla paylaşılmaz.",
+      "Neyi göreceğini sen seçersin: varsayılan olarak antrenmanın, kendi egzersizlerin, salonların ve ilerlemenle birlikte. Vücut yağı, toparlanma, sakatlıklar ya da bir yemek uygulamasının günlük toplamları yalnızca her birini açarsan gider. Döngü kayıtları, fotoğraflar ve mesajlar asla paylaşılmaz.",
       "Asistanında Liftsmith'i ekle, giriş yap ve İzin ver'e dokun. Ayarlar › Bağlı uygulamalar her asistanı ve en son ne zaman okuduğunu gösterir; Bağlantıyı kes ile bağlantıyı bitirirsin.",
     ],
     dyk: "Asistanın bir koç notunu ya da deload haftasını da kendi sayılarınla daha ayrıntılı açıklayabilir.",

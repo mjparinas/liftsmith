@@ -57,7 +57,11 @@ async function workout(accountId: string, at = NOW - 86_400_000) {
 }
 
 /** Authorize, consent and trade the code: the tokens an assistant ends up with. */
-async function connect(accountId: string, opt: { body?: boolean; recovery?: boolean; injuries?: boolean } = {}, client = CLIENT) {
+async function connect(
+  accountId: string,
+  opt: { body?: boolean; recovery?: boolean; injuries?: boolean; food?: boolean } = {},
+  client = CLIENT,
+) {
   const p = new URLSearchParams({
     client_id: client,
     redirect_uri: REDIRECT,
@@ -90,8 +94,8 @@ async function connect(accountId: string, opt: { body?: boolean; recovery?: bool
 }
 
 let rpcId = 0;
-function mcp(body: unknown, bearer?: string, origin = ORIGIN) {
-  const headers: Record<string, string> = { "content-type": "application/json" };
+function mcp(body: unknown, bearer?: string, origin = ORIGIN, extra: Record<string, string> = {}) {
+  const headers: Record<string, string> = { "content-type": "application/json", ...extra };
   if (bearer) headers.authorization = `Bearer ${bearer}`;
   return handleMcp(new Request(`${origin}/api/mcp/`, { method: "POST", headers, body: JSON.stringify(body) }), origin, NOW);
 }
@@ -269,6 +273,67 @@ describe("the MCP endpoint", () => {
     expect(r.headers.get("www-authenticate")).toContain(`resource_metadata="${ORIGIN}/.well-known/oauth-protected-resource/api/mcp/"`);
   });
 
+  it("answers initialize with the client's protocol version and the server's instructions", async () => {
+    await account("a");
+    const t = await connect("a");
+    const known = (await (
+      await mcp(
+        {
+          jsonrpc: "2.0",
+          id: 1,
+          method: "initialize",
+          params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "test", version: "1" } },
+        },
+        t.access_token,
+      )
+    ).json()) as {
+      result: { protocolVersion: string; serverInfo: { name: string }; instructions: string; capabilities: { tools: unknown } };
+    };
+    expect(known.result.protocolVersion).toBe("2025-06-18");
+    expect(known.result.serverInfo.name).toBe("liftsmith");
+    expect(known.result.instructions).toContain("get_overview");
+    expect(known.result.capabilities.tools).toBeDefined();
+    const newer = (await (
+      await mcp(
+        {
+          jsonrpc: "2.0",
+          id: 2,
+          method: "initialize",
+          params: { protocolVersion: "2099-01-01", capabilities: {}, clientInfo: { name: "test", version: "1" } },
+        },
+        t.access_token,
+      )
+    ).json()) as { result: { protocolVersion: string } };
+    expect(newer.result.protocolVersion).toBe("2025-11-25");
+  });
+
+  it("lists tools for a 2026-07-28 client", async () => {
+    await account("a");
+    const t = await connect("a");
+    const res = await mcp(
+      {
+        jsonrpc: "2.0",
+        id: 3,
+        method: "tools/list",
+        params: {
+          _meta: {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientInfo": { name: "test", version: "1" },
+            "io.modelcontextprotocol/clientCapabilities": {},
+          },
+        },
+      },
+      t.access_token,
+      ORIGIN,
+      { "mcp-protocol-version": "2026-07-28", "mcp-method": "tools/list" },
+    );
+    const body = await res.text();
+    expect(res.status, body).toBe(200);
+    const parsed = JSON.parse(body) as { result?: { tools?: { name: string }[] }; error?: unknown };
+    expect(parsed.error).toBeUndefined();
+    expect(parsed.result?.tools?.map((x) => x.name)).toContain("get_overview");
+  });
+
   it("lists only the tools the lifter allowed, every one read-only", async () => {
     await account("a");
     const t = await connect("a");
@@ -280,6 +345,12 @@ describe("the MCP endpoint", () => {
     expect(names).not.toContain("get_injuries");
     expect(names).not.toContain("get_body_composition");
     expect(names).not.toContain("get_recovery");
+    expect(names).not.toContain("get_food");
+    expect(names).toContain("get_custom_exercises");
+    expect(names).toContain("get_gyms");
+    expect(names).toContain("get_training_context");
+    expect(names).toContain("get_progress");
+    expect(names).toContain("get_stretches");
     expect(r.result.tools.every((x) => x.annotations.readOnlyHint && !x.annotations.destructiveHint)).toBe(true);
     expect((await call(t.access_token, "get_injuries")).error).toBeDefined();
   });
@@ -337,7 +408,7 @@ describe("the MCP endpoint", () => {
     await workout("a");
     await event("a", { type: "bodyweight", kg: 80, bodyFat: 18 });
     await event("a", { type: "injury", area: "shoulder", severity: 2 });
-    const t = await connect("a", { body: true, recovery: true, injuries: true });
+    const t = await connect("a", { body: true, recovery: true, injuries: true, food: true });
     const before = await query("SELECT * FROM sync_events ORDER BY seq");
     const records = await query("SELECT * FROM sync_records ORDER BY account_id, key");
     for (const tool of TOOLS) {
@@ -361,10 +432,13 @@ describe("the MCP endpoint", () => {
 describe("what an assistant may see", () => {
   const ev = (type: string, extra: Record<string, unknown> = {}) => ({ type, id: "x", at: NOW, ...extra });
 
-  it("never shares food, photos, the cycle, pregnancy or anything not on the list", () => {
+  it("never shares photos, the cycle, pregnancy or anything not on the list", () => {
     for (const type of ["food", "photo", "cycle", "period", "pregnancy", "message", "unknownThing"])
-      expect(shareable(ev(type), ["training", "body", "recovery", "injuries"]), type).toBeNull();
-    expect(shareable(ev("health", { metric: "food" }), ["training", "recovery"])).toBeNull();
+      expect(shareable(ev(type), ["training", "body", "recovery", "injuries", "food"]), type).toBeNull();
+    expect(shareable(ev("health", { metric: "kcalIn", value: 2100, day: "2026-12-03" }), ["training", "recovery"])).toBeNull();
+    expect(shareable(ev("health", { metric: "kcalIn", value: 2100, day: "2026-12-03" }), ["training", "food"])).not.toBeNull();
+    expect(shareable(ev("tdee", { kcal: 2400, kg: 80 }), ["training"])).toBeNull();
+    expect(shareable(ev("tdee", { kcal: 2400, kg: 80 }), ["training", "food"])).not.toBeNull();
   });
 
   it("keeps body fat, recovery and injuries behind their opt-ins", () => {
@@ -375,6 +449,13 @@ describe("what an assistant may see", () => {
     expect(shareable(ev("health", { metric: "hrv" }), ["training", "recovery"])).not.toBeNull();
     expect(shareable(ev("injury"), ["training"])).toBeNull();
     expect(shareable(ev("set", { injuryPct: 0.8 }), ["training"])).not.toHaveProperty("injuryPct");
+    expect(shareable(ev("set", { hrAvg: 140 }), ["training"])).not.toHaveProperty("hrAvg");
+    expect(shareable(ev("set", { hrAvg: 140 }), ["training", "recovery"])).toHaveProperty("hrAvg", 140);
+    expect(shareable(ev("fitTest", { test: "hang", value: 40 }), ["training"])).toBeNull();
+    expect(shareable(ev("fitTest", { test: "hang", value: 40 }), ["training", "body"])).not.toBeNull();
+    expect(shareable(ev("outside", { kind: "run", seconds: 1200 }), ["training"])).toBeNull();
+    expect(shareable(ev("outside", { kind: "run", seconds: 1200 }), ["training", "recovery"])).not.toBeNull();
+    expect(shareable(ev("hrSeries", { sessionId: "s", bpm: [120] }), ["training"])).toBeNull();
   });
 
   it("drops the reasons that name an injury, and the readiness reason, without their opt-ins", () => {
@@ -398,5 +479,168 @@ describe("what an assistant may see", () => {
     const all = planFor(plan, ["training", "recovery", "injuries"]);
     expect(all.callWhy).toBeDefined();
     expect(all.items[0]?.why).toBe("Lighter for your shoulder");
+  });
+});
+
+describe("the fuller reads", () => {
+  it("grants food only when the lifter turns it on, and then lists get_food", async () => {
+    await account("a");
+    const plain = await connect("a");
+    expect(plain.scope).toBe("training");
+    const withFood = await connect("a", { food: true }, "https://food.example.com/m.json");
+    expect(withFood.scope).toBe("training food");
+    const listed = (await (await mcp({ jsonrpc: "2.0", id: 9, method: "tools/list" }, withFood.access_token)).json()) as {
+      result: { tools: { name: string }[] };
+    };
+    expect(listed.result.tools.map((t) => t.name)).toContain("get_food");
+    expect((await call(plain.access_token, "get_food")).error).toBeDefined();
+  });
+
+  it("returns custom exercises, gyms without a position, and food totals only with the opt-in", async () => {
+    await account("a");
+    await workout("a");
+    await event("a", {
+      type: "customExercise",
+      exercise: { id: "mine-row", name: "Garage row", primary: ["lats"], secondary: ["biceps"], load: "dumbbell", compound: true },
+    });
+    await event("a", {
+      type: "set",
+      sessionId: "custom",
+      exerciseId: "mine-row",
+      weight: 20,
+      reps: 10,
+      rir: 2,
+      targetReps: 10,
+    });
+    await run("INSERT INTO sync_records (account_id, key, body, updated_at) VALUES (?, 'gym:g1', ?, ?)", [
+      "a",
+      JSON.stringify({
+        id: "g1",
+        name: "Home gym",
+        unit: "kg",
+        equipment: ["barbell"],
+        bars: [{ id: "bar", name: "Bar", weight: 20 }],
+        plates: [{ weight: 20, count: 2 }],
+        dumbbells: [10],
+        kettlebells: [],
+        machineStep: 5,
+        place: { lat: 51.5, lon: -0.12, radiusM: 100 },
+        updatedAt: NOW,
+      }),
+      NOW,
+    ]);
+    await event("a", { type: "health", metric: "kcalIn", day: "2026-12-03", value: 2200 });
+    await event("a", { type: "health", metric: "protein", day: "2026-12-03", value: 140 });
+    await event("a", { type: "fitTest", test: "hang", value: 42 });
+    await event("a", { type: "injury", injuryId: "inj1", part: "shoulder" });
+    await event("a", { type: "pain", injuryId: "inj1", score: 4 });
+    await event("a", { type: "outside", kind: "run", seconds: 1800, distanceM: 5000 });
+
+    const training = await connect("a");
+    const custom = JSON.parse((await call(training.access_token, "get_custom_exercises")).result!.content[0]!.text) as {
+      exercises: { name: string }[];
+    };
+    expect(custom.exercises.map((e) => e.name)).toContain("Garage row");
+    const gyms = (await call(training.access_token, "get_gyms")).result!.content[0]!.text;
+    expect(gyms).toContain("Home gym");
+    expect(gyms).not.toContain("51.5");
+    expect(gyms).not.toContain("-0.12");
+    expect((await call(training.access_token, "get_training_context")).result?.isError).toBe(false);
+    expect((await call(training.access_token, "get_progress")).result?.isError).toBe(false);
+    expect((await call(training.access_token, "get_stretches")).result?.isError).toBe(false);
+    const history = (await call(training.access_token, "list_workouts")).result!.content[0]!.text;
+    expect(history).not.toContain("2200");
+
+    const shared = await connect("a", { body: true, recovery: true, injuries: true, food: true }, "https://all.example.com/m.json");
+    const body = (await call(shared.access_token, "get_body_composition")).result!.content[0]!.text;
+    expect(body).toContain("dead hang");
+    const recovery = (await call(shared.access_token, "get_recovery")).result!.content[0]!.text;
+    expect(recovery).toContain("run");
+    expect(recovery).toContain("signals");
+    expect(recovery).not.toContain("cycle");
+    const injuries = (await call(shared.access_token, "get_injuries")).result!.content[0]!.text;
+    expect(injuries).toContain("Shoulder");
+    expect(injuries).toContain('"score":4');
+    const food = (await call(shared.access_token, "get_food")).result!.content[0]!.text;
+    expect(food).toContain("2200");
+    expect(food).toContain("proteinG");
+  });
+
+  it("counts a custom exercise in weekly sets per muscle", async () => {
+    const { buildSnapshot } = await import("./assistantSnapshot");
+    const { defaultProfile } = await import("@/lib/defaults");
+    const events = [
+      {
+        type: "customExercise" as const,
+        id: "c1",
+        at: NOW - 1000,
+        exercise: {
+          id: "mine-row",
+          name: "Garage row",
+          primary: ["lats" as const],
+          secondary: ["biceps" as const],
+          load: "dumbbell" as const,
+          compound: true,
+        },
+      },
+      {
+        type: "sessionStart" as const,
+        id: "ss",
+        at: NOW - 3_600_000,
+        sessionId: "s1",
+        gymId: "g1",
+        minutes: 45,
+      },
+      {
+        type: "set" as const,
+        id: "st",
+        at: NOW - 3_000_000,
+        sessionId: "s1",
+        exerciseId: "mine-row",
+        weight: 20,
+        reps: 10,
+        targetReps: 10,
+        rir: 2,
+      },
+      { type: "sessionEnd" as const, id: "se", at: NOW - 2_000_000, sessionId: "s1", seconds: 1600 },
+    ];
+    const snap = buildSnapshot(
+      events,
+      {
+        profile: { ...defaultProfile(NOW), unit: "kg" },
+        unit: "kg",
+        tz: "UTC",
+        weekStart: 1,
+      },
+      NOW,
+    );
+    const week = snap.weekly.thisWeek as { muscle: string; sets: number }[];
+    expect(week.find((m) => m.muscle === "Lats" || m.muscle.toLowerCase().includes("lat"))?.sets).toBeGreaterThan(0);
+  });
+
+  it("leaves custom exercises out of the shared library after a read", async () => {
+    const { EXERCISE_BY_ID } = await import("@/lib/exercises");
+    const { withCustomExercises } = await import("./assistantData");
+    withCustomExercises(
+      [
+        {
+          type: "customExercise",
+          id: "c1",
+          at: NOW,
+          exercise: {
+            id: "mine-row",
+            name: "Garage row",
+            primary: ["lats"],
+            secondary: ["biceps"],
+            load: "dumbbell",
+            compound: true,
+          },
+        },
+      ],
+      () => {
+        expect(EXERCISE_BY_ID.has("mine-row")).toBe(true);
+      },
+    );
+    expect(EXERCISE_BY_ID.has("mine-row")).toBe(false);
   });
 });

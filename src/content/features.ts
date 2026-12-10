@@ -1300,7 +1300,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       {
         id: "ai-assistant",
         name: "Connect an AI assistant",
-        body: "Connect Claude or another AI assistant to your account and ask it about your training: how your bench went this month, today's workout and why, which muscles are short of sets this week. It can only read, never change anything, and it gets the same numbers as the app. You choose whether it also sees body fat, recovery or injuries, and disconnect it any time in Settings › Connected apps.",
+        body: "Connect Claude or another AI assistant to your account and ask it about your training: how your bench went this month, today's workout and why, which muscles are short of sets this week, your custom exercises, gyms and progress. It can only read, never change anything, and it gets the same numbers as the app. You choose whether it also sees body fat and measurements, recovery, injuries, or daily food totals from a food app, and disconnect it any time in Settings › Connected apps.",
         tier: "pro",
         pro: "assistantLink",
         note: "You add Liftsmith in your assistant and allow it on the Liftsmith website. Needs an account; not for lifters under 18.",

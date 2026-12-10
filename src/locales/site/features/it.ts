@@ -720,7 +720,7 @@ export const it: FeaturesText = {
     },
     "ai-assistant": {
       name: "Collega un assistente IA",
-      body: "Collega Claude o un altro assistente IA al tuo account e chiedigli del tuo allenamento: com’è andata la panca questo mese, l’allenamento di oggi e perché, quali muscoli sono indietro con le serie questa settimana. Può solo leggere, non cambia mai nulla e riceve gli stessi numeri dell’app. Scegli tu se vede anche grasso corporeo, recupero o infortuni, e lo scolleghi quando vuoi in Impostazioni › App collegate.",
+      body: "Collega Claude o un altro assistente IA al tuo account e chiedigli del tuo allenamento: com’è andata la panca questo mese, l’allenamento di oggi e perché, quali muscoli sono indietro con le serie questa settimana, i tuoi esercizi personali, le palestre e i progressi. Può solo leggere, non cambia mai nulla e riceve gli stessi numeri dell’app. Scegli tu se vede anche grasso corporeo e misure, recupero, infortuni o i totali alimentari di un’app, e lo scolleghi quando vuoi in Impostazioni › App collegate.",
       note: "Aggiungi Liftsmith nel tuo assistente e lo autorizzi sul sito di Liftsmith. Serve un account; non per chi ha meno di 18 anni.",
     },
     "liftsmith-coach": {

@@ -727,7 +727,7 @@ export const fr: FeaturesText = {
     },
     "ai-assistant": {
       name: "Connecter un assistant IA",
-      body: "Connectez Claude ou un autre assistant IA à votre compte et posez-lui des questions sur votre entraînement : comment a évolué votre développé couché ce mois-ci, la séance du jour et pourquoi, quels muscles manquent de séries cette semaine. Il peut seulement lire, ne modifie jamais rien, et reçoit les mêmes chiffres que l’appli. Vous choisissez s’il voit aussi la masse grasse, la récupération ou les blessures, et vous le déconnectez quand vous voulez dans Réglages › Apps connectées.",
+      body: "Connectez Claude ou un autre assistant IA à votre compte et posez-lui des questions sur votre entraînement : comment a évolué votre développé couché ce mois-ci, la séance du jour et pourquoi, quels muscles manquent de séries cette semaine, vos exercices perso, vos salles et vos progrès. Il peut seulement lire, ne modifie jamais rien, et reçoit les mêmes chiffres que l’appli. Vous choisissez s’il voit aussi la masse grasse et les mensurations, la récupération, les blessures, ou les totaux alimentaires d’une app, et vous le déconnectez quand vous voulez dans Réglages › Apps connectées.",
       note: "Vous ajoutez Liftsmith dans votre assistant et l’autorisez sur le site de Liftsmith. Nécessite un compte ; pas pour les moins de 18 ans.",
     },
     "liftsmith-coach": {

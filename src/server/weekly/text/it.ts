@@ -1317,7 +1317,7 @@ export const emails: Record<string, Words> = {
     points: [
       "Chiedi com’è andato un esercizio questo mese, qual è l’allenamento di oggi e perché, o quali muscoli sono indietro con le serie questa settimana.",
       "Può solo leggere. Niente di ciò che fa cambia i tuoi allenamenti, il tuo piano o le tue impostazioni.",
-      "Scegli tu cosa vede: di base il tuo allenamento, e grasso corporeo, recupero o infortuni solo se li attivi. Ciclo, foto, cibo e messaggi non vengono mai condivisi.",
+      "Scegli tu cosa vede: di base il tuo allenamento, con esercizi personali, palestre e progressi. Grasso corporeo, recupero, infortuni o totali alimentari di un’app solo se attivi ciascuno. Ciclo, foto e messaggi non vengono mai condivisi.",
       "Aggiungi Liftsmith nel tuo assistente, accedi e tocca Consenti. Impostazioni › App collegate mostra ogni assistente e quando ha letto l’ultima volta, e Scollega lo chiude.",
     ],
     dyk: "Il tuo assistente può anche spiegarti meglio una nota del coach o una settimana di scarico, con i tuoi numeri.",

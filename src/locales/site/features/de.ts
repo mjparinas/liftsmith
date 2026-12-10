@@ -726,7 +726,7 @@ export const de: FeaturesText = {
     },
     "ai-assistant": {
       name: "KI-Assistenten verbinden",
-      body: "Verbinde Claude oder einen anderen KI-Assistenten mit deinem Konto und frag ihn nach deinem Training: wie dein Bankdrücken diesen Monat lief, das heutige Training und warum, welchen Muskeln diese Woche Sätze fehlen. Er kann nur lesen, ändert nie etwas und bekommt dieselben Zahlen wie die App. Du bestimmst, ob er auch Körperfett, Erholung oder Verletzungen sieht, und trennst ihn jederzeit unter Einstellungen › Verbundene Apps.",
+      body: "Verbinde Claude oder einen anderen KI-Assistenten mit deinem Konto und frag ihn nach deinem Training: wie dein Bankdrücken diesen Monat lief, das heutige Training und warum, welchen Muskeln diese Woche Sätze fehlen, deine eigenen Übungen, Studios und deinen Fortschritt. Er kann nur lesen, ändert nie etwas und bekommt dieselben Zahlen wie die App. Du bestimmst, ob er auch Körperfett und Maße, Erholung, Verletzungen oder tägliche Ernährungswerte aus einer App sieht, und trennst ihn jederzeit unter Einstellungen › Verbundene Apps.",
       note: "Du fügst Liftsmith in deinem Assistenten hinzu und erlaubst es auf der Liftsmith-Website. Braucht ein Konto; nicht für unter 18-Jährige.",
     },
     "liftsmith-coach": {

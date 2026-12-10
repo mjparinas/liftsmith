@@ -12,7 +12,7 @@ import { useApp } from "./store";
 import { weightIn } from "./unitMath";
 import { callWhy, itemWhy, itemWhyWithoutLoad, pairWhy, sharedLoadNote, whyContext } from "./why";
 
-export type Scope = "training" | "body" | "recovery" | "injuries";
+export type Scope = "training" | "body" | "recovery" | "injuries" | "food";
 
 export interface ConsentInfo {
   name: string;
@@ -43,7 +43,7 @@ export function consentInfo(id: string): Promise<ConsentInfo> {
 }
 
 /** Allow (with the opt-ins) or Deny: answers where to send the browser, back to the assistant. */
-export function decide(id: string, allow: boolean, opt: Partial<Record<"body" | "recovery" | "injuries", boolean>> = {}) {
+export function decide(id: string, allow: boolean, opt: Partial<Record<"body" | "recovery" | "injuries" | "food", boolean>> = {}) {
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
   return api<{ redirect: string }>("/api/assistant/consent/", { token: token(), body: { id, allow, ...opt, tz } });
 }

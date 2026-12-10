@@ -1312,7 +1312,7 @@ export const emails: Record<string, Words> = {
     points: [
       "Zapytaj, jak w tym miesiącu szło ćwiczenie, jaki jest dzisiejszy trening i dlaczego albo którym mięśniom brakuje serii w tym tygodniu.",
       "Może tylko czytać. Nic, co zrobi, nie zmienia twoich treningów, planu ani ustawień.",
-      "Sam wybierasz, co widzi: domyślnie trening, a tkankę tłuszczową, regenerację lub kontuzje tylko wtedy, gdy je włączysz. Dane o cyklu, zdjęcia, jedzenie i wiadomości nigdy nie są udostępniane.",
+      "Sam wybierasz, co widzi: domyślnie trening, w tym własne ćwiczenia, siłownie i postępy. Tkankę tłuszczową, regenerację, kontuzje albo dzienne sumy z aplikacji do jedzenia tylko wtedy, gdy włączysz każdą z nich. Dane o cyklu, zdjęcia i wiadomości nigdy nie są udostępniane.",
       "Dodaj Liftsmith w swoim asystencie, zaloguj się i stuknij Zezwól. Ustawienia › Połączone aplikacje pokazują każdego asystenta i kiedy ostatnio czytał, a Odłącz kończy połączenie.",
     ],
     dyk: "Asystent może też dokładniej wyjaśnić notatkę trenera albo tydzień deloadu, na twoich własnych liczbach.",

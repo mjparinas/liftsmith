@@ -1,8 +1,17 @@
-// The MCP endpoint (POST /api/mcp/, docs/decisions/ai-assistant.md): JSON-RPC 2.0 over Streamable HTTP, written by
-// hand (the MCP SDK wants a zod version that conflicts with ours), stateless (no session id, no event stream: every
-// answer is one JSON body). It speaks initialize, ping, tools/list and tools/call, and every tool only reads.
-// Each request is checked in this order: the kill switch, the access token (assistantAuth.ts linkOf), an adult, then
-// for a tool call Pro (lost Pro answers "needs Pro" and keeps the link) and the per-account limits.
+// The MCP endpoint (POST /api/mcp/, docs/decisions/ai-assistant.md): the official MCP server
+// (@modelcontextprotocol/server) over Streamable HTTP. Stateless, and every answer is one JSON body.
+// It speaks the protocol; every tool only reads. Each request is checked in this order: the kill switch,
+// the access token (assistantAuth.ts linkOf), an adult, then for a tool call Pro (lost Pro answers
+// "needs Pro" and keeps the link) and the per-account limits.
+import {
+  createMcpHandler,
+  fromJsonSchema,
+  isLegacyRequest,
+  McpServer,
+  WebStandardStreamableHTTPServerTransport,
+  type JsonSchemaType,
+} from "@modelcontextprotocol/server";
+
 import { APP_VERSION } from "@/lib/build";
 
 import { accessFor } from "./access";
@@ -19,8 +28,9 @@ export const PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "202
 
 const INSTRUCTIONS =
   "Liftsmith is the lifter's strength training app. These tools read their own training, read-only: start with get_overview, " +
-  "then get_todays_plan, list_workouts, get_exercise_history, get_personal_bests, get_weekly_sets and get_coach_notes. Weights are in " +
-  "the unit get_overview names. Liftsmith's plan already adapts to recovery and progress, so prefer explaining it over replacing it.";
+  "then get_todays_plan, list_workouts, get_exercise_history, get_personal_bests, get_weekly_sets, get_coach_notes, get_training_context, " +
+  "get_gyms, get_progress, get_stretches and get_custom_exercises. Weights are in the unit get_overview names. Body, recovery, injuries " +
+  "and food are listed only when the lifter allowed them. Liftsmith's plan already adapts to recovery and progress, so prefer explaining it over replacing it.";
 
 const HEADERS = {
   "Cache-Control": "no-store",
@@ -45,8 +55,6 @@ const json = (body: unknown, status = 200, extra: Record<string, string> = {}) =
 
 type Id = string | number | null;
 const rpcError = (id: Id, code: number, message: string, status = 200) => json({ jsonrpc: "2.0", id, error: { code, message } }, status);
-const rpcResult = (id: Id, result: unknown) => json({ jsonrpc: "2.0", id, result });
-const toolText = (id: Id, text: string, isError: boolean) => rpcResult(id, { content: [{ type: "text", text }], isError });
 
 /** The 401 that starts sign-in: it names our Protected Resource Metadata (RFC 9728, MCP authorization). */
 export function unauthorized(origin: string, error?: "invalid_token"): Response {
@@ -66,33 +74,69 @@ async function withinLimits(accountId: string, now: number): Promise<boolean> {
   );
 }
 
-async function callTool(link: Link, id: Id, params: Record<string, unknown>, now: number): Promise<Response> {
-  const name = params.name;
-  const tool = toolsFor(link.scopes).find((t) => t.name === name);
-  if (!tool) return rpcError(id, -32602, `Unknown tool: ${typeof name === "string" ? name.slice(0, 60) : ""}`);
-  const args = params.arguments && typeof params.arguments === "object" && !Array.isArray(params.arguments) ? params.arguments : {};
-  // Losing Pro pauses reading; the link stays, so Pro coming back picks up where it was.
-  if (!(await accessFor(link.accountId, await emailOf(link.accountId), now)).pro)
-    return toolText(
-      id,
-      "Reading Liftsmith from an AI assistant needs Pro. The lifter can get it in the app under Settings › Pro; the connection stays.",
-      true,
+const toolText = (text: string, isError: boolean) => ({ content: [{ type: "text" as const, text }], isError });
+
+function argsOf(args: unknown): Record<string, unknown> {
+  return args && typeof args === "object" && !Array.isArray(args) ? (args as Record<string, unknown>) : {};
+}
+
+/** One MCP server for this link: only the tools its scopes allow, each read-only. */
+function serverFor(link: Link, now: number): McpServer {
+  const server = new McpServer(
+    { name: "liftsmith", title: "Liftsmith", version: APP_VERSION || "1" },
+    { instructions: INSTRUCTIONS, supportedProtocolVersions: PROTOCOL_VERSIONS },
+  );
+  for (const tool of toolsFor(link.scopes)) {
+    server.registerTool(
+      tool.name,
+      {
+        title: tool.title,
+        description: tool.description,
+        inputSchema: fromJsonSchema(tool.inputSchema as JsonSchemaType),
+        annotations: { title: tool.title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+      },
+      async (args) => {
+        // Losing Pro pauses reading; the link stays, so Pro coming back picks up where it was.
+        if (!(await accessFor(link.accountId, await emailOf(link.accountId), now)).pro)
+          return toolText(
+            "Reading Liftsmith from an AI assistant needs Pro. The lifter can get it in the app under Settings › Pro; the connection stays.",
+            true,
+          );
+        if (!(await withinLimits(link.accountId, now)))
+          return toolText(
+            `Too many requests: Liftsmith answers ${PER_HOUR} an hour and ${PER_DAY} a day for each lifter. Try again later.`,
+            true,
+          );
+        try {
+          const out = await tool.run({ accountId: link.accountId, scopes: link.scopes, now }, argsOf(args));
+          const text = JSON.stringify(out);
+          if (text.length > MAX_CHARS)
+            return toolText(`${text.slice(0, MAX_CHARS)}\n[Cut at ${MAX_CHARS} characters. Ask for less.]`, false);
+          return toolText(text, false);
+        } catch (e) {
+          if (e instanceof ToolMessage) return toolText(e.message, true);
+          throw e;
+        }
+      },
     );
-  if (!(await withinLimits(link.accountId, now)))
-    return toolText(
-      id,
-      `Too many requests: Liftsmith answers ${PER_HOUR} an hour and ${PER_DAY} a day for each lifter. Try again later.`,
-      true,
-    );
-  try {
-    const out = await tool.run({ accountId: link.accountId, scopes: link.scopes, now }, args as Record<string, unknown>);
-    const text = JSON.stringify(out);
-    if (text.length > MAX_CHARS) return toolText(id, `${text.slice(0, MAX_CHARS)}\n[Cut at ${MAX_CHARS} characters. Ask for less.]`, false);
-    return toolText(id, text, false);
-  } catch (e) {
-    if (e instanceof ToolMessage) return toolText(id, e.message, true);
-    throw e;
   }
+  return server;
+}
+
+function withCors(res: Response): Response {
+  const headers = new Headers(res.headers);
+  for (const [key, value] of Object.entries(HEADERS)) headers.set(key, value);
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
+
+/** A request the SDK can read: JSON content type, and the Accept values Streamable HTTP asks for when the client left them off. */
+function forSdk(req: Request, raw: string): Request {
+  const headers = new Headers(req.headers);
+  if (!headers.get("content-type")) headers.set("content-type", "application/json");
+  const accept = headers.get("accept") ?? "";
+  if (!accept.includes("application/json") || !accept.includes("text/event-stream"))
+    headers.set("accept", "application/json, text/event-stream");
+  return new Request(req.url, { method: "POST", headers, body: raw });
 }
 
 /** One POST to /api/mcp/. */
@@ -112,42 +156,40 @@ export async function handleMcp(req: Request, origin: string, now = Date.now()):
     return rpcError(null, -32700, "Parse error", 400);
   }
   if (!msg || typeof msg !== "object" || Array.isArray(msg)) return rpcError(null, -32600, "One JSON-RPC message per request", 400);
-  const m = msg as { jsonrpc?: unknown; id?: unknown; method?: unknown; params?: unknown };
+  const m = msg as { jsonrpc?: unknown; id?: unknown; method?: unknown };
   const id: Id = typeof m.id === "string" || typeof m.id === "number" ? m.id : null;
   if (m.jsonrpc !== "2.0") return rpcError(id, -32600, "Invalid request", 400);
   // A notification or a response from the client (no method, or no id) needs no answer.
   if (typeof m.method !== "string" || m.id === undefined) return new Response(null, { status: 202, headers: HEADERS });
   await touchLink(link, now).catch(() => undefined);
-  const params = m.params && typeof m.params === "object" && !Array.isArray(m.params) ? (m.params as Record<string, unknown>) : {};
-  switch (m.method) {
-    case "initialize": {
-      const asked = params.protocolVersion;
-      return rpcResult(id, {
-        protocolVersion: typeof asked === "string" && PROTOCOL_VERSIONS.includes(asked) ? asked : PROTOCOL_VERSIONS[0],
-        capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: "liftsmith", title: "Liftsmith", version: APP_VERSION || "1" },
-        instructions: INSTRUCTIONS,
-      });
+
+  const forwarded = forSdk(req, raw);
+  // 2025-era clients (Claude included) speak initialize. Answer those with one JSON body, as before.
+  if (await isLegacyRequest(forwarded, undefined, { maxRequestBodySize: BODY_MAX })) {
+    const server = serverFor(link, now);
+    const transport = new WebStandardStreamableHTTPServerTransport({
+      sessionIdGenerator: undefined,
+      enableJsonResponse: true,
+      maxRequestBodySize: BODY_MAX,
+    });
+    await server.connect(transport);
+    try {
+      return withCors(await transport.handleRequest(forwarded));
+    } finally {
+      await transport.close();
+      await server.close();
     }
-    case "ping":
-      return rpcResult(id, {});
-    case "tools/list":
-      return rpcResult(id, {
-        tools: toolsFor(link.scopes).map((t) => ({
-          name: t.name,
-          title: t.title,
-          description: t.description,
-          inputSchema: t.inputSchema,
-          annotations: { title: t.title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
-        })),
-      });
-    case "tools/call":
-      return callTool(link, id, params, now);
-    case "resources/list":
-      return rpcResult(id, { resources: [] });
-    case "prompts/list":
-      return rpcResult(id, { prompts: [] });
-    default:
-      return rpcError(id, -32601, "Method not found");
+  }
+  const handler = createMcpHandler(() => serverFor(link, now), {
+    legacy: "stateless",
+    responseMode: "json",
+    maxRequestBodySize: BODY_MAX,
+    // The json mode warning is expected: this endpoint never streams mid-call notifications.
+    logger: {},
+  });
+  try {
+    return withCors(await handler.fetch(forwarded));
+  } finally {
+    await handler.close();
   }
 }
