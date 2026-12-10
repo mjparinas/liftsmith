@@ -60,6 +60,11 @@ export function actionLabel(a: Pick<ChatAction, "tool" | "args">): string {
       const lab = LABS.find((l) => l.flag === args.lab);
       return t("lsc.act.set_lab", { name: lab ? t(`lab.${lab.key}.title`) : String(args.lab) });
     }
+    case "log_weigh_in": {
+      const unit = useApp.getState().profile.unit === "lb" ? "lb" : "kg";
+      const w = Number(args.weight);
+      return t("lsc.act.log_weigh_in", { weight: `${Number.isFinite(w) ? w : args.weight} ${unit}` });
+    }
     default:
       return t(`lsc.act.${a.tool}`);
   }

@@ -793,7 +793,7 @@ export const tr: FeaturesText = {
     },
     "liftsmith-coach": {
       name: "Liftsmith Koçu",
-      body: "Uygulamanın içinde, antrenmanını bilen bir yapay zekâ koçu. Bugünkü antrenmanın neden böyle olduğunu, ağrıyan bir dizle ne yapacağını ya da kısa bir seansı nasıl sığdıracağını sor; haftanı planlayabilir, sakatlık kaydedebilir, rutin kaydedebilir, antrenmanını başlatabilir ya da günün kararını değiştirebilir. Değişiklikleri hemen uygulamayı seçmedikçe her değişiklik önce onaylayacağın bir kart gösterir.",
+      body: "Uygulamanın içinde, antrenmanını bilen bir yapay zekâ koçu. Bugünkü antrenmanın neden böyle olduğunu, ağrıyan bir dizle ne yapacağını ya da kısa bir seansı nasıl sığdıracağını sor; haftanı planlayabilir, sakatlık kaydedebilir, rutin kaydedebilir, kilo kaydedebilir, istatistiklerini güncelleyebilir, antrenmanını başlatabilir ya da günün kararını değiştirebilir. Değişiklikleri hemen uygulamayı seçmedikçe her değişiklik önce onaylayacağın bir kart gösterir.",
       proPart: "Ücretsiz kullanıcılar ilk antrenmandan sonra 5 mesaj alır; Pro'da ayda 20 kredi var, Coach AI Pass 150 daha ekler.",
       note: "Hesap ve bağlantı gerekir; 18 yaşından küçükler için değil. Antrenman, sağlık, beslenme tavsiyesi ve egzersizle sınırlı kalır; ödemelere, mesajlara ya da döngüne asla dokunmaz.",
     },
