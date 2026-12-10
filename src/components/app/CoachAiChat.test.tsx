@@ -125,6 +125,45 @@ describe("Liftsmith coach's chat", () => {
     sendCoach.mockRestore();
   });
 
+  it("shows each message's time and a centred day pill when the day changes", () => {
+    const first = new Date(2027, 0, 1, 9, 41).getTime();
+    const later = new Date(2027, 0, 1, 10, 5).getTime();
+    const nextDay = new Date(2027, 0, 2, 8, 0).getTime();
+    render(<CoachAiChat mode="dock" />);
+    show([
+      { id: "d1", role: "user", text: "How should I train today?", at: first },
+      { id: "d2", role: "assistant", text: "Keep the planned squat day.", at: later },
+      { id: "d3", role: "user", text: "And tomorrow?", at: nextDay },
+    ]);
+    expect(screen.getAllByTestId("chat-time")).toHaveLength(3);
+    const days = screen.getAllByTestId("chat-day");
+    expect(days).toHaveLength(2);
+    expect(days[0]).toHaveTextContent(/2027/);
+    expect(days[1]).toHaveTextContent(/2027/);
+    expect(days[0]?.textContent).not.toBe(days[1]?.textContent);
+  });
+
+  it("warns in the chat when coach credits are running out soon", async () => {
+    const low = {
+      on: true,
+      configured: true,
+      minor: false,
+      pro: true,
+      pass: false,
+      credits: { source: "month" as const, blocked: null, left: 4, pool: 20, warn: true },
+    };
+    const fetchMock = fetch as unknown as ReturnType<typeof vi.fn>;
+    fetchMock.mockResolvedValue(Response.json(low));
+    render(<CoachAiChat mode="dock" />);
+    await act(async () => {
+      await Promise.resolve();
+    });
+    act(() => useCoachChat.setState({ status: low }));
+    expect(await screen.findByTestId("coach-credits-soon")).toHaveTextContent("Credits are running out soon: 4 of 20 left this month");
+    fetchMock.mockResolvedValue(Response.json({ on: true, configured: true, minor: false, pro: true, pass: false, credits }));
+    act(() => useCoachChat.setState({ status: null }));
+  });
+
   it("leads an empty chat with two tries and a highlighted first ask", () => {
     render(<CoachAiChat mode="dock" />);
     show([]);

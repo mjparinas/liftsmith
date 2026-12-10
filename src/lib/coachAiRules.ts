@@ -41,6 +41,8 @@ export const COACH_AI = {
   dayMicros: 3_000_000,
   /** The soft warning when this share of the month's pool is used. */
   warnAt: 0.8,
+  /** Warn when this many credits (or free messages) are left, even before 80%. */
+  warnLeft: 2,
   /** Pass prices shown in the app (US dollars); the stores and Stripe hold the real ones. */
   passPrice: { monthly: 4.99, annual: 29.99 },
 } as const;
@@ -72,7 +74,7 @@ export interface CreditState {
   left: number;
   /** The size of that source: 5, 20, 150 or 170. */
   pool: number;
-  /** At or past 80% of the month's pool (a soft warning; never on the taste). */
+  /** Credits are running out soon: 80% of the month's pool used, or only a couple left (taste included). */
   warn: boolean;
 }
 
@@ -85,14 +87,14 @@ export function creditState(c: CreditInput): CreditState {
   const day: CreditBlock | null = c.dayTurns >= COACH_AI.dayTurns ? "dayTurns" : c.dayMicros >= COACH_AI.dayMicros ? "daySpend" : null;
   if (pool > 0) {
     const left = Math.max(0, pool - c.monthUsed);
-    const warn = c.monthUsed >= Math.ceil(pool * COACH_AI.warnAt);
-    if (left <= 0) return { source: null, blocked: "month", left: 0, pool, warn };
+    const warn = left > 0 && (c.monthUsed >= Math.ceil(pool * COACH_AI.warnAt) || left <= COACH_AI.warnLeft);
+    if (left <= 0) return { source: null, blocked: "month", left: 0, pool, warn: false };
     return { source: day ? null : "month", blocked: day, left, pool, warn };
   }
   const left = Math.max(0, COACH_AI.tasteCredits - c.tasteUsed);
   if (c.workouts < 1) return { source: null, blocked: "workout", left, pool: COACH_AI.tasteCredits, warn: false };
   if (left <= 0) return { source: null, blocked: "taste", left: 0, pool: COACH_AI.tasteCredits, warn: false };
-  return { source: day ? null : "taste", blocked: day, left, pool: COACH_AI.tasteCredits, warn: false };
+  return { source: day ? null : "taste", blocked: day, left, pool: COACH_AI.tasteCredits, warn: left <= COACH_AI.warnLeft };
 }
 
 /** The Pacific calendar month of a Pacific day ("2026-12-08" → "2026-12"). */

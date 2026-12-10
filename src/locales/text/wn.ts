@@ -13,6 +13,12 @@ export const en = {
   "wn.c.coachRestAsk.title": "Ask Coach between sets",
   "wn.c.coachRestAsk.body":
     "During rest, Ask Liftsmith Coach opens the chat. It stays hidden while a set is in progress, so it never sits on Log set.",
+  "wn.c.chatTimes.title": "Chat times and day marks",
+  "wn.c.chatTimes.body":
+    "Chats, including Liftsmith Coach, show when each message was sent, and a date in the middle when a new day starts.",
+  "wn.c.coachCreditsSoon.title": "Coach warns before credits run out",
+  "wn.c.coachCreditsSoon.body":
+    "Liftsmith Coach’s chat shows a warning when this month’s credits, or the free messages, are running out soon.",
   "wn.c.coachStats.title": "Coach updates your stats",
   "wn.c.coachStats.body":
     "Ask Liftsmith Coach to log a weigh-in or change your goal, experience, height, age, sex or units. It still shows a confirm card first — never pregnancy, cycle, name or privacy switches.",
@@ -552,6 +558,12 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.coachRestAsk.title": "Pregunta al coach entre series",
   "wn.c.coachRestAsk.body":
     "Durante el descanso, Preguntar a Coach Liftsmith abre el chat. Permanece oculto mientras haces una serie, para no tapar Anotar serie.",
+  "wn.c.chatTimes.title": "Hora y día en los chats",
+  "wn.c.chatTimes.body":
+    "Los chats, incluido el coach Liftsmith, muestran cuándo se envió cada mensaje y una fecha en el centro cuando empieza un día nuevo.",
+  "wn.c.coachCreditsSoon.title": "El coach avisa antes de quedarse sin créditos",
+  "wn.c.coachCreditsSoon.body":
+    "El chat de Coach Liftsmith muestra un aviso cuando los créditos de este mes, o los mensajes gratis, se están acabando.",
   "wn.c.coachStats.title": "El coach actualiza tus datos",
   "wn.c.coachStats.body":
     "Pide a Coach Liftsmith que anote un peso o cambie tu objetivo, experiencia, altura, edad, sexo o unidades. Sigue mostrando una tarjeta de confirmación primero: nunca embarazo, ciclo, nombre ni ajustes de privacidad.",
@@ -1102,6 +1114,12 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.coachRestAsk.title": "Demandez au coach entre les séries",
   "wn.c.coachRestAsk.body":
     "Pendant le repos, Demander à Coach Liftsmith ouvre le chat. Il reste masqué pendant une série, pour ne pas recouvrir Noter la série.",
+  "wn.c.chatTimes.title": "Heure et jour dans les chats",
+  "wn.c.chatTimes.body":
+    "Les chats, y compris le coach Liftsmith, indiquent l'heure d'envoi de chaque message et une date au centre quand un nouveau jour commence.",
+  "wn.c.coachCreditsSoon.title": "Le coach prévient avant la fin des crédits",
+  "wn.c.coachCreditsSoon.body":
+    "Le chat du coach Liftsmith affiche un avertissement quand les crédits du mois, ou les messages gratuits, vont bientôt manquer.",
   "wn.c.coachStats.title": "Le coach met à jour vos stats",
   "wn.c.coachStats.body":
     "Demandez à Coach Liftsmith de noter un poids ou de changer votre objectif, expérience, taille, âge, sexe ou unités. Il montre toujours une carte de confirmation d’abord — jamais grossesse, cycle, nom ou réglages de confidentialité.",
@@ -1656,6 +1674,12 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.coachRestAsk.title": "Coach zwischen den Sätzen fragen",
   "wn.c.coachRestAsk.body":
     "In der Pause öffnet Liftsmith-Coach fragen den Chat. Während eines Satzes bleibt er weg, damit er nicht auf Satz eintragen sitzt.",
+  "wn.c.chatTimes.title": "Uhrzeit und Tag in Chats",
+  "wn.c.chatTimes.body":
+    "Chats, auch der Liftsmith-Coach, zeigen, wann jede Nachricht gesendet wurde, und in der Mitte ein Datum, wenn ein neuer Tag beginnt.",
+  "wn.c.coachCreditsSoon.title": "Coach warnt, bevor Credits ausgehen",
+  "wn.c.coachCreditsSoon.body":
+    "Der Chat des Liftsmith-Coachs zeigt eine Warnung, wenn die Credits dieses Monats oder die kostenlosen Nachrichten bald ausgehen.",
   "wn.c.coachStats.title": "Coach aktualisiert deine Werte",
   "wn.c.coachStats.body":
     "Lass den Liftsmith-Coach ein Gewicht eintragen oder Ziel, Erfahrung, Größe, Alter, Geschlecht oder Einheiten ändern. Er zeigt weiter zuerst eine Bestätigungskarte — nie Schwangerschaft, Zyklus, Name oder Datenschutz-Schalter.",
@@ -2204,6 +2228,12 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.coachRestAsk.title": "Chiedi al coach tra le serie",
   "wn.c.coachRestAsk.body":
     "Durante il recupero, Chiedi a Coach Liftsmith apre la chat. Resta nascosto durante una serie, così non copre Registra serie.",
+  "wn.c.chatTimes.title": "Orario e giorno nelle chat",
+  "wn.c.chatTimes.body":
+    "Le chat, compreso il coach Liftsmith, mostrano quando è stato inviato ogni messaggio e una data al centro quando inizia un nuovo giorno.",
+  "wn.c.coachCreditsSoon.title": "Il coach avvisa prima che finiscano i crediti",
+  "wn.c.coachCreditsSoon.body":
+    "La chat di Coach Liftsmith mostra un avviso quando i crediti di questo mese, o i messaggi gratuiti, stanno per finire.",
   "wn.c.coachStats.title": "Il coach aggiorna le tue misure",
   "wn.c.coachStats.body":
     "Chiedi a Coach Liftsmith di registrare un peso o di cambiare obiettivo, esperienza, altezza, età, sesso o unità. Mostra ancora prima una scheda di conferma — mai gravidanza, ciclo, nome o interruttori sulla privacy.",
@@ -2750,6 +2780,10 @@ export const ja: Partial<Record<Key, Message>> = {
     "ワークアウト中に、種目の変更、マシン使用中の入れ替え、残りを持ち時間に収める提案ができます。変更はこれまでどおり適用を待ちます。",
   "wn.c.coachRestAsk.title": "セットの合間にコーチへ聞く",
   "wn.c.coachRestAsk.body": "休憩中は「Liftsmithコーチに聞く」でチャットが開きます。セット中は隠れ、「セットを記録」に重なりません。",
+  "wn.c.chatTimes.title": "チャットの時刻と日付",
+  "wn.c.chatTimes.body": "Liftsmith Coachを含むチャットに、各メッセージの送信時刻と、日付が変わる位置の中央に日付が出ます。",
+  "wn.c.coachCreditsSoon.title": "クレジットが尽きる前にコーチが知らせる",
+  "wn.c.coachCreditsSoon.body": "Liftsmith Coachのチャットは、今月のクレジットや無料メッセージがもうすぐなくなると警告します。",
   "wn.c.coachStats.title": "コーチが体のデータを更新",
   "wn.c.coachStats.body":
     "Liftsmithコーチに体重の記録や、目標・経験・身長・年齢・性別・単位の変更を頼めます。これまでどおり先に確認カードが出ます。妊娠、生理、名前、プライバシー設定は扱いません。",
@@ -3278,6 +3312,12 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.coachRestAsk.title": "Pergunte ao coach entre as séries",
   "wn.c.coachRestAsk.body":
     "Durante o descanso, Perguntar ao Coach Liftsmith abre o chat. Ele fica oculto durante uma série, para não cobrir Registrar série.",
+  "wn.c.chatTimes.title": "Hora e dia nas conversas",
+  "wn.c.chatTimes.body":
+    "As conversas, incluindo o Coach Liftsmith, mostram quando cada mensagem foi enviada e uma data no meio quando começa um dia novo.",
+  "wn.c.coachCreditsSoon.title": "O coach avisa antes dos créditos acabarem",
+  "wn.c.coachCreditsSoon.body":
+    "O chat do Coach Liftsmith mostra um aviso quando os créditos deste mês, ou as mensagens grátis, estão acabando.",
   "wn.c.coachStats.title": "O coach atualiza seus dados",
   "wn.c.coachStats.body":
     "Peça ao Coach Liftsmith para registrar um peso ou mudar meta, experiência, altura, idade, sexo ou unidades. Ele ainda mostra um cartão de confirmação antes — nunca gravidez, ciclo, nome ou interruptores de privacidade.",
@@ -3818,6 +3858,10 @@ export const ko: Partial<Record<Key, Message>> = {
     "운동 중에 교체, 사용 중인 머신 바꾸기, 남은 운동을 가진 시간에 맞추기를 제안할 수 있어요. 변경은 여전히 적용을 기다려요.",
   "wn.c.coachRestAsk.title": "세트 사이에 코치에게 물어보기",
   "wn.c.coachRestAsk.body": "휴식 중에는 Liftsmith 코치에게 물어보기로 채팅이 열려요. 세트 중에는 숨겨져 세트 기록 버튼을 가리지 않아요.",
+  "wn.c.chatTimes.title": "채팅 시각과 날짜",
+  "wn.c.chatTimes.body": "Liftsmith Coach를 포함한 채팅에 각 메시지가 보내진 시각이 보이고, 날짜가 바뀌면 가운데에 날짜가 표시됩니다.",
+  "wn.c.coachCreditsSoon.title": "크레딧이 떨어지기 전에 코치가 알려 줘요",
+  "wn.c.coachCreditsSoon.body": "Liftsmith Coach 채팅은 이번 달 크레딧이나 무료 메시지가 곧 떨어질 때 경고를 보여 줘요.",
   "wn.c.coachStats.title": "코치가 내 수치를 업데이트해요",
   "wn.c.coachStats.body":
     "Liftsmith 코치에게 체중 기록이나 목표, 경험, 키, 나이, 성별, 단위 변경을 요청하세요. 여전히 먼저 확인 카드가 나와요. 임신, 생리, 이름, 개인정보 설정은 다루지 않아요.",
@@ -4332,6 +4376,12 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.coachRestAsk.title": "Zapytaj coacha między seriami",
   "wn.c.coachRestAsk.body":
     "W przerwie Zapytaj Coacha Liftsmith otwiera czat. W trakcie serii jest schowany, więc nie zasłania Zapisz serię.",
+  "wn.c.chatTimes.title": "Godzina i dzień na czatach",
+  "wn.c.chatTimes.body":
+    "Czaty, w tym Coach Liftsmith, pokazują, kiedy wysłano każdą wiadomość, oraz datę pośrodku, gdy zaczyna się nowy dzień.",
+  "wn.c.coachCreditsSoon.title": "Coach ostrzega, zanim skończą się kredyty",
+  "wn.c.coachCreditsSoon.body":
+    "Czat Coacha Liftsmith pokazuje ostrzeżenie, gdy kredyty na ten miesiąc albo darmowe wiadomości wkrótce się skończą.",
   "wn.c.coachStats.title": "Coach aktualizuje twoje dane",
   "wn.c.coachStats.body":
     "Poproś Coacha Liftsmith o zapisanie wagi albo o zmianę celu, doświadczenia, wzrostu, wieku, płci lub jednostek. Nadal najpierw pokazuje kartę potwierdzenia — nigdy ciąży, cyklu, imienia ani przełączników prywatności.",
@@ -4872,6 +4922,11 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.coachRestAsk.title": "Setler arasında koça sor",
   "wn.c.coachRestAsk.body":
     "Dinlenirken Liftsmith Koçu’na sor sohbeti açar. Set sırasında gizli kalır, böylece Seti kaydet’in üstüne binmez.",
+  "wn.c.chatTimes.title": "Sohbetlerde saat ve gün",
+  "wn.c.chatTimes.body":
+    "Liftsmith Coach dahil sohbetler her iletinin gönderildiği saati ve yeni bir gün başladığında ortada tarihi gösterir.",
+  "wn.c.coachCreditsSoon.title": "Koç, krediler bitmeden uyarır",
+  "wn.c.coachCreditsSoon.body": "Liftsmith Koçu sohbeti, bu ayın kredileri veya ücretsiz mesajlar yakında bitecekken bir uyarı gösterir.",
   "wn.c.coachStats.title": "Koç istatistiklerini günceller",
   "wn.c.coachStats.body":
     "Liftsmith Koçu’ndan kilo kaydetmesini ya da hedefini, deneyimini, boyunu, yaşını, cinsiyetini veya birimlerini değiştirmesini iste. Hâlâ önce onay kartı gösterir — asla gebelik, döngü, ad veya gizlilik anahtarları değil.",
