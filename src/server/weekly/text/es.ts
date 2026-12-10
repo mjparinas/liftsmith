@@ -1316,7 +1316,7 @@ export const emails: Record<string, Words> = {
     points: [
       "Pregunta cómo ha ido un ejercicio este mes, cuál es el entrenamiento de hoy y por qué, o qué músculos van cortos de series esta semana.",
       "Solo puede leer. Nada de lo que haga cambia tus entrenamientos, tu plan ni tus ajustes.",
-      "Tú eliges qué ve: tu entrenamiento de forma predeterminada, y la grasa corporal, la recuperación o las lesiones solo si las activas. El ciclo, las fotos, la comida y los mensajes nunca se comparten.",
+      "Tú eliges qué ve: tu entrenamiento de forma predeterminada, con ejercicios propios, gimnasios y progreso. La grasa corporal, la recuperación, las lesiones o los totales diarios de comida de una app de comida, solo si activas cada uno. El ciclo, las fotos y los mensajes nunca se comparten.",
       "Añade Liftsmith en tu asistente, inicia sesión y toca Permitir. Ajustes › Apps conectadas muestra cada asistente y cuándo leyó por última vez, y Desconectar lo termina.",
     ],
     dyk: "Tu asistente también puede explicarte con más detalle una nota del entrenador o una semana de descarga, con tus propios números.",

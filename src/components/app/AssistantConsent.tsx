@@ -2,7 +2,7 @@
 
 // Connecting an AI assistant (#/assistant-consent/<id>; docs/decisions/ai-assistant.md). The assistant sent the
 // browser here through our authorize step; the lifter, signed in, sees who's asking (its name, where its details come
-// from and where Allow goes back to), what it will always read, three opt-ins that start off, and what it never gets.
+// from and where Allow goes back to), what it will always read, four opt-ins that start off, and what it never gets.
 // Allow or Don't allow sends the browser back to the assistant. Shown even before setup, because the browser an
 // assistant opens has often never run the app: the lifter signs in right here.
 import { useEffect, useState } from "react";
@@ -16,14 +16,14 @@ import { AccountPanel } from "./Account";
 import { go } from "./router";
 import { Button, InlineSwitch, ProTag, ScreenHeader, Section, Skeleton } from "./ui";
 
-type Opt = "body" | "recovery" | "injuries";
-const OPTS: readonly Opt[] = ["body", "recovery", "injuries"];
+type Opt = "body" | "recovery" | "injuries" | "food";
+const OPTS: readonly Opt[] = ["body", "recovery", "injuries", "food"];
 
 export function AssistantConsent({ id }: { id?: string }) {
   const account = useAccount((s) => s.account);
   const [info, setInfo] = useState<ConsentInfo | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [opt, setOpt] = useState<Record<Opt, boolean>>({ body: false, recovery: false, injuries: false });
+  const [opt, setOpt] = useState<Record<Opt, boolean>>({ body: false, recovery: false, injuries: false, food: false });
   const [going, setGoing] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -40,6 +40,7 @@ export function AssistantConsent({ id }: { id?: string }) {
             body: i.existing.includes("body"),
             recovery: i.existing.includes("recovery"),
             injuries: i.existing.includes("injuries"),
+            food: i.existing.includes("food"),
           });
       })
       .catch((e: unknown) => live && setError(e instanceof AuthError && e.status === 404 ? "expired" : "failed"));

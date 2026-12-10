@@ -23,10 +23,10 @@ import { checkClientDoc, clientUrl, fetchClientDoc, redirectMatches } from "./as
 import { batch, query, run } from "./db";
 import { isMinor } from "./teams";
 
-export const SCOPES = ["training", "body", "recovery", "injuries"] as const;
+export const SCOPES = ["training", "body", "recovery", "injuries", "food"] as const;
 export type Scope = (typeof SCOPES)[number];
 /** What the lifter can choose at consent; training is always on. */
-export const OPT_IN: readonly Scope[] = ["body", "recovery", "injuries"];
+export const OPT_IN: readonly Scope[] = ["body", "recovery", "injuries", "food"];
 
 export const REQUEST_MS = 10 * 60_000;
 export const CODE_MS = 5 * 60_000;
@@ -246,6 +246,7 @@ export interface Decision {
   body?: unknown;
   recovery?: unknown;
   injuries?: unknown;
+  food?: unknown;
   /** The browser's time zone, so weeks and days match the app's (assistantData.ts). */
   tz?: unknown;
 }
@@ -290,7 +291,7 @@ export async function decide(accountId: string, id: unknown, d: Decision, origin
     now,
   ]);
   if (!used.length) return { error: "expired" };
-  const scopes: Scope[] = ["training", ...OPT_IN.filter((s) => d[s as "body" | "recovery" | "injuries"] === true)];
+  const scopes: Scope[] = ["training", ...OPT_IN.filter((s) => d[s as "body" | "recovery" | "injuries" | "food"] === true)];
   const linkId = mine ? String(mine.id) : rand(12);
   const code = rand();
   const tz = cleanTz(d.tz);

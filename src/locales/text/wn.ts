@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.assistantMore.title": "An AI assistant can read more of your training",
+  "wn.c.assistantMore.body":
+    "A connected assistant can read custom exercises, gyms, progress and fuller workout detail. Body, recovery and injuries share more when you allow them, and food totals from a food app stay off until you turn them on.",
   "wn.c.teamSetup.title": "Team session setup stays open",
   "wn.c.teamSetup.body": "Starting a team session stays on screen when there is no saved routine yet, and says what to do next.",
   "wn.c.coachMore.title": "Coach can do more of what you ask",
@@ -557,6 +560,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.assistantMore.title": "Un asistente de IA puede leer más de tu entrenamiento",
+  "wn.c.assistantMore.body":
+    "Un asistente conectado puede leer ejercicios propios, gimnasios, progreso y más detalle de cada entrenamiento. Cuerpo, recuperación y lesiones comparten más si lo permites, y los totales de comida de una app siguen apagados hasta que los actives.",
   "wn.c.teamSetup.title": "La preparación de la sesión de equipo se queda abierta",
   "wn.c.teamSetup.body":
     "Al empezar una sesión de equipo, la pantalla sigue abierta cuando aún no hay una rutina guardada, y dice qué hacer después.",
@@ -1122,6 +1128,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.assistantMore.title": "Un assistant IA peut lire davantage de votre entraînement",
+  "wn.c.assistantMore.body":
+    "Un assistant connecté peut lire vos exercices perso, vos salles, vos progrès et plus de détail sur chaque séance. Corps, récupération et blessures en disent plus si vous l’autorisez, et les totaux alimentaires d’une app restent coupés jusqu’à ce que vous les activiez.",
   "wn.c.teamSetup.title": "La préparation de la séance d’équipe reste ouverte",
   "wn.c.teamSetup.body":
     "Le démarrage d’une séance d’équipe reste affiché quand aucune routine n’est encore enregistrée, et indique la suite.",
@@ -1691,6 +1700,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.assistantMore.title": "Ein KI-Assistent kann mehr von deinem Training lesen",
+  "wn.c.assistantMore.body":
+    "Ein verbundener Assistent kann eigene Übungen, Studios, Fortschritt und mehr Details zu jedem Workout lesen. Körper, Erholung und Verletzungen teilen mehr, wenn du es erlaubst, und Ernährungswerte aus einer App bleiben aus, bis du sie einschaltest.",
   "wn.c.teamSetup.title": "Die Vorbereitung der Teamsitzung bleibt offen",
   "wn.c.teamSetup.body":
     "Eine Teamsitzung bleibt auf dem Bildschirm, wenn noch keine Routine gespeichert ist, und sagt, was als Nächstes zu tun ist.",
@@ -2254,6 +2266,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.assistantMore.title": "Un assistente IA può leggere di più del tuo allenamento",
+  "wn.c.assistantMore.body":
+    "Un assistente collegato può leggere esercizi personali, palestre, progressi e più dettagli di ogni allenamento. Corpo, recupero e infortuni condividono di più se lo permetti, e i totali alimentari di un’app restano spenti finché non li attivi.",
   "wn.c.teamSetup.title": "La preparazione della sessione di squadra resta aperta",
   "wn.c.teamSetup.body":
     "L’avvio di una sessione di squadra resta sullo schermo quando non c’è ancora una routine salvata, e dice cosa fare dopo.",
@@ -2817,6 +2832,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.assistantMore.title": "AIアシスタントがトレーニングをもっと読めます",
+  "wn.c.assistantMore.body":
+    "接続したアシスタントは、自分で作った種目、ジム、進捗、ワークアウトの詳しい内容を読めます。体組成、回復、ケガは許可したときにより多く共有され、食事アプリの合計はオンにするまで共有されません。",
   "wn.c.teamSetup.title": "チームセッションの準備画面が開いたままになります",
   "wn.c.teamSetup.body": "保存したルーティンがまだないときも、チームセッションの開始画面はそのまま表示され、次にすることを伝えます。",
   "wn.c.coachMore.title": "コーチが頼まれたことをより多くできます",
@@ -3355,6 +3373,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.assistantMore.title": "Um assistente de IA pode ler mais do seu treino",
+  "wn.c.assistantMore.body":
+    "Um assistente conectado pode ler exercícios próprios, academias, progresso e mais detalhes de cada treino. Corpo, recuperação e lesões compartilham mais se você permitir, e os totais de um app de alimentação ficam desligados até você ativar.",
   "wn.c.teamSetup.title": "A preparação da sessão do time continua aberta",
   "wn.c.teamSetup.body": "Começar uma sessão do time permanece na tela quando ainda não há uma rotina salva, e diz o que fazer em seguida.",
   "wn.c.coachMore.title": "O coach pode fazer mais do que você pede",
@@ -3910,6 +3931,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.assistantMore.title": "AI 어시스턴트가 운동 기록을 더 읽을 수 있어요",
+  "wn.c.assistantMore.body":
+    "연결한 어시스턴트는 직접 만든 운동, 헬스장, 진행 상황, 운동의 자세한 내용을 읽을 수 있어요. 체성분, 회복, 부상은 허용하면 더 많이 공유되고, 식사 앱의 합계는 켜기 전까지 공유되지 않아요.",
   "wn.c.teamSetup.title": "팀 세션 준비 화면이 그대로 열려 있어요",
   "wn.c.teamSetup.body": "저장한 루틴이 아직 없어도 팀 세션 시작 화면이 그대로 보이고, 다음에 할 일을 알려 줘요.",
   "wn.c.coachMore.title": "코치가 부탁한 일을 더 할 수 있어요",
@@ -4435,6 +4459,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.assistantMore.title": "Asystent AI może czytać więcej twojego treningu",
+  "wn.c.assistantMore.body":
+    "Połączony asystent może czytać własne ćwiczenia, siłownie, postępy i więcej szczegółów każdego treningu. Ciało, regeneracja i kontuzje dzielą się szerzej, gdy na to pozwolisz, a sumy z aplikacji do jedzenia zostają wyłączone, dopóki ich nie włączysz.",
   "wn.c.teamSetup.title": "Przygotowanie treningu drużyny zostaje na ekranie",
   "wn.c.teamSetup.body": "Start treningu drużyny zostaje na ekranie, gdy nie ma jeszcze zapisanej rutyny, i mówi, co zrobić dalej.",
   "wn.c.coachMore.title": "Coach może zrobić więcej z tego, o co prosisz",
@@ -4989,6 +5016,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.assistantMore.title": "Bir yapay zekâ asistanı antrenmanının daha fazlasını okuyabilir",
+  "wn.c.assistantMore.body":
+    "Bağlı bir asistan kendi egzersizlerini, salonlarını, ilerlemeni ve her antrenmanın daha fazla ayrıntısını okuyabilir. Vücut, toparlanma ve sakatlıklar izin verirsen daha fazlasını paylaşır; bir yemek uygulamasının toplamları sen açana kadar kapalı kalır.",
   "wn.c.teamSetup.title": "Takım seansı hazırlığı açık kalır",
   "wn.c.teamSetup.body": "Kayıtlı bir rutin henüz yokken takım seansını başlatmak ekranda kalır ve sonra ne yapılacağını söyler.",
   "wn.c.coachMore.title": "Koç istediğin şeylerin daha fazlasını yapabilir",

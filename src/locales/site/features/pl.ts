@@ -788,7 +788,7 @@ export const pl: FeaturesText = {
     },
     "ai-assistant": {
       name: "Połącz asystenta AI",
-      body: "Połącz Claude'a lub innego asystenta AI ze swoim kontem i pytaj go o trening: jak w tym miesiącu szło ci wyciskanie na ławce, dzisiejszy trening i dlaczego taki, którym mięśniom brakuje serii w tym tygodniu. Może tylko czytać, niczego nie zmienia i dostaje te same liczby co aplikacja. Sam wybierasz, czy widzi też tkankę tłuszczową, regenerację lub kontuzje, i odłączasz go kiedy chcesz w Ustawienia › Połączone aplikacje.",
+      body: "Połącz Claude'a lub innego asystenta AI ze swoim kontem i pytaj go o trening: jak w tym miesiącu szło ci wyciskanie na ławce, dzisiejszy trening i dlaczego taki, którym mięśniom brakuje serii w tym tygodniu, twoje własne ćwiczenia, siłownie i postępy. Może tylko czytać, niczego nie zmienia i dostaje te same liczby co aplikacja. Sam wybierasz, czy widzi też tkankę tłuszczową i pomiary, regenerację, kontuzje albo dzienne sumy z aplikacji do jedzenia, i odłączasz go kiedy chcesz w Ustawienia › Połączone aplikacje.",
       note: "Dodajesz Liftsmith w swoim asystencie i zezwalasz na to na stronie Liftsmith. Wymaga konta; nie dla osób poniżej 18 lat.",
     },
     "liftsmith-coach": {

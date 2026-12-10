@@ -51,7 +51,7 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.76.0",
+    version: "0.77.0",
     day: "2026-12-26",
     headline: "Liftsmith Coach can change more of the plan, and the chat is easier to use",
     changes: [
@@ -66,6 +66,7 @@ export const RELEASES: readonly AppRelease[] = [
       { id: "coachRecovery", kind: "fixed", icon: "sparkle", gate: "adult", route: "settings/coach" },
       { id: "coachFacts", kind: "fixed", icon: "sparkle", gate: "adult", route: "today" },
       { id: "teamSetup", kind: "fixed", icon: "people", route: "team-session" },
+      { id: "assistantMore", kind: "better", icon: "chat", gate: "adult", route: "connections" },
     ],
   },
   {

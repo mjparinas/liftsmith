@@ -788,7 +788,7 @@ export const tr: FeaturesText = {
     },
     "ai-assistant": {
       name: "Yapay zekâ asistanı bağla",
-      body: "Claude'u ya da başka bir yapay zekâ asistanını hesabına bağla ve antrenmanını sor: bu ay bench press'in nasıl gitti, bugünkü antrenman ve nedeni, bu hafta hangi kasların seti eksik. Yalnızca okuyabilir, hiçbir şeyi değiştirmez ve uygulamayla aynı sayıları alır. Vücut yağını, toparlanmayı ya da sakatlıkları da görüp görmeyeceğini sen seçersin; bağlantıyı istediğin zaman Ayarlar › Bağlı uygulamalar'dan kesersin.",
+      body: "Claude'u ya da başka bir yapay zekâ asistanını hesabına bağla ve antrenmanını sor: bu ay bench press'in nasıl gitti, bugünkü antrenman ve nedeni, bu hafta hangi kasların seti eksik, kendi egzersizlerin, salonların ve ilerlemen. Yalnızca okuyabilir, hiçbir şeyi değiştirmez ve uygulamayla aynı sayıları alır. Vücut yağı ve ölçüleri, toparlanmayı, sakatlıkları ya da bir yemek uygulamasının günlük toplamlarını da görüp görmeyeceğini sen seçersin; bağlantıyı istediğin zaman Ayarlar › Bağlı uygulamalar'dan kesersin.",
       note: "Liftsmith'i asistanına ekler, Liftsmith web sitesinde izin verirsin. Hesap gerekir; 18 yaşından küçükler için değil.",
     },
     "liftsmith-coach": {

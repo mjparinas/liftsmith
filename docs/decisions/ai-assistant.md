@@ -4,7 +4,7 @@ Part of the decision record. [AGENTS.md](../../AGENTS.md) has the rules that app
 
 ## What it is (Melvin approved the design, 2026-12-04)
 
-A lifter can connect their own AI assistant (Claude first) to Liftsmith and ask it about their own training: "how is my bench going", "why is today lighter", "what did I do last Tuesday". The assistant reads through our **MCP server** (`POST /api/mcp/`) and **only reads**: no tool logs, changes or deletes anything, and every tool says `readOnlyHint`. It is Pro (`assistantLink` in `PRO_FEATURES`), never for under-18s, and has its own admin kill switch (flag `assistantLink`, on by default).
+A lifter can connect their own AI assistant (Claude first) to Liftsmith and ask it about their own training: "how is my bench going", "why is today lighter", "what did I do last Tuesday". The assistant reads through our **MCP server** (`POST /api/mcp/`, the official `@modelcontextprotocol/server` package, stateless Streamable HTTP) and **only reads**: no tool logs, changes or deletes anything, and every tool says `readOnlyHint`. It is Pro (`assistantLink` in `PRO_FEATURES`), never for under-18s, and has its own admin kill switch (flag `assistantLink`, on by default). Sign-in stays our own OAuth server (`assistantAuth.ts`).
 
 This is not the in-app **Liftsmith Coach** chat ([Liftsmith Coach](liftsmith-coach.md)): MCP stays **read-only**. Writes and confirm-gated actions live only in the in-app coach.
 
@@ -13,7 +13,7 @@ This is not the in-app **Liftsmith Coach** chat ([Liftsmith Coach](liftsmith-coa
 1. In Claude (Settings › Connectors › Add custom connector), they add `https://www.getliftsmith.com/api/mcp/`. Settings › Connected apps › **AI assistants** shows that address with a Copy button.
 2. Claude calls `/api/mcp/`, gets a 401 naming our protected resource metadata, finds our authorization server and sends the browser to `/api/assistant/authorize/`.
 3. That redirects into the web app at `#/assistant-consent/<id>` (`AssistantConsent.tsx`), shown even before setup because the browser an assistant opens has often never run the app; the lifter signs in there if needed.
-4. The consent screen names the assistant, the site its details come from and where Allow goes back to, what it always reads, three opt-ins (off), and what it never gets. Allow or Don't allow sends the browser back to the assistant.
+4. The consent screen names the assistant, the site its details come from and where Allow goes back to, what it always reads, four opt-ins (off), and what it never gets. Allow or Don't allow sends the browser back to the assistant.
 5. Settings › Connected apps lists each connected assistant (name, what it reads, last read) with Disconnect.
 
 Platform parity: everything is web code plus the server, so Android, iOS and the web app get the same screens. Connecting happens in the assistant's browser, which lands on the website's web app; the phones show the list and Disconnect.
@@ -32,15 +32,15 @@ Platform parity: everything is web code plus the server, so Android, iOS and the
 
 ## What it can read (`src/server/assistantData.ts` `shareable`, an allow-list)
 
-- **Always (`training`):** workouts, sets, notes, feedback, swaps, warm-ups, custom exercise names, personal bests and estimated maxes, weekly sets per muscle against their goals, the training block, coach's notes (built only from what it may read), today's plan and body weight.
-- **Opt-in, off by default:** **Body composition** (`body`: body fat and tape measurements), **Recovery and readiness** (`recovery`: sleep, HRV, resting heart rate, breathing, steps, VO2 max, the feel check-in, and the reason for today's call) and **Injuries** (`injuries`: logged injuries, `injuryPct` on sets and the reasons on exercises an injury changed).
-- **Never:** progress photos, food, cycle and pregnancy details, messages, Friends, coaching chats, email address, payment details, name, and anything else not on the list. Pregnancy mode or cycle tracking on means the readiness reason never leaves the phone at all, and exercises lightened for pregnancy go without a reason.
+- **Always (`training`):** workouts and set detail (planned weight and reps, warm-ups, effort, swaps, stretches, gym name, the day's call), notes, feedback, custom exercises (and their muscles in weekly sets), gyms and equipment without a saved position, personal bests and estimated maxes, weekly sets per muscle against their goals, the training block, coach's notes (built only from what it may read), today's plan, body weight, training context (plan source, priorities, favourites, preferences, known maxes, goals, plateau fixes, routines, planned days) and derived progress (Forge Score, DOTS, mastery, muscle recovery, lift trends and the next target).
+- **Opt-in, off by default:** **Body composition** (`body`: body fat, tape measurements and fitness tests), **Recovery and readiness** (`recovery`: sleep, HRV, resting heart rate, breathing, steps, VO2 max, the feel check-in, workout heart rate, workouts from other apps, fitness age, today's readiness signals, and the reason for today's call), **Injuries** (`injuries`: logged injuries, rules, graded return, pain, `injuryPct` on sets and the reasons on exercises an injury changed) and **Food totals** (`food`: daily calories, protein, carbs and fat a food app wrote to Health Connect or Apple Health, targets, and TDEE snapshots).
+- **Never:** progress photos, cycle and pregnancy details, messages, Friends, coaching chats, email address, payment details, name, gym coordinates, and anything else not on the list. Food stays out unless the lifter turns that opt-in on. Pregnancy mode or cycle tracking on means the readiness reason never leaves the phone at all, and exercises lightened for pregnancy go without a reason.
 
 The profile it sees drops the name, cycle and pregnancy (`assistantProfile`).
 
 ## Tools (`src/server/assistantTools.ts`)
 
-`get_overview`, `get_todays_plan`, `list_workouts` (pages of 20, a cursor, filter by date or exercise), `get_exercise_history`, `get_personal_bests`, `get_weekly_sets`, `get_coach_notes`, `get_body_weight`, and with their opt-in `get_body_composition`, `get_recovery` and `get_injuries`. Only the tools the link's scopes allow are listed or callable. Weights are in the lifter's unit, rounded by `weightIn`; weeks are the lifter's calendar weeks in their time zone (from consent or the plan push, else UTC).
+`get_overview`, `get_todays_plan`, `list_workouts` (pages of 20, a cursor, filter by date or exercise), `get_exercise_history`, `get_personal_bests`, `get_weekly_sets`, `get_coach_notes`, `get_body_weight`, `get_training_context`, `get_gyms`, `get_progress`, `get_stretches`, `get_custom_exercises`, and with their opt-in `get_body_composition`, `get_recovery`, `get_injuries` and `get_food`. Only the tools the link's scopes allow are listed or callable. Weights are in the lifter's unit, rounded by `weightIn`; weeks are the lifter's calendar weeks in their time zone (from consent or the plan push, else UTC). Extra views live in `assistantReads.ts`.
 
 The numbers come from the same functions as the app (`derive`, `goalStreak`, `muscleSets`, `insights`, `liftMax`, `repBests`, `currentKg`), run on the server over the synced events. A snapshot of the derived numbers is kept per account and scope set (`assistant_snapshots`) and rebuilt when new events arrive or after 10 minutes.
 
@@ -63,6 +63,5 @@ The privacy policy, `public/privacypolicy.html`, the trust centre and `docs/PRIV
 
 ## Known gaps
 
-- Custom exercises count in the workout list and history but not in the server's weekly sets per muscle.
 - Consent phishing is possible as with any OAuth flow: the consent screen shows the assistant's site and where Allow goes back to, so a lifter can spot a look-alike.
 - ChatGPT's connector limits (Melvin accepted them): Claude is the one we test against.
