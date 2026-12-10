@@ -260,6 +260,9 @@ export function appState(now = Date.now()): Record<string, unknown> {
     actions: confirmMode(profile.coachConfirm) === "deny" ? "off" : "on",
     // Today's plan is always shared for training; callWhy / injury reasons follow the opt-in switches.
     today: redactPlanForShare(planSnapshot(now), share),
+    // The score Today shows. Signal names stay behind the recovery switch (they can name sleep or HRV).
+    readiness:
+      s.readiness && typeof s.readiness.score === "number" ? { score: s.readiness.score, call: s.callOverride ?? s.readiness.call } : null,
     workout: active
       ? {
           exercise: item ? (EXERCISE_BY_ID.get(item.exerciseId)?.name ?? item.exerciseId) : null,
@@ -303,7 +306,8 @@ function historyOf(list: readonly ChatMessage[]) {
     .slice(-12)
     .map((m) => ({
       role: m.role,
-      text: [m.text, ...(m.actions ?? []).map((a) => `[${a.tool}: ${a.state}]`)].join(" ").slice(0, 1_500),
+      // Action outcomes first, so a long reply can't cut off what the app actually did.
+      text: [...(m.actions ?? []).map((a) => `[${a.tool}: ${a.state}]`), m.text].join(" ").slice(0, 1_500),
     }));
 }
 

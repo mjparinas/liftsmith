@@ -7,6 +7,9 @@ export const en = {
   "wn.c.coachStats.title": "Coach updates your stats",
   "wn.c.coachStats.body":
     "Ask Liftsmith Coach to log a weigh-in or change your goal, experience, height, age, sex or units. It still shows a confirm card first — never pregnancy, cycle, name or privacy switches.",
+  "wn.c.coachFacts.title": "Coach stays with today's plan",
+  "wn.c.coachFacts.body":
+    "Liftsmith Coach answers from today's plan, your readiness score and what the app actually changed. It no longer rewrites later answers to walk back an earlier mix-up.",
   "wn.c.coachRecovery.title": "Coach sees sleep, HRV and injuries you share",
   "wn.c.coachRecovery.body":
     "With those switches on in Liftsmith coach settings, the coach can answer from your Oura or health readings, body numbers and logged injuries with pain — not only that a connection is linked.",
@@ -534,6 +537,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.coachStats.title": "El coach actualiza tus datos",
   "wn.c.coachStats.body":
     "Pide a Coach Liftsmith que anote un peso o cambie tu objetivo, experiencia, altura, edad, sexo o unidades. Sigue mostrando una tarjeta de confirmación primero: nunca embarazo, ciclo, nombre ni ajustes de privacidad.",
+  "wn.c.coachFacts.title": "El coach se queda con el plan de hoy",
+  "wn.c.coachFacts.body":
+    "Coach Liftsmith responde con el plan de hoy, tu puntuación de preparación y lo que la app cambió de verdad. Ya no reescribe respuestas posteriores para corregir un error anterior.",
   "wn.c.coachRecovery.title": "El coach ve sueño, VFC y lesiones que compartes",
   "wn.c.coachRecovery.body":
     "Con esos interruptores en Ajustes del coach Liftsmith, el coach responde con tus lecturas de Oura o salud, números corporales y lesiones con dolor — no solo que hay una conexión.",
@@ -1072,6 +1078,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.coachStats.title": "Le coach met à jour vos stats",
   "wn.c.coachStats.body":
     "Demandez à Coach Liftsmith de noter un poids ou de changer votre objectif, expérience, taille, âge, sexe ou unités. Il montre toujours une carte de confirmation d’abord — jamais grossesse, cycle, nom ou réglages de confidentialité.",
+  "wn.c.coachFacts.title": "Le coach reste sur le plan du jour",
+  "wn.c.coachFacts.body":
+    "Coach Liftsmith répond avec le plan du jour, ton score de forme et ce que l’appli a vraiment changé. Il ne réécrit plus les réponses suivantes pour corriger une confusion précédente.",
   "wn.c.coachRecovery.title": "Le coach voit sommeil, VFC et blessures que tu partages",
   "wn.c.coachRecovery.body":
     "Avec ces interrupteurs dans les réglages du coach Liftsmith, le coach répond avec tes lectures Oura ou santé, chiffres corporels et blessures avec douleur — pas seulement qu’un lien est connecté.",
@@ -1614,6 +1623,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.coachStats.title": "Coach aktualisiert deine Werte",
   "wn.c.coachStats.body":
     "Lass den Liftsmith-Coach ein Gewicht eintragen oder Ziel, Erfahrung, Größe, Alter, Geschlecht oder Einheiten ändern. Er zeigt weiter zuerst eine Bestätigungskarte — nie Schwangerschaft, Zyklus, Name oder Datenschutz-Schalter.",
+  "wn.c.coachFacts.title": "Coach bleibt beim heutigen Plan",
+  "wn.c.coachFacts.body":
+    "Der Liftsmith-Coach antwortet mit dem heutigen Plan, deinem Bereitschaftswert und dem, was die App wirklich geändert hat. Er schreibt spätere Antworten nicht mehr um, um einen früheren Fehler zurückzunehmen.",
   "wn.c.coachRecovery.title": "Coach sieht Schlaf, HRV und Verletzungen, die du teilst",
   "wn.c.coachRecovery.body":
     "Mit diesen Schaltern in den Liftsmith-Coach-Einstellungen antwortet der Coach mit Oura- oder Gesundheitswerten, Körperzahlen und Verletzungen mit Schmerz — nicht nur, dass eine Verbindung da ist.",
@@ -2150,6 +2162,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.coachStats.title": "Il coach aggiorna le tue misure",
   "wn.c.coachStats.body":
     "Chiedi a Coach Liftsmith di registrare un peso o di cambiare obiettivo, esperienza, altezza, età, sesso o unità. Mostra ancora prima una scheda di conferma — mai gravidanza, ciclo, nome o interruttori sulla privacy.",
+  "wn.c.coachFacts.title": "Il coach resta sul piano di oggi",
+  "wn.c.coachFacts.body":
+    "Coach Liftsmith risponde con il piano di oggi, il tuo punteggio di prontezza e ciò che l’app ha davvero cambiato. Non riscrive più le risposte successive per correggere un errore precedente.",
   "wn.c.coachRecovery.title": "Il coach vede sonno, HRV e infortuni che condividi",
   "wn.c.coachRecovery.body":
     "Con quegli interruttori nelle impostazioni del coach Liftsmith, il coach risponde con letture Oura o salute, numeri del corpo e infortuni con dolore — non solo che c’è un collegamento.",
@@ -2686,6 +2701,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.coachStats.title": "コーチが体のデータを更新",
   "wn.c.coachStats.body":
     "Liftsmithコーチに体重の記録や、目標・経験・身長・年齢・性別・単位の変更を頼めます。これまでどおり先に確認カードが出ます。妊娠、生理、名前、プライバシー設定は扱いません。",
+  "wn.c.coachFacts.title": "コーチは今日のプランに沿って答えます",
+  "wn.c.coachFacts.body":
+    "Liftsmithコーチは今日のプラン、準備スコア、アプリが実際に変えた内容で答えます。以前の取り違えを後の回答で訂正し続けることはありません。",
   "wn.c.coachRecovery.title": "共有した睡眠・HRV・ケガをコーチが見ます",
   "wn.c.coachRecovery.body":
     "Liftsmithコーチ設定でそれらのスイッチをオンにすると、コーチはOuraやヘルスケアの数値、体の数値、痛み付きのケガで答えます。接続済みとだけは言いません。",
@@ -3202,6 +3220,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.coachStats.title": "O coach atualiza seus dados",
   "wn.c.coachStats.body":
     "Peça ao Coach Liftsmith para registrar um peso ou mudar meta, experiência, altura, idade, sexo ou unidades. Ele ainda mostra um cartão de confirmação antes — nunca gravidez, ciclo, nome ou interruptores de privacidade.",
+  "wn.c.coachFacts.title": "O coach fica no plano de hoje",
+  "wn.c.coachFacts.body":
+    "O Coach Liftsmith responde com o plano de hoje, a sua pontuação de prontidão e o que a app realmente alterou. Já não reescreve respostas seguintes para corrigir uma confusão anterior.",
   "wn.c.coachRecovery.title": "O coach vê sono, VFC e lesões que partilhas",
   "wn.c.coachRecovery.body":
     "Com esses interruptores nas definições do coach Liftsmith, o coach responde com leituras da Oura ou da saúde, números do corpo e lesões com dor — não só que há uma ligação.",
@@ -3731,6 +3752,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.coachStats.title": "코치가 내 수치를 업데이트해요",
   "wn.c.coachStats.body":
     "Liftsmith 코치에게 체중 기록이나 목표, 경험, 키, 나이, 성별, 단위 변경을 요청하세요. 여전히 먼저 확인 카드가 나와요. 임신, 생리, 이름, 개인정보 설정은 다루지 않아요.",
+  "wn.c.coachFacts.title": "코치가 오늘 플랜을 기준으로 답해요",
+  "wn.c.coachFacts.body":
+    "Liftsmith 코치는 오늘 플랜, 준비 점수, 앱이 실제로 바꾼 내용으로 답해요. 이전 착오를 이후 답에서 계속 바로잡지 않아요.",
   "wn.c.coachRecovery.title": "공유한 수면·HRV·부상을 코치가 봅니다",
   "wn.c.coachRecovery.body":
     "Liftsmith 코치 설정에서 그 스위치들을 켜 두면 코치가 Oura나 건강 수치, 몸 수치, 통증이 있는 부상으로 답합니다. 연결만 됐다고 말하지 않아요.",
@@ -4233,6 +4257,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.coachStats.title": "Coach aktualizuje twoje dane",
   "wn.c.coachStats.body":
     "Poproś Coacha Liftsmith o zapisanie wagi albo o zmianę celu, doświadczenia, wzrostu, wieku, płci lub jednostek. Nadal najpierw pokazuje kartę potwierdzenia — nigdy ciąży, cyklu, imienia ani przełączników prywatności.",
+  "wn.c.coachFacts.title": "Coach trzyma się dzisiejszego planu",
+  "wn.c.coachFacts.body":
+    "Coach Liftsmith odpowiada na podstawie dzisiejszego planu, wyniku gotowości i tego, co aplikacja naprawdę zmieniła. Nie przepisuje już późniejszych odpowiedzi, żeby cofać wcześniejszą pomyłkę.",
   "wn.c.coachRecovery.title": "Coach widzi sen, HRV i kontuzje, które udostępniasz",
   "wn.c.coachRecovery.body":
     "Gdy te przełączniki są włączone w ustawieniach coacha Liftsmith, coach odpowiada na podstawie odczytów Oura lub zdrowia, liczb ciała i kontuzji z bólem — nie tylko, że jest połączenie.",
@@ -4761,6 +4788,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.coachStats.title": "Koç istatistiklerini günceller",
   "wn.c.coachStats.body":
     "Liftsmith Koçu’ndan kilo kaydetmesini ya da hedefini, deneyimini, boyunu, yaşını, cinsiyetini veya birimlerini değiştirmesini iste. Hâlâ önce onay kartı gösterir — asla gebelik, döngü, ad veya gizlilik anahtarları değil.",
+  "wn.c.coachFacts.title": "Koç bugünün planında kalır",
+  "wn.c.coachFacts.body":
+    "Liftsmith Koçu bugünün planı, hazırlık puanın ve uygulamanın gerçekten değiştirdiği şeylerle yanıt verir. Önceki bir karışıklığı sonraki yanıtlarda düzeltmeye devam etmez.",
   "wn.c.coachRecovery.title": "Koç paylaştığın uyku, HRV ve sakatlıkları görür",
   "wn.c.coachRecovery.body":
     "Liftsmith koç ayarlarında bu anahtarlar açıkken koç Oura veya sağlık okumaların, vücut sayıların ve ağrılı sakatlıklarınla yanıt verir — yalnızca bağlantı var demez.",

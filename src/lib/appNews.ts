@@ -51,12 +51,13 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.73.1",
+    version: "0.73.2",
     day: "2026-12-26",
     headline: "Liftsmith Coach can update your stats, log a weigh-in, and see what you share",
     changes: [
       { id: "coachStats", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
       { id: "coachRecovery", kind: "fixed", icon: "sparkle", gate: "adult", route: "settings/coach" },
+      { id: "coachFacts", kind: "fixed", icon: "sparkle", gate: "adult", route: "today" },
     ],
   },
   {

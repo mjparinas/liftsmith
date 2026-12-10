@@ -9,7 +9,7 @@ vi.mock("./access", async (orig) => ({
   accessFor: async (accountId: string) => ({ pro: pro.on.has(accountId), via: pro.on.has(accountId) ? "web" : null, sub: null }),
 }));
 
-const { CoachError, coachTurn, coachTurnNdjson, contextBlock, parseCoachRequest, proposalsFrom, shareContext, usageOf } =
+const { CoachError, coachTurn, coachTurnNdjson, coachMessages, contextBlock, parseCoachRequest, proposalsFrom, shareContext, usageOf } =
   await import("./coachAi");
 const { resetDb, run } = await import("./db");
 const { snapshotFor } = await import("./assistantSnapshot");
@@ -243,6 +243,81 @@ describe("Liftsmith coach: recovery and body in context", () => {
     const block = contextBlock(snap, { lang: "en", confirm: "ask", scopes: ["training", "recovery"], state: "{}" }, share);
     expect(block).toContain('"hrvMs":52');
     expect(block).toContain('"sleepHours":7.5');
+  });
+
+  it("names today's exercises and the readiness score, and says when recovery stays private", async () => {
+    await account("facts");
+    const snap = await snapshotFor("facts", ["training"], NOW);
+    const state = JSON.stringify({
+      today: {
+        estMinutes: 34,
+        week: { deload: true },
+        items: [{ exercise: "T-bar row" }, { exercise: "Farmer's carry" }],
+      },
+      readiness: { score: 44, call: "recover" },
+      routines: ["Arms blast"],
+      pickedRoutine: "Arms blast",
+    });
+    const block = contextBlock(snap, { lang: "en", confirm: "ask", scopes: ["training"], state });
+    expect(block).toContain("Today's exercises, in order: T-bar row; Farmer's carry.");
+    expect(block).toContain("Readiness score: 44.");
+    expect(block).toContain("Picked routine: Arms blast.");
+    expect(block).toContain("This week is a deload.");
+    expect(block).toContain("Recovery is not shared");
+    expect(block).toContain("Sleep, HRV and check-ins");
+    expect(block).not.toContain("Newest sleep reading");
+  });
+
+  it("names the newest shared sleep and HRV readings", async () => {
+    await account("sleepfacts");
+    const snap = await snapshotFor("sleepfacts", ["training", "recovery"], NOW);
+    const block = contextBlock(
+      snap,
+      { lang: "en", confirm: "ask", scopes: ["training", "recovery"], state: "{}" },
+      { recovery: { days: [{ day: "2026-12-08", sleepHours: 7.5, hrvMs: 52 }], checkIns: [] } },
+    );
+    expect(block).toContain("Newest sleep reading: 7.5 hours on 2026-12-08.");
+    expect(block).toContain("Newest HRV reading: 52 ms on 2026-12-08.");
+  });
+
+  it("lists today's sets and weights with the exercise names", async () => {
+    await account("sets");
+    const snap = await snapshotFor("sets", ["training"], NOW);
+    const state = JSON.stringify({
+      unit: "lb",
+      today: {
+        source: "routine",
+        title: "Arms blast",
+        items: [{ exercise: "EZ bar curl", sets: 4, reps: 10, weight: 30 }],
+      },
+      readiness: { score: 44, call: "recover" },
+    });
+    const block = contextBlock(snap, { lang: "en", confirm: "ask", scopes: ["training"], state });
+    expect(block).toContain("Today's plan title: Arms blast.");
+    expect(block).toContain("Today's plan source: routine.");
+    expect(block).toContain("Today's exercises, in order: EZ bar curl, 4 sets of 10 at 30 lb.");
+  });
+
+  it("treats earlier coach text as a past reply", () => {
+    const msgs = coachMessages(
+      [{ role: "assistant", text: "[save_official_plan: applied] Saved. I also need to correct my last reply. That was wrong." }],
+      "What do I do",
+    );
+    expect(String(msgs[0]?.content)).toContain("past reply");
+    expect(String(msgs[0]?.content)).toContain("the lifter applied this, so it happened");
+    expect(String(msgs[0]?.content)).not.toContain("I also need to correct");
+  });
+
+  it("stores a reply without a trailing correction of an earlier answer", async () => {
+    await account("p", { pro: true });
+    const m = fakeModel([
+      {
+        type: "text",
+        text: "Today is a deload session. I also need to correct two things from earlier. Your readiness is 87, not 79.",
+      },
+    ]);
+    const r = await coachTurn("p", ask("What should I do today"), { client: m.client, now: NOW });
+    expect(r.reply).toBe("Today is a deload session.");
   });
 
   it("omits recovery readings when the switch is off", async () => {

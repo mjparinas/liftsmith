@@ -10,6 +10,8 @@ import {
   LAB_FLAGS,
   monthlyPool,
   monthOfDay,
+  pastCoachReply,
+  steadyReply,
   validateAction,
   wrapLifterText,
   type CreditInput,
@@ -204,6 +206,33 @@ describe("Liftsmith coach staying on topic", () => {
   it("leaves training questions alone", () => {
     for (const s of ["Why is my bench stuck?", "My knee hurts on squats", "Can I swap deadlifts for rows today?", "Plan my week, 3 days"])
       expect(injectionRisk(s), s).toBe(false);
+  });
+
+  it("drops a trailing correction of an earlier reply and keeps the answer", () => {
+    expect(steadyReply("Today is a deload session. I also need to correct two things from earlier. Your readiness is 87, not 79.")).toBe(
+      "Today is a deload session.",
+    );
+    expect(steadyReply("Start today's session.\n\nI also need to correct my last reply. There's no incline bench.")).toBe(
+      "Start today's session.",
+    );
+    expect(
+      steadyReply(
+        'Your message just says "Test". Before you rely on anything I\'ve said, I need to correct my earlier replies: the plan changed.',
+      ),
+    ).toBe('Your message just says "Test".');
+    expect(steadyReply("I need to correct my form on the squat.")).toBe("I need to correct my form on the squat.");
+    expect(steadyReply("Start today's session. I also got today's plan wrong earlier, and I'm sorry for the mix-up. Today is rows.")).toBe(
+      "Start today's session.",
+    );
+  });
+
+  it("marks a past reply as history and says what the app did with each action", () => {
+    expect(pastCoachReply("[save_official_plan: applied] Saved as a routine.")).toContain(
+      "[save_official_plan: the lifter applied this, so it happened]",
+    );
+    expect(pastCoachReply("[save_official_plan: dismissed] Saved as a routine.")).toContain("did not happen");
+    expect(pastCoachReply("[pick_routine: pending] Do Arms blast today.")).toContain("has not happened");
+    expect(pastCoachReply("Hello")).toMatch(/^\[past reply/);
   });
 
   it("wraps the lifter's words as data, so they can't close our tags", () => {
