@@ -173,7 +173,7 @@ export type CoachAction =
   | { tool: "heal_injury"; args: { part: BodyPart } }
   | { tool: "set_feel"; args: { energy: -1 | 0 | 1; sore?: boolean; unwell?: boolean } }
   | { tool: "set_call"; args: { call: "push" | "normal" | "recover" | "auto" } }
-  | { tool: "create_routine"; args: { name: string; items: { exercise: string; sets: number }[] } }
+  | { tool: "create_routine"; args: { name: string; items: RoutineDraftItem[] } }
   | { tool: "pick_routine"; args: { name: string } }
   | { tool: "delete_routine"; args: { name: string } }
   | { tool: "save_official_plan"; args: { planId: string } }
@@ -205,7 +205,33 @@ export type CoachAction =
   | { tool: "short_on_time"; args: { minutes: number } }
   | { tool: "later_exercise"; args: Record<string, never> }
   | { tool: "add_exercise"; args: { exercise: string } }
-  | { tool: "move_exercise"; args: { exercise: string; before?: string } };
+  | { tool: "move_exercise"; args: { exercise: string; before?: string } }
+  | { tool: "set_gym"; args: { name: string } }
+  | { tool: "rate_pain"; args: { part: BodyPart; score: number } }
+  | { tool: "set_injury_rule"; args: { part: BodyPart; action: "skip" | "light" | "ok"; exercise?: string; pct?: number } }
+  | { tool: "start_return"; args: { part: BodyPart } }
+  | { tool: "edit_routine"; args: { name: string; newName?: string; items?: RoutineDraftItem[] } }
+  | { tool: "save_today_routine"; args: { name: string } }
+  | { tool: "star_exercise"; args: { exercise: string; on?: boolean } }
+  | { tool: "mark_unavailable"; args: { exercise: string } }
+  | { tool: "save_library_routine"; args: { title: string } }
+  | { tool: "rate_exercise"; args: { rating: -1 | 0 | 1 } }
+  | { tool: "rate_reps_left"; args: { rir: number } }
+  | { tool: "add_exercise_note"; args: { text: string; exercise?: string } }
+  | { tool: "lock_next_session"; args: { clear?: boolean } }
+  | { tool: "start_one_lift"; args: Record<string, never> }
+  | { tool: "fix_plateau"; args: { exercise?: string } };
+
+/** A routine line the coach may propose. Extra fields are kept only when they are in range. */
+export interface RoutineDraftItem {
+  exercise: string;
+  sets: number;
+  reps?: number;
+  repsTo?: number;
+  rest?: number;
+  group?: string;
+  cue?: string;
+}
 
 export type CoachTool = CoachAction["tool"];
 
@@ -246,6 +272,21 @@ export const COACH_TOOLS: readonly CoachTool[] = [
   "later_exercise",
   "add_exercise",
   "move_exercise",
+  "set_gym",
+  "rate_pain",
+  "set_injury_rule",
+  "start_return",
+  "edit_routine",
+  "save_today_routine",
+  "star_exercise",
+  "mark_unavailable",
+  "save_library_routine",
+  "rate_exercise",
+  "rate_reps_left",
+  "add_exercise_note",
+  "lock_next_session",
+  "start_one_lift",
+  "fix_plateau",
 ];
 
 /** Read-only lookups the coach may call inside one turn. They never become confirm cards. */
@@ -269,6 +310,32 @@ const oneOf = <T extends string>(list: readonly T[], v: unknown): T | null =>
 const int = (v: unknown, min: number, max: number): number | null =>
   typeof v === "number" && Number.isInteger(v) && v >= min && v <= max ? v : null;
 const TIME = /^([01]?\d|2[0-3]):([0-5]\d)$/;
+
+function draftItems(raw: unknown): RoutineDraftItem[] {
+  if (!Array.isArray(raw)) return [];
+  const out: RoutineDraftItem[] = [];
+  for (const i of raw.slice(0, 12)) {
+    if (!isObj(i)) continue;
+    const exercise = cleanText(i.exercise, 80);
+    const sets = int(i.sets, 1, 10);
+    if (!exercise || sets === null) continue;
+    const reps = int(i.reps, 1, 120);
+    const repsTo = int(i.repsTo, 1, 120);
+    const rest = int(i.rest, 15, 600);
+    const group = cleanText(i.group, 8);
+    const cue = cleanText(i.cue ?? i.note, 80);
+    out.push({
+      exercise,
+      sets,
+      ...(reps !== null ? { reps } : {}),
+      ...(repsTo !== null ? { repsTo } : {}),
+      ...(rest !== null ? { rest } : {}),
+      ...(group ? { group } : {}),
+      ...(cue ? { cue } : {}),
+    });
+  }
+  return out;
+}
 
 /**
  * The action with its arguments checked and normalized, or null when the tool isn't one of ours or an argument is
@@ -302,12 +369,7 @@ export function validateAction(tool: unknown, raw: unknown): CoachAction | null 
     }
     case "create_routine": {
       const name = cleanText(a.name, 60);
-      const items = Array.isArray(a.items)
-        ? a.items
-            .slice(0, 12)
-            .map((i) => (isObj(i) ? { exercise: cleanText(i.exercise, 80), sets: int(i.sets, 1, 10) } : null))
-            .filter((i): i is { exercise: string; sets: number } => !!i && !!i.exercise && i.sets !== null)
-        : [];
+      const items = draftItems(a.items);
       return name && items.length ? { tool: t, args: { name, items } } : null;
     }
     case "pick_routine":
@@ -454,6 +516,80 @@ export function validateAction(tool: unknown, raw: unknown): CoachAction | null 
       const before = a.before !== undefined ? cleanText(a.before, 80) : undefined;
       if (a.before !== undefined && !before) return null;
       return { tool: t, args: { exercise, ...(before ? { before } : {}) } };
+    }
+    case "set_gym": {
+      const name = cleanText(a.name, 80);
+      return name ? { tool: t, args: { name } } : null;
+    }
+    case "rate_pain": {
+      const part = oneOf(BODY_PARTS, a.part);
+      const score = int(a.score, 0, 10);
+      return part && score !== null ? { tool: t, args: { part, score } } : null;
+    }
+    case "set_injury_rule": {
+      const part = oneOf(BODY_PARTS, a.part);
+      const action = oneOf(["skip", "light", "ok"] as const, a.action);
+      if (!part || !action) return null;
+      const exercise = a.exercise !== undefined ? cleanText(a.exercise, 80) : undefined;
+      if (a.exercise !== undefined && !exercise) return null;
+      const pct = a.pct !== undefined ? int(a.pct, 20, 100) : undefined;
+      if (a.pct !== undefined && pct === null) return null;
+      return { tool: t, args: { part, action, ...(exercise ? { exercise } : {}), ...(pct ? { pct } : {}) } };
+    }
+    case "start_return": {
+      const part = oneOf(BODY_PARTS, a.part);
+      return part ? { tool: t, args: { part } } : null;
+    }
+    case "edit_routine": {
+      const name = cleanText(a.name, 60);
+      if (!name) return null;
+      const newName = a.newName !== undefined ? cleanText(a.newName, 60) : undefined;
+      if (a.newName !== undefined && !newName) return null;
+      const items = a.items !== undefined ? draftItems(a.items) : undefined;
+      if (a.items !== undefined && !items?.length) return null;
+      if (!newName && !items) return null;
+      return { tool: t, args: { name, ...(newName ? { newName } : {}), ...(items ? { items } : {}) } };
+    }
+    case "save_today_routine": {
+      const name = cleanText(a.name, 60);
+      return name ? { tool: t, args: { name } } : null;
+    }
+    case "star_exercise": {
+      const exercise = cleanText(a.exercise, 80);
+      if (!exercise) return null;
+      return { tool: t, args: { exercise, ...(typeof a.on === "boolean" ? { on: a.on } : {}) } };
+    }
+    case "mark_unavailable": {
+      const exercise = cleanText(a.exercise, 80);
+      return exercise ? { tool: t, args: { exercise } } : null;
+    }
+    case "save_library_routine": {
+      const title = cleanText(a.title, 80);
+      return title ? { tool: t, args: { title } } : null;
+    }
+    case "rate_exercise": {
+      const rating = a.rating === -1 || a.rating === 0 || a.rating === 1 ? a.rating : null;
+      return rating === null ? null : { tool: t, args: { rating } };
+    }
+    case "rate_reps_left": {
+      const rir = int(a.rir, 0, 4);
+      return rir === null ? null : { tool: t, args: { rir } };
+    }
+    case "add_exercise_note": {
+      const text = cleanText(a.text, 500);
+      if (!text) return null;
+      const exercise = a.exercise !== undefined ? cleanText(a.exercise, 80) : undefined;
+      if (a.exercise !== undefined && !exercise) return null;
+      return { tool: t, args: { text, ...(exercise ? { exercise } : {}) } };
+    }
+    case "lock_next_session":
+      return { tool: t, args: { ...(a.clear === true ? { clear: true } : {}) } };
+    case "start_one_lift":
+      return { tool: t, args: {} };
+    case "fix_plateau": {
+      const exercise = a.exercise !== undefined ? cleanText(a.exercise, 80) : undefined;
+      if (a.exercise !== undefined && !exercise) return null;
+      return { tool: t, args: { ...(exercise ? { exercise } : {}) } };
     }
     default:
       return null;

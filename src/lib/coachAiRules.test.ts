@@ -177,6 +177,59 @@ describe("Liftsmith coach's actions", () => {
     expect(validateAction("update_stats", { unit: "st" })).toBeNull();
   });
 
+  it("accepts gym, injury, routine, library, rating and session actions in range", () => {
+    expect(validateAction("set_gym", { name: "Home gym" })).toEqual({ tool: "set_gym", args: { name: "Home gym" } });
+    expect(validateAction("set_gym", {})).toBeNull();
+    expect(validateAction("rate_pain", { part: "knee", score: 4 })).toEqual({ tool: "rate_pain", args: { part: "knee", score: 4 } });
+    expect(validateAction("rate_pain", { part: "knee", score: 11 })).toBeNull();
+    expect(validateAction("set_injury_rule", { part: "knee", action: "light", exercise: "Back squat", pct: 60 })).toEqual({
+      tool: "set_injury_rule",
+      args: { part: "knee", action: "light", exercise: "Back squat", pct: 60 },
+    });
+    expect(validateAction("set_injury_rule", { part: "knee", action: "hard" })).toBeNull();
+    expect(validateAction("start_return", { part: "knee" })).toEqual({ tool: "start_return", args: { part: "knee" } });
+    expect(
+      validateAction("create_routine", {
+        name: "Push",
+        items: [{ exercise: "Bench press", sets: 3, reps: 8, rest: 120, group: "a", cue: "Pause", note: "ignored" }],
+      }),
+    ).toEqual({
+      tool: "create_routine",
+      args: { name: "Push", items: [{ exercise: "Bench press", sets: 3, reps: 8, rest: 120, group: "a", cue: "Pause" }] },
+    });
+    expect(validateAction("edit_routine", { name: "Push", newName: "Push day" })).toEqual({
+      tool: "edit_routine",
+      args: { name: "Push", newName: "Push day" },
+    });
+    expect(validateAction("edit_routine", { name: "Push" })).toBeNull();
+    expect(validateAction("save_today_routine", { name: "Today" })).toEqual({ tool: "save_today_routine", args: { name: "Today" } });
+    expect(validateAction("star_exercise", { exercise: "Bench press", on: false })).toEqual({
+      tool: "star_exercise",
+      args: { exercise: "Bench press", on: false },
+    });
+    expect(validateAction("mark_unavailable", { exercise: "Bench press" })).toEqual({
+      tool: "mark_unavailable",
+      args: { exercise: "Bench press" },
+    });
+    expect(validateAction("save_library_routine", { title: "Push day" })).toEqual({
+      tool: "save_library_routine",
+      args: { title: "Push day" },
+    });
+    expect(validateAction("rate_exercise", { rating: 1 })).toEqual({ tool: "rate_exercise", args: { rating: 1 } });
+    expect(validateAction("rate_exercise", { rating: 2 })).toBeNull();
+    expect(validateAction("rate_reps_left", { rir: 2 })).toEqual({ tool: "rate_reps_left", args: { rir: 2 } });
+    expect(validateAction("rate_reps_left", { rir: 5 })).toBeNull();
+    expect(validateAction("add_exercise_note", { text: "Seat 4" })).toEqual({ tool: "add_exercise_note", args: { text: "Seat 4" } });
+    expect(validateAction("lock_next_session", { clear: true })).toEqual({ tool: "lock_next_session", args: { clear: true } });
+    expect(validateAction("lock_next_session", {})).toEqual({ tool: "lock_next_session", args: {} });
+    expect(validateAction("start_one_lift", {})).toEqual({ tool: "start_one_lift", args: {} });
+    expect(validateAction("fix_plateau", { exercise: "Bench press" })).toEqual({
+      tool: "fix_plateau",
+      args: { exercise: "Bench press" },
+    });
+    expect(validateAction("update_setting", { key: "coachShare", value: true })).toBeNull();
+  });
+
   it("accepts mid-workout swaps, later, short-on-time, add and move", () => {
     expect(validateAction("swap_exercise", { to: "Dumbbell bench press", taken: true })).toEqual({
       tool: "swap_exercise",

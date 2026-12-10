@@ -6,6 +6,12 @@ import type { Message } from "@/lib/i18n";
 export const en = {
   "wn.c.teamSetup.title": "Team session setup stays open",
   "wn.c.teamSetup.body": "Starting a team session stays on screen when there is no saved routine yet, and says what to do next.",
+  "wn.c.coachMore.title": "Coach can do more of what you ask",
+  "wn.c.coachMore.body":
+    "It can switch gyms, work an injury, edit a routine, save a library routine, and between sets rate how a lift felt. Lock in the next session, start Just 1 lift, or start a plateau fix when that note is showing. Each change still waits for Apply.",
+  "wn.c.coachChat.title": "Coach chat is easier to use",
+  "wn.c.coachChat.body":
+    "Copy a reply, stop a long answer, ask by voice, and open confirm and share settings from the chat. A mark shows when a change is still waiting. A home-screen shortcut opens the chat.",
   "wn.c.coachHistory.title": "Coach looks up your lift history",
   "wn.c.coachHistory.body":
     "Ask Liftsmith Coach how a lift went last month or what you did last Tuesday. It reads the sets from your log for that answer.",
@@ -554,6 +560,12 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.teamSetup.title": "La preparación de la sesión de equipo se queda abierta",
   "wn.c.teamSetup.body":
     "Al empezar una sesión de equipo, la pantalla sigue abierta cuando aún no hay una rutina guardada, y dice qué hacer después.",
+  "wn.c.coachMore.title": "El coach puede hacer más de lo que pides",
+  "wn.c.coachMore.body":
+    "Puede cambiar de gimnasio, trabajar una lesión, editar una rutina, guardar una rutina de la biblioteca y, entre series, valorar cómo fue un ejercicio. También puede fijar la próxima sesión, empezar Solo 1 ejercicio o empezar un arreglo de estancamiento cuando esa nota está a la vista. Cada cambio sigue esperando Aplicar.",
+  "wn.c.coachChat.title": "El chat del coach es más fácil de usar",
+  "wn.c.coachChat.body":
+    "Copia una respuesta, para una respuesta larga, pregunta por voz y abre los ajustes de confirmación y de lectura desde el chat. Una marca aparece cuando un cambio sigue esperando. Un acceso de la pantalla de inicio abre el chat.",
   "wn.c.coachHistory.title": "El coach consulta el historial de un ejercicio",
   "wn.c.coachHistory.body":
     "Pregunta a Coach Liftsmith cómo fue un ejercicio el mes pasado o qué hiciste el martes. Lee las series de tu registro para responder.",
@@ -1113,6 +1125,12 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.teamSetup.title": "La préparation de la séance d’équipe reste ouverte",
   "wn.c.teamSetup.body":
     "Le démarrage d’une séance d’équipe reste affiché quand aucune routine n’est encore enregistrée, et indique la suite.",
+  "wn.c.coachMore.title": "Le coach peut faire davantage de ce que vous demandez",
+  "wn.c.coachMore.body":
+    "Il peut changer de salle, suivre une blessure, modifier une routine, enregistrer une routine de la bibliothèque et, entre les séries, noter la sensation d’un exercice. Il peut aussi fixer la prochaine séance, commencer Un seul exercice ou lancer une correction de stagnation quand cette note est visible. Chaque changement attend encore Appliquer.",
+  "wn.c.coachChat.title": "Le chat du coach est plus simple",
+  "wn.c.coachChat.body":
+    "Copiez une réponse, arrêtez une longue réponse, demandez à voix haute et ouvrez les réglages de confirmation et de lecture depuis le chat. Une marque apparaît quand un changement attend encore. Un raccourci de l’écran d’accueil ouvre le chat.",
   "wn.c.coachHistory.title": "Le coach consulte l’historique d’un exercice",
   "wn.c.coachHistory.body":
     "Demandez à Coach Liftsmith comment un exercice s’est passé le mois dernier ou ce que vous avez fait mardi. Il lit les séries de votre journal pour répondre.",
@@ -1676,6 +1694,12 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.teamSetup.title": "Die Vorbereitung der Teamsitzung bleibt offen",
   "wn.c.teamSetup.body":
     "Eine Teamsitzung bleibt auf dem Bildschirm, wenn noch keine Routine gespeichert ist, und sagt, was als Nächstes zu tun ist.",
+  "wn.c.coachMore.title": "Coach kann mehr von dem tun, worum du bittest",
+  "wn.c.coachMore.body":
+    "Er kann das Studio wechseln, eine Verletzung begleiten, eine Routine bearbeiten, eine Bibliotheksroutine speichern und zwischen den Sätzen bewerten, wie sich eine Übung angefühlt hat. Er kann die nächste Einheit festlegen, Nur 1 Übung starten oder einen Plan gegen Stillstand starten, wenn dieser Hinweis sichtbar ist. Jede Änderung wartet weiter auf Anwenden.",
+  "wn.c.coachChat.title": "Der Coach-Chat ist leichter zu nutzen",
+  "wn.c.coachChat.body":
+    "Kopiere eine Antwort, stoppe eine lange Antwort, frage per Sprache und öffne die Einstellungen für Bestätigung und Freigaben aus dem Chat. Eine Markierung zeigt, wenn eine Änderung noch wartet. Eine Verknüpfung auf dem Startbildschirm öffnet den Chat.",
   "wn.c.coachHistory.title": "Coach liest den Verlauf einer Übung",
   "wn.c.coachHistory.body":
     "Frag den Liftsmith-Coach, wie eine Übung letzten Monat lief oder was du letzten Dienstag gemacht hast. Er liest die Sätze aus deinem Protokoll.",
@@ -2233,6 +2257,12 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.teamSetup.title": "La preparazione della sessione di squadra resta aperta",
   "wn.c.teamSetup.body":
     "L’avvio di una sessione di squadra resta sullo schermo quando non c’è ancora una routine salvata, e dice cosa fare dopo.",
+  "wn.c.coachMore.title": "Il coach può fare di più di quanto chiedi",
+  "wn.c.coachMore.body":
+    "Può cambiare palestra, seguire un infortunio, modificare una routine, salvare una routine della libreria e, tra le serie, valutare come è andato un esercizio. Può fissare la prossima sessione, iniziare Solo 1 esercizio o avviare una correzione di stallo quando quella nota è visibile. Ogni modifica aspetta ancora Applica.",
+  "wn.c.coachChat.title": "La chat del coach è più semplice",
+  "wn.c.coachChat.body":
+    "Copia una risposta, ferma una risposta lunga, chiedi a voce e apri le impostazioni di conferma e di lettura dalla chat. Un segno compare quando una modifica è ancora in attesa. Una scorciatoia della schermata Home apre la chat.",
   "wn.c.coachHistory.title": "Il coach consulta lo storico di un esercizio",
   "wn.c.coachHistory.body":
     "Chiedi a Coach Liftsmith com’è andato un esercizio il mese scorso o cosa hai fatto martedì. Legge le serie dal tuo registro per rispondere.",
@@ -2789,6 +2819,12 @@ export const it: Partial<Record<Key, Message>> = {
 export const ja: Partial<Record<Key, Message>> = {
   "wn.c.teamSetup.title": "チームセッションの準備画面が開いたままになります",
   "wn.c.teamSetup.body": "保存したルーティンがまだないときも、チームセッションの開始画面はそのまま表示され、次にすることを伝えます。",
+  "wn.c.coachMore.title": "コーチが頼まれたことをより多くできます",
+  "wn.c.coachMore.body":
+    "ジムの切り替え、ケガの扱い、ルーティンの編集、ライブラリのルーティン保存、セットの合間の感覚の記録ができます。次のセッションの確定、1種目だけの開始、停滞の表示があるときの改善開始もできます。変更はこれまでどおり適用を待ちます。",
+  "wn.c.coachChat.title": "コーチのチャットが使いやすくなります",
+  "wn.c.coachChat.body":
+    "回答のコピー、長い回答の停止、音声での質問、チャットからの確認と共有の設定ができます。変更が待っているときは印が出ます。ホーム画面のショートカットでチャットが開きます。",
   "wn.c.coachHistory.title": "コーチが種目の履歴を調べます",
   "wn.c.coachHistory.body": "先月の種目の様子や、先週の火曜日に何をしたかをLiftsmithコーチに聞けます。回答のために記録のセットを読みます。",
   "wn.c.coachWorkout.title": "コーチが種目の変更と短縮ができます",
@@ -3321,6 +3357,12 @@ export const ja: Partial<Record<Key, Message>> = {
 export const pt: Partial<Record<Key, Message>> = {
   "wn.c.teamSetup.title": "A preparação da sessão do time continua aberta",
   "wn.c.teamSetup.body": "Começar uma sessão do time permanece na tela quando ainda não há uma rotina salva, e diz o que fazer em seguida.",
+  "wn.c.coachMore.title": "O coach pode fazer mais do que você pede",
+  "wn.c.coachMore.body":
+    "Ele pode trocar de academia, cuidar de uma lesão, editar uma rotina, salvar uma rotina da biblioteca e, entre as séries, avaliar como o exercício foi. Também pode travar a próxima sessão, começar Só 1 exercício ou iniciar um ajuste de estagnação quando essa nota estiver à vista. Cada mudança ainda espera Aplicar.",
+  "wn.c.coachChat.title": "O chat do coach ficou mais fácil",
+  "wn.c.coachChat.body":
+    "Copie uma resposta, pare uma resposta longa, pergunte por voz e abra os ajustes de confirmação e de leitura pelo chat. Uma marca aparece quando uma mudança ainda espera. Um atalho da tela inicial abre o chat.",
   "wn.c.coachHistory.title": "O coach consulta o histórico de um exercício",
   "wn.c.coachHistory.body":
     "Pergunte ao Coach Liftsmith como um exercício foi no mês passado ou o que você fez na terça. Ele lê as séries do seu registro para responder.",
@@ -3870,6 +3912,12 @@ export const pt: Partial<Record<Key, Message>> = {
 export const ko: Partial<Record<Key, Message>> = {
   "wn.c.teamSetup.title": "팀 세션 준비 화면이 그대로 열려 있어요",
   "wn.c.teamSetup.body": "저장한 루틴이 아직 없어도 팀 세션 시작 화면이 그대로 보이고, 다음에 할 일을 알려 줘요.",
+  "wn.c.coachMore.title": "코치가 부탁한 일을 더 할 수 있어요",
+  "wn.c.coachMore.body":
+    "헬스장 바꾸기, 부상 다루기, 루틴 수정, 라이브러리 루틴 저장, 세트 사이의 느낌 기록을 할 수 있어요. 다음 세션 확정, 1가지 운동만 시작, 정체 안내가 보일 때 개선 시작도 할 수 있어요. 변경은 여전히 적용을 기다려요.",
+  "wn.c.coachChat.title": "코치 채팅을 더 쉽게 쓸 수 있어요",
+  "wn.c.coachChat.body":
+    "답을 복사하고, 긴 답을 멈추고, 음성으로 묻고, 채팅에서 확인과 공유 설정을 열 수 있어요. 변경이 아직 기다리면 표시가 나와요. 홈 화면 바로가기로 채팅이 열려요.",
   "wn.c.coachHistory.title": "코치가 운동 기록을 찾아봐요",
   "wn.c.coachHistory.body":
     "지난달 운동이 어땠는지, 지난 화요일에 무엇을 했는지 Liftsmith 코치에게 물어보세요. 답하려면 기록의 세트를 읽어요.",
@@ -4389,6 +4437,12 @@ export const ko: Partial<Record<Key, Message>> = {
 export const pl: Partial<Record<Key, Message>> = {
   "wn.c.teamSetup.title": "Przygotowanie treningu drużyny zostaje na ekranie",
   "wn.c.teamSetup.body": "Start treningu drużyny zostaje na ekranie, gdy nie ma jeszcze zapisanej rutyny, i mówi, co zrobić dalej.",
+  "wn.c.coachMore.title": "Coach może zrobić więcej z tego, o co prosisz",
+  "wn.c.coachMore.body":
+    "Może zmienić siłownię, zająć się kontuzją, edytować rutynę, zapisać rutynę z biblioteki i między seriami ocenić, jak było ćwiczenie. Może też ustalić następną sesję, zacząć Tylko 1 ćwiczenie albo uruchomić poprawkę zastoju, gdy ta notatka jest widoczna. Każda zmiana nadal czeka na Zastosuj.",
+  "wn.c.coachChat.title": "Czat coacha jest łatwiejszy w użyciu",
+  "wn.c.coachChat.body":
+    "Skopiuj odpowiedź, zatrzymaj długą odpowiedź, zapytaj głosem i otwórz ustawienia potwierdzania i udostępniania z czatu. Znacznik pokazuje, gdy zmiana nadal czeka. Skrót na ekranie głównym otwiera czat.",
   "wn.c.coachHistory.title": "Coach sprawdza historię ćwiczenia",
   "wn.c.coachHistory.body":
     "Zapytaj Coacha Liftsmith, jak ćwiczenie poszło w zeszłym miesiącu albo co robiłeś w zeszły wtorek. Żeby odpowiedzieć, czyta serie z twojego dziennika.",
@@ -4937,6 +4991,12 @@ export const pl: Partial<Record<Key, Message>> = {
 export const tr: Partial<Record<Key, Message>> = {
   "wn.c.teamSetup.title": "Takım seansı hazırlığı açık kalır",
   "wn.c.teamSetup.body": "Kayıtlı bir rutin henüz yokken takım seansını başlatmak ekranda kalır ve sonra ne yapılacağını söyler.",
+  "wn.c.coachMore.title": "Koç istediğin şeylerin daha fazlasını yapabilir",
+  "wn.c.coachMore.body":
+    "Salonu değiştirebilir, sakatlığı yönetebilir, rutini düzenleyebilir, kütüphane rutinini kaydedebilir ve setler arasında hareketin nasıl hissettirdiğini kaydedebilir. Sonraki seansı kilitleyebilir, Sadece 1 hareket başlatabilir veya o not görünürken plato düzeltmesi başlatabilir. Her değişiklik hâlâ Uygula’yı bekler.",
+  "wn.c.coachChat.title": "Koç sohbeti daha kolay kullanılır",
+  "wn.c.coachChat.body":
+    "Yanıtı kopyala, uzun yanıtı durdur, sesle sor ve onay ile paylaşım ayarlarını sohbetten aç. Bir değişiklik hâlâ bekliyorsa işaret görünür. Ana ekran kısayolu sohbeti açar.",
   "wn.c.coachHistory.title": "Koç bir hareketin geçmişine bakar",
   "wn.c.coachHistory.body":
     "Liftsmith Koçu’na bir hareketin geçen ay nasıl gittiğini ya da geçen salı ne yaptığını sor. Yanıt için kaydındaki setleri okur.",

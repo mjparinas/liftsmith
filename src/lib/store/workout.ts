@@ -501,6 +501,8 @@ export interface WorkoutSlice {
   feedback(r: Rating): void;
   /** `taken`: the equipment was busy ("Machine taken"), so the new exercise says why it's there (why.ts workoutWhy). */
   swap(toId: string, avoid: boolean, taken?: boolean): void;
+  /** Marks an exercise as not available at the active gym, the same avoid swap Pick weights already reads. */
+  markUnavailable(exerciseId: string): boolean;
   /** "Machine taken" from the watch or the phone (takenSwap.ts): swaps to the best pick. Pro, like working around
    *  taken equipment. Returns the new exercise's id, or null when there's nothing to swap to. */
   takenSwap(): string | null;
@@ -1044,6 +1046,19 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
       const next = { ...a, askFeedback: null, lastAt: Date.now() };
       set({ active: next });
       persistActive(next);
+    },
+
+    markUnavailable(exerciseId) {
+      const gymId = get().profile.activeGymId;
+      if (!gymId || !exerciseId) return false;
+      const a = get().active;
+      const starts = get().events.filter((e) => e.type === "sessionStart" && e.gymId === gymId);
+      const last = starts.at(-1);
+      const sessionId = a?.sessionId ?? (last && last.type === "sessionStart" ? last.sessionId : "");
+      if (!sessionId) return false;
+      commit([{ type: "swap", id: uid(), at: Date.now(), sessionId, from: exerciseId, to: exerciseId, avoid: true }]);
+      if (!a) get().replan();
+      return true;
     },
 
     swap(toId, avoid, taken = false) {

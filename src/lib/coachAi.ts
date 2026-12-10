@@ -10,6 +10,7 @@ import { create } from "zustand";
 import { track } from "./analytics";
 import { planSnapshot } from "./assistant";
 import { api, apiUrl, AuthError, readAccount } from "./auth";
+import { nextStart, trainingDays } from "./calendar";
 import {
   cleanProposal,
   COACH_AI,
@@ -19,25 +20,30 @@ import {
   type CreditState,
   type ProposedAction,
 } from "./coachAiRules";
-import { bodyShare, injuriesShare, recoveryShare, redactPlanForShare } from "./coachShareData";
+import { bodyShare, foodShare, injuriesShare, recoveryShare, redactPlanForShare } from "./coachShareData";
 import { useCloud } from "./connections";
 import { can } from "./entitlements";
 import { EXERCISE_BY_ID } from "./exercises";
 import { flag } from "./flags";
+import { alternatives } from "./generator";
 import { currentLang } from "./i18n";
-import { activeInjuries } from "./injury";
+import { activeInjuries, returnReady } from "./injury";
 import { labOn, setLab } from "./labs";
 import { noteOffline, noteOnline } from "./net";
 import { canOpenPlan, OFFICIAL_BY_ID } from "./officialPlans";
+import { findPlateaus } from "./plateau";
 import { pickProgram, PROGRAM_BY_ID, type ProgramId } from "./programs";
 import { dayKey } from "./random";
+import { browseLibrary, noteSave } from "./routineLibrary";
+import { decodeRoutine } from "./routineShare";
 import { useApp } from "./store";
 import { setsDone, uid } from "./store/shared";
 import { isTeen } from "./teen";
+import { isFavourite, toggleFavourite, withExercisePrefs } from "./training";
 import { dayOf } from "./twin";
-import type { Profile, Routine } from "./types";
+import type { Profile, Routine, RoutineItem } from "./types";
 import { fromKg, toKg } from "./units";
-import { addLocalDays, atLocal, firstDayOf, savePlan, weekDays, weekOf } from "./weekPlan";
+import { addLocalDays, atLocal, firstDayOf, nextPlanned, savePlan, weekDays, weekOf } from "./weekPlan";
 
 // ---------- Who sees it ----------
 
@@ -124,6 +130,8 @@ interface CoachChatState {
   status: CoachStatus | null;
   /** The last action applied in approve mode, while its Undo shows. */
   undo: { label: string; run: () => void; until: number } | null;
+  /** The question that failed, so Retry can send it again. */
+  lastFailed: string | null;
 }
 
 function readMoreFlag(): boolean {
@@ -149,7 +157,23 @@ export const useCoachChat = create<CoachChatState>(() => ({
   loadingOlder: false,
   status: null,
   undo: null,
+  lastFailed: null,
 }));
+
+let coachOpenPending = false;
+/** A shortcut or deep link asked to open the chat before the launcher was listening. */
+export function requestCoachOpen(): void {
+  coachOpenPending = true;
+  if (typeof window !== "undefined") window.dispatchEvent(new Event("ls:openCoach"));
+}
+export function takeCoachOpen(): boolean {
+  const pending = coachOpenPending;
+  coachOpenPending = false;
+  return pending;
+}
+export function coachOpenWaiting(): boolean {
+  return coachOpenPending;
+}
 
 let loadedFor: string | null = null;
 /** Reads this account's chat from the device the first time a chat view opens, then pulls the newest page. */
@@ -255,9 +279,35 @@ export function appState(now = Date.now()): Record<string, unknown> {
   const share = profile.coachShare ?? {};
   const item = active ? active.plan.items[active.index] : undefined;
   const linked = useCloud.getState().status?.linked ?? {};
+  const gym = s.gyms.find((g) => g.id === profile.activeGymId) ?? s.gyms[0];
+  const dayStart = new Date(now);
+  dayStart.setHours(0, 0, 0, 0);
+  const finishedToday = events.some((e) => e.type === "sessionEnd" && e.at >= dayStart.getTime());
+  const stall = findPlateaus(events, profile, now, profile.plateauFixes ?? [])
+    .slice(0, 3)
+    .map((p) => EXERCISE_BY_ID.get(p.exerciseId)?.name ?? p.exerciseId);
   return {
     unit,
     actions: confirmMode(profile.coachConfirm) === "deny" ? "off" : "on",
+    gym: gym
+      ? {
+          name: gym.name,
+          unit: gym.unit,
+          equipment: gym.equipment,
+          others: s.gyms
+            .filter((g) => g.id !== gym.id)
+            .map((g) => g.name)
+            .slice(0, 12),
+        }
+      : null,
+    finishedToday,
+    stall,
+    shareOff: {
+      recovery: share.recovery !== true,
+      body: share.body !== true,
+      injuries: share.injuries !== true,
+      food: share.food !== true,
+    },
     // Today's plan is always shared for training; callWhy / injury reasons follow the opt-in switches.
     today: redactPlanForShare(planSnapshot(now), share),
     // The score Today shows. Signal names stay behind the recovery switch (they can name sleep or HRV).
@@ -282,6 +332,7 @@ export function appState(now = Date.now()): Record<string, unknown> {
     ...(share.recovery ? { recovery: recoveryShare(events, { now, dayOf }) } : {}),
     ...(share.body ? { body: bodyShare(events, { unit, now, dayOf }) } : {}),
     ...(share.injuries ? { injuries: injuriesShare(events, { now, dayOf }) } : {}),
+    ...(share.food ? { food: foodShare(events, profile, now) } : {}),
     settings: {
       minutes: profile.training?.minutes ?? profile.minutes,
       daysPerWeek: profile.daysPerWeek,
@@ -379,6 +430,16 @@ async function readCoachStream(
  * Sends the lifter's message and streams the coach's reply into the thread as it arrives. Actions arrive pending; in
  * approve mode they're applied here at once. Answers what went wrong (the chat shows the line for it), or null.
  */
+let turnAbort: AbortController | null = null;
+let turnStopped = false;
+
+/** Stops a long answer. The words already on screen stay. */
+export function stopCoach(): void {
+  if (!useCoachChat.getState().busy) return;
+  turnStopped = true;
+  turnAbort?.abort();
+}
+
 export async function sendCoach(text: string, nav: Nav, now = Date.now()): Promise<SendError | null> {
   const message = text.trim().slice(0, 2_000);
   if (!message || useCoachChat.getState().busy) return null;
@@ -387,7 +448,9 @@ export async function sendCoach(text: string, nav: Nav, now = Date.now()): Promi
   const userId = uid();
   const assistantId = uid();
   setMessages((m) => [...m, { id: userId, role: "user", text: message, at: now }]);
-  useCoachChat.setState({ busy: true });
+  useCoachChat.setState({ busy: true, lastFailed: null });
+  turnStopped = false;
+  turnAbort = new AbortController();
   const { profile } = useApp.getState();
   const confirm = confirmMode(profile.coachConfirm);
   let started = false;
@@ -400,6 +463,7 @@ export async function sendCoach(text: string, nav: Nav, now = Date.now()): Promi
     try {
       res = await fetch(apiUrl("/api/coach-ai/"), {
         method: "POST",
+        signal: turnAbort.signal,
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${token()}` },
         body: JSON.stringify({
           message,
@@ -412,7 +476,8 @@ export async function sendCoach(text: string, nav: Nav, now = Date.now()): Promi
           state: appState(now),
         }),
       });
-    } catch {
+    } catch (e) {
+      if (turnStopped || (e instanceof DOMException && e.name === "AbortError")) return null;
       noteOffline();
       throw new AuthError("offline");
     }
@@ -461,7 +526,12 @@ export async function sendCoach(text: string, nav: Nav, now = Date.now()): Promi
     if (confirm === "approve") for (const a of actions) await decide(id, a.id, true, nav);
     return null;
   } catch (e) {
+    if (turnStopped || (e instanceof DOMException && e.name === "AbortError")) {
+      if (started) setMessages((m) => m.map((msg) => (msg.id === assistantId ? { ...msg, text: msg.text.trim() } : msg)));
+      return null;
+    }
     if (started) setMessages((m) => m.filter((msg) => msg.id !== assistantId)); // persist: drop the half-written bubble
+    useCoachChat.setState({ lastFailed: message });
     if (e instanceof AuthError) {
       if (e.message === "offline") return "offline";
       if (e.status === 401) return "signedOut";
@@ -469,8 +539,30 @@ export async function sendCoach(text: string, nav: Nav, now = Date.now()): Promi
     }
     return "model";
   } finally {
+    turnAbort = null;
     useCoachChat.setState({ busy: false });
   }
+}
+
+export type CoachTry = "shorter" | "swap" | "stall" | "today" | "done" | "week" | "short" | "shorterDay";
+
+/** Empty-state tries that follow the moment: a stall, a finished workout, rest, or the usual two. */
+export function coachTries(now = Date.now()): CoachTry[] {
+  const s = useApp.getState();
+  if (s.active?.restUntil && s.active.restUntil > now) return ["shorter", "swap"];
+  if (findPlateaus(s.events, s.profile, now, s.profile.plateauFixes ?? []).length) return ["stall", "today"];
+  const dayStart = new Date(now);
+  dayStart.setHours(0, 0, 0, 0);
+  if (s.events.some((e) => e.type === "sessionEnd" && e.at >= dayStart.getTime())) return ["done", "week"];
+  return ["today", "short"];
+}
+
+/** One or two follow-up asks after an answer, from the same moment. */
+export function coachFollowUps(now = Date.now()): CoachTry[] {
+  const s = useApp.getState();
+  if (s.active) return ["shorter", "swap"];
+  if (findPlateaus(s.events, s.profile, now, s.profile.plateauFixes ?? []).length) return ["stall", "week"];
+  return ["shorterDay", "week"];
 }
 
 /** Adds a line from the app (not the coach) to the chat, such as "out of credits". */
@@ -494,7 +586,8 @@ export type Nav = (
     | "stats"
     | "tools"
     | "workout"
-    | "pro",
+    | "pro"
+    | "settings",
   arg?: string,
 ) => void;
 
@@ -526,6 +619,9 @@ const PROFILE_KEYS = [
   "heightCm",
   "heightAt",
   "unit",
+  "activeGymId",
+  "nextCommit",
+  "plateauFixes",
 ] as const satisfies readonly (keyof Profile)[];
 
 function snapshot(): { profile: Partial<Profile>; routineId: string | null; call: ReturnType<typeof useApp.getState>["callOverride"] } {
@@ -604,12 +700,10 @@ export function applyAction(a: CoachAction, nav: Nav, now = Date.now()): ApplyRe
       s.setCall(a.args.call === "auto" ? null : a.args.call);
       return done();
     case "create_routine": {
-      const own = new Set(events.flatMap((e) => (e.type === "customExercise" ? [e.exercise.id] : [])));
-      const items = a.args.items
-        .filter((i) => EXERCISE_BY_ID.has(i.exercise) || own.has(i.exercise))
-        .map((i) => ({ exerciseId: i.exercise, sets: i.sets }));
+      const items = routineItems(a.args.items, events);
       if (!items.length) return { ok: false, why: "notFound" };
       s.saveRoutine({ id: uid(), name: a.args.name, items, createdAt: now, updatedAt: now });
+      saveRests(a.args.items);
       return done();
     }
     case "pick_routine": {
@@ -780,8 +874,202 @@ export function applyAction(a: CoachAction, nav: Nav, now = Date.now()): ApplyRe
       s.moveExercise(from, to);
       return { ok: true };
     }
+    case "set_gym": {
+      if (s.active) return { ok: false, why: "busy" };
+      const want = a.args.name.trim().toLowerCase();
+      const hit = s.gyms.find((g) => g.name.toLowerCase() === want) ?? s.gyms.find((g) => g.name.toLowerCase().includes(want));
+      if (!hit) return { ok: false, why: "notFound" };
+      s.setProfile({ activeGymId: hit.id });
+      return done();
+    }
+    case "rate_pain": {
+      const hit = activeInjuries(events, now).find((i) => i.part === a.args.part);
+      if (!hit) return { ok: false, why: "notFound" };
+      s.ratePain(hit.id, a.args.score, s.active ? { sessionId: s.active.sessionId } : undefined);
+      return { ok: true };
+    }
+    case "set_injury_rule": {
+      const hit = activeInjuries(events, now).find((i) => i.part === a.args.part);
+      if (!hit) return { ok: false, why: "notFound" };
+      const exerciseId = a.args.exercise ? resolveExercise(a.args.exercise) : undefined;
+      if (a.args.exercise && !exerciseId) return { ok: false, why: "notFound" };
+      s.setInjuryRule(hit.id, {
+        exerciseId: exerciseId ?? undefined,
+        action: a.args.action,
+        ...(a.args.pct !== undefined ? { pct: a.args.pct } : {}),
+        ...(a.args.action === "ok" || a.args.action === "light" ? { ack: true } : {}),
+      });
+      return { ok: true };
+    }
+    case "start_return": {
+      const hit = activeInjuries(events, now).find((i) => i.part === a.args.part);
+      if (!hit || !returnReady(hit, now)) return { ok: false, why: "notFound" };
+      s.startReturn(hit.id);
+      return { ok: true };
+    }
+    case "edit_routine": {
+      const r = byName(
+        (profile.routines ?? []).filter((x) => !x.rehab),
+        a.args.name,
+      );
+      if (!r) return { ok: false, why: "notFound" };
+      const items = a.args.items ? routineItems(a.args.items, events) : r.items;
+      if (a.args.items && !items.length) return { ok: false, why: "notFound" };
+      s.saveRoutine({ ...r, name: a.args.newName ?? r.name, items, updatedAt: now });
+      if (a.args.items) saveRests(a.args.items);
+      return done();
+    }
+    case "save_today_routine": {
+      const plan = s.active?.plan ?? s.preview;
+      if (!plan?.items.length) return { ok: false, why: "notFound" };
+      const items: RoutineItem[] = plan.items.map((i) => ({
+        exerciseId: i.exerciseId,
+        sets: i.sets,
+        ...(i.group ? { group: i.group } : {}),
+      }));
+      s.saveRoutine({ id: uid(), name: a.args.name, items, createdAt: now, updatedAt: now });
+      return done();
+    }
+    case "star_exercise": {
+      const id = resolveExercise(a.args.exercise);
+      if (!id) return { ok: false, why: "notFound" };
+      const want = a.args.on !== false;
+      const on = isFavourite(profile, id);
+      if (want !== on) s.setProfile({ training: toggleFavourite(profile.training, id) });
+      return done();
+    }
+    case "mark_unavailable": {
+      const id = resolveExercise(a.args.exercise);
+      if (!id) return { ok: false, why: "notFound" };
+      const current = s.active?.plan.items[s.active.index]?.exerciseId;
+      if (s.active && current === id) {
+        const gym = s.gyms.find((g) => g.id === profile.activeGymId) ?? s.gyms[0] ?? null;
+        const next = alternatives(id, gym)[0];
+        if (next) {
+          s.swap(next.id, true);
+          return { ok: true };
+        }
+      }
+      return s.markUnavailable(id) ? { ok: true } : { ok: false, why: "notFound" };
+    }
+    case "rate_exercise": {
+      if (!s.active) return { ok: false, why: "noWorkout" };
+      if (!betweenSets(s.active, now)) return { ok: false, why: "busy" };
+      const exerciseId = s.active.askFeedback ?? s.active.plan.items[s.active.index]?.exerciseId;
+      if (!exerciseId) return { ok: false, why: "notFound" };
+      if (!s.active.askFeedback) useApp.setState({ active: { ...s.active, askFeedback: exerciseId } });
+      useApp.getState().feedback(a.args.rating);
+      return { ok: true };
+    }
+    case "rate_reps_left": {
+      if (!s.active) return { ok: false, why: "noWorkout" };
+      if (!betweenSets(s.active, now)) return { ok: false, why: "busy" };
+      const last = [...events].reverse().find((e) => e.type === "set" && e.sessionId === s.active!.sessionId && !e.tag);
+      if (!last || last.type !== "set") return { ok: false, why: "notFound" };
+      s.rateEffort(last.id, a.args.rir);
+      return { ok: true };
+    }
+    case "add_exercise_note": {
+      if (!s.active) return { ok: false, why: "noWorkout" };
+      if (!betweenSets(s.active, now)) return { ok: false, why: "busy" };
+      const id = a.args.exercise ? resolveExercise(a.args.exercise) : s.active.plan.items[s.active.index]?.exerciseId;
+      if (!id) return { ok: false, why: "notFound" };
+      s.addNote(id, a.args.text);
+      return { ok: true };
+    }
+    case "lock_next_session": {
+      if (a.args.clear) {
+        s.setProfile({ nextCommit: undefined });
+        return done();
+      }
+      const tomorrow = new Date(now);
+      tomorrow.setHours(24, 0, 0, 0);
+      const usual = (from: number) => nextStart(trainingDays(profile), profile.calendar?.time ?? "18:00", from);
+      const at = nextPlanned(profile, tomorrow.getTime(), now, usual);
+      if (at === null) return { ok: false, why: "notFound" };
+      s.setProfile({ nextCommit: { at, setAt: now } });
+      return done();
+    }
+    case "start_one_lift": {
+      if (s.active) return { ok: false, why: "busy" };
+      if (!s.startOneLift()) return { ok: false, why: "notFound" };
+      nav("workout");
+      return { ok: true };
+    }
+    case "fix_plateau": {
+      if (!can("plateauDetective")) return { ok: false, why: "pro" };
+      const found = findPlateaus(events, profile, now, profile.plateauFixes ?? []);
+      const want = a.args.exercise ? resolveExercise(a.args.exercise) : found[0]?.exerciseId;
+      const hit = found.find((p) => p.exerciseId === want) ?? (!a.args.exercise ? found[0] : undefined);
+      if (!hit) return { ok: false, why: "notFound" };
+      s.fixPlateau(hit, hit.fix);
+      return done();
+    }
     default:
       return { ok: false, why: "notFound" };
+  }
+}
+
+function betweenSets(active: { restUntil: number | null; askFeedback: string | null }, now: number): boolean {
+  return (!!active.restUntil && active.restUntil > now) || !!active.askFeedback;
+}
+
+function routineItems(
+  items: { exercise: string; sets: number; reps?: number; repsTo?: number; group?: string; cue?: string }[],
+  events: readonly { type: string; exercise?: { id: string } }[],
+): RoutineItem[] {
+  const own = new Set(events.flatMap((e) => (e.type === "customExercise" && e.exercise ? [e.exercise.id] : [])));
+  return items
+    .filter((i) => EXERCISE_BY_ID.has(i.exercise) || own.has(i.exercise))
+    .map((i) => ({
+      exerciseId: i.exercise,
+      sets: i.sets,
+      ...(i.reps ? { reps: i.reps, repsTo: i.repsTo ?? i.reps } : {}),
+      ...(i.repsTo && !i.reps ? { repsTo: i.repsTo } : {}),
+      ...(i.group ? { group: i.group } : {}),
+      ...(i.cue ? { cue: i.cue } : {}),
+    }));
+}
+
+function saveRests(items: { exercise: string; rest?: number }[]): void {
+  const s = useApp.getState();
+  let training = s.profile.training;
+  let changed = false;
+  for (const i of items) {
+    if (!i.rest) continue;
+    const id = resolveExercise(i.exercise) ?? i.exercise;
+    training = withExercisePrefs(training, id, { rest: i.rest });
+    changed = true;
+  }
+  if (changed) s.setProfile({ training });
+}
+
+/** Saves a public library routine by title, the same way the library screen does. */
+export async function applyLibraryRoutine(title: string): Promise<ApplyResult> {
+  const before = snapshot();
+  try {
+    const list = await browseLibrary({ q: title, goal: null, level: null, have: null, sort: "top" });
+    const want = title.trim().toLowerCase();
+    const hit = list.find((r) => r.title.toLowerCase() === want) ?? list.find((r) => r.title.toLowerCase().includes(want));
+    if (!hit) return { ok: false, why: "notFound" };
+    const shared = decodeRoutine(hit.code);
+    if (!shared?.items.length) return { ok: false, why: "notFound" };
+    const now = Date.now();
+    useApp.getState().saveShared({
+      id: uid(),
+      name: shared.name || hit.title,
+      items: shared.items,
+      createdAt: now,
+      updatedAt: now,
+      ...(shared.parts ? { parts: shared.parts } : {}),
+      ...(shared.rehab ? { rehab: true } : {}),
+      ...(shared.rehabPart ? { rehabPart: shared.rehabPart } : {}),
+      ...(shared.rehab && shared.perWeek ? { perWeek: shared.perWeek } : {}),
+    });
+    void noteSave(hit.id).catch(() => undefined);
+    return { ok: true, undo: undoTo(before) };
+  } catch {
+    return { ok: false, why: "notFound" };
   }
 }
 
@@ -806,7 +1094,10 @@ export async function decide(messageId: string, actionId: string, yes: boolean, 
   }
   let r: ApplyResult;
   try {
-    r = applyAction({ tool: a.tool, args: a.args } as CoachAction, nav);
+    r =
+      a.tool === "save_library_routine"
+        ? await applyLibraryRoutine(String((a.args as { title?: string }).title ?? ""))
+        : applyAction({ tool: a.tool, args: a.args } as CoachAction, nav);
   } catch {
     r = { ok: false, why: "notFound" };
   }

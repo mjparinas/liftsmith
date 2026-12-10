@@ -6,3 +6,5 @@
 "Log a set in ${applicationName}" = "${applicationName}でセットを記録して";
 "Add rest in ${applicationName}" = "${applicationName}で休憩を追加";
 "More rest in ${applicationName}" = "${applicationName}で休憩を延長";
+"Open Liftsmith Coach in ${applicationName}" = "${applicationName}でLiftsmith Coachを開く";
+"Ask ${applicationName} Coach" = "${applicationName}のCoachに聞く";

@@ -48,7 +48,7 @@ export const SETTINGS_INDEX: SettingRef[] = [
   S("conn.row", "connections", ["conn.rowNote"]),
   S("conn.outside.title", "connections", ["conn.outside.list"]),
   S("conn.ai.title", "connections", ["conn.ai.what"]),
-  S("lsc.name", "coach", ["lsc.set.row", "lsc.set.confirm", "lsc.set.share", "lsc.set.credits"]),
+  S("lsc.name", "coach", ["lsc.set.row", "lsc.set.confirm", "lsc.set.share", "lsc.set.credits", "lsc.set.food"]),
   S("trn.row", "trainer", ["trn.rowNote"]),
   S("settings.injuries", "injuries"),
   S("settings.feedback", "feedback"),

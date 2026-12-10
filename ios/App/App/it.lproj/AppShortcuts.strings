@@ -6,3 +6,5 @@
 "Log a set in ${applicationName}" = "Registra una serie in ${applicationName}";
 "Add rest in ${applicationName}" = "Aggiungi riposo in ${applicationName}";
 "More rest in ${applicationName}" = "Più riposo in ${applicationName}";
+"Open Liftsmith Coach in ${applicationName}" = "Apri Coach Liftsmith in ${applicationName}";
+"Ask ${applicationName} Coach" = "Chiedi al Coach di ${applicationName}";

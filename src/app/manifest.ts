@@ -57,6 +57,12 @@ export default function manifest(): MetadataRoute.Manifest {
         icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml" }],
       },
       { name: "Log set", short_name: "Log set", url: "/app/?do=log", icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml" }] },
+      {
+        name: "Liftsmith Coach",
+        short_name: "Coach",
+        url: "/app/?do=coach",
+        icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml" }],
+      },
     ],
   };
 }
