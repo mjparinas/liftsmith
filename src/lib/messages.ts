@@ -381,7 +381,10 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
   const goal = Math.max(1, Math.min(7, input.daysPerWeek));
   const last = input.lastWorkoutAt ?? 0;
   const out: Message[] = [];
-  const first = input.firstDay === 0 ? 0 : 1;
+  // Older apps never sent firstDay, and the email subscription used to drop it, so a Sunday week
+  // was planned as a Monday week. The stored week start still falls on the lifter's first day.
+  const first: 0 | 1 =
+    input.firstDay === 0 || input.firstDay === 1 ? input.firstDay : parts((input.weekStart || 0) + 12 * 3600_000, tz).wd === 0 ? 0 : 1;
   /** The last day of the lifter's week: Sunday, or Saturday when weeks start on Sunday. */
   const lastDay = (first + 6) % 7;
   const wp = input.weekPlan;
@@ -395,6 +398,8 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
     const wd = parts(day + 12 * 3600_000, tz).wd;
     const key = dateKey(day + 12 * 3600_000, tz);
     const monday = weekStartIn(day + 12 * 3600_000, tz, first);
+    /** Same local day as the week's start, so a count isn't dropped when the timestamps differ by the clock. */
+    const startsOn = (a: number, b: number) => dateKey(a + 12 * 3600_000, tz) === dateKey(b + 12 * 3600_000, tz);
     const trainedToday = last >= day;
     // Plan my week: in a week the lifter planned, its days are the training days and each has its own time.
     const plannedWeek = (ms: number) => {
@@ -435,8 +440,8 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
 
     // Streak: this week's goal is reachable only if every day left has a workout.
     if (monday === weekStartIn(from, tz, first) && input.streakWeeks >= 1) {
-      const done = input.weekStart === monday ? input.weekDays : 0;
-      const target = goal + (input.earnBack && input.weekStart === monday ? 1 : 0);
+      const done = startsOn(input.weekStart, monday) ? input.weekDays : 0;
+      const target = goal + (input.earnBack && startsOn(input.weekStart, monday) ? 1 : 0);
       const needed = target - done;
       const daysLeft = 7 - ((wd + 7 - first) % 7); // today included
       if (needed > 0 && needed === daysLeft && !trainedToday) {
@@ -517,7 +522,7 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
           ":plan",
         );
     } else if (email && wd === first && input.days.length) {
-      const lastWeek = input.weekStart === addDays(monday, -7, tz) ? input.weekDays : null;
+      const lastWeek = startsOn(input.weekStart, addDays(monday, -7, tz)) ? input.weekDays : null;
       const names = [...input.days].sort((a, b) => ((a + 7 - first) % 7) - ((b + 7 - first) % 7)).map((d) => dayName(lang, d));
       add(
         "reminder",
@@ -533,7 +538,7 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
       add("streak", atTime(day, sendHour, tz), psay("rmd.keepStreak", {}, `streak:${key}`), streakLine, "today", "", {
         weeks: input.streakWeeks,
         done: streakDone,
-        goal: goal + (input.earnBack && input.weekStart === monday ? 1 : 0),
+        goal: goal + (input.earnBack && startsOn(input.weekStart, monday) ? 1 : 0),
       });
 
     // Training seasons: the day one starts, the first day of its finale week (points count twice) and three days
@@ -633,7 +638,7 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
 
     // Recaps (email): the last day of the lifter's week (Sunday, or Saturday for Sunday weeks) at 19:00, the week so far; on the 1st at 09:00, last month. The key carries the numbers,
     // so a workout logged after the run replaces the scheduled recap with the new numbers.
-    if (email && wd === lastDay && input.week && input.week.start === monday && input.week.workouts > 0) {
+    if (email && wd === lastDay && input.week && startsOn(input.week.start, monday) && input.week.workouts > 0) {
       const w = input.week;
       add(
         "recap",

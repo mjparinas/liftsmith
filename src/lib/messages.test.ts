@@ -275,6 +275,35 @@ describe("recaps, bests and the first workout (email)", () => {
     expect(plan(input({ week }), sun, addDays(MON, 7, TZ), "push").some((m) => m.kind === "recap")).toBe(false);
   });
 
+  it("counts this week's workouts when Sunday weeks arrive without firstDay", () => {
+    // The email subscription used to drop firstDay, so the server planned Monday weeks and treated
+    // a Sunday week start as another week: a Friday warning then said 0 of 3 after two workouts.
+    const sunStart = addDays(MON, -1, TZ);
+    const fri = addDays(MON, 4, TZ);
+    const sunday = input({
+      days: [],
+      weekStart: sunStart,
+      weekDays: 2,
+      streakWeeks: 1,
+      lastWorkoutAt: at(2, 18),
+    });
+    const friday = plan(sunday, fri, addDays(MON, 5, TZ), "email").filter((m) => m.kind === "streak");
+    expect(friday).toEqual([]);
+    const sat = addDays(MON, 5, TZ);
+    const saturday = plan(sunday, sat, addDays(MON, 6, TZ), "email").filter((m) => m.kind === "streak");
+    expect(saturday).toHaveLength(1);
+    expect(saturday[0]!.streak).toEqual({ weeks: 1, done: 2, goal: 3 });
+    expect(saturday[0]!.body).toContain("1-week streak");
+    // An explicit Monday keeps Monday weeks, even if that comparison would otherwise look stale.
+    const monday = plan(
+      input({ days: [], weekDays: 2, streakWeeks: 1, lastWorkoutAt: at(2, 18), firstDay: 1 }),
+      fri,
+      addDays(MON, 5, TZ),
+      "email",
+    );
+    expect(monday.filter((m) => m.kind === "streak")).toEqual([]);
+  });
+
   it("follows a Sunday first day of the week: the recap goes on Saturday and the weekly email on Sunday", () => {
     // Number audit (2026-11-15): emails counted Monday weeks while the app counted the lifter's own.
     const sunStart = addDays(MON, -1, TZ);

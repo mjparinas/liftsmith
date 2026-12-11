@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.weekCountMail.title": "Streak emails count this week's workouts",
+  "wn.c.weekCountMail.body":
+    "A streak reminder now counts the workouts you already did this week, including when your week starts on Sunday.",
   "wn.c.assistantMore.title": "An AI assistant can read more of your training",
   "wn.c.assistantMore.body":
     "A connected assistant can read custom exercises, gyms, progress and fuller workout detail. Body, recovery and injuries share more when you allow them, and food totals from a food app stay off until you turn them on.",
@@ -560,6 +563,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.weekCountMail.title": "Los correos de racha cuentan los entrenamientos de esta semana",
+  "wn.c.weekCountMail.body":
+    "Un recordatorio de racha ahora cuenta los entrenamientos que ya hiciste esta semana, también cuando tu semana empieza el domingo.",
   "wn.c.assistantMore.title": "Un asistente de IA puede leer más de tu entrenamiento",
   "wn.c.assistantMore.body":
     "Un asistente conectado puede leer ejercicios propios, gimnasios, progreso y más detalle de cada entrenamiento. Cuerpo, recuperación y lesiones comparten más si lo permites, y los totales de comida de una app siguen apagados hasta que los actives.",
@@ -1128,6 +1134,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.weekCountMail.title": "Les e-mails de série comptent les séances de cette semaine",
+  "wn.c.weekCountMail.body":
+    "Un rappel de série compte maintenant les séances déjà faites cette semaine, y compris quand votre semaine commence le dimanche.",
   "wn.c.assistantMore.title": "Un assistant IA peut lire davantage de votre entraînement",
   "wn.c.assistantMore.body":
     "Un assistant connecté peut lire vos exercices perso, vos salles, vos progrès et plus de détail sur chaque séance. Corps, récupération et blessures en disent plus si vous l’autorisez, et les totaux alimentaires d’une app restent coupés jusqu’à ce que vous les activiez.",
@@ -1700,6 +1709,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.weekCountMail.title": "Serien-E-Mails zählen die Workouts dieser Woche",
+  "wn.c.weekCountMail.body":
+    "Eine Serien-Erinnerung zählt jetzt die Workouts, die du diese Woche schon gemacht hast, auch wenn deine Woche am Sonntag beginnt.",
   "wn.c.assistantMore.title": "Ein KI-Assistent kann mehr von deinem Training lesen",
   "wn.c.assistantMore.body":
     "Ein verbundener Assistent kann eigene Übungen, Studios, Fortschritt und mehr Details zu jedem Workout lesen. Körper, Erholung und Verletzungen teilen mehr, wenn du es erlaubst, und Ernährungswerte aus einer App bleiben aus, bis du sie einschaltest.",
@@ -2266,6 +2278,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.weekCountMail.title": "Le email sulla serie contano gli allenamenti di questa settimana",
+  "wn.c.weekCountMail.body":
+    "Un promemoria della serie ora conta gli allenamenti già fatti questa settimana, anche quando la settimana inizia di domenica.",
   "wn.c.assistantMore.title": "Un assistente IA può leggere di più del tuo allenamento",
   "wn.c.assistantMore.body":
     "Un assistente collegato può leggere esercizi personali, palestre, progressi e più dettagli di ogni allenamento. Corpo, recupero e infortuni condividono di più se lo permetti, e i totali alimentari di un’app restano spenti finché non li attivi.",
@@ -2832,6 +2847,8 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.weekCountMail.title": "連続記録のメールが今週のワークアウトを数えます",
+  "wn.c.weekCountMail.body": "連続記録のリマインダーは、今週すでに行ったワークアウトを数えます。週の始まりが日曜日の場合も同じです。",
   "wn.c.assistantMore.title": "AIアシスタントがトレーニングをもっと読めます",
   "wn.c.assistantMore.body":
     "接続したアシスタントは、自分で作った種目、ジム、進捗、ワークアウトの詳しい内容を読めます。体組成、回復、ケガは許可したときにより多く共有され、食事アプリの合計はオンにするまで共有されません。",
@@ -3373,6 +3390,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.weekCountMail.title": "Os e-mails de sequência contam os treinos desta semana",
+  "wn.c.weekCountMail.body":
+    "Um lembrete de sequência agora conta os treinos que você já fez nesta semana, inclusive quando a semana começa no domingo.",
   "wn.c.assistantMore.title": "Um assistente de IA pode ler mais do seu treino",
   "wn.c.assistantMore.body":
     "Um assistente conectado pode ler exercícios próprios, academias, progresso e mais detalhes de cada treino. Corpo, recuperação e lesões compartilham mais se você permitir, e os totais de um app de alimentação ficam desligados até você ativar.",
@@ -3931,6 +3951,8 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.weekCountMail.title": "연속 기록 이메일이 이번 주 운동을 셉니다",
+  "wn.c.weekCountMail.body": "연속 기록 알림이 이번 주에 이미 한 운동을 셉니다. 주가 일요일에 시작하는 경우에도 같습니다.",
   "wn.c.assistantMore.title": "AI 어시스턴트가 운동 기록을 더 읽을 수 있어요",
   "wn.c.assistantMore.body":
     "연결한 어시스턴트는 직접 만든 운동, 헬스장, 진행 상황, 운동의 자세한 내용을 읽을 수 있어요. 체성분, 회복, 부상은 허용하면 더 많이 공유되고, 식사 앱의 합계는 켜기 전까지 공유되지 않아요.",
@@ -4459,6 +4481,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.weekCountMail.title": "E-maile o serii liczą treningi z tego tygodnia",
+  "wn.c.weekCountMail.body":
+    "Przypomnienie o serii liczy teraz treningi już wykonane w tym tygodniu, także gdy tydzień zaczyna się w niedzielę.",
   "wn.c.assistantMore.title": "Asystent AI może czytać więcej twojego treningu",
   "wn.c.assistantMore.body":
     "Połączony asystent może czytać własne ćwiczenia, siłownie, postępy i więcej szczegółów każdego treningu. Ciało, regeneracja i kontuzje dzielą się szerzej, gdy na to pozwolisz, a sumy z aplikacji do jedzenia zostają wyłączone, dopóki ich nie włączysz.",
@@ -5016,6 +5041,8 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.weekCountMail.title": "Seri e-postaları bu haftanın antrenmanlarını sayar",
+  "wn.c.weekCountMail.body": "Bir seri hatırlatması artık bu hafta yaptığın antrenmanları sayar; haftan pazar günü başladığında da.",
   "wn.c.assistantMore.title": "Bir yapay zekâ asistanı antrenmanının daha fazlasını okuyabilir",
   "wn.c.assistantMore.body":
     "Bağlı bir asistan kendi egzersizlerini, salonlarını, ilerlemeni ve her antrenmanın daha fazla ayrıntısını okuyabilir. Vücut, toparlanma ve sakatlıklar izin verirsen daha fazlasını paylaşır; bir yemek uygulamasının toplamları sen açana kadar kapalı kalır.",
