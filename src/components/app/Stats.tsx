@@ -110,7 +110,7 @@ export function Stats() {
       <div className="desk-span mt-4 grid grid-cols-2 gap-3">
         {tiles.map(([k, label, v, icon, hue]) =>
           k === "streak" ? (
-            <button key={k} type="button" className="press w-full text-left" onClick={() => go("stats", "streak")} aria-label={label}>
+            <button key={k} type="button" className="press w-full text-left" onClick={() => go("stats", "streak")}>
               <StatTile label={label} value={v} icon={icon} tint={hue} />
             </button>
           ) : (

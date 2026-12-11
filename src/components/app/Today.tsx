@@ -346,7 +346,7 @@ export function Today() {
             <button
               type="button"
               onClick={() => go("achievements")}
-              aria-label={t("td.openAwards", { n: lvl.level })}
+              aria-label={`${t("td.lv", { n: lvl.level })}. ${t("td.openAwards", { n: lvl.level })}`}
               className="press num inline-flex h-12 items-center rounded-full border border-violet/40 bg-violet/12 px-2.5 text-sm font-bold text-violet"
               title={t("td.lvlTitle", { title: lvl.title, into: lvl.into, span: lvl.span, next: lvl.next ?? t("td.max") })}
             >

@@ -32,7 +32,9 @@ afterEach(() => {
 describe("Today header", () => {
   it("opens Awards from the level", () => {
     render(<Today />);
-    fireEvent.click(screen.getByRole("button", { name: /open Awards/i }));
+    const level = screen.getByRole("button", { name: /open Awards/i });
+    expect(level.getAttribute("aria-label")).toMatch(/^Lv \d/);
+    fireEvent.click(level);
     expect(location.hash).toBe("#/awards");
   });
 
@@ -80,7 +82,9 @@ describe("week streak page", () => {
   it("opens the week streak from the Progress tile", async () => {
     location.hash = "#/progress";
     render(<Stats />);
-    fireEvent.click(screen.getByRole("button", { name: /This week|Week streak/ }));
+    const tile = screen.getByRole("button", { name: /This week|Week streak/ });
+    expect(tile.getAttribute("aria-label")).toBeNull();
+    fireEvent.click(tile);
     expect(location.hash).toBe("#/progress/streak");
   });
 });
