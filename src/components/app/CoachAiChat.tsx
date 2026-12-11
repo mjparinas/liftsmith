@@ -117,6 +117,7 @@ export function actionLabel(a: Pick<ChatAction, "tool" | "args">): string {
 function creditsLine(s: CoachStatus | null): { text: string; blocked: boolean; soon?: boolean } | null {
   if (!s) return null;
   const c = s.credits;
+  if (c.unlimited) return { text: t("lsc.credits.unlimited"), blocked: false };
   if (c.blocked) return { text: t(`lsc.block.${c.blocked}`), blocked: true };
   const soon = c.warn || (c.left > 0 && c.left <= 2);
   if (soon && c.source === "taste") return { text: t("lsc.credits.soonTaste", { count: c.left }), blocked: false, soon: true };

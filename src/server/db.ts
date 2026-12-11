@@ -1745,6 +1745,15 @@ const SCHEMA = [
   // Admin › AI: day rows are read by period prefix (aiSpendReport.ts). The primary key is (account_id, period), so a
   // period-only scan still needs this; only staff hit it.
   "CREATE INDEX IF NOT EXISTS coach_ai_usage_period ON coach_ai_usage (period)",
+  // Admin-granted unlimited Liftsmith Coach credits (coachAiGrants.ts). One row per account; unlimited = 1 skips the
+  // monthly pool and the day's turn and spend caps. Usage is still recorded. Deleted with the account, kept on reset.
+  `CREATE TABLE IF NOT EXISTS coach_ai_grants (
+    account_id TEXT PRIMARY KEY,
+    unlimited INTEGER NOT NULL DEFAULT 0,
+    granted_by TEXT NOT NULL,
+    updated_at INTEGER NOT NULL
+  )`,
+  "CREATE INDEX IF NOT EXISTS coach_ai_grants_on ON coach_ai_grants (unlimited, updated_at)",
   // The Coach AI Pass bought on the web (coachAiPass.ts): one row per Stripe subscription, kept apart from
   // stripe_subscriptions so a Pass never counts as Pro.
   `CREATE TABLE IF NOT EXISTS coach_ai_passes (

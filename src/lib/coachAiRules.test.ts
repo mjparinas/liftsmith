@@ -57,6 +57,12 @@ describe("Liftsmith coach credits", () => {
     expect(credits({ pro: true, monthUsed: 20, dayTurns: 15 }).blocked).toBe("month");
   });
 
+  it("lets an admin grant skip the month, the taste and the day's caps", () => {
+    expect(credits({ unlimited: true })).toMatchObject({ source: "grant", blocked: null, warn: false, unlimited: true });
+    expect(credits({ unlimited: true, pro: true, monthUsed: 20, dayTurns: 15, dayMicros: 3_000_000 }).source).toBe("grant");
+    expect(credits({ unlimited: true, workouts: 0, tasteUsed: 5 }).blocked).toBeNull();
+  });
+
   it("counts months from the Pacific day", () => {
     expect(monthOfDay("2026-12-31")).toBe("2026-12");
     expect(monthOfDay("2027-01-01")).toBe("2027-01");

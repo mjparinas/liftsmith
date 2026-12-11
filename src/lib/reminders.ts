@@ -383,6 +383,7 @@ export function subscriptionBody(
     firstWorkoutAt: i.firstWorkoutAt ?? null,
     weekDays: i.weekDays,
     weekStart: i.weekStart,
+    firstDay: i.firstDay === 0 ? 0 : 1,
     streakWeeks: i.streakWeeks,
     earnBack: i.earnBack ?? false,
     pro: i.pro,

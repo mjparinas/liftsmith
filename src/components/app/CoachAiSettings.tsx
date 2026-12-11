@@ -53,14 +53,16 @@ export function CoachAiSettingsPage() {
             <div className="card space-y-2 p-4 text-sm">
               {c && (
                 <p className="tabular-nums">
-                  {c.blocked
-                    ? t(`lsc.block.${c.blocked}`)
-                    : c.source === "taste"
-                      ? t("lsc.credits.taste", { count: c.left })
-                      : t("lsc.credits.month", { count: c.left })}
+                  {c.unlimited
+                    ? t("lsc.credits.unlimited")
+                    : c.blocked
+                      ? t(`lsc.block.${c.blocked}`)
+                      : c.source === "taste"
+                        ? t("lsc.credits.taste", { count: c.left })
+                        : t("lsc.credits.month", { count: c.left })}
                 </p>
               )}
-              {status && !status.pro && (
+              {status && !status.pro && !c?.unlimited && (
                 <Button kind="ghost" className="w-full" onClick={() => go("pro", "liftsmithCoach")}>
                   {t("lsc.getPro")}
                 </Button>
@@ -68,7 +70,8 @@ export function CoachAiSettingsPage() {
               {status?.pass ? (
                 <p className="text-muted">{t("lsc.pass.have")}</p>
               ) : (
-                status?.pro && (
+                status?.pro &&
+                !c?.unlimited && (
                   <div>
                     <p className="font-semibold">{t("lsc.pass.title")}</p>
                     <p className="text-muted">{t("lsc.pass.body")}</p>

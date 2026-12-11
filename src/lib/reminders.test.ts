@@ -5,7 +5,7 @@ import { makeProfile, NOW } from "@/test/factories";
 
 import { useAccount } from "./auth";
 import { derive } from "./derive";
-import { autoEmailPrefs, refreshReminders, SUB_KEY } from "./reminders";
+import { autoEmailPrefs, refreshReminders, SUB_KEY, subscriptionBody } from "./reminders";
 
 afterEach(() => {
   useAccount.setState({ account: null });
@@ -55,6 +55,15 @@ describe("email subscriptions from before email followed the account", () => {
     await vi.runAllTimersAsync();
     expect(sent).toEqual([{ auth: undefined, email: "me@example.com" }]);
     expect(onStatus).not.toHaveBeenCalled();
+  });
+});
+
+describe("the email subscription", () => {
+  it("sends the lifter's first day of the week, so Sunday weeks keep this week's workouts", () => {
+    const sub = { id: "a".repeat(32), token: "b".repeat(64) };
+    const stats = derive([], NOW);
+    expect(subscriptionBody(makeProfile(), stats, NOW, sub).firstDay).toBe(1);
+    expect(subscriptionBody(makeProfile({ training: { weekStart: 0 } }), stats, NOW, sub).firstDay).toBe(0);
   });
 });
 

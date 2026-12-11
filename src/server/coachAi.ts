@@ -51,6 +51,7 @@ import type { Scope } from "./assistantAuth";
 import { dayIn, eventsBetween, findExercise, lifterOf } from "./assistantData";
 import { snapshotFor, type Snapshot } from "./assistantSnapshot";
 import { ToolMessage, TOOLS } from "./assistantTools";
+import { hasCoachUnlimited } from "./coachAiGrants";
 import { hasCoachAiPass } from "./coachAiPass";
 import { batch, query, rateLimit, run } from "./db";
 import { isMinor } from "./teams";
@@ -171,13 +172,14 @@ async function bump(
 
 /**
  * Takes one credit from `source` and one of the day's turns, each in one atomic statement. When either would pass its
- * limit, both are given back and the answer is false.
+ * limit, both are given back and the answer is false. A grant still records the month and the day, and never refuses.
  */
 export async function reserveTurn(accountId: string, source: CreditSource, pool: number, now = Date.now()): Promise<boolean> {
   const p = periods(now);
   const credit = source === "taste" ? p.taste : p.month;
   const used = await bump(accountId, credit, 1, 0, now);
   const turns = await bump(accountId, p.day, 1, 0, now);
+  if (source === "grant") return true;
   if (used <= pool && turns <= COACH_AI.dayTurns) return true;
   await releaseTurn(accountId, source, now);
   return false;
@@ -213,16 +215,17 @@ async function emailOf(accountId: string): Promise<string | null> {
 
 /** Everything the app shows about the coach for this account, and whether a turn may go. */
 export async function coachStatus(accountId: string, workouts: number | null, now = Date.now()): Promise<CoachStatus> {
-  const [on, minor, access, pass, usage] = await Promise.all([
+  const [on, minor, access, pass, usage, unlimited] = await Promise.all([
     coachAiOn(),
     isMinor(accountId, now),
     emailOf(accountId).then((e) => accessFor(accountId, e, now)),
     hasCoachAiPass(accountId, now),
     usageOf(accountId, now),
+    hasCoachUnlimited(accountId),
   ]);
   // The free taste needs a finished workout: from the snapshot when the caller has it, else one is assumed so the
   // screen can say how many messages are left (the turn itself always checks the real count).
-  const credits = creditState({ pro: access.pro, pass, workouts: workouts ?? 1, ...usage });
+  const credits = creditState({ pro: access.pro, pass, workouts: workouts ?? 1, ...usage, unlimited });
   return { on, configured: aiConfigured(), minor, pro: access.pro, pass, credits };
 }
 
@@ -397,6 +400,7 @@ export function coachAiDeletes(accountId: string): { sql: string; args: string[]
     { sql: "DELETE FROM coach_ai_messages WHERE account_id = ?", args: [accountId] },
     { sql: "DELETE FROM coach_ai_usage WHERE account_id = ?", args: [accountId] },
     { sql: "DELETE FROM coach_ai_passes WHERE account_id = ?", args: [accountId] },
+    { sql: "DELETE FROM coach_ai_grants WHERE account_id = ?", args: [accountId] },
   ];
 }
 
@@ -1311,6 +1315,7 @@ async function finishTurn(
     pass: status.pass,
     workouts,
     ...(await usageOf(accountId, now)),
+    unlimited: status.credits.unlimited === true,
   });
   // Keep the turn on the account so another phone (or a reinstall) still has the thread.
   await saveCoachChatTurn(

@@ -87,6 +87,9 @@ describe("checking the subscription", () => {
     const b = ok(body());
     expect(b.email).toBe("lifter@example.com");
     expect(b.plan).toMatchObject({ tz: TZ, days: [1, 3, 5], streakWeeks: 2 });
+    expect(ok(body({ firstDay: 0 })).plan.firstDay).toBe(0);
+    expect(ok(body({ firstDay: 1 })).plan.firstDay).toBe(1);
+    expect(ok(body()).plan).not.toHaveProperty("firstDay");
     expect(b.plan).not.toHaveProperty("kinds");
     expect(b.plan).not.toHaveProperty("earnBack");
     // Earn the week back: kept only when it's exactly true.
@@ -372,6 +375,31 @@ describe("scheduling", () => {
       const c = checkBody(body({ season: bad }));
       expect(c.ok && c.body.plan.season).toBeUndefined();
     }
+  });
+
+  it("counts Sunday-week workouts when the stored plan has no firstDay", async () => {
+    const sun = addDays(MON, -1, TZ);
+    const thu = addDays(MON, 3, TZ);
+    const store = memoryStore();
+    const f = fakeMail();
+    await subscribe(
+      ok(
+        body({
+          weekStart: sun,
+          weekDays: 2,
+          streakWeeks: 1,
+          lastWorkoutAt: atTime(addDays(MON, 2, TZ), "18:00", TZ),
+        }),
+      ),
+      store,
+      f.mail,
+      env,
+      MON - 3600_000,
+      { accountId: "acc1", email: "lifter@example.com" },
+    );
+    await runDaily(store, f.mail, env, atTime(thu, "16:05", TZ));
+    expect(store.all.some((s) => s.kind === "streak" && s.status !== "cancelled")).toBe(false);
+    expect(f.sent.some((m) => m.html?.includes("0 of 3 workouts done this week"))).toBe(false);
   });
 
   it("sends nothing while a subscription is unconfirmed", async () => {

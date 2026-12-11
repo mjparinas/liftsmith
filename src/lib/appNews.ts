@@ -51,10 +51,15 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.77.0",
+    version: "0.78.1",
     day: "2026-12-26",
-    headline: "Liftsmith Coach can change more of the plan, and the chat is easier to use",
+    headline: "Today’s flame and level open their pages, and the coach chip is the kettlebell",
     changes: [
+      { id: "weekCountMail", kind: "fixed", icon: "bell", route: "settings" },
+      { id: "todayLevelAwards", kind: "better", icon: "trophy", unlock: "awards", route: "today" },
+      { id: "todayFlameStreak", kind: "better", icon: "flame", route: "today" },
+      { id: "todayCoachIcon", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
+      { id: "forgedCoachChip", kind: "fixed", icon: "trophy", route: "forged" },
       { id: "coachMore", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
       { id: "coachChat", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
       { id: "coachHistory", kind: "better", icon: "sparkle", gate: "adult", route: "today" },

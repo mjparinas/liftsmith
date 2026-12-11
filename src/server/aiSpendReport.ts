@@ -5,6 +5,7 @@ import { COACH_AI, creditState, monthlyPool, monthOfDay } from "@/lib/coachAiRul
 
 import { accessFor } from "./access";
 import { AI_MODEL, aiConfigured, aiDay, aiStatus } from "./ai";
+import { hasCoachUnlimited } from "./coachAiGrants";
 import { hasCoachAiPass } from "./coachAiPass";
 import { query } from "./db";
 
@@ -46,8 +47,9 @@ export interface CoachUserSpend {
   pass: boolean;
   creditsLeft: number;
   pool: number;
-  source: "month" | "taste" | null;
+  source: "month" | "taste" | "grant" | null;
   blocked: string | null;
+  unlimited: boolean;
 }
 
 export interface AiSpendReport {
@@ -188,7 +190,11 @@ async function topCoachAccounts(month: string, day: string, now: number): Promis
   const users: CoachUserSpend[] = [];
   for (const id of ids) {
     const email = emailOf.get(id) ?? null;
-    const [pro, pass] = await Promise.all([accessFor(id, email, now).then((a) => a.pro), hasCoachAiPass(id, now)]);
+    const [pro, pass, unlimited] = await Promise.all([
+      accessFor(id, email, now).then((a) => a.pro),
+      hasCoachAiPass(id, now),
+      hasCoachUnlimited(id),
+    ]);
     const monthUsed = monthUsedOf.get(id) ?? 0;
     const tasteUsed = tasteOf.get(id) ?? 0;
     const d = dayOf.get(id);
@@ -201,6 +207,7 @@ async function topCoachAccounts(month: string, day: string, now: number): Promis
       monthUsed,
       dayTurns: Number(d?.count ?? 0),
       dayMicros: Number(d?.micros ?? 0),
+      unlimited,
     });
     users.push({
       accountId: id,
@@ -217,6 +224,7 @@ async function topCoachAccounts(month: string, day: string, now: number): Promis
       pool: credits.pool || monthlyPool(pro, pass) || COACH_AI.tasteCredits,
       source: credits.source,
       blocked: credits.blocked,
+      unlimited,
     });
   }
   users.sort((a, b) => b.monthSpendUsd - a.monthSpendUsd || b.monthUsed - a.monthUsed || b.tasteUsed - a.tasteUsed);
