@@ -7,6 +7,7 @@
 import { useCallback, useEffect, useState } from "react";
 
 import type { AccountDetail, AccountRow, CoachTotals, Role, UserFilter, UserSort } from "@/server/adminUsers";
+import type { CoachGrantView } from "@/server/coachAiGrants";
 import type { ModerationDetail } from "@/server/socialModeration";
 
 import { Card, fmtInt, Table, Tile } from "./charts";
@@ -45,6 +46,7 @@ function Account({
   openAccount: (id: string) => void;
 }) {
   const [a, setA] = useState<AccountDetail | null | "missing">(null);
+  const [coach, setCoach] = useState<CoachGrantView | null>(null);
   const [m, setM] = useState<ModerationDetail | null>(null);
   const [version, setVersion] = useState(0);
   const [note, setNote] = useState("");
@@ -58,8 +60,9 @@ function Account({
       .then(async (r) => {
         if (!live) return;
         if (!r.ok) return setA("missing");
-        const j = (await r.json()) as { account: AccountDetail; moderation?: ModerationDetail };
+        const j = (await r.json()) as { account: AccountDetail; moderation?: ModerationDetail; coach?: CoachGrantView };
         setA(j.account);
+        setCoach(j.coach ?? null);
         setM(j.moderation ?? null);
       })
       .catch(() => live && setA("missing"));
@@ -113,6 +116,43 @@ function Account({
         {a.sync.firstAt ? ` from ${when(a.sync.firstAt)} to ${when(a.sync.lastAt ?? a.sync.firstAt)}` : ""}, profile and{" "}
         {fmtInt(a.sync.gyms)} {a.sync.gyms === 1 ? "gym" : "gyms"}. What was synced is never shown here.
       </p>
+
+      {coach && (
+        <>
+          <h3 className="mt-4 text-sm font-semibold">Liftsmith Coach tokens</h3>
+          <p className="text-xs text-muted">
+            Unlimited skips this month&apos;s credits and today&apos;s 15-message and $3 limits. Usage is still counted.
+          </p>
+          <div className="mt-2 grid grid-cols-2 gap-3 md:grid-cols-4">
+            <Tile label="Unlimited" value={coach.unlimited ? "Yes" : "No"} sub={coach.grantedBy ? `By ${coach.grantedBy}` : undefined} />
+            <Tile
+              label="Credits left"
+              value={coach.unlimited ? "Unlimited" : fmtInt(coach.creditsLeft)}
+              sub={coach.unlimited ? "Grant is on" : `Pool ${fmtInt(coach.pool)}`}
+            />
+            <Tile
+              label="Used this month"
+              value={fmtInt(coach.monthUsed)}
+              sub={coach.tasteUsed ? `${fmtInt(coach.tasteUsed)} taste` : "Pacific month"}
+            />
+            <Tile label="Today" value={fmtInt(coach.dayTurns)} sub={`$${coach.daySpendUsd.toFixed(4)}`} />
+          </div>
+          {admin && (
+            <button
+              type="button"
+              className="press mt-2 rounded-lg border border-line px-3 py-1.5 text-sm"
+              onClick={() =>
+                void act(
+                  { action: "coachUnlimited", id: a.id, on: !coach.unlimited },
+                  coach.unlimited ? "Unlimited coach tokens removed." : "Unlimited coach tokens are on.",
+                )
+              }
+            >
+              {coach.unlimited ? "Remove unlimited tokens" : "Give unlimited tokens"}
+            </button>
+          )}
+        </>
+      )}
 
       <h3 className="mt-4 text-sm font-semibold">Private notes</h3>
       <p className="text-xs text-muted">Only staff see these. Nothing about the lifter&apos;s health or training.</p>

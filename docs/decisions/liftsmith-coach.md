@@ -32,6 +32,7 @@ Earlier parking as “not now” in [Workouts from other apps](outside-workouts.
 - **1 credit** = one Haiku coach turn (v1 is Haiku-only).
 - Soft warn near **80%** of the monthly pool, and when **2 or fewer** credits or free taste messages remain; hard stop at 0. The chat shows this as a warning above the composer while messages can still be sent.
 - Hard caps on every paid tier: **15 turns / Pacific day** and **$3 / account / Pacific day** server spend (`coach_ai_usage` ledger, not admin `aiDailyCap`). Admin › AI shows coach $ / tokens / credits left per account ([Admin AI helpers](admin-ai.md)).
+- **Unlimited tokens** (2026-12-10): an admin can give one account unlimited Liftsmith Coach credits from Admin › AI (by email) or from that account's page on Admin › Users. The grant lives on the account (`coach_ai_grants`). While it is on, the monthly pool, the free-taste limit and the day's turn and spend caps do not apply. Usage is still recorded. The per-minute rate limit, the adult check and the `liftsmithCoach` flag still apply. The chat and Settings › Liftsmith Coach say "Unlimited credits". Support can see a grant; only an admin can change one. The grant stays through an account reset and is deleted with the account. Each change is in the audit log (`account.coachUnlimited`, `account.coachLimited`).
 - Free taste messages count against the 5, not the monthly pool.
 
 ## Model and safety

@@ -635,6 +635,18 @@ const CASES: { name: string; sql: string; uses: string[]; noScan: string[] }[] =
     noScan: ["assistant_codes"],
   },
   {
+    name: "Liftsmith coach: whether an account has unlimited credits (coachAiGrants.ts hasCoachUnlimited)",
+    sql: "SELECT unlimited FROM coach_ai_grants WHERE account_id = ?",
+    uses: ["sqlite_autoindex_coach_ai_grants_1"],
+    noScan: ["coach_ai_grants"],
+  },
+  {
+    name: "Liftsmith coach: accounts with unlimited credits (coachAiGrants.ts listCoachUnlimited)",
+    sql: "SELECT g.account_id, a.email, g.granted_by, g.updated_at FROM coach_ai_grants g LEFT JOIN accounts a ON a.id = g.account_id WHERE g.unlimited = 1 ORDER BY g.updated_at DESC LIMIT 200",
+    uses: ["coach_ai_grants_on"],
+    noScan: ["coach_ai_grants"],
+  },
+  {
     name: "Liftsmith coach: an account's credits for the day, month and taste (coachAi.ts usageOf)",
     sql: "SELECT period, count, micros, input_tokens, output_tokens, cache_read, cache_write FROM coach_ai_usage WHERE account_id = ? AND period IN (?, ?, ?)",
     uses: ["sqlite_autoindex_coach_ai_usage_1"],
