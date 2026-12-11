@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Liftsmith Coach launcher on phones: Today gets a header chip; other tabs get a left labeled chip — never a FAB over Start.
+// Liftsmith Coach launcher on phones: Today gets a header chip; other tabs get a left icon chip — never a FAB over Start.
 import { act, cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -28,22 +28,30 @@ describe("Liftsmith Coach launcher", () => {
     expect(screen.queryByTestId("coach-ai-bubble")).toBeNull();
   });
 
-  it("shows a labeled chip on other tab screens and reserves scroll clearance", () => {
+  it("shows an icon chip on other tab screens and reserves scroll clearance", () => {
     render(<CoachAiBubble route="stats" />);
     expect(screen.getByTestId("coach-ai-bubble")).toBeTruthy();
-    expect(screen.getByText("Liftsmith Coach")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Open Liftsmith Coach" })).toBeTruthy();
+    expect(screen.queryByText("Liftsmith Coach")).toBeNull();
     expect(document.documentElement.style.getPropertyValue("--coach-chip")).toBe("4.75rem");
   });
 
-  it("offers an AI chip for Today's header", () => {
+  it("offers a kettlebell chip for Today's header without the AI label", () => {
     render(<TodayCoachAiChip />);
     expect(screen.getByTestId("coach-ai-today")).toBeTruthy();
-    expect(screen.getByText("AI")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Open Liftsmith Coach" })).toBeTruthy();
+    expect(screen.queryByText("AI")).toBeNull();
   });
 
   it("never floats a chip over a workout", () => {
     render(<CoachAiBubble route="workout" />);
     expect(screen.queryByTestId("coach-ai-bubble")).toBeNull();
+  });
+
+  it("never floats a chip over Forged", () => {
+    render(<CoachAiBubble route="forged" />);
+    expect(screen.queryByTestId("coach-ai-bubble")).toBeNull();
+    expect(document.documentElement.style.getPropertyValue("--coach-chip")).toBe("");
   });
 
   it("shows Ask only during rest, and opens the chat from it", async () => {

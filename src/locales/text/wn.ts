@@ -4,6 +4,14 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.todayLevelAwards.title": "Today’s level opens Awards",
+  "wn.c.todayLevelAwards.body": "Tap the level on Today to open Awards.",
+  "wn.c.todayFlameStreak.title": "Today’s flame opens the week streak",
+  "wn.c.todayFlameStreak.body": "Tap the flame on Today to open the week streak on Progress.",
+  "wn.c.todayCoachIcon.title": "Coach on Today is the kettlebell",
+  "wn.c.todayCoachIcon.body": "The kettlebell on Today opens Liftsmith Coach. The chip on other screens is the kettlebell too.",
+  "wn.c.forgedCoachChip.title": "Forged keeps Next page clear",
+  "wn.c.forgedCoachChip.body": "Liftsmith Coach’s chip stays off the Forged year story, so Next page is free to tap.",
   "wn.c.assistantMore.title": "An AI assistant can read more of your training",
   "wn.c.assistantMore.body":
     "A connected assistant can read custom exercises, gyms, progress and fuller workout detail. Body, recovery and injuries share more when you allow them, and food totals from a food app stay off until you turn them on.",
@@ -560,6 +568,15 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.todayLevelAwards.title": "El nivel de Hoy abre Logros",
+  "wn.c.todayLevelAwards.body": "Toca el nivel en Hoy para abrir Logros.",
+  "wn.c.todayFlameStreak.title": "La llama de Hoy abre la racha semanal",
+  "wn.c.todayFlameStreak.body": "Toca la llama en Hoy para abrir la racha semanal en Progreso.",
+  "wn.c.todayCoachIcon.title": "El coach en Hoy es la pesa rusa",
+  "wn.c.todayCoachIcon.body": "La pesa rusa en Hoy abre Liftsmith Coach. El chip de las demás pantallas también es la pesa rusa.",
+  "wn.c.forgedCoachChip.title": "Forged deja libre Siguiente página",
+  "wn.c.forgedCoachChip.body":
+    "El chip de Liftsmith Coach no aparece en la historia del año Forged, así que Siguiente página queda libre para tocarla.",
   "wn.c.assistantMore.title": "Un asistente de IA puede leer más de tu entrenamiento",
   "wn.c.assistantMore.body":
     "Un asistente conectado puede leer ejercicios propios, gimnasios, progreso y más detalle de cada entrenamiento. Cuerpo, recuperación y lesiones comparten más si lo permites, y los totales de comida de una app siguen apagados hasta que los actives.",
@@ -1128,6 +1145,15 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.todayLevelAwards.title": "Le niveau d’Aujourd’hui ouvre les trophées",
+  "wn.c.todayLevelAwards.body": "Touchez le niveau sur Aujourd’hui pour ouvrir les trophées.",
+  "wn.c.todayFlameStreak.title": "La flamme d’Aujourd’hui ouvre la série de semaines",
+  "wn.c.todayFlameStreak.body": "Touchez la flamme sur Aujourd’hui pour ouvrir la série de semaines dans Progrès.",
+  "wn.c.todayCoachIcon.title": "Le coach sur Aujourd’hui est la kettlebell",
+  "wn.c.todayCoachIcon.body": "La kettlebell sur Aujourd’hui ouvre Liftsmith Coach. La puce des autres écrans est aussi la kettlebell.",
+  "wn.c.forgedCoachChip.title": "Forged laisse la page suivante libre",
+  "wn.c.forgedCoachChip.body":
+    "La puce Liftsmith Coach reste hors de l’histoire de l’année Forged, pour que Page suivante reste facile à toucher.",
   "wn.c.assistantMore.title": "Un assistant IA peut lire davantage de votre entraînement",
   "wn.c.assistantMore.body":
     "Un assistant connecté peut lire vos exercices perso, vos salles, vos progrès et plus de détail sur chaque séance. Corps, récupération et blessures en disent plus si vous l’autorisez, et les totaux alimentaires d’une app restent coupés jusqu’à ce que vous les activiez.",
@@ -1700,6 +1726,16 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.todayLevelAwards.title": "Das Level auf Heute öffnet Erfolge",
+  "wn.c.todayLevelAwards.body": "Tippe auf das Level auf Heute, um Erfolge zu öffnen.",
+  "wn.c.todayFlameStreak.title": "Die Flamme auf Heute öffnet die Wochenserie",
+  "wn.c.todayFlameStreak.body": "Tippe auf die Flamme auf Heute, um die Wochenserie unter Fortschritt zu öffnen.",
+  "wn.c.todayCoachIcon.title": "Der Coach auf Heute ist die Kettlebell",
+  "wn.c.todayCoachIcon.body":
+    "Die Kettlebell auf Heute öffnet Liftsmith Coach. Der Chip auf anderen Bildschirmen ist ebenfalls die Kettlebell.",
+  "wn.c.forgedCoachChip.title": "Forged lässt Nächste Seite frei",
+  "wn.c.forgedCoachChip.body":
+    "Der Chip von Liftsmith Coach bleibt bei der Jahresgeschichte Forged weg, damit Nächste Seite frei antippbar ist.",
   "wn.c.assistantMore.title": "Ein KI-Assistent kann mehr von deinem Training lesen",
   "wn.c.assistantMore.body":
     "Ein verbundener Assistent kann eigene Übungen, Studios, Fortschritt und mehr Details zu jedem Workout lesen. Körper, Erholung und Verletzungen teilen mehr, wenn du es erlaubst, und Ernährungswerte aus einer App bleiben aus, bis du sie einschaltest.",
@@ -2266,6 +2302,15 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.todayLevelAwards.title": "Il livello di Oggi apre i premi",
+  "wn.c.todayLevelAwards.body": "Tocca il livello su Oggi per aprire i premi.",
+  "wn.c.todayFlameStreak.title": "La fiamma di Oggi apre la serie di settimane",
+  "wn.c.todayFlameStreak.body": "Tocca la fiamma su Oggi per aprire la serie di settimane in Progressi.",
+  "wn.c.todayCoachIcon.title": "Il coach su Oggi è il kettlebell",
+  "wn.c.todayCoachIcon.body": "Il kettlebell su Oggi apre Liftsmith Coach. Il chip delle altre schermate è anch’esso il kettlebell.",
+  "wn.c.forgedCoachChip.title": "Forged lascia libera Pagina successiva",
+  "wn.c.forgedCoachChip.body":
+    "Il chip di Liftsmith Coach resta fuori dalla storia dell’anno Forged, così Pagina successiva si tocca senza ostacoli.",
   "wn.c.assistantMore.title": "Un assistente IA può leggere di più del tuo allenamento",
   "wn.c.assistantMore.body":
     "Un assistente collegato può leggere esercizi personali, palestre, progressi e più dettagli di ogni allenamento. Corpo, recupero e infortuni condividono di più se lo permetti, e i totali alimentari di un’app restano spenti finché non li attivi.",
@@ -2832,6 +2877,14 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.todayLevelAwards.title": "今日のレベルから実績を開けます",
+  "wn.c.todayLevelAwards.body": "今日のレベルをタップすると実績が開きます。",
+  "wn.c.todayFlameStreak.title": "今日の炎から連続週数を開けます",
+  "wn.c.todayFlameStreak.body": "今日の炎をタップすると、進捗の連続週数が開きます。",
+  "wn.c.todayCoachIcon.title": "今日のコーチはケトルベルだけです",
+  "wn.c.todayCoachIcon.body": "今日のケトルベルをタップするとLiftsmith Coachが開きます。ほかの画面のチップもケトルベルです。",
+  "wn.c.forgedCoachChip.title": "Forgedでは次のページを押しやすく",
+  "wn.c.forgedCoachChip.body": "年のストーリーForgedではLiftsmith Coachのチップを出さないので、次のページをそのまま押せます。",
   "wn.c.assistantMore.title": "AIアシスタントがトレーニングをもっと読めます",
   "wn.c.assistantMore.body":
     "接続したアシスタントは、自分で作った種目、ジム、進捗、ワークアウトの詳しい内容を読めます。体組成、回復、ケガは許可したときにより多く共有され、食事アプリの合計はオンにするまで共有されません。",
@@ -3373,6 +3426,15 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.todayLevelAwards.title": "O nível de Hoje abre Prêmios",
+  "wn.c.todayLevelAwards.body": "Toque no nível em Hoje para abrir Prêmios.",
+  "wn.c.todayFlameStreak.title": "A chama de Hoje abre a sequência de semanas",
+  "wn.c.todayFlameStreak.body": "Toque na chama em Hoje para abrir a sequência de semanas em Progresso.",
+  "wn.c.todayCoachIcon.title": "O coach em Hoje é o kettlebell",
+  "wn.c.todayCoachIcon.body": "O kettlebell em Hoje abre o Liftsmith Coach. O chip das outras telas também é o kettlebell.",
+  "wn.c.forgedCoachChip.title": "Forged deixa Próxima página livre",
+  "wn.c.forgedCoachChip.body":
+    "O chip do Liftsmith Coach fica fora da história do ano Forged, para que Próxima página continue fácil de tocar.",
   "wn.c.assistantMore.title": "Um assistente de IA pode ler mais do seu treino",
   "wn.c.assistantMore.body":
     "Um assistente conectado pode ler exercícios próprios, academias, progresso e mais detalhes de cada treino. Corpo, recuperação e lesões compartilham mais se você permitir, e os totais de um app de alimentação ficam desligados até você ativar.",
@@ -3931,6 +3993,14 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.todayLevelAwards.title": "오늘의 레벨이 업적을 열어요",
+  "wn.c.todayLevelAwards.body": "오늘의 레벨을 누르면 업적이 열려요.",
+  "wn.c.todayFlameStreak.title": "오늘의 불꽃이 주간 연속 기록을 열어요",
+  "wn.c.todayFlameStreak.body": "오늘의 불꽃을 누르면 진행의 주간 연속 기록이 열려요.",
+  "wn.c.todayCoachIcon.title": "오늘의 코치는 케틀벨만 보여요",
+  "wn.c.todayCoachIcon.body": "오늘의 케틀벨을 누르면 Liftsmith Coach가 열려요. 다른 화면의 칩도 케틀벨이에요.",
+  "wn.c.forgedCoachChip.title": "Forged에서 다음 페이지를 가리지 않아요",
+  "wn.c.forgedCoachChip.body": "연말 이야기 Forged에서는 Liftsmith Coach 칩이 나오지 않아 다음 페이지를 바로 누를 수 있어요.",
   "wn.c.assistantMore.title": "AI 어시스턴트가 운동 기록을 더 읽을 수 있어요",
   "wn.c.assistantMore.body":
     "연결한 어시스턴트는 직접 만든 운동, 헬스장, 진행 상황, 운동의 자세한 내용을 읽을 수 있어요. 체성분, 회복, 부상은 허용하면 더 많이 공유되고, 식사 앱의 합계는 켜기 전까지 공유되지 않아요.",
@@ -4459,6 +4529,15 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.todayLevelAwards.title": "Poziom na Dziś otwiera Nagrody",
+  "wn.c.todayLevelAwards.body": "Stuknij poziom na Dziś, aby otworzyć Nagrody.",
+  "wn.c.todayFlameStreak.title": "Płomień na Dziś otwiera passę tygodni",
+  "wn.c.todayFlameStreak.body": "Stuknij płomień na Dziś, aby otworzyć passę tygodni w Postępach.",
+  "wn.c.todayCoachIcon.title": "Coach na Dziś to kettlebell",
+  "wn.c.todayCoachIcon.body": "Kettlebell na Dziś otwiera Liftsmith Coach. Chip na innych ekranach to też kettlebell.",
+  "wn.c.forgedCoachChip.title": "Forged zostawia Następną stronę wolną",
+  "wn.c.forgedCoachChip.body":
+    "Chip Liftsmith Coach nie pojawia się w historii roku Forged, więc Następna strona zostaje wolna do stuknięcia.",
   "wn.c.assistantMore.title": "Asystent AI może czytać więcej twojego treningu",
   "wn.c.assistantMore.body":
     "Połączony asystent może czytać własne ćwiczenia, siłownie, postępy i więcej szczegółów każdego treningu. Ciało, regeneracja i kontuzje dzielą się szerzej, gdy na to pozwolisz, a sumy z aplikacji do jedzenia zostają wyłączone, dopóki ich nie włączysz.",
@@ -5016,6 +5095,14 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.todayLevelAwards.title": "Bugün’deki seviye Ödülleri açar",
+  "wn.c.todayLevelAwards.body": "Bugün’deki seviyeye dokunarak Ödülleri aç.",
+  "wn.c.todayFlameStreak.title": "Bugün’deki alev haftalık seriyi açar",
+  "wn.c.todayFlameStreak.body": "Bugün’deki aleve dokunarak İlerleme’deki haftalık seriyi aç.",
+  "wn.c.todayCoachIcon.title": "Bugün’deki koç kettlebell’dir",
+  "wn.c.todayCoachIcon.body": "Bugün’deki kettlebell Liftsmith Coach’u açar. Diğer ekranlardaki çip de kettlebell’dir.",
+  "wn.c.forgedCoachChip.title": "Forged, Sonraki sayfayı açık bırakır",
+  "wn.c.forgedCoachChip.body": "Liftsmith Coach çipi Forged yıl hikâyesinde görünmez, böylece Sonraki sayfa rahatça dokunulabilir.",
   "wn.c.assistantMore.title": "Bir yapay zekâ asistanı antrenmanının daha fazlasını okuyabilir",
   "wn.c.assistantMore.body":
     "Bağlı bir asistan kendi egzersizlerini, salonlarını, ilerlemeni ve her antrenmanın daha fazla ayrıntısını okuyabilir. Vücut, toparlanma ve sakatlıklar izin verirsen daha fazlasını paylaşır; bir yemek uygulamasının toplamları sen açana kadar kapalı kalır.",

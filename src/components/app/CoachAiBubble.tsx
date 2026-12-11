@@ -1,9 +1,10 @@
 "use client";
 
-// Liftsmith coach on phones and tablets (docs/decisions/liftsmith-coach.md): a labeled chip above the tab bar on
+// Liftsmith coach on phones and tablets (docs/decisions/liftsmith-coach.md): a kettlebell icon above the tab bar on
 // every screen but Today (Today puts it in the header so it never fights Start workout), opening the chat in a sheet.
 // On the desktop layout the chat lives in the chat dock instead (ChatDock.tsx). Never a floating chip over a workout,
 // setup or the paywall: those screens have no tab bar. During a workout the rest-only Ask opens the same sheet.
+// The chip stays off Forged so it never covers Next page.
 import { useEffect, useState } from "react";
 
 import { useAccount } from "@/lib/auth";
@@ -55,7 +56,7 @@ function PendingMark({ on }: { on: boolean }) {
   return <CountDot n={1} className="absolute -right-1 -top-1" />;
 }
 
-/** Today's header control: labeled so it reads as AI coach, not a mute kettlebell, and clear of Start workout. */
+/** Today's header control: the kettlebell only, clear of Start workout. The name stays in the accessible label. */
 export function TodayCoachAiChip() {
   const on = useCoachOn();
   const pending = usePendingConfirm();
@@ -66,12 +67,11 @@ export function TodayCoachAiChip() {
       onClick={openIt}
       aria-label={pending ? t("lsc.openWaiting") : t("lsc.open")}
       // Desktop opens Liftsmith coach from the chat dock only (one control, one destination).
-      className="press relative flex min-h-12 min-w-12 items-center gap-1.5 rounded-full border border-line bg-surface pl-1.5 pr-2.5 desk:hidden"
+      className="press relative grid size-12 place-items-center rounded-full border border-line bg-surface desk:hidden"
       data-testid="coach-ai-today"
     >
       <PendingMark on={pending} />
       <Mascot mood="curious" size={26} className="mb-0.5 shrink-0" />
-      <span className="text-xs font-semibold tracking-wide text-ink">{t("lsc.ai")}</span>
     </button>
   );
 }
@@ -91,14 +91,15 @@ export function CoachAiBubble({ route }: { route: Route }) {
     return () => window.removeEventListener(OPEN_COACH, onOpen);
   }, []);
   // Non-Today chip floats above the tab bar: reserve space in .clear-nav so lists don't end under it.
-  const showChip = on && route !== "today" && route !== "workout" && !open;
+  // Forged is a full-height flipbook whose Next page sits where the chip would land.
+  const showChip = on && route !== "today" && route !== "workout" && route !== "forged" && !open;
   useEffect(() => {
     const root = document.documentElement;
     if (!showChip) {
       root.style.removeProperty("--coach-chip");
       return;
     }
-    // Tall enough for largest text + labeled chip so lists clear it in portrait and landscape.
+    // Tall enough for the icon chip so lists clear it in portrait and landscape.
     root.style.setProperty("--coach-chip", "4.75rem");
     return () => {
       root.style.removeProperty("--coach-chip");
@@ -112,9 +113,10 @@ export function CoachAiBubble({ route }: { route: Route }) {
       </div>
     </Sheet>
   );
-  // Today owns Start in the thumb zone: its header chip is the one launcher there. Elsewhere, a left labeled chip
+  // Today owns Start in the thumb zone: its header chip is the one launcher there. Elsewhere, a left icon chip
   // stays reachable without sitting on the primary action. Workout uses the rest-only Ask, never a floating chip.
-  if (!on || route === "today" || route === "workout") return sheet;
+  // Forged keeps Next page clear of the chip.
+  if (!on || route === "today" || route === "workout" || route === "forged") return sheet;
   return (
     <>
       {showChip && (
@@ -122,7 +124,7 @@ export function CoachAiBubble({ route }: { route: Route }) {
           type="button"
           onClick={openIt}
           aria-label={pending ? t("lsc.openWaiting") : t("lsc.open")}
-          className="press fixed z-30 flex min-h-12 max-w-[min(calc(100%-2rem-env(safe-area-inset-left,0px)-env(safe-area-inset-right,0px)),14rem)] items-center gap-2 rounded-full border border-line bg-surface pl-2.5 pr-3.5 shadow-[var(--shadow)]"
+          className="press fixed z-30 grid size-12 place-items-center rounded-full border border-line bg-surface shadow-[var(--shadow)]"
           style={{
             // Thumb-left on phones/tablets, clear of Start; landscape cutouts on both edges shrink the max width.
             left: "max(1rem, env(safe-area-inset-left, 0px))",
@@ -132,7 +134,6 @@ export function CoachAiBubble({ route }: { route: Route }) {
         >
           <PendingMark on={pending} />
           <Mascot mood="curious" size={28} className="mb-0.5 shrink-0" />
-          <span className="truncate text-sm font-semibold leading-none">{t("lsc.name")}</span>
         </button>
       )}
       {sheet}
