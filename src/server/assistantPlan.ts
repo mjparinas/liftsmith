@@ -4,6 +4,8 @@
 // we keep the newest one. Lines that touch something the link may not read are marked by the app and cut here when
 // read: the day's call's reason (it names sleep, HRV and the check-in) without "recovery", and the reasons of
 // exercises kept lighter for an injury, or a physio's rehab day, without "injuries". The app never sends pregnancy reasons.
+import { redactPlanForShare } from "@/lib/coachShareData";
+
 import { cleanTz, hasLink, type Scope } from "./assistantAuth";
 import { dayIn } from "./assistantData";
 import { query, run } from "./db";
@@ -112,21 +114,12 @@ export async function savePlan(accountId: string, raw: unknown, now = Date.now()
   return "saved";
 }
 
-/** Cuts what these scopes may not read. */
+/** Cuts what these scopes may not read (shared with Liftsmith coach via coachShareData.redactPlanForShare). */
 export function planFor(plan: PlanOut, scopes: readonly Scope[]): PlanOut {
-  const injuries = scopes.includes("injuries");
-  const out: PlanOut = { ...plan, items: plan.items.map((i) => ({ ...i })) };
-  if (!scopes.includes("recovery")) delete out.callWhy;
-  if (!injuries) {
-    // The shared note is one of the items' reasons, so it goes with theirs.
-    if (plan.source === "rehab" || plan.items.some((i) => i.injury)) delete out.sharedNote;
-    if (out.source === "rehab") out.source = "routine";
-    for (const i of out.items) {
-      if (i.injury || plan.source === "rehab") delete i.why;
-      delete i.injury;
-    }
-  }
-  return out;
+  return redactPlanForShare(plan as unknown as Record<string, unknown>, {
+    recovery: scopes.includes("recovery"),
+    injuries: scopes.includes("injuries"),
+  }) as unknown as PlanOut;
 }
 
 export type PlanAnswer = { plan: PlanOut; updated: number } | { none: "notSent" | "noPlan" };

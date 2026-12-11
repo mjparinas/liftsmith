@@ -788,12 +788,12 @@ export const pl: FeaturesText = {
     },
     "ai-assistant": {
       name: "Połącz asystenta AI",
-      body: "Połącz Claude'a lub innego asystenta AI ze swoim kontem i pytaj go o trening: jak w tym miesiącu szło ci wyciskanie na ławce, dzisiejszy trening i dlaczego taki, którym mięśniom brakuje serii w tym tygodniu. Może tylko czytać, niczego nie zmienia i dostaje te same liczby co aplikacja. Sam wybierasz, czy widzi też tkankę tłuszczową, regenerację lub kontuzje, i odłączasz go kiedy chcesz w Ustawienia › Połączone aplikacje.",
+      body: "Połącz Claude'a lub innego asystenta AI ze swoim kontem i pytaj go o trening: jak w tym miesiącu szło ci wyciskanie na ławce, dzisiejszy trening i dlaczego taki, którym mięśniom brakuje serii w tym tygodniu, twoje własne ćwiczenia, siłownie i postępy. Może tylko czytać, niczego nie zmienia i dostaje te same liczby co aplikacja. Sam wybierasz, czy widzi też tkankę tłuszczową i pomiary, regenerację, kontuzje albo dzienne sumy z aplikacji do jedzenia, i odłączasz go kiedy chcesz w Ustawienia › Połączone aplikacje.",
       note: "Dodajesz Liftsmith w swoim asystencie i zezwalasz na to na stronie Liftsmith. Wymaga konta; nie dla osób poniżej 18 lat.",
     },
     "liftsmith-coach": {
       name: "Coach Liftsmith",
-      body: "Coach AI w aplikacji, który zna twój trening. Zapytaj, dlaczego dzisiejszy trening wygląda tak, a nie inaczej, co zrobić z bolącym kolanem albo jak zmieścić krótką sesję, a on może zaplanować tydzień, zapisać kontuzję, zapisać zestaw, zacząć trening lub zmienić decyzję na dziś. Każda zmiana pokazuje najpierw kartę do zatwierdzenia, chyba że wybierzesz stosowanie zmian od razu.",
+      body: "Coach AI w aplikacji, który zna twój trening. Zapytaj, dlaczego dzisiejszy trening wygląda tak, a nie inaczej, jak ćwiczenie poszło w zeszłym miesiącu, co zrobić z bolącym kolanem albo jak zmieścić krótką sesję. Może sprawdzić serie ćwiczenia, zaplanować tydzień, zapisać kontuzję, zapisać zestaw, zapisać wagę, zaktualizować swoje dane, zacząć trening, zmienić decyzję na dziś albo w trakcie treningu zamienić ćwiczenie i zmieścić resztę w minutach, które masz. Może też zmienić siłownię, zająć się kontuzją, edytować rutynę, zapisać rutynę z biblioteki i między seriami ocenić, jak było ćwiczenie. Między seriami Zapytaj Coacha Liftsmith otwiera czat. Każda zmiana pokazuje najpierw kartę do zatwierdzenia, chyba że wybierzesz stosowanie zmian od razu.",
       proPart: "Bez Pro dostajesz 5 wiadomości po pierwszym treningu; Pro daje 20 kredytów miesięcznie, a Coach AI Pass dodaje 150.",
       note: "Wymaga konta i połączenia; nie dla osób poniżej 18 lat. Trzyma się treningu, zdrowia, porad żywieniowych i ćwiczeń, i nigdy nie zajmuje się płatnościami, wiadomościami ani twoim cyklem.",
     },

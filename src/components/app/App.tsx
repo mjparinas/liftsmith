@@ -357,11 +357,12 @@ export function App() {
       else if (!isRoute(location.hash, to)) go(to);
     };
     const fromLink = linkAction(location.search);
-    if (fromLink) {
+    const fromHash = location.hash === "#/coach" || location.hash.startsWith("#/coach?");
+    if (fromLink || fromHash) {
       // Keep Next.js's own history state, or its router puts the old URL back.
-      history.replaceState(history.state, "", location.pathname + location.hash);
+      history.replaceState(history.state, "", location.pathname + (fromHash ? "#/today" : location.hash));
       sessionStorage.setItem("ls.resumed", "1");
-      run(fromLink);
+      run(fromLink ?? "coach");
     }
     return onSessionAction((a, at, data) => {
       // The watches' weight, reps and "How did it feel?" (workout/watchAdjust.ts); everything else is a shortcut.
@@ -638,7 +639,9 @@ export function App() {
       {sidebar && <ChatDock hidden={route === "trainer" && (arg === "messages" || !!arg?.startsWith("m."))} />}
       {/* Liftsmith coach on phones and tablets: a labeled chip / Today header entry that opens the chat (CoachAiBubble.tsx); not on
           the stretch player or Coaching's own chat. On desktop it is a window in the dock above. */}
-      {!sidebar && showNav && route !== "stretch" && !(route === "trainer" && !!arg?.startsWith("m.")) && <CoachAiBubble route={route} />}
+      {((!sidebar && showNav && route !== "stretch" && !(route === "trainer" && !!arg?.startsWith("m."))) || route === "workout") && (
+        <CoachAiBubble route={route} />
+      )}
       {/* The desktop web app's keyboard: search, the shortcuts list and G then a letter (DeskKeys.tsx). */}
       <DeskKeys />
       <Toaster />

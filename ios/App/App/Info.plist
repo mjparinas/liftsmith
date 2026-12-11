@@ -80,9 +80,9 @@
 	<key>NSCameraUsageDescription</key>
 	<string>Liftsmith uses the camera to take progress photos, to scan a friend’s Liftsmith code and, if you turn it on, to count your reps. Photos stay on this phone and are never uploaded; rep counting analyses video on this iPhone and never records or sends it.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Liftsmith uses the microphone when you hold to send a voice message in coach chat, and when you turn on voice set logging in Labs to say a set like "100 for 8". Voice messages are sent only to that coach or client; Labs speech is recognized on this iPhone and never recorded or sent.</string>
+	<string>Liftsmith uses the microphone when you hold to send a voice message in coach chat, when you ask Liftsmith Coach by voice, and when you turn on voice set logging in Labs to say a set like "100 for 8". Voice messages are sent only to that coach or client. Voice ask and Labs speech are recognized on this iPhone; the audio stays on the phone and is never recorded or sent.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Liftsmith turns what you say into a logged set, on this iPhone. Your voice is never recorded or sent.</string>
+	<string>Liftsmith turns what you say into a logged set or a question for Liftsmith Coach, on this iPhone. Your voice is never recorded or sent.</string>
 	<key>NSAppleMusicUsageDescription</key>
 	<string>Liftsmith shows the song playing in Apple Music and lets you play, pause and skip it from Today and during a workout. Nothing about your music leaves this iPhone.</string>
 	<key>NSMotionUsageDescription</key>
@@ -166,6 +166,16 @@
 			<string>Add 30 seconds to the rest timer</string>
 			<key>UIApplicationShortcutItemIconType</key>
 			<string>UIApplicationShortcutIconTypeAlarm</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>com.getliftsmith.app.coach</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Liftsmith Coach</string>
+			<key>UIApplicationShortcutItemSubtitle</key>
+			<string>Open the coach chat</string>
+			<key>UIApplicationShortcutItemIconType</key>
+			<string>UIApplicationShortcutIconTypeMessage</string>
 		</dict>
 	</array>
 </dict>

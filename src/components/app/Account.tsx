@@ -321,8 +321,6 @@ function SignedIn() {
   // Redraws "last synced" every 30 s while on screen (useNow stops while the app is hidden).
   useNow(30_000);
   const [, tick] = useState(0);
-  const [confirm, setConfirm] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   // Signing out wipes this device (signOutDevice.ts): it saves what's waiting first, and asks when photos would go
   // (they never leave the device) or when something couldn't be saved.
   const [leaving, setLeaving] = useState<"idle" | "saving" | { waiting: number; photos: number }>("idle");
@@ -400,8 +398,20 @@ function SignedIn() {
           </Button>
         </div>
       )}
+    </div>
+  );
+}
+
+/** Delete my account: last on Settings › Account so it stays clear of day-to-day sync and sign-out. */
+function DeleteAccount() {
+  const account = useAccount((s) => s.account)!;
+  const busy = useAccount((s) => s.busy);
+  const [confirm, setConfirm] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  return (
+    <div className="space-y-2">
       {confirm ? (
-        <div className="space-y-2">
+        <>
           <p className="text-sm text-muted">{t("account.delete.warn")}</p>
           {/* A web subscription (Stripe) ends with the account; a store one doesn't, it's the store's (stripe.ts forgetStripe). */}
           {account.sub?.store === "web" && <p className="text-sm text-warn">{t("account.delete.webSub")}</p>}
@@ -421,7 +431,7 @@ function SignedIn() {
           <Button kind="quiet" className="w-full" onClick={() => setConfirm(false)}>
             {t("settings.cancel")}
           </Button>
-        </div>
+        </>
       ) : (
         <Button kind="quiet" className="w-full text-bad" onClick={() => setConfirm(true)}>
           {t("account.delete")}
@@ -531,6 +541,11 @@ export function Account() {
       <Section title={t("account.what")} icon="info">
         <p className="text-sm text-muted">{t("account.what.body")}</p>
       </Section>
+      {account && (
+        <div className="mt-6">
+          <DeleteAccount />
+        </div>
+      )}
     </div>
   );
 }

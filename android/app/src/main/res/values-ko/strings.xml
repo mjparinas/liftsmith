@@ -6,6 +6,8 @@
     <string name="shortcut_log_long">현재 세트를 계획대로 기록</string>
     <string name="shortcut_rest_short">휴식 +30초</string>
     <string name="shortcut_rest_long">휴식 타이머에 30초 추가</string>
+    <string name="shortcut_coach_short">Liftsmith Coach</string>
+    <string name="shortcut_coach_long">Liftsmith Coach 열기</string>
     <string name="widget_description">오늘의 운동과 그 이유, 주간 목표와 코치 노트, 시작 버튼까지</string>
     <string name="channel_live">운동 중</string>
     <string name="channel_live_desc">운동하는 동안 휴식 타이머, 다음 세트, 심박수 표시</string>

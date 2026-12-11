@@ -117,7 +117,8 @@ const streakTitle = (weeks: number, freezes: number) =>
 function FlamePill({ weeks, freezes, lit }: { weeks: number; freezes: number; lit: boolean }) {
   return (
     <span
-      className={`num inline-flex h-9 items-center gap-1 rounded-full border px-2.5 text-sm font-bold ${lit ? "border-ember/40 bg-ember/12 text-ember" : "border-line bg-surface text-faint"}`}
+      // h-12 matches Lv / AI / Settings on the utility row (one control band).
+      className={`num inline-flex h-12 items-center gap-1 rounded-full border px-2.5 text-sm font-bold ${lit ? "border-ember/40 bg-ember/12 text-ember" : "border-line bg-surface text-faint"}`}
       title={streakTitle(weeks, freezes)}
     >
       <Icon name="flame" size={16} filled={lit} strokeWidth={1.6} className={lit ? "drop-shadow-[0_0_6px_rgb(255_138_61/0.7)]" : ""} />

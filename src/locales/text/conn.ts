@@ -168,13 +168,17 @@ export const en = {
   "conn.ai.part.body": "body composition",
   "conn.ai.part.recovery": "recovery",
   "conn.ai.part.injuries": "injuries",
+  "conn.ai.part.food": "food totals",
   "conn.ai.scope.body": "Body composition",
-  "conn.ai.scope.body.hint": "Body fat and tape measurements.",
+  "conn.ai.scope.body.hint": "Body fat, tape measurements and fitness tests.",
   "conn.ai.scope.recovery": "Recovery and readiness",
   "conn.ai.scope.recovery.hint":
-    "Sleep, heart rate variability, resting heart rate, steps and how you said you felt, plus the reason for today's call.",
+    "Sleep, heart rate variability, resting heart rate, steps, how you said you felt, workout heart rate, workouts from other apps, fitness age, and the reason for today's call.",
   "conn.ai.scope.injuries": "Injuries",
-  "conn.ai.scope.injuries.hint": "Injuries you've logged, and which exercises they changed and why.",
+  "conn.ai.scope.injuries.hint": "Injuries you've logged, what they changed, graded returns and pain ratings.",
+  "conn.ai.scope.food": "Food totals",
+  "conn.ai.scope.food.hint":
+    "Daily calories, protein, carbs and fat from a food app through Health Connect or Apple Health, plus your targets.",
   "conn.ai.consent.title": "Connect {name} to Liftsmith?",
   "conn.ai.consent.signIn": "Sign in to your Liftsmith account to choose what this assistant can read.",
   "conn.ai.consent.lead":
@@ -183,10 +187,10 @@ export const en = {
   "conn.ai.consent.update": "{name} is already connected. What you pick here replaces what it reads now.",
   "conn.ai.consent.always": "It will read",
   "conn.ai.consent.alwaysList":
-    "Your workouts, sets and notes, personal bests and estimated maxes, weekly sets per muscle, your training block, coach's notes, today's plan and your body weight.",
+    "Your workouts, sets and notes, custom exercises, gyms and equipment, personal bests and estimated maxes, weekly sets per muscle, your training block, coach's notes, today's plan, stretches and your body weight.",
   "conn.ai.consent.optional": "Only if you turn them on",
   "conn.ai.consent.never":
-    "It never gets your progress photos, food, cycle or pregnancy details, messages, friends, coaching chats, email address or payment details.",
+    "It never gets your progress photos, cycle or pregnancy details, messages, friends, coaching chats, email address or payment details. Food stays off unless you turn it on.",
   "conn.ai.consent.privacy":
     "What it reads goes to the assistant's maker under their own privacy policy. Disconnect it any time in Settings › Connected apps.",
   "conn.ai.consent.allow": "Allow",
@@ -376,13 +380,17 @@ export const es: Partial<Record<Key, Message>> = {
   "conn.ai.part.body": "composición corporal",
   "conn.ai.part.recovery": "recuperación",
   "conn.ai.part.injuries": "lesiones",
+  "conn.ai.part.food": "totales de comida",
   "conn.ai.scope.body": "Composición corporal",
-  "conn.ai.scope.body.hint": "Grasa corporal y medidas con cinta.",
+  "conn.ai.scope.body.hint": "Grasa corporal, medidas con cinta y pruebas de forma física.",
   "conn.ai.scope.recovery": "Recuperación y disposición",
   "conn.ai.scope.recovery.hint":
-    "Sueño, variabilidad de la frecuencia cardiaca, frecuencia cardiaca en reposo, pasos y cómo dijiste que te sentías, además del motivo de la recomendación de hoy.",
+    "Sueño, variabilidad de la frecuencia cardiaca, frecuencia cardiaca en reposo, pasos, cómo dijiste que te sentías, frecuencia cardiaca del entrenamiento, entrenamientos de otras apps, edad física y el motivo de la recomendación de hoy.",
   "conn.ai.scope.injuries": "Lesiones",
-  "conn.ai.scope.injuries.hint": "Las lesiones que has registrado, y qué ejercicios cambiaron y por qué.",
+  "conn.ai.scope.injuries.hint": "Las lesiones que has registrado, lo que cambiaron, las vueltas graduales y las valoraciones de dolor.",
+  "conn.ai.scope.food": "Totales de comida",
+  "conn.ai.scope.food.hint":
+    "Calorías, proteína, carbohidratos y grasa de cada día, de una app de comida a través de Health Connect o Apple Health, más tus objetivos.",
   "conn.ai.consent.title": "¿Conectar {name} a Liftsmith?",
   "conn.ai.consent.signIn": "Inicia sesión en tu cuenta de Liftsmith para elegir qué puede leer este asistente.",
   "conn.ai.consent.lead":
@@ -391,10 +399,10 @@ export const es: Partial<Record<Key, Message>> = {
   "conn.ai.consent.update": "{name} ya está conectado. Lo que elijas aquí sustituye a lo que lee ahora.",
   "conn.ai.consent.always": "Leerá",
   "conn.ai.consent.alwaysList":
-    "Tus entrenamientos, series y notas, récords personales y máximos estimados, series semanales por músculo, tu bloque de entrenamiento, las notas del coach, el plan de hoy y tu peso corporal.",
+    "Tus entrenamientos, series y notas, ejercicios propios, gimnasios y equipo, récords personales y máximos estimados, series semanales por músculo, tu bloque de entrenamiento, las notas del coach, el plan de hoy, los estiramientos y tu peso corporal.",
   "conn.ai.consent.optional": "Solo si los activas",
   "conn.ai.consent.never":
-    "Nunca recibe tus fotos de progreso, comida, datos del ciclo o del embarazo, mensajes, amigos, chats de coaching, correo electrónico ni datos de pago.",
+    "Nunca recibe tus fotos de progreso, datos del ciclo o del embarazo, mensajes, amigos, chats de coaching, correo electrónico ni datos de pago. La comida sigue apagada salvo que la actives.",
   "conn.ai.consent.privacy":
     "Lo que lee va a la empresa del asistente según su propia política de privacidad. Desconéctalo cuando quieras en Ajustes › Apps conectadas.",
   "conn.ai.consent.allow": "Permitir",
@@ -582,13 +590,18 @@ export const fr: Partial<Record<Key, Message>> = {
   "conn.ai.part.body": "la composition corporelle",
   "conn.ai.part.recovery": "la récupération",
   "conn.ai.part.injuries": "les blessures",
+  "conn.ai.part.food": "les totaux alimentaires",
   "conn.ai.scope.body": "Composition corporelle",
-  "conn.ai.scope.body.hint": "Masse grasse et mensurations.",
+  "conn.ai.scope.body.hint": "Masse grasse, mensurations et tests de forme.",
   "conn.ai.scope.recovery": "Récupération et forme du jour",
   "conn.ai.scope.recovery.hint":
-    "Sommeil, variabilité de la fréquence cardiaque, fréquence cardiaque au repos, pas et votre ressenti, plus la raison du conseil du jour.",
+    "Sommeil, variabilité de la fréquence cardiaque, fréquence cardiaque au repos, pas, votre ressenti, la fréquence cardiaque des séances, les séances d’autres apps, l’âge de forme et la raison du conseil du jour.",
   "conn.ai.scope.injuries": "Blessures",
-  "conn.ai.scope.injuries.hint": "Les blessures que vous avez notées, et les exercices qu’elles ont changés et pourquoi.",
+  "conn.ai.scope.injuries.hint":
+    "Les blessures que vous avez notées, ce qu’elles ont changé, les reprises progressives et les notes de douleur.",
+  "conn.ai.scope.food": "Totaux alimentaires",
+  "conn.ai.scope.food.hint":
+    "Calories, protéines, glucides et lipides de chaque jour, d’une app alimentaire via Health Connect ou Apple Santé, plus vos objectifs.",
   "conn.ai.consent.title": "Connecter {name} à Liftsmith ?",
   "conn.ai.consent.signIn": "Connectez-vous à votre compte Liftsmith pour choisir ce que cet assistant peut lire.",
   "conn.ai.consent.lead":
@@ -597,10 +610,10 @@ export const fr: Partial<Record<Key, Message>> = {
   "conn.ai.consent.update": "{name} est déjà connecté. Ce que vous choisissez ici remplace ce qu’il lit aujourd’hui.",
   "conn.ai.consent.always": "Il lira",
   "conn.ai.consent.alwaysList":
-    "Vos séances, séries et notes, vos records et maximums estimés, les séries hebdomadaires par muscle, votre bloc d’entraînement, les notes du coach, le plan du jour et votre poids.",
+    "Vos séances, séries et notes, vos exercices perso, vos salles et votre matériel, vos records et maximums estimés, les séries hebdomadaires par muscle, votre bloc d’entraînement, les notes du coach, le plan du jour, les étirements et votre poids.",
   "conn.ai.consent.optional": "Seulement si vous les activez",
   "conn.ai.consent.never":
-    "Il n’obtient jamais vos photos de progression, votre alimentation, les données de cycle ou de grossesse, vos messages, vos amis, les discussions de coaching, votre adresse e-mail ni vos données de paiement.",
+    "Il n’obtient jamais vos photos de progression, les données de cycle ou de grossesse, vos messages, vos amis, les discussions de coaching, votre adresse e-mail ni vos données de paiement. L’alimentation reste coupée tant que vous ne l’activez pas.",
   "conn.ai.consent.privacy":
     "Ce qu’il lit va à l’éditeur de l’assistant, selon sa propre politique de confidentialité. Déconnectez-le quand vous voulez dans Réglages › Apps connectées.",
   "conn.ai.consent.allow": "Autoriser",
@@ -787,13 +800,17 @@ export const de: Partial<Record<Key, Message>> = {
   "conn.ai.part.body": "Körperzusammensetzung",
   "conn.ai.part.recovery": "Erholung",
   "conn.ai.part.injuries": "Verletzungen",
+  "conn.ai.part.food": "Ernährungswerte",
   "conn.ai.scope.body": "Körperzusammensetzung",
-  "conn.ai.scope.body.hint": "Körperfett und Maßband-Messungen.",
+  "conn.ai.scope.body.hint": "Körperfett, Maßband-Messungen und Fitnesstests.",
   "conn.ai.scope.recovery": "Erholung und Tagesform",
   "conn.ai.scope.recovery.hint":
-    "Schlaf, Herzfrequenzvariabilität, Ruhepuls, Schritte und wie du dich gefühlt hast, dazu der Grund für die heutige Empfehlung.",
+    "Schlaf, Herzfrequenzvariabilität, Ruhepuls, Schritte, wie du dich gefühlt hast, Puls im Training, Workouts aus anderen Apps, Fitnessalter und der Grund für die heutige Empfehlung.",
   "conn.ai.scope.injuries": "Verletzungen",
-  "conn.ai.scope.injuries.hint": "Eingetragene Verletzungen und welche Übungen sie geändert haben und warum.",
+  "conn.ai.scope.injuries.hint": "Eingetragene Verletzungen, was sie geändert haben, abgestufte Rückkehr und Schmerzwerte.",
+  "conn.ai.scope.food": "Ernährungswerte",
+  "conn.ai.scope.food.hint":
+    "Kalorien, Eiweiß, Kohlenhydrate und Fett pro Tag aus einer Ernährungs-App über Health Connect oder Apple Health, dazu deine Ziele.",
   "conn.ai.consent.title": "{name} mit Liftsmith verbinden?",
   "conn.ai.consent.signIn": "Melde dich bei deinem Liftsmith-Konto an, um zu wählen, was dieser Assistent lesen darf.",
   "conn.ai.consent.lead":
@@ -802,10 +819,10 @@ export const de: Partial<Record<Key, Message>> = {
   "conn.ai.consent.update": "{name} ist schon verbunden. Was du hier wählst, ersetzt, was er jetzt liest.",
   "conn.ai.consent.always": "Er liest",
   "conn.ai.consent.alwaysList":
-    "Deine Workouts, Sätze und Notizen, Bestleistungen und geschätzten Maxima, Wochensätze pro Muskel, deinen Trainingsblock, die Coach-Hinweise, den heutigen Plan und dein Körpergewicht.",
+    "Deine Workouts, Sätze und Notizen, eigene Übungen, Studios und Geräte, Bestleistungen und geschätzten Maxima, Wochensätze pro Muskel, deinen Trainingsblock, die Coach-Hinweise, den heutigen Plan, Dehnungen und dein Körpergewicht.",
   "conn.ai.consent.optional": "Nur wenn du sie einschaltest",
   "conn.ai.consent.never":
-    "Er bekommt nie deine Fortschrittsfotos, Ernährung, Zyklus- oder Schwangerschaftsangaben, Nachrichten, Freunde, Coaching-Chats, E-Mail-Adresse oder Zahlungsdaten.",
+    "Er bekommt nie deine Fortschrittsfotos, Zyklus- oder Schwangerschaftsangaben, Nachrichten, Freunde, Coaching-Chats, E-Mail-Adresse oder Zahlungsdaten. Ernährung bleibt aus, bis du sie einschaltest.",
   "conn.ai.consent.privacy":
     "Was er liest, geht an den Anbieter des Assistenten, nach dessen eigener Datenschutzerklärung. Trenne ihn jederzeit unter Einstellungen › Verbundene Apps.",
   "conn.ai.consent.allow": "Erlauben",
@@ -994,13 +1011,17 @@ export const it: Partial<Record<Key, Message>> = {
   "conn.ai.part.body": "la composizione corporea",
   "conn.ai.part.recovery": "il recupero",
   "conn.ai.part.injuries": "gli infortuni",
+  "conn.ai.part.food": "i totali alimentari",
   "conn.ai.scope.body": "Composizione corporea",
-  "conn.ai.scope.body.hint": "Grasso corporeo e misure col metro.",
+  "conn.ai.scope.body.hint": "Grasso corporeo, misure col metro e test di forma fisica.",
   "conn.ai.scope.recovery": "Recupero e forma del giorno",
   "conn.ai.scope.recovery.hint":
-    "Sonno, variabilità della frequenza cardiaca, frequenza cardiaca a riposo, passi e come hai detto di sentirti, più il motivo del consiglio di oggi.",
+    "Sonno, variabilità della frequenza cardiaca, frequenza cardiaca a riposo, passi, come hai detto di sentirti, frequenza cardiaca dell’allenamento, allenamenti di altre app, età di forma fisica e il motivo del consiglio di oggi.",
   "conn.ai.scope.injuries": "Infortuni",
-  "conn.ai.scope.injuries.hint": "Gli infortuni che hai registrato, e quali esercizi hanno cambiato e perché.",
+  "conn.ai.scope.injuries.hint": "Gli infortuni che hai registrato, cosa hanno cambiato, i rientri graduali e i voti del dolore.",
+  "conn.ai.scope.food": "Totali alimentari",
+  "conn.ai.scope.food.hint":
+    "Calorie, proteine, carboidrati e grassi di ogni giorno, da un’app di cibo tramite Health Connect o Apple Salute, più i tuoi obiettivi.",
   "conn.ai.consent.title": "Collegare {name} a Liftsmith?",
   "conn.ai.consent.signIn": "Accedi al tuo account Liftsmith per scegliere cosa può leggere questo assistente.",
   "conn.ai.consent.lead":
@@ -1009,10 +1030,10 @@ export const it: Partial<Record<Key, Message>> = {
   "conn.ai.consent.update": "{name} è già collegato. Quello che scegli qui sostituisce quello che legge ora.",
   "conn.ai.consent.always": "Leggerà",
   "conn.ai.consent.alwaysList":
-    "I tuoi allenamenti, serie e note, record personali e massimali stimati, serie settimanali per muscolo, il tuo blocco di allenamento, le note del coach, il piano di oggi e il tuo peso corporeo.",
+    "I tuoi allenamenti, serie e note, esercizi personali, palestre e attrezzi, record personali e massimali stimati, serie settimanali per muscolo, il tuo blocco di allenamento, le note del coach, il piano di oggi, gli allungamenti e il tuo peso corporeo.",
   "conn.ai.consent.optional": "Solo se li attivi",
   "conn.ai.consent.never":
-    "Non riceve mai le tue foto dei progressi, l’alimentazione, i dati su ciclo o gravidanza, i messaggi, gli amici, le chat di coaching, l’indirizzo email né i dati di pagamento.",
+    "Non riceve mai le tue foto dei progressi, i dati su ciclo o gravidanza, i messaggi, gli amici, le chat di coaching, l’indirizzo email né i dati di pagamento. L’alimentazione resta spenta finché non la attivi.",
   "conn.ai.consent.privacy":
     "Quello che legge va all’azienda dell’assistente, secondo la sua informativa sulla privacy. Scollegalo quando vuoi in Impostazioni › App collegate.",
   "conn.ai.consent.allow": "Consenti",
@@ -1192,12 +1213,17 @@ export const ja: Partial<Record<Key, Message>> = {
   "conn.ai.part.body": "体組成",
   "conn.ai.part.recovery": "リカバリー",
   "conn.ai.part.injuries": "ケガ",
+  "conn.ai.part.food": "食事の合計",
   "conn.ai.scope.body": "体組成",
-  "conn.ai.scope.body.hint": "体脂肪率と採寸。",
+  "conn.ai.scope.body.hint": "体脂肪率、採寸、体力テスト。",
   "conn.ai.scope.recovery": "リカバリーとコンディション",
-  "conn.ai.scope.recovery.hint": "睡眠、心拍変動、安静時心拍数、歩数、記録した体調、そして今日の判断の理由。",
+  "conn.ai.scope.recovery.hint":
+    "睡眠、心拍変動、安静時心拍数、歩数、記録した体調、ワークアウト中の心拍、他のアプリの運動、フィットネス年齢、そして今日の判断の理由。",
   "conn.ai.scope.injuries": "ケガ",
-  "conn.ai.scope.injuries.hint": "記録したケガと、それによって変わった種目とその理由。",
+  "conn.ai.scope.injuries.hint": "記録したケガ、それによって変わった内容、段階的な復帰、痛みの評価。",
+  "conn.ai.scope.food": "食事の合計",
+  "conn.ai.scope.food.hint":
+    "食事アプリが Health Connect または Apple ヘルスケアに書いた、1日のカロリー、たんぱく質、炭水化物、脂質と、目標値。",
   "conn.ai.consent.title": "{name}をLiftsmithに接続しますか？",
   "conn.ai.consent.signIn": "Liftsmithアカウントにサインインして、このアシスタントが読み取れる内容を選んでください。",
   "conn.ai.consent.lead":
@@ -1206,10 +1232,10 @@ export const ja: Partial<Record<Key, Message>> = {
   "conn.ai.consent.update": "{name}はすでに接続されています。ここで選んだ内容が、いま読み取っている内容に置き換わります。",
   "conn.ai.consent.always": "読み取る内容",
   "conn.ai.consent.alwaysList":
-    "ワークアウト、セットとメモ、自己ベストと推定最大重量、筋肉ごとの週間セット数、トレーニングブロック、コーチのメモ、今日のプラン、体重。",
+    "ワークアウト、セットとメモ、自分で作った種目、ジムと器具、自己ベストと推定最大重量、筋肉ごとの週間セット数、トレーニングブロック、コーチのメモ、今日のプラン、ストレッチ、体重。",
   "conn.ai.consent.optional": "オンにした場合のみ",
   "conn.ai.consent.never":
-    "進捗写真、食事、生理周期や妊娠の情報、メッセージ、フレンド、コーチングのチャット、メールアドレス、支払い情報は渡りません。",
+    "進捗写真、生理周期や妊娠の情報、メッセージ、フレンド、コーチングのチャット、メールアドレス、支払い情報は渡りません。食事はオンにするまで渡りません。",
   "conn.ai.consent.privacy":
     "読み取った内容は、アシスタントの提供元のプライバシーポリシーに従って扱われます。設定 › 連携アプリからいつでも接続を解除できます。",
   "conn.ai.consent.allow": "許可",
@@ -1402,13 +1428,17 @@ export const pt: Partial<Record<Key, Message>> = {
   "conn.ai.part.body": "composição corporal",
   "conn.ai.part.recovery": "recuperação",
   "conn.ai.part.injuries": "lesões",
+  "conn.ai.part.food": "totais de alimentação",
   "conn.ai.scope.body": "Composição corporal",
-  "conn.ai.scope.body.hint": "Gordura corporal e medidas com fita.",
+  "conn.ai.scope.body.hint": "Gordura corporal, medidas com fita e testes de condicionamento.",
   "conn.ai.scope.recovery": "Recuperação e disposição",
   "conn.ai.scope.recovery.hint":
-    "Sono, variabilidade da frequência cardíaca, frequência cardíaca em repouso, passos e como você disse que estava, além do motivo da indicação de hoje.",
+    "Sono, variabilidade da frequência cardíaca, frequência cardíaca em repouso, passos, como você disse que estava, frequência cardíaca do treino, treinos de outros apps, idade de condicionamento e o motivo da indicação de hoje.",
   "conn.ai.scope.injuries": "Lesões",
-  "conn.ai.scope.injuries.hint": "As lesões que você registrou, e quais exercícios elas mudaram e por quê.",
+  "conn.ai.scope.injuries.hint": "As lesões que você registrou, o que elas mudaram, os retornos graduais e as notas de dor.",
+  "conn.ai.scope.food": "Totais de alimentação",
+  "conn.ai.scope.food.hint":
+    "Calorias, proteína, carboidratos e gordura de cada dia, de um app de alimentação pelo Health Connect ou Apple Saúde, mais as suas metas.",
   "conn.ai.consent.title": "Conectar {name} à Liftsmith?",
   "conn.ai.consent.signIn": "Entre na sua conta da Liftsmith para escolher o que este assistente pode ler.",
   "conn.ai.consent.lead":
@@ -1417,10 +1447,10 @@ export const pt: Partial<Record<Key, Message>> = {
   "conn.ai.consent.update": "{name} já está conectado. O que você escolher aqui substitui o que ele lê agora.",
   "conn.ai.consent.always": "Ele vai ler",
   "conn.ai.consent.alwaysList":
-    "Seus treinos, séries e notas, recordes pessoais e máximos estimados, séries semanais por músculo, seu bloco de treino, as notas do coach, o plano de hoje e seu peso corporal.",
+    "Seus treinos, séries e notas, exercícios próprios, academias e equipamentos, recordes pessoais e máximos estimados, séries semanais por músculo, seu bloco de treino, as notas do coach, o plano de hoje, os alongamentos e seu peso corporal.",
   "conn.ai.consent.optional": "Só se você ativar",
   "conn.ai.consent.never":
-    "Ele nunca recebe suas fotos de progresso, alimentação, dados de ciclo ou gravidez, mensagens, amigos, conversas de coaching, e-mail nem dados de pagamento.",
+    "Ele nunca recebe suas fotos de progresso, dados de ciclo ou gravidez, mensagens, amigos, conversas de coaching, e-mail nem dados de pagamento. A alimentação fica desligada até você ativar.",
   "conn.ai.consent.privacy":
     "O que ele lê vai para a empresa do assistente, sob a política de privacidade dela. Desconecte quando quiser em Ajustes › Apps conectados.",
   "conn.ai.consent.allow": "Permitir",
@@ -1602,12 +1632,16 @@ export const ko: Partial<Record<Key, Message>> = {
   "conn.ai.part.body": "체성분",
   "conn.ai.part.recovery": "회복",
   "conn.ai.part.injuries": "부상",
+  "conn.ai.part.food": "식사 합계",
   "conn.ai.scope.body": "체성분",
-  "conn.ai.scope.body.hint": "체지방과 줄자 측정값.",
+  "conn.ai.scope.body.hint": "체지방, 줄자 측정값, 체력 테스트.",
   "conn.ai.scope.recovery": "회복과 컨디션",
-  "conn.ai.scope.recovery.hint": "수면, 심박 변이도, 안정 시 심박수, 걸음 수, 직접 남긴 컨디션, 그리고 오늘 판단의 이유.",
+  "conn.ai.scope.recovery.hint":
+    "수면, 심박 변이도, 안정 시 심박수, 걸음 수, 직접 남긴 컨디션, 운동 중 심박수, 다른 앱의 운동, 피트니스 나이, 그리고 오늘 판단의 이유.",
   "conn.ai.scope.injuries": "부상",
-  "conn.ai.scope.injuries.hint": "기록한 부상과, 그 때문에 바뀐 운동과 이유.",
+  "conn.ai.scope.injuries.hint": "기록한 부상, 그 때문에 바뀐 내용, 단계적 복귀, 통증 점수.",
+  "conn.ai.scope.food": "식사 합계",
+  "conn.ai.scope.food.hint": "식사 앱이 Health Connect 또는 Apple 건강에 남긴 하루 칼로리, 단백질, 탄수화물, 지방과 목표.",
   "conn.ai.consent.title": "{name}을(를) Liftsmith에 연결할까요?",
   "conn.ai.consent.signIn": "Liftsmith 계정에 로그인해서 이 어시스턴트가 읽을 수 있는 내용을 고르세요.",
   "conn.ai.consent.lead": "{name}이(가) Liftsmith 운동 기록을 읽고 그에 대한 질문에 답할 수 있어요. 기록, 변경, 삭제는 할 수 없어요.",
@@ -1615,9 +1649,10 @@ export const ko: Partial<Record<Key, Message>> = {
   "conn.ai.consent.update": "{name}은(는) 이미 연결되어 있어요. 여기서 고른 내용이 지금 읽는 내용을 대신해요.",
   "conn.ai.consent.always": "읽는 내용",
   "conn.ai.consent.alwaysList":
-    "운동, 세트와 메모, 개인 최고 기록과 추정 최대 중량, 근육별 주간 세트 수, 트레이닝 블록, 코치 노트, 오늘의 계획, 체중.",
+    "운동, 세트와 메모, 직접 만든 운동, 헬스장과 장비, 개인 최고 기록과 추정 최대 중량, 근육별 주간 세트 수, 트레이닝 블록, 코치 노트, 오늘의 계획, 스트레칭, 체중.",
   "conn.ai.consent.optional": "켠 경우에만",
-  "conn.ai.consent.never": "진행 사진, 식단, 생리 주기나 임신 정보, 메시지, 친구, 코칭 채팅, 이메일 주소, 결제 정보는 절대 받지 않아요.",
+  "conn.ai.consent.never":
+    "진행 사진, 생리 주기나 임신 정보, 메시지, 친구, 코칭 채팅, 이메일 주소, 결제 정보는 절대 받지 않아요. 식단은 켜기 전까지 받지 않아요.",
   "conn.ai.consent.privacy":
     "읽은 내용은 어시스턴트 제공사의 개인정보 처리방침에 따라 다뤄져요. 설정 › 연결된 앱에서 언제든 연결을 해제하세요.",
   "conn.ai.consent.allow": "허용",
@@ -1806,13 +1841,17 @@ export const tr: Partial<Record<Key, Message>> = {
   "conn.ai.part.body": "vücut kompozisyonu",
   "conn.ai.part.recovery": "toparlanma",
   "conn.ai.part.injuries": "sakatlıklar",
+  "conn.ai.part.food": "besin toplamları",
   "conn.ai.scope.body": "Vücut kompozisyonu",
-  "conn.ai.scope.body.hint": "Vücut yağı ve mezura ölçüleri.",
+  "conn.ai.scope.body.hint": "Vücut yağı, mezura ölçüleri ve fitness testleri.",
   "conn.ai.scope.recovery": "Toparlanma ve hazır olma",
   "conn.ai.scope.recovery.hint":
-    "Uyku, kalp atış hızı değişkenliği, dinlenik nabız, adımlar ve nasıl hissettiğini söylediğin, ayrıca bugünkü kararın nedeni.",
+    "Uyku, kalp atış hızı değişkenliği, dinlenik nabız, adımlar, nasıl hissettiğin, antrenman nabzı, diğer uygulamalardaki antrenmanlar, fitness yaşı ve bugünkü kararın nedeni.",
   "conn.ai.scope.injuries": "Sakatlıklar",
-  "conn.ai.scope.injuries.hint": "Kaydettiğin sakatlıklar, değiştirdikleri egzersizler ve nedeni.",
+  "conn.ai.scope.injuries.hint": "Kaydettiğin sakatlıklar, değiştirdikleri, kademeli dönüşler ve ağrı puanları.",
+  "conn.ai.scope.food": "Besin toplamları",
+  "conn.ai.scope.food.hint":
+    "Bir yemek uygulamasının Health Connect veya Apple Sağlık’a yazdığı günlük kalori, protein, karbonhidrat ve yağ, artı hedeflerin.",
   "conn.ai.consent.title": "{name} Liftsmith'e bağlansın mı?",
   "conn.ai.consent.signIn": "Bu asistanın neyi okuyabileceğini seçmek için Liftsmith hesabına giriş yap.",
   "conn.ai.consent.lead":
@@ -1821,10 +1860,10 @@ export const tr: Partial<Record<Key, Message>> = {
   "conn.ai.consent.update": "{name} zaten bağlı. Burada seçtiğin, şu an okuduğunun yerine geçer.",
   "conn.ai.consent.always": "Okuyacakları",
   "conn.ai.consent.alwaysList":
-    "Antrenmanların, setlerin ve notların, kişisel rekorların ve tahmini maksimumların, kas başına haftalık setler, antrenman bloğun, koç notları, bugünün planı ve vücut ağırlığın.",
+    "Antrenmanların, setlerin ve notların, kendi egzersizlerin, salonların ve ekipmanın, kişisel rekorların ve tahmini maksimumların, kas başına haftalık setler, antrenman bloğun, koç notları, bugünün planı, esnemeler ve vücut ağırlığın.",
   "conn.ai.consent.optional": "Yalnızca açarsan",
   "conn.ai.consent.never":
-    "İlerleme fotoğraflarını, beslenmeni, döngü ya da hamilelik bilgilerini, mesajlarını, arkadaşlarını, koçluk sohbetlerini, e-posta adresini ve ödeme bilgilerini asla almaz.",
+    "İlerleme fotoğraflarını, döngü ya da hamilelik bilgilerini, mesajlarını, arkadaşlarını, koçluk sohbetlerini, e-posta adresini ve ödeme bilgilerini asla almaz. Beslenme, sen açmadıkça kapalı kalır.",
   "conn.ai.consent.privacy":
     "Okuduğu, asistanın yapımcısına kendi gizlilik politikası altında gider. İstediğin zaman Ayarlar › Bağlı uygulamalar'dan bağlantıyı kes.",
   "conn.ai.consent.allow": "İzin ver",
@@ -2016,13 +2055,17 @@ export const pl: Partial<Record<Key, Message>> = {
   "conn.ai.part.body": "skład ciała",
   "conn.ai.part.recovery": "regenerację",
   "conn.ai.part.injuries": "kontuzje",
+  "conn.ai.part.food": "sumy jedzenia",
   "conn.ai.scope.body": "Skład ciała",
-  "conn.ai.scope.body.hint": "Tkanka tłuszczowa i pomiary taśmą.",
+  "conn.ai.scope.body.hint": "Tkanka tłuszczowa, pomiary taśmą i testy sprawności.",
   "conn.ai.scope.recovery": "Regeneracja i gotowość",
   "conn.ai.scope.recovery.hint":
-    "Sen, zmienność rytmu serca, tętno spoczynkowe, kroki i to, jak się czułeś według twoich wpisów, oraz powód dzisiejszej decyzji.",
+    "Sen, zmienność rytmu serca, tętno spoczynkowe, kroki, to jak się czułeś, tętno z treningu, treningi z innych aplikacji, wiek sprawnościowy i powód dzisiejszej decyzji.",
   "conn.ai.scope.injuries": "Kontuzje",
-  "conn.ai.scope.injuries.hint": "Zapisane kontuzje oraz to, które ćwiczenia zmieniły i dlaczego.",
+  "conn.ai.scope.injuries.hint": "Zapisane kontuzje, to co zmieniły, stopniowe powroty i oceny bólu.",
+  "conn.ai.scope.food": "Sumy jedzenia",
+  "conn.ai.scope.food.hint":
+    "Dzienne kalorie, białko, węglowodany i tłuszcz z aplikacji do jedzenia przez Health Connect lub Apple Zdrowie, oraz twoje cele.",
   "conn.ai.consent.title": "Połączyć {name} z Liftsmith?",
   "conn.ai.consent.signIn": "Zaloguj się na konto Liftsmith, żeby wybrać, co ten asystent może czytać.",
   "conn.ai.consent.lead":
@@ -2031,10 +2074,10 @@ export const pl: Partial<Record<Key, Message>> = {
   "conn.ai.consent.update": "{name} jest już połączony. To, co tu wybierzesz, zastąpi to, co czyta teraz.",
   "conn.ai.consent.always": "Będzie czytać",
   "conn.ai.consent.alwaysList":
-    "Twoje treningi, serie i notatki, rekordy osobiste i szacowane maksima, tygodniowe serie na mięsień, blok treningowy, notatki trenera, dzisiejszy plan i masę ciała.",
+    "Twoje treningi, serie i notatki, własne ćwiczenia, siłownie i sprzęt, rekordy osobiste i szacowane maksima, tygodniowe serie na mięsień, blok treningowy, notatki trenera, dzisiejszy plan, rozciąganie i masę ciała.",
   "conn.ai.consent.optional": "Tylko jeśli je włączysz",
   "conn.ai.consent.never":
-    "Nigdy nie dostaje twoich zdjęć postępów, jedzenia, danych o cyklu lub ciąży, wiadomości, znajomych, czatów z trenerem, adresu e-mail ani danych płatności.",
+    "Nigdy nie dostaje twoich zdjęć postępów, danych o cyklu lub ciąży, wiadomości, znajomych, czatów z trenerem, adresu e-mail ani danych płatności. Jedzenie zostaje wyłączone, dopóki go nie włączysz.",
   "conn.ai.consent.privacy":
     "To, co czyta, trafia do twórcy asystenta zgodnie z jego polityką prywatności. Rozłącz go w każdej chwili w Ustawienia › Połączone aplikacje.",
   "conn.ai.consent.allow": "Zezwól",

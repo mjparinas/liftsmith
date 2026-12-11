@@ -6,8 +6,8 @@
 "NSHealthUpdateUsageDescription" = "Liftsmith guarda en Salud tus entrenamientos terminados, las calorías y la frecuencia cardiaca.";
 "NSCalendarsFullAccessUsageDescription" = "Liftsmith añade tus días de entrenamiento al calendario y, si lo activas, mira cuándo estás ocupado para ofrecerte un entrenamiento que encaje. Solo mira las horas, nunca de qué tratan tus eventos.";
 "NSCalendarsUsageDescription" = "Liftsmith añade tus días de entrenamiento al calendario y, si lo activas, mira cuándo estás ocupado para ofrecerte un entrenamiento que encaje. Solo mira las horas, nunca de qué tratan tus eventos.";
-"NSMicrophoneUsageDescription" = "Si activas el registro de series por voz en Labs, Liftsmith escucha cuando tocas el micrófono para que digas una serie, como «100 por 8». La voz se reconoce en este iPhone y nunca se graba ni se envía.";
-"NSSpeechRecognitionUsageDescription" = "Liftsmith convierte lo que dices en una serie registrada, en este iPhone. Tu voz nunca se graba ni se envía.";
+"NSMicrophoneUsageDescription" = "Liftsmith usa el micrófono cuando mantienes pulsado para enviar un mensaje de voz en el chat del coach, cuando preguntas a Coach Liftsmith por voz y, si activas el registro de series por voz en Labs, cuando dices una serie, como «100 por 8». Los mensajes de voz solo se envían a ese coach o cliente. La pregunta por voz y el habla de Labs se reconocen en este iPhone; el audio se queda en el teléfono y nunca se graba ni se envía.";
+"NSSpeechRecognitionUsageDescription" = "Liftsmith convierte lo que dices en una serie registrada o en una pregunta para Coach Liftsmith, en este iPhone. Tu voz nunca se graba ni se envía.";
 
 /* Home-screen quick actions (UIApplicationShortcutItems in Info.plist). */
 "Start workout" = "Empezar entreno";
@@ -16,3 +16,5 @@
 "Log the current set as planned" = "Registrar la serie actual como estaba planeada";
 "+30 s rest" = "+30 s de descanso";
 "Add 30 seconds to the rest timer" = "Añadir 30 segundos al temporizador de descanso";
+"Liftsmith Coach" = "Coach Liftsmith";
+"Open the coach chat" = "Abrir el chat del coach";

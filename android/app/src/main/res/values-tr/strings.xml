@@ -6,6 +6,8 @@
     <string name="shortcut_log_long">Şu anki seti planlandığı gibi kaydet</string>
     <string name="shortcut_rest_short">+30 s dinlenme</string>
     <string name="shortcut_rest_long">Dinlenme sayacına 30 saniye ekle</string>
+    <string name="shortcut_coach_short">Liftsmith Koçu</string>
+    <string name="shortcut_coach_long">Liftsmith Koçu’nu aç</string>
     <string name="widget_description">Bugünün antrenmanı ve nedeni, haftalık hedefin ve koç notu, Başla düğmesiyle</string>
     <string name="channel_live">Antrenman sürüyor</string>
     <string name="channel_live_desc">Antrenman sırasında dinlenme sayacı, sıradaki set ve nabız</string>

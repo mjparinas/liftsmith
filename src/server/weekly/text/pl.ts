@@ -1312,7 +1312,7 @@ export const emails: Record<string, Words> = {
     points: [
       "Zapytaj, jak w tym miesiącu szło ćwiczenie, jaki jest dzisiejszy trening i dlaczego albo którym mięśniom brakuje serii w tym tygodniu.",
       "Może tylko czytać. Nic, co zrobi, nie zmienia twoich treningów, planu ani ustawień.",
-      "Sam wybierasz, co widzi: domyślnie trening, a tkankę tłuszczową, regenerację lub kontuzje tylko wtedy, gdy je włączysz. Dane o cyklu, zdjęcia, jedzenie i wiadomości nigdy nie są udostępniane.",
+      "Sam wybierasz, co widzi: domyślnie trening, w tym własne ćwiczenia, siłownie i postępy. Tkankę tłuszczową, regenerację, kontuzje albo dzienne sumy z aplikacji do jedzenia tylko wtedy, gdy włączysz każdą z nich. Dane o cyklu, zdjęcia i wiadomości nigdy nie są udostępniane.",
       "Dodaj Liftsmith w swoim asystencie, zaloguj się i stuknij Zezwól. Ustawienia › Połączone aplikacje pokazują każdego asystenta i kiedy ostatnio czytał, a Odłącz kończy połączenie.",
     ],
     dyk: "Asystent może też dokładniej wyjaśnić notatkę trenera albo tydzień deloadu, na twoich własnych liczbach.",
@@ -1322,8 +1322,9 @@ export const emails: Record<string, Words> = {
     intro:
       "Coach Liftsmith to coach, do którego piszesz w aplikacji. Zna twój trening i może zmieniać twój plan, ale tylko tak, jak zatwierdzisz.",
     points: [
-      "Zapytaj, dlaczego dzisiejszy trening wygląda tak, a nie inaczej, co zrobić z bolącym barkiem albo jak zmieścić sesję w 30 minutach.",
-      "Może zaplanować tydzień, zapisać zestaw, zapisać kontuzję, zacząć deload lub zacząć trening. Każda zmiana pojawia się jako karta, którą najpierw zatwierdzasz.",
+      "Zapytaj, dlaczego dzisiejszy trening wygląda tak, a nie inaczej, jak ćwiczenie poszło w zeszłym miesiącu albo jak zmieścić sesję w 30 minutach. Między seriami możesz zapytać z ekranu przerwy.",
+      "Może zaplanować tydzień, zapisać zestaw lub zestaw z biblioteki, zapisać kontuzję, zmienić siłownię, edytować rutynę, zacząć deload lub zacząć trening. Każda zmiana pojawia się jako karta, którą najpierw zatwierdzasz.",
+      "Poproś o zapisanie wagi albo o aktualizację celu, doświadczenia, wzrostu, wieku, płci lub jednostek — ta sama karta potwierdzenia co przy wszystkim innym.",
       "Trzyma się ciebie, twojego treningu, regeneracji i porad żywieniowych. Na resztę grzecznie odmawia.",
       "Pro obejmuje 20 wiadomości miesięcznie, a pierwszy ukończony trening odblokowuje 5 darmowych na próbę.",
     ],

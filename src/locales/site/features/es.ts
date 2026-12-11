@@ -722,12 +722,12 @@ export const es: FeaturesText = {
     },
     "ai-assistant": {
       name: "Conecta un asistente de IA",
-      body: "Conecta Claude u otro asistente de IA a tu cuenta y pregúntale por tu entrenamiento: cómo te fue el press de banca este mes, el entrenamiento de hoy y por qué, qué músculos van cortos de series esta semana. Solo puede leer, nunca cambia nada, y recibe los mismos números que la app. Tú eliges si también ve la grasa corporal, la recuperación o las lesiones, y lo desconectas cuando quieras en Ajustes › Apps conectadas.",
+      body: "Conecta Claude u otro asistente de IA a tu cuenta y pregúntale por tu entrenamiento: cómo te fue el press de banca este mes, el entrenamiento de hoy y por qué, qué músculos van cortos de series esta semana, tus ejercicios propios, gimnasios y progreso. Solo puede leer, nunca cambia nada, y recibe los mismos números que la app. Tú eliges si también ve la grasa corporal y las medidas, la recuperación, las lesiones o los totales diarios de comida de una app, y lo desconectas cuando quieras en Ajustes › Apps conectadas.",
       note: "Añades Liftsmith en tu asistente y le das permiso en la web de Liftsmith. Necesita una cuenta; no es para menores de 18.",
     },
     "liftsmith-coach": {
       name: "Coach Liftsmith",
-      body: "Un coach de IA dentro de la app que conoce tu entrenamiento. Pregúntale por qué hoy es así, qué hacer con una rodilla dolorida o cómo encajar una sesión corta, y puede planificar tu semana, anotar una lesión, guardar una rutina, empezar tu entrenamiento o cambiar la decisión de hoy. Cada cambio muestra una tarjeta que confirmas antes, salvo que elijas aplicarlos al momento.",
+      body: "Un coach de IA dentro de la app que conoce tu entrenamiento. Pregúntale por qué hoy es así, cómo fue un ejercicio el mes pasado, qué hacer con una rodilla dolorida o cómo encajar una sesión corta. Puede consultar las series de un ejercicio, planificar tu semana, anotar una lesión, guardar una rutina, anotar un peso, actualizar tus datos, empezar tu entrenamiento, cambiar la decisión de hoy o, durante un entrenamiento, cambiar un ejercicio y encajar el resto en los minutos que tienes. También puede cambiar de gimnasio, trabajar una lesión, editar una rutina, guardar una rutina de la biblioteca y, entre series, valorar cómo fue un ejercicio. Entre series, Preguntar a Coach Liftsmith abre el chat. Cada cambio muestra una tarjeta que confirmas antes, salvo que elijas aplicarlos al momento.",
       proPart: "Sin Pro tienes 5 mensajes tras tu primer entrenamiento; Pro tiene 20 créditos al mes y el Coach AI Pass añade 150.",
       note: "Necesita una cuenta y conexión; no es para menores de 18. Se ciñe al entrenamiento, la salud, los consejos de nutrición y el ejercicio, y nunca gestiona pagos, mensajes ni tu ciclo.",
     },

@@ -1311,7 +1311,7 @@ export const emails: Record<string, Words> = {
     points: [
       "Bir hareketin bu ay nasıl gittiğini, bugünkü antrenmanı ve nedenini ya da bu hafta hangi kasların seti eksik olduğunu sor.",
       "Yalnızca okuyabilir. Yaptığı hiçbir şey antrenmanlarını, planını ya da ayarlarını değiştirmez.",
-      "Neyi göreceğini sen seçersin: varsayılan olarak antrenmanın; vücut yağı, toparlanma ya da sakatlıklar yalnızca sen açarsan. Döngü kayıtları, fotoğraflar, beslenme ve mesajlar asla paylaşılmaz.",
+      "Neyi göreceğini sen seçersin: varsayılan olarak antrenmanın, kendi egzersizlerin, salonların ve ilerlemenle birlikte. Vücut yağı, toparlanma, sakatlıklar ya da bir yemek uygulamasının günlük toplamları yalnızca her birini açarsan gider. Döngü kayıtları, fotoğraflar ve mesajlar asla paylaşılmaz.",
       "Asistanında Liftsmith'i ekle, giriş yap ve İzin ver'e dokun. Ayarlar › Bağlı uygulamalar her asistanı ve en son ne zaman okuduğunu gösterir; Bağlantıyı kes ile bağlantıyı bitirirsin.",
     ],
     dyk: "Asistanın bir koç notunu ya da deload haftasını da kendi sayılarınla daha ayrıntılı açıklayabilir.",
@@ -1321,8 +1321,9 @@ export const emails: Record<string, Words> = {
     intro:
       "Liftsmith Koçu, uygulamanın içinden mesaj atabileceğin bir koç. Antrenmanını bilir ve planında değişiklik yapabilir, ama yalnızca senin onayladıklarını.",
     points: [
-      "Bugünkü antrenmanın neden böyle olduğunu, ağrıyan bir omuzla ne yapacağını ya da bir seansı 30 dakikaya nasıl sığdıracağını sor.",
-      "Haftanı planlayabilir, bir rutin kaydedebilir, sakatlık kaydedebilir, deload başlatabilir ya da antrenmanını başlatabilir. Her değişiklik önce onaylaman için bir kart olarak görünür.",
+      "Bugünkü antrenmanın neden böyle olduğunu, bir hareketin geçen ay nasıl gittiğini ya da bir seansı 30 dakikaya nasıl sığdıracağını sor. Setler arasında dinlenme ekranından sorabilirsin.",
+      "Haftanı planlayabilir, bir rutin veya kütüphane rutini kaydedebilir, sakatlık kaydedebilir, salonu değiştirebilir, bir rutini düzenleyebilir, deload başlatabilir ya da antrenmanını başlatabilir. Her değişiklik önce onaylaman için bir kart olarak görünür.",
+      "Kilo kaydetmesini ya da hedefini, deneyimini, boyunu, yaşını, cinsiyetini veya birimlerini güncellemesini iste — diğer her şeydeki gibi aynı onay kartı çıkar.",
       "Sen, antrenmanın, toparlanman ve beslenme tavsiyeleriyle sınırlı kalır. Geri kalan her şeye kibarca hayır der.",
       "Pro ayda 20 mesaj içerir, ilk tamamladığın antrenman da denemen için 5 ücretsiz mesajın kilidini açar.",
     ],

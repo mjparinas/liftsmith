@@ -18,4 +18,7 @@
     <shortcut android:shortcutId="add30" android:enabled="true" android:icon="@drawable/ic_shortcut_rest" android:shortcutShortLabel="@string/shortcut_rest_short" android:shortcutLongLabel="@string/shortcut_rest_long">
         <intent android:action="android.intent.action.VIEW" android:targetPackage="com.getliftsmith.app" android:targetClass="com.getliftsmith.app.MainActivity" android:data="liftsmith://add30" />
     </shortcut>
+    <shortcut android:shortcutId="coach" android:enabled="true" android:icon="@drawable/ic_shortcut_start" android:shortcutShortLabel="@string/shortcut_coach_short" android:shortcutLongLabel="@string/shortcut_coach_long">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.getliftsmith.app" android:targetClass="com.getliftsmith.app.MainActivity" android:data="liftsmith://coach" />
+    </shortcut>
 </shortcuts>

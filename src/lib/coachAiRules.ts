@@ -9,9 +9,21 @@
 // Actions: the coach never writes anything itself. It proposes `{ tool, args, why }`, the server keeps only the ones
 // `validateAction` accepts, and the phone checks them again and applies them with the store methods the screens use,
 // after the lifter's confirm setting (`profile.coachConfirm`). Payments, messages to people, account changes, food
-// logging and the cycle or pregnancy are not here, and never will be.
+// logging and the cycle or pregnancy are not here, and never will be. Lifter characteristics it may propose (confirm-
+// gated): body weight / optional body fat, goal, experience, sex, age, height and units — never name, email, privacy
+// switches, coachConfirm/coachShare, known maxes, tape, fitness tests, pregnancy or cycle.
 import type { LabFlag } from "./labs";
-import { BODY_PARTS, MUSCLES, type BodyPart, type CoachConfirm, type CoachShare, type Muscle } from "./types";
+import {
+  BODY_PARTS,
+  MUSCLES,
+  type BodyPart,
+  type CoachConfirm,
+  type CoachShare,
+  type Experience,
+  type Goal,
+  type Muscle,
+  type Unit,
+} from "./types";
 
 export type { CoachConfirm, CoachShare };
 
@@ -29,6 +41,8 @@ export const COACH_AI = {
   dayMicros: 3_000_000,
   /** The soft warning when this share of the month's pool is used. */
   warnAt: 0.8,
+  /** Warn when this many credits (or free messages) are left, even before 80%. */
+  warnLeft: 2,
   /** Pass prices shown in the app (US dollars); the stores and Stripe hold the real ones. */
   passPrice: { monthly: 4.99, annual: 29.99 },
 } as const;
@@ -60,7 +74,7 @@ export interface CreditState {
   left: number;
   /** The size of that source: 5, 20, 150 or 170. */
   pool: number;
-  /** At or past 80% of the month's pool (a soft warning; never on the taste). */
+  /** Credits are running out soon: 80% of the month's pool used, or only a couple left (taste included). */
   warn: boolean;
 }
 
@@ -73,14 +87,14 @@ export function creditState(c: CreditInput): CreditState {
   const day: CreditBlock | null = c.dayTurns >= COACH_AI.dayTurns ? "dayTurns" : c.dayMicros >= COACH_AI.dayMicros ? "daySpend" : null;
   if (pool > 0) {
     const left = Math.max(0, pool - c.monthUsed);
-    const warn = c.monthUsed >= Math.ceil(pool * COACH_AI.warnAt);
-    if (left <= 0) return { source: null, blocked: "month", left: 0, pool, warn };
+    const warn = left > 0 && (c.monthUsed >= Math.ceil(pool * COACH_AI.warnAt) || left <= COACH_AI.warnLeft);
+    if (left <= 0) return { source: null, blocked: "month", left: 0, pool, warn: false };
     return { source: day ? null : "month", blocked: day, left, pool, warn };
   }
   const left = Math.max(0, COACH_AI.tasteCredits - c.tasteUsed);
   if (c.workouts < 1) return { source: null, blocked: "workout", left, pool: COACH_AI.tasteCredits, warn: false };
   if (left <= 0) return { source: null, blocked: "taste", left: 0, pool: COACH_AI.tasteCredits, warn: false };
-  return { source: day ? null : "taste", blocked: day, left, pool: COACH_AI.tasteCredits, warn: false };
+  return { source: day ? null : "taste", blocked: day, left, pool: COACH_AI.tasteCredits, warn: left <= COACH_AI.warnLeft };
 }
 
 /** The Pacific calendar month of a Pacific day ("2026-12-08" → "2026-12"). */
@@ -148,13 +162,18 @@ export type CoachScreen = (typeof SCREENS)[number];
 
 export const STRETCH_MODES = ["warmup", "cooldown", "rest"] as const;
 
+export const GOALS: readonly Goal[] = ["muscle", "strength", "general"];
+export const EXPERIENCES: readonly Experience[] = ["new", "intermediate", "advanced"];
+export const UNITS: readonly Unit[] = ["kg", "lb"];
+export const SEXES = ["male", "female"] as const;
+
 /** Every action the coach may propose, with its normalized arguments. */
 export type CoachAction =
   | { tool: "log_injury"; args: { part: BodyPart } }
   | { tool: "heal_injury"; args: { part: BodyPart } }
   | { tool: "set_feel"; args: { energy: -1 | 0 | 1; sore?: boolean; unwell?: boolean } }
   | { tool: "set_call"; args: { call: "push" | "normal" | "recover" | "auto" } }
-  | { tool: "create_routine"; args: { name: string; items: { exercise: string; sets: number }[] } }
+  | { tool: "create_routine"; args: { name: string; items: RoutineDraftItem[] } }
   | { tool: "pick_routine"; args: { name: string } }
   | { tool: "delete_routine"; args: { name: string } }
   | { tool: "save_official_plan"; args: { planId: string } }
@@ -166,9 +185,53 @@ export type CoachAction =
   | { tool: "set_minutes"; args: { minutes: number } }
   | { tool: "set_lab"; args: { lab: LabFlag; on: boolean } }
   | { tool: "update_setting"; args: { key: SettingKey; value: string | number | boolean } }
+  | { tool: "log_weigh_in"; args: { weight: number; bodyFat?: number } }
+  | {
+      tool: "update_stats";
+      args: {
+        goal?: Goal;
+        experience?: Experience;
+        sex?: (typeof SEXES)[number];
+        age?: number;
+        heightCm?: number;
+        unit?: Unit;
+      };
+    }
   | { tool: "start_workout"; args: Record<string, never> }
   | { tool: "log_set"; args: { weight?: number; reps?: number } }
-  | { tool: "open_screen"; args: { screen: CoachScreen } };
+  | { tool: "open_screen"; args: { screen: CoachScreen } }
+  | { tool: "swap_exercise"; args: { to: string; avoid?: boolean; taken?: boolean } }
+  | { tool: "taken_swap"; args: Record<string, never> }
+  | { tool: "short_on_time"; args: { minutes: number } }
+  | { tool: "later_exercise"; args: Record<string, never> }
+  | { tool: "add_exercise"; args: { exercise: string } }
+  | { tool: "move_exercise"; args: { exercise: string; before?: string } }
+  | { tool: "set_gym"; args: { name: string } }
+  | { tool: "rate_pain"; args: { part: BodyPart; score: number } }
+  | { tool: "set_injury_rule"; args: { part: BodyPart; action: "skip" | "light" | "ok"; exercise?: string; pct?: number } }
+  | { tool: "start_return"; args: { part: BodyPart } }
+  | { tool: "edit_routine"; args: { name: string; newName?: string; items?: RoutineDraftItem[] } }
+  | { tool: "save_today_routine"; args: { name: string } }
+  | { tool: "star_exercise"; args: { exercise: string; on?: boolean } }
+  | { tool: "mark_unavailable"; args: { exercise: string } }
+  | { tool: "save_library_routine"; args: { title: string } }
+  | { tool: "rate_exercise"; args: { rating: -1 | 0 | 1 } }
+  | { tool: "rate_reps_left"; args: { rir: number } }
+  | { tool: "add_exercise_note"; args: { text: string; exercise?: string } }
+  | { tool: "lock_next_session"; args: { clear?: boolean } }
+  | { tool: "start_one_lift"; args: Record<string, never> }
+  | { tool: "fix_plateau"; args: { exercise?: string } };
+
+/** A routine line the coach may propose. Extra fields are kept only when they are in range. */
+export interface RoutineDraftItem {
+  exercise: string;
+  sets: number;
+  reps?: number;
+  repsTo?: number;
+  rest?: number;
+  group?: string;
+  cue?: string;
+}
 
 export type CoachTool = CoachAction["tool"];
 
@@ -198,10 +261,39 @@ export const COACH_TOOLS: readonly CoachTool[] = [
   "set_minutes",
   "set_lab",
   "update_setting",
+  "log_weigh_in",
+  "update_stats",
   "start_workout",
   "log_set",
   "open_screen",
+  "swap_exercise",
+  "taken_swap",
+  "short_on_time",
+  "later_exercise",
+  "add_exercise",
+  "move_exercise",
+  "set_gym",
+  "rate_pain",
+  "set_injury_rule",
+  "start_return",
+  "edit_routine",
+  "save_today_routine",
+  "star_exercise",
+  "mark_unavailable",
+  "save_library_routine",
+  "rate_exercise",
+  "rate_reps_left",
+  "add_exercise_note",
+  "lock_next_session",
+  "start_one_lift",
+  "fix_plateau",
 ];
+
+/** Read-only lookups the coach may call inside one turn. They never become confirm cards. */
+export const COACH_LOOKUPS = ["lookup_exercise_history", "lookup_workouts", "lookup_weekly_sets"] as const;
+export type CoachLookup = (typeof COACH_LOOKUPS)[number];
+export const isCoachLookup = (name: unknown): name is CoachLookup =>
+  typeof name === "string" && (COACH_LOOKUPS as readonly string[]).includes(name);
 
 /** Words the lifter or the model typed: trimmed, control characters out, at most `max` characters. */
 export function cleanText(v: unknown, max: number): string {
@@ -218,6 +310,32 @@ const oneOf = <T extends string>(list: readonly T[], v: unknown): T | null =>
 const int = (v: unknown, min: number, max: number): number | null =>
   typeof v === "number" && Number.isInteger(v) && v >= min && v <= max ? v : null;
 const TIME = /^([01]?\d|2[0-3]):([0-5]\d)$/;
+
+function draftItems(raw: unknown): RoutineDraftItem[] {
+  if (!Array.isArray(raw)) return [];
+  const out: RoutineDraftItem[] = [];
+  for (const i of raw.slice(0, 12)) {
+    if (!isObj(i)) continue;
+    const exercise = cleanText(i.exercise, 80);
+    const sets = int(i.sets, 1, 10);
+    if (!exercise || sets === null) continue;
+    const reps = int(i.reps, 1, 120);
+    const repsTo = int(i.repsTo, 1, 120);
+    const rest = int(i.rest, 15, 600);
+    const group = cleanText(i.group, 8);
+    const cue = cleanText(i.cue ?? i.note, 80);
+    out.push({
+      exercise,
+      sets,
+      ...(reps !== null ? { reps } : {}),
+      ...(repsTo !== null ? { repsTo } : {}),
+      ...(rest !== null ? { rest } : {}),
+      ...(group ? { group } : {}),
+      ...(cue ? { cue } : {}),
+    });
+  }
+  return out;
+}
 
 /**
  * The action with its arguments checked and normalized, or null when the tool isn't one of ours or an argument is
@@ -251,12 +369,7 @@ export function validateAction(tool: unknown, raw: unknown): CoachAction | null 
     }
     case "create_routine": {
       const name = cleanText(a.name, 60);
-      const items = Array.isArray(a.items)
-        ? a.items
-            .slice(0, 12)
-            .map((i) => (isObj(i) ? { exercise: cleanText(i.exercise, 80), sets: int(i.sets, 1, 10) } : null))
-            .filter((i): i is { exercise: string; sets: number } => !!i && !!i.exercise && i.sets !== null)
-        : [];
+      const items = draftItems(a.items);
       return name && items.length ? { tool: t, args: { name, items } } : null;
     }
     case "pick_routine":
@@ -318,6 +431,51 @@ export function validateAction(tool: unknown, raw: unknown): CoachAction | null 
       const s = oneOf(kind, v);
       return s ? { tool: t, args: { key, value: s } } : null;
     }
+    case "log_weigh_in": {
+      // Weight is in the lifter's unit (same as log_set). Bounds cover a real human weigh-in in kg or lb.
+      const weight =
+        typeof a.weight === "number" && Number.isFinite(a.weight) && a.weight >= 20 && a.weight <= 700
+          ? Math.round(a.weight * 10) / 10
+          : null;
+      if (weight === null) return null;
+      const bodyFat =
+        typeof a.bodyFat === "number" && Number.isFinite(a.bodyFat) && a.bodyFat >= 3 && a.bodyFat <= 60
+          ? Math.round(a.bodyFat * 10) / 10
+          : undefined;
+      if (a.bodyFat !== undefined && bodyFat === undefined) return null;
+      return { tool: t, args: { weight, ...(bodyFat !== undefined ? { bodyFat } : {}) } };
+    }
+    case "update_stats": {
+      const goal = a.goal !== undefined ? oneOf(GOALS, a.goal) : undefined;
+      if (a.goal !== undefined && !goal) return null;
+      const experience = a.experience !== undefined ? oneOf(EXPERIENCES, a.experience) : undefined;
+      if (a.experience !== undefined && !experience) return null;
+      const sex = a.sex !== undefined ? oneOf(SEXES, a.sex) : undefined;
+      if (a.sex !== undefined && !sex) return null;
+      const age = a.age !== undefined ? int(a.age, 13, 100) : undefined;
+      if (a.age !== undefined && age === null) return null;
+      const heightCm =
+        typeof a.heightCm === "number" && Number.isFinite(a.heightCm) && a.heightCm >= 100 && a.heightCm <= 250
+          ? Math.round(a.heightCm * 10) / 10
+          : a.heightCm !== undefined
+            ? null
+            : undefined;
+      if (heightCm === null) return null;
+      const unit = a.unit !== undefined ? oneOf(UNITS, a.unit) : undefined;
+      if (a.unit !== undefined && !unit) return null;
+      if (!goal && !experience && !sex && age === undefined && heightCm === undefined && !unit) return null;
+      return {
+        tool: t,
+        args: {
+          ...(goal ? { goal } : {}),
+          ...(experience ? { experience } : {}),
+          ...(sex ? { sex } : {}),
+          ...(age !== undefined && age !== null ? { age } : {}),
+          ...(heightCm !== undefined ? { heightCm } : {}),
+          ...(unit ? { unit } : {}),
+        },
+      };
+    }
     case "log_set": {
       const weight = typeof a.weight === "number" && Number.isFinite(a.weight) && a.weight >= 0 && a.weight <= 1000 ? a.weight : undefined;
       const reps = int(a.reps, 0, 100) ?? undefined;
@@ -328,6 +486,110 @@ export function validateAction(tool: unknown, raw: unknown): CoachAction | null 
     case "open_screen": {
       const screen = oneOf(SCREENS, a.screen);
       return screen ? { tool: t, args: { screen } } : null;
+    }
+    case "swap_exercise": {
+      const to = cleanText(a.to, 80);
+      if (!to) return null;
+      return {
+        tool: t,
+        args: {
+          to,
+          ...(typeof a.avoid === "boolean" ? { avoid: a.avoid } : {}),
+          ...(typeof a.taken === "boolean" ? { taken: a.taken } : {}),
+        },
+      };
+    }
+    case "taken_swap":
+    case "later_exercise":
+      return { tool: t, args: {} };
+    case "short_on_time": {
+      const minutes = int(a.minutes, 5, 90);
+      return minutes !== null ? { tool: t, args: { minutes } } : null;
+    }
+    case "add_exercise": {
+      const exercise = cleanText(a.exercise, 80);
+      return exercise ? { tool: t, args: { exercise } } : null;
+    }
+    case "move_exercise": {
+      const exercise = cleanText(a.exercise, 80);
+      if (!exercise) return null;
+      const before = a.before !== undefined ? cleanText(a.before, 80) : undefined;
+      if (a.before !== undefined && !before) return null;
+      return { tool: t, args: { exercise, ...(before ? { before } : {}) } };
+    }
+    case "set_gym": {
+      const name = cleanText(a.name, 80);
+      return name ? { tool: t, args: { name } } : null;
+    }
+    case "rate_pain": {
+      const part = oneOf(BODY_PARTS, a.part);
+      const score = int(a.score, 0, 10);
+      return part && score !== null ? { tool: t, args: { part, score } } : null;
+    }
+    case "set_injury_rule": {
+      const part = oneOf(BODY_PARTS, a.part);
+      const action = oneOf(["skip", "light", "ok"] as const, a.action);
+      if (!part || !action) return null;
+      const exercise = a.exercise !== undefined ? cleanText(a.exercise, 80) : undefined;
+      if (a.exercise !== undefined && !exercise) return null;
+      const pct = a.pct !== undefined ? int(a.pct, 20, 100) : undefined;
+      if (a.pct !== undefined && pct === null) return null;
+      return { tool: t, args: { part, action, ...(exercise ? { exercise } : {}), ...(pct ? { pct } : {}) } };
+    }
+    case "start_return": {
+      const part = oneOf(BODY_PARTS, a.part);
+      return part ? { tool: t, args: { part } } : null;
+    }
+    case "edit_routine": {
+      const name = cleanText(a.name, 60);
+      if (!name) return null;
+      const newName = a.newName !== undefined ? cleanText(a.newName, 60) : undefined;
+      if (a.newName !== undefined && !newName) return null;
+      const items = a.items !== undefined ? draftItems(a.items) : undefined;
+      if (a.items !== undefined && !items?.length) return null;
+      if (!newName && !items) return null;
+      return { tool: t, args: { name, ...(newName ? { newName } : {}), ...(items ? { items } : {}) } };
+    }
+    case "save_today_routine": {
+      const name = cleanText(a.name, 60);
+      return name ? { tool: t, args: { name } } : null;
+    }
+    case "star_exercise": {
+      const exercise = cleanText(a.exercise, 80);
+      if (!exercise) return null;
+      return { tool: t, args: { exercise, ...(typeof a.on === "boolean" ? { on: a.on } : {}) } };
+    }
+    case "mark_unavailable": {
+      const exercise = cleanText(a.exercise, 80);
+      return exercise ? { tool: t, args: { exercise } } : null;
+    }
+    case "save_library_routine": {
+      const title = cleanText(a.title, 80);
+      return title ? { tool: t, args: { title } } : null;
+    }
+    case "rate_exercise": {
+      const rating = a.rating === -1 || a.rating === 0 || a.rating === 1 ? a.rating : null;
+      return rating === null ? null : { tool: t, args: { rating } };
+    }
+    case "rate_reps_left": {
+      const rir = int(a.rir, 0, 4);
+      return rir === null ? null : { tool: t, args: { rir } };
+    }
+    case "add_exercise_note": {
+      const text = cleanText(a.text, 500);
+      if (!text) return null;
+      const exercise = a.exercise !== undefined ? cleanText(a.exercise, 80) : undefined;
+      if (a.exercise !== undefined && !exercise) return null;
+      return { tool: t, args: { text, ...(exercise ? { exercise } : {}) } };
+    }
+    case "lock_next_session":
+      return { tool: t, args: { ...(a.clear === true ? { clear: true } : {}) } };
+    case "start_one_lift":
+      return { tool: t, args: {} };
+    case "fix_plateau": {
+      const exercise = a.exercise !== undefined ? cleanText(a.exercise, 80) : undefined;
+      if (a.exercise !== undefined && !exercise) return null;
+      return { tool: t, args: { ...(exercise ? { exercise } : {}) } };
     }
     default:
       return null;
@@ -370,4 +632,37 @@ export function injectionRisk(text: string): boolean {
 export function wrapLifterText(text: string): string {
   const clean = cleanText(text, 2_000).replace(/<\/?\s*(lifter_message|context|system|instructions)\s*>/gi, "");
   return `<lifter_message>\n${clean}\n</lifter_message>`;
+}
+
+/**
+ * Drops a trailing self-correction of earlier turns. The coach answers the current question from this turn's
+ * facts; walking back an earlier reply teaches the next turn to correct itself again.
+ */
+export function steadyReply(text: string): string {
+  const src = text.trim();
+  const cut = src
+    .replace(
+      /(?:^|\n+|(?<=[.!?])\s+)(?:I also need to correct|I need to correct (?:my earlier|two things|my last reply|that)|Before you rely on anything I['’]ve said|Before any of that, I need to fix|I also got today['’]s plan wrong|I also got .{0,48} wrong|I(?:['’]m| am) sorry for the mix-up|Sorry for the mix-up)[\s\S]*$/i,
+      "",
+    )
+    .trim();
+  return cut || src;
+}
+
+/** Past assistant text is a reply, not current data. Action markers say what the app actually did. */
+export function pastCoachReply(text: string): string {
+  const said = text.replace(/\[([a-z_]+): (pending|applied|dismissed|failed|undone)\]/g, (_m, tool: string, state: string) => {
+    const outcome =
+      state === "applied"
+        ? "the lifter applied this, so it happened"
+        : state === "dismissed"
+          ? "the lifter skipped this, so it did not happen"
+          : state === "pending"
+            ? "still waiting for the lifter, so it has not happened"
+            : state === "undone"
+              ? "the lifter undid this"
+              : "this change failed";
+    return `[${tool}: ${outcome}]`;
+  });
+  return `[past reply; current facts are in context and app_state] ${said}`;
 }

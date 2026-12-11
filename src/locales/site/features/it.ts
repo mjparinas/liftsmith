@@ -720,12 +720,12 @@ export const it: FeaturesText = {
     },
     "ai-assistant": {
       name: "Collega un assistente IA",
-      body: "Collega Claude o un altro assistente IA al tuo account e chiedigli del tuo allenamento: com’è andata la panca questo mese, l’allenamento di oggi e perché, quali muscoli sono indietro con le serie questa settimana. Può solo leggere, non cambia mai nulla e riceve gli stessi numeri dell’app. Scegli tu se vede anche grasso corporeo, recupero o infortuni, e lo scolleghi quando vuoi in Impostazioni › App collegate.",
+      body: "Collega Claude o un altro assistente IA al tuo account e chiedigli del tuo allenamento: com’è andata la panca questo mese, l’allenamento di oggi e perché, quali muscoli sono indietro con le serie questa settimana, i tuoi esercizi personali, le palestre e i progressi. Può solo leggere, non cambia mai nulla e riceve gli stessi numeri dell’app. Scegli tu se vede anche grasso corporeo e misure, recupero, infortuni o i totali alimentari di un’app, e lo scolleghi quando vuoi in Impostazioni › App collegate.",
       note: "Aggiungi Liftsmith nel tuo assistente e lo autorizzi sul sito di Liftsmith. Serve un account; non per chi ha meno di 18 anni.",
     },
     "liftsmith-coach": {
       name: "Coach Liftsmith",
-      body: "Un coach IA dentro l’app che conosce il tuo allenamento. Chiedigli perché oggi è così, cosa fare con un ginocchio dolorante o come far stare una sessione breve, e può pianificare la settimana, registrare un infortunio, salvare una routine, avviare l’allenamento o cambiare la scelta di oggi. Ogni modifica mostra prima una scheda da confermare, a meno che tu non scelga di applicarle subito.",
+      body: "Un coach IA dentro l’app che conosce il tuo allenamento. Chiedigli perché oggi è così, com’è andato un esercizio il mese scorso, cosa fare con un ginocchio dolorante o come far stare una sessione breve. Può consultare le serie di un esercizio, pianificare la settimana, registrare un infortunio, salvare una routine, registrare un peso, aggiornare le tue misure, avviare l’allenamento, cambiare la scelta di oggi o, durante un allenamento, cambiare un esercizio e far stare il resto nei minuti che hai. Può anche cambiare palestra, seguire un infortunio, modificare una routine, salvare una routine della libreria e, tra le serie, valutare come è andato un esercizio. Tra le serie, Chiedi a Coach Liftsmith apre la chat. Ogni modifica mostra prima una scheda da confermare, a meno che tu non scelga di applicarle subito.",
       proPart: "Senza Pro hai 5 messaggi dopo il primo allenamento; Pro ha 20 crediti al mese e il Coach AI Pass ne aggiunge 150.",
       note: "Serve un account e una connessione; non per chi ha meno di 18 anni. Resta su allenamento, salute, consigli di nutrizione ed esercizio, e non gestisce mai pagamenti, messaggi o il tuo ciclo.",
     },

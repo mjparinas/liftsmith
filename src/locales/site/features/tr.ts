@@ -788,12 +788,12 @@ export const tr: FeaturesText = {
     },
     "ai-assistant": {
       name: "Yapay zekâ asistanı bağla",
-      body: "Claude'u ya da başka bir yapay zekâ asistanını hesabına bağla ve antrenmanını sor: bu ay bench press'in nasıl gitti, bugünkü antrenman ve nedeni, bu hafta hangi kasların seti eksik. Yalnızca okuyabilir, hiçbir şeyi değiştirmez ve uygulamayla aynı sayıları alır. Vücut yağını, toparlanmayı ya da sakatlıkları da görüp görmeyeceğini sen seçersin; bağlantıyı istediğin zaman Ayarlar › Bağlı uygulamalar'dan kesersin.",
+      body: "Claude'u ya da başka bir yapay zekâ asistanını hesabına bağla ve antrenmanını sor: bu ay bench press'in nasıl gitti, bugünkü antrenman ve nedeni, bu hafta hangi kasların seti eksik, kendi egzersizlerin, salonların ve ilerlemen. Yalnızca okuyabilir, hiçbir şeyi değiştirmez ve uygulamayla aynı sayıları alır. Vücut yağı ve ölçüleri, toparlanmayı, sakatlıkları ya da bir yemek uygulamasının günlük toplamlarını da görüp görmeyeceğini sen seçersin; bağlantıyı istediğin zaman Ayarlar › Bağlı uygulamalar'dan kesersin.",
       note: "Liftsmith'i asistanına ekler, Liftsmith web sitesinde izin verirsin. Hesap gerekir; 18 yaşından küçükler için değil.",
     },
     "liftsmith-coach": {
       name: "Liftsmith Koçu",
-      body: "Uygulamanın içinde, antrenmanını bilen bir yapay zekâ koçu. Bugünkü antrenmanın neden böyle olduğunu, ağrıyan bir dizle ne yapacağını ya da kısa bir seansı nasıl sığdıracağını sor; haftanı planlayabilir, sakatlık kaydedebilir, rutin kaydedebilir, antrenmanını başlatabilir ya da günün kararını değiştirebilir. Değişiklikleri hemen uygulamayı seçmedikçe her değişiklik önce onaylayacağın bir kart gösterir.",
+      body: "Uygulamanın içinde, antrenmanını bilen bir yapay zekâ koçu. Bugünkü antrenmanın neden böyle olduğunu, bir hareketin geçen ay nasıl gittiğini, ağrıyan bir dizle ne yapacağını ya da kısa bir seansı nasıl sığdıracağını sor. Bir hareketin setlerine bakabilir, haftanı planlayabilir, sakatlık kaydedebilir, rutin kaydedebilir, kilo kaydedebilir, istatistiklerini güncelleyebilir, antrenmanını başlatabilir, günün kararını değiştirebilir ya da antrenman sırasında bir hareketi değiştirip kalanı elindeki dakikalara sığdırabilir. Salonu da değiştirebilir, sakatlığı yönetebilir, rutini düzenleyebilir, kütüphane rutinini kaydedebilir ve setler arasında hareketin nasıl hissettirdiğini kaydedebilir. Setler arasında Liftsmith Koçu’na sor sohbeti açar. Değişiklikleri hemen uygulamayı seçmedikçe her değişiklik önce onaylayacağın bir kart gösterir.",
       proPart: "Ücretsiz kullanıcılar ilk antrenmandan sonra 5 mesaj alır; Pro'da ayda 20 kredi var, Coach AI Pass 150 daha ekler.",
       note: "Hesap ve bağlantı gerekir; 18 yaşından küçükler için değil. Antrenman, sağlık, beslenme tavsiyesi ve egzersizle sınırlı kalır; ödemelere, mesajlara ya da döngüne asla dokunmaz.",
     },

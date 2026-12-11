@@ -51,6 +51,25 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.77.0",
+    day: "2026-12-26",
+    headline: "Liftsmith Coach can change more of the plan, and the chat is easier to use",
+    changes: [
+      { id: "coachMore", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
+      { id: "coachChat", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
+      { id: "coachHistory", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
+      { id: "coachWorkout", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
+      { id: "coachRestAsk", kind: "new", icon: "sparkle", gate: "adult", route: "today" },
+      { id: "chatTimes", kind: "better", icon: "chat" },
+      { id: "coachCreditsSoon", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
+      { id: "coachStats", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
+      { id: "coachRecovery", kind: "fixed", icon: "sparkle", gate: "adult", route: "settings/coach" },
+      { id: "coachFacts", kind: "fixed", icon: "sparkle", gate: "adult", route: "today" },
+      { id: "teamSetup", kind: "fixed", icon: "people", route: "team-session" },
+      { id: "assistantMore", kind: "better", icon: "chat", gate: "adult", route: "connections" },
+    ],
+  },
+  {
     version: "0.72.1",
     day: "2026-12-25",
     headline: "Clearer reminder emails, and dumbbell good mornings look right",
@@ -62,7 +81,7 @@ export const RELEASES: readonly AppRelease[] = [
   {
     version: "0.71.3",
     day: "2026-12-24",
-    headline: "Liftsmith coach sits clearer on the phone, and Today’s greeting fits",
+    headline: "Liftsmith Coach sits clearer on the phone, and Today’s greeting fits",
     changes: [
       { id: "todayGreeting", kind: "fixed", icon: "today", route: "today" },
       { id: "coachStream", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
@@ -76,7 +95,7 @@ export const RELEASES: readonly AppRelease[] = [
   {
     version: "0.71.1",
     day: "2026-12-23",
-    headline: "Liftsmith coach’s sheet clears the phone’s nav bar",
+    headline: "Liftsmith Coach’s sheet clears the phone’s nav bar",
     changes: [{ id: "coachSheetSafe", kind: "fixed", icon: "sparkle", gate: "adult", route: "today" }],
   },
   {
@@ -91,7 +110,7 @@ export const RELEASES: readonly AppRelease[] = [
   {
     version: "0.70.0",
     day: "2026-12-21",
-    headline: "Liftsmith coach: an AI coach in the app that knows your training and suggests changes you confirm",
+    headline: "Liftsmith Coach: an AI coach in the app that knows your training and suggests changes you confirm",
     changes: [{ id: "liftsmithCoach", kind: "new", icon: "sparkle", gate: "adult", route: "today" }],
   },
   {

@@ -1300,7 +1300,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       {
         id: "ai-assistant",
         name: "Connect an AI assistant",
-        body: "Connect Claude or another AI assistant to your account and ask it about your training: how your bench went this month, today's workout and why, which muscles are short of sets this week. It can only read, never change anything, and it gets the same numbers as the app. You choose whether it also sees body fat, recovery or injuries, and disconnect it any time in Settings › Connected apps.",
+        body: "Connect Claude or another AI assistant to your account and ask it about your training: how your bench went this month, today's workout and why, which muscles are short of sets this week, your custom exercises, gyms and progress. It can only read, never change anything, and it gets the same numbers as the app. You choose whether it also sees body fat and measurements, recovery, injuries, or daily food totals from a food app, and disconnect it any time in Settings › Connected apps.",
         tier: "pro",
         pro: "assistantLink",
         note: "You add Liftsmith in your assistant and allow it on the Liftsmith website. Needs an account; not for lifters under 18.",
@@ -1308,8 +1308,8 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       },
       {
         id: "liftsmith-coach",
-        name: "Liftsmith coach",
-        body: "An AI coach inside the app that knows your training. Ask why today looks the way it does, what to do about a sore knee or how to fit a short session in, and it can plan your week, log an injury, save a routine, start your workout or change today's call. Every change shows a card you confirm first, unless you choose to apply them at once.",
+        name: "Liftsmith Coach",
+        body: "An AI coach inside the app that knows your training. Ask why today looks the way it does, how a lift went last month, what to do about a sore knee or how to fit a short session in. It can look up a lift's sets, plan your week, log an injury, save a routine, log a weigh-in, update your stats, start your workout, change today's call, or during a workout swap a lift and fit the rest into the minutes you have. It can also switch gyms, work an injury, edit a routine, save a library routine, and between sets rate how a lift felt. Between sets, Ask Liftsmith Coach opens the chat. Every change shows a card you confirm first, unless you choose to apply them at once.",
         tier: "both",
         proPart: "Free lifters get 5 messages after their first workout; Pro gets 20 credits a month, and the Coach AI Pass adds 150.",
         pro: "liftsmithCoach",

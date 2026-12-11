@@ -4,6 +4,41 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.assistantMore.title": "An AI assistant can read more of your training",
+  "wn.c.assistantMore.body":
+    "A connected assistant can read custom exercises, gyms, progress and fuller workout detail. Body, recovery and injuries share more when you allow them, and food totals from a food app stay off until you turn them on.",
+  "wn.c.teamSetup.title": "Team session setup stays open",
+  "wn.c.teamSetup.body": "Starting a team session stays on screen when there is no saved routine yet, and says what to do next.",
+  "wn.c.coachMore.title": "Coach can do more of what you ask",
+  "wn.c.coachMore.body":
+    "It can switch gyms, work an injury, edit a routine, save a library routine, and between sets rate how a lift felt. Lock in the next session, start Just 1 lift, or start a plateau fix when that note is showing. Each change still waits for Apply.",
+  "wn.c.coachChat.title": "Coach chat is easier to use",
+  "wn.c.coachChat.body":
+    "Copy a reply, stop a long answer, ask by voice, and open confirm and share settings from the chat. A mark shows when a change is still waiting. A home-screen shortcut opens the chat.",
+  "wn.c.coachHistory.title": "Coach looks up your lift history",
+  "wn.c.coachHistory.body":
+    "Ask Liftsmith Coach how a lift went last month or what you did last Tuesday. It reads the sets from your log for that answer.",
+  "wn.c.coachWorkout.title": "Coach can swap and shorten a workout",
+  "wn.c.coachWorkout.body":
+    "During a workout it can propose a swap, a machine-taken change, or fitting the rest into the minutes you have. Each change still waits for Apply.",
+  "wn.c.coachRestAsk.title": "Ask Coach between sets",
+  "wn.c.coachRestAsk.body":
+    "During rest, Ask Liftsmith Coach opens the chat. It stays hidden while a set is in progress, so it never sits on Log set.",
+  "wn.c.chatTimes.title": "Chat times and day marks",
+  "wn.c.chatTimes.body":
+    "Chats, including Liftsmith Coach, show when each message was sent, and a date in the middle when a new day starts.",
+  "wn.c.coachCreditsSoon.title": "Coach warns before credits run out",
+  "wn.c.coachCreditsSoon.body":
+    "Liftsmith Coach’s chat shows a warning when this month’s credits, or the free messages, are running out soon.",
+  "wn.c.coachStats.title": "Coach updates your stats",
+  "wn.c.coachStats.body":
+    "Ask Liftsmith Coach to log a weigh-in or change your goal, experience, height, age, sex or units. It still shows a confirm card first — never pregnancy, cycle, name or privacy switches.",
+  "wn.c.coachFacts.title": "Coach stays with today's plan",
+  "wn.c.coachFacts.body":
+    "Liftsmith Coach answers from today's plan, your readiness score and what the app actually changed. It no longer rewrites later answers to walk back an earlier mix-up.",
+  "wn.c.coachRecovery.title": "Coach sees sleep, HRV and injuries you share",
+  "wn.c.coachRecovery.body":
+    "With those switches on in Liftsmith coach settings, the coach can answer from your Oura or health readings, body numbers and logged injuries with pain — not only that a connection is linked.",
   "wn.c.dbGoodMorning.title": "Dumbbell good mornings look right",
   "wn.c.dbGoodMorning.body":
     "The how-to holds one dumbbell at the chest, and the weight is for that one bell — not a pair hanging by the knees.",
@@ -15,13 +50,13 @@ export const en = {
     "The greeting on Today gets its own line, so Coach, streak, level, AI and Settings no longer cut it off on a phone.",
   "wn.c.coachLauncher.title": "Coach lives by the header, not Start",
   "wn.c.coachLauncher.body":
-    "On phones, Liftsmith coach is an AI chip in Today’s header and a labeled chip on other tabs — clear of Start workout — with the keyboard keeping the send box in view.",
+    "On phones, Liftsmith Coach is an AI chip in Today’s header and a labeled chip on other tabs — clear of Start workout — with the keyboard keeping the send box in view.",
   "wn.c.coachTone.title": "Coach sounds like a coach",
   "wn.c.coachTone.body":
-    "Liftsmith coach answers with a sharper gym-floor voice: direct, a little dry humour, action then why — still no named persona, and still one change to confirm at a time.",
+    "Liftsmith Coach answers with a sharper gym-floor voice: direct, a little dry humour, action then why — still no named persona, and still one change to confirm at a time.",
   "wn.c.coachDiscover.title": "Coach shows up when Awards open",
   "wn.c.coachDiscover.body":
-    "After your first workout, Done and Today offer Ask for Liftsmith coach. The empty chat keeps two prompts — today’s plan first — and changes wait for Apply.",
+    "After your first workout, Done and Today offer Ask for Liftsmith Coach. The empty chat keeps two prompts — today’s plan first — and changes wait for Apply.",
   "wn.c.coachHarden.title": "Coach Undo survives app-switching",
   "wn.c.coachHarden.body":
     "After an auto-applied change, Undo stays for longer and pauses while the app is in the background. Never mode says answers-only on suggestion cards, and Pass buy taps stay full-size.",
@@ -30,17 +65,17 @@ export const en = {
     "On the phone, Apply and No thanks stack full-width for one-handed taps and larger text. The floating chip clears landscape cutouts, and the desktop coach window stays on short screens.",
   "wn.c.coachStream.title": "Coach answers as it goes",
   "wn.c.coachStream.body":
-    "Liftsmith coach types its reply into the chat as it writes, instead of waiting for the whole answer. Suggested changes still show when the reply is finished, and you confirm them the same way.",
+    "Liftsmith Coach types its reply into the chat as it writes, instead of waiting for the whole answer. Suggested changes still show when the reply is finished, and you confirm them the same way.",
   "wn.c.coachSheetSafe.title": "Coach chat clears the nav bar",
   "wn.c.coachSheetSafe.body":
-    "On phones, Liftsmith coach’s sheet no longer scrolls as a whole or sits under Android’s buttons — the messages scroll inside, and the send box stays above the system bar.",
+    "On phones, Liftsmith Coach’s sheet no longer scrolls as a whole or sits under Android’s buttons — the messages scroll inside, and the send box stays above the system bar.",
   "wn.c.rateMoments.title": "Asked to rate after a win",
   "wn.c.rateMoments.body":
     "On the phone apps, the store's rating prompt can appear after a PR, weekly goal, season tier, workout milestone or 30-day challenge mark — never mid-set, and not right after a discarded workout, feedback, a closed paywall or a lapsed trial.",
   "wn.c.rateSettings.title": "Rate Liftsmith in Help",
   "wn.c.rateSettings.body":
     "Settings › Help › Rate Liftsmith opens the store listing when you want to leave a rating. We never ask for stars or reward a review.",
-  "wn.c.liftsmithCoach.title": "Meet Liftsmith coach",
+  "wn.c.liftsmithCoach.title": "Meet Liftsmith Coach",
   "wn.c.liftsmithCoach.body":
     "Tap the coach bubble to ask about your training: why today looks the way it does, a sore knee, a short session. It can plan your week, save a routine or start your workout, and you confirm every change. 5 free messages after your first workout; Pro gets 20 a month.",
   "wn.c.planPhaseC.title": "Plans for trap bars, quiet flats and twenty minutes",
@@ -525,6 +560,42 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.assistantMore.title": "Un asistente de IA puede leer más de tu entrenamiento",
+  "wn.c.assistantMore.body":
+    "Un asistente conectado puede leer ejercicios propios, gimnasios, progreso y más detalle de cada entrenamiento. Cuerpo, recuperación y lesiones comparten más si lo permites, y los totales de comida de una app siguen apagados hasta que los actives.",
+  "wn.c.teamSetup.title": "La preparación de la sesión de equipo se queda abierta",
+  "wn.c.teamSetup.body":
+    "Al empezar una sesión de equipo, la pantalla sigue abierta cuando aún no hay una rutina guardada, y dice qué hacer después.",
+  "wn.c.coachMore.title": "El coach puede hacer más de lo que pides",
+  "wn.c.coachMore.body":
+    "Puede cambiar de gimnasio, trabajar una lesión, editar una rutina, guardar una rutina de la biblioteca y, entre series, valorar cómo fue un ejercicio. También puede fijar la próxima sesión, empezar Solo 1 ejercicio o empezar un arreglo de estancamiento cuando esa nota está a la vista. Cada cambio sigue esperando Aplicar.",
+  "wn.c.coachChat.title": "El chat del coach es más fácil de usar",
+  "wn.c.coachChat.body":
+    "Copia una respuesta, para una respuesta larga, pregunta por voz y abre los ajustes de confirmación y de lectura desde el chat. Una marca aparece cuando un cambio sigue esperando. Un acceso de la pantalla de inicio abre el chat.",
+  "wn.c.coachHistory.title": "El coach consulta el historial de un ejercicio",
+  "wn.c.coachHistory.body":
+    "Pregunta a Coach Liftsmith cómo fue un ejercicio el mes pasado o qué hiciste el martes. Lee las series de tu registro para responder.",
+  "wn.c.coachWorkout.title": "El coach puede cambiar y acortar un entrenamiento",
+  "wn.c.coachWorkout.body":
+    "Durante un entrenamiento puede proponer un cambio, otra máquina si la tuya está ocupada, o encajar el resto en los minutos que tienes. Cada cambio sigue esperando Aplicar.",
+  "wn.c.coachRestAsk.title": "Pregunta al coach entre series",
+  "wn.c.coachRestAsk.body":
+    "Durante el descanso, Preguntar a Coach Liftsmith abre el chat. Permanece oculto mientras haces una serie, para no tapar Anotar serie.",
+  "wn.c.chatTimes.title": "Hora y día en los chats",
+  "wn.c.chatTimes.body":
+    "Los chats, incluido el coach Liftsmith, muestran cuándo se envió cada mensaje y una fecha en el centro cuando empieza un día nuevo.",
+  "wn.c.coachCreditsSoon.title": "El coach avisa antes de quedarse sin créditos",
+  "wn.c.coachCreditsSoon.body":
+    "El chat de Coach Liftsmith muestra un aviso cuando los créditos de este mes, o los mensajes gratis, se están acabando.",
+  "wn.c.coachStats.title": "El coach actualiza tus datos",
+  "wn.c.coachStats.body":
+    "Pide a Coach Liftsmith que anote un peso o cambie tu objetivo, experiencia, altura, edad, sexo o unidades. Sigue mostrando una tarjeta de confirmación primero: nunca embarazo, ciclo, nombre ni ajustes de privacidad.",
+  "wn.c.coachFacts.title": "El coach se queda con el plan de hoy",
+  "wn.c.coachFacts.body":
+    "Coach Liftsmith responde con el plan de hoy, tu puntuación de preparación y lo que la app cambió de verdad. Ya no reescribe respuestas posteriores para corregir un error anterior.",
+  "wn.c.coachRecovery.title": "El coach ve sueño, VFC y lesiones que compartes",
+  "wn.c.coachRecovery.body":
+    "Con esos interruptores en Ajustes del coach Liftsmith, el coach responde con tus lecturas de Oura o salud, números corporales y lesiones con dolor — no solo que hay una conexión.",
   "wn.c.dbGoodMorning.title": "Los buenos días con mancuerna se ven bien",
   "wn.c.dbGoodMorning.body":
     "La demo sujeta una mancuerna al pecho, y el peso es de esa sola mancuerna — no un par colgando junto a las rodillas.",
@@ -1057,6 +1128,42 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.assistantMore.title": "Un assistant IA peut lire davantage de votre entraînement",
+  "wn.c.assistantMore.body":
+    "Un assistant connecté peut lire vos exercices perso, vos salles, vos progrès et plus de détail sur chaque séance. Corps, récupération et blessures en disent plus si vous l’autorisez, et les totaux alimentaires d’une app restent coupés jusqu’à ce que vous les activiez.",
+  "wn.c.teamSetup.title": "La préparation de la séance d’équipe reste ouverte",
+  "wn.c.teamSetup.body":
+    "Le démarrage d’une séance d’équipe reste affiché quand aucune routine n’est encore enregistrée, et indique la suite.",
+  "wn.c.coachMore.title": "Le coach peut faire davantage de ce que vous demandez",
+  "wn.c.coachMore.body":
+    "Il peut changer de salle, suivre une blessure, modifier une routine, enregistrer une routine de la bibliothèque et, entre les séries, noter la sensation d’un exercice. Il peut aussi fixer la prochaine séance, commencer Un seul exercice ou lancer une correction de stagnation quand cette note est visible. Chaque changement attend encore Appliquer.",
+  "wn.c.coachChat.title": "Le chat du coach est plus simple",
+  "wn.c.coachChat.body":
+    "Copiez une réponse, arrêtez une longue réponse, demandez à voix haute et ouvrez les réglages de confirmation et de lecture depuis le chat. Une marque apparaît quand un changement attend encore. Un raccourci de l’écran d’accueil ouvre le chat.",
+  "wn.c.coachHistory.title": "Le coach consulte l’historique d’un exercice",
+  "wn.c.coachHistory.body":
+    "Demandez à Coach Liftsmith comment un exercice s’est passé le mois dernier ou ce que vous avez fait mardi. Il lit les séries de votre journal pour répondre.",
+  "wn.c.coachWorkout.title": "Le coach peut changer et raccourcir une séance",
+  "wn.c.coachWorkout.body":
+    "Pendant une séance, il peut proposer un changement, une autre machine si la vôtre est prise, ou faire tenir le reste dans le temps qu’il vous reste. Chaque changement attend toujours Appliquer.",
+  "wn.c.coachRestAsk.title": "Demandez au coach entre les séries",
+  "wn.c.coachRestAsk.body":
+    "Pendant le repos, Demander à Coach Liftsmith ouvre le chat. Il reste masqué pendant une série, pour ne pas recouvrir Noter la série.",
+  "wn.c.chatTimes.title": "Heure et jour dans les chats",
+  "wn.c.chatTimes.body":
+    "Les chats, y compris le coach Liftsmith, indiquent l'heure d'envoi de chaque message et une date au centre quand un nouveau jour commence.",
+  "wn.c.coachCreditsSoon.title": "Le coach prévient avant la fin des crédits",
+  "wn.c.coachCreditsSoon.body":
+    "Le chat du coach Liftsmith affiche un avertissement quand les crédits du mois, ou les messages gratuits, vont bientôt manquer.",
+  "wn.c.coachStats.title": "Le coach met à jour vos stats",
+  "wn.c.coachStats.body":
+    "Demandez à Coach Liftsmith de noter un poids ou de changer votre objectif, expérience, taille, âge, sexe ou unités. Il montre toujours une carte de confirmation d’abord — jamais grossesse, cycle, nom ou réglages de confidentialité.",
+  "wn.c.coachFacts.title": "Le coach reste sur le plan du jour",
+  "wn.c.coachFacts.body":
+    "Coach Liftsmith répond avec le plan du jour, ton score de forme et ce que l’appli a vraiment changé. Il ne réécrit plus les réponses suivantes pour corriger une confusion précédente.",
+  "wn.c.coachRecovery.title": "Le coach voit sommeil, VFC et blessures que tu partages",
+  "wn.c.coachRecovery.body":
+    "Avec ces interrupteurs dans les réglages du coach Liftsmith, le coach répond avec tes lectures Oura ou santé, chiffres corporels et blessures avec douleur — pas seulement qu’un lien est connecté.",
   "wn.c.dbGoodMorning.title": "Le good morning à l’haltère a l’air juste",
   "wn.c.dbGoodMorning.body":
     "La démo tient un haltère contre la poitrine, et le poids est pour cet haltère seul — pas une paire qui pend près des genoux.",
@@ -1593,6 +1700,42 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.assistantMore.title": "Ein KI-Assistent kann mehr von deinem Training lesen",
+  "wn.c.assistantMore.body":
+    "Ein verbundener Assistent kann eigene Übungen, Studios, Fortschritt und mehr Details zu jedem Workout lesen. Körper, Erholung und Verletzungen teilen mehr, wenn du es erlaubst, und Ernährungswerte aus einer App bleiben aus, bis du sie einschaltest.",
+  "wn.c.teamSetup.title": "Die Vorbereitung der Teamsitzung bleibt offen",
+  "wn.c.teamSetup.body":
+    "Eine Teamsitzung bleibt auf dem Bildschirm, wenn noch keine Routine gespeichert ist, und sagt, was als Nächstes zu tun ist.",
+  "wn.c.coachMore.title": "Coach kann mehr von dem tun, worum du bittest",
+  "wn.c.coachMore.body":
+    "Er kann das Studio wechseln, eine Verletzung begleiten, eine Routine bearbeiten, eine Bibliotheksroutine speichern und zwischen den Sätzen bewerten, wie sich eine Übung angefühlt hat. Er kann die nächste Einheit festlegen, Nur 1 Übung starten oder einen Plan gegen Stillstand starten, wenn dieser Hinweis sichtbar ist. Jede Änderung wartet weiter auf Anwenden.",
+  "wn.c.coachChat.title": "Der Coach-Chat ist leichter zu nutzen",
+  "wn.c.coachChat.body":
+    "Kopiere eine Antwort, stoppe eine lange Antwort, frage per Sprache und öffne die Einstellungen für Bestätigung und Freigaben aus dem Chat. Eine Markierung zeigt, wenn eine Änderung noch wartet. Eine Verknüpfung auf dem Startbildschirm öffnet den Chat.",
+  "wn.c.coachHistory.title": "Coach liest den Verlauf einer Übung",
+  "wn.c.coachHistory.body":
+    "Frag den Liftsmith-Coach, wie eine Übung letzten Monat lief oder was du letzten Dienstag gemacht hast. Er liest die Sätze aus deinem Protokoll.",
+  "wn.c.coachWorkout.title": "Coach kann ein Training tauschen und kürzen",
+  "wn.c.coachWorkout.body":
+    "Während eines Trainings kann er einen Wechsel, eine Änderung bei belegtem Gerät oder das Packen des Rests in deine Minuten vorschlagen. Jede Änderung wartet weiter auf Übernehmen.",
+  "wn.c.coachRestAsk.title": "Coach zwischen den Sätzen fragen",
+  "wn.c.coachRestAsk.body":
+    "In der Pause öffnet Liftsmith-Coach fragen den Chat. Während eines Satzes bleibt er weg, damit er nicht auf Satz eintragen sitzt.",
+  "wn.c.chatTimes.title": "Uhrzeit und Tag in Chats",
+  "wn.c.chatTimes.body":
+    "Chats, auch der Liftsmith-Coach, zeigen, wann jede Nachricht gesendet wurde, und in der Mitte ein Datum, wenn ein neuer Tag beginnt.",
+  "wn.c.coachCreditsSoon.title": "Coach warnt, bevor Credits ausgehen",
+  "wn.c.coachCreditsSoon.body":
+    "Der Chat des Liftsmith-Coachs zeigt eine Warnung, wenn die Credits dieses Monats oder die kostenlosen Nachrichten bald ausgehen.",
+  "wn.c.coachStats.title": "Coach aktualisiert deine Werte",
+  "wn.c.coachStats.body":
+    "Lass den Liftsmith-Coach ein Gewicht eintragen oder Ziel, Erfahrung, Größe, Alter, Geschlecht oder Einheiten ändern. Er zeigt weiter zuerst eine Bestätigungskarte — nie Schwangerschaft, Zyklus, Name oder Datenschutz-Schalter.",
+  "wn.c.coachFacts.title": "Coach bleibt beim heutigen Plan",
+  "wn.c.coachFacts.body":
+    "Der Liftsmith-Coach antwortet mit dem heutigen Plan, deinem Bereitschaftswert und dem, was die App wirklich geändert hat. Er schreibt spätere Antworten nicht mehr um, um einen früheren Fehler zurückzunehmen.",
+  "wn.c.coachRecovery.title": "Coach sieht Schlaf, HRV und Verletzungen, die du teilst",
+  "wn.c.coachRecovery.body":
+    "Mit diesen Schaltern in den Liftsmith-Coach-Einstellungen antwortet der Coach mit Oura- oder Gesundheitswerten, Körperzahlen und Verletzungen mit Schmerz — nicht nur, dass eine Verbindung da ist.",
   "wn.c.dbGoodMorning.title": "Kurzhantel-Good-Mornings sehen richtig aus",
   "wn.c.dbGoodMorning.body":
     "Die Anleitung hält eine Kurzhantel vor der Brust, und das Gewicht gilt für diese eine Hantel — nicht für ein Paar, das an den Knien hängt.",
@@ -2123,6 +2266,42 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.assistantMore.title": "Un assistente IA può leggere di più del tuo allenamento",
+  "wn.c.assistantMore.body":
+    "Un assistente collegato può leggere esercizi personali, palestre, progressi e più dettagli di ogni allenamento. Corpo, recupero e infortuni condividono di più se lo permetti, e i totali alimentari di un’app restano spenti finché non li attivi.",
+  "wn.c.teamSetup.title": "La preparazione della sessione di squadra resta aperta",
+  "wn.c.teamSetup.body":
+    "L’avvio di una sessione di squadra resta sullo schermo quando non c’è ancora una routine salvata, e dice cosa fare dopo.",
+  "wn.c.coachMore.title": "Il coach può fare di più di quanto chiedi",
+  "wn.c.coachMore.body":
+    "Può cambiare palestra, seguire un infortunio, modificare una routine, salvare una routine della libreria e, tra le serie, valutare come è andato un esercizio. Può fissare la prossima sessione, iniziare Solo 1 esercizio o avviare una correzione di stallo quando quella nota è visibile. Ogni modifica aspetta ancora Applica.",
+  "wn.c.coachChat.title": "La chat del coach è più semplice",
+  "wn.c.coachChat.body":
+    "Copia una risposta, ferma una risposta lunga, chiedi a voce e apri le impostazioni di conferma e di lettura dalla chat. Un segno compare quando una modifica è ancora in attesa. Una scorciatoia della schermata Home apre la chat.",
+  "wn.c.coachHistory.title": "Il coach consulta lo storico di un esercizio",
+  "wn.c.coachHistory.body":
+    "Chiedi a Coach Liftsmith com’è andato un esercizio il mese scorso o cosa hai fatto martedì. Legge le serie dal tuo registro per rispondere.",
+  "wn.c.coachWorkout.title": "Il coach può cambiare e accorciare un allenamento",
+  "wn.c.coachWorkout.body":
+    "Durante un allenamento può proporre un cambio, un’altra macchina se la tua è occupata, o far stare il resto nei minuti che hai. Ogni modifica aspetta ancora Applica.",
+  "wn.c.coachRestAsk.title": "Chiedi al coach tra le serie",
+  "wn.c.coachRestAsk.body":
+    "Durante il recupero, Chiedi a Coach Liftsmith apre la chat. Resta nascosto durante una serie, così non copre Registra serie.",
+  "wn.c.chatTimes.title": "Orario e giorno nelle chat",
+  "wn.c.chatTimes.body":
+    "Le chat, compreso il coach Liftsmith, mostrano quando è stato inviato ogni messaggio e una data al centro quando inizia un nuovo giorno.",
+  "wn.c.coachCreditsSoon.title": "Il coach avvisa prima che finiscano i crediti",
+  "wn.c.coachCreditsSoon.body":
+    "La chat di Coach Liftsmith mostra un avviso quando i crediti di questo mese, o i messaggi gratuiti, stanno per finire.",
+  "wn.c.coachStats.title": "Il coach aggiorna le tue misure",
+  "wn.c.coachStats.body":
+    "Chiedi a Coach Liftsmith di registrare un peso o di cambiare obiettivo, esperienza, altezza, età, sesso o unità. Mostra ancora prima una scheda di conferma — mai gravidanza, ciclo, nome o interruttori sulla privacy.",
+  "wn.c.coachFacts.title": "Il coach resta sul piano di oggi",
+  "wn.c.coachFacts.body":
+    "Coach Liftsmith risponde con il piano di oggi, il tuo punteggio di prontezza e ciò che l’app ha davvero cambiato. Non riscrive più le risposte successive per correggere un errore precedente.",
+  "wn.c.coachRecovery.title": "Il coach vede sonno, HRV e infortuni che condividi",
+  "wn.c.coachRecovery.body":
+    "Con quegli interruttori nelle impostazioni del coach Liftsmith, il coach risponde con letture Oura o salute, numeri del corpo e infortuni con dolore — non solo che c’è un collegamento.",
   "wn.c.dbGoodMorning.title": "Il good morning con manubrio sembra giusto",
   "wn.c.dbGoodMorning.body":
     "La guida tiene un manubrio al petto, e il peso è di quel solo manubrio — non una coppia che pende alle ginocchia.",
@@ -2653,6 +2832,37 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.assistantMore.title": "AIアシスタントがトレーニングをもっと読めます",
+  "wn.c.assistantMore.body":
+    "接続したアシスタントは、自分で作った種目、ジム、進捗、ワークアウトの詳しい内容を読めます。体組成、回復、ケガは許可したときにより多く共有され、食事アプリの合計はオンにするまで共有されません。",
+  "wn.c.teamSetup.title": "チームセッションの準備画面が開いたままになります",
+  "wn.c.teamSetup.body": "保存したルーティンがまだないときも、チームセッションの開始画面はそのまま表示され、次にすることを伝えます。",
+  "wn.c.coachMore.title": "コーチが頼まれたことをより多くできます",
+  "wn.c.coachMore.body":
+    "ジムの切り替え、ケガの扱い、ルーティンの編集、ライブラリのルーティン保存、セットの合間の感覚の記録ができます。次のセッションの確定、1種目だけの開始、停滞の表示があるときの改善開始もできます。変更はこれまでどおり適用を待ちます。",
+  "wn.c.coachChat.title": "コーチのチャットが使いやすくなります",
+  "wn.c.coachChat.body":
+    "回答のコピー、長い回答の停止、音声での質問、チャットからの確認と共有の設定ができます。変更が待っているときは印が出ます。ホーム画面のショートカットでチャットが開きます。",
+  "wn.c.coachHistory.title": "コーチが種目の履歴を調べます",
+  "wn.c.coachHistory.body": "先月の種目の様子や、先週の火曜日に何をしたかをLiftsmithコーチに聞けます。回答のために記録のセットを読みます。",
+  "wn.c.coachWorkout.title": "コーチが種目の変更と短縮ができます",
+  "wn.c.coachWorkout.body":
+    "ワークアウト中に、種目の変更、マシン使用中の入れ替え、残りを持ち時間に収める提案ができます。変更はこれまでどおり適用を待ちます。",
+  "wn.c.coachRestAsk.title": "セットの合間にコーチへ聞く",
+  "wn.c.coachRestAsk.body": "休憩中は「Liftsmithコーチに聞く」でチャットが開きます。セット中は隠れ、「セットを記録」に重なりません。",
+  "wn.c.chatTimes.title": "チャットの時刻と日付",
+  "wn.c.chatTimes.body": "Liftsmith Coachを含むチャットに、各メッセージの送信時刻と、日付が変わる位置の中央に日付が出ます。",
+  "wn.c.coachCreditsSoon.title": "クレジットが尽きる前にコーチが知らせる",
+  "wn.c.coachCreditsSoon.body": "Liftsmith Coachのチャットは、今月のクレジットや無料メッセージがもうすぐなくなると警告します。",
+  "wn.c.coachStats.title": "コーチが体のデータを更新",
+  "wn.c.coachStats.body":
+    "Liftsmithコーチに体重の記録や、目標・経験・身長・年齢・性別・単位の変更を頼めます。これまでどおり先に確認カードが出ます。妊娠、生理、名前、プライバシー設定は扱いません。",
+  "wn.c.coachFacts.title": "コーチは今日のプランに沿って答えます",
+  "wn.c.coachFacts.body":
+    "Liftsmithコーチは今日のプラン、準備スコア、アプリが実際に変えた内容で答えます。以前の取り違えを後の回答で訂正し続けることはありません。",
+  "wn.c.coachRecovery.title": "共有した睡眠・HRV・ケガをコーチが見ます",
+  "wn.c.coachRecovery.body":
+    "Liftsmithコーチ設定でそれらのスイッチをオンにすると、コーチはOuraやヘルスケアの数値、体の数値、痛み付きのケガで答えます。接続済みとだけは言いません。",
   "wn.c.dbGoodMorning.title": "ダンベル・グッドモーニングが正しく見える",
   "wn.c.dbGoodMorning.body": "やり方ではダンベル1つを胸の前で持ち、重さはその1つ分です。膝のそばにぶら下がる左右1本ずつではありません。",
   "wn.c.retentionEmail.title": "より分かりやすいリマインダーメール",
@@ -3163,6 +3373,41 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.assistantMore.title": "Um assistente de IA pode ler mais do seu treino",
+  "wn.c.assistantMore.body":
+    "Um assistente conectado pode ler exercícios próprios, academias, progresso e mais detalhes de cada treino. Corpo, recuperação e lesões compartilham mais se você permitir, e os totais de um app de alimentação ficam desligados até você ativar.",
+  "wn.c.teamSetup.title": "A preparação da sessão do time continua aberta",
+  "wn.c.teamSetup.body": "Começar uma sessão do time permanece na tela quando ainda não há uma rotina salva, e diz o que fazer em seguida.",
+  "wn.c.coachMore.title": "O coach pode fazer mais do que você pede",
+  "wn.c.coachMore.body":
+    "Ele pode trocar de academia, cuidar de uma lesão, editar uma rotina, salvar uma rotina da biblioteca e, entre as séries, avaliar como o exercício foi. Também pode travar a próxima sessão, começar Só 1 exercício ou iniciar um ajuste de estagnação quando essa nota estiver à vista. Cada mudança ainda espera Aplicar.",
+  "wn.c.coachChat.title": "O chat do coach ficou mais fácil",
+  "wn.c.coachChat.body":
+    "Copie uma resposta, pare uma resposta longa, pergunte por voz e abra os ajustes de confirmação e de leitura pelo chat. Uma marca aparece quando uma mudança ainda espera. Um atalho da tela inicial abre o chat.",
+  "wn.c.coachHistory.title": "O coach consulta o histórico de um exercício",
+  "wn.c.coachHistory.body":
+    "Pergunte ao Coach Liftsmith como um exercício foi no mês passado ou o que você fez na terça. Ele lê as séries do seu registro para responder.",
+  "wn.c.coachWorkout.title": "O coach pode trocar e encurtar um treino",
+  "wn.c.coachWorkout.body":
+    "Durante um treino, ele pode propor uma troca, outra máquina se a sua estiver ocupada, ou encaixar o resto nos minutos que você tem. Cada mudança ainda espera Aplicar.",
+  "wn.c.coachRestAsk.title": "Pergunte ao coach entre as séries",
+  "wn.c.coachRestAsk.body":
+    "Durante o descanso, Perguntar ao Coach Liftsmith abre o chat. Ele fica oculto durante uma série, para não cobrir Registrar série.",
+  "wn.c.chatTimes.title": "Hora e dia nas conversas",
+  "wn.c.chatTimes.body":
+    "As conversas, incluindo o Coach Liftsmith, mostram quando cada mensagem foi enviada e uma data no meio quando começa um dia novo.",
+  "wn.c.coachCreditsSoon.title": "O coach avisa antes dos créditos acabarem",
+  "wn.c.coachCreditsSoon.body":
+    "O chat do Coach Liftsmith mostra um aviso quando os créditos deste mês, ou as mensagens grátis, estão acabando.",
+  "wn.c.coachStats.title": "O coach atualiza seus dados",
+  "wn.c.coachStats.body":
+    "Peça ao Coach Liftsmith para registrar um peso ou mudar meta, experiência, altura, idade, sexo ou unidades. Ele ainda mostra um cartão de confirmação antes — nunca gravidez, ciclo, nome ou interruptores de privacidade.",
+  "wn.c.coachFacts.title": "O coach fica no plano de hoje",
+  "wn.c.coachFacts.body":
+    "O Coach Liftsmith responde com o plano de hoje, a sua pontuação de prontidão e o que a app realmente alterou. Já não reescreve respostas seguintes para corrigir uma confusão anterior.",
+  "wn.c.coachRecovery.title": "O coach vê sono, VFC e lesões que partilhas",
+  "wn.c.coachRecovery.body":
+    "Com esses interruptores nas definições do coach Liftsmith, o coach responde com leituras da Oura ou da saúde, números do corpo e lesões com dor — não só que há uma ligação.",
   "wn.c.dbGoodMorning.title": "O good morning com halter parece certo",
   "wn.c.dbGoodMorning.body":
     "A demonstração segura um halter no peito, e o peso é desse único halter — não um par a pendurar junto dos joelhos.",
@@ -3686,6 +3931,38 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.assistantMore.title": "AI 어시스턴트가 운동 기록을 더 읽을 수 있어요",
+  "wn.c.assistantMore.body":
+    "연결한 어시스턴트는 직접 만든 운동, 헬스장, 진행 상황, 운동의 자세한 내용을 읽을 수 있어요. 체성분, 회복, 부상은 허용하면 더 많이 공유되고, 식사 앱의 합계는 켜기 전까지 공유되지 않아요.",
+  "wn.c.teamSetup.title": "팀 세션 준비 화면이 그대로 열려 있어요",
+  "wn.c.teamSetup.body": "저장한 루틴이 아직 없어도 팀 세션 시작 화면이 그대로 보이고, 다음에 할 일을 알려 줘요.",
+  "wn.c.coachMore.title": "코치가 부탁한 일을 더 할 수 있어요",
+  "wn.c.coachMore.body":
+    "헬스장 바꾸기, 부상 다루기, 루틴 수정, 라이브러리 루틴 저장, 세트 사이의 느낌 기록을 할 수 있어요. 다음 세션 확정, 1가지 운동만 시작, 정체 안내가 보일 때 개선 시작도 할 수 있어요. 변경은 여전히 적용을 기다려요.",
+  "wn.c.coachChat.title": "코치 채팅을 더 쉽게 쓸 수 있어요",
+  "wn.c.coachChat.body":
+    "답을 복사하고, 긴 답을 멈추고, 음성으로 묻고, 채팅에서 확인과 공유 설정을 열 수 있어요. 변경이 아직 기다리면 표시가 나와요. 홈 화면 바로가기로 채팅이 열려요.",
+  "wn.c.coachHistory.title": "코치가 운동 기록을 찾아봐요",
+  "wn.c.coachHistory.body":
+    "지난달 운동이 어땠는지, 지난 화요일에 무엇을 했는지 Liftsmith 코치에게 물어보세요. 답하려면 기록의 세트를 읽어요.",
+  "wn.c.coachWorkout.title": "코치가 운동을 바꾸고 줄일 수 있어요",
+  "wn.c.coachWorkout.body":
+    "운동 중에 교체, 사용 중인 머신 바꾸기, 남은 운동을 가진 시간에 맞추기를 제안할 수 있어요. 변경은 여전히 적용을 기다려요.",
+  "wn.c.coachRestAsk.title": "세트 사이에 코치에게 물어보기",
+  "wn.c.coachRestAsk.body": "휴식 중에는 Liftsmith 코치에게 물어보기로 채팅이 열려요. 세트 중에는 숨겨져 세트 기록 버튼을 가리지 않아요.",
+  "wn.c.chatTimes.title": "채팅 시각과 날짜",
+  "wn.c.chatTimes.body": "Liftsmith Coach를 포함한 채팅에 각 메시지가 보내진 시각이 보이고, 날짜가 바뀌면 가운데에 날짜가 표시됩니다.",
+  "wn.c.coachCreditsSoon.title": "크레딧이 떨어지기 전에 코치가 알려 줘요",
+  "wn.c.coachCreditsSoon.body": "Liftsmith Coach 채팅은 이번 달 크레딧이나 무료 메시지가 곧 떨어질 때 경고를 보여 줘요.",
+  "wn.c.coachStats.title": "코치가 내 수치를 업데이트해요",
+  "wn.c.coachStats.body":
+    "Liftsmith 코치에게 체중 기록이나 목표, 경험, 키, 나이, 성별, 단위 변경을 요청하세요. 여전히 먼저 확인 카드가 나와요. 임신, 생리, 이름, 개인정보 설정은 다루지 않아요.",
+  "wn.c.coachFacts.title": "코치가 오늘 플랜을 기준으로 답해요",
+  "wn.c.coachFacts.body":
+    "Liftsmith 코치는 오늘 플랜, 준비 점수, 앱이 실제로 바꾼 내용으로 답해요. 이전 착오를 이후 답에서 계속 바로잡지 않아요.",
+  "wn.c.coachRecovery.title": "공유한 수면·HRV·부상을 코치가 봅니다",
+  "wn.c.coachRecovery.body":
+    "Liftsmith 코치 설정에서 그 스위치들을 켜 두면 코치가 Oura나 건강 수치, 몸 수치, 통증이 있는 부상으로 답합니다. 연결만 됐다고 말하지 않아요.",
   "wn.c.dbGoodMorning.title": "덤벨 굿모닝이 맞게 보여요",
   "wn.c.dbGoodMorning.body": "가이드는 덤벨 하나를 가슴에 들고, 무게는 그 하나 기준이에요. 무릎 옆에 양손에 하나씩 늘어뜨린 게 아닙니다.",
   "wn.c.retentionEmail.title": "더 명확한 알림 이메일",
@@ -4182,6 +4459,41 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.assistantMore.title": "Asystent AI może czytać więcej twojego treningu",
+  "wn.c.assistantMore.body":
+    "Połączony asystent może czytać własne ćwiczenia, siłownie, postępy i więcej szczegółów każdego treningu. Ciało, regeneracja i kontuzje dzielą się szerzej, gdy na to pozwolisz, a sumy z aplikacji do jedzenia zostają wyłączone, dopóki ich nie włączysz.",
+  "wn.c.teamSetup.title": "Przygotowanie treningu drużyny zostaje na ekranie",
+  "wn.c.teamSetup.body": "Start treningu drużyny zostaje na ekranie, gdy nie ma jeszcze zapisanej rutyny, i mówi, co zrobić dalej.",
+  "wn.c.coachMore.title": "Coach może zrobić więcej z tego, o co prosisz",
+  "wn.c.coachMore.body":
+    "Może zmienić siłownię, zająć się kontuzją, edytować rutynę, zapisać rutynę z biblioteki i między seriami ocenić, jak było ćwiczenie. Może też ustalić następną sesję, zacząć Tylko 1 ćwiczenie albo uruchomić poprawkę zastoju, gdy ta notatka jest widoczna. Każda zmiana nadal czeka na Zastosuj.",
+  "wn.c.coachChat.title": "Czat coacha jest łatwiejszy w użyciu",
+  "wn.c.coachChat.body":
+    "Skopiuj odpowiedź, zatrzymaj długą odpowiedź, zapytaj głosem i otwórz ustawienia potwierdzania i udostępniania z czatu. Znacznik pokazuje, gdy zmiana nadal czeka. Skrót na ekranie głównym otwiera czat.",
+  "wn.c.coachHistory.title": "Coach sprawdza historię ćwiczenia",
+  "wn.c.coachHistory.body":
+    "Zapytaj Coacha Liftsmith, jak ćwiczenie poszło w zeszłym miesiącu albo co robiłeś w zeszły wtorek. Żeby odpowiedzieć, czyta serie z twojego dziennika.",
+  "wn.c.coachWorkout.title": "Coach może zamienić i skrócić trening",
+  "wn.c.coachWorkout.body":
+    "W trakcie treningu może zaproponować zamianę, zmianę przy zajętym sprzęcie albo zmieszczenie reszty w minutach, które masz. Każda zmiana nadal czeka na Zastosuj.",
+  "wn.c.coachRestAsk.title": "Zapytaj coacha między seriami",
+  "wn.c.coachRestAsk.body":
+    "W przerwie Zapytaj Coacha Liftsmith otwiera czat. W trakcie serii jest schowany, więc nie zasłania Zapisz serię.",
+  "wn.c.chatTimes.title": "Godzina i dzień na czatach",
+  "wn.c.chatTimes.body":
+    "Czaty, w tym Coach Liftsmith, pokazują, kiedy wysłano każdą wiadomość, oraz datę pośrodku, gdy zaczyna się nowy dzień.",
+  "wn.c.coachCreditsSoon.title": "Coach ostrzega, zanim skończą się kredyty",
+  "wn.c.coachCreditsSoon.body":
+    "Czat Coacha Liftsmith pokazuje ostrzeżenie, gdy kredyty na ten miesiąc albo darmowe wiadomości wkrótce się skończą.",
+  "wn.c.coachStats.title": "Coach aktualizuje twoje dane",
+  "wn.c.coachStats.body":
+    "Poproś Coacha Liftsmith o zapisanie wagi albo o zmianę celu, doświadczenia, wzrostu, wieku, płci lub jednostek. Nadal najpierw pokazuje kartę potwierdzenia — nigdy ciąży, cyklu, imienia ani przełączników prywatności.",
+  "wn.c.coachFacts.title": "Coach trzyma się dzisiejszego planu",
+  "wn.c.coachFacts.body":
+    "Coach Liftsmith odpowiada na podstawie dzisiejszego planu, wyniku gotowości i tego, co aplikacja naprawdę zmieniła. Nie przepisuje już późniejszych odpowiedzi, żeby cofać wcześniejszą pomyłkę.",
+  "wn.c.coachRecovery.title": "Coach widzi sen, HRV i kontuzje, które udostępniasz",
+  "wn.c.coachRecovery.body":
+    "Gdy te przełączniki są włączone w ustawieniach coacha Liftsmith, coach odpowiada na podstawie odczytów Oura lub zdrowia, liczb ciała i kontuzji z bólem — nie tylko, że jest połączenie.",
   "wn.c.dbGoodMorning.title": "Good morning z hantlem wygląda dobrze",
   "wn.c.dbGoodMorning.body":
     "Instrukcja trzyma jeden hantel przy klatce, a ciężar dotyczy tego jednego hantla — nie pary zwisającej przy kolanach.",
@@ -4704,6 +5016,40 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.assistantMore.title": "Bir yapay zekâ asistanı antrenmanının daha fazlasını okuyabilir",
+  "wn.c.assistantMore.body":
+    "Bağlı bir asistan kendi egzersizlerini, salonlarını, ilerlemeni ve her antrenmanın daha fazla ayrıntısını okuyabilir. Vücut, toparlanma ve sakatlıklar izin verirsen daha fazlasını paylaşır; bir yemek uygulamasının toplamları sen açana kadar kapalı kalır.",
+  "wn.c.teamSetup.title": "Takım seansı hazırlığı açık kalır",
+  "wn.c.teamSetup.body": "Kayıtlı bir rutin henüz yokken takım seansını başlatmak ekranda kalır ve sonra ne yapılacağını söyler.",
+  "wn.c.coachMore.title": "Koç istediğin şeylerin daha fazlasını yapabilir",
+  "wn.c.coachMore.body":
+    "Salonu değiştirebilir, sakatlığı yönetebilir, rutini düzenleyebilir, kütüphane rutinini kaydedebilir ve setler arasında hareketin nasıl hissettirdiğini kaydedebilir. Sonraki seansı kilitleyebilir, Sadece 1 hareket başlatabilir veya o not görünürken plato düzeltmesi başlatabilir. Her değişiklik hâlâ Uygula’yı bekler.",
+  "wn.c.coachChat.title": "Koç sohbeti daha kolay kullanılır",
+  "wn.c.coachChat.body":
+    "Yanıtı kopyala, uzun yanıtı durdur, sesle sor ve onay ile paylaşım ayarlarını sohbetten aç. Bir değişiklik hâlâ bekliyorsa işaret görünür. Ana ekran kısayolu sohbeti açar.",
+  "wn.c.coachHistory.title": "Koç bir hareketin geçmişine bakar",
+  "wn.c.coachHistory.body":
+    "Liftsmith Koçu’na bir hareketin geçen ay nasıl gittiğini ya da geçen salı ne yaptığını sor. Yanıt için kaydındaki setleri okur.",
+  "wn.c.coachWorkout.title": "Koç antrenmanı değiştirebilir ve kısaltabilir",
+  "wn.c.coachWorkout.body":
+    "Antrenman sırasında bir değişiklik, dolu makine için başka bir hareket ya da kalanı elindeki dakikalara sığdırmayı önerebilir. Her değişiklik yine Uygula’yı bekler.",
+  "wn.c.coachRestAsk.title": "Setler arasında koça sor",
+  "wn.c.coachRestAsk.body":
+    "Dinlenirken Liftsmith Koçu’na sor sohbeti açar. Set sırasında gizli kalır, böylece Seti kaydet’in üstüne binmez.",
+  "wn.c.chatTimes.title": "Sohbetlerde saat ve gün",
+  "wn.c.chatTimes.body":
+    "Liftsmith Coach dahil sohbetler her iletinin gönderildiği saati ve yeni bir gün başladığında ortada tarihi gösterir.",
+  "wn.c.coachCreditsSoon.title": "Koç, krediler bitmeden uyarır",
+  "wn.c.coachCreditsSoon.body": "Liftsmith Koçu sohbeti, bu ayın kredileri veya ücretsiz mesajlar yakında bitecekken bir uyarı gösterir.",
+  "wn.c.coachStats.title": "Koç istatistiklerini günceller",
+  "wn.c.coachStats.body":
+    "Liftsmith Koçu’ndan kilo kaydetmesini ya da hedefini, deneyimini, boyunu, yaşını, cinsiyetini veya birimlerini değiştirmesini iste. Hâlâ önce onay kartı gösterir — asla gebelik, döngü, ad veya gizlilik anahtarları değil.",
+  "wn.c.coachFacts.title": "Koç bugünün planında kalır",
+  "wn.c.coachFacts.body":
+    "Liftsmith Koçu bugünün planı, hazırlık puanın ve uygulamanın gerçekten değiştirdiği şeylerle yanıt verir. Önceki bir karışıklığı sonraki yanıtlarda düzeltmeye devam etmez.",
+  "wn.c.coachRecovery.title": "Koç paylaştığın uyku, HRV ve sakatlıkları görür",
+  "wn.c.coachRecovery.body":
+    "Liftsmith koç ayarlarında bu anahtarlar açıkken koç Oura veya sağlık okumaların, vücut sayıların ve ağrılı sakatlıklarınla yanıt verir — yalnızca bağlantı var demez.",
   "wn.c.dbGoodMorning.title": "Dambıllı good morning doğru görünüyor",
   "wn.c.dbGoodMorning.body":
     "Nasıl yapılır bir dambılı göğüste tutuyor ve ağırlık o tek dambıl için — dizlerin yanında asılı bir çift değil.",

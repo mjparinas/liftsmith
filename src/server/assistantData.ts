@@ -1,24 +1,27 @@
 // What a connected AI assistant may read of a lifter's own synced data, and how it's read (docs/decisions/ai-assistant.md).
 // Everything goes through `shareable`, one allow-list by event type and the link's scopes:
-// - always (training): sets, workouts, notes on them, feedback, swaps, warm-ups, stretches, custom exercise names, and
-//   body weight without body fat;
-// - "body": body fat on weigh-ins and tape measurements;
-// - "recovery": sleep, HRV, resting heart rate, breathing rate, steps and VO2 max readings, and the pre-workout check-in;
+// - always (training): sets, workouts, notes on them, feedback, swaps, warm-ups, stretches, custom exercises, effort
+//   ratings, and body weight without body fat;
+// - "body": body fat on weigh-ins, tape measurements and fitness tests;
+// - "recovery": sleep, HRV, resting heart rate, breathing rate, steps and VO2 max readings, the pre-workout check-in,
+//   workout heart-rate series, and workouts from other apps;
 // - "injuries": injuries, their rules, healing, graded returns and pain ratings;
-// - never: food (calories and macros), cycle logs, TDEE snapshots, gym check-ins with friends, workouts from other
-//   apps, 30-day challenge days and anything not named here. A new event type stays out until it's added on purpose.
+// - "food": daily calories, protein, carbs and fat a food app wrote to Health Connect or Apple Health, and TDEE snapshots;
+// - never: cycle logs, gym check-ins with friends, 30-day challenge days and anything not named here. A new event type
+//   stays out until it's added on purpose.
 // The profile goes through `assistantProfile`, which drops pregnancy and cycle settings and the name.
 // Numbers come from the app's own functions (one source per number, AGENTS.md), run in the lifter's time zone and
 // with their first day of the week (`inZone`), so a week here is the same week as on their phone.
 import { defaultProfile } from "@/lib/defaults";
 import { setWeekStart, weekStartDay } from "@/lib/derive";
-import { EXERCISE_BY_ID } from "@/lib/exercises";
-import type { AppEvent, Profile } from "@/lib/types";
+import { EXERCISE_BY_ID, EXERCISES, registerCustom } from "@/lib/exercises";
+import type { AppEvent, Gym, Profile } from "@/lib/types";
 
 import type { Scope } from "./assistantAuth";
 import { query } from "./db";
 
 const RECOVERY_METRICS = new Set(["sleep", "hrv", "restingHr", "breathing", "steps", "vo2max"]);
+const FOOD_METRICS = new Set(["kcalIn", "protein", "carbs", "fat"]);
 const TRAINING_TYPES = new Set([
   "set",
   "sessionStart",
@@ -48,17 +51,29 @@ export function shareable(e: unknown, scopes: readonly Scope[]): AppEvent | null
   const type = ev.type;
   if (typeof type !== "string" || typeof ev.id !== "string" || typeof ev.at !== "number") return null;
   // A set done lighter for an injury says so (injuryPct): without the injuries scope it's a plain set.
-  if (type === "set" && ev.injuryPct !== undefined && !scopes.includes("injuries")) {
-    return without(ev, "injuryPct") as unknown as AppEvent;
+  // Heart rate on a set or a workout's end is recovery data, so it leaves only with that opt-in.
+  if (type === "set") {
+    let set = ev;
+    if (set.injuryPct !== undefined && !scopes.includes("injuries")) set = without(set, "injuryPct");
+    if (!scopes.includes("recovery")) set = without(set, "hrAvg", "hrMax", "hrEnd");
+    return set as unknown as AppEvent;
+  }
+  if (type === "sessionEnd" && !scopes.includes("recovery")) {
+    return without(ev, "avgHr", "maxHr", "minHr") as unknown as AppEvent;
   }
   if (TRAINING_TYPES.has(type)) return ev as unknown as AppEvent;
   if (type === "bodyweight") {
     if (scopes.includes("body")) return ev as unknown as AppEvent;
     return without(ev, "bodyFat") as unknown as AppEvent;
   }
-  if (type === "measure") return scopes.includes("body") ? (ev as unknown as AppEvent) : null;
-  if (type === "health") return scopes.includes("recovery") && RECOVERY_METRICS.has(String(ev.metric)) ? (ev as unknown as AppEvent) : null;
-  if (type === "feel") return scopes.includes("recovery") ? (ev as unknown as AppEvent) : null;
+  if (type === "measure" || type === "fitTest") return scopes.includes("body") ? (ev as unknown as AppEvent) : null;
+  if (type === "health") {
+    const metric = String(ev.metric);
+    if (FOOD_METRICS.has(metric)) return scopes.includes("food") ? (ev as unknown as AppEvent) : null;
+    return scopes.includes("recovery") && RECOVERY_METRICS.has(metric) ? (ev as unknown as AppEvent) : null;
+  }
+  if (type === "feel" || type === "hrSeries" || type === "outside") return scopes.includes("recovery") ? (ev as unknown as AppEvent) : null;
+  if (type === "tdee") return scopes.includes("food") ? (ev as unknown as AppEvent) : null;
   if (INJURY_TYPES.has(type)) return scopes.includes("injuries") ? (ev as unknown as AppEvent) : null;
   return null;
 }
@@ -172,10 +187,52 @@ export async function eventsBetween(accountId: string, scopes: readonly Scope[],
   );
 }
 
+/** The lifter's gyms, without the saved position used to pick a gym on arrival. */
+export async function gymsOf(accountId: string): Promise<Gym[]> {
+  const rows = await query<{ body: string | null }>(
+    "SELECT body FROM sync_records WHERE account_id = ? AND key LIKE 'gym:%' AND body IS NOT NULL",
+    [accountId],
+  );
+  const out: Gym[] = [];
+  for (const r of rows) {
+    try {
+      const g = JSON.parse(String(r.body)) as Gym;
+      if (g && typeof g.id === "string" && typeof g.name === "string") {
+        const { place: _place, ...rest } = g;
+        void _place;
+        out.push(rest);
+      }
+    } catch {
+      // A broken gym record is left out.
+    }
+  }
+  return out;
+}
+
 /** The newest change to the account's events (the cursor sync hands out), to tell when a summary is stale. */
 export async function lastSeq(accountId: string): Promise<number> {
   const [r] = await query<{ s: number | null }>("SELECT MAX(seq) AS s FROM sync_events WHERE account_id = ?", [accountId]);
   return Number(r?.s ?? 0);
+}
+
+/**
+ * Runs `fn` with this lifter's custom exercises in the library, then removes them. The server never keeps one
+ * account's exercises for the next request. `fn` must be synchronous.
+ */
+export function withCustomExercises<T>(events: readonly AppEvent[], fn: () => T): T {
+  const before = new Set(EXERCISE_BY_ID.keys());
+  registerCustom(events);
+  const added = [...EXERCISE_BY_ID.keys()].filter((id) => !before.has(id));
+  try {
+    return fn();
+  } finally {
+    const map = EXERCISE_BY_ID as Map<string, unknown>;
+    for (const id of added) {
+      map.delete(id);
+      const i = EXERCISES.findIndex((e) => e.id === id);
+      if (i >= 0) EXERCISES.splice(i, 1);
+    }
+  }
 }
 
 /** Exercise names by id for the ids given: the built-in library, then the lifter's own exercises (never registered globally). */

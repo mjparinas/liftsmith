@@ -245,7 +245,7 @@ There is no Android SDK in cloud sessions; APKs and AABs build in GitHub Actions
 One file per topic in `docs/decisions/`, A to Z. Add a line when you add a topic.
 
 - [Adaptive workout options: automatic supersets, heavy lifts alone, warm-up sets, variety](docs/decisions/adaptive-options.md) (`src/lib/autoSuperset.ts`, `generator.ts` `fitPaired`, `Settings.tsx` `AdaptiveOptions`, `why.ts` `pairWhy`)
-- [AI assistant: Claude and other assistants read the lifter's training, read-only, through our MCP server](docs/decisions/ai-assistant.md) (`src/server/assistantAuth.ts`, `assistantClient.ts`, `assistantMcp.ts`, `assistantTools.ts`, `assistantData.ts`, `assistantSnapshot.ts`, `assistantPlan.ts`, `src/lib/assistant.ts`, `AssistantConsent.tsx`, `Connections.tsx` `AssistantCard`)
+- [AI assistant: Claude and other assistants read the lifter's training, read-only, through our MCP server](docs/decisions/ai-assistant.md) (`src/server/assistantAuth.ts`, `assistantClient.ts`, `assistantMcp.ts`, `assistantTools.ts`, `assistantReads.ts`, `assistantData.ts`, `assistantSnapshot.ts`, `assistantPlan.ts`, `src/lib/assistant.ts`, `AssistantConsent.tsx`, `Connections.tsx` `AssistantCard`)
 - [Admin AI helpers](docs/decisions/admin-ai.md) (`src/server/ai.ts`, `src/server/aiHelpers.ts`, `src/app/api/admin/ai/route.api.ts`, `Ai.tsx`, `GymAi.tsx`)
 - [Accounts and sign-in](docs/decisions/accounts-and-sign-in.md) (`Account.tsx`, `src/lib/auth.ts`, `AccountSignInPlugin.java`, `AccountSignInPlugin.swift`)
 - [Additional integrations (candidates, parked)](docs/decisions/additional-integrations.md)

@@ -1316,7 +1316,7 @@ export const emails: Record<string, Words> = {
     points: [
       "Pergunte como foi um exercício neste mês, qual é o treino de hoje e por quê, ou quais músculos estão com poucas séries nesta semana.",
       "Ele só pode ler. Nada do que ele faz muda seus treinos, seu plano ou seus ajustes.",
-      "Você escolhe o que ele vê: seu treino por padrão, e gordura corporal, recuperação ou lesões só se você ativar. Registros do ciclo, fotos, alimentação e mensagens nunca são compartilhados.",
+      "Você escolhe o que ele vê: seu treino por padrão, com exercícios próprios, academias e progresso. Gordura corporal, recuperação, lesões ou totais diários de um app de alimentação, só se você ativar cada um. Registros do ciclo, fotos e mensagens nunca são compartilhados.",
       "Adicione o Liftsmith no seu assistente, entre na conta e toque em Permitir. Ajustes › Apps conectados lista cada assistente e quando ele leu pela última vez, e Desconectar encerra a conexão.",
     ],
     dyk: "Seu assistente também pode explicar melhor uma nota do coach ou uma semana de deload, com os seus próprios números.",
@@ -1326,8 +1326,9 @@ export const emails: Record<string, Words> = {
     intro:
       "O Coach Liftsmith é um coach com quem você conversa dentro do app. Ele conhece seu treino e pode mudar seu plano, mas só do jeito que você aprovar.",
     points: [
-      "Pergunte por que o treino de hoje está assim, o que fazer com um ombro dolorido ou como encaixar uma sessão em 30 minutos.",
-      "Ele pode planejar sua semana, salvar uma rotina, registrar uma lesão, começar um deload ou começar seu treino. Cada mudança aparece como um cartão para você aprovar antes.",
+      "Pergunte por que o treino de hoje está assim, como um exercício foi no mês passado ou como encaixar uma sessão em 30 minutos. Entre as séries, você pode perguntar na tela de descanso.",
+      "Ele pode planejar sua semana, salvar uma rotina ou uma da biblioteca, registrar uma lesão, trocar de academia, editar uma rotina, começar um deload ou começar seu treino. Cada mudança aparece como um cartão para você aprovar antes.",
+      "Peça para registrar um peso ou atualizar meta, experiência, altura, idade, sexo ou unidades — o mesmo cartão de confirmação de tudo o mais.",
       "Ele fica em você, no seu treino, na recuperação e em dicas de nutrição. Para o resto, um não educado.",
       "O Pro inclui 20 mensagens por mês, e seu primeiro treino concluído libera 5 grátis para experimentar.",
     ],

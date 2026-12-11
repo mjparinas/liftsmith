@@ -6,8 +6,8 @@
 "NSHealthUpdateUsageDescription" = "Liftsmith biten antrenmanlarını, kalorilerini ve nabzını Apple Sağlık'a kaydeder.";
 "NSCalendarsFullAccessUsageDescription" = "Liftsmith antrenman günlerini takvimine ekler ve açarsan, sana uygun bir antrenman önerebilmek için ne zaman meşgul olduğuna bakar. Yalnızca saatlere bakar, etkinliklerinin ne olduğuna asla bakmaz.";
 "NSCalendarsUsageDescription" = "Liftsmith antrenman günlerini takvimine ekler ve açarsan, sana uygun bir antrenman önerebilmek için ne zaman meşgul olduğuna bakar. Yalnızca saatlere bakar, etkinliklerinin ne olduğuna asla bakmaz.";
-"NSMicrophoneUsageDescription" = "Laboratuvar'da sesle set kaydını açarsan Liftsmith, “100 ile 8” gibi bir seti söyleyebilmen için mikrofona dokunduğunda dinler. Konuşma bu iPhone'da tanınır, asla kaydedilmez ya da gönderilmez.";
-"NSSpeechRecognitionUsageDescription" = "Liftsmith söylediklerini bu iPhone'da kaydedilmiş bir sete dönüştürür. Sesin asla kaydedilmez ya da gönderilmez.";
+"NSMicrophoneUsageDescription" = "Liftsmith mikrofonu, koç sohbetinde sesli mesaj göndermek için basılı tuttuğunda, Liftsmith Koçu’na sesle sorduğunda ve Laboratuvar’da sesle set kaydını açıp “100 ile 8” gibi bir set söylediğinde kullanır. Sesli mesajlar yalnızca o koça veya danışana gider. Sesle sorma ve Laboratuvar konuşması bu iPhone’da tanınır; ses telefonda kalır, asla kaydedilmez ya da gönderilmez.";
+"NSSpeechRecognitionUsageDescription" = "Liftsmith söylediklerini bu iPhone’da kaydedilmiş bir sete ya da Liftsmith Koçu’na bir soruya dönüştürür. Sesin asla kaydedilmez ya da gönderilmez.";
 
 /* Home-screen quick actions (UIApplicationShortcutItems in Info.plist). */
 "Start workout" = "Antrenmana başla";
@@ -16,3 +16,5 @@
 "Log the current set as planned" = "Geçerli seti planlandığı gibi kaydet";
 "+30 s rest" = "+30 sn dinlenme";
 "Add 30 seconds to the rest timer" = "Dinlenme zamanlayıcısına 30 saniye ekle";
+"Liftsmith Coach" = "Liftsmith Koçu";
+"Open the coach chat" = "Koç sohbetini aç";

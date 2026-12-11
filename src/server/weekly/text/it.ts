@@ -1317,7 +1317,7 @@ export const emails: Record<string, Words> = {
     points: [
       "Chiedi com’è andato un esercizio questo mese, qual è l’allenamento di oggi e perché, o quali muscoli sono indietro con le serie questa settimana.",
       "Può solo leggere. Niente di ciò che fa cambia i tuoi allenamenti, il tuo piano o le tue impostazioni.",
-      "Scegli tu cosa vede: di base il tuo allenamento, e grasso corporeo, recupero o infortuni solo se li attivi. Ciclo, foto, cibo e messaggi non vengono mai condivisi.",
+      "Scegli tu cosa vede: di base il tuo allenamento, con esercizi personali, palestre e progressi. Grasso corporeo, recupero, infortuni o totali alimentari di un’app solo se attivi ciascuno. Ciclo, foto e messaggi non vengono mai condivisi.",
       "Aggiungi Liftsmith nel tuo assistente, accedi e tocca Consenti. Impostazioni › App collegate mostra ogni assistente e quando ha letto l’ultima volta, e Scollega lo chiude.",
     ],
     dyk: "Il tuo assistente può anche spiegarti meglio una nota del coach o una settimana di scarico, con i tuoi numeri.",
@@ -1327,8 +1327,9 @@ export const emails: Record<string, Words> = {
     intro:
       "Coach Liftsmith è un coach a cui puoi scrivere dentro l’app. Conosce il tuo allenamento e può modificare il tuo piano, ma solo come approvi tu.",
     points: [
-      "Chiedi perché l’allenamento di oggi è così, cosa fare con una spalla dolorante o come far stare una sessione in 30 minuti.",
-      "Può pianificare la settimana, salvare una routine, registrare un infortunio, iniziare uno scarico o avviare l’allenamento. Ogni modifica compare come una scheda da approvare prima.",
+      "Chiedi perché l’allenamento di oggi è così, com’è andato un esercizio il mese scorso o come far stare una sessione in 30 minuti. Tra le serie puoi chiedere dalla schermata di recupero.",
+      "Può pianificare la settimana, salvare una routine o una della libreria, registrare un infortunio, cambiare palestra, modificare una routine, iniziare uno scarico o avviare l’allenamento. Ogni modifica compare come una scheda da approvare prima.",
+      "Chiedigli di registrare un peso o di aggiornare obiettivo, esperienza, altezza, età, sesso o unità — stessa scheda di conferma di tutto il resto.",
       "Resta su di te, sul tuo allenamento, sul recupero e sui consigli di nutrizione. A tutto il resto risponde con un no gentile.",
       "Pro include 20 messaggi al mese, e il tuo primo allenamento completato ne sblocca 5 gratuiti per provarlo.",
     ],

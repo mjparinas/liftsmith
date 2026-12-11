@@ -60,6 +60,15 @@ describe("a team session on the tablet", () => {
     expect(document.body.textContent).not.toContain("40");
   });
 
+  it("setup still draws when the coach has no saved routines", async () => {
+    useTeamSession.setState({ session: null, waiting: null });
+    const { useApp } = await import("@/lib/store");
+    useApp.setState({ profile: { ...useApp.getState().profile, routines: undefined } });
+    render(<TeamSession arg="T1" />);
+    expect(await screen.findByRole("heading", { name: "Team session" })).toBeTruthy();
+    expect(screen.queryByText(/tripped up/)).toBeNull();
+  });
+
   it("ending keeps the session on the tablet until the server has it, then says it's saved", () => {
     render(<TeamSession />);
     fireEvent.click(screen.getByRole("button", { name: /^Bo0 of/ }));

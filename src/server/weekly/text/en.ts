@@ -1331,22 +1331,23 @@ export const emails: Record<string, Words> = {
     points: [
       "Ask how a lift has gone this month, what today's workout is and why, or which muscles are short of sets this week.",
       "It can only read. Nothing it does changes your workouts, your plan or your settings.",
-      "You choose what it sees: your training by default, and body fat, recovery or injuries only if you switch them on. Cycle logs, photos, food and messages are never shared.",
+      "You choose what it sees: your training by default, including custom exercises, gyms and progress. Body fat, recovery, injuries, or daily food totals from a food app, only if you switch each one on. Cycle logs, photos and messages are never shared.",
       "Add Liftsmith in your assistant, sign in and tap Allow. Settings › Connected apps lists each assistant with when it last read, and Disconnect ends it.",
     ],
     dyk: "Your assistant can also explain a coach's note or a deload in more detail, using your own numbers.",
   },
   "liftsmith-coach": {
-    title: "Meet Liftsmith coach",
+    title: "Meet Liftsmith Coach",
     intro:
-      "Liftsmith coach is a coach you can message inside the app. It knows your training and can make changes to your plan, but only the ones you approve.",
+      "Liftsmith Coach is a coach you can message inside the app. It knows your training and can make changes to your plan, but only the ones you approve.",
     points: [
-      "Ask why today's workout looks the way it does, what to do about a sore shoulder, or how to fit a session into 30 minutes.",
-      "It can plan your week, save a routine, log an injury, start a deload or start your workout. Each change shows up as a card for you to approve first.",
+      "Ask why today's workout looks the way it does, how a lift went last month, or how to fit a session into 30 minutes. Between sets you can ask from the rest screen.",
+      "It can plan your week, save a routine or a library routine, log an injury, switch gyms, edit a routine, start a deload or start your workout. Each change shows up as a card for you to approve first.",
+      "Ask it to log a weigh-in or update your goal, experience, height, age, sex or units — same confirm card as everything else.",
       "It sticks to you, your training, recovery and nutrition advice. Anything else gets a polite no.",
       "Pro includes 20 messages a month, and your first finished workout unlocks 5 free ones to try it.",
     ],
-    dyk: "Settings › Liftsmith coach lets you choose whether changes ask first, apply with an Undo, or are never made at all.",
+    dyk: "Settings › Liftsmith Coach lets you choose whether changes ask first, apply with an Undo, or are never made at all.",
   },
   "done-today-widget": {
     title: "Done for today on your widgets",

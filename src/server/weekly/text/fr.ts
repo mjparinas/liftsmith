@@ -1323,7 +1323,7 @@ export const emails: Record<string, Words> = {
     points: [
       "Demandez comment un exercice a évolué ce mois-ci, quelle est la séance du jour et pourquoi, ou quels muscles manquent de séries cette semaine.",
       "Il peut seulement lire. Rien de ce qu’il fait ne modifie vos séances, votre plan ou vos réglages.",
-      "Vous choisissez ce qu’il voit : votre entraînement par défaut, et la masse grasse, la récupération ou les blessures seulement si vous les activez. Le suivi du cycle, les photos, l’alimentation et les messages ne sont jamais partagés.",
+      "Vous choisissez ce qu’il voit : votre entraînement par défaut, avec vos exercices perso, vos salles et vos progrès. La masse grasse, la récupération, les blessures, ou les totaux alimentaires d’une app, seulement si vous activez chacun. Le suivi du cycle, les photos et les messages ne sont jamais partagés.",
       "Ajoutez Liftsmith dans votre assistant, connectez-vous et touchez Autoriser. Réglages › Apps connectées liste chaque assistant avec sa dernière lecture, et Déconnecter y met fin.",
     ],
     dyk: "Votre assistant peut aussi vous expliquer plus en détail une note du coach ou une semaine de décharge, avec vos propres chiffres.",
@@ -1333,8 +1333,9 @@ export const emails: Record<string, Words> = {
     intro:
       "Coach Liftsmith est un coach à qui vous pouvez écrire dans l’appli. Il connaît votre entraînement et peut modifier votre plan, mais seulement avec votre accord.",
     points: [
-      "Demandez pourquoi la séance du jour est ainsi, que faire d’une épaule douloureuse ou comment faire tenir une séance en 30 minutes.",
-      "Il peut planifier votre semaine, enregistrer une routine, noter une blessure, lancer une décharge ou démarrer votre séance. Chaque changement apparaît sous forme de carte à approuver d’abord.",
+      "Demandez pourquoi la séance du jour est ainsi, comment un exercice s’est passé le mois dernier ou comment faire tenir une séance en 30 minutes. Entre les séries, vous pouvez demander depuis l’écran de repos.",
+      "Il peut planifier votre semaine, enregistrer une routine ou une routine de la bibliothèque, noter une blessure, changer de salle, modifier une routine, lancer une décharge ou démarrer votre séance. Chaque changement apparaît sous forme de carte à approuver d’abord.",
+      "Demandez-lui de noter un poids ou de mettre à jour votre objectif, votre expérience, votre taille, votre âge, votre sexe ou vos unités — même carte de confirmation que pour le reste.",
       "Il s’en tient à vous, votre entraînement, la récupération et les conseils nutritionnels. Pour le reste, c’est un non poli.",
       "Pro comprend 20 messages par mois, et votre première séance terminée en débloque 5 gratuits pour l’essayer.",
     ],

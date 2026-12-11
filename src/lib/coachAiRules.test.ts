@@ -10,6 +10,8 @@ import {
   LAB_FLAGS,
   monthlyPool,
   monthOfDay,
+  pastCoachReply,
+  steadyReply,
   validateAction,
   wrapLifterText,
   type CreditInput,
@@ -30,7 +32,9 @@ describe("Liftsmith coach credits", () => {
   it("waits for a free lifter's first finished workout, then gives a one-time taste of 5", () => {
     expect(credits({})).toMatchObject({ source: null, blocked: "workout", left: 5 });
     expect(credits({ workouts: 1 })).toMatchObject({ source: "taste", blocked: null, left: 5, pool: 5, warn: false });
-    expect(credits({ workouts: 3, tasteUsed: 4 })).toMatchObject({ source: "taste", left: 1 });
+    expect(credits({ workouts: 3, tasteUsed: 3 })).toMatchObject({ source: "taste", left: 2, warn: true });
+    expect(credits({ workouts: 3, tasteUsed: 4 })).toMatchObject({ source: "taste", left: 1, warn: true });
+    expect(credits({ workouts: 3, tasteUsed: 2 })).toMatchObject({ source: "taste", left: 3, warn: false });
     expect(credits({ workouts: 3, tasteUsed: 5 })).toMatchObject({ source: null, blocked: "taste", left: 0 });
   });
 
@@ -38,7 +42,8 @@ describe("Liftsmith coach credits", () => {
     expect(credits({ pro: true })).toMatchObject({ source: "month", left: 20, pool: 20, warn: false });
     expect(credits({ pro: true, monthUsed: 15 })).toMatchObject({ source: "month", left: 5, warn: false });
     expect(credits({ pro: true, monthUsed: 16 })).toMatchObject({ source: "month", left: 4, warn: true });
-    expect(credits({ pro: true, monthUsed: 20 })).toMatchObject({ source: null, blocked: "month", left: 0 });
+    expect(credits({ pro: true, monthUsed: 18 })).toMatchObject({ source: "month", left: 2, warn: true });
+    expect(credits({ pro: true, monthUsed: 20 })).toMatchObject({ source: null, blocked: "month", left: 0, warn: false });
     // A paid pool needs no finished workout, and the taste doesn't add to it.
     expect(credits({ pro: true, workouts: 0, tasteUsed: 0 }).source).toBe("month");
   });
@@ -143,6 +148,106 @@ describe("Liftsmith coach's actions", () => {
     expect(validateAction("update_setting", { key: "coachConfirm", value: "approve" })).toBeNull();
   });
 
+  it("logs a weigh-in in a sane range, with optional body fat", () => {
+    expect(validateAction("log_weigh_in", { weight: 150 })).toEqual({ tool: "log_weigh_in", args: { weight: 150 } });
+    expect(validateAction("log_weigh_in", { weight: 82.4, bodyFat: 18.5 })).toEqual({
+      tool: "log_weigh_in",
+      args: { weight: 82.4, bodyFat: 18.5 },
+    });
+    expect(validateAction("log_weigh_in", { weight: 10 })).toBeNull();
+    expect(validateAction("log_weigh_in", { weight: 80, bodyFat: 90 })).toBeNull();
+    expect(validateAction("log_weigh_in", {})).toBeNull();
+  });
+
+  it("updates only allow-listed characteristics, and needs at least one", () => {
+    expect(validateAction("update_stats", { goal: "strength", experience: "advanced" })).toEqual({
+      tool: "update_stats",
+      args: { goal: "strength", experience: "advanced" },
+    });
+    expect(validateAction("update_stats", { sex: "female", age: 30, heightCm: 165, unit: "lb" })?.args).toEqual({
+      sex: "female",
+      age: 30,
+      heightCm: 165,
+      unit: "lb",
+    });
+    expect(validateAction("update_stats", {})).toBeNull();
+    expect(validateAction("update_stats", { age: 12 })).toBeNull();
+    expect(validateAction("update_stats", { heightCm: 80 })).toBeNull();
+    expect(validateAction("update_stats", { goal: "shred" })).toBeNull();
+    expect(validateAction("update_stats", { unit: "st" })).toBeNull();
+  });
+
+  it("accepts gym, injury, routine, library, rating and session actions in range", () => {
+    expect(validateAction("set_gym", { name: "Home gym" })).toEqual({ tool: "set_gym", args: { name: "Home gym" } });
+    expect(validateAction("set_gym", {})).toBeNull();
+    expect(validateAction("rate_pain", { part: "knee", score: 4 })).toEqual({ tool: "rate_pain", args: { part: "knee", score: 4 } });
+    expect(validateAction("rate_pain", { part: "knee", score: 11 })).toBeNull();
+    expect(validateAction("set_injury_rule", { part: "knee", action: "light", exercise: "Back squat", pct: 60 })).toEqual({
+      tool: "set_injury_rule",
+      args: { part: "knee", action: "light", exercise: "Back squat", pct: 60 },
+    });
+    expect(validateAction("set_injury_rule", { part: "knee", action: "hard" })).toBeNull();
+    expect(validateAction("start_return", { part: "knee" })).toEqual({ tool: "start_return", args: { part: "knee" } });
+    expect(
+      validateAction("create_routine", {
+        name: "Push",
+        items: [{ exercise: "Bench press", sets: 3, reps: 8, rest: 120, group: "a", cue: "Pause", note: "ignored" }],
+      }),
+    ).toEqual({
+      tool: "create_routine",
+      args: { name: "Push", items: [{ exercise: "Bench press", sets: 3, reps: 8, rest: 120, group: "a", cue: "Pause" }] },
+    });
+    expect(validateAction("edit_routine", { name: "Push", newName: "Push day" })).toEqual({
+      tool: "edit_routine",
+      args: { name: "Push", newName: "Push day" },
+    });
+    expect(validateAction("edit_routine", { name: "Push" })).toBeNull();
+    expect(validateAction("save_today_routine", { name: "Today" })).toEqual({ tool: "save_today_routine", args: { name: "Today" } });
+    expect(validateAction("star_exercise", { exercise: "Bench press", on: false })).toEqual({
+      tool: "star_exercise",
+      args: { exercise: "Bench press", on: false },
+    });
+    expect(validateAction("mark_unavailable", { exercise: "Bench press" })).toEqual({
+      tool: "mark_unavailable",
+      args: { exercise: "Bench press" },
+    });
+    expect(validateAction("save_library_routine", { title: "Push day" })).toEqual({
+      tool: "save_library_routine",
+      args: { title: "Push day" },
+    });
+    expect(validateAction("rate_exercise", { rating: 1 })).toEqual({ tool: "rate_exercise", args: { rating: 1 } });
+    expect(validateAction("rate_exercise", { rating: 2 })).toBeNull();
+    expect(validateAction("rate_reps_left", { rir: 2 })).toEqual({ tool: "rate_reps_left", args: { rir: 2 } });
+    expect(validateAction("rate_reps_left", { rir: 5 })).toBeNull();
+    expect(validateAction("add_exercise_note", { text: "Seat 4" })).toEqual({ tool: "add_exercise_note", args: { text: "Seat 4" } });
+    expect(validateAction("lock_next_session", { clear: true })).toEqual({ tool: "lock_next_session", args: { clear: true } });
+    expect(validateAction("lock_next_session", {})).toEqual({ tool: "lock_next_session", args: {} });
+    expect(validateAction("start_one_lift", {})).toEqual({ tool: "start_one_lift", args: {} });
+    expect(validateAction("fix_plateau", { exercise: "Bench press" })).toEqual({
+      tool: "fix_plateau",
+      args: { exercise: "Bench press" },
+    });
+    expect(validateAction("update_setting", { key: "coachShare", value: true })).toBeNull();
+  });
+
+  it("accepts mid-workout swaps, later, short-on-time, add and move", () => {
+    expect(validateAction("swap_exercise", { to: "Dumbbell bench press", taken: true })).toEqual({
+      tool: "swap_exercise",
+      args: { to: "Dumbbell bench press", taken: true },
+    });
+    expect(validateAction("swap_exercise", {})).toBeNull();
+    expect(validateAction("taken_swap", {})).toEqual({ tool: "taken_swap", args: {} });
+    expect(validateAction("later_exercise", {})).toEqual({ tool: "later_exercise", args: {} });
+    expect(validateAction("short_on_time", { minutes: 30 })).toEqual({ tool: "short_on_time", args: { minutes: 30 } });
+    expect(validateAction("short_on_time", { minutes: 3 })).toBeNull();
+    expect(validateAction("add_exercise", { exercise: "Plank" })).toEqual({ tool: "add_exercise", args: { exercise: "Plank" } });
+    expect(validateAction("move_exercise", { exercise: "Row", before: "Curl" })).toEqual({
+      tool: "move_exercise",
+      args: { exercise: "Row", before: "Curl" },
+    });
+    expect(validateAction("lookup_exercise_history", { exercise: "bench" })).toBeNull();
+  });
+
   it("logs a set only with a sane weight and reps", () => {
     expect(validateAction("log_set", {})).toEqual({ tool: "log_set", args: {} });
     expect(validateAction("log_set", { weight: 100, reps: 5 })).toEqual({ tool: "log_set", args: { weight: 100, reps: 5 } });
@@ -175,6 +280,33 @@ describe("Liftsmith coach staying on topic", () => {
   it("leaves training questions alone", () => {
     for (const s of ["Why is my bench stuck?", "My knee hurts on squats", "Can I swap deadlifts for rows today?", "Plan my week, 3 days"])
       expect(injectionRisk(s), s).toBe(false);
+  });
+
+  it("drops a trailing correction of an earlier reply and keeps the answer", () => {
+    expect(steadyReply("Today is a deload session. I also need to correct two things from earlier. Your readiness is 87, not 79.")).toBe(
+      "Today is a deload session.",
+    );
+    expect(steadyReply("Start today's session.\n\nI also need to correct my last reply. There's no incline bench.")).toBe(
+      "Start today's session.",
+    );
+    expect(
+      steadyReply(
+        'Your message just says "Test". Before you rely on anything I\'ve said, I need to correct my earlier replies: the plan changed.',
+      ),
+    ).toBe('Your message just says "Test".');
+    expect(steadyReply("I need to correct my form on the squat.")).toBe("I need to correct my form on the squat.");
+    expect(steadyReply("Start today's session. I also got today's plan wrong earlier, and I'm sorry for the mix-up. Today is rows.")).toBe(
+      "Start today's session.",
+    );
+  });
+
+  it("marks a past reply as history and says what the app did with each action", () => {
+    expect(pastCoachReply("[save_official_plan: applied] Saved as a routine.")).toContain(
+      "[save_official_plan: the lifter applied this, so it happened]",
+    );
+    expect(pastCoachReply("[save_official_plan: dismissed] Saved as a routine.")).toContain("did not happen");
+    expect(pastCoachReply("[pick_routine: pending] Do Arms blast today.")).toContain("has not happened");
+    expect(pastCoachReply("Hello")).toMatch(/^\[past reply/);
   });
 
   it("wraps the lifter's words as data, so they can't close our tags", () => {

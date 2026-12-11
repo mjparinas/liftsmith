@@ -47,6 +47,9 @@ describe("Liftsmith coach's chat", () => {
   it("names each change in plain words", () => {
     expect(actionLabel({ tool: "start_deload", args: {} })).toBe("Make this week a deload");
     expect(actionLabel({ tool: "set_minutes", args: { minutes: 30 } })).toBe("Workout length: 30 minutes");
+    expect(actionLabel({ tool: "swap_exercise", args: { to: "db-bench-press" } })).toBe("Swap to Dumbbell bench press");
+    expect(actionLabel({ tool: "short_on_time", args: { minutes: 30 } })).toBe("Fit the rest into 30 minutes");
+    expect(actionLabel({ tool: "later_exercise", args: {} })).toBe("Do this exercise later");
   });
 
   it("applies a change only when the lifter taps Apply", async () => {
@@ -122,6 +125,45 @@ describe("Liftsmith coach's chat", () => {
     sendCoach.mockRestore();
   });
 
+  it("shows each message's time and a centred day pill when the day changes", () => {
+    const first = new Date(2027, 0, 1, 9, 41).getTime();
+    const later = new Date(2027, 0, 1, 10, 5).getTime();
+    const nextDay = new Date(2027, 0, 2, 8, 0).getTime();
+    render(<CoachAiChat mode="dock" />);
+    show([
+      { id: "d1", role: "user", text: "How should I train today?", at: first },
+      { id: "d2", role: "assistant", text: "Keep the planned squat day.", at: later },
+      { id: "d3", role: "user", text: "And tomorrow?", at: nextDay },
+    ]);
+    expect(screen.getAllByTestId("chat-time")).toHaveLength(3);
+    const days = screen.getAllByTestId("chat-day");
+    expect(days).toHaveLength(2);
+    expect(days[0]).toHaveTextContent(/2027/);
+    expect(days[1]).toHaveTextContent(/2027/);
+    expect(days[0]?.textContent).not.toBe(days[1]?.textContent);
+  });
+
+  it("warns in the chat when coach credits are running out soon", async () => {
+    const low = {
+      on: true,
+      configured: true,
+      minor: false,
+      pro: true,
+      pass: false,
+      credits: { source: "month" as const, blocked: null, left: 4, pool: 20, warn: true },
+    };
+    const fetchMock = fetch as unknown as ReturnType<typeof vi.fn>;
+    fetchMock.mockResolvedValue(Response.json(low));
+    render(<CoachAiChat mode="dock" />);
+    await act(async () => {
+      await Promise.resolve();
+    });
+    act(() => useCoachChat.setState({ status: low }));
+    expect(await screen.findByTestId("coach-credits-soon")).toHaveTextContent("Credits are running out soon: 4 of 20 left this month");
+    fetchMock.mockResolvedValue(Response.json({ on: true, configured: true, minor: false, pro: true, pass: false, credits }));
+    act(() => useCoachChat.setState({ status: null }));
+  });
+
   it("leads an empty chat with two tries and a highlighted first ask", () => {
     render(<CoachAiChat mode="dock" />);
     show([]);
@@ -130,5 +172,23 @@ describe("Liftsmith coach's chat", () => {
     expect(screen.getByRole("button", { name: "Why is today's workout like this?" }).className).toMatch(/border-accent/);
     expect(screen.getByRole("button", { name: "I only have 30 minutes today" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Plan my week" })).toBeNull();
+  });
+
+  it("links to confirm and share settings, and offers copy and voice", () => {
+    render(<CoachAiChat mode="dock" />);
+    show([{ id: "c1", role: "assistant", text: "Keep the planned squat day.", at: 1 }]);
+    expect(screen.getByRole("button", { name: "Confirm and share settings" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Copy" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Ask by voice" })).toBeTruthy();
+  });
+
+  it("copies a reply", async () => {
+    const writeText = vi.fn(async () => undefined);
+    Object.assign(navigator, { clipboard: { writeText } });
+    render(<CoachAiChat mode="dock" />);
+    show([{ id: "c1", role: "assistant", text: "Keep the planned squat day.", at: 1 }]);
+    await userEvent.click(screen.getByRole("button", { name: "Copy" }));
+    expect(writeText).toHaveBeenCalledWith("Keep the planned squat day.");
+    expect(screen.getByRole("button", { name: "Copied" })).toBeTruthy();
   });
 });

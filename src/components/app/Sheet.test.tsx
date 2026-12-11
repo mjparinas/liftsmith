@@ -169,7 +169,7 @@ describe("Sheet", () => {
 
   it("keeps a pinned sheet from scrolling as a whole, with room for the phone's nav bar", () => {
     render(
-      <Sheet open onClose={() => {}} title="Liftsmith coach" pin>
+      <Sheet open onClose={() => {}} title="Liftsmith Coach" pin>
         <p>Chat</p>
       </Sheet>,
     );
