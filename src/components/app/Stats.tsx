@@ -12,7 +12,7 @@ import { MUSCLE_LABEL, MUSCLES } from "@/lib/types";
 import { fmtBodyweight, fmtNum, fromKg } from "@/lib/units";
 import { useNow } from "@/lib/useNow";
 
-import { useGame } from "./Achievements";
+import { StreakCard, useGame } from "./Achievements";
 import { GoalsCard } from "./Coach";
 import { RecapAndPhotos, StrengthCard } from "./Extras";
 import { ago } from "./format";
@@ -21,7 +21,7 @@ import { Icon, type IconName } from "./icons";
 import { CoachNotes } from "./Insights";
 import { OneRmSection } from "./OneRepMax";
 import { ProStats } from "./ProStats";
-import { go, useRoute } from "./router";
+import { go, goBack, useRoute } from "./router";
 import { ShareStat } from "./ShareStat";
 import { HUE } from "./theme";
 import { Button, EmptyState, ScreenHeader, Section, StatTile } from "./ui";
@@ -50,6 +50,24 @@ function Spark({ points, empty }: { points: number[]; empty?: string }) {
   );
 }
 
+function WeekStreakPage() {
+  const g = useGame();
+  const { profile } = useApp();
+  const s = g.streak;
+  return (
+    <div className="desk-col pb-2" data-testid="week-streak">
+      <ScreenHeader back={{ label: t("progress.back"), onClick: () => goBack() }} title={t("progress.streak")} />
+      <div className="mt-4">
+        <StreakCard g={g} />
+      </div>
+      <div className="card mt-3 p-4">
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{t("progress.thisWeek")}</p>
+        <p className="display mt-2 text-[1.75rem]">{t("progress.ofGoal", { n: s.thisWeek, goal: Math.max(1, profile.daysPerWeek) })}</p>
+      </div>
+    </div>
+  );
+}
+
 export function Stats() {
   const { stats, profile } = useApp();
   const now = useNow();
@@ -59,11 +77,13 @@ export function Stats() {
   const thisWeek = stats.weeklyMuscleSets.at(-1)!;
   // #/stats/strength (the fitness age card's "See strength score") lands on the strength score, not the top, and
   // #/stats/bodyweight (Settings › Body and units › Body weight) on the weigh-in.
+  // #/stats/streak (Today's flame, and the Week streak tile) opens the week streak page.
   const { arg } = useRoute();
   useEffect(() => {
     const id = arg === "strength" ? "strength-score" : arg === "bodyweight" ? "bodyweight" : undefined;
     if (id) document.getElementById(id)?.scrollIntoView?.({ block: "start" });
   }, [arg]);
+  if (arg === "streak") return <WeekStreakPage />;
   const tiles: [string, string, string, IconName, string][] = [
     ["workouts", t("progress.workouts"), num(stats.sessions.length), "dumbbell", HUE.accent],
     // Before the first goal week is met, a flat "0" streak reads like a telling-off: show this week's days toward it.
@@ -88,9 +108,15 @@ export function Stats() {
           tiles that say whether the lifter is showing up, then the recap and photos. Total sets, total volume and
           the "lifted in total" comparison went; DOTS and the calorie estimate live in Tools; badges on Awards. */}
       <div className="desk-span mt-4 grid grid-cols-2 gap-3">
-        {tiles.map(([k, label, v, icon, hue]) => (
-          <StatTile key={k} label={label} value={v} icon={icon} tint={hue} />
-        ))}
+        {tiles.map(([k, label, v, icon, hue]) =>
+          k === "streak" ? (
+            <button key={k} type="button" className="press w-full text-left" onClick={() => go("stats", "streak")} aria-label={label}>
+              <StatTile label={label} value={v} icon={icon} tint={hue} />
+            </button>
+          ) : (
+            <StatTile key={k} label={label} value={v} icon={icon} tint={hue} />
+          ),
+        )}
       </div>
       <RecapAndPhotos />
       {/* Strength score and body weight sit as a pair so desktop columns share a title baseline and

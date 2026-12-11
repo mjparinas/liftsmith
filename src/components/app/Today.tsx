@@ -10,7 +10,7 @@ import { busyTimes, fitLength, freeMinutes, type Busy } from "@/lib/calendar";
 import { scheduleOn } from "@/lib/coachSchedule";
 import { dayKey as calendarDayKey, sessionDetail } from "@/lib/dashboard";
 import type { SessionSummary } from "@/lib/derive";
-import { flameTaps } from "@/lib/eggs";
+import { flameTaps, LOGO_TAP_GAP_MS } from "@/lib/eggs";
 import { can } from "@/lib/entitlements";
 import { exercise, EXERCISE_BY_ID } from "@/lib/exercises";
 import { bonusToday, freeAdaptiveLeft } from "@/lib/freeAdaptive";
@@ -76,34 +76,46 @@ import { Button, Chip, CountDot, LinkToggle, ProBadge, ProTag, Ring, Section } f
 export function Flame({ weeks, freezes = 0 }: { weeks: number; freezes?: number }) {
   const lit = weeks > 0;
   // The streak flame easter egg (eggs.ts, freeAdaptive.ts): seven quick taps give a free lifter an extra day of
-  // adaptive workouts. Hidden on purpose, like the logo's: the tap target is out of the Tab order and away from
-  // screen readers, which still read the streak from the pill underneath.
+  // adaptive workouts. A single tap opens the week streak on Progress, after the tap window so the egg still works.
   const taps = useRef<number[]>([]);
+  const goTimer = useRef(0);
   const bonusDay = useApp((s) => s.bonusDay);
-  const tap = () => {
+  useEffect(() => () => window.clearTimeout(goTimer.current), []);
+  const openStreak = () => go("stats", "streak");
+  const tap = (immediate: boolean) => {
     const now = Date.now();
     const r = flameTaps(taps.current, now);
     taps.current = r.taps;
-    if (!r.open) return;
-    const got = bonusDay(now);
-    if (!got) return;
-    if (got === "ok") {
-      haptic("celebrate");
-      sound.badge();
-    } else haptic("tick");
-    toast(t(`egg.flame.${got}`));
+    window.clearTimeout(goTimer.current);
+    if (r.open) {
+      const got = bonusDay(now);
+      if (got) {
+        if (got === "ok") {
+          haptic("celebrate");
+          sound.badge();
+        } else haptic("tick");
+        toast(t(`egg.flame.${got}`));
+        return;
+      }
+    }
+    if (immediate) {
+      openStreak();
+      return;
+    }
+    goTimer.current = window.setTimeout(openStreak, LOGO_TAP_GAP_MS);
   };
   return (
     <span className="relative inline-flex">
-      <FlamePill weeks={weeks} freezes={freezes} lit={lit} />
+      <span aria-hidden>
+        <FlamePill weeks={weeks} freezes={freezes} lit={lit} />
+      </span>
       {/* It covers the pill, so it carries the pill's hover title too. */}
       <button
         type="button"
-        tabIndex={-1}
-        aria-hidden
-        onClick={tap}
+        onClick={(e) => tap(e.detail === 0)}
+        aria-label={streakTitle(weeks, freezes)}
         title={streakTitle(weeks, freezes)}
-        className="absolute inset-0 rounded-full"
+        className="press absolute inset-0 rounded-full"
       />
     </span>
   );
@@ -117,7 +129,7 @@ const streakTitle = (weeks: number, freezes: number) =>
 function FlamePill({ weeks, freezes, lit }: { weeks: number; freezes: number; lit: boolean }) {
   return (
     <span
-      // h-12 matches Lv / AI / Settings on the utility row (one control band).
+      // h-12 matches Lv / coach / Settings on the utility row (one control band).
       className={`num inline-flex h-12 items-center gap-1 rounded-full border px-2.5 text-sm font-bold ${lit ? "border-ember/40 bg-ember/12 text-ember" : "border-line bg-surface text-faint"}`}
       title={streakTitle(weeks, freezes)}
     >
@@ -331,13 +343,15 @@ export function Today() {
           <div className="flex shrink-0 items-center gap-2">
             {/* No streak yet: the This week card says how many more days start one, rather than a flat 0 here. */}
             {(streak.weeks > 0 || streak.freezes > 0) && <Flame weeks={streak.weeks} freezes={streak.freezes} />}
-            {/* Plain text, not a button: the Awards tab is the one way to Awards (UX audit, 2026-11-13). */}
-            <span
-              className="num inline-flex h-12 items-center rounded-full border border-violet/40 bg-violet/12 px-2.5 text-sm font-bold text-violet"
+            <button
+              type="button"
+              onClick={() => go("achievements")}
+              aria-label={t("td.openAwards", { n: lvl.level })}
+              className="press num inline-flex h-12 items-center rounded-full border border-violet/40 bg-violet/12 px-2.5 text-sm font-bold text-violet"
               title={t("td.lvlTitle", { title: lvl.title, into: lvl.into, span: lvl.span, next: lvl.next ?? t("td.max") })}
             >
               {t("td.lv", { n: lvl.level })}
-            </span>
+            </button>
             {/* Liftsmith coach lives here on Today so it never fights Start workout (CoachAiBubble.tsx). */}
             <TodayCoachAiChip />
             <button
@@ -345,7 +359,7 @@ export function Today() {
               aria-label={t("td.settings")}
               onClick={() => go("settings")}
               // The desktop sidebar has Settings (App.tsx), so the gear would be a second way there.
-              // size-12 matches the AI chip so the utility row keeps one control band.
+              // size-12 matches the coach chip so the utility row keeps one control band.
               className="press grid desk:hidden size-12 place-items-center rounded-full border border-line bg-surface text-muted hover:text-ink"
             >
               <Icon name="settings" size={18} />
