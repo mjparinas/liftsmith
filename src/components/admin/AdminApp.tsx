@@ -725,6 +725,7 @@ export function AdminApp() {
       {tab === "Automations" && <Automations admin={isAdmin} />}
       {tab === "AI" && (
         <AiSpend
+          admin={isAdmin}
           goUser={(q) => {
             if (!q.includes("@") && /^[A-Za-z0-9_-]{8,64}$/.test(q)) navigate({ tab: "Users", open: q });
             else navigate({ tab: "Users", open: null, q });

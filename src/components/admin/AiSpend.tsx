@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 
 import type { AiSpendReport, TokenTotals } from "@/server/aiSpendReport";
+import type { CoachGrantRow } from "@/server/coachAiGrants";
 
 import { Card, fmtDay, fmtInt, fmtUsd, LineChart, Table, Tile } from "./charts";
 import { CardBones, Loading, TileBones } from "./Skeletons";
@@ -23,14 +24,17 @@ function tokenLine(t: TokenTotals): string {
 }
 
 function poolLabel(u: AiSpendReport["coach"]["topUsers"][number]): string {
+  if (u.unlimited) return "Unlimited";
   if (u.pass && u.pro) return `Pro + Pass (${u.pool})`;
   if (u.pass) return `Pass (${u.pool})`;
   if (u.pro) return `Pro (${u.pool})`;
   return `Taste (${u.pool})`;
 }
 
-export function AiSpend({ goUser }: { goUser: (q: string) => void }) {
-  const [data, setData] = useState<AiSpendReport | null>(null);
+type SpendPage = AiSpendReport & { unlimited?: CoachGrantRow[] };
+
+export function AiSpend({ goUser, admin = false }: { goUser: (q: string) => void; admin?: boolean }) {
+  const [data, setData] = useState<SpendPage | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [round, setRound] = useState(0);
   useEffect(() => {
@@ -42,7 +46,7 @@ export function AiSpend({ goUser }: { goUser: (q: string) => void }) {
         if (!live) return;
         if (!r.ok) return setError(j.error ?? `Answered ${r.status}.`);
         setError(null);
-        setData(j);
+        setData(j as SpendPage);
       })
       .catch(() => live && setError("Didn't load."));
     return () => {
@@ -198,6 +202,13 @@ export function AiSpend({ goUser }: { goUser: (q: string) => void }) {
         </Card>
       </div>
 
+      <UnlimitedGrants
+        admin={admin}
+        rows={data.unlimited ?? []}
+        goUser={goUser}
+        onChanged={(unlimited) => setData((d) => (d ? { ...d, unlimited } : d))}
+      />
+
       <Card
         title="Coach spend by account"
         subtitle="Top accounts this Pacific month (credits used, or free taste). Open Users to inspect one."
@@ -214,7 +225,7 @@ export function AiSpend({ goUser }: { goUser: (q: string) => void }) {
               {u.email ?? u.accountId}
             </button>,
             poolLabel(u),
-            u.blocked ? `Blocked (${u.blocked})` : fmtInt(u.creditsLeft),
+            u.unlimited ? "Unlimited" : u.blocked ? `Blocked (${u.blocked})` : fmtInt(u.creditsLeft),
             u.monthUsed > 0 ? fmtInt(u.monthUsed) : u.tasteUsed > 0 ? `${fmtInt(u.tasteUsed)} taste` : "0",
             fmtUsd(u.monthSpendUsd, 4),
             `${fmtInt(u.dayTurns)} · ${fmtUsd(u.daySpendUsd, 4)}`,
@@ -230,5 +241,113 @@ export function AiSpend({ goUser }: { goUser: (q: string) => void }) {
         </p>
       )}
     </div>
+  );
+}
+
+function UnlimitedGrants({
+  admin,
+  rows,
+  goUser,
+  onChanged,
+}: {
+  admin: boolean;
+  rows: CoachGrantRow[];
+  goUser: (q: string) => void;
+  onChanged: (rows: CoachGrantRow[]) => void;
+}) {
+  const [email, setEmail] = useState("");
+  const [msg, setMsg] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const send = async (body: Record<string, unknown>) => {
+    setBusy(true);
+    const r = await fetch("/api/admin/ai-spend/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const j = (await r.json().catch(() => ({}))) as { error?: string; unlimited?: CoachGrantRow[] };
+    setBusy(false);
+    if (!r.ok) {
+      setMsg(j.error ?? "That didn't work.");
+      return;
+    }
+    setMsg(body.on ? "Unlimited coach tokens are on for that account." : "Unlimited coach tokens are off for that account.");
+    if (j.unlimited) onChanged(j.unlimited);
+    if (body.on) setEmail("");
+  };
+  return (
+    <Card
+      title="Unlimited coach tokens"
+      subtitle="An admin can give one account unlimited Liftsmith Coach credits. The monthly pool and the day's 15-turn and $3 limits stop applying. Usage is still recorded."
+    >
+      {admin && (
+        <form
+          className="flex flex-wrap items-end gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (email.trim()) void send({ action: "coachUnlimited", email: email.trim(), on: true });
+          }}
+        >
+          <div>
+            <label htmlFor="coach-unlimited-email" className="block text-xs text-muted">
+              Account email
+            </label>
+            <input
+              id="coach-unlimited-email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              autoComplete="off"
+              className="card mt-1 w-64 max-w-full px-2 py-1.5 text-sm"
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={busy || !email.trim()}
+            className="btn press btn-primary px-3 py-1.5 text-sm font-semibold disabled:opacity-50"
+          >
+            Give unlimited tokens
+          </button>
+        </form>
+      )}
+      {msg && (
+        <p role="status" className="mt-2 text-sm text-muted">
+          {msg}
+        </p>
+      )}
+      <div className="mt-3">
+        <Table
+          columns={admin ? ["Account", "Granted by", "When", ""] : ["Account", "Granted by", "When"]}
+          rows={rows.map((g) => {
+            const cells = [
+              <button
+                key={g.accountId}
+                type="button"
+                className="press text-left font-semibold text-accent underline-offset-2 hover:underline"
+                onClick={() => goUser(g.email || g.accountId)}
+              >
+                {g.email ?? g.accountId}
+              </button>,
+              g.grantedBy,
+              new Date(g.grantedAt).toLocaleString("en-US"),
+            ];
+            if (admin)
+              cells.push(
+                <button
+                  key={`${g.accountId}-off`}
+                  type="button"
+                  disabled={busy}
+                  className="press rounded-lg border border-line px-3 py-1.5 text-sm disabled:opacity-50"
+                  onClick={() => void send({ action: "coachUnlimited", id: g.accountId, on: false })}
+                >
+                  Remove unlimited
+                </button>,
+              );
+            return cells;
+          })}
+          empty="No account has unlimited coach tokens."
+        />
+      </div>
+    </Card>
   );
 }

@@ -8,6 +8,7 @@
 //                                   their email without one, typed exactly (admins; docs/decisions/moderation.md)
 //   {action: "mod", id, what, reason?, days?}  moderate their Friends profile: warn, suspend, ban, shadow, unban,
 //                                   boardsOff, boardsOn, resetName, resetHandle, dismiss (admins)
+//   {action: "coachUnlimited", id, on}  give or take away unlimited Liftsmith Coach credits (admins)
 // GET ?q= also takes filter (all, reported, actioned, teens) and sort (newest, reports, seen).
 import { deleteAccount, resetAccount } from "@/server/accounts";
 import { audit, json, requireStaff } from "@/server/adminAuth";
@@ -23,6 +24,7 @@ import {
   USER_FILTERS,
   USER_SORTS,
 } from "@/server/adminUsers";
+import { coachGrantView, provisionCoachUnlimited } from "@/server/coachAiGrants";
 import { moderate, moderationFor, parseAction } from "@/server/socialModeration";
 
 export const dynamic = "force-dynamic";
@@ -39,7 +41,7 @@ export async function GET(req: Request) {
     const detail = await accountDetail(id);
     if (!detail) return json(404, { error: "No account with that id." });
     if (gate.staff.role === "support") await audit(gate.staff.email, "account.view", id);
-    return json(200, { account: detail, moderation: await moderationFor(id) });
+    return json(200, { account: detail, moderation: await moderationFor(id), coach: await coachGrantView(id) });
   }
   const filter = USER_FILTERS.find((f) => f === q.get("filter")) ?? "all";
   const sort = USER_SORTS.find((x) => x === q.get("sort")) ?? "newest";
@@ -100,6 +102,14 @@ export async function POST(req: Request) {
       await resetAccount(id);
       await audit(who, "account.reset", id);
       return json(200, { ok: true });
+    }
+    case "coachUnlimited": {
+      if (!admin) return json(403, { error: "Only an admin can do that." });
+      if (!id) return json(400, { error: "Which account?" });
+      const r = await provisionCoachUnlimited({ id, on: body.on }, who);
+      if (!r.ok) return json(r.status, { error: r.error });
+      await audit(who, body.on ? "account.coachUnlimited" : "account.coachLimited", id);
+      return json(200, { ok: true, coach: await coachGrantView(id) });
     }
     case "mod": {
       if (!admin) return json(403, { error: "Only an admin can do that." });

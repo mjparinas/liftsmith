@@ -111,6 +111,7 @@ export const en = {
   "lsc.block.daySpend": "That's today's spending limit. Ask again tomorrow.",
   "lsc.credits.taste": { one: "{count} free message left", other: "{count} free messages left" },
   "lsc.credits.month": { one: "{count} credit left this month", other: "{count} credits left this month" },
+  "lsc.credits.unlimited": "Unlimited credits",
   "lsc.credits.low": "Low: {count} of {pool} credits left this month",
   "lsc.credits.soon": "Credits are running out soon: {count} of {pool} left this month",
   "lsc.credits.soonTaste": {
@@ -255,6 +256,7 @@ export const es: Partial<Record<Key, Message>> = {
   "lsc.block.daySpend": "Has llegado al límite de hoy. Vuelve a preguntar mañana.",
   "lsc.credits.taste": { one: "Te queda {count} mensaje gratis", other: "Te quedan {count} mensajes gratis" },
   "lsc.credits.month": { one: "Te queda {count} crédito este mes", other: "Te quedan {count} créditos este mes" },
+  "lsc.credits.unlimited": "Créditos ilimitados",
   "lsc.credits.low": "Quedan pocos: {count} de {pool} créditos este mes",
   "lsc.credits.soon": "Los créditos se están acabando: quedan {count} de {pool} este mes",
   "lsc.credits.soonTaste": {
@@ -396,6 +398,7 @@ export const fr: Partial<Record<Key, Message>> = {
   "lsc.block.daySpend": "C’est la limite du jour. Reposez la question demain.",
   "lsc.credits.taste": { one: "{count} message gratuit restant", other: "{count} messages gratuits restants" },
   "lsc.credits.month": { one: "{count} crédit restant ce mois-ci", other: "{count} crédits restants ce mois-ci" },
+  "lsc.credits.unlimited": "Crédits illimités",
   "lsc.credits.low": "Bientôt épuisés : {count} crédits sur {pool} restants ce mois-ci",
   "lsc.credits.soon": "Les crédits seront bientôt épuisés : {count} sur {pool} restants ce mois-ci",
   "lsc.credits.soonTaste": {
@@ -537,6 +540,7 @@ export const de: Partial<Record<Key, Message>> = {
   "lsc.block.daySpend": "Das ist das Tageslimit. Frag morgen wieder.",
   "lsc.credits.taste": { one: "Noch {count} kostenlose Nachricht", other: "Noch {count} kostenlose Nachrichten" },
   "lsc.credits.month": { one: "Noch {count} Credit diesen Monat", other: "Noch {count} Credits diesen Monat" },
+  "lsc.credits.unlimited": "Unbegrenzte Credits",
   "lsc.credits.low": "Fast aufgebraucht: noch {count} von {pool} Credits diesen Monat",
   "lsc.credits.soon": "Die Credits gehen bald aus: noch {count} von {pool} diesen Monat",
   "lsc.credits.soonTaste": {
@@ -678,6 +682,7 @@ export const it: Partial<Record<Key, Message>> = {
   "lsc.block.daySpend": "È il limite di oggi. Richiedi domani.",
   "lsc.credits.taste": { one: "Ti resta {count} messaggio gratuito", other: "Ti restano {count} messaggi gratuiti" },
   "lsc.credits.month": { one: "Ti resta {count} credito questo mese", other: "Ti restano {count} crediti questo mese" },
+  "lsc.credits.unlimited": "Crediti illimitati",
   "lsc.credits.low": "Stanno finendo: {count} crediti su {pool} rimasti questo mese",
   "lsc.credits.soon": "I crediti stanno per finire: ne restano {count} su {pool} questo mese",
   "lsc.credits.soonTaste": {
@@ -819,6 +824,7 @@ export const ja: Partial<Record<Key, Message>> = {
   "lsc.block.daySpend": "今日の上限に達しました。また明日質問してください。",
   "lsc.credits.taste": { other: "無料メッセージ残り{count}件" },
   "lsc.credits.month": { other: "今月のクレジット残り{count}" },
+  "lsc.credits.unlimited": "クレジットは無制限です",
   "lsc.credits.low": "残りわずか：今月のクレジットは{pool}のうち残り{count}",
   "lsc.credits.soon": "クレジットがもうすぐなくなります：今月は{pool}のうち残り{count}",
   "lsc.credits.soonTaste": { other: "無料メッセージがもうすぐなくなります：残り{count}件" },
@@ -957,6 +963,7 @@ export const pt: Partial<Record<Key, Message>> = {
   "lsc.block.daySpend": "Esse é o limite de hoje. Pergunte de novo amanhã.",
   "lsc.credits.taste": { one: "Resta {count} mensagem grátis", other: "Restam {count} mensagens grátis" },
   "lsc.credits.month": { one: "Resta {count} crédito este mês", other: "Restam {count} créditos este mês" },
+  "lsc.credits.unlimited": "Créditos ilimitados",
   "lsc.credits.low": "Acabando: restam {count} de {pool} créditos este mês",
   "lsc.credits.soon": "Os créditos estão acabando: restam {count} de {pool} este mês",
   "lsc.credits.soonTaste": {
@@ -1098,6 +1105,7 @@ export const ko: Partial<Record<Key, Message>> = {
   "lsc.block.daySpend": "오늘 한도에 도달했어요. 내일 다시 물어보세요.",
   "lsc.credits.taste": { other: "무료 메시지 {count}개 남음" },
   "lsc.credits.month": { other: "이번 달 {count}크레딧 남음" },
+  "lsc.credits.unlimited": "크레딧 무제한",
   "lsc.credits.low": "거의 다 썼어요: 이번 달 {pool}크레딧 중 {count}크레딧 남음",
   "lsc.credits.soon": "크레딧이 곧 떨어집니다: 이번 달 {pool} 중 {count} 남음",
   "lsc.credits.soonTaste": { other: "무료 메시지가 곧 떨어집니다: {count}개 남음" },
@@ -1256,6 +1264,7 @@ export const pl: Partial<Record<Key, Message>> = {
     many: "Zostało {count} kredytów w tym miesiącu",
     other: "Zostało {count} kredytu w tym miesiącu",
   },
+  "lsc.credits.unlimited": "Nielimitowane kredyty",
   "lsc.credits.low": "Kończą się: zostało {count} z {pool} kredytów w tym miesiącu",
   "lsc.credits.soon": "Kredyty wkrótce się skończą: zostało {count} z {pool} w tym miesiącu",
   "lsc.credits.soonTaste": {
@@ -1399,6 +1408,7 @@ export const tr: Partial<Record<Key, Message>> = {
   "lsc.block.daySpend": "Bugünkü sınıra ulaştın. Yarın tekrar sor.",
   "lsc.credits.taste": { one: "{count} ücretsiz mesaj kaldı", other: "{count} ücretsiz mesaj kaldı" },
   "lsc.credits.month": { one: "Bu ay {count} kredi kaldı", other: "Bu ay {count} kredi kaldı" },
+  "lsc.credits.unlimited": "Sınırsız kredi",
   "lsc.credits.low": "Azalıyor: bu ay {pool} krediden {count} kredi kaldı",
   "lsc.credits.soon": "Krediler yakında bitecek: bu ay {pool} krediden {count} kaldı",
   "lsc.credits.soonTaste": {

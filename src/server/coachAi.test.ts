@@ -185,6 +185,26 @@ describe("Liftsmith coach: credits", () => {
     expect(u.dayTurns).toBe(0);
   });
 
+  it("lets an unlimited grant keep going past the month and the day's caps", async () => {
+    await account("owner");
+    await run("INSERT INTO coach_ai_grants (account_id, unlimited, granted_by, updated_at) VALUES ('owner', 1, 'admin@example.com', ?)", [
+      NOW,
+    ]);
+    await run("INSERT INTO coach_ai_usage (account_id, period, count, micros, updated_at) VALUES ('owner', 'm:2026-12', 40, 0, ?)", [NOW]);
+    await run(
+      "INSERT INTO coach_ai_usage (account_id, period, count, micros, updated_at) VALUES ('owner', 'd:2026-12-08', 15, 3000000, ?)",
+      [NOW],
+    );
+    const m = fakeModel([{ type: "text", text: "Keep going." }]);
+    const r = await coachTurn("owner", ask("one more"), { client: m.client, now: NOW });
+    expect(r.credits.unlimited).toBe(true);
+    expect(r.credits.source).toBe("grant");
+    expect(m.sent).toHaveLength(1);
+    const u = await usageOf("owner", NOW);
+    expect(u.monthUsed).toBe(41);
+    expect(u.dayTurns).toBe(16);
+  });
+
   it("counts the model's spend for the day, apart from the admin helpers", async () => {
     await account("p", { pro: true });
     const m = fakeModel([{ type: "text", text: "Sure." }]);

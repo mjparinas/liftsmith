@@ -60,10 +60,15 @@ export interface CreditInput {
   /** Turns and model spend today (Pacific). */
   dayTurns: number;
   dayMicros: number;
+  /** Admin grant: no monthly pool and no daily turn or spend cap. */
+  unlimited?: boolean;
 }
 
-export type CreditSource = "month" | "taste";
+export type CreditSource = "month" | "taste" | "grant";
 export type CreditBlock = "workout" | "taste" | "month" | "dayTurns" | "daySpend";
+
+/** Shown as credits left while a grant is on, so a client that only reads `left` still lets the turn go. */
+export const UNLIMITED_LEFT = 1_000_000;
 
 export interface CreditState {
   /** Where the next turn's credit comes from, or null when it can't go. */
@@ -76,6 +81,8 @@ export interface CreditState {
   pool: number;
   /** Credits are running out soon: 80% of the month's pool used, or only a couple left (taste included). */
   warn: boolean;
+  /** An admin grant is on: the monthly pool and the day's caps don't apply. */
+  unlimited?: boolean;
 }
 
 /** The monthly pool: Pro's 20 plus the Pass's 150 (a Pass on its own is 150). */
@@ -83,6 +90,7 @@ export const monthlyPool = (pro: boolean, pass: boolean): number => (pro ? COACH
 
 /** Whether a turn may go now, from what it would be paid with, after the day's hard caps. */
 export function creditState(c: CreditInput): CreditState {
+  if (c.unlimited) return { source: "grant", blocked: null, left: UNLIMITED_LEFT, pool: UNLIMITED_LEFT, warn: false, unlimited: true };
   const pool = monthlyPool(c.pro, c.pass);
   const day: CreditBlock | null = c.dayTurns >= COACH_AI.dayTurns ? "dayTurns" : c.dayMicros >= COACH_AI.dayMicros ? "daySpend" : null;
   if (pool > 0) {

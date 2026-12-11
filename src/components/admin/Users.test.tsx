@@ -58,6 +58,36 @@ describe("admin Users tab", () => {
     expect(screen.getByText("Download accounts CSV").getAttribute("href")).toBe("/api/admin/export/?type=accounts");
   });
 
+  it("lets an admin give unlimited coach tokens from the account page", async () => {
+    const calls: { url: string; body?: string }[] = [];
+    const coach = {
+      unlimited: false,
+      grantedBy: null,
+      grantedAt: null,
+      monthUsed: 4,
+      dayTurns: 1,
+      daySpendUsd: 0.002,
+      tasteUsed: 0,
+      creditsLeft: 16,
+      pool: 20,
+      blocked: null,
+      pro: true,
+      pass: false,
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        calls.push({ url, body: init?.body as string | undefined });
+        if (init?.method === "POST") return Response.json({ ok: true });
+        if (url.includes("?id=")) return Response.json({ account: detail, coach });
+        return Response.json({ accounts: [account], totals: { total: 1, new30: 1, active30: 1 } });
+      }),
+    );
+    render(<Users admin me="owner@example.com" open="acct-aaaa-1111" setOpen={() => {}} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Give unlimited tokens" }));
+    await waitFor(() => expect(calls.some((c) => c.body?.includes('"coachUnlimited"') && c.body.includes('"on":true'))).toBe(true));
+  });
+
   it("hides admin actions and downloads from support", async () => {
     vi.stubGlobal(
       "fetch",

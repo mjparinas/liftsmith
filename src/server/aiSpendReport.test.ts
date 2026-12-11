@@ -46,6 +46,7 @@ describe("Admin › AI spend report", () => {
       creditsLeft: 19,
       pool: 20,
       pro: true,
+      unlimited: false,
     });
     expect(r.combined.todayUsd).toBeCloseTo(0.0015, 6);
   });
