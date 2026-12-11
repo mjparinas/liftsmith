@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.weekCountMail.title": "Streak emails count this week's workouts",
+  "wn.c.weekCountMail.body":
+    "A streak reminder now counts the workouts you already did this week, including when your week starts on Sunday.",
   "wn.c.todayLevelAwards.title": "Today’s level opens Awards",
   "wn.c.todayLevelAwards.body": "Tap the level on Today to open Awards.",
   "wn.c.todayFlameStreak.title": "Today’s flame opens the week streak",
@@ -568,6 +571,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.weekCountMail.title": "Los correos de racha cuentan los entrenamientos de esta semana",
+  "wn.c.weekCountMail.body":
+    "Un recordatorio de racha ahora cuenta los entrenamientos que ya hiciste esta semana, también cuando tu semana empieza el domingo.",
   "wn.c.todayLevelAwards.title": "El nivel de Hoy abre Logros",
   "wn.c.todayLevelAwards.body": "Toca el nivel en Hoy para abrir Logros.",
   "wn.c.todayFlameStreak.title": "La llama de Hoy abre la racha semanal",
@@ -1145,6 +1151,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.weekCountMail.title": "Les e-mails de série comptent les séances de cette semaine",
+  "wn.c.weekCountMail.body":
+    "Un rappel de série compte maintenant les séances déjà faites cette semaine, y compris quand votre semaine commence le dimanche.",
   "wn.c.todayLevelAwards.title": "Le niveau d’Aujourd’hui ouvre les trophées",
   "wn.c.todayLevelAwards.body": "Touchez le niveau sur Aujourd’hui pour ouvrir les trophées.",
   "wn.c.todayFlameStreak.title": "La flamme d’Aujourd’hui ouvre la série de semaines",
@@ -1726,6 +1735,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.weekCountMail.title": "Serien-E-Mails zählen die Workouts dieser Woche",
+  "wn.c.weekCountMail.body":
+    "Eine Serien-Erinnerung zählt jetzt die Workouts, die du diese Woche schon gemacht hast, auch wenn deine Woche am Sonntag beginnt.",
   "wn.c.todayLevelAwards.title": "Das Level auf Heute öffnet Erfolge",
   "wn.c.todayLevelAwards.body": "Tippe auf das Level auf Heute, um Erfolge zu öffnen.",
   "wn.c.todayFlameStreak.title": "Die Flamme auf Heute öffnet die Wochenserie",
@@ -2302,6 +2314,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.weekCountMail.title": "Le email sulla serie contano gli allenamenti di questa settimana",
+  "wn.c.weekCountMail.body":
+    "Un promemoria della serie ora conta gli allenamenti già fatti questa settimana, anche quando la settimana inizia di domenica.",
   "wn.c.todayLevelAwards.title": "Il livello di Oggi apre i premi",
   "wn.c.todayLevelAwards.body": "Tocca il livello su Oggi per aprire i premi.",
   "wn.c.todayFlameStreak.title": "La fiamma di Oggi apre la serie di settimane",
@@ -2877,6 +2892,8 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.weekCountMail.title": "連続記録のメールが今週のワークアウトを数えます",
+  "wn.c.weekCountMail.body": "連続記録のリマインダーは、今週すでに行ったワークアウトを数えます。週の始まりが日曜日の場合も同じです。",
   "wn.c.todayLevelAwards.title": "今日のレベルから実績を開けます",
   "wn.c.todayLevelAwards.body": "今日のレベルをタップすると実績が開きます。",
   "wn.c.todayFlameStreak.title": "今日の炎から連続週数を開けます",
@@ -3426,6 +3443,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.weekCountMail.title": "Os e-mails de sequência contam os treinos desta semana",
+  "wn.c.weekCountMail.body":
+    "Um lembrete de sequência agora conta os treinos que você já fez nesta semana, inclusive quando a semana começa no domingo.",
   "wn.c.todayLevelAwards.title": "O nível de Hoje abre Prêmios",
   "wn.c.todayLevelAwards.body": "Toque no nível em Hoje para abrir Prêmios.",
   "wn.c.todayFlameStreak.title": "A chama de Hoje abre a sequência de semanas",
@@ -3993,6 +4013,8 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.weekCountMail.title": "연속 기록 이메일이 이번 주 운동을 셉니다",
+  "wn.c.weekCountMail.body": "연속 기록 알림이 이번 주에 이미 한 운동을 셉니다. 주가 일요일에 시작하는 경우에도 같습니다.",
   "wn.c.todayLevelAwards.title": "오늘의 레벨이 업적을 열어요",
   "wn.c.todayLevelAwards.body": "오늘의 레벨을 누르면 업적이 열려요.",
   "wn.c.todayFlameStreak.title": "오늘의 불꽃이 주간 연속 기록을 열어요",
@@ -4529,6 +4551,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.weekCountMail.title": "E-maile o serii liczą treningi z tego tygodnia",
+  "wn.c.weekCountMail.body":
+    "Przypomnienie o serii liczy teraz treningi już wykonane w tym tygodniu, także gdy tydzień zaczyna się w niedzielę.",
   "wn.c.todayLevelAwards.title": "Poziom na Dziś otwiera Nagrody",
   "wn.c.todayLevelAwards.body": "Stuknij poziom na Dziś, aby otworzyć Nagrody.",
   "wn.c.todayFlameStreak.title": "Płomień na Dziś otwiera passę tygodni",
@@ -5095,6 +5120,8 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.weekCountMail.title": "Seri e-postaları bu haftanın antrenmanlarını sayar",
+  "wn.c.weekCountMail.body": "Bir seri hatırlatması artık bu hafta yaptığın antrenmanları sayar; haftan pazar günü başladığında da.",
   "wn.c.todayLevelAwards.title": "Bugün’deki seviye Ödülleri açar",
   "wn.c.todayLevelAwards.body": "Bugün’deki seviyeye dokunarak Ödülleri aç.",
   "wn.c.todayFlameStreak.title": "Bugün’deki alev haftalık seriyi açar",

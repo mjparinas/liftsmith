@@ -66,6 +66,7 @@ describe("Settings › Reminders on the web", () => {
         "days",
         "earnBack",
         "email",
+        "firstDay",
         "firstWorkoutAt",
         "id",
         "kinds",

@@ -51,10 +51,11 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.78.0",
+    version: "0.78.1",
     day: "2026-12-26",
     headline: "Today’s flame and level open their pages, and the coach chip is the kettlebell",
     changes: [
+      { id: "weekCountMail", kind: "fixed", icon: "bell", route: "settings" },
       { id: "todayLevelAwards", kind: "better", icon: "trophy", unlock: "awards", route: "today" },
       { id: "todayFlameStreak", kind: "better", icon: "flame", route: "today" },
       { id: "todayCoachIcon", kind: "better", icon: "sparkle", gate: "adult", route: "today" },

@@ -212,8 +212,8 @@ export function checkBody(b: unknown): { ok: true; body: SubBody } | { ok: false
         firstWorkoutAt: (x.firstWorkoutAt as number | null) ?? undefined,
         weekDays: x.weekDays as number,
         weekStart: x.weekStart as number,
-        // Optional so older apps keep Monday weeks.
-        ...(x.firstDay === 0 ? { firstDay: 0 as const } : {}),
+        // Optional so older apps keep Monday weeks, unless the stored week start is a Sunday.
+        ...(x.firstDay === 0 ? { firstDay: 0 as const } : x.firstDay === 1 ? { firstDay: 1 as const } : {}),
         streakWeeks: x.streakWeeks as number,
         // Optional so older apps keep working (Earn the week back, game.ts goalStreak).
         ...(x.earnBack === true ? { earnBack: true } : {}),
