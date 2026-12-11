@@ -715,6 +715,8 @@ export function Workout() {
           </span>
         </div>
         <div className="flex min-w-0 flex-1 basis-[min(100%,8rem)] flex-wrap items-center justify-end gap-2">
+          {/* Rest only: kettlebell left of heart rate, never a card under the timer (docs/decisions/liftsmith-coach.md). */}
+          <WorkoutCoachAsk resting={resting} finished={!!finished} />
           {bpm ? (
             <span className="num flex min-h-9 items-center gap-1 rounded-full border border-heart/40 bg-surface px-2.5 text-sm font-bold text-heart">
               <span className="animate-beat inline-flex" style={beatStyle(bpm)}>
@@ -1031,7 +1033,6 @@ export function Workout() {
               onWhy={() => setWhyOpen(true)}
             />
           )}
-          <WorkoutCoachAsk resting={resting} finished={!!finished} />
         </>
       ) : null}
 

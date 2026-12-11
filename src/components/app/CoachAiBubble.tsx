@@ -3,7 +3,8 @@
 // Liftsmith coach on phones and tablets (docs/decisions/liftsmith-coach.md): a kettlebell icon above the tab bar on
 // every screen but Today (Today puts it in the header so it never fights Start workout), opening the chat in a sheet.
 // On the desktop layout the chat lives in the chat dock instead (ChatDock.tsx). Never a floating chip over a workout,
-// setup or the paywall: those screens have no tab bar. During a workout the rest-only Ask opens the same sheet.
+// setup or the paywall: those screens have no tab bar. During a workout the rest-only kettlebell left of heart rate
+// opens the same sheet.
 // The chip stays off Forged so it never covers Next page.
 import { useEffect, useState } from "react";
 
@@ -114,7 +115,7 @@ export function CoachAiBubble({ route }: { route: Route }) {
     </Sheet>
   );
   // Today owns Start in the thumb zone: its header chip is the one launcher there. Elsewhere, a left icon chip
-  // stays reachable without sitting on the primary action. Workout uses the rest-only Ask, never a floating chip.
+  // stays reachable without sitting on the primary action. Workout uses the rest-only header kettlebell, never a floating chip.
   // Forged keeps Next page clear of the chip.
   if (!on || route === "today" || route === "workout" || route === "forged") return sheet;
   return (
@@ -141,7 +142,10 @@ export function CoachAiBubble({ route }: { route: Route }) {
   );
 }
 
-/** During rest only: Ask Liftsmith Coach, tucked away while a set is in progress so it never sits on Log set. */
+/**
+ * During rest only: Ask Liftsmith Coach as a kettlebell left of heart rate in the workout header, so it never sits
+ * on Log set or takes a card of its own under the rest timer.
+ */
 export function WorkoutCoachAsk({ resting, finished }: { resting: boolean; finished: boolean }) {
   const on = useCoachOn();
   const pending = usePendingConfirm();
@@ -150,13 +154,12 @@ export function WorkoutCoachAsk({ resting, finished }: { resting: boolean; finis
     <button
       type="button"
       onClick={openIt}
-      aria-label={pending ? t("lsc.openWaiting") : t("lsc.open")}
-      className="press relative mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border border-line bg-surface px-3.5 text-sm font-semibold text-ink"
+      aria-label={pending ? t("lsc.openWaiting") : t("lsc.askRest")}
+      className="press relative grid h-11 w-11 place-items-center rounded-full border border-line bg-surface text-muted hover:text-ink"
       data-testid="coach-ai-rest"
     >
       <PendingMark on={pending} />
-      <Mascot mood="curious" size={26} className="mb-0.5 shrink-0" />
-      <span>{t("lsc.askRest")}</span>
+      <Mascot mood="curious" size={22} className="mb-0.5 shrink-0" />
     </button>
   );
 }
