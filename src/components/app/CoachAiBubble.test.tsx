@@ -54,11 +54,13 @@ describe("Liftsmith Coach launcher", () => {
     expect(document.documentElement.style.getPropertyValue("--coach-chip")).toBe("");
   });
 
-  it("shows Ask only during rest, and opens the chat from it", async () => {
+  it("shows a header kettlebell only during rest, and opens the chat from it", async () => {
     const { rerender } = render(<WorkoutCoachAsk resting={false} finished={false} />);
     expect(screen.queryByTestId("coach-ai-rest")).toBeNull();
     rerender(<WorkoutCoachAsk resting finished={false} />);
     expect(screen.getByTestId("coach-ai-rest")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Ask Liftsmith Coach" })).toBeTruthy();
+    expect(screen.queryByText("Ask Liftsmith Coach")).toBeNull();
     rerender(<WorkoutCoachAsk resting finished />);
     expect(screen.queryByTestId("coach-ai-rest")).toBeNull();
     cleanup();
