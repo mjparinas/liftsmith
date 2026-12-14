@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.ezBarDemo.title": "EZ-bar demos show the cambered bar",
+  "wn.c.ezBarDemo.body":
+    "Skull crushers, EZ curls, preacher curls and the other EZ-bar lifts draw the W-shaped bar instead of a straight shaft.",
   "wn.c.weekCountMail.title": "Streak emails count this week's workouts",
   "wn.c.weekCountMail.body":
     "A streak reminder now counts the workouts you already did this week, including when your week starts on Sunday.",
@@ -571,6 +574,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.ezBarDemo.title": "Las demos con barra EZ muestran la barra curva",
+  "wn.c.ezBarDemo.body":
+    "Los skull crushers, curls con EZ, preacher curls y el resto de ejercicios con barra EZ dibujan la barra en forma de W, no una barra recta.",
   "wn.c.weekCountMail.title": "Los correos de racha cuentan los entrenamientos de esta semana",
   "wn.c.weekCountMail.body":
     "Un recordatorio de racha ahora cuenta los entrenamientos que ya hiciste esta semana, también cuando tu semana empieza el domingo.",
@@ -1151,6 +1157,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.ezBarDemo.title": "Les démos barre EZ montrent la barre coudée",
+  "wn.c.ezBarDemo.body":
+    "Skull crushers, curls EZ, preacher curls et les autres mouvements à barre EZ dessinent la barre en W plutôt qu’une barre droite.",
   "wn.c.weekCountMail.title": "Les e-mails de série comptent les séances de cette semaine",
   "wn.c.weekCountMail.body":
     "Un rappel de série compte maintenant les séances déjà faites cette semaine, y compris quand votre semaine commence le dimanche.",
@@ -1735,6 +1744,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.ezBarDemo.title": "EZ-Bar-Demos zeigen die gebogene Stange",
+  "wn.c.ezBarDemo.body":
+    "Skull Crusher, EZ-Curls, Preacher Curls und die anderen EZ-Bar-Übungen zeichnen die W-förmige Stange statt einer geraden.",
   "wn.c.weekCountMail.title": "Serien-E-Mails zählen die Workouts dieser Woche",
   "wn.c.weekCountMail.body":
     "Eine Serien-Erinnerung zählt jetzt die Workouts, die du diese Woche schon gemacht hast, auch wenn deine Woche am Sonntag beginnt.",
@@ -2314,6 +2326,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.ezBarDemo.title": "Le demo con bilanciere EZ mostrano la barra curva",
+  "wn.c.ezBarDemo.body":
+    "Skull crusher, curl EZ, preacher curl e gli altri esercizi con bilanciere EZ disegnano la barra a W invece di un’asta dritta.",
   "wn.c.weekCountMail.title": "Le email sulla serie contano gli allenamenti di questa settimana",
   "wn.c.weekCountMail.body":
     "Un promemoria della serie ora conta gli allenamenti già fatti questa settimana, anche quando la settimana inizia di domenica.",
@@ -2892,6 +2907,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.ezBarDemo.title": "EZバーのデモが曲がったバーを表示します",
+  "wn.c.ezBarDemo.body":
+    "スカルクラッシャー、EZカール、プリーチャーカールなど、EZバー種目はまっすぐなシャフトではなくW字のバーを描きます。",
   "wn.c.weekCountMail.title": "連続記録のメールが今週のワークアウトを数えます",
   "wn.c.weekCountMail.body": "連続記録のリマインダーは、今週すでに行ったワークアウトを数えます。週の始まりが日曜日の場合も同じです。",
   "wn.c.todayLevelAwards.title": "今日のレベルから実績を開けます",
@@ -3443,6 +3461,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.ezBarDemo.title": "As demos com barra EZ mostram a barra curva",
+  "wn.c.ezBarDemo.body":
+    "Skull crushers, curls com EZ, preacher curls e os outros exercícios com barra EZ desenham a barra em W em vez de uma haste reta.",
   "wn.c.weekCountMail.title": "Os e-mails de sequência contam os treinos desta semana",
   "wn.c.weekCountMail.body":
     "Um lembrete de sequência agora conta os treinos que você já fez nesta semana, inclusive quando a semana começa no domingo.",
@@ -4013,6 +4034,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.ezBarDemo.title": "EZ바 데모가 굽은 바를 보여요",
+  "wn.c.ezBarDemo.body":
+    "스컬 크러셔, EZ 컬, 프리처 컬 등 EZ바 동작은 직선 바가 아니라 W자 모양 바를 그려요.",
   "wn.c.weekCountMail.title": "연속 기록 이메일이 이번 주 운동을 셉니다",
   "wn.c.weekCountMail.body": "연속 기록 알림이 이번 주에 이미 한 운동을 셉니다. 주가 일요일에 시작하는 경우에도 같습니다.",
   "wn.c.todayLevelAwards.title": "오늘의 레벨이 업적을 열어요",
@@ -4551,6 +4575,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.ezBarDemo.title": "Demo z gryfem EZ pokazuje wygięty gryf",
+  "wn.c.ezBarDemo.body":
+    "Skull crusher, uginania EZ, preacher curl i inne ćwiczenia z gryfem EZ rysują gryf w kształcie W zamiast prostego drążka.",
   "wn.c.weekCountMail.title": "E-maile o serii liczą treningi z tego tygodnia",
   "wn.c.weekCountMail.body":
     "Przypomnienie o serii liczy teraz treningi już wykonane w tym tygodniu, także gdy tydzień zaczyna się w niedzielę.",
@@ -5120,6 +5147,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.ezBarDemo.title": "EZ bar demoları kıvrımlı barı gösterir",
+  "wn.c.ezBarDemo.body":
+    "Skull crusher, EZ curl, preacher curl ve diğer EZ bar hareketleri düz mil yerine W şeklinde bar çizer.",
   "wn.c.weekCountMail.title": "Seri e-postaları bu haftanın antrenmanlarını sayar",
   "wn.c.weekCountMail.body": "Bir seri hatırlatması artık bu hafta yaptığın antrenmanları sayar; haftan pazar günü başladığında da.",
   "wn.c.todayLevelAwards.title": "Bugün’deki seviye Ödülleri açar",

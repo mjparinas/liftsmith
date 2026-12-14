@@ -815,12 +815,57 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
     g.add(plates);
     return { bar: g, plates };
   };
+  /**
+   * Cambered EZ curl bar: a W-shaped shaft along Z (sleeves out to the sides) with the angled grips
+   * offset forward so skull crushers and curls don't look like a short straight Olympic bar.
+   */
+  const makeEzBar = () => {
+    const g = new Group();
+    const r = 0.014;
+    // Path along the bar (z left↔right). x is forward camber; y stays flat so plates stay upright.
+    const path: Vec[] = [
+      [0, 0, -0.75],
+      [0, 0, -0.48],
+      [0.05, 0, -0.34],
+      [0.05, 0, -0.14],
+      [0, 0, 0],
+      [0.05, 0, 0.14],
+      [0.05, 0, 0.34],
+      [0, 0, 0.48],
+      [0, 0, 0.75],
+    ];
+    const yAxis = new Vector3(0, 1, 0);
+    const dir = new Vector3();
+    for (let i = 0; i < path.length - 1; i++) {
+      const a = path[i]!,
+        b = path[i + 1]!;
+      dir.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+      const len = dir.length();
+      if (len < 1e-4) continue;
+      dir.multiplyScalar(1 / len);
+      const geo = keep(new CylinderGeometry(r, r, len, 10, 1));
+      const seg = new Group();
+      seg.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2);
+      seg.quaternion.setFromUnitVectors(yAxis, dir);
+      const mesh = new Mesh(geo, plateMatFor(PLATE_FILL.silver));
+      mesh.renderOrder = 2;
+      seg.add(mesh);
+      seg.add(new LineSegments(keep(new EdgesGeometry(geo, 18)), steelMat));
+      g.add(seg);
+    }
+    const plates = new Group();
+    g.add(plates);
+    return { bar: g, plates };
+  };
   const full = makeBarbell(false),
-    small = makeBarbell(true);
+    small = makeBarbell(true),
+    ez = makeEzBar();
   const barbell = full.bar,
-    smallBar = small.bar;
+    smallBar = small.bar,
+    ezbar = ez.bar;
   const barbellPlates = full.plates,
-    smallBarPlates = small.plates;
+    smallBarPlates = small.plates,
+    ezBarPlates = ez.plates;
   const trapbar = new Group();
   const trapPlates = new Group();
   {
@@ -849,9 +894,11 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
     const oneEnd = !!f.s.loading?.oneEnd;
     clearPlates(barbellPlates);
     clearPlates(smallBarPlates);
+    clearPlates(ezBarPlates);
     clearPlates(trapPlates);
     fillSleeve(barbellPlates, barDiscs(f.s.loading, f.s.unit, false), oneEnd, 0.5);
     fillSleeve(smallBarPlates, barDiscs(f.s.loading, f.s.unit, true), oneEnd, 0.42);
+    fillSleeve(ezBarPlates, barDiscs(f.s.loading, f.s.unit, true), oneEnd, 0.42);
     fillSleeve(trapPlates, trapDiscs(f.s.loading, f.s.unit), oneEnd, 0.42);
   };
   const withPoleLoad = (props: Prop[], f: Frame): Prop[] => {
@@ -929,7 +976,7 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
   handleGeo.setAttribute("position", new BufferAttribute(new Float32Array(6), 3));
   const handle = new LineSegments(handleGeo, silverLineMat);
   handle.frustumCulled = false;
-  for (const o of [barbell, smallBar, trapbar, ...bells, ...kbs, wheel, ball, handle]) {
+  for (const o of [barbell, smallBar, ezbar, trapbar, ...bells, ...kbs, wheel, ball, handle]) {
     o.visible = false;
     fig.add(o);
   }
@@ -1261,7 +1308,7 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
         f.path.forEach((p, i) => {
           a[i * 3] = p[0];
           a[i * 3 + 1] = p[1];
-          a[i * 3 + 2] = p[2] + (f.motion.load === "barbell" ? 0.7 : 0);
+          a[i * 3 + 2] = p[2] + (f.motion.load === "barbell" || f.motion.load === "ezbar" ? 0.7 : 0);
         });
         pathGeo.attributes.position.needsUpdate = true;
         pathLine.computeLineDistances();
@@ -1359,10 +1406,12 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
       const small = (f.motion.plates ?? 1) < 1;
       barbell.visible = load === "barbell" && !!J.bar && !small;
       smallBar.visible = load === "barbell" && !!J.bar && small;
+      ezbar.visible = load === "ezbar" && !!J.bar;
       trapbar.visible = load === "trapbar" && !!J.bar;
       if (J.bar) {
         place(barbell, J.bar);
         place(smallBar, J.bar);
+        place(ezbar, J.bar);
         place(trapbar, J.bar);
       }
       const hands = [J.handL, J.handR];
