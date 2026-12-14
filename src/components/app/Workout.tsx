@@ -989,6 +989,8 @@ export function Workout() {
               left={left}
               ghost={ghost}
               doneSets={doneSets}
+              warmDone={warmDone}
+              warming={warming}
               lastSet={lastSet}
               rated={rated}
               scale={scale}
@@ -1018,6 +1020,7 @@ export function Workout() {
               ex={ex}
               gym={gym}
               doneSets={doneSets}
+              warmDone={warmDone}
               warming={warming}
               docked={docked}
               big={quiet}
