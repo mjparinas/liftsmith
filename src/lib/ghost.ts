@@ -170,11 +170,7 @@ export function repeatPlan(
  * up last session's warm-up at that index (no fall-back to a working set, which would mislead).
  * Working sets fall back to the last working set when the index is past what was done.
  */
-export function sameAsLast(
-  g: Ghost | null,
-  setIndex: number,
-  warming = false,
-): { weight: number; reps: number } | null {
+export function sameAsLast(g: Ghost | null, setIndex: number, warming = false): { weight: number; reps: number } | null {
   const s = warming ? ghostSet(g, setIndex, true) : (ghostSet(g, setIndex) ?? g?.sets.at(-1) ?? null);
   return s ? { weight: s.weight, reps: s.reps } : null;
 }
