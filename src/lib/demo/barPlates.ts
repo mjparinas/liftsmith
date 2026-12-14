@@ -177,7 +177,7 @@ function decorativeFor(unit: Unit | null | undefined, kind: "full" | "small" | "
   return stampDecorative(DECORATIVE_BARE, u === "lb" ? DECO_LB : DECO_KG, u);
 }
 
-/** Discs for a full olympic / ez bar, or the decorative default when loading is missing. */
+/** Discs for a full olympic bar, or the smaller curl / EZ sleeves, or the decorative default when loading is missing. */
 export function barDiscs(loading: Loading | null | undefined, unit: Unit | null | undefined, small: boolean): DemoDisc[] {
   if (!loading) return decorativeFor(unit, small ? "small" : "full");
   if (!unit) return decorativeFor("kg", small ? "small" : "full");

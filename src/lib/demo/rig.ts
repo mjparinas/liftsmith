@@ -317,8 +317,8 @@ export const toeDrop = (B: Body, deg: number) => {
 /** One value per side, or the same value mirrored across the body (z flipped for the left side). */
 export type PerSide<T> = T | { L: T; R: T };
 
-/** What the lifter holds: a barbell at `bar`, a weight in each hand (or one, or one held in both), a cable handle, an ab wheel. */
-export type Load = "barbell" | "trapbar" | "dumbbell" | "kettlebell" | "ball" | "handle" | "wheel" | "none";
+/** What the lifter holds: a barbell at `bar`, a cambered EZ bar, a trap bar, a weight in each hand (or one, or one held in both), a cable handle, an ab wheel. */
+export type Load = "barbell" | "ezbar" | "trapbar" | "dumbbell" | "kettlebell" | "ball" | "handle" | "wheel" | "none";
 /** Which hands hold the load, or "feet": one dumbbell squeezed between the feet (dumbbell leg curls). */
 export type Hold = "each" | "centre" | "R" | "feet";
 /**

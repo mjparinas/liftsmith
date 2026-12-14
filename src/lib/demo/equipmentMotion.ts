@@ -15,7 +15,7 @@ import { BODIES, type Anchor, type Body, type Hold, type Load, type Pose, type P
 
 const WEIGHTS: Equipment[] = ["barbell", "ezBar", "trapBar", "dumbbells", "kettlebells", "medicineBall"];
 const PULLS: Equipment[] = ["cable", "latPulldown", "seatedRow"];
-const HAND_LOADS: Load[] = ["barbell", "dumbbell", "kettlebell", "ball", "handle", "none"];
+const HAND_LOADS: Load[] = ["barbell", "ezbar", "dumbbell", "kettlebell", "ball", "handle", "none"];
 /** Narrow grip on the free sleeve; landmine / T-bar hands sit close together. */
 const LANDMINE_GRIP = 0.06;
 
@@ -27,8 +27,10 @@ function heldLoad(e: Exercise): Load | undefined {
   const has = (q: Equipment) => e.needs.includes(q);
   if (has("medicineBall")) return "ball";
   if (has("kettlebells") && !has("dumbbells")) return "kettlebell";
-  if (has("dumbbells") && !has("barbell")) return "dumbbell";
-  if (has("barbell") || has("ezBar") || has("smith")) return "barbell";
+  if (has("dumbbells") && !has("barbell") && !has("ezBar")) return "dumbbell";
+  // Cambered EZ bar, not a straight Olympic shaft (skull crushers, EZ curls, preacher curls, …).
+  if (has("ezBar")) return "ezbar";
+  if (has("barbell") || has("smith")) return "barbell";
   return undefined;
 }
 
@@ -131,7 +133,10 @@ export function withGear(exerciseId: string, m: Motion): Motion {
   const bands = has("bands") && !PULLS.some(has);
   const bodyweight = !WEIGHTS.some(has) && !PULLS.some(has) && !has("bands") && !has("smith");
 
-  if (want && want !== load && HAND_LOADS.includes(load)) {
+  // EZ-bar moves keep the family's barbell pose (hands and bar joint) but draw the cambered shaft.
+  if (want === "ezbar" && load === "barbell") {
+    load = "ezbar";
+  } else if (want && want !== load && HAND_LOADS.includes(load)) {
     if (want === "barbell") {
       // a bodyweight family with a bar: racked across the upper back, hands on it
       if (load === "none" && (e.pattern === "squat" || e.pattern === "lunge" || /calf|step-up|jump/.test(e.id))) {
@@ -148,7 +153,7 @@ export function withGear(exerciseId: string, m: Motion): Motion {
       if (load === "handle") dropCables = true;
       load = want;
       if (want === "ball") hold = "centre";
-      else if (m.load === "none" || m.load === "barbell" || m.load === "handle")
+      else if (m.load === "none" || m.load === "barbell" || m.load === "ezbar" || m.load === "handle")
         hold =
           want === "dumbbell" && implementsFor(e) === 2
             ? "each"
@@ -158,14 +163,18 @@ export function withGear(exerciseId: string, m: Motion): Motion {
                 ? "centre"
                 : (hold ?? "each");
     }
-  } else if (bodyweight && (load === "barbell" || load === "dumbbell" || load === "kettlebell" || load === "trapbar")) {
+  } else if (
+    bodyweight &&
+    (load === "barbell" || load === "ezbar" || load === "dumbbell" || load === "kettlebell" || load === "trapbar")
+  ) {
     // a bodyweight move holds nothing
     load = "none";
   }
 
   if (bands) {
     // a band has no bar or handle between the hands
-    if (load === "barbell" || load === "dumbbell" || load === "kettlebell" || load === "handle") load = "none";
+    if (load === "barbell" || load === "ezbar" || load === "dumbbell" || load === "kettlebell" || load === "handle")
+      load = "none";
     // Motion already draws its own band or cable (mini-band around the knees, curl bands, …).
     const hasOwnBand = (B: Body) => (m.props?.(B) ?? []).some((p) => p.kind === "cable" || p.kind === "band");
     // one band per working hand: a one-arm move's resting hand holds none
