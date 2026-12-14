@@ -4,12 +4,14 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.doneReplay.title": "After-workout celebration plays once",
+  "wn.c.doneReplay.body":
+    "Leaving the summary for the season, a cool-down or Awards and coming back no longer replays the voice, confetti or unopened crates.",
   "wn.c.ezBarDemo.title": "EZ-bar demos show the cambered bar",
   "wn.c.ezBarDemo.body":
     "Skull crushers, EZ curls, preacher curls and the other EZ-bar lifts draw the W-shaped bar instead of a straight shaft.",
   "wn.c.warmupLastTime.title": "Warm-up last time shows the warm-up",
-  "wn.c.warmupLastTime.body":
-    "On a warm-up set, Last time uses that warm-up’s weight and reps from last session, not the working set.",
+  "wn.c.warmupLastTime.body": "On a warm-up set, Last time uses that warm-up’s weight and reps from last session, not the working set.",
   "wn.c.weekCountMail.title": "Streak emails count this week's workouts",
   "wn.c.weekCountMail.body":
     "A streak reminder now counts the workouts you already did this week, including when your week starts on Sunday.",
@@ -577,6 +579,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.doneReplay.title": "La celebración del final se oye una sola vez",
+  "wn.c.doneReplay.body":
+    "Salir del resumen a la temporada, a una vuelta a la calma o a Logros y volver ya no vuelve a reproducir la voz, el confeti ni las cajas sin abrir.",
   "wn.c.ezBarDemo.title": "Las demos con barra EZ muestran la barra curva",
   "wn.c.ezBarDemo.body":
     "Los skull crushers, curls con EZ, preacher curls y el resto de ejercicios con barra EZ dibujan la barra en forma de W, no una barra recta.",
@@ -1163,6 +1168,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.doneReplay.title": "La célébration de fin de séance ne joue qu’une fois",
+  "wn.c.doneReplay.body":
+    "Quitter le résumé pour la saison, un retour au calme ou les trophées et y revenir ne rejoue plus la voix, les confettis ni les coffres non ouverts.",
   "wn.c.ezBarDemo.title": "Les démos barre EZ montrent la barre coudée",
   "wn.c.ezBarDemo.body":
     "Skull crushers, curls EZ, preacher curls et les autres mouvements à barre EZ dessinent la barre en W plutôt qu’une barre droite.",
@@ -1753,6 +1761,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.doneReplay.title": "Die Feier nach dem Training läuft nur einmal",
+  "wn.c.doneReplay.body":
+    "Wenn du die Zusammenfassung für die Saison, Cool-down oder Erfolge verlässt und zurückkommst, spielen Stimme, Konfetti und ungeöffnete Kisten nicht erneut.",
   "wn.c.ezBarDemo.title": "EZ-Bar-Demos zeigen die gebogene Stange",
   "wn.c.ezBarDemo.body":
     "Skull Crusher, EZ-Curls, Preacher Curls und die anderen EZ-Bar-Übungen zeichnen die W-förmige Stange statt einer geraden.",
@@ -2338,6 +2349,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.doneReplay.title": "La celebrazione post-allenamento suona una sola volta",
+  "wn.c.doneReplay.body":
+    "Uscire dal riepilogo per la stagione, un defaticamento o i premi e tornare indietro non riproduce più voce, coriandoli o casse non aperte.",
   "wn.c.ezBarDemo.title": "Le demo con bilanciere EZ mostrano la barra curva",
   "wn.c.ezBarDemo.body":
     "Skull crusher, curl EZ, preacher curl e gli altri esercizi con bilanciere EZ disegnano la barra a W invece di un’asta dritta.",
@@ -2922,6 +2936,8 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.doneReplay.title": "ワークアウト後の祝福は一度だけ",
+  "wn.c.doneReplay.body": "まとめからシーズン、クールダウン、実績へ移動して戻っても、音声・紙吹雪・未開封のクレートはもう再生されません。",
   "wn.c.ezBarDemo.title": "EZバーのデモが曲がったバーを表示します",
   "wn.c.ezBarDemo.body":
     "スカルクラッシャー、EZカール、プリーチャーカールなど、EZバー種目はまっすぐなシャフトではなくW字のバーを描きます。",
@@ -3479,6 +3495,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.doneReplay.title": "A celebração pós-treino toca só uma vez",
+  "wn.c.doneReplay.body":
+    "Sair do resumo para a temporada, um alongamento ou Prêmios e voltar já não reproduz a voz, o confete nem as caixas por abrir.",
   "wn.c.ezBarDemo.title": "As demos com barra EZ mostram a barra curva",
   "wn.c.ezBarDemo.body":
     "Skull crushers, curls com EZ, preacher curls e os outros exercícios com barra EZ desenham a barra em W em vez de uma haste reta.",
@@ -4055,12 +4074,12 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.doneReplay.title": "운동 후 축하가 한 번만 재생됩니다",
+  "wn.c.doneReplay.body": "요약에서 시즌, 쿨다운, 업적으로 나갔다가 돌아와도 음성·색종이·열지 않은 상자가 다시 나오지 않습니다.",
   "wn.c.ezBarDemo.title": "EZ바 데모가 굽은 바를 보여요",
-  "wn.c.ezBarDemo.body":
-    "스컬 크러셔, EZ 컬, 프리처 컬 등 EZ바 동작은 직선 바가 아니라 W자 모양 바를 그려요.",
+  "wn.c.ezBarDemo.body": "스컬 크러셔, EZ 컬, 프리처 컬 등 EZ바 동작은 직선 바가 아니라 W자 모양 바를 그려요.",
   "wn.c.warmupLastTime.title": "워밍업의 지난번이 워밍업을 보여 줍니다",
-  "wn.c.warmupLastTime.body":
-    "워밍업 세트에서는 지난번이 지난 세션의 그 워밍업 무게와 횟수를 쓰고, 본 세트는 쓰지 않습니다.",
+  "wn.c.warmupLastTime.body": "워밍업 세트에서는 지난번이 지난 세션의 그 워밍업 무게와 횟수를 쓰고, 본 세트는 쓰지 않습니다.",
   "wn.c.weekCountMail.title": "연속 기록 이메일이 이번 주 운동을 셉니다",
   "wn.c.weekCountMail.body": "연속 기록 알림이 이번 주에 이미 한 운동을 셉니다. 주가 일요일에 시작하는 경우에도 같습니다.",
   "wn.c.todayLevelAwards.title": "오늘의 레벨이 업적을 열어요",
@@ -4599,6 +4618,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.doneReplay.title": "Celebracja po treningu gra tylko raz",
+  "wn.c.doneReplay.body":
+    "Wyjście z podsumowania do sezonu, schłodzenia lub Nagród i powrót nie odtwarza już głosu, konfetti ani nieotwartych skrzynek.",
   "wn.c.ezBarDemo.title": "Demo z gryfem EZ pokazuje wygięty gryf",
   "wn.c.ezBarDemo.body":
     "Skull crusher, uginania EZ, preacher curl i inne ćwiczenia z gryfem EZ rysują gryf w kształcie W zamiast prostego drążka.",
@@ -5174,12 +5196,13 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.doneReplay.title": "Antrenman sonrası kutlama bir kez çalar",
+  "wn.c.doneReplay.body":
+    "Özetten sezona, soğumaya veya Ödüllere gidip geri dönmek artık sesi, konfetiyi veya açılmamış kasaları yeniden oynatmaz.",
   "wn.c.ezBarDemo.title": "EZ bar demoları kıvrımlı barı gösterir",
-  "wn.c.ezBarDemo.body":
-    "Skull crusher, EZ curl, preacher curl ve diğer EZ bar hareketleri düz mil yerine W şeklinde bar çizer.",
+  "wn.c.ezBarDemo.body": "Skull crusher, EZ curl, preacher curl ve diğer EZ bar hareketleri düz mil yerine W şeklinde bar çizer.",
   "wn.c.warmupLastTime.title": "Isınmanın geçen seferi ısınmayı gösterir",
-  "wn.c.warmupLastTime.body":
-    "Isınma setinde Geçen sefer, geçen seansın o ısınma ağırlığı ve tekrarını kullanır; çalışma setini değil.",
+  "wn.c.warmupLastTime.body": "Isınma setinde Geçen sefer, geçen seansın o ısınma ağırlığı ve tekrarını kullanır; çalışma setini değil.",
   "wn.c.weekCountMail.title": "Seri e-postaları bu haftanın antrenmanlarını sayar",
   "wn.c.weekCountMail.body": "Bir seri hatırlatması artık bu hafta yaptığın antrenmanları sayar; haftan pazar günü başladığında da.",
   "wn.c.todayLevelAwards.title": "Bugün’deki seviye Ödülleri açar",
