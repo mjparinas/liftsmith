@@ -3,7 +3,6 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { doneCelebrated, doneOpenedCrates, markDoneCelebrated, markDoneCrateOpened } from "./doneOnce";
 
-
 afterEach(() => {
   localStorage.clear();
 });

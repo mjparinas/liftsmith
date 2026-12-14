@@ -56,6 +56,7 @@ export const RELEASES: readonly AppRelease[] = [
     headline: "Today’s flame and level open their pages, and the coach chip is the kettlebell",
     changes: [
       { id: "doneReplay", kind: "fixed", icon: "gift", unlock: "seasons", route: "done" },
+      { id: "ezBarDemo", kind: "fixed", icon: "dumbbell" },
       { id: "warmupLastTime", kind: "fixed", icon: "dumbbell", route: "today" },
       { id: "weekCountMail", kind: "fixed", icon: "bell", route: "settings" },
       { id: "todayLevelAwards", kind: "better", icon: "trophy", unlock: "awards", route: "today" },
