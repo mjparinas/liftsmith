@@ -10,6 +10,7 @@ import { storePro } from "@/lib/billing";
 import { goalMetNow, newSecrets, ordinaryDoneLine, secretFoundLine } from "@/lib/delightPass";
 import { derive } from "@/lib/derive";
 import { exercise } from "@/lib/exercises";
+import { doneCelebrated, doneOpenedCrates, markDoneCelebrated, markDoneCrateOpened } from "@/lib/doneOnce";
 import { COSMETICS, crates, game, RARITY_LABEL, titleOf, type Cosmetic } from "@/lib/game";
 import { gameChromeOn } from "@/lib/gameChrome";
 import { date, inSentence, num, t } from "@/lib/i18n";
@@ -95,6 +96,8 @@ function Crate({
   label,
   tap,
   value = item.id,
+  prizeKey,
+  sessionId,
 }: {
   item: Cosmetic;
   duplicate: boolean;
@@ -103,14 +106,18 @@ function Crate({
   tap?: string;
   /** What equipping saves: the item's id, or a title with its lift ("title-master:squat"). */
   value?: string;
+  /** Stable id for this prize card so a remount keeps it open once tapped. */
+  prizeKey: string;
+  sessionId: string;
 }) {
   const { profile, setProfile } = useApp();
-  const [open, setOpen] = useState(juice.lean);
+  const [open, setOpen] = useState(() => juice.lean || doneOpenedCrates(sessionId).has(prizeKey));
   const rare = item.rarity === "epic" || item.rarity === "legendary";
   const equipped = profile.cosmetics?.[item.kind] === value;
   const reveal = (e: { currentTarget: Element }) => {
     burst(e.currentTarget, { count: rare ? 22 : 14, reach: rare ? 120 : 90 });
     setOpen(true);
+    markDoneCrateOpened(sessionId, prizeKey);
     haptic(rare ? "crate" : "tap");
     sound.crate(rare);
     if (rare) void confetti(true);
@@ -281,9 +288,12 @@ export function Done() {
       }),
     [before, after],
   );
-  const xp = useCountUp(gained);
+  // A remount after Season / cool-down / Awards must not count up again from zero.
+  const skipJuice = !!s && doneCelebrated(s.sessionId);
+  const xp = useCountUp(gained, 900, skipJuice ? gained : 0);
   // Counts up in kg and reads like the volume everywhere else (fmtVolume: "2.9k kg").
-  const vol = useCountUp(s ? Math.round(s.volume) : 0);
+  const volumeTo = s ? Math.round(s.volume) : 0;
+  const vol = useCountUp(volumeTo, 900, skipJuice ? volumeTo : 0);
   const [sharing, setSharing] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const inFriends = useSocial((st) => !!st.me?.profile) && socialOn();
@@ -337,6 +347,9 @@ export function Done() {
   });
 
   useEffect(() => {
+    // Leaving Done (See the season, cool-down, Awards…) remounts this screen; celebrate only once per session.
+    if (!s || doneCelebrated(s.sessionId)) return;
+    markDoneCelebrated(s.sessionId);
     void confetti(prs.length > 0 || levelUp || big);
     // Rich haptics from native polish; milestones still get the celebration feel.
     haptic(big || strong ? "celebrate" : levelUp ? "levelUp" : prs.length ? "pr" : badges.length ? "celebrate" : "finish");
@@ -354,7 +367,7 @@ export function Done() {
           haptic("celebrate");
         }, 1600)
       : undefined;
-    if (voice.enabled && s) say(doneCue(s.sets, s.volume, profile.unit));
+    if (voice.enabled) say(doneCue(s.sets, s.volume, profile.unit));
     // A store rating prompt at a happy moment, once the celebration has played (src/lib/rateApp.ts).
     const first = stats.sessions[stats.sessions.length - 1];
     const ask = first
@@ -558,11 +571,23 @@ export function Done() {
         </section>
       )}
       {season && <SeasonDone s={season.s} gain={season.gain} finished={season.finished} />}
-      {seasons && prizes.map((p) => <Crate key={p.key} item={p.item} duplicate={p.duplicate} label={p.label} />)}
+      {seasons &&
+        prizes.map((p) => (
+          <Crate key={p.key} prizeKey={p.key} sessionId={s.sessionId} item={p.item} duplicate={p.duplicate} label={p.label} />
+        ))}
       {chrome && <MasteryDone gained={starsUp} />}
       {seasons &&
         unlockedItems.map((p) => (
-          <Crate key={`new:${p.item.id}`} item={p.item} value={p.value} duplicate={false} label={t("mst.prize")} tap={t("mst.prizeTap")} />
+          <Crate
+            key={`new:${p.item.id}`}
+            prizeKey={`new:${p.item.id}`}
+            sessionId={s.sessionId}
+            item={p.item}
+            value={p.value}
+            duplicate={false}
+            label={t("mst.prize")}
+            tap={t("mst.prizeTap")}
+          />
         ))}
 
       {/* The streak only once there is one; the weekly league lives on Today and Awards. */}
