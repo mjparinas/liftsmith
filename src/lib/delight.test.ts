@@ -203,6 +203,25 @@ describe("ghost mode and same as last time", () => {
     expect(sameAsLast(g, 5)).toEqual({ weight: 60, reps: 7 });
     expect(sameAsLast(null, 0)).toBeNull();
   });
+  it("offers last time's warm-up numbers on a warm-up, not the working set", () => {
+    const withWarm: AppEvent[] = [
+      { type: "warmup", id: "w0", at: NOW - 2 * D, sessionId: "a", exerciseId: "bench-press", weight: 20, reps: 10 },
+      { type: "warmup", id: "w1", at: NOW - 2 * D + 60_000, sessionId: "a", exerciseId: "bench-press", weight: 40, reps: 5 },
+      ...last,
+    ];
+    const g = ghostFor(withWarm, "bench-press")!;
+    expect(g.warmups.map((s) => [s.weight, s.reps])).toEqual([
+      [20, 10],
+      [40, 5],
+    ]);
+    expect(sameAsLast(g, 0, true)).toEqual({ weight: 20, reps: 10 });
+    expect(sameAsLast(g, 1, true)).toEqual({ weight: 40, reps: 5 });
+    // A warm-up past last time's ramp, or no warm-ups logged, never falls back to a working set.
+    expect(sameAsLast(g, 2, true)).toBeNull();
+    expect(sameAsLast(ghostFor(last, "bench-press"), 0, true)).toBeNull();
+    // Working sets still use the working ghost.
+    expect(sameAsLast(g, 0)).toEqual({ weight: 60, reps: 8 });
+  });
   it("repeats the last workout's exercises and sets, keeping progression and the gym's limits", () => {
     const gym = makeGym("commercial", "kg", "g");
     const profile = { ...defaultProfile(NOW), activeGymId: "g", onboarded: true };

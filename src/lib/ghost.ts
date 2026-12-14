@@ -3,7 +3,7 @@ import { planSeconds, restFor, type Plan, type PlanItem } from "./generator";
 import { t } from "./i18n";
 import { sessionsOf, target } from "./progression";
 import { withLinks } from "./superset";
-import type { AppEvent, Gym, Profile, SetEvent } from "./types";
+import type { AppEvent, Gym, Profile, SetEvent, WarmupEvent } from "./types";
 
 // Ghost mode and "same as last time". The ghost is the lifter's own last session of the same exercise:
 // its weights, reps and rests, raced live on the rest timer. Everything here is pure.
@@ -21,37 +21,53 @@ export interface Ghost {
   sessionId: string;
   at: number;
   sets: GhostSet[];
+  /**
+   * Warm-up sets from the same last session, in order. Empty when none were logged (skipped, or an older
+   * session before warm-ups). "Last time" on a warm-up uses these, never the working sets.
+   */
+  warmups: GhostSet[];
+}
+
+type Timed = { weight: number; reps: number; at: number; restSec?: number; startedAt?: number };
+
+function asGhostSets(list: readonly Timed[]): GhostSet[] {
+  const t0 = list[0]!.at;
+  return list.map((s, i) => ({
+    weight: s.weight,
+    reps: s.reps,
+    restSec: s.restSec ?? restFromGap(list, i),
+    offset: Math.round((s.at - t0) / 1000),
+  }));
 }
 
 /** The most recent earlier session of this exercise (not the one running now). */
 export function ghostFor(events: readonly AppEvent[], exerciseId: string, currentSessionId?: string): Ghost | null {
-  const prior = sessionsOf(events, exerciseId).find((list) => list[0].sessionId !== currentSessionId);
+  const prior = sessionsOf(events, exerciseId).find((list) => list[0]!.sessionId !== currentSessionId);
   if (!prior) return null;
   const list = [...prior].sort((a, b) => a.at - b.at);
-  const t0 = list[0].at;
+  const sessionId = list[0]!.sessionId;
+  const warmups = events
+    .filter((e): e is WarmupEvent => e.type === "warmup" && e.sessionId === sessionId && e.exerciseId === exerciseId)
+    .sort((a, b) => a.at - b.at);
   return {
-    sessionId: list[0].sessionId,
-    at: t0,
-    sets: list.map((s, i) => ({
-      weight: s.weight,
-      reps: s.reps,
-      restSec: s.restSec ?? restFromGap(list, i),
-      offset: Math.round((s.at - t0) / 1000),
-    })),
+    sessionId,
+    at: list[0]!.at,
+    sets: asGhostSets(list),
+    warmups: warmups.length ? asGhostSets(warmups) : [],
   };
 }
 
 /** Older events lack restSec: rebuild it from the gap between sets, minus the set's own duration. */
-function restFromGap(list: SetEvent[], i: number): number | undefined {
+function restFromGap(list: readonly Timed[], i: number): number | undefined {
   if (i === 0) return undefined;
-  const s = list[i];
-  if (s.startedAt) return Math.max(0, Math.round((s.startedAt - list[i - 1].at) / 1000));
+  const s = list[i]!;
+  if (s.startedAt) return Math.max(0, Math.round((s.startedAt - list[i - 1]!.at) / 1000));
   return undefined;
 }
 
-/** The ghost's set at this index (0-based), if the ghost did that many. */
-export function ghostSet(g: Ghost | null, index: number): GhostSet | null {
-  return g?.sets[index] ?? null;
+/** The ghost's working or warm-up set at this index (0-based), if the ghost did that many. */
+export function ghostSet(g: Ghost | null, index: number, warming = false): GhostSet | null {
+  return (warming ? g?.warmups : g?.sets)?.[index] ?? null;
 }
 
 /**
@@ -149,8 +165,16 @@ export function repeatPlan(
   return { ...base, gymId: gym.id, challenge: false, items, estMinutes: Math.round(sec / 60) };
 }
 
-/** The numbers from the same set last time, for the one-tap "same as last time" chip. */
-export function sameAsLast(g: Ghost | null, setIndex: number): { weight: number; reps: number } | null {
-  const s = ghostSet(g, setIndex) ?? g?.sets.at(-1) ?? null;
+/**
+ * The numbers from the same set last time, for the one-tap "same as last time" chip. Warm-ups look
+ * up last session's warm-up at that index (no fall-back to a working set, which would mislead).
+ * Working sets fall back to the last working set when the index is past what was done.
+ */
+export function sameAsLast(
+  g: Ghost | null,
+  setIndex: number,
+  warming = false,
+): { weight: number; reps: number } | null {
+  const s = warming ? ghostSet(g, setIndex, true) : (ghostSet(g, setIndex) ?? g?.sets.at(-1) ?? null);
   return s ? { weight: s.weight, reps: s.reps } : null;
 }

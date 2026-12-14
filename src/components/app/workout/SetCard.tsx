@@ -38,6 +38,7 @@ export function SetCard({
   ex,
   gym,
   doneSets,
+  warmDone,
   warming,
   docked,
   big,
@@ -57,6 +58,8 @@ export function SetCard({
   ex: Exercise;
   gym: Gym;
   doneSets: number;
+  /** Warm-up sets of this exercise logged so far (for Last time on a warm-up). */
+  warmDone: number;
   warming: boolean;
   /** One-handed controls are on: the steppers show the numbers only. */
   docked: boolean;
@@ -182,7 +185,8 @@ export function SetCard({
       {!big && (
         <SameAsLastChip
           ghost={ghost}
-          setIndex={doneSets}
+          setIndex={warming ? warmDone : doneSets}
+          warming={warming}
           ex={ex}
           unit={profile.unit}
           weight={active.weight}
