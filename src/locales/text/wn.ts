@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.warmupLastTime.title": "Warm-up last time shows the warm-up",
+  "wn.c.warmupLastTime.body":
+    "On a warm-up set, Last time uses that warm-up’s weight and reps from last session, not the working set.",
   "wn.c.weekCountMail.title": "Streak emails count this week's workouts",
   "wn.c.weekCountMail.body":
     "A streak reminder now counts the workouts you already did this week, including when your week starts on Sunday.",
@@ -571,6 +574,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.warmupLastTime.title": "La última vez del calentamiento muestra el calentamiento",
+  "wn.c.warmupLastTime.body":
+    "En una serie de calentamiento, La última vez usa el peso y las repeticiones de ese calentamiento de la sesión anterior, no la serie de trabajo.",
   "wn.c.weekCountMail.title": "Los correos de racha cuentan los entrenamientos de esta semana",
   "wn.c.weekCountMail.body":
     "Un recordatorio de racha ahora cuenta los entrenamientos que ya hiciste esta semana, también cuando tu semana empieza el domingo.",
@@ -1151,6 +1157,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.warmupLastTime.title": "La dernière fois d’un échauffement montre l’échauffement",
+  "wn.c.warmupLastTime.body":
+    "Sur une série d’échauffement, La dernière fois utilise le poids et les reps de cet échauffement de la séance précédente, pas la série de travail.",
   "wn.c.weekCountMail.title": "Les e-mails de série comptent les séances de cette semaine",
   "wn.c.weekCountMail.body":
     "Un rappel de série compte maintenant les séances déjà faites cette semaine, y compris quand votre semaine commence le dimanche.",
@@ -1735,6 +1744,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.warmupLastTime.title": "Aufwärmen „Letztes Mal“ zeigt das Aufwärmen",
+  "wn.c.warmupLastTime.body":
+    "Bei einem Aufwärmsatz nutzt Letztes Mal Gewicht und Wiederholungen dieses Aufwärmens aus der letzten Einheit, nicht den Arbeitssatz.",
   "wn.c.weekCountMail.title": "Serien-E-Mails zählen die Workouts dieser Woche",
   "wn.c.weekCountMail.body":
     "Eine Serien-Erinnerung zählt jetzt die Workouts, die du diese Woche schon gemacht hast, auch wenn deine Woche am Sonntag beginnt.",
@@ -2314,6 +2326,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.warmupLastTime.title": "L’ultima volta del riscaldamento mostra il riscaldamento",
+  "wn.c.warmupLastTime.body":
+    "Su una serie di riscaldamento, L’ultima volta usa peso e ripetizioni di quel riscaldamento della sessione scorsa, non la serie di lavoro.",
   "wn.c.weekCountMail.title": "Le email sulla serie contano gli allenamenti di questa settimana",
   "wn.c.weekCountMail.body":
     "Un promemoria della serie ora conta gli allenamenti già fatti questa settimana, anche quando la settimana inizia di domenica.",
@@ -2892,6 +2907,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.warmupLastTime.title": "ウォームアップの「前回」はウォームアップを表示",
+  "wn.c.warmupLastTime.body":
+    "ウォームアップセットでは、「前回」はそのウォームアップの重量と回数を前回のセッションから使い、作業セットは使いません。",
   "wn.c.weekCountMail.title": "連続記録のメールが今週のワークアウトを数えます",
   "wn.c.weekCountMail.body": "連続記録のリマインダーは、今週すでに行ったワークアウトを数えます。週の始まりが日曜日の場合も同じです。",
   "wn.c.todayLevelAwards.title": "今日のレベルから実績を開けます",
@@ -3443,6 +3461,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.warmupLastTime.title": "A última vez do aquecimento mostra o aquecimento",
+  "wn.c.warmupLastTime.body":
+    "Numa série de aquecimento, Última vez usa o peso e as reps desse aquecimento da sessão anterior, não a série de trabalho.",
   "wn.c.weekCountMail.title": "Os e-mails de sequência contam os treinos desta semana",
   "wn.c.weekCountMail.body":
     "Um lembrete de sequência agora conta os treinos que você já fez nesta semana, inclusive quando a semana começa no domingo.",
@@ -4013,6 +4034,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.warmupLastTime.title": "워밍업의 지난번이 워밍업을 보여 줍니다",
+  "wn.c.warmupLastTime.body":
+    "워밍업 세트에서는 지난번이 지난 세션의 그 워밍업 무게와 횟수를 쓰고, 본 세트는 쓰지 않습니다.",
   "wn.c.weekCountMail.title": "연속 기록 이메일이 이번 주 운동을 셉니다",
   "wn.c.weekCountMail.body": "연속 기록 알림이 이번 주에 이미 한 운동을 셉니다. 주가 일요일에 시작하는 경우에도 같습니다.",
   "wn.c.todayLevelAwards.title": "오늘의 레벨이 업적을 열어요",
@@ -4551,6 +4575,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.warmupLastTime.title": "Ostatnio przy rozgrzewce pokazuje rozgrzewkę",
+  "wn.c.warmupLastTime.body":
+    "Przy serii rozgrzewkowej Ostatnio używa ciężaru i powtórzeń tej rozgrzewki z poprzedniej sesji, a nie serii roboczej.",
   "wn.c.weekCountMail.title": "E-maile o serii liczą treningi z tego tygodnia",
   "wn.c.weekCountMail.body":
     "Przypomnienie o serii liczy teraz treningi już wykonane w tym tygodniu, także gdy tydzień zaczyna się w niedzielę.",
@@ -5120,6 +5147,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.warmupLastTime.title": "Isınmanın geçen seferi ısınmayı gösterir",
+  "wn.c.warmupLastTime.body":
+    "Isınma setinde Geçen sefer, geçen seansın o ısınma ağırlığı ve tekrarını kullanır; çalışma setini değil.",
   "wn.c.weekCountMail.title": "Seri e-postaları bu haftanın antrenmanlarını sayar",
   "wn.c.weekCountMail.body": "Bir seri hatırlatması artık bu hafta yaptığın antrenmanları sayar; haftan pazar günü başladığında da.",
   "wn.c.todayLevelAwards.title": "Bugün’deki seviye Ödülleri açar",

@@ -20,8 +20,8 @@ import { clock } from "./format";
 import { Icon } from "./icons";
 
 export function useGhost(events: readonly AppEvent[], exerciseId: string | undefined, sessionId: string | undefined): Ghost | null {
-  // Only earlier sessions matter, so the ghost is stable through the workout.
-  const prior = events.filter((e) => e.type === "set" && e.sessionId !== sessionId).length;
+  // Only earlier sessions matter, so the ghost is stable through the workout (warm-ups included for last-time).
+  const prior = events.filter((e) => (e.type === "set" || e.type === "warmup") && e.sessionId !== sessionId).length;
   return useMemo(() => (exerciseId ? ghostFor(events, exerciseId, sessionId) : null), [exerciseId, sessionId, prior]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
@@ -71,6 +71,7 @@ export function PlateChange({ ex, gym, kg, sessionId }: { ex: Exercise; gym: Gym
 export function SameAsLastChip({
   ghost,
   setIndex,
+  warming,
   ex,
   unit,
   weight,
@@ -79,13 +80,15 @@ export function SameAsLastChip({
 }: {
   ghost: Ghost | null;
   setIndex: number;
+  /** Warm-up sets look up last session's warm-ups, not working sets. */
+  warming?: boolean;
   ex: Exercise;
   unit: Unit;
   weight: number;
   reps: number;
   onUse: (w: number, r: number) => void;
 }) {
-  const last = sameAsLast(ghost, setIndex);
+  const last = sameAsLast(ghost, setIndex, !!warming);
   if (!last) return null;
   const same = Math.abs(last.weight - weight) < 0.01 && last.reps === reps;
   const txt = `${ex.load === "bodyweight" && last.weight === 0 ? t("ghost.bodyweight") : `${fmtNum(fromKg(last.weight, unit))} ${unit}`} × ${last.reps}${TIMED.has(ex.id) ? " s" : ""}`;
@@ -115,16 +118,20 @@ export function GhostLine({
   logged,
   nextIndex,
   unit,
+  warming,
 }: {
   ghost: Ghost | null;
   logged: readonly { at: number }[];
   nextIndex: number;
   unit: Unit;
+  /** Rest between warm-ups races last session's warm-ups. */
+  warming?: boolean;
 }) {
   const { profile } = useApp();
   if (profile.delight?.ghost === false || !ghost) return null;
-  const next = ghost.sets[nextIndex];
-  const delta = paceDelta(ghost, logged);
+  const sets = warming ? ghost.warmups : ghost.sets;
+  const next = sets[nextIndex];
+  const delta = paceDelta(warming ? { ...ghost, sets: ghost.warmups } : ghost, logged);
   if (!next && delta === null) return null;
   return (
     <p className="mt-3 text-center text-sm text-muted">
@@ -145,8 +152,8 @@ export function GhostLine({
 }
 
 /** The ghost's rest as a marker on the ring: where last time's rest ended. */
-export function ghostRestFraction(ghost: Ghost | null, nextIndex: number, restTotal: number): number | null {
-  const r = ghost?.sets[nextIndex]?.restSec;
+export function ghostRestFraction(ghost: Ghost | null, nextIndex: number, restTotal: number, warming = false): number | null {
+  const r = (warming ? ghost?.warmups : ghost?.sets)?.[nextIndex]?.restSec;
   if (!r || restTotal <= 0) return null;
   return Math.max(0, Math.min(1, 1 - r / restTotal));
 }
