@@ -6,9 +6,9 @@ import { t } from "@/lib/i18n";
 import { useApp } from "@/lib/store";
 import { linkedToNext, supersetLabel } from "@/lib/superset";
 
+import { ExerciseStill } from "../ExerciseStill";
 import { loadText, repsText } from "../format";
 import { MoveButtons, useReorder } from "../Reorder";
-import { muscleHue } from "../theme";
 import { LinkToggle } from "../ui";
 
 /** "Coming up" on the workout screen: the exercises after this one (tap to jump), with the superset links between them. */
@@ -39,18 +39,16 @@ export function ComingUp() {
               <button
                 type="button"
                 onClick={() => s.goTo(at)}
-                className="press flex min-w-0 flex-1 items-center justify-between gap-3 py-3 pl-4 text-left"
+                className="press flex min-w-0 flex-1 items-center gap-3 py-3 pl-4 text-left"
               >
-                <span className="flex min-w-0 flex-col">
+                <ExerciseStill id={it.exerciseId} />
+                <span className="flex min-w-0 flex-1 flex-col">
                   {ss && <span className="truncate text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-accent">{ss}</span>}
-                  <span className="flex min-w-0 items-start gap-2.5 font-medium leading-snug">
-                    <span className="mt-[0.45em] h-2 w-2 shrink-0 rounded-full" style={{ background: muscleHue(it.focus) }} aria-hidden />
-                    {/* Wraps to two lines rather than cutting the name at large text sizes. */}
-                    <span className="line-clamp-2 break-words">{e.name}</span>
+                  {/* Wraps to two lines rather than cutting the name at large text sizes. */}
+                  <span className="line-clamp-2 break-words font-medium leading-snug">{e.name}</span>
+                  <span className="num text-sm text-muted">
+                    {it.scheme ?? `${it.sets} × ${repsText(e, it.target.reps)}`} · {loadText(e, it.target.weight, profile.unit)}
                   </span>
-                </span>
-                <span className="num max-w-[45%] shrink-0 text-right text-sm text-muted">
-                  {it.scheme ?? `${it.sets} × ${repsText(e, it.target.reps)}`} · {loadText(e, it.target.weight, profile.unit)}
                 </span>
               </button>
               {r.picked === at ? (

@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.planStills.title": "Mini images on today’s plan",
+  "wn.c.planStills.body":
+    "Each lift on Today’s list and in Coming up during a workout shows a small picture of the move on the left, so you can spot what’s next.",
   "wn.c.setDurable.title": "Logged sets stay saved",
   "wn.c.setDurable.body": "If the app is closed right after Log set, that set is kept and your workout position stays in sync.",
   "wn.c.bgLogSet.title": "Lock-screen Log set while backgrounded",
@@ -591,6 +594,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.planStills.title": "Mini imágenes en el plan de hoy",
+  "wn.c.planStills.body":
+    "Cada ejercicio de la lista de Hoy y en A continuación durante el entrenamiento muestra una foto pequeña del movimiento a la izquierda, para ver qué toca después.",
   "wn.c.setDurable.title": "Las series registradas se quedan guardadas",
   "wn.c.setDurable.body":
     "Si cierras la app justo después de Registrar serie, esa serie se conserva y tu posición en el entrenamiento sigue sincronizada.",
@@ -1195,6 +1201,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.planStills.title": "Mini images sur le plan du jour",
+  "wn.c.planStills.body":
+    "Chaque exercice de la liste Aujourd’hui et dans À suivre pendant la séance montre une petite image du mouvement à gauche, pour voir ce qui arrive ensuite.",
   "wn.c.setDurable.title": "Les séries enregistrées restent sauvegardées",
   "wn.c.setDurable.body":
     "Si vous fermez l’app juste après Valider la série, cette série est conservée et votre place dans l’entraînement reste synchronisée.",
@@ -1803,6 +1812,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.planStills.title": "Mini-Bilder im heutigen Plan",
+  "wn.c.planStills.body":
+    "Jede Übung in der Heute-Liste und unter Als Nächstes während des Trainings zeigt links ein kleines Bild der Bewegung, damit du siehst, was als Nächstes kommt.",
   "wn.c.setDurable.title": "Eingetragene Sätze bleiben gespeichert",
   "wn.c.setDurable.body":
     "Wenn du die App direkt nach Satz eintragen schließt, bleibt der Satz erhalten und deine Position im Training synchron.",
@@ -2406,6 +2418,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.planStills.title": "Mini immagini nel piano di oggi",
+  "wn.c.planStills.body":
+    "Ogni esercizio nell’elenco di Oggi e in «In arrivo» durante l’allenamento mostra a sinistra una piccola immagine del movimento, così vedi cosa arriva dopo.",
   "wn.c.setDurable.title": "Le serie registrate restano salvate",
   "wn.c.setDurable.body":
     "Se chiudi l’app subito dopo Registra serie, quella serie resta e la posizione nell’allenamento resta sincronizzata.",
@@ -3008,6 +3023,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.planStills.title": "今日のプランにミニ画像",
+  "wn.c.planStills.body":
+    "今日の一覧とワークアウト中の「この後」の各種目の左に動きの小さな画像が付き、次に何が来るかわかります。",
   "wn.c.setDurable.title": "記録したセットは残る",
   "wn.c.setDurable.body": "セットを記録の直後にアプリを閉じても、そのセットは保持され、ワークアウトの位置も同期したままです。",
   "wn.c.bgLogSet.title": "バックグラウンドでもロック画面からセット記録",
@@ -3579,6 +3597,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.planStills.title": "Mini imagens no plano de hoje",
+  "wn.c.planStills.body":
+    "Cada exercício da lista de Hoje e em A seguir durante o treino mostra uma imagem pequena do movimento à esquerda, para ver o que vem a seguir.",
   "wn.c.setDurable.title": "Séries registradas continuam salvas",
   "wn.c.setDurable.body":
     "Se você fechar o app logo após Registrar série, essa série fica guardada e sua posição no treino permanece sincronizada.",
@@ -4172,6 +4193,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.planStills.title": "오늘 계획에 미니 이미지",
+  "wn.c.planStills.body":
+    "오늘 목록과 운동 중 «다음 순서»의 각 동작 왼쪽에 작은 그림이 보여서, 다음에 무엇이 오는지 알 수 있어요.",
   "wn.c.setDurable.title": "기록한 세트가 그대로 남습니다",
   "wn.c.setDurable.body": "세트 기록 직후 앱을 닫아도 그 세트는 유지되고 운동 위치도 동기화됩니다.",
   "wn.c.bgLogSet.title": "백그라운드에서도 잠금 화면 세트 기록",
@@ -4727,6 +4751,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.planStills.title": "Mini obrazki w dzisiejszym planie",
+  "wn.c.planStills.body":
+    "Każde ćwiczenie na liście Dziś i w Dalej podczas treningu ma z lewej mały obrazek ruchu, żeby było widać, co dalej.",
   "wn.c.setDurable.title": "Zapisane serie zostają zachowane",
   "wn.c.setDurable.body":
     "Jeśli zamkniesz aplikację zaraz po Zapisz serię, ta seria zostaje, a pozycja w treningu pozostaje zsynchronizowana.",
@@ -5319,6 +5346,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.planStills.title": "Bugünün planında mini görseller",
+  "wn.c.planStills.body":
+    "Bugün listesinde ve antrenman sırasında Sıradaki’de her hareketin solunda küçük bir görsel var; sırada ne olduğunu görürsün.",
   "wn.c.setDurable.title": "Kaydedilen setler kalır",
   "wn.c.setDurable.body": "Seti kaydet’ten hemen sonra uygulamayı kapatırsanız o set saklanır ve antrenmandaki yeriniz senkron kalır.",
   "wn.c.bgLogSet.title": "Arka plandayken kilit ekranından set kaydı",

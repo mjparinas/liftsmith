@@ -51,10 +51,11 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.78.4",
+    version: "0.79.0",
     day: "2026-12-26",
-    headline: "Logged sets stay put, lock-screen logging is steadier, and effort stays during rest",
+    headline: "Today’s plan shows mini lift images, and logged sets stay put",
     changes: [
+      { id: "planStills", kind: "better", icon: "dumbbell", route: "today" },
       { id: "setDurable", kind: "fixed", icon: "dumbbell", route: "today" },
       { id: "bgLogSet", kind: "fixed", icon: "bell", gate: "native", route: "today" },
       { id: "challengeWeight", kind: "fixed", icon: "dumbbell", route: "today" },
