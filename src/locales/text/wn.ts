@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.planStills.title": "Mini images on today’s plan",
+  "wn.c.planStills.body":
+    "Each lift on Today’s list and in Coming up during a workout shows a small picture of the move on the left, so you can spot what’s next.",
   "wn.c.doneReplay.title": "After-workout celebration plays once",
   "wn.c.doneReplay.body":
     "Leaving the summary for the season, a cool-down or Awards and coming back no longer replays the voice, confetti or unopened crates.",
@@ -579,6 +582,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.planStills.title": "Mini imágenes en el plan de hoy",
+  "wn.c.planStills.body":
+    "Cada ejercicio de la lista de Hoy y en A continuación durante el entrenamiento muestra una foto pequeña del movimiento a la izquierda, para ver qué toca después.",
   "wn.c.doneReplay.title": "La celebración del final se oye una sola vez",
   "wn.c.doneReplay.body":
     "Salir del resumen a la temporada, a una vuelta a la calma o a Logros y volver ya no vuelve a reproducir la voz, el confeti ni las cajas sin abrir.",
@@ -1168,6 +1174,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.planStills.title": "Mini images sur le plan du jour",
+  "wn.c.planStills.body":
+    "Chaque exercice de la liste Aujourd’hui et dans À suivre pendant la séance montre une petite image du mouvement à gauche, pour voir ce qui arrive ensuite.",
   "wn.c.doneReplay.title": "La célébration de fin de séance ne joue qu’une fois",
   "wn.c.doneReplay.body":
     "Quitter le résumé pour la saison, un retour au calme ou les trophées et y revenir ne rejoue plus la voix, les confettis ni les coffres non ouverts.",
@@ -1761,6 +1770,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.planStills.title": "Mini-Bilder im heutigen Plan",
+  "wn.c.planStills.body":
+    "Jede Übung in der Heute-Liste und unter Als Nächstes während des Trainings zeigt links ein kleines Bild der Bewegung, damit du siehst, was als Nächstes kommt.",
   "wn.c.doneReplay.title": "Die Feier nach dem Training läuft nur einmal",
   "wn.c.doneReplay.body":
     "Wenn du die Zusammenfassung für die Saison, Cool-down oder Erfolge verlässt und zurückkommst, spielen Stimme, Konfetti und ungeöffnete Kisten nicht erneut.",
@@ -2349,6 +2361,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.planStills.title": "Mini immagini nel piano di oggi",
+  "wn.c.planStills.body":
+    "Ogni esercizio nell’elenco di Oggi e in «In arrivo» durante l’allenamento mostra a sinistra una piccola immagine del movimento, così vedi cosa arriva dopo.",
   "wn.c.doneReplay.title": "La celebrazione post-allenamento suona una sola volta",
   "wn.c.doneReplay.body":
     "Uscire dal riepilogo per la stagione, un defaticamento o i premi e tornare indietro non riproduce più voce, coriandoli o casse non aperte.",
@@ -2936,6 +2951,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.planStills.title": "今日のプランにミニ画像",
+  "wn.c.planStills.body":
+    "今日の一覧とワークアウト中の「この後」の各種目の左に動きの小さな画像が付き、次に何が来るかわかります。",
   "wn.c.doneReplay.title": "ワークアウト後の祝福は一度だけ",
   "wn.c.doneReplay.body": "まとめからシーズン、クールダウン、実績へ移動して戻っても、音声・紙吹雪・未開封のクレートはもう再生されません。",
   "wn.c.ezBarDemo.title": "EZバーのデモが曲がったバーを表示します",
@@ -3495,6 +3513,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.planStills.title": "Mini imagens no plano de hoje",
+  "wn.c.planStills.body":
+    "Cada exercício da lista de Hoje e em A seguir durante o treino mostra uma imagem pequena do movimento à esquerda, para ver o que vem a seguir.",
   "wn.c.doneReplay.title": "A celebração pós-treino toca só uma vez",
   "wn.c.doneReplay.body":
     "Sair do resumo para a temporada, um alongamento ou Prêmios e voltar já não reproduz a voz, o confete nem as caixas por abrir.",
@@ -4074,6 +4095,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.planStills.title": "오늘 계획에 미니 이미지",
+  "wn.c.planStills.body":
+    "오늘 목록과 운동 중 «다음 순서»의 각 동작 왼쪽에 작은 그림이 보여서, 다음에 무엇이 오는지 알 수 있어요.",
   "wn.c.doneReplay.title": "운동 후 축하가 한 번만 재생됩니다",
   "wn.c.doneReplay.body": "요약에서 시즌, 쿨다운, 업적으로 나갔다가 돌아와도 음성·색종이·열지 않은 상자가 다시 나오지 않습니다.",
   "wn.c.ezBarDemo.title": "EZ바 데모가 굽은 바를 보여요",
@@ -4618,6 +4642,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.planStills.title": "Mini obrazki w dzisiejszym planie",
+  "wn.c.planStills.body":
+    "Każde ćwiczenie na liście Dziś i w Dalej podczas treningu ma z lewej mały obrazek ruchu, żeby było widać, co dalej.",
   "wn.c.doneReplay.title": "Celebracja po treningu gra tylko raz",
   "wn.c.doneReplay.body":
     "Wyjście z podsumowania do sezonu, schłodzenia lub Nagród i powrót nie odtwarza już głosu, konfetti ani nieotwartych skrzynek.",
@@ -5196,6 +5223,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.planStills.title": "Bugünün planında mini görseller",
+  "wn.c.planStills.body":
+    "Bugün listesinde ve antrenman sırasında Sıradaki’de her hareketin solunda küçük bir görsel var; sırada ne olduğunu görürsün.",
   "wn.c.doneReplay.title": "Antrenman sonrası kutlama bir kez çalar",
   "wn.c.doneReplay.body":
     "Özetten sezona, soğumaya veya Ödüllere gidip geri dönmek artık sesi, konfetiyi veya açılmamış kasaları yeniden oynatmaz.",
