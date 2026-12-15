@@ -320,6 +320,7 @@ One file per topic in `docs/decisions/`, A to Z. Add a line when you add a topic
 - [Settings screen](docs/decisions/settings-screen.md) (`src/components/app/Settings.tsx`, `CalendarSettings.tsx`, `TrainingSettings.tsx`, `DelightSettings.tsx`)
 - [Setup wizard](docs/decisions/setup-wizard.md) (`src/components/app/Onboarding.tsx`)
 - [Sharing](docs/decisions/sharing.md) (`ShareSheet.tsx`, `ShareStat.tsx`, `src/lib/shareCards.ts`, `shareImage.ts`, `src/components/demo/still.ts`)
+- [Simulator: interactive Learning Lab and feature showcase at /simulator/](docs/decisions/simulator.md) (`src/app/simulator/page.tsx`, `src/components/site/simulator/`, `simulator.test.tsx`)
 - [Sonos](docs/decisions/sonos.md) (`src/lib/sonos.ts`, `src/server/sonos.ts`, `Sonos.tsx`, `connect.ts`)
 - [Speed](docs/decisions/speed.md) (`game.ts`, `Achievements.tsx` `useGame`, `sessionAhead.ts`, `scripts/locales.mjs`, `src/lib/liteDemos.ts`, `proxy.api.ts`)
 - [Stats and recovery map](docs/decisions/stats-and-recovery-map.md) (`RecoveryMap.tsx`, `engine.ts`, `colours.ts`, `src/components/BodyMap.tsx`, `History.tsx`)

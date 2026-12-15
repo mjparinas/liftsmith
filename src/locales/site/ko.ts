@@ -6,6 +6,7 @@ export const ko: SiteText = {
   chrome: {
     nav: {
       features: "기능",
+      simulator: "시뮬레이터",
       exercises: "운동 동작",
       guides: "가이드",
       blog: "블로그",
@@ -31,6 +32,7 @@ export const ko: SiteText = {
     links: {
       openApp: "앱 열기",
       features: "기능",
+      simulator: "브라우저에서 체험하기",
       whoFor: "이런 분께 추천해요",
       gyms: "헬스장 찾기",
       trainers: "트레이너 찾기",
