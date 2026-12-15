@@ -163,18 +163,14 @@ export function withGear(exerciseId: string, m: Motion): Motion {
                 ? "centre"
                 : (hold ?? "each");
     }
-  } else if (
-    bodyweight &&
-    (load === "barbell" || load === "ezbar" || load === "dumbbell" || load === "kettlebell" || load === "trapbar")
-  ) {
+  } else if (bodyweight && (load === "barbell" || load === "ezbar" || load === "dumbbell" || load === "kettlebell" || load === "trapbar")) {
     // a bodyweight move holds nothing
     load = "none";
   }
 
   if (bands) {
     // a band has no bar or handle between the hands
-    if (load === "barbell" || load === "ezbar" || load === "dumbbell" || load === "kettlebell" || load === "handle")
-      load = "none";
+    if (load === "barbell" || load === "ezbar" || load === "dumbbell" || load === "kettlebell" || load === "handle") load = "none";
     // Motion already draws its own band or cable (mini-band around the knees, curl bands, …).
     const hasOwnBand = (B: Body) => (m.props?.(B) ?? []).some((p) => p.kind === "cable" || p.kind === "band");
     // one band per working hand: a one-arm move's resting hand holds none
