@@ -6,6 +6,7 @@ export const tr: SiteText = {
   chrome: {
     nav: {
       features: "Özellikler",
+      simulator: "Simülatör",
       exercises: "Egzersizler",
       guides: "Rehberler",
       blog: "Blog",
@@ -31,6 +32,7 @@ export const tr: SiteText = {
     links: {
       openApp: "Uygulamayı aç",
       features: "Özellikler",
+      simulator: "Tarayıcıda deneyin",
       whoFor: "Kimler için",
       gyms: "Spor salonu bul",
       trainers: "Antrenör bul",

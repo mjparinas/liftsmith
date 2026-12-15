@@ -201,6 +201,12 @@ export function FeaturesView({ lang = "en" }: { lang?: SiteLang }) {
               <CtaButton cta="features-hero" big>
                 {site.startFree}
               </CtaButton>
+              <Link
+                href="/simulator/"
+                className="press inline-flex min-h-12 items-center gap-1.5 rounded-2xl border border-line bg-surface px-5 text-sm font-semibold text-ink hover:border-accent/60"
+              >
+                {site.links.simulator} →
+              </Link>
               <a
                 href="#works-with"
                 className="inline-flex min-h-12 items-center gap-1.5 px-2 text-sm font-semibold text-muted transition-colors hover:text-ink"

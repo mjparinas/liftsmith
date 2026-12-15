@@ -6,6 +6,7 @@ export const pl: SiteText = {
   chrome: {
     nav: {
       features: "Funkcje",
+      simulator: "Symulator",
       exercises: "Ćwiczenia",
       guides: "Poradniki",
       blog: "Blog",
@@ -31,6 +32,7 @@ export const pl: SiteText = {
     links: {
       openApp: "Otwórz aplikację",
       features: "Funkcje",
+      simulator: "Wypróbuj w przeglądarce",
       whoFor: "Dla kogo",
       gyms: "Znajdź siłownię",
       trainers: "Znajdź trenera",

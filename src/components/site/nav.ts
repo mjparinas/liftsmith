@@ -15,6 +15,7 @@ export function navFor(lang: SiteLang): NavLink[] {
   // The home page, features and pricing are translated; the library, guides, blog and tools are English for now.
   return [
     { href: localPath(lang, "/features/"), label: n.features },
+    { href: "/simulator/", label: n.simulator },
     { href: "/exercises/", label: n.exercises },
     { href: "/guides/", label: n.guides },
     { href: "/blog/", label: n.blog },
