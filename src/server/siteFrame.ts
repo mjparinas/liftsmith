@@ -97,6 +97,7 @@ function siteFooter(lang: MsgLang, source: FrameSource): string {
 ${col(t.cols.product, [
   [APP_PATH, l.openApp],
   [localPath(lang, "/features/"), l.features],
+  ["/simulator/", l.simulator],
   ["/apps/", l.whoFor],
   ["/gyms/", l.gyms],
   ["/trainers/", l.trainers],

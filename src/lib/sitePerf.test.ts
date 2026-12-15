@@ -36,6 +36,7 @@ describe("public pages stay light", () => {
       "src/components/site/DemoPicker.tsx",
       "src/components/site/ExerciseDemo.tsx",
       "src/components/demo/LiftDemoCore.tsx",
+      "src/components/site/simulator/SimulatorApp.tsx",
     ]) {
       const reached = [...runtimeImports(file)];
       expect(reached, file).not.toContain("src/lib/i18n.ts");
@@ -58,6 +59,7 @@ describe("public pages stay light", () => {
       "src/components/site/SiteChrome.tsx",
       "src/components/site/StoreBadges.tsx",
       "src/components/site/CreatorLanding.tsx",
+      "src/components/site/simulator/SimulatorApp.tsx",
     ]) {
       const links = [...read(file).matchAll(/<Link\b[^>]*?href=\{APP_PATH\}[^>]*>/gs)].map((m) => m[0]);
       expect(links.length, file).toBeGreaterThan(0);

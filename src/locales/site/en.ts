@@ -7,7 +7,16 @@ import type { SiteText } from "./types";
 
 export const en: SiteText = {
   chrome: {
-    nav: { features: "Features", exercises: "Exercises", guides: "Guides", blog: "Blog", tools: "Tools", pricing: "Pricing", faq: "FAQ" },
+    nav: {
+      features: "Features",
+      simulator: "Simulator",
+      exercises: "Exercises",
+      guides: "Guides",
+      blog: "Blog",
+      tools: "Tools",
+      pricing: "Pricing",
+      faq: "FAQ",
+    },
     siteNav: "Site",
     menu: "Menu",
     siteMenu: "Site menu",
@@ -19,6 +28,7 @@ export const en: SiteText = {
     links: {
       openApp: "Open the app",
       features: "Features",
+      simulator: "Try it in your browser",
       whoFor: "Who it's for",
       gyms: "Find a gym",
       trainers: "Find a trainer",

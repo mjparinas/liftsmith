@@ -50,6 +50,7 @@ export function ogFile(path: string): string {
   // A page in another language shares its English page's card (/es/exercises/<id>/ → the exercise's card).
   const seg = all.length > 1 && isSiteLang(all[0]!) ? all.slice(1) : all;
   const [kind, a] = seg;
+  if (kind === "simulator") return "simulator.jpg";
   if (!kind || !a) return "default.jpg";
   if (kind === "exercises" && EXERCISE_BY_ID.has(a)) return `exercises/${a}.jpg`;
   // A comparison shares the card of its first lift (/exercises/vs/back-squat-vs-front-squat/).
@@ -91,6 +92,7 @@ function articleFigure(body: unknown): string {
 export function ogCards(): OgCard[] {
   const cards: OgCard[] = [
     { file: "default.jpg", kicker: "Adaptive strength training", title: "Your next set, already planned.", exercise: DEFAULT_FIGURE },
+    { file: "simulator.jpg", kicker: "Learning Lab", title: "Explore Liftsmith in your browser.", exercise: "bench-press" },
   ];
   for (const e of EXERCISES)
     cards.push({ file: `exercises/${e.id}.jpg`, kicker: `Exercise · ${MUSCLE_NAME[e.primary[0]!]}`, title: e.name, exercise: e.id });
