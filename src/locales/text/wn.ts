@@ -4,6 +4,21 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.planStills.title": "Mini images on today’s plan",
+  "wn.c.planStills.body":
+    "Each lift on Today’s list and in Coming up during a workout shows a small picture of the move on the left, so you can spot what’s next.",
+  "wn.c.setDurable.title": "Logged sets stay saved",
+  "wn.c.setDurable.body": "If the app is closed right after Log set, that set is kept and your workout position stays in sync.",
+  "wn.c.bgLogSet.title": "Lock-screen Log set while backgrounded",
+  "wn.c.bgLogSet.body":
+    "On Android, Log set from the workout notification while the app is in the background advances correctly and no longer double-logs when you return.",
+  "wn.c.challengeWeight.title": "Challenge sets don't raise next weight",
+  "wn.c.challengeWeight.body":
+    "An AMRAP or challenge set on a first session no longer pulls the next working weight up from that bonus work.",
+  "wn.c.restEffort.title": "Effort stays available during rest",
+  "wn.c.restEffort.body": "Changing the next set's weight or reps mid-rest no longer hides How did it feel? or Extra set.",
+  "wn.c.voiceLogHang.title": "Voice logging recovers from errors",
+  "wn.c.voiceLogHang.body": "If on-device speech recognition can't start on Android, listening ends instead of hanging forever.",
   "wn.c.doneReplay.title": "After-workout celebration plays once",
   "wn.c.doneReplay.body":
     "Leaving the summary for the season, a cool-down or Awards and coming back no longer replays the voice, confetti or unopened crates.",
@@ -579,6 +594,24 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.planStills.title": "Mini imágenes en el plan de hoy",
+  "wn.c.planStills.body":
+    "Cada ejercicio de la lista de Hoy y en A continuación durante el entrenamiento muestra una foto pequeña del movimiento a la izquierda, para ver qué toca después.",
+  "wn.c.setDurable.title": "Las series registradas se quedan guardadas",
+  "wn.c.setDurable.body":
+    "Si cierras la app justo después de Registrar serie, esa serie se conserva y tu posición en el entrenamiento sigue sincronizada.",
+  "wn.c.bgLogSet.title": "Registrar serie en la pantalla de bloqueo con la app en segundo plano",
+  "wn.c.bgLogSet.body":
+    "En Android, Registrar serie desde la notificación del entrenamiento con la app en segundo plano avanza bien y ya no registra dos veces al volver.",
+  "wn.c.challengeWeight.title": "Las series de desafío no suben el siguiente peso",
+  "wn.c.challengeWeight.body":
+    "Un AMRAP o una serie de desafío en la primera sesión ya no sube el peso de trabajo siguiente por ese trabajo extra.",
+  "wn.c.restEffort.title": "El esfuerzo sigue disponible en el descanso",
+  "wn.c.restEffort.body":
+    "Cambiar el peso o las repeticiones de la siguiente serie en mitad del descanso ya no oculta ¿Qué tal fue? ni Serie extra.",
+  "wn.c.voiceLogHang.title": "El registro por voz se recupera de errores",
+  "wn.c.voiceLogHang.body":
+    "Si el reconocimiento de voz en el dispositivo no puede arrancar en Android, la escucha termina en lugar de quedarse colgada.",
   "wn.c.doneReplay.title": "La celebración del final se oye una sola vez",
   "wn.c.doneReplay.body":
     "Salir del resumen a la temporada, a una vuelta a la calma o a Logros y volver ya no vuelve a reproducir la voz, el confeti ni las cajas sin abrir.",
@@ -1168,6 +1201,24 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.planStills.title": "Mini images sur le plan du jour",
+  "wn.c.planStills.body":
+    "Chaque exercice de la liste Aujourd’hui et dans À suivre pendant la séance montre une petite image du mouvement à gauche, pour voir ce qui arrive ensuite.",
+  "wn.c.setDurable.title": "Les séries enregistrées restent sauvegardées",
+  "wn.c.setDurable.body":
+    "Si vous fermez l’app juste après Valider la série, cette série est conservée et votre place dans l’entraînement reste synchronisée.",
+  "wn.c.bgLogSet.title": "Valider la série depuis l’écran de verrouillage en arrière-plan",
+  "wn.c.bgLogSet.body":
+    "Sur Android, Valider la série depuis la notification d’entraînement avec l’app en arrière-plan avance correctement et n’enregistre plus deux fois au retour.",
+  "wn.c.challengeWeight.title": "Les séries défi ne font plus monter le poids suivant",
+  "wn.c.challengeWeight.body":
+    "Un AMRAP ou une série défi lors d’une première séance ne tire plus le poids de travail suivant à la hausse à cause de ce travail bonus.",
+  "wn.c.restEffort.title": "L’effort reste disponible pendant le repos",
+  "wn.c.restEffort.body":
+    "Changer le poids ou les reps de la série suivante en plein repos ne masque plus Comment c’était ? ni Série extra.",
+  "wn.c.voiceLogHang.title": "La saisie vocale se remet des erreurs",
+  "wn.c.voiceLogHang.body":
+    "Si la reconnaissance vocale sur l’appareil ne peut pas démarrer sur Android, l’écoute s’arrête au lieu de rester bloquée.",
   "wn.c.doneReplay.title": "La célébration de fin de séance ne joue qu’une fois",
   "wn.c.doneReplay.body":
     "Quitter le résumé pour la saison, un retour au calme ou les trophées et y revenir ne rejoue plus la voix, les confettis ni les coffres non ouverts.",
@@ -1761,6 +1812,24 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.planStills.title": "Mini-Bilder im heutigen Plan",
+  "wn.c.planStills.body":
+    "Jede Übung in der Heute-Liste und unter Als Nächstes während des Trainings zeigt links ein kleines Bild der Bewegung, damit du siehst, was als Nächstes kommt.",
+  "wn.c.setDurable.title": "Eingetragene Sätze bleiben gespeichert",
+  "wn.c.setDurable.body":
+    "Wenn du die App direkt nach Satz eintragen schließt, bleibt der Satz erhalten und deine Position im Training synchron.",
+  "wn.c.bgLogSet.title": "Satz eintragen vom Sperrbildschirm im Hintergrund",
+  "wn.c.bgLogSet.body":
+    "Auf Android geht Satz eintragen aus der Trainingsbenachrichtigung im Hintergrund richtig weiter und beim Zurückkehren wird nicht mehr doppelt eingetragen.",
+  "wn.c.challengeWeight.title": "Herausforderungssätze erhöhen das nächste Gewicht nicht",
+  "wn.c.challengeWeight.body":
+    "Ein AMRAP oder Herausforderungssatz in der ersten Einheit zieht das nächste Arbeitsgewicht nicht mehr durch diese Extraarbeit nach oben.",
+  "wn.c.restEffort.title": "Anstrengung bleibt in der Pause verfügbar",
+  "wn.c.restEffort.body":
+    "Wenn du während der Pause Gewicht oder Wiederholungen für den nächsten Satz änderst, verschwinden Wie war’s? und Extra-Satz nicht mehr.",
+  "wn.c.voiceLogHang.title": "Spracheintrag erholt sich nach Fehlern",
+  "wn.c.voiceLogHang.body":
+    "Wenn die Spracherkennung auf dem Gerät unter Android nicht starten kann, endet das Zuhören statt ewig hängen zu bleiben.",
   "wn.c.doneReplay.title": "Die Feier nach dem Training läuft nur einmal",
   "wn.c.doneReplay.body":
     "Wenn du die Zusammenfassung für die Saison, Cool-down oder Erfolge verlässt und zurückkommst, spielen Stimme, Konfetti und ungeöffnete Kisten nicht erneut.",
@@ -2349,6 +2418,24 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.planStills.title": "Mini immagini nel piano di oggi",
+  "wn.c.planStills.body":
+    "Ogni esercizio nell’elenco di Oggi e in «In arrivo» durante l’allenamento mostra a sinistra una piccola immagine del movimento, così vedi cosa arriva dopo.",
+  "wn.c.setDurable.title": "Le serie registrate restano salvate",
+  "wn.c.setDurable.body":
+    "Se chiudi l’app subito dopo Registra serie, quella serie resta e la posizione nell’allenamento resta sincronizzata.",
+  "wn.c.bgLogSet.title": "Registra serie dalla schermata di blocco in background",
+  "wn.c.bgLogSet.body":
+    "Su Android, Registra serie dalla notifica dell’allenamento con l’app in background avanza correttamente e non registra più due volte al ritorno.",
+  "wn.c.challengeWeight.title": "Le serie sfida non alzano il peso successivo",
+  "wn.c.challengeWeight.body":
+    "Un AMRAP o una serie sfida nella prima sessione non tira più su il peso di lavoro successivo per quel lavoro bonus.",
+  "wn.c.restEffort.title": "Lo sforzo resta disponibile durante il recupero",
+  "wn.c.restEffort.body":
+    "Cambiare peso o ripetizioni della serie successiva a metà recupero non nasconde più Com’è andata? né Serie extra.",
+  "wn.c.voiceLogHang.title": "La registrazione vocale si riprende dagli errori",
+  "wn.c.voiceLogHang.body":
+    "Se il riconoscimento vocale sul dispositivo non può avviarsi su Android, l’ascolto termina invece di restare bloccato.",
   "wn.c.doneReplay.title": "La celebrazione post-allenamento suona una sola volta",
   "wn.c.doneReplay.body":
     "Uscire dal riepilogo per la stagione, un defaticamento o i premi e tornare indietro non riproduce più voce, coriandoli o casse non aperte.",
@@ -2936,6 +3023,20 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.planStills.title": "今日のプランにミニ画像",
+  "wn.c.planStills.body": "今日の一覧とワークアウト中の「この後」の各種目の左に動きの小さな画像が付き、次に何が来るかわかります。",
+  "wn.c.setDurable.title": "記録したセットは残る",
+  "wn.c.setDurable.body": "セットを記録の直後にアプリを閉じても、そのセットは保持され、ワークアウトの位置も同期したままです。",
+  "wn.c.bgLogSet.title": "バックグラウンドでもロック画面からセット記録",
+  "wn.c.bgLogSet.body":
+    "Androidでは、アプリがバックグラウンドのときにワークアウト通知からセットを記録すると正しく進み、戻ったときに二重記録されなくなりました。",
+  "wn.c.challengeWeight.title": "チャレンジセットで次の重量は上がらない",
+  "wn.c.challengeWeight.body":
+    "初回セッションのAMRAPやチャレンジセットが、そのボーナス分で次のワーク重量を引き上げることはなくなりました。",
+  "wn.c.restEffort.title": "休憩中も努力度の入力が使える",
+  "wn.c.restEffort.body": "休憩の途中で次のセットの重量や回数を変えても、「どうだった？」やエクストラセットが隠れなくなりました。",
+  "wn.c.voiceLogHang.title": "音声記録がエラーから回復する",
+  "wn.c.voiceLogHang.body": "Androidで端末の音声認識が起動できないとき、聞き取りは止まり、ずっとハングしません。",
   "wn.c.doneReplay.title": "ワークアウト後の祝福は一度だけ",
   "wn.c.doneReplay.body": "まとめからシーズン、クールダウン、実績へ移動して戻っても、音声・紙吹雪・未開封のクレートはもう再生されません。",
   "wn.c.ezBarDemo.title": "EZバーのデモが曲がったバーを表示します",
@@ -3495,6 +3596,23 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.planStills.title": "Mini imagens no plano de hoje",
+  "wn.c.planStills.body":
+    "Cada exercício da lista de Hoje e em A seguir durante o treino mostra uma imagem pequena do movimento à esquerda, para ver o que vem a seguir.",
+  "wn.c.setDurable.title": "Séries registradas continuam salvas",
+  "wn.c.setDurable.body":
+    "Se você fechar o app logo após Registrar série, essa série fica guardada e sua posição no treino permanece sincronizada.",
+  "wn.c.bgLogSet.title": "Registrar série na tela de bloqueio em segundo plano",
+  "wn.c.bgLogSet.body":
+    "No Android, Registrar série pela notificação do treino com o app em segundo plano avança corretamente e não registra em duplicata ao voltar.",
+  "wn.c.challengeWeight.title": "Séries de desafio não sobem o próximo peso",
+  "wn.c.challengeWeight.body":
+    "Um AMRAP ou série de desafio na primeira sessão não puxa mais o peso de trabalho seguinte por causa desse trabalho bônus.",
+  "wn.c.restEffort.title": "Esforço continua disponível no descanso",
+  "wn.c.restEffort.body": "Mudar o peso ou as repetições da próxima série no meio do descanso não esconde mais Como foi? nem Série extra.",
+  "wn.c.voiceLogHang.title": "Registro por voz se recupera de erros",
+  "wn.c.voiceLogHang.body":
+    "Se o reconhecimento de fala no dispositivo não iniciar no Android, a escuta termina em vez de travar para sempre.",
   "wn.c.doneReplay.title": "A celebração pós-treino toca só uma vez",
   "wn.c.doneReplay.body":
     "Sair do resumo para a temporada, um alongamento ou Prêmios e voltar já não reproduz a voz, o confete nem as caixas por abrir.",
@@ -4074,6 +4192,19 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.planStills.title": "오늘 계획에 미니 이미지",
+  "wn.c.planStills.body": "오늘 목록과 운동 중 «다음 순서»의 각 동작 왼쪽에 작은 그림이 보여서, 다음에 무엇이 오는지 알 수 있어요.",
+  "wn.c.setDurable.title": "기록한 세트가 그대로 남습니다",
+  "wn.c.setDurable.body": "세트 기록 직후 앱을 닫아도 그 세트는 유지되고 운동 위치도 동기화됩니다.",
+  "wn.c.bgLogSet.title": "백그라운드에서도 잠금 화면 세트 기록",
+  "wn.c.bgLogSet.body":
+    "Android에서 앱이 백그라운드일 때 운동 알림에서 세트를 기록하면 올바르게 진행되고, 돌아왔을 때 두 번 기록되지 않습니다.",
+  "wn.c.challengeWeight.title": "도전 세트가 다음 무게를 올리지 않음",
+  "wn.c.challengeWeight.body": "첫 세션의 AMRAP이나 도전 세트가 그 보너스 일로 다음 워킹 무게를 끌어올리지 않습니다.",
+  "wn.c.restEffort.title": "휴식 중에도 느낌 입력이 유지됩니다",
+  "wn.c.restEffort.body": "휴식 중에 다음 세트의 무게나 횟수를 바꿔도 어땠나요?와 추가 세트가 더 이상 숨지 않습니다.",
+  "wn.c.voiceLogHang.title": "음성 기록이 오류에서 복구됩니다",
+  "wn.c.voiceLogHang.body": "Android에서 기기 음성 인식을 시작할 수 없으면 듣기가 끝나고, 무한히 멈춰 있지 않습니다.",
   "wn.c.doneReplay.title": "운동 후 축하가 한 번만 재생됩니다",
   "wn.c.doneReplay.body": "요약에서 시즌, 쿨다운, 업적으로 나갔다가 돌아와도 음성·색종이·열지 않은 상자가 다시 나오지 않습니다.",
   "wn.c.ezBarDemo.title": "EZ바 데모가 굽은 바를 보여요",
@@ -4618,6 +4749,23 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.planStills.title": "Mini obrazki w dzisiejszym planie",
+  "wn.c.planStills.body":
+    "Każde ćwiczenie na liście Dziś i w Dalej podczas treningu ma z lewej mały obrazek ruchu, żeby było widać, co dalej.",
+  "wn.c.setDurable.title": "Zapisane serie zostają zachowane",
+  "wn.c.setDurable.body":
+    "Jeśli zamkniesz aplikację zaraz po Zapisz serię, ta seria zostaje, a pozycja w treningu pozostaje zsynchronizowana.",
+  "wn.c.bgLogSet.title": "Zapisz serię z ekranu blokady w tle",
+  "wn.c.bgLogSet.body":
+    "Na Androidzie Zapisz serię z powiadomienia treningu przy aplikacji w tle działa poprawnie i po powrocie nie zapisuje już podwójnie.",
+  "wn.c.challengeWeight.title": "Serie wyzwania nie podnoszą następnego ciężaru",
+  "wn.c.challengeWeight.body":
+    "AMRAP lub seria wyzwania w pierwszej sesji nie podciąga już następnego ciężaru roboczego przez tę dodatkową pracę.",
+  "wn.c.restEffort.title": "Wysiłek dostępny także w przerwie",
+  "wn.c.restEffort.body": "Zmiana ciężaru lub powtórzeń następnej serii w trakcie przerwy nie chowa już Jak poszło? ani Serii dodatkowej.",
+  "wn.c.voiceLogHang.title": "Logowanie głosem wraca po błędach",
+  "wn.c.voiceLogHang.body":
+    "Gdy rozpoznawanie mowy na urządzeniu nie może wystartować na Androidzie, nasłuch się kończy zamiast wisieć w nieskończoność.",
   "wn.c.doneReplay.title": "Celebracja po treningu gra tylko raz",
   "wn.c.doneReplay.body":
     "Wyjście z podsumowania do sezonu, schłodzenia lub Nagród i powrót nie odtwarza już głosu, konfetti ani nieotwartych skrzynek.",
@@ -5196,6 +5344,21 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.planStills.title": "Bugünün planında mini görseller",
+  "wn.c.planStills.body":
+    "Bugün listesinde ve antrenman sırasında Sıradaki’de her hareketin solunda küçük bir görsel var; sırada ne olduğunu görürsün.",
+  "wn.c.setDurable.title": "Kaydedilen setler kalır",
+  "wn.c.setDurable.body": "Seti kaydet’ten hemen sonra uygulamayı kapatırsanız o set saklanır ve antrenmandaki yeriniz senkron kalır.",
+  "wn.c.bgLogSet.title": "Arka plandayken kilit ekranından set kaydı",
+  "wn.c.bgLogSet.body":
+    "Android’de uygulama arka plandayken antrenman bildiriminden Seti kaydet doğru ilerler ve döndüğünüzde artık iki kez kaydetmez.",
+  "wn.c.challengeWeight.title": "Meydan okuma setleri sonraki ağırlığı yükseltmez",
+  "wn.c.challengeWeight.body":
+    "İlk oturumdaki AMRAP veya meydan okuma seti, o bonus iş yüzünden sonraki çalışma ağırlığını artık yukarı çekmez.",
+  "wn.c.restEffort.title": "Dinlenmede efor seçenekleri kalır",
+  "wn.c.restEffort.body": "Dinlenirken sonraki setin ağırlığını veya tekrarını değiştirmek artık Nasıldı? veya Ekstra set’i gizlemez.",
+  "wn.c.voiceLogHang.title": "Sesle kayıt hatalardan kurtulur",
+  "wn.c.voiceLogHang.body": "Android’de cihaz üzerindeki konuşma tanıma başlayamazsa dinleme biter, sonsuza kadar takılı kalmaz.",
   "wn.c.doneReplay.title": "Antrenman sonrası kutlama bir kez çalar",
   "wn.c.doneReplay.body":
     "Özetten sezona, soğumaya veya Ödüllere gidip geri dönmek artık sesi, konfetiyi veya açılmamış kasaları yeniden oynatmaz.",

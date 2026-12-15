@@ -99,7 +99,11 @@ export function mergeRecords(
   return { profile: nextProfile, gyms: changed ? list : null, known, fixed };
 }
 
-/** Picks the outbox events to send, up to the batch and byte limits. */
+/**
+ * Picks the outbox events to send, up to the batch and byte limits.
+ * Missing bodies are left in the outbox (not marked sent): a kill after queuing but before IndexedDB
+ * used to clear those ids forever once sync succeeded with an empty body.
+ */
 export function pickBatch(out: string[], events: AppEvent[]): { send: AppEvent[]; ids: string[] } {
   const byId = new Map(events.map((e) => [e.id, e]));
   const send: AppEvent[] = [];
@@ -107,14 +111,11 @@ export function pickBatch(out: string[], events: AppEvent[]): { send: AppEvent[]
   let bytes = 0;
   for (const id of out) {
     if (send.length >= BATCH) break;
-    ids.push(id);
     const e = byId.get(id);
-    if (!e) continue; // deleted since (its tombstone goes separately)
+    if (!e) continue; // deleted since (tombstone is on `del`) or not durable yet — keep the outbox id
     bytes += JSON.stringify(e).length;
-    if (bytes > MAX_BYTES && send.length) {
-      ids.pop();
-      break;
-    }
+    if (bytes > MAX_BYTES && send.length) break;
+    ids.push(id);
     send.push(e);
   }
   return { send, ids };

@@ -38,3 +38,35 @@ export function setsDone(events: AppEvent[], sessionId: string, exerciseId: stri
   // Bonus drop and rest-pause sets aren't planned sets, so they don't count toward the plan's set count.
   return events.filter((e) => e.type === "set" && e.sessionId === sessionId && e.exerciseId === exerciseId && !e.tag).length;
 }
+
+/**
+ * Aligns a restored in-progress workout with the event log after a kill or a sync pull.
+ * Clears the workout when the session ended (or never started and has no work). Rewinds a warm-up
+ * count that got ahead of logged warm-ups (active was persisted before the event was durable).
+ */
+export function reconcileActive(active: Active | null, events: readonly AppEvent[]): Active | null {
+  if (!active) return null;
+  const sid = active.sessionId;
+  if (events.some((e) => e.type === "sessionEnd" && e.sessionId === sid)) return null;
+  const hasStart = events.some((e) => e.type === "sessionStart" && e.sessionId === sid);
+  const hasWork = events.some((e) => (e.type === "set" || e.type === "warmup") && e.sessionId === sid);
+  if (!hasStart && !hasWork) return null;
+
+  const item = active.plan.items[active.index];
+  if (!item) return active;
+  const wuLogged = events.filter((e) => e.type === "warmup" && e.sessionId === sid && e.exerciseId === item.exerciseId).length;
+  const done = setsDone(events as AppEvent[], sid, item.exerciseId);
+  const warm = active.warm ?? 0;
+  if (done > 0 || warm <= wuLogged) return active;
+  const nextWarm = item.warmup?.[wuLogged];
+  const t = item.setTargets?.[0] ?? item.target;
+  return {
+    ...active,
+    warm: wuLogged,
+    weight: nextWarm ? nextWarm.weight : t.weight,
+    reps: nextWarm ? nextWarm.reps : t.reps,
+    restUntil: null,
+    restReady: undefined,
+    setStart: active.lastAt,
+  };
+}

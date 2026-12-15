@@ -253,7 +253,8 @@ export function sessionsOf(events: readonly AppEvent[], exerciseId: string): Set
   for (const e of events) {
     // Drop and rest-pause sets are bonus work, not the plan's sets: progression reads the planned ones. Rehab done
     // beside the lifting is lighter by design and never moves the main lifts (sessions-with-parts.md, stage 5).
-    if (e.type !== "set" || e.exerciseId !== exerciseId || e.tag || e.partId === "rehab") continue;
+    // Challenge and AMRAP sets aim past the plan on purpose, so they don't move the next target either (same idea as gradedSet).
+    if (e.type !== "set" || e.exerciseId !== exerciseId || e.tag || e.partId === "rehab" || e.challenge || e.amrap) continue;
     const list = by.get(e.sessionId) ?? [];
     list.push(e);
     by.set(e.sessionId, list);

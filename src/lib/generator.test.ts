@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { DAY, makeProfile, makeSessionStart, makeSet, makeTestGym, NOW } from "@/test/factories";
 
 import { EXERCISE_BY_ID } from "./exercises";
-import { alternatives, avoided, generate, itemSeconds, planSeconds, restFor, setSeconds, weeklySets } from "./generator";
+import { alternatives, applyCall, avoided, generate, itemSeconds, planSeconds, restFor, setSeconds, weeklySets } from "./generator";
 import { t } from "./i18n";
 import type { Exercise, SwapEvent } from "./types";
 
@@ -125,6 +125,19 @@ describe("weeklySets", () => {
     expect(w.triceps).toBe(0.5);
     expect(weeklySets(ev, NOW - DAY).chest).toBe(2);
   });
+
+  it("skips rehab, cardio and bonus drop/rest-pause sets", () => {
+    const ev = [
+      makeSet({ at: NOW, exerciseId: "bench-press" }),
+      makeSet({ at: NOW, exerciseId: "bench-press", partId: "rehab" }),
+      makeSet({ at: NOW, exerciseId: "bench-press", tag: "drop" }),
+      makeSet({ at: NOW, exerciseId: "stationary-bike" }),
+      makeSet({ at: NOW, exerciseId: "bench-press", partId: "cardio" }),
+    ];
+    const w = weeklySets(ev, NOW - 1);
+    expect(w.chest).toBe(1);
+    expect(w.triceps).toBe(0.5);
+  });
 });
 
 describe("the day's call in the plan", () => {
@@ -160,6 +173,36 @@ describe("the day's call in the plan", () => {
     expect(lift.target.rir).toBe(before.target.rir + 1);
     expect(lift.target.note).toBe(t("note.easyLighter"));
     expect(easy.items.every((i) => i.sets >= 2)).toBe(true);
+  });
+
+  it("on an easy day cuts about 15% from cardio and long timed work, and two seconds from short holds", () => {
+    const items = [
+      {
+        exerciseId: "stationary-bike",
+        sets: 3,
+        restSec: 60,
+        focus: "quads" as const,
+        target: { weight: 0, reps: 1200, rir: 2, note: "" },
+      },
+      {
+        exerciseId: "plank",
+        sets: 3,
+        restSec: 60,
+        focus: "abs" as const,
+        target: { weight: 0, reps: 30, rir: 2, note: "" },
+      },
+      {
+        exerciseId: "wall-sit",
+        sets: 3,
+        restSec: 60,
+        focus: "quads" as const,
+        target: { weight: 0, reps: 90, rir: 2, note: "" },
+      },
+    ];
+    applyCall(items, "recover", false, gym);
+    expect(items[0]).toMatchObject({ sets: 2, target: { reps: 1020, note: t("note.timedEasy") } });
+    expect(items[1]).toMatchObject({ sets: 2, target: { reps: 28, note: t("note.timedEasy") } });
+    expect(items[2]).toMatchObject({ sets: 2, target: { reps: 77, note: t("note.timedEasy") } });
   });
 
   it("puts loaded compounds first and core and carries last", () => {

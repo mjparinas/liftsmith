@@ -48,6 +48,7 @@ import { TodayCoachAiChip } from "./CoachAiBubble";
 import { ScheduleToday } from "./CoachCalendar";
 import { CoachDiscoverTip } from "./CoachDiscover";
 import { CoachBadge } from "./CoachHome";
+import { ExerciseStill } from "./ExerciseStill";
 import { CheckInChip, PlanExtras, SeasonalTeaser, TodayMoments } from "./Extras";
 import { loadText, repsText, setText } from "./format";
 import { FreshStartChip } from "./FreshStart";
@@ -770,14 +771,9 @@ export function Today() {
                               style={ss ? undefined : { background: hue }}
                               aria-hidden
                             />
-                            {/* The number is the button for moving this exercise without dragging (and by keyboard). */}
+                            {/* Still on the left; the number on it is the button for moving without dragging (and by keyboard). */}
                             {live ? (
-                              <span
-                                className="num grid h-11 w-11 shrink-0 place-items-center rounded-xl text-sm font-bold"
-                                style={{ background: `color-mix(in srgb, ${hue} 16%, transparent)`, color: hue }}
-                              >
-                                {i + 1}
-                              </span>
+                              <ExerciseStill id={it.exerciseId} n={i + 1} hue={hue} />
                             ) : (
                               <button
                                 type="button"
@@ -785,10 +781,9 @@ export function Today() {
                                 onClick={() => reorder.setPicked(picked ? null : i)}
                                 aria-label={t("pol.moveNumbered", { n: i + 1, name: ex.name })}
                                 aria-pressed={picked}
-                                className={`press num grid h-11 w-11 shrink-0 place-items-center rounded-xl text-sm font-bold ${picked ? "ring-2 ring-accent" : ""}`}
-                                style={{ background: `color-mix(in srgb, ${hue} 16%, transparent)`, color: hue }}
+                                className={`press shrink-0 rounded-xl ${picked ? "ring-2 ring-accent" : ""}`}
                               >
-                                {i + 1}
+                                <ExerciseStill id={it.exerciseId} n={i + 1} hue={hue} />
                               </button>
                             )}
                             <div className={`min-w-0 flex-1 ${items.length > 1 && !live ? "max-[389px]:pr-9" : ""}`}>
@@ -1039,6 +1034,7 @@ function DoneLifts({ sessionId }: { sessionId: string }) {
           const pr = g.sets.some((s) => prIds.has(s.id));
           const body = (
             <>
+              {ex && <ExerciseStill id={ex.id} />}
               <span className="min-w-0 flex-1">
                 <span className="block font-medium">{ex?.name ?? g.exerciseId}</span>
                 <span className="num block text-sm text-muted">

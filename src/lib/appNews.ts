@@ -51,11 +51,17 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.78.3",
+    version: "0.79.0",
     day: "2026-12-26",
-    headline: "Today’s flame and level open their pages, and the coach chip is the kettlebell",
+    headline: "Today’s plan shows mini lift images, and logged sets stay put",
     changes: [
-      { id: "doneReplay", kind: "fixed", icon: "gift", unlock: "seasons", route: "done" },
+      { id: "planStills", kind: "better", icon: "dumbbell", route: "today" },
+      { id: "setDurable", kind: "fixed", icon: "dumbbell", route: "today" },
+      { id: "bgLogSet", kind: "fixed", icon: "bell", gate: "native", route: "today" },
+      { id: "challengeWeight", kind: "fixed", icon: "dumbbell", route: "today" },
+      { id: "restEffort", kind: "fixed", icon: "dumbbell", route: "today" },
+      { id: "voiceLogHang", kind: "fixed", icon: "mic", gate: "native", route: "labs" },
+      { id: "doneReplay", kind: "fixed", icon: "gift", unlock: "seasons", route: "today" },
       { id: "ezBarDemo", kind: "fixed", icon: "dumbbell" },
       { id: "warmupLastTime", kind: "fixed", icon: "dumbbell", route: "today" },
       { id: "weekCountMail", kind: "fixed", icon: "bell", route: "settings" },
@@ -73,7 +79,7 @@ export const RELEASES: readonly AppRelease[] = [
       { id: "coachStats", kind: "better", icon: "sparkle", gate: "adult", route: "today" },
       { id: "coachRecovery", kind: "fixed", icon: "sparkle", gate: "adult", route: "settings/coach" },
       { id: "coachFacts", kind: "fixed", icon: "sparkle", gate: "adult", route: "today" },
-      { id: "teamSetup", kind: "fixed", icon: "people", route: "team-session" },
+      { id: "teamSetup", kind: "fixed", icon: "people", route: "trainer" },
       { id: "assistantMore", kind: "better", icon: "chat", gate: "adult", route: "connections" },
     ],
   },

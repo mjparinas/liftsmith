@@ -125,7 +125,11 @@ describe("Log set on the notification with the app closed", () => {
   it("Android hands kept taps to the web app on load, and watch taps go the same way", () => {
     const plugin = java("WorkoutSessionPlugin.java");
     expect(plugin).toMatch(/WorkoutTaps\.drain\(getContext\(\)\)[\s\S]*?notifyListeners\("action", data, true\);[\s\S]*?current = this;/);
-    expect(plugin).toContain("if (current == this) current = null;");
+    // Foreground-only isLive (like iOS .active): background taps use WorkoutTaps + ahead.
+    expect(plugin).toContain("return current != null && foreground;");
+    expect(plugin).toContain("foreground = true;");
+    expect(plugin).toContain("foreground = false;");
+    expect(plugin).toMatch(/if \(current == this\) \{\s*current = null;\s*foreground = false;/);
     expect(plugin).toContain('i.putExtra("ahead"');
     expect(java("WatchListenerService.java")).toContain("WorkoutService.tap(this, tap.action, tap.data);");
     expect(java("GarminLink.java")).toContain("WorkoutService.tap(context, tap.action, tap.data);");

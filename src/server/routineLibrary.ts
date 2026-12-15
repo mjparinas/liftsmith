@@ -13,9 +13,10 @@
 // so a search costs no rows; one routine, its rating and the lifter's own rows are read by key.
 import { randomBytes } from "node:crypto";
 
-import { isRoutineCode, nameOf, teenProfile } from "./coach";
+import { isRoutineCode, nameOf } from "./coach";
 import { batch, query, run } from "./db";
 import { checkText, tidy } from "./moderation";
+import { isMinor } from "./teams";
 
 export const GOALS = ["strength", "muscle", "fitness", "fatLoss", "sport"] as const;
 export const LEVELS = ["beginner", "intermediate", "advanced", "any"] as const;
@@ -127,11 +128,6 @@ function shape(r: Row, viewer: string | null): LibraryRoutine {
 
 const newId = (bytes: Buffer = randomBytes(9)) => bytes.toString("base64url").replace(/[-_]/g, "x").slice(0, 12);
 export const isLibraryId = (x: unknown): x is string => typeof x === "string" && /^[A-Za-z0-9]{12}$/.test(x);
-
-async function isTeen(accountId: string, now: number): Promise<boolean> {
-  const [p] = await query<{ body: string | null }>("SELECT body FROM sync_records WHERE account_id = ? AND key = 'profile'", [accountId]);
-  return teenProfile(p?.body, now);
-}
 
 /** Equipment ids as the phone sent them: plain ids, no repeats, at most LIBRARY_LIMITS.equipment. */
 export function cleanEquipment(v: unknown): string[] {
@@ -248,7 +244,7 @@ export type PublishError = "bad" | "title" | "about" | "teen" | "full" | "notYou
 export async function publishRoutine(accountId: string, raw: unknown, now = Date.now()): Promise<LibraryRoutine | { error: PublishError }> {
   if (!raw || typeof raw !== "object") return { error: "bad" };
   const p = raw as Record<string, unknown>;
-  if (await isTeen(accountId, now)) return { error: "teen" };
+  if (await isMinor(accountId, now)) return { error: "teen" };
   if (!isRoutineCode(p.code)) return { error: "bad" };
   if (!/~[\w-]+\.\d/.test(p.code)) return { error: "empty" };
   const title = checkText(p.title, LIBRARY_LIMITS.title);

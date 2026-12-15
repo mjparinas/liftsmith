@@ -298,9 +298,17 @@ export function tapData(d: unknown): SessionPayload | undefined {
   return Object.values(out).some((x) => x !== undefined) ? out : undefined;
 }
 
-/** A tap's time from the native side: a real past moment (not in the future, not over a day old), else undefined (now). */
+/**
+ * A tap's time from the native side: a real moment within the last day.
+ * Up to 2 s ahead of the JS clock counts as now (native/JS skew); farther future is ignored.
+ */
 export function tapTime(at: unknown, now = Date.now()): number | undefined {
-  return typeof at === "number" && Number.isFinite(at) && at <= now && at > now - 86400_000 ? Math.round(at) : undefined;
+  if (typeof at !== "number" || !Number.isFinite(at)) return undefined;
+  const t = Math.round(at);
+  if (t > now + 2000) return undefined;
+  if (t > now) return now;
+  if (t <= now - 86400_000) return undefined;
+  return t;
 }
 
 /** Heart rate from the watch app's own sensor (Wear OS or Apple Watch), about every 2 s. Returns an unsubscribe function. */

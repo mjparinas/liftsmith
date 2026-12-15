@@ -32,15 +32,23 @@ public class WorkoutSessionPlugin extends Plugin {
 
     /** The plugin of the app's open screen, if any: while there is none, the web app can't hear a notification tap. */
     private static volatile WorkoutSessionPlugin current;
+    /**
+     * Whether the Capacitor activity is in the foreground (handleOnResume / handleOnPause). Like iOS's
+     * `applicationState == .active`: a paused WebView can't hear a tap, so WorkoutService must keep it and advance ahead.
+     */
+    private static volatile boolean foreground;
 
     private BroadcastReceiver receiver;
     private BroadcastReceiver watchHr;
     private BroadcastReceiver watchMotion;
     private BroadcastReceiver watchWorkout;
 
-    /** Whether the web app is there to take a notification tap (WorkoutService.tapped). */
+    /**
+     * Whether the web app is in the foreground and can take a notification tap (WorkoutService.tapped). True only while
+     * the activity is resumed; in the background taps go through WorkoutTaps and the ahead path, matching iOS.
+     */
     static boolean isLive() {
-        return current != null;
+        return current != null && foreground;
     }
 
     @Override
@@ -137,8 +145,23 @@ public class WorkoutSessionPlugin extends Plugin {
     }
 
     @Override
+    protected void handleOnResume() {
+        foreground = true;
+        super.handleOnResume();
+    }
+
+    @Override
+    protected void handleOnPause() {
+        foreground = false;
+        super.handleOnPause();
+    }
+
+    @Override
     protected void handleOnDestroy() {
-        if (current == this) current = null;
+        if (current == this) {
+            current = null;
+            foreground = false;
+        }
         if (receiver != null) getContext().unregisterReceiver(receiver);
         if (watchHr != null) getContext().unregisterReceiver(watchHr);
         if (watchMotion != null) getContext().unregisterReceiver(watchMotion);

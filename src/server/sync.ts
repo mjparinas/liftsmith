@@ -147,10 +147,11 @@ export async function sync(
     });
   }
   // Deletes: a tombstone gets a new seq, so devices that already pulled the event see the delete.
+  // OR IGNORE so two devices tombstoning the same id can't fail the whole batch on a unique clash.
   for (const id of req.deleted) {
     stmts.push({ sql: "DELETE FROM sync_events WHERE account_id = ? AND id = ?", args: [accountId, id] });
     stmts.push({
-      sql: "INSERT INTO sync_events (account_id, id, at, body, session) VALUES (?, ?, 0, NULL, ?)",
+      sql: "INSERT OR IGNORE INTO sync_events (account_id, id, at, body, session) VALUES (?, ?, 0, NULL, ?)",
       args: [accountId, id, session],
     });
   }
