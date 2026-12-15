@@ -68,7 +68,7 @@ export function SiteHeader({
           <ul className="hidden items-center gap-1 lg:flex">
             {nav.map((n) => (
               <li key={n.href}>
-                <Link href={n.href} className="rounded-lg px-3 py-2 hover:bg-surface">
+                <Link href={n.href} className="rounded-lg px-2.5 py-2 hover:bg-surface xl:px-3">
                   {n.label}
                 </Link>
               </li>
@@ -150,6 +150,7 @@ export function SiteFooter({ lang = "en", path }: { lang?: SiteLang; path?: stri
         {col(t.cols.product, [
           { href: APP_PATH, label: l.openApp },
           { href: localPath(lang, "/features/"), label: l.features },
+          { href: "/simulator/", label: l.simulator },
           { href: "/apps/", label: l.whoFor },
           { href: "/gyms/", label: l.gyms },
           { href: "/trainers/", label: l.trainers },

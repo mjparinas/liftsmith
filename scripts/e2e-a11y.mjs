@@ -961,6 +961,7 @@ if (runs("more"))
       "/tools/dots-calculator/",
       "/import/strong/",
       "/features/",
+      "/simulator/",
       "/features/rest-timer/",
       "/apps/5x5/",
       "/compare/",

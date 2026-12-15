@@ -8,6 +8,7 @@ export const ja: SiteText = {
   chrome: {
     nav: {
       features: "機能",
+      simulator: "シミュレーター",
       exercises: "種目",
       guides: "ガイド",
       blog: "ブログ",
@@ -26,6 +27,7 @@ export const ja: SiteText = {
     links: {
       openApp: "アプリを開く",
       features: "機能",
+      simulator: "ブラウザで試す",
       whoFor: "こんな人に",
       gyms: "ジムを探す",
       trainers: "トレーナーを探す",

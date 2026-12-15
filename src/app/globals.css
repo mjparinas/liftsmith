@@ -862,3 +862,19 @@ input, textarea { caret-color: var(--color-accent); }
     margin: 12mm;
   }
 }
+
+/* Highlighted target control during a guided lesson on /simulator/. */
+@keyframes sim-pulse {
+  0%, 100% { box-shadow: 0 0 0 2px var(--color-accent), 0 0 0 5px color-mix(in srgb, var(--color-accent) 28%, transparent); }
+  50% { box-shadow: 0 0 0 2px var(--color-accent), 0 0 0 9px color-mix(in srgb, var(--color-accent) 8%, transparent); }
+}
+.sim-target-ring {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  animation: sim-pulse 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sim-target-ring {
+    animation: none;
+  }
+}

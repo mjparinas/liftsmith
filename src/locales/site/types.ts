@@ -13,7 +13,16 @@ export interface Titled {
 
 export interface SiteText {
   chrome: {
-    nav: { features: string; exercises: string; guides: string; blog: string; tools: string; pricing: string; faq: string };
+    nav: {
+      features: string;
+      simulator: string;
+      exercises: string;
+      guides: string;
+      blog: string;
+      tools: string;
+      pricing: string;
+      faq: string;
+    };
     /** aria-label of the header nav, the narrow screens' menu button and its list. */
     siteNav: string;
     menu: string;
@@ -26,6 +35,7 @@ export interface SiteText {
     links: {
       openApp: string;
       features: string;
+      simulator: string;
       whoFor: string;
       /** The gym finder's pages (/gyms/). */
       gyms: string;
