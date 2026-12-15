@@ -36,11 +36,7 @@ export function ComingUp() {
               className={`flex select-none items-center gap-1 pr-2 transition-shadow ${ss ? "bg-accent/5" : ""} ${look.className}`}
               style={look.css}
             >
-              <button
-                type="button"
-                onClick={() => s.goTo(at)}
-                className="press flex min-w-0 flex-1 items-center gap-3 py-3 pl-4 text-left"
-              >
+              <button type="button" onClick={() => s.goTo(at)} className="press flex min-w-0 flex-1 items-center gap-3 py-3 pl-4 text-left">
                 <ExerciseStill id={it.exerciseId} />
                 <span className="flex min-w-0 flex-1 flex-col">
                   {ss && <span className="truncate text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-accent">{ss}</span>}
