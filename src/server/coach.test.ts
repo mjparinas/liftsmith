@@ -885,11 +885,7 @@ describe("nutrition targets from the coach", () => {
   });
 
   it("refuses Share body data for someone under 18 until body composition is on, and strips body fat until then", async () => {
-    await push(
-      "teen",
-      [{ id: "tw1", at: NOW - DAY, type: "bodyweight", kg: 60, bodyFat: 20 }],
-      { name: "Sam", birthYear: 2012 },
-    );
+    await push("teen", [{ id: "tw1", at: NOW - DAY, type: "bodyweight", kg: 60, bodyFat: 20 }], { name: "Sam", birthYear: 2012 });
     await makeInvite("coach", NOW, "KKKKLLLL");
     await joinCoach("teen", "KKKKLLLL", NOW);
     expect(await setShare("teen", "coach", true, NOW, "body")).toBe(false);

@@ -621,7 +621,13 @@ export async function storeStripeEvent(
         const r = row[0];
         const first = !r || Number(r.paid) === 0;
         const kind =
-          inv.billing_reason === "subscription_create" ? "purchase" : first && r?.trial_end ? "trial_convert" : first ? "purchase" : "renew";
+          inv.billing_reason === "subscription_create"
+            ? "purchase"
+            : first && r?.trial_end
+              ? "trial_convert"
+              : first
+                ? "purchase"
+                : "renew";
         const currency = inv.currency.toUpperCase();
         const plan = (r?.plan as WebPlan | null) ?? (meta?.plan === "annual" || meta?.plan === "monthly" ? meta.plan : null);
         stmts.push(

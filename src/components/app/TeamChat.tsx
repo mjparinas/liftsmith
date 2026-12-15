@@ -65,10 +65,7 @@ export function TeamChat({ id, mode = "screen" }: { id: string; mode?: "screen" 
 
   useEffect(() => {
     let live = true;
-    // Switching teams (or a push to another tc.<id>) must not keep the previous list for the poller to merge into.
-    setList(null);
-    setGone(false);
-    setError(null);
+    // Remount with key={id} (Trainer, ChatDock) clears React state; only reset the cursor here.
     last.current = 0;
     loadTeamChat(id)
       .then((r) => {
