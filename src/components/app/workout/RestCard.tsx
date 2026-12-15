@@ -42,6 +42,8 @@ export function RestCard({
   left,
   ghost,
   doneSets,
+  warmDone,
+  warming,
   lastSet,
   rated,
   scale,
@@ -61,6 +63,10 @@ export function RestCard({
   ghost: Ghost;
   /** Working sets of this exercise logged so far. */
   doneSets: number;
+  /** Warm-up sets of this exercise logged so far. */
+  warmDone: number;
+  /** Still on warm-ups: Last time races last session's warm-ups. */
+  warming: boolean;
   /** The set just logged, for the optional reps-left question. */
   lastSet: SetEvent | undefined;
   rated: boolean;
@@ -122,9 +128,14 @@ export function RestCard({
       <HrReadyLine active={active} setStart={lastSetStart} now={now} />
       <GhostLine
         ghost={ghost}
-        logged={events.filter((e) => e.type === "set" && e.sessionId === active.sessionId && e.exerciseId === ex.id)}
-        nextIndex={doneSets}
+        logged={events.filter((e) =>
+          warming
+            ? e.type === "warmup" && e.sessionId === active.sessionId && e.exerciseId === ex.id
+            : e.type === "set" && e.sessionId === active.sessionId && e.exerciseId === ex.id,
+        )}
+        nextIndex={warming ? warmDone : doneSets}
         unit={profile.unit}
+        warming={warming}
       />
       {lastSet && !rated && (
         <Effort

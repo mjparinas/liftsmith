@@ -51,10 +51,13 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.78.1",
+    version: "0.78.3",
     day: "2026-12-26",
     headline: "Today’s flame and level open their pages, and the coach chip is the kettlebell",
     changes: [
+      { id: "doneReplay", kind: "fixed", icon: "gift", unlock: "seasons", route: "done" },
+      { id: "ezBarDemo", kind: "fixed", icon: "dumbbell" },
+      { id: "warmupLastTime", kind: "fixed", icon: "dumbbell", route: "today" },
       { id: "weekCountMail", kind: "fixed", icon: "bell", route: "settings" },
       { id: "todayLevelAwards", kind: "better", icon: "trophy", unlock: "awards", route: "today" },
       { id: "todayFlameStreak", kind: "better", icon: "flame", route: "today" },

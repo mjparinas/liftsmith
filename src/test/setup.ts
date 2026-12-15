@@ -9,6 +9,20 @@ const { beforeEach } = await import("vitest");
 const { forgetFriends } = await import("@/lib/socialCache");
 beforeEach(() => forgetFriends());
 
+// jsdom 31+ ships matchMedia. Its defaults can match the desktop layout query
+// ((min-width: 1024px) and (hover: hover) and (pointer: fine)), so phone-layout
+// tests saw the sidebar and dual Settings buttons. Force phone layout here;
+// desktop tests overwrite window.matchMedia in their own beforeEach.
+beforeEach(() => {
+  if (typeof window === "undefined") return;
+  window.matchMedia = ((q: string) => ({
+    matches: false,
+    media: q,
+    addEventListener() {},
+    removeEventListener() {},
+  })) as unknown as typeof window.matchMedia;
+});
+
 // The app loads one language at a time (src/lib/i18n.ts); tests switch languages on the spot, so every
 // catalogue is there from the start.
 const { addCatalogue } = await import("@/lib/i18n");

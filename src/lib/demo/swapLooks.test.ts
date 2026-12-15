@@ -59,7 +59,7 @@ describe("the gear each exercise needs is drawn", () => {
     const kinds = new Set(props(id).map((p) => p.kind));
     const has = (q: string) => needs.includes(q);
     const out: string[] = [];
-    const bar = m.load === "barbell" || m.load === "trapbar" || kinds.has("pole") || kinds.has("rail");
+    const bar = m.load === "barbell" || m.load === "ezbar" || m.load === "trapbar" || kinds.has("pole") || kinds.has("rail");
     if (has("dumbbells") && m.load !== "dumbbell" && !kinds.has("pole")) out.push("dumbbells");
     if (has("kettlebells") && m.load !== "kettlebell") out.push("kettlebells");
     if ((has("barbell") || has("ezBar") || has("trapBar")) && !bar) out.push("bar");
@@ -72,8 +72,10 @@ describe("the gear each exercise needs is drawn", () => {
     if (/(^|-)(wall|door)/.test(id) && !kinds.has("box")) out.push("wall or door");
     if (m.load === "dumbbell" && !has("dumbbells")) out.push("draws dumbbells it doesn't use");
     if (m.load === "kettlebell" && !has("kettlebells")) out.push("draws a kettlebell it doesn't use");
-    if ((m.load === "barbell" || m.load === "trapbar") && !["barbell", "ezBar", "trapBar", "smith"].some(has))
+    if ((m.load === "barbell" || m.load === "ezbar" || m.load === "trapbar") && !["barbell", "ezBar", "trapBar", "smith"].some(has))
       out.push("draws a bar it doesn't use");
+    if (has("ezBar") && m.load !== "ezbar") out.push("ez bar");
+    if (m.load === "ezbar" && !has("ezBar")) out.push("draws an EZ bar it doesn't use");
     return out;
   }
   it("draws every weight, cable, band, bar, bench, box, wall and rope the exercise needs, and nothing it doesn't", () => {
@@ -118,6 +120,17 @@ describe("the gear each exercise needs is drawn", () => {
     expect(motionFor("trap-bar-shrug").load).toBe("trapbar");
     expect(motionFor("seal-row").load).toBe("barbell");
     expect(motionFor("machine-row").load).toBe("handle");
+  });
+
+  it("draws a cambered EZ bar for every EZ-bar exercise, not a straight shaft", () => {
+    const ids = EXERCISES.filter((e) => e.needs.includes("ezBar")).map((e) => e.id);
+    expect(ids.length).toBeGreaterThan(5);
+    for (const id of ids) {
+      expect(motionFor(id).load, id).toBe("ezbar");
+    }
+    // Straight-bar cousins stay Olympic / short straight, not the cambered mesh.
+    expect(motionFor("barbell-curl").load).toBe("barbell");
+    expect(motionFor("wide-grip-barbell-curl").load).toBe("barbell");
   });
 
   it("keeps landmine hands on a narrow sleeve grip within arm reach", () => {
