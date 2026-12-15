@@ -17,13 +17,14 @@ import { cleanPhases, phaseWeeks } from "@/lib/programPhases";
 import { SITE_URL } from "@/lib/site";
 import type { ProgramPhase } from "@/lib/types";
 
-import { isAccountId, isRoutineCode, nameOf, roleOf, teenProfile, type Role } from "./coach";
+import { isAccountId, isRoutineCode, nameOf, roleOf, type Role } from "./coach";
 import { accountRow, call, coachOfStripe, feeFor, minorUnits, payAccount, type ConnectEvent, type PayConfig } from "./coachPay";
 import { syncProgramAssigns } from "./coachProgramAssign";
 import { batch, query, run } from "./db";
 import { checkText, tidy } from "./moderation";
 import { notifyCoach } from "./push";
 import type { Fetch } from "./stripe";
+import { isMinor } from "./teams";
 
 export const LEVELS = ["beginner", "intermediate", "advanced", "any"] as const;
 export const GOALS = ["strength", "muscle", "fitness", "fatLoss", "sport"] as const;
@@ -124,8 +125,8 @@ export function codeItems(code: string): { id: string; sets: number }[] {
     });
 }
 
-/** Whether a coach is under 18 by their profile (their programs then never show to anyone else). */
-export const coachIsTeen = (accountId: string, now = Date.now()) => isTeen(accountId, now);
+/** Whether a coach is under 18 (their programs then never show to anyone else). Uses isMinor (teams + profile). */
+export const coachIsTeen = (accountId: string, now = Date.now()) => isMinor(accountId, now);
 
 function readDays(raw: string): { name: string; code: string; weekdays?: number[] }[] {
   try {
@@ -195,11 +196,6 @@ async function ownedBy(accountId: string | null): Promise<Set<string>> {
   return new Set(rows.map((r) => String(r.program_id)));
 }
 
-async function isTeen(accountId: string, now: number): Promise<boolean> {
-  const [p] = await query<{ body: string | null }>("SELECT body FROM sync_records WHERE account_id = ? AND key = 'profile'", [accountId]);
-  return teenProfile(p?.body, now);
-}
-
 const newId = (bytes: Buffer = randomBytes(9)) => bytes.toString("base64url").replace(/[-_]/g, "x").slice(0, 12);
 export const isProgramId = (x: unknown): x is string => typeof x === "string" && /^[A-Za-z0-9]{12}$/.test(x);
 
@@ -209,7 +205,7 @@ export type SaveError = "bad" | "title" | "about" | "teen" | "full" | "noAccount
 export async function saveProgram(coachId: string, raw: unknown, now = Date.now()): Promise<CoachProgram | { error: SaveError }> {
   if (!raw || typeof raw !== "object") return { error: "bad" };
   const p = raw as Record<string, unknown>;
-  if (await isTeen(coachId, now)) return { error: "teen" };
+  if (await isMinor(coachId, now)) return { error: "teen" };
   const title = checkText(p.title, PROGRAM_LIMITS.title);
   if (!title.ok) return { error: "title" };
   const aboutRaw = tidy(p.about, PROGRAM_LIMITS.about);
@@ -357,7 +353,7 @@ export async function browsePrograms(
   ]);
   // Only adults' programs are shown (a coach's birthday may pass after they listed one, or the other way round).
   const adults: Row[] = [];
-  for (const r of rows) if (!(await isTeen(String(r.coach_id), now))) adults.push(r);
+  for (const r of rows) if (!(await isMinor(String(r.coach_id), now))) adults.push(r);
   const owned = await ownedBy(viewer);
   return Promise.all(adults.slice(0, opts.limit ?? PROGRAM_LIMITS.browse).map((r) => shape(r, viewer, owned)));
 }
@@ -395,7 +391,7 @@ export async function programCheckout(
   if (p.coachId === buyerId) return { error: "yours" };
   if (p.owned) return { error: "owned" };
   if (p.price === 0) return { error: "notFree" };
-  if (await isTeen(buyerId, now)) return { error: "teen" };
+  if (await isMinor(buyerId, now)) return { error: "teen" };
   const acc = await accountRow(p.coachId);
   if (!acc || Number(acc.ready) !== 1) return { error: "notReady" };
   const unit = Math.round(p.price * minorUnits(p.currency));

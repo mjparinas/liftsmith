@@ -230,7 +230,16 @@ export function Workout() {
   const noteEv = ex ? [...events].reverse().find((e) => e.type === "note" && e.exerciseId === ex.id) : undefined;
   const note = noteEv?.type === "note" ? noteEv.text : "";
   const lastEv = active ? [...events].reverse().find((e) => e.type === "set" && e.sessionId === active.sessionId) : undefined;
-  const lastSet = lastEv?.type === "set" && active && active.lastAt - lastEv.at < 5000 ? lastEv : undefined;
+  // Effort / Extra set show for the set just logged while its rest is running. Key off restStart (set at Log
+  // set), not lastAt — adjust() bumps lastAt and used to hide these mid-rest after ~5 s.
+  const lastSet =
+    lastEv?.type === "set" &&
+    active &&
+    active.restStart !== undefined &&
+    Math.abs(lastEv.at - active.restStart) <= 1500 &&
+    (active.restUntil !== null || active.restReady !== undefined)
+      ? lastEv
+      : undefined;
   const rated = !!lastSet && events.some((e) => e.type === "effort" && e.setId === lastSet.id);
   const warming = !!active && warmingUp(active);
   const warmTotal = item?.warmup?.length ?? 0;

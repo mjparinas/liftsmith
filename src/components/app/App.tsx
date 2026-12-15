@@ -381,7 +381,9 @@ export function App() {
     let stop = () => {};
     let gone = false;
     void startAppLinks((hash) => {
-      if (location.hash !== hash) location.hash = hash;
+      // Same as in-app nav: go() stamps history so Back matches (don't set location.hash alone).
+      const { route, arg } = parse(hash);
+      go(route, arg);
     }).then((s) => (gone ? s() : (stop = s)));
     return () => {
       gone = true;
@@ -395,7 +397,9 @@ export function App() {
     const sw = navigator.serviceWorker;
     const on = (e: MessageEvent) => {
       const hash = swOpenHash(e.data, location.origin);
-      if (hash && location.hash !== hash) location.hash = hash;
+      if (!hash || location.hash === hash) return;
+      const { route, arg } = parse(hash);
+      go(route, arg);
     };
     sw.addEventListener("message", on);
     return () => sw.removeEventListener("message", on);

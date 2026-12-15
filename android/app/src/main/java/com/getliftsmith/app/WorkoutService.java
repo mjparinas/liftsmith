@@ -194,10 +194,11 @@ public class WorkoutService extends Service {
     }
 
     /**
-     * A Log set or +30 s tap. With the app's screen open (or in the background) it goes to the web app, which logs it
-     * and sends a new update. With the app closed nothing could hear it, so the tap is kept with its time (WorkoutTaps)
-     * for the app to log when it opens, and the notification moves on by itself: to the next set the app worked out
-     * ahead of time (sessionAhead.ts), with its rest counting down and the rest-over alert at the end.
+     * A Log set or +30 s tap. With the app in the foreground the web app hears it, logs it and sends a new update.
+     * In the background or with the app closed the WebView can't hear it (same as iOS `applicationState == .active`),
+     * so the tap is kept with its time (WorkoutTaps) for the app to log when it opens, and the notification moves on
+     * by itself: to the next set the app worked out ahead of time (sessionAhead.ts), with its rest counting down and
+     * the rest-over alert at the end.
      */
     private void tapped(String action, String data, long at) {
         if (WorkoutSessionPlugin.isLive()) {

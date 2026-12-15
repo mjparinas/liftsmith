@@ -65,6 +65,8 @@ export function TeamChat({ id, mode = "screen" }: { id: string; mode?: "screen" 
 
   useEffect(() => {
     let live = true;
+    // Remount with key={id} (Trainer, ChatDock) clears React state; only reset the cursor here.
+    last.current = 0;
     loadTeamChat(id)
       .then((r) => {
         if (!live) return;

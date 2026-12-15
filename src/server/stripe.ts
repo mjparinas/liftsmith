@@ -611,29 +611,39 @@ export async function storeStripeEvent(
     const subId = inv.subscription ?? inv.parent?.subscription_details?.subscription ?? null;
     const meta = inv.subscription_details?.metadata ?? inv.parent?.subscription_details?.metadata;
     if (inv.amount_paid > 0 && subId && e.livemode) {
-      const row = await query<{ plan: string | null; install_id: string | null; trial_end: number | null; paid: number }>(
-        "SELECT plan, install_id, trial_end, (SELECT COUNT(*) FROM subscription_events WHERE subscription = ? AND store = 'web' AND kind IN ('purchase', 'trial_convert', 'renew')) AS paid FROM stripe_subscriptions WHERE id = ?",
-        [subId, subId],
-      );
-      const r = row[0];
-      const first = !r || Number(r.paid) === 0;
-      const kind =
-        inv.billing_reason === "subscription_create" ? "purchase" : first && r?.trial_end ? "trial_convert" : first ? "purchase" : "renew";
-      const currency = inv.currency.toUpperCase();
-      const plan = (r?.plan as WebPlan | null) ?? (meta?.plan === "annual" || meta?.plan === "monthly" ? meta.plan : null);
-      stmts.push(
-        subEvent(
-          id,
-          at,
-          subId,
-          r?.install_id ?? meta?.install_id ?? null,
-          kind,
-          plan,
-          { micros: microsOf(inv.amount_paid, currency), currency },
-          inv.customer_address?.country,
-        ),
-      );
-      eventId = id;
+      // Coach AI Pass is never Pro store revenue (customer.subscription.* already routes it to coach_ai_passes).
+      const [pass] = await query<{ id: string }>("SELECT id FROM coach_ai_passes WHERE id = ?", [subId]);
+      if (!pass && meta?.product !== "coachAi") {
+        const row = await query<{ plan: string | null; install_id: string | null; trial_end: number | null; paid: number }>(
+          "SELECT plan, install_id, trial_end, (SELECT COUNT(*) FROM subscription_events WHERE subscription = ? AND store = 'web' AND kind IN ('purchase', 'trial_convert', 'renew')) AS paid FROM stripe_subscriptions WHERE id = ?",
+          [subId, subId],
+        );
+        const r = row[0];
+        const first = !r || Number(r.paid) === 0;
+        const kind =
+          inv.billing_reason === "subscription_create"
+            ? "purchase"
+            : first && r?.trial_end
+              ? "trial_convert"
+              : first
+                ? "purchase"
+                : "renew";
+        const currency = inv.currency.toUpperCase();
+        const plan = (r?.plan as WebPlan | null) ?? (meta?.plan === "annual" || meta?.plan === "monthly" ? meta.plan : null);
+        stmts.push(
+          subEvent(
+            id,
+            at,
+            subId,
+            r?.install_id ?? meta?.install_id ?? null,
+            kind,
+            plan,
+            { micros: microsOf(inv.amount_paid, currency), currency },
+            inv.customer_address?.country,
+          ),
+        );
+        eventId = id;
+      }
     }
   } else if (e.type === "checkout.session.completed") {
     const s = e.data.object as StripeCheckoutSession;

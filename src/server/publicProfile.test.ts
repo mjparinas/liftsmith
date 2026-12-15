@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 import { navFor } from "@/components/site/nav";
 
-import { query, resetDb } from "./db";
+import { query, resetDb, run } from "./db";
 import { calendarUtc, usualDaysUtc } from "./profilePage";
 import { bestSetText, langFrom, PAGE_COMMENTS, profileHtml, publicProfile, sitemapPeople, sitemapXml, unitFrom } from "./publicProfile";
 import { handle, resolveReports } from "./social";
@@ -61,6 +61,18 @@ describe("public profiles on the web", () => {
     await resolveReports("profile", "acc-a", "suspend");
     expect(await sitemapPeople()).toEqual([]);
     expect(await publicProfile("alex")).toBeNull();
+  });
+
+  it("hides under-18 profiles from the page and the sitemap even if marked public", async () => {
+    await call("acc-a", "update", { public: true });
+    const year = new Date(NOW).getFullYear();
+    await run("INSERT INTO sync_records (account_id, key, body, updated_at) VALUES (?, 'profile', ?, ?)", [
+      "acc-a",
+      JSON.stringify({ birthYear: year - 15 }),
+      NOW,
+    ]);
+    expect(await publicProfile("alex", NOW)).toBeNull();
+    expect(await sitemapPeople()).toEqual([]);
   });
 
   it("follows the reader's language and units", () => {

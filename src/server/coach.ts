@@ -21,6 +21,7 @@ import { assignsForClient, assignsForPair, type ProgramAssign } from "./coachPro
 import { batch, query, rateLimit, run } from "./db";
 import { resolveGif } from "./giphy";
 import { notifyCoach } from "./push";
+import { isMinor } from "./teams";
 
 export const COACH_LIMITS = {
   /** Clients per coach while coach plans are off; with them on, the coach's plan decides (coachPlan.ts). */
@@ -637,7 +638,7 @@ export async function clientView(coachId: string, clientId: string, now = Date.n
   } catch {
     /* no profile yet */
   }
-  const teen = teenProfile(p?.body, now);
+  const teen = await isMinor(clientId, now);
   const plans = await query<PlanRow>("SELECT * FROM coach_plans WHERE coach_id = ? AND client_id = ? ORDER BY created_at DESC", [
     coachId,
     clientId,
@@ -733,6 +734,17 @@ export async function setShare(
   // One fixed column name per kind of share, never taken from the request.
   const col: ShareKind = isKind(what) ? what : "body";
   if (on === true && TEAM_NEVER.includes(col) && (await onCoachTeam(coachId, clientId))) return false;
+  // Under 18: Share body data stays off until they turn body composition on (school-teams.md).
+  if (on === true && col === "body" && (await isMinor(clientId, now))) {
+    const [p] = await query<{ body: string | null }>("SELECT body FROM sync_records WHERE account_id = ? AND key = 'profile'", [clientId]);
+    let bodyComp = false;
+    try {
+      bodyComp = (JSON.parse(String(p?.body ?? "{}")) as { bodyComp?: unknown }).bodyComp === true;
+    } catch {
+      /* no profile */
+    }
+    if (!bodyComp) return false;
+  }
   await run(
     `INSERT INTO coach_shares (coach_id, client_id, ${col}, updated_at) VALUES (?, ?, ?, ?)
      ON CONFLICT (coach_id, client_id) DO UPDATE SET ${col} = excluded.${col}, updated_at = excluded.updated_at`,
@@ -750,6 +762,8 @@ async function bodyOf(clientId: string, profileBody: string, now: number): Promi
   } catch {
     /* no profile */
   }
+  // Body fat only when the minor has opted into body composition (or they're an adult).
+  const showBodyFat = !(await isMinor(clientId, now)) || prof.bodyComp === true;
   const rows = await query<{ body: string }>(
     `SELECT body FROM sync_events WHERE account_id = ? AND body IS NOT NULL AND at >= ?
        AND (body LIKE '%"type":"bodyweight"%' OR body LIKE '%"type":"measure"%'
@@ -771,7 +785,7 @@ async function bodyOf(clientId: string, profileBody: string, now: number): Promi
     if (at === null) continue;
     if (e.type === "bodyweight") {
       const kg = num(e.kg, 20, 400);
-      const bf = num(e.bodyFat, 2, 70);
+      const bf = showBodyFat ? num(e.bodyFat, 2, 70) : null;
       if (kg !== null) weights.push(bf === null ? { at, kg } : { at, kg, bodyFat: bf });
     } else if (e.type === "measure" && typeof e.site === "string" && /^[a-z]{2,12}$/.test(e.site)) {
       const cm = num(e.cm, 5, 300);
@@ -867,8 +881,7 @@ export async function setTargets(
   now = Date.now(),
 ): Promise<Targets | null | { error: "notClient" }> {
   if (!isAccountId(clientId) || !(await isClient(coachId, clientId))) return { error: "notClient" };
-  const [p0] = await query<{ body: string | null }>("SELECT body FROM sync_records WHERE account_id = ? AND key = 'profile'", [clientId]);
-  const teen = teenProfile(p0?.body, now);
+  const teen = await isMinor(clientId, now);
   const k = teen ? null : target(input.kcal, COACH_LIMITS.kcal);
   const p = target(input.protein, COACH_LIMITS.protein);
   const c = teen ? null : target(input.carbs, COACH_LIMITS.carbs);
