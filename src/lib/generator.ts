@@ -154,9 +154,11 @@ export function planSeconds(items: readonly Pick<PlanItem, "exerciseId" | "sets"
 export function weeklySets(events: readonly AppEvent[], since: number): Record<Muscle, number> {
   const out = Object.fromEntries(MUSCLES.map((m) => [m, 0])) as Record<Muscle, number>;
   for (const e of events) {
-    if (e.type !== "set" || e.at < since) continue;
+    // Rehab, cardio and bonus drop/rest-pause sets aren't hard volume for the week's muscle targets
+    // (same idea as recovery and gradedSet).
+    if (e.type !== "set" || e.at < since || e.partId === "rehab" || e.partId === "cardio" || e.tag) continue;
     const ex = EXERCISE_BY_ID.get(e.exerciseId);
-    if (!ex) continue;
+    if (!ex || ex.cardio) continue;
     for (const m of ex.primary) out[m] += 1;
     for (const m of ex.secondary) out[m] += 0.5;
   }
@@ -904,14 +906,18 @@ export function applyCall(items: PlanItem[], call: Call, challenge: boolean, gym
       const ex = EXERCISE_BY_ID.get(item.exerciseId)!;
       item.sets = Math.max(2, item.sets - 1);
       if (item.injuryPct) continue; // already lighter for the injury
-      if (ex.load === "bodyweight" || TIMED.has(ex.id))
+      if (ex.load === "bodyweight" || TIMED.has(ex.id)) {
+        // Cardio and long timed work: cut about 15% of the seconds. Short holds keep a small absolute cut.
+        const timed = TIMED.has(ex.id);
+        const longOrCardio = timed && (!!ex.cardio || item.target.reps >= 60);
+        const reps = longOrCardio ? Math.max(3, Math.round(item.target.reps * 0.85)) : Math.max(3, item.target.reps - 2);
         item.target = {
           ...item.target,
-          reps: Math.max(3, item.target.reps - 2),
+          reps,
           rir: item.target.rir + 1,
-          note: t(TIMED.has(ex.id) ? "note.timedEasy" : "note.easyReps"),
+          note: t(timed ? "note.timedEasy" : "note.easyReps"),
         };
-      else
+      } else
         item.target = {
           ...item.target,
           weight: stepLoad(item.target.weight, -1, ex, gym),

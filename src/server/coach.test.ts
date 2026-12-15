@@ -884,6 +884,27 @@ describe("nutrition targets from the coach", () => {
     expect((await clientView("coach", "client", NOW))?.teen).toBe(false);
   });
 
+  it("refuses Share body data for someone under 18 until body composition is on, and strips body fat until then", async () => {
+    await push(
+      "teen",
+      [{ id: "tw1", at: NOW - DAY, type: "bodyweight", kg: 60, bodyFat: 20 }],
+      { name: "Sam", birthYear: 2012 },
+    );
+    await makeInvite("coach", NOW, "KKKKLLLL");
+    await joinCoach("teen", "KKKKLLLL", NOW);
+    expect(await setShare("teen", "coach", true, NOW, "body")).toBe(false);
+    // If body sharing was somehow already on, body fat still stays off without bodyComp.
+    await run("INSERT INTO coach_shares (coach_id, client_id, body, updated_at) VALUES (?, ?, 1, ?)", ["coach", "teen", NOW]);
+    expect((await clientView("coach", "teen", NOW))?.body?.weights).toEqual([{ at: NOW - DAY, kg: 60 }]);
+    await run("UPDATE sync_records SET body = ?, updated_at = ? WHERE account_id = ? AND key = 'profile'", [
+      JSON.stringify({ onboarded: true, name: "Sam", birthYear: 2012, bodyComp: true }),
+      NOW + 1,
+      "teen",
+    ]);
+    expect(await setShare("teen", "coach", true, NOW, "body")).toBe(true);
+    expect((await clientView("coach", "teen", NOW))?.body?.weights).toEqual([{ at: NOW - DAY, kg: 60, bodyFat: 20 }]);
+  });
+
   it("the client's food days reach the coach only with body sharing on, newest number per day, last 30 days", async () => {
     expect((await clientView("coach", "client", NOW))?.body).toBeNull();
     await setShare("client", "coach", true, NOW);

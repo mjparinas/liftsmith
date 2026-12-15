@@ -65,6 +65,11 @@ export function TeamChat({ id, mode = "screen" }: { id: string; mode?: "screen" 
 
   useEffect(() => {
     let live = true;
+    // Switching teams (or a push to another tc.<id>) must not keep the previous list for the poller to merge into.
+    setList(null);
+    setGone(false);
+    setError(null);
+    last.current = 0;
     loadTeamChat(id)
       .then((r) => {
         if (!live) return;

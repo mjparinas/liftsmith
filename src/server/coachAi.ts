@@ -1146,7 +1146,7 @@ interface OpenTurn {
 async function openTurn(accountId: string, r: CoachRequest, now: number): Promise<OpenTurn> {
   if (!(await coachAiOn())) throw new CoachError("off", 403);
   if (await isMinor(accountId, now)) throw new CoachError("minor", 403);
-  if (!(await rateLimit(`coachai:${accountId}`, 8, 60_000, now).catch(() => true))) throw new CoachError("rate", 429);
+  if (!(await rateLimit(`coachai:${accountId}`, 8, 60_000, now).catch(() => false))) throw new CoachError("rate", 429);
 
   const snap = await snapshotFor(accountId, r.scopes, now);
   const share = await shareContext(accountId, r.scopes, now);

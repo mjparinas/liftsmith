@@ -9,7 +9,7 @@ import { forgetBilling, proMonth } from "./billing";
 import { defaultProfile } from "./defaults";
 import { derive, setWeekStart, type Stats } from "./derive";
 import { registerCustom } from "./exercises";
-import { appendEvents, deleteEvents, eraseAll, load, saveRecord } from "./localdb";
+import { appendEvents, deleteEvents, eraseAll, load, saveRecord, stageEvents } from "./localdb";
 import { erasePhotos } from "./photos";
 import { stopSession } from "./sessionNotify";
 import { coolDownHome } from "./sessions";
@@ -18,7 +18,7 @@ import { historySlice, type HistorySlice } from "./store/history";
 import { injuriesSlice, type InjuriesSlice } from "./store/injuries";
 import { planSlice, type PlanSlice } from "./store/plan";
 import { routinesSlice, type RoutinesSlice } from "./store/routines";
-import { ACTIVE_KEY, persistActive, uid, type Ctx } from "./store/shared";
+import { ACTIVE_KEY, persistActive, reconcileActive, uid, type Ctx } from "./store/shared";
 import { thirtySlice, type ThirtySlice } from "./store/thirty";
 import { workoutSlice, type Active, type WorkoutSlice } from "./store/workout";
 import { yearChallengeSlice, type YearChallengeSlice } from "./store/yearChallenge";
@@ -78,6 +78,8 @@ export const useApp = create<State>((set, get) => {
   };
   const commit = (evs: AppEvent[]) => {
     registerCustom(evs);
+    // Durable before active advances (localStorage), then IndexedDB asynchronously.
+    stageEvents(evs);
     const events = [...get().events, ...evs];
     set({ events, stats: derive(events, Date.now()) });
     void appendEvents(evs);
@@ -121,6 +123,9 @@ export const useApp = create<State>((set, get) => {
           active = { ...a, hrAt: a.hrAt ?? a.hr.map(() => 0), setStart: a.setStart ?? a.startedAt, lastAt: a.lastAt ?? a.startedAt };
         }
       } catch {}
+      active = reconcileActive(active, snap.events);
+      if (!active) persistActive(null);
+      else persistActive(active);
       set({ ready: true, events: snap.events, profile, gyms: snap.gyms, stats: derive(snap.events, Date.now()), active });
       settleBodyweight();
       if (!get().autoEnd()) get().replan();
@@ -157,9 +162,10 @@ export const useApp = create<State>((set, get) => {
       const have = new Set(get().events.map((e) => e.id));
       const gone = new Set(deleted.filter((id) => have.has(id)));
       const fresh = incoming.filter((e) => !have.has(e.id) && !gone.has(e.id));
+      let events = get().events;
       if (fresh.length || gone.size) {
         registerCustom(fresh);
-        const events = [...get().events.filter((e) => !gone.has(e.id)), ...fresh].sort((a, b) => a.at - b.at);
+        events = [...get().events.filter((e) => !gone.has(e.id)), ...fresh].sort((a, b) => a.at - b.at);
         set({ events, stats: derive(events, Date.now()) });
         if (fresh.length) void appendEvents(fresh, { remote: true });
         if (gone.size) void deleteEvents([...gone], { remote: true });
@@ -172,6 +178,14 @@ export const useApp = create<State>((set, get) => {
         setWeekStart(profile.training?.weekStart);
         set({ profile, stats: derive(get().events, Date.now()) });
         void saveRecord("profile", profile, { remote: true });
+      }
+      // Remote undo / discard can leave the live workout ahead of the log.
+      if (fresh.length || gone.size) {
+        const next = reconcileActive(get().active, get().events);
+        if (next !== get().active) {
+          set({ active: next });
+          persistActive(next);
+        }
       }
       settleBodyweight();
       if (fresh.length || gone.size || gyms || profile) get().replan();

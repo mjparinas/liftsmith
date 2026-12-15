@@ -5,7 +5,7 @@ import { DAY, makeProfile, makeSet, makeTestGym, NOW } from "@/test/factories";
 import { blockWeek } from "./block";
 import { EXERCISE_BY_ID } from "./exercises";
 import { t } from "./i18n";
-import { ageFactor, repRange, target } from "./progression";
+import { ageFactor, repRange, sessionsOf, target } from "./progression";
 import type { AppEvent, FeedbackEvent, SetEvent } from "./types";
 
 // Today's target for one exercise: double progression on loaded lifts, one more rep on bodyweight
@@ -33,6 +33,21 @@ const rate = (sessionId: string, exerciseId: string, rating: -1 | 1): FeedbackEv
   sessionId,
   exerciseId,
   rating,
+});
+
+describe("sessionsOf", () => {
+  it("groups planned sets by session and skips bonus, rehab, challenge and amrap sets", () => {
+    const planned = makeSet({ sessionId: "a", exerciseId: "bench-press", id: "p1" });
+    const drop = makeSet({ sessionId: "a", exerciseId: "bench-press", id: "d1", tag: "drop" });
+    const rehab = makeSet({ sessionId: "a", exerciseId: "bench-press", id: "r1", partId: "rehab" });
+    const challenge = makeSet({ sessionId: "a", exerciseId: "bench-press", id: "c1", challenge: true });
+    const amrap = makeSet({ sessionId: "a", exerciseId: "bench-press", id: "m1", amrap: true });
+    const other = makeSet({ sessionId: "b", exerciseId: "bench-press", id: "p2", at: NOW - DAY });
+    const sessions = sessionsOf([planned, drop, rehab, challenge, amrap, other], "bench-press");
+    expect(sessions).toHaveLength(2);
+    expect(sessions[0]!.map((s) => s.id)).toEqual(["p1"]);
+    expect(sessions[1]!.map((s) => s.id)).toEqual(["p2"]);
+  });
 });
 
 describe("repRange", () => {
