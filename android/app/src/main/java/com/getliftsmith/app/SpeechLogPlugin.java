@@ -80,26 +80,29 @@ public class SpeechLogPlugin extends Plugin {
         main.post(() -> {
             finish(null, "nomatch");
             pending = call;
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return;
-            recognizer = SpeechRecognizer.createOnDeviceSpeechRecognizer(getContext());
-            recognizer.setRecognitionListener(new Listener());
-            Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
-            intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-            String lang = call.getString("lang", "");
-            if (lang != null && !lang.isEmpty()) intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang);
-            intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5);
-            intent.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true);
-            intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, false);
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                // Nudges the recognizer toward the gym words ("reps", "too easy") it might otherwise mishear.
-                try {
-                    JSArray hints = call.getArray("hints", new JSArray());
-                    ArrayList<String> list = new ArrayList<>();
-                    for (int i = 0; i < hints.length(); i++) list.add(hints.getString(i));
-                    intent.putStringArrayListExtra(RecognizerIntent.EXTRA_BIASING_STRINGS, list);
-                } catch (Exception ignored) {}
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+                finish(null, "unavailable");
+                return;
             }
             try {
+                recognizer = SpeechRecognizer.createOnDeviceSpeechRecognizer(getContext());
+                recognizer.setRecognitionListener(new Listener());
+                Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+                intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+                String lang = call.getString("lang", "");
+                if (lang != null && !lang.isEmpty()) intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang);
+                intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5);
+                intent.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true);
+                intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, false);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    // Nudges the recognizer toward the gym words ("reps", "too easy") it might otherwise mishear.
+                    try {
+                        JSArray hints = call.getArray("hints", new JSArray());
+                        ArrayList<String> list = new ArrayList<>();
+                        for (int i = 0; i < hints.length(); i++) list.add(hints.getString(i));
+                        intent.putStringArrayListExtra(RecognizerIntent.EXTRA_BIASING_STRINGS, list);
+                    } catch (Exception ignored) {}
+                }
                 recognizer.startListening(intent);
             } catch (Exception e) {
                 finish(null, "error");

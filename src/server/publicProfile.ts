@@ -103,6 +103,8 @@ export async function publicProfile(handle: string, now = Date.now()): Promise<P
   );
   if (!p) return null;
   const id = String(p.account_id);
+  // Teen-safe: under-18 profiles never get a public page (social.ts also refuses turning Public on).
+  if (await isMinor(id, now)) return null;
   const [c] = await query(
     `SELECT
       (SELECT COUNT(*) FROM follows WHERE followee_id = ?1 AND accepted = 1) AS followers,
@@ -244,11 +246,16 @@ export const GONE_HEADERS = { ...PROFILE_HEADERS, "X-Robots-Tag": "noindex" };
 
 /** Public profiles with at least one workout to show (an empty page would be thin), newest activity first. */
 export async function sitemapPeople(): Promise<{ handle: string; lastModified: number }[]> {
-  const rows = await query<{ handle: string; last: number }>(
-    `SELECT sp.handle AS handle, MAX(p.at) AS last FROM social_profiles sp JOIN posts p ON p.account_id = sp.account_id AND p.hidden = 0 AND p.audience = 'all'
+  const rows = await query<{ handle: string; last: number; account_id: string }>(
+    `SELECT sp.handle AS handle, sp.account_id AS account_id, MAX(p.at) AS last FROM social_profiles sp JOIN posts p ON p.account_id = sp.account_id AND p.hidden = 0 AND p.audience = 'all'
      WHERE sp.public = 1 AND sp.suspended = 0 GROUP BY sp.account_id ORDER BY last DESC LIMIT ${SITEMAP_MAX}`,
   );
-  return rows.map((r) => ({ handle: String(r.handle), lastModified: Number(r.last) }));
+  const out: { handle: string; lastModified: number }[] = [];
+  for (const r of rows) {
+    if (await isMinor(String(r.account_id))) continue;
+    out.push({ handle: String(r.handle), lastModified: Number(r.last) });
+  }
+  return out;
 }
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);

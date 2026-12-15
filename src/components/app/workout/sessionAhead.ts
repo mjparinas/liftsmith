@@ -68,12 +68,15 @@ export function aheadSteps(
   // distance, startDistance). Copying and scanning the whole history for each of up to 60 steps made every Log set
   // slow for lifters with a long history (2026-11-13).
   let evs = events.filter((e) => e.type === "set" && (e.sessionId === a.sessionId || e.distanceM !== undefined));
-  const now = Date.now();
+  // Advance a simulated clock each step (rest + a short set) so later steps aren't all "earlyLog" with restSec 0.
+  let clock = Date.now();
   for (let k = 0; k < max; k++) {
-    const r = afterLog(cur, evs, autoRest, now, () => `ahead-${k}`, gym, profile);
+    const r = afterLog(cur, evs, autoRest, clock, () => `ahead-${k}`, gym, profile);
     if (!r) break;
     evs = [...evs, ...r.evs];
     cur = r.next;
+    const restMs = (cur.restUntil && cur.restTotal ? cur.restTotal : 0) * 1000;
+    clock += restMs + 15_000;
     const f = sessionFields(cur, evs, unit, gym);
     if (!f) {
       const total = cur.plan.items.reduce((n, i) => n + i.sets, 0);

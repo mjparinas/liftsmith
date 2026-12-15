@@ -81,6 +81,7 @@ const BY_NAME = new Map<string, Route>([
 export function parse(hash: string): { route: Route; arg?: string } {
   const [, r = "", arg] = hash.replace(/^#/, "").split("/");
   if ((BODY_VIEWS as readonly string[]).includes(r)) return { route: "recovery", arg: r };
+  if (r === "labs") return { route: "settings", arg: "labs" };
   const route = BY_NAME.get(r) ?? "today";
   return { route, arg };
 }

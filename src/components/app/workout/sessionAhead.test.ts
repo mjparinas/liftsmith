@@ -101,11 +101,12 @@ describe("notification look-ahead", () => {
 describe("tapTime", () => {
   const now = 1_800_000_000_000;
   it("keeps a real past tap", () => expect(tapTime(now - 5000, now)).toBe(now - 5000));
-  it("ignores junk, the future and taps over a day old", () => {
+  it("ignores junk, far-future and taps over a day old; clamps small clock skew to now", () => {
     expect(tapTime(undefined, now)).toBeUndefined();
     expect(tapTime("1", now)).toBeUndefined();
     expect(tapTime(Number.NaN, now)).toBeUndefined();
-    expect(tapTime(now + 10, now)).toBeUndefined();
+    expect(tapTime(now + 10, now)).toBe(now);
+    expect(tapTime(now + 3000, now)).toBeUndefined();
     expect(tapTime(now - 2 * 86400_000, now)).toBeUndefined();
   });
 });

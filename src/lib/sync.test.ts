@@ -83,11 +83,12 @@ describe("merging records", () => {
     ]);
   });
 
-  it("batches the outbox and skips events deleted since", () => {
+  it("batches the outbox and leaves missing ids unsent so they are not cleared", () => {
     const evs = Array.from({ length: 600 }, (_, i) => set(`e${i}`));
     const b = pickBatch(["gone", ...evs.map((e) => e.id)], evs);
     expect(b.send.length).toBe(500);
-    expect(b.ids[0]).toBe("gone");
+    expect(b.ids).not.toContain("gone");
+    expect(b.ids[0]).toBe("e0");
   });
 });
 
