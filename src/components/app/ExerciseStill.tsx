@@ -37,10 +37,7 @@ export function ExerciseStill({ id, n, hue, className = "" }: Props) {
     );
   }
   return (
-    <span
-      className={`relative h-11 w-11 shrink-0 overflow-hidden rounded-xl ${className}`}
-      style={{ background: "#05080c" }}
-    >
+    <span className={`relative h-11 w-11 shrink-0 overflow-hidden rounded-xl ${className}`} style={{ background: "#05080c" }}>
       {/* eslint-disable-next-line @next/next/no-img-element -- stills are static public assets, not Next Image */}
       <img
         src={stillUrl(id)}

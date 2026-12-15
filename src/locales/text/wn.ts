@@ -3024,8 +3024,7 @@ export const it: Partial<Record<Key, Message>> = {
 
 export const ja: Partial<Record<Key, Message>> = {
   "wn.c.planStills.title": "今日のプランにミニ画像",
-  "wn.c.planStills.body":
-    "今日の一覧とワークアウト中の「この後」の各種目の左に動きの小さな画像が付き、次に何が来るかわかります。",
+  "wn.c.planStills.body": "今日の一覧とワークアウト中の「この後」の各種目の左に動きの小さな画像が付き、次に何が来るかわかります。",
   "wn.c.setDurable.title": "記録したセットは残る",
   "wn.c.setDurable.body": "セットを記録の直後にアプリを閉じても、そのセットは保持され、ワークアウトの位置も同期したままです。",
   "wn.c.bgLogSet.title": "バックグラウンドでもロック画面からセット記録",
@@ -4194,8 +4193,7 @@ export const pt: Partial<Record<Key, Message>> = {
 
 export const ko: Partial<Record<Key, Message>> = {
   "wn.c.planStills.title": "오늘 계획에 미니 이미지",
-  "wn.c.planStills.body":
-    "오늘 목록과 운동 중 «다음 순서»의 각 동작 왼쪽에 작은 그림이 보여서, 다음에 무엇이 오는지 알 수 있어요.",
+  "wn.c.planStills.body": "오늘 목록과 운동 중 «다음 순서»의 각 동작 왼쪽에 작은 그림이 보여서, 다음에 무엇이 오는지 알 수 있어요.",
   "wn.c.setDurable.title": "기록한 세트가 그대로 남습니다",
   "wn.c.setDurable.body": "세트 기록 직후 앱을 닫아도 그 세트는 유지되고 운동 위치도 동기화됩니다.",
   "wn.c.bgLogSet.title": "백그라운드에서도 잠금 화면 세트 기록",
