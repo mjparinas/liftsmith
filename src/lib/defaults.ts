@@ -1,6 +1,13 @@
 import { MACHINE_STEP } from "./loads";
 import { EQUIPMENT, type Equipment, type Gym, type Profile, type Unit } from "./types";
 
+export type GymPreset = "commercial" | "home" | "dumbbells" | "bodyweight";
+
+/**
+ * Default plate kit for a commercial gym. Kilogram gyms include 1.25 kg change plates (common on
+ * calibrated sets); pound commercial floors usually stop at 2.5 lb, so 1.25 lb microplates stay off
+ * this list and go on home gyms instead (`plateSets`).
+ */
 export const PLATE_SETS: Record<Unit, { weight: number; count: number }[]> = {
   kg: [
     { weight: 25, count: 4 },
@@ -21,6 +28,27 @@ export const PLATE_SETS: Record<Unit, { weight: number; count: number }[]> = {
   ],
 };
 
+/** Change-plate sizes worth offering when a gym's kit doesn't list them yet (Gyms › Plates). */
+export const CHANGE_PLATES: Record<Unit, readonly number[]> = {
+  kg: [1.25],
+  lb: [1.25],
+};
+
+/** Plate stock for a gym preset: home pound gyms get a pair of 1.25 lb microplates; commercial does not. */
+export function plateSets(preset: GymPreset, unit: Unit): { weight: number; count: number }[] {
+  const base = PLATE_SETS[unit].map((x) => ({ ...x }));
+  if (preset === "home" && unit === "lb" && !base.some((p) => Math.abs(p.weight - 1.25) < 1e-9)) {
+    base.push({ weight: 1.25, count: 2 });
+    base.sort((a, b) => b.weight - a.weight);
+  }
+  return base;
+}
+
+/** Sizes from `CHANGE_PLATES` this gym doesn't list yet. */
+export function missingChangePlates(unit: Unit, plates: readonly { weight: number }[]): number[] {
+  return CHANGE_PLATES[unit].filter((w) => !plates.some((p) => Math.abs(p.weight - w) < 1e-9));
+}
+
 function range(from: number, to: number, step: number): number[] {
   const out: number[] = [];
   for (let v = from; v <= to + 1e-9; v += step) out.push(Math.round(v * 100) / 100);
@@ -40,8 +68,6 @@ export function defaultBars(unit: Unit) {
         { id: "trap", name: "Trap bar", weight: 55 },
       ];
 }
-
-export type GymPreset = "commercial" | "home" | "dumbbells" | "bodyweight";
 
 export const PRESETS: { id: GymPreset; name: string; blurb: string; equipment: Equipment[] }[] = [
   {
@@ -69,7 +95,7 @@ export function makeGym(preset: GymPreset, unit: Unit, id = crypto.randomUUID())
     unit,
     equipment: [...p.equipment],
     bars: defaultBars(unit),
-    plates: PLATE_SETS[unit].map((x) => ({ ...x })),
+    plates: plateSets(preset, unit),
     dumbbells: unit === "kg" ? range(2, home ? 30 : 50, 2) : range(5, home ? 60 : 120, 5),
     kettlebells: unit === "kg" ? [8, 12, 16, 20, 24, 28, 32] : [15, 25, 35, 45, 55, 70],
     machineStep: MACHINE_STEP[unit],
