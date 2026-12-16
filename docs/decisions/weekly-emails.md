@@ -985,6 +985,8 @@ Did you know? Team links now work when an athlete signs in after opening them, s
 
 **New, 2026-12-08.** "Did you know? Rate Liftsmith when you're ready" (`dyk-rate`, round-up): store rating asks at happier milestones (PR, weekly goal, season, workout or 30-day challenge), a cool-off after discard/feedback/paywall/crash/trial lapse, and Settings › Help › Rate Liftsmith opens the listing ([Growth](growth.md) "Wider moments, cool-off and Rate Liftsmith"), in every language, without a screenshot (`shot: false`).
 
+**Updated 2026-12-16.** `gym-setup` adds a point on change plates / 1.25 lb microplates under Plates, and the Did you know says home pound gyms start with 1.25 lb while commercial pound kits stay at 2.5 lb ([Training engine](training-engine.md) "Plates").
+
 **New, 2026-12-17.** "Two hundred plans, ranked for you" (`official-plans`) extends with filter chips (workout vs program, days a week, tags), Template wording, and a Did you know that standing programs keep built-in rules while Official Plans use your progression ([Official Plans](official-plans.md)); `fresh` moved so it goes next again. Screenshot unchanged.
 
 **Updated 2026-12-08.** `official-plans` trimmed to five points (weekly max): ~30 free shelf / Pro for the rest, filters and tags, save a day without leaving a standing program, From Liftsmith library days and save counts on cards; `fresh` set to 2026-12-08 so it goes next again ([Official Plans](official-plans.md) Phase B).

@@ -20,11 +20,12 @@ export const emails: Record<string, Words> = {
       "Planın seçtiği her ağırlık takabileceğin bir ağırlıktır, ama yalnızca uygulama ekipmanını biliyorsa. Burada harcayacağın beş dakika, her antrenmanı salonuna tam uydurur.",
     points: [
       "Barlarını, plakalarını, dambıllarını ve kettlebell'lerini gerçekte nasılsa öyle ekle; tek kalmış plakalar ve sabit dambıllar dahil.",
+      "Plakalar altında sahip olduğun değişim plakalarını ekle — 5 yerine 2,5’lik adımlar için 1,25 lb (veya 1,25 kg) mikroplakalar — ya da tuhaf bir boyutu çift olarak.",
       "Makineleri ve ayarlarını ekle; koltuk yükseklikleri ve pim numaraları hatırlansın.",
       "Birden fazla yerde mi antrenman yapıyorsun? Her salonu ayrı kur; telefonlarda oraya vardığında doğru salon seçilir.",
       "Bir salonun kurulumunu bağlantı olarak paylaş; antrenman arkadaşın aynı ekipmanla başlasın.",
     ],
-    dyk: "Akıllı plaka hafızası (Ayarlar › Antrenman), setler arasında yalnızca takılacak ya da çıkarılacak plakaları gösterir.",
+    dyk: "Libre ev salonları bir çift 1,25 lb plaka ile başlar; ticari libre setleri çoğu salon gibi 2,5 lb’de kalır.",
   },
   import: {
     title: "Tüm antrenman geçmişini yanında getir",

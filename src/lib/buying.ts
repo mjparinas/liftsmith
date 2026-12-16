@@ -26,7 +26,7 @@ export interface PlateTip {
   room: boolean;
 }
 
-const CANDIDATES = { kg: [0.5, 1.25, 2.5, 5, 10, 15, 20, 25], lb: [1, 2.5, 5, 10, 25, 35, 45] } as const;
+const CANDIDATES = { kg: [0.5, 1.25, 2.5, 5, 10, 15, 20, 25], lb: [1.25, 2.5, 5, 10, 25, 35, 45] } as const;
 
 /** Distinct totals the plates can make on this bar between `lo` and `hi` (gym unit). */
 export function loadableTotals(bar: number, plates: readonly PlateStock[], lo: number, hi: number): number[] {

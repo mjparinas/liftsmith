@@ -20,11 +20,12 @@ export const emails: Record<string, Words> = {
       "Chaque charge choisie par le plan est une charge que vous pouvez monter, à condition que l'app connaisse votre matériel. Cinq minutes ici et chaque séance colle à votre salle.",
     points: [
       "Ajoutez vos barres, disques, haltères et kettlebells tels qu'ils sont, disques atypiques et haltères fixes compris.",
+      "Sous Disques, ajoutez les disques de changement que vous avez — microdisques de 1,25 lb (ou 1,25 kg) pour des sauts de 2,5 au lieu de 5 — ou toute taille inhabituelle par paire.",
       "Ajoutez les machines et leurs réglages : hauteur de siège et numéro de goupille sont mémorisés.",
       "Vous vous entraînez à plusieurs endroits ? Configurez chaque salle ; sur les téléphones, la bonne est choisie à votre arrivée.",
       "Partagez la configuration d'une salle par un lien, pour qu'un partenaire démarre avec le même matériel.",
     ],
-    dyk: "La mémoire des disques (Réglages › Pendant la séance) n'affiche que les disques à ajouter ou à retirer entre les séries.",
+    dyk: "Les salles à domicile en livres commencent avec une paire de 1,25 lb ; les salles commerciales en livres restent à 2,5 lb, comme la plupart des salles.",
   },
   import: {
     title: "Emportez tout votre historique",

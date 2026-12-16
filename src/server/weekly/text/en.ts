@@ -41,11 +41,12 @@ export const emails: Record<string, Words> = {
       "Every weight the plan picks is one you can load, but only if the app knows your gear. Five minutes here makes every workout fit your gym exactly.",
     points: [
       "Add your bars, plates, dumbbells and kettlebells as they really are, odd plates and fixed dumbbells included.",
+      "Under Plates, add change plates you own — 1.25 lb microplates (or 1.25 kg) for 2.5 jumps instead of 5 — or any odd size as a pair.",
       "Add machines and their settings, so seat heights and pin numbers are remembered.",
       "Train in more than one place? Set up each gym, and on the phones the right one is picked when you arrive.",
       "Share a gym's setup as a link, so a training partner starts with the same gear.",
     ],
-    dyk: "Smart plate memory (Settings › Workout) shows only the plates to add or take off between sets.",
+    dyk: "Home gyms in pounds start with a pair of 1.25 lb plates; commercial pound kits stay at 2.5 lb like most gym floors.",
   },
   import: {
     title: "Bring your whole training history with you",

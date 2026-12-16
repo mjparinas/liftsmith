@@ -214,6 +214,11 @@ describe("kg and lb gyms", () => {
     expect(lb.place).toEqual({ lat: 1, lon: 2, radiusM: 100 });
     expect(switchGymUnit(lb, "lb")).toBe(lb);
   });
+  it("gives home pound gyms 1.25 lb microplates and leaves commercial without them", () => {
+    expect(makeGym("home", "lb").plates.some((p) => p.weight === 1.25 && p.count >= 2)).toBe(true);
+    expect(makeGym("commercial", "lb").plates.some((p) => p.weight === 1.25)).toBe(false);
+    expect(makeGym("home", "kg").plates.some((p) => p.weight === 1.25)).toBe(true);
+  });
 });
 
 describe("rest timer auto-start", () => {

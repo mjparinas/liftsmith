@@ -20,11 +20,12 @@ export const emails: Record<string, Words> = {
       "Ogni peso scelto dal piano è uno che puoi caricare, ma solo se l'app conosce la tua attrezzatura. Cinque minuti qui e ogni allenamento si adatta alla tua palestra.",
     points: [
       "Aggiungi bilancieri, dischi, manubri e kettlebell come sono davvero, compresi dischi insoliti e manubri fissi.",
+      "In Dischi, aggiungi i dischi di cambio che hai — microdischi da 1,25 lb (o 1,25 kg) per salti di 2,5 invece di 5 — o qualsiasi misura insolita come coppia.",
       "Aggiungi le macchine e le loro regolazioni, così altezza del sedile e numero del perno vengono ricordati.",
       "Ti alleni in più posti? Configura ogni palestra e, sui telefoni, quella giusta viene scelta quando arrivi.",
       "Condividi la configurazione di una palestra con un link, così il tuo compagno parte con la stessa attrezzatura.",
     ],
-    dyk: "La memoria dei dischi (Impostazioni › Allenamento) mostra solo i dischi da aggiungere o togliere tra le serie.",
+    dyk: "Le palestre di casa in libbre partono con una coppia di dischi da 1,25 lb; i kit commerciali in libbre restano a 2,5 lb, come la maggior parte delle palestre.",
   },
   import: {
     title: "Porta con te tutto il tuo storico",
