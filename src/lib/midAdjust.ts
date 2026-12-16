@@ -58,6 +58,22 @@ export function exerciseSignal(sets: readonly SetEvent[], events: readonly AppEv
 }
 
 /**
+ * Whether a plan item must never be pushed up mid-workout: kept lighter for an injury, pregnancy or after birth,
+ * eased for a fresh start or the comeback after a break, or in a deload week. Those numbers are lighter on purpose,
+ * so a set that felt easy keeps them; a hard set can still step down.
+ */
+export function holdsBack(item: PlanItem, week?: { deload: boolean } | null): boolean {
+  return (
+    !!item.injuryPct ||
+    !!item.mode ||
+    !!item.fresh ||
+    !!item.target.comeback ||
+    !!item.setTargets?.some((st) => st.comeback) ||
+    !!week?.deload
+  );
+}
+
+/**
  * What the next working set of this exercise should aim for, given the set just logged (and optional effort).
  * `null` when this feature leaves the set alone (ramps, cardio, amrap, no gym for a loaded change).
  */
@@ -69,6 +85,8 @@ export function midAdjust(
   gym: Gym | undefined,
   profile: Pick<Profile, "goal" | "training">,
   effort: EffortBias = 0,
+  /** Never step up (holdsBack): an easy set keeps the planned numbers. */
+  hold = false,
 ): MidSuggest | null {
   // Program ramps and percentage ladders own within-session progression.
   if (nextPlanned.weight !== prevPlanned.weight || nextPlanned.reps !== prevPlanned.reps) return null;
@@ -86,7 +104,7 @@ export function midAdjust(
 
   const hard = delta <= -2 || effort === -1;
   // Easy from reps only when they didn't miss; effort-easy can bump a hit too.
-  const easy = !ownWeight && delta >= 0 && (delta >= 2 || effort === 1);
+  const easy = !hold && !ownWeight && delta >= 0 && (delta >= 2 || effort === 1);
 
   if (hard) {
     if (bw) {
@@ -152,9 +170,10 @@ export function midAdjust(
     };
   }
 
-  // Hit, miss-by-one, or own-weight hit: keep the weight they used, restore planned reps.
+  // Hit, miss-by-one, or own-weight hit: keep the weight they used, restore planned reps. Held back (an injury,
+  // pregnancy, a deload or a comeback), it goes back to the planned weight rather than one they raised it to.
   return {
-    weight: bw ? 0 : logged.weight,
+    weight: bw ? 0 : hold ? Math.min(logged.weight, plannedW) : logged.weight,
     reps: plannedR,
     note: "",
   };
@@ -162,7 +181,8 @@ export function midAdjust(
 
 /**
  * Nudge the next exercise from how the one just finished went. Only for a fresh exercise (no sets yet).
- * Hard → one step lighter (or fewer reps); easy → +1 rep, or weight up at the top of the range.
+ * Hard → one step lighter (or fewer reps); easy → +1 rep, or weight up at the top of the range, unless the
+ * item is held back (holdsBack: an injury, pregnancy, a fresh start, a comeback or a deload week).
  */
 export function midAdjustNext(
   item: PlanItem,
@@ -170,8 +190,10 @@ export function midAdjustNext(
   ex: Exercise,
   gym: Gym | undefined,
   profile: Pick<Profile, "goal" | "training">,
+  week?: { deload: boolean } | null,
 ): MidSuggest | null {
   if (signal === 0) return null;
+  if (signal === 1 && holdsBack(item, week)) return null;
   if (ex.cardio || item.part === "rehab") return null;
   const first = item.setTargets?.[0] ?? { weight: item.target.weight, reps: item.target.reps };
   // Ramps: leave the program's first step alone.

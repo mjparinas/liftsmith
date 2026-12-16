@@ -13,7 +13,7 @@ import { t } from "../i18n";
 import { activeInjuries } from "../injury";
 import { roundLoad } from "../loads";
 import { deleteEvents } from "../localdb";
-import { effortBias, exerciseSignal, midAdjust, midAdjustNext, patchItem, type MidSuggest } from "../midAdjust";
+import { effortBias, exerciseSignal, holdsBack, midAdjust, midAdjustNext, patchItem, type MidSuggest } from "../midAdjust";
 import { cardioItem, extraOffer, rehabItems, type ExtraOffer } from "../partExtras";
 import { pickWeights } from "../pickWeights";
 import { bodyMode } from "../pregnancy";
@@ -226,8 +226,24 @@ export function swappedActive(
  * sets are before the lifter taps Log set with the app closed. `gym` and `profile` let later sets of the same exercise
  * adapt from how this one went (midAdjust.ts); without them, straight sets keep the dialled-in numbers as before.
  */
+/**
+ * A rest that ran out before the next set was logged but was never closed (Log set tapped on the lock screen or a watch
+ * while the app slept, replayed when it opened): closed where it ran out, as the workout screen does at the time, so the
+ * set's own duration and the rest before it are measured from there and not from the set before.
+ */
+export function closeRanOutRest(a: Active, now: number): Active {
+  if (!a.restUntil || a.restUntil > now || a.setStart >= a.restUntil) return a;
+  return {
+    ...a,
+    restUntil: null,
+    restReady: undefined,
+    setStart: a.restUntil,
+    lastRest: a.restStart ? Math.round((a.restUntil - a.restStart) / 1000) : a.lastRest,
+  };
+}
+
 export function afterLog(
-  a: Active,
+  given: Active,
   events: AppEvent[],
   autoRest: boolean,
   now: number,
@@ -235,6 +251,7 @@ export function afterLog(
   gym?: Gym,
   profile?: Pick<Profile, "goal" | "training">,
 ): Logged | null {
+  const a = closeRanOutRest(given, now);
   const item = a.plan.items[a.index];
   if (!item) return null;
   const ex = exercise(item.exerciseId);
@@ -347,7 +364,7 @@ export function afterLog(
     } else if (setEv.type === "set" && item.part !== "rehab" && profile) {
       const plannedNext: SetTarget = nextT ?? { weight: item.target.weight, reps: item.target.reps };
       const plannedPrev: SetTarget = prevT ?? { weight: item.target.weight, reps: item.target.reps };
-      const suggest = midAdjust(setEv, plannedNext, plannedPrev, ex, gym, profile);
+      const suggest = midAdjust(setEv, plannedNext, plannedPrev, ex, gym, profile, 0, holdsBack(item, a.plan.week));
       if (suggest) next = withMidSuggest(next, a.index, already + 1, suggest);
     }
   }
@@ -364,7 +381,7 @@ export function afterLog(
       const ni = next.plan.items[next.index]!;
       const nextEx = exercise(ni.exerciseId);
       const fresh = setsDone(all, a.sessionId, ni.exerciseId) === 0;
-      const suggest = fresh ? midAdjustNext(ni, signal, nextEx, gym, profile) : null;
+      const suggest = fresh ? midAdjustNext(ni, signal, nextEx, gym, profile, next.plan.week) : null;
       if (suggest) {
         next = withMidSuggest(next, next.index, 0, suggest);
         // Warm-ups stay on their ramp; working weight picks up the new target when they end / are skipped.
@@ -669,7 +686,7 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
       const plannedPrev: SetTarget = item.setTargets?.[Math.max(0, done - 1)] ?? { weight: item.target.weight, reps: item.target.reps };
       const bias = effortBias(logged.rir, rated);
       if (bias === 0) return;
-      const suggest = midAdjust(logged, plannedNext, plannedPrev, exercise(item.exerciseId), g, get().profile, bias);
+      const suggest = midAdjust(logged, plannedNext, plannedPrev, exercise(item.exerciseId), g, get().profile, bias, holdsBack(item, a.plan.week));
       if (!suggest || (!suggest.note && suggest.weight === a.weight && suggest.reps === a.reps)) return;
       const next = withMidSuggest(a, a.index, done, suggest);
       set({ active: next });
@@ -1000,8 +1017,9 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
     skipRest() {
       const a = get().active;
       if (!a) return;
-      // Rest is over (timer ran out or Skip): the next set's work starts now.
-      const now = Date.now();
+      // Rest is over (timer ran out or Skip): the next set's work starts now, or where the timer ran out when the
+      // app only noticed later (it was asleep), so the set's duration isn't stretched by the time away.
+      const now = a.restUntil ? Math.min(Date.now(), a.restUntil) : Date.now();
       const next = {
         ...a,
         restUntil: null,

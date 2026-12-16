@@ -87,6 +87,24 @@ function weeksIn(profile: Pick<Profile, "blockStart">, now: number): number {
   return Math.max(0, Math.round((weekOf(now) - weekOf(profile.blockStart)) / WEEK));
 }
 
+/** Whether a moment fell in a deload week of the lifter's block (sessions there were lighter on purpose). */
+export function inDeload(profile: Pick<Profile, "blockStart" | "blockWeeks" | "experience">, at: number): boolean {
+  return at >= profile.blockStart && blockWeek(profile, at).deload;
+}
+
+/**
+ * The block start that makes the week holding `now` the deload: the build weeks back from the start of this week,
+ * stepped in local calendar days, so a clock change in between can't land it an hour into the week before and
+ * make this week the first build week instead (startDeload).
+ */
+export function deloadBlockStart(profile: Pick<Profile, "blockStart" | "blockWeeks">, now: number): number {
+  const build = Math.min(6, Math.max(3, profile.blockWeeks));
+  const d = new Date(weekStart(profile, now));
+  d.setDate(d.getDate() - build * 7);
+  d.setHours(0, 0, 0, 0);
+  return d.getTime();
+}
+
 /** Start of the current block week (for counting this week's sets): the start of this calendar week. */
 export function weekStart(profile: Pick<Profile, "blockStart">, now: number): number {
   return now < profile.blockStart ? weekOf(profile.blockStart) : weekOf(now);

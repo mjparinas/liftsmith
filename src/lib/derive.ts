@@ -1,5 +1,6 @@
 import { estimate } from "./e1rm";
 import { EXERCISE_BY_ID } from "./exercises";
+import { weeklySets } from "./generator";
 import { TIMED } from "./progression";
 import { joinStretches } from "./sessions";
 import { setVolume } from "./sides";
@@ -150,17 +151,13 @@ export function derive(events: readonly AppEvent[], now: number): Stats {
 
   const weeklyMuscleSets: Stats["weeklyMuscleSets"] = [];
   for (let i = 7; i >= 0; i--) {
+    // Midweek of that week, then weekOf, so DST doesn't shift the Monday (same pattern as elsewhere).
     const ws = weekOf(thisWeek - i * 7 * 86400_000 + 3600_000 * 12);
-    const we = ws + 7 * 86400_000;
-    const counts = Object.fromEntries(MUSCLES.map((m) => [m, 0])) as Record<Muscle, number>;
-    for (const s of sets) {
-      if (s.at < ws || s.at >= we) continue;
-      const ex = EXERCISE_BY_ID.get(s.exerciseId);
-      if (!ex) continue;
-      for (const m of ex.primary) counts[m] += 1;
-      for (const m of ex.secondary) counts[m] += 0.5;
-    }
-    weeklyMuscleSets.push({ weekStart: ws, sets: counts });
+    // Next week's start, not a fixed 7*86400000, so a 23- or 25-hour day doesn't double-count or drop sets.
+    const we = weekOf(ws + 8 * 86400_000);
+    // Same exclusions as Body › Muscles and the plan (rehab, cardio, drop/rest-pause tags); clipped to this week.
+    const inWeek = sorted.filter((e) => e.at >= ws && e.at < we);
+    weeklyMuscleSets.push({ weekStart: ws, sets: weeklySets(inWeek, ws) });
   }
 
   return {

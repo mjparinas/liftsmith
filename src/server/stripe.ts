@@ -95,7 +95,13 @@ export class StripeError extends Error {
 
 export type Fetch = (url: string, init: RequestInit) => Promise<Response>;
 
-async function call<T>(cfg: StripeConfig, method: "GET" | "POST", path: string, params: Record<string, Param> = {}, f: Fetch = fetch) {
+async function call<T>(
+  cfg: Pick<StripeConfig, "secret">,
+  method: "GET" | "POST" | "DELETE",
+  path: string,
+  params: Record<string, Param> = {},
+  f: Fetch = fetch,
+) {
   const body = formBody(params);
   const r = await f(method === "GET" && body ? `${API}${path}?${body}` : `${API}${path}`, {
     method,
@@ -295,17 +301,56 @@ export async function checkoutUrl(cfg: StripeConfig, input: CheckoutInput, f: Fe
   return s.url;
 }
 
-/** Ends live web subscriptions without deleting the Stripe customer (used after a lifetime purchase). */
+/** Statuses Stripe may still bill (or is about to): these are cancelled when an account stops paying on the web. */
+const BILLABLE = new Set([...PRO_STATUSES, "incomplete", "unpaid"]);
+
+/**
+ * Cancels one subscription in Stripe straight away: `DELETE /v1/subscriptions/:id` (Stripe has no POST …/cancel).
+ * A subscription Stripe no longer has, or one already cancelled, counts as done. Anything else throws, so the caller
+ * never forgets a subscription that's still billing.
+ */
+export async function cancelStripeSub(cfg: Pick<StripeConfig, "secret">, id: string, f: Fetch = fetch): Promise<void> {
+  try {
+    await call(cfg, "DELETE", `/subscriptions/${encodeURIComponent(id)}`, {}, f);
+  } catch (e) {
+    if (e instanceof StripeError && (e.status === 404 || (e.status === 400 && /cancel/i.test(e.message)))) return;
+    throw e;
+  }
+}
+
+/** Cancels each billable subscription, marking only those Stripe confirmed; throws the first failure after trying them all. */
+async function cancelEach(
+  cfg: Pick<StripeConfig, "secret">,
+  subs: readonly { id: string; status: string }[],
+  done: (id: string) => Promise<unknown>,
+  f: Fetch,
+): Promise<void> {
+  let failed: unknown = null;
+  for (const s of subs) {
+    if (!BILLABLE.has(String(s.status))) continue;
+    try {
+      await cancelStripeSub(cfg, String(s.id), f);
+      await done(String(s.id));
+    } catch (e) {
+      console.error(`Stripe: couldn't cancel ${String(s.id)}`, e);
+      failed ??= e;
+    }
+  }
+  if (failed) throw failed;
+}
+
+/**
+ * Ends live web subscriptions without deleting the Stripe customer (used after a lifetime purchase). A row is marked
+ * cancelled only once Stripe has cancelled it; a failure throws, so the webhook answers 503 and Stripe tries again.
+ */
 export async function cancelLiveWebSubs(cfg: StripeConfig, accountId: string, f: Fetch = fetch, now = Date.now()): Promise<void> {
   const rows = await query<{ id: string; status: string }>("SELECT id, status FROM stripe_subscriptions WHERE account_id = ?", [accountId]);
-  for (const s of rows) {
-    if (!PRO_STATUSES.has(String(s.status)) && s.status !== "incomplete" && s.status !== "unpaid") continue;
-    await call(cfg, "POST", `/subscriptions/${String(s.id)}/cancel`, {}, f).catch(() => null);
-    await run("UPDATE stripe_subscriptions SET status = 'canceled', cancel_at_period_end = 0, updated_at = ? WHERE id = ?", [
-      now,
-      String(s.id),
-    ]);
-  }
+  await cancelEach(
+    cfg,
+    rows,
+    (id) => run("UPDATE stripe_subscriptions SET status = 'canceled', cancel_at_period_end = 0, updated_at = ? WHERE id = ?", [now, id]),
+    f,
+  );
 }
 
 /**
@@ -492,6 +537,18 @@ async function accountOfCustomer(customer: string | null | undefined, meta: Meta
 
 type Stmt = { sql: string; args: (string | number | null)[] };
 
+/**
+ * How far along a subscription's life a status is. Stripe stamps events to the second, so a checkout's `created`
+ * (incomplete) and `updated` (active) often share a second and may arrive in either order: on a tie, a status never
+ * moves back down this list.
+ */
+const statusRank = (col: string) =>
+  `CASE ${col} WHEN 'incomplete' THEN 0 WHEN 'trialing' THEN 1 WHEN 'canceled' THEN 3 WHEN 'incomplete_expired' THEN 3 ELSE 2 END`;
+
+/** The upsert's WHERE: a newer event wins; an event from the same second wins only if it doesn't move the status back. */
+export const newerSub = (table: string) =>
+  `(excluded.updated_at > ${table}.updated_at OR (excluded.updated_at = ${table}.updated_at AND ${statusRank("excluded.status")} >= ${statusRank(`${table}.status`)}))`;
+
 function subEvent(
   id: string,
   at: number,
@@ -568,7 +625,7 @@ export async function storeStripeEvent(
               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
               ON CONFLICT(id) DO UPDATE SET status = excluded.status, plan = COALESCE(excluded.plan, plan), period_end = COALESCE(excluded.period_end, period_end),
               trial_end = excluded.trial_end, cancel_at_period_end = excluded.cancel_at_period_end, updated_at = excluded.updated_at, tier = excluded.tier
-              WHERE excluded.updated_at >= stripe_subscriptions.updated_at`,
+              WHERE ${newerSub("stripe_subscriptions")}`,
         args: [
           sub.id,
           account,
@@ -682,14 +739,20 @@ export async function storeStripeEvent(
     }
   } else if (e.type === "charge.refunded") {
     const ch = e.data.object as StripeCharge;
-    if (ch.amount_refunded > 0 && e.livemode) {
+    const passRefund = ch.amount_refunded > 0 && e.livemode ? await refundedPass(ch, cfg, f) : { pass: false, subId: null };
+    if (ch.amount_refunded > 0 && e.livemode && !passRefund.pass) {
       const currency = ch.currency.toUpperCase();
-      const sub = ch.customer
+      const sub = passRefund.subId
         ? await query<{ id: string; plan: string | null; install_id: string | null }>(
-            "SELECT id, plan, install_id FROM stripe_subscriptions WHERE customer_id = ? ORDER BY updated_at DESC LIMIT 1",
-            [ch.customer],
+            "SELECT id, plan, install_id FROM stripe_subscriptions WHERE id = ?",
+            [passRefund.subId],
           )
-        : [];
+        : ch.customer
+          ? await query<{ id: string; plan: string | null; install_id: string | null }>(
+              "SELECT id, plan, install_id FROM stripe_subscriptions WHERE customer_id = ? ORDER BY updated_at DESC LIMIT 1",
+              [ch.customer],
+            )
+          : [];
       stmts.push(
         subEvent(id, at, sub[0]?.id ?? null, sub[0]?.install_id ?? null, "refund", (sub[0]?.plan as WebPlan | null) ?? null, {
           micros: microsOf(ch.amount_refunded, currency),
@@ -710,8 +773,49 @@ export async function storeStripeEvent(
   if (e.type.startsWith("customer.subscription.")) {
     const sub = e.data.object as StripeSub;
     await claimFromStore(sub.metadata?.install_id ?? null, sub.metadata?.creator_code, at);
+    // A coach plan that started, changed or ended changes Liftsmith's share of the coach's client payments (feeFor):
+    // the monthly plans already running follow it. Imported here because coachPay.ts imports this file.
+    const account = await accountOfCustomer(sub.customer, sub.metadata);
+    if (account) {
+      const { refreshCoachFees } = await import("./coachPay");
+      await refreshCoachFees(account, undefined, f).catch((err) => console.error("Stripe: couldn't refresh coach fees", err));
+    }
   }
   return { stored: true, eventId };
+}
+
+/**
+ * Whether a refunded charge paid for a Coach AI Pass (never Pro revenue), and the subscription it paid for when that
+ * can be found: the charge's invoice names it (asked of Stripe when the secret is set).
+ */
+async function refundedPass(
+  ch: StripeCharge,
+  cfg: Partial<Pick<StripeConfig, "secret">> | null,
+  f: Fetch,
+): Promise<{ pass: boolean; subId: string | null }> {
+  let subId: string | null = null;
+  let meta: Meta = null;
+  if (ch.invoice && cfg?.secret) {
+    const inv = await call<StripeInvoice>({ secret: cfg.secret }, "GET", `/invoices/${encodeURIComponent(ch.invoice)}`, {}, f).catch(
+      () => null,
+    );
+    subId = inv?.subscription ?? inv?.parent?.subscription_details?.subscription ?? null;
+    meta = inv?.subscription_details?.metadata ?? inv?.parent?.subscription_details?.metadata ?? null;
+  }
+  if (meta?.product === "coachAi") return { pass: true, subId };
+  if (subId) {
+    const [pass] = await query<{ id: string }>("SELECT id FROM coach_ai_passes WHERE id = ?", [subId]);
+    return { pass: !!pass, subId };
+  }
+  // Without the invoice: a customer whose only web subscriptions are Passes was refunded for a Pass.
+  if (ch.customer) {
+    const pro = await query("SELECT 1 FROM stripe_subscriptions WHERE customer_id = ? LIMIT 1", [ch.customer]);
+    if (pro.length) return { pass: false, subId: null };
+    const acct = await accountOfCustomer(ch.customer, null);
+    const pass = acct ? await query("SELECT 1 FROM coach_ai_passes WHERE account_id = ? LIMIT 1", [acct]) : [];
+    return { pass: pass.length > 0 && !!ch.invoice, subId: null };
+  }
+  return { pass: false, subId: null };
 }
 
 /** Marks live web subscription rows canceled without calling Stripe (tests and webhook paths that already canceled). */
@@ -781,12 +885,14 @@ export async function webSub(accountId: string, now = Date.now()): Promise<WebSu
  */
 export async function forgetStripe(accountId: string, cfg: StripeConfig | null = stripeConfig(), f: Fetch = fetch): Promise<void> {
   const subs = await query<{ id: string; status: string }>("SELECT id, status FROM stripe_subscriptions WHERE account_id = ?", [accountId]);
-  if (cfg)
-    for (const s of subs)
-      if (PRO_STATUSES.has(String(s.status)) || s.status === "incomplete" || s.status === "unpaid")
-        await call(cfg, "POST", `/subscriptions/${String(s.id)}/cancel`, {}, f).catch(() => null);
+  // The Coach AI Pass (coachAiPass.ts) is a web subscription too: it ends with the account, before its rows go.
+  const passes = await query<{ id: string; status: string }>("SELECT id, status FROM coach_ai_passes WHERE account_id = ?", [accountId]);
+  // Nothing is forgotten until Stripe has cancelled every live subscription: a failure throws, and the account stays
+  // (deleteAccount stops), so it can be tried again rather than leave a deleted account paying.
+  if (cfg) await cancelEach(cfg, [...subs, ...passes], async () => null, f);
   await batch([
     { sql: "DELETE FROM stripe_subscriptions WHERE account_id = ?", args: [accountId] },
     { sql: "DELETE FROM stripe_customers WHERE account_id = ?", args: [accountId] },
+    { sql: "DELETE FROM coach_ai_passes WHERE account_id = ?", args: [accountId] },
   ]);
 }

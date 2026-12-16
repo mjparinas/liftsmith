@@ -198,4 +198,24 @@ describe("the plan", () => {
     const a = generate({ gym, profile: makeProfile({ activeGymId: "g" }), events: history, minutes: 60, now: NOW });
     expect(a.items.every((i) => i.mode === undefined)).toBe(true);
   });
+
+  it("lists common back-lying and crunch moves that used to slip through", () => {
+    for (const id of [
+      "db-fly",
+      "db-decline-press",
+      "db-floor-fly",
+      "cable-dead-bug",
+      "hanging-knee-raise",
+      "standing-oblique-crunch",
+    ]) {
+      expect(EXERCISE_BY_ID.has(id), id).toBe(true);
+    }
+    expect(ON_BACK.has("db-fly")).toBe(true);
+    expect(ON_BACK.has("db-decline-press")).toBe(true);
+    expect(ON_BACK.has("cable-dead-bug")).toBe(true);
+    expect(CRUNCHES.has("hanging-knee-raise")).toBe(true);
+    expect(CRUNCHES.has("standing-oblique-crunch")).toBe(true);
+    expect(modeAvoids({ id: "db-fly" }, bodyMode(pregnantAt(20), NOW))).toBe("back");
+    expect(modeAvoids({ id: "hanging-knee-raise" }, bodyMode(pregnantAt(20), NOW))).toBe("crunch");
+  });
 });

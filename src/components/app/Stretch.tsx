@@ -47,7 +47,7 @@ import { useVisible } from "@/lib/visibility";
 import { FaultList, stretchFaults } from "./FormFaults";
 import { Icon } from "./icons";
 import { useMyShape } from "./myShape";
-import { go, goBack } from "./router";
+import { go, goBack, replaceRoute } from "./router";
 import { muscleHue } from "./theme";
 import { TimerBar } from "./TimerBar";
 import { Button, Chip, EmptyState, InlineSwitch, ScreenHeader, Sheet, SwitchRow } from "./ui";
@@ -326,7 +326,8 @@ function Routine({ mode }: { mode: Mode }) {
   };
   const finishWorkout = (skip = false) => {
     endWorkout({ skip });
-    go("done");
+    // Done takes this screen's place in history, so back from it doesn't land on a finished workout.
+    replaceRoute("done");
   };
 
   if (stage === "play")

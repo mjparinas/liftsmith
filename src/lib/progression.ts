@@ -1,4 +1,4 @@
-import { blockWeek } from "./block";
+import { blockWeek, inDeload } from "./block";
 import { EXERCISE_BY_ID, EXERCISES } from "./exercises";
 import { t } from "./i18n";
 import { layoff } from "./layoff";
@@ -245,6 +245,8 @@ export interface Target {
   rir: number;
   /** Why it changed, for the small note under the numbers. */
   note: string;
+  /** Eased back after a break (layoff.ts): the first session back or the ramp up from it. */
+  comeback?: boolean;
 }
 
 /** Sets of one exercise grouped by session, newest first. */
@@ -340,26 +342,44 @@ export function startE1rm(ex: Exercise, profile: Profile, now: number): number {
 export function target(ex: Exercise, events: readonly AppEvent[], profile: Profile, gym: Gym, now: number): Target {
   const base = baseTarget(ex, events, profile, gym, now);
   if (ex.load === "bodyweight" || blockWeek(profile, now).deload) return base;
-  const lay = layoff(ex, events, now);
+  const lay = layoff(ex, events, now, profile);
   if (!lay) return base;
   const w = roundLoad(lay.before * (1 - lay.today), ex, gym).kg;
   if (lay.done === 0) {
     const [lo, hi] = repRange(ex, profile.goal, profile.training);
-    const last = sessionsOf(events, ex.id).find((ss) => !ss.every((x) => x.injuryPct));
+    const last = planSessions(events, ex.id, profile)[0];
     const reps = Math.min(hi, Math.max(lo, last?.[0]!.targetReps ?? lo));
-    return { weight: w, reps, rir: base.rir, note: t("note.comeback", { count: lay.weeks, pct: Math.round(lay.cut * 100) }) };
+    return {
+      weight: w,
+      reps,
+      rir: base.rir,
+      note: t("note.comeback", { count: lay.weeks, pct: Math.round(lay.cut * 100) }),
+      comeback: true,
+    };
   }
   const struggled = base.note === t("note.tooHard") || base.note === noteFor(ex, "note.missedTwo");
-  if (!struggled && w > base.weight + 1e-6) return { ...base, weight: w, note: t("note.rampBack") };
+  if (!struggled && w > base.weight + 1e-6) return { ...base, weight: w, note: t("note.rampBack"), comeback: true };
   return base;
+}
+
+/**
+ * Sessions of an exercise that set the next target, newest first: not the ones done lighter for an injury, and not
+ * the ones in a deload week (the lighter weight there was on purpose). When every session so far was a deload one
+ * (a lifter who started in a deload week), those are all there is, so they still count.
+ */
+export function planSessions(events: readonly AppEvent[], exerciseId: string, profile: Pick<Profile, "blockStart" | "blockWeeks" | "experience">): SetEvent[][] {
+  const healthy = sessionsOf(events, exerciseId).filter((ss) => !ss.every((x) => x.injuryPct));
+  const built = healthy.filter((ss) => !inDeload(profile, ss[0]!.at));
+  return built.length ? built : healthy;
 }
 
 function baseTarget(ex: Exercise, events: readonly AppEvent[], profile: Profile, gym: Gym, now: number): Target {
   const wk = blockWeek(profile, now);
   const [lo, hi] = repRange(ex, profile.goal, profile.training);
   const rir = wk.rir;
-  // Sessions done lighter for an injury don't count: the plan picks up from before it.
-  const past = sessionsOf(events, ex.id).filter((ss) => !ss.every((x) => x.injuryPct));
+  // Sessions done lighter for an injury or in a deload week don't count: the plan picks up from before them, so a
+  // deload's lighter weight never becomes next week's base, and a second deload session isn't 90% of the first.
+  const past = planSessions(events, ex.id, profile);
   const last = past[0];
 
   // Cardio repeats what was done last time (the lifter sets the pace); a first session is 20 minutes.

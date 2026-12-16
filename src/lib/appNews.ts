@@ -51,6 +51,23 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.79.1",
+    day: "2026-12-27",
+    headline: "Billing, lock-screen logging, deloads and coaching notes stay honest",
+    changes: [
+      { id: "webCancel", kind: "fixed", icon: "dollar", route: "account" },
+      { id: "androidTapResume", kind: "fixed", icon: "bell", gate: "native", route: "today" },
+      { id: "coachNoteBleed", kind: "fixed", icon: "people", route: "trainer" },
+      { id: "deloadBase", kind: "fixed", icon: "dumbbell", route: "today" },
+      { id: "midInjuryHold", kind: "fixed", icon: "bandage", route: "today" },
+      { id: "pregAvoidMore", kind: "fixed", icon: "heart", route: "settings/body" },
+      { id: "doneReplace", kind: "fixed", icon: "check", route: "today" },
+      { id: "autoPostOnce", kind: "fixed", icon: "people", unlock: "friends", route: "today" },
+      { id: "newForYouStay", kind: "fixed", icon: "sparkle", route: "today" },
+      { id: "syncOrphan", kind: "fixed", icon: "offline", route: "account" },
+    ],
+  },
+  {
     version: "0.79.0",
     day: "2026-12-26",
     headline: "Today’s plan shows mini lift images, and logged sets stay put",

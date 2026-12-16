@@ -74,7 +74,7 @@ import { LiftStars } from "./MasteryStars";
 import { useMyShape } from "./myShape";
 import { NowPlayingBar } from "./NowPlaying";
 import { type PlateFinish } from "./Plates";
-import { go } from "./router";
+import { go, replaceRoute } from "./router";
 import { GripHint, SetHints } from "./SetHints";
 import { SonosBar } from "./Sonos";
 import { PartStep } from "./Stretch";
@@ -528,6 +528,11 @@ export function Workout() {
     timerRun?.startAt,
     cue,
     active?.askFeedback,
+    // Plan shape and current exercise: supersets, move, add, swap (same load/reps) and tags must refresh ahead.
+    ex?.id,
+    active?.tag,
+    active?.plan.items.map((i) => `${i.exerciseId}:${i.group ?? ""}`).join("|"),
+    active?.plan.items.length,
   ]);
 
   // Today's max from warm-ups: the speeds noted above are recorded when the warm-up is logged, whichever way
@@ -602,7 +607,8 @@ export function Workout() {
     if (partKind === "cool") endWorkout({ skip: true });
     else if (s.toCoolDown()) return go("stretch", "cooldown");
     else endWorkout();
-    go("done");
+    // Done takes the workout's place in history, so back from it doesn't land on an empty workout screen.
+    replaceRoute("done");
   };
 
   const connectHr = async () => {

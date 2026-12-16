@@ -109,14 +109,7 @@ public class WorkoutSessionPlugin extends Plugin {
         WatchLink.collect(getContext(), () -> {});
         // Notification taps made while the app was closed, oldest first, with the time of each (WorkoutTaps).
         // Kept until the web app listens, which logs each at its own time.
-        for (org.json.JSONObject tap : WorkoutTaps.drain(getContext())) {
-            JSObject data = new JSObject();
-            data.put("action", tap.optString("action"));
-            data.put("at", tap.optLong("at", 0L));
-            String extra = tap.optString("data", "");
-            if (!extra.isEmpty()) data.put("data", extra);
-            notifyListeners("action", data, true);
-        }
+        deliverKeptTaps();
         current = this;
         // A shortcut that cold-started the app. The event is kept until the web app listens for it.
         if (getActivity() != null && deliver(getActivity().getIntent())) getActivity().setIntent(new Intent(Intent.ACTION_MAIN));
@@ -144,10 +137,27 @@ public class WorkoutSessionPlugin extends Plugin {
         return true;
     }
 
+    /**
+     * Notification and watch taps kept while the app was in the background (WorkoutTaps), oldest first with the time
+     * of each, handed to the web app, which logs each at its own time. On load and on every resume, like iOS's
+     * becameActive: a warm resume never runs load() again, so without this the taps waited for the next cold start.
+     */
+    private void deliverKeptTaps() {
+        for (org.json.JSONObject tap : WorkoutTaps.drain(getContext())) {
+            JSObject data = new JSObject();
+            data.put("action", tap.optString("action"));
+            data.put("at", tap.optLong("at", 0L));
+            String extra = tap.optString("data", "");
+            if (!extra.isEmpty()) data.put("data", extra);
+            notifyListeners("action", data, true);
+        }
+    }
+
     @Override
     protected void handleOnResume() {
         foreground = true;
         super.handleOnResume();
+        deliverKeptTaps();
     }
 
     @Override

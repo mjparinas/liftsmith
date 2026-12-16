@@ -727,7 +727,7 @@ export function clientReport(view: ClientView, now: number): Report {
   const goal = view.daysPerWeek;
   const lastAt = sessions[0]?.start ?? null;
   const prs = stats.prs.filter((p) => now - p.at <= 30 * DAY).sort((a, b) => b.at - a.at);
-  const stalled = stalls(events, now);
+  const stalled = stalls(events, now, { blockStart: 0, blockWeeks: 4, experience: "intermediate" });
   const flags: Flag[] = [];
   const plans = (view.plans ?? []).map((p) => withPhase(planProgress(p, sessions, now), sessions, events, !!view.pain, now));
   const rehab = view.pain ? rehabInjuries(events, now) : null;

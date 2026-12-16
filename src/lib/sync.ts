@@ -160,13 +160,14 @@ async function run(): Promise<void> {
       const { send, ids } = pickBatch(s.out, events);
       const del = s.del.slice(0, BATCH);
       const now = Date.now();
+      const records = s.rev !== s.sentRev || s.first ? localRecords(profile, gyms, s.gyms, now) : [];
       const reply = await api<Reply>("/api/sync/", {
         token: account.token,
         body: {
           cursor: s.cursor,
           events: send,
           deleted: del,
-          records: s.rev !== s.sentRev || s.first ? localRecords(profile, gyms, s.gyms, now) : [],
+          records,
           first: s.first,
           // So this install's store subscription (if any) counts for the account on the web too (the server's access.ts).
           installId: installId(),
@@ -180,10 +181,13 @@ async function run(): Promise<void> {
       const after = readSync();
       const sentIds = new Set(ids);
       const sentDel = new Set(del);
+      // Remotely deleted ids must leave the outbox: otherwise pickBatch keeps skipping them forever and the sync
+      // loop never empties `out` (hundreds of empty POSTs → rate limit).
+      const remoteGone = new Set(reply.deleted);
       writeSync({
         ...after,
         cursor: reply.cursor,
-        out: after.out.filter((id) => !sentIds.has(id)),
+        out: after.out.filter((id) => !sentIds.has(id) && !remoteGone.has(id)),
         del: after.del.filter((id) => !sentDel.has(id)),
         gyms: merged.known,
         first: false,
@@ -194,7 +198,10 @@ async function run(): Promise<void> {
       // A fix made here (the active gym went away) goes back up on the next round.
       if (merged.fixed) noteChanged();
       const left = readSync();
-      if (!reply.more && !left.out.length && !left.del.length && left.rev === left.sentRev) break;
+      // Stop when there's nothing left to push that we can actually send: missing outbox bodies stay in `out`
+      // (pending-before-IDB), but spinning empty rounds would burn the hourly sync limit.
+      const pushed = send.length > 0 || del.length > 0 || records.length > 0;
+      if (!reply.more && !left.del.length && left.rev === left.sentRev && (!left.out.length || !pushed)) break;
     }
     // The server answered, so Friends posts of deleted workouts that couldn't go before can go now (workoutDelete.ts).
     void import("./workoutDelete").then((m) => m.retryUnposts());
@@ -234,8 +241,11 @@ export function startSync(): () => void {
   };
   const visible = () => {
     if (document.visibilityState === "visible") void syncNow();
-    // Going to the background: push what's waiting now, while the app may still run.
-    else if (readSync().out.length || readSync().rev !== readSync().sentRev) void syncNow();
+    // Going to the background: push what's waiting now (events, deletes, and record changes), while the app may still run.
+    else {
+      const s = readSync();
+      if (s.out.length || s.del.length || s.rev !== s.sentRev) void syncNow();
+    }
   };
   const off = onOutbox(soon);
   document.addEventListener("visibilitychange", visible);

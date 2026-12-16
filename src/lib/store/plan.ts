@@ -1,5 +1,5 @@
 import { track } from "../analytics";
-import { weekStart } from "../block";
+import { deloadBlockStart } from "../block";
 import { coachProgramPhase, coachProgramToday } from "../coachProgramAssign";
 import { scheduledRoutine } from "../coachSchedule";
 import { makeGym, type GymPreset } from "../defaults";
@@ -348,8 +348,7 @@ export function planSlice(c: Ctx): PlanSlice {
     startDeload() {
       const p = get().profile;
       const now = Date.now();
-      const build = Math.min(6, Math.max(3, p.blockWeeks));
-      get().setProfile({ blockStart: weekStart(p, now) - build * 7 * 86_400_000 });
+      get().setProfile({ blockStart: deloadBlockStart(p, now) });
       get().replan();
     },
   };

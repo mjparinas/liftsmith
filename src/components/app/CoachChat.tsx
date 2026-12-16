@@ -66,7 +66,7 @@ export const backToCoaching = () => (historyDepth() > 0 ? goBack() : go("trainer
 
 /** The chat with one person on its own screen (#/trainer/m.<id>). */
 export function ChatScreen({ id }: { id: string }) {
-  return <ChatThread id={id} />;
+  return <ChatThread key={id} id={id} />;
 }
 
 /** Where a thread is drawn: its own screen, beside the list on the desktop Messages page, or in a chat dock window. */
@@ -141,6 +141,14 @@ export function ChatThread({ id, mode = "screen" }: { id: string; mode?: ChatMod
   useKeyboardViewport(pane);
   // Whether the newest message was in view, so a list that shrinks (the keyboard opening) keeps it there.
   const atEnd = useRef(true);
+  // The thread on screen now: an answer that comes back for another one (or after this one closed) is dropped.
+  const liveId = useRef<string | null>(id);
+  useEffect(() => {
+    liveId.current = id;
+    return () => {
+      liveId.current = null;
+    };
+  }, [id]);
 
   /** What's live about the other side, from any answer. */
   const meta = useCallback((r: Thread) => {
@@ -157,6 +165,7 @@ export function ChatThread({ id, mode = "screen" }: { id: string; mode?: ChatMod
         `coach.chat.${id}`,
         () => loadMessages(id),
         (r, fresh) => {
+          if (liveId.current !== id) return;
           if (fresh) {
             setName(r.name ?? "");
             setThem(r.them ?? null);
@@ -187,6 +196,7 @@ export function ChatThread({ id, mode = "screen" }: { id: string; mode?: ChatMod
       ).then(
         () => undefined,
         (e: unknown) => {
+          if (liveId.current !== id) return;
           const msg = trainerError(e, useCoachNotes.getState().who.role === "coach");
           if (stoppedSharing(msg)) setGone(true);
           setError(msg);
@@ -204,6 +214,7 @@ export function ChatThread({ id, mode = "screen" }: { id: string; mode?: ChatMod
     if (!lastAt) return load();
     try {
       const r = await loadMessages(id, { after: lastAt });
+      if (liveId.current !== id) return;
       meta(r);
       if (r.messages.length > 0) {
         setList((old) => mergeMessages(old ?? [], r.messages));
@@ -213,6 +224,7 @@ export function ChatThread({ id, mode = "screen" }: { id: string; mode?: ChatMod
       }
       setError(null);
     } catch (e) {
+      if (liveId.current !== id) return;
       const msg = trainerError(e, useCoachNotes.getState().who.role === "coach");
       if (stoppedSharing(msg)) setGone(true);
     }

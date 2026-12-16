@@ -354,7 +354,7 @@ describe("Trials and checkout", () => {
     const { f, calls } = fakeStripe({
       "/customers": { id: "cus_life" },
       "/checkout/sessions": { url: "https://checkout.stripe.com/c/pay/cs_life" },
-      "/subscriptions/sub_1/cancel": { id: "sub_1", status: "canceled" },
+      "/subscriptions/sub_1": { id: "sub_1", status: "canceled" },
     });
     const url = await checkoutUrl(
       CFG_LIFE,
@@ -429,9 +429,11 @@ describe("Trials and checkout", () => {
 
   it("deleting the account cancels its web subscription in Stripe", async () => {
     await storeStripeEvent(ev("customer.subscription.created", sub({ status: "active" })), CFG, NOW);
-    const { f, calls } = fakeStripe({ "/subscriptions/sub_1/cancel": { id: "sub_1", status: "canceled" } });
+    const { f, calls } = fakeStripe({ "/subscriptions/sub_1": { id: "sub_1", status: "canceled" } });
     await forgetStripe("acct-1", CFG, f);
-    expect(calls.map((c) => c.url)).toEqual(["https://api.stripe.com/v1/subscriptions/sub_1/cancel"]);
+    expect(calls.map((c) => ({ url: c.url, method: c.method }))).toEqual([
+      { url: "https://api.stripe.com/v1/subscriptions/sub_1", method: "DELETE" },
+    ]);
     expect(await query("SELECT * FROM stripe_subscriptions")).toEqual([]);
   });
 });

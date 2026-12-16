@@ -92,6 +92,45 @@ describe("merging records", () => {
   });
 });
 
+describe("orphan outbox ids", () => {
+  beforeEach(async () => {
+    await resetDb();
+    localStorage.clear();
+    forgetAccount();
+    vi.stubGlobal("fetch", async (_url: string, init: RequestInit) => {
+      const body = JSON.parse(String(init.body)) as SyncRequest;
+      return new Response(JSON.stringify(await serverSync("acc", "this-device", body)), { status: 200 });
+    });
+    useApp.setState({ ready: true, events: [], profile: profile(), gyms: [gym("g1")] });
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("drops a remotely deleted id from the outbox and stops spinning empty rounds", async () => {
+    localStorage.setItem(ACCOUNT_KEY, JSON.stringify({ token: "t", id: "acc", email: null, providers: [], via: "email" }));
+    useAccount.setState({ account: { token: "t", id: "acc", email: null, providers: [], via: "email" } });
+    // Another device deletes an event this outbox still names.
+    await serverSync("acc", "phone", {
+      cursor: 0,
+      events: [set("gone") as never],
+      deleted: [],
+      records: [],
+      first: false,
+    });
+    await serverSync("acc", "phone", { cursor: 0, events: [], deleted: ["gone"], records: [], first: false });
+    writeSync({ ...emptySync(), first: false, seeded: true, out: ["gone"] });
+    useApp.setState({ events: [] });
+    let posts = 0;
+    vi.stubGlobal("fetch", async (_url: string, init: RequestInit) => {
+      posts++;
+      const body = JSON.parse(String(init.body)) as SyncRequest;
+      return new Response(JSON.stringify(await serverSync("acc", "this-device", body)), { status: 200 });
+    });
+    await syncNow();
+    expect(posts).toBeLessThan(10);
+    expect(readSync().out).not.toContain("gone");
+  });
+});
+
 describe("which sign-in buttons show", () => {
   it("offers Apple on iOS always and on the web with a Services ID; Google with its client ids; email everywhere", () => {
     const none = { googleWeb: "", googleIos: "", appleServices: "" };

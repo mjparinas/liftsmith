@@ -17,6 +17,7 @@ import { createHash, randomInt } from "node:crypto";
 
 import { cleanEmail, type SendMail } from "./accounts";
 import { cleanCode, COACH_LIMITS, nameOf, newCode, unlink } from "./coach";
+import { endPair } from "./coachPay";
 import { batch, query, rateLimit, run } from "./db";
 import { dropPairVideos } from "./formVideos";
 import { notifyPlain } from "./push";
@@ -335,6 +336,8 @@ async function unlinkUnlessOtherTeam(coachId: string, athleteId: string): Promis
   if (n(still?.n) > 0) return;
   await dropPairVideos(coachId, athleteId).catch(() => null);
   await dropPairVoices(coachId, athleteId).catch(() => null);
+  // Same as the unlink route: end monthly Connect payments before the coach link goes.
+  await endPair(coachId, athleteId).catch(() => null);
   await unlink(coachId, athleteId);
 }
 

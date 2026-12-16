@@ -30,6 +30,7 @@ import { codeMail } from "./reminderEmails";
 import { isReviewEmail, reviewCodeMatches } from "./review";
 import { libraryCleanup } from "./routineLibrary";
 import { socialDeletes } from "./social";
+import { forgetReminderSubs } from "./remindersDb";
 import { forgetStripe } from "./stripe";
 import { teamDeletes } from "./teams";
 import { sessionDeletes } from "./teamSessions";
@@ -304,13 +305,16 @@ export async function deleteAccount(accountId: string, revoke: (refresh: string)
   for (const a of apple) if (a.apple_refresh) await Promise.resolve(revoke(String(a.apple_refresh))).catch(() => null);
   // Connected apps (Strava, Garmin Connect, Oura, Whoop, Withings, Polar, Concept2): revoked at each service and forgotten.
   await forgetAll(accountId).catch(() => null);
-  // A web subscription (Stripe) is cancelled, so a deleted account is never charged again.
-  await forgetStripe(accountId).catch(() => null);
+  // A web subscription (Stripe) is cancelled, so a deleted account is never charged again. Failures throw: swallowing
+  // them would leave Stripe billing after the account and its portal link are gone.
+  await forgetStripe(accountId);
   // Monthly coaching plans this account pays or is paid end now (coachPay.ts).
   await forgetCoachPay(accountId).catch(() => null);
   // Form videos and coach voice messages: the files in Vercel Blob as well as the rows.
   await dropVideosOf(accountId).catch(() => null);
   await dropVoicesOf(accountId).catch(() => null);
+  // Reminder emails (remindersDb.ts): otherwise weekly/monthly and win-back keep going to a deleted account.
+  await forgetReminderSubs(accountId).catch(() => null);
   await batch([
     { sql: "DELETE FROM account_installs WHERE account_id = ?", args: [accountId] },
     { sql: "DELETE FROM sync_events WHERE account_id = ?", args: [accountId] },
@@ -340,7 +344,7 @@ export async function deleteAccount(accountId: string, revoke: (refresh: string)
     ...communityCleanup(accountId),
     // Connected AI assistants (assistantAuth.ts): their links, tokens, and the plan and summaries kept for them.
     ...assistantDeletes(accountId),
-    // Liftsmith coach chat, credits and Pass rows (coachAi.ts).
+    // Liftsmith coach chat, credits and Pass rows (coachAi.ts). Pass Stripe rows are already cancelled and dropped in forgetStripe.
     ...coachAiDeletes(accountId),
     { sql: "DELETE FROM accounts WHERE id = ?", args: [accountId] },
   ]);

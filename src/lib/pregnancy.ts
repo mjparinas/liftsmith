@@ -194,6 +194,17 @@ export const ON_BACK: ReadonlySet<string> = new Set([
   "bench-reverse-crunch",
   "butterfly-sit-up",
   "weighted-sit-up",
+  // Flat and decline presses/flies and dead bugs that lie on the back (setup text); kept with the rest so pregnancy
+  // mode from week 14 leaves them out.
+  "db-fly",
+  "db-tate-press",
+  "db-close-press",
+  "kb-elbows-out-press",
+  "db-floor-fly",
+  "db-decline-press",
+  "smith-decline-press",
+  "db-decline-fly",
+  "cable-dead-bug",
 ]);
 
 /** Lying on the belly, on the floor or on a bench or pad. */
@@ -308,6 +319,12 @@ export const CRUNCHES: ReadonlySet<string> = new Set([
   "cable-crunch",
   "ab-wheel",
   "hanging-leg-raise",
+  "hanging-knee-raise",
+  "parallel-bar-knee-raise",
+  "dip-bar-knee-raise",
+  "hanging-oblique-knee-raise",
+  "hanging-alternating-knee-raise",
+  "standing-oblique-crunch",
   "toes-to-bar",
   "hollow-hold",
   "v-up",

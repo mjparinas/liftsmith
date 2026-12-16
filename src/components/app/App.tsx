@@ -28,7 +28,7 @@ import { startHealthRefresh } from "@/lib/healthRefresh";
 import { languagePending, readPhoneLanguage, setLanguage, subscribeLang, t } from "@/lib/i18n";
 import { useIconBadge } from "@/lib/iconBadge";
 import { catchInviteInAddress, startInvite } from "@/lib/invite";
-import { applyAccent, feel, haptic, sound, type TimerSound } from "@/lib/juice";
+import { applyAccent, feel, haptic, isNative, sound, type TimerSound } from "@/lib/juice";
 import { applyLayout, useDesktop } from "@/lib/layout";
 import { setLiteDemos } from "@/lib/liteDemos";
 import { startLiveStandards } from "@/lib/liveStandards";
@@ -53,7 +53,7 @@ import { activeTheme, applyTheme, unlockFrom } from "@/lib/themes";
 import { coachWaiting, forgetNotes, refreshCoachNotes, useCoachNotes } from "@/lib/trainer";
 import { useLang } from "@/lib/useLang";
 import { useNow } from "@/lib/useNow";
-import { watchWorkout } from "@/lib/workoutWatch";
+import { TAP_SETTLE_MS, watchWorkout } from "@/lib/workoutWatch";
 import type { MessageKey } from "@/locales/en";
 
 import { Account } from "./Account";
@@ -333,9 +333,15 @@ export function App() {
   // phone with a forgotten workout isn't woken every minute (docs/decisions/battery.md).
   useEffect(() => {
     if (!ready) return;
-    return watchWorkout(useApp, () => {
-      if (location.hash.startsWith("#/workout")) go("today");
-    });
+    // In the phone apps, taps kept on the lock screen or a watch arrive just after opening: they're logged before
+    // a stale workout is ended (TAP_SETTLE_MS).
+    return watchWorkout(
+      useApp,
+      () => {
+        if (location.hash.startsWith("#/workout")) go("today");
+      },
+      isNative() ? TAP_SETTLE_MS : 0,
+    );
   }, [ready]);
   // Gym by location: once on open and each time the app comes back to the foreground (never on a timer).
   useEffect(() => {
