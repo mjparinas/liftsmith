@@ -1,28 +1,18 @@
 // HTTP plumbing shared by the reminder routes: CORS for the native shells, a per-address rate limit,
 // and the store and mailer for this server.
-import { NATIVE_ORIGINS } from "@/lib/feedbackServer";
-
 import { accountInfo, sessionOf } from "./accounts";
 import { rateLimit } from "./db";
+import { clientIp, nativeCors, readJson as readBodyJson } from "./http";
 import { reminderEnv, resendMailer, type Env, type Mailer, type Store, type Verified } from "./reminders";
 import { dbStore } from "./remindersDb";
 
 export const MAX_BODY = 8_000;
 
-export function cors(origin: string | null): Record<string, string> {
-  return origin && NATIVE_ORIGINS.has(origin)
-    ? {
-        "Access-Control-Allow-Origin": origin,
-        "Access-Control-Allow-Methods": "POST, DELETE, OPTIONS",
-        "Access-Control-Allow-Headers": "Content-Type, Authorization",
-        Vary: "Origin",
-      }
-    : {};
-}
+export const cors = (origin: string | null) => nativeCors(origin, "POST, DELETE, OPTIONS", { headers: "Content-Type, Authorization" });
 
 /** True when this address made `limit` requests to `route` in the last hour (shared across instances, db.ts). */
 export async function limited(req: Request, route: string, limit: number): Promise<boolean> {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "?";
+  const ip = clientIp(req);
   try {
     return !(await rateLimit(`reminders:${route}:${ip}`, limit, 3_600_000));
   } catch {
@@ -30,15 +20,7 @@ export async function limited(req: Request, route: string, limit: number): Promi
   }
 }
 
-export async function readJson(req: Request): Promise<unknown | undefined> {
-  if (Number(req.headers.get("content-length") ?? 0) > MAX_BODY) return undefined;
-  try {
-    const raw = await req.text();
-    return raw.length > MAX_BODY ? undefined : JSON.parse(raw);
-  } catch {
-    return undefined;
-  }
-}
+export const readJson = (req: Request) => readBodyJson(req, MAX_BODY);
 
 /** Form fields from a POSTed form (the confirm and unsubscribe pages) or the query string. */
 export async function fields(req: Request): Promise<URLSearchParams> {

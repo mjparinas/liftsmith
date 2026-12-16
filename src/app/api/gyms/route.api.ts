@@ -33,16 +33,15 @@ import { closestPlaces, isPlaceId, joinPlace, movedGym, nearbyPlaces, placeById,
 import { countScan, latestOrder, requestPosters } from "@/server/gymPosters";
 import { closestReply, ipSpot, visitorClock } from "@/server/gymsNear";
 import { cancelInvite, invitePreview, inviteStaff, joinStaff, removeStaff, staffOf } from "@/server/gymStaff";
+import { clientIp } from "@/server/http";
 import { gymClubStart } from "@/server/social";
 
 export const OPTIONS = preflight;
 
-const ipOf = (req: Request) => req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "?";
-
 export async function GET(req: Request) {
   if (!hasDb()) return reply(req, 503, { error: "The gym list isn't set up yet." });
   const u = new URL(req.url).searchParams;
-  const allowed = rateLimit(`gyms:search:${ipOf(req)}`, LIMITS.searchesPerHour, 3_600_000);
+  const allowed = rateLimit(`gyms:search:${clientIp(req)}`, LIMITS.searchesPerHour, 3_600_000);
   // ?place=<id>: one real gym, for its page in the app (GymPlace.tsx, the QR code's target).
   if (u.has("place")) {
     const [ok, found] = await Promise.all([allowed, placeById(u.get("place"))]);
@@ -66,7 +65,7 @@ export async function GET(req: Request) {
       const m = to ? /^\/gyms\/([^/]+)\/([^/]+)\/$/.exec(to) : null;
       place = m ? await placeBySlug(m[1], m[2]) : null;
     }
-    if (place && u.get("qr") === "1") await countScan(place.id, addressKey(ipOf(req))).catch(() => {});
+    if (place && u.get("qr") === "1") await countScan(place.id, addressKey(clientIp(req))).catch(() => {});
     return place ? reply(req, 200, { place }) : reply(req, 404, { error: "gone" });
   }
   // ?chain=<slug>: a gym chain and every branch, for its page in the app (GymChain.tsx; gymChains.ts).
@@ -117,7 +116,7 @@ export async function POST(req: Request) {
   // Equipment problems: anyone who trains there can report one or say it works again (gymExtras.ts).
   if (b.op === "issue" || b.op === "issueFixed" || b.op === "issues") {
     const s = await sessionOf(req).catch(() => null);
-    const who = s ? `acc:${s.accountId}` : addressKey(ipOf(req));
+    const who = s ? `acc:${s.accountId}` : addressKey(clientIp(req));
     if (b.op === "issues") {
       if (!(await rateLimit(`gyms:issues:${who}`, 120, 3_600_000))) return reply(req, 429, { error: "slow" });
       return isPlaceId(b.place) ? reply(req, 200, { issues: await issuesOf(b.place) }) : reply(req, 400, { error: "Bad request." });
@@ -136,20 +135,20 @@ export async function POST(req: Request) {
     const s = await sessionOf(req).catch(() => null);
     const install = typeof b.install === "string" && /^[\w-]{8,64}$/.test(b.install) ? b.install : "";
     if (!s && !install) return reply(req, 400, { error: "Bad request." });
-    if (!(await rateLimit(`gyms:visit:${ipOf(req)}`, 60, 86_400_000))) return reply(req, 429, { error: "slow" });
+    if (!(await rateLimit(`gyms:visit:${clientIp(req)}`, 60, 86_400_000))) return reply(req, 429, { error: "slow" });
     const r = await countVisit(s ? `acc:${s.accountId}` : `install:${install}`, b.visit);
     return r.ok ? reply(req, 200, r) : reply(req, r.error === "slow" ? 429 : 400, { error: r.error });
   }
   // A problem with a real gym's page (wrong details, closed, listed twice, not a gym), for staff (gymPlaceReports.ts).
   if (b.op === "placeReport") {
     const s = await sessionOf(req).catch(() => null);
-    const r = await reportPlace(s ? `acc:${s.accountId}` : addressKey(ipOf(req)), b.place, b.reason, b.note);
+    const r = await reportPlace(s ? `acc:${s.accountId}` : addressKey(clientIp(req)), b.place, b.reason, b.note);
     if (r.ok) return reply(req, 200, { ok: true });
     return reply(req, r.error === "slow" ? 429 : r.error === "gone" ? 404 : 400, { error: r.error });
   }
   if (b.op === "added" || b.op === "report") {
     const s = await sessionOf(req).catch(() => null);
-    const who = s ? `acc:${s.accountId}` : addressKey(ipOf(req));
+    const who = s ? `acc:${s.accountId}` : addressKey(clientIp(req));
     if (!(await rateLimit(`gyms:${b.op}:${who}`, 30, 3_600_000))) return reply(req, 429, { error: "slow" });
     if (b.op === "added") {
       if (b.id !== undefined) await added(who, b.id);

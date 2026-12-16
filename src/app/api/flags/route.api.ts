@@ -4,6 +4,7 @@
 import { NATIVE_ORIGINS } from "@/lib/feedbackServer";
 import { rateLimit } from "@/server/db";
 import { flagsFor } from "@/server/flags";
+import { clientIp } from "@/server/http";
 
 export const dynamic = "force-dynamic";
 
@@ -23,7 +24,7 @@ export async function GET(req: Request) {
   const raw = new URL(req.url).searchParams.get("install");
   const id = raw && /^[A-Za-z0-9_-]{8,64}$/.test(raw) ? raw : null;
   try {
-    const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "?";
+    const ip = clientIp(req);
     if (!(await rateLimit(`flags-ip:${ip}`, 300, 3_600_000))) return Response.json({ error: "Slow down" }, { status: 429, headers: h });
     return Response.json({ flags: await flagsFor(id) }, { headers: h });
   } catch {

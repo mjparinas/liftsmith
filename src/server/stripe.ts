@@ -95,18 +95,21 @@ export class StripeError extends Error {
 
 export type Fetch = (url: string, init: RequestInit) => Promise<Response>;
 
-async function call<T>(
-  cfg: Pick<StripeConfig, "secret">,
+/** One call to Stripe's API. With `account`, it acts on that connected account (a coach's, coachPay.ts). */
+export async function stripeRequest<T>(
+  secret: string,
   method: "GET" | "POST" | "DELETE",
   path: string,
   params: Record<string, Param> = {},
   f: Fetch = fetch,
+  account?: string,
 ) {
   const body = formBody(params);
   const r = await f(method === "GET" && body ? `${API}${path}?${body}` : `${API}${path}`, {
     method,
     headers: {
-      Authorization: `Bearer ${cfg.secret}`,
+      Authorization: `Bearer ${secret}`,
+      ...(account ? { "Stripe-Account": account } : {}),
       ...(method === "POST" ? { "Content-Type": "application/x-www-form-urlencoded" } : {}),
     },
     body: method === "POST" ? body : undefined,
@@ -115,6 +118,14 @@ async function call<T>(
   if (!r.ok) throw new StripeError(json.error?.message ?? `Stripe answered ${r.status}`, r.status);
   return json as T;
 }
+
+const call = <T>(
+  cfg: Pick<StripeConfig, "secret">,
+  method: "GET" | "POST" | "DELETE",
+  path: string,
+  params: Record<string, Param> = {},
+  f: Fetch = fetch,
+) => stripeRequest<T>(cfg.secret, method, path, params, f);
 
 // ---------- Prices ----------
 

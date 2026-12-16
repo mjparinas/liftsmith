@@ -69,6 +69,24 @@ export interface Gym {
 }
 
 export const s = (x: unknown) => (typeof x === "string" ? x : x == null ? "" : String(x));
+
+/** The gym_places columns a Gym is read from, and the row turned into one. */
+export const GYM_COLS = "id, name, website, address, city, region, country, postcode, phone, hours, email, instagram, facebook";
+export const toGym = (r: Record<string, unknown>): Gym => ({
+  id: s(r.id),
+  name: s(r.name),
+  website: s(r.website),
+  address: s(r.address),
+  city: s(r.city),
+  region: s(r.region),
+  country: s(r.country),
+  postcode: s(r.postcode),
+  phone: s(r.phone),
+  hours: s(r.hours),
+  email: s(r.email),
+  instagram: s(r.instagram),
+  facebook: s(r.facebook),
+});
 export const clip = (x: unknown, max: number) => s(x).replace(/\s+/g, " ").trim().slice(0, max);
 
 /** What's still missing on a gym: empty fields, and the city when it's empty or a postcode. */
@@ -202,25 +220,11 @@ export async function autoFillBatch(
   const now = opts.now ?? Date.now();
   const size = opts.size ?? AUTO_LIMITS.batch;
   const rows = await query(
-    `SELECT id, name, website, address, city, region, country, postcode, phone, hours, email, instagram, facebook
+    `SELECT ${GYM_COLS}
      FROM gym_places WHERE claimed_by = '' AND hidden = 0 AND website <> '' AND enriched_at > 0 AND ai_at < ? ORDER BY ai_at LIMIT ?`,
     [now - AUTO_LIMITS.againMs, size],
   );
-  const gyms: Gym[] = rows.map((r) => ({
-    id: s(r.id),
-    name: s(r.name),
-    website: s(r.website),
-    address: s(r.address),
-    city: s(r.city),
-    region: s(r.region),
-    country: s(r.country),
-    postcode: s(r.postcode),
-    phone: s(r.phone),
-    hours: s(r.hours),
-    email: s(r.email),
-    instagram: s(r.instagram),
-    facebook: s(r.facebook),
-  }));
+  const gyms = rows.map(toGym);
   const done: AutoOne[] = [];
   let stopped = "";
   let next = 0;

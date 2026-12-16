@@ -121,6 +121,16 @@ export interface MeshBuf {
   which: Int8Array;
 }
 
+/** Empty buffers for every body part, filled by evalPart and partWeights. */
+export const newMeshes = (): MeshBuf[] =>
+  PARTS.map((P) => ({
+    P,
+    pos: new Float32Array(P.NT * P.M * 3),
+    meta: new Float32Array(P.NT * P.M * 2),
+    weights: new Float32Array(P.NT * P.M),
+    which: new Int8Array(P.NT * P.M),
+  }));
+
 export interface Frame {
   J: Joints;
   /** Pose progress through the rep (0 start, 1 the far end); drives weight-stack rise. */
@@ -187,13 +197,7 @@ export function startLoop(
   let s = { ...initial };
   const reduced = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced) s.playing = false;
-  const meshes: MeshBuf[] = PARTS.map((P) => ({
-    P,
-    pos: new Float32Array(P.NT * P.M * 3),
-    meta: new Float32Array(P.NT * P.M * 2),
-    weights: new Float32Array(P.NT * P.M),
-    which: new Int8Array(P.NT * P.M),
-  }));
+  const meshes = newMeshes();
   const skel = { arr: new Float32Array(SKEL_MAX * 6), count: 0 };
   let motion: Motion,
     body: Body,

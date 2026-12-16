@@ -7,9 +7,9 @@
 // picker never lists them. Android and iOS use the same native Bluetooth plugin as heart rate monitors and
 // gym machines (`@capacitor-community/bluetooth-le`), so both phones get it from one path; the web app uses
 // Web Bluetooth, which only Chrome has.
+import { bleSupported, within } from "./ble";
 import { classify, type HrProblem } from "./heartRate";
 import { t } from "./i18n";
-import { isNative } from "./juice";
 import { toKg } from "./units";
 
 export const WEIGHT_SERVICE = "0000181d-0000-1000-8000-00805f9b34fb";
@@ -107,30 +107,12 @@ export function scaleMessage(problem: ScaleError["problem"], device?: string): s
   }
 }
 
-export function scaleSupported(): boolean {
-  return isNative() || (typeof navigator !== "undefined" && "bluetooth" in navigator);
-}
+export const scaleSupported = bleSupported;
 
 /** How long to wait for the lifter to step on, and for body fat after the weight. */
 export const STEP_ON_MS = 60_000;
 export const BODY_GRACE_MS = 4_000;
 const STEP_MS = 10_000;
-
-function within<T>(p: Promise<T>, ms: number): Promise<T> {
-  return new Promise((resolve, reject) => {
-    const id = setTimeout(() => reject(new Error("timed out")), ms);
-    p.then(
-      (v) => {
-        clearTimeout(id);
-        resolve(v);
-      },
-      (e) => {
-        clearTimeout(id);
-        reject(e);
-      },
-    );
-  });
-}
 
 /**
  * Collects a scale's readings into one: the latest weight, and body fat when the scale sends it. Resolves

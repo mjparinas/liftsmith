@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.planStillSize.title": "Plan pictures stay small",
+  "wn.c.planStillSize.body":
+    "Each lift on Today and in Coming up shows a small picture beside the name, instead of one that fills the card.",
   "wn.c.webCancel.title": "Cancelling Pro on the web works",
   "wn.c.webCancel.body": "Ending a web Pro subscription on Account now cancels it for real, instead of failing quietly.",
   "wn.c.androidTapResume.title": "Lock-screen taps wait until you're back",
@@ -615,6 +618,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.planStillSize.title": "Las fotos del plan se quedan pequeñas",
+  "wn.c.planStillSize.body":
+    "Cada ejercicio en Hoy y en A continuación muestra una foto pequeña junto al nombre, en vez de una que llena la tarjeta.",
   "wn.c.webCancel.title": "Cancelar Pro en la web funciona",
   "wn.c.webCancel.body": "Terminar una suscripción Pro de la web en Cuenta ahora la cancela de verdad, en lugar de fallar en silencio.",
   "wn.c.androidTapResume.title": "Los toques de la pantalla de bloqueo esperan a que vuelvas",
@@ -1247,6 +1253,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.planStillSize.title": "Les images du plan restent petites",
+  "wn.c.planStillSize.body":
+    "Chaque exercice sur Aujourd’hui et dans À suivre montre une petite image à côté du nom, au lieu d’une qui remplit la carte.",
   "wn.c.webCancel.title": "Annuler Pro sur le web fonctionne",
   "wn.c.webCancel.body": "Mettre fin à un abonnement Pro web dans Compte l’annule vraiment, au lieu d’échouer en silence.",
   "wn.c.androidTapResume.title": "Les taps de l’écran de verrouillage attendent ton retour",
@@ -1883,6 +1892,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.planStillSize.title": "Planbilder bleiben klein",
+  "wn.c.planStillSize.body":
+    "Jede Übung auf Heute und unter Als Nächstes zeigt ein kleines Bild neben dem Namen, statt eines, das die Karte füllt.",
   "wn.c.webCancel.title": "Pro im Web kündigen funktioniert",
   "wn.c.webCancel.body": "Ein Web-Pro-Abo unter Konto zu beenden kündigt es jetzt wirklich, statt still zu scheitern.",
   "wn.c.androidTapResume.title": "Sperrbildschirm-Tipps warten, bis du zurück bist",
@@ -2513,6 +2525,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.planStillSize.title": "Le immagini del piano restano piccole",
+  "wn.c.planStillSize.body":
+    "Ogni esercizio su Oggi e in «In arrivo» mostra una piccola immagine accanto al nome, invece di una che riempie la scheda.",
   "wn.c.webCancel.title": "Annullare Pro sul web funziona",
   "wn.c.webCancel.body": "Terminare un abbonamento Pro web in Account ora lo annulla davvero, invece di fallire in silenzio.",
   "wn.c.androidTapResume.title": "I tocchi della schermata di blocco aspettano che torni",
@@ -3143,6 +3158,8 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.planStillSize.title": "プランの画像は小さく横に",
+  "wn.c.planStillSize.body": "今日と「この後」の各種目は、カードいっぱいに広がらず、名前の横に小さな画像で出ます。",
   "wn.c.webCancel.title": "ウェブでの Pro 解約が正しく動く",
   "wn.c.webCancel.body": "アカウントからウェブの Pro を終了すると、静かに失敗せず、本当に解約されます。",
   "wn.c.androidTapResume.title": "ロック画面のタップは戻るまで待つ",
@@ -3738,6 +3755,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.planStillSize.title": "As imagens do plano ficam pequenas",
+  "wn.c.planStillSize.body":
+    "Cada exercício em Hoje e em A seguir mostra uma imagem pequena ao lado do nome, em vez de uma que enche o cartão.",
   "wn.c.webCancel.title": "Cancelar Pro na web funciona",
   "wn.c.webCancel.body": "Encerrar uma assinatura Pro da web em Conta agora a cancela de verdade, em vez de falhar em silêncio.",
   "wn.c.androidTapResume.title": "Toques na tela de bloqueio esperam você voltar",
@@ -4358,6 +4378,8 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.planStillSize.title": "계획 그림은 작게 옆에",
+  "wn.c.planStillSize.body": "오늘과 «다음 순서»의 각 동작은 카드를 채우는 큰 그림 대신 이름 옆에 작은 그림으로 나옵니다.",
   "wn.c.webCancel.title": "웹에서 Pro 해지가 제대로 됩니다",
   "wn.c.webCancel.body": "계정에서 웹 Pro 구독을 끝내면 조용히 실패하지 않고 실제로 해지됩니다.",
   "wn.c.androidTapResume.title": "잠금 화면 탭은 돌아올 때까지 기다립니다",
@@ -4936,6 +4958,8 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.planStillSize.title": "Obrazki planu zostają małe",
+  "wn.c.planStillSize.body": "Każde ćwiczenie na Dziś i w Dalej pokazuje mały obrazek obok nazwy, zamiast takiego, który wypełnia kartę.",
   "wn.c.webCancel.title": "Anulowanie Pro w sieci działa",
   "wn.c.webCancel.body": "Zakończenie subskrypcji Pro z sieci w Koncie naprawdę ją anuluje, zamiast cicho się nie udać.",
   "wn.c.androidTapResume.title": "Dotknięcia ekranu blokady czekają, aż wrócisz",
@@ -5555,6 +5579,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.planStillSize.title": "Plan görselleri küçük kalır",
+  "wn.c.planStillSize.body":
+    "Bugün’de ve Sıradaki’de her hareket, kartı dolduran büyük bir görsel yerine adının yanında küçük bir görsel gösterir.",
   "wn.c.webCancel.title": "Web’de Pro iptali çalışıyor",
   "wn.c.webCancel.body": "Hesap’tan web Pro aboneliğini bitirmek artık sessizce başarısız olmak yerine gerçekten iptal ediyor.",
   "wn.c.androidTapResume.title": "Kilit ekranı dokunuşları dönmeni bekliyor",

@@ -5,6 +5,8 @@
 // docs/decisions/trainer-mode.md "Check-ins".
 import { randomBytes } from "node:crypto";
 
+import type { Answer, Checkin, Form, Question, QuestionKind } from "@/lib/checkins";
+
 import { isAccountId, isClient, nameOf } from "./coach";
 import { batch, query, rateLimit, run } from "./db";
 import { notifyCoach } from "./push";
@@ -34,31 +36,8 @@ const isEvery = (x: unknown): x is Every => FORM_LIMITS.everyDays.includes(x as 
 
 // 2026-11-17 (Melvin: "coach client check-in forms"): a body weight question, answered in kilograms from the client's
 // latest weigh-in, and a photo question (never asked of a client under 18).
-export type QuestionKind = "scale" | "number" | "yesno" | "text" | "weight" | "photo";
+export type { Answer, Checkin, Form, Question, QuestionKind };
 const KINDS = new Set<QuestionKind>(["scale", "number", "yesno", "text", "weight", "photo"]);
-export interface Question {
-  id: string;
-  kind: QuestionKind;
-  label: string;
-}
-export interface Form {
-  id: string;
-  title: string;
-  questions: Question[];
-  at: number;
-}
-export type Answer = number | boolean | string | null;
-export interface Checkin {
-  id: string;
-  coachId: string;
-  clientId: string;
-  formId: string;
-  title: string;
-  questions: Question[];
-  sentAt: number;
-  answers: Record<string, Answer> | null;
-  answeredAt: number | null;
-}
 
 const line = (x: unknown, max: number) =>
   typeof x === "string"

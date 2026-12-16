@@ -3,6 +3,7 @@
 import { NATIVE_ORIGINS } from "@/lib/feedbackServer";
 import { DEFAULT_SEASONS } from "@/lib/seasons";
 import { rateLimit } from "@/server/db";
+import { clientIp } from "@/server/http";
 import { seasonFeed } from "@/server/seasons";
 
 export const dynamic = "force-dynamic";
@@ -21,7 +22,7 @@ export function OPTIONS(req: Request) {
 export async function GET(req: Request) {
   const h = headers(req.headers.get("origin"));
   try {
-    const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "?";
+    const ip = clientIp(req);
     if (!(await rateLimit(`seasons-ip:${ip}`, 300, 3_600_000))) return Response.json({ error: "Slow down" }, { status: 429, headers: h });
     return Response.json({ seasons: await seasonFeed() }, { headers: h });
   } catch {

@@ -43,7 +43,7 @@ import { aiDay, AiError, aiStatus, askJson, type AiRequest, type AiStatus } from
 import { pageText } from "./aiHelpers";
 import { batch, query, run } from "./db";
 import { badCity } from "./gymAddress";
-import { answerPlace, AUTO_FIELDS, checkedField, clip, s, STOP, type AutoField, type Gym } from "./gymAutoFill";
+import { answerPlace, AUTO_FIELDS, checkedField, clip, GYM_COLS, s, STOP, toGym, type AutoField, type Gym } from "./gymAutoFill";
 import { fetchText, publicHost } from "./gymEnrich";
 import { moveToCity } from "./gymPlaces";
 
@@ -265,24 +265,6 @@ export const isFill = (c: Pick<FixChange, "field" | "before">) => !c.before || (
 
 /** AI can't go on: the import's stop lines, plus Anthropic answering with an error (overloaded), which isn't this gym's fault. */
 const FIX_STOP = new RegExp(`${STOP.source}|Anthropic answered`);
-
-const GYM_COLS = "id, name, website, address, city, region, country, postcode, phone, hours, email, instagram, facebook";
-
-const toGym = (r: Record<string, unknown>): Gym => ({
-  id: s(r.id),
-  name: s(r.name),
-  website: s(r.website),
-  address: s(r.address),
-  city: s(r.city),
-  region: s(r.region),
-  country: s(r.country),
-  postcode: s(r.postcode),
-  phone: s(r.phone),
-  hours: s(r.hours),
-  email: s(r.email),
-  instagram: s(r.instagram),
-  facebook: s(r.facebook),
-});
 
 const newId = () => randomBytes(8).toString("hex");
 

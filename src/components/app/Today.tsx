@@ -781,7 +781,7 @@ export function Today() {
                                 onClick={() => reorder.setPicked(picked ? null : i)}
                                 aria-label={t("pol.moveNumbered", { n: i + 1, name: ex.name })}
                                 aria-pressed={picked}
-                                className={`press shrink-0 rounded-xl ${picked ? "ring-2 ring-accent" : ""}`}
+                                className={`press inline-grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl border-0 bg-transparent p-0 ${picked ? "ring-2 ring-accent" : ""}`}
                               >
                                 <ExerciseStill id={it.exerciseId} n={i + 1} hue={hue} />
                               </button>
