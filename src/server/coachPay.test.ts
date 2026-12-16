@@ -340,9 +340,9 @@ describe("the Connect webhook", () => {
     );
     calls.length = 0;
     expect(await refreshCoachFees("coach", CFG, fake, NOW)).toBe(1);
-    expect(calls.some((c) => c.method === "POST" && c.url.includes("/subscriptions/sub_fee") && c.body.includes("application_fee_percent=2"))).toBe(
-      true,
-    );
+    expect(
+      calls.some((c) => c.method === "POST" && c.url.includes("/subscriptions/sub_fee") && c.body.includes("application_fee_percent=2")),
+    ).toBe(true);
     await run("UPDATE coach_subs SET status = 'canceled' WHERE sub_id = ?", ["sub_fee"]);
     expect(await refreshCoachFees("coach", CFG, fake, NOW)).toBe(0);
   });

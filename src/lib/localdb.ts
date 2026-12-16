@@ -91,15 +91,6 @@ export function pendingEventIds(): string[] {
   return readPending().map((e) => e.id);
 }
 
-function mergePending(events: AppEvent[]): AppEvent[] {
-  const pending = readPending();
-  if (!pending.length) return events;
-  const have = new Set(events.map((e) => e.id));
-  const extra = pending.filter((e) => !have.has(e.id));
-  if (!extra.length) return events;
-  return [...events, ...extra].sort((a, b) => a.at - b.at);
-}
-
 /**
  * Writes pending events that IndexedDB never got (kill between stageEvents and appendEvents), then clears the buffer.
  * Does not re-queue sync: noteEvents already ran or seedOutbox will, and re-noting would loop tombstones.
