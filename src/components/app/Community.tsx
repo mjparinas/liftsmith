@@ -100,9 +100,14 @@ function useBoard() {
       setFailed(false);
       setTries((n) => n + 1);
     },
-    setBoard: (b: CommunityBoard) => {
-      lastBoard = b;
-      setBoard(b);
+    /** Takes a change worked out from the board as it is now, so answers that come back out of order don't undo each other. */
+    setBoard: (change: (b: CommunityBoard) => CommunityBoard) => {
+      setBoard((b) => {
+        if (!b) return b;
+        const next = change(b);
+        lastBoard = next;
+        return next;
+      });
     },
   };
 }
@@ -126,12 +131,12 @@ function Board({ tab: start }: { tab: Tab }) {
     const on = !voted.has(p.id);
     haptic(on ? "tap" : "select");
     const apply = (votes: number, isOn: boolean) =>
-      setBoard({
-        ...board,
-        posts: board.posts.map((x) => (x.id === p.id ? { ...x, votes } : x)),
-        voted: isOn ? [...voted, p.id] : [...voted].filter((v) => v !== p.id),
-        following: isOn ? [...new Set([...(board.following ?? []), p.id])] : board.following,
-      });
+      setBoard((b) => ({
+        ...b,
+        posts: b.posts.map((x) => (x.id === p.id ? { ...x, votes } : x)),
+        voted: isOn ? [...new Set([...(b.voted ?? []), p.id])] : (b.voted ?? []).filter((v) => v !== p.id),
+        following: isOn ? [...new Set([...(b.following ?? []), p.id])] : b.following,
+      }));
     apply(p.votes + (on ? 1 : -1), on);
     try {
       apply((await vote(p.id, on)).votes, on);
@@ -617,23 +622,25 @@ function PostView({ id }: { id: string }) {
     if (!signedIn) return needSignIn();
     const on = !data.voted;
     haptic(on ? "tap" : "select");
-    setData({ ...data, voted: on, following: on || data.following, post: { ...post, votes: post.votes + (on ? 1 : -1) } });
+    const was = { votes: post.votes, following: data.following };
+    setData((d) => d && { ...d, voted: on, following: on || d.following, post: { ...d.post, votes: was.votes + (on ? 1 : -1) } });
     try {
       const r = await vote(post.id, on);
       setData((d) => d && { ...d, post: { ...d.post, votes: r.votes } });
     } catch {
       oops();
-      setData(data);
+      // Undo only this vote, from the thread as it is now (comments may have come in meanwhile).
+      setData((d) => d && { ...d, voted: !on, following: on ? was.following : d.following, post: { ...d.post, votes: was.votes } });
     }
   };
   const onFollow = async (on: boolean) => {
     if (!signedIn) return needSignIn();
-    setData({ ...data, following: on });
+    setData((d) => d && { ...d, following: on });
     try {
       await follow(post.id, on);
     } catch {
       oops();
-      setData(data);
+      setData((d) => d && { ...d, following: !on });
     }
   };
   const send = async () => {

@@ -5,6 +5,7 @@ import { accessFor, linkInstall } from "./access";
 import { checkCreator, saveCreator } from "./creators";
 import { query, resetDb, run } from "./db";
 import {
+  cancelLiveWebSubs,
   checkoutUrl,
   forgetStripe,
   formBody,
@@ -56,12 +57,17 @@ const ev = (type: string, object: unknown, over: Partial<StripeEvent> = {}): Str
   ...over,
 });
 
-/** A fake Stripe that records each call and answers from `answers` by path. */
+/** A fake Stripe that records each call and answers from `answers` by path. Cancel is DELETE only (no POST …/cancel). */
 function fakeStripe(answers: Record<string, unknown>) {
   const calls: { url: string; method: string; body: URLSearchParams }[] = [];
   const f: Fetch = async (url, init) => {
-    calls.push({ url, method: String(init.method), body: new URLSearchParams(String(init.body ?? "")) });
+    const method = String(init.method);
+    calls.push({ url, method, body: new URLSearchParams(String(init.body ?? "")) });
     const path = new URL(url).pathname.replace(/^\/v1/, "");
+    // Stripe has no POST /subscriptions/:id/cancel; refuse it so a wrong method fails the test.
+    if (method === "POST" && /\/subscriptions\/[^/]+\/cancel$/.test(path)) {
+      return new Response(JSON.stringify({ error: { message: "No such route" } }), { status: 404 });
+    }
     const a = answers[path];
     return new Response(JSON.stringify(a ?? { error: { message: "nope" } }), { status: a ? 200 : 404 });
   };
@@ -153,6 +159,12 @@ describe("Web Pro on the account", () => {
   it("an older event never overwrites a newer one", async () => {
     await storeStripeEvent(ev("customer.subscription.updated", sub({ status: "active" }), { created: S(NOW + DAY) }), CFG, NOW);
     await storeStripeEvent(ev("customer.subscription.updated", sub({ status: "incomplete" }), { created: S(NOW) }), CFG, NOW);
+    expect((await query("SELECT status FROM stripe_subscriptions"))[0]).toEqual({ status: "active" });
+  });
+
+  it("on the same second, incomplete does not overwrite active (out-of-order checkout events)", async () => {
+    await storeStripeEvent(ev("customer.subscription.updated", sub({ status: "active" }), { created: S(NOW) }), CFG, NOW);
+    await storeStripeEvent(ev("customer.subscription.created", sub({ status: "incomplete" }), { created: S(NOW) }), CFG, NOW);
     expect((await query("SELECT status FROM stripe_subscriptions"))[0]).toEqual({ status: "active" });
   });
 
@@ -354,7 +366,7 @@ describe("Trials and checkout", () => {
     const { f, calls } = fakeStripe({
       "/customers": { id: "cus_life" },
       "/checkout/sessions": { url: "https://checkout.stripe.com/c/pay/cs_life" },
-      "/subscriptions/sub_1/cancel": { id: "sub_1", status: "canceled" },
+      "/subscriptions/sub_1": { id: "sub_1", status: "canceled" },
     });
     const url = await checkoutUrl(
       CFG_LIFE,
@@ -429,9 +441,74 @@ describe("Trials and checkout", () => {
 
   it("deleting the account cancels its web subscription in Stripe", async () => {
     await storeStripeEvent(ev("customer.subscription.created", sub({ status: "active" })), CFG, NOW);
-    const { f, calls } = fakeStripe({ "/subscriptions/sub_1/cancel": { id: "sub_1", status: "canceled" } });
+    const { f, calls } = fakeStripe({ "/subscriptions/sub_1": { id: "sub_1", status: "canceled" } });
     await forgetStripe("acct-1", CFG, f);
-    expect(calls.map((c) => c.url)).toEqual(["https://api.stripe.com/v1/subscriptions/sub_1/cancel"]);
+    expect(calls.map((c) => ({ url: c.url, method: c.method }))).toEqual([
+      { url: "https://api.stripe.com/v1/subscriptions/sub_1", method: "DELETE" },
+    ]);
     expect(await query("SELECT * FROM stripe_subscriptions")).toEqual([]);
+  });
+
+  it("marks a live web sub cancelled only after Stripe DELETE succeeds", async () => {
+    await storeStripeEvent(ev("customer.subscription.created", sub({ status: "active" })), CFG, NOW);
+    const calls: { method: string }[] = [];
+    // 404 means already gone (counts as done); a 500 must not flip the local row to canceled.
+    const fail: Fetch = async (_url, init) => {
+      calls.push({ method: String(init.method) });
+      return new Response(JSON.stringify({ error: { message: "stripe down" } }), { status: 500 });
+    };
+    await expect(cancelLiveWebSubs(CFG, "acct-1", fail, NOW)).rejects.toBeTruthy();
+    expect(calls.every((c) => c.method === "DELETE")).toBe(true);
+    expect((await query("SELECT status FROM stripe_subscriptions"))[0]).toEqual({ status: "active" });
+    const ok = fakeStripe({ "/subscriptions/sub_1": { id: "sub_1", status: "canceled" } });
+    await cancelLiveWebSubs(CFG, "acct-1", ok.f, NOW);
+    expect((await query("SELECT status FROM stripe_subscriptions"))[0]).toEqual({ status: "canceled" });
+  });
+
+  it("cancels a Coach AI Pass on forget, and a Pass refund is not booked as Pro revenue", async () => {
+    await run(
+      "INSERT INTO coach_ai_passes (id, account_id, status, period_end, updated_at) VALUES ('sub_pass', 'acct-1', 'active', ?, ?)",
+      [NOW + 30 * DAY, NOW],
+    );
+    await run("INSERT INTO stripe_customers (account_id, customer_id, at) VALUES ('acct-1', 'cus_pass', 0)");
+    const { f, calls } = fakeStripe({
+      "/subscriptions/sub_pass": { id: "sub_pass", status: "canceled" },
+      "/invoices/in_pass": {
+        id: "in_pass",
+        subscription: "sub_pass",
+        parent: { subscription_details: { subscription: "sub_pass", metadata: { product: "coachAi" } } },
+      },
+    });
+    await forgetStripe("acct-1", CFG, f);
+    expect(calls.some((c) => c.url.endsWith("/subscriptions/sub_pass") && c.method === "DELETE")).toBe(true);
+    expect(await query("SELECT * FROM coach_ai_passes")).toEqual([]);
+
+    await run(
+      "INSERT INTO coach_ai_passes (id, account_id, status, period_end, updated_at) VALUES ('sub_pass2', 'acct-1', 'active', ?, ?)",
+      [NOW + 30 * DAY, NOW],
+    );
+    await run("INSERT INTO stripe_customers (account_id, customer_id, at) VALUES ('acct-1', 'cus_pass', 0)");
+    const before = await query("SELECT COUNT(*) AS n FROM subscription_events WHERE kind = 'refund'");
+    await storeStripeEvent(
+      ev("charge.refunded", {
+        id: "ch_pass",
+        customer: "cus_pass",
+        amount: 999,
+        amount_refunded: 999,
+        currency: "usd",
+        invoice: "in_pass",
+      }),
+      CFG,
+      NOW + 1000,
+      fakeStripe({
+        "/invoices/in_pass": {
+          id: "in_pass",
+          subscription: "sub_pass2",
+          parent: { subscription_details: { subscription: "sub_pass2", metadata: { product: "coachAi" } } },
+        },
+      }).f,
+    );
+    const after = await query("SELECT COUNT(*) AS n FROM subscription_events WHERE kind = 'refund'");
+    expect(Number(after[0]?.n)).toBe(Number(before[0]?.n));
   });
 });

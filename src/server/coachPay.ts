@@ -357,6 +357,9 @@ export async function clientPrices(clientId: string): Promise<(Price & { sub: Su
 
 export type PayError = "notClient" | "noPrice" | "notReady" | "subscribed";
 
+/** Statuses in which a monthly plan still bills (or retries the card). */
+const LIVE_SUB = new Set(["active", "trialing", "past_due"]);
+
 /** A Stripe Checkout page on the coach's account for what this client owes: one session, or the monthly plan. */
 export async function checkoutFor(
   cfg: PayConfig,
@@ -372,7 +375,9 @@ export async function checkoutFor(
   const acc = await accountRow(coachId);
   if (!acc || Number(acc.ready) !== 1) return { error: "notReady" };
   const sub = await subOf(coachId, clientId);
-  if (p.kind === "month" && sub && ["active", "trialing", "past_due"].includes(sub.status) && !sub.ending) return { error: "subscribed" };
+  // A plan that's stopping at the end of the month still bills until then: a second checkout would start a second one
+  // running alongside it (the app shows no pay button for a live plan either, CoachPay.tsx).
+  if (p.kind === "month" && sub && LIVE_SUB.has(sub.status)) return { error: "subscribed" };
   const unit = Math.round(p.amount * minorUnits(p.currency));
   const name = `${p.kind === "month" ? "Coaching" : "Training session"} with ${await nameOf(coachId)}`.slice(0, 120);
   const fee = feePercent ?? (await feeFor(coachId));
@@ -472,8 +477,23 @@ async function recordPayment(
   }
 }
 
+/** Cancels a monthly plan on the coach's account now. One Stripe no longer has, or already cancelled, counts as done. */
+async function cancelSub(cfg: PayConfig, subId: string, account: string, f: Fetch): Promise<void> {
+  try {
+    await call(cfg, "DELETE", `/subscriptions/${encodeURIComponent(subId)}`, {}, account, f);
+  } catch (e) {
+    if (e instanceof StripeError && (e.status === 404 || (e.status === 400 && /cancel/i.test(e.message)))) return;
+    throw e;
+  }
+}
+
 /** Applies one verified Connect event. Unknown events and accounts are ignored. */
-export async function storeConnectEvent(e: ConnectEvent, now = Date.now()): Promise<void> {
+export async function storeConnectEvent(
+  e: ConnectEvent,
+  now = Date.now(),
+  cfg: PayConfig | null = payConfig(),
+  f: Fetch = fetch,
+): Promise<void> {
   const o = e.data.object;
   switch (e.type) {
     case "account.updated": {
@@ -486,7 +506,12 @@ export async function storeConnectEvent(e: ConnectEvent, now = Date.now()): Prom
       if (!pair) return;
       if (o.mode === "payment" && o.payment_status === "paid")
         await recordPayment(str(o.payment_intent) || str(o.id), pair, Number(o.amount_total ?? 0), str(o.currency), "session", now);
-      if (o.mode === "subscription" && str(o.subscription))
+      if (o.mode === "subscription" && str(o.subscription)) {
+        // A pair has one monthly plan. If another one is still live (two checkouts opened side by side), it ends now so
+        // the client isn't billed twice; should Stripe refuse, the event fails and Stripe sends it again.
+        const old = await subOf(pair.coach, pair.client);
+        if (old && old.id !== str(o.subscription) && old.status !== "canceled" && cfg && e.account)
+          await cancelSub(cfg, old.id, e.account, f);
         await batch([
           {
             sql: `INSERT INTO coach_subs (coach_id, client_id, sub_id, status, until, ending, updated_at) VALUES (?, ?, ?, 'active', NULL, 0, ?)
@@ -494,6 +519,7 @@ export async function storeConnectEvent(e: ConnectEvent, now = Date.now()): Prom
             args: [pair.coach, pair.client, str(o.subscription), now],
           },
         ]);
+      }
       return;
     }
     case "invoice.paid": {
@@ -544,6 +570,46 @@ export async function storeConnectEvent(e: ConnectEvent, now = Date.now()): Prom
 
 export const verifyConnect = (payload: string, header: string | null, cfg: PayConfig, nowS?: number) =>
   verifySignature(payload, header, cfg.webhook, nowS);
+
+// ---------- Liftsmith's share ----------
+
+/**
+ * Brings Liftsmith's share of a coach's running monthly plans in line with `feeFor`, after the coach's plan changed
+ * (Pro to Coach takes it to 0, Coach back to Pro to 2%). A plan keeps the share it was bought with until this runs, so
+ * the Stripe webhook calls it whenever a coach plan subscription changes. Failures are logged and left for the next change.
+ */
+export async function refreshCoachFees(
+  coachId: string,
+  cfg: PayConfig | null = payConfig(),
+  f: Fetch = fetch,
+  now = Date.now(),
+): Promise<number> {
+  if (!cfg) return 0;
+  const subs = await query<{ sub_id: string; status: string }>("SELECT sub_id, status FROM coach_subs WHERE coach_id = ?", [coachId]);
+  const live = subs.filter((s) => LIVE_SUB.has(String(s.status)));
+  if (!live.length) return 0;
+  const acc = await accountRow(coachId);
+  if (!acc) return 0;
+  const fee = await feeFor(coachId, now);
+  let n = 0;
+  for (const s of live) {
+    try {
+      // An empty value clears the share on Stripe's side; 0 isn't a share Stripe takes.
+      await call(
+        cfg,
+        "POST",
+        `/subscriptions/${encodeURIComponent(String(s.sub_id))}`,
+        { application_fee_percent: fee > 0 ? fee : "" },
+        acc.stripe_id,
+        f,
+      );
+      n++;
+    } catch (e) {
+      console.error(`Stripe: couldn't update the share on ${String(s.sub_id)}`, e);
+    }
+  }
+  return n;
+}
 
 // ---------- Ending ----------
 

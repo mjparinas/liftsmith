@@ -15,6 +15,7 @@ import { liveStatus, muted, shownState, type Presence, type Shown } from "@/lib/
 import { gifPushText, parseGif, type ChatGif } from "@/lib/gifs";
 import { isSticker, stickerEmoji, type StickerId } from "@/lib/stickers";
 
+import { endPair } from "./coachPay";
 import { hasRoom } from "./coachPlan";
 import { presenceCleanup, presenceOf, presences, stopTyping, touchSeen, typingTo } from "./coachPresence";
 import { assignsForClient, assignsForPair, type ProgramAssign } from "./coachProgramAssign";
@@ -1209,6 +1210,10 @@ export async function setRole(coachId: string, role: unknown, now = Date.now()):
 
 /** Stop an account coaching other people. Incoming coach/client relationships stay intact. */
 export async function stopCoach(coachId: string): Promise<void> {
+  // End monthly Connect payments for every client before the links go: otherwise clients keep paying with no
+  // cancel path (stopMonthly needs isClient, which fails once the link is gone).
+  const clients = await query<{ client_id: string }>("SELECT client_id FROM coach_links WHERE coach_id = ?", [coachId]);
+  for (const c of clients) await endPair(coachId, String(c.client_id)).catch(() => null);
   await batch([
     {
       sql: `INSERT INTO coach_prefs (account_id, alerts, role, kind, updated_at) VALUES (?, 1, NULL, 'trainer', ?)

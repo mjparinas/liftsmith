@@ -4,6 +4,27 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.webCancel.title": "Cancelling Pro on the web works",
+  "wn.c.webCancel.body": "Ending a web Pro subscription on Account now cancels it for real, instead of failing quietly.",
+  "wn.c.androidTapResume.title": "Lock-screen taps wait until you're back",
+  "wn.c.androidTapResume.body":
+    "On Android, Log set and +30 s from the workout notification while the app was asleep are applied when you open it again, so they no longer get stuck.",
+  "wn.c.coachNoteBleed.title": "Coach notes stay with the right athlete",
+  "wn.c.coachNoteBleed.body": "Switching athletes in Coaching no longer leaves the previous client's notes or forms on screen.",
+  "wn.c.deloadBase.title": "Deload weeks keep their own baseline",
+  "wn.c.deloadBase.body": "A deload no longer rewrites the weights your next build week starts from.",
+  "wn.c.midInjuryHold.title": "Injury mode leaves timed holds alone",
+  "wn.c.midInjuryHold.body": "A hold, plank or wall sit mid-workout is no longer cut short just because injury mode is on.",
+  "wn.c.pregAvoidMore.title": "Pregnancy mode avoids more risky moves",
+  "wn.c.pregAvoidMore.body": "From week 14, more back-lying, belly-lying and crunch-style moves stay off the plan, with why.",
+  "wn.c.doneReplace.title": "Finishing a workout replaces the screen",
+  "wn.c.doneReplace.body": "Ending a workout opens Done in place of the workout, so Back no longer returns you to a finished session.",
+  "wn.c.autoPostOnce.title": "Auto-post to Friends runs once",
+  "wn.c.autoPostOnce.body": "When auto-share is on, finishing a workout posts to Friends only once, even if Done remounts.",
+  "wn.c.newForYouStay.title": "New for you stays until you leave Done",
+  "wn.c.newForYouStay.body": "The unlock card on Done no longer vanishes the moment it appears.",
+  "wn.c.syncOrphan.title": "Sync no longer loops on a stuck event",
+  "wn.c.syncOrphan.body": "A local change that never made it into the outbox is cleared instead of blocking every sync.",
   "wn.c.planStills.title": "Mini images on today’s plan",
   "wn.c.planStills.body":
     "Each lift on Today’s list and in Coming up during a workout shows a small picture of the move on the left, so you can spot what’s next.",
@@ -594,6 +615,31 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.webCancel.title": "Cancelar Pro en la web funciona",
+  "wn.c.webCancel.body": "Terminar una suscripción Pro de la web en Cuenta ahora la cancela de verdad, en lugar de fallar en silencio.",
+  "wn.c.androidTapResume.title": "Los toques de la pantalla de bloqueo esperan a que vuelvas",
+  "wn.c.androidTapResume.body":
+    "En Android, Registrar serie y +30 s desde la notificación del entrenamiento con la app dormida se aplican al abrirla otra vez, y ya no se quedan atascados.",
+  "wn.c.coachNoteBleed.title": "Las notas del coach se quedan con el atleta correcto",
+  "wn.c.coachNoteBleed.body": "Cambiar de atletas en Coaching ya no deja en pantalla las notas o formularios del cliente anterior.",
+  "wn.c.deloadBase.title": "Las semanas de descarga guardan su propia base",
+  "wn.c.deloadBase.body": "Una descarga ya no reescribe los pesos con los que empieza tu siguiente semana de construcción.",
+  "wn.c.midInjuryHold.title": "El modo lesión deja en paz las isometrías cronometradas",
+  "wn.c.midInjuryHold.body":
+    "Una isometría, plancha o sentadilla en pared a mitad del entrenamiento ya no se acorta solo porque el modo lesión esté activado.",
+  "wn.c.pregAvoidMore.title": "El modo embarazo evita más movimientos de riesgo",
+  "wn.c.pregAvoidMore.body":
+    "Desde la semana 14, más movimientos boca arriba, boca abajo y tipo crunch se quedan fuera del plan, con el porqué.",
+  "wn.c.doneReplace.title": "Terminar un entrenamiento reemplaza la pantalla",
+  "wn.c.doneReplace.body":
+    "Al acabar un entrenamiento se abre Hecho en lugar del entrenamiento, así que Atrás ya no te devuelve a una sesión terminada.",
+  "wn.c.autoPostOnce.title": "La publicación automática en Amigos ocurre una sola vez",
+  "wn.c.autoPostOnce.body":
+    "Con el compartir automático activado, terminar un entrenamiento publica en Amigos solo una vez, aunque Hecho se vuelva a montar.",
+  "wn.c.newForYouStay.title": "Nuevo para ti se queda hasta que salgas de Hecho",
+  "wn.c.newForYouStay.body": "La tarjeta de desbloqueo en Hecho ya no desaparece en el momento en que aparece.",
+  "wn.c.syncOrphan.title": "La sincronización ya no se atasca en un evento perdido",
+  "wn.c.syncOrphan.body": "Un cambio local que nunca entró en la cola de envío se limpia en lugar de bloquear cada sincronización.",
   "wn.c.planStills.title": "Mini imágenes en el plan de hoy",
   "wn.c.planStills.body":
     "Cada ejercicio de la lista de Hoy y en A continuación durante el entrenamiento muestra una foto pequeña del movimiento a la izquierda, para ver qué toca después.",
@@ -1201,6 +1247,31 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.webCancel.title": "Annuler Pro sur le web fonctionne",
+  "wn.c.webCancel.body": "Mettre fin à un abonnement Pro web dans Compte l’annule vraiment, au lieu d’échouer en silence.",
+  "wn.c.androidTapResume.title": "Les taps de l’écran de verrouillage attendent ton retour",
+  "wn.c.androidTapResume.body":
+    "Sur Android, Enregistrer la série et +30 s depuis la notification d’entraînement pendant que l’app dormait s’appliquent à la réouverture, et ne restent plus bloqués.",
+  "wn.c.coachNoteBleed.title": "Les notes du coach restent avec le bon athlète",
+  "wn.c.coachNoteBleed.body": "Changer d’athlète dans Coaching ne laisse plus à l’écran les notes ou formulaires du client précédent.",
+  "wn.c.deloadBase.title": "Les semaines de décharge gardent leur propre base",
+  "wn.c.deloadBase.body": "Une décharge ne réécrit plus les poids de départ de ta prochaine semaine de construction.",
+  "wn.c.midInjuryHold.title": "Le mode blessure laisse les tenues chronométrées tranquilles",
+  "wn.c.midInjuryHold.body":
+    "Une tenue, une planche ou un mur assis en plein entraînement n’est plus raccourci juste parce que le mode blessure est activé.",
+  "wn.c.pregAvoidMore.title": "Le mode grossesse évite plus de mouvements risqués",
+  "wn.c.pregAvoidMore.body":
+    "À partir de la semaine 14, plus de mouvements sur le dos, sur le ventre et de type crunch restent hors du plan, avec le pourquoi.",
+  "wn.c.doneReplace.title": "Terminer un entraînement remplace l’écran",
+  "wn.c.doneReplace.body":
+    "Finir un entraînement ouvre Terminé à la place de l’entraînement, donc Retour ne te ramène plus à une séance déjà finie.",
+  "wn.c.autoPostOnce.title": "La publication auto vers Amis n’arrive qu’une fois",
+  "wn.c.autoPostOnce.body":
+    "Quand le partage auto est activé, finir un entraînement publie vers Amis une seule fois, même si Terminé se remonte.",
+  "wn.c.newForYouStay.title": "Nouveau pour toi reste jusqu’à quitter Terminé",
+  "wn.c.newForYouStay.body": "La carte de déblocage sur Terminé ne disparaît plus dès qu’elle apparaît.",
+  "wn.c.syncOrphan.title": "La sync ne boucle plus sur un événement coincé",
+  "wn.c.syncOrphan.body": "Un changement local qui n’est jamais entré dans la file d’envoi est nettoyé au lieu de bloquer chaque sync.",
   "wn.c.planStills.title": "Mini images sur le plan du jour",
   "wn.c.planStills.body":
     "Chaque exercice de la liste Aujourd’hui et dans À suivre pendant la séance montre une petite image du mouvement à gauche, pour voir ce qui arrive ensuite.",
@@ -1812,6 +1883,30 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.webCancel.title": "Pro im Web kündigen funktioniert",
+  "wn.c.webCancel.body": "Ein Web-Pro-Abo unter Konto zu beenden kündigt es jetzt wirklich, statt still zu scheitern.",
+  "wn.c.androidTapResume.title": "Sperrbildschirm-Tipps warten, bis du zurück bist",
+  "wn.c.androidTapResume.body":
+    "Unter Android werden Satz speichern und +30 s aus der Training-Benachrichtigung, während die App schlief, beim erneuten Öffnen angewendet und bleiben nicht mehr hängen.",
+  "wn.c.coachNoteBleed.title": "Coach-Notizen bleiben beim richtigen Athleten",
+  "wn.c.coachNoteBleed.body":
+    "Athleten in Coaching zu wechseln lässt Notizen oder Formulare des vorherigen Clients nicht mehr auf dem Bildschirm.",
+  "wn.c.deloadBase.title": "Deload-Wochen behalten ihre eigene Basis",
+  "wn.c.deloadBase.body": "Ein Deload schreibt die Gewichte, mit denen deine nächste Aufbauwoche startet, nicht mehr um.",
+  "wn.c.midInjuryHold.title": "Verletzungsmodus lässt zeitgesteuerte Halte allein",
+  "wn.c.midInjuryHold.body":
+    "Ein Halte, Plank oder Wall Sit mitten im Training wird nicht mehr nur deshalb gekürzt, weil der Verletzungsmodus an ist.",
+  "wn.c.pregAvoidMore.title": "Schwangerschaftsmodus meidet mehr riskante Übungen",
+  "wn.c.pregAvoidMore.body": "Ab Woche 14 bleiben mehr Rückenlage-, Bauchlage- und Crunch-Bewegungen vom Plan fern — mit Begründung.",
+  "wn.c.doneReplace.title": "Ein Training beenden ersetzt den Bildschirm",
+  "wn.c.doneReplace.body":
+    "Ein beendetes Training öffnet Fertig anstelle des Trainings, sodass Zurück dich nicht mehr in eine fertige Einheit führt.",
+  "wn.c.autoPostOnce.title": "Auto-Post an Freunde läuft einmal",
+  "wn.c.autoPostOnce.body": "Mit Auto-Teilen postet ein beendetes Training nur einmal an Freunde, auch wenn Fertig neu gemountet wird.",
+  "wn.c.newForYouStay.title": "Neu für dich bleibt, bis du Fertig verlässt",
+  "wn.c.newForYouStay.body": "Die Freischaltkarte auf Fertig verschwindet nicht mehr im Moment, in dem sie erscheint.",
+  "wn.c.syncOrphan.title": "Sync hängt nicht mehr an einem stecken gebliebenen Event",
+  "wn.c.syncOrphan.body": "Eine lokale Änderung, die nie in die Outbox kam, wird entfernt, statt jede Sync zu blockieren.",
   "wn.c.planStills.title": "Mini-Bilder im heutigen Plan",
   "wn.c.planStills.body":
     "Jede Übung in der Heute-Liste und unter Als Nächstes während des Trainings zeigt links ein kleines Bild der Bewegung, damit du siehst, was als Nächstes kommt.",
@@ -2418,6 +2513,31 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.webCancel.title": "Annullare Pro sul web funziona",
+  "wn.c.webCancel.body": "Terminare un abbonamento Pro web in Account ora lo annulla davvero, invece di fallire in silenzio.",
+  "wn.c.androidTapResume.title": "I tocchi della schermata di blocco aspettano che torni",
+  "wn.c.androidTapResume.body":
+    "Su Android, Registra serie e +30 s dalla notifica dell’allenamento mentre l’app dormiva si applicano quando la riapri, e non restano più bloccati.",
+  "wn.c.coachNoteBleed.title": "Le note del coach restano con l’atleta giusto",
+  "wn.c.coachNoteBleed.body": "Cambiare atleta in Coaching non lascia più a schermo le note o i moduli del cliente precedente.",
+  "wn.c.deloadBase.title": "Le settimane di scarico tengono la loro base",
+  "wn.c.deloadBase.body": "Uno scarico non riscrive più i pesi da cui parte la tua prossima settimana di costruzione.",
+  "wn.c.midInjuryHold.title": "La modalità infortunio lascia stare le tenute a tempo",
+  "wn.c.midInjuryHold.body":
+    "Una tenuta, un plank o un wall sit a metà allenamento non viene più accorciata solo perché la modalità infortunio è attiva.",
+  "wn.c.pregAvoidMore.title": "La modalità gravidanza evita più movimenti rischiosi",
+  "wn.c.pregAvoidMore.body":
+    "Dalla settimana 14, più movimenti a pancia in su, a pancia in giù e tipo crunch restano fuori dal piano, con il perché.",
+  "wn.c.doneReplace.title": "Finire un allenamento sostituisce lo schermo",
+  "wn.c.doneReplace.body":
+    "Terminare un allenamento apre Fatto al posto dell’allenamento, così Indietro non ti riporta a una sessione già finita.",
+  "wn.c.autoPostOnce.title": "Il post automatico su Amici avviene una sola volta",
+  "wn.c.autoPostOnce.body":
+    "Con la condivisione automatica attiva, finire un allenamento pubblica su Amici una sola volta, anche se Fatto si rimonta.",
+  "wn.c.newForYouStay.title": "Nuovo per te resta finché non esci da Fatto",
+  "wn.c.newForYouStay.body": "La scheda di sblocco su Fatto non scompare più nel momento in cui appare.",
+  "wn.c.syncOrphan.title": "La sync non resta più in loop su un evento bloccato",
+  "wn.c.syncOrphan.body": "Una modifica locale che non è mai entrata nella coda di invio viene ripulita invece di bloccare ogni sync.",
   "wn.c.planStills.title": "Mini immagini nel piano di oggi",
   "wn.c.planStills.body":
     "Ogni esercizio nell’elenco di Oggi e in «In arrivo» durante l’allenamento mostra a sinistra una piccola immagine del movimento, così vedi cosa arriva dopo.",
@@ -3023,6 +3143,28 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.webCancel.title": "ウェブでの Pro 解約が正しく動く",
+  "wn.c.webCancel.body": "アカウントからウェブの Pro を終了すると、静かに失敗せず、本当に解約されます。",
+  "wn.c.androidTapResume.title": "ロック画面のタップは戻るまで待つ",
+  "wn.c.androidTapResume.body":
+    "Android では、アプリが眠っているあいだのワークアウト通知からのセット記録と +30 秒は、再度開いたときに適用され、途中で止まらなくなりました。",
+  "wn.c.coachNoteBleed.title": "コーチのメモは正しい選手のまま",
+  "wn.c.coachNoteBleed.body": "コーチングで選手を切り替えても、前のクライアントのメモやフォームが画面に残らなくなりました。",
+  "wn.c.deloadBase.title": "デロード週は自分の基準を保つ",
+  "wn.c.deloadBase.body": "デロードが、次のビルド週の開始重量を書き換えなくなりました。",
+  "wn.c.midInjuryHold.title": "けがモードは時間制ホールドを短くしない",
+  "wn.c.midInjuryHold.body":
+    "けがモードがオンだからといって、ワークアウト中のホールドやプランク、ウォールシットが短く切られなくなりました。",
+  "wn.c.pregAvoidMore.title": "妊娠モードがリスクのある種目をさらに外す",
+  "wn.c.pregAvoidMore.body": "14 週以降、仰向け・うつ伏せ・クランチ系の動きがさらにプランから外れ、理由も示されます。",
+  "wn.c.doneReplace.title": "ワークアウト終了で画面が置き換わる",
+  "wn.c.doneReplace.body": "ワークアウトを終えると完了が代わりに開き、戻るで終わったセッションに戻らなくなりました。",
+  "wn.c.autoPostOnce.title": "友達への自動投稿は一度だけ",
+  "wn.c.autoPostOnce.body": "自動共有がオンのとき、ワークアウト完了の友達投稿は完了画面が再表示されても一度だけです。",
+  "wn.c.newForYouStay.title": "新機能は完了を出るまで残る",
+  "wn.c.newForYouStay.body": "完了画面の解除カードが、出た瞬間に消えなくなりました。",
+  "wn.c.syncOrphan.title": "同期が詰まったイベントでループしない",
+  "wn.c.syncOrphan.body": "送信待ちに入れなかったローカル変更は、毎回の同期を止める代わりに片付けられます。",
   "wn.c.planStills.title": "今日のプランにミニ画像",
   "wn.c.planStills.body": "今日の一覧とワークアウト中の「この後」の各種目の左に動きの小さな画像が付き、次に何が来るかわかります。",
   "wn.c.setDurable.title": "記録したセットは残る",
@@ -3596,6 +3738,30 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.webCancel.title": "Cancelar Pro na web funciona",
+  "wn.c.webCancel.body": "Encerrar uma assinatura Pro da web em Conta agora a cancela de verdade, em vez de falhar em silêncio.",
+  "wn.c.androidTapResume.title": "Toques na tela de bloqueio esperam você voltar",
+  "wn.c.androidTapResume.body":
+    "No Android, Registrar série e +30 s da notificação do treino enquanto o app dormia são aplicados ao abrir de novo, e não ficam mais presos.",
+  "wn.c.coachNoteBleed.title": "Notas do coach ficam com o atleta certo",
+  "wn.c.coachNoteBleed.body": "Trocar de atletas em Coaching não deixa mais as notas ou formulários do cliente anterior na tela.",
+  "wn.c.deloadBase.title": "Semanas de deload guardam a própria base",
+  "wn.c.deloadBase.body": "Um deload não reescreve mais os pesos com que sua próxima semana de construção começa.",
+  "wn.c.midInjuryHold.title": "O modo lesão deixa holds cronometrados em paz",
+  "wn.c.midInjuryHold.body": "Um hold, prancha ou wall sit no meio do treino não é mais encurtado só porque o modo lesão está ligado.",
+  "wn.c.pregAvoidMore.title": "O modo gravidez evita mais movimentos de risco",
+  "wn.c.pregAvoidMore.body":
+    "A partir da semana 14, mais movimentos deitados de costas, de barriga e tipo crunch ficam fora do plano, com o porquê.",
+  "wn.c.doneReplace.title": "Terminar um treino substitui a tela",
+  "wn.c.doneReplace.body":
+    "Encerrar um treino abre Concluído no lugar do treino, então Voltar não te leva de volta a uma sessão já terminada.",
+  "wn.c.autoPostOnce.title": "A publicação automática em Amigos roda uma vez",
+  "wn.c.autoPostOnce.body":
+    "Com o compartilhar automático ligado, terminar um treino publica em Amigos só uma vez, mesmo se Concluído remontar.",
+  "wn.c.newForYouStay.title": "Novo para você fica até sair de Concluído",
+  "wn.c.newForYouStay.body": "O cartão de desbloqueio em Concluído não some mais no instante em que aparece.",
+  "wn.c.syncOrphan.title": "A sincronização não fica em loop num evento preso",
+  "wn.c.syncOrphan.body": "Uma mudança local que nunca entrou na fila de envio é limpa em vez de bloquear cada sincronização.",
   "wn.c.planStills.title": "Mini imagens no plano de hoje",
   "wn.c.planStills.body":
     "Cada exercício da lista de Hoje e em A seguir durante o treino mostra uma imagem pequena do movimento à esquerda, para ver o que vem a seguir.",
@@ -4192,6 +4358,27 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.webCancel.title": "웹에서 Pro 해지가 제대로 됩니다",
+  "wn.c.webCancel.body": "계정에서 웹 Pro 구독을 끝내면 조용히 실패하지 않고 실제로 해지됩니다.",
+  "wn.c.androidTapResume.title": "잠금 화면 탭은 돌아올 때까지 기다립니다",
+  "wn.c.androidTapResume.body":
+    "Android에서는 앱이 잠든 동안 운동 알림의 세트 기록과 +30초가 다시 열 때 적용되며, 더 이상 막히지 않습니다.",
+  "wn.c.coachNoteBleed.title": "코치 메모가 올바른 선수에 남습니다",
+  "wn.c.coachNoteBleed.body": "코칭에서 선수를 바꿔도 이전 클라이언트의 메모나 양식이 화면에 남지 않습니다.",
+  "wn.c.deloadBase.title": "딜로드 주가 자체 기준을 유지합니다",
+  "wn.c.deloadBase.body": "딜로드가 다음 빌드 주의 시작 무게를 더 이상 덮어쓰지 않습니다.",
+  "wn.c.midInjuryHold.title": "부상 모드는 시간제 홀드를 짧게 자르지 않습니다",
+  "wn.c.midInjuryHold.body": "부상 모드가 켜져 있다는 이유만으로 운동 중 홀드, 플랭크, 월싯이 짧게 잘리지 않습니다.",
+  "wn.c.pregAvoidMore.title": "임신 모드가 위험한 동작을 더 피합니다",
+  "wn.c.pregAvoidMore.body": "14주부터 더 많은 누운 자세·엎드린 자세·크런치형 동작이 계획에서 빠지며 이유도 보여 줍니다.",
+  "wn.c.doneReplace.title": "운동을 끝내면 화면이 바뀝니다",
+  "wn.c.doneReplace.body": "운동을 끝내면 완료가 운동 자리를 대신해 열리므로, 뒤로가기가 끝난 세션으로 돌아가지 않습니다.",
+  "wn.c.autoPostOnce.title": "친구 자동 게시는 한 번만",
+  "wn.c.autoPostOnce.body": "자동 공유가 켜져 있으면 운동을 끝낼 때 친구 게시는 완료 화면이 다시 떠도 한 번만입니다.",
+  "wn.c.newForYouStay.title": "새 기능은 완료를 나갈 때까지 남습니다",
+  "wn.c.newForYouStay.body": "완료 화면의 잠금 해제 카드가 나타나는 순간 사라지지 않습니다.",
+  "wn.c.syncOrphan.title": "동기화가 막힌 이벤트로 루프하지 않습니다",
+  "wn.c.syncOrphan.body": "전송함에 들어가지 못한 로컬 변경은 매번 동기화를 막는 대신 정리됩니다.",
   "wn.c.planStills.title": "오늘 계획에 미니 이미지",
   "wn.c.planStills.body": "오늘 목록과 운동 중 «다음 순서»의 각 동작 왼쪽에 작은 그림이 보여서, 다음에 무엇이 오는지 알 수 있어요.",
   "wn.c.setDurable.title": "기록한 세트가 그대로 남습니다",
@@ -4749,6 +4936,30 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.webCancel.title": "Anulowanie Pro w sieci działa",
+  "wn.c.webCancel.body": "Zakończenie subskrypcji Pro z sieci w Koncie naprawdę ją anuluje, zamiast cicho się nie udać.",
+  "wn.c.androidTapResume.title": "Dotknięcia ekranu blokady czekają, aż wrócisz",
+  "wn.c.androidTapResume.body":
+    "Na Androidzie Zapisz serię i +30 s z powiadomienia treningu, gdy aplikacja spała, są stosowane po ponownym otwarciu i już się nie blokują.",
+  "wn.c.coachNoteBleed.title": "Notatki trenera zostają przy właściwym zawodniku",
+  "wn.c.coachNoteBleed.body": "Zmiana zawodników w Coachingu nie zostawia już na ekranie notatek ani formularzy poprzedniego klienta.",
+  "wn.c.deloadBase.title": "Tygodnie deloadu trzymają własną bazę",
+  "wn.c.deloadBase.body": "Deload nie przepisuje już ciężarów, od których zaczyna się następny tydzień budowy.",
+  "wn.c.midInjuryHold.title": "Tryb kontuzji nie skraca timed holdów",
+  "wn.c.midInjuryHold.body":
+    "Hold, plank ani wall sit w trakcie treningu nie są już skracane tylko dlatego, że włączony jest tryb kontuzji.",
+  "wn.c.pregAvoidMore.title": "Tryb ciąży unika więcej ryzykownych ruchów",
+  "wn.c.pregAvoidMore.body": "Od 14. tygodnia więcej ruchów na plecach, na brzuchu i typu crunch zostaje poza planem — z powodem.",
+  "wn.c.doneReplace.title": "Zakończenie treningu zastępuje ekran",
+  "wn.c.doneReplace.body": "Zakończenie treningu otwiera Gotowe zamiast treningu, więc Wstecz nie wraca do skończonej sesji.",
+  "wn.c.autoPostOnce.title": "Auto-post do Znajomych działa raz",
+  "wn.c.autoPostOnce.body":
+    "Przy włączonym auto-udostępnianiu zakończenie treningu publikuje do Znajomych tylko raz, nawet jeśli Gotowe się odświeży.",
+  "wn.c.newForYouStay.title": "Nowe dla Ciebie zostaje, aż wyjdziesz z Gotowe",
+  "wn.c.newForYouStay.body": "Karta odblokowania na Gotowe nie znika już w chwili, gdy się pojawia.",
+  "wn.c.syncOrphan.title": "Synchronizacja nie kręci się na zablokowanym zdarzeniu",
+  "wn.c.syncOrphan.body":
+    "Lokalna zmiana, która nigdy nie weszła do kolejki wysyłki, jest czyszczona zamiast blokować każdą synchronizację.",
   "wn.c.planStills.title": "Mini obrazki w dzisiejszym planie",
   "wn.c.planStills.body":
     "Każde ćwiczenie na liście Dziś i w Dalej podczas treningu ma z lewej mały obrazek ruchu, żeby było widać, co dalej.",
@@ -5344,6 +5555,28 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.webCancel.title": "Web’de Pro iptali çalışıyor",
+  "wn.c.webCancel.body": "Hesap’tan web Pro aboneliğini bitirmek artık sessizce başarısız olmak yerine gerçekten iptal ediyor.",
+  "wn.c.androidTapResume.title": "Kilit ekranı dokunuşları dönmeni bekliyor",
+  "wn.c.androidTapResume.body":
+    "Android’de uygulama uyurken antrenman bildiriminden Set kaydet ve +30 sn, yeniden açınca uygulanır ve takılı kalmaz.",
+  "wn.c.coachNoteBleed.title": "Koç notları doğru sporcuda kalır",
+  "wn.c.coachNoteBleed.body": "Koçluk’ta sporcu değiştirmek önceki danışanın notlarını veya formlarını ekranda bırakmaz.",
+  "wn.c.deloadBase.title": "Deload haftaları kendi tabanını korur",
+  "wn.c.deloadBase.body": "Bir deload, sonraki yapı haftasının başladığı ağırlıkları artık yeniden yazmaz.",
+  "wn.c.midInjuryHold.title": "Sakatlık modu zamanlı tutuşlara dokunmaz",
+  "wn.c.midInjuryHold.body": "Antrenman ortasında tutuş, plank veya wall sit, sadece sakatlık modu açık diye kısaltılmaz.",
+  "wn.c.pregAvoidMore.title": "Hamilelik modu daha fazla riskli hareketi çıkarır",
+  "wn.c.pregAvoidMore.body": "14. haftadan itibaren daha fazla sırtüstü, yüzüstü ve crunch tarzı hareket plandan çıkar; nedeni de yazılır.",
+  "wn.c.doneReplace.title": "Antrenmanı bitirmek ekranı değiştirir",
+  "wn.c.doneReplace.body": "Antrenmanı bitirmek Bitti’yi antrenmanın yerine açar, böylece Geri bitmiş bir seansa dönmez.",
+  "wn.c.autoPostOnce.title": "Arkadaşlara otomatik gönderim bir kez olur",
+  "wn.c.autoPostOnce.body":
+    "Otomatik paylaşım açıkken antrenmanı bitirmek Arkadaşlar’a yalnızca bir kez gönderir; Bitti yeniden yüklense bile.",
+  "wn.c.newForYouStay.title": "Senin için yeni, Bitti’den çıkana kadar kalır",
+  "wn.c.newForYouStay.body": "Bitti’deki kilit açma kartı göründüğü anda kaybolmaz.",
+  "wn.c.syncOrphan.title": "Eşitleme takılı bir olayda döngüye girmez",
+  "wn.c.syncOrphan.body": "Gönderim kutusuna hiç girmeyen yerel bir değişiklik, her eşitlemeyi engellemek yerine temizlenir.",
   "wn.c.planStills.title": "Bugünün planında mini görseller",
   "wn.c.planStills.body":
     "Bugün listesinde ve antrenman sırasında Sıradaki’de her hareketin solunda küçük bir görsel var; sırada ne olduğunu görürsün.",

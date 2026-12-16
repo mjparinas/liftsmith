@@ -106,9 +106,17 @@ describe("the exercise lists", () => {
   it("list every exercise whose setup says it's done lying on the back or face down", () => {
     for (const row of ENGLISH_ROWS) {
       const s = row.setup.toLowerCase();
-      if (/lie on your back|lie flat|on your back,/.test(s) && !/side/.test(s))
-        expect(ON_BACK.has(row.id), `${row.id} lies on the back`).toBe(true);
+      // Flat / decline benches and the floor (setup wording varies: "Lie on a bench", "A decline bench", …).
+      const onBack =
+        (/lie on (your |the )?back|lie flat|on your back[,.]|lie on a (flat |decline )?bench|lie on the floor/.test(s) ||
+          /^(a )?decline bench\b/.test(s) ||
+          /\bbench at a slight decline\b/.test(s)) &&
+        !/\bside\b/.test(s);
+      if (onBack) expect(ON_BACK.has(row.id), `${row.id} lies on the back`).toBe(true);
       if (/lie (chest |face )down|lie face down|face down on/.test(s)) expect(ON_BELLY.has(row.id), `${row.id} lies face down`).toBe(true);
+      // Hanging / dip-bar knee and leg raises bulge the belly the same way crunches do.
+      if (/(hanging|parallel-bar|dip-bar).*knee-raise|knee-raise|hanging-leg-raise|dip-bar-leg-raise/.test(row.id))
+        expect(CRUNCHES.has(row.id), `${row.id} is a raise/crunch`).toBe(true);
     }
   });
 
@@ -197,5 +205,18 @@ describe("the plan", () => {
   it("changes nothing with the mode off", () => {
     const a = generate({ gym, profile: makeProfile({ activeGymId: "g" }), events: history, minutes: 60, now: NOW });
     expect(a.items.every((i) => i.mode === undefined)).toBe(true);
+  });
+
+  it("lists common back-lying and crunch moves that used to slip through", () => {
+    for (const id of ["db-fly", "db-decline-press", "db-floor-fly", "cable-dead-bug", "hanging-knee-raise", "standing-oblique-crunch"]) {
+      expect(EXERCISE_BY_ID.has(id), id).toBe(true);
+    }
+    expect(ON_BACK.has("db-fly")).toBe(true);
+    expect(ON_BACK.has("db-decline-press")).toBe(true);
+    expect(ON_BACK.has("cable-dead-bug")).toBe(true);
+    expect(CRUNCHES.has("hanging-knee-raise")).toBe(true);
+    expect(CRUNCHES.has("standing-oblique-crunch")).toBe(true);
+    expect(modeAvoids({ id: "db-fly" }, bodyMode(pregnantAt(20), NOW))).toBe("back");
+    expect(modeAvoids({ id: "hanging-knee-raise" }, bodyMode(pregnantAt(20), NOW))).toBe("crunch");
   });
 });

@@ -1,5 +1,6 @@
+import { inDeload } from "./block";
 import { EXERCISE_BY_ID } from "./exercises";
-import type { AppEvent, Exercise, SetEvent } from "./types";
+import type { AppEvent, Exercise, Profile, SetEvent } from "./types";
 
 // Starting lighter after a break (competitor audit, Melvin 2026-11-09; StrongLifts does this and
 // lifters praise it). When the muscles an exercise trains haven't been worked for BREAK_DAYS or more,
@@ -35,9 +36,15 @@ function sharesMuscle(a: Exercise, b: Exercise | undefined): boolean {
 /**
  * The break this exercise is coming back from, or null when there is none (or it's over). A break is
  * a gap of BREAK_DAYS+ between sets for any exercise sharing a primary muscle, ending in the last
- * three weeks. Only sessions of this exercise from before the break set the weight to come back to.
+ * three weeks. Only sessions of this exercise from before the break set the weight to come back to, and with the
+ * profile, not ones in a deload week (lighter on purpose) unless those are all there is.
  */
-export function layoff(ex: Exercise, events: readonly AppEvent[], now: number): Layoff | null {
+export function layoff(
+  ex: Exercise,
+  events: readonly AppEvent[],
+  now: number,
+  profile?: Pick<Profile, "blockStart" | "blockWeeks" | "experience">,
+): Layoff | null {
   if (ex.load === "bodyweight") return null;
   const muscle: number[] = [];
   const own: SetEvent[] = [];
@@ -63,7 +70,9 @@ export function layoff(ex: Exercise, events: readonly AppEvent[], now: number): 
     if (!away || now - back > 21 * DAY) return null;
   }
   const breakStart = back - away;
-  const before = own.filter((s) => s.at <= breakStart && !s.injuryPct);
+  const healthy = own.filter((s) => s.at <= breakStart && !s.injuryPct);
+  const built = profile ? healthy.filter((s) => !inDeload(profile, s.at)) : healthy;
+  const before = built.length ? built : healthy;
   if (!before.length) return null;
   const lastBefore = Math.max(...before.map((s) => s.at));
   const prev = before.filter((s) => s.sessionId === before.find((x) => x.at === lastBefore)!.sessionId);

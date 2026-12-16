@@ -144,6 +144,11 @@ describe("plateau detective", () => {
     };
     const plan = { ...generate({ gym, profile: p, events, minutes: 45, now: NOW }), items: [item] };
     expect(applyFixes(plan, [fix], events, p, gym, NOW + DAY).items[0].sets).toBe(4);
+    // An item kept lighter for an injury keeps its sets and load: volume and reset don't stack on top.
+    const injuredItem = { ...item, injuryPct: 70, target: { ...item.target, weight: 55 } };
+    const injuredPlan = { ...plan, items: [injuredItem] };
+    expect(applyFixes(injuredPlan, [fix], events, p, gym, NOW + DAY).items[0].sets).toBe(3);
+    expect(applyFixes(injuredPlan, [startFix(stall, "reset", gym, NOW)], events, p, gym, NOW + DAY).items[0].target.weight).toBe(55);
     const reset = applyFixes(plan, [startFix(stall, "reset", gym, NOW)], events, p, gym, NOW + DAY).items[0];
     expect(reset.target.weight).toBeLessThan(77.5);
     // Fixes end on their own.

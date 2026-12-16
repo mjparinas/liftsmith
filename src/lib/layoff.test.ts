@@ -75,6 +75,16 @@ describe("break detection", () => {
       ),
     ).toBeNull();
   });
+
+  it("takes the pre-break weight from before a deload week, not the lighter deload sets", () => {
+    // Last real session 100 kg, then a deload session at 90 before a long break.
+    const build = Math.min(6, Math.max(3, profile.blockWeeks));
+    const deloadAt = NOW - 40 * D;
+    const p = { ...profile, blockStart: deloadAt - build * 7 * D };
+    expect(blockWeek(p, deloadAt).deload).toBe(true);
+    const ev = [...session(NOW - 50 * D, 100), ...session(deloadAt, 90)];
+    expect(layoff(bench, ev, NOW, p)?.before).toBe(100);
+  });
 });
 
 describe("building back", () => {

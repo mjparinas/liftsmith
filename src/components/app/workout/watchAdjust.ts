@@ -6,7 +6,7 @@ import type { SessionPayload, WatchAdj, WatchAsk } from "@/lib/sessionNotify";
 import { perSide } from "@/lib/sides";
 import { useApp } from "@/lib/store";
 import type { Active } from "@/lib/store/workout";
-import { holdForLog, startFromWatch } from "@/lib/timerRun";
+import { absorbLogTap, holdForLog, startFromWatch } from "@/lib/timerRun";
 import type { AppEvent, Gym, Rating, Unit } from "@/lib/types";
 
 import { loadText } from "../format";
@@ -129,7 +129,8 @@ export function runWatchTap(action: string, at: number | undefined, data: Sessio
   if (!a) return action === "adjust";
   const v = watchValues(data, setKey(a, s.events));
   if (v) s.adjust(v.kg ?? a.weight, v.reps);
-  if (action === "log") {
+  // The countdown already logged this set by itself when the app woke (timerRun.ts absorbLogTap).
+  if (action === "log" && !absorbLogTap(at)) {
     holdForLog(useApp.getState(), at);
     useApp.getState().logSet(at);
   }

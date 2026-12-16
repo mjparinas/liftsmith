@@ -244,11 +244,26 @@ describe("accounts", () => {
       records: [],
       first: true,
     });
+    const { forgetReminderSubs, resetRemindersDb } = await import("./remindersDb");
+    resetRemindersDb();
+    // Creates the reminder tables (they're not in the main schema).
+    await forgetReminderSubs("__init__");
+    await run(
+      `INSERT INTO reminder_subs (id, account_id, email, token_hash, confirm_hash, status, kinds, plan, consent_at, created_at, updated_at, confirmed_at, confirm_sends)
+       VALUES ('rem-1', ?, 'x@y.co', 't', NULL, 'confirmed', '{}', '{}', ?, ?, ?, ?, '[]')`,
+      [s!.accountId, NOW, NOW, NOW, NOW],
+    );
+    await run(
+      "INSERT INTO reminder_sends (sub_id, key, kind, send_at, resend_id, status) VALUES ('rem-1', 'k1', 'workout', ?, NULL, 'scheduled')",
+      [NOW + 3600_000],
+    );
     let revoked = 0;
     await deleteAccount(s!.accountId, async () => revoked++);
     expect(await accountInfo(s!.accountId)).toBeNull();
     expect(await sessionOf(req(token), NOW)).toBeNull();
     expect((await query("SELECT * FROM sync_events")).length).toBe(0);
+    expect(await query("SELECT * FROM reminder_subs")).toEqual([]);
+    expect(await query("SELECT * FROM reminder_sends")).toEqual([]);
     expect(revoked).toBe(0);
   });
 

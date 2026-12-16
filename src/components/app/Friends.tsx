@@ -3,7 +3,17 @@
 // Friends and the workout feed (Melvin, 2026-11-11; docs/decisions/friends.md). One screen (#/friends) with the
 // feed, activity and people, a person's page (#/person/<handle>), a post's comments in a sheet, and the post
 // button on Done. Opened from the people button on Today's header (Melvin chose it over a sixth tab).
-import { useCallback, useEffect, useLayoutEffect, useMemo, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type FormEvent,
+  type ReactNode,
+} from "react";
 
 import { SECTION_LABEL } from "@/components/titles";
 import { achName, TIER_LABEL } from "@/lib/achievements";
@@ -13,6 +23,7 @@ import { challengeNudge, daysLeft, isOver, standings, winners } from "@/lib/chal
 import { challengeDays, challengeResult, markResultSeen, rematchHandles, unseenResult } from "@/lib/challengeResult";
 import { crewWhen } from "@/lib/crew";
 import type { SessionSummary } from "@/lib/derive";
+import { doneAutoPosted, markDoneAutoPosted } from "@/lib/doneOnce";
 import { EXERCISE_BY_ID } from "@/lib/exercises";
 import { flag } from "@/lib/flags";
 import { becameMutual, mutualPerks, replyLine } from "@/lib/friendsDelight";
@@ -1473,7 +1484,13 @@ function PeopleList({ list, reload, onChanged }: { list: ListName; reload: numbe
     };
   }, [list, reload]);
   const { shown, confirm } = useConfirmFade();
+  // One answer per person at a time: a second tap (Accept, then Decline) waits for the first to come back.
+  const pending = useRef(new Set<string>());
+  const [busy, setBusy] = useState<ReadonlySet<string>>(new Set());
   const act = async (p: Person, op: string, extra: Record<string, unknown> = {}) => {
+    if (pending.current.has(p.handle)) return;
+    pending.current.add(p.handle);
+    setBusy(new Set(pending.current));
     haptic("tick");
     try {
       await social(op, { handle: p.handle, ...extra });
@@ -1488,6 +1505,9 @@ function PeopleList({ list, reload, onChanged }: { list: ListName; reload: numbe
     } catch (e) {
       oops();
       setNote(socialError(e));
+    } finally {
+      pending.current.delete(p.handle);
+      setBusy(new Set(pending.current));
     }
   };
   if (rows === null || (!rows.length && (list === "requests" || list === "muted"))) return null;
@@ -1512,10 +1532,20 @@ function PeopleList({ list, reload, onChanged }: { list: ListName; reload: numbe
               {done && <ConfirmTag label={done.label} />}
               {list === "requests" && !done && (
                 <>
-                  <Button kind="primary" className="px-3 py-2 text-sm" onClick={() => void act(p, "answer", { accept: true })}>
+                  <Button
+                    kind="primary"
+                    className="px-3 py-2 text-sm"
+                    disabled={busy.has(p.handle)}
+                    onClick={() => void act(p, "answer", { accept: true })}
+                  >
                     {t("friends.accept")}
                   </Button>
-                  <Button kind="quiet" className="px-3 py-2 text-sm" onClick={() => void act(p, "answer", { accept: false })}>
+                  <Button
+                    kind="quiet"
+                    className="px-3 py-2 text-sm"
+                    disabled={busy.has(p.handle)}
+                    onClick={() => void act(p, "answer", { accept: false })}
+                  >
                     {t("friends.decline")}
                   </Button>
                 </>
@@ -3282,7 +3312,9 @@ export function PostToFriends({ summary }: { summary: SessionSummary }) {
         if (id) {
           setPostId(id);
           setDetails(r.details?.[summary.sessionId] ?? null);
-        } else if (p.autoPost && !me?.suspended) {
+        } else if (p.autoPost && !me?.suspended && !doneAutoPosted(summary.sessionId)) {
+          // Once per session: after Unpost, coming back to Done must not post it again.
+          markDoneAutoPosted(summary.sessionId);
           const err = await post();
           if (err && live) setNote(err);
         }

@@ -9,6 +9,7 @@ import { forgetBilling, proMonth } from "./billing";
 import { defaultProfile } from "./defaults";
 import { derive, setWeekStart, type Stats } from "./derive";
 import { registerCustom } from "./exercises";
+import { isNative } from "./juice";
 import { appendEvents, deleteEvents, eraseAll, load, saveRecord, stageEvents } from "./localdb";
 import { erasePhotos } from "./photos";
 import { stopSession } from "./sessionNotify";
@@ -128,7 +129,9 @@ export const useApp = create<State>((set, get) => {
       else persistActive(active);
       set({ ready: true, events: snap.events, profile, gyms: snap.gyms, stats: derive(snap.events, Date.now()), active });
       settleBodyweight();
-      if (!get().autoEnd()) get().replan();
+      // In the phone apps a stale workout is ended by the app's watcher once the taps kept on the lock screen or a
+      // watch have been logged (workoutWatch.ts TAP_SETTLE_MS); ending it here would drop those sets.
+      if (isNative() || !get().autoEnd()) get().replan();
       void get()
         .importHealthBody()
         .catch(() => 0);
