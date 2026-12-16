@@ -179,4 +179,17 @@ describe("target: loaded lifts", () => {
   it("goes about 10% lighter at the bottom of the range in a deload week", () => {
     expect(after(history(8, [8, 8]), deload)).toMatchObject({ weight: 72.5, reps: 6, note: t("note.deloadLighter") });
   });
+
+  it("does not take a deload week's lighter weight as the next week's base", () => {
+    // Built at 80 kg, then a deload session at 90% (72.5). The week after the deload must pick up from 80,
+    // not treat 72.5 as the last real session (which would start the next block ~65 kg).
+    const built = session("built", 10, "bench-press", 80, 8, [8, 8]);
+    const light = session("deload", 3, "bench-press", 72.5, 6, [6, 6]);
+    const afterDeload = { ...profile, blockStart: NOW - (build + 1) * 7 * DAY };
+    expect(blockWeek(afterDeload, NOW).deload).toBe(false);
+    expect(blockWeek(afterDeload, NOW - 3 * DAY).deload).toBe(true);
+    const next = after([...built, ...light], afterDeload);
+    expect(next.weight).toBeGreaterThanOrEqual(80);
+    expect(next.weight).toBeLessThan(90);
+  });
 });

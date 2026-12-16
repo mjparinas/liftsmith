@@ -9,7 +9,7 @@ import { seesAdminRow } from "./adminAuth";
 import { assistantDeletes, isAssistantToken } from "./assistantAuth";
 import { coachCleanup } from "./coach";
 import { coachAiDeletes } from "./coachAi";
-import { forgetCoachPay } from "./coachPay";
+import { endPair, forgetCoachPay } from "./coachPay";
 import { programCleanup } from "./coachPrograms";
 import { communityCleanup } from "./community";
 import { forgetAll } from "./connect";
@@ -27,6 +27,7 @@ import { posterDeletes } from "./gymPosters";
 import { verifiedEmail, verifyIdToken, type Claims, type Provider } from "./idToken";
 import { programReviewCleanup } from "./programReviews";
 import { codeMail } from "./reminderEmails";
+import { forgetReminderSubs } from "./remindersDb";
 import { isReviewEmail, reviewCodeMatches } from "./review";
 import { libraryCleanup } from "./routineLibrary";
 import { socialDeletes } from "./social";
@@ -304,13 +305,16 @@ export async function deleteAccount(accountId: string, revoke: (refresh: string)
   for (const a of apple) if (a.apple_refresh) await Promise.resolve(revoke(String(a.apple_refresh))).catch(() => null);
   // Connected apps (Strava, Garmin Connect, Oura, Whoop, Withings, Polar, Concept2): revoked at each service and forgotten.
   await forgetAll(accountId).catch(() => null);
-  // A web subscription (Stripe) is cancelled, so a deleted account is never charged again.
-  await forgetStripe(accountId).catch(() => null);
+  // A web subscription (Stripe) is cancelled, so a deleted account is never charged again. Failures throw: swallowing
+  // them would leave Stripe billing after the account and its portal link are gone.
+  await forgetStripe(accountId);
   // Monthly coaching plans this account pays or is paid end now (coachPay.ts).
   await forgetCoachPay(accountId).catch(() => null);
   // Form videos and coach voice messages: the files in Vercel Blob as well as the rows.
   await dropVideosOf(accountId).catch(() => null);
   await dropVoicesOf(accountId).catch(() => null);
+  // Reminder emails (remindersDb.ts): otherwise weekly/monthly and win-back keep going to a deleted account.
+  await forgetReminderSubs(accountId).catch(() => null);
   await batch([
     { sql: "DELETE FROM account_installs WHERE account_id = ?", args: [accountId] },
     { sql: "DELETE FROM sync_events WHERE account_id = ?", args: [accountId] },
@@ -340,7 +344,7 @@ export async function deleteAccount(accountId: string, revoke: (refresh: string)
     ...communityCleanup(accountId),
     // Connected AI assistants (assistantAuth.ts): their links, tokens, and the plan and summaries kept for them.
     ...assistantDeletes(accountId),
-    // Liftsmith coach chat, credits and Pass rows (coachAi.ts).
+    // Liftsmith coach chat, credits and Pass rows (coachAi.ts). Pass Stripe rows are already cancelled and dropped in forgetStripe.
     ...coachAiDeletes(accountId),
     { sql: "DELETE FROM accounts WHERE id = ?", args: [accountId] },
   ]);
@@ -351,9 +355,11 @@ export async function deleteAccount(accountId: string, revoke: (refresh: string)
  * information)"; docs/decisions/moderation.md). Clears what the lifter made: synced workouts, body data and settings,
  * shared links, Friends, coaching links and chats, shared gym setups, and connected apps (revoked at each service).
  * Keeps the account, its sign-in methods, staff notes, and everything that pays or proves Pro: store purchases on its
- * installs, a web subscription, coach payments, earned Pro, school team membership and gym ownership. Every device
- * is signed out, which wipes it (the app's signed-out path, signOutDevice.ts), so the old data can't sync back; the
- * lifter signs in again to an empty account. A suspended or banned Friends profile stays, so a reset can't undo it.
+ * installs, a web subscription, the coach's Stripe Connect account, earned Pro, school team membership and gym
+ * ownership. Monthly Connect plans for coaching pairs end with the links (so nobody keeps paying after the link is
+ * gone); past payment rows for those pairs go with them. Every device is signed out, which wipes it (the app's
+ * signed-out path, signOutDevice.ts), so the old data can't sync back; the lifter signs in again to an empty account.
+ * A suspended or banned Friends profile stays, so a reset can't undo it.
  */
 export async function resetAccount(accountId: string): Promise<void> {
   await forgetAll(accountId).catch(() => null);
@@ -361,6 +367,12 @@ export async function resetAccount(accountId: string): Promise<void> {
   const keepProfile = Number(p?.suspended ?? 0) !== 0;
   await dropVideosOf(accountId).catch(() => null);
   await dropVoicesOf(accountId).catch(() => null);
+  // End monthly Connect plans before coach_links go: otherwise clients keep paying with no coach link left.
+  const pairs = await query<{ coach_id: string; client_id: string }>(
+    "SELECT coach_id, client_id FROM coach_links WHERE coach_id = ? OR client_id = ?",
+    [accountId, accountId],
+  );
+  for (const pair of pairs) await endPair(String(pair.coach_id), String(pair.client_id)).catch(() => null);
   await batch([
     { sql: "DELETE FROM sync_events WHERE account_id = ?", args: [accountId] },
     { sql: "DELETE FROM sync_usage WHERE account_id = ?", args: [accountId] },

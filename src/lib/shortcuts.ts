@@ -2,7 +2,7 @@
 
 import { requestCoachOpen } from "./coachAi";
 import { useApp } from "./store";
-import { holdForLog } from "./timerRun";
+import { absorbLogTap, holdForLog } from "./timerRun";
 
 // Voice and system shortcuts (Melvin, 2026-11-09). Every entry point lands here with one of three
 // actions, so they all behave the same:
@@ -43,6 +43,8 @@ export function runShortcut(action: ShortcutAction, at?: number): "workout" | "t
   }
   if (!s.active) return "today";
   if (action === "log") {
+    // The countdown already logged this set by itself when the app woke (timerRun.ts absorbLogTap).
+    if (absorbLogTap(at)) return "workout";
     // A hold timed on the phone: Log set from the lock screen saves the seconds held, as on the workout screen.
     holdForLog(s, at);
     useApp.getState().logSet(at);

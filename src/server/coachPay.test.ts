@@ -13,6 +13,7 @@ import {
   payConfig,
   paymentsOf,
   refreshAccount,
+  refreshCoachFees,
   setPrice,
   stopMonthly,
   storeConnectEvent,
@@ -20,7 +21,7 @@ import {
   type ConnectEvent,
   type PayConfig,
 } from "./coachPay";
-import { query, resetDb } from "./db";
+import { query, resetDb, run } from "./db";
 import { setFlag } from "./flags";
 import { saveToken, setPushSender, type PushMessage } from "./push";
 import { storeStripeEvent, type StripeEvent } from "./stripe";
@@ -263,5 +264,86 @@ describe("the Connect webhook", () => {
     await forgetCoachPay("coach", CFG, fake);
     expect(calls.some((c) => c.method === "DELETE")).toBe(true);
     expect(await query("SELECT * FROM coach_stripe")).toEqual([]);
+  });
+
+  it("refuses a second checkout while a monthly plan is live or ending", async () => {
+    await ready();
+    await setPrice("coach", "client", 200, "month", NOW);
+    await storeConnectEvent(
+      event("checkout.session.completed", {
+        id: "cs_live",
+        mode: "subscription",
+        subscription: "sub_live",
+        metadata: { coach: "coach", client: "client" },
+      }),
+      NOW,
+      CFG,
+      fake,
+    );
+    expect(await checkoutFor(CFG, "client", "coach", fake)).toEqual({ error: "subscribed" });
+    await stopMonthly(CFG, "client", "coach", fake);
+    expect((await paymentsOf("coach", "client")).sub?.ending).toBe(true);
+    expect(await checkoutFor(CFG, "client", "coach", fake)).toEqual({ error: "subscribed" });
+  });
+
+  it("a later checkout cancels the older live subscription for the same pair", async () => {
+    await ready();
+    const m = { coach: "coach", client: "client" };
+    await storeConnectEvent(
+      event("checkout.session.completed", { id: "cs_a", mode: "subscription", subscription: "sub_old", metadata: m }),
+      NOW,
+      CFG,
+      fake,
+    );
+    await storeConnectEvent(
+      event("checkout.session.completed", { id: "cs_b", mode: "subscription", subscription: "sub_new", metadata: m }),
+      NOW + 1,
+      CFG,
+      fake,
+    );
+    expect(calls.some((c) => c.method === "DELETE" && c.url.includes("/subscriptions/sub_old"))).toBe(true);
+    expect((await paymentsOf("coach", "client")).sub).toMatchObject({ status: "active" });
+    expect((await query("SELECT sub_id FROM coach_subs"))[0]).toEqual({ sub_id: "sub_new" });
+  });
+
+  it("refreshCoachFees updates the application fee on live monthly plans", async () => {
+    await ready();
+    await setFlag("coachPlans", true, 100, "test", NOW);
+    await setFlag("coachPayFee", 2, 100, "test", NOW);
+    // Plain Pro (web) so feeFor is 2%, not a Coach plan's 0.
+    const pro: StripeEvent = {
+      id: "evt_pro_fee",
+      type: "customer.subscription.created",
+      created: Math.floor(NOW / 1000),
+      livemode: true,
+      data: {
+        object: {
+          id: "sub_pro",
+          customer: "cus_pro",
+          status: "active",
+          metadata: { account_id: "coach" },
+          items: { data: [{ current_period_end: Math.floor((NOW + 30 * 86_400_000) / 1000), price: { id: "price_a" } }] },
+        },
+      },
+    };
+    await storeStripeEvent(pro, { prices: { monthly: "price_m", annual: "price_a" }, live: true }, NOW);
+    await storeConnectEvent(
+      event("checkout.session.completed", {
+        id: "cs_fee",
+        mode: "subscription",
+        subscription: "sub_fee",
+        metadata: { coach: "coach", client: "client" },
+      }),
+      NOW,
+      CFG,
+      fake,
+    );
+    calls.length = 0;
+    expect(await refreshCoachFees("coach", CFG, fake, NOW)).toBe(1);
+    expect(
+      calls.some((c) => c.method === "POST" && c.url.includes("/subscriptions/sub_fee") && c.body.includes("application_fee_percent=2")),
+    ).toBe(true);
+    await run("UPDATE coach_subs SET status = 'canceled' WHERE sub_id = ?", ["sub_fee"]);
+    expect(await refreshCoachFees("coach", CFG, fake, NOW)).toBe(0);
   });
 });

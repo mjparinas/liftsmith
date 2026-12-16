@@ -6,7 +6,16 @@ import { t } from "@/lib/i18n";
 import { haptic, sound } from "@/lib/juice";
 import type { TimerSegment } from "@/lib/sessionNotify";
 import { cueKey, sideSpan, SWITCH_SEC, timerAt, timerHeld, timerPhases, type TimerSpec, type TimerState } from "@/lib/setTimer";
-import { cancelTimer, putTimer, startLabel, subscribeTimer, timerSnapshot, type Held, type TimerRun } from "@/lib/timerRun";
+import {
+  cancelTimer,
+  noteTimerLogged,
+  putTimer,
+  startLabel,
+  subscribeTimer,
+  timerSnapshot,
+  type Held,
+  type TimerRun,
+} from "@/lib/timerRun";
 import { restCue, say } from "@/lib/voice";
 
 import { clock } from "../format";
@@ -47,6 +56,8 @@ function useCues(run: TimerRun, state: TimerState, now: number, onDone: (at: num
     if (state.phase === "done") {
       const held = timerHeld(run.spec, state);
       putTimer(null);
+      // A Log set tapped on the lock screen or a watch for this same set, replayed after, isn't logged again.
+      noteTimerLogged(run);
       onDone(run.startAt + state.at, held);
       return;
     }

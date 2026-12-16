@@ -14,7 +14,7 @@ import { fromCm, lengthUnit, measuresOf } from "./measure";
 import { foodDays, loggedWeek, proteinShort, weekIntake } from "./nutrition";
 import { coolHrHigh, rehabPainTrends } from "./partMetrics";
 import { activeFixes, findPlateaus, FIX_TEXT, fixResult, type FixKind, type Plateau } from "./plateau";
-import { gradedSet, sessionsOf, TIMED } from "./progression";
+import { gradedSet, planSessions, TIMED } from "./progression";
 import { rehabSelfNote } from "./rehabSelf";
 import { MUSCLE_LABEL, type AppEvent, type BodyweightEvent, type Muscle, type Profile, type SetEvent } from "./types";
 import { fmtNum, fromKg } from "./units";
@@ -87,9 +87,13 @@ const weeksText = (n: number) => t("ins.weeks", { count: n });
 /** Exercise names inside a sentence. */
 const lowerName = (id: string) => inSentence(name(id), true);
 
-/** Best estimated one-rep max per session for a loaded lift, oldest first. */
-function e1Series(events: readonly AppEvent[], exerciseId: string): { at: number; e1: number }[] {
-  return sessionsOf(events, exerciseId)
+/** Best estimated one-rep max per session for a loaded lift, oldest first (injury-light and deload weeks skipped). */
+function e1Series(
+  events: readonly AppEvent[],
+  exerciseId: string,
+  profile: Pick<Profile, "blockStart" | "blockWeeks" | "experience">,
+): { at: number; e1: number }[] {
+  return planSessions(events, exerciseId, profile)
     .map((sets) => ({
       at: sets[0].at,
       e1: Math.max(0, ...sets.filter((s) => !s.challenge && s.weight > 0).map((s) => estimate(s.weight, s.reps))),
@@ -106,13 +110,17 @@ export interface Stall {
 }
 
 /** Lifts trained 3+ times in the last few weeks with no new best estimated one-rep max in that time. */
-export function stalls(events: readonly AppEvent[], now: number): Stall[] {
+export function stalls(
+  events: readonly AppEvent[],
+  now: number,
+  profile: Pick<Profile, "blockStart" | "blockWeeks" | "experience"> = { blockStart: 0, blockWeeks: 4, experience: "intermediate" },
+): Stall[] {
   const ids = new Set(events.filter((e): e is SetEvent => e.type === "set").map((e) => e.exerciseId));
   const out: Stall[] = [];
   for (const id of ids) {
     const ex = EXERCISE_BY_ID.get(id);
     if (!ex || ex.load === "bodyweight" || TIMED.has(id)) continue;
-    const s = e1Series(events, id);
+    const s = e1Series(events, id, profile);
     if (s.length < 4) continue;
     const last = s.at(-1)!;
     if (now - last.at > 2 * WEEK) continue; // not training it any more
@@ -127,13 +135,17 @@ export function stalls(events: readonly AppEvent[], now: number): Stall[] {
 }
 
 /** The lift that has gone up the most in the last six weeks (5% or more). */
-function bestGain(events: readonly AppEvent[], now: number): Gain | null {
+function bestGain(
+  events: readonly AppEvent[],
+  now: number,
+  profile: Pick<Profile, "blockStart" | "blockWeeks" | "experience">,
+): Gain | null {
   const ids = new Set(events.filter((e): e is SetEvent => e.type === "set" && now - e.at < 6 * WEEK).map((e) => e.exerciseId));
   let top: Gain | null = null;
   for (const id of ids) {
     const ex = EXERCISE_BY_ID.get(id);
     if (!ex || ex.load === "bodyweight" || TIMED.has(id)) continue;
-    const s = e1Series(events, id).filter((x) => now - x.at < 6 * WEEK);
+    const s = e1Series(events, id, profile).filter((x) => now - x.at < 6 * WEEK);
     if (s.length < 3) continue;
     const to = Math.max(...s.slice(-2).map((x) => x.e1));
     const pct = (to / s[0].e1 - 1) * 100;
@@ -207,7 +219,7 @@ export function insights({ events, profile, now, streak, coachTargets, stats }: 
   // plateau detective (plateau.ts, Pro), which finds the likely cause and offers a three-week fix.
   const fixes = profile.plateauFixes ?? [];
   const fixing = new Set(activeFixes(fixes, now).map((f) => f.exerciseId));
-  const stalled = stalls(events, now).filter((s) => !fixing.has(s.exerciseId));
+  const stalled = stalls(events, now, profile).filter((s) => !fixing.has(s.exerciseId));
   const fatigue = out.find((x) => x.id.startsWith("missed-"));
   if (stalled.length >= 2 && fatigue) {
     // Same cause, same fix: one note, not two deload buttons.
@@ -533,7 +545,7 @@ export function insights({ events, profile, now, streak, coachTargets, stats }: 
   }
 
   // 7. Something going well, so the lifter knows what's working.
-  const gain = bestGain(events, now);
+  const gain = bestGain(events, now, profile);
   if (gain && !stalled.some((s) => s.exerciseId === gain.exerciseId)) {
     out.push({
       id: `gain-${gain.exerciseId}-${Math.round(gain.pct)}`,

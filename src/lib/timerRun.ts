@@ -35,8 +35,16 @@ export const subscribeTimer = (l: () => void) => {
 };
 export const timerSnapshot = () => saved;
 
+/**
+ * A countdown that ran out and logged its own set while the app was away (workout/SetTimer.tsx): from when it started
+ * to when the app logged it. A Log set tapped on the lock screen or a watch in that span was for that same set, so the
+ * first one replayed is taken as already done rather than logging the next set too (`absorbLogTap`).
+ */
+let autoLogged: { from: number; until: number } | null = null;
+
 /** Starts the timer for this set, now or at `at` (a watch's tap, replayed when the app wakes). */
 export function startTimer(key: string, spec: TimerSpec, at = Date.now(), from: "phone" | "watch" = "phone") {
+  autoLogged = null;
   putTimer({ key, startAt: at, spec });
   if (from === "phone") haptic("tick");
   track("feature", {
@@ -114,9 +122,26 @@ export function takeForLog(a: Active | null, events: readonly AppEvent[], at = D
   return offer ? takeTimer(offer.key, at) : null;
 }
 
+/** A countdown logged its own set when it ran out (`run` is the timer it was), seen by the app at `now`. */
+export function noteTimerLogged(run: TimerRun, now = Date.now()) {
+  autoLogged = { from: run.startAt, until: now };
+}
+
+/**
+ * Whether a replayed Log set (from the lock screen or a watch, tapped at `at`) was for the set a countdown already logged
+ * by itself: tapped while that timer ran or after it ran out, before the app saw it. True once, then the next tap logs.
+ */
+export function absorbLogTap(at: number | undefined): boolean {
+  const x = autoLogged;
+  if (at === undefined || !x || at < x.from || at > x.until) return false;
+  autoLogged = null;
+  return true;
+}
+
 /** Tests only. */
 export function resetTimerRun() {
   saved = null;
+  autoLogged = null;
 }
 
 /** The part of the store Log set needs here. */

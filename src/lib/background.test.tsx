@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { AUTO_END_MS, type Active } from "./store/workout";
 import { nextTickDelay, useNow } from "./useNow";
-import { watchWorkout } from "./workoutWatch";
+import { TAP_SETTLE_MS, watchWorkout } from "./workoutWatch";
 
 const stopSession = vi.hoisted(() => vi.fn(async () => {}));
 vi.mock("./sessionNotify", () => ({ stopSession }));
@@ -153,6 +153,17 @@ describe("watchWorkout", () => {
     act(() => setVisibility("hidden"));
     expect(onAutoEnd).not.toHaveBeenCalled();
     act(() => setVisibility("visible"));
+    expect(onAutoEnd).toHaveBeenCalledOnce();
+  });
+
+  it("holds autoEnd briefly so kept lock-screen taps can land first", () => {
+    const { store, autoEnd } = fakeStore(workout(Date.now() - AUTO_END_MS - 1));
+    const onAutoEnd = vi.fn();
+    watchWorkout(store, onAutoEnd, TAP_SETTLE_MS);
+    expect(autoEnd).not.toHaveBeenCalled();
+    act(() => void vi.advanceTimersByTime(TAP_SETTLE_MS - 100));
+    expect(autoEnd).not.toHaveBeenCalled();
+    act(() => void vi.advanceTimersByTime(200));
     expect(onAutoEnd).toHaveBeenCalledOnce();
   });
 });

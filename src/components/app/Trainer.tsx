@@ -87,13 +87,14 @@ export function Trainer({ arg }: { arg?: string }) {
   const code = arg && !arg.includes(".") && !(COACH_TABS as readonly string[]).includes(arg) ? codeFrom(arg) : "";
   // Signed out with a team's link: the code waits with its "team." mark, so signing in opens the team (coachInvite.ts).
   if (!account) return <SignedOut code={arg?.startsWith(TEAM) ? `${TEAM}${teamCodeFrom(arg.slice(TEAM.length))}` : code} />;
-  if (arg?.startsWith(CLIENT)) return <ClientScreen id={arg.slice(CLIENT.length)} />;
-  if (arg?.startsWith(CHAT)) return <ChatScreen id={arg.slice(CHAT.length)} />;
+  // Keyed by the address, so moving from one person to another starts the screen afresh (nothing from the last one shows).
+  if (arg?.startsWith(CLIENT)) return <ClientScreen key={arg} id={arg.slice(CLIENT.length)} />;
+  if (arg?.startsWith(CHAT)) return <ChatScreen key={arg} id={arg.slice(CHAT.length)} />;
   if (arg?.startsWith(TEAM_CHAT)) return <TeamChat key={arg.slice(TEAM_CHAT.length)} id={arg.slice(TEAM_CHAT.length)} />;
   // A school team's link (#/trainer/team.<code>, SchoolTeams.tsx) fills in the team code instead.
   if (arg?.startsWith(TEAM)) return <CoachHome team={teamCodeFrom(arg.slice(TEAM.length))} />;
-  if (arg?.startsWith(CHECKIN)) return <CheckinScreen id={arg.slice(CHECKIN.length)} />;
-  if (arg?.startsWith(VIDEO)) return <VideoScreen id={arg.slice(VIDEO.length)} />;
+  if (arg?.startsWith(CHECKIN)) return <CheckinScreen key={arg} id={arg.slice(CHECKIN.length)} />;
+  if (arg?.startsWith(VIDEO)) return <VideoScreen key={arg} id={arg.slice(VIDEO.length)} />;
   if (arg === "training-activity") return <TrainingActivityScreen />;
   if (arg === "calendar-access") return <CalendarAccessScreen />;
   if (arg === "forms") return <FormsScreen />;

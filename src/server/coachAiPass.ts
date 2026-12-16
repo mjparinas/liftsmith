@@ -7,6 +7,7 @@
 // Until the prices and store products exist nothing is sold, and the app shows the Pass's prices with "Coming soon".
 import { LATEST_INSTALL } from "./access";
 import { query, run } from "./db";
+import { newerSub } from "./stripe";
 
 type Env = Record<string, string | undefined>;
 
@@ -43,7 +44,7 @@ export function isCoachAiStore(entitlementIds: readonly string[] | null | undefi
 const LIVE = new Set(["trialing", "active", "past_due"]);
 const GRACE_MS = 3 * 24 * 3600_000;
 
-/** Keeps a web Pass's latest state; an older event never overwrites a newer one. */
+/** Keeps a web Pass's latest state; an older event never overwrites a newer one, nor a same-second one move it back (stripe.ts). */
 export async function storeStripePass(
   sub: { id: string; status: string },
   accountId: string,
@@ -53,7 +54,7 @@ export async function storeStripePass(
   await run(
     `INSERT INTO coach_ai_passes (id, account_id, status, period_end, updated_at) VALUES (?, ?, ?, ?, ?)
      ON CONFLICT(id) DO UPDATE SET status = excluded.status, period_end = COALESCE(excluded.period_end, period_end), updated_at = excluded.updated_at
-     WHERE excluded.updated_at >= coach_ai_passes.updated_at`,
+     WHERE ${newerSub("coach_ai_passes")}`,
     [sub.id, accountId, sub.status, periodEnd, at],
   );
 }

@@ -1,5 +1,5 @@
 import { track } from "../analytics";
-import { weekStart } from "../block";
+import { deloadBlockStart } from "../block";
 import { coachProgramPhase, coachProgramToday } from "../coachProgramAssign";
 import { scheduledRoutine } from "../coachSchedule";
 import { makeGym, type GymPreset } from "../defaults";
@@ -12,6 +12,7 @@ import { gymAt, locate, wantsLocation, type Fix } from "../geo";
 import { withoutBroken } from "../gymExtrasApi";
 import type { GymKit } from "../gymShare";
 import { t } from "../i18n";
+import { activeInjuries } from "../injury";
 import { saveRecord } from "../localdb";
 import { withSettings, type Setting } from "../machineSettings";
 import { rehabItems } from "../partExtras";
@@ -334,7 +335,9 @@ export function planSlice(c: Ctx): PlanSlice {
     fixPlateau(p, kind) {
       const now = Date.now();
       const fixes = (get().profile.plateauFixes ?? []).filter((f) => f.exerciseId !== p.exerciseId || f.until < now - 90 * 86400_000);
-      get().setProfile({ plateauFixes: [...fixes, startFix(p, kind, gym() ?? null, now)] });
+      get().setProfile({
+        plateauFixes: [...fixes, startFix(p, kind, gym() ?? null, now, activeInjuries(get().events, now), bodyMode(get().profile, now))],
+      });
       track("feature", { name: "plateau_fix", detail: kind });
       get().replan();
     },
@@ -348,8 +351,7 @@ export function planSlice(c: Ctx): PlanSlice {
     startDeload() {
       const p = get().profile;
       const now = Date.now();
-      const build = Math.min(6, Math.max(3, p.blockWeeks));
-      get().setProfile({ blockStart: weekStart(p, now) - build * 7 * 86_400_000 });
+      get().setProfile({ blockStart: deloadBlockStart(p, now) });
       get().replan();
     },
   };

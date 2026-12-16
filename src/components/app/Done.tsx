@@ -9,7 +9,7 @@ import { track } from "@/lib/analytics";
 import { storePro } from "@/lib/billing";
 import { goalMetNow, newSecrets, ordinaryDoneLine, secretFoundLine } from "@/lib/delightPass";
 import { derive } from "@/lib/derive";
-import { doneCelebrated, doneOpenedCrates, markDoneCelebrated, markDoneCrateOpened } from "@/lib/doneOnce";
+import { doneCelebrated, doneOpenedCrates, doneUnlocks, markDoneCelebrated, markDoneCrateOpened, markDoneUnlocks } from "@/lib/doneOnce";
 import { exercise } from "@/lib/exercises";
 import { COSMETICS, crates, game, RARITY_LABEL, titleOf, type Cosmetic } from "@/lib/game";
 import { gameChromeOn } from "@/lib/gameChrome";
@@ -300,7 +300,15 @@ export function Done() {
   // What this workout unlocked (unlocks.ts), worked out once from the profile as it was before the workout, then
   // the highest count is kept so nothing hides again if a workout is deleted.
   const setProfile = useApp((st) => st.setProfile);
-  const opened = useMemo(() => (s ? justUnlocked(profile, stats.sessions.length) : []), [s?.sessionId]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Kept for the session on this device, because the peak written below would leave nothing new on a remount.
+  const opened = useMemo(() => {
+    if (!s) return [];
+    const kept = doneUnlocks(s.sessionId);
+    if (kept) return kept;
+    const ids = justUnlocked(profile, stats.sessions.length);
+    markDoneUnlocks(s.sessionId, ids);
+    return ids;
+  }, [s?.sessionId]); // eslint-disable-line react-hooks/exhaustive-deps
   const count = stats.sessions.length;
   const chrome = gameChromeOn(profile);
   const quests = chrome && isUnlocked("quests", profile, count);

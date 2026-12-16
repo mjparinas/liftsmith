@@ -1,8 +1,13 @@
 // @vitest-environment jsdom
+import { renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { makeProfile } from "../test/factories";
+import { useAccount } from "./auth";
 import { BADGE_MAX, badgeCount, badgeOn, countText } from "./badgeCount";
-import { badgeSupported, resetIconBadge, setIconBadge } from "./iconBadge";
+import { badgeSupported, resetIconBadge, setIconBadge, useWaiting } from "./iconBadge";
+import { useSocial, type SocialMe } from "./social";
+import { useApp } from "./store";
 
 afterEach(() => {
   resetIconBadge();
@@ -52,5 +57,17 @@ describe("the app icon's number", () => {
     (window as unknown as { Capacitor: unknown }).Capacitor = { isNativePlatform: () => true, Plugins: { AppBadge: { set } } };
     await setIconBadge(120);
     expect(set).toHaveBeenCalledWith({ count: BADGE_MAX });
+  });
+
+  it("leaves Friends out of the count until its tab has appeared", () => {
+    useAccount.setState({ account: { token: "tok", id: "acc", email: null, providers: ["email"], via: "email" } });
+    useSocial.setState({ me: { profile: null, unread: 2, requests: 1 } satisfies SocialMe });
+    // A new lifter with no workouts yet: Friends unlocks at three.
+    useApp.setState({ profile: makeProfile({ reveal: { peak: 0 } }) });
+    expect(renderHook(() => useWaiting()).result.current.friends).toBe(0);
+    useApp.setState({ profile: makeProfile({ reveal: { all: true } }) });
+    expect(renderHook(() => useWaiting()).result.current.friends).toBe(3);
+    useAccount.setState({ account: null });
+    useSocial.setState({ me: null });
   });
 });

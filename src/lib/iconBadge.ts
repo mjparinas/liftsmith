@@ -19,6 +19,7 @@ import { isNative } from "./juice";
 import { socialOn, useSocial } from "./social";
 import { useApp } from "./store";
 import { coachWaiting, useCoachNotes } from "./trainer";
+import { isUnlocked } from "./unlocks";
 
 /** Whether this device can show a number on the app icon at all. */
 export function badgeSupported(): boolean {
@@ -62,8 +63,10 @@ export function useWaiting(): Waiting {
   const me = useSocial((s) => s.me);
   const coach = useCoachNotes(coachWaiting);
   const signedIn = useAccount((s) => !!s.account);
+  // Friends counts only once its tab has appeared (unlocks.ts), so the icon never shows a number the app hides.
+  const friendsShown = useApp((s) => isUnlocked("friends", s.profile, s.stats.sessions.length));
   if (!signedIn) return { friends: 0, coach: 0 };
-  return { friends: socialOn() ? (me?.unread ?? 0) + (me?.requests ?? 0) : 0, coach };
+  return { friends: socialOn() && friendsShown ? (me?.unread ?? 0) + (me?.requests ?? 0) : 0, coach };
 }
 
 /** Keeps the app icon's number equal to what's waiting. Mounted once, at the app's root. */

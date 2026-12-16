@@ -55,6 +55,13 @@ export function resetRemindersDb() {
   ready = null;
 }
 
+/** Drops every reminder subscription for an account (and its send rows). Used when the account is deleted. */
+export async function forgetReminderSubs(accountId: string): Promise<void> {
+  await init();
+  await run("DELETE FROM reminder_sends WHERE sub_id IN (SELECT id FROM reminder_subs WHERE account_id = ?)", [accountId]);
+  await run("DELETE FROM reminder_subs WHERE account_id = ?", [accountId]);
+}
+
 const toSub = (r: Row): Sub => ({
   id: String(r.id),
   accountId: r.account_id == null ? null : String(r.account_id),

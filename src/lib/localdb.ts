@@ -86,19 +86,37 @@ function dropPending(ids: readonly string[]) {
   writePending(readPending().filter((e) => !gone.has(e.id)));
 }
 
-function mergePending(events: AppEvent[]): AppEvent[] {
+/** Event ids still only in the pending buffer (not confirmed in IndexedDB). Sync uses this so outbox orphans stay until durable. */
+export function pendingEventIds(): string[] {
+  return readPending().map((e) => e.id);
+}
+
+/**
+ * Writes pending events that IndexedDB never got (kill between stageEvents and appendEvents), then clears the buffer.
+ * Does not re-queue sync: noteEvents already ran or seedOutbox will, and re-noting would loop tombstones.
+ */
+async function flushPending(db: IDBDatabase | null, have: ReadonlySet<string>): Promise<AppEvent[]> {
   const pending = readPending();
-  if (!pending.length) return events;
-  const have = new Set(events.map((e) => e.id));
-  const extra = pending.filter((e) => !have.has(e.id));
-  if (!extra.length) return events;
-  return [...events, ...extra].sort((a, b) => a.at - b.at);
+  if (!pending.length) return [];
+  const missing = pending.filter((e) => !have.has(e.id));
+  if (missing.length && db) {
+    await tx(db, "events", "readwrite", (s) => {
+      for (const e of missing) s.put(e);
+    });
+  } else if (missing.length && !db) {
+    const ids = new Set(missing.map((e) => e.id));
+    memory.events = [...memory.events.filter((e) => !ids.has(e.id)), ...missing];
+  }
+  dropPending(pending.map((e) => e.id));
+  return missing;
 }
 
 export async function load(): Promise<Snapshot> {
   const db = await open();
   if (!db) {
-    const events = mergePending([...memory.events]);
+    const base = [...memory.events];
+    const extra = await flushPending(null, new Set(base.map((e) => e.id)));
+    const events = [...base, ...extra].sort((a, b) => a.at - b.at);
     registerCustom(events);
     return { ...memory, events };
   }
@@ -107,7 +125,9 @@ export async function load(): Promise<Snapshot> {
     tx<Profile>(db, "records", "readonly", (s) => s.get("profile") as IDBRequest<Profile>),
     tx<Gym[]>(db, "records", "readonly", (s) => s.get("gyms") as IDBRequest<Gym[]>),
   ]);
-  const sorted = mergePending((events ?? []).sort((a, b) => a.at - b.at));
+  const fromDb = (events ?? []).sort((a, b) => a.at - b.at);
+  const extra = await flushPending(db, new Set(fromDb.map((e) => e.id)));
+  const sorted = [...fromDb, ...extra].sort((a, b) => a.at - b.at);
   registerCustom(sorted);
   return { events: sorted, profile: profile ?? null, gyms: gyms ?? [] };
 }

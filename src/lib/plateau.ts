@@ -1,10 +1,12 @@
 import { blockWeek, muscleSets } from "./block";
 import { estimate, weightForReps } from "./e1rm";
 import { exercise, EXERCISE_BY_ID } from "./exercises";
-import { alternatives, restFor, type Plan } from "./generator";
+import { alternatives, injuredTarget, restFor, type Plan, type PlanItem } from "./generator";
 import { t } from "./i18n";
+import { activeInjuries, effectFor, type Injury } from "./injury";
 import { roundLoad } from "./loads";
-import { repRange, sessionsOf, target, TIMED } from "./progression";
+import { bodyMode, modeAvoids, type BodyMode } from "./pregnancy";
+import { planSessions, repRange, sessionsOf, target, TIMED } from "./progression";
 import type { AppEvent, Gym, Profile, SetEvent } from "./types";
 
 // Plateau detective (Melvin picked it, 2026-11-09). When a lift's estimated one-rep max hasn't moved
@@ -68,9 +70,13 @@ export const FIX_TEXT: Record<FixKind, { title: string; what: string }> = {
   variation: fixText("variation"),
 };
 
-/** Best estimated one-rep max per session for a lift, oldest first (sets with no load are left out). */
-function series(events: readonly AppEvent[], exerciseId: string): { at: number; e1: number; sets: SetEvent[] }[] {
-  return sessionsOf(events, exerciseId)
+/** Best estimated one-rep max per session for a lift, oldest first (injury-light and deload weeks skipped). */
+function series(
+  events: readonly AppEvent[],
+  exerciseId: string,
+  profile: Pick<Profile, "blockStart" | "blockWeeks" | "experience">,
+): { at: number; e1: number; sets: SetEvent[] }[] {
+  return planSessions(events, exerciseId, profile)
     .map((sets) => ({ at: sets[0]!.at, e1: Math.max(...sets.map((s) => (s.weight > 0 ? estimate(s.weight, s.reps) : 0))), sets }))
     .filter((s) => s.e1 > 0)
     .reverse();
@@ -96,7 +102,7 @@ export function findPlateaus(
     if (!ex || ex.load === "bodyweight" || TIMED.has(id)) continue;
     // Already being fixed (or fixed recently): leave it alone.
     if (fixes.some((f) => f.exerciseId === id && now < f.until + WEEK)) continue;
-    const s = series(events, id);
+    const s = series(events, id, profile);
     if (s.length < 5) continue;
     const recent = s.filter((x) => x.at >= now - STALL_MS);
     // Still training it: at least 2 sessions in the stall window and one in the last 2 weeks.
@@ -192,9 +198,17 @@ function diagnose(
   return causes.map((c) => ({ kind: c.kind, text: c.text, fix: c.fix }));
 }
 
-/** Starts a fix for a plateau. */
-export function startFix(p: Plateau, kind: FixKind, gym: Gym | null, now: number): PlateauFix {
-  const swapTo = kind === "variation" ? alternatives(p.exerciseId, gym).find((e) => e.load !== "bodyweight")?.id : undefined;
+/** Starts a fix for a plateau. A variation's swap leaves out what active injuries or pregnancy mode skip. */
+export function startFix(
+  p: Plateau,
+  kind: FixKind,
+  gym: Gym | null,
+  now: number,
+  hurt: readonly Injury[] = [],
+  mode: BodyMode | null = null,
+): PlateauFix {
+  const swapTo =
+    kind === "variation" ? alternatives(p.exerciseId, gym, [], hurt, mode).find((e) => e.load !== "bodyweight")?.id : undefined;
   return { exerciseId: p.exerciseId, kind, startedAt: now, until: now + FIX_MS, from: p.best, swapTo };
 }
 
@@ -204,8 +218,16 @@ export function activeFixes(fixes: readonly PlateauFix[] | undefined, now: numbe
 }
 
 /** How a finished fix went: the best since it started against where it was. */
-export function fixResult(f: PlateauFix, events: readonly AppEvent[]): { gain: number; worked: boolean } | null {
-  const after = series(events, f.exerciseId).filter((x) => x.at >= f.startedAt);
+export function fixResult(
+  f: PlateauFix,
+  events: readonly AppEvent[],
+  profile: Pick<Profile, "blockStart" | "blockWeeks" | "experience"> = {
+    blockStart: 0,
+    blockWeeks: 4,
+    experience: "intermediate",
+  },
+): { gain: number; worked: boolean } | null {
+  const after = series(events, f.exerciseId, profile).filter((x) => x.at >= f.startedAt);
   if (!after.length) return null;
   const best = Math.max(...after.map((x) => x.e1));
   const gain = best / f.from - 1;
@@ -214,7 +236,10 @@ export function fixResult(f: PlateauFix, events: readonly AppEvent[]): { gain: n
 
 /**
  * Applies running fixes to a freshly generated plan. Kept outside the generator so the plan logic
- * stays one thing: the generator decides what to train, a fix only adjusts how.
+ * stays one thing: the generator decides what to train, a fix only adjusts how. An injury or pregnancy
+ * mode outranks a fix: an item kept lighter for an injury keeps its load and sets (a fix that would change
+ * them is left out), a mode's set cap holds, and a new load or a swap goes through the same injury and mode
+ * rules the plan was built with.
  */
 export function applyFixes(
   plan: Plan,
@@ -226,16 +251,28 @@ export function applyFixes(
 ): Plan {
   const live = activeFixes(fixes, now);
   if (!live.length || plan.week.deload) return plan;
-  const items = plan.items.map((item) => {
+  const hurt = activeInjuries(events, now);
+  const mode = bodyMode(profile, now);
+  const maxSets = mode?.maxSets ?? 5;
+  const items = plan.items.map((item): PlanItem => {
     const f = live.find((x) => x.exerciseId === item.exerciseId);
     if (!f) return item;
     const ex = exercise(item.exerciseId);
+    // Lighter for an injury (not only the mode's share): the injury sets the load and the work, so no fix moves them.
+    const injured = effectFor(ex, hurt)?.action === "light";
     switch (f.kind) {
       case "volume":
-        return { ...item, sets: Math.min(5, item.sets + 1), target: { ...item.target, note: `${item.target.note} · ${t("note.fixSet")}` } };
+        if (injured || item.injuryPct || item.sets >= maxSets) return item;
+        return {
+          ...item,
+          sets: Math.min(maxSets, item.sets + 1),
+          target: { ...item.target, note: `${item.target.note} · ${t("note.fixSet")}` },
+        };
       case "rest":
         return { ...item, restSec: item.restSec + 60, target: { ...item.target, note: `${item.target.note} · ${t("note.fixRest")}` } };
       case "reset": {
+        // Already lighter for an injury or the mode: a reset on top would take it down twice.
+        if (item.injuryPct) return item;
         // Only the first session of the fix drops; double progression rebuilds from there.
         const doneSince = sessionsOf(events, ex.id).some((s) => s[0]!.at >= f.startedAt);
         if (doneSince) return item;
@@ -254,17 +291,48 @@ export function applyFixes(
         const reps = lo <= 6 ? 10 : 5;
         const recent = sessionsOf(events, ex.id)[0];
         const e1 = recent ? Math.max(...recent.map((s) => estimate(s.weight, s.reps))) : f.from;
+        if (injured) return item;
         const kg = roundLoad(weightForReps(e1, reps, item.target.rir), ex, gym).kg;
-        return { ...item, target: { ...item.target, weight: kg, reps, note: t("note.fixReps", { reps }) } };
+        const fixed = { ...item.target, weight: kg, reps, note: t("note.fixReps", { reps }) };
+        // The new load is the usual one at the new reps: the mode takes its share of it, as the plan did.
+        return { ...item, ...safeTarget(ex, fixed, hurt, gym, mode) };
       }
       case "variation": {
-        if (!f.swapTo || plan.items.some((i) => i.exerciseId === f.swapTo)) return item;
-        const alt = EXERCISE_BY_ID.get(f.swapTo);
-        if (!alt || !alt.needs.every((n) => gym.equipment.includes(n))) return item;
+        if (injured) return item;
+        const taken = plan.items.map((i) => i.exerciseId);
+        const picked = f.swapTo ? EXERCISE_BY_ID.get(f.swapTo) : undefined;
+        // The swap picked when the fix started may be one an injury or the mode now skips: pick again around them.
+        const ok = (e: typeof picked) =>
+          !!e && e.needs.every((n) => gym.equipment.includes(n)) && effectFor(e, hurt)?.action !== "skip" && !modeAvoids(e, mode);
+        const alt = ok(picked)
+          ? picked
+          : alternatives(ex.id, gym, taken, hurt, mode).find((e) => e.load !== "bodyweight" && e.id !== f.swapTo);
+        if (!alt || taken.includes(alt.id)) return item;
         const next = target(alt, events, profile, gym, now);
-        return { ...item, exerciseId: alt.id, target: { ...next, note: t("note.fixSwap", { name: alt.name, was: ex.name }) } };
+        const safe = safeTarget(alt, next, hurt, gym, mode);
+        return {
+          ...item,
+          exerciseId: alt.id,
+          sets: Math.min(item.sets, maxSets),
+          injuryPct: safe.injuryPct,
+          mode: safe.mode,
+          target: safe.injuryPct || safe.mode ? safe.target : { ...safe.target, note: t("note.fixSwap", { name: alt.name, was: ex.name }) },
+        };
       }
     }
   });
   return { ...plan, items };
+}
+
+/** A fix's new target through the injury and mode rules (injuredTarget), with the item fields they set. */
+function safeTarget(
+  ex: Parameters<typeof injuredTarget>[0],
+  tg: PlanItem["target"],
+  hurt: readonly Injury[],
+  gym: Gym,
+  mode: BodyMode | null,
+): Pick<PlanItem, "target" | "injuryPct" | "mode"> {
+  if (!hurt.length && !mode) return { target: tg };
+  const r = injuredTarget(ex, tg, hurt, gym, mode);
+  return { target: r.target, injuryPct: r.injuryPct, mode: r.mode };
 }

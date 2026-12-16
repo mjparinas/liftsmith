@@ -136,6 +136,28 @@ describe("insights: coach's notes", () => {
     expect(good?.why).toMatch(/up \d+% in \d weeks/);
   });
 
+  it("skips injury-light and deload-week sessions when judging a stall", () => {
+    // Climbed then flat, last real session three weeks ago. Recent injury-light / deload sets alone must not
+    // count as "still training" — without the skip they'd look like a stall.
+    const old = Array.from({ length: 7 }, (_, i) =>
+      session(NOW - (10 - i) * W + D, `old-${i}`, {
+        exerciseId: "back-squat",
+        weight: i < 3 ? 90 + i * 5 : 100,
+        reps: 5,
+        targetReps: 5,
+      }),
+    ).flat();
+    const hurtLater = [2, 1, 0].flatMap((w) =>
+      session(NOW - w * W + D, `hurt-${w}`, { exerciseId: "back-squat", weight: 55, reps: 5, targetReps: 5, injuryPct: 50 }),
+    );
+    expect(stalls([...old, ...hurtLater], NOW, base)).toEqual([]);
+
+    const deloadProfile = { ...base, blockWeeks: 4, blockStart: NOW - 4 * W - D };
+    expect(blockWeek(deloadProfile, NOW - D).deload).toBe(true);
+    const deloadLater = session(NOW - D, "deload", { exerciseId: "back-squat", weight: 70, reps: 5, targetReps: 5 });
+    expect(stalls([...old, ...deloadLater], NOW, deloadProfile)).toEqual([]);
+  });
+
   it("offers a deload when several lifts stall at once", () => {
     const p = { ...base, blockStart: NOW - 2 * W - D };
     const ev = [...weekly(7, (i) => (i < 2 ? 90 + i * 5 : 95)), ...weekly(7, (i) => (i < 2 ? 60 + i * 5 : 65), "bench-press")];
