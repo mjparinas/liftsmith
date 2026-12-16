@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { makeGym } from "./defaults";
 import { EXERCISE_BY_ID } from "./exercises";
 import type { PlanItem } from "./generator";
-import { effortBias, exerciseSignal, midAdjust, midAdjustNext } from "./midAdjust";
+import { effortBias, exerciseSignal, holdsBack, midAdjust, midAdjustNext } from "./midAdjust";
 import type { Profile, SetEvent } from "./types";
 
 const gym = makeGym("commercial", "kg", "g1");
@@ -127,6 +127,68 @@ describe("midAdjust", () => {
     expect(s.note.toLowerCase()).not.toMatch(/rep/);
     expect(s.note).toMatch(/shorter hold|Ended early|short/i);
   });
+
+  it("never steps weight or reps up when the item is held back", () => {
+    const easy = midAdjust(
+      { weight: 100, reps: 11, targetReps: 8, targetWeight: 100, rir: 2 },
+      straight,
+      straight,
+      bench,
+      gym,
+      profile,
+      0,
+      true,
+    )!;
+    expect(easy.weight).toBe(100);
+    expect(easy.reps).toBe(8);
+    expect(easy.note).toBe("");
+    // A hard set can still step down.
+    const hard = midAdjust(
+      { weight: 100, reps: 5, targetReps: 8, targetWeight: 100, rir: 2 },
+      straight,
+      straight,
+      bench,
+      gym,
+      profile,
+      0,
+      true,
+    )!;
+    expect(hard.weight).toBeLessThan(100);
+  });
+
+  it("caps an override back to the planned weight when held back", () => {
+    const s = midAdjust(
+      { weight: 105, reps: 8, targetReps: 8, targetWeight: 100, rir: 2 },
+      straight,
+      straight,
+      bench,
+      gym,
+      profile,
+      0,
+      true,
+    )!;
+    expect(s.weight).toBe(100);
+    expect(s.reps).toBe(8);
+  });
+});
+
+describe("holdsBack", () => {
+  const base = {
+    exerciseId: "bench-press",
+    sets: 3,
+    restSec: 120,
+    focus: "chest" as const,
+    target: { weight: 100, reps: 8, rir: 2, note: "" },
+  } satisfies PlanItem;
+
+  it("flags injury, pregnancy, fresh starts, comebacks and deload weeks", () => {
+    expect(holdsBack(base)).toBe(false);
+    expect(holdsBack({ ...base, injuryPct: 70 })).toBe(true);
+    expect(holdsBack({ ...base, mode: "pregnant" })).toBe(true);
+    expect(holdsBack({ ...base, fresh: true })).toBe(true);
+    expect(holdsBack({ ...base, target: { ...base.target, comeback: true } })).toBe(true);
+    expect(holdsBack(base, { deload: true })).toBe(true);
+  });
 });
 
 describe("effortBias and exerciseSignal", () => {
@@ -162,5 +224,12 @@ describe("midAdjustNext", () => {
     expect(s.weight).toBe(80);
     expect(s.reps).toBe(9);
     expect(s.note).toMatch(/went well|Last lift/i);
+  });
+
+  it("leaves an easy nudge off when the next item is held back", () => {
+    expect(midAdjustNext({ ...item, injuryPct: 70 }, 1, row ?? bench, gym, profile)).toBeNull();
+    expect(midAdjustNext(item, 1, row ?? bench, gym, profile, { deload: true })).toBeNull();
+    // A hard previous lift can still lighten a held-back item.
+    expect(midAdjustNext({ ...item, injuryPct: 70 }, -1, row ?? bench, gym, profile)?.weight).toBeLessThan(80);
   });
 });

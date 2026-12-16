@@ -106,9 +106,17 @@ describe("the exercise lists", () => {
   it("list every exercise whose setup says it's done lying on the back or face down", () => {
     for (const row of ENGLISH_ROWS) {
       const s = row.setup.toLowerCase();
-      if (/lie on your back|lie flat|on your back,/.test(s) && !/side/.test(s))
-        expect(ON_BACK.has(row.id), `${row.id} lies on the back`).toBe(true);
+      // Flat / decline benches and the floor (setup wording varies: "Lie on a bench", "A decline bench", …).
+      const onBack =
+        (/lie on (your |the )?back|lie flat|on your back[,.]|lie on a (flat |decline )?bench|lie on the floor/.test(s) ||
+          /^(a )?decline bench\b/.test(s) ||
+          /\bbench at a slight decline\b/.test(s)) &&
+        !/\bside\b/.test(s);
+      if (onBack) expect(ON_BACK.has(row.id), `${row.id} lies on the back`).toBe(true);
       if (/lie (chest |face )down|lie face down|face down on/.test(s)) expect(ON_BELLY.has(row.id), `${row.id} lies face down`).toBe(true);
+      // Hanging / dip-bar knee and leg raises bulge the belly the same way crunches do.
+      if (/(hanging|parallel-bar|dip-bar).*knee-raise|knee-raise|hanging-leg-raise|dip-bar-leg-raise/.test(row.id))
+        expect(CRUNCHES.has(row.id), `${row.id} is a raise/crunch`).toBe(true);
     }
   });
 

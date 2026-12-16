@@ -205,6 +205,7 @@ export const ON_BACK: ReadonlySet<string> = new Set([
   "smith-decline-press",
   "db-decline-fly",
   "cable-dead-bug",
+  "decline-crunch",
 ]);
 
 /** Lying on the belly, on the floor or on a bench or pad. */

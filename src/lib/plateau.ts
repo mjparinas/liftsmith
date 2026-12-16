@@ -262,7 +262,7 @@ export function applyFixes(
     const injured = effectFor(ex, hurt)?.action === "light";
     switch (f.kind) {
       case "volume":
-        if (injured || item.sets >= maxSets) return item;
+        if (injured || item.injuryPct || item.sets >= maxSets) return item;
         return {
           ...item,
           sets: Math.min(maxSets, item.sets + 1),
