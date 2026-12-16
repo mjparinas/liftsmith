@@ -79,7 +79,8 @@ export const en = {
   "gym.plates.suggest": "Common change plates",
   "gym.plates.addLabel": "Plate weight",
   "gym.plates.addGo": "Add a pair",
-  "gym.plates.addHint": "Microplates such as 1.25 lb (or 1.25 kg) let workouts step by 2.5 instead of 5. Workouts use every size listed here.",
+  "gym.plates.addHint":
+    "Microplates such as 1.25 lb (or 1.25 kg) let workouts step by 2.5 instead of 5. Workouts use every size listed here.",
   "gym.try": "Try a weight",
   "gym.tryLabel": "Test weight",
   "gym.bumper": "Bumper plates",
