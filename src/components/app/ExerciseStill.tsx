@@ -19,6 +19,9 @@ type Props = {
   className?: string;
 };
 
+/** 44px. A grid, not an inline span: width and height are ignored on an inline box, so the still was filling the row. */
+const THUMB = "relative grid h-11 w-11 min-h-11 min-w-11 max-h-11 max-w-11 shrink-0 overflow-hidden rounded-xl";
+
 /**
  * Mini still for a Today plan or done row. Shows the figure when the still loads; with a number, falls
  * back to the coloured order square if the image is missing (native offline, or a stretch without a still).
@@ -29,7 +32,7 @@ export function ExerciseStill({ id, n, hue, className = "" }: Props) {
     if (n == null || !hue) return null;
     return (
       <span
-        className={`num grid h-11 w-11 shrink-0 place-items-center rounded-xl text-sm font-bold ${className}`}
+        className={`num ${THUMB} place-items-center text-sm font-bold ${className}`}
         style={{ background: `color-mix(in srgb, ${hue} 16%, transparent)`, color: hue }}
       >
         {n}
@@ -37,7 +40,7 @@ export function ExerciseStill({ id, n, hue, className = "" }: Props) {
     );
   }
   return (
-    <span className={`relative h-11 w-11 shrink-0 overflow-hidden rounded-xl ${className}`} style={{ background: "#05080c" }}>
+    <span className={`${THUMB} ${className}`} style={{ background: "#05080c" }}>
       {/* eslint-disable-next-line @next/next/no-img-element -- stills are static public assets, not Next Image */}
       <img
         src={stillUrl(id)}
@@ -46,7 +49,7 @@ export function ExerciseStill({ id, n, hue, className = "" }: Props) {
         height={44}
         loading="lazy"
         decoding="async"
-        className="h-full w-full object-contain"
+        className="h-11 w-11 min-h-0 min-w-0 max-h-11 max-w-11 object-contain"
         onError={() => setFailed(true)}
       />
       {n != null && hue && (
