@@ -25,6 +25,7 @@ permissions:
   contents: write
   pull-requests: write
   checks: read
+  statuses: write # vouch for the merge back into staging (same files as the commit CI passed)
 
 concurrency:
   group: promote-staging
@@ -124,8 +125,23 @@ jobs:
               await github.rest.actions.createWorkflowDispatch({ owner, repo, workflow_id: 'release.yml', ref: 'main' });
               core.notice('Started Release (Play internal testing and TestFlight) on main.');
             }
+            // staging requires "CI passed" on every commit it takes (ruleset "staging needs CI passed", 2026-12-16), and a
+            // commit made with GITHUB_TOKEN starts no CI. So the merge back is built first and vouched for only when it has
+            // exactly the files of staging's head, where CI passed (checked above); then staging moves to it. When main has
+            // files staging lacks (a change that went straight to main), nothing vouches for it and the move is refused:
+            // merge main into staging with a pull request instead, so CI runs on it.
             try {
-              await github.rest.repos.merge({ owner, repo, base: 'staging', head: 'main', commit_message: 'Bring main back into staging' });
+              const mainTree = await treeOf(merged.data.sha);
+              const back = await github.rest.git.createCommit({
+                owner, repo, message: 'Bring main back into staging', tree: mainTree, parents: [staging, merged.data.sha],
+              });
+              if (mainTree === head.tree.sha) {
+                await github.rest.repos.createCommitStatus({
+                  owner, repo, sha: back.data.sha, state: 'success', context: 'CI passed',
+                  description: `Same files as ${ref.slice(0, 7)}, where CI passed`,
+                });
+              }
+              await github.rest.git.updateRef({ owner, repo, ref: 'heads/staging', sha: back.data.sha, force: false });
             } catch (e) {
-              core.warning(`Could not merge main back into staging: ${e.message}`);
+              core.warning(`Could not merge main back into staging: ${e.message}. Open a pull request from main into staging.`);
             }
