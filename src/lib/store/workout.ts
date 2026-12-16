@@ -686,7 +686,16 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
       const plannedPrev: SetTarget = item.setTargets?.[Math.max(0, done - 1)] ?? { weight: item.target.weight, reps: item.target.reps };
       const bias = effortBias(logged.rir, rated);
       if (bias === 0) return;
-      const suggest = midAdjust(logged, plannedNext, plannedPrev, exercise(item.exerciseId), g, get().profile, bias, holdsBack(item, a.plan.week));
+      const suggest = midAdjust(
+        logged,
+        plannedNext,
+        plannedPrev,
+        exercise(item.exerciseId),
+        g,
+        get().profile,
+        bias,
+        holdsBack(item, a.plan.week),
+      );
       if (!suggest || (!suggest.note && suggest.weight === a.weight && suggest.reps === a.reps)) return;
       const next = withMidSuggest(a, a.index, done, suggest);
       set({ active: next });
@@ -1017,9 +1026,9 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
     skipRest() {
       const a = get().active;
       if (!a) return;
-      // Rest is over (timer ran out or Skip): the next set's work starts now, or where the timer ran out when the
-      // app only noticed later (it was asleep), so the set's duration isn't stretched by the time away.
-      const now = a.restUntil ? Math.min(Date.now(), a.restUntil) : Date.now();
+      // Rest is over (timer ran out or Skip): the next set's work starts now. Late Log set while the app slept is
+      // closed where the timer ran out in afterLog (closeRanOutRest), not here.
+      const now = Date.now();
       const next = {
         ...a,
         restUntil: null,

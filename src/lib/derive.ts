@@ -1,10 +1,9 @@
 import { estimate } from "./e1rm";
-import { EXERCISE_BY_ID } from "./exercises";
 import { weeklySets } from "./generator";
 import { TIMED } from "./progression";
 import { joinStretches } from "./sessions";
 import { setVolume } from "./sides";
-import { MUSCLES, type AppEvent, type Muscle, type SessionPart, type SetEvent, type StretchEvent } from "./types";
+import type { AppEvent, Muscle, SessionPart, SetEvent, StretchEvent } from "./types";
 
 /** A stretch routine done on its own counts for the streak and XP from 10 minutes. */
 export const STRETCH_DAY_SECONDS = 600;

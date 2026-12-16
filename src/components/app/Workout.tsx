@@ -458,6 +458,8 @@ export function Workout() {
   const takenOffer = useRef({ key: "", text: undefined as string | undefined, step: undefined as TakenAheadStep | undefined });
   // A personal best the last set made, for a moment on the watches (watchCelebrate.ts): looked for once per logged set.
   const prMoment = useRef({ key: "", pr: undefined as WatchMoment | undefined });
+  // Plan shape for the notification ahead: extracted so the effect deps stay statically checkable.
+  const planAheadKey = active?.plan.items.map((i) => `${i.exerciseId}:${i.group ?? ""}`).join("|");
   useEffect(() => {
     if (!active || !ex || !gym) return;
     const key = `${active.index}:${active.restUntil}:${active.weight}:${active.reps}:${doneSets}:${warmDone}:${watchMotion}:${ex.id}:${active.tag ?? ""}:${active.plan.items.length}:${timerRun?.startAt ?? ""}:${cue ?? ""}:${active.askFeedback ?? ""}`;
@@ -531,7 +533,7 @@ export function Workout() {
     // Plan shape and current exercise: supersets, move, add, swap (same load/reps) and tags must refresh ahead.
     ex?.id,
     active?.tag,
-    active?.plan.items.map((i) => `${i.exerciseId}:${i.group ?? ""}`).join("|"),
+    planAheadKey,
     active?.plan.items.length,
   ]);
 

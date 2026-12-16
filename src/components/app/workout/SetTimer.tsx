@@ -6,7 +6,16 @@ import { t } from "@/lib/i18n";
 import { haptic, sound } from "@/lib/juice";
 import type { TimerSegment } from "@/lib/sessionNotify";
 import { cueKey, sideSpan, SWITCH_SEC, timerAt, timerHeld, timerPhases, type TimerSpec, type TimerState } from "@/lib/setTimer";
-import { cancelTimer, noteTimerLogged, putTimer, startLabel, subscribeTimer, timerSnapshot, type Held, type TimerRun } from "@/lib/timerRun";
+import {
+  cancelTimer,
+  noteTimerLogged,
+  putTimer,
+  startLabel,
+  subscribeTimer,
+  timerSnapshot,
+  type Held,
+  type TimerRun,
+} from "@/lib/timerRun";
 import { restCue, say } from "@/lib/voice";
 
 import { clock } from "../format";

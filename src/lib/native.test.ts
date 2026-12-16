@@ -125,7 +125,9 @@ describe("Log set on the notification with the app closed", () => {
   it("Android hands kept taps to the web app on load and on resume, and watch taps go the same way", () => {
     const plugin = java("WorkoutSessionPlugin.java");
     // load() and handleOnResume both drain through deliverKeptTaps (warm resume never re-runs load).
-    expect(plugin).toMatch(/private void deliverKeptTaps\(\)[\s\S]*?WorkoutTaps\.drain\(getContext\(\)\)[\s\S]*?notifyListeners\("action", data, true\);/);
+    expect(plugin).toMatch(
+      /private void deliverKeptTaps\(\)[\s\S]*?WorkoutTaps\.drain\(getContext\(\)\)[\s\S]*?notifyListeners\("action", data, true\);/,
+    );
     expect(plugin).toMatch(/deliverKeptTaps\(\);\s*current = this;/);
     expect(plugin).toMatch(/handleOnResume\(\)[\s\S]*?foreground = true;[\s\S]*?deliverKeptTaps\(\);/);
     // Foreground-only isLive (like iOS .active): background taps use WorkoutTaps + ahead.

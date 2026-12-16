@@ -200,14 +200,7 @@ describe("the plan", () => {
   });
 
   it("lists common back-lying and crunch moves that used to slip through", () => {
-    for (const id of [
-      "db-fly",
-      "db-decline-press",
-      "db-floor-fly",
-      "cable-dead-bug",
-      "hanging-knee-raise",
-      "standing-oblique-crunch",
-    ]) {
+    for (const id of ["db-fly", "db-decline-press", "db-floor-fly", "cable-dead-bug", "hanging-knee-raise", "standing-oblique-crunch"]) {
       expect(EXERCISE_BY_ID.has(id), id).toBe(true);
     }
     expect(ON_BACK.has("db-fly")).toBe(true);

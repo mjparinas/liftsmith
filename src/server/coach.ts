@@ -15,8 +15,8 @@ import { liveStatus, muted, shownState, type Presence, type Shown } from "@/lib/
 import { gifPushText, parseGif, type ChatGif } from "@/lib/gifs";
 import { isSticker, stickerEmoji, type StickerId } from "@/lib/stickers";
 
-import { hasRoom } from "./coachPlan";
 import { endPair } from "./coachPay";
+import { hasRoom } from "./coachPlan";
 import { presenceCleanup, presenceOf, presences, stopTyping, touchSeen, typingTo } from "./coachPresence";
 import { assignsForClient, assignsForPair, type ProgramAssign } from "./coachProgramAssign";
 import { batch, query, rateLimit, run } from "./db";

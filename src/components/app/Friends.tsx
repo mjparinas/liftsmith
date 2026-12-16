@@ -3,7 +3,17 @@
 // Friends and the workout feed (Melvin, 2026-11-11; docs/decisions/friends.md). One screen (#/friends) with the
 // feed, activity and people, a person's page (#/person/<handle>), a post's comments in a sheet, and the post
 // button on Done. Opened from the people button on Today's header (Melvin chose it over a sixth tab).
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type FormEvent,
+  type ReactNode,
+} from "react";
 
 import { SECTION_LABEL } from "@/components/titles";
 import { achName, TIER_LABEL } from "@/lib/achievements";

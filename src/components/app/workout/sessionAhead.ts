@@ -68,9 +68,7 @@ export function aheadSteps(
   // matches the open app), and other workouts' cardio distances (the starting distance, startDistance). Copying
   // and scanning the whole history for each of up to 60 steps made every Log set slow for lifters with a long
   // history (2026-11-13).
-  const sessionSetIds = new Set(
-    events.filter((e) => e.type === "set" && e.sessionId === a.sessionId).map((e) => e.id),
-  );
+  const sessionSetIds = new Set(events.filter((e) => e.type === "set" && e.sessionId === a.sessionId).map((e) => e.id));
   let evs = events.filter(
     (e) =>
       (e.type === "set" && (e.sessionId === a.sessionId || e.distanceM !== undefined)) ||

@@ -367,7 +367,11 @@ export function target(ex: Exercise, events: readonly AppEvent[], profile: Profi
  * the ones in a deload week (the lighter weight there was on purpose). When every session so far was a deload one
  * (a lifter who started in a deload week), those are all there is, so they still count.
  */
-export function planSessions(events: readonly AppEvent[], exerciseId: string, profile: Pick<Profile, "blockStart" | "blockWeeks" | "experience">): SetEvent[][] {
+export function planSessions(
+  events: readonly AppEvent[],
+  exerciseId: string,
+  profile: Pick<Profile, "blockStart" | "blockWeeks" | "experience">,
+): SetEvent[][] {
   const healthy = sessionsOf(events, exerciseId).filter((ss) => !ss.every((x) => x.injuryPct));
   const built = healthy.filter((ss) => !inDeload(profile, ss[0]!.at));
   return built.length ? built : healthy;
