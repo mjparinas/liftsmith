@@ -51,10 +51,11 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.79.1",
+    version: "0.79.3",
     day: "2026-12-27",
     headline: "Billing, lock-screen logging, deloads and coaching notes stay honest",
     changes: [
+      { id: "crossBodyElbow", kind: "fixed", icon: "dumbbell" },
       { id: "webCancel", kind: "fixed", icon: "dollar", route: "account" },
       { id: "androidTapResume", kind: "fixed", icon: "bell", gate: "native", route: "today" },
       { id: "coachNoteBleed", kind: "fixed", icon: "people", route: "trainer" },

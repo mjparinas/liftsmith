@@ -164,7 +164,25 @@ describe("variations the name gives", () => {
   });
 
   // Melvin, 2026-12-07: both arms curled straight up; should be one arm across the body.
+  // Melvin, 2026-12-16: the elbow was pulled across the sternum and the joint bent sideways.
   it("curls one arm across the body on a cross-body hammer curl", () => {
+    const bend = (J: ReturnType<typeof jointsAt>, side: "L" | "R") => {
+      const sh = side === "L" ? J.shL : J.shR;
+      const el = side === "L" ? J.elbowL : J.elbowR;
+      const ha = side === "L" ? J.handL : J.handR;
+      const ux = el[0] - sh[0],
+        uy = el[1] - sh[1],
+        uz = el[2] - sh[2];
+      const fx = ha[0] - el[0],
+        fy = ha[1] - el[1],
+        fz = ha[2] - el[2];
+      const hy = uz * fx - ux * fz;
+      const hl = Math.hypot(uy * fz - uz * fy, hy, ux * fy - uy * fx) || 1;
+      const ul = Math.hypot(ux, uy, uz) || 1;
+      const fl = Math.hypot(fx, fy, fz) || 1;
+      const ang = (Math.acos(Math.max(-1, Math.min(1, (-ux * fx - uy * fy - uz * fz) / (ul * fl)))) * 180) / Math.PI;
+      return { own: el[2] * (side === "L" ? -1 : 1), ang, hingeY: Math.abs(hy) / hl, handInFront: ha[0] > el[0], handUp: ha[1] > el[1] };
+    };
     for (const id of ["db-cross-body-curl", "pinwheel-curl"]) {
       const m = motionFor(id);
       const rest = jointsAt(m, B, 0);
@@ -176,6 +194,21 @@ describe("variations the name gives", () => {
       expect(right.handR[1], id).toBeGreaterThan(rest.handR[1] + 0.2);
       expect(right.handL[1], id).toBeCloseTo(rest.handL[1], 2);
       expect(right.handR[2], id).toBeLessThan(rest.handR[2] - 0.15); // across toward the left
+      for (const body of [BODIES.male, BODIES.female]) {
+        for (const d of [0.1, 0.2, 0.25, 0.4, 0.6, 0.75, 0.9]) {
+          const side = d < 0.5 ? "L" : "R";
+          const b = bend(jointsAt(m, body, d), side);
+          // Elbow stays on the working side of the chest and flexes, it doesn't fold sideways.
+          expect(b.own, `${id} ${side} at ${d}`).toBeGreaterThan(0.08);
+          expect(b.hingeY, `${id} ${side} at ${d}`).toBeLessThan(0.45);
+          if (d === 0.25 || d === 0.75) {
+            expect(b.ang, `${id} ${side}`).toBeGreaterThan(45);
+            expect(b.ang, `${id} ${side}`).toBeLessThan(110);
+            expect(b.handInFront, `${id} ${side}`).toBe(true);
+            expect(b.handUp, `${id} ${side}`).toBe(true);
+          }
+        }
+      }
     }
   });
 
