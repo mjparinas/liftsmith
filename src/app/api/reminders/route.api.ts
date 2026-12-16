@@ -3,10 +3,11 @@
 // DELETE /api/reminders/: stop every email and erase the address.
 // Server build only (Vercel). Needs RESEND_API_KEY, REMINDER_SECRET, MAIL_FROM and MAIL_POSTAL_ADDRESS,
 // plus the database (DATABASE_URL or TURSO_DATABASE_URL). See src/server/reminders.ts.
+import { jsonWith } from "@/server/http";
 import { cors, limited, readJson, setup, verifiedAccount } from "@/server/reminderHttp";
 import { checkBody, remove, subscribe } from "@/server/reminders";
 
-const json = (status: number, body: unknown, headers: Record<string, string>) => Response.json(body, { status, headers });
+const json = jsonWith;
 
 export function OPTIONS(req: Request) {
   return new Response(null, { status: 204, headers: cors(req.headers.get("origin")) });

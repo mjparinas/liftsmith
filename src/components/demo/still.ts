@@ -1,10 +1,10 @@
 "use client";
 
-import { bounds, evalPart, jointsAt, PARTS, partWeights, placement, SKEL_MAX } from "@/lib/demo/mesh";
+import { bounds, evalPart, jointsAt, partWeights, placement, SKEL_MAX } from "@/lib/demo/mesh";
 import { motionFor, targetsFor } from "@/lib/demo/motions";
 import { BODIES, lerp, type BodyKey } from "@/lib/demo/rig";
 
-import { VIEW_YAW, type DemoSettings, type MeshBuf, type Scene } from "./engine";
+import { newMeshes, VIEW_YAW, type DemoSettings, type Scene } from "./engine";
 import { detectMode } from "./LiftDemoCore";
 
 // One still frame of the hologram, for share cards: the figure caught mid-rep (the hardest phase of the lift)
@@ -43,18 +43,11 @@ export async function figureStill(o: StillOptions): Promise<HTMLCanvasElement | 
     const d = stillPoint(motion.phases);
     const J = jointsAt(motion, body, d);
     const targets = targetsFor(o.exerciseId);
-    const meshes: MeshBuf[] = PARTS.map((P) => {
-      const m: MeshBuf = {
-        P,
-        pos: new Float32Array(P.NT * P.M * 3),
-        meta: new Float32Array(P.NT * P.M * 2),
-        weights: new Float32Array(P.NT * P.M),
-        which: new Int8Array(P.NT * P.M),
-      };
-      evalPart(P, J, body, m.pos, m.meta);
-      partWeights(P, m.meta, targets, m.weights, m.which);
-      return m;
-    });
+    const meshes = newMeshes();
+    for (const m of meshes) {
+      evalPart(m.P, J, body, m.pos, m.meta);
+      partWeights(m.P, m.meta, targets, m.weights, m.which);
+    }
     const s: DemoSettings = {
       exerciseId: o.exerciseId,
       body: o.body,

@@ -2,6 +2,7 @@
 // POST /api/monthly/ {month, device}: this device finished it (once per month; src/lib/monthlyCount.ts).
 // Friends gap list 3, item 10 (docs/decisions/friends.md "Monthly finishers").
 import { NATIVE_ORIGINS } from "@/lib/feedbackServer";
+import { clientIp } from "@/server/http";
 import { allowed, finishedCount, recordFinish, validMonth } from "@/server/monthly";
 
 export const dynamic = "force-dynamic";
@@ -18,8 +19,6 @@ function headers(origin: string | null, cache: string): Record<string, string> {
   return h;
 }
 
-const ipOf = (req: Request) => req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "?";
-
 export function OPTIONS(req: Request) {
   return new Response(null, { status: 204, headers: headers(req.headers.get("origin"), "no-store") });
 }
@@ -29,7 +28,8 @@ export async function GET(req: Request) {
   const month = new URL(req.url).searchParams.get("month");
   if (!validMonth(month)) return Response.json({ error: "Bad request" }, { status: 400, headers: headers(origin, "no-store") });
   try {
-    if (!(await allowed(ipOf(req)))) return Response.json({ error: "Slow down" }, { status: 429, headers: headers(origin, "no-store") });
+    if (!(await allowed(clientIp(req))))
+      return Response.json({ error: "Slow down" }, { status: 429, headers: headers(origin, "no-store") });
     return Response.json({ month, finished: await finishedCount(month) }, { headers: headers(origin, "public, max-age=300") });
   } catch {
     return Response.json({ error: "Not configured" }, { status: 503, headers: headers(origin, "no-store") });
@@ -45,7 +45,7 @@ export async function POST(req: Request) {
     return Response.json({ error: "Bad request" }, { status: 400, headers: h });
   }
   try {
-    if (!(await allowed(ipOf(req)))) return Response.json({ error: "Slow down" }, { status: 429, headers: h });
+    if (!(await allowed(clientIp(req)))) return Response.json({ error: "Slow down" }, { status: 429, headers: h });
     if (!(await recordFinish(body.month, body.device))) return Response.json({ error: "Bad request" }, { status: 400, headers: h });
     return Response.json({ ok: true, finished: await finishedCount(String(body.month)) }, { headers: h });
   } catch {

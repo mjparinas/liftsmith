@@ -5,15 +5,14 @@
 // build only.
 import { rateLimit } from "@/server/db";
 import { tileImage, TILES_PER_HOUR } from "@/server/gymMedia";
+import { clientIp } from "@/server/http";
 
 export const dynamic = "force-dynamic";
-
-const ipOf = (req: Request) => req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "?";
 
 export async function GET(req: Request) {
   const u = new URL(req.url).searchParams;
   const [ok, tile] = await Promise.all([
-    rateLimit(`gyms:tile:${ipOf(req)}`, TILES_PER_HOUR, 3_600_000).catch(() => true),
+    rateLimit(`gyms:tile:${clientIp(req)}`, TILES_PER_HOUR, 3_600_000).catch(() => true),
     tileImage({ z: u.get("z"), x: u.get("x"), y: u.get("y"), style: u.get("style") }).catch(() => null),
   ]);
   if (!ok) return new Response("Slow down", { status: 429, headers: { "Cache-Control": "no-store" } });

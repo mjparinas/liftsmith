@@ -4,10 +4,9 @@
 import { preflight, readJson, reply, signedIn } from "@/server/accountHttp";
 import { redeemLifetime } from "@/server/creators";
 import { rateLimit } from "@/server/db";
+import { clientIp } from "@/server/http";
 
 export const OPTIONS = preflight;
-
-const ipOf = (req: Request) => req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "?";
 
 export async function POST(req: Request) {
   const s = await signedIn(req);
@@ -15,7 +14,7 @@ export async function POST(req: Request) {
   // Codes are short: limits per account and per address stop anyone guessing through them.
   // Fail closed on a DB blip — never uncapped guessing of lifetime codes.
   const okAccount = await rateLimit(`redeem:${s.accountId}`, 20, 3_600_000).catch(() => false);
-  const okIp = await rateLimit(`redeem-ip:${ipOf(req)}`, 30, 3_600_000).catch(() => false);
+  const okIp = await rateLimit(`redeem-ip:${clientIp(req)}`, 30, 3_600_000).catch(() => false);
   if (!okAccount || !okIp) return reply(req, 429, { error: "Too many tries" });
   const body = await readJson(req, 1000);
   const code = body && typeof body === "object" ? (body as Record<string, unknown>).code : undefined;

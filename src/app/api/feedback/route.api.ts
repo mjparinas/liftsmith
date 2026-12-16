@@ -1,8 +1,9 @@
 // POST /api/feedback/: a report from the in-app feedback screen, emailed to the owner through Resend.
 // Only in the server build (Vercel). The static export used for the native shells and CI leaves it out
 // (see pageExtensions in next.config.ts). Needs RESEND_API_KEY and FEEDBACK_TO; FEEDBACK_FROM is optional.
-import { checkFeedback, feedbackEmail, MAX_BODY, NATIVE_ORIGINS } from "@/lib/feedbackServer";
+import { checkFeedback, feedbackEmail, MAX_BODY } from "@/lib/feedbackServer";
 import { rateLimit } from "@/server/db";
+import { clientIp, jsonWith, nativeCors } from "@/server/http";
 import { plainMail } from "@/server/reminderEmails";
 
 const hits = new Map<string, number[]>();
@@ -19,18 +20,9 @@ async function tooMany(ip: string, now: number): Promise<boolean> {
   }
 }
 
-function cors(origin: string | null): Record<string, string> {
-  return origin && NATIVE_ORIGINS.has(origin)
-    ? {
-        "Access-Control-Allow-Origin": origin,
-        "Access-Control-Allow-Methods": "POST, OPTIONS",
-        "Access-Control-Allow-Headers": "Content-Type",
-        Vary: "Origin",
-      }
-    : {};
-}
+const cors = (origin: string | null) => nativeCors(origin, "POST, OPTIONS");
 
-const json = (status: number, body: unknown, headers: Record<string, string>) => Response.json(body, { status, headers });
+const json = jsonWith;
 
 export function OPTIONS(req: Request) {
   return new Response(null, { status: 204, headers: cors(req.headers.get("origin")) });
@@ -40,7 +32,7 @@ export async function POST(req: Request) {
   const h = cors(req.headers.get("origin"));
   if (Number(req.headers.get("content-length") ?? 0) > MAX_BODY) return json(413, { error: "Too large" }, h);
 
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "?";
+  const ip = clientIp(req);
   const now = Date.now();
   if (await tooMany(ip, now)) return json(429, { error: "Too many reports, try again later" }, h);
 

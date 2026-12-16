@@ -4,6 +4,7 @@
 // wants a quick 200 and retries anything else, so failures inside are skipped rather than answered. Server build only.
 import { garminPing } from "@/server/connect";
 import { rateLimit } from "@/server/db";
+import { clientIp } from "@/server/http";
 
 export const maxDuration = 60;
 
@@ -12,7 +13,7 @@ type Ctx = { params: Promise<{ provider: string }> };
 export async function POST(req: Request, ctx: Ctx) {
   const { provider } = await ctx.params;
   if (provider !== "garmin") return new Response("Not found", { status: 404 });
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "?";
+  const ip = clientIp(req);
   if (!(await rateLimit(`garmin-push:${ip}`, 5000, 3_600_000).catch(() => true))) return new Response("Too many", { status: 429 });
   const text = await req.text().catch(() => "");
   if (text.length > 1_000_000) return new Response("Too large", { status: 413 });

@@ -10,6 +10,7 @@ import { countScan } from "@/server/gymPosters";
 import { publicPosterHtml } from "@/server/gymPrint";
 import { GYM_REPORT_HEADERS, reportPageHtml, type ReportPageState } from "@/server/gymReportPage";
 import { GYMS_INDEX_CSP } from "@/server/gymsNear";
+import { clientIp } from "@/server/http";
 import { cityTrainers } from "@/server/trainerDirectory";
 
 /** /gyms/: an hour at the edge, then the old copy while a fresh one is drawn. */
@@ -45,7 +46,7 @@ export async function GET(req: Request) {
       if (u.get("poster") === "1") return new Response(publicPosterHtml({ ...p, placeName: p.name }, lang), { headers: GYM_GONE_HEADERS });
       // From the QR code on the gym's poster or stand (?from=qr): counted once per address a day, so never cached.
       const qr = u.get("from") === "qr";
-      if (qr) await countScan(p.id, addressKey(req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "?")).catch(() => {});
+      if (qr) await countScan(p.id, addressKey(clientIp(req))).catch(() => {});
       return new Response(gymHtml(p, await cityPlaces(city), lang), {
         headers: qr ? { ...GYM_PAGE_HEADERS, "Cache-Control": "private, no-store" } : GYM_PAGE_HEADERS,
       });
@@ -84,12 +85,7 @@ export async function POST(req: Request) {
   const form = await req.formData().catch(() => null);
   if (!form) return page("failed", 400);
   if (String(form.get("site") ?? "")) return page("sent");
-  const r = await reportPlace(
-    addressKey(req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "?"),
-    p.id,
-    form.get("reason"),
-    form.get("note"),
-  ).catch(() => null);
+  const r = await reportPlace(addressKey(clientIp(req)), p.id, form.get("reason"), form.get("note")).catch(() => null);
   if (!r) return page("failed", 500);
   if (r.ok) return page("sent");
   return r.error === "reason" ? page("pick", 400) : r.error === "slow" ? page("slow", 429) : page("failed", 404);

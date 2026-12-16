@@ -5,6 +5,7 @@
 // use the same native Bluetooth plugin as the heart rate monitor (`@capacitor-community/bluetooth-le`:
 // Android's BluetoothGatt and iOS's Core Bluetooth underneath), so both phones get the same thing from
 // one path; the web app uses Web Bluetooth, which only Chrome has.
+import { bleSupported, within } from "./ble";
 import { FTMS_DATA, FTMS_SERVICE, kindOf, PARSE, type MachineKind, type MachineReading } from "./ftms";
 import { classify, type HrProblem } from "./heartRate";
 import { t } from "./i18n";
@@ -52,27 +53,9 @@ export function machineMessage(problem: HrProblem, device?: string): string | nu
   }
 }
 
-export function machineSupported(): boolean {
-  return isNative() || (typeof navigator !== "undefined" && "bluetooth" in navigator);
-}
+export const machineSupported = bleSupported;
 
 const STEP_MS = 10_000;
-
-function within<T>(p: Promise<T>, ms: number): Promise<T> {
-  return new Promise((resolve, reject) => {
-    const id = setTimeout(() => reject(new Error("timed out")), ms);
-    p.then(
-      (v) => {
-        clearTimeout(id);
-        resolve(v);
-      },
-      (e) => {
-        clearTimeout(id);
-        reject(e);
-      },
-    );
-  });
-}
 
 type OnReading = (r: MachineReading) => void;
 
