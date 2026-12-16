@@ -87,4 +87,43 @@ describe("RevenueCat webhook", () => {
     const [e] = await query("SELECT active, family FROM entitlements WHERE app_user_id = ?", ["install-bbbb-2"]);
     expect(e).toMatchObject({ active: 0 });
   });
+
+  it("TRANSFER moves Pro and Coach AI Pass rows onto the destination install ids", async () => {
+    await storeRcEvent(ev({ id: "from-pro" }), NOW);
+    await storeRcEvent(
+      ev({
+        id: "from-pass",
+        app_user_id: "install-from-1",
+        product_id: "coach_ai:monthly",
+        entitlement_ids: ["coach_ai"],
+        expiration_at_ms: NOW + 30 * DAY,
+      }),
+      NOW,
+    );
+    expect(await storeRcEvent(ev({ id: "t0", type: "TRANSFER", transferred_from: null, transferred_to: ["install-to-1"] }), NOW)).toBe(
+      "ignored",
+    );
+    expect(
+      await storeRcEvent(
+        ev({
+          id: "t1",
+          type: "TRANSFER",
+          app_user_id: undefined,
+          transferred_from: ["install-aaaa-1", "install-from-1", "alias-from"],
+          transferred_to: ["install-to-1", "alias-to"],
+          event_timestamp_ms: NOW + 1000,
+        }),
+        NOW + 1000,
+      ),
+    ).toBe("stored");
+    const fromPro = await query("SELECT active FROM entitlements WHERE app_user_id = ?", ["install-aaaa-1"]);
+    const toPro = await query("SELECT active, plan FROM entitlements WHERE app_user_id = ?", ["install-to-1"]);
+    expect(fromPro[0]).toMatchObject({ active: 0 });
+    expect(toPro[0]).toMatchObject({ active: 1, plan: "annual" });
+    expect((await query("SELECT active FROM entitlements WHERE app_user_id = ?", ["alias-to"]))[0]).toMatchObject({ active: 1 });
+    const fromPass = await query("SELECT active FROM coach_ai_store WHERE app_user_id = ?", ["install-from-1"]);
+    const toPass = await query("SELECT active FROM coach_ai_store WHERE app_user_id = ?", ["install-to-1"]);
+    expect(fromPass[0]).toMatchObject({ active: 0 });
+    expect(toPass[0]).toMatchObject({ active: 1 });
+  });
 });

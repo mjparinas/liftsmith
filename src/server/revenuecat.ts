@@ -12,7 +12,7 @@ import { higherTier, tierFromStore, type CoachTier } from "@/lib/coachPlans";
 
 import { isCoachAiStore, storeStorePass } from "./coachAiPass";
 import { claimFromStore } from "./creators";
-import { batch } from "./db";
+import { batch, query } from "./db";
 
 /** The settings key holding the webhook's last delivery of any kind (time, type, environment). */
 export const RC_LAST_DELIVERY = "revenuecat-last-delivery";
@@ -42,6 +42,9 @@ export interface RcEvent {
   original_transaction_id?: string;
   transaction_id?: string;
   entitlement_ids?: string[] | null;
+  /** TRANSFER: App User IDs (and aliases) the purchase is taken from / given to. Lengths need not match. */
+  transferred_from?: string[] | null;
+  transferred_to?: string[] | null;
   /** Attributes the app set on the subscriber; `creator_code` names the creator who brought them (creator.ts). */
   subscriber_attributes?: Record<string, { value?: string | null } | undefined> | null;
 }
@@ -71,6 +74,83 @@ export function kindOf(e: RcEvent): { kind: Kind; reason?: string } | null {
     default:
       return null;
   }
+}
+
+/**
+ * Moves Pro and Coach AI Pass store rows from every `transferred_from` id onto every `transferred_to` id, then turns
+ * the from-ids off. RevenueCat's TRANSFER payload has no product or expiry of its own: we copy what we already stored
+ * for the source install(s). Aliases may appear in either array; each listed id is updated so restore can't leave two
+ * installs with the same purchase.
+ */
+async function applyTransfer(e: RcEvent, at: number): Promise<"stored" | "ignored"> {
+  const from = [...new Set((e.transferred_from ?? []).filter((id): id is string => typeof id === "string" && id.length > 0))];
+  const to = [...new Set((e.transferred_to ?? []).filter((id): id is string => typeof id === "string" && id.length > 0))];
+  if (!from.length || !to.length) return "ignored";
+  const placeholders = (n: number) => Array.from({ length: n }, () => "?").join(",");
+  const [ent] = await query<{
+    active: number;
+    plan: string | null;
+    period: string | null;
+    store: string | null;
+    expires_at: number | null;
+    family: number;
+    tier: string | null;
+  }>(
+    `SELECT active, plan, period, store, expires_at, family, tier FROM entitlements WHERE app_user_id IN (${placeholders(from.length)}) ORDER BY updated_at DESC LIMIT 1`,
+    from,
+  );
+  const [pass] = await query<{ active: number; expires_at: number | null }>(
+    `SELECT active, expires_at FROM coach_ai_store WHERE app_user_id IN (${placeholders(from.length)}) ORDER BY updated_at DESC LIMIT 1`,
+    from,
+  );
+  if (!ent && !pass) return "ignored";
+  const stmts: { sql: string; args: (string | number | null)[] }[] = [];
+  for (const id of from) {
+    if (ent)
+      stmts.push({
+        sql: "UPDATE entitlements SET active = 0, updated_at = ? WHERE app_user_id = ? AND ? >= updated_at",
+        args: [at, id, at],
+      });
+    if (pass)
+      stmts.push({
+        sql: "UPDATE coach_ai_store SET active = 0, updated_at = ? WHERE app_user_id = ? AND ? >= updated_at",
+        args: [at, id, at],
+      });
+  }
+  if (ent) {
+    for (const id of to) {
+      stmts.push({
+        sql: `INSERT INTO entitlements (app_user_id, active, plan, period, store, expires_at, family, updated_at, tier) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+              ON CONFLICT(app_user_id) DO UPDATE SET active = excluded.active, plan = COALESCE(excluded.plan, plan), period = COALESCE(excluded.period, period),
+              store = excluded.store, expires_at = COALESCE(excluded.expires_at, expires_at), family = excluded.family, updated_at = excluded.updated_at,
+              tier = CASE WHEN excluded.tier IS NULL THEN tier ELSE excluded.tier END
+              WHERE excluded.updated_at >= entitlements.updated_at`,
+        args: [
+          id,
+          Number(ent.active) ? 1 : 0,
+          ent.plan,
+          ent.period,
+          ent.store,
+          ent.expires_at == null ? null : Number(ent.expires_at),
+          Number(ent.family) ? 1 : 0,
+          at,
+          ent.tier,
+        ],
+      });
+    }
+  }
+  if (pass) {
+    for (const id of to) {
+      stmts.push({
+        sql: `INSERT INTO coach_ai_store (app_user_id, active, expires_at, updated_at) VALUES (?, ?, ?, ?)
+              ON CONFLICT(app_user_id) DO UPDATE SET active = excluded.active, expires_at = COALESCE(excluded.expires_at, expires_at), updated_at = excluded.updated_at
+              WHERE excluded.updated_at >= coach_ai_store.updated_at`,
+        args: [id, Number(pass.active) ? 1 : 0, pass.expires_at == null ? null : Number(pass.expires_at), at],
+      });
+    }
+  }
+  if (stmts.length) await batch(stmts);
+  return stmts.length ? "stored" : "ignored";
 }
 
 export function planOf(productId: string | undefined): "annual" | "monthly" | null {
@@ -108,8 +188,10 @@ export function tierOfEvent(e: RcEvent): CoachTier | null {
 export async function storeRcEvent(e: RcEvent, now = Date.now()): Promise<"stored" | "ignored"> {
   if (!e?.id || !e.type) return "ignored";
   if (e.environment === "SANDBOX") return "ignored";
-  const user = e.app_user_id ?? e.original_app_user_id ?? null;
   const at = e.event_timestamp_ms ?? now;
+  // Restore moved the purchase between App User IDs: update our install-keyed rows before anything else.
+  if (e.type === "TRANSFER") return applyTransfer(e, at);
+  const user = e.app_user_id ?? e.original_app_user_id ?? null;
   const k = kindOf(e);
   const stmts: { sql: string; args: (string | number | null)[] }[] = [];
   if (k) {

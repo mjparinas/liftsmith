@@ -9,7 +9,7 @@ import { seesAdminRow } from "./adminAuth";
 import { assistantDeletes, isAssistantToken } from "./assistantAuth";
 import { coachCleanup } from "./coach";
 import { coachAiDeletes } from "./coachAi";
-import { forgetCoachPay } from "./coachPay";
+import { endPair, forgetCoachPay } from "./coachPay";
 import { programCleanup } from "./coachPrograms";
 import { communityCleanup } from "./community";
 import { forgetAll } from "./connect";
@@ -355,9 +355,11 @@ export async function deleteAccount(accountId: string, revoke: (refresh: string)
  * information)"; docs/decisions/moderation.md). Clears what the lifter made: synced workouts, body data and settings,
  * shared links, Friends, coaching links and chats, shared gym setups, and connected apps (revoked at each service).
  * Keeps the account, its sign-in methods, staff notes, and everything that pays or proves Pro: store purchases on its
- * installs, a web subscription, coach payments, earned Pro, school team membership and gym ownership. Every device
- * is signed out, which wipes it (the app's signed-out path, signOutDevice.ts), so the old data can't sync back; the
- * lifter signs in again to an empty account. A suspended or banned Friends profile stays, so a reset can't undo it.
+ * installs, a web subscription, the coach's Stripe Connect account, earned Pro, school team membership and gym
+ * ownership. Monthly Connect plans for coaching pairs end with the links (so nobody keeps paying after the link is
+ * gone); past payment rows for those pairs go with them. Every device is signed out, which wipes it (the app's
+ * signed-out path, signOutDevice.ts), so the old data can't sync back; the lifter signs in again to an empty account.
+ * A suspended or banned Friends profile stays, so a reset can't undo it.
  */
 export async function resetAccount(accountId: string): Promise<void> {
   await forgetAll(accountId).catch(() => null);
@@ -365,6 +367,12 @@ export async function resetAccount(accountId: string): Promise<void> {
   const keepProfile = Number(p?.suspended ?? 0) !== 0;
   await dropVideosOf(accountId).catch(() => null);
   await dropVoicesOf(accountId).catch(() => null);
+  // End monthly Connect plans before coach_links go: otherwise clients keep paying with no coach link left.
+  const pairs = await query<{ coach_id: string; client_id: string }>(
+    "SELECT coach_id, client_id FROM coach_links WHERE coach_id = ? OR client_id = ?",
+    [accountId, accountId],
+  );
+  for (const pair of pairs) await endPair(String(pair.coach_id), String(pair.client_id)).catch(() => null);
   await batch([
     { sql: "DELETE FROM sync_events WHERE account_id = ?", args: [accountId] },
     { sql: "DELETE FROM sync_usage WHERE account_id = ?", args: [accountId] },
