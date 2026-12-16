@@ -1666,8 +1666,10 @@ function curl(o: { load: Load; grip?: number; posture?: ArmPosture; hold?: Hold;
 }
 
 /**
- * Cross-body / pinwheel hammer curl: one arm at a time, curling the dumbbell across toward the
- * opposite shoulder (Melvin, 2026-12-07: both arms were curling straight up like a regular hammer curl).
+ * Cross-body / pinwheel hammer curl: one arm at a time, the dumbbell curling up across the chest
+ * toward the opposite shoulder (Melvin, 2026-12-07: both arms were curling straight up).
+ * The elbow stays beside the working ribs and flexes like a hinge. Pulling it across the sternum
+ * folded the joint sideways through the torso (Melvin, 2026-12-16).
  */
 function crossBodyCurl(): Motion {
   const grip = 0.23;
@@ -1696,22 +1698,22 @@ function crossBodyCurl(): Motion {
       const sh = torsoAt(B, hip, 0);
       const uL = d < 0.5 ? depthOf(d) : 0;
       const uR = d >= 0.5 ? depthOf(d - 0.5) : 0;
-      const hangAt = (sgn: number): Vec => {
-        const elbow = V(sh[0] - 0.02, sh[1] - B.upper * 0.98);
-        const h = swing(elbow, B.fore * 0.98, 8);
-        return V(h[0], h[1], sgn * grip);
+      // Hang matches a hammer curl. The hand arcs forward and across; the sine bulge keeps the
+      // dumbbell in front of the ribs on the way over.
+      const arm = (sgn: number, u: number): Vec => {
+        const hangE = V(sh[0] - 0.02, sh[1] - B.upper * 0.98);
+        const h0 = swing(hangE, B.fore * 0.98, 8);
+        const hang = V(h0[0], h0[1], sgn * grip);
+        const top = V(sh[0] + B.fore * 0.72, sh[1] - B.shDrop - B.fore * 0.36, -sgn * B.shW * 0.28);
+        const bulge = Math.sin(Math.PI * u) * B.fore * 0.16;
+        return V(lerp(hang[0], top[0], u) + bulge, lerp(hang[1], top[1], u), lerp(hang[2], top[2], u));
       };
-      // Elbow pinned at the side; the hand arcs up and across the chest toward the opposite shoulder.
-      const curlAt = (sgn: number, u: number): Vec => {
-        const elbow = V(sh[0] - 0.02, sh[1] - B.upper * 0.98, sgn * 0.05);
-        const h = swing(elbow, B.fore * 0.98, lerp(8, 130, u));
-        return V(h[0] + 0.05 * u, h[1], lerp(sgn * grip, -sgn * 0.14, u));
-      };
-      const pole = (sgn: number, u: number): Vec => (u > 0 ? V(-0.55, -0.15, -sgn * lerp(0.3, 0.85, u)) : V(-1, -0.2, sgn * 0.3));
+      // Back and out on the working side, so the elbow hinges instead of folding across the chest.
+      const pole = (sgn: number, u: number): Vec => V(lerp(-1, -0.45, u), lerp(-0.2, -0.85, u), sgn * lerp(0.3, 0.7, u));
       return {
         hip,
         sh,
-        hand: per(uL > 0 ? curlAt(-1, uL) : hangAt(-1), uR > 0 ? curlAt(1, uR) : hangAt(1)),
+        hand: per(arm(-1, uL), arm(1, uR)),
         elbowPole: per(pole(-1, uL), pole(1, uR)),
         headBlend: 1,
       };
