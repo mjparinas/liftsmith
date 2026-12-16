@@ -148,6 +148,24 @@ describe("who an assistant says it is", () => {
     expect(typeof checkClientDoc({ ...DOC, client_id: "https://other.example.com/m.json" }, CLIENT)).toBe("string");
     expect(typeof checkClientDoc({ ...DOC, redirect_uris: ["javascript:alert(1)"] }, CLIENT)).toBe("string");
     expect(typeof checkClientDoc({ ...DOC, token_endpoint_auth_method: "private_key_jwt" }, CLIENT)).toBe("string");
+  });
+
+  it("lets in a client that can also be public, as ChatGPT's metadata says it can (feedback, 2026-12-13)", () => {
+    // ChatGPT prefers private_key_jwt in the old single field but lists "none" too; we offer only "none", so that's used.
+    const chatgpt = {
+      ...DOC,
+      token_endpoint_auth_method: "private_key_jwt",
+      token_endpoint_auth_methods_supported: ["none", "private_key_jwt"],
+    };
+    expect(checkClientDoc(chatgpt, CLIENT)).toMatchObject({ clientId: CLIENT });
+    expect(typeof checkClientDoc({ ...DOC, token_endpoint_auth_methods_supported: ["private_key_jwt"] }, CLIENT)).toBe("string");
+    expect(
+      typeof checkClientDoc(
+        { ...DOC, token_endpoint_auth_method: "none", token_endpoint_auth_methods_supported: ["private_key_jwt"] },
+        CLIENT,
+      ),
+    ).toBe("string");
+    expect(checkClientDoc({ ...DOC, token_endpoint_auth_method: undefined }, CLIENT)).toMatchObject({ clientId: CLIENT });
     expect(checkClientDoc({ ...DOC, client_name: "Help‮er" }, CLIENT)).toMatchObject({ name: "Helper" });
   });
 
