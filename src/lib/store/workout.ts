@@ -221,12 +221,6 @@ export function swappedActive(
 }
 
 /**
- * Log set without the store: the event it writes and the workout after it, at `now`. The store's logSet uses it, and
- * so does the lock-screen notification's look-ahead (sessionAhead.ts), which runs it on a copy to know what the next
- * sets are before the lifter taps Log set with the app closed. `gym` and `profile` let later sets of the same exercise
- * adapt from how this one went (midAdjust.ts); without them, straight sets keep the dialled-in numbers as before.
- */
-/**
  * A rest that ran out before the next set was logged but was never closed (Log set tapped on the lock screen or a watch
  * while the app slept, replayed when it opened): closed where it ran out, as the workout screen does at the time, so the
  * set's own duration and the rest before it are measured from there and not from the set before.
@@ -242,6 +236,12 @@ export function closeRanOutRest(a: Active, now: number): Active {
   };
 }
 
+/**
+ * Log set without the store: the event it writes and the workout after it, at `now`. The store's logSet uses it, and
+ * so does the lock-screen notification's look-ahead (sessionAhead.ts), which runs it on a copy to know what the next
+ * sets are before the lifter taps Log set with the app closed. `gym` and `profile` let later sets of the same exercise
+ * adapt from how this one went (midAdjust.ts); without them, straight sets keep the dialled-in numbers as before.
+ */
 export function afterLog(
   given: Active,
   events: AppEvent[],

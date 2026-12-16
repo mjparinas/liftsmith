@@ -204,6 +204,23 @@ describe("data capture in a workout", () => {
     expect(sets[1].restSec).toBe(20);
   });
 
+  it("closes a rest that already ran out before a replayed Log set, so duration isn't stretched", () => {
+    const s = useApp.getState;
+    s().start();
+    s().skipWarmup();
+    vi.setSystemTime(NOW + 30_000);
+    s().logSet();
+    const rest = s().active!.restTotal;
+    const restUntil = s().active!.restUntil!;
+    // App slept past rest: Log set arrives later with the tap's own time after restUntil.
+    const tap = restUntil + 45_000;
+    vi.setSystemTime(tap);
+    s().logSet(tap);
+    const sets = s().events.filter((e): e is SetEvent => e.type === "set");
+    expect(sets[1].restSec).toBe(rest);
+    expect(sets[1].durationSec).toBe(45);
+  });
+
   it("logs a weigh-in as an event and makes it the body weight", () => {
     const s = useApp.getState;
     s().logBodyweight(81.25);

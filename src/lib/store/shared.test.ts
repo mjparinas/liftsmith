@@ -3,7 +3,7 @@ import "fake-indexeddb/auto";
 
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { appendEvents, eraseAll, load, stageEvents } from "../localdb";
+import { eraseAll, load, stageEvents } from "../localdb";
 import type { AppEvent } from "../types";
 import { reconcileActive } from "./shared";
 import type { Active } from "./workout";
@@ -89,7 +89,8 @@ describe("pending event staging", () => {
     // Simulate never reaching appendEvents: only the pending buffer has it.
     const snap = await load();
     expect(snap.events.some((e) => e.id === "pending-1")).toBe(true);
-    await appendEvents([ev]);
+    // load() re-appends into IndexedDB and clears the buffer so a later open doesn't depend on localStorage.
+    expect(localStorage.getItem("liftsmith.pendingEv")).toBeNull();
     const again = await load();
     expect(again.events.filter((e) => e.id === "pending-1")).toHaveLength(1);
   });

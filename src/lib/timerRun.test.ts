@@ -7,7 +7,18 @@ import { defaultProfile } from "@/lib/defaults";
 import { LEAD_SEC } from "@/lib/setTimer";
 import { runShortcut } from "@/lib/shortcuts";
 import { useApp } from "@/lib/store";
-import { holdForLog, resetTimerRun, startFromWatch, startLabel, timerOffer, timerSnapshot, watchTimerOffer } from "@/lib/timerRun";
+import {
+  absorbLogTap,
+  holdForLog,
+  noteTimerLogged,
+  resetTimerRun,
+  startFromWatch,
+  startLabel,
+  startTimer,
+  timerOffer,
+  timerSnapshot,
+  watchTimerOffer,
+} from "@/lib/timerRun";
 import { parseWatchResult, watchEvents } from "@/lib/watchWorkout";
 
 // Start timer from a watch (docs/decisions/set-timer.md "Started from the watch"): the watch counts the hold, the phone
@@ -105,6 +116,18 @@ describe("Start timer from a watch", () => {
     expect(st.active!.restUntil).toBeGreaterThan(Date.now());
     expect(timerOffer(st.active, st.events, Date.now())).toBeNull();
     expect(startFromWatch(st.active, st.events, "x", Date.now())).toBe(false);
+  });
+
+  it("absorbs a replayed Log set that was for a countdown the app already logged", () => {
+    const o = offer();
+    const start = Date.now();
+    startTimer(o.key, o.spec, start);
+    noteTimerLogged({ key: o.key, startAt: start, spec: o.spec }, start + s(LEAD_SEC + 40));
+    expect(runShortcut("log", start + s(LEAD_SEC + 20))).toBe("workout");
+    // Absorbed: the plank set was not logged again from the shortcut.
+    expect(lastSet()).toBeUndefined();
+    // Only the first replayed tap is absorbed; a later one logs.
+    expect(absorbLogTap(start + s(LEAD_SEC + 10))).toBe(false);
   });
 });
 

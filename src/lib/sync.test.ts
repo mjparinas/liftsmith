@@ -129,6 +129,22 @@ describe("orphan outbox ids", () => {
     expect(posts).toBeLessThan(10);
     expect(readSync().out).not.toContain("gone");
   });
+
+  it("drops an outbox id with no local body and no pending buffer", async () => {
+    localStorage.setItem(ACCOUNT_KEY, JSON.stringify({ token: "t", id: "acc", email: null, providers: [], via: "email" }));
+    useAccount.setState({ account: { token: "t", id: "acc", email: null, providers: [], via: "email" } });
+    writeSync({ ...emptySync(), first: false, seeded: true, out: ["ghost"] });
+    useApp.setState({ events: [] });
+    let posts = 0;
+    vi.stubGlobal("fetch", async (_url: string, init: RequestInit) => {
+      posts++;
+      const body = JSON.parse(String(init.body)) as SyncRequest;
+      return new Response(JSON.stringify(await serverSync("acc", "this-device", body)), { status: 200 });
+    });
+    await syncNow();
+    expect(posts).toBeLessThan(10);
+    expect(readSync().out).not.toContain("ghost");
+  });
 });
 
 describe("which sign-in buttons show", () => {

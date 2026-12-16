@@ -6,6 +6,7 @@
 // Events merge by id, so order and repeats don't matter; the profile and gyms are last write wins.
 import { installId } from "./analytics";
 import { api, AuthError, forgetAccount, readAccount, setAccountPro, useAccount, type AccountAccess } from "./auth";
+import { pendingEventIds } from "./localdb";
 import { track } from "./net";
 import { useApp } from "./store";
 import { noteChanged, onOutbox, readSync, seedOutbox, unsynced, writeSync, type SyncState } from "./syncOutbox";
@@ -182,12 +183,14 @@ async function run(): Promise<void> {
       const sentIds = new Set(ids);
       const sentDel = new Set(del);
       // Remotely deleted ids must leave the outbox: otherwise pickBatch keeps skipping them forever and the sync
-      // loop never empties `out` (hundreds of empty POSTs → rate limit).
+      // loop never empties `out` (hundreds of empty POSTs → rate limit). Also drop ids confirmed gone locally
+      // (not in the store and not still only in the pending-before-IDB buffer — that race is the #930 design).
       const remoteGone = new Set(reply.deleted);
+      const alive = new Set([...useApp.getState().events.map((e) => e.id), ...pendingEventIds()]);
       writeSync({
         ...after,
         cursor: reply.cursor,
-        out: after.out.filter((id) => !sentIds.has(id) && !remoteGone.has(id)),
+        out: after.out.filter((id) => !sentIds.has(id) && !remoteGone.has(id) && alive.has(id)),
         del: after.del.filter((id) => !sentDel.has(id)),
         gyms: merged.known,
         first: false,
