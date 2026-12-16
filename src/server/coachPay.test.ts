@@ -308,7 +308,25 @@ describe("the Connect webhook", () => {
 
   it("refreshCoachFees updates the application fee on live monthly plans", async () => {
     await ready();
+    await setFlag("coachPlans", true, 100, "test", NOW);
     await setFlag("coachPayFee", 2, 100, "test", NOW);
+    // Plain Pro (web) so feeFor is 2%, not a Coach plan's 0.
+    const pro: StripeEvent = {
+      id: "evt_pro_fee",
+      type: "customer.subscription.created",
+      created: Math.floor(NOW / 1000),
+      livemode: true,
+      data: {
+        object: {
+          id: "sub_pro",
+          customer: "cus_pro",
+          status: "active",
+          metadata: { account_id: "coach" },
+          items: { data: [{ current_period_end: Math.floor((NOW + 30 * 86_400_000) / 1000), price: { id: "price_a" } }] },
+        },
+      },
+    };
+    await storeStripeEvent(pro, { prices: { monthly: "price_m", annual: "price_a" }, live: true }, NOW);
     await storeConnectEvent(
       event("checkout.session.completed", {
         id: "cs_fee",
@@ -322,7 +340,7 @@ describe("the Connect webhook", () => {
     );
     calls.length = 0;
     expect(await refreshCoachFees("coach", CFG, fake, NOW)).toBe(1);
-    expect(calls.some((c) => c.method === "POST" && c.url.includes("/subscriptions/sub_fee") && c.body.includes("application_fee_percent"))).toBe(
+    expect(calls.some((c) => c.method === "POST" && c.url.includes("/subscriptions/sub_fee") && c.body.includes("application_fee_percent=2"))).toBe(
       true,
     );
     await run("UPDATE coach_subs SET status = 'canceled' WHERE sub_id = ?", ["sub_fee"]);
