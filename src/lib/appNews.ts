@@ -53,9 +53,10 @@ export const RELEASES: readonly AppRelease[] = [
   {
     version: "0.79.3",
     day: "2026-12-27",
-    headline: "Billing, lock-screen logging, deloads and coaching notes stay honest",
+    headline: "Lift pictures on Today stay small beside each exercise. Billing, logging and coaching notes stay honest",
     changes: [
       { id: "crossBodyElbow", kind: "fixed", icon: "dumbbell" },
+      { id: "planStillSize", kind: "fixed", icon: "dumbbell", route: "today" },
       { id: "webCancel", kind: "fixed", icon: "dollar", route: "account" },
       { id: "androidTapResume", kind: "fixed", icon: "bell", gate: "native", route: "today" },
       { id: "coachNoteBleed", kind: "fixed", icon: "people", route: "trainer" },

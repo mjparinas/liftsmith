@@ -31,4 +31,18 @@ describe("ExerciseStill", () => {
     expect(img.alt).toBe("");
     expect(screen.getByText("2")).toBeInTheDocument();
   });
+
+  it("keeps the still in a 44px grid so an inline box cannot grow to the file size", () => {
+    render(<ExerciseStill id="deadlift" n={1} hue="#38d6e8" />);
+    const img = document.querySelector('img[src="/stills/deadlift.webp"]') as HTMLImageElement;
+    const box = img.parentElement as HTMLElement;
+    // Width and height are ignored on an inline span, which let the 320px still fill the plan row.
+    expect(box.className).toContain("grid");
+    expect(box.className).toContain("h-11");
+    expect(box.className).toContain("w-11");
+    expect(box.className).toContain("overflow-hidden");
+    expect(img.className).toContain("h-11");
+    expect(img.className).toContain("w-11");
+    expect(img.className).toContain("max-w-11");
+  });
 });

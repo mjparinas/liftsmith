@@ -7,6 +7,9 @@ export const en = {
   "wn.c.crossBodyElbow.title": "Cross-body curl elbow bends the right way",
   "wn.c.crossBodyElbow.body":
     "The how-to figure keeps the elbow beside the ribs and curls the dumbbell up across the chest, instead of bending the joint sideways.",
+  "wn.c.planStillSize.title": "Plan pictures stay small",
+  "wn.c.planStillSize.body":
+    "Each lift on Today and in Coming up shows a small picture beside the name, instead of one that fills the card.",
   "wn.c.webCancel.title": "Cancelling Pro on the web works",
   "wn.c.webCancel.body": "Ending a web Pro subscription on Account now cancels it for real, instead of failing quietly.",
   "wn.c.androidTapResume.title": "Lock-screen taps wait until you're back",
@@ -621,6 +624,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.crossBodyElbow.title": "El codo del curl cruzado se dobla bien",
   "wn.c.crossBodyElbow.body":
     "La figura mantiene el codo junto a las costillas y sube la mancuerna cruzando el pecho, en lugar de doblar la articulación hacia un lado.",
+  "wn.c.planStillSize.title": "Las fotos del plan se quedan pequeñas",
+  "wn.c.planStillSize.body":
+    "Cada ejercicio en Hoy y en A continuación muestra una foto pequeña junto al nombre, en vez de una que llena la tarjeta.",
   "wn.c.webCancel.title": "Cancelar Pro en la web funciona",
   "wn.c.webCancel.body": "Terminar una suscripción Pro de la web en Cuenta ahora la cancela de verdad, en lugar de fallar en silencio.",
   "wn.c.androidTapResume.title": "Los toques de la pantalla de bloqueo esperan a que vuelvas",
@@ -1256,6 +1262,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.crossBodyElbow.title": "Le coude du curl croisé se plie comme il faut",
   "wn.c.crossBodyElbow.body":
     "La figure garde le coude le long des côtes et monte l’haltère en travers de la poitrine, au lieu de plier l’articulation sur le côté.",
+  "wn.c.planStillSize.title": "Les images du plan restent petites",
+  "wn.c.planStillSize.body":
+    "Chaque exercice sur Aujourd’hui et dans À suivre montre une petite image à côté du nom, au lieu d’une qui remplit la carte.",
   "wn.c.webCancel.title": "Annuler Pro sur le web fonctionne",
   "wn.c.webCancel.body": "Mettre fin à un abonnement Pro web dans Compte l’annule vraiment, au lieu d’échouer en silence.",
   "wn.c.androidTapResume.title": "Les taps de l’écran de verrouillage attendent ton retour",
@@ -1895,6 +1904,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.crossBodyElbow.title": "Der Ellbogen beim diagonalen Curl beugt richtig",
   "wn.c.crossBodyElbow.body":
     "Die Figur hält den Ellbogen neben den Rippen und führt die Hantel über die Brust nach oben, statt das Gelenk seitlich abzuknicken.",
+  "wn.c.planStillSize.title": "Planbilder bleiben klein",
+  "wn.c.planStillSize.body":
+    "Jede Übung auf Heute und unter Als Nächstes zeigt ein kleines Bild neben dem Namen, statt eines, das die Karte füllt.",
   "wn.c.webCancel.title": "Pro im Web kündigen funktioniert",
   "wn.c.webCancel.body": "Ein Web-Pro-Abo unter Konto zu beenden kündigt es jetzt wirklich, statt still zu scheitern.",
   "wn.c.androidTapResume.title": "Sperrbildschirm-Tipps warten, bis du zurück bist",
@@ -2528,6 +2540,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.crossBodyElbow.title": "Il gomito del curl incrociato si piega bene",
   "wn.c.crossBodyElbow.body":
     "La figura tiene il gomito vicino alle costole e porta il manubrio in alto attraverso il petto, invece di piegare l’articolazione di lato.",
+  "wn.c.planStillSize.title": "Le immagini del piano restano piccole",
+  "wn.c.planStillSize.body":
+    "Ogni esercizio su Oggi e in «In arrivo» mostra una piccola immagine accanto al nome, invece di una che riempie la scheda.",
   "wn.c.webCancel.title": "Annullare Pro sul web funziona",
   "wn.c.webCancel.body": "Terminare un abbonamento Pro web in Account ora lo annulla davvero, invece di fallire in silenzio.",
   "wn.c.androidTapResume.title": "I tocchi della schermata di blocco aspettano che torni",
@@ -3161,6 +3176,8 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.crossBodyElbow.title": "クロスボディカールの肘が正しく曲がる",
   "wn.c.crossBodyElbow.body":
     "ハウツーのフィギュアは肘を肋骨のそばに保ったまま、ダンベルを胸の前を横切って上げます。関節が横に折れません。",
+  "wn.c.planStillSize.title": "プランの画像は小さく横に",
+  "wn.c.planStillSize.body": "今日と「この後」の各種目は、カードいっぱいに広がらず、名前の横に小さな画像で出ます。",
   "wn.c.webCancel.title": "ウェブでの Pro 解約が正しく動く",
   "wn.c.webCancel.body": "アカウントからウェブの Pro を終了すると、静かに失敗せず、本当に解約されます。",
   "wn.c.androidTapResume.title": "ロック画面のタップは戻るまで待つ",
@@ -3759,6 +3776,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.crossBodyElbow.title": "O cotovelo do curl cruzado dobra certo",
   "wn.c.crossBodyElbow.body":
     "A figura mantém o cotovelo junto às costelas e sobe o haltere cruzando o peito, em vez de dobrar a articulação para o lado.",
+  "wn.c.planStillSize.title": "As imagens do plano ficam pequenas",
+  "wn.c.planStillSize.body":
+    "Cada exercício em Hoje e em A seguir mostra uma imagem pequena ao lado do nome, em vez de uma que enche o cartão.",
   "wn.c.webCancel.title": "Cancelar Pro na web funciona",
   "wn.c.webCancel.body": "Encerrar uma assinatura Pro da web em Conta agora a cancela de verdade, em vez de falhar em silêncio.",
   "wn.c.androidTapResume.title": "Toques na tela de bloqueio esperam você voltar",
@@ -4381,6 +4401,8 @@ export const pt: Partial<Record<Key, Message>> = {
 export const ko: Partial<Record<Key, Message>> = {
   "wn.c.crossBodyElbow.title": "크로스 바디 컬의 팔꿈치가 맞게 굽혀요",
   "wn.c.crossBodyElbow.body": "시연 피규어가 팔꿈치를 갈비뼈 옆에 두고, 덤벨을 가슴 앞으로 가로질러 올려요. 관절이 옆으로 꺾이지 않아요.",
+  "wn.c.planStillSize.title": "계획 그림은 작게 옆에",
+  "wn.c.planStillSize.body": "오늘과 «다음 순서»의 각 동작은 카드를 채우는 큰 그림 대신 이름 옆에 작은 그림으로 나옵니다.",
   "wn.c.webCancel.title": "웹에서 Pro 해지가 제대로 됩니다",
   "wn.c.webCancel.body": "계정에서 웹 Pro 구독을 끝내면 조용히 실패하지 않고 실제로 해지됩니다.",
   "wn.c.androidTapResume.title": "잠금 화면 탭은 돌아올 때까지 기다립니다",
@@ -4961,6 +4983,8 @@ export const ko: Partial<Record<Key, Message>> = {
 export const pl: Partial<Record<Key, Message>> = {
   "wn.c.crossBodyElbow.title": "Łokieć przy uginaniu w poprzek zgina się dobrze",
   "wn.c.crossBodyElbow.body": "Figurka trzyma łokieć przy żebrach i unosi hantel w górę w poprzek klatki, zamiast zginać staw na bok.",
+  "wn.c.planStillSize.title": "Obrazki planu zostają małe",
+  "wn.c.planStillSize.body": "Każde ćwiczenie na Dziś i w Dalej pokazuje mały obrazek obok nazwy, zamiast takiego, który wypełnia kartę.",
   "wn.c.webCancel.title": "Anulowanie Pro w sieci działa",
   "wn.c.webCancel.body": "Zakończenie subskrypcji Pro z sieci w Koncie naprawdę ją anuluje, zamiast cicho się nie udać.",
   "wn.c.androidTapResume.title": "Dotknięcia ekranu blokady czekają, aż wrócisz",
@@ -5583,6 +5607,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.crossBodyElbow.title": "Çapraz curl dirseği doğru bükülüyor",
   "wn.c.crossBodyElbow.body":
     "Nasıl yapılır figürü dirseği kaburgaların yanında tutup dambılı göğsün üzerinden yukarı kıvırıyor, eklemi yana kırmıyor.",
+  "wn.c.planStillSize.title": "Plan görselleri küçük kalır",
+  "wn.c.planStillSize.body":
+    "Bugün’de ve Sıradaki’de her hareket, kartı dolduran büyük bir görsel yerine adının yanında küçük bir görsel gösterir.",
   "wn.c.webCancel.title": "Web’de Pro iptali çalışıyor",
   "wn.c.webCancel.body": "Hesap’tan web Pro aboneliğini bitirmek artık sessizce başarısız olmak yerine gerçekten iptal ediyor.",
   "wn.c.androidTapResume.title": "Kilit ekranı dokunuşları dönmeni bekliyor",
