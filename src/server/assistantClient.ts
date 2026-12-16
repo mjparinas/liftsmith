@@ -107,6 +107,19 @@ const cleanName = (v: unknown, fallback: string) => {
   return (s || fallback).slice(0, 80);
 };
 
+/**
+ * Whether the client can connect as a public client (no client authentication, PKCE only), the one method our token
+ * endpoint offers. A client that lists the methods it can use (`token_endpoint_auth_methods_supported`, as ChatGPT
+ * does: ["none", "private_key_jwt"]) picks from what both sides support, so "none" on that list is enough, whatever
+ * its older single `token_endpoint_auth_method` prefers. Without the list, the single field must be "none" or absent.
+ * A client that can only sign its requests (private_key_jwt alone) isn't something we check, so it can't connect.
+ */
+export function canBePublic(d: Record<string, unknown>): boolean {
+  const many = d.token_endpoint_auth_methods_supported;
+  if (Array.isArray(many)) return many.includes("none");
+  return d.token_endpoint_auth_method === undefined || d.token_endpoint_auth_method === "none";
+}
+
 /** Reads a fetched document: it must name itself by the same address and list where to send the lifter back. */
 export function checkClientDoc(raw: unknown, clientId: string): ClientDoc | string {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return "The assistant's metadata isn't a JSON object.";
@@ -115,9 +128,7 @@ export function checkClientDoc(raw: unknown, clientId: string): ClientDoc | stri
   const uris = d.redirect_uris;
   if (!Array.isArray(uris) || !uris.length || uris.length > 20 || !uris.every(redirectOk))
     return "The assistant's metadata needs redirect_uris (HTTPS, or HTTP to localhost).";
-  // Public clients only: a client that wants to sign its requests (private_key_jwt) isn't something we check.
-  if (d.token_endpoint_auth_method !== undefined && d.token_endpoint_auth_method !== "none")
-    return 'Only public clients (token_endpoint_auth_method "none") can connect.';
+  if (!canBePublic(d)) return 'Only public clients (token_endpoint_auth_method "none") can connect.';
   if (Array.isArray(d.grant_types) && !d.grant_types.includes("authorization_code"))
     return "The assistant's metadata doesn't allow the authorization_code grant.";
   if (Array.isArray(d.response_types) && !d.response_types.includes("code"))
