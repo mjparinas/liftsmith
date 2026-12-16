@@ -31,7 +31,7 @@ import {
   type Sessions,
   type Slot,
 } from "@/lib/booking";
-import { dayKey, monthGrid, weekdayNames } from "@/lib/dashboard";
+import { dayKey, monthGrid } from "@/lib/dashboard";
 import { monthOf, monthsBetween, shiftMonth, type YearMonth } from "@/lib/history";
 import { date, t } from "@/lib/i18n";
 import { haptic, oops, sound } from "@/lib/juice";
@@ -39,6 +39,7 @@ import { trainerError, useCoachNotes, type Person, type Role } from "@/lib/train
 import { useNow } from "@/lib/useNow";
 
 import { Icon } from "./icons";
+import { MonthNav, WeekdayHead } from "./MonthNav";
 import { Button, Chip, Section, Sheet } from "./ui";
 import { useMonthSwipe } from "./useMonthSwipe";
 
@@ -131,40 +132,15 @@ export function CoachSessions({
           )}
         </div>
         <section className="card mt-2 p-3 desk:col-start-1 desk:row-start-2" aria-label={month} data-testid="schedule-calendar" {...swipe}>
-          <div className="mb-2 flex items-center justify-between gap-2">
-            <button
-              type="button"
-              onClick={() => shift(-1)}
-              disabled={!canBack}
-              className="press grid h-11 w-11 place-items-center rounded-xl border border-line bg-raised disabled:opacity-40"
-              aria-label={t("dash.prevMonth")}
-            >
-              <Icon name="chevronLeft" size={20} />
-            </button>
-            <h3 className="text-center leading-tight" aria-live="polite">
-              <span className="block font-semibold">{month}</span>{" "}
-              <span className="num block text-sm text-muted">{monthSlots.length ? counts(monthSlots).join(" · ") : t("bk.monthNone")}</span>
-            </h3>
-            <button
-              type="button"
-              onClick={() => shift(1)}
-              disabled={!canNext}
-              className="press grid h-11 w-11 place-items-center rounded-xl border border-line bg-raised disabled:opacity-40"
-              aria-label={t("dash.nextMonth")}
-            >
-              <Icon name="chevronRight" size={20} />
-            </button>
-          </div>
+          <MonthNav
+            month={month}
+            sub={monthSlots.length ? counts(monthSlots).join(" · ") : t("bk.monthNone")}
+            onShift={shift}
+            canBack={canBack}
+            canNext={canNext}
+          />
           <table key={`${ym.y}-${ym.m}`} className="fade w-full table-fixed border-separate border-spacing-0.5">
-            <thead>
-              <tr>
-                {weekdayNames().map((d) => (
-                  <th key={d} scope="col" className="pb-1 text-xs font-medium text-faint">
-                    {d}
-                  </th>
-                ))}
-              </tr>
-            </thead>
+            <WeekdayHead />
             <tbody>
               {monthGrid(ym.y, ym.m).map((row, i) => (
                 <tr key={i}>

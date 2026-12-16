@@ -2,7 +2,7 @@
 
 import { Fragment, useMemo, useState } from "react";
 
-import { dayKey, monthGrid, sessionDetail, weekdayNames } from "@/lib/dashboard";
+import { dayKey, monthGrid, sessionDetail } from "@/lib/dashboard";
 import type { SessionSummary } from "@/lib/derive";
 import { sessionNoteOf } from "@/lib/editHistory";
 import { EXERCISE_BY_ID } from "@/lib/exercises";
@@ -23,6 +23,7 @@ import { useGame } from "./Achievements";
 import { EditWorkoutSheet } from "./EditWorkout";
 import { setText } from "./format";
 import { Icon } from "./icons";
+import { MonthNav, WeekdayHead } from "./MonthNav";
 import { go } from "./router";
 import { ShareSheet, useShareContext } from "./ShareSheet";
 import { FAMILY_HUE, familyOf, type Family } from "./theme";
@@ -108,40 +109,9 @@ export function HistoryCalendar() {
   return (
     <>
       <section className="card p-3" aria-label={month} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} data-testid="history-calendar">
-        <div className="mb-2 flex items-center justify-between gap-2">
-          <button
-            type="button"
-            onClick={() => shift(-1)}
-            disabled={!canBack}
-            className="press grid h-11 w-11 place-items-center rounded-xl border border-line bg-raised disabled:opacity-40"
-            aria-label={t("dash.prevMonth")}
-          >
-            <Icon name="chevronLeft" size={20} />
-          </button>
-          <h3 className="text-center leading-tight" aria-live="polite">
-            <span className="block font-semibold">{month}</span>{" "}
-            <span className="num block text-sm text-muted">{t("dash.workoutsN", { count: inMonth.length })}</span>
-          </h3>
-          <button
-            type="button"
-            onClick={() => shift(1)}
-            disabled={!canNext}
-            className="press grid h-11 w-11 place-items-center rounded-xl border border-line bg-raised disabled:opacity-40"
-            aria-label={t("dash.nextMonth")}
-          >
-            <Icon name="chevronRight" size={20} />
-          </button>
-        </div>
+        <MonthNav month={month} sub={t("dash.workoutsN", { count: inMonth.length })} onShift={shift} canBack={canBack} canNext={canNext} />
         <table key={`${ym.y}-${ym.m}`} className="fade w-full table-fixed border-separate border-spacing-0.5">
-          <thead>
-            <tr>
-              {weekdayNames().map((d) => (
-                <th key={d} scope="col" className="pb-1 text-xs font-medium text-faint">
-                  {d}
-                </th>
-              ))}
-            </tr>
-          </thead>
+          <WeekdayHead />
           <tbody>
             {monthGrid(ym.y, ym.m).map((row, i) => (
               <tr key={i}>

@@ -17,10 +17,9 @@ import { coachPlanOf } from "./coachPlan";
 import { batch, query, run } from "./db";
 import { flagStates } from "./flags";
 import { notifyCoach } from "./push";
-import { formBody, StripeError, verifySignature, type Fetch } from "./stripe";
+import { StripeError, stripeRequest, verifySignature, type Fetch } from "./stripe";
 
 type Env = Record<string, string | undefined>;
-const API = "https://api.stripe.com/v1";
 
 export interface PayConfig {
   secret: string;
@@ -80,28 +79,14 @@ export const PAY_LIMITS = {
   history: 10,
 };
 
-export async function call<T>(
+export const call = <T>(
   cfg: PayConfig,
   method: "GET" | "POST" | "DELETE",
   path: string,
   params: Record<string, string | number | boolean | undefined> = {},
   account?: string,
   f: Fetch = fetch,
-) {
-  const body = formBody(params);
-  const r = await f(method === "GET" && body ? `${API}${path}?${body}` : `${API}${path}`, {
-    method,
-    headers: {
-      Authorization: `Bearer ${cfg.secret}`,
-      ...(account ? { "Stripe-Account": account } : {}),
-      ...(method === "POST" ? { "Content-Type": "application/x-www-form-urlencoded" } : {}),
-    },
-    body: method === "POST" ? body : undefined,
-  });
-  const json = (await r.json().catch(() => ({}))) as T & { error?: { message?: string } };
-  if (!r.ok) throw new StripeError(json.error?.message ?? `Stripe answered ${r.status}`, r.status);
-  return json as T;
-}
+) => stripeRequest<T>(cfg.secret, method, path, params, f, account);
 
 // ---------- The coach's Stripe account ----------
 

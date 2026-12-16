@@ -6,6 +6,7 @@
 // Capacitor BLE plugin, which keeps reading with the screen off.
 import type { MessageKey } from "@/locales/en";
 
+import { bleSupported, within as withTimeout } from "./ble";
 import { t } from "./i18n";
 import { isNative } from "./juice";
 
@@ -83,22 +84,6 @@ export function hrMessage(problem: HrProblem, device?: string): string | null {
   return fitbit || (problem === "notFound" && !device) ? `${main} ${t("hr.tip.fitbit")}` : main;
 }
 
-function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
-  return new Promise((resolve, reject) => {
-    const id = setTimeout(() => reject(new Error("timed out")), ms);
-    p.then(
-      (v) => {
-        clearTimeout(id);
-        resolve(v);
-      },
-      (e) => {
-        clearTimeout(id);
-        reject(e);
-      },
-    );
-  });
-}
-
 const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /** Run one step, retrying while it fails; throws an HrError naming the step's problem. */
@@ -147,9 +132,7 @@ type BT = {
 };
 type Ble = (typeof import("@capacitor-community/bluetooth-le"))["BleClient"];
 
-export function hrSupported(): boolean {
-  return isNative() || (typeof navigator !== "undefined" && "bluetooth" in navigator);
-}
+export const hrSupported = bleSupported;
 
 /** The monitor that last connected, so the next workout can reconnect to it without a scan. */
 export interface SavedHr {

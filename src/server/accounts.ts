@@ -24,6 +24,7 @@ import { visitDeletes } from "./gymInsights";
 import { placeReportDeletes } from "./gymPlaceReports";
 import { placeDeletes } from "./gymPlaces";
 import { posterDeletes } from "./gymPosters";
+import { clientIp } from "./http";
 import { verifiedEmail, verifyIdToken, type Claims, type Provider } from "./idToken";
 import { programReviewCleanup } from "./programReviews";
 import { codeMail } from "./reminderEmails";
@@ -433,7 +434,7 @@ async function appleRevoke(stored: string): Promise<void> {
 
 /** A per-address hourly limit for the sign-in routes (shared across instances). */
 export async function limited(req: Request, route: string, limit: number): Promise<boolean> {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "?";
+  const ip = clientIp(req);
   try {
     return !(await rateLimit(`auth:${route}:${ip}`, limit, 3_600_000));
   } catch {

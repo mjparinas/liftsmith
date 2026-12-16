@@ -3,6 +3,7 @@
 import { checkPageView } from "@/lib/analyticsSchema";
 import { storePageView, whereFrom } from "@/server/collect";
 import { rateLimit } from "@/server/db";
+import { clientIp } from "@/server/http";
 
 export async function POST(req: Request) {
   if (Number(req.headers.get("content-length") ?? 0) > 4000) return new Response(null, { status: 413 });
@@ -18,7 +19,7 @@ export async function POST(req: Request) {
   }
   const pv = checkPageView(body);
   if (!pv) return new Response(null, { status: 400 });
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "?";
+  const ip = clientIp(req);
   try {
     if (!(await rateLimit(`pv:${ip}`, 300, 3_600_000))) return new Response(null, { status: 429 });
     await storePageView(pv, { ip, ua: req.headers.get("user-agent") ?? "", ownHost: new URL(req.url).hostname, ...whereFrom(req.headers) });

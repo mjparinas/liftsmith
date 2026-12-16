@@ -7,6 +7,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { plainMail } from "@/server/reminderEmails";
 
 import { query, rateLimit, run } from "./db";
+import { clientIp } from "./http";
 import { passedSecondStep } from "./twoFactor";
 
 export const COOKIE = "ls_admin";
@@ -76,7 +77,7 @@ function adminLinkMail(link: string) {
 /** Starts a sign-in: emails a link if the address is on a list. Always answers the same, so the list can't be probed. */
 export async function startSignIn(req: Request, email: string, send: typeof fetch = fetch, now = Date.now()): Promise<Response> {
   const e = email.trim().toLowerCase();
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "?";
+  const ip = clientIp(req);
   if (!(await rateLimit(`admin-login:${ip}`, 10, 15 * 60_000, now)))
     return json(429, { error: "Too many tries. Wait 15 minutes and try again." });
   const sent = { ok: true, message: "If that address is an admin, a sign-in link is on its way. It works once, for 15 minutes." };

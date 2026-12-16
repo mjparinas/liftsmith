@@ -22,7 +22,7 @@ import { trainerError } from "@/lib/trainer";
 import type { PlanSource } from "@/lib/types";
 import { useNow } from "@/lib/useNow";
 
-import { Icon } from "./icons";
+import { MonthNav } from "./MonthNav";
 import { Button, Chip, Skeleton } from "./ui";
 import { useMonthSwipe } from "./useMonthSwipe";
 
@@ -144,27 +144,7 @@ export function ProgramCalendar({
         {!data && !error && <Skeleton className="h-64" />}
         {data && (
           <section className="card p-3" aria-label={month} {...swipe}>
-            <div className="mb-2 flex items-center justify-between gap-2">
-              <button
-                type="button"
-                onClick={() => shift(-1)}
-                className="press grid h-11 w-11 place-items-center rounded-xl border border-line bg-raised"
-                aria-label={t("dash.prevMonth")}
-              >
-                <Icon name="chevronLeft" size={20} />
-              </button>
-              <h3 className="text-center font-semibold" aria-live="polite">
-                {month}
-              </h3>
-              <button
-                type="button"
-                onClick={() => shift(1)}
-                className="press grid h-11 w-11 place-items-center rounded-xl border border-line bg-raised"
-                aria-label={t("dash.nextMonth")}
-              >
-                <Icon name="chevronRight" size={20} />
-              </button>
-            </div>
+            <MonthNav month={month} onShift={shift} />
             <div className="grid grid-cols-7 gap-1 text-center text-xs font-medium text-muted">
               {weekdayNames().map((w) => (
                 <div key={w}>{w}</div>
@@ -353,27 +333,7 @@ export function AthleteProgramCalendar({ src }: { src: Extract<PlanSource, { kin
       data-testid="athlete-program-calendar"
     >
       <section className="card p-3" aria-label={month} {...swipe}>
-        <div className="mb-2 flex items-center justify-between gap-2">
-          <button
-            type="button"
-            onClick={() => shift(-1)}
-            className="press grid h-11 w-11 place-items-center rounded-xl border border-line bg-raised"
-            aria-label={t("dash.prevMonth")}
-          >
-            <Icon name="chevronLeft" size={20} />
-          </button>
-          <h3 className="text-center font-semibold" aria-live="polite">
-            {month}
-          </h3>
-          <button
-            type="button"
-            onClick={() => shift(1)}
-            className="press grid h-11 w-11 place-items-center rounded-xl border border-line bg-raised"
-            aria-label={t("dash.nextMonth")}
-          >
-            <Icon name="chevronRight" size={20} />
-          </button>
-        </div>
+        <MonthNav month={month} onShift={shift} />
         <div className="grid grid-cols-7 gap-1 text-center text-xs font-medium text-muted">
           {weekdayNames().map((w) => (
             <div key={w}>{w}</div>
