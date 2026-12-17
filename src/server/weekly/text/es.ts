@@ -20,11 +20,12 @@ export const emails: Record<string, Words> = {
       "Cada peso que elige el plan es uno que puedes cargar, pero solo si la app conoce tu equipo. Cinco minutos aquí hacen que cada entrenamiento encaje con tu gimnasio.",
     points: [
       "Añade tus barras, discos, mancuernas y pesas rusas tal como son, incluidos los discos raros y las mancuernas fijas.",
+      "En Discos, añade los discos de cambio que tengas — microdiscos de 1,25 lb (o 1,25 kg) para saltos de 2,5 en lugar de 5 — o cualquier tamaño raro como un par.",
       "Añade las máquinas y sus ajustes, para recordar la altura del asiento y el número del pasador.",
       "¿Entrenas en más de un sitio? Configura cada gimnasio y, en los teléfonos, se elige el correcto al llegar.",
       "Comparte la configuración de un gimnasio como enlace, para que tu compañero empiece con el mismo equipo.",
     ],
-    dyk: "La memoria de discos (Ajustes › Entrenamiento en curso) muestra solo los discos que hay que poner o quitar entre series.",
+    dyk: "Los gimnasios en casa en libras empiezan con un par de discos de 1,25 lb; los comerciales en libras se quedan en 2,5 lb, como la mayoría de salas.",
   },
   import: {
     title: "Trae contigo todo tu historial",

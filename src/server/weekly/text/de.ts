@@ -20,11 +20,12 @@ export const emails: Record<string, Words> = {
       "Jedes Gewicht, das der Plan wählt, kannst du auch auflegen, aber nur, wenn die App deine Ausrüstung kennt. Fünf Minuten hier, und jedes Training passt genau zu deinem Studio.",
     points: [
       "Trag deine Stangen, Scheiben, Kurzhanteln und Kettlebells so ein, wie sie sind, auch ungewöhnliche Scheiben und feste Kurzhanteln.",
+      "Unter Scheiben kannst du Wechselgewichte hinzufügen — Mikroplatten mit 1,25 lb (oder 1,25 kg) für 2,5er- statt 5er-Schritte — oder jedes unübliche Gewicht als Paar.",
       "Trag Geräte und ihre Einstellungen ein, damit Sitzhöhe und Steckplatz gespeichert sind.",
       "Du trainierst an mehreren Orten? Richte jedes Studio ein, und auf den Handys wird beim Ankommen das richtige gewählt.",
       "Teile die Einrichtung eines Studios als Link, damit dein Trainingspartner mit derselben Ausrüstung startet.",
     ],
-    dyk: "Das Scheibengedächtnis (Einstellungen › Training) zeigt zwischen den Sätzen nur die Scheiben, die drauf- oder runtermüssen.",
+    dyk: "Heimstudios in Pfund starten mit einem Paar 1,25-lb-Scheiben; kommerzielle Pfund-Kits bleiben bei 2,5 lb, wie die meisten Studios.",
   },
   import: {
     title: "Nimm deine ganze Trainingshistorie mit",

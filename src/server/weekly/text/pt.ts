@@ -20,11 +20,12 @@ export const emails: Record<string, Words> = {
       "Todo peso que o plano escolhe é um peso que você consegue montar, mas só se o app conhecer o seu equipamento. Cinco minutos aqui fazem cada treino caber exatamente na sua academia.",
     points: [
       "Adicione suas barras, anilhas, halteres e kettlebells do jeito que são, incluindo anilhas avulsas e halteres fixos.",
+      "Em Anilhas, adicione as anilhas de mudança que você tem — microanilhas de 1,25 lb (ou 1,25 kg) para saltos de 2,5 em vez de 5 — ou qualquer tamanho ímpar como um par.",
       "Adicione as máquinas e seus ajustes, para lembrar a altura do banco e o número do pino.",
       "Treina em mais de um lugar? Configure cada academia, e no celular a certa é escolhida quando você chega.",
       "Compartilhe a configuração de uma academia por link, para que um parceiro de treino comece com o mesmo equipamento.",
     ],
-    dyk: "A memória inteligente de anilhas (Ajustes › Treino) mostra só as anilhas a colocar ou tirar entre as séries.",
+    dyk: "Academias em casa em libras começam com um par de anilhas de 1,25 lb; kits comerciais em libras ficam em 2,5 lb, como a maioria das academias.",
   },
   import: {
     title: "Traga todo o seu histórico de treino",

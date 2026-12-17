@@ -51,10 +51,17 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.79.3",
+    version: "0.80.0",
+    day: "2026-12-28",
+    headline: "1.25 lb microplates on home gyms, and add any change-plate size under Plates",
+    changes: [{ id: "microPlates", kind: "better", icon: "dumbbell", route: "gym" }],
+  },
+  {
+    version: "0.79.4",
     day: "2026-12-27",
     headline: "Lift pictures on Today stay small beside each exercise. Billing, logging and coaching notes stay honest",
     changes: [
+      { id: "crossBodyElbow", kind: "fixed", icon: "dumbbell" },
       { id: "planStillSize", kind: "fixed", icon: "dumbbell", route: "today" },
       { id: "webCancel", kind: "fixed", icon: "dollar", route: "account" },
       { id: "androidTapResume", kind: "fixed", icon: "bell", gate: "native", route: "today" },

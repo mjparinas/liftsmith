@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { SECTION_LABEL } from "@/components/titles";
 import { track } from "@/lib/analytics";
 import { useAccount } from "@/lib/auth";
-import { PRESETS, switchGymUnit, type GymPreset } from "@/lib/defaults";
+import { missingChangePlates, PRESETS, switchGymUnit, type GymPreset } from "@/lib/defaults";
 import { DEFAULT_RADIUS_M, locate, roundPlace } from "@/lib/geo";
 import { listGym, myListings, pickListing, pickPlace, placeKit, unlistGym, type ListError } from "@/lib/gymDirectory";
 import { barName, gymName } from "@/lib/gymNames";
@@ -33,9 +33,17 @@ export function Gym() {
   const [adding, setAdding] = useState(false);
   const gym = gyms.find((g) => g.id === profile.activeGymId) ?? gyms[0];
   const [testKg, setTestKg] = useState(100);
+  const [newPlate, setNewPlate] = useState("");
   const [placeNote, setPlaceNote] = useState<string | null>(null);
   if (!gym) return null;
   const update = (patch: Partial<GymT>) => saveGym({ ...gym, ...patch });
+  const addPlatePair = (weight: number) => {
+    const w = Math.round(weight * 100) / 100;
+    if (!(w > 0) || gym.plates.some((p) => Math.abs(p.weight - w) < 1e-9)) return;
+    update({ plates: [...gym.plates, { weight: w, count: 2 }].sort((a, b) => b.weight - a.weight) });
+    track("feature", { name: "gym_plate_add", detail: `${w}${gym.unit}` });
+  };
+  const missingPlates = missingChangePlates(gym.unit, gym.plates);
 
   return (
     <div className="pb-2">
@@ -162,6 +170,46 @@ export function Gym() {
               );
             })}
           </ul>
+          <div className="mt-4 space-y-3 border-t border-line pt-4">
+            <p className="text-sm font-semibold">{t("gym.plates.add")}</p>
+            {missingPlates.length > 0 && (
+              <div>
+                <p className="mb-2 text-xs uppercase tracking-wider text-faint">{t("gym.plates.suggest")}</p>
+                <div className="flex flex-wrap gap-2">
+                  {missingPlates.map((w) => (
+                    <Chip key={w} onClick={() => addPlatePair(w)}>
+                      <span className="num">
+                        {fmtNum(w)} {gym.unit}
+                      </span>
+                    </Chip>
+                  ))}
+                </div>
+              </div>
+            )}
+            <div className="flex flex-wrap items-end gap-2">
+              <BumpField
+                label={t("gym.plates.addLabel")}
+                value={newPlate}
+                onChange={setNewPlate}
+                step={0.25}
+                start={gym.unit === "lb" ? 1.25 : 0.5}
+                min={0.25}
+                max={gym.unit === "lb" ? 100 : 50}
+                className="w-44 max-w-full"
+              />
+              <Button
+                kind="ghost"
+                disabled={!(Number(newPlate) > 0) || gym.plates.some((p) => Math.abs(p.weight - Number(newPlate)) < 1e-9)}
+                onClick={() => {
+                  addPlatePair(Number(newPlate));
+                  setNewPlate("");
+                }}
+              >
+                {t("gym.plates.addGo")}
+              </Button>
+            </div>
+            <p className="text-xs text-faint">{t("gym.plates.addHint")}</p>
+          </div>
           <InlineSwitch
             className="mt-4 border-t border-line pt-4"
             label={t("gym.bumper")}

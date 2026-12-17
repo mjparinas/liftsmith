@@ -4,6 +4,12 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.microPlates.title": "1.25 lb change plates",
+  "wn.c.microPlates.body":
+    "Home gyms in pounds start with a pair of 1.25 lb microplates, so barbell jumps can be 2.5 lb. On Gyms › Plates, add 1.25 lb (or 1.25 kg) when you have them, and workouts step to what you can load.",
+  "wn.c.crossBodyElbow.title": "Cross-body curl elbow bends the right way",
+  "wn.c.crossBodyElbow.body":
+    "The how-to figure keeps the elbow beside the ribs and curls the dumbbell up across the chest, instead of bending the joint sideways.",
   "wn.c.planStillSize.title": "Plan pictures stay small",
   "wn.c.planStillSize.body":
     "Each lift on Today and in Coming up shows a small picture beside the name, instead of one that fills the card.",
@@ -618,6 +624,12 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.microPlates.title": "Discos de cambio de 1,25 lb",
+  "wn.c.microPlates.body":
+    "Los gimnasios en casa en libras empiezan con un par de microdiscos de 1,25 lb, para saltos de 2,5 lb. En Gimnasios › Discos, añade 1,25 lb (o 1,25 kg) si los tienes, y los entrenamientos suben a lo que puedes cargar.",
+  "wn.c.crossBodyElbow.title": "El codo del curl cruzado se dobla bien",
+  "wn.c.crossBodyElbow.body":
+    "La figura mantiene el codo junto a las costillas y sube la mancuerna cruzando el pecho, en lugar de doblar la articulación hacia un lado.",
   "wn.c.planStillSize.title": "Las fotos del plan se quedan pequeñas",
   "wn.c.planStillSize.body":
     "Cada ejercicio en Hoy y en A continuación muestra una foto pequeña junto al nombre, en vez de una que llena la tarjeta.",
@@ -1253,6 +1265,12 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.microPlates.title": "Disques de changement de 1,25 lb",
+  "wn.c.microPlates.body":
+    "Les salles à domicile en livres commencent avec une paire de microdisques de 1,25 lb, pour des sauts de 2,5 lb. Dans Salles › Disques, ajoutez 1,25 lb (ou 1,25 kg) si vous en avez, et les séances suivent ce que vous pouvez charger.",
+  "wn.c.crossBodyElbow.title": "Le coude du curl croisé se plie comme il faut",
+  "wn.c.crossBodyElbow.body":
+    "La figure garde le coude le long des côtes et monte l’haltère en travers de la poitrine, au lieu de plier l’articulation sur le côté.",
   "wn.c.planStillSize.title": "Les images du plan restent petites",
   "wn.c.planStillSize.body":
     "Chaque exercice sur Aujourd’hui et dans À suivre montre une petite image à côté du nom, au lieu d’une qui remplit la carte.",
@@ -1892,6 +1910,12 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.microPlates.title": "1,25-lb-Wechselgewichte",
+  "wn.c.microPlates.body":
+    "Heimstudios in Pfund starten mit einem Paar 1,25-lb-Mikroplatten, damit Sprünge 2,5 lb sein können. Unter Studios › Scheiben kannst du 1,25 lb (oder 1,25 kg) hinzufügen, wenn du sie hast, und Workouts steigen auf das, was du laden kannst.",
+  "wn.c.crossBodyElbow.title": "Der Ellbogen beim diagonalen Curl beugt richtig",
+  "wn.c.crossBodyElbow.body":
+    "Die Figur hält den Ellbogen neben den Rippen und führt die Hantel über die Brust nach oben, statt das Gelenk seitlich abzuknicken.",
   "wn.c.planStillSize.title": "Planbilder bleiben klein",
   "wn.c.planStillSize.body":
     "Jede Übung auf Heute und unter Als Nächstes zeigt ein kleines Bild neben dem Namen, statt eines, das die Karte füllt.",
@@ -2525,6 +2549,12 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.microPlates.title": "Dischi di cambio da 1,25 lb",
+  "wn.c.microPlates.body":
+    "Le palestre di casa in libbre partono con una coppia di microdischi da 1,25 lb, così i salti possono essere di 2,5 lb. In Palestre › Dischi aggiungi 1,25 lb (o 1,25 kg) se li hai, e gli allenamenti seguono ciò che puoi caricare.",
+  "wn.c.crossBodyElbow.title": "Il gomito del curl incrociato si piega bene",
+  "wn.c.crossBodyElbow.body":
+    "La figura tiene il gomito vicino alle costole e porta il manubrio in alto attraverso il petto, invece di piegare l’articolazione di lato.",
   "wn.c.planStillSize.title": "Le immagini del piano restano piccole",
   "wn.c.planStillSize.body":
     "Ogni esercizio su Oggi e in «In arrivo» mostra una piccola immagine accanto al nome, invece di una che riempie la scheda.",
@@ -3158,6 +3188,12 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.microPlates.title": "1.25 lb のチェンジプレート",
+  "wn.c.microPlates.body":
+    "ポンドのホームジムは 1.25 lb のマイクロプレートが 2 枚から始まり、バーベルは 2.5 lb ずつ上げられます。ジム › プレートで 1.25 lb（または 1.25 kg）を持っているときに追加すると、ワークアウトはその積める重さに合わせます。",
+  "wn.c.crossBodyElbow.title": "クロスボディカールの肘が正しく曲がる",
+  "wn.c.crossBodyElbow.body":
+    "ハウツーのフィギュアは肘を肋骨のそばに保ったまま、ダンベルを胸の前を横切って上げます。関節が横に折れません。",
   "wn.c.planStillSize.title": "プランの画像は小さく横に",
   "wn.c.planStillSize.body": "今日と「この後」の各種目は、カードいっぱいに広がらず、名前の横に小さな画像で出ます。",
   "wn.c.webCancel.title": "ウェブでの Pro 解約が正しく動く",
@@ -3755,6 +3791,12 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.microPlates.title": "Anilhas de mudança de 1,25 lb",
+  "wn.c.microPlates.body":
+    "Academias em casa em libras começam com um par de microanilhas de 1,25 lb, para saltos de 2,5 lb. Em Academias › Anilhas, adicione 1,25 lb (ou 1,25 kg) se as tiver, e os treinos sobem até o que você consegue montar.",
+  "wn.c.crossBodyElbow.title": "O cotovelo do curl cruzado dobra certo",
+  "wn.c.crossBodyElbow.body":
+    "A figura mantém o cotovelo junto às costelas e sobe o haltere cruzando o peito, em vez de dobrar a articulação para o lado.",
   "wn.c.planStillSize.title": "As imagens do plano ficam pequenas",
   "wn.c.planStillSize.body":
     "Cada exercício em Hoje e em A seguir mostra uma imagem pequena ao lado do nome, em vez de uma que enche o cartão.",
@@ -4378,6 +4420,11 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.microPlates.title": "1.25 lb 체인지 플레이트",
+  "wn.c.microPlates.body":
+    "파운드 홈짐은 1.25 lb 마이크로 플레이트 한 쌍으로 시작해 2.5 lb씩 올릴 수 있어요. 헬스장 › 원판에서 1.25 lb(또는 1.25 kg)가 있으면 추가하고, 운동이 끼울 수 있는 무게에 맞춰요.",
+  "wn.c.crossBodyElbow.title": "크로스 바디 컬의 팔꿈치가 맞게 굽혀요",
+  "wn.c.crossBodyElbow.body": "시연 피규어가 팔꿈치를 갈비뼈 옆에 두고, 덤벨을 가슴 앞으로 가로질러 올려요. 관절이 옆으로 꺾이지 않아요.",
   "wn.c.planStillSize.title": "계획 그림은 작게 옆에",
   "wn.c.planStillSize.body": "오늘과 «다음 순서»의 각 동작은 카드를 채우는 큰 그림 대신 이름 옆에 작은 그림으로 나옵니다.",
   "wn.c.webCancel.title": "웹에서 Pro 해지가 제대로 됩니다",
@@ -4958,6 +5005,11 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.microPlates.title": "Talerze zmianowe 1,25 lb",
+  "wn.c.microPlates.body":
+    "Domowe siłownie w funtach zaczynają od pary mikrotalerzy 1,25 lb, więc skoki mogą wynosić 2,5 lb. W Siłownie › Talerze dodaj 1,25 lb (albo 1,25 kg), jeśli je masz, a treningi rosną do tego, co dasz radę założyć.",
+  "wn.c.crossBodyElbow.title": "Łokieć przy uginaniu w poprzek zgina się dobrze",
+  "wn.c.crossBodyElbow.body": "Figurka trzyma łokieć przy żebrach i unosi hantel w górę w poprzek klatki, zamiast zginać staw na bok.",
   "wn.c.planStillSize.title": "Obrazki planu zostają małe",
   "wn.c.planStillSize.body": "Każde ćwiczenie na Dziś i w Dalej pokazuje mały obrazek obok nazwy, zamiast takiego, który wypełnia kartę.",
   "wn.c.webCancel.title": "Anulowanie Pro w sieci działa",
@@ -5579,6 +5631,12 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.microPlates.title": "1,25 lb değişim plakaları",
+  "wn.c.microPlates.body":
+    "Libre ev salonları bir çift 1,25 lb mikroplaka ile başlar; böylece adımlar 2,5 lb olabilir. Salonlar › Plakalar’da 1,25 lb (ya da 1,25 kg) varsa ekle; antrenmanlar takabileceğin ağırlığa göre ilerler.",
+  "wn.c.crossBodyElbow.title": "Çapraz curl dirseği doğru bükülüyor",
+  "wn.c.crossBodyElbow.body":
+    "Nasıl yapılır figürü dirseği kaburgaların yanında tutup dambılı göğsün üzerinden yukarı kıvırıyor, eklemi yana kırmıyor.",
   "wn.c.planStillSize.title": "Plan görselleri küçük kalır",
   "wn.c.planStillSize.body":
     "Bugün’de ve Sıradaki’de her hareket, kartı dolduran büyük bir görsel yerine adının yanında küçük bir görsel gösterir.",

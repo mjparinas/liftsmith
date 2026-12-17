@@ -284,6 +284,20 @@ describe("what to buy next", () => {
     expect(tips[0].jumpTo).toBeLessThan(tips[0].jumpFrom);
     expect(tips[0].text).toMatch(/A pair of 2\.5 kg plates|A pair of 1\.25 kg plates/);
   });
+  it("suggests 1.25 lb microplates when a pound gym stops at 2.5", () => {
+    const gym = {
+      ...makeGym("commercial", "lb", "c"),
+      plates: [
+        { weight: 45, count: 4 },
+        { weight: 25, count: 4 },
+        { weight: 10, count: 4 },
+        { weight: 5, count: 4 },
+        { weight: 2.5, count: 2 },
+      ],
+    };
+    const tips = plateTips(gym, []);
+    expect(tips.some((p) => p.weight === 1.25 && p.jumpTo === 2.5)).toBe(true);
+  });
   it("suggests the equipment that unlocks the most for a bare gym", () => {
     const tips = equipmentTips(makeGym("bodyweight", "kg", "b"));
     expect(tips.length).toBeGreaterThan(0);

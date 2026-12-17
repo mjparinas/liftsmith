@@ -20,11 +20,12 @@ export const emails: Record<string, Words> = {
       "Każdy ciężar wybrany przez plan da się założyć, ale tylko wtedy, gdy aplikacja zna twój sprzęt. Pięć minut tutaj i każdy trening pasuje dokładnie do twojej siłowni.",
     points: [
       "Dodaj sztangi, talerze, hantle i kettlebelle takie, jakie naprawdę są, łącznie z nietypowymi talerzami i hantlami o stałej wadze.",
+      "W Talerzach dodaj talerze zmianowe, które masz — mikrotalerze 1,25 lb (lub 1,25 kg) na skoki po 2,5 zamiast 5 — albo dowolny nietypowy rozmiar jako parę.",
       "Dodaj maszyny i ich ustawienia, żeby wysokość siedziska i numery bolców były zapamiętane.",
       "Trenujesz w kilku miejscach? Ustaw każdą siłownię, a na telefonie właściwa wybierze się sama, gdy dotrzesz na miejsce.",
       "Udostępnij ustawienia siłowni jako link, żeby partner treningowy zaczynał z tym samym sprzętem.",
     ],
-    dyk: "Pamięć talerzy (Ustawienia › Trening) pokazuje między seriami tylko talerze do dołożenia lub zdjęcia.",
+    dyk: "Domowe siłownie w funtach zaczynają od pary talerzy 1,25 lb; komercyjne zestawy funtowe zostają przy 2,5 lb, jak większość siłowni.",
   },
   import: {
     title: "Zabierz ze sobą całą historię treningów",
