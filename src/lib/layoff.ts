@@ -1,6 +1,7 @@
 import { inDeload } from "./block";
+import { eventLog, setsOfExercise } from "./eventIndex";
 import { EXERCISE_BY_ID } from "./exercises";
-import type { AppEvent, Exercise, Profile, SetEvent } from "./types";
+import type { AppEvent, Exercise, Muscle, Profile, SetEvent } from "./types";
 
 // Starting lighter after a break (competitor audit, Melvin 2026-11-09; StrongLifts does this and
 // lifters praise it). When the muscles an exercise trains haven't been worked for BREAK_DAYS or more,
@@ -29,8 +30,49 @@ export interface Layoff {
   today: number;
 }
 
-function sharesMuscle(a: Exercise, b: Exercise | undefined): boolean {
-  return !!b && b.primary.some((m) => a.primary.includes(m));
+// Set times per primary muscle, newest first, walked once per list. A new custom exercise changes the catalogue
+// size, which throws this away so a lift registered after the first read is still counted.
+const MUSCLE_AT = new WeakMap<readonly AppEvent[], { n: number; gen: number; at: Map<Muscle, number[]> }>();
+
+function muscleTimes(events: readonly AppEvent[]): Map<Muscle, number[]> {
+  const gen = EXERCISE_BY_ID.size;
+  const hit = MUSCLE_AT.get(events);
+  if (hit && hit.n === events.length && hit.gen === gen) return hit.at;
+  const at = new Map<Muscle, number[]>();
+  for (const e of eventLog(events).sets) {
+    const trained = EXERCISE_BY_ID.get(e.exerciseId);
+    if (!trained) continue;
+    for (const m of trained.primary) {
+      const list = at.get(m);
+      if (list) list.push(e.at);
+      else at.set(m, [e.at]);
+    }
+  }
+  for (const list of at.values()) list.sort((a, b) => b - a);
+  MUSCLE_AT.set(events, { n: events.length, gen, at });
+  return at;
+}
+
+/** Newest-first times at or before `now` for the muscles `ex` trains, each set once. */
+function timesFor(ex: Exercise, events: readonly AppEvent[], now: number): number[] {
+  const at = muscleTimes(events);
+  const merged: number[] = [];
+  const seen = new Set<number>();
+  for (const m of ex.primary) {
+    const list = at.get(m);
+    if (!list) continue;
+    for (const t of list) {
+      if (t > now || seen.has(t)) continue;
+      seen.add(t);
+      merged.push(t);
+    }
+  }
+  // A lift that isn't in the catalogue yet still counts its own sets (the old scan included them by id).
+  if (!merged.length) {
+    for (const e of setsOfExercise(events, ex.id)) if (e.at <= now) merged.push(e.at);
+  }
+  if (ex.primary.length !== 1) merged.sort((a, b) => b - a);
+  return merged;
 }
 
 /**
@@ -46,15 +88,10 @@ export function layoff(
   profile?: Pick<Profile, "blockStart" | "blockWeeks" | "experience">,
 ): Layoff | null {
   if (ex.load === "bodyweight") return null;
-  const muscle: number[] = [];
   const own: SetEvent[] = [];
-  for (const e of events) {
-    if (e.type !== "set" || e.at > now) continue;
-    if (e.exerciseId === ex.id) own.push(e);
-    if (e.exerciseId === ex.id || sharesMuscle(ex, EXERCISE_BY_ID.get(e.exerciseId))) muscle.push(e.at);
-  }
+  for (const e of setsOfExercise(events, ex.id)) if (e.at <= now) own.push(e);
   if (!own.length) return null;
-  muscle.sort((a, b) => b - a);
+  const muscle = timesFor(ex, events, now);
   // The most recent gap, counting the one up to now.
   let back = now;
   let away = now - muscle[0]!;

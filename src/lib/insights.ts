@@ -2,6 +2,7 @@ import { blockWeek, muscleSets, weekStart } from "./block";
 import { derive, type Stats } from "./derive";
 import { estimate } from "./e1rm";
 import { can } from "./entitlements";
+import { eventLog } from "./eventIndex";
 import { EXERCISE_BY_ID } from "./exercises";
 import { foodTargets, targetFor, trainedDays, type CoachFood } from "./foodTargets";
 import { easyWeek, monthStart } from "./freshStart";
@@ -16,7 +17,7 @@ import { coolHrHigh, rehabPainTrends } from "./partMetrics";
 import { activeFixes, findPlateaus, FIX_TEXT, fixResult, type FixKind, type Plateau } from "./plateau";
 import { gradedSet, planSessions, TIMED } from "./progression";
 import { rehabSelfNote } from "./rehabSelf";
-import { MUSCLE_LABEL, type AppEvent, type BodyweightEvent, type Muscle, type Profile, type SetEvent } from "./types";
+import { MUSCLE_LABEL, type AppEvent, type BodyweightEvent, type Muscle, type Profile } from "./types";
 import { fmtNum, fromKg } from "./units";
 
 // Coach's notes (Melvin, 2026-11-09): proactive, action-oriented insights instead of charts to
@@ -115,7 +116,7 @@ export function stalls(
   now: number,
   profile: Pick<Profile, "blockStart" | "blockWeeks" | "experience"> = { blockStart: 0, blockWeeks: 4, experience: "intermediate" },
 ): Stall[] {
-  const ids = new Set(events.filter((e): e is SetEvent => e.type === "set").map((e) => e.exerciseId));
+  const ids = eventLog(events).byExercise.keys();
   const out: Stall[] = [];
   for (const id of ids) {
     const ex = EXERCISE_BY_ID.get(id);
@@ -140,7 +141,8 @@ function bestGain(
   now: number,
   profile: Pick<Profile, "blockStart" | "blockWeeks" | "experience">,
 ): Gain | null {
-  const ids = new Set(events.filter((e): e is SetEvent => e.type === "set" && now - e.at < 6 * WEEK).map((e) => e.exerciseId));
+  const ids: string[] = [];
+  for (const [id, sets] of eventLog(events).byExercise) if (sets.some((s) => s.at <= now && now - s.at < 6 * WEEK)) ids.push(id);
   let top: Gain | null = null;
   for (const id of ids) {
     const ex = EXERCISE_BY_ID.get(id);
@@ -181,14 +183,12 @@ export function insights({ events, profile, now, streak, coachTargets, stats }: 
   const week = blockWeek(profile, now);
   const unit = profile.unit;
   const w = (kg: number) => `${fmtNum(Math.round(fromKg(kg, unit) * 10) / 10)} ${unit}`;
-  const sessions = new Map<string, SetEvent[]>();
-  for (const e of events) if (e.type === "set") sessions.set(e.sessionId, [...(sessions.get(e.sessionId) ?? []), e]);
-  const recent = [...sessions.values()].map((sets) => ({ at: sets.at(-1)!.at, sets })).sort((a, b) => b.at - a.at);
+  const recent = [...eventLog(events).bySession.values()].map((sets) => ({ at: sets.at(-1)!.at, sets })).sort((a, b) => b.at - a.at);
   const canDeload = !week.deload && week.week >= 1;
   // Food (nutrition.ts, foodTargets.ts): one set of targets for every food note, and how far under maintenance the
   // last week was, which also explains a stall (strength rarely climbs in a deficit).
   const food = foodDays(events, now);
-  const workouts = events.flatMap((e) => (e.type === "sessionStart" ? [{ start: e.at }] : []));
+  const workouts = eventLog(events).starts.map((e) => ({ start: e.at }));
   const ft = food.length ? foodTargets(events, workouts, profile, now, coachTargets) : null;
   const intake = ft && !ft.teen ? weekIntake(food, now) : null;
   const deficit = intake && ft?.maintenance && intake.avg - ft.maintenance <= -300 ? ft.maintenance - intake.avg : 0;

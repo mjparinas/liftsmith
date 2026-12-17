@@ -370,6 +370,9 @@ const SCHEMA = [
     platform TEXT NOT NULL,
     expires_at INTEGER NOT NULL
   )`,
+  // Expired states are cleared on every connect, and disconnect clears one account's (connect.ts).
+  `CREATE INDEX IF NOT EXISTS connect_states_expires ON connect_states (expires_at)`,
+  `CREATE INDEX IF NOT EXISTS connect_states_account ON connect_states (account_id)`,
   // Workouts already posted to Strava, so a retry from a second device or a flaky network never posts twice.
   `CREATE TABLE IF NOT EXISTS connect_uploads (
     account_id TEXT NOT NULL,
@@ -392,6 +395,8 @@ const SCHEMA = [
     at INTEGER NOT NULL,
     PRIMARY KEY (account_id, provider, metric, day)
   )`,
+  // Garmin's ping drops readings older than 100 days for every account (connect.ts garminPing).
+  `CREATE INDEX IF NOT EXISTS cloud_readings_provider_at ON cloud_readings (provider, at)`,
   `CREATE TABLE IF NOT EXISTS cloud_sessions (
     account_id TEXT NOT NULL,
     provider TEXT NOT NULL,
@@ -402,6 +407,8 @@ const SCHEMA = [
     distance_m INTEGER NOT NULL,
     PRIMARY KEY (account_id, provider, id)
   )`,
+  // Same ping drops sessions older than a year (connect.ts garminPing).
+  `CREATE INDEX IF NOT EXISTS cloud_sessions_provider_start ON cloud_sessions (provider, start)`,
   // Public pages already sent to IndexNow, and as what (src/server/indexnow.ts).
   `CREATE TABLE IF NOT EXISTS indexnow_sent (
     url TEXT PRIMARY KEY,
@@ -842,6 +849,8 @@ const SCHEMA = [
     created_at INTEGER NOT NULL,
     PRIMARY KEY (post_id, account_id)
   )`,
+  // Deleting an account removes the likes it gave (social.ts socialDeletes). The primary key leads with the post.
+  `CREATE INDEX IF NOT EXISTS post_likes_account ON post_likes (account_id)`,
   `CREATE TABLE IF NOT EXISTS post_comments (
     id TEXT PRIMARY KEY,
     post_id TEXT NOT NULL,
@@ -977,6 +986,8 @@ const SCHEMA = [
     created_at INTEGER NOT NULL,
     PRIMARY KEY (muter_id, muted_id)
   )`,
+  // Account deletion clears both sides (social.ts). The primary key leads with who muted.
+  `CREATE INDEX IF NOT EXISTS mutes_muted ON mutes (muted_id)`,
   // Monthly challenge finishers (monthly.ts, Friends gap list 3 item 10): one row per device that finished a
   // month's challenge, for the app-wide count on the Awards card. A random id the device makes for this alone (not
   // the usage-stats install id or an account), so a row says nothing about who finished.
@@ -1024,6 +1035,7 @@ const SCHEMA = [
     created_at INTEGER NOT NULL
   )`,
   `CREATE INDEX IF NOT EXISTS cheers_to ON cheers (to_id, created_at)`,
+  `CREATE INDEX IF NOT EXISTS cheers_from ON cheers (from_id)`,
   // Check in (Melvin, 2026-11-14): "I'm at the gym" to mutual friends, a push and a toast until they dismiss it.
   `CREATE TABLE IF NOT EXISTS friend_checkins (
     id TEXT PRIMARY KEY,
@@ -1035,6 +1047,7 @@ const SCHEMA = [
     dismissed INTEGER NOT NULL DEFAULT 0
   )`,
   `CREATE INDEX IF NOT EXISTS friend_checkins_to ON friend_checkins (to_id, dismissed, created_at)`,
+  `CREATE INDEX IF NOT EXISTS friend_checkins_from ON friend_checkins (from_id)`,
   // Suggestions the lifter dismissed (social.ts `suggest`): that person isn't suggested to them again.
   `CREATE TABLE IF NOT EXISTS suggest_hides (
     account_id TEXT NOT NULL,
@@ -1042,6 +1055,7 @@ const SCHEMA = [
     created_at INTEGER NOT NULL,
     PRIMARY KEY (account_id, hidden_id)
   )`,
+  `CREATE INDEX IF NOT EXISTS suggest_hides_hidden ON suggest_hides (hidden_id)`,
   // A phone's push token for Friends notifications (push.ts), in the language it registered with.
   `CREATE TABLE IF NOT EXISTS push_tokens (
     token TEXT PRIMARY KEY,
@@ -1111,6 +1125,8 @@ const SCHEMA = [
   )`,
   `CREATE INDEX IF NOT EXISTS coach_messages_pair ON coach_messages (coach_id, client_id, at)`,
   `CREATE INDEX IF NOT EXISTS coach_messages_client ON coach_messages (client_id)`,
+  // Voice uploads and deleting an account's voice files look up messages by who sent them (voiceMessages.ts).
+  `CREATE INDEX IF NOT EXISTS coach_messages_from ON coach_messages (from_id, at)`,
   `CREATE TABLE IF NOT EXISTS coach_reads (
     account_id TEXT NOT NULL,
     other_id TEXT NOT NULL,
@@ -1377,6 +1393,7 @@ const SCHEMA = [
     at INTEGER NOT NULL
   )`,
   "CREATE INDEX IF NOT EXISTS coach_payments_pair ON coach_payments (coach_id, client_id, at)",
+  "CREATE INDEX IF NOT EXISTS coach_payments_client ON coach_payments (client_id)",
   // Ratings and reviews of coaches (coachReviews.ts, docs/decisions/coach-reviews.md, 2026-11-15): one per client and
   // coach, from adult clients after four weeks together or two paid or booked sessions, with one public reply from the
   // coach. `id` is a public handle that doesn't give away either account; `hidden` and `reply_hidden` are set by three
@@ -2003,6 +2020,8 @@ const LATE_SCHEMA = [
   `CREATE INDEX IF NOT EXISTS post_comments_reply ON post_comments (reply_to) WHERE reply_to <> ''`,
   // A client's coaches who see their body data or pain ratings (coach overview, sync's pain alerts).
   `CREATE INDEX IF NOT EXISTS coach_shares_client ON coach_shares (client_id)`,
+  // The daily job lifts suspensions that have run out (socialModeration.ts liftExpired). Only suspended profiles are in it.
+  `CREATE INDEX IF NOT EXISTS social_profiles_lift ON social_profiles (suspended_until) WHERE suspended = 1`,
 ];
 
 let client: Client | null = null;

@@ -1,3 +1,4 @@
+import { eventLog } from "./eventIndex";
 import { EXERCISE_BY_ID } from "./exercises";
 import { t } from "./i18n";
 import { estimate, oneRm } from "./onerm";
@@ -126,8 +127,8 @@ export function strength(
   // the two cards on Progress never disagree.
   const best = new Map<string, number>();
   const ids = new Set<string>();
-  for (const e of events) {
-    if (e.type !== "set" || e.at < now - WINDOW_DAYS * DAY) continue;
+  for (const e of eventLog(events).sets) {
+    if (e.at < now - WINDOW_DAYS * DAY) continue;
     const ex = EXERCISE_BY_ID.get(e.exerciseId);
     if (ex && ex.load !== "bodyweight" && ex.start > 0) ids.add(ex.id);
   }

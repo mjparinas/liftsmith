@@ -1,4 +1,5 @@
 import { estimate } from "./e1rm";
+import { eventLog } from "./eventIndex";
 import { weeklySets } from "./generator";
 import { TIMED } from "./progression";
 import { joinStretches } from "./sessions";
@@ -52,7 +53,13 @@ export interface Stats {
   weeklyMuscleSets: { weekStart: number; sets: Record<Muscle, number> }[];
 }
 
+// The same list dedupes to the same array until it grows. Today and Body ask once per lift (eventIndex.ts).
+// A caller that appends (the year challenge adds a workout, then asks again) gets a fresh pass.
+const DEDUPED = new WeakMap<readonly AppEvent[], { n: number; out: AppEvent[] }>();
+
 export function dedupe(events: readonly AppEvent[]): AppEvent[] {
+  const hit = DEDUPED.get(events);
+  if (hit && hit.n === events.length) return hit.out;
   const seen = new Set<string>();
   const out: AppEvent[] = [];
   for (const e of [...events].sort((a, b) => a.at - b.at || a.id.localeCompare(b.id))) {
@@ -60,6 +67,7 @@ export function dedupe(events: readonly AppEvent[]): AppEvent[] {
     seen.add(e.id);
     out.push(e);
   }
+  DEDUPED.set(events, { n: events.length, out });
   return out;
 }
 
@@ -86,9 +94,9 @@ export function weekOf(ms: number): number {
 
 export function derive(events: readonly AppEvent[], now: number): Stats {
   const sorted = dedupe(events);
-  const sets = sorted.filter((e): e is SetEvent => e.type === "set");
-  const bySession = new Map<string, SetEvent[]>();
-  for (const s of sets) bySession.set(s.sessionId, [...(bySession.get(s.sessionId) ?? []), s]);
+  const log = eventLog(sorted);
+  const sets = log.sets;
+  const bySession = log.bySession;
   const ends = new Map(sorted.filter((e) => e.type === "sessionEnd").map((e) => [e.sessionId, e]));
 
   const best = new Map<string, number>();
@@ -107,7 +115,10 @@ export function derive(events: readonly AppEvent[], now: number): Stats {
     let prCount = 0;
     for (const [exId, s] of perEx) {
       const e1 = estimate(s.weight, s.reps);
-      e1rmSeries.set(exId, [...(e1rmSeries.get(exId) ?? []), { at: s.at, e1rm: Math.round(e1 * 10) / 10 }]);
+      const point = { at: s.at, e1rm: Math.round(e1 * 10) / 10 };
+      const series = e1rmSeries.get(exId);
+      if (series) series.push(point);
+      else e1rmSeries.set(exId, [point]);
       const prev = best.get(exId);
       if (prev !== undefined && e1 > prev + 0.01) {
         prs.push({ exerciseId: exId, at: s.at, e1rm: e1, weight: s.weight, reps: s.reps });

@@ -1,5 +1,6 @@
 import { blockWeek, muscleSets } from "./block";
 import { estimate, weightForReps } from "./e1rm";
+import { eventLog, feedbackFor } from "./eventIndex";
 import { exercise, EXERCISE_BY_ID } from "./exercises";
 import { alternatives, injuredTarget, restFor, type Plan, type PlanItem } from "./generator";
 import { t } from "./i18n";
@@ -7,7 +8,7 @@ import { activeInjuries, effectFor, type Injury } from "./injury";
 import { roundLoad } from "./loads";
 import { bodyMode, modeAvoids, type BodyMode } from "./pregnancy";
 import { planSessions, repRange, sessionsOf, target, TIMED } from "./progression";
-import type { AppEvent, Gym, Profile, SetEvent } from "./types";
+import { MUSCLES, type AppEvent, type Gym, type Muscle, type Profile, type SetEvent } from "./types";
 
 // Plateau detective (Melvin picked it, 2026-11-09). When a lift's estimated one-rep max hasn't moved
 // for three weeks or more, look through the lifter's own data for the likely reason, say what we
@@ -96,7 +97,7 @@ export function findPlateaus(
   eating: Eating | null = null,
 ): Plateau[] {
   const out: Plateau[] = [];
-  const ids = new Set(events.filter((e): e is SetEvent => e.type === "set").map((e) => e.exerciseId));
+  const ids = eventLog(events).byExercise.keys();
   for (const id of ids) {
     const ex = EXERCISE_BY_ID.get(id);
     if (!ex || ex.load === "bodyweight" || TIMED.has(id)) continue;
@@ -121,6 +122,47 @@ export function findPlateaus(
   return out.sort((a, b) => b.weeks - a.weeks);
 }
 
+// Hard-set volume per muscle as a prefix sum in time order, so each stalled lift asks "since this best" in a
+// binary search instead of reading every set again.
+const VOLUME = new WeakMap<readonly AppEvent[], { n: number; by: Map<Muscle, { at: number; cum: number }[]> }>();
+
+function muscleVolume(events: readonly AppEvent[]): Map<Muscle, { at: number; cum: number }[]> {
+  const hit = VOLUME.get(events);
+  if (hit && hit.n === events.length) return hit.by;
+  const adds: { at: number; m: Muscle; n: number }[] = [];
+  for (const e of eventLog(events).sets) {
+    if (e.partId === "rehab") continue;
+    const x = EXERCISE_BY_ID.get(e.exerciseId);
+    if (!x) continue;
+    for (const m of x.primary) adds.push({ at: e.at, m, n: 1 });
+    for (const m of x.secondary) adds.push({ at: e.at, m, n: 0.5 });
+  }
+  adds.sort((a, b) => a.at - b.at);
+  const by = new Map<Muscle, { at: number; cum: number }[]>();
+  for (const m of MUSCLES) by.set(m, []);
+  for (const a of adds) {
+    const list = by.get(a.m)!;
+    list.push({ at: a.at, cum: (list.at(-1)?.cum ?? 0) + a.n });
+  }
+  VOLUME.set(events, { n: events.length, by });
+  return by;
+}
+
+/** Hard sets for `muscle` strictly after `from` (primary 1, secondary 0.5), rehab left out. */
+function setsAfter(events: readonly AppEvent[], muscle: Muscle, from: number): number {
+  const list = muscleVolume(events).get(muscle);
+  if (!list?.length) return 0;
+  let lo = 0;
+  let hi = list.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (list[mid]!.at <= from) lo = mid + 1;
+    else hi = mid;
+  }
+  const before = lo === 0 ? 0 : list[lo - 1]!.cum;
+  return list[list.length - 1]!.cum - before;
+}
+
 function diagnose(
   events: readonly AppEvent[],
   profile: Profile,
@@ -139,20 +181,13 @@ function diagnose(
   if (missShare >= 0.3)
     causes.push({ kind: "missed", fix: "reset", weight: missShare * 3, text: t("cause.missed", { missed, count: sets.length }) });
 
-  const hard = events.filter((e) => e.type === "feedback" && e.exerciseId === id && e.at > from && e.rating < 0).length;
+  const hard = feedbackFor(events, id).filter((e) => e.at > from && e.rating < 0).length;
   if (hard >= 2) causes.push({ kind: "hard", fix: "reset", weight: 1 + hard * 0.4, text: t("cause.hard", { count: hard }) });
 
   // Weekly hard sets for the main muscle against this block's target.
   const weeks = Math.max(1, Math.round((now - from) / WEEK));
   const muscle = ex.primary[0]!;
-  let musc = 0;
-  for (const e of events) {
-    if (e.type !== "set" || e.at <= from || e.partId === "rehab") continue;
-    const x = EXERCISE_BY_ID.get(e.exerciseId);
-    if (x?.primary.includes(muscle)) musc += 1;
-    else if (x?.secondary.includes(muscle)) musc += 0.5;
-  }
-  const perWeek = musc / weeks;
+  const perWeek = setsAfter(events, muscle, from) / weeks;
   const want = muscleSets(blockWeek(profile, now).setsPerMuscle, muscle);
   if (perWeek < want * 0.7)
     causes.push({
@@ -170,9 +205,9 @@ function diagnose(
       causes.push({ kind: "rest", fix: "rest", weight: 1.2, text: t("cause.rest", { sec: Math.round(avg), planned }) });
   }
 
-  const reads = events
-    .filter((e) => e.type === "sessionStart" && e.at > from && typeof e.readiness === "number")
-    .map((e) => (e.type === "sessionStart" ? e.readiness! : 0));
+  const reads = eventLog(events)
+    .starts.filter((e) => e.at > from && typeof e.readiness === "number")
+    .map((e) => e.readiness!);
   if (reads.length >= 3) {
     const avg = reads.reduce((a, b) => a + b, 0) / reads.length;
     if (avg < 42) causes.push({ kind: "readiness", fix: "reset", weight: 1, text: t("cause.readiness", { avg: Math.round(avg) }) });

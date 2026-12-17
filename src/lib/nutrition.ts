@@ -1,3 +1,4 @@
+import { healthByMetric } from "./eventIndex";
 import type { AppEvent } from "./types";
 
 // Food from a food app (MyFitnessPal, Cronometer and friends write it to Health Connect and Apple Health; Melvin,
@@ -68,14 +69,15 @@ export function foodDays(events: readonly AppEvent[], now: number, days = 21): F
   const today = dayKey(now);
   const from = dayKey(now - days * DAY);
   const by = new Map<string, Partial<Record<FoodMetric, { at: number; v: number }>>>();
-  for (const e of events) {
-    if (e.type !== "health" || !FOOD.includes(e.metric as FoodMetric)) continue;
-    if (e.day >= today || e.day < from) continue;
-    const d = by.get(e.day) ?? {};
-    const m = e.metric as FoodMetric;
-    const cur = d[m];
-    if (!cur || e.at >= cur.at) d[m] = { at: e.at, v: e.value };
-    by.set(e.day, d);
+  for (const metric of FOOD) {
+    for (const e of healthByMetric(events, metric)) {
+      if (e.day >= today || e.day < from) continue;
+      const d = by.get(e.day) ?? {};
+      const m = e.metric as FoodMetric;
+      const cur = d[m];
+      if (!cur || e.at >= cur.at) d[m] = { at: e.at, v: e.value };
+      by.set(e.day, d);
+    }
   }
   const out: FoodDay[] = [];
   for (const [day, d] of by) {
