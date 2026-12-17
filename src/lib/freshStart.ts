@@ -1,3 +1,4 @@
+import { eventLog } from "./eventIndex";
 import type { Plan, PlanItem } from "./generator";
 import { BREAK_DAYS } from "./layoff";
 import type { AppEvent, Profile } from "./types";
@@ -25,13 +26,13 @@ export const EASY_RIR = 2;
 
 /** When each workout started (its first set), oldest first. Only lifting counts: sets, not other apps' workouts. */
 export function workoutTimes(events: readonly AppEvent[], now: number): number[] {
-  const first = new Map<string, number>();
-  for (const e of events) {
-    if (e.type !== "set" || e.at > now) continue;
-    const at = first.get(e.sessionId);
-    if (at === undefined || e.at < at) first.set(e.sessionId, e.at);
+  const times: number[] = [];
+  for (const sets of eventLog(events).bySession.values()) {
+    let first = Infinity;
+    for (const e of sets) if (e.at <= now && e.at < first) first = e.at;
+    if (first !== Infinity) times.push(first);
   }
-  return [...first.values()].sort((a, b) => a - b);
+  return times.sort((a, b) => a - b);
 }
 
 export interface Break {

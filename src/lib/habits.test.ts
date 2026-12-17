@@ -234,4 +234,18 @@ describe("habits: open loops, peak-window framing, and identity labeling", () =>
     const notes = insights({ events: evs, profile, now, stats });
     expect(notes.some((n) => n.id.startsWith("identity-weekday-1-"))).toBe(true);
   });
+
+  it("keeps consecutive-week weekday chains intact across DST boundaries", () => {
+    // 4 consecutive Mondays spanning March 2026 DST transition (Feb 23, Mar 2, Mar 9, Mar 16).
+    const dates = [
+      new Date(2026, 1, 23, 8, 0, 0).getTime(),
+      new Date(2026, 2, 2, 8, 0, 0).getTime(),
+      new Date(2026, 2, 9, 8, 0, 0).getTime(),
+      new Date(2026, 2, 16, 8, 0, 0).getTime(),
+    ];
+    const checkNow = new Date(2026, 2, 18, 12, 0, 0).getTime();
+    const evs = dates.flatMap((t, i) => workout(`dst-${i}`, t));
+    const stats = derive(evs, checkNow);
+    expect(identityPattern(stats, profile, checkNow)).toEqual({ kind: "weekday", weekday: 1, weeks: 4 });
+  });
 });

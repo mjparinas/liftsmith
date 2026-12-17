@@ -151,13 +151,13 @@ export function planSeconds(items: readonly Pick<PlanItem, "exerciseId" | "sets"
   return groupedSeconds(items, (n) => itemSeconds(items[n]!));
 }
 
-/** Hard sets per muscle since the start of this block week (secondary muscles count half). */
-export function weeklySets(events: readonly AppEvent[], since: number): Record<Muscle, number> {
+/** Hard sets per muscle since `since` (and before `until`, when given); secondary muscles count half. */
+export function weeklySets(events: readonly AppEvent[], since: number, until = Infinity): Record<Muscle, number> {
   const out = Object.fromEntries(MUSCLES.map((m) => [m, 0])) as Record<Muscle, number>;
   for (const e of eventLog(events).sets) {
     // Rehab, cardio and bonus drop/rest-pause sets aren't hard volume for the week's muscle targets
     // (same idea as recovery and gradedSet).
-    if (e.at < since || e.partId === "rehab" || e.partId === "cardio" || e.tag) continue;
+    if (e.at < since || e.at >= until || e.partId === "rehab" || e.partId === "cardio" || e.tag) continue;
     const ex = EXERCISE_BY_ID.get(e.exerciseId);
     if (!ex || ex.cardio) continue;
     for (const m of ex.primary) out[m] += 1;
@@ -180,9 +180,9 @@ export function avoided(events: readonly AppEvent[], gymId: string, now: number)
 /** The exercises used most recently for each muscle, newest first. */
 export function recentFor(events: readonly AppEvent[]): Map<Muscle, string[]> {
   const out = new Map<Muscle, string[]>();
-  for (let i = events.length - 1; i >= 0; i--) {
-    const e = events[i]!;
-    if (e.type !== "set") continue;
+  const sets = eventLog(events).sets;
+  for (let i = sets.length - 1; i >= 0; i--) {
+    const e = sets[i]!;
     const ex = EXERCISE_BY_ID.get(e.exerciseId);
     if (!ex) continue;
     for (const m of ex.primary) {
@@ -216,8 +216,8 @@ export const GAP_STEP = 0.12;
  */
 export function directGap(events: readonly AppEvent[], now: number): Record<Muscle, number> {
   const seen = new Map<string, { at: number; muscles: Set<Muscle> }>();
-  for (const e of events) {
-    if (e.type !== "set" || e.at > now || e.partId === "rehab") continue;
+  for (const e of eventLog(events).sets) {
+    if (e.at > now || e.partId === "rehab") continue;
     const ex = EXERCISE_BY_ID.get(e.exerciseId);
     if (!ex || ex.pattern === "cardio") continue;
     const key = dayKey(e.at);
@@ -277,8 +277,8 @@ const dayStart = (ms: number): number => new Date(ms).setHours(0, 0, 0, 0);
 export function overdue(events: readonly AppEvent[], now: number): Partial<Record<Muscle, number>> {
   const last = new Map<readonly Muscle[], number>();
   let first = Infinity;
-  for (const e of events) {
-    if (e.type !== "set" || e.at > now || e.partId === "rehab") continue;
+  for (const e of eventLog(events).sets) {
+    if (e.at > now || e.partId === "rehab") continue;
     const ex = EXERCISE_BY_ID.get(e.exerciseId);
     if (!ex || ex.pattern === "cardio") continue;
     if (e.at < first) first = e.at;
@@ -408,8 +408,8 @@ export const REST_HOURS = { large: 40, small: 18 };
 /** When each muscle last had a direct (primary) set, rehab and cardio aside. */
 export function lastDirect(events: readonly AppEvent[], now: number): Map<Muscle, number> {
   const out = new Map<Muscle, number>();
-  for (const e of events) {
-    if (e.type !== "set" || e.at > now || e.partId === "rehab") continue;
+  for (const e of eventLog(events).sets) {
+    if (e.at > now || e.partId === "rehab") continue;
     const ex = EXERCISE_BY_ID.get(e.exerciseId);
     if (!ex || ex.pattern === "cardio") continue;
     for (const m of ex.primary) if (e.at > (out.get(m) ?? -Infinity)) out.set(m, e.at);
@@ -444,9 +444,10 @@ export const CHANGE_ODDS = 0.5;
  */
 export function changeUpDue(events: readonly AppEvent[], now: number, gap: number, usual: (id: string) => boolean): boolean {
   const days = new Map<string, boolean>();
-  for (let i = events.length - 1; i >= 0 && days.size <= gap; i--) {
-    const e = events[i]!;
-    if (e.type !== "set" || e.at > now || e.partId === "rehab") continue;
+  const sets = eventLog(events).sets;
+  for (let i = sets.length - 1; i >= 0 && days.size <= gap; i--) {
+    const e = sets[i]!;
+    if (e.at > now || e.partId === "rehab") continue;
     const ex = EXERCISE_BY_ID.get(e.exerciseId);
     if (!ex || ex.pattern === "cardio") continue;
     const key = dayKey(e.at);

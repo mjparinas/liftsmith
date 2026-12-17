@@ -1,5 +1,7 @@
 // POST /api/collect/: a batch of usage events from the app (src/lib/analytics.ts). Server build only (Vercel);
 // the static export for the native shells leaves it out. Needs a database (DATABASE_URL or TURSO_DATABASE_URL).
+import { after } from "next/server";
+
 import { checkBatch, MAX_BATCH_BYTES } from "@/lib/analyticsSchema";
 import { storeBatch, whereFrom } from "@/server/collect";
 import { rateLimit } from "@/server/db";
@@ -30,7 +32,14 @@ export async function POST(req: Request) {
     const ip = clientIp(req);
     if (!(await rateLimit(`collect:${checked.batch.context.installId}`, 120, 3_600_000))) return json(429, { error: "Slow down" }, h);
     if (!(await rateLimit(`collect-ip:${ip}`, 600, 3_600_000))) return json(429, { error: "Slow down" }, h);
-    const r = await storeBatch(checked.batch, whereFrom(req.headers));
+    const r = await storeBatch(checked.batch, whereFrom(req.headers), Date.now(), (task) => {
+      try {
+        after(task);
+      } catch {
+        // Outside a Next.js request context (e.g. unit tests): fall back to fire-and-forget.
+        void task();
+      }
+    });
     return json(200, { ok: true, ...r }, h);
   } catch {
     // No database yet: the app keeps the events and tries again later.

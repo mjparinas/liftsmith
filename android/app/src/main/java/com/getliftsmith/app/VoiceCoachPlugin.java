@@ -14,6 +14,8 @@ import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
@@ -29,6 +31,8 @@ public class VoiceCoachPlugin extends Plugin {
     private static TextToSpeech tts;
     private static boolean ready = false;
     private static String pending;
+    private static float pendingRate = 1f;
+    private static final List<Runnable> onReady = new ArrayList<>();
     private static AudioFocusRequest focus;
 
     @PluginMethod
@@ -39,8 +43,10 @@ public class VoiceCoachPlugin extends Plugin {
 
     @PluginMethod
     public void stop(PluginCall call) {
-        if (tts != null) tts.stop();
-        release(getContext());
+        synchronized (VoiceCoachPlugin.class) {
+            if (tts != null) tts.stop();
+            release(getContext());
+        }
         call.resolve();
     }
 
@@ -48,15 +54,17 @@ public class VoiceCoachPlugin extends Plugin {
     public void voices(PluginCall call) {
         ensure(getContext(), () -> {
             JSArray list = new JSArray();
-            if (tts != null) {
-                Set<Voice> all = tts.getVoices();
-                if (all != null) {
-                    for (Voice v : all) {
-                        JSObject o = new JSObject();
-                        o.put("id", v.getName());
-                        o.put("name", v.getName());
-                        o.put("lang", v.getLocale() != null ? v.getLocale().toLanguageTag() : "");
-                        list.put(o);
+            synchronized (VoiceCoachPlugin.class) {
+                if (tts != null && ready) {
+                    Set<Voice> all = tts.getVoices();
+                    if (all != null) {
+                        for (Voice v : all) {
+                            JSObject o = new JSObject();
+                            o.put("id", v.getName());
+                            o.put("name", v.getName());
+                            o.put("lang", v.getLocale() != null ? v.getLocale().toLanguageTag() : "");
+                            list.put(o);
+                        }
                     }
                 }
             }
@@ -81,25 +89,13 @@ public class VoiceCoachPlugin extends Plugin {
         final Context app = ctx.getApplicationContext();
         if (tts == null) {
             pending = text;
-            tts = new TextToSpeech(app, status -> {
-                synchronized (VoiceCoachPlugin.class) {
-                    ready = status == TextToSpeech.SUCCESS;
-                    if (!ready) return;
-                    applyVoice();
-                    tts.setAudioAttributes(attrs());
-                    tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
-                        @Override public void onStart(String id) {}
-                        @Override public void onDone(String id) { release(app); }
-                        @Override public void onError(String id) { release(app); }
-                    });
-                    if (pending != null) say(app, pending, 1f);
-                    pending = null;
-                }
-            });
+            pendingRate = rate;
+            initTts(app);
             return;
         }
         if (!ready) {
             pending = text;
+            pendingRate = rate;
             return;
         }
         tts.setSpeechRate(rate);
@@ -109,20 +105,45 @@ public class VoiceCoachPlugin extends Plugin {
 
     private static void ensure(Context ctx, Runnable whenReady) {
         final Context app = ctx.getApplicationContext();
-        if (tts != null && ready) {
-            whenReady.run();
-            return;
+        boolean runNow = false;
+        synchronized (VoiceCoachPlugin.class) {
+            if (tts != null && ready) {
+                runNow = true;
+            } else {
+                onReady.add(whenReady);
+                if (tts == null) initTts(app);
+            }
         }
-        if (tts == null) {
-            tts = new TextToSpeech(app, status -> {
-                synchronized (VoiceCoachPlugin.class) {
-                    ready = status == TextToSpeech.SUCCESS;
-                    if (ready) whenReady.run();
+        if (runNow) whenReady.run();
+    }
+
+    /** Shared TTS setup (caller holds VoiceCoachPlugin.class): attaches audio attributes and focus release. */
+    private static void initTts(final Context app) {
+        tts = new TextToSpeech(app, status -> {
+            List<Runnable> callbacks;
+            synchronized (VoiceCoachPlugin.class) {
+                ready = status == TextToSpeech.SUCCESS;
+                if (ready && tts != null) {
+                    applyVoice();
+                    tts.setAudioAttributes(attrs());
+                    tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                        @Override public void onStart(String id) {}
+                        @Override public void onDone(String id) { release(app); }
+                        @Override public void onError(String id) { release(app); }
+                    });
+                    if (pending != null) {
+                        tts.setSpeechRate(pendingRate);
+                        say(app, pending, pendingRate);
+                    }
+                } else {
+                    tts = null;
                 }
-            });
-            return;
-        }
-        whenReady.run();
+                pending = null;
+                callbacks = new ArrayList<>(onReady);
+                onReady.clear();
+            }
+            for (Runnable r : callbacks) r.run();
+        });
     }
 
     private static void applyVoice() {
@@ -160,7 +181,7 @@ public class VoiceCoachPlugin extends Plugin {
         tts.speak(text, TextToSpeech.QUEUE_FLUSH, new Bundle(), "cue");
     }
 
-    private static void release(Context ctx) {
+    private static synchronized void release(Context ctx) {
         AudioManager am = ctx.getSystemService(AudioManager.class);
         if (am != null && focus != null) am.abandonAudioFocusRequest(focus);
         focus = null;

@@ -576,15 +576,22 @@ describe("Garmin Connect", () => {
     expect((await dailyReadings("acc1", "garmin", 45, 0, f, ENV, NOW)).map((r) => r.value)).toEqual([11_000]);
   });
 
-  it("a deregistration from Garmin forgets the connection and what was kept", async () => {
+  it("a deregistration from Garmin forgets the connection and what was kept once verified revoked", async () => {
+    let revoked = false;
     const { f } = fakeFetch({
       "https://diauth.garmin.com/di-oauth2-service/oauth/token": () => ({ body: { access_token: "g-acc", expires_in: 86_400 } }),
-      [`${G}/user/id`]: () => ({ body: { userId: "u" } }),
+      [`${G}/user/id`]: () => (revoked ? { status: 401 } : { body: { userId: "u" } }),
       [`${G}/backfill/`]: () => ({ status: 202 }),
       [`${G}/hrv`]: () => ({ body: [{ calendarDate: dayAt(NOW, 0), lastNightAvg: 60 }] }),
     });
     await connectGarmin(f);
     await garminPing({ hrv: [{ userId: "u", callbackURL: `${G}/hrv?a=1` }] }, f, ENV, NOW);
+    // An unsigned deregistration ping while the token is still valid at Garmin is ignored.
+    await garminPing({ deregistrations: [{ userId: "u" }] }, f, ENV, NOW);
+    expect(await query("SELECT * FROM connections")).toHaveLength(1);
+    expect(await query("SELECT * FROM cloud_readings")).toHaveLength(1);
+    // Once Garmin confirms the token is revoked (401), the connection and kept readings are deleted.
+    revoked = true;
     await garminPing({ deregistrations: [{ userId: "u" }] }, f, ENV, NOW);
     expect(await query("SELECT * FROM connections")).toEqual([]);
     expect(await query("SELECT * FROM cloud_readings")).toEqual([]);

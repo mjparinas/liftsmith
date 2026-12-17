@@ -173,11 +173,19 @@ export function pushConfigured(env: Record<string, string | undefined> = process
 export async function notify(to: string, from: string, kind: PushKind, vars: { text?: string; workout?: string; code?: string } = {}) {
   const sender = testSender ?? (pushConfigured().fcm || pushConfigured().apns ? networkSender : null);
   if (!sender || to === from) return;
+  let timer: ReturnType<typeof setTimeout> | undefined;
   try {
-    await Promise.race([send(sender, to, from, kind, vars), new Promise((r) => setTimeout(r, TIMEOUT_MS))]);
+    await Promise.race([
+      send(sender, to, from, kind, vars),
+      new Promise<void>((r) => {
+        timer = setTimeout(r, TIMEOUT_MS);
+      }),
+    ]);
   } catch (e) {
     // a push is a nicety; the Activity list still has it
     console.warn(`push ${kind}: ${e instanceof Error ? e.message : "failed"}`);
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -249,6 +257,7 @@ export async function notifyPlain(
 ) {
   const sender = testSender ?? (pushConfigured().fcm || pushConfigured().apns ? networkSender : null);
   if (!sender) return;
+  let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     await Promise.race([
       (async () => {
@@ -274,10 +283,14 @@ export async function notifyPlain(
           }),
         );
       })(),
-      new Promise((r) => setTimeout(r, TIMEOUT_MS)),
+      new Promise<void>((r) => {
+        timer = setTimeout(r, TIMEOUT_MS);
+      }),
     ]);
   } catch (e) {
     console.warn(`push ${kind}: ${e instanceof Error ? e.message : "failed"}`);
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -376,18 +389,30 @@ function sendApns(m: PushMessage): Promise<"ok" | "gone" | "error"> {
   if (!pushConfigured(env).apns) return Promise.resolve("error");
   const host = env.APNS_SANDBOX === "1" ? "https://api.sandbox.push.apple.com" : "https://api.push.apple.com";
   return new Promise((resolve) => {
+    let jwt: string;
     let session: ClientHttp2Session;
     try {
+      jwt = apnsJwt(env);
       session = connect(host);
     } catch {
       resolve("error");
       return;
     }
-    session.on("error", () => resolve("error"));
+    let done = false;
+    const finish = (r: "ok" | "gone" | "error", destroy = false) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      if (destroy) session.destroy();
+      else session.close();
+      resolve(r);
+    };
+    const timer = setTimeout(() => finish("error", true), TIMEOUT_MS);
+    session.on("error", () => finish("error", true));
     const req = session.request({
       ":method": "POST",
       ":path": `/3/device/${m.token}`,
-      authorization: `bearer ${apnsJwt(env)}`,
+      authorization: `bearer ${jwt}`,
       "apns-topic": env.APNS_TOPIC || "com.getliftsmith.app",
       "apns-push-type": "alert",
       "content-type": "application/json",
@@ -397,7 +422,6 @@ function sendApns(m: PushMessage): Promise<"ok" | "gone" | "error"> {
     req.on("response", (h) => (status = Number(h[":status"])));
     req.on("data", (c: Buffer) => (data += c.toString()));
     req.on("end", () => {
-      session.close();
       const reason = (() => {
         try {
           return (JSON.parse(data) as { reason?: string }).reason ?? "";
@@ -405,9 +429,9 @@ function sendApns(m: PushMessage): Promise<"ok" | "gone" | "error"> {
           return "";
         }
       })();
-      resolve(status === 200 ? "ok" : status === 410 || reason === "BadDeviceToken" || reason === "Unregistered" ? "gone" : "error");
+      finish(status === 200 ? "ok" : status === 410 || reason === "BadDeviceToken" || reason === "Unregistered" ? "gone" : "error");
     });
-    req.on("error", () => resolve("error"));
+    req.on("error", () => finish("error", true));
     req.end(
       JSON.stringify({
         aps: {

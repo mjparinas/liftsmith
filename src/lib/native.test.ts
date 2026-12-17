@@ -67,7 +67,8 @@ describe("rest time left on the Android Live Update", () => {
   it("counts the set timer down on the lock screen and the watches with the app asleep (set-timer.md)", () => {
     const plugin = readFileSync(join(__dirname, "../../android/app/src/main/java/com/getliftsmith/app/WorkoutSessionPlugin.java"), "utf8");
     expect(plugin).toContain('i.putExtra("timer", timer == null ? "[]" : timer.toString());');
-    expect(service).toContain('TimerPhases.at(TimerPhases.parse(intent.getStringExtra("timer")), now)');
+    expect(service).toContain('TimerPhases.parse(intent.getStringExtra("timer"))');
+    expect(service).toContain("TimerPhases.at(timer, now)");
     // A set logged from the card with the app closed leaves the timer behind.
     expect(service).toContain('.putExtra("timer", "[]")');
     const ios = readFileSync(join(__dirname, "../../ios/App/App/WorkoutSessionPlugin.swift"), "utf8");
@@ -137,7 +138,7 @@ describe("Log set on the notification with the app closed", () => {
     expect(plugin).toMatch(/if \(current == this\) \{\s*current = null;\s*foreground = false;/);
     expect(plugin).toContain('i.putExtra("ahead"');
     expect(java("WatchListenerService.java")).toContain("WorkoutService.tap(this, tap.action, tap.data);");
-    expect(java("GarminLink.java")).toContain("WorkoutService.tap(context, tap.action, tap.data);");
+    expect(java("GarminLink.java")).toContain("WorkoutService.tap(appCtx, tap.action, tap.data);");
   });
 
   it("iOS catches the rest-over alert's buttons from launch and hands them over when the app comes back", () => {

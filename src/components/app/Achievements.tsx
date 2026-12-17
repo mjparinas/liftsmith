@@ -80,13 +80,12 @@ function sharedGame(events: AppEvent[], stats: Stats, profile: Profile, now: num
 }
 
 export function useGame(): Game {
-  const app = useApp();
   // Deferred, so Log set and other taps paint first and the game catches up just after, in a render React
   // can interrupt. On a screen's first render these are the current values.
-  const events = useDeferredValue(app.events);
-  const stats = useDeferredValue(app.stats);
-  const profile = useDeferredValue(app.profile);
-  const now = useNow();
+  const events = useDeferredValue(useApp((s) => s.events));
+  const stats = useDeferredValue(useApp((s) => s.stats));
+  const profile = useDeferredValue(useApp((s) => s.profile));
+  const now = useNow(3600_000);
   // Recomputed when the events change, or when the hour ticks over (quests and streaks are weekly).
   const hour = Math.floor(now / 3600_000);
   const lang = currentLang();

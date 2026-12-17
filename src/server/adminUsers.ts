@@ -73,7 +73,7 @@ const ROW_SQL = `SELECT a.id, a.email, a.created_at, a.last_seen,
         AND json_valid(sr.body) AND json_extract(sr.body, '$.birthYear') > ?1)) AS minor,
     (SELECT GROUP_CONCAT(DISTINCT provider) FROM account_identities i WHERE i.account_id = a.id) AS providers,
     (SELECT COUNT(*) FROM account_sessions x WHERE x.account_id = a.id) AS devices,
-    (SELECT COUNT(*) FROM sync_events e WHERE e.account_id = a.id AND e.body IS NOT NULL) AS events,
+    COALESCE((SELECT events FROM sync_usage u WHERE u.account_id = a.id), 0) AS events,
     (EXISTS (SELECT 1 FROM coach_accounts c WHERE c.account_id = a.id) OR EXISTS (SELECT 1 FROM coach_links l WHERE l.coach_id = a.id)) AS coach,
     EXISTS (SELECT 1 FROM coach_links l WHERE l.client_id = a.id) AS client
   FROM accounts a LEFT JOIN social_profiles sp ON sp.account_id = a.id LEFT JOIN (${REPORTED}) rc ON rc.who = a.id`;

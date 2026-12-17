@@ -35,6 +35,22 @@ describe("cycle phase", () => {
     const profile = defaultProfile(NOW);
     expect(readiness(ev, profile, NOW, { cycle: false }).signals.some((s) => s.text.startsWith("Cycle"))).toBe(false);
   });
+
+  it("handles DST shifts without off-by-one days and keeps next at local midnight", () => {
+    // Spring-forward: 10 calendar days where one day was 23 h (diff = 10 * DAY - 1 h).
+    const springLast = T - 10 * DAY + 3_600_000;
+    const st = cycleState([period(springLast)], NOW);
+    expect(st?.day).toBe(11);
+    // `next` is always local midnight regardless of DST transitions across the cycle.
+    const marchStart = new Date(2026, 2, 1, 0, 0, 0, 0).getTime();
+    const marchNow = new Date(2026, 2, 15, 9, 0, 0, 0).getTime();
+    const marchState = cycleState([period(marchStart)], marchNow)!;
+    expect(marchState.day).toBe(15);
+    const nextDate = new Date(marchState.next);
+    expect(nextDate.getHours()).toBe(0);
+    expect(nextDate.getMinutes()).toBe(0);
+    expect(nextDate.getDate()).toBe(29);
+  });
 });
 
 describe("logging and forgetting", () => {

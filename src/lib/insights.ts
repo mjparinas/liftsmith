@@ -1,5 +1,5 @@
 import { blockWeek, muscleSets, weekStart } from "./block";
-import { derive, type Stats } from "./derive";
+import { derive, weekOf, type Stats } from "./derive";
 import { estimate } from "./e1rm";
 import { can } from "./entitlements";
 import { eventLog } from "./eventIndex";
@@ -159,8 +159,8 @@ function bestGain(
 
 /** Weigh-ins in the window, oldest first. */
 function weighIns(events: readonly AppEvent[], now: number, days: number): BodyweightEvent[] {
-  return events
-    .filter((e): e is BodyweightEvent => e.type === "bodyweight" && now - e.at <= days * DAY && e.at <= now)
+  return eventLog(events)
+    .bodyweights.filter((e) => now - e.at <= days * DAY && e.at <= now)
     .sort((a, b) => a.at - b.at);
 }
 
@@ -296,15 +296,11 @@ export function insights({ events, profile, now, streak, coachTargets, stats }: 
     const thisWeek = weekStart(profile, now);
     const priorities = new Set(profile.training?.priorities ?? []);
     const firstSet = Math.min(...recent.map((s) => s.sets[0].at));
-    if (firstSet <= thisWeek - 2 * WEEK) {
-      const a = weeklySets(
-        events.filter((e) => e.at < thisWeek),
-        thisWeek - WEEK,
-      );
-      const b = weeklySets(
-        events.filter((e) => e.at < thisWeek - WEEK),
-        thisWeek - 2 * WEEK,
-      );
+    const prev1 = weekOf(thisWeek - WEEK + 12 * 3600_000);
+    const prev2 = weekOf(thisWeek - 2 * WEEK + 12 * 3600_000);
+    if (firstSet <= prev2) {
+      const a = weeklySets(events, prev1, thisWeek);
+      const b = weeklySets(events, prev2, prev1);
       const lagging = BIG.filter((m) => !priorities.has(m))
         .map((m) => ({ m, avg: (a[m] + b[m]) / 2 }))
         .filter((x) => x.avg < muscleSets(week.setsPerMuscle, x.m) * 0.5)

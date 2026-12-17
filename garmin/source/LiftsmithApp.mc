@@ -114,7 +114,7 @@ class LiftsmithApp extends Application.AppBase {
     //! Today's call the background service picked up while the app was closed.
     function onBackgroundData(data as Application.PersistableType) as Void {
         if (data instanceof Dictionary) {
-            Application.Storage.setValue(TodayStore.KEY, data);
+            TodayStore.save(data as Dictionary);
             WatchUi.requestUpdate();
         }
     }
@@ -123,13 +123,13 @@ class LiftsmithApp extends Application.AppBase {
     function onPhone(msg as Communications.PhoneAppMessage) as Void {
         var data = msg.data;
         if (data instanceof Dictionary && data.get("g") instanceof Dictionary) {
-            Application.Storage.setValue(TodayStore.KEY, data.get("g") as Dictionary);
+            TodayStore.save(data.get("g") as Dictionary);
             WatchUi.requestUpdate();
             return;
         }
         // Today's plan worked out set by set, for a workout here with the phone away.
         if (data instanceof Dictionary && data.get("wc") != null) {
-            Application.Storage.setValue(CarryStore.KEY, data.get("wc") instanceof Dictionary ? data.get("wc") as Dictionary : {});
+            CarryStore.save(data.get("wc") instanceof Dictionary ? data.get("wc") as Dictionary : {});
             WatchUi.requestUpdate();
             return;
         }
@@ -160,7 +160,11 @@ class LiftsmithApp extends Application.AppBase {
         if (hr == null || !workout.active()) {
             return;
         }
+        var prevHr = workout.watchHr;
         workout.watchHr = hr;
+        if (hr != prevHr) {
+            WatchUi.requestUpdate();
+        }
         if (run != null) {
             // With the phone away, the watch keeps the readings itself and hands back the average, high and low.
             (run as GarminRun).heartRate(hr);
@@ -180,20 +184,29 @@ class LiftsmithApp extends Application.AppBase {
             return;
         }
         _tickSec = sec;
-        if (workout.overlayTick()) {
-            WatchUi.requestUpdate();
-        }
+        var dirty = workout.overlayTick();
         if (run != null) {
             // A hold timed here with the phone away logs itself when its countdown runs out, as on the phone.
             var r = run as GarminRun;
-            if (r.timerRanOut(Time.now().value())) {
+            if (r.timerRanOut(sec)) {
                 r.log(r.timerEnd(), -1.0, 0);
                 saveRun();
+                showRun();
+                dirty = true;
+            } else if (_wasResting && r.restEnds <= sec) {
+                showRun();
+                dirty = true;
             }
-            showRun();
         }
+        if (!workout.active() && run == null) {
+            if (dirty) {
+                WatchUi.requestUpdate();
+            }
+            return;
+        }
+        var wasResting = _wasResting;
         var resting = workout.resting();
-        if (_wasResting && !resting && workout.active() && workout.vibrate) {
+        if (wasResting && !resting && workout.active() && workout.vibrate) {
             buzz(400);
         }
         _wasResting = resting;
@@ -206,9 +219,10 @@ class LiftsmithApp extends Application.AppBase {
         }
         _lastLeft = left;
         // The set timer: a buzz as each phase ends (go, switch sides, time's up).
+        var prevTimerPhase = _timerPhase;
         var phase = workout.phase();
         var label = phase == null ? "" : (phase as Array)[2] as String;
-        if (_timerPhase != null && !_timerPhase.equals(label) && workout.active() && workout.vibrate) {
+        if (prevTimerPhase != null && !prevTimerPhase.equals(label) && workout.active() && workout.vibrate) {
             buzz(250);
         }
         _timerPhase = phase == null && workout.timer.size() == 0 ? null : label;
@@ -230,7 +244,9 @@ class LiftsmithApp extends Application.AppBase {
         } else {
             _phaseLeft = -1;
         }
-        WatchUi.requestUpdate();
+        if (dirty || resting || wasResting || phase != null || prevTimerPhase != null) {
+            WatchUi.requestUpdate();
+        }
     }
 
     //! Send the weight and reps picked on the watch a moment after the last press (the phone changes the set

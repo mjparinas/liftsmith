@@ -500,7 +500,7 @@ export async function storeConnectEvent(
         await batch([
           {
             sql: `INSERT INTO coach_subs (coach_id, client_id, sub_id, status, until, ending, updated_at) VALUES (?, ?, ?, 'active', NULL, 0, ?)
-                  ON CONFLICT (coach_id, client_id) DO UPDATE SET sub_id = excluded.sub_id, status = 'active', ending = 0, updated_at = excluded.updated_at`,
+                  ON CONFLICT (coach_id, client_id) DO UPDATE SET sub_id = excluded.sub_id, status = 'active', until = NULL, ending = 0, updated_at = excluded.updated_at`,
             args: [pair.coach, pair.client, str(o.subscription), now],
           },
         ]);
@@ -514,23 +514,27 @@ export async function storeConnectEvent(
       await recordPayment(str(o.id), pair, Number(o.amount_paid), str(o.currency), "month", now);
       const lines = ((o.lines as Obj | undefined)?.data as Obj[] | undefined) ?? [];
       const end = Number((lines[0]?.period as Obj | undefined)?.end ?? 0);
-      await run("UPDATE coach_subs SET status = 'active', until = ?, updated_at = ? WHERE coach_id = ? AND client_id = ?", [
-        end ? end * 1000 : null,
-        now,
-        pair.coach,
-        pair.client,
-      ]);
+      const subId = str(o.subscription) || str(parent?.subscription);
+      await run(
+        subId
+          ? "UPDATE coach_subs SET status = 'active', until = ?, updated_at = ? WHERE coach_id = ? AND client_id = ? AND sub_id = ?"
+          : "UPDATE coach_subs SET status = 'active', until = ?, updated_at = ? WHERE coach_id = ? AND client_id = ?",
+        subId ? [end ? end * 1000 : null, now, pair.coach, pair.client, subId] : [end ? end * 1000 : null, now, pair.coach, pair.client],
+      );
       return;
     }
     case "invoice.payment_failed": {
       const parent = (o.parent as Obj | undefined)?.subscription_details as Obj | undefined;
       const pair = await pairOf(e, { ...meta((o.subscription_details as Obj | undefined) ?? {}), ...meta(parent ?? {}) });
-      if (pair)
-        await run("UPDATE coach_subs SET status = 'past_due', updated_at = ? WHERE coach_id = ? AND client_id = ?", [
-          now,
-          pair.coach,
-          pair.client,
-        ]);
+      if (pair) {
+        const subId = str(o.subscription) || str(parent?.subscription);
+        await run(
+          subId
+            ? "UPDATE coach_subs SET status = 'past_due', updated_at = ? WHERE coach_id = ? AND client_id = ? AND sub_id = ?"
+            : "UPDATE coach_subs SET status = 'past_due', updated_at = ? WHERE coach_id = ? AND client_id = ?",
+          subId ? [now, pair.coach, pair.client, subId] : [now, pair.coach, pair.client],
+        );
+      }
       return;
     }
     case "customer.subscription.updated":

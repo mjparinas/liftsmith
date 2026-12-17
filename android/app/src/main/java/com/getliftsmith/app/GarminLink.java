@@ -31,6 +31,7 @@ final class GarminLink {
         void done(JSONObject status);
     }
 
+    private static final Object LOCK = new Object();
     private static ConnectIQ ciq;
     private static boolean ready;
     private static Context context;
@@ -54,48 +55,87 @@ final class GarminLink {
 
     /** Starts the SDK once (it binds to Garmin Connect), then runs `then`. Does nothing without Garmin Connect. */
     private static void start(Context ctx, Runnable then) {
-        if (ready) {
+        boolean runNow = false;
+        boolean shouldInit = false;
+        boolean noGarmin = false;
+        ConnectIQ instance = null;
+        Context app = null;
+        synchronized (LOCK) {
+            if (ready) {
+                runNow = true;
+            } else {
+                whenReady.add(then);
+                if (ciq == null) {
+                    context = ctx.getApplicationContext();
+                    app = context;
+                    if (!garminConnectInstalled(app)) {
+                        noGarmin = true;
+                    } else {
+                        try {
+                            ciq = ConnectIQ.getInstance(app, ConnectIQ.IQConnectType.WIRELESS);
+                            instance = ciq;
+                            shouldInit = true;
+                        } catch (Exception e) {
+                            ciq = null;
+                            noGarmin = true;
+                        }
+                    }
+                }
+            }
+        }
+        if (runNow) {
             then.run();
             return;
         }
-        whenReady.add(then);
-        if (ciq != null) return;
-        context = ctx.getApplicationContext();
-        if (!garminConnectInstalled(context)) {
+        if (noGarmin) {
             flush();
             return;
         }
-        try {
-            ciq = ConnectIQ.getInstance(context, ConnectIQ.IQConnectType.WIRELESS);
-            ciq.initialize(context, false, new ConnectIQ.ConnectIQListener() {
-                @Override
-                public void onSdkReady() {
-                    ready = true;
-                    listen();
-                    flush();
-                }
+        if (shouldInit) {
+            try {
+                instance.initialize(app, false, new ConnectIQ.ConnectIQListener() {
+                    @Override
+                    public void onSdkReady() {
+                        synchronized (LOCK) {
+                            ready = true;
+                        }
+                        listen();
+                        flush();
+                    }
 
-                @Override
-                public void onInitializeError(ConnectIQ.IQSdkErrorStatus status) {
+                    @Override
+                    public void onInitializeError(ConnectIQ.IQSdkErrorStatus status) {
+                        synchronized (LOCK) {
+                            ciq = null;
+                            ready = false;
+                        }
+                        flush();
+                    }
+
+                    @Override
+                    public void onSdkShutDown() {
+                        synchronized (LOCK) {
+                            ready = false;
+                            ciq = null;
+                        }
+                    }
+                });
+            } catch (Exception e) {
+                synchronized (LOCK) {
                     ciq = null;
-                    flush();
-                }
-
-                @Override
-                public void onSdkShutDown() {
                     ready = false;
-                    ciq = null;
                 }
-            });
-        } catch (Exception e) {
-            ciq = null;
-            flush();
+                flush();
+            }
         }
     }
 
     private static void flush() {
-        List<Runnable> run = new ArrayList<>(whenReady);
-        whenReady.clear();
+        List<Runnable> run;
+        synchronized (LOCK) {
+            run = new ArrayList<>(whenReady);
+            whenReady.clear();
+        }
         for (Runnable r : run) r.run();
     }
 
@@ -104,23 +144,32 @@ final class GarminLink {
 
     /** Log set, +30 s and heart rate from the watch, handled exactly like the Wear OS app's. */
     private static final ConnectIQ.IQApplicationEventListener incoming = (device, app, message, status) -> {
-        if (status != ConnectIQ.IQMessageStatus.SUCCESS || context == null) return;
+        Context appCtx;
+        ConnectIQ instance;
+        String carried;
+        synchronized (LOCK) {
+            appCtx = context;
+            instance = ciq;
+            carried = lastCarry;
+        }
+        if (status != ConnectIQ.IQMessageStatus.SUCCESS || appCtx == null) return;
         WatchMessages.Tap tap = GarminMessages.tap(message);
         if (tap != null) {
-            WorkoutService.tap(context, tap.action, tap.data);
+            WorkoutService.tap(appCtx, tap.action, tap.data);
         }
         // A workout the watch ran with the phone away: kept for the web app, then the watch is told it arrived.
         JSONObject done = GarminMessages.result(message);
-        if (done != null && WatchWorkouts.add(context, done.toString())) {
-            context.sendBroadcast(new Intent(WatchWorkouts.BROADCAST).setPackage(context.getPackageName()));
-            try {
-                ciq.sendMessage(device, new IQApp(APP_ID), GarminMessages.received(WatchWorkouts.idOf(done)), (dev, a, s) -> {});
-            } catch (Exception ignored) {
-                // The watch asks again next time it opens.
+        if (done != null && WatchWorkouts.add(appCtx, done.toString())) {
+            appCtx.sendBroadcast(new Intent(WatchWorkouts.BROADCAST).setPackage(appCtx.getPackageName()));
+            if (instance != null) {
+                try {
+                    instance.sendMessage(device, new IQApp(APP_ID), GarminMessages.received(WatchWorkouts.idOf(done)), (dev, a, s) -> {});
+                } catch (Exception ignored) {
+                    // The watch asks again next time it opens.
+                }
             }
         }
         // The watch app opened and asks for today's plan again, in case it was closed when the plan last changed.
-        String carried = lastCarry;
         if (GarminMessages.wantsCarry(message) && carried != null && !carried.isEmpty()) {
             try {
                 send(GarminMessages.carry(new JSONObject(carried)));
@@ -130,20 +179,25 @@ final class GarminLink {
         }
         int bpm = GarminMessages.bpm(message);
         if (bpm > 0) {
-            context.sendBroadcast(
-                new Intent(WatchListenerService.BROADCAST_HR).setPackage(context.getPackageName()).putExtra(WatchListenerService.EXTRA_BPM, bpm)
+            appCtx.sendBroadcast(
+                new Intent(WatchListenerService.BROADCAST_HR).setPackage(appCtx.getPackageName()).putExtra(WatchListenerService.EXTRA_BPM, bpm)
             );
         }
     };
 
     private static void listen() {
+        ConnectIQ instance;
+        synchronized (LOCK) {
+            instance = ciq;
+        }
+        if (instance == null) return;
         try {
             // Garmin Connect delivers to our binding service (works on Android 14+ without a broadcast receiver).
-            ciq.registerAppToUseBinderService(APP_ID);
-            ciq.registerForAppEvents(incoming);
+            instance.registerAppToUseBinderService(APP_ID);
+            instance.registerForAppEvents(incoming);
         } catch (Exception binderFailed) {
             try {
-                for (IQDevice d : ciq.getKnownDevices()) ciq.registerForAppEvents(d, new IQApp(APP_ID), incoming);
+                for (IQDevice d : instance.getKnownDevices()) instance.registerForAppEvents(d, new IQApp(APP_ID), incoming);
             } catch (Exception ignored) {
                 // Garmin Connect went away; the next update starts again.
             }
@@ -151,10 +205,15 @@ final class GarminLink {
     }
 
     private static List<IQDevice> connected() {
+        ConnectIQ instance;
+        synchronized (LOCK) {
+            instance = ciq;
+        }
         List<IQDevice> out = new ArrayList<>();
+        if (instance == null) return out;
         try {
-            for (IQDevice d : ciq.getKnownDevices()) {
-                if (ciq.getDeviceStatus(d) == IQDevice.IQDeviceStatus.CONNECTED) out.add(d);
+            for (IQDevice d : instance.getKnownDevices()) {
+                if (instance.getDeviceStatus(d) == IQDevice.IQDeviceStatus.CONNECTED) out.add(d);
             }
         } catch (Exception ignored) {
             // No devices.
@@ -163,9 +222,14 @@ final class GarminLink {
     }
 
     private static void send(Map<String, Object> message) {
+        ConnectIQ instance;
+        synchronized (LOCK) {
+            instance = ciq;
+        }
+        if (instance == null) return;
         for (IQDevice d : connected()) {
             try {
-                ciq.sendMessage(d, new IQApp(APP_ID), message, (dev, app, status) -> {});
+                instance.sendMessage(d, new IQApp(APP_ID), message, (dev, app, status) -> {});
             } catch (Exception ignored) {
                 // The watch dropped off; the next update tries again.
             }
@@ -175,20 +239,31 @@ final class GarminLink {
     /** The workout as the watch shows it (WorkoutSession.update). */
     static void update(Context ctx, JSONObject state) {
         start(ctx, () -> {
-            if (!ready) return;
-            long now = System.currentTimeMillis();
-            Map<String, Object> next = GarminMessages.state(state, now);
-            if (GarminMessages.worthSending(last, next, now - lastAt)) {
-                last = next;
-                lastAt = now;
-                send(next);
+            boolean shouldSend = false;
+            boolean shouldOpen = false;
+            Map<String, Object> next;
+            ConnectIQ instance;
+            synchronized (LOCK) {
+                if (!ready) return;
+                long now = System.currentTimeMillis();
+                next = GarminMessages.state(state, now);
+                if (GarminMessages.worthSending(last, next, now - lastAt)) {
+                    last = next;
+                    lastAt = now;
+                    shouldSend = true;
+                }
+                String session = state.optString("sessionId", "");
+                if (!session.isEmpty() && !session.equals(launchedFor)) {
+                    launchedFor = session;
+                    shouldOpen = true;
+                }
+                instance = ciq;
             }
-            String session = state.optString("sessionId", "");
-            if (!session.isEmpty() && !session.equals(launchedFor)) {
-                launchedFor = session;
+            if (shouldSend) send(next);
+            if (shouldOpen && instance != null) {
                 for (IQDevice d : connected()) {
                     try {
-                        ciq.openApplication(d, new IQApp(APP_ID), (dev, app, status) -> {});
+                        instance.openApplication(d, new IQApp(APP_ID), (dev, app, status) -> {});
                     } catch (Exception ignored) {
                         // Not installed on that watch.
                     }
@@ -202,24 +277,36 @@ final class GarminLink {
 
     /** Today's call for the Garmin glance, from the widget's snapshot. Nothing without Garmin Connect. */
     static void today(Context ctx, String snapshot) {
-        if (ciq == null && !garminConnectInstalled(ctx)) return;
+        boolean hasCiq;
+        synchronized (LOCK) {
+            hasCiq = ciq != null;
+        }
+        if (!hasCiq && !garminConnectInstalled(ctx)) return;
         JSONObject t = WatchMessages.today(snapshot);
         String key = t == null ? "" : t.toString();
         start(ctx, () -> {
-            if (!ready || key.equals(lastToday)) return;
-            lastToday = key;
+            synchronized (LOCK) {
+                if (!ready || key.equals(lastToday)) return;
+                lastToday = key;
+            }
             send(GarminMessages.today(t));
         });
     }
 
     /** Today's plan worked out set by set, for a workout on the watch with the phone away. Nothing without Garmin Connect. */
     static void carry(Context ctx, String json) {
-        if (ciq == null && !garminConnectInstalled(ctx)) return;
+        boolean hasCiq;
+        synchronized (LOCK) {
+            hasCiq = ciq != null;
+        }
+        if (!hasCiq && !garminConnectInstalled(ctx)) return;
         String c = WatchMessages.carry(json);
         String key = c == null ? "" : c;
         start(ctx, () -> {
-            if (!ready || key.equals(lastCarry)) return;
-            lastCarry = key;
+            synchronized (LOCK) {
+                if (!ready || key.equals(lastCarry)) return;
+                lastCarry = key;
+            }
             JSONObject o = null;
             try {
                 o = c == null ? null : new JSONObject(c);
@@ -232,11 +319,19 @@ final class GarminLink {
 
     /** The workout ended, with "Workout done" and its summary for the watch when there is one (WatchMessages.moment). */
     static void stop(Context ctx, JSONObject done) {
-        launchedFor = null;
-        last = null;
-        if (ciq == null) return;
+        boolean hasCiq;
+        synchronized (LOCK) {
+            launchedFor = null;
+            last = null;
+            hasCiq = ciq != null;
+        }
+        if (!hasCiq) return;
         start(ctx, () -> {
-            if (ready) send(GarminMessages.end(done));
+            boolean isReady;
+            synchronized (LOCK) {
+                isReady = ready;
+            }
+            if (isReady) send(GarminMessages.end(done));
         });
     }
 
@@ -246,18 +341,24 @@ final class GarminLink {
      */
     static void status(Context ctx, StatusCallback cb) {
         start(ctx, () -> {
+            boolean isReady;
+            ConnectIQ instance;
+            synchronized (LOCK) {
+                isReady = ready;
+                instance = ciq;
+            }
             JSONObject out = new JSONObject();
             JSONArray devices = new JSONArray();
             try {
-                out.put("app", ready ? "ready" : "missing");
+                out.put("app", isReady ? "ready" : "missing");
                 out.put("devices", devices);
             } catch (Exception ignored) {
                 // Can't happen with these values.
             }
             List<IQDevice> known = new ArrayList<>();
-            if (ready) {
+            if (isReady && instance != null) {
                 try {
-                    known.addAll(ciq.getKnownDevices());
+                    known.addAll(instance.getKnownDevices());
                 } catch (Exception ignored) {
                     // None.
                 }
@@ -266,38 +367,55 @@ final class GarminLink {
                 cb.done(out);
                 return;
             }
+            final Object statusLock = new Object();
             final int[] left = { known.size() };
             final boolean[] sent = { false };
             Runnable finish = () -> {
-                if (sent[0]) return;
-                sent[0] = true;
+                synchronized (statusLock) {
+                    if (sent[0]) return;
+                    sent[0] = true;
+                }
                 cb.done(out);
             };
             for (IQDevice d : known) {
                 JSONObject row = new JSONObject();
                 try {
                     row.put("name", d.getFriendlyName());
-                    row.put("connected", ciq.getDeviceStatus(d) == IQDevice.IQDeviceStatus.CONNECTED);
+                    row.put("connected", instance.getDeviceStatus(d) == IQDevice.IQDeviceStatus.CONNECTED);
                     row.put("installed", false);
                     devices.put(row);
-                    ciq.getApplicationInfo(APP_ID, d, new ConnectIQ.IQApplicationInfoListener() {
+                    instance.getApplicationInfo(APP_ID, d, new ConnectIQ.IQApplicationInfoListener() {
                         @Override
                         public void onApplicationInfoReceived(IQApp app) {
-                            try {
-                                row.put("installed", true);
-                            } catch (Exception ignored) {
-                                // Can't happen.
+                            boolean doneNow;
+                            synchronized (statusLock) {
+                                if (!sent[0]) {
+                                    try {
+                                        row.put("installed", true);
+                                    } catch (Exception ignored) {
+                                        // Can't happen.
+                                    }
+                                }
+                                doneNow = --left[0] == 0;
                             }
-                            if (--left[0] == 0) main.post(finish);
+                            if (doneNow) main.post(finish);
                         }
 
                         @Override
                         public void onApplicationNotInstalled(String id) {
-                            if (--left[0] == 0) main.post(finish);
+                            boolean doneNow;
+                            synchronized (statusLock) {
+                                doneNow = --left[0] == 0;
+                            }
+                            if (doneNow) main.post(finish);
                         }
                     });
                 } catch (Exception e) {
-                    if (--left[0] == 0) main.post(finish);
+                    boolean doneNow;
+                    synchronized (statusLock) {
+                        doneNow = --left[0] == 0;
+                    }
+                    if (doneNow) main.post(finish);
                 }
             }
             main.postDelayed(finish, 4000);

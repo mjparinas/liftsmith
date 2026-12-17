@@ -367,8 +367,7 @@ public class RichHapticsPlugin: CAPPlugin, CAPBridgedPlugin {
     override public func load() {
         guard CHHapticEngine.capabilitiesForHardware().supportsHaptics else { return }
         engine = try? CHHapticEngine()
-        try? engine?.start()
-        engine?.stoppedHandler = { [weak self] _ in try? self?.engine?.start() }
+        // play() starts the engine on demand, so we don't restart it when iOS idles/stops it.
         engine?.resetHandler = { [weak self] in try? self?.engine?.start() }
     }
 

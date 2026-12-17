@@ -101,6 +101,10 @@ public class WatchMessagesTest {
         assertNull(WatchMessages.tap("{\"a\":\"rate\",\"v\":1}"));
         assertNull(WatchMessages.tap("{\"a\":\"rate\",\"ex\":\"row\",\"v\":3}"));
         assertNotNull(WatchMessages.tap("{\"a\":\"rate\",\"ex\":\"row\",\"v\":-1}"));
+        WatchMessages.Tap taken = WatchMessages.tap("{\"a\":\"taken\"}");
+        assertNotNull(taken);
+        assertEquals("taken", taken.action);
+        assertNull(taken.data);
         assertNull(WatchMessages.tap("{\"a\":\"start\"}"));
         assertNull(WatchMessages.tap("{nope"));
     }

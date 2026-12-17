@@ -166,8 +166,7 @@ export function derive(events: readonly AppEvent[], now: number): Stats {
     // Next week's start, not a fixed 7*86400000, so a 23- or 25-hour day doesn't double-count or drop sets.
     const we = weekOf(ws + 8 * 86400_000);
     // Same exclusions as Body › Muscles and the plan (rehab, cardio, drop/rest-pause tags); clipped to this week.
-    const inWeek = sorted.filter((e) => e.at >= ws && e.at < we);
-    weeklyMuscleSets.push({ weekStart: ws, sets: weeklySets(inWeek, ws) });
+    weeklyMuscleSets.push({ weekStart: ws, sets: weeklySets(sorted, ws, we) });
   }
 
   return {

@@ -22,7 +22,12 @@ export function whereFrom(headers: Headers): Where {
 }
 
 /** Saves a checked batch: upserts the install, stores each event once, and mirrors purchases. */
-export async function storeBatch(b: Batch, where: Where, now = Date.now()): Promise<{ stored: number }> {
+export async function storeBatch(
+  b: Batch,
+  where: Where,
+  now = Date.now(),
+  schedule: (task: () => Promise<void>) => void = (task) => void task(),
+): Promise<{ stored: number }> {
   const c = b.context;
   const a = c.acquisition ?? {};
   const firstAt = b.events.reduce((m, e) => Math.min(m, e.at), now);
@@ -116,7 +121,10 @@ export async function storeBatch(b: Batch, where: Where, now = Date.now()): Prom
     if (fname === "plan_save") await notePlanStat(e.id, "save", detail);
     else if (fname === "plan_open") await notePlanStat(e.id, "open", detail);
   }
-  if (a.asaToken) void resolveSearchAds(c.installId, a.asaToken);
+  if (a.asaToken) {
+    const token = a.asaToken;
+    schedule(() => resolveSearchAds(c.installId, token));
+  }
   return { stored: b.events.length };
 }
 

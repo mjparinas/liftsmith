@@ -22,6 +22,7 @@ final class GarminLink: NSObject, IQAppMessageDelegate, IQUIOverrideDelegate {
     /// The picked watches changed (Connected apps refreshes).
     var onChange: (() -> Void)?
 
+    private let lock = NSLock()
     private var started = false
     private var devices: [IQDevice] = []
     private var last: [String: Any]?
@@ -35,20 +36,29 @@ final class GarminLink: NSObject, IQAppMessageDelegate, IQUIOverrideDelegate {
 
     /// Called at launch: starts the SDK only if this phone already has picked watches.
     func restore() {
-        devices = Self.load()
-        if !devices.isEmpty { start() }
+        let loaded = Self.load()
+        lock.lock()
+        devices = loaded
+        lock.unlock()
+        if !loaded.isEmpty { start() }
     }
 
     private func start() {
-        guard !started else { return }
+        lock.lock()
+        if started {
+            lock.unlock()
+            return
+        }
         started = true
+        let devs = devices
+        lock.unlock()
         ConnectIQ.sharedInstance().initialize(withUrlScheme: Self.scheme, uiOverrideDelegate: self)
-        listen()
+        listen(devs)
     }
 
-    private func listen() {
+    private func listen(_ devs: [IQDevice]) {
         ConnectIQ.sharedInstance().unregister(forAllAppMessages: self)
-        for d in devices { ConnectIQ.sharedInstance().register(forAppMessages: app(d), delegate: self) }
+        for d in devs { ConnectIQ.sharedInstance().register(forAppMessages: app(d), delegate: self) }
     }
 
     private func app(_ device: IQDevice) -> IQApp {
@@ -74,9 +84,11 @@ final class GarminLink: NSObject, IQAppMessageDelegate, IQUIOverrideDelegate {
         guard url.scheme == Self.scheme else { return false }
         start()
         if let picked = ConnectIQ.sharedInstance().parseDeviceSelectionResponse(from: url) as? [IQDevice] {
+            lock.lock()
             devices = picked
+            lock.unlock()
             Self.save(picked)
-            listen()
+            listen(picked)
             onChange?()
         }
         return true
@@ -85,11 +97,14 @@ final class GarminLink: NSObject, IQAppMessageDelegate, IQUIOverrideDelegate {
     /// For Connected apps: {app: "missing" | "ready", devices: [{name, connected, installed}]}.
     func status(_ done: @escaping ([String: Any]) -> Void) {
         let connect = garminConnectInstalled ? "ready" : "missing"
-        guard !devices.isEmpty else { return done(["app": connect, "devices": []]) }
+        lock.lock()
+        let devs = devices
+        lock.unlock()
+        guard !devs.isEmpty else { return done(["app": connect, "devices": []]) }
         start()
         var rows: [[String: Any]] = []
         let group = DispatchGroup()
-        for d in devices {
+        for d in devs {
             let connected = ConnectIQ.sharedInstance().getDeviceStatus(d) == .connected
             var row: [String: Any] = ["name": d.friendlyName ?? d.modelName ?? "Garmin", "connected": connected, "installed": false]
             guard connected else {
@@ -115,17 +130,30 @@ final class GarminLink: NSObject, IQAppMessageDelegate, IQUIOverrideDelegate {
 
     /// The workout as the watch shows it (WorkoutSession.update).
     func update(_ state: [String: Any]) {
-        guard started, !devices.isEmpty else { return }
         let now = Date()
         let next = GarminMessages.state(state, now: now)
+        let devs: [IQDevice]
+        var shouldSend = false
+        var shouldOpen = false
+        lock.lock()
+        guard started, !devices.isEmpty else {
+            lock.unlock()
+            return
+        }
+        devs = devices
         if GarminMessages.worthSending(last, next, since: now.timeIntervalSince(lastAt)) {
             last = next
             lastAt = now
-            send(next)
+            shouldSend = true
         }
         if let id = state["sessionId"] as? String, !id.isEmpty, id != launchedFor {
             launchedFor = id
-            for d in connected() { ConnectIQ.sharedInstance().openAppRequest(app(d)) { _ in } }
+            shouldOpen = true
+        }
+        lock.unlock()
+        if shouldSend { send(next, to: devs) }
+        if shouldOpen {
+            for d in connected(devs) { ConnectIQ.sharedInstance().openAppRequest(app(d)) { _ in } }
         }
     }
 
@@ -134,11 +162,17 @@ final class GarminLink: NSObject, IQAppMessageDelegate, IQUIOverrideDelegate {
 
     /// Today's call for the Garmin glance, from the widget's snapshot. Nothing until a watch has been picked.
     func today(_ snapshot: String) {
-        guard started, !devices.isEmpty else { return }
         let json = WatchMessages.today(snapshot) ?? ""
-        guard json != lastToday else { return }
+        let devs: [IQDevice]
+        lock.lock()
+        guard started, !devices.isEmpty, json != lastToday else {
+            lock.unlock()
+            return
+        }
         lastToday = json
-        send(WatchMessages.garminToday(json))
+        devs = devices
+        lock.unlock()
+        send(WatchMessages.garminToday(json), to: devs)
     }
 
     /// Today's carried plan last sent, so an unchanged plan doesn't cross Bluetooth again.
@@ -146,31 +180,44 @@ final class GarminLink: NSObject, IQAppMessageDelegate, IQUIOverrideDelegate {
 
     /// Today's plan worked out set by set, for a workout on the watch with the phone away (GarminMessages.carry).
     func carry(_ json: String) {
-        guard started, !devices.isEmpty else { return }
         let c = WatchMessages.carry(json) ?? ""
-        guard c != lastCarry else { return }
+        let devs: [IQDevice]
+        lock.lock()
+        guard started, !devices.isEmpty, c != lastCarry else {
+            lock.unlock()
+            return
+        }
         lastCarry = c
-        send(GarminMessages.carry(c))
+        devs = devices
+        lock.unlock()
+        send(GarminMessages.carry(c), to: devs)
     }
 
     /// The workout ended: the watch goes back to "No workout running".
     /// The workout ended, with "Workout done" and its summary under "cd" when there is one; a watch app from before
     /// it only reads "end".
     func stop(done: [String: Any]? = nil) {
+        let devs: [IQDevice]
+        lock.lock()
         launchedFor = nil
         last = nil
-        guard started else { return }
+        guard started else {
+            lock.unlock()
+            return
+        }
+        devs = devices
+        lock.unlock()
         var m: [String: Any] = ["end": true]
         if let done { m["cd"] = WatchMessages.garminMoment(done) }
-        send(m)
+        send(m, to: devs)
     }
 
-    private func connected() -> [IQDevice] {
-        devices.filter { ConnectIQ.sharedInstance().getDeviceStatus($0) == .connected }
+    private func connected(_ devs: [IQDevice]) -> [IQDevice] {
+        devs.filter { ConnectIQ.sharedInstance().getDeviceStatus($0) == .connected }
     }
 
-    private func send(_ message: [String: Any]) {
-        for d in connected() {
+    private func send(_ message: [String: Any], to devs: [IQDevice]) {
+        for d in connected(devs) {
             ConnectIQ.sharedInstance().sendMessage(message, to: app(d), progress: { _, _ in }, completion: { _ in })
         }
     }
@@ -183,11 +230,20 @@ final class GarminLink: NSObject, IQAppMessageDelegate, IQUIOverrideDelegate {
             if let a = WatchMessages.tapAction(dict["a"]), let data = WatchMessages.data(a, dict) { self.onAction?(a, data.isEmpty ? nil : data) }
             if let b = GarminMessages.bpm(dict["hr"]) { self.onHeartRate?(b) }
             // The watch app opened and asks for today's plan again, in case it was closed when the plan last changed.
-            if dict["wq"] != nil, let c = self.lastCarry, !c.isEmpty { self.send(GarminMessages.carry(c)) }
+            if dict["wq"] != nil {
+                self.lock.lock()
+                let c = self.lastCarry
+                let devs = self.devices
+                self.lock.unlock()
+                if let c, !c.isEmpty { self.send(GarminMessages.carry(c), to: devs) }
+            }
             // A workout the watch ran with the phone away: kept for the web app, then the watch is told it arrived.
             if let done = GarminMessages.result(dict["wd"]), WatchWorkouts.add(done), let id = WatchWorkouts.parse(done).flatMap(WatchWorkouts.id) {
                 self.onWorkout?()
-                self.send(["wk": id])
+                self.lock.lock()
+                let devs = self.devices
+                self.lock.unlock()
+                self.send(["wk": id], to: devs)
             }
         }
     }

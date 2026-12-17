@@ -1259,9 +1259,14 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
       const t = Date.now() - a.startedAt;
       const last = a.hrAt.length - 1;
       const same = last >= 0 && t - a.hrAt[last] < 1000;
-      const hr = same ? [...a.hr.slice(0, -1), bpm] : [...a.hr, bpm];
-      const hrAt = same ? [...a.hrAt.slice(0, -1), t] : [...a.hrAt, t];
-      const next = { ...a, hr, hrAt };
+      // Mutate hrAt in place (no React effect keys on it) and avoid the double slice+spread copy on `hr`,
+      // while keeping `hr` a fresh array reference so HeartReadout's LiveTrend effect updates on each reading.
+      if (same) a.hrAt[last] = t;
+      else a.hrAt.push(t);
+      const hr = a.hr.slice();
+      if (same) hr[last] = bpm;
+      else hr.push(bpm);
+      const next = { ...a, hr };
       set({ active: next });
       // Saved every 15 samples so a crash or a killed app keeps the stream.
       if (!same && hr.length % 15 === 0) persistActive(next);

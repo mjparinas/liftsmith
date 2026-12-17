@@ -20,6 +20,11 @@ final class CarryStore {
     static final String PATH_CARRY = "/liftsmith/carry";
     static final String PATH_DONE = "/liftsmith/done/";
     private static final String PREFS = "carry";
+    private static String cachedCarryRaw;
+    private static boolean carryLoaded;
+    private static org.json.JSONObject cachedCarryPlan;
+    private static String cachedCarryDay;
+    private static Set<String> cachedWaiting;
 
     private CarryStore() {}
 
@@ -32,12 +37,30 @@ final class CarryStore {
         return new SimpleDateFormat("yyyy-M-d", Locale.ROOT).format(new Date(now));
     }
 
-    static void saveCarry(Context c, String json) {
+    static synchronized void saveCarry(Context c, String json) {
+        cachedCarryRaw = json;
+        carryLoaded = true;
+        cachedCarryPlan = null;
+        cachedCarryDay = null;
         prefs(c).edit().putString("plan", json).apply();
     }
 
-    static String rawCarry(Context c) {
-        return prefs(c).getString("plan", null);
+    static synchronized String rawCarry(Context c) {
+        if (!carryLoaded) {
+            cachedCarryRaw = prefs(c).getString("plan", null);
+            carryLoaded = true;
+        }
+        return cachedCarryRaw;
+    }
+
+    /** Today's parsed carried plan, cached in memory until the plan or calendar day changes. */
+    static synchronized org.json.JSONObject carried(Context c, String day) {
+        String raw = rawCarry(c);
+        if (raw == null || raw.isEmpty()) return null;
+        if (day.equals(cachedCarryDay)) return cachedCarryPlan;
+        cachedCarryDay = day;
+        cachedCarryPlan = WatchRun.plan(raw, day);
+        return cachedCarryPlan;
     }
 
     static void saveRun(Context c, WatchRun run) {
@@ -48,18 +71,25 @@ final class CarryStore {
         return WatchRun.restore(prefs(c).getString("run", null));
     }
 
-    static Set<String> waiting(Context c) {
-        return new HashSet<>(prefs(c).getStringSet("waiting", new HashSet<>()));
+    static synchronized Set<String> waiting(Context c) {
+        if (cachedWaiting == null) {
+            cachedWaiting = new HashSet<>(prefs(c).getStringSet("waiting", new HashSet<>()));
+        }
+        return new HashSet<>(cachedWaiting);
     }
 
-    static void addWaiting(Context c, String id) {
+    static synchronized void addWaiting(Context c, String id) {
         Set<String> w = waiting(c);
         w.add(id);
+        cachedWaiting = new HashSet<>(w);
         prefs(c).edit().putStringSet("waiting", w).apply();
     }
 
-    static void arrived(Context c, String id) {
+    static synchronized void arrived(Context c, String id) {
         Set<String> w = waiting(c);
-        if (w.remove(id)) prefs(c).edit().putStringSet("waiting", w).apply();
+        if (w.remove(id)) {
+            cachedWaiting = new HashSet<>(w);
+            prefs(c).edit().putStringSet("waiting", w).apply();
+        }
     }
 }

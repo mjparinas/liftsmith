@@ -261,6 +261,7 @@ async function livePost(id: unknown): Promise<Row | null> {
 export async function vote(accountId: string, id: unknown, on: boolean, now = Date.now()): Promise<{ votes: number } | Fail> {
   const r = await livePost(id);
   if (!r) return { error: "gone" };
+  if (await blocked(accountId)) return { error: "blocked" };
   if (!(await rateLimit(`community:vote:${accountId}`, COMMUNITY_LIMITS.votesPerDay, DAY, now))) return { error: "slow" };
   const pid = s(r.id);
   if (on) {

@@ -1,3 +1,4 @@
+import { eventLog } from "./eventIndex";
 import type { PlanItem, SetTarget } from "./generator";
 import { t } from "./i18n";
 import { roundLoad, stepLoad } from "./loads";
@@ -41,8 +42,7 @@ export function exerciseSignal(sets: readonly SetEvent[], events: readonly AppEv
     if (s.reps < s.targetReps) hitAll = false;
     if (s.reps >= s.targetReps + 2) easyRep = true;
   }
-  const rated = new Map<string, number>();
-  for (const e of events) if (e.type === "effort") rated.set(e.setId, e.rir);
+  const rated = eventLog(events).effortRir;
   let effortSum = 0;
   let effortN = 0;
   for (const s of sets) {

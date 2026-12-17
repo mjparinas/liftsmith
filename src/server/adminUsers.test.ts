@@ -43,6 +43,8 @@ async function seedAccount(id: string, email: string | null, extra: { events?: n
       NOW - i * DAY,
       '{"kind":"set","weight":100}',
     ]);
+  if (extra.events)
+    await run("INSERT INTO sync_usage (account_id, events, bytes, at) VALUES (?, ?, ?, ?)", [id, extra.events, extra.events * 28, NOW]);
 }
 
 beforeEach(async () => {

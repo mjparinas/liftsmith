@@ -48,14 +48,17 @@ export function cycleState(events: readonly AppEvent[], now: number): CycleState
   const last = starts.at(-1);
   if (last === undefined) return null;
   const length = cycleLength(starts);
-  const day = Math.floor((startOfDay(now) - last) / DAY) + 1;
+  const day = Math.round((startOfDay(now) - last) / DAY) + 1;
   // Past two cycles with nothing logged, the estimate is a guess; say nothing rather than mislead.
   if (day < 1 || day > length * 2) return null;
   const d = ((day - 1) % length) + 1;
   const ovulation = length - 14;
   const phase: Phase =
     d <= 4 ? "period" : d < ovulation - 1 ? "follicular" : d <= ovulation + 1 ? "ovulation" : d > length - 5 ? "late-luteal" : "luteal";
-  return { day: d, length, phase, next: last + Math.ceil(day / length) * length * DAY };
+  const nextDate = new Date(last);
+  nextDate.setDate(nextDate.getDate() + Math.ceil(day / length) * length);
+  nextDate.setHours(0, 0, 0, 0);
+  return { day: d, length, phase, next: nextDate.getTime() };
 }
 
 /** Readiness points and the line shown on Today. Small on purpose; the lifter can always override the call. */

@@ -95,4 +95,24 @@ describe("Scan to follow", () => {
     expect(await screen.findByText(/The camera didn’t open/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Scan their code" })).toBeInTheDocument();
   });
+
+  it("stops camera tracks if unmounted before getUserMedia resolves", async () => {
+    const u = userEvent.setup();
+    const stop = vi.fn();
+    let resolveStream!: (stream: { getTracks: () => { stop: typeof stop }[] }) => void;
+    Object.defineProperty(navigator, "mediaDevices", {
+      configurable: true,
+      value: {
+        getUserMedia: () =>
+          new Promise<{ getTracks: () => { stop: typeof stop }[] }>((resolve) => {
+            resolveStream = resolve;
+          }),
+      },
+    });
+    const { unmount } = render(<ScanToFollow onClose={() => undefined} />);
+    await u.click(screen.getByRole("button", { name: "Scan their code" }));
+    unmount();
+    resolveStream({ getTracks: () => [{ stop }] });
+    await waitFor(() => expect(stop).toHaveBeenCalledTimes(1));
+  });
 });

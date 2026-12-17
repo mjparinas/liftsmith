@@ -55,15 +55,45 @@ export async function recordAccept(friendId: string, inviterId: string, now = Da
  */
 async function workoutsSince(accountId: string, from: number): Promise<number> {
   const [r] = await query<{ n: number }>(
-    `SELECT COUNT(*) AS n FROM sync_events e
-     WHERE e.account_id = ?1 AND e.at >= ?2 AND e.body IS NOT NULL AND json_extract(e.body, '$.type') = 'sessionEnd'
-       AND (SELECT COUNT(*) FROM sync_events s
-             WHERE s.account_id = ?1 AND s.body IS NOT NULL AND json_extract(s.body, '$.type') = 'set'
-               AND json_extract(s.body, '$.sessionId') = json_extract(e.body, '$.sessionId')
-               AND json_extract(s.body, '$.reps') > 0) >= ?3`,
+    `SELECT COUNT(*) AS n FROM (
+       SELECT json_extract(body, '$.sessionId') AS sid
+       FROM sync_events
+       WHERE account_id = ?1 AND at >= ?2 - 86400000 AND body IS NOT NULL
+         AND json_extract(body, '$.type') IN ('sessionEnd', 'set')
+         AND json_extract(body, '$.sessionId') IS NOT NULL
+       GROUP BY sid
+       HAVING MAX(CASE WHEN json_extract(body, '$.type') = 'sessionEnd' AND at >= ?2 THEN 1 ELSE 0 END) = 1
+          AND SUM(CASE WHEN json_extract(body, '$.type') = 'set' AND json_extract(body, '$.reps') > 0 THEN 1 ELSE 0 END) >= ?3
+     )`,
     [accountId, from, EARNED.setsPerWorkout],
   );
   return Number(r?.n ?? 0);
+}
+
+/** How many of the given accounts finished at least one qualifying workout since `from`, in batched IN queries. */
+async function activeCountSince(accountIds: readonly string[], from: number): Promise<number> {
+  const unique = [...new Set(accountIds.filter(Boolean))];
+  if (!unique.length) return 0;
+  let active = 0;
+  for (let i = 0; i < unique.length; i += 400) {
+    const chunk = unique.slice(i, i + 400);
+    const placeholders = chunk.map((_, idx) => `?${idx + 3}`).join(", ");
+    const [r] = await query<{ n: number }>(
+      `SELECT COUNT(DISTINCT account_id) AS n FROM (
+         SELECT account_id, json_extract(body, '$.sessionId') AS sid
+         FROM sync_events
+         WHERE account_id IN (${placeholders}) AND at >= ?1 - 86400000 AND body IS NOT NULL
+           AND json_extract(body, '$.type') IN ('sessionEnd', 'set')
+           AND json_extract(body, '$.sessionId') IS NOT NULL
+         GROUP BY account_id, sid
+         HAVING MAX(CASE WHEN json_extract(body, '$.type') = 'sessionEnd' AND at >= ?1 THEN 1 ELSE 0 END) = 1
+            AND SUM(CASE WHEN json_extract(body, '$.type') = 'set' AND json_extract(body, '$.reps') > 0 THEN 1 ELSE 0 END) >= ?2
+       )`,
+      [from, EARNED.setsPerWorkout, ...chunk],
+    );
+    active += Number(r?.n ?? 0);
+  }
+  return active;
 }
 
 /** Whether invites pay out right now (the admin flag `referralReward`; on when the flags can't be read). */
@@ -202,14 +232,23 @@ export async function earnedUntil(accountId: string): Promise<number | null> {
 export async function clubEarnsPro(accountId: string, now = Date.now()): Promise<boolean> {
   if (!(await campusClubsOn())) return false;
   const owned = await query<{ id: string }>("SELECT id FROM clubs WHERE owner_id = ?", [accountId]);
+  if (!owned.length) return false;
   const since = now - EARNED.activeDays * DAY;
-  for (const c of owned) {
-    const members = await query<{ account_id: string }>("SELECT account_id FROM club_members WHERE club_id = ?", [String(c.id)]);
-    let active = 0;
-    for (const m of members) {
-      if ((await workoutsSince(String(m.account_id), since)) > 0) active++;
-      if (active >= EARNED.clubMembers) return true;
-    }
+  const clubIds = owned.map((c) => String(c.id));
+  const members = await query<{ club_id: string; account_id: string }>(
+    `SELECT club_id, account_id FROM club_members WHERE club_id IN (${clubIds.map(() => "?").join(", ")})`,
+    clubIds,
+  );
+  const byClub = new Map<string, string[]>();
+  for (const m of members) {
+    const cid = String(m.club_id);
+    let list = byClub.get(cid);
+    if (!list) byClub.set(cid, (list = []));
+    list.push(String(m.account_id));
+  }
+  for (const ids of byClub.values()) {
+    if (ids.length < EARNED.clubMembers) continue;
+    if ((await activeCountSince(ids, since)) >= EARNED.clubMembers) return true;
   }
   return false;
 }
@@ -218,12 +257,12 @@ export async function clubEarnsPro(accountId: string, now = Date.now()): Promise
 export async function coachEarnsPro(accountId: string, now = Date.now()): Promise<boolean> {
   const clients = await query<{ client_id: string }>("SELECT client_id FROM coach_links WHERE coach_id = ?", [accountId]);
   if (clients.length < EARNED.coachClients) return false;
-  let active = 0;
-  for (const c of clients) {
-    if ((await workoutsSince(String(c.client_id), now - EARNED.activeDays * DAY)) > 0) active++;
-    if (active >= EARNED.coachClients) return true;
-  }
-  return false;
+  return (
+    (await activeCountSince(
+      clients.map((c) => String(c.client_id)),
+      now - EARNED.activeDays * DAY,
+    )) >= EARNED.coachClients
+  );
 }
 
 /** Deleting an account forgets its earned months and any invite still waiting to pay out. */

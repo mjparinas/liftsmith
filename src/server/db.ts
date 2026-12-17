@@ -1743,6 +1743,8 @@ const SCHEMA = [
   )`,
   // An account's events by time (assistantData.ts pages workouts by date, and reads a span of days).
   "CREATE INDEX IF NOT EXISTS sync_events_account_at ON sync_events (account_id, at)",
+  // Recent events across accounts by time (standards.ts refreshStandards).
+  "CREATE INDEX IF NOT EXISTS sync_events_at ON sync_events (at)",
   // Liftsmith coach's ledger (coachAi.ts, docs/decisions/liftsmith-coach.md), one row per account and period, each read
   // and written by its key: `m:<YYYY-MM>` credits used in a Pacific month, `d:<YYYY-MM-DD>` turns and model spend
   // (millionths of a dollar) in a Pacific day, and `taste` the free taste's messages, ever. Separate from the admin

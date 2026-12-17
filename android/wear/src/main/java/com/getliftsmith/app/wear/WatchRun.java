@@ -35,6 +35,8 @@ final class WatchRun {
     long timerAt;
     /** The step whose exercise "How did it feel?" asks about, or -1. */
     int ask = -1;
+    /** Bumped on every state mutation so WatchHub can cache the parsed WorkoutState. */
+    int rev = 0;
     final JSONArray sets;
     final JSONArray rates;
     int hrSum;
@@ -152,6 +154,7 @@ final class WatchRun {
     void startTimer(long now) {
         if (offer() == null || restUntil > now || timerAt > 0) return;
         timerAt = now;
+        rev++;
     }
 
     /** When the running hold's countdown ends, or 0. */
@@ -196,6 +199,7 @@ final class WatchRun {
         }
         restUntil = rest > 0 && next != null ? now + rest * 1000L : 0;
         setFrom = restUntil > 0 ? restUntil : now;
+        rev++;
     }
 
     /** A weight from the ladder (the nearest step to it) and reps from 1 to 100. Null leaves either as it is. */
@@ -208,12 +212,14 @@ final class WatchRun {
             kg = l[best];
         }
         if (withReps != null) reps = Math.max(1, Math.min(100, withReps));
+        rev++;
     }
 
     void add30(long now) {
         if (restUntil > now) {
             restUntil += 30_000L;
             setFrom = restUntil;
+            rev++;
         }
     }
 
@@ -222,6 +228,7 @@ final class WatchRun {
         if (ask < 0 || v < -1 || v > 1) return;
         rates.put(new JSONArray().put(ask).put(v));
         ask = -1;
+        rev++;
     }
 
     /** A reading from the watch's heart rate sensor, for the workout's average, highest and lowest. */

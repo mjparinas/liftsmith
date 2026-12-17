@@ -43,13 +43,17 @@ struct Carry: Codable, Equatable {
     /// The timer's words when a step is a hold: get set, time left, side 1, switch sides, side 2, time's up.
     var tl: [String]?
 
-    /// The watch's own date, like the phone's dayKey (src/lib/random.ts: "2026-11-5", no leading zeros).
-    static func today(_ now: Date = Date()) -> String {
+    private static let dayFormatter: DateFormatter = {
         let f = DateFormatter()
         f.calendar = Calendar(identifier: .gregorian)
         f.locale = Locale(identifier: "en_US_POSIX")
         f.dateFormat = "yyyy-M-d"
-        return f.string(from: now)
+        return f
+    }()
+
+    /// The watch's own date, like the phone's dayKey (src/lib/random.ts: "2026-11-5", no leading zeros).
+    static func today(_ now: Date = Date()) -> String {
+        dayFormatter.string(from: now)
     }
 
     /// Today's carried plan, if it's one the watch can run on `day`.

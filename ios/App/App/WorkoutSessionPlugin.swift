@@ -168,10 +168,11 @@ public class WorkoutSessionPlugin: CAPPlugin, CAPBridgedPlugin, UNUserNotificati
             if let total = call.getDouble("restTotal"), total > 0 { state["restFrom"] = r - total * 1000 }
         }
         // The watch's view of it, so the Apple Watch moves on with the Live Activity while the app sleeps.
-        state["watch"] = watchState(call)
+        let watch = watchState(call)
+        state["watch"] = watch
         WorkoutTaps.remember(state: state, ahead: call.getArray("ahead") ?? [], takenStep: call.getObject("takenStep"))
-        WatchLink.shared.update(watchState(call))
-        GarminLink.shared.update(watchState(call))
+        WatchLink.shared.update(watch)
+        GarminLink.shared.update(watch)
         let center = UNUserNotificationCenter.current()
         center.removePendingNotificationRequests(withIdentifiers: [restId])
         let restUntil = call.getDouble("restUntil") ?? 0
@@ -337,11 +338,13 @@ public class WorkoutSessionPlugin: CAPPlugin, CAPBridgedPlugin, UNUserNotificati
         if let why = call.getString("why"), !why.isEmpty { s["why"] = why }
         // The set timer (holds, carries, cardio): the watch counts its phases on its own clock (WatchState.timer).
         if let timer = call.getArray("timer"), !timer.isEmpty { s["timer"] = timer }
+        if let timerOver = call.getString("timerOver"), !timerOver.isEmpty { s["timerOver"] = timerOver }
         // A timed set the watch can start itself (sessionNotify.ts TimerOffer): Start timer on the wrist.
         if let ts = call.getObject("ts") { s["ts"] = ts }
         // Adjust and rate a set on the watch (watchAdjust.ts): the weight ladder and reps, and "How did it feel?".
         if let adj = call.getObject("adj") { s["adj"] = adj }
         if let ask = call.getObject("ask") { s["ask"] = ask }
+        if let pr = WatchMessages.moment(call.getObject("pr")) { s["pr"] = pr }
         return s
     }
 
@@ -391,6 +394,9 @@ enum WorkoutTaps {
     static let category = "liftsmith.workout"
     /// A whole workout of taps is a few dozen; anything past this is a stuck button, not sets.
     private static let max = 200
+    private static let lock = NSLock()
+    /// Last non-HR snapshot written to disk, so heart-rate-only ticks skip rewriting workout-taps.json.
+    private static var lastRemembered: Data?
 
     private static var file: URL? {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first?.appendingPathComponent("workout-taps.json")
@@ -411,8 +417,24 @@ enum WorkoutTaps {
         try? url.setResourceValues(values)
     }
 
+    /// Signature of the fields that matter for background taps (everything except live heart rate).
+    private static func snapshotKey(state: [String: Any], ahead: [Any], takenStep: [String: Any]?) -> Data? {
+        var stripped = state
+        if var watch = stripped["watch"] as? [String: Any] {
+            watch.removeValue(forKey: "hr")
+            stripped["watch"] = watch
+        }
+        var payload: [String: Any] = ["state": stripped, "ahead": ahead]
+        if let takenStep { payload["takenStep"] = takenStep }
+        return try? JSONSerialization.data(withJSONObject: payload, options: [.sortedKeys])
+    }
+
     /// The app's latest update: what the Live Activity shows now and the sets after it.
     static func remember(state: [String: Any], ahead: [Any], takenStep: [String: Any]? = nil) {
+        let key = snapshotKey(state: state, ahead: ahead, takenStep: takenStep)
+        lock.lock()
+        defer { lock.unlock() }
+        if let key, key == lastRemembered { return }
         var d = load()
         d["state"] = state
         d["ahead"] = ahead
@@ -421,10 +443,14 @@ enum WorkoutTaps {
         d["aheadAt"] = 0
         d["ended"] = false
         save(d)
+        lastRemembered = key
     }
 
     /// The workout ended: nothing left to step through. Taps not yet handed over stay.
     static func forget() {
+        lock.lock()
+        defer { lock.unlock() }
+        lastRemembered = nil
         var d = load()
         d["state"] = nil
         d["ahead"] = nil
@@ -433,6 +459,8 @@ enum WorkoutTaps {
 
     /// Every kept tap, oldest first, and the list emptied.
     static func drain() -> [[String: Any]] {
+        lock.lock()
+        defer { lock.unlock() }
         var d = load()
         let taps = d["taps"] as? [[String: Any]] ?? []
         if taps.isEmpty { return [] }
@@ -445,9 +473,15 @@ enum WorkoutTaps {
     static func tapped(_ action: String, data: [String: Any]? = nil, at: Date = Date(), done: @escaping () -> Void = {}) {
         // A watch's weight and reps on their own only matter while the app is open: Log set carries them anyway.
         if action == "adjust" { return done() }
+        var watchUpdate: [String: Any]?
+        var nextState: [String: Any]?
+        lock.lock()
         var d = load()
         // Machine taken needs the swap the app worked out ahead; without a workout we know of there's none to make.
-        if action == "taken", d["state"] == nil { return done() }
+        if action == "taken", d["state"] == nil {
+            lock.unlock()
+            return done()
+        }
         // Start timer from the watch with the app asleep: the watch counts the hold itself, and the app starts the same
         // timer from the tap's time when it wakes (and logs it at its end, or at a Log set tapped meanwhile).
         guard var state = d["state"] as? [String: Any], action != "rate", action != "timer" else {
@@ -455,17 +489,22 @@ enum WorkoutTaps {
             // the tap; the app decides.
             keep(action, data: data, at: at, in: &d)
             save(d)
+            lock.unlock()
             return done()
         }
         let now = at.timeIntervalSince1970 * 1000
         if action == "log" {
             // Every planned set is logged: further taps would log nothing, so they aren't kept either.
-            if d["ended"] as? Bool == true { return done() }
+            if d["ended"] as? Bool == true {
+                lock.unlock()
+                return done()
+            }
             keep(action, data: data, at: at, in: &d)
             let ahead = d["ahead"] as? [[String: Any]] ?? []
             let i = d["aheadAt"] as? Int ?? 0
             guard i < ahead.count else {
                 save(d)
+                lock.unlock()
                 return done()
             }
             let step = ahead[i]
@@ -475,7 +514,7 @@ enum WorkoutTaps {
             for key in ["title", "setLabel", "next", "plates", "chip", "done", "total"] { state[key] = step[key] }
             state["restUntil"] = rest > 0 ? now + rest * 1000 : 0
             state["restFrom"] = rest > 0 ? now : 0
-            // The Apple Watch moves on too, with the next set's weight ladder (watchAdjust.ts).
+            // The watches move on too, with the next set's weight ladder (watchAdjust.ts).
             if var w = state["watch"] as? [String: Any] {
                 for key in ["title", "setLabel", "next", "plates", "done", "total"] { w[key] = step[key] }
                 if rest > 0 { w["restUntil"] = now + rest * 1000 } else { w.removeValue(forKey: "restUntil") }
@@ -488,23 +527,29 @@ enum WorkoutTaps {
                 // The next set's own Start timer comes with the app's next update.
                 w["ts"] = nil
                 state["watch"] = w
-                WatchLink.shared.update(w)
+                watchUpdate = w
             }
         } else if action == "add30" {
             let restUntil = (state["restUntil"] as? NSNumber)?.doubleValue ?? 0
             // Like the app's +30 s: only while resting.
-            guard restUntil > now else { return done() }
+            guard restUntil > now else {
+                lock.unlock()
+                return done()
+            }
             keep(action, data: data, at: at, in: &d)
             state["restUntil"] = restUntil + 30_000
             if var w = state["watch"] as? [String: Any] {
                 w["restUntil"] = restUntil + 30_000
                 state["watch"] = w
-                WatchLink.shared.update(w)
+                watchUpdate = w
             }
         } else if action == "taken" {
             // Machine taken: only before any other tap since the app's last update, because the swap was worked out
             // from that moment. The app makes the same swap when it wakes and replays the tap.
-            guard (d["aheadAt"] as? Int ?? 0) == 0, d["ended"] as? Bool != true, let step = d["takenStep"] as? [String: Any] else { return done() }
+            guard (d["aheadAt"] as? Int ?? 0) == 0, d["ended"] as? Bool != true, let step = d["takenStep"] as? [String: Any] else {
+                lock.unlock()
+                return done()
+            }
             keep(action, data: data, at: at, in: &d)
             for key in ["title", "setLabel", "next", "plates", "chip", "done", "total"] { state[key] = step[key] }
             d["ahead"] = step["ahead"] as? [Any] ?? []
@@ -518,16 +563,27 @@ enum WorkoutTaps {
                 w["taken"] = nil
                 w["ts"] = nil
                 state["watch"] = w
-                WatchLink.shared.update(w)
-                GarminLink.shared.update(w)
+                watchUpdate = w
             }
         } else {
+            lock.unlock()
             return done()
         }
         d["state"] = state
         save(d)
-        scheduleAlert(state)
-        show(state, done: done)
+        lastRemembered = nil
+        nextState = state
+        lock.unlock()
+        if let w = watchUpdate {
+            WatchLink.shared.update(w)
+            GarminLink.shared.update(w)
+        }
+        if let nextState {
+            scheduleAlert(nextState)
+            show(nextState, done: done)
+        } else {
+            done()
+        }
     }
 
     private static func keep(_ action: String, data: [String: Any]? = nil, at: Date, in d: inout [String: Any]) {

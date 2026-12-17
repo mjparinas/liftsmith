@@ -85,6 +85,25 @@ describe("break detection", () => {
     const ev = [...session(NOW - 50 * D, 100), ...session(deloadAt, 90)];
     expect(layoff(bench, ev, NOW, p)?.before).toBe(100);
   });
+
+  it("sorts fallback sets newest-first for a custom single-primary-muscle exercise", () => {
+    const custom = { ...bench, id: "custom-press-unlisted", primary: ["chest" as const] };
+    // Oldest-first in events: 30 days ago, then 6 days ago, then 1 day ago (no recent break from 6d -> 1d, break ended 6d ago).
+    const ev = [
+      ...session(NOW - 30 * D, 100, 5, 5, custom.id),
+      ...session(NOW - 6 * D, 80, 5, 5, custom.id),
+      ...session(NOW - 1 * D, 90, 5, 5, custom.id),
+    ];
+    // Two sessions already done since coming back from the 24-day break (not treated as 30 days still away).
+    expect(layoff(custom, ev, NOW)).toMatchObject({ weeks: 3, done: 2, before: 100 });
+    // Regular training with no 10+ day gap: no layoff at all.
+    const steady = [
+      ...session(NOW - 9 * D, 100, 5, 5, custom.id),
+      ...session(NOW - 5 * D, 100, 5, 5, custom.id),
+      ...session(NOW - 1 * D, 100, 5, 5, custom.id),
+    ];
+    expect(layoff(custom, steady, NOW)).toBeNull();
+  });
 });
 
 describe("building back", () => {

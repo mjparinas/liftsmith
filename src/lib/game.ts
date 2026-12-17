@@ -5,6 +5,7 @@ import type { MessageKey } from "@/locales/en";
 import { achievements, achievementXp, context, nearest, tierNames, type Achievement, type Tier } from "./achievements";
 import { weekOf, type Stats } from "./derive";
 import { estimate, repsToBeat } from "./e1rm";
+import { setsOfExercise } from "./eventIndex";
 import { EXERCISE_BY_ID } from "./exercises";
 import { num, t, translated } from "./i18n";
 import { familySets, liftsWith, setCounts } from "./mastery";
@@ -242,13 +243,14 @@ export interface Quest {
 }
 
 const q = (id: string, n = 1) => t(`quest.${id}` as MessageKey, { count: n, n: num(n) });
+type QuestCtx = { monday: number; end: number; index: SetIndex };
 type QuestDef = {
   id: string;
   icon: IconName;
   xp: number;
   title(goal: number): string;
   goal(p: Profile): number;
-  have(sets: SetEvent[], sessions: Session[], before: SetEvent[]): number;
+  have(sets: SetEvent[], sessions: Session[], ctx: QuestCtx): number;
 };
 type Session = { id: string; at: number; sets: SetEvent[] };
 
@@ -262,16 +264,24 @@ const QUESTS: QuestDef[] = [
     goal: (p) => Math.max(1, p.daysPerWeek),
     have: (_s, ss) => new Set(ss.map((s) => new Date(s.at).toDateString())).size,
   },
-  { id: "pr", icon: "trophy", xp: 120, title: () => q("pr"), goal: () => 1, have: (sets, _ss, before) => prsIn(sets, before) },
+  {
+    id: "pr",
+    icon: "trophy",
+    xp: 120,
+    title: () => q("pr"),
+    goal: () => 1,
+    have: (_s, _ss, { monday, end, index }) => firstNumFrom(index.prTimes, end) - firstNumFrom(index.prTimes, monday),
+  },
   {
     id: "new-ex",
     icon: "compass",
     xp: 80,
     title: () => q("new-ex"),
     goal: () => 1,
-    have: (sets, _ss, before) => {
-      const old = new Set(before.map((s) => s.exerciseId));
-      return new Set(sets.filter((s) => !old.has(s.exerciseId)).map((s) => s.exerciseId)).size;
+    have: (sets, _ss, { monday, index }) => {
+      const fresh = new Set<string>();
+      for (const s of sets) if ((index.firstSeen.get(s.exerciseId) ?? Infinity) >= monday) fresh.add(s.exerciseId);
+      return fresh.size;
     },
   },
   {
@@ -328,40 +338,49 @@ const QUESTS: QuestDef[] = [
   },
 ];
 
-function prsIn(sets: SetEvent[], before: SetEvent[]): number {
-  const bestBy = new Map<string, number>();
-  for (const s of before)
-    if (s.weight > 0 && !TIMED.has(s.exerciseId))
-      bestBy.set(s.exerciseId, Math.max(bestBy.get(s.exerciseId) ?? 0, estimate(s.weight, s.reps)));
-  let n = 0;
-  for (const s of [...sets].sort((a, b) => a.at - b.at)) {
-    if (s.weight <= 0 || TIMED.has(s.exerciseId)) continue;
-    const e = estimate(s.weight, s.reps);
-    const b = bestBy.get(s.exerciseId);
-    if (b !== undefined && e > b + 0.01) n++;
-    if (b === undefined || e > b) bestBy.set(s.exerciseId, e);
-  }
-  return n;
-}
-
-// Every set in time order, worked out once per event list. The store replaces the list on every change and
-// never edits it in place, so the list itself is the cache key. Leagues and quest XP read every week since the
-// first workout, and filtering and sorting the whole history for each week made two years of workouts take
-// about a second on a phone (2026-11-13).
-const SORTED_SETS = new WeakMap<readonly AppEvent[], SetEvent[]>();
-function setsOf(events: readonly AppEvent[]): SetEvent[] {
-  const hit = SORTED_SETS.get(events);
+// Every set in time order, plus each exercise's first-seen timestamp and every PR timestamp, worked out once per
+// event list. The store replaces the list on every change and never edits it in place, so the list itself is the
+// cache key. Leagues and quest XP read every week since the first workout, so avoiding per-week `before` slices
+// keeps years of workouts O(N) instead of O(W * N).
+type SetIndex = { sets: SetEvent[]; firstSeen: Map<string, number>; prTimes: number[] };
+const SET_INDEX = new WeakMap<readonly AppEvent[], SetIndex>();
+function setIndexOf(events: readonly AppEvent[]): SetIndex {
+  const hit = SET_INDEX.get(events);
   if (hit) return hit;
   const seen = new Set<string>();
-  const out: SetEvent[] = [];
+  const sets: SetEvent[] = [];
   for (const e of events)
     if (e.type === "set" && !seen.has(e.id)) {
       seen.add(e.id);
-      out.push(e);
+      sets.push(e);
     }
-  out.sort((a, b) => a.at - b.at);
-  SORTED_SETS.set(events, out);
-  return out;
+  sets.sort((a, b) => a.at - b.at);
+  const firstSeen = new Map<string, number>();
+  const bestBy = new Map<string, number>();
+  const prTimes: number[] = [];
+  for (const s of sets) {
+    if (!firstSeen.has(s.exerciseId)) firstSeen.set(s.exerciseId, s.at);
+    if (s.weight <= 0 || TIMED.has(s.exerciseId)) continue;
+    const e = estimate(s.weight, s.reps);
+    const b = bestBy.get(s.exerciseId);
+    if (b !== undefined && e > b + 0.01) prTimes.push(s.at);
+    if (b === undefined || e > b) bestBy.set(s.exerciseId, e);
+  }
+  const res: SetIndex = { sets, firstSeen, prTimes };
+  SET_INDEX.set(events, res);
+  return res;
+}
+
+/** The index of the first number >= `at` in a sorted list. */
+function firstNumFrom(sorted: readonly number[], at: number): number {
+  let lo = 0;
+  let hi = sorted.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (sorted[mid]! < at) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
 }
 
 /** The index of the first set at or after `at` in a list sorted by time. */
@@ -378,7 +397,11 @@ function firstFrom(sorted: readonly SetEvent[], at: number): number {
 
 function sessionsOf(sets: SetEvent[]): Session[] {
   const by = new Map<string, SetEvent[]>();
-  for (const s of sets) by.set(s.sessionId, [...(by.get(s.sessionId) ?? []), s]);
+  for (const s of sets) {
+    const list = by.get(s.sessionId);
+    if (list) list.push(s);
+    else by.set(s.sessionId, [s]);
+  }
   return [...by].map(([id, list]) => ({ id, at: list[0]!.at, sets: list }));
 }
 
@@ -392,12 +415,13 @@ function questProgress(events: readonly AppEvent[], profile: Profile, monday: nu
   const key = `${monday}:${profile.daysPerWeek}`;
   const hit = byWeek.get(key);
   if (hit) return hit;
-  const all = setsOf(events);
+  const index = setIndexOf(events);
+  const all = index.sets;
   const end = weekOf(monday + WEEK + DAY);
   const from = firstFrom(all, monday);
   const sets = all.slice(from, firstFrom(all, end));
-  const before = all.slice(0, from);
   const sessions = sessionsOf(sets);
+  const ctx: QuestCtx = { monday, end, index };
   const r = rng(hash(`quests:${new Date(monday).toDateString()}`));
   // "Train your days" is always one of the three; the other two rotate.
   const pool = QUESTS.slice(1);
@@ -408,7 +432,7 @@ function questProgress(events: readonly AppEvent[], profile: Profile, monday: nu
   }
   const out = picks.map((def) => {
     const goal = def.goal(profile);
-    return { def, goal, have: Math.min(goal, def.have(sets, sessions, before)) };
+    return { def, goal, have: Math.min(goal, def.have(sets, sessions, ctx)) };
   });
   byWeek.set(key, out);
   return out;
@@ -471,11 +495,18 @@ export function league(events: readonly AppEvent[], stats: Stats, profile: Profi
   const thisWeekStart = weekOf(now);
   const first = stats.sessions.length ? weekOf(Math.min(...stats.sessions.map((s) => s.start))) : thisWeekStart;
   const frozen = new Set(streak?.frozen ?? goalStreak(stats, profile, now).frozen);
+  // Pre-bucket session XP by week start in one pass instead of scanning all sessions per week.
+  const sessionXpByWeek = new Map<number, number>();
+  for (const s of stats.sessions) {
+    const w = weekOf(s.start);
+    const sxp = s.sets * XP.set + XP.session + s.prs * XP.pr + (s.sets >= 12 ? XP.fullSession : 0);
+    sessionXpByWeek.set(w, (sessionXpByWeek.get(w) ?? 0) + sxp);
+  }
   let i = 0;
   const history: [number, number][] = [];
   for (let w = first; w < thisWeekStart; w = weekOf(w + WEEK + DAY)) {
     history.push([w, i]);
-    const xp = weekXp(events, stats, profile, w);
+    const xp = (sessionXpByWeek.get(w) ?? 0) + weekQuestXp(events, profile, w);
     if (xp >= promoteAt(i) && i < LEAGUES.length - 1) i++;
     // A frozen week never drops you a league.
     else if (xp < demoteBelow(i) && !frozen.has(w)) i--;
@@ -484,7 +515,7 @@ export function league(events: readonly AppEvent[], stats: Stats, profile: Profi
   return {
     league: LEAGUES[i]!,
     index: i,
-    weekXp: weekXp(events, stats, profile, thisWeekStart),
+    weekXp: (sessionXpByWeek.get(thisWeekStart) ?? 0) + weekQuestXp(events, profile, thisWeekStart),
     promoteAt: i < LEAGUES.length - 1 ? promoteAt(i) : null,
     demoteBelow: demoteBelow(i),
     history,
@@ -789,8 +820,8 @@ const repeats = (ids: readonly string[]) => ids.length - new Set(ids).size;
 /** Best estimated one-rep max for an exercise before a set, from earlier sets (any session). */
 export function bestBefore(events: readonly AppEvent[], exerciseId: string, at: number, excludeId?: string): number | null {
   let b: number | null = null;
-  for (const e of events) {
-    if (e.type !== "set" || e.exerciseId !== exerciseId || e.id === excludeId || e.at > at || e.weight <= 0) continue;
+  for (const e of setsOfExercise(events, exerciseId)) {
+    if (e.id === excludeId || e.at > at || e.weight <= 0) continue;
     const v = estimate(e.weight, e.reps);
     if (b === null || v > b) b = v;
   }
@@ -800,9 +831,7 @@ export function bestBefore(events: readonly AppEvent[], exerciseId: string, at: 
 /** Is this set a new best? Needs history for the exercise, so a first-ever session isn't a parade of PRs. */
 export function isPr(events: readonly AppEvent[], set: SetEvent): boolean {
   if (set.weight <= 0 || TIMED.has(set.exerciseId)) return false;
-  const prevSessions = events.some(
-    (e) => e.type === "set" && e.exerciseId === set.exerciseId && e.sessionId !== set.sessionId && e.at < set.at,
-  );
+  const prevSessions = setsOfExercise(events, set.exerciseId).some((e) => e.sessionId !== set.sessionId && e.at < set.at);
   if (!prevSessions) return false;
   const b = bestBefore(events, set.exerciseId, set.at, set.id);
   return b !== null && estimate(set.weight, set.reps) > b + 0.01;
