@@ -1,5 +1,6 @@
 import { autoPair } from "./autoSuperset";
 import { blockWeek, muscleSets, weekStart, type BlockWeek } from "./block";
+import { eventLog } from "./eventIndex";
 import { available, englishName, EXERCISE_BY_ID, EXERCISES, LADDER_ONLY } from "./exercises";
 import { t } from "./i18n";
 import { activeInjuries, effectFor, lighten, skippedIds, type Injury } from "./injury";
@@ -153,10 +154,10 @@ export function planSeconds(items: readonly Pick<PlanItem, "exerciseId" | "sets"
 /** Hard sets per muscle since the start of this block week (secondary muscles count half). */
 export function weeklySets(events: readonly AppEvent[], since: number): Record<Muscle, number> {
   const out = Object.fromEntries(MUSCLES.map((m) => [m, 0])) as Record<Muscle, number>;
-  for (const e of events) {
+  for (const e of eventLog(events).sets) {
     // Rehab, cardio and bonus drop/rest-pause sets aren't hard volume for the week's muscle targets
     // (same idea as recovery and gradedSet).
-    if (e.type !== "set" || e.at < since || e.partId === "rehab" || e.partId === "cardio" || e.tag) continue;
+    if (e.at < since || e.partId === "rehab" || e.partId === "cardio" || e.tag) continue;
     const ex = EXERCISE_BY_ID.get(e.exerciseId);
     if (!ex || ex.cardio) continue;
     for (const m of ex.primary) out[m] += 1;

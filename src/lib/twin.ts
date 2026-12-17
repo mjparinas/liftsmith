@@ -6,13 +6,14 @@
 // (`health`, imported by the store from health.ts readDaily), and the heart rate streams of workouts.
 // Sleep, HRV, resting HR and breathing rate also feed the readiness call, for Pro (healthExternal).
 import type { SessionSummary } from "./derive";
+import { eventLog, healthByMetric } from "./eventIndex";
 import { foodTargets, type CoachFood } from "./foodTargets";
 import { inSentence, list, t } from "./i18n";
 import { foodDays, underFuelled } from "./nutrition";
 import { healthSignals, type ExternalSignals } from "./readiness";
 import { ACTIVITY, bmiBand, currentKg, currentTdee } from "./tdee";
 import { isTeen } from "./teen";
-import type { AppEvent, HealthMetric, HrSeriesEvent, Profile, SetEvent } from "./types";
+import type { AppEvent, HealthMetric, HrSeriesEvent, Profile } from "./types";
 import { fmtBodyweight, fmtNum, fromKg } from "./units";
 
 const DAY = 86_400_000;
@@ -88,15 +89,25 @@ function daysBack(now: number, n: number): string {
   return dayOf(d.getTime());
 }
 
-/** One value per day for a metric, oldest first; when a day was re-read, the newest reading wins. */
+/** One value per day for a metric, oldest first; when a day was re-read, the newest reading wins. Kept per list. */
+const READINGS = new WeakMap<readonly AppEvent[], { n: number; byMetric: Map<HealthMetric, Point[]> }>();
 export function readings(events: readonly AppEvent[], metric: HealthMetric): Point[] {
+  let cached = READINGS.get(events);
+  if (!cached || cached.n !== events.length) {
+    cached = { n: events.length, byMetric: new Map() };
+    READINGS.set(events, cached);
+  }
+  const cache = cached.byMetric;
+  const hit = cache.get(metric);
+  if (hit) return hit;
   const by = new Map<string, { at: number; value: number }>();
-  for (const e of events) {
-    if (e.type !== "health" || e.metric !== metric) continue;
+  for (const e of healthByMetric(events, metric)) {
     const cur = by.get(e.day);
     if (!cur || e.at >= cur.at) by.set(e.day, { at: e.at, value: e.value });
   }
-  return [...by.entries()].map(([day, v]) => ({ day, value: v.value })).sort((a, b) => (a.day < b.day ? -1 : 1));
+  const points = [...by.entries()].map(([day, v]) => ({ day, value: v.value })).sort((a, b) => (a.day < b.day ? -1 : 1));
+  cache.set(metric, points);
+  return points;
 }
 
 const mean = (xs: readonly number[]) => xs.reduce((s, x) => s + x, 0) / xs.length;
@@ -188,12 +199,11 @@ function bpmAt(s: HrSeriesEvent, t: number): number | undefined {
  * Exported for tests.
  */
 export function restDrops(events: readonly AppEvent[]): Point[] {
-  const sets = new Map<string, SetEvent[]>();
-  for (const e of events) if (e.type === "set") sets.set(e.sessionId, [...(sets.get(e.sessionId) ?? []), e]);
+  const sets = eventLog(events).bySession;
   const out: { at: number; value: number }[] = [];
   for (const e of events) {
     if (e.type !== "hrSeries" || e.t.length < 60) continue;
-    const ss = (sets.get(e.sessionId) ?? []).sort((a, b) => a.at - b.at);
+    const ss = [...(sets.get(e.sessionId) ?? [])].sort((a, b) => a.at - b.at);
     const drops: number[] = [];
     for (let i = 0; i < ss.length; i++) {
       const t = (ss[i].at - e.start) / 1000,
@@ -245,7 +255,7 @@ export function twin(input: TwinInput): TwinMetric[] {
   const proteinTarget = () => (proteinMemo ??= foodTargets(events, input.sessions, profile, now, input.coachTargets).protein);
 
   // Weight: the trend over the last four weeks of weigh-ins.
-  const weighIns = events.filter((e) => e.type === "bodyweight").sort((a, b) => a.at - b.at);
+  const weighIns = [...eventLog(events).bodyweights].sort((a, b) => a.at - b.at);
   const wSeries: Point[] = [];
   for (const e of weighIns) {
     const day = dayOf(e.at);

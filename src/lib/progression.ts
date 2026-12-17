@@ -1,4 +1,5 @@
 import { blockWeek, inDeload } from "./block";
+import { eventLog, feedbackFor, setsOfExercise } from "./eventIndex";
 import { EXERCISE_BY_ID, EXERCISES } from "./exercises";
 import { t } from "./i18n";
 import { layoff } from "./layoff";
@@ -252,11 +253,11 @@ export interface Target {
 /** Sets of one exercise grouped by session, newest first. */
 export function sessionsOf(events: readonly AppEvent[], exerciseId: string): SetEvent[][] {
   const by = new Map<string, SetEvent[]>();
-  for (const e of events) {
+  for (const e of setsOfExercise(events, exerciseId)) {
     // Drop and rest-pause sets are bonus work, not the plan's sets: progression reads the planned ones. Rehab done
     // beside the lifting is lighter by design and never moves the main lifts (sessions-with-parts.md, stage 5).
     // Challenge and AMRAP sets aim past the plan on purpose, so they don't move the next target either (same idea as gradedSet).
-    if (e.type !== "set" || e.exerciseId !== exerciseId || e.tag || e.partId === "rehab" || e.challenge || e.amrap) continue;
+    if (e.tag || e.partId === "rehab" || e.challenge || e.amrap) continue;
     const list = by.get(e.sessionId) ?? [];
     list.push(e);
     by.set(e.sessionId, list);
@@ -271,17 +272,15 @@ export function sessionsOf(events: readonly AppEvent[], exerciseId: string): Set
 export function effortSignal(events: readonly AppEvent[], sets: readonly SetEvent[]): number {
   const ids = new Map(sets.map((s) => [s.id, s.rir]));
   const diffs: number[] = [];
-  for (const e of events) if (e.type === "effort" && ids.has(e.setId)) diffs.push(e.rir - ids.get(e.setId)!);
+  for (const e of eventLog(events).efforts) if (ids.has(e.setId)) diffs.push(e.rir - ids.get(e.setId)!);
   if (!diffs.length) return 0;
   const mean = diffs.reduce((a, b) => a + b, 0) / diffs.length;
   return mean >= 2 ? 1 : mean <= -1 ? -1 : 0;
 }
 
 function lastFeedback(events: readonly AppEvent[], exerciseId: string, sessionId: string): number {
-  for (let i = events.length - 1; i >= 0; i--) {
-    const e = events[i]!;
-    if (e.type === "feedback" && e.exerciseId === exerciseId && e.sessionId === sessionId) return e.rating;
-  }
+  const list = feedbackFor(events, exerciseId);
+  for (let i = list.length - 1; i >= 0; i--) if (list[i]!.sessionId === sessionId) return list[i]!.rating;
   return 0;
 }
 

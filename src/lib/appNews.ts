@@ -51,10 +51,13 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.80.0",
+    version: "0.80.1",
     day: "2026-12-28",
     headline: "1.25 lb microplates on home gyms, and add any change-plate size under Plates",
-    changes: [{ id: "microPlates", kind: "better", icon: "dumbbell", route: "gym" }],
+    changes: [
+      { id: "todayBodyFast", kind: "fixed", icon: "bolt" },
+      { id: "microPlates", kind: "better", icon: "dumbbell", route: "gym" },
+    ],
   },
   {
     version: "0.79.4",

@@ -1,10 +1,11 @@
 import { dedupe } from "./derive";
 import { estimate, weightForReps } from "./e1rm";
+import { eventLog } from "./eventIndex";
 import { EXERCISE_BY_ID } from "./exercises";
 import { t } from "./i18n";
 import { TIMED } from "./progression";
 import { currentKg } from "./tdee";
-import type { AppEvent, EffortEvent, Profile, SetEvent } from "./types";
+import type { AppEvent, Profile, SetEvent } from "./types";
 
 // One-rep max estimates for the Progress screen's calculator (Melvin, 2026-11-09: "use the latest research
 // and algorithms, use as much existing data as possible").
@@ -79,14 +80,14 @@ function usable(s: SetEvent): boolean {
 
 /** Every usable set of the lifter's history turned into an estimate, oldest first. */
 export function setEstimates(events: readonly AppEvent[], exerciseId?: string): SetEstimate[] {
-  const all = dedupe(events);
-  const effort = new Map<string, number>();
-  for (const e of all) if (e.type === "effort") effort.set((e as EffortEvent).setId, (e as EffortEvent).rir);
+  // Deduped once per list, then one walk groups every lift (eventIndex.ts). A strength score used to sort and
+  // scan the whole history again for each exercise done in the last six months.
+  const log = eventLog(dedupe(events));
+  const effort = log.effortRir;
   const out: SetEstimate[] = [];
-  for (const e of all) {
-    if (e.type !== "set") continue;
-    const s = e as SetEvent;
-    if ((exerciseId && s.exerciseId !== exerciseId) || !usable(s)) continue;
+  const sets = exerciseId ? (log.byExercise.get(exerciseId) ?? []) : log.sets;
+  for (const s of sets) {
+    if (!usable(s)) continue;
     const { rir, source } = rirOf(s, effort.get(s.id));
     const rtf = s.reps + rir;
     if (rtf > MAX_RTF) continue;

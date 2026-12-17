@@ -676,6 +676,84 @@ const CASES: { name: string; sql: string; uses: string[]; noScan: string[] }[] =
     uses: ["sqlite_autoindex_coach_ai_store_1"],
     noScan: ["coach_ai_store", "account_installs"],
   },
+  {
+    name: "account deletion: likes the lifter gave (social.ts socialDeletes)",
+    sql: "DELETE FROM post_likes WHERE account_id = ?",
+    uses: ["post_likes_account"],
+    noScan: ["post_likes"],
+  },
+  {
+    name: "account deletion: mutes on both sides (social.ts socialDeletes)",
+    sql: "DELETE FROM mutes WHERE muter_id = ? OR muted_id = ?",
+    uses: ["mutes_muted"],
+    noScan: ["mutes"],
+  },
+  {
+    name: "account deletion: cheers given or received (social.ts socialDeletes)",
+    sql: "DELETE FROM cheers WHERE from_id = ? OR to_id = ?",
+    uses: ["cheers_from", "cheers_to"],
+    noScan: ["cheers"],
+  },
+  {
+    name: "account deletion: check-ins sent or received (social.ts socialDeletes)",
+    sql: "DELETE FROM friend_checkins WHERE from_id = ? OR to_id = ?",
+    uses: ["friend_checkins_from", "friend_checkins_to"],
+    noScan: ["friend_checkins"],
+  },
+  {
+    name: "account deletion: suggestion hides (social.ts socialDeletes)",
+    sql: "DELETE FROM suggest_hides WHERE account_id = ? OR hidden_id = ?",
+    uses: ["suggest_hides_hidden"],
+    noScan: ["suggest_hides"],
+  },
+  {
+    name: "account deletion: client payments (coachPay.ts)",
+    sql: "DELETE FROM coach_payments WHERE coach_id = ? OR client_id = ?",
+    uses: ["coach_payments_client", "coach_payments_pair"],
+    noScan: ["coach_payments"],
+  },
+  {
+    name: "voice files when an account is deleted (voiceMessages.ts dropVoicesOf)",
+    sql: "SELECT * FROM coach_messages WHERE voice_path IS NOT NULL AND (coach_id = ? OR client_id = ? OR from_id = ?)",
+    uses: ["coach_messages_from", "coach_messages_client", "coach_messages_pair"],
+    noScan: ["coach_messages"],
+  },
+  {
+    name: "unfinished voice uploads (voiceMessages.ts dropStale)",
+    sql: "SELECT * FROM coach_messages WHERE from_id = ? AND voice_ready = 0 AND voice_path IS NOT NULL AND at < ?",
+    uses: ["coach_messages_from"],
+    noScan: ["coach_messages"],
+  },
+  {
+    name: "OAuth states past their time (connect.ts)",
+    sql: "DELETE FROM connect_states WHERE expires_at < ?",
+    uses: ["connect_states_expires"],
+    noScan: ["connect_states"],
+  },
+  {
+    name: "OAuth states for one account (connect.ts)",
+    sql: "DELETE FROM connect_states WHERE account_id = ?",
+    uses: ["connect_states_account"],
+    noScan: ["connect_states"],
+  },
+  {
+    name: "Garmin ping drops old readings (connect.ts garminPing)",
+    sql: "DELETE FROM cloud_readings WHERE provider = ? AND at < ?",
+    uses: ["cloud_readings_provider_at"],
+    noScan: ["cloud_readings"],
+  },
+  {
+    name: "Garmin ping drops old sessions (connect.ts garminPing)",
+    sql: "DELETE FROM cloud_sessions WHERE provider = ? AND start < ?",
+    uses: ["cloud_sessions_provider_start"],
+    noScan: ["cloud_sessions"],
+  },
+  {
+    name: "daily job: suspensions that have run out (socialModeration.ts liftExpired)",
+    sql: "UPDATE social_profiles SET suspended = 0, suspended_until = 0, notice = '', notice_reason = '', notice_at = 0 WHERE suspended = 1 AND suspended_until > 0 AND suspended_until <= ?",
+    uses: ["social_profiles_lift"],
+    noScan: ["social_profiles"],
+  },
 ];
 
 describe("queries on growing tables use an index", () => {

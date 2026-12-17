@@ -1,5 +1,6 @@
 import { blockWeek } from "./block";
 import { cycleSignal, cycleState } from "./cycle";
+import { eventLog } from "./eventIndex";
 import { t } from "./i18n";
 import { hardOutside, outsideName } from "./outside";
 import { gradedSet } from "./progression";
@@ -62,11 +63,16 @@ const median = (xs: number[]) => {
   return s.length % 2 ? s[m]! : (s[m - 1]! + s[m]!) / 2;
 };
 
-/** Sessions with at least one set, newest first, each with its sets. */
+/** Sessions with at least one set, newest first, each with its sets. Kept per event list: rep pace asks once per lift. */
+const RECENT = new WeakMap<readonly AppEvent[], { n: number; sessions: { id: string; at: number; sets: SetEvent[] }[] }>();
 function recentSessions(events: readonly AppEvent[]): { id: string; at: number; sets: SetEvent[] }[] {
-  const by = new Map<string, SetEvent[]>();
-  for (const e of events) if (e.type === "set") by.set(e.sessionId, [...(by.get(e.sessionId) ?? []), e]);
-  return [...by.entries()].map(([id, sets]) => ({ id, at: sets[sets.length - 1]!.at, sets })).sort((a, b) => b.at - a.at);
+  const hit = RECENT.get(events);
+  if (hit && hit.n === events.length) return hit.sessions;
+  const sessions = [...eventLog(events).bySession.entries()]
+    .map(([id, sets]) => ({ id, at: sets[sets.length - 1]!.at, sets }))
+    .sort((a, b) => b.at - a.at);
+  RECENT.set(events, { n: events.length, sessions });
+  return sessions;
 }
 
 /** Seconds per rep for one exercise in each past session, newest first. */
@@ -150,7 +156,9 @@ export function readiness(events: readonly AppEvent[], profile: Profile, now: nu
 
   // 4. How the last workout felt.
   const lastId = sessions[0]!.id;
-  const ratings = events.filter((e) => e.type === "feedback" && e.sessionId === lastId).map((e) => (e.type === "feedback" ? e.rating : 0));
+  const ratings = eventLog(events)
+    .feedbacks.filter((e) => e.sessionId === lastId)
+    .map((e) => e.rating);
   const hard = ratings.filter((r) => r < 0).length;
   const easy = ratings.filter((r) => r > 0).length;
   if (hard >= 2) add(-10, t("sig.feltHard"));
