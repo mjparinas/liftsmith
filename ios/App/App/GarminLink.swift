@@ -36,7 +36,7 @@ final class GarminLink: NSObject, IQAppMessageDelegate, IQUIOverrideDelegate {
 
     /// Called at launch: starts the SDK only if this phone already has picked watches.
     func restore() {
-        let loaded = Self.load()
+        let loaded = Self.loadDevices()
         lock.lock()
         devices = loaded
         lock.unlock()
@@ -251,7 +251,7 @@ final class GarminLink: NSObject, IQAppMessageDelegate, IQUIOverrideDelegate {
     // IQUIOverrideDelegate: no SDK alert when Garmin Connect is missing; Connected apps says so instead.
     @objc func needsToInstallConnectMobile() {}
 
-    private static func load() -> [IQDevice] {
+    private static func loadDevices() -> [IQDevice] {
         guard let data = UserDefaults.standard.data(forKey: devicesKey),
               let list = try? NSKeyedUnarchiver.unarchivedObject(ofClasses: [NSArray.self, IQDevice.self], from: data) as? [IQDevice]
         else { return [] }
