@@ -90,13 +90,14 @@ function daysBack(now: number, n: number): string {
 }
 
 /** One value per day for a metric, oldest first; when a day was re-read, the newest reading wins. Kept per list. */
-const READINGS = new WeakMap<readonly AppEvent[], Map<HealthMetric, Point[]>>();
+const READINGS = new WeakMap<readonly AppEvent[], { n: number; byMetric: Map<HealthMetric, Point[]> }>();
 export function readings(events: readonly AppEvent[], metric: HealthMetric): Point[] {
-  let cache = READINGS.get(events);
-  if (!cache) {
-    cache = new Map();
-    READINGS.set(events, cache);
+  let cached = READINGS.get(events);
+  if (!cached || cached.n !== events.length) {
+    cached = { n: events.length, byMetric: new Map() };
+    READINGS.set(events, cached);
   }
+  const cache = cached.byMetric;
   const hit = cache.get(metric);
   if (hit) return hit;
   const by = new Map<string, { at: number; value: number }>();

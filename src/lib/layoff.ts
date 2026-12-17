@@ -32,12 +32,12 @@ export interface Layoff {
 
 // Set times per primary muscle, newest first, walked once per list. A new custom exercise changes the catalogue
 // size, which throws this away so a lift registered after the first read is still counted.
-const MUSCLE_AT = new WeakMap<readonly AppEvent[], { gen: number; at: Map<Muscle, number[]> }>();
+const MUSCLE_AT = new WeakMap<readonly AppEvent[], { n: number; gen: number; at: Map<Muscle, number[]> }>();
 
 function muscleTimes(events: readonly AppEvent[]): Map<Muscle, number[]> {
   const gen = EXERCISE_BY_ID.size;
   const hit = MUSCLE_AT.get(events);
-  if (hit?.gen === gen) return hit.at;
+  if (hit && hit.n === events.length && hit.gen === gen) return hit.at;
   const at = new Map<Muscle, number[]>();
   for (const e of eventLog(events).sets) {
     const trained = EXERCISE_BY_ID.get(e.exerciseId);
@@ -49,7 +49,7 @@ function muscleTimes(events: readonly AppEvent[]): Map<Muscle, number[]> {
     }
   }
   for (const list of at.values()) list.sort((a, b) => b - a);
-  MUSCLE_AT.set(events, { gen, at });
+  MUSCLE_AT.set(events, { n: events.length, gen, at });
   return at;
 }
 

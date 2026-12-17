@@ -64,15 +64,15 @@ const median = (xs: number[]) => {
 };
 
 /** Sessions with at least one set, newest first, each with its sets. Kept per event list: rep pace asks once per lift. */
-const RECENT = new WeakMap<readonly AppEvent[], { id: string; at: number; sets: SetEvent[] }[]>();
+const RECENT = new WeakMap<readonly AppEvent[], { n: number; sessions: { id: string; at: number; sets: SetEvent[] }[] }>();
 function recentSessions(events: readonly AppEvent[]): { id: string; at: number; sets: SetEvent[] }[] {
   const hit = RECENT.get(events);
-  if (hit) return hit;
-  const out = [...eventLog(events).bySession.entries()]
+  if (hit && hit.n === events.length) return hit.sessions;
+  const sessions = [...eventLog(events).bySession.entries()]
     .map(([id, sets]) => ({ id, at: sets[sets.length - 1]!.at, sets }))
     .sort((a, b) => b.at - a.at);
-  RECENT.set(events, out);
-  return out;
+  RECENT.set(events, { n: events.length, sessions });
+  return sessions;
 }
 
 /** Seconds per rep for one exercise in each past session, newest first. */

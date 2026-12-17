@@ -27,7 +27,7 @@ export interface EventLog {
   starts: SessionStartEvent[];
 }
 
-const LOGS = new WeakMap<readonly AppEvent[], EventLog>();
+const LOGS = new WeakMap<readonly AppEvent[], { n: number; log: EventLog }>();
 const EMPTY_SETS: readonly SetEvent[] = [];
 const EMPTY_HEALTH: readonly HealthEvent[] = [];
 const EMPTY_FEEDBACK: readonly FeedbackEvent[] = [];
@@ -44,10 +44,10 @@ function push<K, V>(map: Map<K, V[]>, key: K, value: V) {
   else map.set(key, [value]);
 }
 
-/** Sets, health, efforts and feedback grouped for this list. The first call walks it; later calls reuse that. */
+/** Sets, health, efforts and feedback grouped for this list. The first call walks it; later calls reuse that until the list grows. */
 export function eventLog(events: readonly AppEvent[]): EventLog {
   const hit = LOGS.get(events);
-  if (hit) return hit;
+  if (hit && hit.n === events.length) return hit.log;
   passes++;
   const sets: SetEvent[] = [];
   const byExercise = new Map<string, SetEvent[]>();
@@ -90,7 +90,7 @@ export function eventLog(events: readonly AppEvent[]): EventLog {
     feedbackByExercise,
     starts,
   };
-  LOGS.set(events, log);
+  LOGS.set(events, { n: events.length, log });
   return log;
 }
 

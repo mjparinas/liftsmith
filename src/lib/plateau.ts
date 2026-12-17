@@ -124,11 +124,11 @@ export function findPlateaus(
 
 // Hard-set volume per muscle as a prefix sum in time order, so each stalled lift asks "since this best" in a
 // binary search instead of reading every set again.
-const VOLUME = new WeakMap<readonly AppEvent[], Map<Muscle, { at: number; cum: number }[]>>();
+const VOLUME = new WeakMap<readonly AppEvent[], { n: number; by: Map<Muscle, { at: number; cum: number }[]> }>();
 
 function muscleVolume(events: readonly AppEvent[]): Map<Muscle, { at: number; cum: number }[]> {
   const hit = VOLUME.get(events);
-  if (hit) return hit;
+  if (hit && hit.n === events.length) return hit.by;
   const adds: { at: number; m: Muscle; n: number }[] = [];
   for (const e of eventLog(events).sets) {
     if (e.partId === "rehab") continue;
@@ -144,7 +144,7 @@ function muscleVolume(events: readonly AppEvent[]): Map<Muscle, { at: number; cu
     const list = by.get(a.m)!;
     list.push({ at: a.at, cum: (list.at(-1)?.cum ?? 0) + a.n });
   }
-  VOLUME.set(events, by);
+  VOLUME.set(events, { n: events.length, by });
   return by;
 }
 

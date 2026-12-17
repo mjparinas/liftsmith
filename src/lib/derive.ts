@@ -53,13 +53,13 @@ export interface Stats {
   weeklyMuscleSets: { weekStart: number; sets: Record<Muscle, number> }[];
 }
 
-// The same list always dedupes to the same array. Callers must not mutate it: Today and Body ask for it
-// once per screen, not once per lift (eventIndex.ts).
-const DEDUPED = new WeakMap<readonly AppEvent[], AppEvent[]>();
+// The same list dedupes to the same array until it grows. Today and Body ask once per lift (eventIndex.ts).
+// A caller that appends (the year challenge adds a workout, then asks again) gets a fresh pass.
+const DEDUPED = new WeakMap<readonly AppEvent[], { n: number; out: AppEvent[] }>();
 
 export function dedupe(events: readonly AppEvent[]): AppEvent[] {
   const hit = DEDUPED.get(events);
-  if (hit) return hit;
+  if (hit && hit.n === events.length) return hit.out;
   const seen = new Set<string>();
   const out: AppEvent[] = [];
   for (const e of [...events].sort((a, b) => a.at - b.at || a.id.localeCompare(b.id))) {
@@ -67,7 +67,7 @@ export function dedupe(events: readonly AppEvent[]): AppEvent[] {
     seen.add(e.id);
     out.push(e);
   }
-  DEDUPED.set(events, out);
+  DEDUPED.set(events, { n: events.length, out });
   return out;
 }
 
