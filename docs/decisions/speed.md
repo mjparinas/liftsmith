@@ -87,6 +87,21 @@ followed by three database trips in a row on the server (the rate limit, listed 
   those columns (`LATE_SCHEMA` in `db.ts`).
 - A first search shows a skeleton of the map and list instead of a bare button.
 
+## Today and Body read each lift once (2026-12-16)
+
+Opening Today or Body with a long history re-read the whole event log once per lift. On two years of training
+(about 10,000 events, 40 lifts) a desktop spent about 53 ms on Body's strength score and about 15 ms on Today's
+coach's notes, and a mid-range phone several times that, because each lift sorted or scanned the log again
+(`setEstimates` / `oneRm` on Body, `sessionsOf`, `layoff` and the plateau check on Today). Afterwards the same
+history scores in about 2 ms and the notes in about 4 ms once stats are already derived.
+
+`eventLog` in `src/lib/eventIndex.ts` walks a list once and keeps sets by exercise and session, health by
+metric, weigh-ins, efforts and feedback. `dedupe` keeps its array the same way. The store replaces `events`
+and never edits it, so the list is the cache key, as with `SORTED_SETS` in `game.ts`. A custom exercise
+registered later changes the catalogue size, and the muscle-time cache used for coming back from a break
+(`layoff.ts`) is built again. `eventIndex.test.ts` fails if scoring or grouping those lifts walks the log
+more than once.
+
 ## Found and not done yet (ranked)
 
 1. **All app screens are in one bundle** (about 1.1 MB). Loading rarely used screens (trainer, gyms, imports, tools)

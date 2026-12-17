@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.todayBodyFast.title": "Today and Body open faster",
+  "wn.c.todayBodyFast.body":
+    "With a long training history, Today and Body no longer re-read every past set once for each lift.",
   "wn.c.microPlates.title": "1.25 lb change plates",
   "wn.c.microPlates.body":
     "Home gyms in pounds start with a pair of 1.25 lb microplates, so barbell jumps can be 2.5 lb. On Gyms › Plates, add 1.25 lb (or 1.25 kg) when you have them, and workouts step to what you can load.",
@@ -624,6 +627,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.todayBodyFast.title": "Hoy y Cuerpo se abren antes",
+  "wn.c.todayBodyFast.body":
+    "Con un historial largo, Hoy y Cuerpo ya no vuelven a leer cada serie pasada una vez por ejercicio.",
   "wn.c.microPlates.title": "Discos de cambio de 1,25 lb",
   "wn.c.microPlates.body":
     "Los gimnasios en casa en libras empiezan con un par de microdiscos de 1,25 lb, para saltos de 2,5 lb. En Gimnasios › Discos, añade 1,25 lb (o 1,25 kg) si los tienes, y los entrenamientos suben a lo que puedes cargar.",
@@ -1265,6 +1271,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.todayBodyFast.title": "Aujourd’hui et Corps s’ouvrent plus vite",
+  "wn.c.todayBodyFast.body":
+    "Avec un long historique, Aujourd’hui et Corps ne relisent plus chaque série passée une fois par exercice.",
   "wn.c.microPlates.title": "Disques de changement de 1,25 lb",
   "wn.c.microPlates.body":
     "Les salles à domicile en livres commencent avec une paire de microdisques de 1,25 lb, pour des sauts de 2,5 lb. Dans Salles › Disques, ajoutez 1,25 lb (ou 1,25 kg) si vous en avez, et les séances suivent ce que vous pouvez charger.",
@@ -1910,6 +1919,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.todayBodyFast.title": "Heute und Körper öffnen sich schneller",
+  "wn.c.todayBodyFast.body":
+    "Bei einer langen Trainingshistorie lesen Heute und Körper nicht mehr jeden vergangenen Satz einmal pro Übung neu.",
   "wn.c.microPlates.title": "1,25-lb-Wechselgewichte",
   "wn.c.microPlates.body":
     "Heimstudios in Pfund starten mit einem Paar 1,25-lb-Mikroplatten, damit Sprünge 2,5 lb sein können. Unter Studios › Scheiben kannst du 1,25 lb (oder 1,25 kg) hinzufügen, wenn du sie hast, und Workouts steigen auf das, was du laden kannst.",
@@ -2549,6 +2561,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.todayBodyFast.title": "Oggi e Corpo si aprono più in fretta",
+  "wn.c.todayBodyFast.body":
+    "Con una lunga storia, Oggi e Corpo non rileggono più ogni serie passata una volta per esercizio.",
   "wn.c.microPlates.title": "Dischi di cambio da 1,25 lb",
   "wn.c.microPlates.body":
     "Le palestre di casa in libbre partono con una coppia di microdischi da 1,25 lb, così i salti possono essere di 2,5 lb. In Palestre › Dischi aggiungi 1,25 lb (o 1,25 kg) se li hai, e gli allenamenti seguono ciò che puoi caricare.",
@@ -3188,6 +3203,8 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.todayBodyFast.title": "今日と体がすぐ開きます",
+  "wn.c.todayBodyFast.body": "記録が長くても、今日と体は過去のセットを種目ごとに読み直さなくなりました。",
   "wn.c.microPlates.title": "1.25 lb のチェンジプレート",
   "wn.c.microPlates.body":
     "ポンドのホームジムは 1.25 lb のマイクロプレートが 2 枚から始まり、バーベルは 2.5 lb ずつ上げられます。ジム › プレートで 1.25 lb（または 1.25 kg）を持っているときに追加すると、ワークアウトはその積める重さに合わせます。",
@@ -3791,6 +3808,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.todayBodyFast.title": "Hoje e Corpo abrem mais rápido",
+  "wn.c.todayBodyFast.body":
+    "Com um histórico longo, Hoje e Corpo deixam de ler cada série passada uma vez por exercício.",
   "wn.c.microPlates.title": "Anilhas de mudança de 1,25 lb",
   "wn.c.microPlates.body":
     "Academias em casa em libras começam com um par de microanilhas de 1,25 lb, para saltos de 2,5 lb. Em Academias › Anilhas, adicione 1,25 lb (ou 1,25 kg) se as tiver, e os treinos sobem até o que você consegue montar.",
@@ -4420,6 +4440,8 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.todayBodyFast.title": "오늘과 몸이 더 빨리 열립니다",
+  "wn.c.todayBodyFast.body": "기록이 길어도 오늘과 몸은 지난 세트를 동작마다 다시 읽지 않습니다.",
   "wn.c.microPlates.title": "1.25 lb 체인지 플레이트",
   "wn.c.microPlates.body":
     "파운드 홈짐은 1.25 lb 마이크로 플레이트 한 쌍으로 시작해 2.5 lb씩 올릴 수 있어요. 헬스장 › 원판에서 1.25 lb(또는 1.25 kg)가 있으면 추가하고, 운동이 끼울 수 있는 무게에 맞춰요.",
@@ -5005,6 +5027,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.todayBodyFast.title": "Dziś i Ciało otwierają się szybciej",
+  "wn.c.todayBodyFast.body":
+    "Przy długiej historii Dziś i Ciało nie czytają już każdej serii osobno dla każdego ćwiczenia.",
   "wn.c.microPlates.title": "Talerze zmianowe 1,25 lb",
   "wn.c.microPlates.body":
     "Domowe siłownie w funtach zaczynają od pary mikrotalerzy 1,25 lb, więc skoki mogą wynosić 2,5 lb. W Siłownie › Talerze dodaj 1,25 lb (albo 1,25 kg), jeśli je masz, a treningi rosną do tego, co dasz radę założyć.",
@@ -5631,6 +5656,8 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.todayBodyFast.title": "Bugün ve Vücut daha hızlı açılır",
+  "wn.c.todayBodyFast.body": "Uzun bir geçmişte Bugün ve Vücut, her eski seti her hareket için yeniden okumaz.",
   "wn.c.microPlates.title": "1,25 lb değişim plakaları",
   "wn.c.microPlates.body":
     "Libre ev salonları bir çift 1,25 lb mikroplaka ile başlar; böylece adımlar 2,5 lb olabilir. Salonlar › Plakalar’da 1,25 lb (ya da 1,25 kg) varsa ekle; antrenmanlar takabileceğin ağırlığa göre ilerler.",

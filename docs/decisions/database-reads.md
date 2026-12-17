@@ -30,6 +30,18 @@ Melvin asked for every database call to be checked. All of about 1,500 statement
 5. **A client's coaches who see their body data or pain ratings**: `coach_shares (client_id)`.
 6. **The friends leaderboard** (`board()`) walked every profile and checked whether each was followed; it now starts from the lifter and the people they follow.
 
+## Another pass (2026-12-16)
+
+The same check, over the statements the server still runs. These scanned a growing table and got an index (in `SCHEMA`, or `LATE_SCHEMA` for the suspension index because `suspended_until` is added through `COLUMNS`; each is in `dbIndexes.test.ts`):
+
+1. **Deleting an account** read every like, mute, cheer, check-in, suggestion hide and client payment to find that one person's rows: `post_likes (account_id)`, `mutes (muted_id)`, `cheers (from_id)`, `friend_checkins (from_id)`, `suggest_hides (hidden_id)`, `coach_payments (client_id)`. The other side of each `OR` already had an index, so the delete now searches both.
+2. **Voice messages** looked up every coach message to find one sender's unfinished upload, and again to delete an account's voice files: `coach_messages (from_id, at)`.
+3. **Every Garmin ping** deleted old readings and sessions by walking both tables: `cloud_readings (provider, at)` and `cloud_sessions (provider, start)`.
+4. **Starting a connection** deleted expired OAuth states by walking them all, and disconnect walked them again for one account: `connect_states (expires_at)` and `connect_states (account_id)`.
+5. **The daily job that lifts expired suspensions** walked every Friends profile. A partial `social_profiles (suspended_until) WHERE suspended = 1` holds only the suspended ones, and the query already says `suspended = 1`.
+
+Admin totals (`COUNT(*)` of accounts, events, page views) and the gym-import groupings still scan. An index cannot make a count of a whole table cheaper, and those run on demand or once a day.
+
 ## Left as is
 
 - Per-account reads of `sync_events` for coaching, standards and earned Pro read one account's history, not the whole table.

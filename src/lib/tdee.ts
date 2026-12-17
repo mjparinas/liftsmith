@@ -9,6 +9,7 @@
 // `tdee` event records the new value with what changed, so the history and the graph survive edits to
 // the profile. The current value is always computed fresh; events are the record of the past.
 import type { SessionSummary } from "./derive";
+import { eventLog } from "./eventIndex";
 import { t } from "./i18n";
 import { measuredTdee, type Measured } from "./nutrition";
 import type { AppEvent, Profile, TdeeEvent } from "./types";
@@ -213,7 +214,7 @@ export function ageAt(birthYear: number | undefined, now: number): number | unde
 /** The newest weigh-in (kg), by when it was measured, or undefined before the first one. */
 export function lastWeighInKg(events: readonly AppEvent[]): number | undefined {
   let last: { at: number; kg: number } | undefined;
-  for (const e of events) if (e.type === "bodyweight" && (!last || e.at > last.at)) last = e;
+  for (const e of eventLog(events).bodyweights) if (!last || e.at > last.at) last = e;
   return last?.kg;
 }
 
