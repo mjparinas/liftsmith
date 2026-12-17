@@ -5,8 +5,7 @@ import type { Message } from "@/lib/i18n";
 
 export const en = {
   "wn.c.todayBodyFast.title": "Today and Body open faster",
-  "wn.c.todayBodyFast.body":
-    "With a long training history, Today and Body no longer re-read every past set once for each lift.",
+  "wn.c.todayBodyFast.body": "With a long training history, Today and Body no longer re-read every past set once for each lift.",
   "wn.c.microPlates.title": "1.25 lb change plates",
   "wn.c.microPlates.body":
     "Home gyms in pounds start with a pair of 1.25 lb microplates, so barbell jumps can be 2.5 lb. On Gyms › Plates, add 1.25 lb (or 1.25 kg) when you have them, and workouts step to what you can load.",
@@ -628,8 +627,7 @@ type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
   "wn.c.todayBodyFast.title": "Hoy y Cuerpo se abren antes",
-  "wn.c.todayBodyFast.body":
-    "Con un historial largo, Hoy y Cuerpo ya no vuelven a leer cada serie pasada una vez por ejercicio.",
+  "wn.c.todayBodyFast.body": "Con un historial largo, Hoy y Cuerpo ya no vuelven a leer cada serie pasada una vez por ejercicio.",
   "wn.c.microPlates.title": "Discos de cambio de 1,25 lb",
   "wn.c.microPlates.body":
     "Los gimnasios en casa en libras empiezan con un par de microdiscos de 1,25 lb, para saltos de 2,5 lb. En Gimnasios › Discos, añade 1,25 lb (o 1,25 kg) si los tienes, y los entrenamientos suben a lo que puedes cargar.",
@@ -1272,8 +1270,7 @@ export const es: Partial<Record<Key, Message>> = {
 
 export const fr: Partial<Record<Key, Message>> = {
   "wn.c.todayBodyFast.title": "Aujourd’hui et Corps s’ouvrent plus vite",
-  "wn.c.todayBodyFast.body":
-    "Avec un long historique, Aujourd’hui et Corps ne relisent plus chaque série passée une fois par exercice.",
+  "wn.c.todayBodyFast.body": "Avec un long historique, Aujourd’hui et Corps ne relisent plus chaque série passée une fois par exercice.",
   "wn.c.microPlates.title": "Disques de changement de 1,25 lb",
   "wn.c.microPlates.body":
     "Les salles à domicile en livres commencent avec une paire de microdisques de 1,25 lb, pour des sauts de 2,5 lb. Dans Salles › Disques, ajoutez 1,25 lb (ou 1,25 kg) si vous en avez, et les séances suivent ce que vous pouvez charger.",
@@ -2562,8 +2559,7 @@ export const de: Partial<Record<Key, Message>> = {
 
 export const it: Partial<Record<Key, Message>> = {
   "wn.c.todayBodyFast.title": "Oggi e Corpo si aprono più in fretta",
-  "wn.c.todayBodyFast.body":
-    "Con una lunga storia, Oggi e Corpo non rileggono più ogni serie passata una volta per esercizio.",
+  "wn.c.todayBodyFast.body": "Con una lunga storia, Oggi e Corpo non rileggono più ogni serie passata una volta per esercizio.",
   "wn.c.microPlates.title": "Dischi di cambio da 1,25 lb",
   "wn.c.microPlates.body":
     "Le palestre di casa in libbre partono con una coppia di microdischi da 1,25 lb, così i salti possono essere di 2,5 lb. In Palestre › Dischi aggiungi 1,25 lb (o 1,25 kg) se li hai, e gli allenamenti seguono ciò che puoi caricare.",
@@ -3809,8 +3805,7 @@ export const ja: Partial<Record<Key, Message>> = {
 
 export const pt: Partial<Record<Key, Message>> = {
   "wn.c.todayBodyFast.title": "Hoje e Corpo abrem mais rápido",
-  "wn.c.todayBodyFast.body":
-    "Com um histórico longo, Hoje e Corpo deixam de ler cada série passada uma vez por exercício.",
+  "wn.c.todayBodyFast.body": "Com um histórico longo, Hoje e Corpo deixam de ler cada série passada uma vez por exercício.",
   "wn.c.microPlates.title": "Anilhas de mudança de 1,25 lb",
   "wn.c.microPlates.body":
     "Academias em casa em libras começam com um par de microanilhas de 1,25 lb, para saltos de 2,5 lb. Em Academias › Anilhas, adicione 1,25 lb (ou 1,25 kg) se as tiver, e os treinos sobem até o que você consegue montar.",
@@ -5028,8 +5023,7 @@ export const ko: Partial<Record<Key, Message>> = {
 
 export const pl: Partial<Record<Key, Message>> = {
   "wn.c.todayBodyFast.title": "Dziś i Ciało otwierają się szybciej",
-  "wn.c.todayBodyFast.body":
-    "Przy długiej historii Dziś i Ciało nie czytają już każdej serii osobno dla każdego ćwiczenia.",
+  "wn.c.todayBodyFast.body": "Przy długiej historii Dziś i Ciało nie czytają już każdej serii osobno dla każdego ćwiczenia.",
   "wn.c.microPlates.title": "Talerze zmianowe 1,25 lb",
   "wn.c.microPlates.body":
     "Domowe siłownie w funtach zaczynają od pary mikrotalerzy 1,25 lb, więc skoki mogą wynosić 2,5 lb. W Siłownie › Talerze dodaj 1,25 lb (albo 1,25 kg), jeśli je masz, a treningi rosną do tego, co dasz radę założyć.",
