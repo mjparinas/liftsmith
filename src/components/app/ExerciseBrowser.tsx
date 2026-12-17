@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useDeferredValue, useMemo, useState, type ReactNode } from "react";
 
 import { searchExercises } from "@/lib/exerciseSearch";
 import { t } from "@/lib/i18n";
@@ -9,6 +9,9 @@ import { MUSCLE_LABEL, MUSCLES, type Exercise, type Gym, type Muscle } from "@/l
 
 import { muscleHue } from "./theme";
 import { Chip, Switch } from "./ui";
+
+const EMPTY_SKIP: readonly string[] = [];
+const PAGE_SIZE = 100;
 
 /**
  * The one exercise browser (Melvin, 2026-11-11: "some kind of search or organization or both"): type a
@@ -19,7 +22,7 @@ import { Chip, Switch } from "./ui";
 export function ExerciseBrowser({
   id,
   gym,
-  skip = [],
+  skip = EMPTY_SKIP,
   onPick,
   action,
   note,
@@ -46,12 +49,21 @@ export function ExerciseBrowser({
   startHere?: boolean;
 }) {
   const [text, setText] = useState("");
+  const deferredText = useDeferredValue(text);
   const [group, setGroup] = useState<Muscle | "cardio" | null>(startGroup);
   const [here, setHere] = useState(!!gym && startHere);
+  const [shown, setShown] = useState(PAGE_SIZE);
+  const filterKey = `${deferredText}\0${group ?? ""}\0${here ? (gym?.id ?? "") : ""}`;
+  const [lastKey, setLastKey] = useState(filterKey);
+  if (lastKey !== filterKey) {
+    setLastKey(filterKey);
+    if (shown !== PAGE_SIZE) setShown(PAGE_SIZE);
+  }
   const list = useMemo(
-    () => searchExercises({ text, group, equipment: here && gym ? gym.equipment : null, skip }),
-    [text, group, here, gym, skip],
+    () => searchExercises({ text: deferredText, group, equipment: here && gym ? gym.equipment : null, skip }),
+    [deferredText, group, here, gym, skip],
   );
+  const visible = list.length > shown ? list.slice(0, shown) : list;
   const pick = (g: Muscle | "cardio") => setGroup(group === g ? null : g);
   return (
     <div>
@@ -92,7 +104,7 @@ export function ExerciseBrowser({
           </p>
           {list.length ? (
             <ul className="mt-1 max-h-[22rem] divide-y divide-line/70 overflow-y-auto" data-no-swipe>
-              {list.map((e) => {
+              {visible.map((e) => {
                 const extra = note?.(e);
                 return (
                   <li key={e.id}>
@@ -117,6 +129,17 @@ export function ExerciseBrowser({
                   </li>
                 );
               })}
+              {visible.length < list.length && (
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setShown((n) => n + PAGE_SIZE)}
+                    className="press min-h-11 w-full py-2.5 text-center text-sm font-semibold text-accent"
+                  >
+                    {t("lift.showMore")}
+                  </button>
+                </li>
+              )}
             </ul>
           ) : (
             <p className="mt-2 text-sm text-muted">{t("wk.find.none")}</p>

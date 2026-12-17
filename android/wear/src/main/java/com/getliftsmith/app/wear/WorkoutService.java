@@ -31,20 +31,26 @@ public class WorkoutService extends Service implements SensorEventListener, Watc
 
     private static final String CHANNEL = "workout";
     private static final int ID = 1;
+    private static volatile boolean running = false;
     private SensorManager sensors;
     private MotionStream motion;
     private NotificationCompat.Builder notification;
     private OngoingActivity ongoing;
 
+    static boolean isRunning() {
+        return running;
+    }
+
     /** Started by the screen once heart rate is allowed, because a health service needs that permission. */
     static void start(Context context) {
-        if (!WorkoutActivity.hrAllowed(context)) return;
+        if (running || !WorkoutActivity.hrAllowed(context)) return;
         ContextCompat.startForegroundService(context, new Intent(context, WorkoutService.class));
     }
 
     @Override
     public void onCreate() {
         super.onCreate();
+        running = true;
         NotificationManager nm = getSystemService(NotificationManager.class);
         nm.createNotificationChannel(new NotificationChannel(CHANNEL, getString(R.string.channel), NotificationManager.IMPORTANCE_LOW));
         WatchHub.listen(this);
@@ -52,6 +58,7 @@ public class WorkoutService extends Service implements SensorEventListener, Watc
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
+        running = true;
         PendingIntent open = PendingIntent.getActivity(this, 0, new Intent(this, WorkoutActivity.class), PendingIntent.FLAG_IMMUTABLE);
         String status = statusLine(WatchHub.state());
         notification = new NotificationCompat.Builder(this, CHANNEL)
@@ -118,6 +125,7 @@ public class WorkoutService extends Service implements SensorEventListener, Watc
 
     @Override
     public void onDestroy() {
+        running = false;
         WatchHub.unlisten(this);
         if (sensors != null) sensors.unregisterListener(this);
         if (motion != null) motion.set(false);

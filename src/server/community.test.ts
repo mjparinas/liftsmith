@@ -144,6 +144,13 @@ describe("votes and follows", () => {
     await vote("ben", p.id, true, NOW);
     expect((await board("ben")).following).toEqual([]);
   });
+
+  it("refuses votes from blocked accounts", async () => {
+    const p = await idea("ana");
+    await run("INSERT INTO community_bans (account_id, at) VALUES ('ben', ?)", [NOW]);
+    expect(await vote("ben", p.id, true, NOW)).toEqual({ error: "blocked" });
+    expect((await thread(p.id, "ana"))!.post.votes).toBe(1);
+  });
 });
 
 describe("comments and mentions", () => {

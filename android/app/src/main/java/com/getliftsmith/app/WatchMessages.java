@@ -100,7 +100,7 @@ final class WatchMessages {
         Object get(String key);
     }
 
-    /** A plain "log" or "add30", or {"a": "log" | "add30" | "adjust" | "rate" | "timer", ...}; null for anything else. */
+    /** A plain "log", "add30" or "taken", or {"a": "log" | "add30" | "adjust" | "rate" | "timer" | "taken", ...}; null for anything else. */
     static Tap tap(String body) {
         if (body == null || body.length() > 1000) return null;
         String plain = action(body);
@@ -116,7 +116,7 @@ final class WatchMessages {
     /** The same from any message's fields. */
     static Tap tap(Fields f) {
         Object a = f.get("a");
-        if (!("log".equals(a) || "add30".equals(a) || "adjust".equals(a) || "rate".equals(a) || "timer".equals(a))) return null;
+        if (!("log".equals(a) || "add30".equals(a) || "adjust".equals(a) || "rate".equals(a) || "timer".equals(a) || "taken".equals(a))) return null;
         String action = (String) a;
         JSONObject d = new JSONObject();
         try {

@@ -1,12 +1,14 @@
 // @vitest-environment jsdom
 import "fake-indexeddb/auto";
 
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { defaultProfile } from "@/lib/defaults";
+import * as speech from "@/lib/speech";
 import { useApp } from "@/lib/store";
 
-import { applyVoice } from "./VoiceLog";
+import { applyVoice, VoiceLog } from "./VoiceLog";
 
 // Voice set logging (a lab): what a heard command does to the workout in progress, through the real store.
 
@@ -73,5 +75,27 @@ describe("applyVoice", () => {
     expect(applyVoice({ undo: true }, "undo", "kg", log).tone).toBe("ok");
     expect(sets()).toHaveLength(0);
     expect(applyVoice({ undo: true }, "undo", "kg", log).tone).toBe("warn");
+  });
+
+  it("ignores a speech result that arrives after unmount", async () => {
+    let resolveListen!: (v: { guesses: string[] }) => void;
+    vi.spyOn(speech, "speechAvailable").mockResolvedValue(true);
+    vi.spyOn(speech, "listen").mockImplementation(
+      () =>
+        new Promise<{ guesses: string[] }>((resolve) => {
+          resolveListen = resolve;
+        }),
+    );
+    const onLog = vi.fn();
+    const { unmount } = render(<VoiceLog unit="kg" onLog={onLog} paused={false} />);
+    fireEvent.click(screen.getByTestId("voice-log"));
+    unmount();
+    resolveListen({ guesses: ["100 for 8"] });
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(onLog).not.toHaveBeenCalled();
+    expect(sets()).toHaveLength(0);
+    cleanup();
+    vi.restoreAllMocks();
   });
 });

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import { exercise } from "@/lib/exercises";
 import { t } from "@/lib/i18n";
@@ -16,10 +16,13 @@ import { Button, Sheet } from "../ui";
  * the pick goes on the end of today's workout (cardio as one set). Between sets only, like everything optional.
  */
 export function AddExercise() {
-  const s = useApp();
-  const { active, gyms } = s;
+  const active = useApp((s) => s.active);
+  const gyms = useApp((s) => s.gyms);
+  const addExercise = useApp((s) => s.addExercise);
   const [open, setOpen] = useState(false);
   const [added, setAdded] = useState<string | null>(null);
+  const items = active?.plan.items;
+  const skip = useMemo(() => (items ? items.map((i) => i.exerciseId) : []), [items]);
   if (!active) return null;
   const gym = gyms.find((g) => g.id === active.plan.gymId) ?? gyms[0];
   return (
@@ -34,11 +37,11 @@ export function AddExercise() {
         <ExerciseBrowser
           id="add"
           gym={gym}
-          skip={active.plan.items.map((i) => i.exerciseId)}
+          skip={skip}
           onPick={(id) => {
             haptic("tick");
             sound.tick();
-            s.addExercise(id);
+            addExercise(id);
             setAdded(id);
             setOpen(false);
           }}

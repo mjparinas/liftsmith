@@ -39,22 +39,46 @@ function better(a: number[], b: number[]): boolean {
   return false;
 }
 
-/** Every per-side load you can make, with the fewest-plates way to make it. */
-function reachable(plates: PlateStock[], maxSide: number, oneEnd = false): Map<number, number[]> {
+type ReachableCache = { best: Map<number, number[]>; sums: number[] };
+const REACHABLE_CACHE = new Map<string, ReachableCache>();
+const MAX_REACHABLE_CACHE = 64;
+
+/** Every per-side load you can make, with the fewest-plates way to make it, plus sorted sums. Cached by plate stock. */
+function reachableAll(plates: PlateStock[], oneEnd = false): ReachableCache {
+  const sides = sidesAvailable(plates, oneEnd);
+  const key = sides.map((p) => `${p.w}:${p.pairs}`).join(",");
+  const hit = REACHABLE_CACHE.get(key);
+  if (hit) return hit;
   const best = new Map<number, number[]>([[0, []]]);
-  for (const { w, pairs } of sidesAvailable(plates, oneEnd)) {
+  for (const { w, pairs } of sides) {
     const entries = [...best.entries()];
     for (const [sum, combo] of entries) {
       for (let k = 1; k <= pairs; k++) {
         const s = sum + w * k;
-        if (s > maxSide) break;
-        const next = [...combo, ...Array(k).fill(w)].sort((a, b) => b - a);
+        // `sides` is sorted heaviest-first, so appending `w` keeps `next` sorted descending.
+        const next = [...combo, ...Array(k).fill(w)];
         const cur = best.get(s);
         if (!cur || better(next, cur)) best.set(s, next);
       }
     }
   }
-  return best;
+  const sums = [...best.keys()].sort((a, b) => a - b);
+  const res: ReachableCache = { best, sums };
+  if (REACHABLE_CACHE.size >= MAX_REACHABLE_CACHE) REACHABLE_CACHE.clear();
+  REACHABLE_CACHE.set(key, res);
+  return res;
+}
+
+/** Index of first element in ascending `arr` that is >= `target`. */
+function lowerBound(arr: readonly number[], target: number): number {
+  let lo = 0;
+  let hi = arr.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (arr[mid]! < target) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
 }
 
 /**
@@ -66,19 +90,41 @@ export function loadBar(target: number, bar: number, plates: PlateStock[], oneEn
   const ends = oneEnd ? 1 : 2;
   const barU = Math.round(bar * SCALE);
   const wantSide = Math.max(0, (Math.round(target * SCALE) - barU) / ends);
-  const totalPerSide = sidesAvailable(plates, oneEnd).reduce((s, p) => s + p.w * p.pairs, 0);
-  const options = reachable(plates, Math.min(totalPerSide, Math.ceil(wantSide) + 5000), oneEnd);
+  const { best, sums } = reachableAll(plates, oneEnd);
+  const i = lowerBound(sums, wantSide);
   let pick = 0;
   let dist = Infinity;
-  for (const s of options.keys()) {
+  if (i > 0) {
+    const s = sums[i - 1]!;
+    pick = s;
+    dist = Math.abs(s - wantSide);
+  }
+  if (i < sums.length) {
+    const s = sums[i]!;
     const d = Math.abs(s - wantSide);
     if (d < dist - 1e-9 || (Math.abs(d - dist) < 1e-9 && s < pick)) {
       pick = s;
       dist = d;
     }
   }
-  const perSide = options.get(pick)!.map((w) => w / SCALE);
+  const perSide = best.get(pick)!.map((w) => w / SCALE);
   return { total: (barU + pick * ends) / SCALE, perSide, exact: dist < 1e-9, ...(oneEnd ? { oneEnd: true } : {}) };
+}
+
+/** Next loadable bar total strictly above (`dir = 1`) or below (`dir = -1`) `cur`, or null if none exists. */
+export function stepBar(cur: number, dir: 1 | -1, bar: number, plates: PlateStock[], oneEnd = false): number | null {
+  const ends = oneEnd ? 1 : 2;
+  const barU = Math.round(bar * SCALE);
+  const { sums } = reachableAll(plates, oneEnd);
+  const wantSide = ((cur + (dir > 0 ? 1e-6 : -1e-6)) * SCALE - barU) / ends;
+  if (dir > 0) {
+    let i = lowerBound(sums, wantSide);
+    while (i < sums.length && (barU + sums[i]! * ends) / SCALE <= cur + 1e-6) i++;
+    return i < sums.length ? (barU + sums[i]! * ends) / SCALE : null;
+  }
+  let i = lowerBound(sums, wantSide) - 1;
+  while (i >= 0 && (barU + sums[i]! * ends) / SCALE >= cur - 1e-6) i--;
+  return i >= 0 ? (barU + sums[i]! * ends) / SCALE : null;
 }
 
 /** Mark a loading as bumper plates when the gym has them (`Gym.bumper`), so the 2D and 3D bars draw them that way. */
@@ -89,13 +135,16 @@ export function withBumpers(loading: Loading, bumper: boolean | undefined): Load
 /** The loadable totals nearest below and above a target (for "can't make 101, try 100 or 102.5"). */
 export function nearestLoads(target: number, bar: number, plates: PlateStock[]): { below: number; above: number | null } {
   const barU = Math.round(bar * SCALE);
-  const totalPerSide = sidesAvailable(plates).reduce((s, p) => s + p.w * p.pairs, 0);
-  const sums = [...reachable(plates, totalPerSide).keys()].map((s) => (barU + s * 2) / SCALE).sort((a, b) => a - b);
+  const { sums } = reachableAll(plates, false);
   let below = bar;
   let above: number | null = null;
-  for (const t of sums) {
+  for (const s of sums) {
+    const t = (barU + s * 2) / SCALE;
     if (t <= target + 1e-9) below = t;
-    else if (above === null) above = t;
+    else if (above === null) {
+      above = t;
+      break;
+    }
   }
   return { below, above };
 }

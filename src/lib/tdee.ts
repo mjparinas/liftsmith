@@ -9,7 +9,7 @@
 // `tdee` event records the new value with what changed, so the history and the graph survive edits to
 // the profile. The current value is always computed fresh; events are the record of the past.
 import type { SessionSummary } from "./derive";
-import { eventLog } from "./eventIndex";
+import { eventLog, healthByMetric } from "./eventIndex";
 import { t } from "./i18n";
 import { measuredTdee, type Measured } from "./nutrition";
 import type { AppEvent, Profile, TdeeEvent } from "./types";
@@ -160,8 +160,7 @@ export function recentSteps(events: readonly AppEvent[], now: number): number | 
   today.setHours(0, 0, 0, 0);
   const from = today.getTime() - 7 * DAY;
   const by = new Map<string, { at: number; v: number }>();
-  for (const e of events) {
-    if (e.type !== "health" || e.metric !== "steps") continue;
+  for (const e of healthByMetric(events, "steps")) {
     const t = new Date(`${e.day}T12:00:00`).getTime();
     if (t < from || t >= today.getTime()) continue;
     const cur = by.get(e.day);
@@ -388,8 +387,8 @@ export function bodyUpdates(r: BodyReadings, profile: Profile, now = Date.now())
 /** Body fat for TDEE: the newer of the latest weigh-in that carries one and the value entered by hand. */
 export function currentBodyFat(events: AppEvent[], profile: Profile): number | undefined {
   let last: { pct: number; at: number } | undefined = profile.bodyFat;
-  for (const e of events)
-    if (e.type === "bodyweight" && e.bodyFat !== undefined && (!last || e.at > last.at)) last = { pct: e.bodyFat, at: e.at };
+  for (const e of eventLog(events).bodyweights)
+    if (e.bodyFat !== undefined && (!last || e.at > last.at)) last = { pct: e.bodyFat, at: e.at };
   return last ? Math.round(last.pct * 10) / 10 : undefined;
 }
 

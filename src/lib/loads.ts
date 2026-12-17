@@ -1,4 +1,4 @@
-import { loadBar, type Loading } from "./plates";
+import { loadBar, stepBar, type Loading } from "./plates";
 import type { Exercise, Gym } from "./types";
 import { fromKg, toKg } from "./units";
 
@@ -73,12 +73,8 @@ export function stepLoad(kg: number, dir: 1 | -1, ex: Exercise, gym: Gym): numbe
   }
   if (ex.load === "barbell") {
     const bar = barFor(ex, gym);
-    // Try growing jumps until the plates give a different total.
-    for (let jump = 0.5; jump <= 50; jump += 0.5) {
-      const l = loadBar(cur + dir * jump, bar.weight, gym.plates, ex.oneEnd);
-      if ((dir > 0 && l.total > cur + 1e-6) || (dir < 0 && l.total < cur - 1e-6)) return toKg(l.total, u);
-    }
-    return kg;
+    const next = stepBar(cur, dir, bar.weight, gym.plates, ex.oneEnd);
+    return next !== null ? toKg(next, u) : kg;
   }
   return kg;
 }

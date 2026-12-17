@@ -16,7 +16,7 @@
 import { createHash, randomInt } from "node:crypto";
 
 import { cleanEmail, type SendMail } from "./accounts";
-import { cleanCode, COACH_LIMITS, nameOf, newCode, unlink } from "./coach";
+import { cleanCode, COACH_LIMITS, nameOf, namesOf, newCode, unlink } from "./coach";
 import { endPair } from "./coachPay";
 import { batch, query, rateLimit, run } from "./db";
 import { dropPairVideos } from "./formVideos";
@@ -555,14 +555,23 @@ export interface BoardRow {
   sets: number;
 }
 
-async function countSince(accountId: string, from: number): Promise<{ workouts: number; sets: number }> {
-  const [r] = await query<{ w: number; s: number }>(
-    `SELECT SUM(CASE WHEN json_extract(body, '$.type') = 'sessionEnd' THEN 1 ELSE 0 END) AS w,
-            SUM(CASE WHEN json_extract(body, '$.type') = 'set' THEN 1 ELSE 0 END) AS s
-     FROM sync_events WHERE account_id = ? AND at >= ? AND body IS NOT NULL`,
-    [accountId, from],
-  );
-  return { workouts: n(r?.w), sets: n(r?.s) };
+async function countsSince(accountIds: readonly string[], from: number): Promise<Map<string, { workouts: number; sets: number }>> {
+  const out = new Map<string, { workouts: number; sets: number }>();
+  const unique = [...new Set(accountIds.filter(Boolean))];
+  for (let i = 0; i < unique.length; i += 400) {
+    const chunk = unique.slice(i, i + 400);
+    const placeholders = chunk.map((_, idx) => `?${idx + 2}`).join(", ");
+    const rows = await query<{ account_id: string; w: number; s: number }>(
+      `SELECT account_id,
+              SUM(CASE WHEN json_extract(body, '$.type') = 'sessionEnd' THEN 1 ELSE 0 END) AS w,
+              SUM(CASE WHEN json_extract(body, '$.type') = 'set' THEN 1 ELSE 0 END) AS s
+       FROM sync_events WHERE account_id IN (${placeholders}) AND at >= ?1 AND body IS NOT NULL
+       GROUP BY account_id`,
+      [from, ...chunk],
+    );
+    for (const r of rows) out.set(s(r.account_id), { workouts: n(r.w), sets: n(r.s) });
+  }
+  return out;
 }
 
 /** First name only: the board is for teammates, and teenagers' full names don't need to be on it. */
@@ -576,13 +585,14 @@ export async function teamBoard(accountId: string, teamId: unknown, now = Date.n
   const members = await query<{ account_id: string }>("SELECT account_id FROM team_members WHERE team_id = ?", [teamId]);
   const ids = members.map((m) => s(m.account_id));
   if (s(t.coach_id) !== accountId && !ids.includes(accountId)) return null;
-  const board: BoardRow[] = [];
-  for (const id of ids) {
-    const c = await countSince(id, now - TEAM_LIMITS.boardMs);
-    board.push({ id, name: firstName(await nameOf(id)), ...c });
-  }
+  const [counts, names, team] = await Promise.all([countsSince(ids, now - TEAM_LIMITS.boardMs), namesOf(ids), teamOut(t)]);
+  const board: BoardRow[] = ids.map((id) => ({
+    id,
+    name: firstName(names.get(id) ?? ""),
+    ...(counts.get(id) ?? { workouts: 0, sets: 0 }),
+  }));
   board.sort((a, b) => b.workouts - a.workouts || b.sets - a.sets || a.name.localeCompare(b.name));
-  return { team: await teamOut(t), board };
+  return { team, board };
 }
 
 /** Everything the Teams part of Coaching shows: the coach's school proof and teams, and the teams this lifter is on. */
@@ -617,30 +627,36 @@ export async function teamsOverview(
   const members: Record<string, Member[]> = {};
   const invited: Record<string, Member[]> = {};
   const left: Record<string, Member[]> = {};
-  for (const t of own) {
-    const gone = await query<{ account_id: string; left_at: number }>(
-      "SELECT account_id, left_at FROM team_left WHERE team_id = ? ORDER BY left_at DESC LIMIT 50",
-      [t.id],
-    );
-    if (gone.length)
-      left[s(t.id)] = await Promise.all(
-        gone.map(async (r) => ({ id: s(r.account_id), since: n(r.left_at), name: await nameOf(s(r.account_id)) })),
-      );
-    const asked = await query<{ account_id: string; created_at: number }>(
-      "SELECT account_id, created_at FROM team_invites WHERE team_id = ? ORDER BY created_at",
-      [t.id],
-    );
+  const perTeam = await Promise.all(
+    own.map(async (t) => {
+      const [gone, asked, rows] = await Promise.all([
+        query<{ account_id: string; left_at: number }>(
+          "SELECT account_id, left_at FROM team_left WHERE team_id = ? ORDER BY left_at DESC LIMIT 50",
+          [t.id],
+        ),
+        query<{ account_id: string; created_at: number }>(
+          "SELECT account_id, created_at FROM team_invites WHERE team_id = ? ORDER BY created_at",
+          [t.id],
+        ),
+        query<{ account_id: string; joined_at: number }>(
+          "SELECT account_id, joined_at FROM team_members WHERE team_id = ? ORDER BY joined_at",
+          [t.id],
+        ),
+      ]);
+      return { id: s(t.id), gone, asked, rows };
+    }),
+  );
+  const allIds = perTeam.flatMap((x) => [
+    ...x.gone.map((r) => s(r.account_id)),
+    ...x.asked.map((r) => s(r.account_id)),
+    ...x.rows.map((r) => s(r.account_id)),
+  ]);
+  const names = await namesOf(allIds);
+  for (const { id, gone, asked, rows } of perTeam) {
+    if (gone.length) left[id] = gone.map((r) => ({ id: s(r.account_id), since: n(r.left_at), name: names.get(s(r.account_id)) ?? "" }));
     if (asked.length)
-      invited[s(t.id)] = await Promise.all(
-        asked.map(async (r) => ({ id: s(r.account_id), since: n(r.created_at), name: await nameOf(s(r.account_id)) })),
-      );
-    const rows = await query<{ account_id: string; joined_at: number }>(
-      "SELECT account_id, joined_at FROM team_members WHERE team_id = ? ORDER BY joined_at",
-      [t.id],
-    );
-    members[s(t.id)] = await Promise.all(
-      rows.map(async (r) => ({ id: s(r.account_id), since: n(r.joined_at), name: await nameOf(s(r.account_id)) })),
-    );
+      invited[id] = asked.map((r) => ({ id: s(r.account_id), since: n(r.created_at), name: names.get(s(r.account_id)) ?? "" }));
+    members[id] = rows.map((r) => ({ id: s(r.account_id), since: n(r.joined_at), name: names.get(s(r.account_id)) ?? "" }));
   }
   return {
     school: row && (row.status !== "code" || row.verified_at != null) ? toCoach(row, now) : null,

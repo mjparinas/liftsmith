@@ -133,7 +133,10 @@ function Scanner({ onFound, onError }: { onFound: (t: ScanTarget) => void; onErr
     (async () => {
       try {
         stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: "environment" } });
-        if (done || !video.current) return;
+        if (done || !video.current) {
+          stream.getTracks().forEach((tr) => tr.stop());
+          return;
+        }
         video.current.srcObject = stream;
         await video.current.play();
         void tick();

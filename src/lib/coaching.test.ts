@@ -158,6 +158,32 @@ describe("plateau detective", () => {
     // No re-diagnosis while a fix runs.
     expect(findPlateaus(events, p, NOW + DAY, [fix])).toEqual([]);
   });
+
+  it("respects profile.training custom rest and rep range in plateau causes and reps fix", () => {
+    const climb = sessions(bench, [70, 63, 56, 49], (i) => 70 + i * 2.5);
+    // Resting 60 s: below the default 180 s strength rest, so without training prefs it flags "rest",
+    // but with custom compound rest of 60 s it must not flag short rest.
+    const stuck = sessions(bench, [38, 31, 24, 17, 10, 3], () => 77.5, 5, { restSec: 60, targetReps: 5 });
+    const events: AppEvent[] = [...climb, ...stuck];
+    const base = profile();
+    const withCustomRest = { ...base, training: { rest: { compound: 60 } } };
+    expect(findPlateaus(events, base, NOW)[0]?.causes.some((c) => c.kind === "rest")).toBe(true);
+    expect(findPlateaus(events, withCustomRest, NOW)[0]?.causes.some((c) => c.kind === "rest")).toBe(false);
+
+    // Custom high rep range [10, 14] on a strength goal: the "reps" fix should flip down to 5 reps, not 10.
+    const withCustomReps = { ...base, training: { reps: { compound: [10, 14] as [number, number] } } };
+    const [stall] = findPlateaus(events, withCustomReps, NOW);
+    const repFix = startFix(stall, "reps", gym, NOW);
+    const item: PlanItem = {
+      exerciseId: bench,
+      sets: 3,
+      restSec: 120,
+      focus: "chest",
+      target: { weight: 77.5, reps: 10, rir: 2, note: "Same" },
+    };
+    const plan = { ...generate({ gym, profile: withCustomReps, events, minutes: 45, now: NOW }), items: [item] };
+    expect(applyFixes(plan, [repFix], events, withCustomReps, gym, NOW + DAY).items[0].target.reps).toBe(5);
+  });
 });
 
 describe("goal-date planner", () => {

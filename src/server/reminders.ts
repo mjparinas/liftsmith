@@ -470,8 +470,18 @@ export async function runDaily(store: Store, mail: Mailer, env: Env, now: number
   let scheduled = 0;
   const subs = await store.confirmed();
   const byEmail = new Map<string, Sub[]>();
-  for (const s of subs) byEmail.set(s.email, [...(byEmail.get(s.email) ?? []), s]);
-  for (const sub of subs) scheduled += await schedule(sub, store, mail, env, now, byEmail.get(sub.email));
+  for (const s of subs) {
+    let list = byEmail.get(s.email);
+    if (!list) byEmail.set(s.email, (list = []));
+    list.push(s);
+  }
+  for (const sub of subs) {
+    try {
+      scheduled += await schedule(sub, store, mail, env, now, byEmail.get(sub.email));
+    } catch (e) {
+      console.error(`[reminders] schedule failed for ${sub.id}:`, e instanceof Error ? e.message : e);
+    }
+  }
   return { subs: subs.length, scheduled };
 }
 
@@ -519,7 +529,7 @@ async function deliver(
   mail: Mailer,
   env: Env,
   now: number,
-): Promise<boolean> {
+): Promise<Send | null> {
   const later = m.at - now > 60_000;
   const mailBody =
     m.kind === "proComeback" ? proComebackMail(m, footer(env, sub.id), sub.plan.lang) : messageMail(m, footer(env, sub.id), sub.plan.lang);
@@ -530,23 +540,32 @@ async function deliver(
     scheduledAt: later ? m.at : undefined,
     headers: listHeaders(env, sub.id),
   });
-  if (!r) return false;
-  await store.putSend({
+  if (!r) return null;
+  const entry: Send = {
     subId: sub.id,
     key: m.key,
     kind: m.kind,
     sendAt: later ? m.at : now,
     resendId: r.id,
     status: later ? "scheduled" : "sent",
-  });
-  return true;
+  };
+  await store.putSend(entry);
+  return entry;
 }
 
-async function cancelScheduled(sub: Sub, store: Store, mail: Mailer, now: number, which: (s: Send) => boolean) {
-  for (const s of await store.sends(sub.id, now - DAY)) {
-    if (s.status !== "scheduled" || s.sendAt <= now + 60_000 || !which(s)) continue;
+function recordSend(list: Send[], entry: Send) {
+  const i = list.findIndex((s) => s.key === entry.key);
+  if (i >= 0) list[i] = entry;
+  else list.push(entry);
+}
+
+async function cancelScheduled(sub: Sub, store: Store, mail: Mailer, now: number, which: (s: Send) => boolean, known?: Send[]) {
+  const list = known ?? (await store.sends(sub.id, now - DAY));
+  for (const s of list) {
+    if (s.sendAt < now - DAY || s.status !== "scheduled" || s.sendAt <= now + 60_000 || !which(s)) continue;
     if (s.resendId) await mail.cancel(s.resendId);
     await store.putSend({ ...s, status: "cancelled" });
+    if (known) s.status = "cancelled";
   }
 }
 
@@ -570,23 +589,33 @@ export async function schedule(sub: Sub, store: Store, mail: Mailer, env: Env, n
     (m) => KIND_INFO[m.kind].email && !(sub.plan.teen && (m.kind === "pro" || m.kind === "proComeback")),
   );
   const keys = new Set(msgs.map((m) => m.key));
+  // Load all sends for this subscriber once and keep the list in sync across cancellations and new sends.
+  const allSends = (await store.sends(sub.id, 0)).map((s) => ({ ...s }));
   // The tour and the weekly tips aren't planned here, so they're never cancelled for being missing from the plan
   // (only to make way, below).
-  await cancelScheduled(sub, store, mail, now, (s) => !filler(s) && !keys.has(s.key));
+  await cancelScheduled(sub, store, mail, now, (s) => !filler(s) && !keys.has(s.key), allSends);
   // …unless their switch went off (or the account turned out to be under 18) after one was scheduled.
   const off = (k: "tour" | "weekly") => !(sub.kinds[k] ?? DEFAULT_ON[k]) || !!sub.plan.teen;
-  await cancelScheduled(sub, store, mail, now, (s) => (s.kind === "tour" && off("tour")) || (s.kind === "weekly" && off("weekly")));
-  const sends = await store.sends(sub.id, now - 30 * DAY);
+  await cancelScheduled(
+    sub,
+    store,
+    mail,
+    now,
+    (s) => (s.kind === "tour" && off("tour")) || (s.kind === "weekly" && off("weekly")),
+    allSends,
+  );
+  const recentSends = () => allSends.filter((s) => s.sendAt >= now - 30 * DAY);
   let n = 0;
   for (const m of msgs) {
+    const sends = recentSends();
     if (sends.some((s) => s.key === m.key && s.status !== "cancelled")) continue;
     if (capped(m, sends, tz)) continue;
     // One email a day: a tour or weekly email already scheduled for that day steps aside and goes out on a later day.
     const day = dateKey(m.at, tz);
-    await cancelScheduled(sub, store, mail, now, (s) => filler(s) && dateKey(s.sendAt, tz) === day);
-    for (const s of sends) if (filler(s) && s.status === "scheduled" && dateKey(s.sendAt, tz) === day) s.status = "cancelled";
-    if (await deliver(sub, m, store, mail, env, now)) {
-      sends.push({ subId: sub.id, key: m.key, kind: m.kind, sendAt: m.at, resendId: null, status: "scheduled" });
+    await cancelScheduled(sub, store, mail, now, (s) => filler(s) && dateKey(s.sendAt, tz) === day, allSends);
+    const sent = await deliver(sub, m, store, mail, env, now);
+    if (sent) {
+      recordSend(allSends, sent);
       n++;
     }
   }
@@ -596,15 +625,15 @@ export async function schedule(sub: Sub, store: Store, mail: Mailer, env: Env, n
       const at = atTime(day, FRIENDS_TIME, tz);
       if (at < now || at >= now + WINDOW || parts(day + 12 * 3600_000, tz).wd !== 4) continue;
       const key = `friends:${dateKey(at, tz)}`;
-      const all = await store.sends(sub.id, now - 30 * DAY);
-      if (all.some((s) => s.status !== "cancelled" && !filler(s) && dateKey(s.sendAt, tz) === dateKey(at, tz))) continue;
-      if (all.some((s) => s.key === key && s.status !== "cancelled")) continue;
+      const sends = recentSends();
+      if (sends.some((s) => s.status !== "cancelled" && !filler(s) && dateKey(s.sendAt, tz) === dateKey(at, tz))) continue;
+      if (sends.some((s) => s.key === key && s.status !== "cancelled")) continue;
       const friends = await store.friendActivity(sub.accountId, at - 7 * DAY);
       if (!friends.length) continue;
       const lang = sub.plan.lang;
       const names = friends.slice(0, 5).map((f) => say(lang, "rmd.friendLine", { name: f.name, count: f.workouts }));
       if (friends.length > 5) names.push(say(lang, "rmd.friendsMore", { count: friends.length - 5 }));
-      await cancelScheduled(sub, store, mail, now, (s) => filler(s) && dateKey(s.sendAt, tz) === dateKey(at, tz));
+      await cancelScheduled(sub, store, mail, now, (s) => filler(s) && dateKey(s.sendAt, tz) === dateKey(at, tz), allSends);
       const m = {
         key,
         kind: "friends" as const,
@@ -613,13 +642,17 @@ export async function schedule(sub: Sub, store: Store, mail: Mailer, env: Env, n
         body: say(lang, "rmd.friendsBody", { list: listOf(lang, names) }),
         route: "friends",
       };
-      if (await deliver(sub, m, store, mail, env, now)) n++;
+      const sent = await deliver(sub, m, store, mail, env, now);
+      if (sent) {
+        recordSend(allSends, sent);
+        n++;
+      }
     }
   }
   // The feature tour: the next email in the series, on a day with nothing else (tour.ts).
   const tourFlags = store.tourFlags ? await store.tourFlags().catch(() => NO_TOUR_FLAGS) : NO_TOUR_FLAGS;
   if ((sub.kinds.tour ?? DEFAULT_ON.tour) && !sub.plan.teen) {
-    const t = nextTour(await store.sends(sub.id, 0), tz, now, now + WINDOW, tourFlags);
+    const t = nextTour(allSends, tz, now, now + WINDOW, tourFlags);
     if (t) {
       const r = await mail.send({
         ...tourMail(t, footer(env, sub.id), sub.plan.lang),
@@ -630,18 +663,19 @@ export async function schedule(sub: Sub, store: Store, mail: Mailer, env: Env, n
         headers: listHeaders(env, sub.id),
       });
       if (r) {
-        await store.putSend({ subId: sub.id, key: t.key, kind: "tour", sendAt: t.at, resendId: r.id, status: "scheduled" });
+        const entry: Send = { subId: sub.id, key: t.key, kind: "tour", sendAt: t.at, resendId: r.id, status: "scheduled" };
+        await store.putSend(entry);
+        recordSend(allSends, entry);
         n++;
       }
     }
   }
   // The weekly tips: after Getting started, one a week on a day with nothing else (weekly/send.ts). Never to under-18s.
   if ((sub.kinds.weekly ?? DEFAULT_ON.weekly) && !sub.plan.teen) {
-    const all = await store.sends(sub.id, 0);
-    const start = weeklyStart(all, sub.kinds.tour ?? DEFAULT_ON.tour, sub.confirmedAt ?? sub.createdAt, tourFlags);
+    const start = weeklyStart(allSends, sub.kinds.tour ?? DEFAULT_ON.tour, sub.confirmedAt ?? sub.createdAt, tourFlags);
     if (start !== null && start < now + WINDOW) {
       const facts = sub.accountId && store.weeklyFacts ? await store.weeklyFacts(sub.accountId).catch(() => NO_FACTS) : NO_FACTS;
-      const w = nextWeekly(all, tz, now, now + WINDOW, start, facts);
+      const w = nextWeekly(allSends, tz, now, now + WINDOW, start, facts);
       if (w) {
         const r = await mail.send({
           ...weeklyMail(w, footer(env, sub.id), sub.plan.lang, sub.plan.pro),
@@ -652,7 +686,9 @@ export async function schedule(sub: Sub, store: Store, mail: Mailer, env: Env, n
           headers: listHeaders(env, sub.id),
         });
         if (r) {
-          await store.putSend({ subId: sub.id, key: w.key, kind: "weekly", sendAt: w.at, resendId: r.id, status: "scheduled" });
+          const entry: Send = { subId: sub.id, key: w.key, kind: "weekly", sendAt: w.at, resendId: r.id, status: "scheduled" };
+          await store.putSend(entry);
+          recordSend(allSends, entry);
           n++;
         }
       }

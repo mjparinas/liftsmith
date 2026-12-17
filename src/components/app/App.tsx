@@ -138,7 +138,10 @@ const WIDE: ReadonlySet<Route> = new Set<Route>(["today", "recovery", "stats", "
 const FULL_SCREEN: ReadonlySet<Route> = new Set<Route>(["workout", "done", "setup", "feedback", "pro", "teamsession"]);
 
 export function App() {
-  const { ready, init, profile, active, stats } = useApp();
+  const ready = useApp((s) => s.ready);
+  const init = useApp((s) => s.init);
+  const profile = useApp((s) => s.profile);
+  const stats = useApp((s) => s.stats);
   const gyms = useApp((s) => s.gyms);
   // The first screen waits for the lifter's language to load (one at a time, i18n.ts), so it never flashes English.
   // Later switches (Settings › Language) keep the screen and change its words when the language arrives.
@@ -183,11 +186,6 @@ export function App() {
   // Language (i18n.ts): the phone's language, read again on return in case it changed, or the
   // one picked in Settings. useLang re-renders the whole app when it changes.
   useLang();
-  // The home-screen widget (widget.ts): today's call and why, the weekly goal and the top coach's note.
-  useHomeWidget();
-  // Phone-free watch workouts (WatchCarry.ts): today's plan on the watches, and the workouts they ran on their own.
-  useWatchCarry();
-  useWatchWorkouts();
   const language = profile.language;
   useEffect(() => {
     setLanguage(language);
@@ -485,7 +483,7 @@ export function App() {
     };
   }, [ready]);
   useEffect(() => {
-    if (ready && active && route === "today" && sessionStorage.getItem("ls.resumed") !== "1") {
+    if (ready && useApp.getState().active && route === "today" && sessionStorage.getItem("ls.resumed") !== "1") {
       sessionStorage.setItem("ls.resumed", "1");
       go("workout");
     }
@@ -558,55 +556,7 @@ export function App() {
     );
   if (!profile.onboarded) return <Onboarding />;
 
-  const screens: Record<Route, ReactNode> = {
-    today: <Today />,
-    workout: <Workout />,
-    recovery: <Recovery view={arg} />,
-    stats: <Stats />,
-    gym: <Gym />,
-    settings: <Settings />,
-    done: <Done />,
-    setup: <Onboarding rerun />,
-    feedback: <Feedback />,
-    achievements: <Achievements />,
-    recap: <Recap arg={arg} />,
-    forged: <ForgedScreen arg={arg} />,
-    photos: <Photos />,
-    programs: <Programs />,
-    injuries: <Injuries openRehab={arg === "rehab"} />,
-    training: <TrainingSettings />,
-    tools: <Tools arg={arg} />,
-    remix: <Remix code={arg} />,
-    pro: <Pro />,
-    account: <Account />,
-    connections: <Connections />,
-    stretch: <StretchScreen arg={arg} />,
-    routine: <SharedRoutine code={arg} />,
-    friends: <Friends key={arg ?? ""} tab={arg} />,
-    person: <PersonScreen key={arg ?? ""} handle={arg ?? ""} />,
-    invite: <InviteScreen key={arg ?? ""} code={arg ?? ""} />,
-    club: <ClubScreen key={arg ?? ""} code={arg ?? ""} />,
-    trainer: <Trainer arg={arg} />,
-    exercise: <ExercisePage key={arg ?? ""} id={arg} />,
-    exercises: <ExerciseLibrary />,
-    gymlink: <SharedGym key={arg ?? ""} code={arg} />,
-    gymplace: <GymPlace key={arg ?? ""} id={arg} />,
-    gymchain: <GymChain key={arg ?? ""} slug={arg} />,
-    gymclaim: <GymClaim key={arg ?? ""} id={arg} />,
-    gymedit: <GymEdit key={arg ?? ""} id={arg} />,
-    gymstaff: <GymStaffJoin key={arg ?? ""} code={arg} />,
-    gymadd: <GymAdd />,
-    log: <LogPast />,
-    program: <CoachProgramScreen key={arg ?? ""} arg={arg} />,
-    community: <Community key={arg ?? ""} arg={arg} />,
-    season: <SeasonScreen />,
-    library: <Library key={arg ?? ""} arg={arg} />,
-    plans: <OfficialPlans key={arg ?? ""} arg={arg} />,
-    teamsession: <TeamSession key={arg ?? ""} arg={arg} />,
-    challenge: <ThirtyDayScreen key={arg ?? ""} arg={arg} />,
-    assistant: <AssistantConsent key={arg ?? ""} id={arg} />,
-  };
-  const screen = screens[route];
+  const screen = renderScreen(route, arg);
   const showNav = !FULL_SCREEN.has(route);
   // Desktop layout (layout.ts): a sidebar instead of the tab bar and a wider page. Full-screen screens (the
   // workout among them) stay a focused, phone-width panel in the middle of the window, with no sidebar.
@@ -615,6 +565,7 @@ export function App() {
   if (route === "setup")
     return (
       <>
+        <BackgroundSync />
         <StatusScrim />
         {screen}
         <ProWelcome />
@@ -623,6 +574,7 @@ export function App() {
     );
   return (
     <>
+      <BackgroundSync />
       <StatusScrim />
       {/* Background sync's small ring; never during a workout (docs/decisions/background-sync.md). */}
       <SyncSpinner hidden={route === "workout"} />
@@ -656,6 +608,112 @@ export function App() {
       <Toaster />
     </>
   );
+}
+
+// Background widget and watch-carry hooks live in their own null sibling so their store and timer
+// subscriptions don't re-render the root App shell.
+function BackgroundSync() {
+  useHomeWidget();
+  useWatchCarry();
+  useWatchWorkouts();
+  return null;
+}
+
+function renderScreen(route: Route, arg?: string): ReactNode {
+  switch (route) {
+    case "today":
+      return <Today />;
+    case "workout":
+      return <Workout />;
+    case "recovery":
+      return <Recovery view={arg} />;
+    case "stats":
+      return <Stats />;
+    case "gym":
+      return <Gym />;
+    case "settings":
+      return <Settings />;
+    case "done":
+      return <Done />;
+    case "setup":
+      return <Onboarding rerun />;
+    case "feedback":
+      return <Feedback />;
+    case "achievements":
+      return <Achievements />;
+    case "recap":
+      return <Recap arg={arg} />;
+    case "forged":
+      return <ForgedScreen arg={arg} />;
+    case "photos":
+      return <Photos />;
+    case "programs":
+      return <Programs />;
+    case "injuries":
+      return <Injuries openRehab={arg === "rehab"} />;
+    case "training":
+      return <TrainingSettings />;
+    case "tools":
+      return <Tools arg={arg} />;
+    case "remix":
+      return <Remix code={arg} />;
+    case "pro":
+      return <Pro />;
+    case "account":
+      return <Account />;
+    case "connections":
+      return <Connections />;
+    case "stretch":
+      return <StretchScreen arg={arg} />;
+    case "routine":
+      return <SharedRoutine code={arg} />;
+    case "friends":
+      return <Friends key={arg ?? ""} tab={arg} />;
+    case "person":
+      return <PersonScreen key={arg ?? ""} handle={arg ?? ""} />;
+    case "invite":
+      return <InviteScreen key={arg ?? ""} code={arg ?? ""} />;
+    case "club":
+      return <ClubScreen key={arg ?? ""} code={arg ?? ""} />;
+    case "trainer":
+      return <Trainer arg={arg} />;
+    case "exercise":
+      return <ExercisePage key={arg ?? ""} id={arg} />;
+    case "exercises":
+      return <ExerciseLibrary />;
+    case "gymlink":
+      return <SharedGym key={arg ?? ""} code={arg} />;
+    case "gymplace":
+      return <GymPlace key={arg ?? ""} id={arg} />;
+    case "gymchain":
+      return <GymChain key={arg ?? ""} slug={arg} />;
+    case "gymclaim":
+      return <GymClaim key={arg ?? ""} id={arg} />;
+    case "gymedit":
+      return <GymEdit key={arg ?? ""} id={arg} />;
+    case "gymstaff":
+      return <GymStaffJoin key={arg ?? ""} code={arg} />;
+    case "gymadd":
+      return <GymAdd />;
+    case "log":
+      return <LogPast />;
+    case "program":
+      return <CoachProgramScreen key={arg ?? ""} arg={arg} />;
+    case "community":
+      return <Community key={arg ?? ""} arg={arg} />;
+    case "season":
+      return <SeasonScreen />;
+    case "library":
+      return <Library key={arg ?? ""} arg={arg} />;
+    case "plans":
+      return <OfficialPlans key={arg ?? ""} arg={arg} />;
+    case "teamsession":
+      return <TeamSession key={arg ?? ""} arg={arg} />;
+    case "challenge":
+      return <ThirtyDayScreen key={arg ?? ""} arg={arg} />;
+    case "assistant":
+      return <AssistantConsent key={arg ?? ""} id={arg} />;
+  }
 }
 
 // The status bar sits over the page (Android 15+ draws edge to edge, iOS always does), so scrolled

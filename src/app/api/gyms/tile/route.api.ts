@@ -10,12 +10,10 @@ import { clientIp } from "@/server/http";
 export const dynamic = "force-dynamic";
 
 export async function GET(req: Request) {
-  const u = new URL(req.url).searchParams;
-  const [ok, tile] = await Promise.all([
-    rateLimit(`gyms:tile:${clientIp(req)}`, TILES_PER_HOUR, 3_600_000).catch(() => true),
-    tileImage({ z: u.get("z"), x: u.get("x"), y: u.get("y"), style: u.get("style") }).catch(() => null),
-  ]);
+  const ok = await rateLimit(`gyms:tile:${clientIp(req)}`, TILES_PER_HOUR, 3_600_000).catch(() => true);
   if (!ok) return new Response("Slow down", { status: 429, headers: { "Cache-Control": "no-store" } });
+  const u = new URL(req.url).searchParams;
+  const tile = await tileImage({ z: u.get("z"), x: u.get("x"), y: u.get("y"), style: u.get("style") }).catch(() => null);
   if (!tile) return new Response("Not found", { status: 404, headers: { "Cache-Control": "public, max-age=300" } });
   return new Response(tile.bytes, {
     headers: {

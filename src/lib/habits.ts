@@ -224,7 +224,7 @@ export type IdentityPattern =
 /** Local week index (Monday- or Sunday-based) for consecutive-week checks. */
 function localWeekKey(ms: number, firstDay: 0 | 1): number {
   const d = new Date(ms);
-  const mid = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  const mid = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
   const diff = (d.getDay() + 7 - firstDay) % 7;
   return Math.round((mid - diff * DAY) / WEEK);
 }

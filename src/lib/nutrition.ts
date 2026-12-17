@@ -1,4 +1,4 @@
-import { healthByMetric } from "./eventIndex";
+import { eventLog, healthByMetric } from "./eventIndex";
 import type { AppEvent } from "./types";
 
 // Food from a food app (MyFitnessPal, Cronometer and friends write it to Health Connect and Apple Health; Melvin,
@@ -185,7 +185,7 @@ export function measuredTdee(events: readonly AppEvent[], now: number): Measured
   const days = foodDays(events, now, MEASURE_WINDOW).filter((d) => d.kcal !== undefined);
   if (days.length < MEASURE_DAYS) return null;
   const from = now - MEASURE_WINDOW * DAY;
-  const w = events.flatMap((e) => (e.type === "bodyweight" && e.at >= from && e.at <= now ? [{ x: e.at / DAY, y: e.kg }] : []));
+  const w = eventLog(events).bodyweights.flatMap((e) => (e.at >= from && e.at <= now ? [{ x: e.at / DAY, y: e.kg }] : []));
   if (w.length < MEASURE_WEIGH_INS) return null;
   const xs = w.map((p) => p.x);
   if (Math.max(...xs) - Math.min(...xs) < MEASURE_SPAN) return null;

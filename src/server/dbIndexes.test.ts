@@ -754,6 +754,19 @@ const CASES: { name: string; sql: string; uses: string[]; noScan: string[] }[] =
     uses: ["social_profiles_lift"],
     noScan: ["social_profiles"],
   },
+  {
+    name: "strength standards: past year's sets (standards.ts refreshStandards)",
+    sql: `SELECT account_id AS a, json_extract(body, '$.exerciseId') AS ex,
+            MAX(json_extract(body, '$.weight') * (1 + json_extract(body, '$.reps') / 30.0)) AS e1
+       FROM sync_events
+      WHERE at > ? AND body IS NOT NULL AND json_extract(body, '$.type') = 'set'
+        AND json_extract(body, '$.exerciseId') IN (?, ?)
+        AND json_extract(body, '$.reps') BETWEEN 1 AND 10 AND json_extract(body, '$.weight') > 0
+        AND json_extract(body, '$.injuryPct') IS NULL AND json_extract(body, '$.partId') IS NULL
+      GROUP BY account_id, ex`,
+    uses: ["sync_events_at"],
+    noScan: ["sync_events"],
+  },
 ];
 
 describe("queries on growing tables use an index", () => {

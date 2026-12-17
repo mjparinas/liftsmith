@@ -93,6 +93,28 @@ export async function nameOf(accountId: string): Promise<string> {
   }
 }
 
+/** Batched `nameOf` for many accounts in one query per 400 ids. Missing/blank names are omitted. */
+export async function namesOf(accountIds: readonly string[]): Promise<Map<string, string>> {
+  const out = new Map<string, string>();
+  const unique = [...new Set(accountIds.filter(Boolean))];
+  for (let i = 0; i < unique.length; i += 400) {
+    const chunk = unique.slice(i, i + 400);
+    const rows = await query<{ account_id: string; body: string | null }>(
+      `SELECT account_id, body FROM sync_records WHERE key = 'profile' AND account_id IN (${chunk.map(() => "?").join(", ")})`,
+      chunk,
+    );
+    for (const r of rows) {
+      try {
+        const name = (JSON.parse(String(r.body ?? "{}")) as { name?: unknown }).name;
+        if (typeof name === "string") out.set(String(r.account_id), name.trim().slice(0, 60));
+      } catch {
+        // ignore invalid JSON
+      }
+    }
+  }
+  return out;
+}
+
 async function people(rows: { id: string; since: number }[], roles = false): Promise<Person[]> {
   return Promise.all(
     rows.map(async (r) => {

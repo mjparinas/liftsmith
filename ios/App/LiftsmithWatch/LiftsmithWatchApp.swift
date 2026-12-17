@@ -56,8 +56,10 @@ struct WorkoutView: View {
     }
 
     var body: some View {
+        let active = model.current != nil || model.overlay(at: Date()) != nil
         // Period as a local so TimelineView can infer Content (Xcode 26 / watchOS 26).
-        let period: TimeInterval = ambient ? 5 : 1
+        // Idle ticks once a minute (midnight day rollover) instead of 1 Hz.
+        let period: TimeInterval = active ? (ambient ? 5 : 1) : 60
         TimelineView(.periodic(from: .now, by: period)) { context in
             ZStack {
                 if let s = model.current {

@@ -198,7 +198,7 @@ function diagnose(
     });
 
   const rests = sets.map((s) => s.restSec).filter((r): r is number => typeof r === "number" && r > 0);
-  const planned = restFor(ex, profile.goal);
+  const planned = restFor(ex, profile.goal, profile.training);
   if (rests.length >= 3) {
     const avg = rests.reduce((a, b) => a + b, 0) / rests.length;
     if (avg < planned * 0.75)
@@ -224,7 +224,7 @@ function diagnose(
     });
 
   const ranges = new Set(sets.map((s) => s.targetReps));
-  const [lo, hi] = repRange(ex, profile.goal);
+  const [lo, hi] = repRange(ex, profile.goal, profile.training);
   if (since.length >= 4 && [...ranges].every((r) => r >= lo && r <= hi))
     causes.push({ kind: "sameReps", fix: "reps", weight: 0.8, text: t("cause.sameReps", { lo, hi }) });
 
@@ -322,7 +322,7 @@ export function applyFixes(
         };
       }
       case "reps": {
-        const [lo] = repRange(ex, profile.goal);
+        const [lo] = repRange(ex, profile.goal, profile.training);
         const reps = lo <= 6 ? 10 : 5;
         const recent = sessionsOf(events, ex.id)[0];
         const e1 = recent ? Math.max(...recent.map((s) => estimate(s.weight, s.reps))) : f.from;

@@ -1076,12 +1076,20 @@ export function garminCallback(url: unknown): URL | null {
   }
 }
 
+/** Checks with Garmin that the stored token was actually revoked (401/403) before honoring an unsigned deregistration ping. */
+async function garminRevoked(accountId: string, f: Fetch, env: NodeJS.ProcessEnv, now: number): Promise<boolean> {
+  const token = await accessToken(accountId, "garmin", f, env, now).catch(() => null);
+  if (!token) return false;
+  const r = await f(`${GARMIN}/user/id`, { headers: { Authorization: `Bearer ${token}`, Accept: "application/json" } }).catch(() => null);
+  return r != null && (r.status === 401 || r.status === 403);
+}
+
 /**
  * POST /api/connect/garmin/push/: Garmin's notification after a lifter's watch synced. Liftsmith uses Garmin's
  * ping mode: each entry names the user and a callback URL on Garmin's API, which we fetch with that lifter's
  * own token, so data only ever comes from Garmin itself (a ping can't be signed, so data sent inline in the
- * notification is ignored). A deregistration (the lifter removed Liftsmith in Garmin Connect) forgets the
- * connection and everything kept for it. Returns how many summaries were kept.
+ * notification is ignored). A deregistration (the lifter removed Liftsmith in Garmin Connect) is verified with
+ * Garmin first, then forgets the connection and everything kept for it. Returns how many summaries were kept.
  */
 export async function garminPing(body: unknown, f: Fetch = fetch, env: NodeJS.ProcessEnv = process.env, now = Date.now()): Promise<number> {
   if (!body || typeof body !== "object" || !keys("garmin", env)) return 0;
@@ -1092,6 +1100,7 @@ export async function garminPing(body: unknown, f: Fetch = fetch, env: NodeJS.Pr
     const userId = (raw as { userId?: unknown } | null)?.userId;
     if (typeof userId !== "string" || !userId) continue;
     for (const accountId of await garminAccounts(userId)) {
+      if (!(await garminRevoked(accountId, f, env, now))) continue;
       await run("DELETE FROM connections WHERE account_id = ? AND provider = 'garmin'", [accountId]);
       await run("DELETE FROM cloud_readings WHERE account_id = ? AND provider = 'garmin'", [accountId]);
       await run("DELETE FROM cloud_sessions WHERE account_id = ? AND provider = 'garmin'", [accountId]);

@@ -339,6 +339,8 @@ public class WorkoutService extends Service {
         else if (restTotal > 0) restFrom = restUntil - restTotal;
         else if (restFrom == 0L) restFrom = System.currentTimeMillis();
 
+        timer = resting ? java.util.Collections.emptyList() : TimerPhases.parse(intent.getStringExtra("timer"));
+
         int type = Build.VERSION.SDK_INT >= 34 ? ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE : 0;
         ServiceCompat.startForeground(this, ID_LIVE, build(intent), type);
         handler.removeCallbacks(restTick);
@@ -402,7 +404,7 @@ public class WorkoutService extends Service {
         long now = System.currentTimeMillis();
         boolean resting = restUntil > now;
         // The set timer while lifting: "Time left 0:23" in place of the set, in the chip and as a bar.
-        TimerPhases.Phase phase = resting ? null : TimerPhases.at(TimerPhases.parse(intent.getStringExtra("timer")), now);
+        TimerPhases.Phase phase = resting ? null : TimerPhases.at(timer, now);
         // The hold ran out with no update from the app yet: the card says so ("Time's up") until it logs the set.
         String overText = !resting && phase == null && intent.getBooleanExtra("timerDone", false) ? intent.getStringExtra("timerOver") : null;
         // Whole seconds left, rounded up, so it reads 0:01 in the last second and never 0:00 while still resting.
@@ -429,8 +431,8 @@ public class WorkoutService extends Service {
         else if (overText != null && !overText.isEmpty()) body.insert(0, overText + "\n");
 
         // Android 16: one progress segment per exercise (segs from the app). Older Android keeps BigText + setProgress.
-        int[] segs = parseSegs(intent.getStringExtra("segs"));
-        boolean useSegs = !resting && phase == null && total > 0 && segsOk(segs, total);
+        int[] segs = !resting && phase == null && total > 0 && Build.VERSION.SDK_INT >= 36 ? parseSegs(intent.getStringExtra("segs")) : null;
+        boolean useSegs = segsOk(segs, total);
 
         NotificationCompat.Builder b = new NotificationCompat.Builder(this, CHANNEL_LIVE)
             .setSmallIcon(R.drawable.ic_stat_workout)
@@ -530,7 +532,6 @@ public class WorkoutService extends Service {
         handler.removeCallbacks(timerTick);
         handler.removeCallbacks(timerStep);
         handler.removeCallbacks(timerOver);
-        timer = resting ? java.util.Collections.emptyList() : TimerPhases.parse(intent.getStringExtra("timer"));
         if (timer.isEmpty()) return;
         long now = System.currentTimeMillis();
         handler.postDelayed(timerTick, 1000L - (now % 1000L));

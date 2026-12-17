@@ -251,9 +251,16 @@ export function ChatThread({ id, mode = "screen" }: { id: string; mode?: ChatMod
   }, []);
   useEffect(
     () => () => {
+      recCancel.current = true;
       if (recTick.current) clearInterval(recTick.current);
-      rec.current?.stop();
+      recTick.current = null;
+      try {
+        if (rec.current && rec.current.state !== "inactive") rec.current.stop();
+      } catch {
+        // Ignore stop errors during unmount; tracks are always stopped below.
+      }
       recStream.current?.getTracks().forEach((x) => x.stop());
+      recStream.current = null;
     },
     [],
   );
@@ -392,9 +399,14 @@ export function ChatThread({ id, mode = "screen" }: { id: string; mode?: ChatMod
       setError(t("chat.voiceOff"));
       return;
     }
+    const threadId = id;
     recCancel.current = false;
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (liveId.current !== threadId) {
+        stream.getTracks().forEach((x) => x.stop());
+        return;
+      }
       recStream.current = stream;
       const mime = voiceRecorderType((x) => MediaRecorder.isTypeSupported(x));
       const r = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
@@ -422,6 +434,7 @@ export function ChatThread({ id, mode = "screen" }: { id: string; mode?: ChatMod
         if (s >= VOICE_MAX.secs) r.stop();
       }, 200);
     } catch {
+      if (liveId.current !== threadId) return;
       stopMic();
       setError(t("chat.voiceDenied"));
     }

@@ -15,10 +15,19 @@ module CarryStore {
     //! Finished workouts waiting for the phone, oldest first, each the "wd" message's body.
     const DONE = "wdq";
 
+    var _carry as Dictionary? = null;
+    var _carryLoaded as Boolean = false;
+    var _waiting as Array? = null;
+
     //! Today's carried plan, if the watch can run it today.
     function load() as Dictionary? {
-        var c = Application.Storage.getValue(KEY);
-        if (!(c instanceof Dictionary)) {
+        if (!_carryLoaded) {
+            var raw = Application.Storage.getValue(KEY);
+            _carry = raw instanceof Dictionary ? raw as Dictionary : null;
+            _carryLoaded = true;
+        }
+        var c = _carry;
+        if (c == null) {
             return null;
         }
         var st = c.get("st");
@@ -29,9 +38,18 @@ module CarryStore {
         return c;
     }
 
+    function save(c as Dictionary) as Void {
+        _carry = c;
+        _carryLoaded = true;
+        Application.Storage.setValue(KEY, c);
+    }
+
     function waiting() as Array {
-        var q = Application.Storage.getValue(DONE);
-        return q instanceof Array ? q : [];
+        if (_waiting == null) {
+            var q = Application.Storage.getValue(DONE);
+            _waiting = q instanceof Array ? q as Array : [];
+        }
+        return _waiting as Array;
     }
 
     function addWaiting(r as Dictionary) as Void {
@@ -40,6 +58,7 @@ module CarryStore {
         while (q.size() > 10) {
             q = q.slice(1, null);
         }
+        _waiting = q;
         Application.Storage.setValue(DONE, q);
     }
 
@@ -53,6 +72,7 @@ module CarryStore {
                 keep.add(r);
             }
         }
+        _waiting = keep;
         Application.Storage.setValue(DONE, keep);
     }
 }
