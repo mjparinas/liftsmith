@@ -70,7 +70,7 @@ import {
   crewTrained,
   sessionsFor,
 } from "./clubChat";
-import { cleanCode, nameOf, newCode } from "./coach";
+import { cleanCode, namesOf, newCode } from "./coach";
 import { resolveReview, reviewReport } from "./coachReviews";
 import { feedbackReport, resolveFeedback } from "./community";
 import { batch, query, rateLimit, run, type Row } from "./db";
@@ -2163,38 +2163,39 @@ export async function challenges(accountId: string, _b: Record<string, unknown>,
      ORDER BY c.ends_at LIMIT 30`,
     [accountId, now - CHALLENGE_KEEP],
   );
-  const out: Challenge[] = [];
-  for (const c of list) {
-    const metric = BOARD_METRICS.find((m) => m === c.metric) ?? "workouts";
-    const rows = await query(
-      `SELECT sp.account_id AS id, sp.handle AS handle, sp.name AS name, sp.avatar AS avatar, cm.status AS status,
-         CASE WHEN cm.status = 'joined' THEN (SELECT ${SCORE[metric]} FROM posts p
-           WHERE p.account_id = cm.account_id AND p.hidden = 0 AND p.audience != 'me' AND p.at >= ?2 AND p.at < ?3) ELSE 0 END AS value
-       FROM challenge_members cm JOIN social_profiles sp ON sp.account_id = cm.account_id
-       WHERE cm.challenge_id = ?1 AND ${ON_BOARD("?4")}
-         AND sp.account_id NOT IN (SELECT blocked_id FROM blocks WHERE blocker_id = ?4)
-         AND sp.account_id NOT IN (SELECT blocker_id FROM blocks WHERE blocked_id = ?4)`,
-      [s(c.id), n(c.starts_at), n(c.ends_at), accountId],
-    );
-    out.push({
-      id: s(c.id),
-      name: s(c.name),
-      metric,
-      startsAt: n(c.starts_at),
-      endsAt: n(c.ends_at),
-      owner: { handle: s(c.owner_handle), name: s(c.owner_name) },
-      mine: s(c.owner_id) === accountId,
-      status: s(c.status) === "joined" ? "joined" : "invited",
-      members: rows.map((r) => ({
-        handle: s(r.handle),
-        name: s(r.name),
-        avatar: avatarOf(r.avatar),
-        me: s(r.id) === accountId,
-        joined: s(r.status) === "joined",
-        value: Math.round(n(r.value)),
-      })),
-    });
-  }
+  const out: Challenge[] = await Promise.all(
+    list.map(async (c) => {
+      const metric = BOARD_METRICS.find((m) => m === c.metric) ?? "workouts";
+      const rows = await query(
+        `SELECT sp.account_id AS id, sp.handle AS handle, sp.name AS name, sp.avatar AS avatar, cm.status AS status,
+           CASE WHEN cm.status = 'joined' THEN (SELECT ${SCORE[metric]} FROM posts p
+             WHERE p.account_id = cm.account_id AND p.hidden = 0 AND p.audience != 'me' AND p.at >= ?2 AND p.at < ?3) ELSE 0 END AS value
+         FROM challenge_members cm JOIN social_profiles sp ON sp.account_id = cm.account_id
+         WHERE cm.challenge_id = ?1 AND ${ON_BOARD("?4")}
+           AND sp.account_id NOT IN (SELECT blocked_id FROM blocks WHERE blocker_id = ?4)
+           AND sp.account_id NOT IN (SELECT blocker_id FROM blocks WHERE blocked_id = ?4)`,
+        [s(c.id), n(c.starts_at), n(c.ends_at), accountId],
+      );
+      return {
+        id: s(c.id),
+        name: s(c.name),
+        metric,
+        startsAt: n(c.starts_at),
+        endsAt: n(c.ends_at),
+        owner: { handle: s(c.owner_handle), name: s(c.owner_name) },
+        mine: s(c.owner_id) === accountId,
+        status: s(c.status) === "joined" ? "joined" : "invited",
+        members: rows.map((r) => ({
+          handle: s(r.handle),
+          name: s(r.name),
+          avatar: avatarOf(r.avatar),
+          me: s(r.id) === accountId,
+          joined: s(r.status) === "joined",
+          value: Math.round(n(r.value)),
+        })),
+      };
+    }),
+  );
   return ok({ challenges: out });
 }
 
@@ -2643,15 +2644,49 @@ export async function adminReports(): Promise<ReportGroup[]> {
        GROUP_CONCAT(reason) AS reasons, GROUP_CONCAT(NULLIF(note, ''), ' | ') AS notes
      FROM reports WHERE status = 'open' GROUP BY kind, target_id ORDER BY n DESC, last_at DESC LIMIT 200`,
   );
-  const out: ReportGroup[] = [];
-  for (const r of rows) {
+  if (!rows.length) return [];
+  const byKind = (k: ReportKind) => [...new Set(rows.filter((r) => s(r.kind) === k).map((r) => s(r.target_id)))];
+  const fetchTable = async (table: string, ids: string[]) => {
+    if (!ids.length) return new Map<string, Record<string, unknown>>();
+    const res = await query(`SELECT id, account_id, body, hidden FROM ${table} WHERE id IN (${ids.map(() => "?").join(", ")})`, ids);
+    return new Map(res.map((r) => [s(r.id), r]));
+  };
+  const reviewIds = byKind("review");
+  const routineIds = byKind("routine");
+  const feedbackIds = byKind("feedback");
+  const [postsMap, commentsMap, messagesMap, reviewsList, routinesList, feedbackList] = await Promise.all([
+    fetchTable("posts", byKind("post")),
+    fetchTable("post_comments", byKind("comment")),
+    fetchTable("club_messages", byKind("message")),
+    Promise.all(reviewIds.map(async (id) => [id, await reviewReport(id)] as const)),
+    Promise.all(routineIds.map(async (id) => [id, await routineReport(id)] as const)),
+    Promise.all(feedbackIds.map(async (id) => [id, await feedbackReport(id)] as const)),
+  ]);
+  const reviewsMap = new Map(reviewsList);
+  const routinesMap = new Map(routinesList);
+  const feedbackMap = new Map(feedbackList);
+
+  const items = rows.map((r) => {
     const kind = s(r.kind) as ReportKind;
     const target = s(r.target_id);
+    if (kind === "feedback") {
+      const f = feedbackMap.get(target);
+      return {
+        r,
+        kind,
+        target,
+        content: f ? `${target.startsWith("p:") ? "Community post" : "Community comment"}: ${f.content}` : "(deleted)",
+        authorId: f?.authorId ?? "",
+        hidden: !!f?.hidden,
+        feedbackBanned: f?.banned ?? false,
+        hasFeedback: !!f,
+      };
+    }
     let content = "";
     let authorId = "";
     let hidden = false;
     if (kind === "post") {
-      const [p] = await query("SELECT account_id, body, hidden FROM posts WHERE id = ?", [target]);
+      const p = postsMap.get(target);
       authorId = s(p?.account_id);
       hidden = !!n(p?.hidden);
       try {
@@ -2661,62 +2696,86 @@ export async function adminReports(): Promise<ReportGroup[]> {
         content = p ? "" : "(deleted)";
       }
     } else if (kind === "comment" || kind === "message") {
-      const [c] = await query(`SELECT account_id, body, hidden FROM ${REPORT_TABLE[kind]} WHERE id = ?`, [target]);
+      const c = (kind === "comment" ? commentsMap : messagesMap).get(target);
       authorId = s(c?.account_id);
       hidden = !!n(c?.hidden);
       content = c ? s(c.body) : "(deleted)";
     } else if (kind === "review") {
-      const r = await reviewReport(target);
-      authorId = r?.authorId ?? "";
-      hidden = !!r?.hidden;
-      content = r ? r.content : "(deleted)";
+      const rv = reviewsMap.get(target);
+      authorId = rv?.authorId ?? "";
+      hidden = !!rv?.hidden;
+      content = rv ? rv.content : "(deleted)";
     } else if (kind === "routine") {
-      // A routine in the public library (routineLibrary.ts): its publisher needn't be in Friends.
-      const x = await routineReport(target);
+      const x = routinesMap.get(target);
       authorId = x?.authorId ?? "";
       hidden = !!x?.hidden;
       content = x ? x.content : "(deleted)";
-    } else if (kind === "feedback") {
-      // An idea, bug or comment in the community: its author needn't be in Friends, and "Ban author" blocks them there.
-      const f = await feedbackReport(target);
-      out.push({
+    } else {
+      authorId = target;
+    }
+    return { r, kind, target, content, authorId, hidden, feedbackBanned: false, hasFeedback: false };
+  });
+
+  const profileAuthorIds = [...new Set(items.filter((x) => x.kind !== "feedback" && x.authorId).map((x) => x.authorId))];
+  const fallbackNameIds = [
+    ...new Set(
+      items.filter((x) => (x.kind === "feedback" || x.kind === "review" || x.kind === "routine") && x.authorId).map((x) => x.authorId),
+    ),
+  ];
+  const [profileRows, fallbackNames] = await Promise.all([
+    profileAuthorIds.length
+      ? query(
+          `SELECT account_id, handle, name, tagline, suspended FROM social_profiles WHERE account_id IN (${profileAuthorIds.map(() => "?").join(", ")})`,
+          profileAuthorIds,
+        )
+      : Promise.resolve([]),
+    fallbackNameIds.length ? namesOf(fallbackNameIds) : Promise.resolve(new Map<string, string>()),
+  ]);
+  const profiles = new Map(profileRows.map((a) => [s(a.account_id), a]));
+
+  return items.map(({ r, kind, target, content, authorId, hidden, feedbackBanned, hasFeedback }) => {
+    const reasons = countReasons(s(r.reasons));
+    const notes = s(r.notes).split(" | ").filter(Boolean).slice(0, 10);
+    if (kind === "feedback") {
+      return {
         kind,
         targetId: target,
         reports: n(r.n),
-        reasons: countReasons(s(r.reasons)),
-        notes: s(r.notes).split(" | ").filter(Boolean).slice(0, 10),
+        reasons,
+        notes,
         firstAt: n(r.first_at),
         lastAt: n(r.last_at),
-        content: f ? `${target.startsWith("p:") ? "Community post" : "Community comment"}: ${f.content}` : "(deleted)",
-        author: f ? { accountId: f.authorId, handle: "", name: await nameOf(f.authorId), suspended: f.banned } : null,
-        hidden: !!f?.hidden,
-      });
-      continue;
-    } else authorId = target;
-    const [a] = authorId
-      ? await query("SELECT handle, name, tagline, suspended FROM social_profiles WHERE account_id = ?", [authorId])
-      : [];
-    if (kind === "profile")
-      content = a ? [`@${s(a.handle)}`, s(a.name), s(a.tagline) && `“${s(a.tagline)}”`].filter(Boolean).join(" · ") : "(left Friends)";
-    const reasons = countReasons(s(r.reasons));
-    out.push({
+        content,
+        author: hasFeedback
+          ? { accountId: authorId, handle: "", name: fallbackNames.get(authorId) ?? "", suspended: feedbackBanned }
+          : null,
+        hidden,
+      };
+    }
+    const a = authorId ? profiles.get(authorId) : undefined;
+    const finalContent =
+      kind === "profile"
+        ? a
+          ? [`@${s(a.handle)}`, s(a.name), s(a.tagline) && `“${s(a.tagline)}”`].filter(Boolean).join(" · ")
+          : "(left Friends)"
+        : content;
+    return {
       kind,
       targetId: target,
       reports: n(r.n),
       reasons,
-      notes: s(r.notes).split(" | ").filter(Boolean).slice(0, 10),
+      notes,
       firstAt: n(r.first_at),
       lastAt: n(r.last_at),
-      content,
+      content: finalContent,
       author: a
         ? { accountId: authorId, handle: s(a.handle), name: s(a.name), suspended: !!n(a.suspended) }
         : (kind === "review" || kind === "routine") && authorId
-          ? { accountId: authorId, handle: "", name: await nameOf(authorId), suspended: false }
+          ? { accountId: authorId, handle: "", name: fallbackNames.get(authorId) ?? "", suspended: false }
           : null,
       hidden,
-    });
-  }
-  return out;
+    };
+  });
 }
 
 export type ReportAction = "remove" | "dismiss" | "suspend" | "unsuspend";

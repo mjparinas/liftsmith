@@ -19,6 +19,7 @@ final class WatchLink: NSObject, WCSessionDelegate {
     /// A workout the watch ran with the phone away reached the phone (WatchWorkouts): the web app saves it.
     var onWorkout: (() -> Void)?
 
+    private let lock = NSLock()
     private var launchedFor: String?
     /// The application context holds the live workout ("json") and today's call ("today") together, because each
     /// update replaces the whole context: sending one alone would wipe the other.
@@ -43,11 +44,23 @@ final class WatchLink: NSObject, WCSessionDelegate {
         var st = state
         st["at"] = Date().timeIntervalSince1970 * 1000
         guard let data = try? JSONSerialization.data(withJSONObject: st), let json = String(data: data, encoding: .utf8) else { return }
+        let part: [String: Any]
+        let snapshot: [String: Any]
+        var shouldLaunch = false
+        lock.lock()
+        if context.isEmpty { context = s.applicationContext }
         // A summary left from the last workout goes with the first state of the next one.
-        send(context["done"] as? String ?? "" == "" ? ["json": json] : ["json": json, "done": ""], on: s)
-        // A workout started on the phone: open the watch app, so heart rate and the rest tap start with it.
+        part = (context["done"] as? String ?? "") == "" ? ["json": json] : ["json": json, "done": ""]
+        context.merge(part) { _, new in new }
+        snapshot = context
         if let id = state["sessionId"] as? String, !id.isEmpty, id != launchedFor {
             launchedFor = id
+            shouldLaunch = true
+        }
+        lock.unlock()
+        deliver(part, snapshot: snapshot, on: s)
+        // A workout started on the phone: open the watch app, so heart rate and the rest tap start with it.
+        if shouldLaunch {
             let config = HKWorkoutConfiguration()
             config.activityType = .traditionalStrengthTraining
             config.locationType = .indoor
@@ -59,7 +72,9 @@ final class WatchLink: NSObject, WCSessionDelegate {
     /// done" with its summary, WatchMessages.moment) for a moment when there is one. The summary carries when it was
     /// sent, so a watch that wakes much later doesn't celebrate a workout long over.
     func stop(done: [String: Any]? = nil) {
+        lock.lock()
         launchedFor = nil
+        lock.unlock()
         guard let s = session else { return }
         var part: [String: Any] = ["json": ""]
         if var d = done {
@@ -74,8 +89,18 @@ final class WatchLink: NSObject, WCSessionDelegate {
     func today(_ snapshot: String) {
         guard let s = session else { return }
         let json = WatchMessages.today(snapshot) ?? ""
-        guard context["today"] as? String != json else { return }
-        send(["today": json], on: s)
+        let part: [String: Any] = ["today": json]
+        let merged: [String: Any]
+        lock.lock()
+        if context.isEmpty { context = s.applicationContext }
+        guard context["today"] as? String != json else {
+            lock.unlock()
+            return
+        }
+        context.merge(part) { _, new in new }
+        merged = context
+        lock.unlock()
+        deliver(part, snapshot: merged, on: s)
         // A complication on the watch face gets its own budgeted transfer, which wakes the watch app to redraw it.
         if s.isComplicationEnabled, s.remainingComplicationUserInfoTransfers > 0 {
             s.transferCurrentComplicationUserInfo(["today": json])
@@ -87,15 +112,33 @@ final class WatchLink: NSObject, WCSessionDelegate {
     func carry(_ json: String) {
         guard let s = session else { return }
         let c = WatchMessages.carry(json) ?? ""
-        guard context["carry"] as? String != c else { return }
-        send(["carry": c], on: s)
+        let part: [String: Any] = ["carry": c]
+        let merged: [String: Any]
+        lock.lock()
+        if context.isEmpty { context = s.applicationContext }
+        guard context["carry"] as? String != c else {
+            lock.unlock()
+            return
+        }
+        context.merge(part) { _, new in new }
+        merged = context
+        lock.unlock()
+        deliver(part, snapshot: merged, on: s)
     }
 
     private func send(_ part: [String: Any], on s: WCSession) {
         // After a relaunch, start from what the watch already has, so today's call never wipes a running workout.
+        let snapshot: [String: Any]
+        lock.lock()
         if context.isEmpty { context = s.applicationContext }
         context.merge(part) { _, new in new }
-        try? s.updateApplicationContext(context)
+        snapshot = context
+        lock.unlock()
+        deliver(part, snapshot: snapshot, on: s)
+    }
+
+    private func deliver(_ part: [String: Any], snapshot: [String: Any], on s: WCSession) {
+        try? s.updateApplicationContext(snapshot)
         if s.isReachable { s.sendMessage(part, replyHandler: nil, errorHandler: nil) }
     }
 
@@ -221,10 +264,10 @@ enum WatchMessages {
         return a
     }
 
-    /// Log set and +30 s, plus adjust and rate from the watches (docs/decisions/watch-apps.md "Adjust and rate a set")
-    /// and timer, their Start timer on a timed set (set-timer.md "Started from the watch").
+    /// Log set, +30 s and Machine taken, plus adjust and rate from the watches (docs/decisions/watch-apps.md "Adjust
+    /// and rate a set") and timer, their Start timer on a timed set (set-timer.md "Started from the watch").
     static func tapAction(_ value: Any?) -> String? {
-        guard let a = value as? String, a == "log" || a == "add30" || a == "adjust" || a == "rate" || a == "timer" else { return nil }
+        guard let a = value as? String, a == "log" || a == "add30" || a == "adjust" || a == "rate" || a == "timer" || a == "taken" else { return nil }
         return a
     }
 

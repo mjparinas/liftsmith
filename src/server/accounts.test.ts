@@ -391,6 +391,19 @@ describe("sync", () => {
     expect(r.records.find((x) => x.key === "gym:g1")?.value).toBeNull();
   });
 
+  it("never lets an older concurrent sync overwrite a newer record", async () => {
+    await Promise.all([
+      sync("acc", "phone", req({ records: [{ key: "profile", value: { name: "Newer", onboarded: true }, updatedAt: 200 }] })),
+      sync("acc", "web", req({ records: [{ key: "profile", value: { name: "Older", onboarded: true }, updatedAt: 100 }] })),
+    ]);
+    const r = await sync("acc", "tablet", req());
+    expect(r.records.find((x) => x.key === "profile")).toEqual({
+      key: "profile",
+      value: { name: "Newer", onboarded: true },
+      updatedAt: 200,
+    });
+  });
+
   it("pages through a long history", async () => {
     const many = Array.from({ length: 700 }, (_, i) => ev(`e${i}`, i));
     await sync("acc", "phone", req({ events: many as never }));

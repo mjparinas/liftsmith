@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 import { bodyFor, LiftDemo } from "@/components/demo/LiftDemo";
 import { SCREEN_TITLE } from "@/components/titles";
@@ -208,14 +208,27 @@ export function Workout() {
     };
   }, [sessionId]);
 
-  const item = active?.plan.items[active.index];
+  const planItems = active?.plan.items;
+  const activeIndex = active?.index;
+  const item = active ? active.plan.items[active.index] : undefined;
+  const exId = item?.exerciseId;
   const ex = item ? exercise(item.exerciseId) : null;
   // The exercise the screen opened on: its header stays still, and every later one (after Log set or a swap) rises in.
   const [openedOn] = useState(ex?.id);
-  const doneSets =
-    active && item
-      ? events.filter((e) => e.type === "set" && e.sessionId === active.sessionId && e.exerciseId === item.exerciseId && !e.tag).length
-      : 0;
+  const doneSets = useMemo(() => {
+    if (!sessionId || !exId) return 0;
+    let n = 0;
+    for (const e of events) if (e.type === "set" && e.sessionId === sessionId && e.exerciseId === exId && !e.tag) n++;
+    return n;
+  }, [events, sessionId, exId]);
+  const setsLogged = useMemo(() => {
+    if (!sessionId) return 0;
+    let n = 0;
+    for (const e of events) if (e.type === "set" && e.sessionId === sessionId && !e.tag) n++;
+    return n;
+  }, [events, sessionId]);
+  const planSkip = useMemo(() => (planItems ? planItems.map((i) => i.exerciseId) : []), [planItems]);
+  const hurt = useMemo(() => (swapOpen ? activeInjuries(events) : []), [swapOpen, events]);
   const resting = !!active?.restUntil && active.restUntil > now;
   const left = active?.restUntil ? (active.restUntil - now) / 1000 : 0;
   const finished = !!active && active.index >= active.plan.items.length;
@@ -227,9 +240,22 @@ export function Workout() {
   }, [partKind]);
   // The latest note on this exercise (from any workout), and the set just logged, for the optional
   // reps-left rating during rest.
-  const noteEv = ex ? [...events].reverse().find((e) => e.type === "note" && e.exerciseId === ex.id) : undefined;
-  const note = noteEv?.type === "note" ? noteEv.text : "";
-  const lastEv = active ? [...events].reverse().find((e) => e.type === "set" && e.sessionId === active.sessionId) : undefined;
+  const note = useMemo(() => {
+    if (!exId) return "";
+    for (let i = events.length - 1; i >= 0; i--) {
+      const e = events[i]!;
+      if (e.type === "note" && e.exerciseId === exId) return e.text;
+    }
+    return "";
+  }, [events, exId]);
+  const lastEv = useMemo(() => {
+    if (!sessionId) return undefined;
+    for (let i = events.length - 1; i >= 0; i--) {
+      const e = events[i]!;
+      if (e.type === "set" && e.sessionId === sessionId) return e;
+    }
+    return undefined;
+  }, [events, sessionId]);
   // Effort / Extra set show for the set just logged while its rest is running. Key off restStart (set at Log
   // set), not lastAt — adjust() bumps lastAt and used to hide these mid-rest after ~5 s.
   const lastSet =
@@ -240,22 +266,25 @@ export function Workout() {
     (active.restUntil !== null || active.restReady !== undefined)
       ? lastEv
       : undefined;
-  const rated = !!lastSet && events.some((e) => e.type === "effort" && e.setId === lastSet.id);
+  const lastSetId = lastSet?.id;
+  const rated = useMemo(() => !!lastSetId && events.some((e) => e.type === "effort" && e.setId === lastSetId), [events, lastSetId]);
   const warming = !!active && warmingUp(active);
   const warmTotal = item?.warmup?.length ?? 0;
   const warmDone = Math.min(active?.warm ?? 0, warmTotal);
   const ssLabel = active && item ? supersetLabel(active.plan.items, active.index) : null;
   // In a superset, which exercise comes after this set (the next one of the round, or back to the first).
-  const ssNext = (() => {
-    if (!ssLabel || !active || !item) return null;
-    const items = active.plan.items;
-    const done = (i: number) =>
-      events.filter((e) => e.type === "set" && e.sessionId === active.sessionId && e.exerciseId === items[i].exerciseId && !e.tag).length +
-      (i === active.index ? 1 : 0);
-    const step = afterSet(items, active.index, done);
-    const [s0, e0] = groupRange(items, active.index);
-    return step.index !== active.index && step.index >= s0 && step.index <= e0 ? exercise(items[step.index].exerciseId).name : null;
-  })();
+  const ssNext = useMemo(() => {
+    if (!ssLabel || !sessionId || !planItems || activeIndex === undefined) return null;
+    const done = (i: number) => {
+      const targetId = planItems[i].exerciseId;
+      let n = i === activeIndex ? 1 : 0;
+      for (const e of events) if (e.type === "set" && e.sessionId === sessionId && e.exerciseId === targetId && !e.tag) n++;
+      return n;
+    };
+    const step = afterSet(planItems, activeIndex, done);
+    const [s0, e0] = groupRange(planItems, activeIndex);
+    return step.index !== activeIndex && step.index >= s0 && step.index <= e0 ? exercise(planItems[step.index].exerciseId).name : null;
+  }, [ssLabel, sessionId, planItems, activeIndex, events]);
   const setLabel = active?.tag
     ? t(active.tag === "drop" ? "wk.dropSet" : "wk.restPause")
     : warming
@@ -539,7 +568,6 @@ export function Workout() {
 
   // Today's max from warm-ups: the speeds noted above are recorded when the warm-up is logged, whichever way
   // (here, the dock or the notification).
-  const exId = item?.exerciseId;
   useEffect(() => {
     if (!sessionId || !exId) return;
     const w = warmSpeed.current;
@@ -565,7 +593,6 @@ export function Workout() {
 
   const elapsed = Math.floor((now - active.startedAt) / 1000);
   const totalSets = active.plan.items.reduce((n, i) => n + i.sets, 0);
-  const setsLogged = events.filter((e) => e.type === "set" && e.sessionId === active.sessionId && !e.tag).length;
   // The final working set of the whole workout gets its own label and a bigger burst.
   const lastOfAll = !warming && !finished && setsLogged + 1 >= totalSets;
   // Undo sits above the big button, so the page leaves room for it while it's there.
@@ -982,7 +1009,7 @@ export function Workout() {
               ? left <= 10
                 ? t("workout.sr.tenLeft")
                 : t("workout.sr.rest", { time: clock(active.restTotal) })
-              : events.some((e) => e.type === "set" && e.sessionId === active.sessionId)
+              : lastEv
                 ? t("workout.sr.over", { load: loadText(ex, active.weight, profile.unit), reps: repsText(ex, active.reps) })
                 : ""}
           </p>
@@ -1170,8 +1197,8 @@ export function Workout() {
           <SwapList
             fromId={ex.id}
             gymEquipment={gym}
-            skip={active.plan.items.map((i) => i.exerciseId)}
-            hurt={activeInjuries(events)}
+            skip={planSkip}
+            hurt={hurt}
             onPick={(id, avoid) => {
               s.swap(id, avoid);
               setSwapOpen(false);
@@ -1298,8 +1325,14 @@ function SwapList({
   const [avoid, setAvoid] = useState(false);
   const [browsing, setBrowsing] = useState(false);
   const profile = useApp((s) => s.profile);
-  const now = useNow(60_000);
-  const list = alternatives(fromId, gymEquipment, skip, hurt, bodyMode(profile, now)).slice(0, 12);
+  const now = useNow(3600_000);
+  const hour = Math.floor(now / 3600_000);
+  const list = useMemo(
+    () => alternatives(fromId, gymEquipment, skip, hurt, bodyMode(profile, now)).slice(0, 12),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [fromId, gymEquipment, skip, hurt, profile, hour],
+  );
+  const browserSkip = useMemo(() => [fromId, ...skip], [fromId, skip]);
   return (
     <div>
       <InlineSwitch className="mb-3 rounded-xl bg-raised px-3 py-1.5 text-sm" label={t("wk.notHere")} on={avoid} onChange={setAvoid} />
@@ -1339,7 +1372,7 @@ function SwapList({
           <ExerciseBrowser
             id="swap"
             gym={gymEquipment}
-            skip={[fromId, ...skip]}
+            skip={browserSkip}
             startGroup={exercise(fromId).cardio ? "cardio" : (exercise(fromId).primary[0] ?? null)}
             onPick={(id) => onPick(id, avoid)}
             action={<Icon name="swap" size={16} />}

@@ -270,11 +270,17 @@ export function sessionsOf(events: readonly AppEvent[], exerciseId: string): Set
  * easier on average counts as "too easy", one or more harder (closer to failure) as "too hard".
  */
 export function effortSignal(events: readonly AppEvent[], sets: readonly SetEvent[]): number {
-  const ids = new Map(sets.map((s) => [s.id, s.rir]));
-  const diffs: number[] = [];
-  for (const e of eventLog(events).efforts) if (ids.has(e.setId)) diffs.push(e.rir - ids.get(e.setId)!);
-  if (!diffs.length) return 0;
-  const mean = diffs.reduce((a, b) => a + b, 0) / diffs.length;
+  const rir = eventLog(events).effortRir;
+  let sum = 0;
+  let n = 0;
+  for (const s of sets) {
+    const r = rir.get(s.id);
+    if (r === undefined) continue;
+    sum += r - s.rir;
+    n++;
+  }
+  if (!n) return 0;
+  const mean = sum / n;
   return mean >= 2 ? 1 : mean <= -1 ? -1 : 0;
 }
 

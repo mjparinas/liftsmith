@@ -1301,8 +1301,13 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
         cHolo.set(figureColour());
       }
       if (f.changed) {
-        rebuildBars(f);
-        rebuildBells(f);
+        // Plates and dumbbell heads (with their stamped label canvases) only for a lift that shows them: the recovery
+        // map and the health twin stand with no load, and building every bar's labelled plates there held the Body
+        // tab's first paint for up to 2 s on phones (speed.md "The Body tab's figure"). The keys stay put, so the
+        // first loaded lift still builds them.
+        const load = f.motion.load;
+        if (load === "barbell" || load === "ezbar" || load === "trapbar") rebuildBars(f);
+        if (load === "dumbbell") rebuildBells(f);
         buildProps(withPoleLoad(f.motion.props?.(f.body) ?? [], f));
         const a = pathGeo.attributes.position.array as Float32Array;
         f.path.forEach((p, i) => {

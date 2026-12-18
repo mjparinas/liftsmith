@@ -162,7 +162,7 @@ export function healthExternal(events: readonly AppEvent[], now: number, profile
   if (brNow && brBase) out.breathingDelta = brNow.value - brBase.mean;
   if (profile) {
     const days = foodDays(events, now, 7);
-    const sessions = events.flatMap((e) => (e.type === "sessionStart" ? [{ start: e.at }] : []));
+    const sessions = eventLog(events).starts.map((e) => ({ start: e.at }));
     if (days.length && underFuelled(days, currentTdee(events as AppEvent[], sessions, profile, now).result?.tdee, now))
       out.underFuelled = true;
   }
@@ -181,13 +181,30 @@ function didFor(key: keyof ExternalSignals, ext: ExternalSignals, pro: boolean):
 
 /** Beats per minute nearest to `t` seconds into a stream, within 5 s. */
 function bpmAt(s: HrSeriesEvent, t: number): number | undefined {
-  let best: number | undefined,
-    gap = 6;
-  for (let i = 0; i < s.t.length; i++) {
-    const g = Math.abs(s.t[i] - t);
+  const ts = s.t;
+  const n = ts.length;
+  if (!n) return undefined;
+  let lo = 0;
+  let hi = n;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (ts[mid]! < t) lo = mid + 1;
+    else hi = mid;
+  }
+  let best: number | undefined;
+  let gap = 6;
+  if (lo > 0) {
+    const g = Math.abs(ts[lo - 1]! - t);
     if (g < gap) {
       gap = g;
-      best = s.bpm[i];
+      best = s.bpm[lo - 1];
+    }
+  }
+  if (lo < n) {
+    const g = Math.abs(ts[lo]! - t);
+    if (g < gap) {
+      gap = g;
+      best = s.bpm[lo];
     }
   }
   return best;

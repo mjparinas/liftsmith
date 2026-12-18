@@ -109,7 +109,11 @@ export async function refreshStandards(now = Date.now()): Promise<number> {
     }
   }
   const groups = new Map<string, number[]>();
-  const add = (key: string, v: number) => groups.set(key, [...(groups.get(key) ?? []), v]);
+  const add = (key: string, v: number) => {
+    let list = groups.get(key);
+    if (!list) groups.set(key, (list = []));
+    list.push(v);
+  };
   for (const r of best) {
     const l = who.get(r.a);
     if (!l || !isStandardLift(r.ex) || !Number.isFinite(r.e1)) continue;

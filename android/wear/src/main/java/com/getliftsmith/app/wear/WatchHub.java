@@ -71,6 +71,11 @@ final class WatchHub {
     /** A workout running on the watch with the phone away (WatchRun), or null. It wins over the phone's on screen. */
     private static WatchRun run;
     private static boolean runLoaded;
+    /** Cached WorkoutState for `run`, invalidated when `run.rev` or resting state changes. */
+    private static WatchRun cachedRun;
+    private static int cachedRunRev = -1;
+    private static boolean cachedRunResting;
+    private static WorkoutState cachedRunState;
 
     /** How far this watch's clock is from the phone's, learnt from each state the phone sends. */
     private static final WatchClock clock = new WatchClock();
@@ -114,7 +119,14 @@ final class WatchHub {
                 // The rest after it buzzes on time, and the screen moves on.
                 localChanged(appContext);
             }
-            return WorkoutState.parse(r.state(now));
+            boolean resting = r.restUntil > now;
+            if (cachedRun != r || cachedRunRev != r.rev || cachedRunResting != resting || cachedRunState == null) {
+                cachedRun = r;
+                cachedRunRev = r.rev;
+                cachedRunResting = resting;
+                cachedRunState = WorkoutState.parse(r.state(now));
+            }
+            return cachedRunState;
         }
         WorkoutState s = state;
         return s == null || s.stale(now) ? null : s.withStarted(startedKey, startedAt);
@@ -133,7 +145,7 @@ final class WatchHub {
 
     /** Today's carried plan, if there's one for today the watch can run on its own. */
     static org.json.JSONObject carried(Context context) {
-        return WatchRun.plan(CarryStore.rawCarry(context), CarryStore.today(System.currentTimeMillis()));
+        return CarryStore.carried(context, CarryStore.today(System.currentTimeMillis()));
     }
 
     /** How many finished runs haven't reached the phone yet. */
@@ -182,6 +194,9 @@ final class WatchHub {
             WorkoutCelebrate.showLocalDone(app, r.id, r.setCount(), r.start, end);
         }
         run = null;
+        cachedRun = null;
+        cachedRunState = null;
+        cachedRunRev = -1;
         CarryStore.saveRun(app, null);
         localChanged(app);
     }

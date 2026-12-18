@@ -70,8 +70,10 @@ function timesFor(ex: Exercise, events: readonly AppEvent[], now: number): numbe
   // A lift that isn't in the catalogue yet still counts its own sets (the old scan included them by id).
   if (!merged.length) {
     for (const e of setsOfExercise(events, ex.id)) if (e.at <= now) merged.push(e.at);
+    if (merged.length > 1) merged.sort((a, b) => b - a);
+  } else if (ex.primary.length !== 1) {
+    merged.sort((a, b) => b - a);
   }
-  if (ex.primary.length !== 1) merged.sort((a, b) => b - a);
   return merged;
 }
 

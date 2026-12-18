@@ -390,6 +390,7 @@ function Recorder({ onCancel, onDone }: { onCancel: () => void; onDone: (file: B
   const video = useRef<HTMLVideoElement>(null);
   const stream = useRef<MediaStream | null>(null);
   const rec = useRef<MediaRecorder | null>(null);
+  const cancelled = useRef(false);
   const [facing, setFacing] = useState<"user" | "environment">("environment");
   const [failed, setFailed] = useState(false);
   const [count, setCount] = useState<number | null>(null);
@@ -419,12 +420,22 @@ function Recorder({ onCancel, onDone }: { onCancel: () => void; onDone: (file: B
     };
   }, [facing]);
 
-  useEffect(
-    () => () => {
-      if (rec.current?.state === "recording") rec.current.stop();
-    },
-    [],
-  );
+  useEffect(() => {
+    cancelled.current = false;
+    return () => {
+      cancelled.current = true;
+      if (rec.current) {
+        rec.current.onstop = null;
+        if (rec.current.state === "recording") {
+          try {
+            rec.current.stop();
+          } catch {
+            // Ignore stop errors during unmount.
+          }
+        }
+      }
+    };
+  }, []);
 
   const begin = () => {
     const s = stream.current;
@@ -440,6 +451,7 @@ function Recorder({ onCancel, onDone }: { onCancel: () => void; onDone: (file: B
     const t0 = Date.now();
     r.ondataavailable = (e) => e.data.size && chunks.push(e.data);
     r.onstop = () => {
+      if (cancelled.current) return;
       const kind = r.mimeType || type || "video/webm";
       onDone(new Blob(chunks, { type: kind }), kind, (Date.now() - t0) / 1000);
     };

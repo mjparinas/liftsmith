@@ -1,6 +1,6 @@
 import { blockWeek } from "./block";
 import { cycleSignal, cycleState } from "./cycle";
-import { eventLog } from "./eventIndex";
+import { eventLog, setsOfExercise } from "./eventIndex";
 import { t } from "./i18n";
 import { hardOutside, outsideName } from "./outside";
 import { gradedSet } from "./progression";
@@ -77,12 +77,19 @@ function recentSessions(events: readonly AppEvent[]): { id: string; at: number; 
 
 /** Seconds per rep for one exercise in each past session, newest first. */
 function paceHistory(events: readonly AppEvent[], exerciseId: string): number[] {
-  const out: number[] = [];
-  for (const s of recentSessions(events)) {
-    const paces = s.sets.filter((x) => x.exerciseId === exerciseId && x.durationSec && x.reps > 0).map((x) => x.durationSec! / x.reps);
-    if (paces.length) out.push(median(paces));
+  const by = new Map<string, { at: number; paces: number[] }>();
+  for (const x of setsOfExercise(events, exerciseId)) {
+    if (!x.durationSec || x.reps <= 0) continue;
+    let entry = by.get(x.sessionId);
+    if (!entry) {
+      entry = { at: x.at, paces: [] };
+      by.set(x.sessionId, entry);
+    } else if (x.at > entry.at) {
+      entry.at = x.at;
+    }
+    entry.paces.push(x.durationSec / x.reps);
   }
-  return out;
+  return [...by.values()].sort((a, b) => b.at - a.at).map((s) => median(s.paces));
 }
 
 /** Today's check-in: the newest "feel" event from the lifter's local today, if they answered. */
@@ -200,7 +207,7 @@ export function readiness(events: readonly AppEvent[], profile: Profile, now: nu
   if (feel?.unwell) call = "recover";
 
   // Challenges: now and then on a push day, never two in a week, never in a deload.
-  const lastChallenge = events.reduce((t, e) => (e.type === "sessionStart" && e.challenge ? Math.max(t, e.at) : t), 0);
+  const lastChallenge = eventLog(events).starts.reduce((t, e) => (e.challenge ? Math.max(t, e.at) : t), 0);
   const roll = rng(hash(dayKey(now) + "challenge"))();
   const challenge = call === "push" && !week.deload && now - lastChallenge > CHALLENGE_GAP && roll < CHALLENGE_ODDS;
 

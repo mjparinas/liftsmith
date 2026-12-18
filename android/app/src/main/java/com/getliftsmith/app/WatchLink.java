@@ -30,6 +30,8 @@ final class WatchLink {
 
     private static long lastUpdate;
     private static String launchedFor = null;
+    /** Last non-HR watch JSON published, so HR-only ticks skip DataClient.putDataItem. */
+    private static String lastNonHrJson = null;
 
     private WatchLink() {}
 
@@ -37,11 +39,21 @@ final class WatchLink {
     static synchronized void update(Context context, JSONObject state) {
         try {
             long at = nextUpdate();
-            state.put("at", at);
-            // The steps after a Machine taken tap are for the phone's own service (WorkoutService), not the watch.
-            JSONObject forWatch = new JSONObject(state.toString());
-            forWatch.remove("takenStep");
-            publish(context, forWatch.toString(), at, null);
+            // Strip phone-only fields (steps ahead, notification segments, voice coach cue) without double-serializing.
+            JSONObject forWatch = new JSONObject();
+            java.util.Iterator<String> keys = state.keys();
+            while (keys.hasNext()) {
+                String k = keys.next();
+                if ("takenStep".equals(k) || "ahead".equals(k) || "segs".equals(k) || "speak".equals(k)) continue;
+                forWatch.put(k, state.get(k));
+            }
+            Object hr = forWatch.remove("hr");
+            String nonHr = forWatch.toString();
+            boolean hrOnly = nonHr.equals(lastNonHrJson);
+            lastNonHrJson = nonHr;
+            if (hr != null) forWatch.put("hr", hr);
+            forWatch.put("at", at);
+            publish(context, forWatch.toString(), at, null, !hrOnly);
         } catch (Exception ignored) {
             // No Play services (some Android builds): the phone app works the same without a watch.
         }
@@ -57,13 +69,15 @@ final class WatchLink {
         return lastUpdate;
     }
 
-    private static void publish(Context context, String json, long at, String done) {
+    private static void publish(Context context, String json, long at, String done, boolean persist) {
         PutDataMapRequest req = PutDataMapRequest.create(PATH_WORKOUT);
         req.getDataMap().putString("json", json);
         req.getDataMap().putLong("at", at);
         // "Workout done" rides beside the empty state, so a watch app from before it just goes back to idle.
         if (done != null) req.getDataMap().putString("done", done);
-        Wearable.getDataClient(context).putDataItem(req.asPutDataRequest().setUrgent());
+        if (persist) {
+            Wearable.getDataClient(context).putDataItem(req.asPutDataRequest().setUrgent());
+        }
         byte[] bytes = req.getDataMap().toByteArray();
         Wearable.getCapabilityClient(context).getCapability(CAPABILITY, CapabilityClient.FILTER_REACHABLE)
             .addOnSuccessListener(info -> {
@@ -79,8 +93,9 @@ final class WatchLink {
      */
     static synchronized void stop(Context context, JSONObject done) {
         launchedFor = null;
+        lastNonHrJson = null;
         try {
-            publish(context, "", nextUpdate(), done == null ? null : done.toString());
+            publish(context, "", nextUpdate(), done == null ? null : done.toString(), true);
         } catch (Exception ignored) {
             // No Play services.
         }

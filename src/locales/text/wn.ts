@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.bodyFigureFast.title": "Body opens at once",
+  "wn.c.bodyFigureFast.body":
+    "The Body tab no longer waits for the 3D figure: it was building stamped barbell plates nobody sees, which took up to two seconds on some phones.",
   "wn.c.todayBodyFast.title": "Today and Body open faster",
   "wn.c.todayBodyFast.body": "With a long training history, Today and Body no longer re-read every past set once for each lift.",
   "wn.c.microPlates.title": "1.25 lb change plates",
@@ -626,6 +629,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.bodyFigureFast.title": "Cuerpo se abre al instante",
+  "wn.c.bodyFigureFast.body":
+    "La pestaña Cuerpo ya no espera a la figura 3D: construía discos de barra con su peso grabado que nadie veía, y en algunos teléfonos tardaba hasta dos segundos.",
   "wn.c.todayBodyFast.title": "Hoy y Cuerpo se abren antes",
   "wn.c.todayBodyFast.body": "Con un historial largo, Hoy y Cuerpo ya no vuelven a leer cada serie pasada una vez por ejercicio.",
   "wn.c.microPlates.title": "Discos de cambio de 1,25 lb",
@@ -1269,6 +1275,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.bodyFigureFast.title": "Corps s’ouvre tout de suite",
+  "wn.c.bodyFigureFast.body":
+    "L’onglet Corps n’attend plus la figure 3D : elle construisait des disques de barre gravés que personne ne voyait, ce qui prenait jusqu’à deux secondes sur certains téléphones.",
   "wn.c.todayBodyFast.title": "Aujourd’hui et Corps s’ouvrent plus vite",
   "wn.c.todayBodyFast.body": "Avec un long historique, Aujourd’hui et Corps ne relisent plus chaque série passée une fois par exercice.",
   "wn.c.microPlates.title": "Disques de changement de 1,25 lb",
@@ -1916,6 +1925,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.bodyFigureFast.title": "Körper öffnet sich sofort",
+  "wn.c.bodyFigureFast.body":
+    "Der Tab Körper wartet nicht mehr auf die 3D-Figur: Sie baute beschriftete Hantelscheiben, die niemand sah, und das dauerte auf manchen Handys bis zu zwei Sekunden.",
   "wn.c.todayBodyFast.title": "Heute und Körper öffnen sich schneller",
   "wn.c.todayBodyFast.body":
     "Bei einer langen Trainingshistorie lesen Heute und Körper nicht mehr jeden vergangenen Satz einmal pro Übung neu.",
@@ -2558,6 +2570,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.bodyFigureFast.title": "Corpo si apre subito",
+  "wn.c.bodyFigureFast.body":
+    "La scheda Corpo non aspetta più la figura 3D: costruiva dischi del bilanciere con il peso stampato che nessuno vedeva, e su alcuni telefoni servivano fino a due secondi.",
   "wn.c.todayBodyFast.title": "Oggi e Corpo si aprono più in fretta",
   "wn.c.todayBodyFast.body": "Con una lunga storia, Oggi e Corpo non rileggono più ogni serie passata una volta per esercizio.",
   "wn.c.microPlates.title": "Dischi di cambio da 1,25 lb",
@@ -3199,6 +3214,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.bodyFigureFast.title": "「体」がすぐに開くように",
+  "wn.c.bodyFigureFast.body":
+    "「体」タブが3Dフィギュアを待たなくなりました。表示されないバーベルプレートの刻印まで作っていたため、一部のスマートフォンでは最大2秒かかっていました。",
   "wn.c.todayBodyFast.title": "今日と体がすぐ開きます",
   "wn.c.todayBodyFast.body": "記録が長くても、今日と体は過去のセットを種目ごとに読み直さなくなりました。",
   "wn.c.microPlates.title": "1.25 lb のチェンジプレート",
@@ -3804,6 +3822,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.bodyFigureFast.title": "Corpo abre na hora",
+  "wn.c.bodyFigureFast.body":
+    "A aba Corpo não espera mais pela figura 3D: ela montava anilhas de barra com o peso gravado que ninguém via, o que levava até dois segundos em alguns celulares.",
   "wn.c.todayBodyFast.title": "Hoje e Corpo abrem mais rápido",
   "wn.c.todayBodyFast.body": "Com um histórico longo, Hoje e Corpo deixam de ler cada série passada uma vez por exercício.",
   "wn.c.microPlates.title": "Anilhas de mudança de 1,25 lb",
@@ -4435,6 +4456,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.bodyFigureFast.title": "몸 탭이 바로 열려요",
+  "wn.c.bodyFigureFast.body":
+    "몸 탭이 더 이상 3D 인체 모형을 기다리지 않아요. 보이지도 않는 바벨 원판의 무게 표시까지 만들고 있어서 일부 휴대폰에서는 최대 2초가 걸렸어요.",
   "wn.c.todayBodyFast.title": "오늘과 몸이 더 빨리 열립니다",
   "wn.c.todayBodyFast.body": "기록이 길어도 오늘과 몸은 지난 세트를 동작마다 다시 읽지 않습니다.",
   "wn.c.microPlates.title": "1.25 lb 체인지 플레이트",
@@ -5022,6 +5046,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.bodyFigureFast.title": "Ciało otwiera się od razu",
+  "wn.c.bodyFigureFast.body":
+    "Karta Ciało nie czeka już na postać 3D: budowała talerze do sztangi z nadrukowaną wagą, których nikt nie widział, a na niektórych telefonach trwało to do dwóch sekund.",
   "wn.c.todayBodyFast.title": "Dziś i Ciało otwierają się szybciej",
   "wn.c.todayBodyFast.body": "Przy długiej historii Dziś i Ciało nie czytają już każdej serii osobno dla każdego ćwiczenia.",
   "wn.c.microPlates.title": "Talerze zmianowe 1,25 lb",
@@ -5650,6 +5677,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.bodyFigureFast.title": "Vücut anında açılıyor",
+  "wn.c.bodyFigureFast.body":
+    "Vücut sekmesi artık 3D figürü beklemiyor: kimsenin görmediği, üzerinde ağırlık yazan halter plakalarını da oluşturuyordu ve bu bazı telefonlarda iki saniyeyi buluyordu.",
   "wn.c.todayBodyFast.title": "Bugün ve Vücut daha hızlı açılır",
   "wn.c.todayBodyFast.body": "Uzun bir geçmişte Bugün ve Vücut, her eski seti her hareket için yeniden okumaz.",
   "wn.c.microPlates.title": "1,25 lb değişim plakaları",

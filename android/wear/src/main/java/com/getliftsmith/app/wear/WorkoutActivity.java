@@ -36,26 +36,46 @@ public class WorkoutActivity extends ComponentActivity implements WatchHub.Liste
     private boolean startWanted = false;
     private final Handler tick = new Handler(Looper.getMainLooper());
     private static final long AMBIENT_TICK_MS = 10_000L;
+    private static final long PHONE_CHECK_MS = 15_000L;
+    private boolean resumed = false;
+    private final Runnable checkPhone = new Runnable() {
+        @Override
+        public void run() {
+            if (!resumed || WatchHub.phone() == PhoneLink.Status.READY) return;
+            WatchHub.findPhones(getApplicationContext(), () -> {});
+            tick.postDelayed(this, PHONE_CHECK_MS);
+        }
+    };
     private final Runnable everySecond = new Runnable() {
         @Override
         public void run() {
-            // Without a phone that has the app, look again every 15 s (a phone that just got Liftsmith, or came back).
-            if (WatchHub.phone() != PhoneLink.Status.READY && ++sinceCheck >= 15) {
-                sinceCheck = 0;
-                WatchHub.findPhones(getApplicationContext(), () -> {});
-            }
+            if (!resumed) return;
             WorkoutCelebrate.tick();
             render();
+            WorkoutState s = WatchHub.state();
+            if (s == null && WorkoutCelebrate.showing() == null) return;
             long delay;
             if (ambient) delay = AMBIENT_TICK_MS;
             else {
-                WorkoutState s = WatchHub.state();
                 long now = System.currentTimeMillis();
                 delay = WatchClock.nextTick(now, s == null ? 0L : s.anchor(now));
             }
             tick.postDelayed(this, delay);
         }
     };
+
+    /** Runs the 1 Hz ticker only while a workout or celebration overlay is active; checks for the phone every 15 s when missing. */
+    private void syncTicker() {
+        tick.removeCallbacks(everySecond);
+        tick.removeCallbacks(checkPhone);
+        if (!resumed) return;
+        if (WatchHub.state() != null || WorkoutCelebrate.showing() != null) {
+            tick.post(everySecond);
+        }
+        if (WatchHub.phone() != PhoneLink.Status.READY) {
+            tick.postDelayed(checkPhone, PHONE_CHECK_MS);
+        }
+    }
     private boolean ambient;
     private View celebrate;
     private TextView celebrateTitle, celebrateLine1, celebrateLine2;
@@ -90,7 +110,6 @@ public class WorkoutActivity extends ComponentActivity implements WatchHub.Liste
     /** What the last Start on phone or Install on phone tap said ("Check your phone"), until the state changes. */
     private int tapNote = 0;
     private PhoneLink.Status tapFor = null;
-    private int sinceCheck = 0;
     /** A phone with Liftsmith came or went (PhoneLink.CAPABILITY): look again. */
     private final CapabilityClient.OnCapabilityChangedListener capability = (info) -> WatchHub.findPhones(getApplicationContext(), () -> {});
 
@@ -182,8 +201,7 @@ public class WorkoutActivity extends ComponentActivity implements WatchHub.Liste
                 public void onExitAmbient() {
                     ambient = false;
                     applyAmbient();
-                    tick.removeCallbacks(everySecond);
-                    tick.post(everySecond);
+                    syncTicker();
                 }
 
                 @Override
@@ -375,6 +393,7 @@ public class WorkoutActivity extends ComponentActivity implements WatchHub.Liste
     @Override
     protected void onResume() {
         super.onResume();
+        resumed = true;
         WatchHub.listen(this);
         WatchHub.refresh(this);
         try {
@@ -382,13 +401,15 @@ public class WorkoutActivity extends ComponentActivity implements WatchHub.Liste
         } catch (Exception ignored) {
             // No Play services on this watch: the screen says the phone isn't connected.
         }
-        tick.post(everySecond);
+        render();
+        syncTicker();
         // The crown's turns reach the screen that has focus.
         scroll.requestFocus();
     }
 
     @Override
     protected void onPause() {
+        resumed = false;
         WatchHub.unlisten(this);
         try {
             Wearable.getCapabilityClient(this).removeListener(capability, PhoneLink.CAPABILITY);
@@ -396,6 +417,7 @@ public class WorkoutActivity extends ComponentActivity implements WatchHub.Liste
             // No Play services.
         }
         tick.removeCallbacks(everySecond);
+        tick.removeCallbacks(checkPhone);
         // A change still waiting goes now, so it isn't lost when the screen goes.
         if (tick.hasCallbacks(sendAdjust)) {
             tick.removeCallbacks(sendAdjust);
@@ -418,15 +440,16 @@ public class WorkoutActivity extends ComponentActivity implements WatchHub.Liste
                     Build.VERSION.SDK_INT >= 33 ? new String[] { hrPermission(), Manifest.permission.POST_NOTIFICATIONS } : new String[] { hrPermission() },
                     ASK_HR
                 );
-            } else if (hrAllowed(this)) WorkoutService.start(this);
+            } else if (hrAllowed(this) && !WorkoutService.isRunning()) WorkoutService.start(this);
         }
         render();
+        syncTicker();
     }
 
     @Override
     public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(code, permissions, results);
-        if (code == ASK_HR && hrAllowed(this) && WatchHub.state() != null) WorkoutService.start(this);
+        if (code == ASK_HR && hrAllowed(this) && WatchHub.state() != null && !WorkoutService.isRunning()) WorkoutService.start(this);
     }
 
     private void render() {

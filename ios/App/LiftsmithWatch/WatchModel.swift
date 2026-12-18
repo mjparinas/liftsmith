@@ -52,6 +52,18 @@ final class WatchModel: NSObject, ObservableObject {
     private let motion = MotionStream()
     /// How far this watch's clock is from the phone's, learnt from each state the phone sends.
     private var clock = WatchClock()
+    /// Cached decoded carried plan, invalidated when `carryJson` or the calendar day changes.
+    private var cachedCarryJson: String?
+    private var cachedCarryDay: String?
+    private var cachedCarry: Carry?
+    /// Cached WatchState for `run`, invalidated when `runRev` or resting state flips.
+    private var runRev = 0
+    private var cachedRunRev = -1
+    private var cachedRunResting = false
+    private var cachedRunState: WatchState?
+    /// Throttle persisting `run` to UserDefaults on heart-rate-only ticks.
+    private var lastRunSaved = Date.distantPast
+    private static let hrSaveEvery: TimeInterval = 20
 
     func start() {
         guard WCSession.isSupported() else { return }
@@ -66,13 +78,32 @@ final class WatchModel: NSObject, ObservableObject {
     /// The workout to show: the one running here with the phone away first, then the phone's, unless the phone forgot
     /// it long ago.
     var current: WatchState? {
-        if let r = run { return WatchState.parse(r.state(now: Self.ms())) }
+        if let r = run {
+            let now = Self.ms()
+            let resting = r.restUntil > now
+            if cachedRunRev == runRev, cachedRunResting == resting, let cached = cachedRunState {
+                return cached
+            }
+            let parsed = WatchState.parse(r.state(now: now))
+            cachedRunRev = runRev
+            cachedRunResting = resting
+            cachedRunState = parsed
+            return parsed
+        }
         guard let s = state, !s.stale(at: Date()) else { return nil }
         return s.withStarted(startedKey, startedAt)
     }
 
     /// Today's carried plan, when nothing runs and the watch could start it on its own.
-    var carried: Carry? { run == nil ? Carry.parse(carryJson, day: Carry.today()) : nil }
+    var carried: Carry? {
+        guard run == nil else { return nil }
+        let day = Carry.today()
+        if cachedCarryJson == carryJson, cachedCarryDay == day { return cachedCarry }
+        cachedCarryJson = carryJson
+        cachedCarryDay = day
+        cachedCarry = Carry.parse(carryJson, day: day)
+        return cachedCarry
+    }
 
     /// The celebration on screen now, if its moment hasn't passed.
     func overlay(at now: Date) -> WatchMoment? {
@@ -88,6 +119,7 @@ final class WatchModel: NSObject, ObservableObject {
     }
 
     private func saveRun() {
+        lastRunSaved = Date()
         if let r = run, let data = try? JSONEncoder().encode(r) {
             UserDefaults.standard.set(data, forKey: Self.runKey)
         } else {
@@ -98,6 +130,9 @@ final class WatchModel: NSObject, ObservableObject {
     fileprivate func applyCarry(_ json: String) {
         guard json != carryJson else { return }
         carryJson = json.isEmpty ? nil : json
+        cachedCarryJson = nil
+        cachedCarryDay = nil
+        cachedCarry = nil
         UserDefaults.standard.set(carryJson, forKey: Self.carryKey)
     }
 
@@ -113,6 +148,7 @@ final class WatchModel: NSObject, ObservableObject {
         guard run == nil, let c = carried else { return }
         WKInterfaceDevice.current().play(.start)
         run = WatchRun(carry: c, now: Self.ms())
+        runRev += 1
         saveRun()
         scheduleRestTap()
         beginWorkout()
@@ -130,6 +166,9 @@ final class WatchModel: NSObject, ObservableObject {
         flushPending()
         WKInterfaceDevice.current().play(.success)
         run = nil
+        runRev += 1
+        cachedRunState = nil
+        cachedRunRev = -1
         saveRun()
         scheduleRestTap()
         countWaiting()
@@ -160,6 +199,7 @@ final class WatchModel: NSObject, ObservableObject {
         default: return
         }
         run = r
+        runRev += 1
         saveRun()
         scheduleRestTap()
     }
@@ -243,6 +283,7 @@ final class WatchModel: NSObject, ObservableObject {
         guard var r = run, let end = r.timerEnd, Self.ms() >= end else { return }
         r.log(now: end, kg: nil, reps: nil)
         run = r
+        runRev += 1
         saveRun()
         scheduleRestTap()
     }
@@ -386,7 +427,7 @@ final class WatchModel: NSObject, ObservableObject {
         if run != nil {
             // With the phone away, the watch keeps the readings itself and hands back the average, high and low.
             run?.heartRate(reading)
-            saveRun()
+            if Date().timeIntervalSince(lastRunSaved) >= Self.hrSaveEvery { saveRun() }
             return
         }
         // Only while the phone is reachable: an old reading is no use to it later.

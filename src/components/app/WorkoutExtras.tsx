@@ -2,7 +2,7 @@
 
 // Extras on the workout screen, all between sets or as optional one-tap shortcuts, never an extra tap
 // during a set: smart plate memory, ghost mode, "same as last time", and the voice coach.
-import { useEffect, useMemo, useRef } from "react";
+import { memo, useEffect, useMemo, useRef } from "react";
 
 import { ghostFor, paceDelta, paceText, sameAsLast, type Ghost } from "@/lib/ghost";
 import { t } from "@/lib/i18n";
@@ -20,21 +20,33 @@ import { clock } from "./format";
 import { Icon } from "./icons";
 
 export function useGhost(events: readonly AppEvent[], exerciseId: string | undefined, sessionId: string | undefined): Ghost | null {
-  // Only earlier sessions matter, so the ghost is stable through the workout (warm-ups included for last-time).
-  const prior = events.filter((e) => (e.type === "set" || e.type === "warmup") && e.sessionId !== sessionId).length;
-  return useMemo(() => (exerciseId ? ghostFor(events, exerciseId, sessionId) : null), [exerciseId, sessionId, prior]); // eslint-disable-line react-hooks/exhaustive-deps
+  return useMemo(() => (exerciseId ? ghostFor(events, exerciseId, sessionId) : null), [events, exerciseId, sessionId]);
 }
 
 /** "Take off 2.5, then add 10 kg each side" under the plate graphic, once the bar has plates on it. */
-export function PlateChange({ ex, gym, kg, sessionId }: { ex: Exercise; gym: Gym; kg: number; sessionId: string }) {
-  const { events, profile } = useApp();
-  if (profile.delight?.plateMemory === false || ex.load !== "barbell") return null;
-  const prev = lastLoadedKg(events, sessionId, ex.id);
-  if (prev === null) return null;
-  const bar = barFor(ex, gym);
-  const from = loadBar(fromKg(prev, gym.unit), bar.weight, gym.plates, ex.oneEnd).perSide;
-  const to = loadBar(fromKg(kg, gym.unit), bar.weight, gym.plates, ex.oneEnd).perSide;
-  const c = plateChange(from, to);
+export const PlateChange = memo(function PlateChange({
+  ex,
+  gym,
+  kg,
+  sessionId,
+}: {
+  ex: Exercise;
+  gym: Gym;
+  kg: number;
+  sessionId: string;
+}) {
+  const events = useApp((s) => s.events);
+  const enabled = useApp((s) => s.profile.delight?.plateMemory !== false);
+  const c = useMemo(() => {
+    if (!enabled || ex.load !== "barbell") return null;
+    const prev = lastLoadedKg(events, sessionId, ex.id);
+    if (prev === null) return null;
+    const bar = barFor(ex, gym);
+    const from = loadBar(fromKg(prev, gym.unit), bar.weight, gym.plates, ex.oneEnd).perSide;
+    const to = loadBar(fromKg(kg, gym.unit), bar.weight, gym.plates, ex.oneEnd).perSide;
+    return plateChange(from, to);
+  }, [enabled, ex, gym, kg, sessionId, events]);
+  if (!c) return null;
   const same = !c.add.length && !c.remove.length;
   return (
     <div
@@ -65,7 +77,7 @@ export function PlateChange({ ex, gym, kg, sessionId }: { ex: Exercise; gym: Gym
       <p aria-live="polite">{changeText(c, gym.unit, fmtNum, ex.oneEnd)}</p>
     </div>
   );
-}
+});
 
 /** Last time's numbers for this set, with one tap to use them. Shown on the set card. */
 export function SameAsLastChip({
@@ -127,8 +139,8 @@ export function GhostLine({
   /** Rest between warm-ups races last session's warm-ups. */
   warming?: boolean;
 }) {
-  const { profile } = useApp();
-  if (profile.delight?.ghost === false || !ghost) return null;
+  const enabled = useApp((s) => s.profile.delight?.ghost !== false);
+  if (!enabled || !ghost) return null;
   const sets = warming ? ghost.warmups : ghost.sets;
   const next = sets[nextIndex];
   const delta = paceDelta(warming ? { ...ghost, sets: ghost.warmups } : ghost, logged);

@@ -20,23 +20,27 @@ export function useNow(ms = 60_000, wakeAt?: number, alignTo?: number): number {
   useEffect(() => {
     let interval: ReturnType<typeof setTimeout> | undefined;
     let wake: ReturnType<typeof setTimeout> | undefined;
+    const schedule = (t: number) => {
+      interval = setTimeout(tick, nextTickDelay(t, ms, alignTo));
+    };
     const tick = () => {
       const t = Date.now();
       setNow(t);
-      interval = setTimeout(tick, nextTickDelay(t, ms, alignTo));
+      schedule(t);
     };
-    const run = (visible: boolean) => {
+    const run = (visible: boolean, immediate: boolean) => {
       clearTimeout(interval);
       clearTimeout(wake);
       interval = wake = undefined;
       if (visible) {
-        tick();
+        if (immediate) tick();
+        else schedule(Date.now());
       } else if (wakeAt && wakeAt > Date.now()) {
         wake = setTimeout(() => setNow(Date.now()), wakeAt - Date.now());
       }
     };
-    run(isVisible());
-    const off = onVisibility(run);
+    run(isVisible(), false);
+    const off = onVisibility((visible) => run(visible, true));
     return () => {
       off();
       clearTimeout(interval);

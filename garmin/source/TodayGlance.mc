@@ -11,6 +11,8 @@ import Toybox.WatchUi;
 (:glance, :background)
 module TodayStore {
     const KEY = "today";
+    var _cache as Dictionary? = null;
+    var _loaded as Boolean = false;
 
     //! The phone's day key (src/lib/random.ts dayKey): "2026-11-26" without leading zeros, on the watch's clock.
     function dayKey() as String {
@@ -19,8 +21,18 @@ module TodayStore {
     }
 
     function load() as Dictionary? {
-        var t = Application.Storage.getValue(KEY);
-        return t instanceof Dictionary ? t : null;
+        if (!_loaded) {
+            var t = Application.Storage.getValue(KEY);
+            _cache = t instanceof Dictionary ? t as Dictionary : null;
+            _loaded = true;
+        }
+        return _cache;
+    }
+
+    function save(t as Dictionary) as Void {
+        _cache = t;
+        _loaded = true;
+        Application.Storage.setValue(KEY, t);
     }
 
     //! Made for today, and not a workout already running (the app shows that itself).

@@ -72,7 +72,8 @@ public class TodayComplicationService extends ComplicationDataSourceService {
             return b.build();
         }
         if (type == ComplicationType.RANGED_VALUE) {
-            return new RangedValueComplicationData.Builder(value, 0f, target, content)
+            float rangedValue = Math.max(0f, Math.min(value, target));
+            return new RangedValueComplicationData.Builder(rangedValue, 0f, target, content)
                 .setText(shortText)
                 .setMonochromaticImage(icon)
                 .setTapAction(tap)

@@ -78,20 +78,22 @@ async function storeSub(accountId: string, now: number): Promise<AccountSub | nu
 
 export async function accessFor(accountId: string, email: string | null, now = Date.now()): Promise<Access> {
   if (accountHasPro(email)) return { pro: true, via: "review", sub: null };
-  const grant = await lifetimeGrantOf(accountId);
+  // Cheap single-row / indexed checks in parallel, preserving precedence:
+  // lifetime grant > web sub > store sub > referral earned months.
+  const [grant, web, store, until] = await Promise.all([
+    lifetimeGrantOf(accountId),
+    webSub(accountId, now),
+    storeSub(accountId, now),
+    earnedUntil(accountId),
+  ]);
   if (grant) return { pro: true, via: grant.via, sub: null };
-  const web = await webSub(accountId, now);
   if (web) return { pro: true, via: "web", sub: { ...web, store: "web" } };
-  const store = await storeSub(accountId, now);
   if (store) return { pro: true, via: store.store, sub: store };
-  // Earned, not bought (earnedPro.ts): months from friends' invites, then coaching 3+ clients who are training,
-  // then a club the lifter started with 5+ members who each trained in the last 14 days.
-  const until = await earnedUntil(accountId);
   if (until != null && until > now) return { pro: true, via: "referral", sub: null };
-  if (await coachEarnsPro(accountId, now)) return { pro: true, via: "coach", sub: null };
-  if (await clubEarnsPro(accountId, now)) return { pro: true, via: "club", sub: null };
-  // School teams (teams.ts): free for verified high school coaches and their athletes aged 13 to 18.
-  const school = await schoolPro(accountId, now);
+  // Heavier earned/school checks in parallel, preserving precedence: coach > club > school/team.
+  const [coach, club, school] = await Promise.all([coachEarnsPro(accountId, now), clubEarnsPro(accountId, now), schoolPro(accountId, now)]);
+  if (coach) return { pro: true, via: "coach", sub: null };
+  if (club) return { pro: true, via: "club", sub: null };
   if (school) return { pro: true, via: school, sub: null };
   return { pro: false, via: null, sub: null };
 }

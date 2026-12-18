@@ -88,11 +88,13 @@ const toSend = (r: Row): Send => ({
 });
 
 export function dbStore(): Store {
-  // Read once per run: every subscriber's Getting started checks the same flags.
+  // Read once per run: every subscriber's Getting started and weekly tips check the same flags.
+  let flagsPromise: Promise<Awaited<ReturnType<typeof flagStates>>> | null = null;
+  const cachedFlags = () => (flagsPromise ??= flagStates().catch(() => new Map() as Awaited<ReturnType<typeof flagStates>>));
   let tourFlags: Promise<TourFlags> | null = null;
   return {
     tourFlags() {
-      tourFlags ??= flagStates().then((states) => ({ wearOnPlay: states.get("wearOnPlay")?.value === true }));
+      tourFlags ??= cachedFlags().then((states) => ({ wearOnPlay: states.get("wearOnPlay")?.value === true }));
       return tourFlags;
     },
     async get(id) {
@@ -182,7 +184,7 @@ export function dbStore(): Store {
         yes(
           "SELECT 1 FROM gym_claims WHERE account_id = ?1 AND status = 'approved' UNION ALL SELECT 1 FROM gym_staff WHERE account_id = ?1 LIMIT 1",
         ),
-        flagStates().catch(() => new Map() as Awaited<ReturnType<typeof flagStates>>),
+        cachedFlags(),
         // Pregnancy and postpartum emails skip accounts whose own synced profile says male (Your stats).
         yes("SELECT 1 FROM sync_records WHERE account_id = ? AND key = 'profile' AND json_extract(body, '$.sex') = 'male'"),
       ]);

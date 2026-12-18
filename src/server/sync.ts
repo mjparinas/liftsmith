@@ -181,7 +181,7 @@ export async function sync(
     if (cur && (Number(cur.updated_at) >= r.updatedAt || (req.first && r.key === "profile"))) continue;
     const body = r.value === null ? null : JSON.stringify(r.value);
     writes.push({
-      sql: "INSERT INTO sync_records (account_id, key, body, updated_at) VALUES (?, ?, ?, ?) ON CONFLICT(account_id, key) DO UPDATE SET body = excluded.body, updated_at = excluded.updated_at",
+      sql: "INSERT INTO sync_records (account_id, key, body, updated_at) VALUES (?, ?, ?, ?) ON CONFLICT(account_id, key) DO UPDATE SET body = excluded.body, updated_at = excluded.updated_at WHERE excluded.updated_at > sync_records.updated_at",
       args: [accountId, r.key, body, r.updatedAt],
     });
     have.set(r.key, { key: r.key, body, updated_at: r.updatedAt });

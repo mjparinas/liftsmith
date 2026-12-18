@@ -200,6 +200,8 @@ export async function areaMapImage(
 export type TileStyle = "dark" | "light";
 /** Deepest zoom a tile is passed through for: street level, plenty to tell gyms apart. */
 export const TILE_MAX_ZOOM = 18;
+/** Static map pictures one address may pull through us in an hour that the edge cache didn't already answer. */
+export const MAPS_PER_HOUR = 300;
 /** Tiles one address may pull through us in an hour that the edge cache didn't already answer. */
 export const TILES_PER_HOUR = 1_500;
 

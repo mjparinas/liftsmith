@@ -70,12 +70,13 @@ export function VoiceLog({ unit, onLog, paused }: { unit: Unit; onLog: () => voi
   const [state, setState] = useState<"idle" | "listening" | "unavailable">("idle");
   const [line, setLine] = useState<Say | null>(null);
   const clear = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const mounted = useRef(true);
 
   useEffect(() => {
-    let live = true;
-    void speechAvailable().then((ok) => live && !ok && setState("unavailable"));
+    mounted.current = true;
+    void speechAvailable().then((ok) => mounted.current && !ok && setState("unavailable"));
     return () => {
-      live = false;
+      mounted.current = false;
       stopListening();
       if (clear.current) clearTimeout(clear.current);
     };
@@ -86,6 +87,7 @@ export function VoiceLog({ unit, onLog, paused }: { unit: Unit; onLog: () => voi
   }, [paused]);
 
   const show = (s: Say) => {
+    if (!mounted.current) return;
     setLine(s);
     if (clear.current) clearTimeout(clear.current);
     clear.current = setTimeout(() => setLine(null), 6000);
@@ -106,6 +108,7 @@ export function VoiceLog({ unit, onLog, paused }: { unit: Unit; onLog: () => voi
     try {
       const lang = currentLang();
       const r = await listen(voiceHints(lang));
+      if (!mounted.current) return;
       const best = parseBest(r.guesses, lang);
       if (!best) {
         oops();
@@ -118,6 +121,7 @@ export function VoiceLog({ unit, onLog, paused }: { unit: Unit; onLog: () => voi
       }
       setState("idle");
     } catch (e) {
+      if (!mounted.current) return;
       const code = (typeof e === "string" ? e : "error") as SpeechFail;
       setState(code === "unavailable" ? "unavailable" : "idle");
       if (code === "nomatch") show({ text: t("vl.nothing"), tone: "warn" });

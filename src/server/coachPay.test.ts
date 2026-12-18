@@ -286,7 +286,7 @@ describe("the Connect webhook", () => {
     expect(await checkoutFor(CFG, "client", "coach", fake)).toEqual({ error: "subscribed" });
   });
 
-  it("a later checkout cancels the older live subscription for the same pair", async () => {
+  it("a later checkout cancels the older live subscription for the same pair and clears stale until", async () => {
     await ready();
     const m = { coach: "coach", client: "client" };
     await storeConnectEvent(
@@ -296,14 +296,35 @@ describe("the Connect webhook", () => {
       fake,
     );
     await storeConnectEvent(
+      event("invoice.paid", {
+        id: "in_old",
+        subscription: "sub_old",
+        amount_paid: 20000,
+        currency: "cad",
+        parent: { subscription_details: { subscription: "sub_old", metadata: m } },
+        lines: { data: [{ period: { end: NOW / 1000 + 2_592_000 } }] },
+      }),
+      NOW,
+    );
+    await storeConnectEvent(
       event("checkout.session.completed", { id: "cs_b", mode: "subscription", subscription: "sub_new", metadata: m }),
       NOW + 1,
       CFG,
       fake,
     );
     expect(calls.some((c) => c.method === "DELETE" && c.url.includes("/subscriptions/sub_old"))).toBe(true);
-    expect((await paymentsOf("coach", "client")).sub).toMatchObject({ status: "active" });
+    expect((await paymentsOf("coach", "client")).sub).toMatchObject({ status: "active", until: null });
     expect((await query("SELECT sub_id FROM coach_subs"))[0]).toEqual({ sub_id: "sub_new" });
+    // Late invoice events for the old subscription do not overwrite the new one.
+    await storeConnectEvent(
+      event("invoice.payment_failed", {
+        id: "in_old_fail",
+        subscription: "sub_old",
+        parent: { subscription_details: { subscription: "sub_old", metadata: m } },
+      }),
+      NOW + 2,
+    );
+    expect((await paymentsOf("coach", "client")).sub).toMatchObject({ status: "active", until: null });
   });
 
   it("refreshCoachFees updates the application fee on live monthly plans", async () => {
