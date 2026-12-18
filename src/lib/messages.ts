@@ -439,9 +439,12 @@ export function plan(input: PlanInput, from: number, to: number, channel: Channe
     };
 
     // Streak: this week's goal is reachable only if every day left has a workout.
-    if (monday === weekStartIn(from, tz, first) && input.streakWeeks >= 1) {
-      const done = startsOn(input.weekStart, monday) ? input.weekDays : 0;
-      const target = goal + (input.earnBack && startsOn(input.weekStart, monday) ? 1 : 0);
+    if (monday === weekStartIn(from, tz, first) && input.streakWeeks >= 1 && startsOn(input.weekStart, monday)) {
+      // Numbers from another week must not become "0 workouts this week": a stale email subscription used to warn
+      // after the lifter had already trained. A workout timestamp in this week also means at least one day, even if
+      // weekDays was left at 0 on an old plan.
+      const done = Math.max(input.weekDays, last >= monday ? 1 : 0);
+      const target = goal + (input.earnBack ? 1 : 0);
       const needed = target - done;
       const daysLeft = 7 - ((wd + 7 - first) % 7); // today included
       if (needed > 0 && needed === daysLeft && !trainedToday) {

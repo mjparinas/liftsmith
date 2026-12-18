@@ -496,8 +496,10 @@ export function refreshReminders(
     await schedulePush(p, stats, Date.now(), events);
     const saved = p.messages?.email;
     if (!saved?.address || saved.status === "unsubscribed") return;
-    const sub = mailSub();
-    if (!sub) return;
+    // Email prefs sync with the account, but each device's subscription id lives only in localStorage. A phone that
+    // inherited "Email me" from another device used to skip syncing here (no SUB_KEY yet), so a stale browser or
+    // old phone kept planning "0 of 3 workouts done this week" after this one had already trained.
+    const sub = ensureSub();
     const mine = accountEmail();
     const email = mine && saved.status === "pending" ? { ...saved, address: mine } : saved;
     const profile = email === saved ? p : { ...p, messages: { ...p.messages!, email } };
