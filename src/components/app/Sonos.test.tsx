@@ -75,4 +75,49 @@ describe("SonosBar", () => {
     act(() => void vi.advanceTimersByTime(400));
     expect(sonosMute).toHaveBeenCalledWith(false);
   });
+
+  it("ignores a tap on the volume track so a stray thumb can't jump to 100%", () => {
+    show({ volume: 29 });
+    render(<SonosBar resting={false} />);
+    const slider = screen.getByTestId("sonos-volume");
+    vi.spyOn(slider, "getBoundingClientRect").mockReturnValue({
+      x: 0,
+      y: 0,
+      top: 0,
+      left: 0,
+      bottom: 28,
+      right: 200,
+      width: 200,
+      height: 28,
+      toJSON: () => ({}),
+    });
+    // Press at the far right (100%), well away from the knob at 29%.
+    fireEvent.pointerDown(slider, { clientX: 200 });
+    fireEvent.change(slider, { target: { value: "100" } });
+    act(() => void vi.advanceTimersByTime(400));
+    expect(sonosSend).not.toHaveBeenCalled();
+    expect(slider).toHaveValue("29");
+  });
+
+  it("changes volume when the press starts on the knob", () => {
+    show({ volume: 40 });
+    render(<SonosBar resting={false} />);
+    const slider = screen.getByTestId("sonos-volume");
+    vi.spyOn(slider, "getBoundingClientRect").mockReturnValue({
+      x: 0,
+      y: 0,
+      top: 0,
+      left: 0,
+      bottom: 28,
+      right: 200,
+      width: 200,
+      height: 28,
+      toJSON: () => ({}),
+    });
+    // Knob at 40% of a 200 px track → clientX 80.
+    fireEvent.pointerDown(slider, { clientX: 80 });
+    fireEvent.change(slider, { target: { value: "55" } });
+    act(() => void vi.advanceTimersByTime(400));
+    expect(sonosSend).toHaveBeenCalledWith({ do: "volume", level: 55 });
+  });
 });

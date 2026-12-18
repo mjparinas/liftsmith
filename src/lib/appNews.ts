@@ -51,6 +51,12 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.80.4",
+    day: "2026-12-30",
+    headline: "Sonos volume only moves when you drag the knob",
+    changes: [{ id: "sonosDragVolume", kind: "fixed", icon: "volume", unlock: "more", route: "connections" }],
+  },
+  {
     version: "0.80.3",
     day: "2026-12-29",
     headline: "Body opens at once, with the figure a moment later",
