@@ -49,8 +49,6 @@ function VolumeSlider({
 }) {
   // null = no pointer gesture (keyboard / AT still change volume); false = tap on track, ignore; true = drag the knob.
   const allowDrag = useRef<boolean | null>(null);
-  const valueRef = useRef(value);
-  valueRef.current = value;
 
   const endGesture = () => {
     allowDrag.current = null;
@@ -82,7 +80,7 @@ function VolumeSlider({
         data-testid="sonos-volume"
         onPointerDown={(e) => {
           const rect = e.currentTarget.getBoundingClientRect();
-          const thumbX = rect.left + (valueRef.current / 100) * Math.max(rect.width, 1);
+          const thumbX = rect.left + (value / 100) * Math.max(rect.width, 1);
           allowDrag.current = Math.abs(e.clientX - thumbX) <= VOLUME_THUMB_HIT_PX;
         }}
         onPointerUp={endGesture}
@@ -91,7 +89,7 @@ function VolumeSlider({
           const next = clampVol(Number(e.target.value));
           // A press that started away from the knob is a track tap: snap back and send nothing.
           if (allowDrag.current === false) {
-            e.currentTarget.value = String(valueRef.current);
+            e.currentTarget.value = String(value);
             return;
           }
           // A light tick every 5 steps, like the other sliders, not on every one.
