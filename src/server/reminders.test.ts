@@ -6,6 +6,7 @@ import {
   capped,
   checkBody,
   confirm,
+  freshest,
   memoryStore,
   reminderEnv,
   remove,
@@ -443,14 +444,39 @@ describe("one address on several devices", () => {
   it("cancels what the stale device had already scheduled once a fresher one reports", async () => {
     const store = memoryStore();
     const f = fakeMail();
-    // Only the browser so far: from its numbers, Friday morning looks like 0 of 3 with three days left.
-    await subscribe(ok(browser), store, f.mail, env, addDays(MON, -1, TZ), me);
+    // Browser opened this week before any workouts: Friday looks like 0 of 3 with three days left.
+    const empty = body({
+      ...BROWSER,
+      weekDays: 0,
+      weekStart: MON,
+      lastWorkoutAt: atTime(addDays(MON, -3, TZ), "18:00", TZ),
+      streakWeeks: 1,
+    });
+    await subscribe(ok(empty), store, f.mail, env, addDays(MON, -1, TZ), me);
     await runDaily(store, f.mail, env, atTime(thu, "16:05", TZ));
     expect(store.all.find((s) => s.subId === BROWSER.id && s.kind === "streak")?.status).toBe("scheduled");
     // The phone syncs that evening: the browser's warning goes, and the phone has nothing to warn about.
     await subscribe(ok(phone), store, f.mail, env, atTime(thu, "19:00", TZ), me);
     expect(store.all.find((s) => s.subId === BROWSER.id && s.kind === "streak")?.status).toBe("cancelled");
     expect(store.all.some((s) => s.kind === "streak" && s.status !== "cancelled")).toBe(false);
+  });
+
+  it("does not schedule a streak warning from last week's numbers alone", async () => {
+    const store = memoryStore();
+    const f = fakeMail();
+    await subscribe(ok(browser), store, f.mail, env, addDays(MON, -1, TZ), me);
+    await runDaily(store, f.mail, env, atTime(thu, "16:05", TZ));
+    expect(store.all.some((s) => s.kind === "streak" && s.status !== "cancelled")).toBe(false);
+    expect(f.sent.some((m) => m.html?.includes("0 of 3 workouts done this week"))).toBe(false);
+  });
+
+  it("picks the subscription that already counted more days this week when the last workout matches", () => {
+    const when = atTime(wed, "18:00", TZ);
+    const low = ok(body({ ...BROWSER, weekDays: 0, weekStart: MON, lastWorkoutAt: when }));
+    const high = ok(body({ ...PHONE, weekDays: 3, weekStart: MON, lastWorkoutAt: when }));
+    const a = { id: BROWSER.id, accountId: me.accountId, email: me.email, tokenHash: "x", confirmHash: null, status: "confirmed" as const, kinds: {}, plan: low.plan, consentAt: 1, createdAt: 1, updatedAt: 1, confirmedAt: 1, confirmSends: [] };
+    const b = { ...a, id: PHONE.id, plan: high.plan, createdAt: 2 };
+    expect(freshest([a, b])?.id).toBe(PHONE.id);
   });
 
   it("sends each email once when two devices are both up to date", async () => {

@@ -489,13 +489,15 @@ export async function runDaily(store: Store, mail: Mailer, env: Env, now: number
  * Each device a lifter signs in on keeps its own subscription, and each reports the planner's numbers only while the
  * app runs there. A phone left in a drawer, or a browser opened once, still holds last week's numbers, and planned on
  * its own it emailed "0 of 3 workouts done this week" to someone who had trained twice. So one address gets one plan:
- * the subscription that knows the newest workout, and among equals the oldest, so the choice doesn't flip back and
- * forth between devices that are both up to date.
+ * the subscription that knows the newest workout, then the one with more days already counted this week, then the
+ * newer week start; among equals the oldest, so the choice doesn't flip back and forth between devices that are both
+ * up to date.
  */
 export function freshest(subs: readonly Sub[]): Sub | undefined {
   return [...subs].sort(
     (a, b) =>
       (b.plan.lastWorkoutAt ?? 0) - (a.plan.lastWorkoutAt ?? 0) ||
+      b.plan.weekDays - a.plan.weekDays ||
       b.plan.weekStart - a.plan.weekStart ||
       a.createdAt - b.createdAt ||
       a.id.localeCompare(b.id),

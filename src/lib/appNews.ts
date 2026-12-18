@@ -51,6 +51,12 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.80.5",
+    day: "2026-12-31",
+    headline: "Streak emails stop saying zero workouts after you’ve trained",
+    changes: [{ id: "streakMailZero", kind: "fixed", icon: "flame", route: "settings" }],
+  },
+  {
     version: "0.80.4",
     day: "2026-12-30",
     headline: "Sonos volume only moves when you drag the knob",

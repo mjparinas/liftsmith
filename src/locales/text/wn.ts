@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.streakMailZero.title": "Streak emails count this week’s workouts",
+  "wn.c.streakMailZero.body":
+    "A streak reminder no longer says you’ve done zero workouts this week after you’ve already trained. Every phone you use updates the count, and a stale plan can’t invent an empty week.",
   "wn.c.sonosDragVolume.title": "Sonos volume needs a drag",
   "wn.c.sonosDragVolume.body":
     "Tapping the volume track no longer jumps the music to that level. Drag the knob to change it — on the workout card and in Sonos settings — so a stray thumb near Log set can't blast the speakers.",
@@ -632,6 +635,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.streakMailZero.title": "Los correos de racha cuentan los entrenamientos de esta semana",
+  "wn.c.streakMailZero.body":
+    "Un recordatorio de racha ya no dice que has hecho cero entrenamientos esta semana después de haber entrenado. Cada teléfono que uses actualiza el conteo, y un plan antiguo no puede inventar una semana vacía.",
   "wn.c.sonosDragVolume.title": "El volumen de Sonos pide un arrastre",
   "wn.c.sonosDragVolume.body":
     "Tocar la pista de volumen ya no salta la música a ese nivel. Arrastra el mando para cambiarlo — en la tarjeta del entrenamiento y en los ajustes de Sonos — así un pulgar cerca de Registrar serie no dispara los altavoces.",
@@ -1281,6 +1287,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.streakMailZero.title": "Les e-mails de série comptent les séances de cette semaine",
+  "wn.c.streakMailZero.body":
+    "Un rappel de série ne dit plus que vous avez fait zéro séance cette semaine après vous être déjà entraîné. Chaque téléphone que vous utilisez met à jour le compte, et un ancien plan ne peut pas inventer une semaine vide.",
   "wn.c.sonosDragVolume.title": "Le volume Sonos se règle en glissant",
   "wn.c.sonosDragVolume.body":
     "Toucher la piste de volume ne saute plus la musique à ce niveau. Glissez le bouton pour le changer — sur la carte d’entraînement et dans les réglages Sonos — pour qu’un pouce près de Enregistrer la série ne fasse pas exploser les enceintes.",
@@ -1934,6 +1943,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.streakMailZero.title": "Serien-E-Mails zählen die Workouts dieser Woche",
+  "wn.c.streakMailZero.body":
+    "Eine Serien-Erinnerung sagt nicht mehr, du hättest diese Woche null Workouts gemacht, nachdem du schon trainiert hast. Jedes Telefon, das du nutzt, aktualisiert den Stand, und ein veralteter Plan kann keine leere Woche erfinden.",
   "wn.c.sonosDragVolume.title": "Sonos-Lautstärke nur per Ziehen",
   "wn.c.sonosDragVolume.body":
     "Tippen auf die Lautstärkespur springt die Musik nicht mehr auf diesen Pegel. Ziehe den Regler — auf der Trainingskarte und in den Sonos-Einstellungen — damit ein Daumen neben Satz loggen die Lautsprecher nicht aufreißt.",
@@ -2582,6 +2594,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.streakMailZero.title": "Le email sulla serie contano gli allenamenti di questa settimana",
+  "wn.c.streakMailZero.body":
+    "Un promemoria della serie non dice più che hai fatto zero allenamenti questa settimana dopo aver già allenato. Ogni telefono che usi aggiorna il conteggio, e un piano vecchio non può inventare una settimana vuota.",
   "wn.c.sonosDragVolume.title": "Il volume Sonos si regola trascinando",
   "wn.c.sonosDragVolume.body":
     "Toccando la traccia del volume la musica non salta più a quel livello. Trascina la manopola per cambiarlo — sulla scheda dell’allenamento e nelle impostazioni Sonos — così un pollice vicino a Registra serie non fa esplodere gli altoparlanti.",
@@ -3229,6 +3244,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.streakMailZero.title": "連続記録のメールが今週のワークアウトを数えます",
+  "wn.c.streakMailZero.body":
+    "すでにトレーニングしたあとでも、連続記録のリマインダーが今週ゼロ回だと言わなくなりました。使うどのスマホでも回数を更新し、古い予定が空の週を作り出すことはありません。",
   "wn.c.sonosDragVolume.title": "Sonosの音量はドラッグで",
   "wn.c.sonosDragVolume.body":
     "音量トラックをタップしても、その位置に一気に飛ばなくなりました。ノブをドラッグして変えてください — ワークアウト画面でもSonos設定でも。セット記録の近くを親指で触ってもスピーカーが突然大音量になりません。",
@@ -3840,6 +3858,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.streakMailZero.title": "Os e-mails de sequência contam os treinos desta semana",
+  "wn.c.streakMailZero.body":
+    "Um lembrete de sequência já não diz que fizeste zero treinos esta semana depois de já teres treinado. Cada telemóvel que usas atualiza a contagem, e um plano antigo não pode inventar uma semana vazia.",
   "wn.c.sonosDragVolume.title": "O volume do Sonos pede um arrasto",
   "wn.c.sonosDragVolume.body":
     "Tocar na faixa de volume já não salta a música para esse nível. Arraste o botão para mudar — no cartão do treino e nas definições Sonos — para um polegar perto de Registar série não explodir as colunas.",
@@ -4477,6 +4498,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.streakMailZero.title": "연속 기록 메일이 이번 주 운동을 셉니다",
+  "wn.c.streakMailZero.body":
+    "이미 운동한 뒤에도 연속 기록 알림이 이번 주 운동이 0회라고 말하지 않아요. 쓰는 모든 휴대폰이 횟수를 갱신하고, 오래된 계획이 빈 주를 만들어 내지 않아요.",
   "wn.c.sonosDragVolume.title": "Sonos 볼륨은 드래그로만",
   "wn.c.sonosDragVolume.body":
     "볼륨 트랙을 탭해도 그 위치로 음악이 튀지 않아요. 노브를 드래그해서 바꾸세요 — 운동 카드와 Sonos 설정 모두. 세트 기록 근처를 엄지로 스쳐도 스피커가 갑자기 커지지 않아요.",
@@ -5070,6 +5094,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.streakMailZero.title": "Maile o serii liczą treningi z tego tygodnia",
+  "wn.c.streakMailZero.body":
+    "Przypomnienie o serii nie mówi już, że masz zero treningów w tym tygodniu, gdy już trenowałeś. Każdy telefon, którego używasz, aktualizuje licznik, a stary plan nie wymyśli pustego tygodnia.",
   "wn.c.sonosDragVolume.title": "Głośność Sonos tylko przez przeciągnięcie",
   "wn.c.sonosDragVolume.body":
     "Dotknięcie toru głośności nie skacze już muzyki do tego poziomu. Przeciągnij pokrętło, by zmienić — na karcie treningu i w ustawieniach Sonos — żeby kciuk przy Zapisz serię nie rozerwał głośników.",
@@ -5704,6 +5731,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.streakMailZero.title": "Seri e-postaları bu haftanın antrenmanlarını sayar",
+  "wn.c.streakMailZero.body":
+    "Zaten antrenman yaptıktan sonra seri hatırlatması bu hafta sıfır antrenman yaptığını söylemez. Kullandığın her telefon sayıyı günceller ve eski bir plan boş bir hafta uyduramaz.",
   "wn.c.sonosDragVolume.title": "Sonos sesi sürükleyerek ayarlanır",
   "wn.c.sonosDragVolume.body":
     "Ses kaydırıcısına dokunmak müziği artık o seviyeye zıplatmıyor. Değiştirmek için düğmeyi sürükle — antrenman kartında ve Sonos ayarlarında — böylece Set kaydet yakınındaki bir başparmak hoparlörleri patlatmaz.",

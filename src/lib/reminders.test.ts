@@ -17,6 +17,35 @@ afterEach(() => {
 const pending = (address: string) =>
   makeProfile({ messages: { push: {}, email: { address, consentAt: 1, status: "pending", kinds: {} } } });
 
+describe("a device that inherited email from the account", () => {
+  it("creates its own subscription and syncs this week's workouts, so a stale sibling can't keep saying 0 of 3", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(NOW);
+    const sent: { weekDays: number; lastWorkoutAt: number | null }[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_u: string, init: RequestInit) => {
+        const body = JSON.parse(String(init.body)) as { weekDays: number; lastWorkoutAt: number | null };
+        sent.push({ weekDays: body.weekDays, lastWorkoutAt: body.lastWorkoutAt });
+        return new Response(JSON.stringify({ status: "confirmed" }), { status: 200 });
+      }),
+    );
+    expect(localStorage.getItem(SUB_KEY)).toBeNull();
+    const profile = makeProfile({
+      messages: { push: {}, email: { address: "me@example.com", consentAt: 1, status: "confirmed", kinds: {} } },
+    });
+    const last = NOW - 3600_000;
+    const stats = {
+      ...derive([], NOW),
+      sessions: [{ sessionId: "s1", start: last, seconds: 1800, sets: 12, volume: 1000, exercises: ["squat"], prs: 0 }],
+    };
+    refreshReminders(() => ({ profile, stats }), undefined, 0);
+    await vi.runAllTimersAsync();
+    expect(JSON.parse(localStorage.getItem(SUB_KEY)!)).toMatchObject({ id: expect.any(String), token: expect.any(String) });
+    expect(sent).toEqual([{ weekDays: 1, lastWorkoutAt: last }]);
+  });
+});
+
 describe("email subscriptions from before email followed the account", () => {
   it("move a pending address to the signed-in account's, sent with its session so the server confirms it", async () => {
     vi.useFakeTimers();
