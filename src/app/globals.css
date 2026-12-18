@@ -64,9 +64,10 @@
   --animate-blink: blink 5s ease-in-out infinite;
   --animate-twinkle: twinkle 1.6s ease-in-out infinite;
   --animate-float-z: float-z 2.6s ease-out infinite;
-  /* Plate memory on the rest card: plates coming off slide out and fade, new ones slide on (polish pass). */
+  /* Plate memory: take-offs fade in place; bar plates still slide on; chips use plate-chip-on so they don't overlap. */
   --animate-plate-off: plate-off 700ms var(--ease-out-expo) 250ms both;
   --animate-plate-on: plate-on 520ms var(--ease-bounce) both;
+  --animate-plate-chip-on: plate-chip-on 520ms var(--ease-bounce) both;
   /* The tab bar icon just tapped: a small dip and spring back (reduced motion and Lean mode cut it, below). */
   --animate-tab-pop: tab-pop 420ms var(--ease-bounce);
 }
@@ -115,13 +116,19 @@
   0% { transform: translateY(14px); opacity: 0.01; }
   100% { transform: translateY(0); opacity: 1; }
 }
+/* Fade and settle in place: a horizontal slide used to land on the next chip and stay there (fill-mode both). */
 @keyframes plate-off {
-  0% { transform: translateX(0); opacity: 1; }
-  100% { transform: translateX(18px); opacity: 0.35; }
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.96); opacity: 0.4; }
 }
 @keyframes plate-on {
   0% { transform: translateX(-22px) scaleY(0.8); opacity: 0; }
   100% { transform: translateX(0) scaleY(1); opacity: 1; }
+}
+/* Plate-change chips only: new plates rise in without sliding over the take-off row. */
+@keyframes plate-chip-on {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
 }
 @keyframes fade {
   from { opacity: 0; }

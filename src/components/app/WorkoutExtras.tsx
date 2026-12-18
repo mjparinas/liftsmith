@@ -52,26 +52,39 @@ export const PlateChange = memo(function PlateChange({
     <div
       className={`mt-2 rounded-xl px-3 py-2 text-center text-sm font-medium ${same ? "bg-good/10 text-good" : "bg-accent/10 text-accent"}`}
     >
-      {/* The change, drawn: plates to take off slide out, new ones slide on (one side). Lean mode shows it without the motion. */}
+      {/* The change, drawn: take-offs fade (struck through), then adds appear. Groups stay apart so chips never overlap. */}
       {!same && (
-        <div className="mb-1.5 flex flex-wrap items-center justify-center gap-1" aria-hidden data-testid="plate-change">
-          {c.remove.map((p, i) => (
-            <span
-              key={`r${i}`}
-              className="animate-plate-off num rounded-md border border-dashed border-line px-1.5 py-0.5 text-xs text-muted line-through"
-            >
-              {fmtNum(p)}
+        <div className="mb-1.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1" aria-hidden data-testid="plate-change">
+          {c.remove.length > 0 && (
+            <span className="inline-flex flex-wrap items-center justify-center gap-1">
+              {c.remove.map((p, i) => (
+                <span
+                  key={`r${i}`}
+                  className="motion-safe:animate-plate-off num rounded-md border border-dashed border-line px-1.5 py-0.5 text-xs text-muted line-through [.calm_&]:animate-none"
+                >
+                  {fmtNum(p)}
+                </span>
+              ))}
             </span>
-          ))}
-          {c.add.map((p, i) => (
-            <span
-              key={`a${i}`}
-              className="animate-plate-on num rounded-md bg-accent/20 px-1.5 py-0.5 text-xs font-bold text-accent"
-              style={{ animationDelay: `${450 + i * 90}ms` }}
-            >
-              {fmtNum(p)}
+          )}
+          {c.remove.length > 0 && c.add.length > 0 && (
+            <span className="text-faint" aria-hidden>
+              →
             </span>
-          ))}
+          )}
+          {c.add.length > 0 && (
+            <span className="inline-flex flex-wrap items-center justify-center gap-1">
+              {c.add.map((p, i) => (
+                <span
+                  key={`a${i}`}
+                  className="motion-safe:animate-plate-chip-on num rounded-md bg-accent/20 px-1.5 py-0.5 text-xs font-bold text-accent [.calm_&]:animate-none"
+                  style={{ animationDelay: `${450 + i * 90}ms` }}
+                >
+                  {fmtNum(p)}
+                </span>
+              ))}
+            </span>
+          )}
         </div>
       )}
       <p aria-live="polite">{changeText(c, gym.unit, fmtNum, ex.oneEnd)}</p>
