@@ -474,7 +474,21 @@ describe("one address on several devices", () => {
     const when = atTime(wed, "18:00", TZ);
     const low = ok(body({ ...BROWSER, weekDays: 0, weekStart: MON, lastWorkoutAt: when }));
     const high = ok(body({ ...PHONE, weekDays: 3, weekStart: MON, lastWorkoutAt: when }));
-    const a = { id: BROWSER.id, accountId: me.accountId, email: me.email, tokenHash: "x", confirmHash: null, status: "confirmed" as const, kinds: {}, plan: low.plan, consentAt: 1, createdAt: 1, updatedAt: 1, confirmedAt: 1, confirmSends: [] };
+    const a = {
+      id: BROWSER.id,
+      accountId: me.accountId,
+      email: me.email,
+      tokenHash: "x",
+      confirmHash: null,
+      status: "confirmed" as const,
+      kinds: {},
+      plan: low.plan,
+      consentAt: 1,
+      createdAt: 1,
+      updatedAt: 1,
+      confirmedAt: 1,
+      confirmSends: [],
+    };
     const b = { ...a, id: PHONE.id, plan: high.plan, createdAt: 2 };
     expect(freshest([a, b])?.id).toBe(PHONE.id);
   });
