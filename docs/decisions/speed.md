@@ -102,6 +102,32 @@ registered later changes the catalogue size, and the muscle-time cache used for 
 (`layoff.ts`) is built again. `eventIndex.test.ts` fails if scoring or grouping those lifts walks the log
 more than once.
 
+## The Body tab's figure (2026-12-17)
+
+Melvin: "On my phone, clicking on the body takes 2 seconds to load, but the other screens load basically
+instantly", still after the event index above. Body's own data work was never the cost (recovery and weekly sets
+under 1 ms, the Health view about 15 ms on a desktop). Measured in Chromium with 16,000 events and the CPU slowed
+6x, it was the 3D figure's first frame:
+
+- **Barbell plates nobody saw.** The first frame of every new scene built all four bars' stamped plates and a
+  dumbbell, even for the standing figure on Muscles and Health (no load). That is six 1024x1024 label canvases
+  with blurred text, each read back from the GPU with `getImageData`: a flat 65 ms on a laptop GPU, about 2.3 s
+  on a slow one (SwiftShader standing in for a phone GPU), on every visit because the scene is thrown away when the
+  tab closes. `draw()` in `scene3d.ts` now builds plates only for a barbell, EZ or trap bar lift and dumbbell heads
+  only for a dumbbell lift; `scene3dLoads.test.ts` fails if a standing figure makes a canvas again.
+- **The tap looked frozen.** Once the 3D code was loaded, the scene was built and drawn before the new screen's
+  first paint, so Today stayed on screen for the whole build. `afterPaint()` (`src/lib/afterPaint.ts`) lets the
+  screen paint first in `Body3D` (`RecoveryMap.tsx`) and `LiftDemoCore`.
+
+Repeat visits, 6x slower CPU: Body paints in about 30 ms (Muscles) and 50 ms (Health), was 330 and 300 ms; Progress
+is about 105 ms. On the slow GPU, 25 to 50 ms, was about 2.4 s. The figure itself lands about 150 ms after the tap.
+
+Left for later, smaller: every visit still makes a new WebGL context and builds every prop (kettlebells, bars, wheel)
+and the figure's meshes (about 100 ms on a phone after the paint); keeping one renderer between visits and warming
+shaders at idle (`compileAsync`) would cut that. Plate labels on the workout screen still use 1024 px canvases with a
+`getImageData` pass that looks like a no-op (the texture is premultiplied); drawing them smaller and caching them at
+module level would speed up barbell demos. The Health figure keeps redrawing at 30 fps for its heartbeat.
+
 ## Found and not done yet (ranked)
 
 1. **All app screens are in one bundle** (about 1.1 MB). Loading rarely used screens (trainer, gyms, imports, tools)

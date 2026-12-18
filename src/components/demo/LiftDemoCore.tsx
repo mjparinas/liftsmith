@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
+import { afterPaint } from "@/lib/afterPaint";
 import { bellKey, loadingKey } from "@/lib/demo/barPlates";
 import { DANCE_ID, tapStreak } from "@/lib/demo/dance";
 import type { Body, BodyKey } from "@/lib/demo/rig";
@@ -262,6 +263,9 @@ export function LiftDemoCore({
       let scene;
       try {
         const { createScene3D } = await import("./scene3d");
+        // Let the screen paint first, so opening it (Body › Health) never waits on the figure being built.
+        await afterPaint();
+        if (cancelled) return;
         scene = createScene3D(canvas, () => {
           // The phone's graphics gave out: the still picture from here on, here and in every other figure.
           noteWebGLLost();
