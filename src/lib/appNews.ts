@@ -51,6 +51,12 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.80.3",
+    day: "2026-12-29",
+    headline: "Body opens at once, with the figure a moment later",
+    changes: [{ id: "bodyFigureFast", kind: "fixed", icon: "bolt", route: "recovery" }],
+  },
+  {
     version: "0.80.1",
     day: "2026-12-28",
     headline: "1.25 lb microplates on home gyms, and add any change-plate size under Plates",

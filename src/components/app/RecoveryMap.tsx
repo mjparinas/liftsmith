@@ -6,6 +6,7 @@ import { BodyMap, Legend, Swatch } from "@/components/BodyMap";
 import { DEMO_COLOURS, STAGE_BANDS } from "@/components/demo/colours";
 import type { DemoSettings, Loop, View } from "@/components/demo/engine";
 import { bodyFor, detectMode } from "@/components/demo/LiftDemo";
+import { afterPaint } from "@/lib/afterPaint";
 import { blockWeek, muscleSets, weekStart } from "@/lib/block";
 import { weeklySets } from "@/lib/generator";
 import { inSentence, list, t } from "@/lib/i18n";
@@ -254,6 +255,9 @@ function Body3D({
         import("@/components/demo/engine"),
         import("@/components/demo/scene3d"),
       ]);
+      if (cancelled) return;
+      // Let Body paint first, so the tap shows the screen at once and the figure comes in a moment later.
+      await afterPaint();
       if (cancelled) return;
       let scene;
       try {
