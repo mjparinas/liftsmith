@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.sonosDragVolume.title": "Sonos volume needs a drag",
+  "wn.c.sonosDragVolume.body":
+    "Tapping the volume track no longer jumps the music to that level. Drag the knob to change it — on the workout card and in Sonos settings — so a stray thumb near Log set can't blast the speakers.",
   "wn.c.bodyFigureFast.title": "Body opens at once",
   "wn.c.bodyFigureFast.body":
     "The Body tab no longer waits for the 3D figure: it was building stamped barbell plates nobody sees, which took up to two seconds on some phones.",
@@ -629,6 +632,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.sonosDragVolume.title": "El volumen de Sonos pide un arrastre",
+  "wn.c.sonosDragVolume.body":
+    "Tocar la pista de volumen ya no salta la música a ese nivel. Arrastra el mando para cambiarlo — en la tarjeta del entrenamiento y en los ajustes de Sonos — así un pulgar cerca de Registrar serie no dispara los altavoces.",
   "wn.c.bodyFigureFast.title": "Cuerpo se abre al instante",
   "wn.c.bodyFigureFast.body":
     "La pestaña Cuerpo ya no espera a la figura 3D: construía discos de barra con su peso grabado que nadie veía, y en algunos teléfonos tardaba hasta dos segundos.",
@@ -1275,6 +1281,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.sonosDragVolume.title": "Le volume Sonos se règle en glissant",
+  "wn.c.sonosDragVolume.body":
+    "Toucher la piste de volume ne saute plus la musique à ce niveau. Glissez le bouton pour le changer — sur la carte d’entraînement et dans les réglages Sonos — pour qu’un pouce près de Enregistrer la série ne fasse pas exploser les enceintes.",
   "wn.c.bodyFigureFast.title": "Corps s’ouvre tout de suite",
   "wn.c.bodyFigureFast.body":
     "L’onglet Corps n’attend plus la figure 3D : elle construisait des disques de barre gravés que personne ne voyait, ce qui prenait jusqu’à deux secondes sur certains téléphones.",
@@ -1925,6 +1934,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.sonosDragVolume.title": "Sonos-Lautstärke nur per Ziehen",
+  "wn.c.sonosDragVolume.body":
+    "Tippen auf die Lautstärkespur springt die Musik nicht mehr auf diesen Pegel. Ziehe den Regler — auf der Trainingskarte und in den Sonos-Einstellungen — damit ein Daumen neben Satz loggen die Lautsprecher nicht aufreißt.",
   "wn.c.bodyFigureFast.title": "Körper öffnet sich sofort",
   "wn.c.bodyFigureFast.body":
     "Der Tab Körper wartet nicht mehr auf die 3D-Figur: Sie baute beschriftete Hantelscheiben, die niemand sah, und das dauerte auf manchen Handys bis zu zwei Sekunden.",
@@ -2570,6 +2582,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.sonosDragVolume.title": "Il volume Sonos si regola trascinando",
+  "wn.c.sonosDragVolume.body":
+    "Toccando la traccia del volume la musica non salta più a quel livello. Trascina la manopola per cambiarlo — sulla scheda dell’allenamento e nelle impostazioni Sonos — così un pollice vicino a Registra serie non fa esplodere gli altoparlanti.",
   "wn.c.bodyFigureFast.title": "Corpo si apre subito",
   "wn.c.bodyFigureFast.body":
     "La scheda Corpo non aspetta più la figura 3D: costruiva dischi del bilanciere con il peso stampato che nessuno vedeva, e su alcuni telefoni servivano fino a due secondi.",
@@ -3214,6 +3229,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.sonosDragVolume.title": "Sonosの音量はドラッグで",
+  "wn.c.sonosDragVolume.body":
+    "音量トラックをタップしても、その位置に一気に飛ばなくなりました。ノブをドラッグして変えてください — ワークアウト画面でもSonos設定でも。セット記録の近くを親指で触ってもスピーカーが突然大音量になりません。",
   "wn.c.bodyFigureFast.title": "「体」がすぐに開くように",
   "wn.c.bodyFigureFast.body":
     "「体」タブが3Dフィギュアを待たなくなりました。表示されないバーベルプレートの刻印まで作っていたため、一部のスマートフォンでは最大2秒かかっていました。",
@@ -3822,6 +3840,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.sonosDragVolume.title": "O volume do Sonos pede um arrasto",
+  "wn.c.sonosDragVolume.body":
+    "Tocar na faixa de volume já não salta a música para esse nível. Arraste o botão para mudar — no cartão do treino e nas definições Sonos — para um polegar perto de Registar série não explodir as colunas.",
   "wn.c.bodyFigureFast.title": "Corpo abre na hora",
   "wn.c.bodyFigureFast.body":
     "A aba Corpo não espera mais pela figura 3D: ela montava anilhas de barra com o peso gravado que ninguém via, o que levava até dois segundos em alguns celulares.",
@@ -4456,6 +4477,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.sonosDragVolume.title": "Sonos 볼륨은 드래그로만",
+  "wn.c.sonosDragVolume.body":
+    "볼륨 트랙을 탭해도 그 위치로 음악이 튀지 않아요. 노브를 드래그해서 바꾸세요 — 운동 카드와 Sonos 설정 모두. 세트 기록 근처를 엄지로 스쳐도 스피커가 갑자기 커지지 않아요.",
   "wn.c.bodyFigureFast.title": "몸 탭이 바로 열려요",
   "wn.c.bodyFigureFast.body":
     "몸 탭이 더 이상 3D 인체 모형을 기다리지 않아요. 보이지도 않는 바벨 원판의 무게 표시까지 만들고 있어서 일부 휴대폰에서는 최대 2초가 걸렸어요.",
@@ -5046,6 +5070,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.sonosDragVolume.title": "Głośność Sonos tylko przez przeciągnięcie",
+  "wn.c.sonosDragVolume.body":
+    "Dotknięcie toru głośności nie skacze już muzyki do tego poziomu. Przeciągnij pokrętło, by zmienić — na karcie treningu i w ustawieniach Sonos — żeby kciuk przy Zapisz serię nie rozerwał głośników.",
   "wn.c.bodyFigureFast.title": "Ciało otwiera się od razu",
   "wn.c.bodyFigureFast.body":
     "Karta Ciało nie czeka już na postać 3D: budowała talerze do sztangi z nadrukowaną wagą, których nikt nie widział, a na niektórych telefonach trwało to do dwóch sekund.",
@@ -5677,6 +5704,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.sonosDragVolume.title": "Sonos sesi sürükleyerek ayarlanır",
+  "wn.c.sonosDragVolume.body":
+    "Ses kaydırıcısına dokunmak müziği artık o seviyeye zıplatmıyor. Değiştirmek için düğmeyi sürükle — antrenman kartında ve Sonos ayarlarında — böylece Set kaydet yakınındaki bir başparmak hoparlörleri patlatmaz.",
   "wn.c.bodyFigureFast.title": "Vücut anında açılıyor",
   "wn.c.bodyFigureFast.body":
     "Vücut sekmesi artık 3D figürü beklemiyor: kimsenin görmediği, üzerinde ağırlık yazan halter plakalarını da oluşturuyordu ve bu bazı telefonlarda iki saniyeyi buluyordu.",

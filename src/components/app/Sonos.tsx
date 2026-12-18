@@ -24,8 +24,15 @@ function SonosError() {
 }
 
 /**
+ * How close to the knob a press must start (px). A tap on empty track — especially the far right near Log
+ * set — is ignored so volume can't jump to 100% by accident (Melvin, 2026-12-18).
+ */
+const VOLUME_THUMB_HIT_PX = 24;
+
+/**
  * A speaker icon, a 0 to 100 slider and the number: the set and rest volumes and the live volume on the workout card.
  * With `onMute` (the workout card) the icon is a button that mutes and unmutes, and shows which (Melvin, 2026-11-19).
+ * Volume only moves when the finger starts on the knob (or with the keyboard); a tap on the track does nothing.
  */
 function VolumeSlider({
   value,
@@ -40,6 +47,15 @@ function VolumeSlider({
   muted?: boolean;
   onMute?: () => void;
 }) {
+  // null = no pointer gesture (keyboard / AT still change volume); false = tap on track, ignore; true = drag the knob.
+  const allowDrag = useRef<boolean | null>(null);
+  const valueRef = useRef(value);
+  valueRef.current = value;
+
+  const endGesture = () => {
+    allowDrag.current = null;
+  };
+
   return (
     <div className={`mt-1 flex min-h-11 items-center gap-3 ${onMute ? "" : "px-1"}`}>
       {onMute ? (
@@ -63,8 +79,21 @@ function VolumeSlider({
         step={1}
         value={value}
         aria-label={label}
+        data-testid="sonos-volume"
+        onPointerDown={(e) => {
+          const rect = e.currentTarget.getBoundingClientRect();
+          const thumbX = rect.left + (valueRef.current / 100) * Math.max(rect.width, 1);
+          allowDrag.current = Math.abs(e.clientX - thumbX) <= VOLUME_THUMB_HIT_PX;
+        }}
+        onPointerUp={endGesture}
+        onPointerCancel={endGesture}
         onChange={(e) => {
           const next = clampVol(Number(e.target.value));
+          // A press that started away from the knob is a track tap: snap back and send nothing.
+          if (allowDrag.current === false) {
+            e.currentTarget.value = String(valueRef.current);
+            return;
+          }
           // A light tick every 5 steps, like the other sliders, not on every one.
           if (Math.floor(next / 5) !== Math.floor(value / 5)) {
             haptic("select");
