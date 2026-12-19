@@ -63,12 +63,15 @@ export async function figureStill(o: StillOptions): Promise<HTMLCanvasElement | 
       unit: o.unit ?? null,
     };
     const aspect = o.width / o.height;
+    // Straddle rows: front three-quarter — pivot is behind, shaft comes up between the legs toward
+    // the camera (Melvin, 2026-12-18).
+    const yaw = o.exerciseId === "t-bar-row" || o.exerciseId === "landmine-row" ? 45 : VIEW_YAW.three;
     scene.resize(o.width, o.height, 1);
     scene.draw({
       J,
       d,
       effort: 1,
-      cam: { yaw: VIEW_YAW.three, pitch: 8, target: box.centre, distance: (box.size * 2.45) / Math.min(1, aspect * 1.15), aspect },
+      cam: { yaw, pitch: 8, target: box.centre, distance: (box.size * 2.45) / Math.min(1, aspect * 1.15), aspect },
       s,
       motion,
       body,

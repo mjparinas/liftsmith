@@ -454,6 +454,11 @@ export interface PoleProp {
    * An empty list draws no plates (empty bar); leave out for the single default disc.
    */
   plates?: PoleDisc[];
+  /**
+   * Where the sleeve plates sit relative to the hands. Default `"in"` = toward the pivot (presses).
+   * `"past"` = on the free end beyond the hands (T-bar / landmine rows — plates between the legs).
+   */
+  sleeve?: "in" | "past";
 }
 
 /** Max discs a landmine sleeve can show (matches the demo bar's disc cap). */
@@ -486,18 +491,23 @@ export function poleSegments(p: PoleProp, J: Joints): [Vec, Vec][] {
     const t = (i * Math.PI) / 2;
     out.push([off(a, 0.018, t), off(b, 0.018, t)]);
   }
-  // plates on the sleeve just short of the hands (heaviest nearest when `plates` is set)
+  // plates on the sleeve nearest the hands (heaviest first when `plates` is set). Default toward the
+  // pivot; `"past"` puts them on the free end beyond the hands so the grip sits under the stack
+  // (T-bar / landmine row; Melvin, 2026-12-18).
   const discs: PoleDisc[] =
     p.plates !== undefined ? p.plates.slice(0, POLE_MAX_PLATES) : p.plate === 0 ? [] : [{ r: p.plate ?? 0.2, w: 0.045 }];
-  let along = 0.12;
+  const pastSleeve = p.sleeve === "past";
+  // Past sleeve: first plate face right at the hands so the grip reads under the weights.
+  let along = pastSleeve ? 0.02 : 0.12;
   for (let n = 0; n < POLE_MAX_PLATES; n++) {
     const disc = discs[n];
     if (!disc) {
       for (let i = 0; i < POLE_PLATE_SEGS; i++) out.push([b, b]);
       continue;
     }
-    const near: Vec = [h[0] - u[0] * along, h[1] - u[1] * along, h[2] - u[2] * along];
-    const far: Vec = [h[0] - u[0] * (along + disc.w), h[1] - u[1] * (along + disc.w), h[2] - u[2] * (along + disc.w)];
+    const s = pastSleeve ? 1 : -1;
+    const near: Vec = [h[0] + s * u[0] * along, h[1] + s * u[1] * along, h[2] + s * u[2] * along];
+    const far: Vec = [h[0] + s * u[0] * (along + disc.w), h[1] + s * u[1] * (along + disc.w), h[2] + s * u[2] * (along + disc.w)];
     for (let i = 0; i < 16; i++) {
       const t0 = (i * Math.PI) / 8,
         t1 = ((i + 1) * Math.PI) / 8;

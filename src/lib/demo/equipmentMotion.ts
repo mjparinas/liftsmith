@@ -52,8 +52,20 @@ function handsOf(p: Pose, grip: number): [Vec, Vec] {
  * draws that bar (a `pole`) instead of a level barbell or a handle, the hands close together on it.
  * Hands keep the free family's path (so arms stay in reach); only the grip is narrowed onto the sleeve.
  */
-function landmine(m: Motion): Motion {
+function landmine(
+  m: Motion,
+  o: {
+    /** Extra sleeve past the hands. */
+    past?: number;
+    /**
+     * T-bar / landmine row: pivot on the floor behind the lifter so the shaft runs forward and up
+     * between the legs to the hands (Melvin, 2026-12-18).
+     */
+    straddle?: boolean;
+  } = {},
+): Motion {
   const oneHand = m.hold === "R";
+  const past = o.past ?? 0.08;
   const pose: Motion["pose"] = (B, d) => {
     const p = m.pose(B, d);
     const h = p.hand;
@@ -65,9 +77,18 @@ function landmine(m: Motion): Motion {
     grip: LANDMINE_GRIP,
     pose,
     props: (B) => {
-      const [l, r] = handsOf(pose(B, 0), LANDMINE_GRIP);
-      const x = Math.max(l[0], r[0]);
-      const pole: Prop = { kind: "pole", from: [x + 1.4, 0.03, 0], to: oneHand ? "handR" : "hands", past: 0.08 };
+      const p0 = pose(B, 0);
+      const [l, r] = handsOf(p0, LANDMINE_GRIP);
+      // Pivot on the floor ahead (presses / rotations). Straddle rows put it behind the hips so the
+      // shaft comes forward and up between the legs; plates sit on the free end past the hands.
+      let pivotX = Math.max(l[0], r[0]) + 1.4;
+      if (o.straddle) {
+        const hipX = p0.hip[0];
+        pivotX = Math.min(l[0], r[0], hipX) - 1.25;
+      }
+      const pole: Prop = o.straddle
+        ? { kind: "pole", from: [pivotX, 0.03, 0], to: oneHand ? "handR" : "hands", past, sleeve: "past" }
+        : { kind: "pole", from: [pivotX, 0.03, 0], to: oneHand ? "handR" : "hands", past };
       return [...(m.props?.(B) ?? []).filter((q) => q.kind !== "cable"), pole];
     },
   };
@@ -120,6 +141,11 @@ function pulleyCables(id: string, m: Motion, pose: Motion["pose"], B: Body, hold
 export function withGear(exerciseId: string, m: Motion): Motion {
   const e = EXERCISE_BY_ID.get(exerciseId);
   if (!e || e.custom) return m;
+  // T-bar row is the same pivoted bar (one end in a corner); without this it drew a level Olympic
+  // barbell and read as a deadlift (Melvin, 2026-12-18). Straddle rows pivot behind the lifter so
+  // the shaft comes up between the legs.
+  // Extra sleeve past the hands so the plate stack sits over the grip.
+  if (exerciseId === "t-bar-row" || exerciseId === "landmine-row") return landmine(m, { past: 0.22, straddle: true });
   if (/(^|-)landmine-/.test(exerciseId)) return landmine(m);
   const has = (q: Equipment) => e.needs.includes(q);
   let load = m.load;

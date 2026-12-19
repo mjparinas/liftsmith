@@ -53,11 +53,18 @@ The 00:05 UTC run on 2026-11-15 failed with "ReferenceError: addDays is not defi
 
 **The email subscription sends `firstDay`** (2026-12-11): the phone counted Sunday weeks itself, but `subscriptionBody` left `firstDay` out, so the server planned those weeks as Monday weeks. The stored `weekStart` was then Sunday midnight, which is not that Monday, and the streak warning treated the week as 0 workouts. A Friday email then said "0 of 3 workouts done this week" after two workouts. The subscription now sends `firstDay`, and a plan with no `firstDay` reads Sunday weeks from a `weekStart` that falls on Sunday, so subscriptions already stored count this week's workouts. Week starts match by local day.
 
+**Stale plans no longer become "0 of N"** (2026-12-18): Melvin still got "Keep your streak: 0 of 3 workouts done this week" on a Friday after training three times. Two more gaps:
+
+1. *Email prefs sync; the subscription id does not.* `messages.email` rides with the profile, but each device's `liftsmith.mailSub` lives only in localStorage. A phone that inherited Email me from another device never called `ensureSub` in `refreshReminders`, so it never reported this week's workouts, and a browser or old phone left behind kept planning from last week's numbers.
+2. *The planner treated another week's numbers as zero this week.* When `weekStart` didn't match the week being planned, `done` became 0 and Friday looked like "0 of 3". It now skips the streak warning unless the plan is for this week, and a workout timestamp in this week counts as at least one day even if `weekDays` was left at 0.
+
+`refreshReminders` always `ensureSub`s before syncing. `freshest` also prefers the subscription that already counted more days this week when the last workout matches.
+
 ## One plan per address, from the freshest device (2026-12-04)
 
 Melvin got "Keep your streak: 0 of 3 workouts done this week" on a Friday after training twice. Each device a lifter signs in on keeps its own email subscription (an id in its localStorage), and each reports the planner's numbers (days trained this week, the last workout, the streak) only while the app runs there. A browser or phone that wasn't opened that week still held last week's numbers, and the daily job planned every subscription on its own, so the stale one sent a streak warning the up-to-date one never would (and two up-to-date devices could each send the same email).
 
-Now one address gets one plan (`freshest` and `schedule` in `src/server/reminders.ts`): the confirmed subscription whose numbers know the newest workout plans, ties go to the oldest subscription so the choice doesn't flip between devices that are both current, and the others' scheduled emails are cancelled. `confirmedTo(email)` reads the siblings through the `reminder_subs_email` index.
+Now one address gets one plan (`freshest` and `schedule` in `src/server/reminders.ts`): the confirmed subscription whose numbers know the newest workout plans, then the one with more days already counted this week, then the newer week start; among equals the oldest, so the choice doesn't flip between devices that are both current, and the others' scheduled emails are cancelled. `confirmedTo(email)` reads the siblings through the `reminder_subs_email` index.
 
 ## App icon badge (2026-11-19)
 

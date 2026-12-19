@@ -51,6 +51,24 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.80.6",
+    day: "2027-01-01",
+    headline: "T-bar row how-to pulls like a row, not a deadlift",
+    changes: [{ id: "tBarRowDemo", kind: "fixed", icon: "dumbbell" }],
+  },
+  {
+    version: "0.80.5",
+    day: "2026-12-31",
+    headline: "Streak emails stop saying zero workouts after you’ve trained",
+    changes: [{ id: "streakMailZero", kind: "fixed", icon: "flame", route: "settings" }],
+  },
+  {
+    version: "0.80.4",
+    day: "2026-12-30",
+    headline: "Sonos volume only moves when you drag the knob",
+    changes: [{ id: "sonosDragVolume", kind: "fixed", icon: "volume", unlock: "more", route: "connections" }],
+  },
+  {
     version: "0.80.3",
     day: "2026-12-29",
     headline: "Body opens at once, with the figure a moment later",
