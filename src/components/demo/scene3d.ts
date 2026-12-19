@@ -495,6 +495,8 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
       transparent: true,
       opacity: 0.95,
       depthWrite: false,
+      // Depth-test against the body so a straddle pole sits between the thighs, not over them.
+      depthTest: true,
     }),
   );
 
@@ -507,6 +509,15 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
       polygonOffset: true,
       polygonOffsetFactor: 2,
       polygonOffsetUnits: 2,
+    }),
+  );
+  // Full-shell depth for straddle poles — no polygon offset, so the shaft hides behind the thighs
+  // instead of drawing over them (Melvin, 2026-12-18).
+  const poleOccludeMat = keep(
+    new MeshBasicMaterial({
+      colorWrite: false,
+      depthWrite: true,
+      side: DoubleSide,
     }),
   );
 
@@ -555,12 +566,16 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
       colD: BufferAttribute;
       gS: BufferGeometry;
       shell: Mesh;
+      /** Depth-only copy of the shell so a landmine shaft hides behind straddled thighs. */
+      depth: Mesh;
       wire: LineSegments;
       diag: LineSegments;
       objs: (Mesh | LineSegments)[];
       inner: Inner;
     }
   >();
+  /** Body parts that should occlude a straddle pole (Melvin, 2026-12-18). */
+  const POLE_DEPTH = /^(torso|thigh|shin|foot)/;
   const ensureParts = (f: Frame) => {
     if (parts.size) return;
     for (const m of f.meshes) {
@@ -585,6 +600,10 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
       gS.setAttribute("aColor", col);
       gS.setIndex(tris);
       const shell = new Mesh(gS, shellMat);
+      // Same surface as the shell, colour off — only writes depth when a pole needs to sit between the legs.
+      const depth = new Mesh(gS, poleOccludeMat);
+      depth.renderOrder = -2;
+      depth.visible = false;
       const wire = new LineSegments(gW, wireMat);
       const diag = new LineSegments(gD, diagMat);
       const objs = [shell, wire, diag];
@@ -609,11 +628,11 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
       const core = new Mesh(coreGeo, occludeMat);
       core.renderOrder = -3;
       const inner: Inner = { core, corePos, pos: iPos, col: iCol, hatch: iHatch, sel: iSel, geo, tris, glow: new Mesh(geo, glowMat) };
-      for (const o of [...objs, core, inner.glow]) {
+      for (const o of [...objs, depth, core, inner.glow]) {
         o.frustumCulled = false;
         fig.add(o);
       }
-      parts.set(m.P.name, { pos, col, colD, gS, shell, wire, diag, objs, inner });
+      parts.set(m.P.name, { pos, col, colD, gS, shell, depth, wire, diag, objs, inner });
     }
   };
 
@@ -1069,6 +1088,7 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
         g.setAttribute("position", new BufferAttribute(new Float32Array(POLE_SEGMENTS * 6), 3));
         const line = new LineSegments(g, silverLineMat);
         line.frustumCulled = false;
+        line.renderOrder = 1;
         propGroup.add(line);
         poles.push({ line, p });
       } else if (p.kind === "band") {
@@ -1333,10 +1353,13 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
       wireMat.opacity = family === "hybrid" ? (s.skeleton ? 0.18 : 0.28) : s.skeleton ? 0.32 : 0.55;
       hybridMat.uniforms.uOp.value = s.skeleton ? 0.55 : 1;
       hybridHairMat.uniforms.uOp.value = s.skeleton ? 0.55 : 1;
+      const poleDepth = poles.length > 0;
       for (const m of f.meshes) {
         const p = parts.get(m.P.name)!;
         const vis = m.P.kind !== "hair" || !!f.body.hair;
         p.shell.visible = vis;
+        // Depth wall for straddled landmine / T-bar shafts (shell itself doesn't write depth).
+        p.depth.visible = vis && poleDepth && POLE_DEPTH.test(m.P.name);
         // wire/diag follow the skin style; matte hides them, hybrid keeps a faint wire
         if (!vis) {
           p.wire.visible = false;

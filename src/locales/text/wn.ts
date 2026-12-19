@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.tBarRowDemo.title": "T-bar row looks like a row",
+  "wn.c.tBarRowDemo.body":
+    "The how-to figure pulls a corner T-bar to the stomach with elbows driving back, instead of hinging up like a deadlift on a level bar.",
   "wn.c.bodyFigureFast.title": "Body opens at once",
   "wn.c.bodyFigureFast.body":
     "The Body tab no longer waits for the 3D figure: it was building stamped barbell plates nobody sees, which took up to two seconds on some phones.",
@@ -629,6 +632,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.tBarRowDemo.title": "El remo en T se ve como un remo",
+  "wn.c.tBarRowDemo.body":
+    "La figura de cómo hacerlo tira la barra en esquina hacia el estómago con los codos atrás, en vez de elevarse como un peso muerto con la barra a nivel.",
   "wn.c.bodyFigureFast.title": "Cuerpo se abre al instante",
   "wn.c.bodyFigureFast.body":
     "La pestaña Cuerpo ya no espera a la figura 3D: construía discos de barra con su peso grabado que nadie veía, y en algunos teléfonos tardaba hasta dos segundos.",
@@ -1275,6 +1281,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.tBarRowDemo.title": "Le rowing T-bar ressemble à un rowing",
+  "wn.c.tBarRowDemo.body":
+    "La figure tire la barre en coin vers le ventre avec les coudes en arrière, au lieu de se relever comme un soulevé de terre sur une barre à plat.",
   "wn.c.bodyFigureFast.title": "Corps s’ouvre tout de suite",
   "wn.c.bodyFigureFast.body":
     "L’onglet Corps n’attend plus la figure 3D : elle construisait des disques de barre gravés que personne ne voyait, ce qui prenait jusqu’à deux secondes sur certains téléphones.",
@@ -1925,6 +1934,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.tBarRowDemo.title": "T-Bar-Rudern sieht aus wie Rudern",
+  "wn.c.tBarRowDemo.body":
+    "Die Anleitungsfigur zieht die Eckstange zum Bauch, Ellbogen nach hinten, statt sich wie beim Kreuzheben an einer waagrechten Stange aufzurichten.",
   "wn.c.bodyFigureFast.title": "Körper öffnet sich sofort",
   "wn.c.bodyFigureFast.body":
     "Der Tab Körper wartet nicht mehr auf die 3D-Figur: Sie baute beschriftete Hantelscheiben, die niemand sah, und das dauerte auf manchen Handys bis zu zwei Sekunden.",
@@ -2570,6 +2582,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.tBarRowDemo.title": "Il rematore T-bar sembra un rematore",
+  "wn.c.tBarRowDemo.body":
+    "La figura di come fare tira la barra in angolo verso lo stomaco con i gomiti indietro, invece di rialzarsi come in uno stacco su una barra orizzontale.",
   "wn.c.bodyFigureFast.title": "Corpo si apre subito",
   "wn.c.bodyFigureFast.body":
     "La scheda Corpo non aspetta più la figura 3D: costruiva dischi del bilanciere con il peso stampato che nessuno vedeva, e su alcuni telefoni servivano fino a due secondi.",
@@ -3214,6 +3229,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.tBarRowDemo.title": "Tバーロウがロウに見えるように",
+  "wn.c.tBarRowDemo.body":
+    "ハウツーのフィギュアは、水平バーでデッドリフトのように起き上がるのではなく、肘を後ろに引きながらコーナーのTバーをお腹へ引きます。",
   "wn.c.bodyFigureFast.title": "「体」がすぐに開くように",
   "wn.c.bodyFigureFast.body":
     "「体」タブが3Dフィギュアを待たなくなりました。表示されないバーベルプレートの刻印まで作っていたため、一部のスマートフォンでは最大2秒かかっていました。",
@@ -3822,6 +3840,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.tBarRowDemo.title": "A remada cavalinho parece uma remada",
+  "wn.c.tBarRowDemo.body":
+    "A figura de como fazer puxa a barra no canto até o abdômen com os cotovelos para trás, em vez de se erguer como um levantamento terra com a barra nivelada.",
   "wn.c.bodyFigureFast.title": "Corpo abre na hora",
   "wn.c.bodyFigureFast.body":
     "A aba Corpo não espera mais pela figura 3D: ela montava anilhas de barra com o peso gravado que ninguém via, o que levava até dois segundos em alguns celulares.",
@@ -4456,6 +4477,8 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.tBarRowDemo.title": "T바 로우가 로우처럼 보여요",
+  "wn.c.tBarRowDemo.body": "방법 피규어가 수평 바를 들고 데드리프트처럼 일어서는 대신, 팔꿈치를 뒤로 보내며 구석 T바를 배 쪽으로 당깁니다.",
   "wn.c.bodyFigureFast.title": "몸 탭이 바로 열려요",
   "wn.c.bodyFigureFast.body":
     "몸 탭이 더 이상 3D 인체 모형을 기다리지 않아요. 보이지도 않는 바벨 원판의 무게 표시까지 만들고 있어서 일부 휴대폰에서는 최대 2초가 걸렸어요.",
@@ -5046,6 +5069,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.tBarRowDemo.title": "Wiosłowanie T-bar wygląda jak wiosłowanie",
+  "wn.c.tBarRowDemo.body":
+    "Figurka instruktażowa ciągnie sztangę w narożniku do brzucha z łokciami do tyłu, zamiast prostować się jak przy martwym ciągu na poziomej sztandze.",
   "wn.c.bodyFigureFast.title": "Ciało otwiera się od razu",
   "wn.c.bodyFigureFast.body":
     "Karta Ciało nie czeka już na postać 3D: budowała talerze do sztangi z nadrukowaną wagą, których nikt nie widział, a na niektórych telefonach trwało to do dwóch sekund.",
@@ -5677,6 +5703,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.tBarRowDemo.title": "T-bar row, row gibi görünüyor",
+  "wn.c.tBarRowDemo.body":
+    "Nasıl yapılır figürü, düz bir barbell ile deadlift gibi doğrulmak yerine dirsekleri geriye iterek köşe T-barını karna doğru çeker.",
   "wn.c.bodyFigureFast.title": "Vücut anında açılıyor",
   "wn.c.bodyFigureFast.body":
     "Vücut sekmesi artık 3D figürü beklemiyor: kimsenin görmediği, üzerinde ağırlık yazan halter plakalarını da oluşturuyordu ve bu bazı telefonlarda iki saniyeyi buluyordu.",

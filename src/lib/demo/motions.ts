@@ -1117,29 +1117,65 @@ function oneArmOverhead(base: Motion): Motion {
 }
 
 // ---------- rows and pulls ----------
-function bentRow(o: { load: Load; lean?: number; oneArm?: boolean; hold?: Hold; grip?: number }): Motion {
+function bentRow(o: {
+  load: Load;
+  lean?: number;
+  oneArm?: boolean;
+  hold?: Hold;
+  grip?: number;
+  /** How far up the torso the hands finish (0 at the hips, 1 at the shoulders). Default 0.42. */
+  pull?: number;
+  /** How far the hands sit off the torso at the top. Default 0.1. */
+  out?: number;
+  /** Wider feet when straddling a T-bar / landmine. */
+  stance?: number;
+  /**
+   * Straddle the bar (T-bar / landmine row): feet wide either side of the midline, hang the hands
+   * on the sleeve between the legs, then row to the stomach.
+   */
+  straddle?: boolean;
+}): Motion {
   const lean = o.lean ?? 48;
+  const pull = o.pull ?? 0.42;
+  const out = o.out ?? 0.1;
+  const stance = o.stance ?? (o.straddle ? 0.32 : 0.15);
   return {
-    phases: TEMPO.liftFirst("Row · 1s", "Lower · 2s", "Hang", "Squeeze"),
+    // Peak effort on the squeeze so stills / OG cards freeze at the rowed top, not the hang
+    // (a mid-hang frame of a T-bar read as a deadlift; Melvin, 2026-12-18).
+    phases: [
+      [0.6, 0, 0, "Hang", 0.35],
+      [1.1, 0, 1, "Row · 1s", 0.95],
+      [0.45, 1, 1, "Squeeze", 1],
+      [1.6, 1, 0, "Lower · 2s", 0.55],
+    ],
     load: o.load,
     hold: o.oneArm ? "R" : o.hold,
-    stance: 0.15,
+    stance,
     grip: o.grip ?? 0.26,
     pose(B, d) {
-      const shX = MIDFOOT + 0.06;
+      const shX = MIDFOOT + (o.straddle ? 0.02 : 0.06);
       const hipX = shX - Math.sin(rad(lean)) * B.torso;
       const hip = V(hipX, standY(B, hipX, 0.93));
       const sh = torsoAt(B, hip, lean);
-      const low = V(sh[0] + 0.02, sh[1] - reach(B) * 0.96);
-      const high = onTorso(hip, sh, lean, 0.42, 0.1);
+      // Straddle: hang the hands under the torso between the thighs (pivot behind; Melvin, 2026-12-18).
+      // Free-end plates sit just past the grip so the hands read under the weights.
+      const low = o.straddle
+        ? V(lerp(hip[0], sh[0], 0.52), Math.max(0.22, sh[1] - reach(B) * 0.94))
+        : V(sh[0] + 0.02, sh[1] - reach(B) * 0.96);
+      // Pull into the stomach; keep the hands a bit off the ribs so the elbows don't pinch shut.
+      const high = onTorso(hip, sh, lean, pull, out);
       const p = lerpV(low, high, d);
       const z = o.grip ?? (o.load === "barbell" ? 0.26 : 0.2);
       const bar = V(p[0], p[1]);
       const pose: Pose = {
         hip,
         sh,
+        // Feet straddling the shaft — slightly ahead of the hands so the bar is clearly between them.
+        ankle: o.straddle ? V(0.22, ANKLE_H, stance) : undefined,
         hand: V(p[0], p[1], z),
-        elbowPole: V(-1, 0.6, 0.5),
+        // Elbows track back and slightly out — a high/narrow pole collapsed them inside the
+        // shoulders on the T-bar (Melvin, 2026-12-18).
+        elbowPole: lerpV(V(-1, 0.5, 0.55), V(-1, 0.55, 0.65), d),
         headBlend: 0.15,
         kneePole: V(1, 0, 0.3),
         bar: o.load === "barbell" ? bar : undefined,
@@ -7422,13 +7458,15 @@ const MOTIONS: Record<string, () => Motion> = {
   "rack-pull": () => deadlift(),
   "good-morning": () => rdl({ load: "barbell" }),
   "pendlay-row": () => bentRow({ load: "barbell", lean: 80 }),
-  "t-bar-row": () => bentRow({ load: "barbell", lean: 55, grip: 0.08 }),
+  // Corner T-bar: straddle the bar (pivot behind), hinge, pull the V-handle to the stomach.
+  // Corner T-bar: straddle the bar (pivot behind), hinge, pull to the stomach (Melvin, 2026-12-18).
+  "t-bar-row": () => bentRow({ load: "barbell", lean: 52, grip: 0.08, pull: 0.34, out: 0.14, straddle: true }),
   "seal-row": () => chestSupportedRow({ load: "seal" }),
   "push-press": () => overhead({ load: "barbell" }),
   "seated-barbell-press": () => overhead({ load: "barbell", seated: true }),
   "landmine-press": () => overhead({ load: "barbell" }),
   "landmine-squat": () => squat({ hold: "goblet", load: "barbell", holdKind: "centre" }),
-  "landmine-row": () => bentRow({ load: "barbell", lean: 55, grip: 0.08 }),
+  "landmine-row": () => bentRow({ load: "barbell", lean: 52, grip: 0.08, pull: 0.34, out: 0.14, straddle: true }),
   "zercher-squat": () => squat({ hold: "front" }),
   "pause-squat": () => squat({ hold: "back" }),
   "barbell-lunge": () => lunge({ step: "back", hands: "hips" }),
