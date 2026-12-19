@@ -304,6 +304,22 @@ describe("recaps, bests and the first workout (email)", () => {
     expect(monday.filter((m) => m.kind === "streak")).toEqual([]);
   });
 
+  it("never turns a stale or half-updated plan into 0 of 3 workouts done this week", () => {
+    // Last week's numbers on a Friday used to become "0 of 3" even after the lifter had trained.
+    const fri = addDays(MON, 4, TZ);
+    const stale = input({
+      days: [],
+      weekStart: addDays(MON, -7, TZ),
+      weekDays: 3,
+      streakWeeks: 1,
+      lastWorkoutAt: at(-3, 18),
+    });
+    expect(plan(stale, fri, addDays(MON, 5, TZ), "email").filter((m) => m.kind === "streak")).toEqual([]);
+    // weekDays left at 0 while lastWorkoutAt is already this week: still not "0 of 3".
+    const half = input({ days: [], weekDays: 0, streakWeeks: 1, lastWorkoutAt: at(2, 18) });
+    expect(plan(half, fri, addDays(MON, 5, TZ), "email").filter((m) => m.kind === "streak")).toEqual([]);
+  });
+
   it("follows a Sunday first day of the week: the recap goes on Saturday and the weekly email on Sunday", () => {
     // Number audit (2026-11-15): emails counted Monday weeks while the app counted the lifter's own.
     const sunStart = addDays(MON, -1, TZ);
