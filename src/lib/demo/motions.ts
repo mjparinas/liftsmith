@@ -1138,7 +1138,8 @@ function bentRow(o: {
   const lean = o.lean ?? 48;
   const pull = o.pull ?? 0.42;
   const out = o.out ?? 0.1;
-  const stance = o.stance ?? (o.straddle ? 0.32 : 0.15);
+  // Wide enough to straddle the shaft, short of overstretching either body's legs (demo.test.ts).
+  const stance = o.stance ?? (o.straddle ? 0.26 : 0.15);
   return {
     // Peak effort on the squeeze so stills / OG cards freeze at the rowed top, not the hang
     // (a mid-hang frame of a T-bar read as a deadlift; Melvin, 2026-12-18).
@@ -1170,8 +1171,8 @@ function bentRow(o: {
       const pose: Pose = {
         hip,
         sh,
-        // Feet straddling the shaft — slightly ahead of the hands so the bar is clearly between them.
-        ankle: o.straddle ? V(0.22, ANKLE_H, stance) : undefined,
+        // Feet near midfoot, wide of the shaft. A planted 0.22 m ahead overstretched the hinge.
+        ankle: o.straddle ? V(MIDFOOT + 0.02, ANKLE_H, stance) : undefined,
         hand: V(p[0], p[1], z),
         // Elbows track back and slightly out — a high/narrow pole collapsed them inside the
         // shoulders on the T-bar (Melvin, 2026-12-18).

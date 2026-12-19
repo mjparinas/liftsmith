@@ -184,11 +184,11 @@ describe("the gear each exercise needs is drawn", () => {
   // the legs, plates on the free end past the hands.
   it("straddles the T-bar between the feet", () => {
     const m = motionFor("t-bar-row");
-    expect(m.stance ?? 0).toBeGreaterThanOrEqual(0.26);
+    expect(m.stance ?? 0).toBeGreaterThanOrEqual(0.24);
     const hang = jointsAt(m, B, 0);
     // Feet wide either side of the midline; hands under the torso on the sleeve between them.
-    expect(hang.ankleR[2]).toBeGreaterThan(0.28);
-    expect(hang.ankleL[2]).toBeLessThan(-0.28);
+    expect(hang.ankleR[2]).toBeGreaterThan(0.22);
+    expect(hang.ankleL[2]).toBeLessThan(-0.22);
     expect(Math.abs(hang.handR[2])).toBeLessThan(0.1);
     expect(hang.handR[0]).toBeLessThan(hang.ankleR[0]);
     expect(hang.handR[0]).toBeGreaterThan(hang.hipR[0] - 0.05);
