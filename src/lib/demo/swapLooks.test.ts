@@ -108,7 +108,7 @@ describe("the gear each exercise needs is drawn", () => {
     }
   });
   it("draws a landmine bar from the floor to the hands, and cables from a pulley", () => {
-    for (const id of ["landmine-press", "landmine-row", "landmine-rotation", "landmine-squat"]) {
+    for (const id of ["landmine-press", "landmine-row", "landmine-rotation", "landmine-squat", "t-bar-row"]) {
       const pole = props(id).find((p) => p.kind === "pole");
       expect(pole, id).toBeDefined();
       expect(motionFor(id).load, id).toBe("none");
@@ -134,7 +134,7 @@ describe("the gear each exercise needs is drawn", () => {
   });
 
   it("keeps landmine hands on a narrow sleeve grip within arm reach", () => {
-    for (const id of ["landmine-press", "landmine-chest-press", "landmine-row", "landmine-squat"]) {
+    for (const id of ["landmine-press", "landmine-chest-press", "landmine-row", "landmine-squat", "t-bar-row"]) {
       const m = motionFor(id);
       expect(m.grip, id).toBe(0.06);
       expect(
@@ -147,6 +147,56 @@ describe("the gear each exercise needs is drawn", () => {
         expect(Math.hypot(J.handL[0] - J.shL[0], J.handL[1] - J.shL[1], J.handL[2] - J.shL[2]), `${id} L at ${d}`).toBeLessThan(reach);
         expect(Math.hypot(J.handR[0] - J.shR[0], J.handR[1] - J.shR[1], J.handR[2] - J.shR[2]), `${id} R at ${d}`).toBeLessThan(reach);
       }
+    }
+  });
+
+  // Melvin, 2026-12-18: T-bar row looked like a deadlift (level Olympic bar, hips driving the bar).
+  // The bar pivots from the floor, the hips stay put, and the hands row up toward the stomach.
+  it("rows the T-bar to the stomach without standing up like a deadlift", () => {
+    const m = motionFor("t-bar-row");
+    expect(props("t-bar-row").some((p) => p.kind === "pole")).toBe(true);
+    expect(m.load).toBe("none");
+    const hang = jointsAt(m, B, 0);
+    const top = jointsAt(m, B, 1);
+    expect(top.handR[1] - hang.handR[1]).toBeGreaterThan(0.15);
+    expect(Math.abs(top.hipR[1] - hang.hipR[1])).toBeLessThan(0.04);
+    expect(Math.abs(top.shR[1] - hang.shR[1])).toBeLessThan(0.04);
+    // elbows bend: hands finish closer to the shoulders than they start
+    const hangReach = Math.hypot(hang.handR[0] - hang.shR[0], hang.handR[1] - hang.shR[1], hang.handR[2] - hang.shR[2]);
+    const topReach = Math.hypot(top.handR[0] - top.shR[0], top.handR[1] - top.shR[1], top.handR[2] - top.shR[2]);
+    expect(hangReach - topReach).toBeGreaterThan(0.12);
+  });
+
+  // Melvin, 2026-12-18: elbows pinched inside the shoulders at the squeeze.
+  it("keeps T-bar elbows back without pinching inside the shoulders", () => {
+    const top = jointsAt(motionFor("t-bar-row"), B, 1);
+    const upper = Math.hypot(top.elbowR[0] - top.shR[0], top.elbowR[1] - top.shR[1], top.elbowR[2] - top.shR[2]);
+    const fore = Math.hypot(top.handR[0] - top.elbowR[0], top.handR[1] - top.elbowR[1], top.handR[2] - top.elbowR[2]);
+    const span = Math.hypot(top.handR[0] - top.shR[0], top.handR[1] - top.shR[1], top.handR[2] - top.shR[2]);
+    const bend = (Math.acos(Math.min(1, Math.max(-1, (upper * upper + fore * fore - span * span) / (2 * upper * fore)))) * 180) / Math.PI;
+    expect(top.shR[0] - top.elbowR[0]).toBeGreaterThan(0.12); // elbows behind the shoulders
+    expect(top.elbowR[1]).toBeLessThan(top.shR[1] - 0.04); // not up at the armpit
+    expect(bend).toBeGreaterThan(75); // not pinched shut
+    expect(bend).toBeLessThan(120);
+  });
+
+  // Melvin, 2026-12-18: T-bar rows straddle the bar — pivot behind the lifter, shaft up between
+  // the legs, plates on the free end past the hands.
+  it("straddles the T-bar between the feet", () => {
+    const m = motionFor("t-bar-row");
+    expect(m.stance ?? 0).toBeGreaterThanOrEqual(0.24);
+    const hang = jointsAt(m, B, 0);
+    // Feet wide either side of the midline; hands under the torso on the sleeve between them.
+    expect(hang.ankleR[2]).toBeGreaterThan(0.22);
+    expect(hang.ankleL[2]).toBeLessThan(-0.22);
+    expect(Math.abs(hang.handR[2])).toBeLessThan(0.1);
+    expect(hang.handR[0]).toBeLessThan(hang.ankleR[0]);
+    expect(hang.handR[0]).toBeGreaterThan(hang.hipR[0] - 0.05);
+    const pole = props("t-bar-row").find((p) => p.kind === "pole");
+    expect(pole && pole.kind === "pole" && Array.isArray(pole.from)).toBe(true);
+    if (pole && pole.kind === "pole" && Array.isArray(pole.from)) {
+      expect(pole.from[0]).toBeLessThan(hang.hipR[0] - 0.8);
+      expect(pole.sleeve).toBe("past");
     }
   });
 });
