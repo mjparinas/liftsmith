@@ -51,10 +51,13 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.80.6",
+    version: "0.80.7",
     day: "2027-01-01",
-    headline: "T-bar row how-to pulls like a row, not a deadlift",
-    changes: [{ id: "tBarRowDemo", kind: "fixed", icon: "dumbbell" }],
+    headline: "Suitcase carries count both sides",
+    changes: [
+      { id: "suitcaseBothSides", kind: "fixed", icon: "sides" },
+      { id: "tBarRowDemo", kind: "fixed", icon: "dumbbell" },
+    ],
   },
   {
     version: "0.80.5",
