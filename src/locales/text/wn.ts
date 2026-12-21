@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.suitcaseBothSides.title": "Suitcase carries count both sides",
+  "wn.c.suitcaseBothSides.body":
+    "A dumbbell or kettlebell suitcase carry, the suitcase march, the one-sided dumbbell hold and the one-sided dumbbell carry now plan the seconds for each side. The timer counts one side, gives you a moment to switch hands, then counts the other.",
   "wn.c.tBarRowDemo.title": "T-bar row looks like a row",
   "wn.c.tBarRowDemo.body":
     "The how-to figure pulls a corner T-bar to the stomach with elbows driving back, instead of hinging up like a deadlift on a level bar.",
@@ -638,6 +641,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.suitcaseBothSides.title": "El paseo maleta cuenta ambos lados",
+  "wn.c.suitcaseBothSides.body":
+    "El paseo maleta con mancuerna o kettlebell, la marcha maleta, el sostén unilateral y el paseo con una mancuerna ahora marcan los segundos de cada lado. El temporizador cuenta un lado, te deja un momento para cambiar de mano y luego cuenta el otro.",
   "wn.c.tBarRowDemo.title": "El remo en T se ve como un remo",
   "wn.c.tBarRowDemo.body":
     "La figura de cómo hacerlo tira la barra en esquina hacia el estómago con los codos atrás, en vez de elevarse como un peso muerto con la barra a nivel.",
@@ -1293,6 +1299,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.suitcaseBothSides.title": "La marche valise compte les deux côtés",
+  "wn.c.suitcaseBothSides.body":
+    "La marche valise à l’haltère ou au kettlebell, la marche valise sur place, le maintien unilatéral et le porté à un haltère indiquent maintenant les secondes de chaque côté. Le minuteur compte un côté, laisse un instant pour changer de main, puis compte l’autre.",
   "wn.c.tBarRowDemo.title": "Le rowing T-bar ressemble à un rowing",
   "wn.c.tBarRowDemo.body":
     "La figure tire la barre en coin vers le ventre avec les coudes en arrière, au lieu de se relever comme un soulevé de terre sur une barre à plat.",
@@ -1952,6 +1961,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.suitcaseBothSides.title": "Koffertragen zählt beide Seiten",
+  "wn.c.suitcaseBothSides.body":
+    "Koffertragen mit Kurzhantel oder Kettlebell, Koffer-Marschieren, einseitiges Halten und einseitiges Kurzhanteltragen planen die Sekunden jetzt pro Seite. Der Timer zählt eine Seite, gibt einen Moment zum Handwechsel und zählt dann die andere.",
   "wn.c.tBarRowDemo.title": "T-Bar-Rudern sieht aus wie Rudern",
   "wn.c.tBarRowDemo.body":
     "Die Anleitungsfigur zieht die Eckstange zum Bauch, Ellbogen nach hinten, statt sich wie beim Kreuzheben an einer waagrechten Stange aufzurichten.",
@@ -2606,6 +2618,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.suitcaseBothSides.title": "La camminata a valigia conta entrambi i lati",
+  "wn.c.suitcaseBothSides.body":
+    "La camminata a valigia con manubrio o kettlebell, la marcia a valigia, la tenuta unilaterale e il trasporto con un manubrio ora indicano i secondi di ogni lato. Il timer conta un lato, lascia un momento per cambiare mano e poi conta l’altro.",
   "wn.c.tBarRowDemo.title": "Il rematore T-bar sembra un rematore",
   "wn.c.tBarRowDemo.body":
     "La figura di come fare tira la barra in angolo verso lo stomaco con i gomiti indietro, invece di rialzarsi come in uno stacco su una barra orizzontale.",
@@ -3259,6 +3274,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.suitcaseBothSides.title": "スーツケースキャリーは左右とも数えます",
+  "wn.c.suitcaseBothSides.body":
+    "ダンベルやケトルベルのスーツケースキャリー、スーツケースマーチ、片手ホールド、片手キャリーは、秒数が片側ずつになりました。タイマーは片方を数え、持ち替える時間を置いてからもう片方を数えます。",
   "wn.c.tBarRowDemo.title": "Tバーロウがロウに見えるように",
   "wn.c.tBarRowDemo.body":
     "ハウツーのフィギュアは、水平バーでデッドリフトのように起き上がるのではなく、肘を後ろに引きながらコーナーのTバーをお腹へ引きます。",
@@ -3876,6 +3894,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.suitcaseBothSides.title": "A caminhada unilateral conta os dois lados",
+  "wn.c.suitcaseBothSides.body":
+    "A caminhada unilateral com halter ou kettlebell, a marcha, a sustentação e o carregamento com um halter agora planejam os segundos de cada lado. O timer conta um lado, dá um instante para trocar de mão e depois conta o outro.",
   "wn.c.tBarRowDemo.title": "A remada cavalinho parece uma remada",
   "wn.c.tBarRowDemo.body":
     "A figura de como fazer puxa a barra no canto até o abdômen com os cotovelos para trás, em vez de se erguer como um levantamento terra com a barra nivelada.",
@@ -4519,6 +4540,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.suitcaseBothSides.title": "수트케이스 캐리는 양쪽을 세요",
+  "wn.c.suitcaseBothSides.body":
+    "덤벨이나 케틀벨 수트케이스 캐리, 수트케이스 마치, 한쪽 홀드, 한쪽 캐리는 이제 초를 한쪽 기준으로 잡아요. 타이머가 한쪽을 세고, 손을 바꿀 틈을 준 뒤 다른 쪽을 세요.",
   "wn.c.tBarRowDemo.title": "T바 로우가 로우처럼 보여요",
   "wn.c.tBarRowDemo.body": "방법 피규어가 수평 바를 들고 데드리프트처럼 일어서는 대신, 팔꿈치를 뒤로 보내며 구석 T바를 배 쪽으로 당깁니다.",
   "wn.c.streakMailZero.title": "연속 기록 메일이 이번 주 운동을 셉니다",
@@ -5117,6 +5141,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.suitcaseBothSides.title": "Spacer z walizką liczy obie strony",
+  "wn.c.suitcaseBothSides.body":
+    "Spacer z walizką z hantlem lub kettlebellem, marsz, utrzymanie w jednej ręce i noszenie jednego hantla planują teraz sekundy na każdą stronę. Timer liczy jedną stronę, daje chwilę na zmianę ręki i potem liczy drugą.",
   "wn.c.tBarRowDemo.title": "Wiosłowanie T-bar wygląda jak wiosłowanie",
   "wn.c.tBarRowDemo.body":
     "Figurka instruktażowa ciągnie sztangę w narożniku do brzucha z łokciami do tyłu, zamiast prostować się jak przy martwym ciągu na poziomej sztandze.",
@@ -5757,6 +5784,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.suitcaseBothSides.title": "Suitcase carry iki tarafı da sayar",
+  "wn.c.suitcaseBothSides.body":
+    "Dambıl veya kettlebell suitcase carry, suitcase march, tek taraflı tutuş ve tek dambıl taşıma artık saniyeleri her taraf için planlar. Zamanlayıcı bir tarafı sayar, el değiştirmek için kısa bir süre verir, sonra diğerini sayar.",
   "wn.c.tBarRowDemo.title": "T-bar row, row gibi görünüyor",
   "wn.c.tBarRowDemo.body":
     "Nasıl yapılır figürü, düz bir barbell ile deadlift gibi doğrulmak yerine dirsekleri geriye iterek köşe T-barını karna doğru çeker.",
