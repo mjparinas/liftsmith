@@ -8241,7 +8241,7 @@ const ROWS: Row[] = [
     "carry",
     0.25,
     "Stand tall with a heavy dumbbell in one hand.",
-    ["Hold still without leaning toward the weight", "Shoulders level, ribs down"],
+    ["Hold still without leaning toward the weight", "Shoulders level, ribs down", "Switch hands"],
   ],
   [
     "db-suitcase-carry",
@@ -8253,7 +8253,7 @@ const ROWS: Row[] = [
     "carry",
     0.25,
     "A heavy dumbbell in one hand, the other arm free.",
-    ["Walk with short steps, standing tall", "Don't lean away from or toward the weight"],
+    ["Walk with short steps, standing tall", "Don't lean away from or toward the weight", "Switch hands"],
   ],
   [
     "db-rack-carry",

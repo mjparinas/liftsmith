@@ -54,22 +54,17 @@ describe("implements and sides", () => {
       "one-and-a-half-squat", // "one-and-a-half" reps, both legs
     ]);
     const missing = EXERCISES.filter(
-      (e) =>
-        !e.cardio &&
-        oneSided.test(e.name) &&
-        !/carry|suitcase march|one-sided .*hold/i.test(e.name) &&
-        !perSide(e.id) &&
-        !notOneSided.has(e.id),
+      (e) => !e.cardio && oneSided.test(e.name) && !/carry/i.test(e.name) && !perSide(e.id) && !notOneSided.has(e.id),
     ).map((e) => `${e.id} (${e.name})`);
     expect(missing).toEqual([]);
   });
 
-  // Melvin, 2026-11-12: "dumbbell suitcase carry and most if not all carries are time based not side based,
-  // don't say switch sides". Carries, marches and one-sided holds are one timed set.
-  it("never treats a carry, march or one-sided hold as one side then the other", () => {
-    const walked = EXERCISES.filter((e) => /carry|suitcase march|one-sided .*hold/i.test(e.name) && perSide(e.id)).map((e) => e.id);
-    expect(walked).toEqual([]);
-    for (const id of ["db-suitcase-carry", "kb-suitcase-carry", "kb-mixed-carry", "suitcase-hold", "suitcase-march"])
+  // A suitcase carry (and the matching hold, march and one-sided dumbbell carry) is walked or held
+  // on one side, then the other. Farmer's, rack, goblet and mixed carries stay one timed set.
+  it("logs suitcase carries, the one-sided hold and the march on each side", () => {
+    for (const id of ["db-suitcase-carry", "kb-suitcase-carry", "suitcase-hold", "suitcase-march", "db-farmers-walk-heavy"])
+      expect(perSide(id), id).toBe(true);
+    for (const id of ["farmers-carry", "kb-mixed-carry", "db-mixed-carry", "kb-crossbody-carry", "db-rack-carry", "goblet-carry"])
       expect(perSide(id), id).toBe(false);
   });
 
@@ -95,6 +90,11 @@ describe("volume", () => {
     expect(setVolume(set("db-row", 30, 10))).toBe(600);
     expect(totalReps(set("db-row", 30, 8, { repsL: 10, repsR: 8 }))).toBe(18);
     expect(setVolume(set("db-row", 30, 8, { repsL: 10, repsR: 8 }))).toBe(540);
+  });
+
+  it("counts both sides of a suitcase carry", () => {
+    expect(setVolume(set("db-suitcase-carry", 24, 40))).toBe(24 * 40 * 2);
+    expect(totalReps(set("db-suitcase-carry", 24, 40, { repsL: 40, repsR: 32 }))).toBe(72);
   });
 
   it("counts a pair and both legs on split squats", () => {

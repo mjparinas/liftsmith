@@ -21,6 +21,8 @@ describe("one side at a time", () => {
   it("says the reps or the hold are per side, everywhere the set is written out", () => {
     expect(repsText(exercise("split-squat"), 8)).toBe("8 reps each side");
     expect(repsText(exercise("side-plank-star"), 30)).toBe("30 s each side");
+    expect(repsText(exercise("db-suitcase-carry"), 40)).toBe("40 s each side");
+    expect(repsText(exercise("farmers-carry"), 40)).toBe("40 s");
     expect(setText(exercise("db-row"), 30, 10, "kg")).toBe("30 kg × 10 reps each side");
     expect(repsText(exercise("back-squat"), 5)).toBe("5 reps");
   });

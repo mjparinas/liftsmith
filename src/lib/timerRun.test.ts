@@ -69,6 +69,17 @@ describe("Start timer from a watch", () => {
     expect(w.u).toBeUndefined();
   });
 
+  it("offers a suitcase carry as each side, with time to switch hands", () => {
+    const a = useApp.getState().active!;
+    const first = { ...a.plan.items[0]!, exerciseId: "db-suitcase-carry" };
+    useApp.setState({
+      active: { ...a, plan: { ...a.plan, items: [first, ...a.plan.items.slice(1)] }, weight: 24, reps: 40 },
+    });
+    const o = offer();
+    expect(o.spec).toEqual({ target: 40, sides: 2, up: false });
+    expect(startLabel(o.spec, clock)).toBe("Start timer · 0:40 a side");
+  });
+
   it("starts at the moment of the tap, only for the set on screen, and only once", () => {
     const o = offer();
     const tap = Date.now() - s(3);
