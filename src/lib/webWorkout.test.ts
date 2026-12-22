@@ -1,6 +1,6 @@
 // The website's workout generator (docs/decisions/workout-generator.md): the code in its links, the workout the
 // engine writes for each choice, the reasons the page shows, and the link that opens it in the app.
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 
 import { GEN_EN } from "@/locales/site/tools/gen/en";
@@ -40,8 +40,8 @@ const options = fc.record({
 });
 
 describe("the code in a generator link", () => {
-  it("gives back every choice", () => {
-    fc.assert(
+  it("gives back every choice", async () => {
+    await fc.assert(
       fc.property(options, (o) => {
         const back = decodeGen(encodeGen(o))!;
         expect(back).toEqual({ ...o, equipment: EQUIPMENT.filter((e) => o.equipment.includes(e)) });
@@ -50,8 +50,8 @@ describe("the code in a generator link", () => {
     );
   });
 
-  it("never crashes on junk and says no to it", () => {
-    fc.assert(
+  it("never crashes on junk and says no to it", async () => {
+    await fc.assert(
       fc.property(fc.string({ maxLength: 60 }), (s) => {
         const o = decodeGen(s);
         if (o) expect(encodeGen(o)).toBe(s);
@@ -113,8 +113,8 @@ describe("the workout", () => {
     expect(seen.size).toBeGreaterThan(1);
   });
 
-  it("uses only the equipment picked, only the area picked, and fits the time", () => {
-    fc.assert(
+  it("uses only the equipment picked, only the area picked, and fits the time", async () => {
+    await fc.assert(
       fc.property(options, (o) => {
         const { plan } = generateWeb(o);
         const can = new Set(available(o.equipment).map((e) => e.id));
