@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 
 import { DAY, makeProfile, makeSet, makeTestGym, NOW } from "@/test/factories";
@@ -227,10 +227,10 @@ describe("buildWeights", () => {
     expect(buildWeights([ts("bench-press", "db-fly")], { favourites: ["bench-press"] }, NOW).lowered()).toEqual([]);
   });
 
-  it("keeps every weight positive and never below the floor share of its popularity", () => {
+  it("keeps every weight positive and never below the floor share of its popularity", async () => {
     const ids = ["bench-press", "db-fly", "kb-windmill", "back-squat"];
     const id = fc.constantFrom(...ids);
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.array(fc.record({ from: id, to: id, age: fc.integer({ min: -DAY, max: 2 * SWAP_FORGET }) }), { maxLength: 40 }),
         fc.subarray(ids),
