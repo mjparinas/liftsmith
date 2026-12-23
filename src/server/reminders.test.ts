@@ -83,6 +83,18 @@ async function confirmed(now = MON - 3600_000) {
   return { store, ...f };
 }
 
+describe("capped confirmations", () => {
+  it("sends nothing but still answers pending, and drops the old address's link", async () => {
+    const { mail, sent } = fakeMail();
+    const store = memoryStore();
+    await subscribe(ok(body()), store, mail, env, MON);
+    const r = await subscribe(ok(body({ email: "other@example.com" })), store, mail, env, MON, null, async () => false);
+    expect(r.body.status).toBe("pending");
+    expect(sent).toHaveLength(1);
+    expect((await store.get(ID))?.confirmHash).toBeNull();
+  });
+});
+
 describe("checking the subscription", () => {
   it("accepts what the app sends and normalises the address", () => {
     const b = ok(body());

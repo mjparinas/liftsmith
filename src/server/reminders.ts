@@ -319,9 +319,12 @@ function extras(x: Record<string, unknown>): Partial<PlanFields> {
 
 export type Result = { code: number; body: { status?: Status; error?: string } };
 
-async function sendConfirm(sub: Sub, store: Store, mail: Mailer, env: Env, now: number): Promise<boolean> {
+/** Says whether a confirmation may go to this address: the route passes the shared caps (mailCap.ts). */
+export type AllowConfirm = (email: string) => Promise<boolean>;
+
+async function sendConfirm(sub: Sub, store: Store, mail: Mailer, env: Env, now: number, allow: AllowConfirm): Promise<boolean> {
   const recent = sub.confirmSends.filter((t) => now - t < DAY);
-  if (recent.length >= CAPS.confirmPerDay) return false;
+  if (recent.length >= CAPS.confirmPerDay || !(await allow(sub.email))) return false;
   const token = hex(32);
   sub.confirmHash = sha256(token);
   sub.confirmSends = [...recent, now];
@@ -346,6 +349,7 @@ export async function subscribe(
   env: Env,
   now: number,
   verified: Verified | null = null,
+  allow: AllowConfirm = async () => true,
 ): Promise<Result> {
   const prev = await store.get(body.id);
   if (prev && !same(prev.tokenHash, sha256(body.token))) return { code: 403, body: { error: "Not yours" } };
@@ -370,7 +374,7 @@ export async function subscribe(
       confirmSends: [],
     };
     if (trusted) return activate(sub, store, mail, env, now);
-    await sendConfirm(sub, store, mail, env, now);
+    if (!(await sendConfirm(sub, store, mail, env, now, allow))) await store.put(sub);
     return { code: 200, body: { status: "pending" } };
   }
 
@@ -380,14 +384,14 @@ export async function subscribe(
     // A new address, or someone who unsubscribed turning email back on: confirm again before sending anything,
     // unless it's the signed-in account's own address (and, after an unsubscribe, the lifter turned email back on).
     await cancelScheduled(sub, store, mail, now, () => true);
-    Object.assign(sub, { email: body.email, status: "pending" as Status, confirmedAt: null, consentAt: body.consentAt });
+    Object.assign(sub, { email: body.email, status: "pending" as Status, confirmHash: null, confirmedAt: null, consentAt: body.consentAt });
     if (trusted && (prev.status !== "unsubscribed" || back)) return activate(sub, store, mail, env, now);
-    if (!(await sendConfirm(sub, store, mail, env, now))) await store.put(sub);
+    if (!(await sendConfirm(sub, store, mail, env, now, allow))) await store.put(sub);
     return { code: 200, body: { status: "pending" } };
   }
   if (prev.status === "pending" && trusted) return activate(sub, store, mail, env, now);
   if (prev.status === "pending" && body.resubscribe) {
-    if (!(await sendConfirm(sub, store, mail, env, now))) await store.put(sub);
+    if (!(await sendConfirm(sub, store, mail, env, now, allow))) await store.put(sub);
     return { code: 200, body: { status: "pending" } };
   }
   await store.put(sub);
