@@ -26,6 +26,7 @@ import { placeDeletes } from "./gymPlaces";
 import { posterDeletes } from "./gymPosters";
 import { clientIp } from "./http";
 import { verifiedEmail, verifyIdToken, type Claims, type Provider } from "./idToken";
+import { allowStrangerMail } from "./mailCap";
 import { programReviewCleanup } from "./programReviews";
 import { codeMail } from "./reminderEmails";
 import { forgetReminderSubs } from "./remindersDb";
@@ -199,8 +200,12 @@ export function resendMail(): SendMail | null {
   };
 }
 
+const hasAccount = async (email: string) =>
+  (await query("SELECT 1 FROM accounts WHERE email = ? UNION ALL SELECT 1 FROM account_identities WHERE email = ? LIMIT 1", [email, email]))
+    .length > 0;
+
 /** Emails a six-digit sign-in code. Answers the same whether or not the address has an account. */
-export async function startEmail(email: string, mail: SendMail | null, now = Date.now()): Promise<Result> {
+export async function startEmail(email: string, mail: SendMail | null, now = Date.now(), ip?: string): Promise<Result> {
   // The store review account signs in with its fixed code (review.ts): nothing to send, and nothing is sent.
   if (isReviewEmail(email)) return { code: 200, body: { ok: true } };
   const rows = await query<{ sent: number; window_start: number }>("SELECT sent, window_start FROM account_codes WHERE email = ?", [email]);
@@ -208,6 +213,9 @@ export async function startEmail(email: string, mail: SendMail | null, now = Dat
   const fresh = !r || Number(r.window_start) < now - 86_400_000;
   const sent = fresh ? 0 : Number(r.sent);
   if (sent >= CODES_A_DAY) return { code: 429, body: { error: "Too many codes for this address today. Try again tomorrow." } };
+  // An address with no account could be anyone's, so those share a cap (mailCap.ts). Over it, the answer is the
+  // same and nothing is sent or changed: saying "busy" would tell which addresses have accounts.
+  if (!(await hasAccount(email)) && !(await allowStrangerMail("code", email, ip, now))) return { code: 200, body: { ok: true } };
   const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
   await run(
     `INSERT INTO account_codes (email, code_hash, expires_at, tries, sent, window_start) VALUES (?, ?, ?, 0, ?, ?)
