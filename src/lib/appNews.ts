@@ -51,7 +51,7 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.81.1",
+    version: "0.81.2",
     day: "2027-01-01",
     headline: "Rest no longer shows Log set, and Undo puts leftover rest back",
     changes: [
@@ -60,6 +60,7 @@ export const RELEASES: readonly AppRelease[] = [
       { id: "tBarRowDemo", kind: "fixed", icon: "dumbbell" },
       { id: "undoRestBack", kind: "fixed", icon: "undo" },
       { id: "restNoLog", kind: "better", icon: "clock" },
+      { id: "wearRound", kind: "fixed", icon: "watch", gate: "native" },
     ],
   },
   {
