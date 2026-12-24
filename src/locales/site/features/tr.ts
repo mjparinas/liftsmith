@@ -885,7 +885,7 @@ export const tr: FeaturesText = {
     },
     "desk-keys": {
       name: "Klavye araması ve yüzen dinlenme zamanlayıcısı",
-      body: "Masaüstü web uygulamasında Ctrl veya ⌘K herhangi bir ekrana veya ayara gider, ? kısayolları listeler, G sonra bir harf bir sekmeye gider. Dinlenirken Zamanlayıcıyı yüzdür, tarayıcı destekliyorsa geri sayım, Seti kaydet ve +30 sn içeren küçük bir pencere açar. Sekme başlığı da okunmamış koç mesajlarının yanında dinlenme geri sayımını gösterir.",
+      body: "Masaüstü web uygulamasında Ctrl veya ⌘K herhangi bir ekrana veya ayara gider, ? kısayolları listeler, G sonra bir harf bir sekmeye gider. Dinlenirken Zamanlayıcıyı yüzdür, tarayıcı destekliyorsa geri sayım, Dinlenmeyi atla ve +30 sn içeren küçük bir pencere açar. Sekme başlığı da okunmamış koç mesajlarının yanında dinlenme geri sayımını gösterir.",
       note: "Fareli geniş pencerede web uygulaması. Yüzen zamanlayıcı için Chrome veya Edge gerekir.",
     },
     "web-install": {

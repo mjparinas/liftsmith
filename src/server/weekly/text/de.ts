@@ -126,6 +126,7 @@ export const emails: Record<string, Words> = {
       "Schalte den automatischen Pausentimer ab, wenn du ihn lieber selbst startest.",
       "Im Geistmodus trittst du gegen deine letzte Einheit jeder Übung an, mit ihren Gewichten, Wiederholungen und Pausen auf dem Pausentimer.",
       "Ein sanftes Vibrieren 10 Sekunden vor Pausenende, am Handy und an der Uhr, hat einen eigenen Schalter.",
+      "In der Pause gibt es kein Satz eintragen. Überspring die Pause, wenn du bereit bist, und trag dann den nächsten Satz ein.",
     ],
     dyk: "Die Einhandbedienung legt die Knöpfe für Gewicht und Wiederholungen neben „Satz eintragen“, unter deinen linken oder rechten Daumen.",
   },

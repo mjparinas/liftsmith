@@ -81,7 +81,7 @@ export const en = {
     "On tempo and paused lifts, like a tempo squat or a paused bench, adds Count tempo above Log set. Tap it as you take the weight: after 3, 2, 1 it counts every second of each rep in sound and buzzes, a falling note to lower, a steady one to hold and a rising one to lift, then stops after your reps. Log set is still one tap.",
   "lab.volumeLog.title": "Volume button logs a set",
   "lab.volumeLog.body":
-    "During a workout, press volume up on your phone or Bluetooth earbuds to log the set as planned, the same as tapping Log set. Pressed during rest, it logs the next set. The volume goes straight back and your music keeps playing; volume down still turns it down. Works while Liftsmith is on screen.",
+    "During a workout, press volume up on your phone or Bluetooth earbuds to log the set as planned, the same as tapping Log set. Pressed during rest, it skips rest so you can log the next set when you're ready. The volume goes straight back and your music keeps playing; volume down still turns it down. Works while Liftsmith is on screen.",
   "lab.sonos.title": "Sonos",
   "lab.sonos.body":
     "Control a Sonos speaker from the workout: what's playing, skip, pause and volume. It can also follow the workout, turning the music up for sets and down for rest, starting a Sonos favourite and pausing at the end. Connect Sonos in Connected apps.",
@@ -169,7 +169,7 @@ export const es: Partial<Record<Key, Message>> = {
     "En los ejercicios con tempo o con pausa, como la sentadilla con tempo o el press de banca con pausa, añade Marcar el tempo encima de Registrar serie. Tócalo al coger el peso: tras 3, 2, 1 cuenta cada segundo de cada repetición con sonidos y vibraciones, una nota que baja para bajar, una fija para aguantar y una que sube para subir, y se detiene al terminar tus repeticiones. Registrar la serie sigue siendo un solo toque.",
   "lab.volumeLog.title": "El botón de volumen registra la serie",
   "lab.volumeLog.body":
-    "Durante un entrenamiento, pulsa subir volumen en el teléfono o en los auriculares Bluetooth para registrar la serie como estaba prevista, igual que al tocar Registrar serie. Si lo pulsas durante el descanso, registra la serie siguiente. El volumen vuelve enseguida a su nivel y tu música sigue sonando; bajar volumen sigue bajándolo. Funciona mientras Liftsmith está en pantalla.",
+    "Durante un entrenamiento, pulsa subir volumen en el teléfono o en los auriculares Bluetooth para registrar la serie como estaba prevista, igual que al tocar Registrar serie. Si lo pulsas durante el descanso, salta el descanso para que registres la siguiente cuando estés listo. El volumen vuelve enseguida a su nivel y tu música sigue sonando; bajar volumen sigue bajándolo. Funciona mientras Liftsmith está en pantalla.",
   "lab.sonos.title": "Sonos",
   "lab.sonos.body":
     "Controla un altavoz Sonos desde el entrenamiento: qué suena, saltar, pausar y volumen. También puede seguir el entrenamiento, subiendo la música en las series y bajándola en el descanso, empezando un favorito de Sonos y pausando al final. Conecta Sonos en Apps conectadas.",
@@ -255,7 +255,7 @@ export const fr: Partial<Record<Key, Message>> = {
     "Sur les exercices avec tempo ou avec pause, comme le squat tempo ou le développé couché avec pause, ajoute Compter le tempo au-dessus de Valider la série. Touche-le en prenant la charge : après 3, 2, 1, il compte chaque seconde de chaque répétition par des sons et des vibrations, une note qui descend pour descendre, une note fixe pour tenir et une note qui monte pour monter, puis s'arrête après tes répétitions. Valider la série reste une seule touche.",
   "lab.volumeLog.title": "Le bouton de volume valide la série",
   "lab.volumeLog.body":
-    "Pendant une séance, appuyez sur volume + du téléphone ou des écouteurs Bluetooth pour valider la série comme prévu, comme en touchant Valider la série. Pendant le repos, il valide la série suivante. Le volume revient aussitôt et votre musique continue ; volume − baisse toujours le son. Fonctionne tant que Liftsmith est à l'écran.",
+    "Pendant une séance, appuyez sur volume + du téléphone ou des écouteurs Bluetooth pour valider la série comme prévu, comme en touchant Valider la série. Pendant le repos, il passe le repos pour que vous validiez la suivante quand vous êtes prêt. Le volume revient aussitôt et votre musique continue ; volume − baisse toujours le son. Fonctionne tant que Liftsmith est à l'écran.",
   "lab.sonos.title": "Sonos",
   "lab.sonos.body":
     "Contrôlez une enceinte Sonos depuis la séance : ce qui joue, titre suivant, pause et volume. Elle peut aussi suivre la séance, monter le son pendant les séries et le baisser au repos, lancer un favori Sonos et se mettre en pause à la fin. Connectez Sonos dans Apps connectées.",
@@ -343,7 +343,7 @@ export const de: Partial<Record<Key, Message>> = {
     "Bei Tempo- und Pausenübungen wie Tempo-Kniebeugen oder Bankdrücken mit Pause erscheint über „Satz eintragen“ die Schaltfläche Tempo zählen. Tippe sie an, wenn du das Gewicht aufnimmst: Nach 3, 2, 1 zählt sie jede Sekunde jeder Wiederholung mit Tönen und Vibration, ein fallender Ton zum Ablassen, ein gleichbleibender zum Halten und ein steigender zum Hochdrücken, und hört nach deinen Wiederholungen auf. Satz eintragen bleibt ein Tippen.",
   "lab.volumeLog.title": "Lautstärketaste trägt den Satz ein",
   "lab.volumeLog.body":
-    "Drück während des Trainings am Handy oder an den Bluetooth-Kopfhörern auf „Lauter“, um den Satz wie geplant einzutragen, genau wie mit „Satz eintragen“. In der Pause trägt sie den nächsten Satz ein. Die Lautstärke springt sofort zurück und deine Musik läuft weiter; „Leiser“ macht weiterhin leiser. Funktioniert, solange Liftsmith auf dem Bildschirm ist.",
+    "Drück während des Trainings am Handy oder an den Bluetooth-Kopfhörern auf „Lauter“, um den Satz wie geplant einzutragen, genau wie mit „Satz eintragen“. In der Pause überspringt sie die Pause, damit du den nächsten Satz eintragen kannst, wenn du bereit bist. Die Lautstärke springt sofort zurück und deine Musik läuft weiter; „Leiser“ macht weiterhin leiser. Funktioniert, solange Liftsmith auf dem Bildschirm ist.",
   "lab.sonos.title": "Sonos",
   "lab.sonos.body":
     "Steuere einen Sonos-Lautsprecher aus dem Training: was läuft, überspringen, pausieren und Lautstärke. Die Musik kann auch dem Training folgen, lauter in den Sätzen und leiser in der Pause, einen Sonos-Favoriten starten und am Ende pausieren. Verbinde Sonos in Verbundene Apps.",
@@ -428,7 +428,7 @@ export const it: Partial<Record<Key, Message>> = {
     "Negli esercizi a tempo o con fermo, come lo squat a tempo o la panca con fermo, aggiunge Conta il tempo sopra Registra serie. Toccalo mentre prendi il peso: dopo 3, 2, 1 conta ogni secondo di ogni ripetizione con suoni e vibrazioni, una nota che scende per scendere, una ferma per tenere e una che sale per salire, poi si ferma dopo le tue ripetizioni. Registrare la serie resta un solo tocco.",
   "lab.volumeLog.title": "Il tasto del volume registra la serie",
   "lab.volumeLog.body":
-    "Durante l'allenamento, premi volume su del telefono o degli auricolari Bluetooth per registrare la serie come prevista, come toccare Registra serie. Se lo premi durante il recupero, registra la serie successiva. Il volume torna subito com'era e la musica continua; volume giù continua ad abbassarlo. Funziona mentre Liftsmith è sullo schermo.",
+    "Durante l'allenamento, premi volume su del telefono o degli auricolari Bluetooth per registrare la serie come prevista, come toccare Registra serie. Se lo premi durante il recupero, salta il recupero così registri la serie successiva quando sei pronto. Il volume torna subito com'era e la musica continua; volume giù continua ad abbassarlo. Funziona mentre Liftsmith è sullo schermo.",
   "lab.sonos.title": "Sonos",
   "lab.sonos.body":
     "Controlla un altoparlante Sonos dall'allenamento: cosa suona, salta, pausa e volume. Può anche seguire l'allenamento, alzando la musica nelle serie e abbassandola nel recupero, avviando un preferito Sonos e mettendo in pausa alla fine. Collega Sonos in App collegate.",
@@ -513,7 +513,7 @@ export const ja: Partial<Record<Key, Message>> = {
     "テンポスクワットや一時停止ベンチプレスなど、テンポや停止のある種目で「セットを記録」の上に「テンポを数える」が出ます。重さを持つときにタップすると、3、2、1のあとに各レップの1秒ごとを音と振動で数えます。下ろすときは下がる音、止めるときは同じ音、上げるときは上がる音で、決めたレップ数が終わると止まります。セットの記録はこれまでどおりワンタップです。",
   "lab.volumeLog.title": "音量ボタンでセットを記録",
   "lab.volumeLog.body":
-    "ワークアウト中にスマホまたはBluetoothイヤホンの音量アップを押すと、「セットを記録」をタップしたのと同じく予定どおりにセットを記録します。休憩中に押すと次のセットを記録します。音量はすぐ元に戻り、音楽はそのまま流れます。音量ダウンはこれまでどおり音量を下げます。Liftsmithが画面に表示されている間に使えます。",
+    "ワークアウト中にスマホまたはBluetoothイヤホンの音量アップを押すと、「セットを記録」をタップしたのと同じく予定どおりにセットを記録します。休憩中に押すと休憩をスキップし、準備ができたら次のセットを記録できます。音量はすぐ元に戻り、音楽はそのまま流れます。音量ダウンはこれまでどおり音量を下げます。Liftsmithが画面に表示されている間に使えます。",
   "lab.sonos.title": "Sonos",
   "lab.sonos.body":
     "ワークアウト中に Sonos スピーカーを操作します。再生中の曲、スキップ、一時停止、音量。ワークアウトに合わせて、セット中は音楽を大きく、休憩中は小さくし、Sonos のお気に入りで始めて、終了時に一時停止することもできます。連携アプリで Sonos を接続してください。",
@@ -599,7 +599,7 @@ export const pt: Partial<Record<Key, Message>> = {
     "Em exercícios com cadência ou pausa, como um agachamento com cadência ou um supino com pausa, adiciona Contar cadência acima de Registrar série. Toque quando pegar o peso: depois de 3, 2, 1, ele conta cada segundo de cada rep com sons e vibrações, uma nota descendo para baixar, uma constante para segurar e uma subindo para subir, e para depois das suas reps. Registrar série continua sendo um toque.",
   "lab.volumeLog.title": "Botão de volume registra a série",
   "lab.volumeLog.body":
-    "Durante o treino, aperte o volume para cima no celular ou nos fones Bluetooth para registrar a série como planejado, igual a tocar em Registrar série. Apertado durante o descanso, registra a próxima série. O volume volta na hora e sua música continua tocando; o volume para baixo continua abaixando. Funciona com o Liftsmith na tela.",
+    "Durante o treino, aperte o volume para cima no celular ou nos fones Bluetooth para registrar a série como planejado, igual a tocar em Registrar série. Apertado durante o descanso, pula o descanso para você registrar a próxima quando estiver pronto. O volume volta na hora e sua música continua tocando; o volume para baixo continua abaixando. Funciona com o Liftsmith na tela.",
   "lab.sonos.title": "Sonos",
   "lab.sonos.body":
     "Controle uma caixa Sonos pelo treino: o que está tocando, pular, pausar e volume. Ela também pode acompanhar o treino, aumentando a música nas séries e abaixando no descanso, tocando um favorito do Sonos no início e pausando no fim. Conecte o Sonos em Apps conectados.",
@@ -683,7 +683,7 @@ export const ko: Partial<Record<Key, Message>> = {
     "템포 스쿼트나 포즈 벤치 프레스 같은 템포 및 정지 리프트에서 세트 기록 위에 템포 세기를 추가해요. 무게를 들 때 탭하세요. 3, 2, 1 뒤에 반복마다 매초를 소리와 진동으로 세어 줘요. 내릴 때는 내려가는 음, 버틸 때는 일정한 음, 올릴 때는 올라가는 음이고, 반복을 마치면 멈춰요. 세트 기록은 여전히 한 번 탭이에요.",
   "lab.volumeLog.title": "볼륨 버튼으로 세트 기록",
   "lab.volumeLog.body":
-    "운동 중에 휴대폰이나 Bluetooth 이어폰의 볼륨 업 버튼을 누르면 세트 기록을 탭한 것처럼 계획대로 세트를 기록해요. 휴식 중에 누르면 다음 세트를 기록해요. 볼륨은 바로 원래대로 돌아가고 음악도 계속 재생돼요. 볼륨 다운은 그대로 볼륨을 줄여요. Liftsmith가 화면에 떠 있을 때 작동해요.",
+    "운동 중에 휴대폰이나 Bluetooth 이어폰의 볼륨 업 버튼을 누르면 세트 기록을 탭한 것처럼 계획대로 세트를 기록해요. 휴식 중에 누르면 휴식을 건너뛰어, 준비되면 다음 세트를 기록할 수 있어요. 볼륨은 바로 원래대로 돌아가고 음악도 계속 재생돼요. 볼륨 다운은 그대로 볼륨을 줄여요. Liftsmith가 화면에 떠 있을 때 작동해요.",
   "lab.sonos.title": "Sonos",
   "lab.sonos.body":
     "운동 중에 Sonos 스피커를 조작하세요. 재생 중인 곡, 건너뛰기, 일시 정지, 볼륨이에요. 운동에 맞춰 세트 때는 음악을 키우고 휴식 때는 줄이며, 시작할 때 Sonos 즐겨찾기를 틀고 끝날 때 일시 정지할 수도 있어요. 연결된 앱에서 Sonos를 연결하세요.",
@@ -767,7 +767,7 @@ export const tr: Partial<Record<Key, Message>> = {
     "Tempo squat ya da duraklamalı bench press gibi tempolu ve duraklamalı hareketlerde Seti kaydet'in üstüne Tempoyu say ekler. Ağırlığı alırken dokun: 3, 2, 1'den sonra her tekrarın her saniyesini ses ve titreşimle sayar; indirmek için düşen bir nota, tutmak için sabit bir nota, kaldırmak için yükselen bir nota, tekrarların bitince de durur. Seti kaydet hâlâ tek dokunuş.",
   "lab.volumeLog.title": "Ses tuşu seti kaydeder",
   "lab.volumeLog.body":
-    "Antrenman sırasında, seti plana göre kaydetmek için telefonunda ya da Bluetooth kulaklığında sesi açma tuşuna bas; Seti kaydet'e dokunmakla aynı. Dinlenmede basarsan sonraki seti kaydeder. Ses hemen eski haline döner ve müziğin çalmaya devam eder; ses kısma tuşu yine sesi kısar. Liftsmith ekrandayken çalışır.",
+    "Antrenman sırasında, seti plana göre kaydetmek için telefonunda ya da Bluetooth kulaklığında sesi açma tuşuna bas; Seti kaydet'e dokunmakla aynı. Dinlenmede basarsan dinlenmeyi atlar, hazır olunca sonraki seti kaydedersin. Ses hemen eski haline döner ve müziğin çalmaya devam eder; ses kısma tuşu yine sesi kısar. Liftsmith ekrandayken çalışır.",
   "lab.sonos.title": "Sonos",
   "lab.sonos.body":
     "Antrenmandan bir Sonos hoparlörünü kontrol et: çalan şarkı, geçme, duraklatma ve ses. Antrenmanı da takip edebilir: setlerde müziği açar, dinlenmede kısar, bir Sonos favorisini başlatır ve sonunda duraklatır. Sonos'u Bağlı uygulamalar'dan bağla.",
@@ -852,7 +852,7 @@ export const pl: Partial<Record<Key, Message>> = {
     "W ćwiczeniach z tempem i pauzą, jak przysiad z tempem czy wyciskanie z pauzą, dodaje Licz tempo nad Zapisz serię. Stuknij, gdy bierzesz ciężar: po 3, 2, 1 odlicza każdą sekundę każdego powtórzenia dźwiękiem i wibracją, opadający ton przy opuszczaniu, równy przy zatrzymaniu i rosnący przy podnoszeniu, a po twoich powtórzeniach milknie. Zapisz serię to nadal jedno stuknięcie.",
   "lab.volumeLog.title": "Przycisk głośności zapisuje serię",
   "lab.volumeLog.body":
-    "Podczas treningu naciśnij głośniej na telefonie lub słuchawkach Bluetooth, żeby zapisać serię zgodnie z planem, tak jak stuknięcie Zapisz serię. Naciśnięty w przerwie zapisuje następną serię. Głośność od razu wraca, a muzyka gra dalej; ciszej nadal ścisza. Działa, gdy Liftsmith jest na ekranie.",
+    "Podczas treningu naciśnij głośniej na telefonie lub słuchawkach Bluetooth, żeby zapisać serię zgodnie z planem, tak jak stuknięcie Zapisz serię. Naciśnięty w przerwie pomija przerwę, żebyś zapisał następną serię, gdy będziesz gotowy. Głośność od razu wraca, a muzyka gra dalej; ciszej nadal ścisza. Działa, gdy Liftsmith jest na ekranie.",
   "lab.sonos.title": "Sonos",
   "lab.sonos.body":
     "Steruj głośnikiem Sonos z treningu: co gra, następny utwór, pauza i głośność. Może też podążać za treningiem: podgłaśniać muzykę w seriach i ściszać w przerwach, włączać ulubione z Sonos na start i pauzować na koniec. Połącz Sonos w Połączonych aplikacjach.",

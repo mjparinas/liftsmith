@@ -126,6 +126,7 @@ export const emails: Record<string, Words> = {
       "Desactiva el temporizador de descanso automático si prefieres iniciarlo tú.",
       "El modo fantasma te deja competir con tu última sesión de cada ejercicio, con sus pesos, repeticiones y descansos en el temporizador.",
       "Una vibración suave 10 segundos antes de que acabe el descanso, en el teléfono y el reloj, tiene su propio interruptor.",
+      "Durante el descanso no hay Registrar serie. Salta el descanso cuando estés listo y luego registra la siguiente.",
     ],
     dyk: "Los controles a una mano ponen los botones de peso y repeticiones junto a Registrar serie, bajo tu pulgar izquierdo o derecho.",
   },

@@ -8,7 +8,7 @@ import { useDesktop } from "@/lib/layout";
 import { useApp } from "@/lib/store";
 
 // Keyboard shortcuts for the workout on the desktop layout (docs/decisions/desktop-layout.md, stage 3; Melvin chose
-// the workout as a focused panel on desktop): L logs the set (ending rest first, like the volume button), ↑ and ↓
+// the workout as a focused panel on desktop): L logs the set (during rest it skips rest, like the volume button), ↑ and ↓
 // change the reps and Shift with ↑ or ↓ the weight. Never while typing in a box, while a sheet is open, or with
 // Ctrl, Cmd or Alt held (the browser's own shortcuts). L is a single-letter shortcut, so it follows the switch on the
 // shortcuts list (deskKeys.ts, WCAG 2.1.4). The keys are shown in one quiet line under Log set.
@@ -52,7 +52,11 @@ export function KeyboardLog({ paused, ...keys }: Keys & { paused: boolean }) {
           onLog: () => {
             const st = useApp.getState();
             if (!st.active) return;
-            if (st.active.restUntil && st.active.restUntil > Date.now()) st.skipRest();
+            // During rest L skips rest, the same as Skip rest; Log set waits until rest is over.
+            if (st.active.restUntil && st.active.restUntil > Date.now()) {
+              st.skipRest();
+              return;
+            }
             k.onLog();
           },
         },

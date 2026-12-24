@@ -127,6 +127,7 @@ export const emails: Record<string, Words> = {
       "Coupez le minuteur de repos automatique si vous préférez le lancer vous-même.",
       "Le mode fantôme vous fait affronter votre dernière séance de chaque exercice, avec ses charges, répétitions et repos sur le minuteur.",
       "Une vibration douce 10 secondes avant la fin du repos, sur le téléphone et la montre, a son propre interrupteur.",
+      "Pendant le repos, il n’y a pas de Valider la série. Passez le repos quand vous êtes prêt, puis validez la suivante.",
     ],
     dyk: "Les commandes à une main placent les boutons de charge et de répétitions à côté d'Enregistrer la série, sous votre pouce gauche ou droit.",
   },

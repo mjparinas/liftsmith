@@ -824,7 +824,7 @@ export const de: FeaturesText = {
     },
     "desk-keys": {
       name: "Tastatursuche und schwebender Pausentimer",
-      body: "In der Desktop-Web-App öffnet Ctrl oder ⌘K jede Ansicht oder Einstellung, ? listet die Kürzel, und G plus ein Buchstabe wechselt den Tab. In der Pause öffnet Timer schweben lassen ein kleines Fenster obenauf mit Countdown, Satz eintragen und +30 s, wo der Browser es kann. Der Tab-Titel zeigt den Countdown neben ungelesenen Coach-Nachrichten.",
+      body: "In der Desktop-Web-App öffnet Ctrl oder ⌘K jede Ansicht oder Einstellung, ? listet die Kürzel, und G plus ein Buchstabe wechselt den Tab. In der Pause öffnet Timer schweben lassen ein kleines Fenster obenauf mit Countdown, Pause überspringen und +30 s, wo der Browser es kann. Der Tab-Titel zeigt den Countdown neben ungelesenen Coach-Nachrichten.",
       note: "Web-App in einem breiten Fenster mit Maus. Der schwebende Timer braucht Chrome oder Edge.",
     },
     "web-install": {

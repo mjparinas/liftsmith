@@ -125,6 +125,7 @@ export const emails: Record<string, Words> = {
       "Wyłącz automatyczny minutnik przerwy, jeśli wolisz włączać go samodzielnie.",
       "Tryb ducha pozwala ścigać się z ostatnią sesją każdego ćwiczenia: jej ciężarami, powtórzeniami i przerwami na minutniku.",
       "Delikatna wibracja 10 sekund przed końcem przerwy, na telefonie i zegarku, ma własny przełącznik.",
+      "W przerwie nie ma Zapisz serię. Pomiń przerwę, gdy będziesz gotowy, i wtedy zapisz następną.",
     ],
     dyk: "Obsługa jedną ręką przenosi przyciski ciężaru i powtórzeń obok Zapisz serię, pod twój lewy lub prawy kciuk.",
   },
