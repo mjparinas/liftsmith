@@ -104,6 +104,7 @@ export const emails: Record<string, Words> = {
       "Ağırlıklar ve tekrarlar son antrenmanlarından gelir, takabileceğin ağırlığa yuvarlanır.",
       "Egzersiz çeşitliliği (Ayarlar › Program), egzersizlerin ne sıklıkla değişeceğini belirler.",
       "Ücretsiz kullananlar programlarının yanında haftada bir uyarlanabilir antrenman alır; Pro her günü planlar.",
+      "Salonunda ikisi de varsa göğüs günleri düz bench ile incline arasında sırayla gelir; incline göğüs işi sayılır, böylece omuz işi bir omuz press'inden gelir.",
     ],
     dyk: "Kas öncelikleri (Antrenman tercihleri), sen kapatana kadar bir kasa haftada daha fazla set verir.",
   },
