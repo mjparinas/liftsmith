@@ -514,6 +514,7 @@ Small switches that change how a workout feels.
 - **Smart plate memory:** between sets, only the plates to add or take off.
 - **Ghost mode:** race your last session of each exercise, its weights, reps and rests on the rest timer.
 - **Buzz 10 seconds before rest ends,** on the phone and the watch.
+- **No Log set during rest:** Skip rest, then log the next set.
 
 ### D2 · Did you know: tune the plan
 Free · Lifters · Screen: Settings › Workout › Plan details

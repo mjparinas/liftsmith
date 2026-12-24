@@ -126,6 +126,7 @@ export const emails: Record<string, Words> = {
       "Disattiva il timer di riposo automatico se preferisci avviarlo tu.",
       "La modalità fantasma ti fa sfidare l'ultima sessione di ogni esercizio, con pesi, ripetizioni e riposi sul timer.",
       "Una vibrazione leggera 10 secondi prima della fine del riposo, su telefono e orologio, ha un suo interruttore.",
+      "Durante il recupero non c’è Registra serie. Salta il recupero quando sei pronto, poi registra la serie successiva.",
     ],
     dyk: "I comandi a una mano portano i pulsanti di peso e ripetizioni accanto a Registra serie, sotto il pollice sinistro o destro.",
   },

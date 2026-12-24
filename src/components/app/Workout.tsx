@@ -607,6 +607,10 @@ export function Workout() {
 
   // Log set saves the seconds the timer counted, when it's running; a countdown that ran out logs at its end.
   const logAt = (at?: number, held: Held = null) => {
+    // During rest the set isn't being done: Skip rest first, then Log set. Lock screen and watches still
+    // log through the store, because those surfaces have Log set and no Skip rest.
+    const live = useApp.getState().active;
+    if (live?.restUntil && live.restUntil > Date.now()) return;
     if (held) {
       const a = useApp.getState().active;
       if (a) s.adjust(a.weight, held.reps);
@@ -1049,10 +1053,7 @@ export function Workout() {
                   until={active.restUntil ?? now}
                   total={active.restTotal}
                   next={`${ex.name} · ${loadText(ex, active.weight, profile.unit)} × ${repsText(ex, active.reps)}`}
-                  onLog={() => {
-                    s.skipRest();
-                    log();
-                  }}
+                  onSkip={() => s.skipRest()}
                 />
               }
             />
@@ -1107,7 +1108,7 @@ export function Workout() {
           )}
           {((undoShown && !resting) || voiceLog || tempoCoach || timerStart) && (
             <div className="mb-2 flex flex-wrap items-start justify-center gap-2">
-              {/* While resting, Undo sits beside Log set now instead, clear of the rest card (polish pass, 2026-11-12). */}
+              {/* While resting, Undo sits in the bottom bar instead, clear of the rest card. */}
               {!resting && <UndoChip now={now} warmup={!!s.undoable && s.undoable.prev.warm !== undefined && warmingUp(s.undoable.prev)} />}
               {voiceLog && <VoiceLog unit={unit} onLog={log} paused={!visible || infoOpen || swapOpen || endOpen || whyOpen || planOpen} />}
               {tempoCoach && tempo && (
@@ -1126,22 +1127,12 @@ export function Workout() {
               {coolNext ? t("str.part.toCool") : t("workout.finish")}
             </Button>
           ) : resting ? (
-            <div className="flex items-stretch gap-2">
+            <div className="flex justify-center">
               <UndoChip
                 now={now}
                 className="rounded-2xl"
                 warmup={!!s.undoable && s.undoable.prev.warm !== undefined && warmingUp(s.undoable.prev)}
               />
-              <Button
-                kind="ghost"
-                className="min-w-0 flex-1 py-5 text-xl"
-                onClick={() => {
-                  s.skipRest();
-                  log();
-                }}
-              >
-                {t("workout.logNow")}
-              </Button>
             </div>
           ) : (
             <div className={docked ? `flex items-stretch gap-3 ${hand === "left" ? "flex-row-reverse" : ""}` : ""}>

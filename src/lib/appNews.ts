@@ -51,18 +51,15 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.80.8",
-    day: "2027-01-02",
-    headline: "Workout text and controls fit round Wear OS watches",
-    changes: [{ id: "wearRound", kind: "fixed", icon: "watch", gate: "native" }],
-  },
-  {
-    version: "0.80.7",
+    version: "0.81.1",
     day: "2027-01-01",
-    headline: "Suitcase carries count both sides",
+    headline: "Rest no longer shows Log set, and Undo puts leftover rest back",
     changes: [
       { id: "suitcaseBothSides", kind: "fixed", icon: "sides" },
       { id: "tBarRowDemo", kind: "fixed", icon: "dumbbell" },
+      { id: "undoRestBack", kind: "fixed", icon: "undo" },
+      { id: "restNoLog", kind: "better", icon: "clock" },
+      { id: "wearRound", kind: "fixed", icon: "watch", gate: "native" },
     ],
   },
   {

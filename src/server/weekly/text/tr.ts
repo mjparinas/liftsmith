@@ -126,6 +126,7 @@ export const emails: Record<string, Words> = {
       "Dinlenme sayacını kendin başlatmak istersen otomatik başlamasını kapat.",
       "Hayalet modu, her egzersizde son seansınla yarışmanı sağlar; ağırlıkları, tekrarları ve dinlenmeleri dinlenme sayacında görünür.",
       "Dinlenme bitmeden 10 saniye önce telefonda ve saatte gelen hafif titreşimin kendi anahtarı var.",
+      "Dinlenirken Seti kaydet yok. Hazır olunca dinlenmeyi atla, sonra sonraki seti kaydet.",
     ],
     dyk: "Tek elle kullanım, ağırlık ve tekrar düğmelerini Seti kaydet'in yanına, sol ya da sağ başparmağının altına taşır.",
   },

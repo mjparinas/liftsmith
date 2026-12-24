@@ -40,7 +40,7 @@ describe("VolumeLog", () => {
   const sets = () => useApp.getState().events.filter((e) => e.type === "set");
   const log = () => useApp.getState().logSet();
 
-  it("logs the set on a press, and the next one when pressed during rest", () => {
+  it("logs the set on a press, and skips rest when pressed during rest", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-11-12T18:00:00"));
     const { rerender } = render(<VolumeLog setKey="0:0" onLog={log} paused={false} />);
@@ -50,7 +50,8 @@ describe("VolumeLog", () => {
     rerender(<VolumeLog setKey="0:1" onLog={log} paused={false} />);
     vi.setSystemTime(new Date("2026-11-12T18:00:05"));
     act(() => press());
-    expect(sets()).toHaveLength(2);
+    expect(sets()).toHaveLength(1);
+    expect(useApp.getState().active?.restUntil).toBeNull();
   });
 
   it("hands the key back while paused", () => {

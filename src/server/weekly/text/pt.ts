@@ -127,6 +127,7 @@ export const emails: Record<string, Words> = {
       "Desative o timer de descanso automático se preferir iniciá-lo você mesmo.",
       "O modo fantasma deixa você competir com sua última sessão de cada exercício, com os pesos, reps e descansos dela no timer de descanso.",
       "Uma vibração suave 10 segundos antes do fim do descanso, no celular e no relógio, tem seu próprio botão.",
+      "Durante o descanso não há Registrar série. Pule o descanso quando estiver pronto e depois registre a próxima.",
     ],
     dyk: "Os controles para uma mão levam os botões de peso e reps para perto de Registrar série, sob o seu polegar esquerdo ou direito.",
   },

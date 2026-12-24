@@ -817,7 +817,7 @@ export const it: FeaturesText = {
     },
     "desk-keys": {
       name: "Ricerca da tastiera e timer flottante",
-      body: "Nella web app desktop, Ctrl o ⌘K apre qualsiasi schermata o impostazione, ? elenca le scorciatoie e G più una lettera va a una scheda. In riposo, Timer flottante apre una piccola finestra sempre in primo piano con il conto alla rovescia, Registra serie e +30 s dove il browser lo supporta. Anche il titolo della scheda mostra il conto alla rovescia accanto ai messaggi del coach.",
+      body: "Nella web app desktop, Ctrl o ⌘K apre qualsiasi schermata o impostazione, ? elenca le scorciatoie e G più una lettera va a una scheda. In riposo, Timer flottante apre una piccola finestra sempre in primo piano con il conto alla rovescia, Salta il riposo e +30 s dove il browser lo supporta. Anche il titolo della scheda mostra il conto alla rovescia accanto ai messaggi del coach.",
       note: "Web app in una finestra larga con mouse. Il timer flottante richiede Chrome o Edge.",
     },
     "web-install": {

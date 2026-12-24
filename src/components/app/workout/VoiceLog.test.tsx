@@ -63,11 +63,13 @@ describe("applyVoice", () => {
     expect(applyVoice({ rating: -1 }, "too hard", "kg", log).tone).toBe("warn");
   });
 
-  it("logs during rest, the same as Log now", () => {
+  it("skips rest when a set is said during rest, and does not log it", () => {
     applyVoice({ log: true }, "done", "kg", log);
     expect(s().active!.restUntil).not.toBeNull();
-    applyVoice({ weight: 100, reps: 8 }, "100 for 8", "kg", log);
-    expect(sets()).toHaveLength(2);
+    const out = applyVoice({ weight: 100, reps: 8 }, "100 for 8", "kg", log);
+    expect(sets()).toHaveLength(1);
+    expect(s().active!.restUntil).toBeNull();
+    expect(out.text).toMatch(/skipped/i);
   });
 
   it("takes back the last set", () => {

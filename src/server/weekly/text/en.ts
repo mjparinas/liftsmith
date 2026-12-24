@@ -147,6 +147,7 @@ export const emails: Record<string, Words> = {
       "Turn off the automatic rest timer if you'd rather start it yourself.",
       "Ghost mode lets you race your last session of each exercise, with its weights, reps and rests on the rest timer.",
       "A gentle buzz 10 seconds before rest ends, on the phone and the watch, has its own switch.",
+      "During rest there is no Log set. Skip rest when you're ready, then log the next set.",
     ],
     dyk: "One-handed controls move the weight and rep buttons beside Log set, under your left or right thumb.",
   },
