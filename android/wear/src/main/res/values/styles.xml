@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <style name="WatchLaunchTheme" parent="Theme.SplashScreen.IconBackground">
+        <item name="windowSplashScreenBackground">@android:color/black</item>
+        <!-- The launcher base behind the icon prevents the system from enlarging it to 60dp. -->
+        <item name="windowSplashScreenIconBackgroundColor">@color/bg</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/watch_splash</item>
+        <item name="postSplashScreenTheme">@style/WatchTheme</item>
+    </style>
+
     <style name="WatchTheme" parent="android:Theme.DeviceDefault">
         <item name="android:windowBackground">@color/bg</item>
         <item name="android:colorAccent">@color/accent</item>

@@ -4,6 +4,8 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.wearRound.title": "Round Wear OS watches",
+  "wn.c.wearRound.body": "Text and buttons stay inside the curved edge. Scroll to read longer instructions or reach the last button.",
   "wn.c.suitcaseBothSides.title": "Suitcase carries count both sides",
   "wn.c.suitcaseBothSides.body":
     "A dumbbell or kettlebell suitcase carry, the suitcase march, the one-sided dumbbell hold and the one-sided dumbbell carry now plan the seconds for each side. The timer counts one side, gives you a moment to switch hands, then counts the other.",
@@ -641,6 +643,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.wearRound.title": "Relojes redondos con Wear OS",
+  "wn.c.wearRound.body":
+    "El texto y los botones se ajustan al borde curvo de la pantalla. Desliza para leer instrucciones largas o llegar al último botón.",
   "wn.c.suitcaseBothSides.title": "El paseo maleta cuenta ambos lados",
   "wn.c.suitcaseBothSides.body":
     "El paseo maleta con mancuerna o kettlebell, la marcha maleta, el sostén unilateral y el paseo con una mancuerna ahora marcan los segundos de cada lado. El temporizador cuenta un lado, te deja un momento para cambiar de mano y luego cuenta el otro.",
@@ -1299,6 +1304,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.wearRound.title": "Montres Wear OS rondes",
+  "wn.c.wearRound.body":
+    "Le texte et les boutons restent à l’intérieur du cadran rond. Fais défiler pour lire les consignes longues ou atteindre le dernier bouton.",
   "wn.c.suitcaseBothSides.title": "La marche valise compte les deux côtés",
   "wn.c.suitcaseBothSides.body":
     "La marche valise à l’haltère ou au kettlebell, la marche valise sur place, le maintien unilatéral et le porté à un haltère indiquent maintenant les secondes de chaque côté. Le minuteur compte un côté, laisse un instant pour changer de main, puis compte l’autre.",
@@ -1961,6 +1969,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.wearRound.title": "Runde Wear OS-Uhren",
+  "wn.c.wearRound.body":
+    "Texte und Tasten passen auf das runde Display. Scrolle, um längere Hinweise zu lesen oder die letzte Taste zu erreichen.",
   "wn.c.suitcaseBothSides.title": "Koffertragen zählt beide Seiten",
   "wn.c.suitcaseBothSides.body":
     "Koffertragen mit Kurzhantel oder Kettlebell, Koffer-Marschieren, einseitiges Halten und einseitiges Kurzhanteltragen planen die Sekunden jetzt pro Seite. Der Timer zählt eine Seite, gibt einen Moment zum Handwechsel und zählt dann die andere.",
@@ -2618,6 +2629,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.wearRound.title": "Orologi Wear OS rotondi",
+  "wn.c.wearRound.body":
+    "Testo e pulsanti rimangono all’interno del bordo curvo. Scorri per leggere le istruzioni più lunghe o raggiungere l’ultimo pulsante.",
   "wn.c.suitcaseBothSides.title": "La camminata a valigia conta entrambi i lati",
   "wn.c.suitcaseBothSides.body":
     "La camminata a valigia con manubrio o kettlebell, la marcia a valigia, la tenuta unilaterale e il trasporto con un manubrio ora indicano i secondi di ogni lato. Il timer conta un lato, lascia un momento per cambiare mano e poi conta l’altro.",
@@ -3274,6 +3288,8 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.wearRound.title": "丸型の Wear OS ウォッチ",
+  "wn.c.wearRound.body": "画面の丸い縁で文字やボタンが切れなくなりました。スクロールすると、長い説明の続きや最後のボタンが表示されます。",
   "wn.c.suitcaseBothSides.title": "スーツケースキャリーは左右とも数えます",
   "wn.c.suitcaseBothSides.body":
     "ダンベルやケトルベルのスーツケースキャリー、スーツケースマーチ、片手ホールド、片手キャリーは、秒数が片側ずつになりました。タイマーは片方を数え、持ち替える時間を置いてからもう片方を数えます。",
@@ -3894,6 +3910,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.wearRound.title": "Relógios redondos com Wear OS",
+  "wn.c.wearRound.body":
+    "O texto e os botões ficam dentro da borda curva da tela. Role para ler instruções mais longas ou chegar ao último botão.",
   "wn.c.suitcaseBothSides.title": "A caminhada unilateral conta os dois lados",
   "wn.c.suitcaseBothSides.body":
     "A caminhada unilateral com halter ou kettlebell, a marcha, a sustentação e o carregamento com um halter agora planejam os segundos de cada lado. O timer conta um lado, dá um instante para trocar de mão e depois conta o outro.",
@@ -4540,6 +4559,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.wearRound.title": "원형 Wear OS 시계",
+  "wn.c.wearRound.body":
+    "화면의 둥근 가장자리에서 글자와 버튼이 잘리지 않아요. 스크롤하면 긴 안내문을 끝까지 읽거나 마지막 버튼을 누를 수 있어요.",
   "wn.c.suitcaseBothSides.title": "수트케이스 캐리는 양쪽을 세요",
   "wn.c.suitcaseBothSides.body":
     "덤벨이나 케틀벨 수트케이스 캐리, 수트케이스 마치, 한쪽 홀드, 한쪽 캐리는 이제 초를 한쪽 기준으로 잡아요. 타이머가 한쪽을 세고, 손을 바꿀 틈을 준 뒤 다른 쪽을 세요.",
@@ -5141,6 +5163,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.wearRound.title": "Okrągłe zegarki z Wear OS",
+  "wn.c.wearRound.body":
+    "Tekst i przyciski mieszczą się na okrągłym ekranie. Przewiń, aby przeczytać dłuższe wskazówki lub przejść do ostatniego przycisku.",
   "wn.c.suitcaseBothSides.title": "Spacer z walizką liczy obie strony",
   "wn.c.suitcaseBothSides.body":
     "Spacer z walizką z hantlem lub kettlebellem, marsz, utrzymanie w jednej ręce i noszenie jednego hantla planują teraz sekundy na każdą stronę. Timer liczy jedną stronę, daje chwilę na zmianę ręki i potem liczy drugą.",
@@ -5784,6 +5809,8 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.wearRound.title": "Yuvarlak Wear OS saatler",
+  "wn.c.wearRound.body": "Metin ve düğmeler yuvarlak ekrana sığıyor. Uzun talimatları okumak veya son düğmeye ulaşmak için ekranı kaydır.",
   "wn.c.suitcaseBothSides.title": "Suitcase carry iki tarafı da sayar",
   "wn.c.suitcaseBothSides.body":
     "Dambıl veya kettlebell suitcase carry, suitcase march, tek taraflı tutuş ve tek dambıl taşıma artık saniyeleri her taraf için planlar. Zamanlayıcı bir tarafı sayar, el değiştirmek için kısa bir süre verir, sonra diğerini sayar.",

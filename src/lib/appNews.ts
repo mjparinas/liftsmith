@@ -51,6 +51,12 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.80.8",
+    day: "2027-01-02",
+    headline: "Workout text and controls fit round Wear OS watches",
+    changes: [{ id: "wearRound", kind: "fixed", icon: "watch", gate: "native" }],
+  },
+  {
     version: "0.80.7",
     day: "2027-01-01",
     headline: "Suitcase carries count both sides",
