@@ -178,8 +178,11 @@ describe("first run to finished workout", () => {
     await user.click(screen.getByRole("button", { name: /Log set/ }));
     expect(await screen.findByText("Rest")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "+30 s" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Log set/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Skip rest" })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Skip rest" }));
     expect(screen.getByText(/Set 2 of/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Log set/ })).toBeInTheDocument();
 
     const sets = useApp.getState().events.filter((e) => e.type === "set");
     expect(sets).toHaveLength(1);

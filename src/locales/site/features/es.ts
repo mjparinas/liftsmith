@@ -819,7 +819,7 @@ export const es: FeaturesText = {
     },
     "desk-keys": {
       name: "Búsqueda con teclado y temporizador flotante",
-      body: "En la app web de escritorio, Ctrl o ⌘K salta a cualquier pantalla o ajuste, ? lista los atajos y G más una letra va a una pestaña. En el descanso, Temporizador flotante abre una ventana siempre encima con la cuenta atrás, Registrar serie y +30 s donde el navegador lo permite. La pestaña también muestra la cuenta atrás junto a los mensajes del entrenador.",
+      body: "En la app web de escritorio, Ctrl o ⌘K salta a cualquier pantalla o ajuste, ? lista los atajos y G más una letra va a una pestaña. En el descanso, Temporizador flotante abre una ventana siempre encima con la cuenta atrás, Saltar descanso y +30 s donde el navegador lo permite. La pestaña también muestra la cuenta atrás junto a los mensajes del entrenador.",
       note: "App web en una ventana ancha con ratón. El temporizador flotante necesita Chrome o Edge.",
     },
     "web-install": {

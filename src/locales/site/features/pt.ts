@@ -885,7 +885,7 @@ export const pt: FeaturesText = {
     },
     "desk-keys": {
       name: "Busca no teclado e timer flutuante",
-      body: "No app web para computador, Ctrl ou ⌘K vai a qualquer tela ou ajuste, ? lista os atalhos e G mais uma letra abre uma aba. No descanso, Timer flutuante abre uma janela sempre por cima com a contagem, Registrar série e +30 s onde o navegador permite. O título da aba também mostra a contagem junto com as mensagens do coach.",
+      body: "No app web para computador, Ctrl ou ⌘K vai a qualquer tela ou ajuste, ? lista os atalhos e G mais uma letra abre uma aba. No descanso, Timer flutuante abre uma janela sempre por cima com a contagem, Pular descanso e +30 s onde o navegador permite. O título da aba também mostra a contagem junto com as mensagens do coach.",
       note: "App web numa janela larga com mouse. O timer flutuante precisa do Chrome ou Edge.",
     },
     "web-install": {
