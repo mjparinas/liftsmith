@@ -30,11 +30,19 @@ Melvin approved building them on 2026-11-10 ("Yes to all", after the list of wha
 - **Play Console:** Wear OS has to be added as a form factor once (Test and release › Advanced settings › Form factors › Add Wear OS) before Play takes a Wear bundle. Until then the release's Wear upload step fails on its own (`continue-on-error`) and the phone release goes ahead. Wear OS apps are reviewed against Google's Wear OS quality guidelines, which need watch screenshots in the listing.
 - **App Store Connect:** nothing extra. The archive's automatic signing (`-allowProvisioningUpdates`) registers the watch app's bundle id with HealthKit the first time. If it can't, register `com.getliftsmith.app.watchkitapp` with the HealthKit capability in the Apple Developer portal.
 
+## Play Wear quality on round watches (2026-12-24)
+
+Google Play rejected Wear version code 321 for the launch icon (WO-V15) and content cut off by a round display (WO-V16).
+
+- **Branded launch.** `WorkoutActivity` installs the AndroidX splash before `super.onCreate`. `WatchLaunchTheme` centres the 48dp launcher icon on pure black, then switches to `WatchTheme`. Keep the launcher base colour behind the icon. Without it Wear OS 6 enlarges the icon to 60dp. On the 384px, 320dpi small round emulator the settled launch icon measures 96px across.
+- **Round displays.** The workout, idle screen and personal best or workout summary use the same `WorkoutScrollView`. Its round viewport is 75% of the diameter wide and 64% tall. The diagonal fits inside the circle, and the width fits three 48dp touch targets on a 192dp watch. Long labels wrap and scroll. The scrollbar stays on the outer edge. Rectangular displays use ordinary padding.
+- **Review checks.** Run `./gradlew :wear:connectedDebugAndroidTest` in `android/` with a Wear emulator. Check a cold launch and scroll to both ends of a workout. Replace code 321 on every affected Play track with a newer signed Wear bundle before submitting for review.
+
 ## Play Wear quality: scrollbar and tile (2026-12-02)
 
 Google Play rejected the Wear OS release for two quality hits (Melvin, 2026-12-02: scrollbar is real; tile seemed odd because it already worked on his Galaxy Watch 8).
 
-- **Missing scrollbar (WO-V8):** the workout screen used a `ScrollView` with `android:scrollbars="none"`, so nothing showed when the round face clipped Log set / +30 s. It now uses `scrollbars="vertical"`, a light thumb, `fadeScrollbars="false"`, and `awakenScrollBars` once the content is taller than the screen (`activity_workout.xml`, `WorkoutActivity`). Never set Wear scrollbars to none.
+- **Missing scrollbar (WO-V8):** the workout screen used a `ScrollView` with `android:scrollbars="none"`, so nothing showed when the round face clipped Log set / +30 s. It now uses `scrollbars="vertical"`, a light thumb, `fadeScrollbars="false"`, and `awakenScrollBars` once the content is taller than the viewport (`activity_workout.xml`, `WorkoutScrollView`). Never set Wear scrollbars to none.
 - **Tile "not provided as described" (WO-G2 / functionality):** the Wear APK already ships `TodayTileService` and `TodayComplicationService`, and they work on device. The Play listing only said "quick settings tile" (the phone's Quick Settings tile) and never named the Wear OS tile or complication, which WO-G2 requires when those surfaces ship. The listing now names both and says "phone Quick Settings tile" so reviewers don't look for a Wear Quick Settings surface. App access has a one-line "Wear OS tile: Add tiles > Today's workout." For a longer appeal note (outside the 500-character box): swipe the watch face to the tile carousel, Edit / Add tiles, pick Today's workout; for the complication, edit the watch face and add Liftsmith. `res/raw/keep.xml` keeps the tile preview drawable under R8 resource shrinking so WO-V10's preview can't vanish from a release build.
 - **After shipping:** paste the updated Wear lines from [PLAY_LISTING.md](../PLAY_LISTING.md) (and translations) into Play Console, upload a new Wear bundle to every track that still has the old one, and deactivate the non-compliant APKs as Play's notice says.
 

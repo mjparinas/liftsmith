@@ -1,12 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One column, centred, with room for a round screen's edge. Buttons are at least 52 dp tall (Wear's minimum is 48) and grow with the watch's font size. -->
-<!-- WO-V8: show the scrollbar when the user scrolls (Play Wear quality). fadeScrollbars=false keeps it
-     visible while content can scroll, which picky reviewers expect; never set scrollbars to none. -->
+<!-- Both scroll views inset their viewport on round displays. Keep the WO-V8 scrollbar on the outer edge. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/root"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/bg">
+    android:layout_height="match_parent">
 
 <com.getliftsmith.app.wear.WorkoutScrollView
     android:id="@+id/scroll"
@@ -15,6 +12,10 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
+    android:padding="12dp"
+    android:clipToPadding="true"
+    android:requiresFadingEdge="vertical"
+    android:fadingEdgeLength="12dp"
     android:fadeScrollbars="false"
     android:scrollbarStyle="outsideOverlay"
     android:scrollbarThumbVertical="@drawable/scrollbar_thumb"
@@ -24,17 +25,13 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:minHeight="200dp"
-        android:orientation="vertical"
-        android:paddingStart="22dp"
-        android:paddingTop="26dp"
-        android:paddingEnd="22dp"
-        android:paddingBottom="30dp">
+        android:orientation="vertical">
 
         <TextView
             android:id="@+id/set"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:gravity="center"
             android:textAllCaps="true"
             android:textColor="@color/accent"
             android:textSize="12sp"
@@ -45,9 +42,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:ellipsize="end"
             android:gravity="center"
-            android:maxLines="2"
             android:textColor="@color/ink"
             android:textSize="16sp"
             android:textStyle="bold" />
@@ -58,7 +53,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:maxLines="2"
             android:textColor="@color/dim"
             android:textSize="12sp"
             android:visibility="gone" />
@@ -70,7 +64,6 @@
             android:layout_marginTop="2dp"
             android:fontFeatureSettings="tnum"
             android:gravity="center"
-            android:maxLines="2"
             android:textColor="@color/ink"
             android:textSize="28sp"
             android:textStyle="bold" />
@@ -95,6 +88,7 @@
             <Button
                 android:id="@+id/weightDown"
                 android:layout_width="48dp"
+                android:padding="0dp"
                 android:layout_height="wrap_content"
                 android:minHeight="48dp"
                 android:background="@drawable/button"
@@ -112,15 +106,15 @@
                 android:background="?android:attr/selectableItemBackground"
                 android:fontFeatureSettings="tnum"
                 android:gravity="center"
-                android:maxLines="2"
                 android:minHeight="48dp"
                 android:textColor="@color/ink"
-                android:textSize="18sp"
+                android:textSize="15sp"
                 android:textStyle="bold" />
 
             <Button
                 android:id="@+id/weightUp"
                 android:layout_width="48dp"
+                android:padding="0dp"
                 android:layout_height="wrap_content"
                 android:minHeight="48dp"
                 android:background="@drawable/button"
@@ -142,6 +136,7 @@
             <Button
                 android:id="@+id/repsDown"
                 android:layout_width="48dp"
+                android:padding="0dp"
                 android:layout_height="wrap_content"
                 android:minHeight="48dp"
                 android:background="@drawable/button"
@@ -159,15 +154,15 @@
                 android:background="?android:attr/selectableItemBackground"
                 android:fontFeatureSettings="tnum"
                 android:gravity="center"
-                android:maxLines="2"
                 android:minHeight="48dp"
                 android:textColor="@color/ink"
-                android:textSize="18sp"
+                android:textSize="15sp"
                 android:textStyle="bold" />
 
             <Button
                 android:id="@+id/repsUp"
                 android:layout_width="48dp"
+                android:padding="0dp"
                 android:layout_height="wrap_content"
                 android:minHeight="48dp"
                 android:background="@drawable/button"
@@ -206,6 +201,7 @@
             android:minHeight="48dp"
             android:layout_marginTop="8dp"
             android:background="@drawable/button"
+            android:paddingHorizontal="10dp"
             android:textAllCaps="false"
             android:textColor="@color/ink"
             android:textSize="15sp"
@@ -219,6 +215,7 @@
             android:layout_marginTop="8dp"
             android:background="@drawable/button_primary"
             android:text="@string/log_set"
+            android:paddingHorizontal="10dp"
             android:textAllCaps="false"
             android:textColor="@color/accent_ink"
             android:textSize="16sp"
@@ -232,6 +229,7 @@
             android:layout_marginTop="6dp"
             android:background="@drawable/button"
             android:text="@string/add_30"
+            android:paddingHorizontal="10dp"
             android:textAllCaps="false"
             android:textColor="@color/ink"
             android:textSize="15sp" />
@@ -245,6 +243,7 @@
             android:layout_marginTop="6dp"
             android:background="@drawable/button"
             android:text="@string/machine_taken"
+            android:paddingHorizontal="10dp"
             android:textAllCaps="false"
             android:textColor="@color/ink"
             android:textSize="15sp"
@@ -256,7 +255,6 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:gravity="center"
-            android:maxLines="2"
             android:textColor="@color/dim"
             android:textSize="12sp"
             android:visibility="gone" />
@@ -284,6 +282,7 @@
                 android:minHeight="48dp"
                 android:layout_marginTop="4dp"
                 android:background="@drawable/button"
+                android:paddingHorizontal="10dp"
                 android:textAllCaps="false"
                 android:textColor="@color/ink"
                 android:textSize="14sp" />
@@ -295,6 +294,7 @@
                 android:minHeight="48dp"
                 android:layout_marginTop="4dp"
                 android:background="@drawable/button"
+                android:paddingHorizontal="10dp"
                 android:textAllCaps="false"
                 android:textColor="@color/ink"
                 android:textSize="14sp" />
@@ -306,6 +306,7 @@
                 android:minHeight="48dp"
                 android:layout_marginTop="4dp"
                 android:background="@drawable/button"
+                android:paddingHorizontal="10dp"
                 android:textAllCaps="false"
                 android:textColor="@color/ink"
                 android:textSize="14sp" />
@@ -320,6 +321,7 @@
             android:layout_marginTop="6dp"
             android:background="@drawable/button"
             android:text="@string/finish"
+            android:paddingHorizontal="10dp"
             android:textAllCaps="false"
             android:textColor="@color/ink"
             android:textSize="15sp"
@@ -333,6 +335,7 @@
             android:minHeight="52dp"
             android:layout_marginTop="8dp"
             android:background="@drawable/button_primary"
+            android:paddingHorizontal="10dp"
             android:textAllCaps="false"
             android:textColor="@color/accent_ink"
             android:textSize="15sp"
@@ -348,6 +351,7 @@
             android:layout_marginTop="6dp"
             android:background="@drawable/button"
             android:text="@string/start_on_watch"
+            android:paddingHorizontal="10dp"
             android:textAllCaps="false"
             android:textColor="@color/ink"
             android:textSize="15sp"
@@ -368,23 +372,30 @@
 </com.getliftsmith.app.wear.WorkoutScrollView>
 
     <!-- Personal best or "Workout done": words from the phone; no extra tap. -->
-    <LinearLayout
+    <com.getliftsmith.app.wear.WorkoutScrollView
         android:id="@+id/celebrate"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/bg"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:paddingStart="22dp"
-        android:paddingEnd="22dp"
+        android:fillViewport="true"
+        android:padding="12dp"
+        android:clipToPadding="true"
+        android:fadeScrollbars="false"
+        android:scrollbarStyle="outsideOverlay"
+        android:scrollbarThumbVertical="@drawable/scrollbar_thumb"
+        android:scrollbars="vertical"
         android:visibility="gone">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical">
 
         <TextView
             android:id="@+id/celebrate_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:maxLines="2"
             android:textColor="@color/accent"
             android:textSize="16sp"
             android:textStyle="bold" />
@@ -395,7 +406,6 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:gravity="center"
-            android:maxLines="2"
             android:textColor="@color/ink"
             android:textSize="14sp" />
 
@@ -405,8 +415,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:gravity="center"
-            android:maxLines="2"
             android:textColor="@color/dim"
             android:textSize="12sp" />
     </LinearLayout>
+    </com.getliftsmith.app.wear.WorkoutScrollView>
 </FrameLayout>

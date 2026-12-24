@@ -43,10 +43,14 @@ export function applyVoice(cmd: VoiceCommand, said: string, unit: Unit, onLog: (
     st.adjust(kg, reps);
     const set = `${loadText(ex, kg, unit)} × ${repsText(ex, reps)}`;
     if (cmd.reps !== undefined || cmd.log) {
-      // Said during rest: the set's done, the same as Log now.
-      if (a.restUntil && a.restUntil > now) st.skipRest();
-      onLog();
-      parts.push(t("vl.logged", { set }));
+      // Said during rest: skip rest so Log set can follow. The set isn't logged until rest is over.
+      if (a.restUntil && a.restUntil > now) {
+        st.skipRest();
+        parts.push(t("vl.restSkip"));
+      } else {
+        onLog();
+        parts.push(t("vl.logged", { set }));
+      }
     } else parts.push(t("vl.changed", { set }));
   }
   if (cmd.rating !== undefined) {

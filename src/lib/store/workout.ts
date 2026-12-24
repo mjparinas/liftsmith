@@ -457,7 +457,10 @@ export interface WorkoutSlice {
    * the rest after it ends (or UNDO_MS with no rest), or the next set is logged. Not saved: a reload drops it.
    */
   undoable: { prev: Active; ids: string[]; until: number } | null;
-  /** Takes back the last Log set: its set (or warm-up) is deleted and the set card shows its numbers again. */
+  /**
+   * Takes back the last Log set: its set (or warm-up) is deleted and the set card shows its numbers again.
+   * If that Log set cut a rest that still has time left, that rest comes back with the time remaining.
+   */
   undoLast(): void;
   /** Moves exercise `from` to `to` (indexes into the plan), on Today's plan or among those still to come mid-workout. */
   moveExercise(from: number, to: number): void;
@@ -629,7 +632,12 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
       ];
       const events = get().events.filter((e) => !ids.includes(e.id));
       const now = Date.now();
-      const next: Active = { ...u.prev, lastAt: now, restUntil: null, restReady: undefined };
+      // Log set during rest (often by accident) starts a new rest. Undo puts the set card back, and if the
+      // rest it cut still has time left, that rest too — remaining seconds as if it had kept counting.
+      const restLeft = !!u.prev.restUntil && u.prev.restUntil > now;
+      const restWaiting = u.prev.restReady != null && !u.prev.restUntil;
+      const next: Active =
+        restLeft || restWaiting ? { ...u.prev, lastAt: now } : { ...u.prev, lastAt: now, restUntil: null, restReady: undefined };
       set({ events, stats: derive(events, now), active: next, undoable: null });
       void deleteEvents(ids);
       persistActive(next);

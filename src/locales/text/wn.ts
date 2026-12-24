@@ -4,6 +4,13 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.wearRound.title": "Round Wear OS watches",
+  "wn.c.wearRound.body": "Text and buttons stay inside the curved edge. Scroll to read longer instructions or reach the last button.",
+  "wn.c.restNoLog.title": "Rest has no Log set",
+  "wn.c.restNoLog.body": "While you rest, Log set is gone so a stray tap can't log the next set. Skip rest when you're ready, then log.",
+  "wn.c.undoRestBack.title": "Undo puts the rest timer back",
+  "wn.c.undoRestBack.body":
+    "Logged a set during rest by mistake? Undo takes the set back and, if rest still had time left, brings that rest timer back with the seconds remaining.",
   "wn.c.suitcaseBothSides.title": "Suitcase carries count both sides",
   "wn.c.suitcaseBothSides.body":
     "A dumbbell or kettlebell suitcase carry, the suitcase march, the one-sided dumbbell hold and the one-sided dumbbell carry now plan the seconds for each side. The timer counts one side, gives you a moment to switch hands, then counts the other.",
@@ -641,6 +648,15 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.wearRound.title": "Relojes redondos con Wear OS",
+  "wn.c.wearRound.body":
+    "El texto y los botones se ajustan al borde curvo de la pantalla. Desliza para leer instrucciones largas o llegar al último botón.",
+  "wn.c.restNoLog.title": "En el descanso no hay Registrar serie",
+  "wn.c.restNoLog.body":
+    "Mientras descansas, Registrar serie desaparece para que un toque suelto no registre la siguiente serie. Salta el descanso cuando estés listo y luego registra.",
+  "wn.c.undoRestBack.title": "Deshacer recupera el temporizador de descanso",
+  "wn.c.undoRestBack.body":
+    "¿Registraste una serie durante el descanso por error? Deshacer la quita y, si aún quedaba tiempo de descanso, vuelve a poner ese temporizador con los segundos que quedaban.",
   "wn.c.suitcaseBothSides.title": "El paseo maleta cuenta ambos lados",
   "wn.c.suitcaseBothSides.body":
     "El paseo maleta con mancuerna o kettlebell, la marcha maleta, el sostén unilateral y el paseo con una mancuerna ahora marcan los segundos de cada lado. El temporizador cuenta un lado, te deja un momento para cambiar de mano y luego cuenta el otro.",
@@ -1299,6 +1315,15 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.wearRound.title": "Montres Wear OS rondes",
+  "wn.c.wearRound.body":
+    "Le texte et les boutons restent à l’intérieur du cadran rond. Fais défiler pour lire les consignes longues ou atteindre le dernier bouton.",
+  "wn.c.restNoLog.title": "Pas de Valider la série pendant le repos",
+  "wn.c.restNoLog.body":
+    "Pendant le repos, Valider la série disparaît pour qu’un toucher accidentel n’enregistre pas la série suivante. Passez le repos quand vous êtes prêt, puis validez.",
+  "wn.c.undoRestBack.title": "Annuler remet le minuteur de repos",
+  "wn.c.undoRestBack.body":
+    "Vous avez validé une série pendant le repos par erreur ? Annuler la retire et, s’il restait du temps de repos, remet ce minuteur avec les secondes restantes.",
   "wn.c.suitcaseBothSides.title": "La marche valise compte les deux côtés",
   "wn.c.suitcaseBothSides.body":
     "La marche valise à l’haltère ou au kettlebell, la marche valise sur place, le maintien unilatéral et le porté à un haltère indiquent maintenant les secondes de chaque côté. Le minuteur compte un côté, laisse un instant pour changer de main, puis compte l’autre.",
@@ -1961,6 +1986,15 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.wearRound.title": "Runde Wear OS-Uhren",
+  "wn.c.wearRound.body":
+    "Texte und Tasten passen auf das runde Display. Scrolle, um längere Hinweise zu lesen oder die letzte Taste zu erreichen.",
+  "wn.c.restNoLog.title": "In der Pause kein Satz eintragen",
+  "wn.c.restNoLog.body":
+    "Während der Pause ist Satz eintragen weg, damit ein versehentlicher Tipp den nächsten Satz nicht einträgt. Überspring die Pause, wenn du bereit bist, und trag dann ein.",
+  "wn.c.undoRestBack.title": "Rückgängig holt den Pausentimer zurück",
+  "wn.c.undoRestBack.body":
+    "Satz in der Pause aus Versehen eingetragen? Rückgängig nimmt den Satz zurück und bringt den Pausentimer mit der restlichen Zeit zurück, falls noch Pause übrig war.",
   "wn.c.suitcaseBothSides.title": "Koffertragen zählt beide Seiten",
   "wn.c.suitcaseBothSides.body":
     "Koffertragen mit Kurzhantel oder Kettlebell, Koffer-Marschieren, einseitiges Halten und einseitiges Kurzhanteltragen planen die Sekunden jetzt pro Seite. Der Timer zählt eine Seite, gibt einen Moment zum Handwechsel und zählt dann die andere.",
@@ -2618,6 +2652,15 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.wearRound.title": "Orologi Wear OS rotondi",
+  "wn.c.wearRound.body":
+    "Testo e pulsanti rimangono all’interno del bordo curvo. Scorri per leggere le istruzioni più lunghe o raggiungere l’ultimo pulsante.",
+  "wn.c.restNoLog.title": "In recupero non c’è Registra serie",
+  "wn.c.restNoLog.body":
+    "Mentre recuperi, Registra serie sparisce così un tocco distratto non registra la serie successiva. Salta il recupero quando sei pronto, poi registra.",
+  "wn.c.undoRestBack.title": "Annulla ripristina il timer di recupero",
+  "wn.c.undoRestBack.body":
+    "Hai registrato una serie durante il recupero per errore? Annulla la toglie e, se restava ancora tempo di recupero, rimette quel timer con i secondi rimasti.",
   "wn.c.suitcaseBothSides.title": "La camminata a valigia conta entrambi i lati",
   "wn.c.suitcaseBothSides.body":
     "La camminata a valigia con manubrio o kettlebell, la marcia a valigia, la tenuta unilaterale e il trasporto con un manubrio ora indicano i secondi di ogni lato. Il timer conta un lato, lascia un momento per cambiare mano e poi conta l’altro.",
@@ -3274,6 +3317,14 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.wearRound.title": "丸型の Wear OS ウォッチ",
+  "wn.c.wearRound.body": "画面の丸い縁で文字やボタンが切れなくなりました。スクロールすると、長い説明の続きや最後のボタンが表示されます。",
+  "wn.c.restNoLog.title": "休憩中はセット記録がありません",
+  "wn.c.restNoLog.body":
+    "休憩中は「セットを記録」がなくなり、誤タップで次のセットが記録されません。準備ができたら休憩をスキップし、それから記録します。",
+  "wn.c.undoRestBack.title": "取り消しで休憩タイマーが戻ります",
+  "wn.c.undoRestBack.body":
+    "休憩中に誤ってセットを記録したときは、取り消しでそのセットを戻し、休憩がまだ残っていれば残り秒数のままタイマーも戻します。",
   "wn.c.suitcaseBothSides.title": "スーツケースキャリーは左右とも数えます",
   "wn.c.suitcaseBothSides.body":
     "ダンベルやケトルベルのスーツケースキャリー、スーツケースマーチ、片手ホールド、片手キャリーは、秒数が片側ずつになりました。タイマーは片方を数え、持ち替える時間を置いてからもう片方を数えます。",
@@ -3894,6 +3945,15 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.wearRound.title": "Relógios redondos com Wear OS",
+  "wn.c.wearRound.body":
+    "O texto e os botões ficam dentro da borda curva da tela. Role para ler instruções mais longas ou chegar ao último botão.",
+  "wn.c.restNoLog.title": "No descanso não há Registrar série",
+  "wn.c.restNoLog.body":
+    "Enquanto descansa, Registrar série some para um toque solto não registrar a série seguinte. Pule o descanso quando estiver pronto e depois registre.",
+  "wn.c.undoRestBack.title": "Desfazer devolve o temporizador de descanso",
+  "wn.c.undoRestBack.body":
+    "Registou uma série durante o descanso por engano? Desfazer tira-a e, se ainda restava tempo de descanso, devolve esse temporizador com os segundos que faltavam.",
   "wn.c.suitcaseBothSides.title": "A caminhada unilateral conta os dois lados",
   "wn.c.suitcaseBothSides.body":
     "A caminhada unilateral com halter ou kettlebell, a marcha, a sustentação e o carregamento com um halter agora planejam os segundos de cada lado. O timer conta um lado, dá um instante para trocar de mão e depois conta o outro.",
@@ -4540,6 +4600,14 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.wearRound.title": "원형 Wear OS 시계",
+  "wn.c.wearRound.body":
+    "화면의 둥근 가장자리에서 글자와 버튼이 잘리지 않아요. 스크롤하면 긴 안내문을 끝까지 읽거나 마지막 버튼을 누를 수 있어요.",
+  "wn.c.restNoLog.title": "휴식 중에는 세트 기록이 없어요",
+  "wn.c.restNoLog.body": "쉬는 동안 세트 기록이 사라져 실수로 다음 세트가 기록되지 않아요. 준비되면 휴식을 건너뛴 뒤 기록하세요.",
+  "wn.c.undoRestBack.title": "실행 취소하면 휴식 타이머가 돌아옵니다",
+  "wn.c.undoRestBack.body":
+    "휴식 중에 실수로 세트를 기록했나요? 실행 취소가 그 세트를 되돌리고, 휴식이 아직 남아 있으면 남은 초와 함께 휴식 타이머도 다시 켭니다.",
   "wn.c.suitcaseBothSides.title": "수트케이스 캐리는 양쪽을 세요",
   "wn.c.suitcaseBothSides.body":
     "덤벨이나 케틀벨 수트케이스 캐리, 수트케이스 마치, 한쪽 홀드, 한쪽 캐리는 이제 초를 한쪽 기준으로 잡아요. 타이머가 한쪽을 세고, 손을 바꿀 틈을 준 뒤 다른 쪽을 세요.",
@@ -5141,6 +5209,15 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.wearRound.title": "Okrągłe zegarki z Wear OS",
+  "wn.c.wearRound.body":
+    "Tekst i przyciski mieszczą się na okrągłym ekranie. Przewiń, aby przeczytać dłuższe wskazówki lub przejść do ostatniego przycisku.",
+  "wn.c.restNoLog.title": "W przerwie nie ma Zapisz serię",
+  "wn.c.restNoLog.body":
+    "Podczas przerwy Zapisz serię znika, żeby przypadkowe stuknięcie nie zapisało następnej serii. Pomiń przerwę, gdy będziesz gotowy, i wtedy zapisz.",
+  "wn.c.undoRestBack.title": "Cofnij przywraca timer przerwy",
+  "wn.c.undoRestBack.body":
+    "Zapisałeś serię w trakcie przerwy przez pomyłkę? Cofnij usuwa tę serię i, jeśli przerwa jeszcze trwała, przywraca timer z pozostałymi sekundami.",
   "wn.c.suitcaseBothSides.title": "Spacer z walizką liczy obie strony",
   "wn.c.suitcaseBothSides.body":
     "Spacer z walizką z hantlem lub kettlebellem, marsz, utrzymanie w jednej ręce i noszenie jednego hantla planują teraz sekundy na każdą stronę. Timer liczy jedną stronę, daje chwilę na zmianę ręki i potem liczy drugą.",
@@ -5784,6 +5861,14 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.wearRound.title": "Yuvarlak Wear OS saatler",
+  "wn.c.wearRound.body": "Metin ve düğmeler yuvarlak ekrana sığıyor. Uzun talimatları okumak veya son düğmeye ulaşmak için ekranı kaydır.",
+  "wn.c.restNoLog.title": "Dinlenmede Seti kaydet yok",
+  "wn.c.restNoLog.body":
+    "Dinlenirken Seti kaydet kalkar; yanlışlıkla dokununca sonraki set kaydolmaz. Hazır olunca dinlenmeyi atla, sonra kaydet.",
+  "wn.c.undoRestBack.title": "Geri al dinlenme zamanlayıcısını geri getirir",
+  "wn.c.undoRestBack.body":
+    "Dinlenirken yanlışlıkla set mi kaydettin? Geri al o seti siler ve dinlenme süresi hâlâ kaldıysa zamanlayıcıyı kalan saniyelerle geri getirir.",
   "wn.c.suitcaseBothSides.title": "Suitcase carry iki tarafı da sayar",
   "wn.c.suitcaseBothSides.body":
     "Dambıl veya kettlebell suitcase carry, suitcase march, tek taraflı tutuş ve tek dambıl taşıma artık saniyeleri her taraf için planlar. Zamanlayıcı bir tarafı sayar, el değiştirmek için kısa bir süre verir, sonra diğerini sayar.",
