@@ -288,6 +288,20 @@ const WORKFLOWS = [
 ] as const;
 
 /**
+ * A completed run the Builds card can judge. Cancelled and skipped say nothing about the code.
+ * `action_required` is GitHub waiting for approval and never ran. CI on staging also ignores
+ * pull_request runs: the nightly promotion opens a staging → main PR whose head is `staging`,
+ * CI skips that PR on purpose, and GitHub still records `action_required` or a workflow-file
+ * failure. The staging push after a merge is the run that actually tested the code (2026-12-24).
+ */
+export function countsAsBuildRun(r: GhRun, branch: string): boolean {
+  if (r.status !== "completed") return false;
+  if (r.conclusion === "cancelled" || r.conclusion === "skipped" || r.conclusion === "action_required") return false;
+  if (branch === "staging" && r.event === "pull_request") return false;
+  return true;
+}
+
+/**
  * Main moves by the nightly promotion. CI does not run on that push, or on the promotion pull request (2026-12-05):
  * staging already passed, and the three runs used to start together and each test the same tree. CI's latest run on
  * main is therefore an older commit. When main's head isn't the commit that run tested, the code on main is what
@@ -330,7 +344,7 @@ export async function buildsCheck(): Promise<HealthCheck> {
     WORKFLOWS.map((w) =>
       getJson<{ workflow_runs?: GhRun[] }>(
         "GitHub",
-        `https://api.github.com/repos/${repo}/actions/workflows/${w.file}/runs?per_page=10${w.branch ? `&branch=${w.branch}` : ""}`,
+        `https://api.github.com/repos/${repo}/actions/workflows/${w.file}/runs?per_page=20${w.branch ? `&branch=${w.branch}` : ""}`,
         ghHeaders(),
       )
         .then((r) => r.workflow_runs ?? [])
@@ -361,8 +375,7 @@ export async function buildsCheck(): Promise<HealthCheck> {
       rows.push({ label: w.label, value: runs.message, state: "warn" });
       return;
     }
-    // A cancelled run (a newer push replaced it) says nothing about the code.
-    const done = runs.find((r) => r.status === "completed" && r.conclusion !== "cancelled" && r.conclusion !== "skipped");
+    const done = runs.find((r) => countsAsBuildRun(r, w.branch));
     const running = runs.find((r) => r.status !== "completed");
     if (!done) {
       rows.push({
