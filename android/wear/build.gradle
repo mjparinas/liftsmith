@@ -9,6 +9,7 @@ android {
         applicationId "com.getliftsmith.app"
         // Wear OS 3 and up (API 30), the Data Layer and foreground health services the app relies on.
         minSdkVersion 30
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         targetSdkVersion rootProject.ext.targetSdkVersion
         // Play needs every bundle of one app to have its own version code: Release gives the phone the run number
         // × 2 and the watch the next one up, so they never meet and stay close (Play refuses a code far above the
@@ -43,6 +44,7 @@ android {
 
 dependencies {
     implementation "androidx.core:core:$androidxCoreVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     // ComponentActivity for AmbientLifecycleObserver's LifecycleOwner (getLifecycle).
     implementation "androidx.activity:activity:$androidxActivityVersion"
     implementation "com.google.android.gms:play-services-wearable:$playServicesWearableVersion"
@@ -58,6 +60,8 @@ dependencies {
     implementation "androidx.wear.protolayout:protolayout-material:$wearProtolayoutVersion"
     implementation "androidx.wear.watchface:watchface-complications-data-source:$wearComplicationsVersion"
     implementation "androidx.concurrent:concurrent-futures:$concurrentFuturesVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test:runner:1.7.0"
     testImplementation "junit:junit:$junitVersion"
     // Android's own org.json is a stub in local unit tests.
     testImplementation "org.json:json:20250517"

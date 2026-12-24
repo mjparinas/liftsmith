@@ -4,6 +4,7 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.drawable.Icon;
+import android.os.Build;
 import androidx.wear.watchface.complications.data.ComplicationData;
 import androidx.wear.watchface.complications.data.ComplicationType;
 import androidx.wear.watchface.complications.data.GoalProgressComplicationData;
@@ -34,9 +35,13 @@ public class TodayComplicationService extends ComplicationDataSourceService {
         }
     }
 
+    private static boolean isProgress(ComplicationType type) {
+        return type == ComplicationType.RANGED_VALUE || (Build.VERSION.SDK_INT >= 33 && type == ComplicationType.GOAL_PROGRESS);
+    }
+
     @Override
     public ComplicationData getPreviewData(ComplicationType type) {
-        if (type == ComplicationType.GOAL_PROGRESS || type == ComplicationType.RANGED_VALUE) {
+        if (isProgress(type)) {
             return week(this, type, "This week", 2, 4, "This week");
         }
         return build(this, type, "Push", "45 min", "Push · 45 min · Readiness 82");
@@ -47,7 +52,7 @@ public class TodayComplicationService extends ComplicationDataSourceService {
             String name = context.getString(R.string.app_name);
             return build(context, type, name, "", t == null ? context.getString(R.string.no_today) : t.stale);
         }
-        if ((type == ComplicationType.GOAL_PROGRESS || type == ComplicationType.RANGED_VALUE) && t.hasWeekGoal() && !t.active()) {
+        if (isProgress(type) && t.hasWeekGoal() && !t.active()) {
             String label = t.weekLabel.isEmpty() ? context.getString(R.string.week_goal) : t.weekLabel;
             return week(context, type, label, t.weekDone, t.weekGoal, label);
         }
@@ -62,7 +67,7 @@ public class TodayComplicationService extends ComplicationDataSourceService {
         PlainComplicationText content = plain(label.isEmpty() ? (done + "/" + goal) : label);
         float value = (float) done;
         float target = Math.max(1f, (float) goal);
-        if (type == ComplicationType.GOAL_PROGRESS) {
+        if (Build.VERSION.SDK_INT >= 33 && type == ComplicationType.GOAL_PROGRESS) {
             // Builder(value, targetValue, contentDescription); text/title via setters (watchface-complications-data 1.2).
             GoalProgressComplicationData.Builder b = new GoalProgressComplicationData.Builder(value, target, content)
                 .setText(shortText)
@@ -97,7 +102,7 @@ public class TodayComplicationService extends ComplicationDataSourceService {
                 .setTapAction(tap);
             return b.build();
         }
-        if (type == ComplicationType.GOAL_PROGRESS || type == ComplicationType.RANGED_VALUE) {
+        if (isProgress(type)) {
             return week(context, type, title, 0, 4, text);
         }
         return new NoDataComplicationData();

@@ -4,6 +4,8 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.wearRound.title": "Round Wear OS watches",
+  "wn.c.wearRound.body": "Text and buttons stay inside the curved edge. Scroll to read longer instructions or reach the last button.",
   "wn.c.restNoLog.title": "Rest has no Log set",
   "wn.c.restNoLog.body": "While you rest, Log set is gone so a stray tap can't log the next set. Skip rest when you're ready, then log.",
   "wn.c.undoRestBack.title": "Undo puts the rest timer back",
@@ -646,6 +648,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.wearRound.title": "Relojes redondos con Wear OS",
+  "wn.c.wearRound.body":
+    "El texto y los botones se ajustan al borde curvo de la pantalla. Desliza para leer instrucciones largas o llegar al último botón.",
   "wn.c.restNoLog.title": "En el descanso no hay Registrar serie",
   "wn.c.restNoLog.body":
     "Mientras descansas, Registrar serie desaparece para que un toque suelto no registre la siguiente serie. Salta el descanso cuando estés listo y luego registra.",
@@ -1310,6 +1315,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.wearRound.title": "Montres Wear OS rondes",
+  "wn.c.wearRound.body":
+    "Le texte et les boutons restent à l’intérieur du cadran rond. Fais défiler pour lire les consignes longues ou atteindre le dernier bouton.",
   "wn.c.restNoLog.title": "Pas de Valider la série pendant le repos",
   "wn.c.restNoLog.body":
     "Pendant le repos, Valider la série disparaît pour qu’un toucher accidentel n’enregistre pas la série suivante. Passez le repos quand vous êtes prêt, puis validez.",
@@ -1978,6 +1986,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.wearRound.title": "Runde Wear OS-Uhren",
+  "wn.c.wearRound.body":
+    "Texte und Tasten passen auf das runde Display. Scrolle, um längere Hinweise zu lesen oder die letzte Taste zu erreichen.",
   "wn.c.restNoLog.title": "In der Pause kein Satz eintragen",
   "wn.c.restNoLog.body":
     "Während der Pause ist Satz eintragen weg, damit ein versehentlicher Tipp den nächsten Satz nicht einträgt. Überspring die Pause, wenn du bereit bist, und trag dann ein.",
@@ -2641,6 +2652,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.wearRound.title": "Orologi Wear OS rotondi",
+  "wn.c.wearRound.body":
+    "Testo e pulsanti rimangono all’interno del bordo curvo. Scorri per leggere le istruzioni più lunghe o raggiungere l’ultimo pulsante.",
   "wn.c.restNoLog.title": "In recupero non c’è Registra serie",
   "wn.c.restNoLog.body":
     "Mentre recuperi, Registra serie sparisce così un tocco distratto non registra la serie successiva. Salta il recupero quando sei pronto, poi registra.",
@@ -3303,6 +3317,8 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.wearRound.title": "丸型の Wear OS ウォッチ",
+  "wn.c.wearRound.body": "画面の丸い縁で文字やボタンが切れなくなりました。スクロールすると、長い説明の続きや最後のボタンが表示されます。",
   "wn.c.restNoLog.title": "休憩中はセット記録がありません",
   "wn.c.restNoLog.body":
     "休憩中は「セットを記録」がなくなり、誤タップで次のセットが記録されません。準備ができたら休憩をスキップし、それから記録します。",
@@ -3929,6 +3945,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.wearRound.title": "Relógios redondos com Wear OS",
+  "wn.c.wearRound.body":
+    "O texto e os botões ficam dentro da borda curva da tela. Role para ler instruções mais longas ou chegar ao último botão.",
   "wn.c.restNoLog.title": "No descanso não há Registrar série",
   "wn.c.restNoLog.body":
     "Enquanto descansa, Registrar série some para um toque solto não registrar a série seguinte. Pule o descanso quando estiver pronto e depois registre.",
@@ -4581,6 +4600,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.wearRound.title": "원형 Wear OS 시계",
+  "wn.c.wearRound.body":
+    "화면의 둥근 가장자리에서 글자와 버튼이 잘리지 않아요. 스크롤하면 긴 안내문을 끝까지 읽거나 마지막 버튼을 누를 수 있어요.",
   "wn.c.restNoLog.title": "휴식 중에는 세트 기록이 없어요",
   "wn.c.restNoLog.body": "쉬는 동안 세트 기록이 사라져 실수로 다음 세트가 기록되지 않아요. 준비되면 휴식을 건너뛴 뒤 기록하세요.",
   "wn.c.undoRestBack.title": "실행 취소하면 휴식 타이머가 돌아옵니다",
@@ -5187,6 +5209,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.wearRound.title": "Okrągłe zegarki z Wear OS",
+  "wn.c.wearRound.body":
+    "Tekst i przyciski mieszczą się na okrągłym ekranie. Przewiń, aby przeczytać dłuższe wskazówki lub przejść do ostatniego przycisku.",
   "wn.c.restNoLog.title": "W przerwie nie ma Zapisz serię",
   "wn.c.restNoLog.body":
     "Podczas przerwy Zapisz serię znika, żeby przypadkowe stuknięcie nie zapisało następnej serii. Pomiń przerwę, gdy będziesz gotowy, i wtedy zapisz.",
@@ -5836,6 +5861,8 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.wearRound.title": "Yuvarlak Wear OS saatler",
+  "wn.c.wearRound.body": "Metin ve düğmeler yuvarlak ekrana sığıyor. Uzun talimatları okumak veya son düğmeye ulaşmak için ekranı kaydır.",
   "wn.c.restNoLog.title": "Dinlenmede Seti kaydet yok",
   "wn.c.restNoLog.body":
     "Dinlenirken Seti kaydet kalkar; yanlışlıkla dokununca sonraki set kaydolmaz. Hazır olunca dinlenmeyi atla, sonra kaydet.",
