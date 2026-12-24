@@ -104,6 +104,7 @@ export const emails: Record<string, Words> = {
       "Pesi e ripetizioni arrivano dagli ultimi allenamenti, arrotondati a ciò che puoi caricare.",
       "La varietà degli esercizi (Impostazioni › Programmazione) decide quanto spesso cambiano.",
       "Senza Pro hai un allenamento adattivo a settimana accanto al tuo programma; Pro pianifica ogni giorno.",
+      "I giorni petto si alternano tra panca piana e inclinata quando la palestra ha entrambe, e l'inclinata conta come lavoro per il petto così il lavoro per le spalle arriva da una spinta per le spalle.",
     ],
     dyk: "Le priorità muscolari (Preferenze di allenamento) danno a un muscolo più serie a settimana finché non le disattivi.",
   },

@@ -85,6 +85,7 @@ No two days are the same, and they shouldn't be. Here's what goes into each work
 - Weights and reps come from your last workouts, rounded to what you can load.
 - Exercise variety (Settings › Training) sets how often exercises change.
 - Free gets one adaptive workout a week beside your program; Pro plans every day.
+- Chest days take turns between flat bench and incline when your gym has both, and incline counts as chest work so shoulder work comes from a shoulder lift.
 Did you know? Muscle priorities (Plan details) give a muscle more weekly sets until you turn it off.
 
 ### W7 · Lifting is better with friends

@@ -104,6 +104,7 @@ export const emails: Record<string, Words> = {
       "Los pesos y las repeticiones salen de tus últimos entrenamientos, redondeados a lo que puedes cargar.",
       "La variedad de ejercicios (Ajustes › Entrenamiento) fija cada cuánto cambian.",
       "Sin Pro tienes un entrenamiento adaptativo a la semana junto a tu programa; Pro planifica cada día.",
+      "Los días de pecho se turnan entre el press plano y el inclinado cuando tu gimnasio tiene ambos, y el inclinado cuenta como trabajo de pecho para que el trabajo de hombros salga de un press de hombros.",
     ],
     dyk: "Las prioridades musculares (Preferencias de entrenamiento) dan a un músculo más series semanales hasta que las desactives.",
   },

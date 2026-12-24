@@ -20,6 +20,10 @@ describe("recovery", () => {
     expect(r.triceps).toBe(94); // 100 − 6.5, rounded
     expect(r.frontDelts).toBe(94);
     expect(r.quads).toBe(100);
+    // Incline is a chest press: front delts help, the same as flat bench.
+    const incline = recovery([makeSet({ exerciseId: "incline-bench-press", rir: 2, at: NOW })], NOW);
+    expect(incline.chest).toBe(87);
+    expect(incline.frontDelts).toBe(94);
   });
 
   it("counts sets left far from failure for less", () => {

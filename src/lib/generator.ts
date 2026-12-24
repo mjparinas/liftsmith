@@ -5,7 +5,7 @@ import { available, englishName, EXERCISE_BY_ID, EXERCISES, LADDER_ONLY } from "
 import { t } from "./i18n";
 import { activeInjuries, effectFor, lighten, skippedIds, type Injury } from "./injury";
 import { stepLoad } from "./loads";
-import { BASE_FRESH, draw, isFresh, pickWeights, popularity, type SwapCache } from "./pickWeights";
+import { BASE_FRESH, CLASSIC, draw, isFresh, pickWeights, popularity, type SwapCache } from "./pickWeights";
 import { bodyMode, modeAvoids, modeSkipped, modeTarget, type BodyMode } from "./pregnancy";
 import { target, TIMED, type Target } from "./progression";
 import { dayKey, hash, rng } from "./random";
@@ -429,6 +429,31 @@ export const BODYWEIGHT_CLASSICS: ReadonlySet<string> = new Set(["pull-up", "chi
 
 /** How often last time's main lift for a big muscle comes back, by the Exercise variety setting (`anchor` in generate). */
 export const ANCHOR_KEEP = { consistent: 0.9, balanced: 0.75, variable: 0.5 } as const;
+
+/**
+ * Flat and incline chest presses. Incline is a chest press (front delts help), the same as flat bench, so it
+ * does not cover the shoulder area. After a chest day the next one takes the other angle when the gym has both,
+ * so one press does not lock in (Melvin, 2026-12-24).
+ */
+export const CHEST_FLAT: ReadonlySet<string> = new Set(["bench-press", "db-bench-press", "machine-chest-press", "smith-bench-press"]);
+export const CHEST_INCLINE: ReadonlySet<string> = new Set([
+  "incline-bench-press",
+  "db-incline-press",
+  "db-low-incline-press",
+  "db-incline-neutral-press",
+  "db-incline-alternating-press",
+  "smith-incline-press",
+  "incline-machine-press",
+  "cable-incline-press",
+  "band-incline-press",
+]);
+
+/** The other chest-press angle, when last time's lift was a flat or incline press. */
+export function otherChestAngle(id: string): ReadonlySet<string> | undefined {
+  if (CHEST_FLAT.has(id)) return CHEST_INCLINE;
+  if (CHEST_INCLINE.has(id)) return CHEST_FLAT;
+  return undefined;
+}
 /** How much likelier a lift is drawn for each further area that is due and that it also trains. */
 export const COVER_BONUS = 1;
 /** Lifting days that go by after a change-up before the next one may come, by the Exercise variety setting. */
@@ -655,8 +680,19 @@ export function generate({
     if (!fresh) {
       const last = recent.get(m) ?? [];
       const kept = (e: Exercise): number => Math.min(1, prefs.taste(e.id).factor) * (light(e, gym, own(e.id)) ? BODYWEIGHT_SHARE : 1);
+      const favHere = cands.some((c) => favs.has(c.id));
+      // Chest keeps a staple press, and takes the other angle when the gym has both, so flat bench and incline
+      // share the slot. A favourite still wins. Other big muscles keep last time's staple compound.
+      const lastChest = m === "chest" && big ? last.find((id) => otherChestAngle(id)) : undefined;
+      const rotated = lastChest ? cands.filter((c) => otherChestAngle(lastChest)!.has(c.id)) : [];
+      const sameLoad = lastChest ? rotated.filter((c) => c.load === EXERCISE_BY_ID.get(lastChest)?.load) : [];
+      const anglePool = sameLoad.length ? sameLoad : rotated;
+      const nextAngle = anglePool.find((c) => CLASSIC.has(c.id)) ?? anglePool.find((c) => popularity(c.id) === "staple") ?? anglePool[0];
+      if (nextAngle && !favHere && prefs.taste(nextAngle.id).factor >= 1 && random() < ANCHOR_KEEP[profile.variability] * kept(nextAngle))
+        return nextAngle;
       // Anchor lifts: the staple compound this muscle had last comes back most of the time, so the main lifts
       // recur week after week and their progress shows. A lift the lifter keeps swapping away is no anchor.
+      // Chest tries the other angle first; if that misses, last time's press can still come back.
       const anchor = big
         ? last
             .map((id) =>
@@ -664,15 +700,9 @@ export function generate({
             )
             .find(Boolean)
         : undefined;
-      if (
-        anchor &&
-        (!cands.some((c) => favs.has(c.id)) || favs.has(anchor.id)) &&
-        random() < ANCHOR_KEEP[profile.variability] * kept(anchor)
-      )
-        return anchor;
+      if (anchor && (!favHere || favs.has(anchor.id)) && random() < ANCHOR_KEEP[profile.variability] * kept(anchor)) return anchor;
       const prev = last.map((id) => cands.find((c) => c.id === id)).find(Boolean);
       // A favourite that fits beats keeping last time's exercise, unless last time's was a favourite too.
-      const favHere = cands.some((c) => favs.has(c.id));
       // Last time's pick is kept only when it's at least a common lift for this lifter, so one unusual pick
       // doesn't stick (usability audit, 2026-11-13), and less often after it was swapped away.
       // A bodyweight move is kept from last time as rarely as it is drawn, so push-ups don't stand in for
