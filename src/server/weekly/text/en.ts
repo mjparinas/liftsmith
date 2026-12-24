@@ -125,6 +125,7 @@ export const emails: Record<string, Words> = {
       "Weights and reps come from your last workouts, rounded to what you can load.",
       "Exercise variety (Settings › Training) sets how often exercises change.",
       "Free lifters get one adaptive workout a week beside their program; Pro plans every day.",
+      "Chest days take turns between flat bench and incline when your gym has both, and incline counts as chest work so shoulder work comes from a shoulder lift.",
     ],
     dyk: "Muscle priorities (Workout preferences) give a muscle more weekly sets until you turn it off.",
   },

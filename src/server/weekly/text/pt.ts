@@ -105,6 +105,7 @@ export const emails: Record<string, Words> = {
       "Pesos e reps vêm dos seus últimos treinos, arredondados para o que você consegue montar.",
       "A variedade de exercícios (Ajustes › Planejamento) define com que frequência os exercícios mudam.",
       "Quem usa o grátis ganha um treino adaptativo por semana além do programa; o Pro planeja todos os dias.",
+      "Os dias de peito revezam o supino reto e o inclinado quando a academia tem os dois, e o inclinado conta como trabalho de peito para o trabalho de ombros vir de um desenvolvimento.",
     ],
     dyk: "As prioridades musculares (Preferências de treino) dão mais séries semanais a um músculo até você desativá-las.",
   },

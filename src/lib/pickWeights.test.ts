@@ -477,7 +477,8 @@ describe("draw", () => {
 describe("the adaptive plan", () => {
   const days = 40;
   // A lifter who has logged for a few months (an old set), unless `fresh`.
-  const old = makeSet({ at: NOW - 120 * DAY });
+  // A squat: each day is planned on its own, and a stale bench would make every chest day take the incline.
+  const old = makeSet({ at: NOW - 120 * DAY, exerciseId: "back-squat" });
   const plans = (
     gymPreset: Parameters<typeof makeTestGym>[0],
     training?: TrainingPrefs,
@@ -513,8 +514,11 @@ describe("the adaptive plan", () => {
 
   it("picks classic barbell compounds more often than peer machine and dumbbell staples", () => {
     const ps = plans("commercial");
-    expect(daysWith(ps, "bench-press")).toBeGreaterThan(days / 5);
-    expect(daysWith(ps, "bench-press")).toBeGreaterThanOrEqual(daysWith(ps, "machine-chest-press"));
+    const chestClassic = ps.filter((p) =>
+      p.items.some((i) => i.exerciseId === "bench-press" || i.exerciseId === "incline-bench-press"),
+    ).length;
+    expect(chestClassic).toBeGreaterThan(days / 5);
+    expect(chestClassic).toBeGreaterThanOrEqual(daysWith(ps, "machine-chest-press"));
     expect(daysWith(ps, "back-squat")).toBeGreaterThanOrEqual(daysWith(ps, "leg-press"));
     expect(daysWith(ps, "overhead-press")).toBeGreaterThanOrEqual(daysWith(ps, "db-shoulder-press"));
   });
