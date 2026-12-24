@@ -196,7 +196,7 @@ export function SetCard({
       )}
       {loading && bar && (
         <div className="mt-4 border-t border-line pt-4">
-          <PlateBar loading={loading} bar={bar.weight} unit={unit} finish={finish} />
+          <PlateBar loading={loading} bar={bar.weight} unit={unit} finish={finish} ez={bar.id === "ez"} />
           <PlateChange ex={ex} gym={gym} kg={active.weight} sessionId={active.sessionId} />
         </div>
       )}

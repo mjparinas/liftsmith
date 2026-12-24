@@ -80,7 +80,7 @@ function Replay({ pr }: { pr: Pr }) {
         />
         {loading && bar && (
           <div className="px-4 pb-3">
-            <PlateBar loading={loading} bar={bar.weight} unit={gym!.unit} compact />
+            <PlateBar loading={loading} bar={bar.weight} unit={gym!.unit} compact ez={bar.id === "ez"} />
           </div>
         )}
       </div>
