@@ -40,6 +40,7 @@ import {
   trapDiscs,
   type DemoDisc,
 } from "@/lib/demo/barPlates";
+import { EZ_BAR_PATH } from "@/lib/demo/ezBar";
 import { partIndices, REGIONS } from "@/lib/demo/mesh";
 import {
   anchorAt,
@@ -835,24 +836,14 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
     return { bar: g, plates };
   };
   /**
-   * Cambered EZ curl bar: a W-shaped shaft along Z (sleeves out to the sides) with the angled grips
-   * offset forward so skull crushers and curls don't look like a short straight Olympic bar.
+   * Cambered EZ curl bar: a W-shaped shaft along Z (sleeves out to the sides). The bend is in y
+   * (`EZ_BAR_PATH`) so Front and 3/4 views show the curly bar; a forward-only bend sat in depth
+   * and read as a straight Olympic shaft (skull crusher, EZ curl, preacher curl).
    */
   const makeEzBar = () => {
     const g = new Group();
-    const r = 0.014;
-    // Path along the bar (z left↔right). x is forward camber; y stays flat so plates stay upright.
-    const path: Vec[] = [
-      [0, 0, -0.75],
-      [0, 0, -0.48],
-      [0.05, 0, -0.34],
-      [0.05, 0, -0.14],
-      [0, 0, 0],
-      [0.05, 0, 0.14],
-      [0.05, 0, 0.34],
-      [0, 0, 0.48],
-      [0, 0, 0.75],
-    ];
+    const r = 0.02;
+    const path = EZ_BAR_PATH;
     const yAxis = new Vector3(0, 1, 0);
     const dir = new Vector3();
     for (let i = 0; i < path.length - 1; i++) {

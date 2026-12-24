@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.ezBarVisible.title": "EZ-bar lifts show the curly bar",
+  "wn.c.ezBarVisible.body":
+    "Skull crushers, EZ curls, preacher curls and the other EZ-bar lifts draw a deeper W-shaped bar in the demo, and the plate graphic on the set is curly too.",
   "wn.c.restNoLog.title": "Rest has no Log set",
   "wn.c.restNoLog.body": "While you rest, Log set is gone so a stray tap can't log the next set. Skip rest when you're ready, then log.",
   "wn.c.undoRestBack.title": "Undo puts the rest timer back",
@@ -646,6 +649,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.ezBarVisible.title": "Los ejercicios con barra EZ muestran la barra curva",
+  "wn.c.ezBarVisible.body":
+    "Los skull crushers, curls con EZ, preacher curls y el resto de ejercicios con barra EZ dibujan una W más marcada en la demo, y el gráfico de discos de la serie también es curvo.",
   "wn.c.restNoLog.title": "En el descanso no hay Registrar serie",
   "wn.c.restNoLog.body":
     "Mientras descansas, Registrar serie desaparece para que un toque suelto no registre la siguiente serie. Salta el descanso cuando estés listo y luego registra.",
@@ -1310,6 +1316,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.ezBarVisible.title": "Les mouvements à barre EZ montrent la barre coudée",
+  "wn.c.ezBarVisible.body":
+    "Skull crushers, curls EZ, preacher curls et les autres mouvements à barre EZ dessinent une barre en W plus marquée dans la démo, et le schéma des disques de la série est coudé aussi.",
   "wn.c.restNoLog.title": "Pas de Valider la série pendant le repos",
   "wn.c.restNoLog.body":
     "Pendant le repos, Valider la série disparaît pour qu’un toucher accidentel n’enregistre pas la série suivante. Passez le repos quand vous êtes prêt, puis validez.",
@@ -1978,6 +1987,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.ezBarVisible.title": "EZ-Bar-Übungen zeigen die gebogene Stange",
+  "wn.c.ezBarVisible.body":
+    "Skull Crusher, EZ-Curls, Preacher Curls und die anderen EZ-Bar-Übungen zeichnen eine tiefere W-förmige Stange in der Demo, und die Scheibengrafik am Satz ist ebenfalls gebogen.",
   "wn.c.restNoLog.title": "In der Pause kein Satz eintragen",
   "wn.c.restNoLog.body":
     "Während der Pause ist Satz eintragen weg, damit ein versehentlicher Tipp den nächsten Satz nicht einträgt. Überspring die Pause, wenn du bereit bist, und trag dann ein.",
@@ -2641,6 +2653,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.ezBarVisible.title": "Gli esercizi con bilanciere EZ mostrano la barra curva",
+  "wn.c.ezBarVisible.body":
+    "Skull crusher, curl EZ, preacher curl e gli altri esercizi con bilanciere EZ disegnano una W più marcata nella demo, e lo schema dei dischi della serie è curvo anche lui.",
   "wn.c.restNoLog.title": "In recupero non c’è Registra serie",
   "wn.c.restNoLog.body":
     "Mentre recuperi, Registra serie sparisce così un tocco distratto non registra la serie successiva. Salta il recupero quando sei pronto, poi registra.",
@@ -3303,6 +3318,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.ezBarVisible.title": "EZバー種目が曲がったバーを表示します",
+  "wn.c.ezBarVisible.body":
+    "スカルクラッシャー、EZカール、プリーチャーカールなど、EZバー種目はデモでより深いW字のバーを描き、セットのプレート図も曲がったバーになります。",
   "wn.c.restNoLog.title": "休憩中はセット記録がありません",
   "wn.c.restNoLog.body":
     "休憩中は「セットを記録」がなくなり、誤タップで次のセットが記録されません。準備ができたら休憩をスキップし、それから記録します。",
@@ -3929,6 +3947,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.ezBarVisible.title": "Os exercícios com barra EZ mostram a barra curva",
+  "wn.c.ezBarVisible.body":
+    "Skull crushers, curls com EZ, preacher curls e os outros exercícios com barra EZ desenham um W mais marcado na demo, e o gráfico de anilhas da série também é curvo.",
   "wn.c.restNoLog.title": "No descanso não há Registrar série",
   "wn.c.restNoLog.body":
     "Enquanto descansa, Registrar série some para um toque solto não registrar a série seguinte. Pule o descanso quando estiver pronto e depois registre.",
@@ -4581,6 +4602,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.ezBarVisible.title": "EZ바 동작이 굽은 바를 보여요",
+  "wn.c.ezBarVisible.body":
+    "스컬 크러셔, EZ 컬, 프리처 컬 등 EZ바 동작은 데모에서 더 깊은 W자 바를 그리고, 세트 원판 그림도 굽은 바로 보여요.",
   "wn.c.restNoLog.title": "휴식 중에는 세트 기록이 없어요",
   "wn.c.restNoLog.body": "쉬는 동안 세트 기록이 사라져 실수로 다음 세트가 기록되지 않아요. 준비되면 휴식을 건너뛴 뒤 기록하세요.",
   "wn.c.undoRestBack.title": "실행 취소하면 휴식 타이머가 돌아옵니다",
@@ -5187,6 +5211,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.ezBarVisible.title": "Ćwiczenia z gryfem EZ pokazują wygięty gryf",
+  "wn.c.ezBarVisible.body":
+    "Skull crusher, uginania EZ, preacher curl i inne ćwiczenia z gryfem EZ rysują w demie głębsze W, a rysunek talerzy przy serii też pokazuje wygięty gryf.",
   "wn.c.restNoLog.title": "W przerwie nie ma Zapisz serię",
   "wn.c.restNoLog.body":
     "Podczas przerwy Zapisz serię znika, żeby przypadkowe stuknięcie nie zapisało następnej serii. Pomiń przerwę, gdy będziesz gotowy, i wtedy zapisz.",
@@ -5836,6 +5863,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.ezBarVisible.title": "EZ bar hareketleri kıvrımlı barı gösterir",
+  "wn.c.ezBarVisible.body":
+    "Skull crusher, EZ curl, preacher curl ve diğer EZ bar hareketleri demoda daha derin W şeklinde bar çizer; setin plaka grafiği de kıvrımlıdır.",
   "wn.c.restNoLog.title": "Dinlenmede Seti kaydet yok",
   "wn.c.restNoLog.body":
     "Dinlenirken Seti kaydet kalkar; yanlışlıkla dokununca sonraki set kaydolmaz. Hazır olunca dinlenmeyi atla, sonra kaydet.",

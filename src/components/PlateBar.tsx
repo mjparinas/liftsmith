@@ -33,6 +33,23 @@ export const PLATE_WORDS = {
 export type PlateWords = Record<keyof typeof PLATE_WORDS, string>;
 const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k: string) => v[k] ?? "");
 
+/** 2D EZ shaft between the collars: three dips (the W), collars and grip flats on the plate line. */
+function ezShaftD(left: number, right: number, cy: number, amp = 12) {
+  const span = right - left;
+  const at = (u: number, d: number) => `${left + u * span} ${cy + d * amp}`;
+  return [
+    `M${at(0, 0)}`,
+    `L${at(0.12, 1)}`,
+    `L${at(0.24, 0)}`,
+    `L${at(0.39, 0)}`,
+    `L${at(0.5, 1)}`,
+    `L${at(0.61, 0)}`,
+    `L${at(0.76, 0)}`,
+    `L${at(0.88, 1)}`,
+    `L${at(1, 0)}`,
+  ].join(" ");
+}
+
 /** Plate finishes won from crates keep the weight colour as a rim, so plates stay easy to tell apart. */
 function finished(s: ReturnType<typeof plateStyle>, finish: PlateFinish) {
   if (finish === "black") return { fill: "var(--plate-black)", stroke: s.rim, strokeWidth: 2.5, text: s.rim };
@@ -60,6 +77,7 @@ export function PlateBar({
   finish = "classic",
   words: w = PLATE_WORDS,
   slide,
+  ez,
 }: {
   loading: Loading;
   bar: number;
@@ -69,6 +87,8 @@ export function PlateBar({
   words?: PlateWords;
   /** Plates slide onto the sleeve when they change (the website's plate calculator). */
   slide?: boolean;
+  /** Draw the W-shaped EZ curl bar shaft instead of a straight Olympic shaft. */
+  ez?: boolean;
 }) {
   const plates = loading.perSide;
   const oneEnd = !!loading.oneEnd;
@@ -126,8 +146,22 @@ export function PlateBar({
           </filter>
         </defs>
         {/* shaft */}
-        <rect x={collar} y={cy - 3} width={W - collar * 2} height={6} rx={2} fill="url(#steel)" />
-        <rect x={W / 2 - 34} y={cy - 3.5} width={68} height={7} rx={2} fill="#6f7a87" opacity={0.5} />
+        {ez ? (
+          <path
+            data-testid="ez-shaft"
+            d={ezShaftD(collar, W - collar, cy)}
+            fill="none"
+            stroke="url(#steel)"
+            strokeWidth={6}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        ) : (
+          <>
+            <rect x={collar} y={cy - 3} width={W - collar * 2} height={6} rx={2} fill="url(#steel)" />
+            <rect x={W / 2 - 34} y={cy - 3.5} width={68} height={7} rx={2} fill="#6f7a87" opacity={0.5} />
+          </>
+        )}
         {/* sleeves */}
         <rect x={6} y={cy - 6} width={collar - 6} height={12} rx={3} fill="url(#steel)" />
         <rect x={collar - 2} y={cy - 11} width={6} height={22} rx={2} fill="#aeb7c2" />
