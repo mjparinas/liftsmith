@@ -10,6 +10,8 @@ import {
   BODYWEIGHT_CLASSICS,
   BODYWEIGHT_SHARE,
   changeUpDue,
+  CHEST_FLAT,
+  CHEST_INCLINE,
   COVER_GROUPS,
   directGap,
   drawWeight,
@@ -20,6 +22,7 @@ import {
   light,
   LOADED_TWINS,
   orderRank,
+  otherChestAngle,
   overdue,
   planSeconds,
   preferLoaded,
@@ -486,6 +489,11 @@ describe("overdue", () => {
     expect(due.biceps).toBe(DUE_DAYS);
     expect(due.frontDelts).toBe(DUE_DAYS);
     expect(due.sideDelts).toBe(DUE_DAYS);
+    // Incline is chest work: front delts help, so it does not cover the shoulder area.
+    const afterIncline = overdue([...chestOnly(DUE_DAYS), ...makeSets(3, { exerciseId: "incline-bench-press", at: NOW - DAY })], NOW);
+    expect(afterIncline.chest).toBeUndefined();
+    expect(afterIncline.frontDelts).toBe(DUE_DAYS);
+    expect(afterIncline.sideDelts).toBe(DUE_DAYS);
     expect(due.abs).toBe(DUE_DAYS);
     // Legs are four areas: quads, hamstrings, glutes and calves each wait on their own.
     expect(due.calves).toBe(DUE_DAYS);
@@ -886,7 +894,8 @@ describe("anchor lifts", () => {
       // The first compound lift each big muscle leads in a workout.
       for (const i of plan.items)
         if (ex(i.exerciseId).compound && !i.overdue && !i.changeUp && !first.has(i.focus)) first.set(i.focus, i.exerciseId);
-      for (const m of ["chest", "quads", "lats", "upperBack", "hamstrings"] as const) {
+      // Chest takes turns between flat and incline, so that slot is checked in the next test.
+      for (const m of ["quads", "lats", "upperBack", "hamstrings"] as const) {
         const now = first.get(m);
         if (!now) continue;
         if (last.has(m)) {
@@ -899,6 +908,34 @@ describe("anchor lifts", () => {
     expect(turns).toBeGreaterThan(60);
     // About 80% with anchors; keeping last time's pick alone gives about half.
     expect(same / turns).toBeGreaterThan(0.7);
+  });
+
+  it("turns chest from flat bench to incline, and back, when the gym has both", () => {
+    expect(otherChestAngle("bench-press")).toBe(CHEST_INCLINE);
+    expect(otherChestAngle("incline-bench-press")).toBe(CHEST_FLAT);
+    expect(ex("incline-bench-press").primary).toEqual(["chest"]);
+    expect(ex("incline-bench-press").secondary).toEqual(["triceps", "frontDelts"]);
+    const { plans } = followed("commercial", 2, 80);
+    const presses: string[] = [];
+    for (const plan of plans) {
+      const chest = plan.items.find((i) => i.focus === "chest" && (CHEST_FLAT.has(i.exerciseId) || CHEST_INCLINE.has(i.exerciseId)));
+      if (chest) presses.push(chest.exerciseId);
+    }
+    expect(presses.length).toBeGreaterThan(8);
+    let turned = 0;
+    let pairs = 0;
+    for (let i = 1; i < presses.length; i++) {
+      const a = otherChestAngle(presses[i - 1]!);
+      const b = otherChestAngle(presses[i]!);
+      if (!a || !b) continue;
+      pairs++;
+      if (a !== b) turned++;
+    }
+    expect(pairs).toBeGreaterThan(6);
+    // Most chest days take the other angle; a favourite or a miss of the keep chance can repeat.
+    expect(turned / pairs).toBeGreaterThan(0.55);
+    expect(presses.some((id) => CHEST_FLAT.has(id))).toBe(true);
+    expect(presses.some((id) => CHEST_INCLINE.has(id))).toBe(true);
   });
 });
 

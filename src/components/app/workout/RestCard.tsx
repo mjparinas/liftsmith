@@ -167,7 +167,7 @@ export function RestCard({
         )}
         {loading && bar && (
           <div className="mt-2">
-            <PlateBar loading={loading} bar={bar.weight} unit={unit} compact finish={finish} />
+            <PlateBar loading={loading} bar={bar.weight} unit={unit} compact finish={finish} ez={bar.id === "ez"} />
           </div>
         )}
         <AlmostThere exerciseId={ex.id} weight={active.weight} reps={active.reps} since={active.startedAt - 1} />

@@ -103,6 +103,7 @@ export const emails: Record<string, Words> = {
       "Ciężary i powtórzenia wynikają z ostatnich treningów, zaokrąglone do tego, co da się założyć.",
       "Różnorodność ćwiczeń (Ustawienia › Planowanie) określa, jak często zmieniają się ćwiczenia.",
       "W wersji darmowej dostajesz jeden trening adaptacyjny w tygodniu obok programu; Pro planuje każdy dzień.",
+      "Dni klatki występują na zmianę między wyciskaniem płaskim i skośnym, gdy siłownia ma oba, a skośne liczy się jako praca klatki, więc praca barków pochodzi z wyciskania na barki.",
     ],
     dyk: "Priorytetowe mięśnie (Preferencje treningu) dają mięśniowi więcej serii w tygodniu, dopóki tego nie wyłączysz.",
   },

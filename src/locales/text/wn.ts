@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.ezBarVisible.title": "EZ-bar lifts show the curly bar",
+  "wn.c.ezBarVisible.body":
+    "Skull crushers, EZ curls, preacher curls and the other EZ-bar lifts draw a deeper W-shaped bar in the demo, and the plate graphic on the set is curly too.",
   "wn.c.wearRound.title": "Round Wear OS watches",
   "wn.c.wearRound.body": "Text and buttons stay inside the curved edge. Scroll to read longer instructions or reach the last button.",
   "wn.c.restNoLog.title": "Rest has no Log set",
@@ -11,6 +14,9 @@ export const en = {
   "wn.c.undoRestBack.title": "Undo puts the rest timer back",
   "wn.c.undoRestBack.body":
     "Logged a set during rest by mistake? Undo takes the set back and, if rest still had time left, brings that rest timer back with the seconds remaining.",
+  "wn.c.chestPressTurns.title": "Flat bench and incline take turns",
+  "wn.c.chestPressTurns.body":
+    "Adaptive chest days now share the slot between flat bench and incline when your gym has both. Incline counts as chest work, so shoulder work comes from a shoulder lift.",
   "wn.c.suitcaseBothSides.title": "Suitcase carries count both sides",
   "wn.c.suitcaseBothSides.body":
     "A dumbbell or kettlebell suitcase carry, the suitcase march, the one-sided dumbbell hold and the one-sided dumbbell carry now plan the seconds for each side. The timer counts one side, gives you a moment to switch hands, then counts the other.",
@@ -648,6 +654,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.ezBarVisible.title": "Los ejercicios con barra EZ muestran la barra curva",
+  "wn.c.ezBarVisible.body":
+    "Los skull crushers, curls con EZ, preacher curls y el resto de ejercicios con barra EZ dibujan una W más marcada en la demo, y el gráfico de discos de la serie también es curvo.",
   "wn.c.wearRound.title": "Relojes redondos con Wear OS",
   "wn.c.wearRound.body":
     "El texto y los botones se ajustan al borde curvo de la pantalla. Desliza para leer instrucciones largas o llegar al último botón.",
@@ -657,6 +666,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.undoRestBack.title": "Deshacer recupera el temporizador de descanso",
   "wn.c.undoRestBack.body":
     "¿Registraste una serie durante el descanso por error? Deshacer la quita y, si aún quedaba tiempo de descanso, vuelve a poner ese temporizador con los segundos que quedaban.",
+  "wn.c.chestPressTurns.title": "El press plano y el inclinado se turnan",
+  "wn.c.chestPressTurns.body":
+    "Los días de pecho adaptativos ahora se reparten el hueco entre el press plano y el inclinado cuando tu gimnasio tiene ambos. El inclinado cuenta como trabajo de pecho, así que el trabajo de hombros sale de un press de hombros.",
   "wn.c.suitcaseBothSides.title": "El paseo maleta cuenta ambos lados",
   "wn.c.suitcaseBothSides.body":
     "El paseo maleta con mancuerna o kettlebell, la marcha maleta, el sostén unilateral y el paseo con una mancuerna ahora marcan los segundos de cada lado. El temporizador cuenta un lado, te deja un momento para cambiar de mano y luego cuenta el otro.",
@@ -1315,6 +1327,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.ezBarVisible.title": "Les mouvements à barre EZ montrent la barre coudée",
+  "wn.c.ezBarVisible.body":
+    "Skull crushers, curls EZ, preacher curls et les autres mouvements à barre EZ dessinent une barre en W plus marquée dans la démo, et le schéma des disques de la série est coudé aussi.",
   "wn.c.wearRound.title": "Montres Wear OS rondes",
   "wn.c.wearRound.body":
     "Le texte et les boutons restent à l’intérieur du cadran rond. Fais défiler pour lire les consignes longues ou atteindre le dernier bouton.",
@@ -1324,6 +1339,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.undoRestBack.title": "Annuler remet le minuteur de repos",
   "wn.c.undoRestBack.body":
     "Vous avez validé une série pendant le repos par erreur ? Annuler la retire et, s’il restait du temps de repos, remet ce minuteur avec les secondes restantes.",
+  "wn.c.chestPressTurns.title": "Le développé plat et l'incliné se relaient",
+  "wn.c.chestPressTurns.body":
+    "Les jours pecs adaptatifs partagent maintenant le créneau entre le développé plat et l'incliné quand votre salle a les deux. L'incliné compte comme du travail de pecs, donc le travail d'épaules vient d'un développé épaules.",
   "wn.c.suitcaseBothSides.title": "La marche valise compte les deux côtés",
   "wn.c.suitcaseBothSides.body":
     "La marche valise à l’haltère ou au kettlebell, la marche valise sur place, le maintien unilatéral et le porté à un haltère indiquent maintenant les secondes de chaque côté. Le minuteur compte un côté, laisse un instant pour changer de main, puis compte l’autre.",
@@ -1986,6 +2004,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.ezBarVisible.title": "EZ-Bar-Übungen zeigen die gebogene Stange",
+  "wn.c.ezBarVisible.body":
+    "Skull Crusher, EZ-Curls, Preacher Curls und die anderen EZ-Bar-Übungen zeichnen eine tiefere W-förmige Stange in der Demo, und die Scheibengrafik am Satz ist ebenfalls gebogen.",
   "wn.c.wearRound.title": "Runde Wear OS-Uhren",
   "wn.c.wearRound.body":
     "Texte und Tasten passen auf das runde Display. Scrolle, um längere Hinweise zu lesen oder die letzte Taste zu erreichen.",
@@ -1995,6 +2016,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.undoRestBack.title": "Rückgängig holt den Pausentimer zurück",
   "wn.c.undoRestBack.body":
     "Satz in der Pause aus Versehen eingetragen? Rückgängig nimmt den Satz zurück und bringt den Pausentimer mit der restlichen Zeit zurück, falls noch Pause übrig war.",
+  "wn.c.chestPressTurns.title": "Flachbank und Schrägbank wechseln sich ab",
+  "wn.c.chestPressTurns.body":
+    "Adaptive Brusttage teilen den Platz jetzt zwischen Flachbank und Schrägbank, wenn dein Studio beides hat. Schrägbankdrücken zählt als Brustarbeit, damit die Schulterarbeit von einem Schulterdrücken kommt.",
   "wn.c.suitcaseBothSides.title": "Koffertragen zählt beide Seiten",
   "wn.c.suitcaseBothSides.body":
     "Koffertragen mit Kurzhantel oder Kettlebell, Koffer-Marschieren, einseitiges Halten und einseitiges Kurzhanteltragen planen die Sekunden jetzt pro Seite. Der Timer zählt eine Seite, gibt einen Moment zum Handwechsel und zählt dann die andere.",
@@ -2652,6 +2676,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.ezBarVisible.title": "Gli esercizi con bilanciere EZ mostrano la barra curva",
+  "wn.c.ezBarVisible.body":
+    "Skull crusher, curl EZ, preacher curl e gli altri esercizi con bilanciere EZ disegnano una W più marcata nella demo, e lo schema dei dischi della serie è curvo anche lui.",
   "wn.c.wearRound.title": "Orologi Wear OS rotondi",
   "wn.c.wearRound.body":
     "Testo e pulsanti rimangono all’interno del bordo curvo. Scorri per leggere le istruzioni più lunghe o raggiungere l’ultimo pulsante.",
@@ -2661,6 +2688,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.undoRestBack.title": "Annulla ripristina il timer di recupero",
   "wn.c.undoRestBack.body":
     "Hai registrato una serie durante il recupero per errore? Annulla la toglie e, se restava ancora tempo di recupero, rimette quel timer con i secondi rimasti.",
+  "wn.c.chestPressTurns.title": "Panca piana e inclinata si alternano",
+  "wn.c.chestPressTurns.body":
+    "I giorni petto adattivi ora condividono lo slot tra panca piana e inclinata quando la palestra ha entrambe. L'inclinata conta come lavoro per il petto, così il lavoro per le spalle arriva da una spinta per le spalle.",
   "wn.c.suitcaseBothSides.title": "La camminata a valigia conta entrambi i lati",
   "wn.c.suitcaseBothSides.body":
     "La camminata a valigia con manubrio o kettlebell, la marcia a valigia, la tenuta unilaterale e il trasporto con un manubrio ora indicano i secondi di ogni lato. Il timer conta un lato, lascia un momento per cambiare mano e poi conta l’altro.",
@@ -3317,6 +3347,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.ezBarVisible.title": "EZバー種目が曲がったバーを表示します",
+  "wn.c.ezBarVisible.body":
+    "スカルクラッシャー、EZカール、プリーチャーカールなど、EZバー種目はデモでより深いW字のバーを描き、セットのプレート図も曲がったバーになります。",
   "wn.c.wearRound.title": "丸型の Wear OS ウォッチ",
   "wn.c.wearRound.body": "画面の丸い縁で文字やボタンが切れなくなりました。スクロールすると、長い説明の続きや最後のボタンが表示されます。",
   "wn.c.restNoLog.title": "休憩中はセット記録がありません",
@@ -3325,6 +3358,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.undoRestBack.title": "取り消しで休憩タイマーが戻ります",
   "wn.c.undoRestBack.body":
     "休憩中に誤ってセットを記録したときは、取り消しでそのセットを戻し、休憩がまだ残っていれば残り秒数のままタイマーも戻します。",
+  "wn.c.chestPressTurns.title": "フラットベンチとインクラインが交互に入ります",
+  "wn.c.chestPressTurns.body":
+    "アダプティブの胸の日は、ジムに両方あるときフラットベンチとインクラインで枠を分けます。インクラインは胸の種目として数えるので、肩の種目は肩のプレスから入ります。",
   "wn.c.suitcaseBothSides.title": "スーツケースキャリーは左右とも数えます",
   "wn.c.suitcaseBothSides.body":
     "ダンベルやケトルベルのスーツケースキャリー、スーツケースマーチ、片手ホールド、片手キャリーは、秒数が片側ずつになりました。タイマーは片方を数え、持ち替える時間を置いてからもう片方を数えます。",
@@ -3945,6 +3981,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.ezBarVisible.title": "Os exercícios com barra EZ mostram a barra curva",
+  "wn.c.ezBarVisible.body":
+    "Skull crushers, curls com EZ, preacher curls e os outros exercícios com barra EZ desenham um W mais marcado na demo, e o gráfico de anilhas da série também é curvo.",
   "wn.c.wearRound.title": "Relógios redondos com Wear OS",
   "wn.c.wearRound.body":
     "O texto e os botões ficam dentro da borda curva da tela. Role para ler instruções mais longas ou chegar ao último botão.",
@@ -3954,6 +3993,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.undoRestBack.title": "Desfazer devolve o temporizador de descanso",
   "wn.c.undoRestBack.body":
     "Registou uma série durante o descanso por engano? Desfazer tira-a e, se ainda restava tempo de descanso, devolve esse temporizador com os segundos que faltavam.",
+  "wn.c.chestPressTurns.title": "Supino reto e inclinado se revezam",
+  "wn.c.chestPressTurns.body":
+    "Os dias de peito adaptativos agora dividem a vaga entre o supino reto e o inclinado quando a academia tem os dois. O inclinado conta como trabalho de peito, então o trabalho de ombros vem de um desenvolvimento.",
   "wn.c.suitcaseBothSides.title": "A caminhada unilateral conta os dois lados",
   "wn.c.suitcaseBothSides.body":
     "A caminhada unilateral com halter ou kettlebell, a marcha, a sustentação e o carregamento com um halter agora planejam os segundos de cada lado. O timer conta um lado, dá um instante para trocar de mão e depois conta o outro.",
@@ -4600,6 +4642,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.ezBarVisible.title": "EZ바 동작이 굽은 바를 보여요",
+  "wn.c.ezBarVisible.body":
+    "스컬 크러셔, EZ 컬, 프리처 컬 등 EZ바 동작은 데모에서 더 깊은 W자 바를 그리고, 세트 원판 그림도 굽은 바로 보여요.",
   "wn.c.wearRound.title": "원형 Wear OS 시계",
   "wn.c.wearRound.body":
     "화면의 둥근 가장자리에서 글자와 버튼이 잘리지 않아요. 스크롤하면 긴 안내문을 끝까지 읽거나 마지막 버튼을 누를 수 있어요.",
@@ -4608,6 +4653,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.undoRestBack.title": "실행 취소하면 휴식 타이머가 돌아옵니다",
   "wn.c.undoRestBack.body":
     "휴식 중에 실수로 세트를 기록했나요? 실행 취소가 그 세트를 되돌리고, 휴식이 아직 남아 있으면 남은 초와 함께 휴식 타이머도 다시 켭니다.",
+  "wn.c.chestPressTurns.title": "플랫 벤치와 인클라인이 번갈아 나와요",
+  "wn.c.chestPressTurns.body":
+    "적응형 가슴 운동은 헬스장에 둘 다 있으면 플랫 벤치와 인클라인이 자리를 나눠 가져요. 인클라인은 가슴 운동으로 쳐서, 어깨 운동은 어깨 프레스에서 나와요.",
   "wn.c.suitcaseBothSides.title": "수트케이스 캐리는 양쪽을 세요",
   "wn.c.suitcaseBothSides.body":
     "덤벨이나 케틀벨 수트케이스 캐리, 수트케이스 마치, 한쪽 홀드, 한쪽 캐리는 이제 초를 한쪽 기준으로 잡아요. 타이머가 한쪽을 세고, 손을 바꿀 틈을 준 뒤 다른 쪽을 세요.",
@@ -5209,6 +5257,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.ezBarVisible.title": "Ćwiczenia z gryfem EZ pokazują wygięty gryf",
+  "wn.c.ezBarVisible.body":
+    "Skull crusher, uginania EZ, preacher curl i inne ćwiczenia z gryfem EZ rysują w demie głębsze W, a rysunek talerzy przy serii też pokazuje wygięty gryf.",
   "wn.c.wearRound.title": "Okrągłe zegarki z Wear OS",
   "wn.c.wearRound.body":
     "Tekst i przyciski mieszczą się na okrągłym ekranie. Przewiń, aby przeczytać dłuższe wskazówki lub przejść do ostatniego przycisku.",
@@ -5218,6 +5269,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.undoRestBack.title": "Cofnij przywraca timer przerwy",
   "wn.c.undoRestBack.body":
     "Zapisałeś serię w trakcie przerwy przez pomyłkę? Cofnij usuwa tę serię i, jeśli przerwa jeszcze trwała, przywraca timer z pozostałymi sekundami.",
+  "wn.c.chestPressTurns.title": "Wyciskanie płaskie i skośne występują na zmianę",
+  "wn.c.chestPressTurns.body":
+    "Adaptacyjne dni klatki dzielą teraz miejsce między wyciskanie płaskie i skośne, gdy siłownia ma oba. Skośne liczy się jako praca klatki, więc praca barków pochodzi z wyciskania na barki.",
   "wn.c.suitcaseBothSides.title": "Spacer z walizką liczy obie strony",
   "wn.c.suitcaseBothSides.body":
     "Spacer z walizką z hantlem lub kettlebellem, marsz, utrzymanie w jednej ręce i noszenie jednego hantla planują teraz sekundy na każdą stronę. Timer liczy jedną stronę, daje chwilę na zmianę ręki i potem liczy drugą.",
@@ -5861,6 +5915,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.ezBarVisible.title": "EZ bar hareketleri kıvrımlı barı gösterir",
+  "wn.c.ezBarVisible.body":
+    "Skull crusher, EZ curl, preacher curl ve diğer EZ bar hareketleri demoda daha derin W şeklinde bar çizer; setin plaka grafiği de kıvrımlıdır.",
   "wn.c.wearRound.title": "Yuvarlak Wear OS saatler",
   "wn.c.wearRound.body": "Metin ve düğmeler yuvarlak ekrana sığıyor. Uzun talimatları okumak veya son düğmeye ulaşmak için ekranı kaydır.",
   "wn.c.restNoLog.title": "Dinlenmede Seti kaydet yok",
@@ -5869,6 +5926,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.undoRestBack.title": "Geri al dinlenme zamanlayıcısını geri getirir",
   "wn.c.undoRestBack.body":
     "Dinlenirken yanlışlıkla set mi kaydettin? Geri al o seti siler ve dinlenme süresi hâlâ kaldıysa zamanlayıcıyı kalan saniyelerle geri getirir.",
+  "wn.c.chestPressTurns.title": "Düz bench ve incline sırayla gelir",
+  "wn.c.chestPressTurns.body":
+    "Uyarlanabilir göğüs günleri, salonunda ikisi de varsa yeri düz bench ile incline arasında paylaşır. Incline göğüs işi sayılır, böylece omuz işi bir omuz press'inden gelir.",
   "wn.c.suitcaseBothSides.title": "Suitcase carry iki tarafı da sayar",
   "wn.c.suitcaseBothSides.body":
     "Dambıl veya kettlebell suitcase carry, suitcase march, tek taraflı tutuş ve tek dambıl taşıma artık saniyeleri her taraf için planlar. Zamanlayıcı bir tarafı sayar, el değiştirmek için kısa bir süre verir, sonra diğerini sayar.",

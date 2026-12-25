@@ -35,6 +35,17 @@ describe("PlateBar", () => {
     expect(labels.filter((t) => t === "5")).toHaveLength(2);
     expect(labels.filter((t) => t === "2.5")).toHaveLength(2);
   });
+  it("draws a W-shaped shaft for an EZ bar", () => {
+    const { container } = render(<PlateBar loading={{ total: 25, perSide: [2.5], exact: true }} bar={10} unit="kg" ez />);
+    const shaft = container.querySelector("[data-testid=ez-shaft]");
+    expect(shaft).toBeTruthy();
+    const ys = [...(shaft?.getAttribute("d") ?? "").matchAll(/[\d.]+ ([\d.]+)/g)].map((m) => Number(m[1]));
+    expect(Math.max(...ys) - Math.min(...ys)).toBeGreaterThanOrEqual(10);
+  });
+  it("keeps a straight shaft on an Olympic bar", () => {
+    const { container } = render(<PlateBar loading={{ total: 60, perSide: [20], exact: true }} bar={20} unit="kg" />);
+    expect(container.querySelector("[data-testid=ez-shaft]")).toBeNull();
+  });
 });
 
 describe("BodyMap", () => {

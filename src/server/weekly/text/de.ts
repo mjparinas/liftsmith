@@ -104,6 +104,7 @@ export const emails: Record<string, Words> = {
       "Gewichte und Wiederholungen kommen aus deinen letzten Trainings, gerundet auf das, was du auflegen kannst.",
       "Die Übungsvielfalt (Einstellungen › Trainingsplanung) legt fest, wie oft Übungen wechseln.",
       "Ohne Pro gibt es ein adaptives Training pro Woche neben deinem Programm; Pro plant jeden Tag.",
+      "Brusttage wechseln zwischen Flachbank und Schrägbank, wenn dein Studio beides hat, und Schrägbankdrücken zählt als Brustarbeit, damit die Schulterarbeit von einem Schulterdrücken kommt.",
     ],
     dyk: "Muskelprioritäten (Trainingsvorlieben) geben einem Muskel mehr Wochensätze, bis du sie abschaltest.",
   },

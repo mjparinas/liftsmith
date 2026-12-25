@@ -51,10 +51,12 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.81.1",
+    version: "0.82.1",
     day: "2027-01-01",
-    headline: "Rest no longer shows Log set, and Undo puts leftover rest back",
+    headline: "Flat bench and incline take turns on chest days",
     changes: [
+      { id: "chestPressTurns", kind: "better", icon: "dumbbell" },
+      { id: "ezBarVisible", kind: "fixed", icon: "dumbbell" },
       { id: "suitcaseBothSides", kind: "fixed", icon: "sides" },
       { id: "tBarRowDemo", kind: "fixed", icon: "dumbbell" },
       { id: "undoRestBack", kind: "fixed", icon: "undo" },

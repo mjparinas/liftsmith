@@ -105,6 +105,7 @@ export const emails: Record<string, Words> = {
       "Charges et répétitions viennent de vos dernières séances, arrondies à ce que vous pouvez monter.",
       "La variété des exercices (Réglages › Entraînement) règle la fréquence à laquelle ils changent.",
       "Sans Pro, vous avez une séance adaptative par semaine à côté de votre programme ; Pro planifie chaque jour.",
+      "Les jours pecs se relaient entre le développé plat et l'incliné quand votre salle a les deux, et l'incliné compte comme du travail de pecs pour que le travail d'épaules vienne d'un développé épaules.",
     ],
     dyk: "Les priorités musculaires (Préférences d'entraînement) donnent plus de séries par semaine à un muscle jusqu'à ce que vous les coupiez.",
   },
