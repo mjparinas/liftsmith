@@ -1161,7 +1161,7 @@ function bentRow(o: {
       // Straddle: hang the hands under the torso between the thighs (pivot behind; Melvin, 2026-12-18).
       // Free-end plates sit just past the grip so the hands read under the weights.
       const low = o.straddle
-        ? V(lerp(hip[0], sh[0], 0.52), Math.max(0.22, sh[1] - reach(B) * 0.94))
+        ? V(lerp(hip[0], sh[0], 0.85), Math.max(0.22, sh[1] - reach(B) * 0.96))
         : V(sh[0] + 0.02, sh[1] - reach(B) * 0.96);
       // Pull into the stomach; keep the hands a bit off the ribs so the elbows don't pinch shut.
       const high = onTorso(hip, sh, lean, pull, out);
@@ -7461,13 +7461,13 @@ const MOTIONS: Record<string, () => Motion> = {
   "pendlay-row": () => bentRow({ load: "barbell", lean: 80 }),
   // Corner T-bar: straddle the bar (pivot behind), hinge, pull the V-handle to the stomach.
   // Corner T-bar: straddle the bar (pivot behind), hinge, pull to the stomach (Melvin, 2026-12-18).
-  "t-bar-row": () => bentRow({ load: "barbell", lean: 52, grip: 0.08, pull: 0.34, out: 0.14, straddle: true }),
+  "t-bar-row": () => bentRow({ load: "barbell", lean: 45, grip: 0.08, pull: 0.55, out: 0.32, straddle: true }),
   "seal-row": () => chestSupportedRow({ load: "seal" }),
   "push-press": () => overhead({ load: "barbell" }),
   "seated-barbell-press": () => overhead({ load: "barbell", seated: true }),
   "landmine-press": () => overhead({ load: "barbell" }),
   "landmine-squat": () => squat({ hold: "goblet", load: "barbell", holdKind: "centre" }),
-  "landmine-row": () => bentRow({ load: "barbell", lean: 52, grip: 0.08, pull: 0.34, out: 0.14, straddle: true }),
+  "landmine-row": () => bentRow({ load: "barbell", lean: 45, grip: 0.08, pull: 0.55, out: 0.32, straddle: true }),
   "zercher-squat": () => squat({ hold: "front" }),
   "pause-squat": () => squat({ hold: "back" }),
   "barbell-lunge": () => lunge({ step: "back", hands: "hips" }),
