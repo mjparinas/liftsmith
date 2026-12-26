@@ -84,8 +84,16 @@ public class WatchLayoutTest {
             for (int i = 0; i < group.getChildCount(); i++) checkRows(scroll, group.getChildAt(i), safe);
         } else if (view instanceof TextView text) {
             String label = text.getText().toString();
-            assertEquals(label, 0, text.getLayout().getEllipsisCount(text.getLineCount() - 1));
-            assertTrue(label, text.getLayout().getHeight() <= text.getHeight() - text.getCompoundPaddingTop() - text.getCompoundPaddingBottom());
+            if (text.getLayout() != null) {
+                assertEquals(label, 0, text.getLayout().getEllipsisCount(text.getLineCount() - 1));
+                assertTrue(label, text.getLayout().getHeight() <= text.getHeight() - text.getCompoundPaddingTop() - text.getCompoundPaddingBottom());
+                int inner = text.getWidth() - text.getCompoundPaddingLeft() - text.getCompoundPaddingRight();
+                for (int line = 0; line < text.getLayout().getLineCount(); line++) {
+                    // Wrapped lines can end in a space, which hangs past the edge without drawing anything.
+                    float lineWidth = text.getLayout().getLineMax(line);
+                    assertTrue(label + " line " + line + " width " + lineWidth + " > inner " + inner, lineWidth <= inner + 1);
+                }
+            }
             Rect rect = new Rect(0, 0, view.getWidth(), view.getHeight());
             scroll.offsetDescendantRectToMyCoords(view, rect);
             assertTrue(label, rect.left >= safe.left && rect.right <= safe.right);
