@@ -2,10 +2,11 @@
 <resources>
     <style name="WatchLaunchTheme" parent="Theme.SplashScreen.IconBackground">
         <item name="windowSplashScreenBackground">@android:color/black</item>
-        <!-- The launcher base behind the icon prevents the system from enlarging it to 60dp. -->
+        <!-- The launcher base behind the icon prevents Wear OS from enlarging the 48dp icon to 60dp (WO-V15). -->
         <item name="windowSplashScreenIconBackgroundColor">@color/bg</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/watch_splash</item>
         <item name="postSplashScreenTheme">@style/WatchTheme</item>
+        <item name="android:windowBackground">@drawable/watch_launch</item>
     </style>
 
     <style name="WatchTheme" parent="android:Theme.DeviceDefault">

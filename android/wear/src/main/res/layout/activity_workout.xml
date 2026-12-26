@@ -29,7 +29,7 @@
 
         <TextView
             android:id="@+id/set"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
             android:textAllCaps="true"
@@ -39,7 +39,7 @@
 
         <TextView
             android:id="@+id/title"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:gravity="center"
@@ -50,7 +50,7 @@
         <!-- Why the exercise is there after a Machine taken swap (src/lib/takenSwap.ts). -->
         <TextView
             android:id="@+id/why"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
             android:textColor="@color/dim"
@@ -59,7 +59,7 @@
 
         <TextView
             android:id="@+id/big"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:fontFeatureSettings="tnum"
@@ -69,7 +69,8 @@
             android:textStyle="bold" />
 
         <!-- Adjust the set (watch-apps.md "Adjust and rate a set"): − / + and the crown or bezel move the weight along
-             the phone's ladder and the reps; tap a number to pick which one the crown moves. -->
+             the phone's ladder and the reps; tap a number to pick which one the crown moves. The number sits above
+             − / + so a round watch's inset viewport still fits both 48dp targets and the full weight. -->
         <LinearLayout
             android:id="@+id/adjust"
             android:layout_width="match_parent"
@@ -82,27 +83,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <Button
-                android:id="@+id/weightDown"
-                android:layout_width="48dp"
-                android:padding="0dp"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:background="@drawable/button"
-                android:contentDescription="@string/lighter"
-                android:text="@string/minus"
-                android:textColor="@color/ink"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
 
             <TextView
                 android:id="@+id/weight"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:background="?android:attr/selectableItemBackground"
                 android:fontFeatureSettings="tnum"
                 android:gravity="center"
@@ -111,18 +98,43 @@
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
-            <Button
-                android:id="@+id/weightUp"
-                android:layout_width="48dp"
-                android:padding="0dp"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:background="@drawable/button"
-                android:contentDescription="@string/heavier"
-                android:text="@string/plus"
-                android:textColor="@color/ink"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/weightDown"
+                    android:layout_width="48dp"
+                    android:padding="0dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:background="@drawable/button"
+                    android:contentDescription="@string/lighter"
+                    android:text="@string/minus"
+                    android:textColor="@color/ink"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <Button
+                    android:id="@+id/weightUp"
+                    android:layout_width="48dp"
+                    android:padding="0dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:background="@drawable/button"
+                    android:contentDescription="@string/heavier"
+                    android:text="@string/plus"
+                    android:textColor="@color/ink"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
         </LinearLayout>
 
         <LinearLayout
@@ -130,27 +142,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <Button
-                android:id="@+id/repsDown"
-                android:layout_width="48dp"
-                android:padding="0dp"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:background="@drawable/button"
-                android:contentDescription="@string/fewer_reps"
-                android:text="@string/minus"
-                android:textColor="@color/ink"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
 
             <TextView
                 android:id="@+id/reps"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:background="?android:attr/selectableItemBackground"
                 android:fontFeatureSettings="tnum"
                 android:gravity="center"
@@ -159,24 +157,49 @@
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
-            <Button
-                android:id="@+id/repsUp"
-                android:layout_width="48dp"
-                android:padding="0dp"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:background="@drawable/button"
-                android:contentDescription="@string/more_reps"
-                android:text="@string/plus"
-                android:textColor="@color/ink"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/repsDown"
+                    android:layout_width="48dp"
+                    android:padding="0dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:background="@drawable/button"
+                    android:contentDescription="@string/fewer_reps"
+                    android:text="@string/minus"
+                    android:textColor="@color/ink"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <Button
+                    android:id="@+id/repsUp"
+                    android:layout_width="48dp"
+                    android:padding="0dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:background="@drawable/button"
+                    android:contentDescription="@string/more_reps"
+                    android:text="@string/plus"
+                    android:textColor="@color/ink"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
         </LinearLayout>
         </LinearLayout>
 
         <TextView
             android:id="@+id/sub"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
             android:textColor="@color/dim"
@@ -184,10 +207,11 @@
 
         <TextView
             android:id="@+id/hr"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:fontFeatureSettings="tnum"
+            android:gravity="center"
             android:textColor="@color/heart"
             android:textSize="13sp"
             android:textStyle="bold" />
@@ -251,7 +275,7 @@
 
         <TextView
             android:id="@+id/taken_to"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:gravity="center"
@@ -360,7 +384,7 @@
 
         <TextView
             android:id="@+id/note"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:accessibilityLiveRegion="polite"
@@ -393,7 +417,7 @@
 
         <TextView
             android:id="@+id/celebrate_title"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
             android:textColor="@color/accent"
@@ -402,7 +426,7 @@
 
         <TextView
             android:id="@+id/celebrate_line1"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:gravity="center"
@@ -411,7 +435,7 @@
 
         <TextView
             android:id="@+id/celebrate_line2"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:gravity="center"

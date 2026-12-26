@@ -17,7 +17,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/WatchTheme">
+        android:theme="@style/WatchLaunchTheme">
 
         <!-- Needs the phone app: the watch shows and logs the phone's workout. -->
         <meta-data android:name="com.google.android.wearable.standalone" android:value="false" />
