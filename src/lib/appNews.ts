@@ -51,10 +51,11 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.82.2",
+    version: "0.82.3",
     day: "2027-01-01",
     headline: "Flat bench and incline take turns on chest days",
     changes: [
+      { id: "tBarSolidPlates", kind: "fixed", icon: "dumbbell" },
       { id: "chestPressTurns", kind: "better", icon: "dumbbell" },
       { id: "ezBarVisible", kind: "fixed", icon: "dumbbell" },
       { id: "suitcaseBothSides", kind: "fixed", icon: "sides" },
