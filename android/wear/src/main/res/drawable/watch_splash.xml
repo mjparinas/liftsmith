@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- WO-V15: use the actual adaptive launcher icon at Wear's branded launch size. -->
+<!-- WO-V15: Wear's round launcher icon at the 48dp branded-launch size. Density PNGs, not the adaptive mipmap. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:width="48dp"
         android:height="48dp"
-        android:drawable="@mipmap/ic_launcher"
+        android:drawable="@drawable/watch_splash_icon"
         android:gravity="center" />
 </layer-list>

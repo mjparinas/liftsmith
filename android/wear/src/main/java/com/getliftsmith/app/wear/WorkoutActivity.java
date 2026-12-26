@@ -80,6 +80,8 @@ public class WorkoutActivity extends ComponentActivity implements WatchHub.Liste
     private WorkoutScrollView celebrate;
     private TextView celebrateTitle, celebrateLine1, celebrateLine2;
     private boolean asked = false;
+    /** Keep the branded launch icon on screen long enough for Play's WO-V15 screenshot. */
+    private boolean keepSplash = true;
     private TextView set, title, why, big, sub, hr, note, takenTo, weight, reps, askQ;
     private Button log, add, taken, phone, finish, watchStart, timerStart;
     /** Finish before every set is logged asks for a second tap within FINISH_CONFIRM_MS, so a stray tap ends nothing. */
@@ -124,9 +126,11 @@ public class WorkoutActivity extends ComponentActivity implements WatchHub.Liste
 
     @Override
     protected void onCreate(Bundle saved) {
-        SplashScreen.installSplashScreen(this);
+        SplashScreen splash = SplashScreen.installSplashScreen(this);
+        splash.setKeepOnScreenCondition(() -> keepSplash);
         super.onCreate(saved);
         setContentView(R.layout.activity_workout);
+        getWindow().getDecorView().postDelayed(() -> keepSplash = false, 450);
         set = findViewById(R.id.set);
         title = findViewById(R.id.title);
         why = findViewById(R.id.why);

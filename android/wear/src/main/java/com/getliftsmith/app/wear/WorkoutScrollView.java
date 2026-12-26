@@ -16,17 +16,24 @@ public class WorkoutScrollView extends ScrollView {
         super(context, attrs);
     }
 
+    private boolean roundWatch() {
+        return getResources().getBoolean(R.bool.round_watch) || getResources().getConfiguration().isScreenRound();
+    }
+
     @Override
     protected void onMeasure(int widthSpec, int heightSpec) {
-        if (getResources().getConfiguration().isScreenRound()) {
+        if (roundWatch()) {
             int width = MeasureSpec.getSize(widthSpec);
             int height = MeasureSpec.getSize(heightSpec);
             int diameter = Math.min(width, height);
-            // 75% leaves three 48dp targets side by side on a 192dp watch. A rectangle 75% wide
-            // and 64% tall has a diagonal just under the diameter, including at the scroll limits.
-            int side = (width - diameter * 75 / 100 + 1) / 2;
-            int end = (height - diameter * 64 / 100 + 1) / 2;
-            setPadding(side, end, side, end);
+            if (diameter > 0) {
+                // Inscribed square of the circle, then 4dp more so button corners stay inside the bezel.
+                int inset = Math.round(4 * getResources().getDisplayMetrics().density);
+                int box = (int) Math.floor(diameter / Math.sqrt(2.0)) - 2 * inset;
+                int side = Math.max(0, (width - box) / 2);
+                int end = Math.max(0, (height - box) / 2);
+                setPadding(side, end, side, end);
+            }
         }
         super.onMeasure(widthSpec, heightSpec);
     }
@@ -53,7 +60,7 @@ public class WorkoutScrollView extends ScrollView {
         if (getChildCount() > 0) fadeRow(getChildAt(0), getChildAt(0).getTop() - getScrollY());
     }
 
-    // A horizontal stepper fades as one row, so the number and both buttons appear together.
+    // A vertical stepper block fades as one row, so the number and both buttons appear together.
     // Let long paragraphs scroll a line at a time even when they are taller than the viewport.
     private void fadeRow(View row, int top) {
         if (row.getVisibility() != VISIBLE) return;

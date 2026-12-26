@@ -32,11 +32,11 @@ Melvin approved building them on 2026-11-10 ("Yes to all", after the list of wha
 
 ## Play Wear quality on round watches (2026-12-24)
 
-Google Play rejected Wear version code 321 for the launch icon (WO-V15) and content cut off by a round display (WO-V16).
+Google Play rejected Wear version code 321 for the launch icon (WO-V15) and content cut off by a round display (WO-V16). A later Wear upload still has to match the same two rules.
 
-- **Branded launch.** `WorkoutActivity` installs the AndroidX splash before `super.onCreate`. `WatchLaunchTheme` centres the 48dp launcher icon on pure black, then switches to `WatchTheme`. Keep the launcher base colour behind the icon. Without it Wear OS 6 enlarges the icon to 60dp. On the 384px, 320dpi small round emulator the settled launch icon measures 96px across.
-- **Round displays.** The workout, idle screen and personal best or workout summary use the same `WorkoutScrollView`. Its round viewport is 75% of the diameter wide and 64% tall. The diagonal fits inside the circle, and the width fits three 48dp touch targets on a 192dp watch. Long labels wrap and scroll. The scrollbar stays on the outer edge. Rectangular displays use ordinary padding.
-- **Review checks.** Run `./gradlew :wear:connectedDebugAndroidTest` in `android/` with a Wear emulator. Check a cold launch and scroll to both ends of a workout. Replace code 321 on every affected Play track with a newer signed Wear bundle before submitting for review.
+- **Branded launch.** `WorkoutActivity` installs the AndroidX splash before `super.onCreate` and holds it for 450 ms so the icon is on screen at startup. The application and activity both use `WatchLaunchTheme` (`Theme.SplashScreen.IconBackground`): pure black, the Wear round launcher bitmap at 48dp (`watch_splash_icon`, copied by `scripts/make-icons.mjs`), then `WatchTheme`. The starting window uses `watch_launch` (the same icon on black). Do not point the splash at `@mipmap/ic_launcher`: on API 26+ that is the adaptive XML, which Wear's launch screen can skip. Keep the launcher base colour behind the icon: without it Wear OS enlarges the 48dp icon to 60dp, measured on the 384px, 320dpi small round emulator.
+- **Round displays.** The workout, idle screen and personal best or workout summary use the same `WorkoutScrollView`. On a round watch (`values-round` or `isScreenRound`) the viewport is the inscribed square of the circle, minus 4dp, so every corner stays inside the bezel. Long labels wrap (`match_parent`) and scroll. The weight and reps sit above their − / + buttons so both 48dp targets and the full number fit that square on a 192dp watch. The scrollbar stays on the outer edge. Rectangular displays use ordinary padding.
+- **Review checks.** Run `./gradlew :wear:connectedDebugAndroidTest` in `android/` with a Wear emulator. Check a cold launch and scroll to both ends of a workout. Upload a newer signed Wear bundle to every affected Play track and keep the non-compliant APKs out of those releases.
 
 ## Play Wear quality: scrollbar and tile (2026-12-02)
 
