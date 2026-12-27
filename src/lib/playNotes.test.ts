@@ -1,11 +1,15 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { RELEASES } from "./appNews";
 import { PLAY_NOTES_MAX_LENGTH, releaseNotesForVersion } from "./playNotes";
 
+const pkg = JSON.parse(readFileSync(join(process.cwd(), "package.json"), "utf8")) as { version: string };
+
 describe("releaseNotesForVersion", () => {
   it("uses the What's new headline for the uploaded version", () => {
-    expect(releaseNotesForVersion(RELEASES, RELEASES[0]!.version)).toBe(RELEASES[0]!.headline);
+    expect(releaseNotesForVersion(RELEASES, pkg.version)).toBe(RELEASES[0]!.headline);
   });
 
   it("fails when a version has no release", () => {
