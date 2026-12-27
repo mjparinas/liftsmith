@@ -33,7 +33,7 @@ export function ComingUp() {
             <li
               key={it.exerciseId}
               {...r.row(at)}
-              className={`flex select-none items-center gap-1 pr-2 transition-shadow ${ss ? "bg-accent/5" : ""} ${look.className}`}
+              className={`flex select-none items-center gap-1 pr-2 transition-shadow ${r.picked === at ? "flex-wrap" : ""} ${ss ? "bg-accent/5" : ""} ${look.className}`}
               style={look.css}
             >
               <button type="button" onClick={() => s.goTo(at)} className="press flex min-w-0 flex-1 items-center gap-3 py-3 pl-4 text-left">
@@ -47,22 +47,23 @@ export function ComingUp() {
                   </span>
                 </span>
               </button>
-              {r.picked === at ? (
-                <MoveButtons
-                  name={e.name}
-                  canUp={at > lo}
-                  canDown={at < last}
-                  onUp={() => r.step(at, -1)}
-                  onDown={() => r.step(at, 1)}
-                  onDone={() => r.setPicked(null)}
-                />
-              ) : (
-                <LinkToggle
-                  on={linkedToNext(active.plan.items, at - 1)}
-                  first={exercise(active.plan.items[at - 1].exerciseId).name}
-                  second={e.name}
-                  onToggle={() => s.toggleSuperset(at - 1)}
-                />
+              <LinkToggle
+                on={linkedToNext(active.plan.items, at - 1)}
+                first={exercise(active.plan.items[at - 1].exerciseId).name}
+                second={e.name}
+                onToggle={() => s.toggleSuperset(at - 1)}
+              />
+              {r.picked === at && (
+                <div className="w-full pr-2 pb-3 pl-4">
+                  <MoveButtons
+                    name={e.name}
+                    canUp={at > lo}
+                    canDown={at < last}
+                    onUp={() => r.step(at, -1)}
+                    onDown={() => r.step(at, 1)}
+                    onDone={() => r.setPicked(null)}
+                  />
+                </div>
               )}
             </li>
           );
