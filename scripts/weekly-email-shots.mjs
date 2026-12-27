@@ -9,7 +9,7 @@ import { createJiti } from "jiti";
 import { chromium } from "playwright";
 import sharp from "sharp";
 
-import { base, onboard } from "./helpers.mjs";
+import { base, GL_ARGS, onboard, shotDay } from "./helpers.mjs";
 
 const jiti = createJiti(import.meta.url, { alias: { "@": `${process.cwd()}/src` } });
 const { WEEKLY } = await jiti.import(`${process.cwd()}/src/server/weekly/list.ts`);
@@ -72,7 +72,7 @@ const WIDE = new Set(["desktop"]);
 const server = await base();
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || undefined,
-  args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
+  args: GL_ARGS,
 });
 const ctx = await browser.newContext({
   viewport: { width: 390, height: 844 },
@@ -96,7 +96,7 @@ const page = await ctx.newPage();
 page.on("dialog", (d) => d.dismiss().catch(() => {}));
 
 const DAY = 86_400_000;
-const today = new Date();
+const today = shotDay();
 today.setHours(7, 30, 0, 0);
 while (today.getDay() !== 3) today.setTime(today.getTime() - DAY);
 const days = [];

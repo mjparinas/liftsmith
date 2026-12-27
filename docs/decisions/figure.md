@@ -1,0 +1,67 @@
+# The 3D figure
+
+Melvin, 2026-12-26: "take a look at the 3d character and see if you can improve it. Make it look more anatomically
+correct for men and women. Men should have more of the muscular hour glass shape and women … more feminine but still
+athletic". He was shown several builds and picked **Athlete** for both, kept **the wireframe** ("I don't want to see
+textures rendered. I still like the wireframe the best") and asked for it to be the default everywhere, still pictures
+included. This file holds how the figure is drawn; what each exercise looks like is still
+[Borrowed from Gradelings](borrowed-from-gradelings.md) (demos) and [Training engine](training-engine.md) (the audits).
+
+## Rules
+
+- **Wireframe by default, everywhere:** the live demos, the home page, the recovery map, the health twin, share cards,
+  stills, preview cards and Pinterest clips. The default skin is Classic cyan (`DEFAULT_SKIN` is `holo`); the other
+  skins stay a choice in Settings ([Delightful extras](delightful-extras.md)).
+- **A plain athletic mannequin.** No face, and no nipples, navel or groin detail on either body. The man is a V: wide
+  shoulders and lats, a narrow waist, full arms and legs. The woman is athletic: a waist, and hips no wider than her
+  chest and shoulders (the 2026-11-11 rule, still tested).
+- **Breathing is barely there** (Melvin, 2026-12-26: "Make breathing more subtle, it's way too exaggerated"). The chest
+  moves about 1 cm from full to empty and the shoulders rise with it by about the same (`BREATH` in `pose.ts`, `SHOULDER_RISE` in
+  `natural.ts`). `figure.test.ts` holds the chest between 0.8 and 1.8 cm, so it can't creep back up. Lean mode and
+  reduced motion show no breathing.
+- **Movement eases in and out** (Melvin, 2026-12-26: "they look too stiff"). Reps start and stop softly, the hands and
+  the bar lead, and the head and loose limbs follow a moment later.
+- **Hands do what the lift asks.** Fingers close round a bar, handle, cable or dumbbell; palms lie flat in a push-up or
+  a plank; free hands are relaxed.
+- **Nothing passes through anything.** The bar rests on the skin (on the upper back in a back squat, on the front of the
+  shoulders with the elbows high in a front squat), stays centred on the lifter, and clears the head, thighs and shins on
+  the way past. Feet stay planted where the exercise puts them, on the ball of the foot when the heel is up, and toes don't
+  go through the floor.
+
+## How it's built
+
+- **The exercises' motions are untouched.** `motions.ts`, `stretchMotions.ts` and `dance.ts` still say where the joints
+  go, and the new body follows them, so every existing animation works and a new exercise needs nothing extra. Some motions
+  run past 0 to 1 (cleans, snatches, travelling push-ups), so code that samples one uses `spanOf` and `samples` (`mesh.ts`).
+- **`perform(exerciseId, body, figure)`** (`src/lib/demo/figure/index.ts`) is the one way to draw a lifter. The live
+  engine, the share-card still, the clips and the recovery map all go through it, so they can't disagree. It adds, in
+  order: bar contact and clearance (`barRest.ts`), feet and the head on the floor (`footing.ts`), hands (`hands.ts`),
+  natural timing (`natural.ts`) and the skin (`pose.ts`).
+- **The two bodies are baked offline** by `scripts/figure-bake.mjs` (with `scripts/figure/`; about a minute, no
+  randomness) from a CC0 MakeHuman body (licence in `public/lab/glb/LICENSE.txt`) into `src/lib/demo/figure/data/`:
+  one smooth mesh each with three hand shapes, packed as text in a module of its own. Never edit those files by hand:
+  change the recipe in the script and run it again.
+- **Loaded only when a figure is drawn** (`loadFigure`, a dynamic import of one body, about 107 KB compressed), and part
+  of the app bundle, so demos work offline and in both phone apps. Pure web code, so Android, iOS and the web get it
+  together.
+- **Shape the figure like me** ([Health twin](health-twin.md)) works on the new bodies: `bodyShape.ts` still turns height,
+  weight, body fat and tape measurements into a `Body`, and `fitSkin` in `pose.ts` fits the mesh to it.
+
+## Redrawing the pictures
+
+After a change to the figure, redraw everything that shows it:
+
+```bash
+STILLS=1 npm run build:static
+node scripts/og-images.mjs            # cards, stills and article figures; GPU=1 on a Mac takes two minutes
+node scripts/site-screenshots.mjs     # home page screens
+node scripts/article-screens.mjs      # app screens in guides and posts
+node scripts/weekly-email-shots.mjs   # weekly emails
+node scripts/play-capture.mjs         # Google Play screens; then PLAY_LANG=es (fr, de, it, ja, pt, ko, pl, tr)
+node scripts/play-compose.mjs && node scripts/play-video.mjs && node scripts/email-images.mjs
+node scripts/play-promotions.mjs      # Google Play events
+```
+
+`GPU=1` (`GL_ARGS` in `scripts/helpers.mjs`) draws on the Mac's own graphics chip instead of in software: the same
+picture, about ten times faster. `SHOT_DAY=2026-11-18` makes the app screens an ordinary week, so a run in December
+doesn't put holiday cards on them.

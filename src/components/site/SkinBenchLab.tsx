@@ -1,6 +1,6 @@
 "use client";
 
-// Lab: hybrid flesh on the procedural figure, any exercise with a motion. For model testing only
+// Lab: every skin on the 3D figure, any exercise with a motion. For model testing only
 // (not linked from the sitemap). Deployable; robots noindex on the page.
 import { useMemo, useState } from "react";
 
@@ -34,7 +34,7 @@ export function SkinBenchLab() {
     ),
   );
   const [q, setQ] = useState("");
-  const [skin, setSkin] = useState<DemoSkin>("hybrid");
+  const [skin, setSkin] = useState<DemoSkin>("holo");
   const [group, setGroup] = useState<DemoSkinGroup>("classic");
   const cur = LAB_EXERCISES[i] ?? LAB_EXERCISES[0]!;
   const go = (next: number) => setI(((next % LAB_EXERCISES.length) + LAB_EXERCISES.length) % LAB_EXERCISES.length);

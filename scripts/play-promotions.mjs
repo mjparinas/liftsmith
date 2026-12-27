@@ -228,13 +228,13 @@ async function recolour(sharp, png, p) {
 async function drawAll(list) {
   const { chromium } = await import("playwright");
   const sharp = (await import("sharp")).default;
-  const { serve } = await import("./helpers.mjs");
+  const { GL_ARGS, serve } = await import("./helpers.mjs");
   const only = process.env.ONLY?.split(",");
   const todo = list.filter((e) => !only || only.includes(e.id));
   const server = await serve();
   const browser = await chromium.launch({
     ...(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {}),
-    args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
+    args: GL_ARGS,
   });
   const page = await browser.newPage();
   await page.addInitScript(() => {

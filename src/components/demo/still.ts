@@ -1,10 +1,12 @@
 "use client";
 
-import { bounds, evalPart, jointsAt, partWeights, placement, SKEL_MAX } from "@/lib/demo/mesh";
-import { motionFor, targetsFor } from "@/lib/demo/motions";
+import { loadFigure, perform } from "@/lib/demo/figure";
+import { SKEL_MAX } from "@/lib/demo/mesh";
+import { targetsFor } from "@/lib/demo/motions";
 import { BODIES, lerp, type BodyKey } from "@/lib/demo/rig";
 
-import { newMeshes, VIEW_YAW, type DemoSettings, type Scene } from "./engine";
+import { VIEW_YAW, type DemoSettings, type Scene } from "./engine";
+import { newMeshes, poseMeshes } from "./figureMesh";
 import { detectMode } from "./LiftDemoCore";
 
 // One still frame of the hologram, for share cards: the figure caught mid-rep (the hardest phase of the lift)
@@ -34,20 +36,14 @@ export async function figureStill(o: StillOptions): Promise<HTMLCanvasElement | 
   const canvas = document.createElement("canvas");
   let scene: Scene | null = null;
   try {
-    const { createScene3D } = await import("./scene3d");
+    const [{ createScene3D }, figure] = await Promise.all([import("./scene3d"), loadFigure(o.body)]);
     scene = createScene3D(canvas);
-    const motion = motionFor(o.exerciseId);
-    const body = BODIES[o.body];
-    const place = placement(motion, body);
-    const box = bounds(motion, body, place);
+    const p = perform(o.exerciseId, BODIES[o.body], figure);
+    const { motion, body, place, box } = p;
     const d = stillPoint(motion.phases);
-    const J = jointsAt(motion, body, d);
-    const targets = targetsFor(o.exerciseId);
-    const meshes = newMeshes();
-    for (const m of meshes) {
-      evalPart(m.P, J, body, m.pos, m.meta);
-      partWeights(m.P, m.meta, targets, m.weights, m.which);
-    }
+    const at = p.posed(d);
+    const meshes = newMeshes(p, targetsFor(o.exerciseId));
+    poseMeshes(p, at, meshes);
     const s: DemoSettings = {
       exerciseId: o.exerciseId,
       body: o.body,
@@ -68,7 +64,7 @@ export async function figureStill(o: StillOptions): Promise<HTMLCanvasElement | 
     const yaw = o.exerciseId === "t-bar-row" || o.exerciseId === "landmine-row" ? 45 : VIEW_YAW.three;
     scene.resize(o.width, o.height, 1);
     scene.draw({
-      J,
+      J: at.J,
       d,
       effort: 1,
       cam: { yaw, pitch: 8, target: box.centre, distance: (box.size * 2.45) / Math.min(1, aspect * 1.15), aspect },

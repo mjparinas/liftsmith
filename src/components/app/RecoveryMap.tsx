@@ -254,6 +254,7 @@ function Body3D({
       const [{ startLoop }, { createScene3D }] = await Promise.all([
         import("@/components/demo/engine"),
         import("@/components/demo/scene3d"),
+        import("@/lib/demo/figure").then((m) => m.loadFigure(latest.current.body)),
       ]);
       if (cancelled) return;
       // Let Body paint first, so the tap shows the screen at once and the figure comes in a moment later.

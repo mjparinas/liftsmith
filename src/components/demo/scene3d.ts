@@ -41,7 +41,7 @@ import {
   type DemoDisc,
 } from "@/lib/demo/barPlates";
 import { EZ_BAR_PATH } from "@/lib/demo/ezBar";
-import { partIndices, REGIONS } from "@/lib/demo/mesh";
+import { placeVec, REGIONS } from "@/lib/demo/mesh";
 import {
   anchorAt,
   bandPath,
@@ -65,11 +65,43 @@ import type { Unit } from "@/lib/types";
 
 import { DEMO_COLOURS, demoSkinFamily, demoSkinPreset, figureColour, figureSkin, type DemoSkin } from "./colours";
 import type { Frame, Scene } from "./engine";
+import type { MeshBuf } from "./figureMesh";
 
-// The hologram in WebGL: a rim-glow shell plus additive wireframe per body part, target muscles
-// painted as vertex colours that pulse with effort, an x-ray skeleton, the bar and props as edges.
-// `skin` picks a lab preset (family + palette): opaque lit flesh (`matte`), translucent flesh over
-// the wire (`hybrid`), or classic rim + wire (`holo`).
+// The figure in WebGL: a wireframe of the body with a soft glow at its edges, target muscles painted as vertex colours
+// that pulse with effort, an x-ray skeleton, the bar and props. The far side of the body is hidden by a copy of it that
+// only writes depth, so the wires read as one solid shape. `skin` picks a preset (family + palette): the wireframe
+// (`holo`, the default), translucent flesh over it (`hybrid`) or opaque lit flesh (`matte`).
+
+/** Each point's normal from the faces around it, unscaled: the shaders normalize. Far quicker than three's own. */
+function faceNormals(pos: Float32Array, tris: ArrayLike<number>, out: Float32Array) {
+  out.fill(0);
+  for (let i = 0; i < tris.length; i += 3) {
+    const a = tris[i]! * 3,
+      b = tris[i + 1]! * 3,
+      c = tris[i + 2]! * 3;
+    const ax = pos[a]!,
+      ay = pos[a + 1]!,
+      az = pos[a + 2]!;
+    const ux = pos[b]! - ax,
+      uy = pos[b + 1]! - ay,
+      uz = pos[b + 2]! - az;
+    const vx = pos[c]! - ax,
+      vy = pos[c + 1]! - ay,
+      vz = pos[c + 2]! - az;
+    const x = uy * vz - uz * vy,
+      y = uz * vx - ux * vz,
+      z = ux * vy - uy * vx;
+    out[a]! += x;
+    out[a + 1]! += y;
+    out[a + 2]! += z;
+    out[b]! += x;
+    out[b + 1]! += y;
+    out[b + 2]! += z;
+    out[c]! += x;
+    out[c + 1]! += y;
+    out[c + 2]! += z;
+  }
+}
 
 const shellVert = `attribute vec3 aColor; varying vec3 vC; varying float vRim; varying vec3 vN; varying vec3 vV; varying vec3 vP;
 void main(){
@@ -77,10 +109,13 @@ void main(){
   vec4 mv = modelViewMatrix * vec4(position, 1.0);
   vec3 n = normalize(normalMatrix * normal);
   vec3 v = normalize(-mv.xyz);
-  vRim = 1.0 - abs(dot(n, v));
+  vRim = max(0.0, 1.0 - abs(dot(n, v)));
   vC = aColor; vN = n; vV = v; vP = wp.xyz;
   gl_Position = projectionMatrix * mv;
 }`;
+
+/** How bright the wireframe is on its own; dimmer behind an open skeleton. */
+const WIRE = 0.8;
 
 /**
  * `onLost`: the WebGL context was lost (the graphics process crashed or ran out of memory), not by our own dispose.
@@ -137,7 +172,7 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
         float k = (r + 1.0) * (r + 1.0) / 8.0;
         return (NoV / (NoV * (1.0 - k) + k)) * (NoL / (NoL * (1.0 - k) + k));
       }
-      vec3 F_Schlick(float VoH, vec3 F0){ return F0 + (1.0 - F0) * pow(1.0 - VoH, 5.0); }
+      vec3 F_Schlick(float VoH, vec3 F0){ return F0 + (1.0 - F0) * pow(max(0.0, 1.0 - VoH), 5.0); }
       vec3 light(vec3 n, vec3 v, vec3 L, vec3 albedo, float rough, vec3 lcol, float inten, float wrapAmt){
         vec3 h = normalize(L + v);
         float wrap = max(0.0, (dot(n, L) + wrapAmt) / (1.0 + wrapAmt));
@@ -217,7 +252,7 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
         vec3 flesh = uSkin * (0.32 + 0.58 * wrap) * grain;
         flesh = mix(flesh, mix(flesh, vC, 0.65), m);
         vec3 rim = mix(uHolo, vC, m * 0.5);
-        float a = uOp * (0.28 + 0.42 * wrap + 0.45 * pow(vRim, 2.2));
+        float a = uOp * (0.55 + 0.85 * wrap + 0.6 * pow(vRim, 2.2));
         gl_FragColor = vec4(mix(flesh, rim, 0.22 + 0.45 * pow(vRim, 2.0)), a);
       }`;
   const makeHybrid = (tone: Color) =>
@@ -239,10 +274,7 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
   const hybridMat = makeHybrid(cSkin);
   const hybridHairMat = makeHybrid(cHair);
   const wireMat = keep(
-    new LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.55, blending: AdditiveBlending, depthWrite: false }),
-  );
-  const diagMat = keep(
-    new LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.16, blending: AdditiveBlending, depthWrite: false }),
+    new LineBasicMaterial({ vertexColors: true, transparent: true, opacity: WIRE, blending: AdditiveBlending, depthWrite: false }),
   );
   const steelMat = keep(
     new LineBasicMaterial({
@@ -512,13 +544,16 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
       polygonOffsetUnits: 2,
     }),
   );
-  // Full-shell depth for straddle poles — no polygon offset, so the shaft hides behind the thighs
-  // instead of drawing over them (Melvin, 2026-12-18).
-  const poleOccludeMat = keep(
+  // The body's own depth, pushed back a hair so the wires on the near side win: it hides the far side of the figure and
+  // whatever is behind it (the floor, a straddled landmine shaft, the far plates).
+  const solidMat = keep(
     new MeshBasicMaterial({
       colorWrite: false,
       depthWrite: true,
       side: DoubleSide,
+      polygonOffset: true,
+      polygonOffsetFactor: 1.5,
+      polygonOffsetUnits: 2,
     }),
   );
 
@@ -528,13 +563,13 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
   // to white at its edge, while the rest fade to dim grey, so even a small muscle stands out (Melvin, 2026-11-11).
   const innerVert = `attribute vec3 aColor; attribute float aHatch; attribute float aSel; varying vec3 vC; varying float vRim; varying float vH; varying float vS;
     void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vec3 n = normalize(normalMatrix * normal); vec3 v = normalize(-mv.xyz);
-      vRim = 1.0 - abs(dot(n, v)); vC = aColor; vH = aHatch; vS = aSel; gl_Position = projectionMatrix * mv; }`;
+      vRim = max(0.0, 1.0 - abs(dot(n, v))); vC = aColor; vH = aHatch; vS = aSel; gl_Position = projectionMatrix * mv; }`;
   const glowMat = keep(
     new ShaderMaterial({
       vertexShader: innerVert,
       fragmentShader: `varying vec3 vC; varying float vRim; varying float vH; varying float vS;
       void main(){ float stripe = vH > 0.5 && mod(gl_FragCoord.x + gl_FragCoord.y, 10.0) < 3.5 ? 1.0 : 0.0;
-        float a = mix(0.16 + 0.9 * pow(vRim, 1.6), 0.75 + 0.6 * pow(vRim, 1.1), vS); a *= 1.0 - 0.7 * stripe;
+        float a = mix(0.42 + 0.75 * pow(vRim, 1.6), 0.75 + 0.6 * pow(vRim, 1.1), vS); a *= 1.0 - 0.7 * stripe;
         vec3 c = mix(vC * 1.25, mix(vC, vec3(1.0), 0.08 + 0.22 * pow(vRim, 2.0)) * 1.8, vS); gl_FragColor = vec4(c, a); }`,
       transparent: true,
       depthWrite: false,
@@ -552,89 +587,94 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
     core: Mesh;
     corePos: BufferAttribute;
     pos: BufferAttribute;
+    normal: BufferAttribute;
     col: BufferAttribute;
     hatch: BufferAttribute;
     sel: BufferAttribute;
     geo: BufferGeometry;
-    tris: number[];
+    /** The faces drawn, for the normals: only those wholly on one muscle. */
+    faces: Uint16Array;
     glow: Mesh;
+    /** The paint `faces` was picked for. */
+    for?: Frame["s"]["paint"];
   }
-  const parts = new Map<
-    string,
-    {
-      pos: BufferAttribute;
-      col: BufferAttribute;
-      colD: BufferAttribute;
-      gS: BufferGeometry;
-      shell: Mesh;
-      /** Depth-only copy of the shell so a landmine shaft hides behind straddled thighs. */
-      depth: Mesh;
-      wire: LineSegments;
-      diag: LineSegments;
-      objs: (Mesh | LineSegments)[];
-      inner: Inner;
+  interface Part {
+    m: MeshBuf;
+    pos: BufferAttribute;
+    normal: BufferAttribute;
+    col: BufferAttribute;
+    shell: Mesh;
+    solid: Mesh;
+    wire: LineSegments;
+    inner: Inner;
+    geos: BufferGeometry[];
+  }
+  let parts: Part[] = [];
+  let built: MeshBuf[] | null = null;
+  const attr = (array: Float32Array, size: number) => {
+    const a = new BufferAttribute(array, size);
+    a.setUsage(DynamicDrawUsage);
+    return a;
+  };
+  const dropParts = () => {
+    for (const p of parts) {
+      fig.remove(p.shell, p.solid, p.wire, p.inner.core, p.inner.glow);
+      for (const g of p.geos) g.dispose();
     }
-  >();
-  /** Body parts that should occlude a straddle pole (Melvin, 2026-12-18). */
-  const POLE_DEPTH = /^(torso|thigh|shin|foot)/;
+    parts = [];
+  };
+  /** Geometry for the figure on screen, made again when another exercise or body brings new buffers. */
   const ensureParts = (f: Frame) => {
-    if (parts.size) return;
-    for (const m of f.meshes) {
-      const n = m.P.NT * m.P.M;
-      const pos = new BufferAttribute(m.pos, 3);
-      pos.setUsage(DynamicDrawUsage);
-      const col = new BufferAttribute(new Float32Array(n * 3), 3);
-      col.setUsage(DynamicDrawUsage);
-      const colD = new BufferAttribute(new Float32Array(n * 3), 3);
-      colD.setUsage(DynamicDrawUsage);
-      const { lines, diags, tris } = partIndices(m.P);
-      const gW = keep(new BufferGeometry());
-      gW.setAttribute("position", pos);
-      gW.setAttribute("color", col);
-      gW.setIndex(lines);
-      const gD = keep(new BufferGeometry());
-      gD.setAttribute("position", pos);
-      gD.setAttribute("color", colD);
-      gD.setIndex(diags);
-      const gS = keep(new BufferGeometry());
-      gS.setAttribute("position", pos);
-      gS.setAttribute("aColor", col);
-      gS.setIndex(tris);
-      const shell = new Mesh(gS, shellMat);
-      // Same surface as the shell, colour off — only writes depth when a pole needs to sit between the legs.
-      const depth = new Mesh(gS, poleOccludeMat);
-      depth.renderOrder = -2;
-      depth.visible = false;
-      const wire = new LineSegments(gW, wireMat);
-      const diag = new LineSegments(gD, diagMat);
-      const objs = [shell, wire, diag];
-      const iPos = new BufferAttribute(new Float32Array(n * 3), 3);
-      iPos.setUsage(DynamicDrawUsage);
-      const iCol = new BufferAttribute(new Float32Array(n * 3), 3);
-      iCol.setUsage(DynamicDrawUsage);
-      const iHatch = new BufferAttribute(new Float32Array(n), 1);
-      iHatch.setUsage(DynamicDrawUsage);
-      const geo = keep(new BufferGeometry());
-      geo.setAttribute("position", iPos);
-      geo.setAttribute("aColor", iCol);
-      geo.setAttribute("aHatch", iHatch);
-      const iSel = new BufferAttribute(new Float32Array(n), 1);
-      iSel.setUsage(DynamicDrawUsage);
-      geo.setAttribute("aSel", iSel);
-      const corePos = new BufferAttribute(new Float32Array(n * 3), 3);
-      corePos.setUsage(DynamicDrawUsage);
-      const coreGeo = keep(new BufferGeometry());
-      coreGeo.setAttribute("position", corePos);
-      coreGeo.setIndex(tris);
-      const core = new Mesh(coreGeo, occludeMat);
+    if (built === f.meshes) return;
+    dropParts();
+    built = f.meshes;
+    parts = f.meshes.map((m) => {
+      const n = m.which.length;
+      const geos: BufferGeometry[] = [];
+      const geometry = (attrs: Record<string, BufferAttribute>, index: Uint16Array) => {
+        const g = new BufferGeometry();
+        for (const [k, a] of Object.entries(attrs)) g.setAttribute(k, a);
+        g.setIndex(new BufferAttribute(index, 1));
+        geos.push(g);
+        return g;
+      };
+      const pos = attr(m.pos, 3);
+      const normal = attr(new Float32Array(n * 3), 3);
+      const col = attr(new Float32Array(n * 3), 3);
+      const surface = geometry({ position: pos, normal, aColor: col }, m.tris);
+      const shell = new Mesh<BufferGeometry, ShaderMaterial>(surface, shellMat);
+      shell.renderOrder = 1;
+      const solid = new Mesh(surface, solidMat);
+      solid.renderOrder = 0.5;
+      const wire = new LineSegments(geometry({ position: pos, color: col }, m.lines), wireMat);
+      wire.renderOrder = 1;
+      const corePos = attr(new Float32Array(n * 3), 3);
+      const core = new Mesh(geometry({ position: corePos }, m.tris), occludeMat);
       core.renderOrder = -3;
-      const inner: Inner = { core, corePos, pos: iPos, col: iCol, hatch: iHatch, sel: iSel, geo, tris, glow: new Mesh(geo, glowMat) };
-      for (const o of [...objs, depth, core, inner.glow]) {
+      const iPos = attr(new Float32Array(n * 3), 3);
+      const iNormal = attr(new Float32Array(n * 3), 3);
+      const iCol = attr(new Float32Array(n * 3), 3);
+      const hatch = attr(new Float32Array(n), 1);
+      const sel = attr(new Float32Array(n), 1);
+      const geo = geometry({ position: iPos, normal: iNormal, aColor: iCol, aHatch: hatch, aSel: sel }, m.tris);
+      const glow = new Mesh(geo, glowMat);
+      for (const o of [shell, solid, wire, core, glow]) {
         o.frustumCulled = false;
         fig.add(o);
       }
-      parts.set(m.P.name, { pos, col, colD, gS, shell, depth, wire, diag, objs, inner });
-    }
+      return {
+        m,
+        pos,
+        normal,
+        col,
+        shell,
+        solid,
+        wire,
+        geos,
+        inner: { core, corePos, pos: iPos, normal: iNormal, col: iCol, hatch, sel, geo, faces: m.tris, glow },
+      };
+    });
+    applySkin(skinFor);
   };
 
   const applySkin = (skin: DemoSkin) => {
@@ -656,24 +696,13 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
     hybridHairMat.uniforms.uSkin.value.copy(cHair);
     hybridMat.uniforms.uHolo.value.copy(cHolo);
     hybridHairMat.uniforms.uHolo.value.copy(cHolo);
-    for (const [name, p] of parts) {
-      const hair = name === "hair";
-      if (family === "matte") {
-        p.shell.material = hair ? matteHairMat : matteMat;
-        p.wire.visible = false;
-        p.diag.visible = false;
-        p.shell.renderOrder = 0;
-      } else if (family === "hybrid") {
-        p.shell.material = hair ? hybridHairMat : hybridMat;
-        p.wire.visible = !hair;
-        p.diag.visible = !hair;
-        p.shell.renderOrder = 1;
-      } else {
-        p.shell.material = shellMat;
-        p.wire.visible = true;
-        p.diag.visible = true;
-        p.shell.renderOrder = 0;
-      }
+    for (const p of parts) {
+      const hair = p.m.name === "hair";
+      p.shell.material =
+        family === "matte" ? (hair ? matteHairMat : matteMat) : family === "hybrid" ? (hair ? hybridHairMat : hybridMat) : shellMat;
+      p.wire.visible = family === "holo" || (family === "hybrid" && !hair);
+      // opaque flesh hides what's behind it by itself
+      p.solid.visible = family !== "matte";
     }
     if (family === "holo" && skin === "holo") cHolo.set(figureColour());
   };
@@ -689,7 +718,8 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
     keep(new LineBasicMaterial({ color: new Color(DEMO_COLOURS.bone), transparent: true, opacity: 0.95, depthWrite: false })),
   );
   skel.frustumCulled = false;
-  skel.renderOrder = 5;
+  // under the wires: with the skeleton on, the body's depth is written after it (see `solidMat.transparent`)
+  skel.renderOrder = 0.3;
   fig.add(skel);
 
   // loads
@@ -998,12 +1028,13 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
   let risers: { obj: Object3D; at: Vec; rise: number }[] = [];
   let ropes: { mesh: Mesh; geo: BufferGeometry; p: RopeProp }[] = [];
   let poles: { line: LineSegments; p: PoleProp }[] = [];
+  let landmines: { group: Group; shaft: Group; plates: Group; p: PoleProp; past: number }[] = [];
   let bands: { mesh: Mesh; geo: BufferGeometry; p: BandProp }[] = [];
   const ROPE_N = 32;
   /** Battle-rope tube radius in metres (reads as a real rope, not a flat ribbon; Melvin, 2026-12-01). */
   const ROPE_RADIUS = 0.022;
   const ROPE_RADIAL = 8;
-  const buildProps = (props: Prop[]) => {
+  const buildProps = (props: Prop[], f: Frame) => {
     for (const c of [...propGroup.children]) {
       propGroup.remove(c);
       disposeLoadChild(c);
@@ -1013,6 +1044,7 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
     risers = [];
     ropes = [];
     poles = [];
+    landmines = [];
     bands = [];
     for (const p of props) {
       if (p.kind === "box") {
@@ -1074,6 +1106,47 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
         mesh.frustumCulled = false;
         propGroup.add(mesh);
         ropes.push({ mesh, geo: g, p });
+      } else if (p.kind === "pole" && p.plate !== 0) {
+        // T-bar and landmine bars: the same solid silver shaft and coloured, stamped plates as the
+        // other barbells, loaded on one end only. Machine levers (plate: 0) keep their own lines.
+        const group = new Group();
+        group.name = "landmine";
+        const shaft = plateZ(0.018, 1, 12, 0, PLATE_FILL.silver, false);
+        group.add(shaft);
+        const plates = new Group();
+        group.add(plates);
+        const loaded = f.s.loading?.oneEnd && f.s.unit ? barDiscs(f.s.loading, f.s.unit, false) : null;
+        const decorative = barDiscs(null, f.s.unit, false)[0]!;
+        const discs: readonly DemoDisc[] = loaded ?? [{ ...decorative, r: p.plate ?? decorative.r }];
+        const pastSleeve = p.sleeve === "past";
+        const sign = pastSleeve ? 1 : -1;
+        let along = pastSleeve ? 0.07 : 0.12;
+        if (discs.length) {
+          plates.add(plateZ(0.03, 0.03, 12, sign * (along - 0.015), PLATE_FILL.silver, false));
+        }
+        for (const d of discs) {
+          const label = d.labelNum && d.labelUnit ? { num: d.labelNum, unit: d.labelUnit, ink: d.labelInk ?? "light" } : undefined;
+          plates.add(plateZ(d.r, d.w, 36, sign * (along + d.w / 2), d.color, false, label));
+          along += d.w;
+        }
+        // Leave a short length of sleeve beyond the plates, as on the other barbells.
+        const past = pastSleeve && discs.length ? Math.max(p.past, along + 0.08) : p.past;
+        propGroup.add(group);
+        if (Array.isArray(p.from) && p.from[1] <= 0.05) {
+          // A floor pivot shows where the bar is anchored, even when perspective puts it behind the lifter.
+          const base = new Group();
+          base.position.set(p.from[0], 0, p.from[2]);
+          const foot = new Mesh(new CylinderGeometry(0.075, 0.09, 0.025, 20), plateMatFor(DEMO_COLOURS.steel));
+          foot.position.y = 0.0125;
+          foot.renderOrder = 2;
+          const hinge = new Mesh(new CylinderGeometry(0.035, 0.035, 0.1, 12), plateMatFor(PLATE_FILL.silver));
+          hinge.rotation.x = Math.PI / 2;
+          hinge.position.y = p.from[1];
+          hinge.renderOrder = 2;
+          base.add(foot, hinge);
+          propGroup.add(base);
+        }
+        landmines.push({ group, shaft, plates, p, past });
       } else if (p.kind === "pole") {
         const g = new BufferGeometry();
         g.setAttribute("position", new BufferAttribute(new Float32Array(POLE_SEGMENTS * 6), 3));
@@ -1112,7 +1185,14 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
   // heart: a wireframe heart on the chest that beats with live heart rate
   const heart = new Group();
   const heartMat = keep(
-    new LineBasicMaterial({ color: new Color("#ff3b5c"), transparent: true, opacity: 0.9, blending: AdditiveBlending, depthWrite: false }),
+    new LineBasicMaterial({
+      color: new Color("#ff3b5c"),
+      transparent: true,
+      opacity: 0.9,
+      blending: AdditiveBlending,
+      depthWrite: false,
+      depthTest: false,
+    }),
   );
   {
     const curve = (k: number, rot: number) => {
@@ -1142,6 +1222,8 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
           fragmentShader: "uniform float uOp; void main(){ gl_FragColor = vec4(1.0, 0.23, 0.36, 0.5 * uOp); }",
           transparent: true,
           depthWrite: false,
+          // the heart is inside the chest, so the body's own depth must not hide it
+          depthTest: false,
           blending: AdditiveBlending,
         }),
       ),
@@ -1190,64 +1272,48 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
   keep(grid.geometry);
   keep(grid.material as LineBasicMaterial);
 
-  // which muscles each part's inner geometry covers; rebuilt when the paint changes
-  const innerKey = new Map<string, unknown>();
-  const drawInner = (m: Frame["meshes"][number], inner: Inner, s: Frame["s"], vis: boolean) => {
-    const on = vis && !!s.paint;
+  const drawInner = (m: MeshBuf, inner: Inner, s: Frame["s"]) => {
+    // the ponytail has no muscles, and no limb to sink toward
+    const on = !!s.paint && m.name === "body";
     inner.glow.visible = on;
     // a hidden core inside the muscles, so the far side's muscles don't show through
     inner.core.visible = on;
     if (!on) return;
-    const { NT, M } = m.P;
     const picked = (k: number) => {
       const r = m.which[k]!;
       return !!s.picked && !!s.selected?.length && r >= 0 && s.selected.includes(REGIONS[r]!.id);
     };
-    const keep = (k: number) => m.which[k] >= 0 && m.weights[k] > 0.25;
-    if (innerKey.get(m.P.name) !== s.paint) {
-      innerKey.set(m.P.name, s.paint);
+    const keep = (k: number) => m.which[k]! >= 0 && m.weights[k]! > 0.25;
+    if (inner.for !== s.paint) {
+      inner.for = s.paint;
       const t: number[] = [];
       // a triangle that spans two muscles is left out, so each muscle stands apart with a groove between
       const same = (x: number, y: number) => m.which[x] === m.which[y];
-      for (let i = 0; i < inner.tris.length; i += 3) {
-        const [x, y, z] = [inner.tris[i], inner.tris[i + 1], inner.tris[i + 2]];
+      for (let i = 0; i < m.tris.length; i += 3) {
+        const [x, y, z] = [m.tris[i]!, m.tris[i + 1]!, m.tris[i + 2]!];
         if (keep(x) && keep(y) && keep(z) && same(x, y) && same(y, z)) t.push(x, y, z);
       }
-      inner.geo.setIndex(t);
+      inner.faces = Uint16Array.from(t);
+      inner.geo.setIndex(new BufferAttribute(inner.faces, 1));
     }
-    // pull each ring's muscle vertices toward the ring's centre
+    // pull each muscle's points toward the middle of the limb
     const a = inner.pos.array as Float32Array,
       co = inner.corePos.array as Float32Array;
-    for (let i = 0; i < NT; i++) {
-      let cx = 0,
-        cy = 0,
-        cz = 0;
-      for (let j = 0; j < M; j++) {
-        const k = (i * M + j) * 3;
-        cx += m.pos[k];
-        cy += m.pos[k + 1];
-        cz += m.pos[k + 2];
-      }
-      cx /= M;
-      cy /= M;
-      cz /= M;
-      for (let j = 0; j < M; j++) {
-        const v = i * M + j,
-          k = v * 3;
-        // a muscle belly: its middle sits just under the skin, its edges sink toward the bone
-        // a picked muscle swells up to the skin, so a small one reads bigger
-        const f = INSET + 0.17 * Math.min(1, m.weights[v]) + (picked(v) ? 0.09 : 0);
-        co[k] = cx + (m.pos[k] - cx) * 0.62;
-        co[k + 1] = cy + (m.pos[k + 1] - cy) * 0.62;
-        co[k + 2] = cz + (m.pos[k + 2] - cz) * 0.62;
-        a[k] = cx + (m.pos[k] - cx) * f;
-        a[k + 1] = cy + (m.pos[k + 1] - cy) * f;
-        a[k + 2] = cz + (m.pos[k + 2] - cz) * f;
+    for (let v = 0; v < m.which.length; v++) {
+      // a muscle belly: its middle sits just under the skin, its edges sink toward the bone
+      // a picked muscle swells up to the skin, so a small one reads bigger
+      const f = INSET + 0.17 * Math.min(1, m.weights[v]!) + (picked(v) ? 0.09 : 0);
+      for (let k = v * 3; k < v * 3 + 3; k++) {
+        const mid = m.cores[k]!;
+        const out = m.pos[k]! - mid;
+        co[k] = mid + out * 0.62;
+        a[k] = mid + out * f;
       }
     }
+    faceNormals(a, inner.faces, inner.normal.array as Float32Array);
     inner.pos.needsUpdate = true;
+    inner.normal.needsUpdate = true;
     inner.corePos.needsUpdate = true;
-    inner.geo.computeVertexNormals();
     const c = inner.col.array as Float32Array,
       h = inner.hatch.array as Float32Array,
       sel = inner.sel.array as Float32Array;
@@ -1259,20 +1325,20 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
       sel[k] = on ? 1 : 0;
       if (!s.picked) {
         // Today's focus muscles: brighter, with the rest dimmed but still in their colours
-        const lit = s.selected?.length ? (id && s.selected.includes(id) ? 1.3 : 0.35) : 1;
+        const lit = (s.selected?.length ? (id && s.selected.includes(id) ? 1.3 : 0.35) : 1) * m.edge[k]!;
         c[k * 3] = (pc?.r ?? 0) * lit;
         c[k * 3 + 1] = (pc?.g ?? 0) * lit;
         c[k * 3 + 2] = (pc?.b ?? 0) * lit;
       } else if (!on) {
         // the rest fade to a dim grey, so the picked muscle is the only colour on the figure
-        const g = (((pc?.r ?? 0) + (pc?.g ?? 0) + (pc?.b ?? 0)) / 3) * 0.16;
+        const g = (((pc?.r ?? 0) + (pc?.g ?? 0) + (pc?.b ?? 0)) / 3) * 0.16 * m.edge[k]!;
         c[k * 3] = g;
         c[k * 3 + 1] = g * 1.05;
         c[k * 3 + 2] = g * 1.2;
       } else {
-        c[k * 3] = pc?.r ?? 0;
-        c[k * 3 + 1] = pc?.g ?? 0;
-        c[k * 3 + 2] = pc?.b ?? 0;
+        c[k * 3] = (pc?.r ?? 0) * m.edge[k]!;
+        c[k * 3 + 1] = (pc?.g ?? 0) * m.edge[k]!;
+        c[k * 3 + 2] = (pc?.b ?? 0) * m.edge[k]!;
       }
       h[k] = id ? (s.hatch?.[id] ?? 0) : 0;
     }
@@ -1286,6 +1352,10 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
 
   const place = (o: { position: Vector3 }, p: Vec) => o.position.set(p[0], p[1], p[2]);
   const Z_AXIS = new Vector3(0, 0, 1);
+  const landX = new Vector3(),
+    landY = new Vector3(),
+    landZ = new Vector3(),
+    landBasis = new Matrix4();
   const bellDir = new Vector3();
   const kbX = new Vector3(),
     kbY = new Vector3(),
@@ -1319,7 +1389,7 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
         const load = f.motion.load;
         if (load === "barbell" || load === "ezbar" || load === "trapbar") rebuildBars(f);
         if (load === "dumbbell") rebuildBells(f);
-        buildProps(withPoleLoad(f.motion.props?.(f.body) ?? [], f));
+        buildProps(withPoleLoad(f.motion.props?.(f.body) ?? [], f), f);
         const a = pathGeo.attributes.position.array as Float32Array;
         f.path.forEach((p, i) => {
           a[i * 3] = p[0];
@@ -1329,6 +1399,15 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
         pathGeo.attributes.position.needsUpdate = true;
         pathLine.computeLineDistances();
         floor.position.set(f.cam.target[0], 0, f.cam.target[2]);
+        // Extend the floor under the landmine's pivot so the anchored end visibly rests on it.
+        let floorScale = 1;
+        for (const lm of landmines) {
+          if (!Array.isArray(lm.p.from)) continue;
+          const v = placeVec(lm.p.from, f.roll, f.place.lift, f.place.shiftZ, f.yaw);
+          const reach = Math.max(Math.abs(v[0] - f.cam.target[0]), Math.abs(v[2] - f.cam.target[2])) + 0.3;
+          floorScale = Math.max(floorScale, reach / 1.5);
+        }
+        grid.scale.set(floorScale, 1, floorScale);
       }
       // yaw first, then roll (three.js's default XYZ order applies Y before X), as placeVec does
       fig.rotation.x = (f.roll * Math.PI) / 180;
@@ -1340,40 +1419,17 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
         paintFor = s.paint;
         paintCols = REGIONS.map((r) => (s.paint?.[r.id] ? new Color(s.paint[r.id]) : null));
       }
-      diagMat.opacity = family === "hybrid" ? (s.paint ? 0.35 : 0.08) : s.paint ? 0.7 : 0.16;
-      wireMat.opacity = family === "hybrid" ? (s.skeleton ? 0.18 : 0.28) : s.skeleton ? 0.32 : 0.55;
+      wireMat.opacity = family === "hybrid" ? (s.skeleton ? 0.18 : 0.28) : s.skeleton ? 0.32 : s.paint ? 0.4 : WIRE;
       hybridMat.uniforms.uOp.value = s.skeleton ? 0.55 : 1;
       hybridHairMat.uniforms.uOp.value = s.skeleton ? 0.55 : 1;
-      const poleDepth = poles.length > 0;
-      for (const m of f.meshes) {
-        const p = parts.get(m.P.name)!;
-        const vis = m.P.kind !== "hair" || !!f.body.hair;
-        p.shell.visible = vis;
-        // Depth wall for straddled landmine / T-bar shafts (shell itself doesn't write depth).
-        p.depth.visible = vis && poleDepth && POLE_DEPTH.test(m.P.name);
-        // wire/diag follow the skin style; matte hides them, hybrid keeps a faint wire
-        if (!vis) {
-          p.wire.visible = false;
-          p.diag.visible = false;
-        } else if (family === "matte") {
-          p.wire.visible = false;
-          p.diag.visible = false;
-        } else if (family === "hybrid") {
-          p.wire.visible = m.P.kind !== "hair";
-          p.diag.visible = m.P.kind !== "hair";
-        } else {
-          p.wire.visible = true;
-          p.diag.visible = true;
-        }
-        if (!vis) {
-          p.inner.glow.visible = false;
-          p.inner.core.visible = false;
-          continue;
-        }
+      // see-through things are drawn last, so this lets what's inside the body (its bones, its painted muscles) show
+      solidMat.transparent = s.skeleton || !!s.paint;
+      for (const p of parts) {
+        const { m } = p;
+        faceNormals(m.pos, m.tris, p.normal.array as Float32Array);
         p.pos.needsUpdate = true;
-        p.gS.computeVertexNormals();
-        const c = p.col.array as Float32Array,
-          d = p.colD.array as Float32Array;
+        p.normal.needsUpdate = true;
+        const c = p.col.array as Float32Array;
         if (s.paint) {
           // glass skin over the muscles: a faint neutral wireframe, no colour on the surface, except over a
           // picked muscle, whose skin lights up in its colour like an outline
@@ -1391,9 +1447,6 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
               c[k * 3 + 1] = cBase.g * 0.34 * dim;
               c[k * 3 + 2] = cBase.b * 0.4 * dim;
             }
-            d[k * 3] = c[k * 3] * 0.4;
-            d[k * 3 + 1] = c[k * 3 + 1] * 0.4;
-            d[k * 3 + 2] = c[k * 3 + 2] * 0.4;
           }
         } else if (family === "matte" || family === "hybrid") {
           // aColor is the muscle tint weight for the skin shaders (0 = bare flesh)
@@ -1402,9 +1455,6 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
             c[k * 3] = cEmber.r * w;
             c[k * 3 + 1] = cEmber.g * w;
             c[k * 3 + 2] = cEmber.b * w;
-            d[k * 3] = cHolo.r * (0.25 + 0.55 * w);
-            d[k * 3 + 1] = cHolo.g * (0.25 + 0.55 * w);
-            d[k * 3 + 2] = cHolo.b * (0.25 + 0.55 * w);
           }
         } else {
           for (let k = 0; k < m.weights.length; k++) {
@@ -1413,11 +1463,9 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
             c[k * 3 + 1] = cHolo.g + (cEmber.g - cHolo.g) * w;
             c[k * 3 + 2] = cHolo.b + (cEmber.b - cHolo.b) * w;
           }
-          d.set(c);
         }
         p.col.needsUpdate = true;
-        p.colD.needsUpdate = true;
-        drawInner(m, p.inner, s, vis);
+        drawInner(m, p.inner, s);
       }
       // loads
       const load = f.motion.load,
@@ -1507,6 +1555,25 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
         });
         pl.line.geometry.attributes.position.needsUpdate = true;
       }
+      for (const lm of landmines) {
+        const a = anchorAt(J, lm.p.from),
+          h = anchorAt(J, lm.p.to);
+        lm.group.position.set(...a);
+        landZ.set(h[0] - a[0], h[1] - a[1], h[2] - a[2]);
+        const distance = landZ.length();
+        if (distance > 1e-6) landZ.divideScalar(distance);
+        else landZ.set(0, 0, 1);
+        // Keep the plate stamps upright as the bar tilts.
+        landY.set(0, 1, 0).addScaledVector(landZ, -landZ.y);
+        if (landY.lengthSq() < 1e-6) landY.set(1, 0, 0).addScaledVector(landZ, -landZ.x);
+        landY.normalize();
+        landX.crossVectors(landY, landZ).normalize();
+        lm.group.quaternion.setFromRotationMatrix(landBasis.makeBasis(landX, landY, landZ));
+        const length = distance + lm.past;
+        lm.shaft.scale.z = length;
+        lm.shaft.position.z = length / 2;
+        lm.plates.position.z = distance;
+      }
       for (const fl of followers) {
         const p = anchorAt(J, fl.follow);
         fl.obj.position.set(p[0] + fl.at[0], p[1] + fl.at[1], p[2] + fl.at[2]);
@@ -1529,7 +1596,6 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
         skelPos.needsUpdate = true;
       }
       shellMat.uniforms.uOp.value = s.skeleton ? 0.6 : 1;
-      if (family === "holo") wireMat.opacity = s.skeleton ? 0.32 : 0.55;
       pathLine.visible = s.path;
       // camera
       const { yaw, pitch, target, distance } = f.cam;
@@ -1546,7 +1612,8 @@ export function createScene3D(canvas: HTMLCanvasElement, onLost?: () => void): S
     dispose() {
       // forceContextLoss below fires webglcontextlost too: that one is ours, not a crash.
       canvas.removeEventListener("webglcontextlost", lost);
-      for (const c of propGroup.children) (c as LineSegments).geometry?.dispose();
+      for (const c of propGroup.children) disposeLoadChild(c);
+      dropParts();
       for (const d of disposables) d.dispose();
       renderer.dispose();
       renderer.forceContextLoss();

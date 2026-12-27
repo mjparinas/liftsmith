@@ -4,6 +4,15 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.strengthBoxes.title": "Strength score shows the whole weight",
+  "wn.c.strengthBoxes.body":
+    "Three-digit weights were cut off on phones in Tools › Strength score and the one-rep max calculator. Each lift now has room for its full number.",
+  "wn.c.athleteFigure.title": "A new 3D lifter",
+  "wn.c.athleteFigure.body":
+    "The 3D figure has a new body: an athletic man or woman, drawn as a wireframe. Fingers wrap around the bar, movements ease in and out, and the figure breathes gently between reps. You’ll see it in every demo, the recovery map and Shape the figure like me.",
+  "wn.c.tBarSolidPlates.title": "T-bar and landmine bars match other barbells",
+  "wn.c.tBarSolidPlates.body":
+    "T-bar rows and landmine exercises now show a solid silver bar anchored to the floor, with coloured plates stamped with their weight on one end.",
   "wn.c.ezBarVisible.title": "EZ-bar lifts show the curly bar",
   "wn.c.ezBarVisible.body":
     "Skull crushers, EZ curls, preacher curls and the other EZ-bar lifts draw a deeper W-shaped bar in the demo, and the plate graphic on the set is curly too.",
@@ -654,6 +663,15 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.strengthBoxes.title": "La puntuación de fuerza muestra el peso completo",
+  "wn.c.strengthBoxes.body":
+    "En el teléfono, los pesos de tres cifras salían cortados en la puntuación de fuerza y en la calculadora de 1RM. Ahora cada levantamiento tiene sitio para su número completo.",
+  "wn.c.athleteFigure.title": "Un nuevo atleta en 3D",
+  "wn.c.athleteFigure.body":
+    "La figura 3D tiene un cuerpo nuevo: un hombre o una mujer de complexión atlética, dibujados en malla de líneas. Los dedos rodean la barra, los movimientos empiezan y terminan con suavidad y la figura respira ligeramente entre repeticiones. La verás en todas las demostraciones, en el mapa de recuperación y al darle tu forma.",
+  "wn.c.tBarSolidPlates.title": "Las barras en T y landmine coinciden con las demás barras",
+  "wn.c.tBarSolidPlates.body":
+    "El remo en T y los ejercicios landmine ahora muestran una barra plateada sólida apoyada en el suelo, con discos de colores que indican su peso en un extremo.",
   "wn.c.ezBarVisible.title": "Los ejercicios con barra EZ muestran la barra curva",
   "wn.c.ezBarVisible.body":
     "Los skull crushers, curls con EZ, preacher curls y el resto de ejercicios con barra EZ dibujan una W más marcada en la demo, y el gráfico de discos de la serie también es curvo.",
@@ -1327,6 +1345,15 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.strengthBoxes.title": "Le score de force affiche le poids en entier",
+  "wn.c.strengthBoxes.body":
+    "Sur téléphone, les poids à trois chiffres étaient coupés dans le score de force et le calculateur de 1RM. Chaque mouvement a maintenant la place d’afficher son nombre complet.",
+  "wn.c.athleteFigure.title": "Un nouvel athlète en 3D",
+  "wn.c.athleteFigure.body":
+    "La figure 3D a un nouveau corps : un homme ou une femme au physique athlétique, dessinés en fil de fer. Les doigts entourent la barre, les mouvements démarrent et s’arrêtent en douceur, et la figure respire légèrement entre les répétitions. Elle apparaît dans toutes les démos, sur la carte de récupération et quand vous lui donnez votre silhouette.",
+  "wn.c.tBarSolidPlates.title": "Les barres T et landmine ressemblent aux autres barres",
+  "wn.c.tBarSolidPlates.body":
+    "Le rowing T-bar et les exercices landmine affichent désormais une barre argentée pleine ancrée au sol, avec des disques de couleur indiquant leur poids à une extrémité.",
   "wn.c.ezBarVisible.title": "Les mouvements à barre EZ montrent la barre coudée",
   "wn.c.ezBarVisible.body":
     "Skull crushers, curls EZ, preacher curls et les autres mouvements à barre EZ dessinent une barre en W plus marquée dans la démo, et le schéma des disques de la série est coudé aussi.",
@@ -2004,6 +2031,15 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.strengthBoxes.title": "Der Kraftwert zeigt das ganze Gewicht",
+  "wn.c.strengthBoxes.body":
+    "Auf dem Handy waren dreistellige Gewichte beim Kraftwert und im 1RM-Rechner abgeschnitten. Jetzt hat jede Übung Platz für die ganze Zahl.",
+  "wn.c.athleteFigure.title": "Eine neue 3D-Figur",
+  "wn.c.athleteFigure.body":
+    "Die 3D-Figur hat einen neuen Körper: ein athletischer Mann oder eine athletische Frau, als Drahtgitter gezeichnet. Die Finger umschließen die Stange, Bewegungen laufen weich an und aus, und die Figur atmet zwischen den Wiederholungen leicht. Du siehst sie in jeder Demo, auf der Erholungskarte und wenn du sie nach dir formst.",
+  "wn.c.tBarSolidPlates.title": "T-Bar und Landmine passen zu anderen Langhanteln",
+  "wn.c.tBarSolidPlates.body":
+    "T-Bar-Rudern und Landmine-Übungen zeigen jetzt eine massive silberne Stange, die am Boden verankert ist, mit farbigen, beschrifteten Gewichtsscheiben an einem Ende.",
   "wn.c.ezBarVisible.title": "EZ-Bar-Übungen zeigen die gebogene Stange",
   "wn.c.ezBarVisible.body":
     "Skull Crusher, EZ-Curls, Preacher Curls und die anderen EZ-Bar-Übungen zeichnen eine tiefere W-förmige Stange in der Demo, und die Scheibengrafik am Satz ist ebenfalls gebogen.",
@@ -2676,6 +2712,15 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.strengthBoxes.title": "Il punteggio di forza mostra tutto il peso",
+  "wn.c.strengthBoxes.body":
+    "Sul telefono i pesi a tre cifre erano tagliati nel punteggio di forza e nel calcolatore del massimale. Ora ogni alzata ha spazio per il numero intero.",
+  "wn.c.athleteFigure.title": "Un nuovo atleta in 3D",
+  "wn.c.athleteFigure.body":
+    "La figura 3D ha un corpo nuovo: un uomo o una donna dal fisico atletico, disegnati a reticolo. Le dita avvolgono il bilanciere, i movimenti partono e si fermano con dolcezza e la figura respira leggermente tra le ripetizioni. La trovi in ogni demo, nella mappa del recupero e quando le dai la tua forma.",
+  "wn.c.tBarSolidPlates.title": "Le barre T e landmine sono come gli altri bilancieri",
+  "wn.c.tBarSolidPlates.body":
+    "Il rematore T-bar e gli esercizi landmine ora mostrano una barra argentata piena ancorata al pavimento, con dischi colorati che riportano il peso su un'estremità.",
   "wn.c.ezBarVisible.title": "Gli esercizi con bilanciere EZ mostrano la barra curva",
   "wn.c.ezBarVisible.body":
     "Skull crusher, curl EZ, preacher curl e gli altri esercizi con bilanciere EZ disegnano una W più marcata nella demo, e lo schema dei dischi della serie è curvo anche lui.",
@@ -3347,6 +3392,15 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.strengthBoxes.title": "筋力スコアで重量がすべて表示されます",
+  "wn.c.strengthBoxes.body":
+    "スマホの筋力スコアと1RM計算で、3桁の重量が途中で切れていました。各種目の数字が最後まで見えるようになりました。",
+  "wn.c.athleteFigure.title": "新しい3Dフィギュア",
+  "wn.c.athleteFigure.body":
+    "3Dフィギュアの体が新しくなりました。引き締まった男性と女性の体をワイヤーフレームで描いています。指はバーをしっかり握り、動きはなめらかに始まって終わり、レップの合間には静かに呼吸します。すべてのデモ、回復マップ、自分の体型に合わせたフィギュアで見られます。",
+  "wn.c.tBarSolidPlates.title": "Tバーとランドマインが他のバーベルと同じ表示に",
+  "wn.c.tBarSolidPlates.body":
+    "Tバーロウとランドマイン種目は、床に固定された銀色のバーと、片側に重さが印字された色付きプレートを表示します。",
   "wn.c.ezBarVisible.title": "EZバー種目が曲がったバーを表示します",
   "wn.c.ezBarVisible.body":
     "スカルクラッシャー、EZカール、プリーチャーカールなど、EZバー種目はデモでより深いW字のバーを描き、セットのプレート図も曲がったバーになります。",
@@ -3981,6 +4035,15 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.strengthBoxes.title": "A pontuação de força mostra o peso inteiro",
+  "wn.c.strengthBoxes.body":
+    "No celular, os pesos de três dígitos apareciam cortados na pontuação de força e na calculadora de 1RM. Agora cada levantamento tem espaço para o número completo.",
+  "wn.c.athleteFigure.title": "Um novo atleta em 3D",
+  "wn.c.athleteFigure.body":
+    "A figura 3D tem um corpo novo: um homem ou uma mulher de porte atlético, desenhados em malha de linhas. Os dedos envolvem a barra, os movimentos começam e terminam com suavidade e a figura respira de leve entre as repetições. Ela aparece em todas as demonstrações, no mapa de recuperação e quando você dá a ela a sua forma.",
+  "wn.c.tBarSolidPlates.title": "As barras T e landmine combinam com as outras barras",
+  "wn.c.tBarSolidPlates.body":
+    "A remada cavalinho e os exercícios landmine agora mostram uma barra prateada sólida apoiada no chão, com anilhas coloridas que indicam o peso numa das extremidades.",
   "wn.c.ezBarVisible.title": "Os exercícios com barra EZ mostram a barra curva",
   "wn.c.ezBarVisible.body":
     "Skull crushers, curls com EZ, preacher curls e os outros exercícios com barra EZ desenham um W mais marcado na demo, e o gráfico de anilhas da série também é curvo.",
@@ -4642,6 +4705,13 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.strengthBoxes.title": "근력 점수에 무게가 모두 보여요",
+  "wn.c.strengthBoxes.body": "휴대폰의 근력 점수와 1RM 계산기에서 세 자리 무게가 잘려 보였어요. 이제 운동마다 숫자가 끝까지 보여요.",
+  "wn.c.athleteFigure.title": "새로운 3D 인체 모형",
+  "wn.c.athleteFigure.body":
+    "3D 인체 모형이 새로워졌어요. 탄탄한 남성과 여성의 몸을 와이어프레임으로 그렸어요. 손가락이 바를 제대로 감싸고, 동작이 부드럽게 시작하고 끝나며, 반복 사이에는 가볍게 숨을 쉬어요. 모든 시범, 회복 지도, 내 체형에 맞춘 모형에서 볼 수 있어요.",
+  "wn.c.tBarSolidPlates.title": "T바와 랜드마인이 다른 바벨과 같은 모습이에요",
+  "wn.c.tBarSolidPlates.body": "T바 로우와 랜드마인 운동은 이제 바닥에 고정된 은색 바와 한쪽 끝에 무게가 표시된 색상별 원판을 보여 줘요.",
   "wn.c.ezBarVisible.title": "EZ바 동작이 굽은 바를 보여요",
   "wn.c.ezBarVisible.body":
     "스컬 크러셔, EZ 컬, 프리처 컬 등 EZ바 동작은 데모에서 더 깊은 W자 바를 그리고, 세트 원판 그림도 굽은 바로 보여요.",
@@ -5257,6 +5327,15 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.strengthBoxes.title": "Wynik siłowy pokazuje cały ciężar",
+  "wn.c.strengthBoxes.body":
+    "Na telefonie trzycyfrowe ciężary były ucięte w wyniku siłowym i kalkulatorze 1RM. Teraz przy każdym boju mieści się cała liczba.",
+  "wn.c.athleteFigure.title": "Nowa postać 3D",
+  "wn.c.athleteFigure.body":
+    "Postać 3D ma nowe ciało: wysportowanego mężczyzny lub kobiety, narysowane jako siatka. Palce obejmują gryf, ruchy płynnie się zaczynają i kończą, a między powtórzeniami postać lekko oddycha. Zobaczysz ją w każdym pokazie, na mapie regeneracji i wtedy, gdy nadasz jej swoją sylwetkę.",
+  "wn.c.tBarSolidPlates.title": "Drążki T-bar i landmine wyglądają jak inne sztangi",
+  "wn.c.tBarSolidPlates.body":
+    "Wiosłowanie T-bar i ćwiczenia landmine pokazują teraz pełny srebrny gryf oparty na podłodze, z kolorowymi talerzami z oznaczeniem ciężaru na jednym końcu.",
   "wn.c.ezBarVisible.title": "Ćwiczenia z gryfem EZ pokazują wygięty gryf",
   "wn.c.ezBarVisible.body":
     "Skull crusher, uginania EZ, preacher curl i inne ćwiczenia z gryfem EZ rysują w demie głębsze W, a rysunek talerzy przy serii też pokazuje wygięty gryf.",
@@ -5915,6 +5994,15 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.strengthBoxes.title": "Güç puanı ağırlığın tamamını gösteriyor",
+  "wn.c.strengthBoxes.body":
+    "Telefonda üç haneli ağırlıklar güç puanında ve 1RM hesaplayıcısında kesiliyordu. Artık her kaldırışta sayının tamamı sığıyor.",
+  "wn.c.athleteFigure.title": "Yeni 3D figür",
+  "wn.c.athleteFigure.body":
+    "3D figürün yeni bir vücudu var: tel kafes olarak çizilmiş atletik bir erkek ya da kadın. Parmaklar barı sarıyor, hareketler yumuşakça başlayıp bitiyor ve figür tekrarlar arasında hafifçe nefes alıyor. Onu tüm gösterimlerde, toparlanma haritasında ve kendi vücuduna göre şekillendirdiğinde görürsün.",
+  "wn.c.tBarSolidPlates.title": "T-bar ve landmine diğer halterlerle aynı görünüyor",
+  "wn.c.tBarSolidPlates.body":
+    "T-bar row ve landmine hareketleri artık zemine sabitlenmiş dolu gümüş bir bar ve tek ucunda ağırlığı yazılı renkli plakalar gösteriyor.",
   "wn.c.ezBarVisible.title": "EZ bar hareketleri kıvrımlı barı gösterir",
   "wn.c.ezBarVisible.body":
     "Skull crusher, EZ curl, preacher curl ve diğer EZ bar hareketleri demoda daha derin W şeklinde bar çizer; setin plaka grafiği de kıvrımlıdır.",

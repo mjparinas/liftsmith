@@ -20,7 +20,7 @@ export const DEMO_COLOURS = {
   heart: "#f0605d",
   /**
    * Lit skin for the matte / hybrid figure styles (lab skin preview). Warm medium tone for the
-   * procedural PBR-ish matte shader (GGX + SSS wrap + pore noise; Melvin 2026-11-30, upgraded 2026-11-30).
+   * PBR-ish matte shader (GGX + SSS wrap + pore noise; Melvin 2026-11-30, upgraded 2026-11-30).
    */
   skin: "#d4a07a",
   /** Slightly deeper tone for hair on the matte figure. */
@@ -39,14 +39,14 @@ export function setFigureColour(hex: string | undefined) {
 /** The hologram's colour for the next figure drawn. */
 export const figureColour = () => holo;
 
-let activeSkinId: DemoSkin = "hybrid";
+let activeSkinId: DemoSkin = "holo";
 /**
  * The lifter skin picked in Settings › Look and feel (`src/lib/skins.ts`), set by the app from the profile.
  * Every figure drawn after it takes it unless a caller passes an explicit `skin` prop (like the skin bench lab).
- * The website never sets it, so its figures stay on the default hybrid flesh (`hybrid`).
+ * The website never sets it, so its figures stay on the default wireframe (`holo`).
  */
 export function setFigureSkin(id: DemoSkin | undefined) {
-  activeSkinId = id && id in DEMO_SKIN_PRESETS ? id : "hybrid";
+  activeSkinId = id && id in DEMO_SKIN_PRESETS ? id : "holo";
 }
 /** The lifter skin for the next figure drawn. */
 export const figureSkin = (): DemoSkin => activeSkinId;

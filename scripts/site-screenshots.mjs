@@ -6,7 +6,7 @@ import fs from "node:fs";
 import { chromium } from "playwright";
 import sharp from "sharp";
 
-import { base, onboard } from "./helpers.mjs";
+import { base, GL_ARGS, onboard, shotDay } from "./helpers.mjs";
 
 const OUT = "public/screens";
 const TMP = "e2e-shots/site";
@@ -16,7 +16,7 @@ fs.mkdirSync(TMP, { recursive: true });
 const server = await base();
 // SwiftShader gives headless Chromium WebGL, so the 3D demo on the workout screen renders.
 const browser = await chromium.launch({
-  args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
+  args: GL_ARGS,
   // PW_CHROMIUM: another Chromium when the installed Playwright has no browser of its own (cloud sessions).
   ...(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {}),
 });
@@ -40,7 +40,7 @@ const DAY = 86_400_000;
 // The screenshots are taken on a Wednesday morning, mid-block (a build week, not the deload), after two
 // and a half weeks of four-day training (Mon, Tue, Thu, Fri), the last one yesterday evening. So Today
 // shows a streak and "2 more this week", Progress has this week's sets, and Recovery shows a mix of bands.
-const today = new Date();
+const today = shotDay();
 today.setHours(7, 30, 0, 0);
 while (today.getDay() !== 3) today.setTime(today.getTime() - DAY);
 const days = [];

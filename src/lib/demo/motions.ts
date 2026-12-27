@@ -653,7 +653,8 @@ function overhead(o: { load: Load; seated?: boolean; machine?: boolean; behind?:
       if (o.load === "barbell") {
         const hand = fitHand(V(sh[0] + 0.035 + 0.12 * (1 - Math.pow(s, 4)), sh[1] - 0.01 + r * s), 0.27);
         const headBack = -0.045 * Math.sin(Math.PI * clamp(s * 1.3, 0, 1));
-        return { hip, sh, ankle, kneePole, bar: hand, hand, elbowPole: V(0.6, -1, 0), headBlend: 1, headBack };
+        // `fitHand` gives the right hand's own z; the bar itself is centred on the lifter.
+        return { hip, sh, ankle, kneePole, bar: V(hand[0], hand[1]), hand, elbowPole: V(0.6, -1, 0), headBlend: 1, headBack };
       }
       // dumbbells and handles: from ear height out wide to overhead; dumbbells start wide enough that the forearms stand upright under them
       const z = o.load === "dumbbell" ? lerp(B.shW + 0.23, B.shW - 0.03, s * s) : lerp(B.shW + 0.12, B.shW - 0.03, s);
@@ -865,7 +866,7 @@ function fly(o: {
           rail(V(-0.3, 1.15, z), 2.3, "y"),
           { kind: "box", at: V(-0.45, 0.6, z), size: V(0.14, 0.5, 0.3), steel: true, rise: 0.35 },
           cable(V(-0.3, y, z), hand),
-          { kind: "box", at: V(0, 0, 0), size: V(0.07, 0.07, 0.07), follow: hand, steel: true },
+          { kind: "box", at: V(0, 0, 0), size: V(0.045, 0.03, 0.03), follow: hand, steel: true },
         ];
         const y = o.cable === "high" ? 2.0 : 0.2;
         if (o.cable === "side") p.push(...tower(-0.6, y, "handR"));
@@ -1161,7 +1162,7 @@ function bentRow(o: {
       // Straddle: hang the hands under the torso between the thighs (pivot behind; Melvin, 2026-12-18).
       // Free-end plates sit just past the grip so the hands read under the weights.
       const low = o.straddle
-        ? V(lerp(hip[0], sh[0], 0.52), Math.max(0.22, sh[1] - reach(B) * 0.94))
+        ? V(lerp(hip[0], sh[0], 0.85), Math.max(0.22, sh[1] - reach(B) * 0.96))
         : V(sh[0] + 0.02, sh[1] - reach(B) * 0.96);
       // Pull into the stomach; keep the hands a bit off the ribs so the elbows don't pinch shut.
       const high = onTorso(hip, sh, lean, pull, out);
@@ -7461,13 +7462,13 @@ const MOTIONS: Record<string, () => Motion> = {
   "pendlay-row": () => bentRow({ load: "barbell", lean: 80 }),
   // Corner T-bar: straddle the bar (pivot behind), hinge, pull the V-handle to the stomach.
   // Corner T-bar: straddle the bar (pivot behind), hinge, pull to the stomach (Melvin, 2026-12-18).
-  "t-bar-row": () => bentRow({ load: "barbell", lean: 52, grip: 0.08, pull: 0.34, out: 0.14, straddle: true }),
+  "t-bar-row": () => bentRow({ load: "barbell", lean: 45, grip: 0.08, pull: 0.55, out: 0.32, straddle: true }),
   "seal-row": () => chestSupportedRow({ load: "seal" }),
   "push-press": () => overhead({ load: "barbell" }),
   "seated-barbell-press": () => overhead({ load: "barbell", seated: true }),
   "landmine-press": () => overhead({ load: "barbell" }),
   "landmine-squat": () => squat({ hold: "goblet", load: "barbell", holdKind: "centre" }),
-  "landmine-row": () => bentRow({ load: "barbell", lean: 52, grip: 0.08, pull: 0.34, out: 0.14, straddle: true }),
+  "landmine-row": () => bentRow({ load: "barbell", lean: 45, grip: 0.08, pull: 0.55, out: 0.32, straddle: true }),
   "zercher-squat": () => squat({ hold: "front" }),
   "pause-squat": () => squat({ hold: "back" }),
   "barbell-lunge": () => lunge({ step: "back", hands: "hips" }),
