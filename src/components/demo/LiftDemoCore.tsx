@@ -180,11 +180,14 @@ export function LiftDemoCore({
   dance: danceOn = true,
   onDance,
   phaseText,
+  fallbackImage,
 }: LiftDemoProps & {
   labels: Partial<Record<Muscle, string>>;
   words?: DemoWords;
   /** The phase readout in the reader's language (the app passes phaseWord); English as the motions have it otherwise. */
   phaseText?: (label: string) => string;
+  /** A still picture for a movement that isn't an exercise (a stretch that shares an exercise's motion). */
+  fallbackImage?: string;
 }) {
   const VIEWS = viewsOf(w);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -363,8 +366,18 @@ export function LiftDemoCore({
             onError={() => setFailedStill(ex.id)}
           />
         )}
-        {(mode === "none" || (mode === "still" && noStill)) && (
-          <div className="absolute inset-0 grid place-items-center p-4 text-center text-sm text-muted">{name}</div>
+        {mode === "still" && !ex && fallbackImage && failedStill !== fallbackImage ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={fallbackImage}
+            alt={alt}
+            className="absolute inset-0 h-full w-full object-contain"
+            onError={() => setFailedStill(fallbackImage)}
+          />
+        ) : (
+          (mode === "none" || (mode === "still" && noStill)) && (
+            <div className="absolute inset-0 grid place-items-center p-4 text-center text-sm text-muted">{name}</div>
+          )
         )}
         {!controls && (
           <div

@@ -1,4 +1,6 @@
 // One page per feature (/features/<slug>/). See src/content/landings.ts.
+import { STORE_LINKS } from "@/lib/site";
+
 import type { Landing } from "../landings";
 
 const END = {
@@ -294,6 +296,9 @@ export const LANDINGS_FEATURES: Landing[] = [
       ["Does it cost extra?", "No. The watch apps are free."],
     ],
     links: [
+      { href: "/apps/garmin-workout-app/", label: "Liftsmith for Garmin" },
+      { href: "/apps/wear-os-workout-app/", label: "Liftsmith for Wear OS" },
+      ...(STORE_LINKS.appStore ? [{ href: "/apps/apple-watch-workout-app/", label: "Liftsmith for Apple Watch" }] : []),
       { href: "/blog/lifting-with-a-smartwatch/", label: "lifting with a smartwatch" },
       { href: "/features/heart-rate/", label: "heart rate while lifting" },
       { href: "/features/rest-timer/", label: "the lock-screen rest timer" },

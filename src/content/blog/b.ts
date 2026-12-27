@@ -283,6 +283,9 @@ export const BLOG_B: Article[] = [
       {
         p: "That figure comes from a 2018 meta-analysis by Morton and colleagues: protein's effect on muscle gain levelled off at about 1.6 g/kg a day, with the upper end of the range near 2.2.",
       },
+      {
+        p: "Use the [protein calculator](/tools/protein-calculator/) to get a daily target for your weight and goal, divided across your meals.",
+      },
       { h2: "What that looks like" },
       {
         ul: [

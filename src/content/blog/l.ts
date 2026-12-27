@@ -194,7 +194,7 @@ export const BLOG_L: Article[] = [
       {
         ul: [
           "**Farmer's carry:** heavy dumbbells or kettlebells, walk 20 to 40 metres. 3 trips.",
-          "**Dead hang:** hang from a pull-up bar as long as you can. 2 to 3 holds.",
+          "**Dead hang:** hang from a pull-up bar as long as you can. 2 to 3 holds. Time yourself with the [dead hang test](/tools/dead-hang-test/).",
           "**Suitcase carry:** one heavy weight in one hand, walk tall. It trains your sides too.",
           "**Wrist curl:** 2 sets of 15 to 20 for the forearms.",
         ],
@@ -212,6 +212,9 @@ export const BLOG_L: Article[] = [
           "**Straps** are fine for your heaviest deadlift and row sets, so grip doesn't cut a back workout short. Keep the warm-ups and lighter sets strap-free.",
           "**Mixed grip** (one palm up) holds heavier deadlifts but is harder on the biceps of the palm-up arm. Swap hands between sets.",
         ],
+      },
+      {
+        p: "To fit pulling and carrying around classes, see [strength training for martial arts](/blog/strength-training-for-martial-arts/).",
       },
     ],
     faq: [
@@ -416,6 +419,18 @@ export const BLOG_L: Article[] = [
       { h2: "Heavy or light?" },
       {
         p: "Heavy. Light weights for lots of reps mostly add more of the endurance you already get from running. Heavy sets of 3 to 6 build the strength and stiffness that make running cheaper. See [cardio and strength training](/blog/cardio-and-strength-training/).",
+      },
+      { h2: "Strength training for other sports" },
+      { p: "If you play another sport as well, these plans fit lifting around its practices and games:" },
+      {
+        ul: [
+          "[Strength training for basketball](/blog/strength-training-for-basketball/)",
+          "[Strength training for soccer](/blog/strength-training-for-soccer/)",
+          "[Strength training for golf](/blog/strength-training-for-golf/)",
+          "[Strength training for hockey](/blog/strength-training-for-hockey/)",
+          "[Strength training for cyclists](/blog/strength-training-for-cycling/)",
+          "[Strength training for martial arts](/blog/strength-training-for-martial-arts/)",
+        ],
       },
     ],
     faq: [

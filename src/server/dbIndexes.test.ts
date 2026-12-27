@@ -779,3 +779,22 @@ describe("queries on growing tables use an index", () => {
     });
   }
 });
+
+describe("filtered city gym pages use indexes", () => {
+  it("reads only matching gyms and reserved addresses (gymFiltered.ts)", async () => {
+    const f = await import("./gymFiltered");
+    const city = (await plan(f.FILTER_CITY_SQL)).join("\n");
+    expect(city).toMatch(/SEARCH gym_places USING (COVERING )?INDEX/);
+    const all = (await plan(f.FILTER_ALL_SQL)).join("\n");
+    expect(all).toContain("gym_places_filtered");
+    const takenCity = (await plan(f.FILTER_TAKEN_CITY_SQL)).join("\n");
+    expect(takenCity).toMatch(/SEARCH gym_places USING/);
+    expect(takenCity).toMatch(/SEARCH gym_moves USING/);
+    const takenAll = (await plan(f.FILTER_TAKEN_ALL_SQL)).join("\n");
+    expect(takenAll).toContain("gym_places_filter_slugs");
+    expect(takenAll).toContain("gym_moves_filter_slugs");
+    for (const text of [city, all, takenCity, takenAll]) {
+      expect(text).not.toMatch(/SCAN (gym_places|gym_moves)(?! USING (COVERING )?INDEX)/);
+    }
+  });
+});

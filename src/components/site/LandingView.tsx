@@ -128,8 +128,8 @@ function Section({ s }: { s: Landing["sections"][number] }) {
 
 /** Three other pages of the same group, then the other group, for "More of Liftsmith". */
 export function relatedLandings(l: Landing, all: readonly Landing[]): Landing[] {
-  const same = all.filter((x) => x !== l && x.group === l.group);
-  const other = all.filter((x) => x.group !== l.group);
+  const same = all.filter((x) => x !== l && x.group === l.group && !x.noindex);
+  const other = all.filter((x) => x.group !== l.group && !x.noindex);
   const start = all.indexOf(l);
   const pick = (list: Landing[], n: number) =>
     list

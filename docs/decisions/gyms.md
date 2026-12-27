@@ -423,3 +423,11 @@ pasted line of code. Each one links back to the gym's page here, which earns tha
   `gym.edit.widget*` (the owner's section), ten languages.
 - Free, like everything else for gyms. Features page `gym-widgets`, weekly email `gym-widgets` (gym owners), What's new
   `gymWidgets` (0.32.0) and the blog post `gym-website-widgets`.
+
+## Filtered city gym pages (2026-12-27)
+
+- `/gyms/<city>/24-hour/` and `/gyms/<city>/wheelchair-accessible/` (`src/server/gymFiltered.ts`, `gymFilteredPage.ts`) are server-drawn like the other gym pages, in the reader's language from Accept-Language, in all ten site languages (`src/locales/site/gymFilters.ts`).
+- **Only recorded data:** a 24-hour gym's recorded hours must cover every day around the clock (`parseHours`, `allDay`); a wheelchair-accessible gym's recorded `wheelchair` field must be `yes` (or `designated`). Limited, unknown and missing values are left out, and nothing is inferred from a gym's name. Only gyms in the gym sitemap's set (`INDEXABLE_SQL`), visible and approved, are listed; hidden, pending and studio places are not.
+- **At least three gyms** (`GYM_FILTER_MIN`). Fewer answers 404 with the usual noindex page. The city page links only to published filtered pages, and the gym sitemap lists them in its own parts after the gyms.
+- **Addresses:** a gym that already has one of these addresses, or an old address that redirects, keeps it; the filtered page then uses `24-hour-gyms` or `wheelchair-accessible-gyms`. New gyms are given another slug instead of these four.
+- **Reads:** partial indexes `gym_places_filtered`, `gym_places_filter_slugs` and `gym_moves_filter_slugs` (`LATE_SCHEMA`); the city page reuses the gyms it already read, and the sitemap keeps its list for 15 minutes. `gymFiltered.test.ts` and `dbIndexes.test.ts` check the pages and the queries.

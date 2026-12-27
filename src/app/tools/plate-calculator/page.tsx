@@ -137,6 +137,10 @@ export default function PlatePage() {
           More:{" "}
           <Link href="/blog/how-to-load-a-barbell/" className="text-accent underline underline-offset-2">
             how to load a barbell
+          </Link>{" "}
+          and{" "}
+          <Link href="/tools/weight-converter/" className="text-accent underline underline-offset-2">
+            the kg and lb weight converter
           </Link>
           .
         </p>

@@ -371,6 +371,9 @@ export const BLOG_K: Article[] = [
       {
         p: "Set a weekly goal and the length you have, and Liftsmith fits the workout to the time. On a busy day, slide the length down and it drops exercises from the end of the plan. If your weekly goal is at risk, a coach's note offers a 30-minute workout to keep it.",
       },
+      {
+        p: "You can mark off each workout and rest day on the free [printable 30-day workout tracker](/printables/30-day-workout-tracker/).",
+      },
     ],
     faq: [
       [

@@ -22,6 +22,7 @@ import { fill, localPath, type SiteLang } from "@/lib/siteLang";
 import type { Muscle } from "@/lib/types";
 import { equipmentLabels, exerciseWords, muscleLabels, programDayN, programLine, programWords } from "@/locales/site/fromApp";
 import { printLine } from "@/locales/site/print";
+import { PRINTABLE_LINKS } from "@/locales/site/printableLinks";
 import { PROGRAM_TEXT, type ProgramText } from "@/locales/site/program";
 
 /** The lifter the workouts are drawn for: a new lifter in a full commercial gym, on a fixed day. */
@@ -329,6 +330,12 @@ export function ProgramsIndexView({ lang }: { lang: SiteLang }) {
         <h2 className="text-xl font-bold tracking-tight">{t.index.splits}</h2>
         <LinkGrid items={PROGRAMS.filter((x) => x.kind === "split").map(card)} />
       </section>
+      <p className="mt-8 text-muted">
+        {PRINTABLE_LINKS[lang][0]}{" "}
+        <Link href="/printables/" hrefLang={lang === "en" ? undefined : "en"} className="text-accent underline">
+          {PRINTABLE_LINKS[lang][1]}
+        </Link>
+      </p>
       <CtaBanner cta="program-index-end" lang={lang} title={t.indexEnd.title} body={fill(t.indexEnd.body, { app: BRAND.name })} />
     </SitePage>
   );

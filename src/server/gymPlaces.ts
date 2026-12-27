@@ -18,6 +18,7 @@ import {
   type GymTrainer,
   type Prices,
 } from "@/lib/gymExtras";
+import { isGymFilterSlug } from "@/lib/gymFilters";
 import { SHORT_REGION } from "@/lib/regions";
 
 import { batch, query, rateLimit, run, type Row } from "./db";
@@ -100,6 +101,8 @@ export interface Place {
   starter: string;
   /** The chain it's a branch of (gymChains.ts), when the chain has two places or more: its page is /gym-chains/<slug>/. */
   chain: PlaceChain | null;
+  /** City lists only: approved and in the gym sitemap, so it can appear on a filtered city page (gymFiltered.ts). */
+  filterEligible?: boolean;
 }
 
 /** A gym's chain as its page shows it: "Part of Planet Fitness · See all 2,431 locations". */
@@ -493,7 +496,7 @@ export async function savePlaces(drafts: PlaceDraft[], now = Date.now()): Promis
     const city = citySlugOf(d.city, d.region);
     const base = slugify(d.name) || id;
     let slug = base;
-    for (let i = 2; taken.has(`${city}/${slug}`); i++) slug = i < 50 ? `${base}-${i}` : `${base}-${id}`;
+    for (let i = 2; taken.has(`${city}/${slug}`) || isGymFilterSlug(slug); i++) slug = i < 50 ? `${base}-${i}` : `${base}-${id}`;
     taken.add(`${city}/${slug}`);
     stmts.push({
       sql: `INSERT OR IGNORE INTO gym_places (id, city_slug, slug, name, kind, address, city, region, country, lat, lon, hours, website, phone,
@@ -564,6 +567,8 @@ async function freeSlug(name: string, citySlug: string, id: string): Promise<str
   const base = slugify(name) || id;
   for (let i = 1; i < 50; i++) {
     const slug = i === 1 ? base : `${base}-${i}`;
+    // Kept for the city's filtered pages (/gyms/<city>/24-hour/); gyms that already have these addresses keep them.
+    if (isGymFilterSlug(slug)) continue;
     const [taken] = await query("SELECT 1 AS x FROM gym_places WHERE city_slug = ? AND slug = ?", [citySlug, slug]);
     if (!taken) return slug;
   }
@@ -897,9 +902,13 @@ export async function placeBySlug(citySlug: unknown, slug: unknown): Promise<Pla
 /** Every gym in a city: official first, then the most lifters, then by name. */
 export async function cityPlaces(citySlug: unknown): Promise<Place[]> {
   if (!isSlug(citySlug)) return [];
-  const rows = await query(`SELECT ${PLACE_COLUMNS} FROM gym_places p WHERE p.city_slug = ? AND p.hidden = 0 LIMIT 2000`, [citySlug]);
+  const rows = await query(
+    `SELECT ${PLACE_COLUMNS}, CASE WHEN p.pending = 0 AND ${INDEXABLE_SQL} THEN 1 ELSE 0 END AS filter_eligible
+     FROM gym_places p WHERE p.city_slug = ? AND p.hidden = 0 LIMIT 2000`,
+    [citySlug],
+  );
   return rows
-    .map((r) => toPlace(r, 0))
+    .map((r) => ({ ...toPlace(r, 0), filterEligible: n(r.filter_eligible) === 1 }))
     .sort((a, b) => Number(b.official) - Number(a.official) || b.lifters - a.lifters || a.name.localeCompare(b.name));
 }
 

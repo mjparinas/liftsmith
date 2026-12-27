@@ -15,6 +15,7 @@ import { fill, localPath, SITE_LANG_NAME, SITE_LANGS, type SiteLang } from "@/li
 import { siteText } from "@/locales/site";
 import { CHALLENGE_TEXT } from "@/locales/site/challenge";
 import { PLAN_TEXT } from "@/locales/site/plan";
+import { STRETCH_FOOTER } from "@/locales/site/stretches/footer";
 
 import { DocLang } from "./DocLang";
 import { navFor, type NavLink } from "./nav";
@@ -165,6 +166,7 @@ export function SiteFooter({ lang = "en", path }: { lang?: SiteLang; path?: stri
           { href: localPath(lang, "/programs/"), label: l.programs },
           { href: localPath(lang, "/plans/"), label: PLAN_TEXT[lang].plans },
           { href: localPath(lang, "/challenges/"), label: CHALLENGE_TEXT[lang].challenges },
+          { href: localPath(lang, "/stretches/"), label: STRETCH_FOOTER[lang] },
           { href: "/coach-programs/", label: l.coachPrograms },
           { href: "/routines/", label: l.routineLibrary },
           { href: "/equipment/", label: l.equipment },
@@ -353,15 +355,17 @@ export function CtaInline({
   body,
   button = "Try it free",
   href,
+  label = "Try the app",
 }: {
   cta: string;
   title: string;
   body: string;
   button?: string;
   href?: string;
+  label?: string;
 }) {
   return (
-    <aside className="card-tint my-8 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between" aria-label="Try the app">
+    <aside className="card-tint my-8 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between" aria-label={label}>
       <div>
         <p className="font-bold">{title}</p>
         <p className="mt-1 text-sm text-muted">{body}</p>

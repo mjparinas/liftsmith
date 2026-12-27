@@ -433,6 +433,9 @@ export const BLOG_SEARCH_TOPICS: Article[] = [
           "**Joints:** a little discomfort that eases as you warm up is common. Sharp pain isn't. Swap the exercise for one that doesn't hurt.",
         ],
       },
+      {
+        p: "You can check your starting point with the [30-second chair stand test](/tools/30-second-chair-stand-test/) and the [one-leg balance test](/tools/one-leg-balance-test/).",
+      },
       { h2: "How Liftsmith helps" },
       {
         p: "Liftsmith plans every session from your equipment and experience, starts new lifters on lighter weights, and moves them up only when you've earned it. **Injury mode** works around a sore knee or shoulder, and Body › Health has **fitness tests** for balance (one-leg stand) and leg strength (30-second chair stand) with a monthly retest, so you can see yourself improve. See also [strength training over 40](/blog/strength-training-over-40/).",

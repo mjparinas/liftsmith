@@ -178,6 +178,7 @@ export const BLOG_C: Article[] = [
       {
         p: "In Liftsmith, every set is already filled in from your history before you start: the weight, reps and effort target. Lift, tap Log set, and it records the weight, reps, rest and heart rate for you, then uses it all to plan the next session. Already have a log in a spreadsheet or another app? Import a CSV export and your history carries over.",
       },
+      { p: "If you like to log on paper, print the free [blank weekly workout log](/printables/weekly-workout-log/)." },
     ],
   },
   {
@@ -187,6 +188,7 @@ export const BLOG_C: Article[] = [
     description:
       "How to return to the gym after weeks or months off: how much strength you've lost, how light to start, and how fast you can build back.",
     date: "2026-11-09",
+    updated: "2026-12-27",
     tag: "Comebacks",
     cta: "comeback",
     body: [
@@ -207,7 +209,7 @@ export const BLOG_C: Article[] = [
       },
       {
         ol: [
-          "First week: about 60 to 70% of your old working weights, with fewer sets.",
+          "First session back: about 10% lighter than your old working weights for each full week away, up to 30% lighter, with fewer sets. After many months off, or if you're unsure, start lighter still.",
           "Stop every set with 3 or more reps in reserve.",
           "Add weight every session while it moves well.",
           "Expect to be near your old numbers within a few weeks to a couple of months.",
@@ -220,6 +222,9 @@ export const BLOG_C: Article[] = [
       { h2: "A plan that eases you in" },
       {
         p: "Liftsmith notices when you've been away. After a long break the daily readiness score eases the plan, and a welcome-back note says so. Your weights start from your history, and the plan builds back up from how your first sessions go.",
+      },
+      {
+        p: "For example, if you squatted 100 kg before three weeks off, the calculator above suggests about 70 kg for your first session back, then 80 kg and 90 kg, before returning to 100 kg. If your break lasted longer, read about [muscle memory after a break](/blog/muscle-memory-after-a-break/). If you stopped because of an injury or illness, follow your doctor's or physiotherapist's advice.",
       },
     ],
   },
