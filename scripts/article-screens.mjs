@@ -9,7 +9,7 @@ import { createJiti } from "jiti";
 import { chromium } from "playwright";
 import sharp from "sharp";
 
-import { base, onboard } from "./helpers.mjs";
+import { base, GL_ARGS, onboard, shotDay } from "./helpers.mjs";
 
 const jiti = createJiti(import.meta.url, { alias: { "@": path.resolve("src") } });
 const { APP_SCREENS } = await jiti.import(path.resolve("src/lib/articleImages.ts"));
@@ -21,9 +21,12 @@ fs.mkdirSync(TMP, { recursive: true });
 const only = process.env.ONLY ? new Set(process.env.ONLY.split(",")) : null;
 const want = (id) => !only || only.has(id);
 
+/** The line that sits near the top, for a screen whose picture is about something further down. */
+const SCROLL = { exercise: /^How to do it$/ };
+
 const server = await base();
 const browser = await chromium.launch({
-  args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
+  args: GL_ARGS,
   ...(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {}),
 });
 const ctx = await browser.newContext({
@@ -42,7 +45,7 @@ page.on("dialog", (d) => d.dismiss().catch(() => {}));
 
 const DAY = 86_400_000;
 // A Wednesday morning, mid-block, after two and a half weeks of four-day training (as in site-screenshots.mjs).
-const today = new Date();
+const today = shotDay();
 today.setHours(7, 30, 0, 0);
 while (today.getDay() !== 3) today.setTime(today.getTime() - DAY);
 const days = [];
@@ -313,6 +316,12 @@ try {
     await page.evaluate((h) => (location.hash = h), s.hash);
     await page.waitForTimeout(900);
     await page.evaluate(() => window.scrollTo(0, 0));
+    const top = SCROLL[s.id];
+    if (top)
+      await page
+        .getByText(top)
+        .first()
+        .evaluate((n) => window.scrollTo(0, n.getBoundingClientRect().top + window.scrollY - 24));
     await shot(s.id);
   };
   for (const s of APP_SCREENS) if (s.hash && want(s.id) && !online.has(s.id)) await open(s);

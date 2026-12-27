@@ -28,6 +28,7 @@ node scripts/article-screens.mjs # real app screenshots for guides and blog post
 node scripts/tool-previews.mjs   # real UI preview thumbnails for every tool on /tools/ (public/tool-previews/; ONLY=<slug> for one; docs/decisions/public-pages-and-seo.md "Tool preview thumbnails")
 STILLS=1 npm run build:static && node scripts/pins.mjs bench-press # a Pinterest pin and 15 s clip in e2e-shots/pins/ (the weekly Pins workflow uploads them; docs/decisions/pinterest.md)
 node scripts/play-capture.mjs && node scripts/play-compose.mjs && node scripts/play-video.mjs # Google Play art (docs/PLAY_LISTING.md)
+node scripts/figure-bake.mjs      # the 3D figure's two bodies (src/lib/demo/figure/data/), by hand after changing a recipe; then redraw the pictures (docs/decisions/figure.md)
 node scripts/play-promotions.mjs # Google Play season events: docs/PLAY_PROMOTIONS.md and their images (--doc for the text only)
 npx cap sync                 # copy out/ into the Android and iOS shells (after npm run build:static); the website is left out (docs/decisions/app-size.md)
 ```
@@ -268,6 +269,7 @@ One file per topic in `docs/decisions/`, A to Z. Add a line when you add a topic
 - [Desktop layout](docs/decisions/desktop-layout.md) (`src/lib/layout.ts`, `App.tsx` `Sidebar`, `globals.css` `desk:`)
 - [Database reads: keeping Turso's rows-read bill down](docs/decisions/database-reads.md) (`src/server/db.ts`, `sync.ts` `checkQuota`, `gymPlaces.ts` `keptList`, `adminData.ts` `adminMetrics`)
 - [Delightful extras](docs/decisions/delightful-extras.md) (`achievements.ts`, `moments.ts`, `recap.ts`, `shareImage.ts`)
+- [The 3D figure: the two athletes, wireframe by default, breathing, hands, bar contact, and redrawing every picture](docs/decisions/figure.md) (`src/lib/demo/figure/`, `figureMesh.ts`, `scripts/figure-bake.mjs`, `skins.ts` `DEFAULT_SKIN`)
 - [Forged (year story) and New Year challenge](docs/decisions/forged.md) (`forged.ts`, `Forged.tsx`, `yearChallenge.ts`)
 - [Engagement and juice](docs/decisions/engagement-and-juice.md) (`game.ts`, `achievements.ts`, `shareImage.ts`)
 - [Features page](docs/decisions/features-page.md) (`src/content/features.ts`, `FeaturesView.tsx`, `features.test.ts`)

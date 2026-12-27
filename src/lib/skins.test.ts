@@ -72,22 +72,22 @@ describe("lifter skins", () => {
 
   it("falls back to Hybrid flesh when a picked skin is locked or unknown", () => {
     const empty = ctx();
-    expect(activeSkin(undefined, empty).id).toBe("hybrid");
+    expect(activeSkin(undefined, empty).id).toBe("holo");
     expect(activeSkin("holo", empty).id).toBe("holo");
     expect(activeSkin("hybrid", empty).id).toBe("hybrid");
-    expect(activeSkin("holo-matrix", empty).id).toBe("hybrid");
-    expect(activeSkin("not-a-skin", empty).id).toBe("hybrid");
+    expect(activeSkin("holo-matrix", empty).id).toBe("holo");
+    expect(activeSkin("not-a-skin", empty).id).toBe("holo");
     expect(activeSkin("holo-matrix", ctx([], { "on-target": 2 })).id).toBe("holo-matrix");
   });
 
   it("sets and resets the runtime figure skin cleanly", () => {
-    expect(figureSkin()).toBe("hybrid");
-    setFigureSkin("holo");
     expect(figureSkin()).toBe("holo");
+    setFigureSkin("hybrid");
+    expect(figureSkin()).toBe("hybrid");
     setFigureSkin("hybrid-watercolor");
     expect(figureSkin()).toBe("hybrid-watercolor");
     setFigureSkin(undefined);
-    expect(figureSkin()).toBe("hybrid");
+    expect(figureSkin()).toBe("holo");
   });
 
   it("translates every skin name in all ten languages", () => {

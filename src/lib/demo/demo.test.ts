@@ -4,16 +4,16 @@ import { EXERCISES } from "../exercises";
 import { MUSCLES } from "../types";
 import {
   bounds,
-  evalPart,
   jointsAt,
-  partIndices,
-  PARTS,
-  partWeights,
   placement,
   placeVec,
+  ponytail,
+  ponytailIndices,
   REGIONS,
+  samples,
   SKEL_MAX,
   skeletonSegments,
+  spanOf,
 } from "./mesh";
 import { missingMotions, motionFor, targetsFor } from "./motions";
 import {
@@ -23,7 +23,6 @@ import {
   BODIES,
   cycleLength,
   ik,
-  interp,
   kbFrame,
   len,
   sample,
@@ -34,6 +33,18 @@ import {
   type BodyKey,
   type Vec,
 } from "./rig";
+
+/** Six times the volume a mesh encloses: positive when its faces wind outward. */
+function signedVolume(p: Float32Array, tris: ArrayLike<number>) {
+  let v = 0;
+  for (let i = 0; i < tris.length; i += 3) {
+    const [a, b, c] = [tris[i]! * 3, tris[i + 1]! * 3, tris[i + 2]! * 3];
+    v += p[a]! * (p[b + 1]! * p[c + 2]! - p[b + 2]! * p[c + 1]!);
+    v += p[a + 1]! * (p[b + 2]! * p[c]! - p[b]! * p[c + 2]!);
+    v += p[a + 2]! * (p[b]! * p[c + 1]! - p[b + 1]! * p[c]!);
+  }
+  return v;
+}
 
 const BODY_KEYS: BodyKey[] = ["male", "female"];
 const PHASES = [0, 0.25, 0.5, 0.75, 1];
@@ -109,124 +120,26 @@ describe("exercise demos", () => {
     });
   }
 
-  it("builds the mesh, the muscle paint and the skeleton for a pose", () => {
-    const B = BODIES.female;
-    const m = motionFor("deadlift");
-    const J = jointsAt(m, B, 0.5);
-    let painted = 0;
-    for (const P of PARTS) {
-      const pos = new Float32Array(P.NT * P.M * 3),
-        meta = new Float32Array(P.NT * P.M * 2),
-        w = new Float32Array(P.NT * P.M);
-      evalPart(P, J, B, pos, meta);
-      expect(pos.every(Number.isFinite), P.name).toBe(true);
-      partWeights(P, meta, targetsFor("deadlift"), w);
-      painted += w.filter((x) => x > 0.5).length;
-    }
-    expect(painted).toBeGreaterThan(100);
-    const n = skeletonSegments(J, B, new Float32Array(SKEL_MAX * 6));
+  it("draws the skeleton for a pose", () => {
+    const n = skeletonSegments(jointsAt(motionFor("deadlift"), BODIES.female, 0.5), BODIES.female, new Float32Array(SKEL_MAX * 6));
     expect(n).toBeGreaterThan(100);
     expect(n).toBeLessThanOrEqual(SKEL_MAX);
   });
 
-  it("sits the head on the neck so the torso tip overlaps the chin", () => {
-    for (const bk of BODY_KEYS) {
-      const B = BODIES[bk];
-      const J = jointsAt(motionFor("bench-press"), B, 0);
-      const up = J.headDir;
-      // South pole of the head ellipsoid should sit at or below the neck joint (into the neck).
-      const headBottom = [J.head[0] - up[0] * B.head[1], J.head[1] - up[1] * B.head[1], J.head[2] - up[2] * B.head[1]] as Vec;
-      const along = (headBottom[0] - J.neck[0]) * up[0] + (headBottom[1] - J.neck[1]) * up[1] + (headBottom[2] - J.neck[2]) * up[2];
-      expect(along, bk).toBeLessThan(0.005);
-      const torso = PARTS.find((p) => p.name === "torso")!;
-      const pos = new Float32Array(torso.NT * torso.M * 3);
-      evalPart(torso, J, B, pos);
-      const bone = sub(J.shC, J.hipC);
-      const bl = len(bone) || 1;
-      const u = [bone[0] / bl, bone[1] / bl, bone[2] / bl] as Vec;
-      let maxAlong = -1e9,
-        minAlong = 1e9;
-      for (let i = 0; i < torso.NT * torso.M; i++) {
-        const dx = pos[i * 3]! - J.hipC[0],
-          dy = pos[i * 3 + 1]! - J.hipC[1],
-          dz = pos[i * 3 + 2]! - J.hipC[2];
-        const a = dx * u[0] + dy * u[1] + dz * u[2];
-        maxAlong = Math.max(maxAlong, a);
-        minAlong = Math.min(minAlong, a);
-      }
-      const headBottomAlong = (headBottom[0] - J.hipC[0]) * u[0] + (headBottom[1] - J.hipC[1]) * u[1] + (headBottom[2] - J.hipC[2]) * u[2];
-      expect(maxAlong - headBottomAlong, bk).toBeGreaterThan(0.01);
-      // Barbie crotch: closed at the hip plane, no stump hanging below the hips.
-      expect(minAlong, bk).toBeGreaterThan(-0.06 * bl);
-    }
+  it("winds the ponytail outward", () => {
+    const { tris } = ponytailIndices();
+    const pos = new Float32Array((Math.max(...tris) + 1) * 3);
+    ponytail(jointsAt(motionFor(null), BODIES.female, 0), pos);
+    expect(signedVolume(pos, tris)).toBeGreaterThan(0);
   });
 
-  // Melvin, 2026-12-01: neck was a thick stump into the head; keep a slender cylinder above a trap shelf.
-  it("keeps a slender neck above the trap shelf", () => {
-    for (const bk of BODY_KEYS) {
-      const B = BODIES[bk];
-      const trap = (interp(B.torsoSide, 0.92, 1) + interp(B.torsoSide, 0.92, 2)) / 2;
-      const neck = (interp(B.torsoSide, 1.16, 1) + interp(B.torsoSide, 1.16, 2)) / 2;
-      expect(neck, bk).toBeLessThan(0.045);
-      expect(neck / trap, bk).toBeLessThan(0.4);
-      expect(B.neck, bk).toBeGreaterThanOrEqual(0.1);
-    }
-  });
-
-  it("samples torso mesh rings across the neck rather than bridging shoulders straight to the head", () => {
-    const torso = PARTS.find((p) => p.name === "torso")!;
-    for (const bk of BODY_KEYS) {
-      const B = BODIES[bk];
-      const J = jointsAt(motionFor(null), B, 0);
-      const pos = new Float32Array(torso.NT * torso.M * 3);
-      const meta = new Float32Array(torso.NT * torso.M * 2);
-      evalPart(torso, J, B, pos, meta);
-      let neckRings = 0;
-      for (let i = 0; i < torso.NT; i++) {
-        const t = meta[i * torso.M * 2]!;
-        if (t >= 1.04 && t <= 1.22) neckRings++;
-      }
-      expect(neckRings, bk).toBeGreaterThanOrEqual(4);
-    }
-  });
-
-  it("winds every body part outward on both left and right sides", () => {
-    const B = BODIES.female;
-    const J = jointsAt(motionFor(null), B, 0);
-    for (const P of PARTS) {
-      const pos = new Float32Array(P.NT * P.M * 3);
-      evalPart(P, J, B, pos);
-      const n = P.NT * P.M;
-      let cx = 0,
-        cy = 0,
-        cz = 0;
-      for (let i = 0; i < n; i++) {
-        cx += pos[i * 3]!;
-        cy += pos[i * 3 + 1]!;
-        cz += pos[i * 3 + 2]!;
-      }
-      cx /= n;
-      cy /= n;
-      cz /= n;
-      const { tris } = partIndices(P);
-      let vol6 = 0;
-      for (let i = 0; i < tris.length; i += 3) {
-        const a = tris[i]! * 3,
-          b = tris[i + 1]! * 3,
-          c = tris[i + 2]! * 3;
-        const ax = pos[a]! - cx,
-          ay = pos[a + 1]! - cy,
-          az = pos[a + 2]! - cz;
-        const bx = pos[b]! - cx,
-          by = pos[b + 1]! - cy,
-          bz = pos[b + 2]! - cz;
-        const dx = pos[c]! - cx,
-          dy = pos[c + 1]! - cy,
-          dz = pos[c + 2]! - cz;
-        vol6 += ax * (by * dz - bz * dy) + ay * (bz * dx - bx * dz) + az * (bx * dy - by * dx);
-      }
-      expect(vol6, P.name).toBeGreaterThan(0);
-    }
+  it("frames a lift in several parts from its first phase value to its last", () => {
+    expect(spanOf(motionFor("back-squat"))).toEqual([0, 1]);
+    expect(spanOf(motionFor("power-clean"))).toEqual([0, 2]);
+    const m = motionFor("power-clean");
+    expect(samples(m, 4)).toHaveLength(9);
+    const b = bounds(m, BODIES.male, placement(m, BODIES.male));
+    expect(b.lo[1]).toBeLessThanOrEqual(jointsAt(m, BODIES.male, 2).bar![1]);
   });
 
   it("frames the whole figure, including rolled side planks", () => {
@@ -280,6 +193,26 @@ describe("exercise demos", () => {
       }
     }
   });
+  it("keeps the barbell centred on the lifter through every overhead press", () => {
+    // the bar used to take the right hand's own z, so it sat 27 cm off to one side
+    for (const id of [
+      "overhead-press",
+      "push-press",
+      "seated-barbell-press",
+      "floor-seated-press",
+      "smith-shoulder-press",
+      "smith-standing-press",
+    ]) {
+      const m = motionFor(id);
+      for (const bk of BODY_KEYS)
+        for (const d of PHASES) {
+          const J = jointsAt(m, BODIES[bk], d);
+          expect(J.bar![2], `${id} ${bk} at ${d}`).toBeCloseTo(J.shC[2], 6);
+          expect(J.handL[2] + J.handR[2], `${id} ${bk} hands at ${d}`).toBeCloseTo(0, 6);
+        }
+    }
+  });
+
   it("draws the bar on barbell carries, in the right place", () => {
     for (const bk of BODY_KEYS) {
       const B = BODIES[bk];

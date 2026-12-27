@@ -14,6 +14,19 @@ const TYPES = {
   ".xml": "application/xml",
 };
 
+/** Chromium flags for pages that draw the 3D figure. SwiftShader gives headless Chromium WebGL anywhere; GPU=1 draws on
+ * a Mac's own graphics chip instead, the same picture about ten times faster, for a full redraw of every still. */
+export const GL_ARGS =
+  process.env.GPU === "1"
+    ? ["--use-gl=angle", "--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"]
+    : ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"];
+
+/**
+ * The day a screenshot run pretends it is: now, or SHOT_DAY=2026-11-18 for an ordinary week when today would put a
+ * holiday card on every screen (the New Year challenge, the twelve days of lifting).
+ */
+export const shotDay = () => (process.env.SHOT_DAY ? new Date(`${process.env.SHOT_DAY}T12:00:00`) : new Date());
+
 /** Serves the static export. Returns { url, close }. */
 export function serve(dir = path.resolve("out")) {
   const srv = http.createServer((req, res) => {

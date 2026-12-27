@@ -1,11 +1,13 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { loadFigure, perform } from "@/lib/demo/figure";
 import { jointsAt, placement } from "@/lib/demo/mesh";
 import { motionFor } from "@/lib/demo/motions";
 import { BODIES } from "@/lib/demo/rig";
 
-import { newMeshes, type DemoSettings, type Frame } from "./engine";
+import { type DemoSettings, type Frame } from "./engine";
+import { newMeshes } from "./figureMesh";
 
 // The Body tab's figure (the recovery map and the health twin) stands with no load. Its first frame used to build every
 // bar's labelled plates and a dumbbell anyway: six 1024² label canvases read back from the GPU, which held the tab's
@@ -21,6 +23,8 @@ vi.mock("three", async (importOriginal) => {
   }
   return { ...real, WebGLRenderer };
 });
+
+const figure = await loadFigure("male");
 
 const fakeCanvas = () => ({ addEventListener: () => {}, removeEventListener: () => {} }) as unknown as HTMLCanvasElement;
 
@@ -51,7 +55,7 @@ const frame = (exerciseId: string | null): Frame => {
     place,
     roll: 0,
     yaw: 0,
-    meshes: newMeshes(),
+    meshes: newMeshes(perform(exerciseId, body, figure), {}),
     skel: { arr: new Float32Array(0), count: 0 },
     changed: true,
     path: [],

@@ -1,11 +1,15 @@
 "use client";
 
-import { bounds, evalPart, jointsAt, partWeights, placement, SKEL_MAX } from "@/lib/demo/mesh";
-import { motionFor, targetsFor } from "@/lib/demo/motions";
-import { BODIES, cycleLength, sample, type BodyKey } from "@/lib/demo/rig";
+import { loadFigure, perform } from "@/lib/demo/figure";
+import type { Moment } from "@/lib/demo/figure/natural";
+import { SKEL_MAX } from "@/lib/demo/mesh";
+import { targetsFor } from "@/lib/demo/motions";
+import { BODIES, type BodyKey } from "@/lib/demo/rig";
 
-import { newMeshes, VIEW_YAW, type DemoSettings, type Scene } from "./engine";
+import { VIEW_YAW, type DemoSettings, type Scene } from "./engine";
+import { newMeshes, poseMeshes } from "./figureMesh";
 import { detectMode } from "./LiftDemoCore";
+import { stillPoint } from "./still";
 
 // The hologram as a sequence of frames, for the Pinterest clips (scripts/pins.mjs, docs/decisions/pinterest.md). The
 // same mesh, camera and scenes as the live demo and the share-card still (still.ts), but kept open so each frame of the
@@ -22,13 +26,6 @@ export interface FigureClip {
   dispose(): void;
 }
 
-/** Where a still freezes the rep: halfway through its hardest phase (as still.ts). */
-function hardest(phases: readonly (readonly [number, number, number, string, number])[]): number {
-  let best = phases[0];
-  for (const p of phases) if (best && p[4] > best[4]) best = p;
-  return best ? (best[1] + best[2]) / 2 : 0.5;
-}
-
 export async function figureClip(o: {
   exerciseId: string;
   body: BodyKey;
@@ -39,19 +36,12 @@ export async function figureClip(o: {
 }): Promise<FigureClip | null> {
   const mode = detectMode();
   if (mode !== "3d") return null;
+  const [{ createScene3D }, figure] = await Promise.all([import("./scene3d"), loadFigure(o.body)]);
   const canvas = document.createElement("canvas");
-  const scene: Scene = (await import("./scene3d")).createScene3D(canvas);
-  const motion = motionFor(o.exerciseId);
-  const body = BODIES[o.body];
-  const place = placement(motion, body);
-  const box = bounds(motion, body, place);
-  const targets = targetsFor(o.exerciseId);
-  const J0 = jointsAt(motion, body, 0);
-  const meshes = newMeshes();
-  for (const m of meshes) {
-    evalPart(m.P, J0, body, m.pos, m.meta);
-    partWeights(m.P, m.meta, targets, m.weights, m.which);
-  }
+  const scene: Scene = createScene3D(canvas);
+  const p = perform(o.exerciseId, BODIES[o.body], figure);
+  const { motion, body, place, box } = p;
+  const meshes = newMeshes(p, targetsFor(o.exerciseId));
   const s: DemoSettings = {
     exerciseId: o.exerciseId,
     body: o.body,
@@ -69,12 +59,10 @@ export async function figureClip(o: {
   const skel = { arr: new Float32Array(SKEL_MAX * 6), count: 0 };
   const path = Array.from({ length: 41 }, () => box.centre);
 
-  const at = (d: number, effort: number, turn: number, out: HTMLCanvasElement) => {
-    const J = jointsAt(motion, body, d);
-    for (const m of meshes) {
-      if (m.P.kind === "hair" && !body.hair) continue;
-      evalPart(m.P, J, body, m.pos);
-    }
+  let first = true;
+  const paint = (at: Moment, effort: number, turn: number, out: HTMLCanvasElement) => {
+    const { J, d } = at;
+    poseMeshes(p, at, meshes);
     scene.draw({
       J,
       d,
@@ -94,10 +82,11 @@ export async function figureClip(o: {
       yaw: place.yaw(d),
       meshes,
       skel,
-      changed: true,
+      changed: first,
       path,
       heart: null,
     });
+    first = false;
     // Copy straight away: a WebGL canvas may be cleared once the frame is handed to the screen.
     out.width = canvas.width;
     out.height = canvas.height;
@@ -107,13 +96,13 @@ export async function figureClip(o: {
   };
 
   return {
-    rep: cycleLength(motion.phases),
+    rep: p.rep,
     draw(t, turn, out) {
-      const smp = sample(motion.phases, t);
-      at(smp.d, smp.effort, turn, out);
+      const at = p.moment(t);
+      paint(at, at.effort, turn, out);
     },
     still(out) {
-      at(hardest(motion.phases), 1, 0, out);
+      paint(p.posed(stillPoint(motion.phases)), 1, 0, out);
     },
     dispose: () => scene.dispose(),
   };

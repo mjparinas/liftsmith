@@ -700,7 +700,7 @@ export interface DelightPrefs {
   icon?: string;
   /** Themes the lifter has already been told about, for the "new theme" moment. */
   seenThemes?: string[];
-  /** Lifter skin picked in Settings › Look and feel (skins.ts). Missing: Hybrid flesh ("hybrid"). */
+  /** Lifter skin picked in Settings › Look and feel (skins.ts). Missing: the wireframe, Classic cyan ("holo"). */
   skin?: string;
   /** Lifter skins the lifter has already been told about, for the "new lifter skin" moment. */
   seenSkins?: string[];

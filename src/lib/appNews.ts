@@ -51,10 +51,12 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.82.3",
+    version: "0.83.0",
     day: "2027-01-01",
-    headline: "Flat bench and incline take turns on chest days",
+    headline: "A new 3D lifter, and flat bench and incline take turns on chest days",
     changes: [
+      { id: "athleteFigure", kind: "new", icon: "recovery" },
+      { id: "strengthBoxes", kind: "fixed", icon: "trophy", route: "tools/strength" },
       { id: "tBarSolidPlates", kind: "fixed", icon: "dumbbell" },
       { id: "chestPressTurns", kind: "better", icon: "dumbbell" },
       { id: "ezBarVisible", kind: "fixed", icon: "dumbbell" },

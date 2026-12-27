@@ -140,25 +140,31 @@ function torsoFactor(f: Factors, t: number): number {
   return f[last[1]];
 }
 
+/** Heights the figure's trunk is measured at: close enough together that no step shows. */
+const TRUNK_AT = Array.from({ length: 27 }, (_, i) => i / 20 - 0.1);
+
 const scaleRows = (tab: number[][], by: (t: number) => number) => tab.map(([t, ...v]) => [t!, ...v.map((x) => x * by(t!))]);
 
 /** One of the demo figures, reshaped to these numbers. Bone lengths stay; only girth changes. */
 export function shapeBody(key: BodyKey, s: BodyStats): Body {
   const base = BODIES[key];
   const f = factors(key, s);
-  const limb = (part: "thigh" | "shin" | "upper" | "fore") =>
-    part === "thigh" ? f.thigh : part === "shin" ? f.calf : part === "upper" ? f.arm : f.forearm;
-  const parts = ["thigh", "shin", "upper", "fore"] as const;
-  const each = (side: Body["side"]) => Object.fromEntries(parts.map((p) => [p, scaleRows(side[p], () => limb(p))])) as Body["side"];
   return {
     ...base,
     shW: base.shW * Math.sqrt(f.shoulders),
     hipW: base.hipW * Math.sqrt(f.hips),
-    def: base.def * f.def,
+    girth: {
+      trunk: TRUNK_AT.map((t) => [t, torsoFactor(f, t)]),
+      upper: f.arm,
+      fore: f.forearm,
+      thigh: f.thigh,
+      shin: f.calf,
+      def: f.def,
+      hipBase: base.hipW,
+      shBase: base.shW,
+    },
     torsoSide: scaleRows(base.torsoSide, (t) => torsoFactor(f, t)),
     torsoFront: scaleRows(base.torsoFront, (t) => torsoFactor(f, t)),
-    side: each(base.side),
-    front: each(base.front),
   };
 }
 

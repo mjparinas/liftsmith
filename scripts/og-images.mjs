@@ -4,13 +4,13 @@
 // /stills/ page, so a new exercise, article or tool gets its card the next time this runs:
 //   STILLS=1 npm run build:static && PW_CHROMIUM=/opt/pw-browsers/chromium node scripts/og-images.mjs
 // After adding pages, add --missing to draw only the new ones (ogImages.test.ts fails when a page has no card). Run it
-// without --missing after changing the figure or the card design.
+// without --missing after changing the figure or the card design (GPU=1 on a Mac makes that minutes, not an hour).
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
 import sharp from "sharp";
 
-import { serve } from "./helpers.mjs";
+import { GL_ARGS, serve } from "./helpers.mjs";
 
 const OG = "public/og";
 const STILLS = "public/stills";
@@ -21,7 +21,7 @@ const server = await serve();
 const browser = await chromium.launch({
   ...(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {}),
   // SwiftShader gives headless Chromium WebGL; the flag below makes the site treat it as a GPU.
-  args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
+  args: GL_ARGS,
 });
 /** The stills page in a new tab. A tab that draws hundreds of 3D scenes runs out of memory and closes, so the figure
  * loop below starts a fresh one every so often and again when one dies (a full run crashed at 2026-12-03). */

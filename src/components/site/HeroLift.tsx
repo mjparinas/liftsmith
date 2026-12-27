@@ -127,7 +127,7 @@ export function HeroLift({ labels, plates: platesByStep, platesLb, words: w, nam
       shown = 0,
       shownUnit = getSiteUnit(),
       ton: string | null = null,
-      prevEffort = 0;
+      lifting = false;
     let hr = 96,
       beat = 0,
       effortS = 0,
@@ -144,13 +144,17 @@ export function HeroLift({ labels, plates: platesByStep, platesLb, words: w, nam
         // text and buttons are ready to use first.
         await afterLoad();
         if (cancelled) return;
-        const [{ startLoop }, { createScene3D }, { placeVec }, T3] = await Promise.all([
+        const [{ startLoop }, { createScene3D }, { placeVec }, T3, { loadFigure }] = await Promise.all([
           import("@/components/demo/engine"),
           import("@/components/demo/scene3d"),
           import("@/lib/demo/mesh"),
           import("three"),
+          import("@/lib/demo/figure"),
         ]);
+        await loadFigure(HERO_PROGRAM[0].body);
         if (cancelled || !canvas.current) return;
+        // The other body is needed at the next lift: fetched now, so the swap between sets doesn't wait.
+        for (const p of HERO_PROGRAM) loadFigure(p.body).catch(() => {});
         const inner = createScene3D(canvas.current);
         const cam = new T3.PerspectiveCamera(32, 1, 0.1, 40);
         const v = new T3.Vector3();
@@ -161,9 +165,12 @@ export function HeroLift({ labels, plates: platesByStep, platesLb, words: w, nam
           const dt = Math.min(0.1, (now - lastNow) / 1000);
           lastNow = now;
           const p = HERO_PROGRAM[i];
-          // A rep counts when its lifting phase (effort 1) ends.
-          if (!reduced && prevEffort === 1 && f.effort !== 1) reps = Math.min(p.reps, reps + 1);
-          prevEffort = f.effort;
+          // A rep counts when its lifting phase (effort near 1, eased in and out) ends.
+          if (f.effort > 0.93) lifting = true;
+          else if (lifting && f.effort < 0.85) {
+            lifting = false;
+            if (!reduced) reps = Math.min(p.reps, reps + 1);
+          }
           const u = getSiteUnit();
           const kg = load(p, u);
           const total = bankedBefore(i, u) + reps * kg;
@@ -306,7 +313,7 @@ export function HeroLift({ labels, plates: platesByStep, platesLb, words: w, nam
               }
               i = (i + 1) % HERO_PROGRAM.length;
               reps = 0;
-              prevEffort = 0;
+              lifting = false;
               const n = HERO_PROGRAM[i];
               const u = getSiteUnit();
               setBest(false);
