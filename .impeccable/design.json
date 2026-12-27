@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T00:47:00Z",
+  "generatedAt": "2026-12-27T07:03:08Z",
   "title": "Design System: Liftsmith",
   "extensions": {
     "colorMeta": {
@@ -8,42 +8,49 @@
         "role": "neutral",
         "displayName": "Forge Void",
         "canonical": "#080b10",
+        "cssVar": "--color-bg",
         "tonalRamp": ["#05070a", "#080b10", "#0c1018", "#10151d", "#18202b", "#232d3a", "#3a4656", "#94a1b2"]
       },
       "surface": {
         "role": "neutral",
         "displayName": "Forge Surface",
         "canonical": "#10151d",
+        "cssVar": "--color-surface",
         "tonalRamp": ["#080b10", "#0c1018", "#10151d", "#141b24", "#18202b", "#1e2834", "#232d3a", "#3a4656"]
       },
       "raised": {
         "role": "neutral",
         "displayName": "Forge Raised",
         "canonical": "#18202b",
+        "cssVar": "--color-raised",
         "tonalRamp": ["#10151d", "#141b24", "#18202b", "#1c2632", "#232d3a", "#2c3848", "#3a4656", "#5c6876"]
       },
       "line": {
         "role": "neutral",
         "displayName": "Forge Line",
         "canonical": "#232d3a",
+        "cssVar": "--color-line",
         "tonalRamp": ["#18202b", "#1c2632", "#232d3a", "#2c3848", "#3a4656", "#5c6876", "#94a1b2", "#c3ccd8"]
       },
       "ink": {
         "role": "neutral",
         "displayName": "Forge Ink",
         "canonical": "#eef2f7",
+        "cssVar": "--color-ink",
         "tonalRamp": ["#808c9d", "#94a1b2", "#b8c2ce", "#d3dae3", "#e2e8ef", "#eef2f7", "#f5f7fa", "#ffffff"]
       },
       "muted": {
         "role": "neutral",
         "displayName": "Forge Muted",
         "canonical": "#94a1b2",
+        "cssVar": "--color-muted",
         "tonalRamp": ["#3a4656", "#5c6876", "#6f7c8c", "#808c9d", "#94a1b2", "#a8b4c3", "#c3ccd8", "#e2e8ef"]
       },
       "faint": {
         "role": "neutral",
         "displayName": "Forge Faint",
         "canonical": "#808c9d",
+        "cssVar": "--color-faint",
         "tonalRamp": ["#3a4656", "#5c6876", "#6f7c8c", "#808c9d", "#94a1b2", "#a8b4c3", "#c3ccd8", "#e2e8ef"]
       },
       "primary": {
@@ -155,30 +162,35 @@
         "role": "neutral",
         "displayName": "Light Paper",
         "canonical": "#f4f6f9",
+        "cssVar": "--color-bg (light theme)",
         "tonalRamp": ["#d3dae3", "#e2e8ef", "#eaeef3", "#f4f6f9", "#f7f8fa", "#fafbfc", "#fcfcfd", "#ffffff"]
       },
       "light-surface": {
         "role": "neutral",
         "displayName": "Light Surface",
         "canonical": "#ffffff",
+        "cssVar": "--color-surface (light theme)",
         "tonalRamp": ["#eaeef3", "#f0f3f6", "#f4f6f9", "#f7f8fa", "#fafbfc", "#fcfcfd", "#fefefe", "#ffffff"]
       },
       "light-raised": {
         "role": "neutral",
         "displayName": "Light Raised",
         "canonical": "#eaeef3",
+        "cssVar": "--color-raised (light theme)",
         "tonalRamp": ["#d3dae3", "#dde3ea", "#e2e8ef", "#eaeef3", "#f0f3f6", "#f4f6f9", "#f7f8fa", "#ffffff"]
       },
       "light-line": {
         "role": "neutral",
         "displayName": "Light Line",
         "canonical": "#d3dae3",
+        "cssVar": "--color-line (light theme)",
         "tonalRamp": ["#94a1b2", "#a8b4c3", "#c3ccd8", "#d3dae3", "#e2e8ef", "#eaeef3", "#f4f6f9", "#ffffff"]
       },
       "light-ink": {
         "role": "neutral",
         "displayName": "Light Ink",
         "canonical": "#0e1621",
+        "cssVar": "--color-ink (light theme)",
         "tonalRamp": ["#080b10", "#0e1621", "#1a2430", "#2c3848", "#4b5868", "#5c6876", "#94a1b2", "#eef2f7"]
       }
     },
@@ -259,6 +271,11 @@
         "name": "tab-active-glow",
         "value": "0 0 18px -4px rgb(76 141 255 / 0.6)",
         "purpose": "Active tab icon pill on the phone tab bar."
+      },
+      {
+        "name": "sheet-lift",
+        "value": "0 -20px 60px -20px rgb(0 0 0 / 0.8)",
+        "purpose": "Bottom sheet; centred desktop dialogs use 0 30px 80px -20px rgb(0 0 0 / 0.8)."
       }
     ],
     "motion": [
@@ -324,8 +341,18 @@
       },
       {
         "name": "plate",
-        "value": "plate-off 700ms expo 250ms delay; plate-on 520ms bounce",
-        "purpose": "Rest-card plate memory swap."
+        "value": "plate-off 700ms var(--ease-out-expo) 250ms both; plate-on 520ms var(--ease-bounce) both; plate-chip-on 520ms var(--ease-bounce) both",
+        "purpose": "Rest-card plate memory: removed plates shrink and fade in place, new bar plates slide on, and new plate chips scale in without overlapping."
+      },
+      {
+        "name": "tab-pop",
+        "value": "tab-pop 420ms var(--ease-bounce)",
+        "purpose": "Tapped tab icon springs from scale(0.78) to scale(1) (--animate-tab-pop)."
+      },
+      {
+        "name": "gold-flash",
+        "value": "gold-flash 900ms ease-out forwards",
+        "purpose": "Gold glow at the screen edges for a new personal best; omitted in Lean mode and reduced motion."
       }
     ],
     "breakpoints": [
@@ -334,7 +361,7 @@
       { "name": "desk-btn-max", "value": "25rem (.side-page .btn.w-full / .desk-fit)" },
       { "name": "desk-col-max", "value": "42rem (.desk-col)" },
       { "name": "desk-cols", "value": "column-count: 2; gap 1.5rem (.desk-cols)" },
-      { "name": "nav-clearance", "value": "padding-bottom: calc(var(--nav-h) + 1.5rem) (.clear-nav)" }
+      { "name": "nav-clearance", "value": "padding-bottom: calc(var(--nav-h, calc(4.5rem + max(12px, env(safe-area-inset-bottom)))) + 1.5rem + var(--coach-chip, 0px)) (.clear-nav); desktop: 5rem" }
     ]
   },
   "components": [
@@ -344,7 +371,7 @@
       "refersTo": "button-primary",
       "description": "One primary per screen — blue→violet gradient with dark ink (white on light).",
       "html": "<button class=\"ds-btn-primary\" type=\"button\">Start workout</button>",
-      "css": ".ds-btn-primary { font-family: Inter, Roboto, system-ui, sans-serif; font-weight: 600; font-size: 1rem; padding: 12px 20px; border: none; border-radius: 1rem; cursor: pointer; color: var(--btn-ink, #06122a); background: linear-gradient(135deg, var(--grad-a, #5b9cff) 0%, var(--grad-b, #7f8bff) 55%, var(--grad-c, #9b86ff) 100%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 10px 28px -10px color-mix(in srgb, var(--grad-a, #5b9cff) 65%, transparent); transition: transform 460ms var(--ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1)), box-shadow 200ms ease; } .ds-btn-primary:hover { filter: brightness(1.04); } .ds-btn-primary:active { transform: scale(1.02, 0.9); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 4px 14px -8px color-mix(in srgb, var(--grad-a, #5b9cff) 60%, transparent); } .ds-btn-primary:focus-visible { outline: 3px solid var(--color-accent, #4c8dff); outline-offset: 2px; }"
+      "css": ".ds-btn-primary { font-family: Inter, Roboto, system-ui, sans-serif; font-weight: 600; font-size: 1rem; padding: 12px 20px; border: none; border-radius: 1rem; cursor: pointer; color: var(--btn-ink, #06122a); background: linear-gradient(135deg, var(--grad-a, #5b9cff) 0%, var(--grad-b, #7f8bff) 55%, var(--grad-c, #9b86ff) 100%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 10px 28px -10px color-mix(in srgb, var(--grad-a, #5b9cff) 65%, transparent); transition: transform 460ms var(--ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1)), box-shadow 200ms ease; } .ds-btn-primary:hover { filter: brightness(1.04); } .ds-btn-primary:active { transform: scale(1.02, 0.9); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 4px 14px -8px color-mix(in srgb, var(--grad-a, #5b9cff) 60%, transparent); } .ds-btn-primary:focus-visible { outline: 3px solid var(--color-accent, #4c8dff); outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .ds-btn-primary { animation-duration: 1ms; animation-iteration-count: 1; transition-duration: 1ms; } }"
     },
     {
       "name": "Ghost Button",
@@ -352,7 +379,7 @@
       "refersTo": "button-secondary",
       "description": "Secondary raised control with hairline border (Button kind=ghost).",
       "html": "<button class=\"ds-btn-ghost\" type=\"button\">Swap exercise</button>",
-      "css": ".ds-btn-ghost { font-family: Inter, Roboto, system-ui, sans-serif; font-weight: 600; font-size: 1rem; padding: 12px 20px; border-radius: 1rem; cursor: pointer; color: var(--color-ink, #eef2f7); background: var(--color-raised, #18202b); border: 1px solid var(--color-line, #232d3a); transition: border-color 150ms ease, transform 460ms var(--ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1)); } .ds-btn-ghost:hover { border-color: color-mix(in srgb, var(--color-accent, #4c8dff) 40%, transparent); } .ds-btn-ghost:active { transform: scale(0.95); } .ds-btn-ghost:focus-visible { outline: 3px solid var(--color-accent, #4c8dff); outline-offset: 2px; }"
+      "css": ".ds-btn-ghost { font-family: Inter, Roboto, system-ui, sans-serif; font-weight: 600; font-size: 1rem; padding: 12px 20px; border-radius: 1rem; cursor: pointer; color: var(--color-ink, #eef2f7); background: var(--color-raised, #18202b); border: 1px solid var(--color-line, #232d3a); transition: border-color 150ms ease, transform 460ms var(--ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1)); } .ds-btn-ghost:hover { border-color: color-mix(in srgb, var(--color-accent, #4c8dff) 40%, transparent); } .ds-btn-ghost:active { transform: scale(0.95); } .ds-btn-ghost:focus-visible { outline: 3px solid var(--color-accent, #4c8dff); outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .ds-btn-ghost { animation-duration: 1ms; animation-iteration-count: 1; transition-duration: 1ms; } }"
     },
     {
       "name": "Card",
@@ -375,16 +402,16 @@
       "kind": "chip",
       "refersTo": "chip",
       "description": "Filter / feel chip; active adds accent wash, soft ring, and a check (not colour alone).",
-      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" type=\"button\">Okay</button><button class=\"ds-chip ds-chip-active\" type=\"button\" aria-pressed=\"true\"><svg class=\"ds-chip-check\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M5 12l5 5L20 7\"/></svg>Great</button></div>",
-      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 8px; font-family: Inter, Roboto, system-ui, sans-serif; } .ds-chip { display: inline-flex; align-items: center; gap: 4px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--color-line, #232d3a); background: var(--color-surface, #10151d); color: var(--color-muted, #94a1b2); font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: background 150ms ease, border-color 150ms ease, transform 460ms var(--ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1)); } .ds-chip:hover { border-color: color-mix(in srgb, var(--color-accent, #4c8dff) 40%, transparent); } .ds-chip:active { transform: scale(0.95); } .ds-chip:focus-visible { outline: 3px solid var(--color-accent, #4c8dff); outline-offset: 2px; } .ds-chip-active { font-weight: 500; color: var(--color-ink, #eef2f7); background: color-mix(in srgb, var(--color-accent, #4c8dff) 15%, transparent); border-color: color-mix(in srgb, var(--color-accent, #4c8dff) 70%, transparent); box-shadow: 0 0 0 3px rgb(76 141 255 / 0.12); } .ds-chip-check { color: var(--color-accent, #4c8dff); flex-shrink: 0; margin-left: -4px; }"
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\">Okay</button><button class=\"ds-chip ds-chip-active\" type=\"button\" aria-pressed=\"true\"><svg class=\"ds-chip-check\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg>Great</button></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 8px; font-family: Inter, Roboto, system-ui, sans-serif; } .ds-chip { display: inline-flex; align-items: center; gap: 4px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--color-line, #232d3a); background: var(--color-surface, #10151d); color: var(--color-muted, #94a1b2); font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: background 150ms ease, border-color 150ms ease, transform 460ms var(--ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1)); } .ds-chip:hover { border-color: color-mix(in srgb, var(--color-accent, #4c8dff) 40%, transparent); } .ds-chip:active { transform: scale(0.95); } .ds-chip:focus-visible { outline: 3px solid var(--color-accent, #4c8dff); outline-offset: 2px; } .ds-chip-active { font-weight: 500; color: var(--color-ink, #eef2f7); background: color-mix(in srgb, var(--color-accent, #4c8dff) 15%, transparent); border-color: color-mix(in srgb, var(--color-accent, #4c8dff) 70%, transparent); box-shadow: 0 0 0 3px rgb(76 141 255 / 0.12); } .ds-chip-check { color: var(--color-accent, #4c8dff); flex-shrink: 0; margin-left: -4px; } .ds-chip:disabled { opacity: 0.5; } @media (prefers-reduced-motion: reduce) { .ds-chip, .ds-chip-active, .ds-chip-check, .ds-chips { animation-duration: 1ms; animation-iteration-count: 1; transition-duration: 1ms; } }"
     },
     {
       "name": "Number Field",
       "kind": "input",
       "refersTo": "input",
-      "description": "BumpField: − / value / + with 44px targets — gym-floor default.",
+      "description": "BumpField: − / value / + with 44px targets for numeric input; a tap steps once and holding repeats.",
       "html": "<div class=\"ds-bump\" role=\"group\" aria-label=\"Weight\"><button class=\"ds-bump-btn\" type=\"button\" aria-label=\"Decrease\">−</button><input class=\"ds-bump-input\" type=\"text\" inputmode=\"decimal\" value=\"100\" aria-label=\"Weight\" /><button class=\"ds-bump-btn\" type=\"button\" aria-label=\"Increase\">+</button></div>",
-      "css": ".ds-bump { display: inline-flex; align-items: center; gap: 8px; font-family: Inter, Roboto, system-ui, sans-serif; } .ds-bump-btn { width: 44px; height: 44px; border-radius: 1rem; border: 1px solid var(--color-line, #232d3a); background: var(--color-raised, #18202b); color: var(--color-ink, #eef2f7); font-size: 1.25rem; font-weight: 600; cursor: pointer; transition: transform 70ms ease-out, border-color 150ms ease; } .ds-bump-btn:hover { border-color: color-mix(in srgb, var(--color-accent, #4c8dff) 40%, transparent); } .ds-bump-btn:active { transform: scale(0.95); } .ds-bump-btn:focus-visible { outline: 3px solid var(--color-accent, #4c8dff); outline-offset: 2px; } .ds-bump-input { width: 5.5rem; height: 44px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 800; font-size: 1.25rem; letter-spacing: -0.03em; color: var(--color-ink, #eef2f7); background: var(--color-raised, #18202b); border: 1px solid var(--color-line, #232d3a); border-radius: 1rem; } .ds-bump-input:focus { outline: 3px solid var(--color-accent, #4c8dff); outline-offset: 2px; border-color: var(--color-accent, #4c8dff); }"
+      "css": ".ds-bump { display: inline-flex; align-items: center; gap: 8px; font-family: Inter, Roboto, system-ui, sans-serif; } .ds-bump-btn { width: 44px; height: 44px; border-radius: 1rem; border: 1px solid var(--color-line, #232d3a); background: var(--color-raised, #18202b); color: var(--color-ink, #eef2f7); font-size: 1.25rem; font-weight: 600; cursor: pointer; transition: transform 70ms ease-out, border-color 150ms ease; } .ds-bump-btn:hover { border-color: color-mix(in srgb, var(--color-accent, #4c8dff) 40%, transparent); } .ds-bump-btn:active { transform: scale(0.95); } .ds-bump-btn:focus-visible { outline: 3px solid var(--color-accent, #4c8dff); outline-offset: 2px; } .ds-bump-input { width: 5.5rem; height: 44px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 800; font-size: 1.25rem; letter-spacing: -0.03em; color: var(--color-ink, #eef2f7); background: var(--color-raised, #18202b); border: 1px solid var(--color-line, #232d3a); border-radius: 1rem; } .ds-bump-input:focus { outline: 3px solid var(--color-accent, #4c8dff); outline-offset: 2px; border-color: var(--color-accent, #4c8dff); } @media (prefers-reduced-motion: reduce) { .ds-bump, .ds-bump-btn, .ds-bump-input { animation-duration: 1ms; animation-iteration-count: 1; transition-duration: 1ms; } }"
     },
     {
       "name": "Switch",
@@ -392,15 +419,15 @@
       "refersTo": "chip",
       "description": "On/off switch — gradient track when on, spring thumb; never On/Off chip pairs.",
       "html": "<button class=\"ds-switch\" type=\"button\" role=\"switch\" aria-checked=\"true\" aria-label=\"Sounds\"><span class=\"ds-switch-thumb\"></span></button>",
-      "css": ".ds-switch { position: relative; width: 56px; height: 32px; padding: 0; border: 1px solid transparent; border-radius: 999px; background: linear-gradient(135deg, var(--grad-a, #5b9cff), var(--grad-c, #9b86ff)); cursor: pointer; transition: background 200ms ease, border-color 200ms ease; } .ds-switch:focus-visible { outline: 3px solid var(--color-accent, #4c8dff); outline-offset: 2px; } .ds-switch-thumb { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 999px; background: #ffffff; box-shadow: 0 2px 6px rgb(0 0 0 / 0.35); transform: translateX(24px); transition: transform 460ms var(--ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1)), width 460ms var(--ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1)); } .ds-switch:active .ds-switch-thumb { width: 28px; } .ds-switch[aria-checked=\"false\"] { background: var(--color-raised, #18202b); border-color: var(--color-line, #232d3a); } .ds-switch[aria-checked=\"false\"] .ds-switch-thumb { transform: translateX(0); }"
+      "css": ".ds-switch { position: relative; width: 56px; height: 32px; padding: 0; border: 1px solid transparent; border-radius: 999px; background: linear-gradient(135deg, var(--grad-a, #5b9cff), var(--grad-c, #9b86ff)); cursor: pointer; transition: background 200ms ease, border-color 200ms ease; } .ds-switch:focus-visible { outline: 3px solid var(--color-accent, #4c8dff); outline-offset: 2px; } .ds-switch-thumb { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 999px; background: #ffffff; box-shadow: 0 2px 6px rgb(0 0 0 / 0.35); transform: translateX(24px); transition: transform 460ms var(--ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1)), width 460ms var(--ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1)); } .ds-switch:active .ds-switch-thumb { width: 28px; } .ds-switch[aria-checked=\"false\"] { background: var(--color-raised, #18202b); border-color: var(--color-line, #232d3a); } .ds-switch[aria-checked=\"false\"] .ds-switch-thumb { transform: translateX(0); } @media (prefers-reduced-motion: reduce) { .ds-switch, .ds-switch-thumb { animation-duration: 1ms; animation-iteration-count: 1; transition-duration: 1ms; } }"
     },
     {
       "name": "Tab Bar",
       "kind": "nav",
       "refersTo": "chip",
-      "description": "Phone bottom nav (3–5 tabs): frosted bar, active icon pill with cobalt glow.",
-      "html": "<nav class=\"ds-tabbar\" aria-label=\"Main\"><button class=\"ds-tab ds-tab-active\" type=\"button\" aria-current=\"page\"><span class=\"ds-tab-icon\" aria-hidden=\"true\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\"><path d=\"M13 2L4 14h7l-1 8 10-14h-7l1-6z\"/></svg></span>Today</button><button class=\"ds-tab\" type=\"button\"><span class=\"ds-tab-icon\" aria-hidden=\"true\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M20.8 7.2a5 5 0 0 0-7.1 0L12 8.9l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 23l8.8-8.7a5 5 0 0 0 0-7.1z\"/></svg></span>Body</button><button class=\"ds-tab\" type=\"button\"><span class=\"ds-tab-icon\" aria-hidden=\"true\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 19V5M10 19V9M16 19v-6M22 19V7\"/></svg></span>Progress</button></nav>",
-      "css": ".ds-tabbar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)); background: color-mix(in srgb, var(--color-bg, #080b10) 92%, transparent); border-top: 1px solid color-mix(in srgb, var(--color-line, #232d3a) 70%, transparent); backdrop-filter: blur(24px); font-family: Inter, Roboto, system-ui, sans-serif; } .ds-tab { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 44px; padding: 6px 0; border: none; background: transparent; color: var(--color-faint, #808c9d); font-size: 0.6875rem; font-weight: 500; cursor: pointer; } .ds-tab:focus-visible { outline: 3px solid var(--color-accent, #4c8dff); outline-offset: 2px; } .ds-tab-icon { display: grid; place-items: center; width: 48px; height: 32px; border-radius: 999px; } .ds-tab-active { color: var(--color-ink, #eef2f7); } .ds-tab-active .ds-tab-icon { color: var(--color-accent, #4c8dff); background: color-mix(in srgb, var(--color-accent, #4c8dff) 18%, transparent); box-shadow: 0 0 18px -4px rgb(76 141 255 / 0.6); }"
+      "description": "Phone bottom nav with five tabs (Today, Body, Progress, Friends, Awards); active icon pill with cobalt glow. Friends hides when disabled, and Awards and Friends unlock as a new lifter trains.",
+      "html": "<nav class=\"ds-tabbar\" aria-label=\"Main\"><ul class=\"ds-tabs\"><li><button class=\"ds-tab ds-tab-active\" type=\"button\" aria-current=\"page\"><span class=\"ds-tab-icon\" aria-hidden=\"true\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12h4l3-8 4 16 3-8h4\"/></svg></span>Today</button></li><li><button class=\"ds-tab\" type=\"button\"><span class=\"ds-tab-icon\" aria-hidden=\"true\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 21s-7-4.5-9-9.5C1.6 7.6 4.3 4 7.9 4c1.8 0 3.2 1 4.1 2.3C12.9 5 14.3 4 16.1 4 19.7 4 22.4 7.6 21 11.5 19 16.5 12 21 12 21z\"/></svg></span>Body</button></li><li><button class=\"ds-tab\" type=\"button\"><span class=\"ds-tab-icon\" aria-hidden=\"true\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20V11M10 20V5M16 20v-7M21 20H3\"/></svg></span>Progress</button></li><li><button class=\"ds-tab\" type=\"button\"><span class=\"ds-tab-icon\" aria-hidden=\"true\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.5a6.5 6.5 0 0 1 3.5 5.5\"/></svg></span>Friends</button></li><li><button class=\"ds-tab\" type=\"button\"><span class=\"ds-tab-icon\" aria-hidden=\"true\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M9 17h6v4H9z\"/></svg></span>Awards</button></li></ul></nav>",
+      "css": ".ds-tabbar { padding: 0 0 max(12px, env(safe-area-inset-bottom, 0px)); background: color-mix(in srgb, var(--color-bg, #080b10) 92%, transparent); border-top: 1px solid color-mix(in srgb, var(--color-line, #232d3a) 70%, transparent); backdrop-filter: blur(24px); font-family: Inter, Roboto, system-ui, sans-serif; } .ds-tab { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 44px; padding: 6px 0; border: none; background: transparent; color: var(--color-faint, #808c9d); font-size: 0.6875rem; font-weight: 500; cursor: pointer; } .ds-tab:focus-visible { outline: 3px solid var(--color-accent, #4c8dff); outline-offset: 2px; } .ds-tab-icon { display: grid; place-items: center; width: 48px; height: 32px; border-radius: 999px; } .ds-tab-active { color: var(--color-ink, #eef2f7); } .ds-tab-active .ds-tab-icon { color: var(--color-accent, #4c8dff); background: color-mix(in srgb, var(--color-accent, #4c8dff) 18%, transparent); box-shadow: 0 0 18px -4px rgb(76 141 255 / 0.6); } .ds-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 32rem; margin: 0 auto; padding: 6px 4px 0; list-style: none; } .ds-tab { width: 100%; } .ds-tab-icon { transition: color 200ms, background-color 200ms; } @media (prefers-reduced-motion: reduce) { .ds-tab, .ds-tab-active, .ds-tab-icon, .ds-tabbar, .ds-tabs { animation-duration: 1ms; animation-iteration-count: 1; transition-duration: 1ms; } }"
     },
     {
       "name": "Section Label",
@@ -415,8 +442,8 @@
       "kind": "custom",
       "refersTo": "card",
       "description": "Quiet empty: tinted icon tile (or mascot), title, one help line, optional action.",
-      "html": "<div class=\"ds-empty\"><div class=\"ds-empty-mark\" aria-hidden=\"true\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M6 4h12v16l-6-3-6 3V4z\"/></svg></div><p class=\"ds-empty-title\">No routines yet</p><p class=\"ds-empty-body\">Save a plan from Programs to start here.</p></div>",
-      "css": ".ds-empty { display: flex; flex-direction: column; align-items: center; padding: 32px 24px; text-align: center; font-family: Inter, Roboto, system-ui, sans-serif; color: var(--color-ink, #eef2f7); } .ds-empty-mark { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 1rem; color: var(--color-accent, #4c8dff); background: color-mix(in srgb, var(--color-accent, #4c8dff) 16%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-accent, #4c8dff) 30%, transparent), 0 10px 30px -12px var(--color-accent, #4c8dff); animation: ds-spring-in 620ms cubic-bezier(0.34, 1.56, 0.64, 1) both; } .ds-empty-title { margin: 12px 0 0; font-weight: 600; } .ds-empty-body { margin: 4px 0 0; max-width: 30ch; font-size: 0.875rem; color: var(--color-muted, #94a1b2); } @keyframes ds-spring-in { from { transform: scale(0.7) translateY(8px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }"
+      "html": "<div class=\"ds-empty\"><div class=\"ds-empty-mark\" aria-hidden=\"true\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01\"/></svg></div><p class=\"ds-empty-title\">No routines yet</p><p class=\"ds-empty-body\">Save a plan from Programs to start here.</p></div>",
+      "css": ".ds-empty { display: flex; flex-direction: column; align-items: center; padding: 32px 24px; text-align: center; font-family: Inter, Roboto, system-ui, sans-serif; color: var(--color-ink, #eef2f7); } .ds-empty-mark { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 1rem; color: var(--color-accent, #4c8dff); background: color-mix(in srgb, var(--color-accent, #4c8dff) 16%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-accent, #4c8dff) 30%, transparent), 0 10px 30px -12px var(--color-accent, #4c8dff); animation: ds-spring-in 620ms cubic-bezier(0.34, 1.56, 0.64, 1) both; } .ds-empty-title { margin: 12px 0 0; font-weight: 600; } .ds-empty-body { margin: 4px 0 0; max-width: 30ch; font-size: 0.875rem; color: var(--color-muted, #94a1b2); } @keyframes ds-spring-in { from { transform: scale(0.7) translateY(8px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } } @media (prefers-reduced-motion: reduce) { .ds-empty, .ds-empty-body, .ds-empty-mark, .ds-empty-title { animation-duration: 1ms; animation-iteration-count: 1; transition-duration: 1ms; } }"
     }
   ],
   "narrative": {

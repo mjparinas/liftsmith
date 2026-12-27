@@ -763,7 +763,7 @@ export function Today() {
                             key={it.exerciseId}
                             {...(live ? {} : reorder.row(i))}
                             data-superset={it.group ?? undefined}
-                            className={`animate-rise relative flex select-none items-center gap-3 px-4 py-3.5 transition-shadow ${i > 0 ? (joinsPrev ? "border-t border-dashed border-accent/40" : "border-t border-line/70") : ""} ${ss ? "bg-accent/10" : ""} ${look.className}`}
+                            className={`animate-rise relative flex select-none items-center gap-3 px-4 py-3.5 transition-shadow ${picked ? "flex-wrap" : ""} ${i > 0 ? (joinsPrev ? "border-t border-dashed border-accent/40" : "border-t border-line/70") : ""} ${ss ? "bg-accent/10" : ""} ${look.className}`}
                             style={{ animationDelay: `${i * 40}ms`, ...look.css }}
                           >
                             <span
@@ -813,16 +813,7 @@ export function Today() {
                                 ) : null;
                               })()}
                             </div>
-                            {picked ? (
-                              <MoveButtons
-                                name={ex.name}
-                                canUp={i > 0}
-                                canDown={i < items.length - 1}
-                                onUp={() => reorder.step(i, -1)}
-                                onDown={() => reorder.step(i, 1)}
-                                onDone={() => reorder.setPicked(null)}
-                              />
-                            ) : it.injuryPct ? (
+                            {it.injuryPct ? (
                               <span className="shrink-0 rounded-full bg-warn/15 px-2.5 py-0.5 text-xs font-medium text-warn">
                                 {t(it.mode ? `preg.td.${it.mode}` : "td.injury", { n: it.injuryPct })}
                               </span>
@@ -833,6 +824,16 @@ export function Today() {
                               >
                                 {MUSCLE_LABEL[it.focus]}
                               </span>
+                            )}
+                            {picked && (
+                              <MoveButtons
+                                name={ex.name}
+                                canUp={i > 0}
+                                canDown={i < items.length - 1}
+                                onUp={() => reorder.step(i, -1)}
+                                onDown={() => reorder.step(i, 1)}
+                                onDone={() => reorder.setPicked(null)}
+                              />
                             )}
                             {/* Sits on the line between this exercise and the one above, which is the pair it joins. */}
                             {i > 0 && !live && (
