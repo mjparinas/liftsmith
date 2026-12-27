@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { rich } from "@/components/site/ArticleView";
 import { ExerciseDemo } from "@/components/site/ExerciseDemo";
 import { Crumbs, CtaBanner, CtaInline, JsonLd, LinkGrid, SitePage } from "@/components/site/SiteChrome";
+import { StretchLinks } from "@/components/site/StretchLinks";
 import { VsLinks } from "@/components/site/VsView";
 import { EXERCISE_GUIDES } from "@/content/exerciseGuides";
 import { BRAND } from "@/lib/brand";
@@ -340,6 +341,7 @@ export default async function ExercisePage({ params }: Props) {
           <LinkGrid items={reading.map((a) => ({ href: articlePath(a), title: a.title, meta: a.tag, body: a.description }))} />
         </section>
       )}
+      <StretchLinks exercise={e} />
       {faq.length > 0 && (
         <section className="mt-10 max-w-3xl">
           <h2 className="text-2xl font-bold tracking-tight">Questions</h2>

@@ -55,6 +55,9 @@ export const BLOG_HEALTH_TRENDS: Article[] = [
       {
         tip: "Stand tall and take short, quick steps. Leaning forward under the pack is the fastest way to a sore back.",
       },
+      {
+        p: "If you are training for a weighted hike as part of a hiring test, read about [preparing for a firefighter physical test](/blog/firefighter-physical-ability-test-training/). For service tests, see [military fitness test training](/blog/military-fitness-test-training/).",
+      },
     ],
     faq: [["Is rucking bad for your back?", "Not with a sensible weight, a good pack and good posture. Start light and build up slowly."]],
   },
@@ -477,6 +480,9 @@ export const BLOG_HEALTH_TRENDS: Article[] = [
       },
       {
         tip: "Start by adding one cardio session to your lifting week, or one lifting session to your running week. Add the next only once the first feels easy.",
+      },
+      {
+        p: "Preparing for a job that tests both strength and endurance? See the plans for [police fitness tests](/blog/police-physical-fitness-test-training/), [firefighter ability tests](/blog/firefighter-physical-ability-test-training/) and [military fitness tests](/blog/military-fitness-test-training/).",
       },
     ],
   },

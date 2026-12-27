@@ -7,6 +7,7 @@ import { HeroLift } from "@/components/site/HeroLift";
 import { perSide, perSideLb } from "@/components/site/heroPlates";
 import { DEMO_LIFTS, HERO_PROGRAM, TRY_LOAD } from "@/components/site/heroProgram";
 import { CountUpPrice, Reveal } from "@/components/site/HomeMotion";
+import { LocalArticleLinks, type LocalArticleList } from "@/components/site/LocalArticleLinks";
 import { Screenshot } from "@/components/site/Screenshot";
 import { LangRoot, SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { StoreBadges } from "@/components/site/StoreBadges";
@@ -134,7 +135,7 @@ function HeroActions({
   );
 }
 
-export function HomeView({ lang }: { lang: SiteLang }) {
+export function HomeView({ lang, articles }: { lang: SiteLang; articles?: LocalArticleList }) {
   const t = siteText(lang);
   const h = t.home;
   const p = h.pricing;
@@ -394,6 +395,7 @@ export function HomeView({ lang }: { lang: SiteLang }) {
                 </ul>
               </nav>
             </div>
+            {articles && <LocalArticleLinks list={articles} />}
           </div>
         </section>
 

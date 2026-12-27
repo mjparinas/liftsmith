@@ -8,6 +8,7 @@ import { notFound } from "next/navigation";
 import { rich } from "@/components/site/ArticleView";
 import { ExerciseDemo } from "@/components/site/ExerciseDemo";
 import { Crumbs, CtaBanner, CtaInline, JsonLd, LinkGrid, SitePage } from "@/components/site/SiteChrome";
+import { StretchLinks } from "@/components/site/StretchLinks";
 import { VsLinks } from "@/components/site/VsView";
 import { LOCAL_GUIDES, localExercisePath } from "@/content/exerciseGuides/i18n";
 import { BRAND } from "@/lib/brand";
@@ -15,8 +16,9 @@ import { EXERCISES } from "@/lib/exercises";
 import { ogImage } from "@/lib/ogImages";
 import { pageMeta } from "@/lib/pageMeta";
 import { alternativesTo, exerciseBySlug, exercisesFor } from "@/lib/seo";
+import { hasArticleTranslation } from "@/lib/seoAdditions/translations";
 import { SITE_URL } from "@/lib/site";
-import { fill } from "@/lib/siteLang";
+import { fill, localPath } from "@/lib/siteLang";
 import { EXAMPLE, hasStartTable, startTable, type StartCell } from "@/lib/startTable";
 import type { Exercise } from "@/lib/types";
 import { EXERCISE_TEXT, type GuideLang } from "@/locales/site/exercise";
@@ -27,6 +29,10 @@ export function inName(lang: GuideLang, name: string): string {
   if (lang === "de" || lang === "ja") return name;
   return name.charAt(0).toLocaleLowerCase(lang) + name.slice(1);
 }
+
+/** Links to articles that have a translation go to the reader's language. */
+const translatedArticleLinks = (text: string, lang: GuideLang) =>
+  text.replace(/\]\(([^)]+)\)/g, (m, href: string) => (hasArticleTranslation(href) ? `](${localPath(lang, href)})` : m));
 
 export const localParams = (lang: GuideLang) => () => EXERCISES.filter((e) => LOCAL_GUIDES[lang][e.id]).map((e) => ({ slug: e.id }));
 
@@ -114,7 +120,7 @@ export function LocalExerciseView({ lang, slug }: { lang: GuideLang; slug: strin
           <dd className="inline">{needs(e)}</dd>
         </div>
       </dl>
-      <p className="mt-3 max-w-2xl leading-relaxed text-muted">{rich(guide.intro)}</p>
+      <p className="mt-3 max-w-2xl leading-relaxed text-muted">{rich(translatedArticleLinks(guide.intro, lang))}</p>
       <p className="mt-2 text-xs text-muted">{t.englishLinks}</p>
       <div className="mt-8 grid gap-8 lg:grid-cols-[1.1fr_1fr]">
         <div>
@@ -174,7 +180,7 @@ export function LocalExerciseView({ lang, slug }: { lang: GuideLang; slug: strin
             {guide.mistakes.map(([m, fix]) => (
               <div key={m}>
                 <dt className="font-semibold">{m}</dt>
-                <dd className="mt-1 leading-relaxed text-muted">{rich(fix)}</dd>
+                <dd className="mt-1 leading-relaxed text-muted">{rich(translatedArticleLinks(fix, lang))}</dd>
               </div>
             ))}
           </dl>
@@ -184,7 +190,7 @@ export function LocalExerciseView({ lang, slug }: { lang: GuideLang; slug: strin
           <ul className="mt-4 space-y-2">
             {guide.sets.map((s) => (
               <li key={s} className="leading-relaxed text-muted">
-                {rich(s)}
+                {rich(translatedArticleLinks(s, lang))}
               </li>
             ))}
           </ul>
@@ -250,13 +256,14 @@ export function LocalExerciseView({ lang, slug }: { lang: GuideLang; slug: strin
           <LinkGrid items={more.map((a) => card(a))} />
         </section>
       )}
+      <StretchLinks lang={lang} exercise={e} />
       <section className="mt-10 max-w-3xl">
         <h2 className="text-2xl font-bold tracking-tight">{t.questions}</h2>
         <dl className="mt-4 space-y-5">
           {guide.faq.map(([q, a]) => (
             <div key={q}>
               <dt className="font-semibold">{q}</dt>
-              <dd className="mt-1 leading-relaxed text-muted">{rich(a)}</dd>
+              <dd className="mt-1 leading-relaxed text-muted">{rich(translatedArticleLinks(a, lang))}</dd>
             </div>
           ))}
         </dl>

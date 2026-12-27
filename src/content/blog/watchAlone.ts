@@ -39,6 +39,7 @@ export const BLOG_WATCH_ALONE: Article[] = [
       {
         p: "It's free, like the rest of the watch apps. Read [what a smartwatch is good for in the gym](/blog/lifting-with-a-smartwatch/) for everything else the watch does.",
       },
+      { p: "For setup and availability, see the [Wear OS workout app](/apps/wear-os-workout-app/)." },
     ],
     faq: [
       [

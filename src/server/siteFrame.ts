@@ -14,6 +14,7 @@ import { APP_PATH, STORE_LINKS } from "@/lib/site";
 import { fill, localPath } from "@/lib/siteLang";
 import { siteText } from "@/locales/site";
 import { CHALLENGE_TEXT } from "@/locales/site/challenge";
+import { STRETCH_FOOTER } from "@/locales/site/stretches/footer";
 import * as pub from "@/locales/text/pub";
 
 /** Which page the frame is on, for the store links' referrer (the only links that carry a source). */
@@ -110,6 +111,7 @@ ${col(t.cols.learn, [
   [localPath(lang, "/muscles/"), l.muscles],
   [localPath(lang, "/programs/"), l.programs],
   [localPath(lang, "/challenges/"), CHALLENGE_TEXT[lang].challenges],
+  [localPath(lang, "/stretches/"), STRETCH_FOOTER[lang]],
   ["/equipment/", l.equipment],
   ["/guides/", l.guides],
   ["/blog/", l.blog],

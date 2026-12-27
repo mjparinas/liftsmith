@@ -15,7 +15,9 @@ const find = async (params: Props["params"]) => LANDING_BY_PATH.get(`/apps/${(aw
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const l = await find(params);
-  return l ? pageMeta({ title: l.title, description: l.description, path: `/apps/${l.slug}/` }) : {};
+  return l
+    ? pageMeta({ title: l.title, description: l.description, path: `/apps/${l.slug}/`, ...(l.noindex ? { noindex: true } : {}) })
+    : {};
 }
 
 export default async function Page({ params }: Props) {

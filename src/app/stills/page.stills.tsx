@@ -5,7 +5,15 @@ import { StillsHarness } from "@/components/site/StillsHarness";
 import { ARTICLES } from "@/content/articles";
 import { articleFigureIds } from "@/lib/articleImages";
 import { ogCards } from "@/lib/ogImages";
+import { STRETCHES } from "@/lib/stretches";
+import { STRETCH_STILLS } from "@/lib/stretchLibrary";
 
 export default function Stills() {
-  return <StillsHarness cards={ogCards()} figures={articleFigureIds(ARTICLES)} />;
+  return (
+    <StillsHarness
+      cards={ogCards()}
+      figures={articleFigureIds(ARTICLES)}
+      stretches={STRETCHES.filter((s) => !STRETCH_STILLS[s.id]).map((s) => `stretch:${s.id}`)}
+    />
+  );
 }

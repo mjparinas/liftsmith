@@ -49,8 +49,13 @@ const articleFigs = (await page.evaluate(() => window.__articleFigures)).filter(
 );
 
 /** Each exercise's figure, drawn once: male and female in turn so both figures appear across the site. */
+// Stretches without a matching exercise get their own still for browsers without a GPU.
+const stretchStills = (await page.evaluate(() => window.__stretchFigures ?? [])).filter(
+  (id) => !missing || !fs.existsSync(path.join(STILLS, `${id.replace("stretch:", "stretch-")}.webp`)),
+);
+
 const figures = new Map();
-const ids = [...new Set(cards.map((c) => c.exercise))];
+const ids = [...new Set([...cards.map((c) => c.exercise), ...stretchStills])];
 const exerciseIds = cards
   .filter((c) => c.file.startsWith("exercises/"))
   .map((c) => c.exercise)
@@ -153,6 +158,12 @@ for (const id of new Set(exerciseIds))
     .resize(320, 320, { fit: "inside" })
     .webp({ quality: 60, alphaQuality: 60 })
     .toFile(path.join(STILLS, `${id}.webp`));
+
+for (const id of stretchStills)
+  await sharp(figures.get(id))
+    .resize(480, 480, { fit: "inside" })
+    .webp({ quality: 65, alphaQuality: 65 })
+    .toFile(path.join(STILLS, `${id.replace("stretch:", "stretch-")}.webp`));
 
 fs.mkdirSync(FIGS, { recursive: true });
 for (const id of articleFigs)

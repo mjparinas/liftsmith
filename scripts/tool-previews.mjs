@@ -135,6 +135,29 @@ const TOOLS = [
     align: "top",
     maxCropHeight: 315,
   },
+  ...["lifting-goal-calculator", "weight-converter", "protein-calculator"].map((slug) => ({
+    slug,
+    viewportWidth: 460,
+    target: (page) => page.locator('[data-testid="tool-result"]'),
+    align: "top",
+    maxCropHeight: 315,
+  })),
+  ...[
+    ["30-second-chair-stand-test", "65", "15"],
+    ["one-leg-balance-test", "65", "32"],
+    ["dead-hang-test", "40", "60"],
+  ].map(([slug, age, value]) => ({
+    slug,
+    viewportWidth: 460,
+    target: (page) => page.locator('[data-testid="fitness-result-card"]'),
+    align: "top",
+    maxCropHeight: 420,
+    prepare: async (page) => {
+      await page.locator("#fitness-age").fill(age);
+      await page.getByRole("button", { name: "Women", exact: true }).click();
+      await page.locator("#fitness-result").fill(value);
+    },
+  })),
 ];
 
 /** Deep Midnight Forge canvas with a subtle top-right cobalt glow matching globals.css. */

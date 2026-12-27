@@ -28,6 +28,7 @@ import {
 } from "./seo";
 import { EQUIPMENT, MUSCLES } from "./types";
 import { WEB_TWIN } from "./webTwins";
+import { decodeGen, encodeGen } from "./webWorkout";
 
 const paths = new Set(siteRoutes().map((r) => r.path));
 const text = (b: Block): string[] =>
@@ -124,7 +125,28 @@ describe("articles", () => {
   it("links only to pages that exist, and names only exercises in the library", () => {
     for (const a of ARTICLES)
       for (const b of a.body) {
-        for (const t of text(b)) for (const href of linksIn(t)) expect(paths.has(href), `${a.slug} → ${href}`).toBe(true);
+        for (const t of text(b))
+          for (const href of linksIn(t)) {
+            if (href.startsWith("https://")) {
+              // Official sources cited by an article.
+              const url = new URL(href);
+              expect(url.hostname.includes(".") && !url.username && !url.password, `${a.slug} → ${href}`).toBe(true);
+              continue;
+            }
+            const generated = href.match(/^\/tools\/workout-generator\/\?w=([^&#]+)$/);
+            if (generated) {
+              expect(paths.has("/tools/workout-generator/"), `${a.slug} → ${href}`).toBe(true);
+              const options = decodeGen(generated[1]);
+              expect(options && encodeGen(options), `${a.slug} → ${href}`).toBe(generated[1]);
+              continue;
+            }
+            // The comeback calculator lives inside its article (ArticleView.tsx).
+            if (href === "/blog/getting-back-into-lifting/#return-calculator") {
+              expect(paths.has("/blog/getting-back-into-lifting/"), `${a.slug} → ${href}`).toBe(true);
+              continue;
+            }
+            expect(paths.has(href), `${a.slug} → ${href}`).toBe(true);
+          }
         if ("exercises" in b) for (const id of b.exercises) expect(EXERCISE_BY_ID.has(id), `${a.slug} → ${id}`).toBe(true);
       }
   });

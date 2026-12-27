@@ -7,6 +7,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Crumbs, CtaBanner, CtaInline, JsonLd, LinkGrid, SitePage } from "@/components/site/SiteChrome";
+import { StretchLinks } from "@/components/site/StretchLinks";
 import { EXERCISE_GUIDES } from "@/content/exerciseGuides";
 import { LOCAL_GUIDES } from "@/content/exerciseGuides/i18n";
 import { bestBySetup, bestFor, type BestPick } from "@/lib/bestFor";
@@ -224,6 +225,7 @@ export function MuscleView({ lang, slug }: { lang: SiteLang; slug: string }) {
           .
         </p>
       </section>
+      <StretchLinks lang={lang} muscle={m} />
       {t.englishLinks && <p className="mt-6 text-xs text-muted">{t.englishLinks}</p>}
       <CtaBanner cta="muscle-end" lang={lang} title={fill(t.end.title, vars)} body={fill(t.end.body, vars)} />
     </SitePage>

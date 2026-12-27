@@ -444,7 +444,7 @@ function listItem(p: Place, lang: MsgLang, pin?: number, away = ""): string {
 // --- A city ---
 
 /** `trainers`: people listed at the city's gyms (trainerDirectory.ts); with any, the page links to the directory. */
-export function cityHtml(citySlug: string, places: Place[], lang: MsgLang, trainers = 0): string {
+export function cityHtml(citySlug: string, places: Place[], lang: MsgLang, trainers = 0, filtersHtml = ""): string {
   const first = places[0]!;
   const city = cityName(first);
   const gyms = places.filter((p) => p.kind === "gym");
@@ -475,7 +475,7 @@ export function cityHtml(citySlug: string, places: Place[], lang: MsgLang, train
   ];
   const body = `<main id="main" class="wrap page narrow">${crumbs(lang, trail)}
 <header class="head"><p class="kicker">${esc(say(lang, "gp.cityKicker"))}</p><h1>${esc(say(lang, "gp.cityTitle", { city }))}</h1><p class="muted">${esc(desc)}</p></header>
-${figure}${section("gyms-h", say(lang, "gp.cityGyms"), gyms)}${section("studios-h", say(lang, "gp.studios"), studios)}${
+${filtersHtml}${figure}${section("gyms-h", say(lang, "gp.cityGyms"), gyms)}${section("studios-h", say(lang, "gp.studios"), studios)}${
     trainers ? `<p><a class="quiet" href="/trainers/${esc(citySlug)}/">${esc(say(lang, "gp.dirLink", { city }))} ›</a></p>` : ""
   }${missing(lang)}${credit}</main>`;
   return framePage(lang, title, metaTags(title, desc, path, [ld, crumbsLd(trail, path)], gyms.length > 0), body, GYM_STYLE, "gym");
@@ -553,6 +553,7 @@ export function gymSitemapXml(entries: { path: string; lastModified: number }[])
 }
 
 export const GYM_STYLE = `
+.gym-filters{margin:0 0 16px}.gym-filters h2{display:flex;align-items:center;gap:8px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
 .gym-logo{width:64px;height:64px;border-radius:14px;object-fit:contain;background:#fff;margin-bottom:8px}
 .page>section.card+section.card{margin-top:16px}
 .map{margin:12px 0 0}.map.area{margin:0 0 16px}.map img{display:block;width:100%;height:auto;border-radius:12px}.map figcaption{font-size:.75rem;color:var(--muted);margin-top:4px}
