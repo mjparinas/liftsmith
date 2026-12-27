@@ -72,7 +72,7 @@ export interface PlanSlice {
   pickGymByLocation(fix?: Fix | null): Promise<string | null>;
   setProfile(p: Partial<Profile>): void;
   saveGym(g: Gym): void;
-  addGym(preset: GymPreset): string;
+  addGym(preset: GymPreset, id?: string): string;
   /** Adds a gym someone shared (gymShare.ts), or a real gym from the finder (`placeId`), and returns its id. */
   importGym(kit: GymKit, placeId?: string): string;
   removeGym(id: string): void;
@@ -171,9 +171,9 @@ export function planSlice(c: Ctx): PlanSlice {
       get().replan();
     },
 
-    addGym(preset) {
+    addGym(preset, id) {
       // Named in the lifter's language; they can rename it on Gyms.
-      const g = { ...makeGym(preset, get().profile.unit), name: t(`gym.kind.${preset}`) };
+      const g = { ...makeGym(preset, get().profile.unit, id), name: t(`gym.kind.${preset}`) };
       const gyms = [...get().gyms, g];
       set({ gyms });
       void saveRecord("gyms", gyms);

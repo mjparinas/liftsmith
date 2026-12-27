@@ -22,7 +22,7 @@ import { doneHeadline, doneMoments, doneMood } from "@/lib/moments";
 import { thisMonth } from "@/lib/monthly";
 import { nextUp } from "@/lib/nextUp";
 import { deloadWorkout } from "@/lib/phaseMoments";
-import { maybeAskRating, trialLapsedRecently } from "@/lib/rateApp";
+import { deferRating, maybeAskRating, trialLapsedRecently, type AskInput } from "@/lib/rateApp";
 import { doneItems } from "@/lib/routines";
 import {
   CHALLENGE_POINTS,
@@ -65,14 +65,14 @@ import { monthGoal } from "./MonthChallenge";
 import { NextUpCard } from "./NextUp";
 import { PrReplayButton } from "./PrReplay";
 import { ShareWorkout } from "./Remix";
-import { go } from "./router";
+import { go, parse } from "./router";
 import { SaveDoneAsRoutine } from "./Routines";
 import { SeasonMedal } from "./Season";
 import { SendToFriend } from "./SendToFriend";
 import { ShareSheet } from "./ShareSheet";
 import { CoolDownCard } from "./Stretch";
 import { HUE } from "./theme";
-import { TrialDone } from "./TrialMoments";
+import { FreeAdaptiveDone, TrialDone } from "./TrialMoments";
 import { Button } from "./ui";
 
 /** The post-workout crate: shakes until tapped (never during a set), then shows its prize. */
@@ -378,35 +378,63 @@ export function Done() {
     if (voice.enabled) say(doneCue(s.sets, s.volume, profile.unit));
     // A store rating prompt at a happy moment, once the celebration has played (src/lib/rateApp.ts).
     const first = stats.sessions[stats.sessions.length - 1];
+    let asked = false;
+    const ratingMoment = (): AskInput | null => {
+      if (!first) return null;
+      const at = Date.now();
+      const pro = useApp.getState().profile.pro;
+      return {
+        workouts: stats.sessions.length,
+        firstAt: first.start,
+        prs: prs.length,
+        levelUp,
+        badges: badges.length,
+        goalMet,
+        earnedBack: !!after.streak.earnedNow,
+        seasonTierUp: !!season && season.gain.to > season.gain.from,
+        seasonChallenge: !!season && season.finished.length > 0,
+        workoutMilestone: head.kind === "count",
+        trialLapsed: trialLapsedRecently(
+          at,
+          storePro(at),
+          pro?.trialStartedAt && pro.trialDays ? { startedAt: pro.trialStartedAt, days: pro.trialDays, subscribed: pro.subscribed } : null,
+        ),
+        setupDeclinedAt: pro?.declinedAt,
+        now: at,
+      };
+    };
+    const later = (delay: number) => {
+      const sessionId = s.sessionId;
+      deferRating(
+        () => {
+          const state = useApp.getState();
+          if (state.active || !state.profile.onboarded || state.stats.sessions[0]?.sessionId !== sessionId) return null;
+          return ratingMoment();
+        },
+        () => {
+          const route = parse(location.hash).route;
+          return route === "today" || route === "done";
+        },
+        delay,
+      );
+    };
+    const shownAt = Date.now();
     const ask = first
       ? setTimeout(() => {
-          const at = Date.now();
-          const pro = useApp.getState().profile.pro;
-          void maybeAskRating({
-            workouts: stats.sessions.length,
-            firstAt: first.start,
-            prs: prs.length,
-            levelUp,
-            badges: badges.length,
-            goalMet,
-            earnedBack: !!after.streak.earnedNow,
-            seasonTierUp: !!season && season.gain.to > season.gain.from,
-            seasonChallenge: !!season && season.finished.length > 0,
-            workoutMilestone: head.kind === "count",
-            trialLapsed: trialLapsedRecently(
-              at,
-              storePro(at),
-              pro?.trialStartedAt && pro.trialDays
-                ? { startedAt: pro.trialStartedAt, days: pro.trialDays, subscribed: pro.subscribed }
-                : null,
-            ),
-            now: at,
-          });
+          asked = true;
+          const m = ratingMoment();
+          if (!m) return;
+          // A share sheet or another dialog is open, or the app is in the background: wait, so the ask isn't used up.
+          if (document.visibilityState === "hidden" || document.querySelector('[role="dialog"], [role="alertdialog"], dialog[open]'))
+            later(1000);
+          else void maybeAskRating(m);
         }, 3500)
       : undefined;
     return () => {
       clearTimeout(ask);
       clearTimeout(secretToast);
+      // Leaving Done quickly used to lose this workout's chance to ask. Carry it to Today instead.
+      if (!asked && first) later(Math.max(1000, 3500 - (Date.now() - shownAt)));
     };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -514,6 +542,7 @@ export function Done() {
       <DoneMoments />
       <NewForYou ids={chrome ? opened : opened.filter((id) => id === "friends")} coach={opened.includes("awards")} />
       <TrialDone sessionId={s.sessionId} />
+      <FreeAdaptiveDone sessionId={s.sessionId} />
       <NextUpCard sessionId={s.sessionId} />
       <CoolDownCard />
 

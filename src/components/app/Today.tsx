@@ -786,45 +786,50 @@ export function Today() {
                                 <ExerciseStill id={it.exerciseId} n={i + 1} hue={hue} />
                               </button>
                             )}
-                            <div className={`min-w-0 flex-1 ${items.length > 1 && !live ? "max-[389px]:pr-9" : ""}`}>
-                              {ss && (
-                                <div className="flex items-center gap-1 truncate text-xs font-semibold uppercase tracking-[0.08em] text-accent">
-                                  <Icon name="link" size={12} />
-                                  {ss}
+                            {/* A long muscle name (Portuguese, German) moves under the exercise rather than squeezing it. */}
+                            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-2">
+                              <div className={`min-w-0 flex-[1_1_9rem] ${items.length > 1 && !live ? "max-[389px]:pr-9" : ""}`}>
+                                {ss && (
+                                  <div className="flex items-center gap-1 truncate text-xs font-semibold uppercase tracking-[0.08em] text-accent">
+                                    <Icon name="link" size={12} />
+                                    {ss}
+                                  </div>
+                                )}
+                                <div className="font-semibold break-words" data-testid="plan-exercise-name">
+                                  {ex.name}
                                 </div>
-                              )}
-                              <div className="truncate font-semibold">{ex.name}</div>
-                              <div className="text-sm text-muted num">
-                                {it.label ? `${it.label} · ` : ""}
-                                {it.scheme ?? `${it.sets} × ${repsText(ex, it.target.reps)}`} ·{" "}
-                                {(it.setTargets ?? []).some((st) => st.weight > it.target.weight) ? t("td.upTo") : ""}
-                                {loadText(ex, Math.max(it.target.weight, ...(it.setTargets ?? []).map((st) => st.weight)), profile.unit)}
-                                {" · "}
-                                {it.warmup ? t("td.warmups", { count: it.warmup.length }) : ""}
-                                {t("td.mins", { n: Math.max(1, Math.round(itemSeconds(it) / 60)) })}
+                                <div className="text-sm text-muted num">
+                                  {it.label ? `${it.label} · ` : ""}
+                                  {it.scheme ?? `${it.sets} × ${repsText(ex, it.target.reps)}`} ·{" "}
+                                  {(it.setTargets ?? []).some((st) => st.weight > it.target.weight) ? t("td.upTo") : ""}
+                                  {loadText(ex, Math.max(it.target.weight, ...(it.setTargets ?? []).map((st) => st.weight)), profile.unit)}
+                                  {" · "}
+                                  {it.warmup ? t("td.warmups", { count: it.warmup.length }) : ""}
+                                  {t("td.mins", { n: Math.max(1, Math.round(itemSeconds(it) / 60)) })}
+                                </div>
+                                {(() => {
+                                  const w = whys?.[i];
+                                  const line = w ? (shared ? itemWhyWithoutLoad(w) : w.short) : "";
+                                  return line ? (
+                                    <p className="mt-0.5 text-xs leading-snug text-faint" data-testid="item-why">
+                                      {line}
+                                    </p>
+                                  ) : null;
+                                })()}
                               </div>
-                              {(() => {
-                                const w = whys?.[i];
-                                const line = w ? (shared ? itemWhyWithoutLoad(w) : w.short) : "";
-                                return line ? (
-                                  <p className="mt-0.5 text-xs leading-snug text-faint" data-testid="item-why">
-                                    {line}
-                                  </p>
-                                ) : null;
-                              })()}
+                              {it.injuryPct ? (
+                                <span className="shrink-0 rounded-full bg-warn/15 px-2.5 py-0.5 text-xs font-medium text-warn">
+                                  {t(it.mode ? `preg.td.${it.mode}` : "td.injury", { n: it.injuryPct })}
+                                </span>
+                              ) : (
+                                <span
+                                  className={`shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-medium ${items.length > 1 && !live ? "hidden min-[390px]:inline" : ""}`}
+                                  style={{ borderColor: `color-mix(in srgb, ${hue} 35%, transparent)`, color: hue }}
+                                >
+                                  {MUSCLE_LABEL[it.focus]}
+                                </span>
+                              )}
                             </div>
-                            {it.injuryPct ? (
-                              <span className="shrink-0 rounded-full bg-warn/15 px-2.5 py-0.5 text-xs font-medium text-warn">
-                                {t(it.mode ? `preg.td.${it.mode}` : "td.injury", { n: it.injuryPct })}
-                              </span>
-                            ) : (
-                              <span
-                                className={`shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-medium ${items.length > 1 && !live ? "hidden min-[390px]:inline" : ""}`}
-                                style={{ borderColor: `color-mix(in srgb, ${hue} 35%, transparent)`, color: hue }}
-                              >
-                                {MUSCLE_LABEL[it.focus]}
-                              </span>
-                            )}
                             {picked && (
                               <MoveButtons
                                 name={ex.name}

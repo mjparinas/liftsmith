@@ -50,6 +50,7 @@ const FROM: Record<string, { feature?: Feature; back: Route }> = {
   splits: { feature: "adaptiveSplits", back: "programs" },
   plans: { feature: "planLibrary", back: "plans" },
   today: { feature: "adaptive", back: "today" },
+  done: { feature: "adaptive", back: "done" },
   recovery: { feature: "recoveryMap", back: "recovery" },
   twin: { feature: "healthReadiness", back: "recovery" },
   labs: { feature: "labs", back: "settings" },

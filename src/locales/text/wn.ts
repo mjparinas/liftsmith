@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.firstWorkoutMatch.title": "Your first workout matches setup",
+  "wn.c.firstWorkoutMatch.body":
+    "The workout previewed at the end of setup is the one waiting on Today, and Today shows fewer extra cards before your first workout.",
   "wn.c.reorderBelow.title": "Reordering leaves exercise details readable",
   "wn.c.reorderBelow.body":
     "Holding a lift to reorder it on Today or in Coming up puts the move buttons below the row, so the name, sets and weights stay full width.",
@@ -666,6 +669,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.firstWorkoutMatch.title": "Tu primer entrenamiento coincide con la configuración",
+  "wn.c.firstWorkoutMatch.body":
+    "El entrenamiento que ves al final de la configuración es el que te espera en Hoy, y Hoy muestra menos tarjetas extra antes de tu primer entrenamiento.",
   "wn.c.reorderBelow.title": "Reordenar deja legibles los detalles del ejercicio",
   "wn.c.reorderBelow.body":
     "Al mantener pulsado un ejercicio para cambiarlo de orden en Hoy o en Siguientes, los botones para moverlo pasan debajo de la fila, así que el nombre, las series y los pesos conservan todo su ancho.",
@@ -1351,6 +1357,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.firstWorkoutMatch.title": "Votre première séance correspond à la configuration",
+  "wn.c.firstWorkoutMatch.body":
+    "La séance présentée à la fin de la configuration est celle qui vous attend dans Aujourd’hui, avec moins de cartes supplémentaires avant votre première séance.",
   "wn.c.reorderBelow.title": "Réorganiser laisse les détails de l’exercice lisibles",
   "wn.c.reorderBelow.body":
     "Maintenir un mouvement appuyé pour changer son ordre dans Aujourd’hui ou À suivre place les boutons de déplacement sous la ligne, pour que le nom, les séries et les charges gardent toute leur largeur.",
@@ -2040,6 +2049,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.firstWorkoutMatch.title": "Dein erstes Training entspricht der Einrichtung",
+  "wn.c.firstWorkoutMatch.body":
+    "Das Training aus der Vorschau am Ende der Einrichtung wartet unter Heute auf dich. Vor deinem ersten Training zeigt Heute außerdem weniger zusätzliche Karten.",
   "wn.c.reorderBelow.title": "Beim Umsortieren bleiben Übungsdetails lesbar",
   "wn.c.reorderBelow.body":
     "Hältst du eine Übung in Heute oder Als Nächstes gedrückt, um die Reihenfolge zu ändern, stehen die Verschieben-Tasten unter der Zeile, damit Name, Sätze und Gewichte die volle Breite behalten.",
@@ -2724,6 +2736,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.firstWorkoutMatch.title": "Il primo allenamento corrisponde alla configurazione",
+  "wn.c.firstWorkoutMatch.body":
+    "L’allenamento mostrato alla fine della configurazione è quello che trovi in Oggi, dove prima del primo allenamento compaiono meno schede aggiuntive.",
   "wn.c.reorderBelow.title": "Riordinare lascia leggibili i dettagli dell’esercizio",
   "wn.c.reorderBelow.body":
     "Tenendo premuto un esercizio per cambiarne l’ordine in Oggi o in Prossimi, i pulsanti per spostarlo vanno sotto la riga, così nome, serie e carichi mantengono tutta la larghezza.",
@@ -3407,6 +3422,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.firstWorkoutMatch.title": "最初のワークアウトが初期設定のプレビューと一致",
+  "wn.c.firstWorkoutMatch.body":
+    "初期設定の最後に表示されたワークアウトが「今日」に表示されます。最初のワークアウトを終えるまで、「今日」に表示される追加のカードも少なくなりました。",
   "wn.c.reorderBelow.title": "並び替え中も種目の詳細が読みやすいままになります",
   "wn.c.reorderBelow.body":
     "「今日」や「次の種目」で種目を長押しして順番を変えるとき、移動ボタンが行の下に並ぶようになり、種目名やセット・重量が狭くならずに読めます。",
@@ -4053,6 +4071,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.firstWorkoutMatch.title": "Seu primeiro treino corresponde à configuração",
+  "wn.c.firstWorkoutMatch.body":
+    "O treino mostrado no fim da configuração é o que espera em Hoje, e Hoje mostra menos cartões extras antes do seu primeiro treino.",
   "wn.c.reorderBelow.title": "Reordenar mantém os detalhes do exercício legíveis",
   "wn.c.reorderBelow.body":
     "Ao segurar um exercício para mudar a ordem em Hoje ou em A seguir, os botões de mover ficam abaixo da linha, para que o nome, as séries e as cargas mantenham toda a largura.",
@@ -4726,6 +4747,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.firstWorkoutMatch.title": "첫 운동이 초기 설정 미리보기와 일치해요",
+  "wn.c.firstWorkoutMatch.body":
+    "초기 설정이 끝날 때 보여 드린 운동이 오늘 화면에 준비돼요. 첫 운동 전에는 오늘 화면에 추가 카드가 더 적게 표시돼요.",
   "wn.c.reorderBelow.title": "순서를 바꿀 때도 운동 정보가 그대로 읽혀요",
   "wn.c.reorderBelow.body":
     "오늘이나 다음 운동에서 운동을 길게 눌러 순서를 바꿀 때 이동 버튼이 줄 아래로 내려가서, 이름과 세트·무게가 좁아지지 않고 한눈에 보여요.",
@@ -5351,6 +5375,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.firstWorkoutMatch.title": "Pierwszy trening zgodny z konfiguracją",
+  "wn.c.firstWorkoutMatch.body":
+    "Trening pokazany na końcu konfiguracji czeka na ekranie Dziś, który przed pierwszym treningiem wyświetla mniej dodatkowych kart.",
   "wn.c.reorderBelow.title": "Zmiana kolejności nie ściska szczegółów ćwiczenia",
   "wn.c.reorderBelow.body":
     "Gdy przytrzymasz ćwiczenie, by zmienić jego kolejność w Dzisiaj lub Następne, przyciski przesuwania trafiają pod wiersz, dzięki czemu nazwa, serie i ciężary zachowują pełną szerokość.",
@@ -6021,6 +6048,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.firstWorkoutMatch.title": "İlk antrenmanın kurulumla aynı",
+  "wn.c.firstWorkoutMatch.body":
+    "Kurulumun sonunda gösterilen antrenman Bugün ekranında seni bekliyor. İlk antrenmanından önce Bugün ekranında daha az ek kart görünüyor.",
   "wn.c.reorderBelow.title": "Sırayı değiştirirken hareket ayrıntıları okunaklı kalıyor",
   "wn.c.reorderBelow.body":
     "Bugün veya Sıradakiler listesinde bir hareketi basılı tutup sırasını değiştirirken taşıma düğmeleri satırın altına geçiyor; böylece ad, setler ve ağırlıklar tam genişlikte kalıyor.",

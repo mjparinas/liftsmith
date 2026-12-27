@@ -198,14 +198,16 @@ export function TodayMoments() {
   const uctx = unlockContext(events, stats, profile, now);
   const fresh = newlyUnlocked(profile.delight?.seenThemes ?? [], uctx);
   const freshSkins = newlyUnlockedSkins(profile.delight?.seenSkins ?? [], uctx);
-  const seasonal = seasonalChallenges(events, now);
+  // A new lifter's first Today is about the first workout; challenges appear once it's finished.
+  const beforeFirst = !!profile.reveal && !profile.reveal.all && !profile.reveal.peak && stats.sessions.length === 0;
+  const seasonal = beforeFirst ? [] : seasonalChallenges(events, now);
   const y = forgedYear(now);
   const forgedKey = `forged-${y}`;
   // First week of the season only; opening does not dismiss — ✕ does (docs/decisions/forged.md).
   const showForged = forgedHomeOpen(now) && !seen.includes(forgedKey) && forged(events, y, now).workouts >= 1;
   const ych = yearChallenge(events, now);
   // Forged owns Today first; after dismiss or the home week ends, the New Year challenge card may show.
-  const showYch = !!ych && !showForged && (ych.joined || !seen.includes(`ych-${ych.seasonYear}`));
+  const showYch = !!ych && !showForged && (ych.joined || (!beforeFirst && !seen.includes(`ych-${ych.seasonYear}`)));
   if (active) return null;
   const showAnniv = !!(anniv && !seen.includes(annivKey));
   // Cards only: no non-card teaser here (SeasonalTeaser sits with the extras).

@@ -20,10 +20,11 @@ import { chromium } from "playwright";
 const ROOT = "store/play";
 const RAW = `${ROOT}/raw`;
 
+// The first two are what Play shows before a visitor scrolls: the planned workout, then logging a set.
 export const PHONE_SHOTS = [
   ["today", "Your workout, already planned", "Built from your gym, your recovery and your training block"],
-  ["today-plan", "Every exercise says why", "Recovery, weekly sets and last time, in plain words"],
   ["workout", "One tap logs the set", "Target weight, plates per side and a 3D demo of every lift"],
+  ["today-plan", "Every exercise says why", "Recovery, weekly sets and last time, in plain words"],
   ["why", "Why this weight?", "Tap to see the rule behind every number", "bottom"],
   ["rest", "The rest timer runs itself", "Load the next set's plates while you rest", "bottom"],
   ["recovery", "See what's recovered", "Every muscle, from your own sets"],
@@ -90,6 +91,92 @@ function frameHtml(img, title, sub, { tablet = false, pos = "top", lang = "en", 
     <div class="cap"><h1>${title}</h1><p>${sub}</p></div>
     <div class="dev"><div class="win"><img src="${img}"></div></div>
   </body></html>`;
+}
+
+function pngSize(file) {
+  const b = fs.readFileSync(file);
+  return { width: b.readUInt32BE(16), height: b.readUInt32BE(20) };
+}
+
+/** The first phone screenshot: a larger phone showing only the real plan and its Start workout button. */
+function planHtml(dir, title, sub, { lang = "en", tall = false } = {}) {
+  const plan = `${dir}/plan-part.png`;
+  const size = pngSize(plan);
+  const { rows } = JSON.parse(fs.readFileSync(`${dir}/plan-part.json`, "utf8"));
+  const start = fs.existsSync(`${dir}/start-part.png`) ? `${dir}/start-part.png` : null;
+  const width = tall ? 1050 : 960;
+  const top = tall ? 400 : 350;
+  const canvas = tall ? 2556 : 1920;
+  const inner = width - 32 - 56;
+  const scale = inner / size.width;
+  const available = canvas - top - 32 - 100 - (start ? 190 : 0);
+  // End on a whole exercise row whenever at least two fit.
+  let cut = size.height;
+  const fitting = rows.map((r) => Math.min(size.height, r * 2)).filter((r) => r * scale <= available);
+  if (fitting.length) cut = fitting[fitting.length - 1];
+  else cut = Math.min(size.height, available / scale);
+  const height = Math.round(cut * scale);
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><style>${TOKENS}
+    :lang(ja) body { font-family:"Inter","Roboto","Hiragino Sans","Noto Sans CJK JP","Noto Sans JP","Yu Gothic",system-ui,sans-serif; }
+    :lang(ja) h1, :lang(ja) p { line-break:strict; word-break:auto-phrase; }
+    :lang(ko) body { font-family:"Inter","Roboto","Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR",system-ui,sans-serif; }
+    :lang(ko) h1, :lang(ko) p { word-break:keep-all; }
+    .cap { position:absolute; left:56px; right:56px; top:64px; height:${top - 84}px; display:flex; flex-direction:column; justify-content:center; text-align:center; }
+    h1 { font-size:70px; line-height:1.05; font-weight:800; letter-spacing:-0.02em; }
+    p { margin-top:20px; font-size:34px; line-height:1.3; color:var(--muted); }
+    .dev { position:absolute; left:50%; top:${top}px; width:${width}px; height:${canvas - top + 80}px; transform:translateX(-50%);
+      border-radius:64px; padding:16px; background:linear-gradient(160deg,#2a3443,#121821);
+      box-shadow:0 0 0 2px #3a4656, 0 40px 120px rgba(0,0,0,.6), 0 0 160px rgba(76,141,255,.18); }
+    .win { height:100%; overflow:hidden; border-radius:50px; background:var(--bg); padding:48px 28px 0; }
+    .plan { height:${height}px; overflow:hidden; border-radius:0 0 28px 28px; }
+    .plan img { display:block; width:100%; }
+    .start { display:block; width:100%; margin-top:40px; }
+  </style></head><body><div class="aurora"></div>
+    <div class="cap"><h1>${title}</h1><p>${sub}</p></div>
+    <div class="dev"><div class="win"><div class="plan"><img src="${url(plan)}"></div>
+    ${start ? `<img class="start" src="${url(start)}">` : ""}</div></div>
+  </body></html>`;
+}
+
+/** The second phone screenshot shows the whole workout screen, including the Log set button at its foot. */
+function workoutHtml(dir, title, sub, { lang = "en", tall = false } = {}) {
+  const file = `${dir}/workout.png`;
+  const size = pngSize(file);
+  const canvas = tall ? 2556 : 1920;
+  const top = tall ? 400 : 330;
+  const height = canvas - top - 36;
+  const innerH = height - 32;
+  const innerW = Math.round((innerH * size.width) / size.height);
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><style>${TOKENS}
+    :lang(ja) body { font-family:"Inter","Roboto","Hiragino Sans","Noto Sans CJK JP","Noto Sans JP","Yu Gothic",system-ui,sans-serif; }
+    :lang(ja) h1, :lang(ja) p { line-break:strict; word-break:auto-phrase; }
+    :lang(ko) body { font-family:"Inter","Roboto","Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR",system-ui,sans-serif; }
+    :lang(ko) h1, :lang(ko) p { word-break:keep-all; }
+    .cap { position:absolute; left:56px; right:56px; top:64px; height:${top - 84}px; display:flex; flex-direction:column; justify-content:center; text-align:center; }
+    h1 { font-size:70px; line-height:1.05; font-weight:800; letter-spacing:-0.02em; }
+    p { margin-top:20px; font-size:34px; line-height:1.3; color:var(--muted); }
+    .dev { position:absolute; left:50%; top:${top}px; width:${innerW + 32}px; transform:translateX(-50%);
+      border-radius:64px; padding:16px; background:linear-gradient(160deg,#2a3443,#121821);
+      box-shadow:0 0 0 2px #3a4656, 0 40px 120px rgba(0,0,0,.6), 0 0 160px rgba(76,141,255,.18); }
+    .win { height:${innerH}px; overflow:hidden; border-radius:50px; background:var(--bg); }
+    .win img { display:block; width:100%; height:100%; object-fit:contain; }
+  </style></head><body><div class="aurora"></div>
+    <div class="cap"><h1>${title}</h1><p>${sub}</p></div>
+    <div class="dev"><div class="win"><img src="${url(file)}"></div></div>
+  </body></html>`;
+}
+
+function phoneHtml(dir, name, title, sub, opts = {}) {
+  if (name === "workout") return workoutHtml(dir, title, sub, opts);
+  if (name === "today" && fs.existsSync(`${dir}/plan-part.png`) && fs.existsSync(`${dir}/plan-part.json`))
+    return planHtml(dir, title, sub, opts);
+  return frameHtml(url(`${dir}/${name}.png`), title, sub, opts);
+}
+
+/** Removes numbered phone shots from the previous order, so no old file stays beside the new one. */
+function clearPhone(dir) {
+  const keep = new Set(PHONE_SHOTS.map(([name], i) => `${String(i + 1).padStart(2, "0")}-${name}.jpg`));
+  for (const f of fs.readdirSync(dir)) if (/^\d\d-[\w-]+\.jpg$/.test(f) && !keep.has(f)) fs.rmSync(`${dir}/${f}`);
 }
 
 /** A landscape Chromebook shot: the caption on the left, the app in a window on the right,
@@ -160,29 +247,36 @@ for (const lang of only ?? Object.keys(CAPTIONS)) {
   }
   for (const [i, [name, , , pos]] of PHONE_SHOTS.entries()) {
     const [title, sub] = CAPTIONS[lang][i];
-    await render(frameHtml(url(`${RAW}/${lang}/${name}.png`), title, sub, { pos, lang }), `${ROOT}/phone-${lang}/${n(i)}-${name}.jpg`, {
+    await render(phoneHtml(`${RAW}/${lang}`, name, title, sub, { pos, lang }), `${ROOT}/phone-${lang}/${n(i)}-${name}.jpg`, {
       width: 1080,
       height: 1920,
     });
   }
+  clearPhone(`${ROOT}/phone-${lang}`);
 }
 if (only) {
   await browser.close();
   process.exit(0);
 }
 for (const [i, [name, title, sub, pos]] of PHONE_SHOTS.entries()) {
-  await render(frameHtml(url(`${RAW}/${name}.png`), title, sub, { pos }), `${ROOT}/phone/${n(i)}-${name}.jpg`, {
+  await render(phoneHtml(RAW, name, title, sub, { pos }), `${ROOT}/phone/${n(i)}-${name}.jpg`, {
     width: 1080,
     height: 1920,
   });
 }
+clearPhone(`${ROOT}/phone`);
 // App Store Connect: iPhone 6.1" / 6.3" (1179×2556). Same raw screens, native tall frame — never resize Play JPGs.
 const ASC = "store/appstore/iphone-6.1";
 for (const [i, [name, title, sub, pos]] of PHONE_SHOTS.entries()) {
-  await render(frameHtml(url(`${RAW}/${name}.png`), title, sub, { pos, tall: true }), `${ASC}/${n(i)}-${name}.jpg`, {
+  await render(phoneHtml(RAW, name, title, sub, { pos, tall: true }), `${ASC}/${n(i)}-${name}.jpg`, {
     width: 1179,
     height: 2556,
   });
+}
+clearPhone(ASC);
+if (process.env.PLAY_PHONE_ONLY) {
+  await browser.close();
+  process.exit(0);
 }
 for (const [i, [name, title, sub]] of TABLET_SHOTS.entries()) {
   const raw = `${RAW}/${name}.png`;
