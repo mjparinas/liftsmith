@@ -22,7 +22,6 @@ import { connectHealth, healthAvailable, readBodyStats, readHints } from "@/lib/
 import { t } from "@/lib/i18n";
 import { haptic } from "@/lib/juice";
 import { KNOWN_LIFTS } from "@/lib/progression";
-import { noteRatingCool } from "@/lib/rateApp";
 import { keepStorage } from "@/lib/saving";
 import { useApp } from "@/lib/store";
 import { tooYoung } from "@/lib/teen";
@@ -232,6 +231,8 @@ export function Onboarding({ rerun = false }: { rerun?: boolean }) {
   // Signed in on the welcome screen to an account with nothing on it yet: say so on the first question.
   const [freshAccount, setFreshAccount] = useState(false);
   const [keepGyms, setKeepGyms] = useState(rerun && gyms.length > 0);
+  // The gym's id seeds the day's plan: the preview at the end of setup and Today's first workout use the same one.
+  const [setupGymId] = useState(() => crypto.randomUUID());
   const [name, setName] = useState(profile.name);
   const [goal, setGoal] = useState<Goal>(profile.goal);
   // First run starts on New to lifting, the safe guess (lighter starting weights, familiar lifts); a rerun keeps the answer.
@@ -290,7 +291,7 @@ export function Onboarding({ rerun = false }: { rerun?: boolean }) {
 
   const finish = (pro?: Profile["pro"]) => {
     setProfile({ unit });
-    const id = keepGyms ? profile.activeGymId : found ? importGym(found.kit, found.place) : addGym(preset);
+    const id = keepGyms ? profile.activeGymId : found ? importGym(found.kit, found.place) : addGym(preset, setupGymId);
     if (!keepGyms && found) markAdded(found.place ? null : found.id, found.place);
     const years = Number(age);
     setProfile({
@@ -656,6 +657,7 @@ export function Onboarding({ rerun = false }: { rerun?: boolean }) {
         {cur === "save" && (
           <SaveStep
             draft={{
+              gymId: keepGyms ? profile.activeGymId : setupGymId,
               goal,
               experience: exp,
               daysPerWeek: days,
@@ -691,7 +693,8 @@ export function Onboarding({ rerun = false }: { rerun?: boolean }) {
               className="mt-2 w-full"
               onClick={() => {
                 track("paywall_close", { from: "setup" });
-                noteRatingCool("paywall");
+                // Choosing the free plan before the first workout is the normal setup path, so it doesn't delay a
+                // rating ask a week or more later. Closing the paywall after training still does.
                 finish(declineTrial(offerDays ?? trialDays, Date.now()));
               }}
             >

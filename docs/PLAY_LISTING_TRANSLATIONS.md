@@ -2,6 +2,8 @@
 
 The [English listing](PLAY_LISTING.md) in the app's other nine languages, for Play Console › Grow users › Store presence › Store listings › Manage translations › **Add your own translations**. Paste each language's name, short description and full description, and upload its phone screenshots. Tablet and Chromebook screenshots, the feature graphic and the video stay the English ones, which Play shows for any language that has none of its own.
 
+Pending upload (2026-12-27): Google Play was reviewing a production release. After that review finishes, add these nine translations and their phone screenshots, and replace the English description's old six-language line with "In ten languages, from English and Spanish to Japanese and Korean." Keep the screenshots and feature graphic already saved in the default listing's draft unless replacing them with the new order below.
+
 Which Play languages get which text:
 
 | Text | Play languages |
@@ -103,8 +105,8 @@ Liftsmith no es una app médica. Habla con un médico antes de empezar un progra
 | # | File | Headline | Line |
 | --- | --- | --- | --- |
 | 1 | 01-today.jpg | Tu entrenamiento, ya planificado | Hecho con tu gimnasio, tu recuperación y tu bloque de entrenamiento |
-| 2 | 02-today-plan.jpg | Cada ejercicio dice por qué | Recuperación, series semanales y la última vez, en palabras sencillas |
-| 3 | 03-workout.jpg | Un toque registra la serie | Peso objetivo, discos por lado y una demo en 3D de cada ejercicio |
+| 2 | 02-workout.jpg | Un toque registra la serie | Peso objetivo, discos por lado y una demo en 3D de cada ejercicio |
+| 3 | 03-today-plan.jpg | Cada ejercicio dice por qué | Recuperación, series semanales y la última vez, en palabras sencillas |
 | 4 | 04-why.jpg | ¿Por qué este peso? | Toca para ver la regla detrás de cada número |
 | 5 | 05-rest.jpg | El descanso se cronometra solo | Carga los discos de la siguiente serie mientras descansas |
 | 6 | 06-recovery.jpg | Mira qué está recuperado | Cada músculo, a partir de tus propias series |
@@ -184,8 +186,8 @@ Des questions ou des idées ? Envoyez un avis depuis Réglages ou écrivez à he
 | # | File | Headline | Line |
 | --- | --- | --- | --- |
 | 1 | 01-today.jpg | Votre séance, déjà prête | Construite d’après votre salle, votre récupération et votre bloc |
-| 2 | 02-today-plan.jpg | Chaque exercice dit pourquoi | Récupération, séries de la semaine et dernière fois, en mots simples |
-| 3 | 03-workout.jpg | Un geste enregistre la série | Charge cible, disques par côté et une démo 3D de chaque exercice |
+| 2 | 02-workout.jpg | Un geste enregistre la série | Charge cible, disques par côté et une démo 3D de chaque exercice |
+| 3 | 03-today-plan.jpg | Chaque exercice dit pourquoi | Récupération, séries de la semaine et dernière fois, en mots simples |
 | 4 | 04-why.jpg | Pourquoi cette charge ? | Touchez pour voir la règle derrière chaque chiffre |
 | 5 | 05-rest.jpg | Le repos se chronomètre seul | Chargez les disques de la série suivante pendant le repos |
 | 6 | 06-recovery.jpg | Voyez ce qui a récupéré | Chaque muscle, d’après vos propres séries |
@@ -265,8 +267,8 @@ Fragen oder Ideen? Schick Feedback aus den Einstellungen oder schreib an hello@g
 | # | File | Headline | Line |
 | --- | --- | --- | --- |
 | 1 | 01-today.jpg | Dein Training, schon geplant | Aus deinem Studio, deiner Erholung und deinem Trainingsblock |
-| 2 | 02-today-plan.jpg | Jede Übung sagt, warum | Erholung, Wochensätze und das letzte Mal, in einfachen Worten |
-| 3 | 03-workout.jpg | Ein Tipp trägt den Satz ein | Zielgewicht, Scheiben pro Seite und eine 3D-Demo jeder Übung |
+| 2 | 02-workout.jpg | Ein Tipp trägt den Satz ein | Zielgewicht, Scheiben pro Seite und eine 3D-Demo jeder Übung |
+| 3 | 03-today-plan.jpg | Jede Übung sagt, warum | Erholung, Wochensätze und das letzte Mal, in einfachen Worten |
 | 4 | 04-why.jpg | Warum dieses Gewicht? | Tippe, um die Regel hinter jeder Zahl zu sehen |
 | 5 | 05-rest.jpg | Die Pause läuft von selbst | Belade in der Pause die Scheiben für den nächsten Satz |
 | 6 | 06-recovery.jpg | Sieh, was erholt ist | Jeder Muskel, aus deinen eigenen Sätzen |
@@ -346,8 +348,8 @@ Domande o idee? Invia un feedback dalle Impostazioni o scrivi a hello@getliftsmi
 | # | File | Headline | Line |
 | --- | --- | --- | --- |
 | 1 | 01-today.jpg | Il tuo allenamento, già pronto | Costruito sulla tua palestra, sul tuo recupero e sul tuo blocco |
-| 2 | 02-today-plan.jpg | Ogni esercizio dice perché | Recupero, serie settimanali e l’ultima volta, in parole semplici |
-| 3 | 03-workout.jpg | Un tocco registra la serie | Carico obiettivo, dischi per lato e una demo 3D di ogni esercizio |
+| 2 | 02-workout.jpg | Un tocco registra la serie | Carico obiettivo, dischi per lato e una demo 3D di ogni esercizio |
+| 3 | 03-today-plan.jpg | Ogni esercizio dice perché | Recupero, serie settimanali e l’ultima volta, in parole semplici |
 | 4 | 04-why.jpg | Perché questo carico? | Tocca per vedere la regola dietro ogni numero |
 | 5 | 05-rest.jpg | Il riposo si cronometra da solo | Carica i dischi della serie successiva mentre riposi |
 | 6 | 06-recovery.jpg | Guarda cosa è recuperato | Ogni muscolo, dalle tue serie |
@@ -435,8 +437,8 @@ Liftsmith は医療用アプリではありません。新しいトレーニン�
 | # | File | Headline | Line |
 | --- | --- | --- | --- |
 | 1 | 01-today.jpg | 今日のメニューは、もうできています | ジムの器具、回復具合、トレーニングブロックから |
-| 2 | 02-today-plan.jpg | すべての種目に理由があります | 回復、週のセット数、前回の内容をわかりやすく |
-| 3 | 03-workout.jpg | ワンタップでセットを記録 | 目標重量、片側のプレート、全種目の3Dデモ |
+| 2 | 02-workout.jpg | ワンタップでセットを記録 | 目標重量、片側のプレート、全種目の3Dデモ |
+| 3 | 03-today-plan.jpg | すべての種目に理由があります | 回復、週のセット数、前回の内容をわかりやすく |
 | 4 | 04-why.jpg | なぜこの重量？ | タップすると、すべての数字の根拠がわかります |
 | 5 | 05-rest.jpg | 休憩タイマーは自動で | 休憩中に次のセットのプレートを準備 |
 | 6 | 06-recovery.jpg | 回復した筋肉がわかる | あなたのセットから、筋肉ごとに |
@@ -518,8 +520,8 @@ Dúvidas ou ideias? Envie um feedback em Ajustes ou escreva para hello@getliftsm
 | # | File | Headline | Line |
 | --- | --- | --- | --- |
 | 1 | 01-today.jpg | Seu treino, já planejado | Feito com sua academia, sua recuperação e seu bloco de treino |
-| 2 | 02-today-plan.jpg | Cada exercício diz o porquê | Recuperação, séries semanais e a última vez, em palavras simples |
-| 3 | 03-workout.jpg | Um toque registra a série | Peso-alvo, anilhas por lado e uma demo 3D de cada exercício |
+| 2 | 02-workout.jpg | Um toque registra a série | Peso-alvo, anilhas por lado e uma demo 3D de cada exercício |
+| 3 | 03-today-plan.jpg | Cada exercício diz o porquê | Recuperação, séries semanais e a última vez, em palavras simples |
 | 4 | 04-why.jpg | Por que este peso? | Toque para ver a regra por trás de cada número |
 | 5 | 05-rest.jpg | O descanso se cronometra sozinho | Monte as anilhas da próxima série enquanto descansa |
 | 6 | 06-recovery.jpg | Veja o que está recuperado | Cada músculo, a partir das suas próprias séries |
@@ -607,8 +609,8 @@ Liftsmith는 의료용 앱이 아니에요. 새 트레이닝 프로그램을 시
 | # | File | Headline | Line |
 | --- | --- | --- | --- |
 | 1 | 01-today.jpg | 내 운동, 이미 준비 완료 | 내 헬스장, 회복 상태, 트레이닝 블록에 맞춰 짰어요 |
-| 2 | 02-today-plan.jpg | 운동마다 이유를 알려 줘요 | 회복, 주간 세트, 지난 기록을 쉬운 말로 |
-| 3 | 03-workout.jpg | 탭 한 번으로 세트 기록 | 목표 무게, 한쪽 원판, 모든 운동의 3D 시범 |
+| 2 | 02-workout.jpg | 탭 한 번으로 세트 기록 | 목표 무게, 한쪽 원판, 모든 운동의 3D 시범 |
+| 3 | 03-today-plan.jpg | 운동마다 이유를 알려 줘요 | 회복, 주간 세트, 지난 기록을 쉬운 말로 |
 | 4 | 04-why.jpg | 왜 이 무게일까요? | 탭해서 모든 숫자 뒤의 규칙을 확인하세요 |
 | 5 | 05-rest.jpg | 휴식 타이머가 알아서 | 쉬는 동안 다음 세트 원판을 끼우세요 |
 | 6 | 06-recovery.jpg | 회복된 근육 한눈에 | 내 세트로 계산한 모든 근육 |
@@ -690,8 +692,8 @@ Pytania lub pomysły? Wyślij opinię z Ustawień albo napisz na hello@getliftsm
 | # | File | Headline | Line |
 | --- | --- | --- | --- |
 | 1 | 01-today.jpg | Twój trening, już zaplanowany | Na podstawie twojej siłowni, regeneracji i bloku treningowego |
-| 2 | 02-today-plan.jpg | Każde ćwiczenie mówi dlaczego | Regeneracja, serie w tygodniu i ostatni raz, prostymi słowami |
-| 3 | 03-workout.jpg | Jedno stuknięcie zapisuje serię | Docelowy ciężar, talerze na stronę i pokaz 3D każdego ćwiczenia |
+| 2 | 02-workout.jpg | Jedno stuknięcie zapisuje serię | Docelowy ciężar, talerze na stronę i pokaz 3D każdego ćwiczenia |
+| 3 | 03-today-plan.jpg | Każde ćwiczenie mówi dlaczego | Regeneracja, serie w tygodniu i ostatni raz, prostymi słowami |
 | 4 | 04-why.jpg | Dlaczego ten ciężar? | Stuknij, żeby zobaczyć regułę za każdą liczbą |
 | 5 | 05-rest.jpg | Przerwa odmierza się sama | Ładuj talerze na następną serię w czasie przerwy |
 | 6 | 06-recovery.jpg | Zobacz, co się zregenerowało | Każdy mięsień, na podstawie twoich serii |
@@ -774,8 +776,8 @@ Soruların ya da fikirlerin mi var? Ayarlar'dan geri bildirim gönder ya da hell
 | # | File | Headline | Line |
 | --- | --- | --- | --- |
 | 1 | 01-today.jpg | Antrenmanın zaten hazır | Salonuna, toparlanmana ve antrenman bloğuna göre |
-| 2 | 02-today-plan.jpg | Her egzersiz nedenini söyler | Toparlanma, haftalık setler ve geçen sefer, sade sözlerle |
-| 3 | 03-workout.jpg | Tek dokunuş seti kaydeder | Hedef ağırlık, taraf başına plakalar ve her hareketin 3D demosu |
+| 2 | 02-workout.jpg | Tek dokunuş seti kaydeder | Hedef ağırlık, taraf başına plakalar ve her hareketin 3D demosu |
+| 3 | 03-today-plan.jpg | Her egzersiz nedenini söyler | Toparlanma, haftalık setler ve geçen sefer, sade sözlerle |
 | 4 | 04-why.jpg | Neden bu ağırlık? | Her sayının ardındaki kuralı görmek için dokun |
 | 5 | 05-rest.jpg | Dinlenme sayacı kendi çalışır | Dinlenirken sıradaki setin plakalarını tak |
 | 6 | 06-recovery.jpg | Neyin toparlandığını gör | Her kas, kendi setlerinden |

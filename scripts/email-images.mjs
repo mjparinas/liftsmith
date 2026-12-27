@@ -5,6 +5,18 @@
 import fs from "node:fs";
 import sharp from "sharp";
 
+// Email pictures keep their own numbers, whatever order the store screenshots are in: emails already sent link here.
+const EMAIL_NUMBERS = {
+  today: "01",
+  "today-plan": "02",
+  workout: "03",
+  why: "04",
+  rest: "05",
+  recovery: "06",
+  progress: "07",
+  done: "08",
+};
+
 const LANGS = ["en", "es", "fr", "de", "it", "ja", "pt", "ko", "pl", "tr"];
 for (const lang of LANGS) {
   const from = lang === "en" ? "store/play/phone" : `store/play/phone-${lang}`;
@@ -14,7 +26,7 @@ for (const lang of LANGS) {
     .readdirSync(from)
     .filter((f) => f.endsWith(".jpg"))
     .sort()) {
-    const n = file.slice(0, 2);
+    const n = EMAIL_NUMBERS[file.slice(3, -4)] ?? file.slice(0, 2);
     await sharp(`${from}/${file}`).resize({ width: 600 }).jpeg({ quality: 72, mozjpeg: true }).toFile(`${out}/${n}.jpg`);
   }
   console.log(`  ${out}/`);

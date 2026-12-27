@@ -5,6 +5,7 @@ import { useEffect, useMemo } from "react";
 import { track } from "@/lib/analytics";
 import { useAccount } from "@/lib/auth";
 import { proMember, useBilling } from "@/lib/billing";
+import { wasAdaptive } from "@/lib/freeAdaptive";
 import { t } from "@/lib/i18n";
 import { useApp } from "@/lib/store";
 import { doneLines, impactLine, topLine } from "@/lib/trialNotes";
@@ -18,10 +19,13 @@ import {
   type TrialStage,
   type TrialWindow,
 } from "@/lib/trialRecap";
+import type { AppEvent, SessionStartEvent } from "@/lib/types";
 import { fmtNum } from "@/lib/units";
 import { useNow } from "@/lib/useNow";
 
 import { Icon } from "./icons";
+import { go } from "./router";
+import { Button } from "./ui";
 
 // The trial's Pro moments (docs/decisions/money.md "The first two weeks"): what Pro did, on the paywall and at
 // the end of each adaptive workout in the trial. The coach's notes (halfway, ending, ended) are in Insights.tsx.
@@ -107,13 +111,61 @@ export function TrialRecap() {
   );
 }
 
+/** A finished adaptive workout with at least one logged set. */
+function adaptiveSession(events: readonly AppEvent[], sessionId: string): SessionStartEvent | null {
+  const start = events.find(
+    (e): e is SessionStartEvent => e.type === "sessionStart" && e.sessionId === sessionId && wasAdaptive(e) && !e.team,
+  );
+  if (!start) return null;
+  const ended = events.some((e) => e.type === "sessionEnd" && e.sessionId === sessionId);
+  const logged = events.some((e) => e.type === "set" && e.sessionId === sessionId);
+  return ended && logged ? start : null;
+}
+
+/**
+ * After a free lifter finishes an adaptive workout: what that workout was planned from, and the way to Pro for
+ * every workout. Only what they already did; no Pro recommendation is shown (Money "Previews").
+ */
+export function FreeAdaptiveDone({ sessionId }: { sessionId: string }) {
+  const events = useApp((s) => s.events);
+  const billing = useBilling();
+  const viaAccount = useAccount((s) => !!s.account?.pro);
+  const now = useNow(60_000);
+  const shown = useMemo(() => !!adaptiveSession(events, sessionId), [events, sessionId]);
+  if (!billing.live || !shown || proMember(now, billing, viaAccount)) return null;
+  return (
+    <section
+      className="card-tint mt-4 p-4 text-left"
+      style={{ "--tint": "var(--color-violet)" } as React.CSSProperties}
+      aria-label={t("trl.free.title")}
+      data-testid="free-adaptive-done"
+    >
+      <h2 className="flex items-center gap-1.5 text-sm font-semibold">
+        <Icon name="sparkle" size={16} className="text-violet" />
+        {t("trl.free.title")}
+      </h2>
+      <p className="mt-1 text-sm text-muted">{t("trl.free.body")}</p>
+      <Button kind="ghost" className="mt-3 w-full py-2 text-sm" onClick={() => go("pro", "done")}>
+        {t("trl.free.button")}
+      </Button>
+    </section>
+  );
+}
+
 /** The end-of-workout line in the trial: what Pro changed in this workout, and the days left. Nothing outside the trial. */
 export function TrialDone({ sessionId }: { sessionId: string }) {
   const trial = useTrial();
   const events = useApp((s) => s.events);
   const now = useNow(60_000);
   const running = !!trial && trial.stage !== "ended";
-  const lines = useMemo(() => (running ? doneLines(proImpact(events, trial.win, sessionId)) : []), [running, events, sessionId]); // eslint-disable-line react-hooks/exhaustive-deps
+  const lines = useMemo(() => {
+    if (!running) return [];
+    const changed = doneLines(proImpact(events, trial.win, sessionId));
+    if (changed.length) return changed;
+    // The first adaptive workout usually raises nothing yet: still say what Pro did and what today's sets are for.
+    const start = adaptiveSession(events, sessionId);
+    return start && start.at >= trial.win.start && start.at < trial.win.end ? [t("trl.done.planned")] : [];
+  }, [running, events, sessionId]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (running && lines.length) trackRecap("done", trial.stage, trial.win, trial.impact, `-${sessionId}`);
   }, [running, lines.length, sessionId]); // eslint-disable-line react-hooks/exhaustive-deps
