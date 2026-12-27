@@ -18,7 +18,7 @@ import { fmtNum, fromKg, toKg } from "@/lib/units";
 import { useNow } from "@/lib/useNow";
 
 import { ageOf, StatsNeeded } from "../BodyStats";
-import { StepValue, weightStep } from "../OneRepMax";
+import { STEP_GRID, StepValue, weightStep } from "../OneRepMax";
 import { ShareStat } from "../ShareStat";
 import { Section } from "../ui";
 import { Advice, Figure, ToolScreen } from "./shared";
@@ -110,7 +110,7 @@ export function StrengthTool() {
 
       <Section title={t("calc.str.inputs")}>
         <div className="card p-4">
-          <div className="grid grid-cols-2 gap-3">
+          <div className={STEP_GRID}>
             {LIFTS.map((k) => (
               <StepValue
                 key={k}

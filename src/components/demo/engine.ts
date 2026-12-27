@@ -1,40 +1,14 @@
 import { bellKey, loadingKey } from "@/lib/demo/barPlates";
-import { DANCE_ID, danceMotion } from "@/lib/demo/dance";
-import {
-  boneFrame,
-  bounds,
-  evalPart,
-  jointsAt,
-  PARTS,
-  partWeights,
-  placement,
-  placeVec,
-  REGIONS,
-  SKEL_MAX,
-  skeletonSegments,
-  type Part,
-  type Placement,
-} from "@/lib/demo/mesh";
-import { motionFor, targetsFor, type Motion } from "@/lib/demo/motions";
-import {
-  add,
-  BODIES,
-  clamp,
-  cycleLength,
-  interp,
-  lerpV,
-  mul,
-  sample,
-  type Body,
-  type BodyKey,
-  type Joints,
-  type Vec,
-} from "@/lib/demo/rig";
-import { stretchMotion } from "@/lib/demo/stretchMotions";
+import { figureNow, liftPath, loadFigure, perform, type Performer } from "@/lib/demo/figure";
+import type { Moment } from "@/lib/demo/figure/natural";
+import { boneFrame, placeVec, REGIONS, SKEL_MAX, skeletonSegments, type Placement } from "@/lib/demo/mesh";
+import { targetsFor, type Motion } from "@/lib/demo/motions";
+import { add, BODIES, clamp, interp, lerpV, mul, sample, type Body, type BodyKey, type Joints, type Vec } from "@/lib/demo/rig";
 import type { Loading } from "@/lib/plates";
 import type { Muscle, Unit } from "@/lib/types";
 
 import type { DemoSkin } from "./colours";
+import { newMeshes, poseMeshes, type MeshBuf } from "./figureMesh";
 
 // The demo loop for the WebGL scene: time, reps, the camera, drag to
 // rotate, and the mesh buffers. Scenes only draw what this hands them.
@@ -53,8 +27,8 @@ export interface DemoSettings {
   muscles: boolean;
   path: boolean;
   /**
-   * Surface style: translucent flesh over the hologram wire (`hybrid`, the default), opaque lit skin
-   * (`matte`), or the cyan hologram (`holo`).
+   * Surface style: the wireframe hologram (`holo`, the default), translucent flesh over it (`hybrid`) or opaque lit
+   * skin (`matte`).
    */
   skin?: DemoSkin;
   speed: number;
@@ -111,25 +85,6 @@ export interface Camera {
   distance: number;
   aspect: number;
 }
-
-/** `which` is each vertex's muscle (index into REGIONS, -1 for none), filled when muscles are painted. */
-export interface MeshBuf {
-  P: Part;
-  pos: Float32Array;
-  meta: Float32Array;
-  weights: Float32Array;
-  which: Int8Array;
-}
-
-/** Empty buffers for every body part, filled by evalPart and partWeights. */
-export const newMeshes = (): MeshBuf[] =>
-  PARTS.map((P) => ({
-    P,
-    pos: new Float32Array(P.NT * P.M * 3),
-    meta: new Float32Array(P.NT * P.M * 2),
-    weights: new Float32Array(P.NT * P.M),
-    which: new Int8Array(P.NT * P.M),
-  }));
 
 export interface Frame {
   J: Joints;
@@ -197,13 +152,13 @@ export function startLoop(
   let s = { ...initial };
   const reduced = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced) s.playing = false;
-  const meshes = newMeshes();
   const skel = { arr: new Float32Array(SKEL_MAX * 6), count: 0 };
-  let motion: Motion,
-    body: Body,
-    place: Placement,
-    frameBox: ReturnType<typeof bounds>,
-    path: Vec[] = [];
+  // The lifter on screen. Null only until the first body has arrived; after that a new body takes over once it's here.
+  let show: Performer | null = null;
+  let meshes: MeshBuf[] = [];
+  let path: Vec[] = [];
+  let waiting = false,
+    gone = false;
   let changed = true;
   let t = reduced ? 1.8 : 0;
   let yaw = s.view === "orbit" ? 50 : VIEW_YAW[s.view],
@@ -221,22 +176,28 @@ export function startLoop(
   let followD = 0;
 
   const setup = () => {
-    motion = s.exerciseId === DANCE_ID ? danceMotion() : (stretchMotion(s.exerciseId) ?? motionFor(s.exerciseId));
-    body = s.shape ?? BODIES[s.body];
-    place = placement(motion, body);
-    frameBox = bounds(motion, body, place);
-    const J0 = jointsAt(motion, body, 0);
+    const F = figureNow(s.body);
+    waiting = !F;
+    if (!F) {
+      const key = s.body;
+      // time stands still meanwhile, so the new lift starts from its first moment
+      loadFigure(key).then(
+        () => {
+          if (gone || !waiting || s.body !== key) return;
+          setup();
+          kick();
+        },
+        () => {
+          // offline before the body was ever fetched: the one already on screen carries on
+          waiting = false;
+        },
+      );
+      return;
+    }
     const targets = s.paint ? Object.fromEntries(Object.keys(s.paint).map((k) => [k, 1])) : targetsFor(s.exerciseId, s.highlight);
-    for (const m of meshes) {
-      evalPart(m.P, J0, body, m.pos, m.meta);
-      partWeights(m.P, m.meta, targets, m.weights, m.which);
-    }
-    path = [];
-    for (let i = 0; i <= 40; i++) {
-      const J = jointsAt(motion, body, i / 40);
-      const p = J.bar ?? (motion.hold === "R" ? J.handR : ([(J.handL[0] + J.handR[0]) / 2, (J.handL[1] + J.handR[1]) / 2, 0] as Vec));
-      path.push(p);
-    }
+    show = perform(s.exerciseId, s.shape ?? BODIES[s.body], F);
+    meshes = newMeshes(show, targets);
+    path = liftPath(show);
     changed = true;
     done = false;
   };
@@ -299,13 +260,14 @@ export function startLoop(
 
   function frame(now: number) {
     raf = 0;
-    if (!visible || document.hidden) return;
+    if (!show || !visible || document.hidden) return;
+    const { motion, body, place, box } = show;
     const dt = Math.min(0.05, Math.max(0, (now - (last || now)) / 1000));
     last = now;
     // With reduced motion the heart is drawn but doesn't beat, so a heart rate alone never keeps the figure moving.
     if (s.bpm && !reduced) beat = advanceBeat(beat, dt, s.bpm);
-    const cyc = cycleLength(motion.phases);
-    if (s.playing && !done) {
+    const cyc = show.rep;
+    if (s.playing && !done && !waiting) {
       t += dt * s.speed;
       if (s.reps && t >= cyc * s.reps) {
         t = cyc * s.reps - 1e-3;
@@ -333,24 +295,21 @@ export function startLoop(
         size = [r.width, r.height];
         scene.resize(r.width, r.height, Math.min(s.maxDpr ?? 2, window.devicePixelRatio || 1));
       }
-      const smp = target !== null ? { d: followD, label: "", effort: 0.4 + 0.6 * followD } : sample(motion.phases, t);
-      const J = jointsAt(motion, body, smp.d);
-      for (const m of meshes) {
-        if (m.P.kind === "hair" && !body.hair) continue;
-        evalPart(m.P, J, body, m.pos);
-      }
+      const at: Moment = target !== null ? show.posed(followD) : show.moment(t, !!s.calm || reduced);
+      const { J, d, effort } = at;
+      poseMeshes(show, at, meshes, !!s.paint);
       skel.count = s.skeleton ? skeletonSegments(J, body, skel.arr) : 0;
       const aspect = size[1] ? size[0] / size[1] : 1;
-      const distance = (frameBox.size * 2.45) / Math.min(1, aspect * 1.15);
-      lastCam = { yaw, pitch, target: frameBox.centre, distance, aspect };
-      const roll = place.roll(smp.d) + (s.lean ?? 0);
+      const distance = (box.size * 2.45) / Math.min(1, aspect * 1.15);
+      lastCam = { yaw, pitch, target: box.centre, distance, aspect };
+      const roll = place.roll(d) + (s.lean ?? 0);
       lastRoll = roll;
-      lastTurn = place.yaw(smp.d);
+      lastTurn = place.yaw(d);
       scene.draw({
         J,
-        d: smp.d,
-        effort: smp.effort,
-        cam: { yaw, pitch, target: frameBox.centre, distance, aspect },
+        d,
+        effort,
+        cam: { yaw, pitch, target: box.centre, distance, aspect },
         s,
         motion,
         body,
@@ -364,7 +323,7 @@ export function startLoop(
         heart: s.bpm ? { at: heartAt(J, body), beat: heartPulse(beat) } : null,
       });
       changed = false;
-      onPhase?.(smp.label);
+      onPhase?.(target !== null ? "" : sample(motion.phases, t).label);
     }
     if (animating) raf = requestAnimationFrame(frame);
   }
@@ -373,14 +332,14 @@ export function startLoop(
     lastTurn = 0;
   /** The painted muscle nearest the camera under a point on the canvas, or null. */
   function pick(x: number, y: number): Muscle | null {
-    if (!lastCam || !size[0]) return null;
+    if (!show || !lastCam || !size[0]) return null;
+    const { place } = show;
     const pr = projector(lastCam, size[0], size[1]);
     const R2 = 22 * 22;
     const hits: { z: number; d: number; m: number; w: number }[] = [];
     let zMin = Infinity;
     for (const m of meshes) {
-      if (m.P.kind === "hair" && !body.hair) continue;
-      for (let k = 0; k < m.P.NT * m.P.M; k++) {
+      for (let k = 0; k < m.which.length; k++) {
         const [sx, sy, z] = pr(placeVec([m.pos[k * 3], m.pos[k * 3 + 1], m.pos[k * 3 + 2]], lastRoll, place.lift, place.shiftZ, lastTurn));
         const d = (sx - x) ** 2 + (sy - y) ** 2;
         if (d > R2) continue;
@@ -449,6 +408,7 @@ export function startLoop(
       kick();
     },
     dispose() {
+      gone = true;
       if (raf) cancelAnimationFrame(raf);
       io?.disconnect();
       document.removeEventListener("visibilitychange", onVis);

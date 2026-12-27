@@ -14,7 +14,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
 
-import { serve } from "./helpers.mjs";
+import { GL_ARGS, serve } from "./helpers.mjs";
 
 const args = process.argv.slice(2);
 const upload = args.includes("--upload");
@@ -50,7 +50,7 @@ const server = await serve();
 const browser = await chromium.launch({
   ...(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {}),
   // SwiftShader gives headless Chromium WebGL; the flag below makes the site treat it as a GPU (as og-images.mjs).
-  args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
+  args: GL_ARGS,
 });
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
 await page.addInitScript(() => {

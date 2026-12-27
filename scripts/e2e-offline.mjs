@@ -5,7 +5,7 @@ import { chromium } from "playwright";
 import { base, check, finish, onboard } from "./helpers.mjs";
 
 const server = await base();
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
 const ctx = await browser.newContext({ viewport: { width: 412, height: 860 } });
 const page = await ctx.newPage();
 const fail = [];

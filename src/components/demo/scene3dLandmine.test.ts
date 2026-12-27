@@ -3,12 +3,14 @@ import { Color, Mesh, Vector3, type MeshBasicMaterial, type Object3D } from "thr
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { discSize } from "@/lib/demo/barPlates";
+import { loadFigure, perform } from "@/lib/demo/figure";
 import { jointsAt, placement } from "@/lib/demo/mesh";
 import { motionFor } from "@/lib/demo/motions";
 import { anchorAt, BODIES } from "@/lib/demo/rig";
 import { PLATE_FILL, type Loading } from "@/lib/plates";
 
-import { newMeshes, type Frame } from "./engine";
+import { type Frame } from "./engine";
+import { newMeshes } from "./figureMesh";
 
 const seen = vi.hoisted(() => ({ scene: null as Object3D | null }));
 
@@ -31,6 +33,8 @@ vi.mock("three", async (importOriginal) => {
   }
   return { ...real, WebGLRenderer };
 });
+
+const figure = await loadFigure("male");
 
 function frame(id: string, d: number, plates?: number[], bumper = false): Frame {
   const motion = motionFor(id);
@@ -60,7 +64,7 @@ function frame(id: string, d: number, plates?: number[], bumper = false): Frame 
     place,
     roll: place.roll(d),
     yaw: place.yaw(d),
-    meshes: newMeshes(),
+    meshes: newMeshes(perform(id, body, figure), {}),
     skel: { arr: new Float32Array(0), count: 0 },
     changed: true,
     path: [],
