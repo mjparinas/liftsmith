@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.reorderBelow.title": "Reordering leaves exercise details readable",
+  "wn.c.reorderBelow.body":
+    "Holding a lift to reorder it on Today or in Coming up puts the move buttons below the row, so the name, sets and weights stay full width.",
   "wn.c.strengthBoxes.title": "Strength score shows the whole weight",
   "wn.c.strengthBoxes.body":
     "Three-digit weights were cut off on phones in Tools › Strength score and the one-rep max calculator. Each lift now has room for its full number.",
@@ -663,6 +666,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.reorderBelow.title": "Reordenar deja legibles los detalles del ejercicio",
+  "wn.c.reorderBelow.body":
+    "Al mantener pulsado un ejercicio para cambiarlo de orden en Hoy o en Siguientes, los botones para moverlo pasan debajo de la fila, así que el nombre, las series y los pesos conservan todo su ancho.",
   "wn.c.strengthBoxes.title": "La puntuación de fuerza muestra el peso completo",
   "wn.c.strengthBoxes.body":
     "En el teléfono, los pesos de tres cifras salían cortados en la puntuación de fuerza y en la calculadora de 1RM. Ahora cada levantamiento tiene sitio para su número completo.",
@@ -1345,6 +1351,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.reorderBelow.title": "Réorganiser laisse les détails de l’exercice lisibles",
+  "wn.c.reorderBelow.body":
+    "Maintenir un mouvement appuyé pour changer son ordre dans Aujourd’hui ou À suivre place les boutons de déplacement sous la ligne, pour que le nom, les séries et les charges gardent toute leur largeur.",
   "wn.c.strengthBoxes.title": "Le score de force affiche le poids en entier",
   "wn.c.strengthBoxes.body":
     "Sur téléphone, les poids à trois chiffres étaient coupés dans le score de force et le calculateur de 1RM. Chaque mouvement a maintenant la place d’afficher son nombre complet.",
@@ -2031,6 +2040,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.reorderBelow.title": "Beim Umsortieren bleiben Übungsdetails lesbar",
+  "wn.c.reorderBelow.body":
+    "Hältst du eine Übung in Heute oder Als Nächstes gedrückt, um die Reihenfolge zu ändern, stehen die Verschieben-Tasten unter der Zeile, damit Name, Sätze und Gewichte die volle Breite behalten.",
   "wn.c.strengthBoxes.title": "Der Kraftwert zeigt das ganze Gewicht",
   "wn.c.strengthBoxes.body":
     "Auf dem Handy waren dreistellige Gewichte beim Kraftwert und im 1RM-Rechner abgeschnitten. Jetzt hat jede Übung Platz für die ganze Zahl.",
@@ -2712,6 +2724,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.reorderBelow.title": "Riordinare lascia leggibili i dettagli dell’esercizio",
+  "wn.c.reorderBelow.body":
+    "Tenendo premuto un esercizio per cambiarne l’ordine in Oggi o in Prossimi, i pulsanti per spostarlo vanno sotto la riga, così nome, serie e carichi mantengono tutta la larghezza.",
   "wn.c.strengthBoxes.title": "Il punteggio di forza mostra tutto il peso",
   "wn.c.strengthBoxes.body":
     "Sul telefono i pesi a tre cifre erano tagliati nel punteggio di forza e nel calcolatore del massimale. Ora ogni alzata ha spazio per il numero intero.",
@@ -3392,6 +3407,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.reorderBelow.title": "並び替え中も種目の詳細が読みやすいままになります",
+  "wn.c.reorderBelow.body":
+    "「今日」や「次の種目」で種目を長押しして順番を変えるとき、移動ボタンが行の下に並ぶようになり、種目名やセット・重量が狭くならずに読めます。",
   "wn.c.strengthBoxes.title": "筋力スコアで重量がすべて表示されます",
   "wn.c.strengthBoxes.body":
     "スマホの筋力スコアと1RM計算で、3桁の重量が途中で切れていました。各種目の数字が最後まで見えるようになりました。",
@@ -4035,6 +4053,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.reorderBelow.title": "Reordenar mantém os detalhes do exercício legíveis",
+  "wn.c.reorderBelow.body":
+    "Ao segurar um exercício para mudar a ordem em Hoje ou em A seguir, os botões de mover ficam abaixo da linha, para que o nome, as séries e as cargas mantenham toda a largura.",
   "wn.c.strengthBoxes.title": "A pontuação de força mostra o peso inteiro",
   "wn.c.strengthBoxes.body":
     "No celular, os pesos de três dígitos apareciam cortados na pontuação de força e na calculadora de 1RM. Agora cada levantamento tem espaço para o número completo.",
@@ -4705,6 +4726,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.reorderBelow.title": "순서를 바꿀 때도 운동 정보가 그대로 읽혀요",
+  "wn.c.reorderBelow.body":
+    "오늘이나 다음 운동에서 운동을 길게 눌러 순서를 바꿀 때 이동 버튼이 줄 아래로 내려가서, 이름과 세트·무게가 좁아지지 않고 한눈에 보여요.",
   "wn.c.strengthBoxes.title": "근력 점수에 무게가 모두 보여요",
   "wn.c.strengthBoxes.body": "휴대폰의 근력 점수와 1RM 계산기에서 세 자리 무게가 잘려 보였어요. 이제 운동마다 숫자가 끝까지 보여요.",
   "wn.c.athleteFigure.title": "새로운 3D 인체 모형",
@@ -5327,6 +5351,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.reorderBelow.title": "Zmiana kolejności nie ściska szczegółów ćwiczenia",
+  "wn.c.reorderBelow.body":
+    "Gdy przytrzymasz ćwiczenie, by zmienić jego kolejność w Dzisiaj lub Następne, przyciski przesuwania trafiają pod wiersz, dzięki czemu nazwa, serie i ciężary zachowują pełną szerokość.",
   "wn.c.strengthBoxes.title": "Wynik siłowy pokazuje cały ciężar",
   "wn.c.strengthBoxes.body":
     "Na telefonie trzycyfrowe ciężary były ucięte w wyniku siłowym i kalkulatorze 1RM. Teraz przy każdym boju mieści się cała liczba.",
@@ -5994,6 +6021,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.reorderBelow.title": "Sırayı değiştirirken hareket ayrıntıları okunaklı kalıyor",
+  "wn.c.reorderBelow.body":
+    "Bugün veya Sıradakiler listesinde bir hareketi basılı tutup sırasını değiştirirken taşıma düğmeleri satırın altına geçiyor; böylece ad, setler ve ağırlıklar tam genişlikte kalıyor.",
   "wn.c.strengthBoxes.title": "Güç puanı ağırlığın tamamını gösteriyor",
   "wn.c.strengthBoxes.body":
     "Telefonda üç haneli ağırlıklar güç puanında ve 1RM hesaplayıcısında kesiliyordu. Artık her kaldırışta sayının tamamı sığıyor.",

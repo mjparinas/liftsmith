@@ -26,7 +26,7 @@ Bump with `node scripts/bump-version.mjs minor` (or `patch`) in the same pull re
 
 ## Tied to What's new
 
-Each release in `RELEASES` (`src/lib/appNews.ts`, [What's new](whats-new.md)) carries the `version` it ships as, newest first, and the website's `/whats-new/` shows it next to the day. A release is one promotion: several feature pull requests merged before the same nightly promotion add their changes to the top release and move its `version` up to the newest bump; the first feature after a promotion starts a new release at the top, dated the next promotion's day (Pacific). `appNews.test.ts` fails when the top release's minor version isn't package.json's, so a minor bump can't land without its What's new entry. A patch bump may add a Fixed change to the top release, or none.
+Each release in `RELEASES` (`src/lib/appNews.ts`, [What's new](whats-new.md)) carries the `version` it ships as, newest first, and the website's `/whats-new/` shows it next to the day. A release is one promotion: several feature pull requests merged before the same nightly promotion add their changes to the top release and move its `version` up to the newest bump; the first feature after a promotion starts a new release at the top, dated the next promotion's day (Pacific). `appNews.test.ts` and `playNotes.test.ts` fail when the top release's `version` isn't package.json's, so neither a minor nor a patch bump can land without moving the top release's version for `scripts/play-notes.mjs`. A patch bump may add a Fixed change to the top release, or only move its `version`.
 
 ## Parallel pull requests
 
