@@ -14,7 +14,6 @@ import { BRAND } from "@/lib/brand";
 import { stretchMotion, stretchView } from "@/lib/demo/stretchMotions";
 import { EXERCISE_BY_ID } from "@/lib/exercises";
 import { stretchFaultIds } from "@/lib/formFaults";
-import type { Message } from "@/lib/i18n";
 import { ogImage } from "@/lib/ogImages";
 import { pageMeta } from "@/lib/pageMeta";
 import { muscleSlug } from "@/lib/seo";
@@ -42,18 +41,7 @@ import { WEB_TWIN } from "@/lib/webTwins";
 import { demoWords, equipmentLabels, exerciseNames, faultWords, muscleLabels } from "@/locales/site/fromApp";
 import { MUSCLE_TEXT } from "@/locales/site/muscle";
 import { STRETCH_TEXT } from "@/locales/site/stretches";
-import * as phase from "@/locales/text/phase";
-import * as str from "@/locales/text/str";
-import * as warm from "@/locales/text/warm";
-
-type Catalogue = { en: Record<string, Message> } & Partial<Record<SiteLang, Partial<Record<string, Message>>>>;
-
-/** One line of the app's own catalogues in a language (English where a line is missing). */
-export function appLine(lang: SiteLang, key: string): string {
-  const cat: Catalogue = key.startsWith("warm.") ? warm : str;
-  const m = cat[lang]?.[key] ?? cat.en[key];
-  return typeof m === "string" ? m : (m?.other ?? "");
-}
+import { appLine, stretchPhase } from "@/locales/site/stretches/fromApp";
 
 const H1 = "mt-3 text-3xl font-extrabold tracking-tight md:text-5xl";
 const H2 = "text-2xl font-bold tracking-tight";
@@ -249,7 +237,6 @@ function Reading({ c, lang, slugs }: { c: Ctx; lang: SiteLang; slugs: string[] }
 function Demo({ c, lang, s }: { c: Ctx; lang: SiteLang; s: Stretch }) {
   const phases: Record<string, string> = {};
   if (lang !== "en") {
-    const cat = phase as unknown as Catalogue;
     for (const row of stretchMotion(demoId(s.id))?.phases ?? []) {
       const label = row[3];
       const word = label.replace(/ · [\d.]+s$/, "");
@@ -257,8 +244,8 @@ function Demo({ c, lang, s }: { c: Ctx; lang: SiteLang; s: Stretch }) {
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-|-$/g, "")}`;
-      const m = cat[lang]?.[key];
-      if (typeof m === "string") phases[word] = m;
+      const m = stretchPhase(lang, key);
+      if (m !== undefined) phases[word] = m;
     }
   }
   const still = STRETCH_STILLS[s.id];

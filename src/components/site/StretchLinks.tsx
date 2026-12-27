@@ -1,13 +1,13 @@
 // Links from muscle and exercise pages into the public stretching library.
 import Link from "next/link";
 
-import { appLine } from "@/components/site/StretchLibraryView";
 import { localPath, type SiteLang } from "@/lib/siteLang";
 import { STRETCHES } from "@/lib/stretches";
 import { collectionForMuscle, publicStretchPath, STRETCH_COLLECTIONS, stretchPath, WARMUP_ROUTINES } from "@/lib/stretchLibrary";
 import type { Exercise, Muscle } from "@/lib/types";
 import { STRETCH_TEXT } from "@/locales/site/stretches";
 import { STRETCH_FOOTER } from "@/locales/site/stretches/footer";
+import { appLine } from "@/locales/site/stretches/fromApp";
 
 export function StretchLinks({ lang = "en", muscle, exercise }: { lang?: SiteLang; muscle?: Muscle; exercise?: Exercise }) {
   const t = STRETCH_TEXT[lang];

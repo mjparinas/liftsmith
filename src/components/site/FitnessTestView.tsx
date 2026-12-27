@@ -5,7 +5,7 @@ import { BRAND } from "@/lib/brand";
 import { BALANCE_CAP, BALANCE_REF, CHAIR_OLDER, CHAIR_YOUNG, reference, RETEST_DAYS, type FitReference } from "@/lib/fitTests";
 import { pageMeta } from "@/lib/pageMeta";
 import type { FitTest } from "@/lib/types";
-import { en } from "@/locales/text/ft";
+import { fitnessTestWords } from "@/locales/site/fitnessTests";
 
 import { PublicFitnessTest } from "./PublicFitnessTest";
 import { LinkGrid } from "./SiteChrome";
@@ -88,7 +88,7 @@ function ChairContent() {
         </P>
       </ToolSection>
       <ToolSection title="What the chair stand test measures">
-        <P>{en["ft.chair.why"].split(" Typical counts:")[0]}</P>
+        <P>{fitnessTestWords("chair").why.split(" Typical counts:")[0]}</P>
         <P>
           The test needs only a chair, which makes it easy to repeat at home. It combines leg strength, the speed at which you produce it,
           and endurance over half a minute.
@@ -144,7 +144,7 @@ function BalanceContent() {
         </P>
       </ToolSection>
       <ToolSection title="What the one-leg balance test measures">
-        <P>{en["ft.balance.why"].split(" Typical times:")[0]}</P>
+        <P>{fitnessTestWords("balance").why.split(" Typical times:")[0]}</P>
         <P>
           Closing your eyes removes visual cues, so most people hold a closed-eye stand for much less time. Always compare open eyes with
           open eyes and closed eyes with closed eyes.
@@ -204,7 +204,7 @@ function HangContent() {
         </P>
       </ToolSection>
       <ToolSection title="What the dead hang test measures">
-        <P>{en["ft.hang.why"]}</P>
+        <P>{fitnessTestWords("hang").why}</P>
         <P>
           In that study, grip strength was measured with a hand dynamometer, which is different from hanging. A dead hang is best used as a
           grip and shoulder check that you repeat over time.
@@ -308,6 +308,7 @@ const READING: Record<FitTest, { href: string; label: string }[]> = {
 
 export function FitnessTestView({ test }: { test: FitTest }) {
   const p = FITNESS_TEST_PAGES[test];
+  const words = fitnessTestWords(test);
   const others = (["chair", "balance", "hang"] as const).filter((t) => t !== test);
   return (
     <ToolPage
@@ -343,7 +344,7 @@ export function FitnessTestView({ test }: { test: FitTest }) {
               }))}
             />
           </ToolSection>
-          <p className="text-sm text-muted">{en["ft.disclaimer"]}</p>
+          <p className="text-sm text-muted">{words.disclaimer}</p>
         </>
       }
       reading={READING[test]}
@@ -351,11 +352,11 @@ export function FitnessTestView({ test }: { test: FitTest }) {
       <PublicFitnessTest
         test={test}
         text={{
-          how: [en[`ft.${test}.how.1`], en[`ft.${test}.how.2`], en[`ft.${test}.how.3`]],
-          field: en[`ft.field.${test}`],
-          todo: en[`ft.todo.${test}`],
-          topped: en["ft.todo.topped"],
-          disclaimer: en["ft.disclaimer"],
+          how: words.how,
+          field: words.field,
+          todo: words.todo,
+          topped: words.topped,
+          disclaimer: words.disclaimer,
         }}
       />
     </ToolPage>

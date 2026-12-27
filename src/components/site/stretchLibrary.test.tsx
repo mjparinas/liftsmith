@@ -30,9 +30,10 @@ import {
 import { MUSCLES } from "@/lib/types";
 import { STRETCH_TEXT } from "@/locales/site/stretches";
 import { STRETCH_FOOTER } from "@/locales/site/stretches/footer";
+import { appLine } from "@/locales/site/stretches/fromApp";
 
 import { MuscleView } from "./MuscleView";
-import { appLine, stretchIndexMeta, StretchIndexView, StretchLibraryView, stretchMeta } from "./StretchLibraryView";
+import { stretchIndexMeta, StretchIndexView, StretchLibraryView, stretchMeta } from "./StretchLibraryView";
 import { StretchLinks } from "./StretchLinks";
 
 const root = process.cwd();
