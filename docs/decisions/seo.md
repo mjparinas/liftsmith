@@ -65,10 +65,18 @@ What to watch: in two to four weeks, Performance › Queries for the searches ab
 ## Rules
 
 - A new page template gets a title built for the search (what, then the intent words: how to, muscles, alternatives, chart, calculator) through a candidates list that fits 60 characters, and a description that answers first.
-- Blog copy stays English only and never names another app; competitors appear only on compare, alternatives and import pages ([Public pages and SEO](public-pages-and-seo.md)).
+- Most blog posts and guides are English, and selected articles are translated into every site language (2026-12-27); blog copy never names another app; competitors appear only on compare, alternatives and import pages ([Public pages and SEO](public-pages-and-seo.md)).
 - Structured data only describes what's on the page. No fake ratings, no `Product` for the app.
 - A web address is made from a name through `slugify`, which spells other scripts in Latin letters; a name it can't spell gets a code of its own, never a shared fallback folder.
 - A sitemap that can grow past 50,000 addresses is a sitemap index of parts.
 - A link to a page that is noindex on purpose carries `rel="nofollow"`, and a tool page that is always noindex (a poster, a report form) is kept out of crawling in `robots.ts`.
 - A bulk page (a gym, a city) opens with a line built from its own facts, never only template words, and that line is its description.
 - Two exercises never share a name on the website: a library name used twice gets a `WEB_TWIN` entry in the same change, so one page holds the ranking.
+
+## New calculators (2026-12-27)
+
+- **Three new tools in `TOOL_PAGES`**, in English: `/tools/lifting-goal-calculator/` estimates the time to a target lift with `forecast()` and `project()` from `src/lib/goals.ts`; `/tools/weight-converter/` converts gym weights between kg and lb and lists common dumbbells, plates, bars and kettlebells; `/tools/protein-calculator/` uses `foodTargets()` from `src/lib/foodTargets.ts`, so under-18s get protein only, with no fat-loss goal or calories.
+- **Four milestone pages** use the same lifting goal calculator with a fixed target: `/tools/two-plate-bench-press/`, `/tools/100-kg-squat/`, `/tools/315-lb-deadlift/` and `/tools/135-lb-overhead-press/`. Each has its own training advice, sample week and questions (`src/content/liftingMilestones.ts`). They're registered in `src/lib/seoAdditions/tools.ts`, reuse the matching exercise's preview card, and are linked from the tools index and the lifting goal calculator.
+- **Returning after a break:** the calculator is embedded in the English `/blog/getting-back-into-lifting/#return-calculator`, without a separate page that would repeat the article. It uses `layoff()` from `src/lib/layoff.ts` and rounds with `roundLoad()`. The tools index, the warm-up calculator, the lifting goal calculator and `/blog/clean-slate-easier-first-week-back/` link to it.
+- **Inputs:** calculator inputs live only in the address (`useToolQuery`), in kg or lb. The public calculators build temporary in-memory data for the app's own functions and store nothing. The three public fitness tests are described in [Fitness tests](fitness-tests.md).
+- The new pages are English only; translating them means translating every page and its content together. Preview thumbnails are captured by `scripts/tool-previews.mjs`.

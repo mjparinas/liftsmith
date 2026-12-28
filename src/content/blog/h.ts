@@ -1,7 +1,7 @@
 import type { Article } from "../articles";
 
 // Blog, part eight: stretching. Cool-down stretches after lifting, dynamic versus static stretching,
-// a rest-day routine and tight hips. Stretches aren't exercise pages, so they're named in the text.
+// a rest-day routine and tight hips. Stretches link to their pages in the public stretching library.
 export const BLOG_H: Article[] = [
   {
     slug: "stretches-after-lifting",
@@ -37,15 +37,18 @@ export const BLOG_H: Article[] = [
       { h2: "A cool-down for each kind of day" },
       {
         ul: [
-          "**Push day (chest, shoulders, triceps):** doorway chest stretch, cross-body shoulder stretch, overhead triceps stretch, child's pose.",
-          "**Pull day (back, biceps):** kneeling lat stretch, thread the needle, child's pose, hands-behind-back stretch.",
-          "**Leg day:** standing quad stretch, half-kneeling hip flexor stretch, lying hamstring stretch, figure-four, wall calf stretch.",
-          "**Full body:** downward dog, pigeon, doorway chest stretch, lying twist.",
+          "**Push day (chest, shoulders, triceps):** [doorway chest stretch](/stretches/doorway-chest-stretch/), [cross-body shoulder stretch](/stretches/cross-body-shoulder-stretch/), [overhead triceps stretch](/stretches/overhead-triceps-stretch/), [child's pose](/stretches/childs-pose/).",
+          "**Pull day (back, biceps):** [kneeling lat stretch](/stretches/kneeling-lat-stretch/), [thread the needle](/stretches/thread-the-needle/), child's pose, [hands-behind-back stretch](/stretches/hands-behind-back-stretch/).",
+          "**Leg day:** [standing quad stretch](/stretches/standing-quad-stretch/), [half-kneeling hip flexor stretch](/stretches/half-kneeling-hip-flexor-stretch/), [lying hamstring stretch](/stretches/lying-hamstring-stretch/), [figure-four](/stretches/figure-four-stretch/), [wall calf stretch](/stretches/wall-calf-stretch/).",
+          "**Full body:** [downward dog](/stretches/downward-dog/), [pigeon](/stretches/pigeon-stretch/), doorway chest stretch, [lying twist](/stretches/lying-twist/).",
         ],
       },
       { h2: "A cool-down made from your workout" },
       {
         p: "When you finish a workout in Liftsmith, the Done screen offers a **Cool down** for the muscles you just trained: about five minutes of holds, each with a line saying why it's there. A player times every stretch, tells you when to switch sides and shows each one on the same 3D figure as the exercise demos. You can drop any stretch, skip the whole thing, or turn the offer off in Settings.",
+      },
+      {
+        p: "The [stretching and mobility library](/stretches/) has instructions and a demo for every stretch. If you want to prepare for your next session, try the [warm-up before squats](/stretches/warm-up-before-squats/) or the [warm-up before bench press](/stretches/warm-up-before-bench-press/).",
       },
     ],
     faq: [
@@ -78,9 +81,9 @@ export const BLOG_H: Article[] = [
       },
       {
         ul: [
-          "**For legs:** leg swings, bodyweight squats, side lunges, toy soldiers, a lunge with a reach.",
-          "**For upper body:** arm circles, band pull-aparts, scapular push-ups, open-book rotations.",
-          "**To raise your pulse:** marching, jumping jacks or a few minutes on a rower.",
+          "**For legs:** [leg swings](/stretches/leg-swings/), [bodyweight squats](/stretches/bodyweight-squats/), [side lunges](/stretches/side-lunges/), [toy soldiers](/stretches/toy-soldiers/), a [lunge with a reach](/stretches/lunge-with-a-reach/).",
+          "**For upper body:** [arm circles](/stretches/arm-circles/), [band pull-aparts](/stretches/band-pull-aparts/), [scapular push-ups](/stretches/scapular-push-ups/), [open-book rotations](/stretches/open-book-rotations/).",
+          "**To raise your pulse:** [marching](/stretches/marching-in-place/), [jumping jacks](/stretches/jumping-jacks/) or a few minutes on a rower.",
         ],
       },
       { cta: "stretch" },
@@ -102,6 +105,9 @@ export const BLOG_H: Article[] = [
       },
       {
         p: "Liftsmith keeps the two apart for you: 25 warm-up moves and 23 cool-down holds, each with a 3D demo. **Warm up first** on Today builds a warm-up for today's plan, and the Done screen offers a cool-down for what you trained.",
+      },
+      {
+        p: "Follow a complete sequence with the [warm-up before squats](/stretches/warm-up-before-squats/), [warm-up before deadlifts](/stretches/warm-up-before-deadlift/) or [warm-up before running](/stretches/warm-up-before-running/). The [stretching and mobility library](/stretches/) lists all the warm-up moves and cool-down holds by body area.",
       },
     ],
     faq: [
@@ -139,14 +145,14 @@ export const BLOG_H: Article[] = [
       },
       {
         ol: [
-          "**Cat and cow,** slowly, 8 reps, to loosen your back.",
-          "**Downward dog,** pedalling your heels gently.",
-          "**Half-kneeling hip flexor stretch,** squeezing the glute of the back leg.",
-          "**Pigeon or figure-four** for your glutes and hips.",
-          "**Lying hamstring stretch** with a towel or band round your foot.",
-          "**Doorway chest stretch** for tight pecs and shoulders.",
-          "**Thread the needle** for your upper back.",
-          "**Child's pose** to finish, arms long.",
+          "[Cat and cow](/stretches/cat-cow/), slowly, 8 reps, to loosen your back.",
+          "[Downward dog](/stretches/downward-dog-pedal/), pedalling your heels gently.",
+          "[Half-kneeling hip flexor stretch](/stretches/half-kneeling-hip-flexor-stretch/), squeezing the glute of the back leg.",
+          "[Pigeon](/stretches/pigeon-stretch/) or [figure-four](/stretches/figure-four-stretch/) for your glutes and hips.",
+          "[Lying hamstring stretch](/stretches/lying-hamstring-stretch/) with a towel or band round your foot.",
+          "[Doorway chest stretch](/stretches/doorway-chest-stretch/) for tight pecs and shoulders.",
+          "[Thread the needle](/stretches/thread-the-needle/) for your upper back.",
+          "[Child's pose](/stretches/childs-pose/) to finish, arms long.",
         ],
       },
       { cta: "stretch" },
@@ -156,6 +162,9 @@ export const BLOG_H: Article[] = [
       },
       {
         p: "Liftsmith does this on its own. On a rest day, Today's rest card offers **Stretch today**: about eight minutes of holds for what you trained in the last two days, or the whole body if you've had a break. A player times each one and tells you when to switch sides, and the **Stretch library** under Progress › All tools lets you pick any stretches you like, any day.",
+      },
+      {
+        p: "For more choices, browse the [stretching and mobility library](/stretches/), including [hip stretches](/stretches/hips/), [hamstring stretches](/stretches/hamstrings/) and [back stretches](/stretches/back/).",
       },
     ],
     faq: [
@@ -193,12 +202,12 @@ export const BLOG_H: Article[] = [
       { h2: "Six stretches for tight hips" },
       {
         ol: [
-          "**Half-kneeling hip flexor stretch:** one knee down, squeeze that side's glute and shift forward gently. 30 to 45 seconds each side.",
-          "**Pigeon:** front shin across, back leg long, fold forward over the front leg.",
-          "**Figure-four:** on your back, ankle over the opposite knee, pull the bottom leg in. A gentler pigeon.",
-          "**Butterfly:** soles together, knees out, lean forward with a long back.",
-          "**Side lunges:** shift side to side to open the inner thighs, slowly, 8 reps each side.",
-          "**Lunge with a reach:** a deep lunge with a twist and reach that moves the whole hip. Great before leg day.",
+          "[Half-kneeling hip flexor stretch](/stretches/half-kneeling-hip-flexor-stretch/): one knee down, squeeze that side's glute and shift forward gently. 30 to 45 seconds each side.",
+          "[Pigeon](/stretches/pigeon-stretch/): front shin across, back leg long, fold forward over the front leg.",
+          "[Figure-four](/stretches/figure-four-stretch/): on your back, ankle over the opposite knee, pull the bottom leg in. A gentler pigeon.",
+          "[Butterfly](/stretches/butterfly-stretch/): soles together, knees out, lean forward with a long back.",
+          "[Side lunges](/stretches/side-lunges/): shift side to side to open the inner thighs, slowly, 8 reps each side.",
+          "[Lunge with a reach](/stretches/lunge-with-a-reach/): a deep lunge with a twist and reach that moves the whole hip. Great before leg day.",
         ],
       },
       { cta: "stretch" },
@@ -212,6 +221,9 @@ export const BLOG_H: Article[] = [
       { h2: "Find them in the stretch library" },
       {
         p: "Every one of these is in Liftsmith's stretch library (Progress › All tools), with a 3D demo and how-to. Search by name or muscle, or pick a muscle chip, tick the ones you want and press Start, any day, no workout needed.",
+      },
+      {
+        p: "Read more about these and other movements in [hip stretches](/stretches/hips/), or try the [couch stretch](/stretches/couch-stretch/). Before leg day, follow the [warm-up before squats](/stretches/warm-up-before-squats/).",
       },
     ],
     faq: [

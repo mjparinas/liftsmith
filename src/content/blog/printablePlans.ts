@@ -47,6 +47,9 @@ export const BLOG_PRINTABLE_PLANS: Article[] = [
       {
         p: "Both work. Paper is quick and quiet. The app picks each weight for you, starts the rest timer, moves you up when you've earned a step and keeps every set for your progress. Many lifters print the plan for the gym wall and log in the app, and the QR code is there for the day you want to switch.",
       },
+      {
+        p: "If you write your own workouts, use one of our free [blank printable templates](/printables/), including a weekly workout log and a personal best tracker.",
+      },
     ],
     faq: [
       [

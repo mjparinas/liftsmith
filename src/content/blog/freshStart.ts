@@ -36,6 +36,9 @@ export const BLOG_FRESH_START: Article[] = [
       {
         p: "Every exercise on Today says why it has fewer sets, and a small **Easier week** chip shows how many days are left. Tap it to read what's changed, or press **Train as usual** if you'd rather go straight back to your normal plan. After seven days the plan returns to its usual sets and effort on its own.",
       },
+      {
+        p: "To work out your own numbers, use the [return-to-lifting calculator](/blog/getting-back-into-lifting/#return-calculator). Enter your previous weight and the days you were away.",
+      },
       { cta: "comeback" },
       { h2: "Why easier is the faster way back" },
       {

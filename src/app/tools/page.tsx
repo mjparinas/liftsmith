@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { Crumbs, CtaBanner, SitePage } from "@/components/site/SiteChrome";
+import { Crumbs, CtaBanner, LinkGrid, SitePage } from "@/components/site/SiteChrome";
+import { LIFTING_MILESTONES, milestonePath } from "@/content/liftingMilestones";
 import { BRAND } from "@/lib/brand";
 import { pageMeta } from "@/lib/pageMeta";
 import { TOOL_PAGES } from "@/lib/seo";
@@ -46,6 +47,19 @@ export default function ToolsIndex() {
           </li>
         ))}
       </ul>
+      <section className="mt-10">
+        <h2 className="text-2xl font-bold tracking-tight">Lifting milestones and coming back</h2>
+        <LinkGrid
+          items={[
+            ...LIFTING_MILESTONES.map((m) => ({ href: milestonePath(m), title: m.name, body: m.blurb })),
+            {
+              href: "/blog/getting-back-into-lifting/#return-calculator",
+              title: "Weights after a break",
+              body: "Calculate your starting weights when you return to lifting, in our guide to getting back into it.",
+            },
+          ]}
+        />
+      </section>
       <CtaBanner
         cta="tools-index-end"
         title="Let the app do the math for you"

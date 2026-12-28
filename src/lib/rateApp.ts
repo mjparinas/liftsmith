@@ -102,11 +102,14 @@ export function noteRatingCool(reason: RatingCoolReason, now = Date.now()): void
   }
 }
 
-export function lastRatingCool(): number | null {
+export function lastRatingCool(setupDeclinedAt?: number): number | null {
   try {
     const raw = localStorage.getItem(COOL_KEY);
     if (!raw) return null;
-    const v = JSON.parse(raw) as { at?: unknown };
+    const v = JSON.parse(raw) as { at?: unknown; reason?: unknown };
+    // Older versions recorded choosing the free plan during setup as a paywall cool-off.
+    if (v.reason === "paywall" && typeof v.at === "number" && setupDeclinedAt != null && Math.abs(v.at - setupDeclinedAt) < 2000)
+      return null;
     return typeof v.at === "number" && v.at > 0 ? v.at : null;
   } catch {
     return null;
@@ -165,8 +168,10 @@ export async function openStoreListing(): Promise<boolean> {
   return true;
 }
 
-type AskInput = Omit<RatingMoment, "lastAsked" | "coolAt" | "trialLapsed"> & {
+export type AskInput = Omit<RatingMoment, "lastAsked" | "coolAt" | "trialLapsed"> & {
   trialLapsed?: boolean;
+  /** When the lifter chose the free plan during setup (older versions stored a cool-off then). */
+  setupDeclinedAt?: number;
 };
 
 /** Shows the store's rating prompt if the moment is right. Returns whether it asked. */
@@ -177,7 +182,7 @@ export async function maybeAskRating(m: AskInput): Promise<boolean> {
     !shouldAskRating({
       ...m,
       lastAsked: lastRatingAsk(),
-      coolAt: lastRatingCool(),
+      coolAt: lastRatingCool(m.setupDeclinedAt),
       trialLapsed: m.trialLapsed ?? false,
     })
   )
@@ -194,4 +199,27 @@ export async function maybeAskRating(m: AskInput): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+let deferred: ReturnType<typeof setTimeout> | undefined;
+
+/**
+ * The lifter left Done before the 3.5 s celebration ended. Keep that happy moment for up to two minutes and ask
+ * once they are on Today (or back on Done), visible, with no workout or dialog open.
+ */
+export function deferRating(read: () => AskInput | null, safe: () => boolean, delay = 1000): void {
+  if (!plugin() || !isNative()) return;
+  clearTimeout(deferred);
+  const until = Date.now() + 2 * 60_000;
+  const tick = () => {
+    deferred = undefined;
+    const m = read();
+    if (!m || Date.now() > until) return;
+    if (!safe() || document.visibilityState === "hidden" || document.querySelector('[role="dialog"], [role="alertdialog"], dialog[open]')) {
+      deferred = setTimeout(tick, 1000);
+      return;
+    }
+    void maybeAskRating(m);
+  };
+  deferred = setTimeout(tick, delay);
 }

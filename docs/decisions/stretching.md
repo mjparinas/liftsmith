@@ -55,6 +55,12 @@ The library has a search box like the exercise browser's (PR #185), using the sa
 
 Shared web code: Android, iOS and the web app get the same screens. The only native code is `ScreenAwake` (above), on both phones.
 
+## Public stretching library (2026-12-27)
+
+The website publishes all 61 stretches at `/stretches/<slug>/`, with an index at `/stretches/`, ten body-area collections (such as `/stretches/hips/`) and five warm-up routines (before squats, bench press, deadlift, running and overhead press), in all ten site languages. `src/lib/stretchLibrary.ts` holds the public slugs and extra notes; `src/lib/seoAdditions/stretches.ts` registers the sitemap routes and reuses existing preview cards. Each stretch page shows the app's translated instructions, muscles and dose, plus equipment, position, tips, common mistakes, a 3D demo, related stretches and a link to the app's library (`/app/#/stretch`). English pages add two notes specific to each stretch; the other languages use translated position and body-area tips. Seven stretches that share an exercise's movement fall back to that exercise's still without 3D; the others show their name. The words around them are in `src/locales/site/stretches/`. The stretching blog posts, muscle pages, exercise pages and both footers link into the library. `src/components/site/stretchLibrary.test.tsx` checks unique slugs, routes, translations, links and metadata.
+
+Without a GPU, every public stretch page shows a still: the matching exercise's still for the seven stretches that share its movement, and `public/stills/stretch-<id>.webp` for the rest, drawn by `scripts/og-images.mjs --missing`.
+
 ## Follow-ups
 
 - The library's muscle chips and the exercise browser's are two copies of the same row; pull them into one shared component if a third place needs it.

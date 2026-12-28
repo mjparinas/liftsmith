@@ -119,13 +119,13 @@ Play Console › Monetization setup: "Contains in-app purchases" is ticked, beca
 
 ## Phone screenshots (8, 1080×1920)
 
-`store/play/phone/`. The caption is drawn on each image; the same words are here so the listing and the art agree.
+`store/play/phone/`. The caption is drawn on each image; the same words are here so the listing and the art agree. The first two lead with the planned exercises and the one-tap Log set. `PLAY_PHONE_ONLY=1` on `play-capture.mjs` and `play-compose.mjs` makes only the English phone shots, including the App Store versions; run `node scripts/email-images.mjs` afterwards to update the email pictures, which keep their own numbering.
 
 | # | File | Headline | Line |
 | --- | --- | --- | --- |
 | 1 | 01-today.jpg | Your workout, already planned | Built from your gym, your recovery and your training block |
-| 2 | 02-today-plan.jpg | Every exercise says why | Recovery, weekly sets and last time, in plain words |
-| 3 | 03-workout.jpg | One tap logs the set | Target weight, plates per side and a 3D demo of every lift |
+| 2 | 02-workout.jpg | One tap logs the set | Target weight, plates per side and a 3D demo of every lift |
+| 3 | 03-today-plan.jpg | Every exercise says why | Recovery, weekly sets and last time, in plain words |
 | 4 | 04-why.jpg | Why this weight? | Tap to see the rule behind every number |
 | 5 | 05-rest.jpg | The rest timer runs itself | Load the next set's plates while you rest |
 | 6 | 06-recovery.jpg | See what's recovered | Every muscle, from your own sets |
@@ -156,6 +156,8 @@ Play Console › Monetization setup: "Contains in-app purchases" is ticked, beca
 `store/play/feature-graphic.png`: the icon, "Your next set, already planned." and two real screens. Play may put a play button over the middle when there is a video, so the text sits on the left. It uses `public/icon.svg` until the new app icon lands; save the new icon as `store/play/icon-512.png` and re-run `play-compose.mjs` and `play-video.mjs`.
 
 ## Promo video
+
+The listing's video (checked 2026-12-27) is the unlisted YouTube video "Liftsmith demo": https://www.youtube.com/watch?v=anDka5mRAj0
 
 Play takes a YouTube link. Upload `store/play/promo-video.mp4` (1920×1080, about 31 s, no sound) to YouTube as public or unlisted, with ads off, and paste the link. Add music in YouTube Studio's audio library if you want sound (royalty-free only).
 

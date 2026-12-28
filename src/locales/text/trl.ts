@@ -36,6 +36,11 @@ export const en = {
   "trl.done.eased": "It made today easier because your recovery was low.",
   "trl.done.pushed": "It pushed today because you were well recovered.",
   "trl.done.left": { one: "{count} day left in your trial.", other: "{count} days left in your trial." },
+  "trl.done.planned": "Pro planned this workout from your gym and your recovery. It uses the sets you logged today to plan your next one.",
+  "trl.free.title": "Your adaptive workout",
+  "trl.free.body":
+    "This workout was planned from your gym, your recovery and your training history. Pro plans every workout this way, using the sets you logged today.",
+  "trl.free.button": "See Pro for every workout",
 } as const;
 
 type Key = keyof typeof en;
@@ -73,6 +78,12 @@ export const es: Partial<Record<Key, Message>> = {
   "trl.done.eased": "Hizo el día más fácil porque tu recuperación era baja.",
   "trl.done.pushed": "Apretó hoy porque estabas bien recuperado.",
   "trl.done.left": { one: "Te queda {count} día de prueba.", other: "Te quedan {count} días de prueba." },
+  "trl.done.planned":
+    "Pro planificó este entrenamiento según tu gimnasio y tu recuperación. Usará las series que registraste hoy para planificar el siguiente.",
+  "trl.free.title": "Tu entrenamiento adaptativo",
+  "trl.free.body":
+    "Este entrenamiento se planificó según tu gimnasio, tu recuperación y tu historial. Pro planifica así todos tus entrenamientos, usando las series que registraste hoy.",
+  "trl.free.button": "Ver Pro para todos tus entrenamientos",
 };
 
 export const fr: Partial<Record<Key, Message>> = {
@@ -108,6 +119,12 @@ export const fr: Partial<Record<Key, Message>> = {
   "trl.done.eased": "Il a allégé la séance, car votre récupération était basse.",
   "trl.done.pushed": "Il a poussé la séance, car vous étiez bien récupéré.",
   "trl.done.left": { one: "Il vous reste {count} jour d'essai.", other: "Il vous reste {count} jours d'essai." },
+  "trl.done.planned":
+    "Pro a planifié cette séance selon votre salle et votre récupération. Les séries enregistrées aujourd'hui serviront à planifier la suivante.",
+  "trl.free.title": "Votre séance adaptative",
+  "trl.free.body":
+    "Cette séance a été planifiée selon votre salle, votre récupération et votre historique. Pro planifie ainsi toutes vos séances, en utilisant les séries enregistrées aujourd'hui.",
+  "trl.free.button": "Voir Pro pour toutes vos séances",
 };
 
 export const de: Partial<Record<Key, Message>> = {
@@ -143,6 +160,12 @@ export const de: Partial<Record<Key, Message>> = {
   "trl.done.eased": "Es hat den Tag leichter gemacht, weil deine Erholung niedrig war.",
   "trl.done.pushed": "Es hat heute mehr gefordert, weil du gut erholt warst.",
   "trl.done.left": { one: "Noch {count} Tag im Test.", other: "Noch {count} Tage im Test." },
+  "trl.done.planned":
+    "Pro hat dieses Training passend zu deinem Gym und deiner Erholung geplant. Die heute eingetragenen Sätze fließen in die Planung des nächsten Trainings ein.",
+  "trl.free.title": "Dein adaptives Training",
+  "trl.free.body":
+    "Dieses Training wurde passend zu deinem Gym, deiner Erholung und deinem Trainingsverlauf geplant. Pro plant jedes Training so und nutzt dabei die Sätze, die du heute eingetragen hast.",
+  "trl.free.button": "Pro für jedes Training ansehen",
 };
 
 export const it: Partial<Record<Key, Message>> = {
@@ -178,6 +201,12 @@ export const it: Partial<Record<Key, Message>> = {
   "trl.done.eased": "Ha reso la giornata più leggera perché il tuo recupero era basso.",
   "trl.done.pushed": "Ha spinto di più oggi perché eri ben recuperato.",
   "trl.done.left": { one: "Ti resta {count} giorno di prova.", other: "Ti restano {count} giorni di prova." },
+  "trl.done.planned":
+    "Pro ha pianificato questo allenamento in base alla tua palestra e al tuo recupero. Userà le serie registrate oggi per pianificare il prossimo.",
+  "trl.free.title": "Il tuo allenamento adattivo",
+  "trl.free.body":
+    "Questo allenamento è stato pianificato in base alla tua palestra, al tuo recupero e alla tua cronologia. Pro pianifica così ogni allenamento, usando le serie registrate oggi.",
+  "trl.free.button": "Scopri Pro per ogni allenamento",
 };
 
 export const ja: Partial<Record<Key, Message>> = {
@@ -212,6 +241,12 @@ export const ja: Partial<Record<Key, Message>> = {
   "trl.done.eased": "回復度が低かったので、今日は軽めにしました。",
   "trl.done.pushed": "よく回復していたので、今日は強めにしました。",
   "trl.done.left": { other: "トライアルは残り{count}日です。" },
+  "trl.done.planned":
+    "Proがジムの設備と回復状況に合わせて、このワークアウトを作成しました。今日記録したセットは、次回のプランに使われます。",
+  "trl.free.title": "アダプティブワークアウト",
+  "trl.free.body":
+    "このワークアウトは、ジムの設備、回復状況、トレーニング履歴に合わせて作成されました。Proでは、今日記録したセットを使って毎回のワークアウトをこのように作成します。",
+  "trl.free.button": "毎回のワークアウトにProを使う",
 };
 
 export const pt: Partial<Record<Key, Message>> = {
@@ -262,6 +297,12 @@ export const pt: Partial<Record<Key, Message>> = {
     one: "Falta {count} dia no seu teste.",
     other: "Faltam {count} dias no seu teste.",
   },
+  "trl.done.planned":
+    "O Pro planejou este treino com base na sua academia e na sua recuperação. Ele usará as séries registradas hoje para planejar o próximo.",
+  "trl.free.title": "Seu treino adaptativo",
+  "trl.free.body":
+    "Este treino foi planejado com base na sua academia, na sua recuperação e no seu histórico. O Pro planeja todos os treinos assim, usando as séries que você registrou hoje.",
+  "trl.free.button": "Ver o Pro para todos os treinos",
 };
 
 export const ko: Partial<Record<Key, Message>> = {
@@ -305,6 +346,11 @@ export const ko: Partial<Record<Key, Message>> = {
   "trl.done.left": {
     other: "체험 기간이 {count}일 남았어요.",
   },
+  "trl.done.planned": "Pro가 운동 장소와 회복 상태에 맞춰 이번 운동을 계획했어요. 오늘 기록한 세트는 다음 운동을 계획할 때 사용돼요.",
+  "trl.free.title": "나의 적응형 운동",
+  "trl.free.body":
+    "이번 운동은 운동 장소, 회복 상태, 운동 기록을 바탕으로 계획됐어요. Pro는 오늘 기록한 세트를 활용해 매번 이렇게 운동을 계획해요.",
+  "trl.free.button": "모든 운동을 위한 Pro 보기",
 };
 
 export const tr: Partial<Record<Key, Message>> = {
@@ -356,6 +402,12 @@ export const tr: Partial<Record<Key, Message>> = {
     one: "Deneme sürende {count} gün kaldı.",
     other: "Deneme sürende {count} gün kaldı.",
   },
+  "trl.done.planned":
+    "Pro bu antrenmanı spor salonuna ve toparlanma durumuna göre planladı. Bugün kaydettiğin setleri bir sonraki antrenmanı planlamak için kullanacak.",
+  "trl.free.title": "Uyarlanabilir antrenmanın",
+  "trl.free.body":
+    "Bu antrenman spor salonuna, toparlanma durumuna ve antrenman geçmişine göre planlandı. Pro, bugün kaydettiğin setleri kullanarak her antrenmanı böyle planlar.",
+  "trl.free.button": "Her antrenman için Pro'yu gör",
 };
 
 export const pl: Partial<Record<Key, Message>> = {
@@ -416,4 +468,10 @@ export const pl: Partial<Record<Key, Message>> = {
     many: "Do końca okresu próbnego zostało {count} dni.",
     other: "Do końca okresu próbnego zostało {count} dnia.",
   },
+  "trl.done.planned":
+    "Pro zaplanowało ten trening na podstawie Twojej siłowni i regeneracji. Serie zapisane dzisiaj posłużą do zaplanowania następnego.",
+  "trl.free.title": "Twój trening adaptacyjny",
+  "trl.free.body":
+    "Ten trening zaplanowano na podstawie Twojej siłowni, regeneracji i historii treningów. Pro tak planuje każdy trening, korzystając z serii zapisanych dzisiaj.",
+  "trl.free.button": "Zobacz Pro na każdy trening",
 };

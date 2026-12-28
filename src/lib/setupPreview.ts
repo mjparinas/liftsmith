@@ -17,6 +17,8 @@ export type SetupDraft = {
   knownMaxes?: Profile["knownMaxes"];
   preset: GymPreset;
   gymName?: string;
+  /** The id the gym will have, so the preview plans the same workout as Today. */
+  gymId?: string;
 };
 
 /**
@@ -33,7 +35,7 @@ export function setupPreview(
   line: string;
   summary: string;
 } {
-  const gym = makeGym(draft.preset, draft.unit, "setup-preview");
+  const gym = makeGym(draft.preset, draft.unit, draft.gymId ?? "setup-preview");
   if (draft.gymName) gym.name = draft.gymName;
   const profile: Profile = {
     name: "",

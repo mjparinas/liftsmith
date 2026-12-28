@@ -2017,6 +2017,11 @@ const LATE_SCHEMA = [
   `CREATE INDEX IF NOT EXISTS gym_places_own ON gym_places (source) WHERE source <> 'osm'`,
   // A chain's branches (gymChains.ts): its page, its counts and its logo read only the gyms in a chain.
   `CREATE INDEX IF NOT EXISTS gym_places_chain ON gym_places (chain) WHERE chain <> ''`,
+  // Filtered city gym pages (gymFiltered.ts): only gyms whose recorded data may confirm 24-hour opening or wheelchair access.
+  `CREATE INDEX IF NOT EXISTS gym_places_filtered ON gym_places (city_slug, slug) WHERE hidden = 0 AND kind = 'gym' AND (wheelchair IN ('yes', 'designated') OR instr(hours, '24/7') > 0 OR instr(hours, '24:00') > 0)`,
+  // Addresses a gym already uses that a filtered city page would also use.
+  `CREATE INDEX IF NOT EXISTS gym_places_filter_slugs ON gym_places (slug, city_slug) WHERE slug IN ('24-hour', '24-hour-gyms', 'wheelchair-accessible', 'wheelchair-accessible-gyms')`,
+  `CREATE INDEX IF NOT EXISTS gym_moves_filter_slugs ON gym_moves (old_slug, old_city_slug) WHERE old_slug IN ('24-hour', '24-hour-gyms', 'wheelchair-accessible', 'wheelchair-accessible-gyms')`,
   // Friends activity (replies to your comments) and erasing an account's comments.
   `CREATE INDEX IF NOT EXISTS post_comments_account ON post_comments (account_id)`,
   `CREATE INDEX IF NOT EXISTS post_comments_reply ON post_comments (reply_to) WHERE reply_to <> ''`,

@@ -162,6 +162,9 @@ export const BLOG_F: Article[] = [
       {
         p: "No. Everything the watch shows is also on your phone's lock screen: the rest countdown, the next set and the Log set button. A watch just saves you reaching for your phone. If you already own one, though, it's the easiest upgrade to your training there is.",
       },
+      {
+        p: "Details for each platform are on the pages for [Liftsmith on Wear OS](/apps/wear-os-workout-app/) and [Liftsmith for Garmin](/apps/garmin-workout-app/).",
+      },
     ],
     faq: [
       [
@@ -328,6 +331,9 @@ export const BLOG_F: Article[] = [
       { h2: "Tracking it in Liftsmith" },
       {
         p: "Body and photos has a **Measurements** card: tap the site, bump the number up or down from last time (0.5 cm or 0.25 in steps), and log it. Each site shows its latest number and its change since the first. When you don't log body fat, your waist feeds a coach's note: **Your waist is growing**, with food advice for your goal, or **Waist down, strength holding**, when it's working. Pair it with the [TDEE calculator](/tools/tdee-calculator/) to set your calories.",
+      },
+      {
+        p: "Write your numbers on the free [printable body measurement tracker](/printables/body-measurement-tracker/), which holds five check-ins on one page.",
       },
     ],
     faq: [

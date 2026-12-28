@@ -9,12 +9,12 @@ import { HERO_SIZE, heroSrc, type ArticleImage } from "@/lib/articleImages";
 import { Thumb } from "./SiteChrome";
 
 /** The post's preview: the same card as its og:image, so a shared link and the page look the same. */
-export function ArticleHero({ a }: { a: Article }) {
+export function ArticleHero({ a, alt }: { a: Article; alt?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={heroSrc(a)}
-      alt={`${a.title}: Liftsmith's 3D figure beside the title`}
+      alt={alt ?? `${a.title}: Liftsmith's 3D figure beside the title`}
       width={HERO_SIZE.width}
       height={HERO_SIZE.height}
       loading="eager"

@@ -1,0 +1,8 @@
+import { localArticleRoute } from "@/components/site/LocalArticleView";
+
+const route = localArticleRoute("pl", "guide");
+
+export const dynamicParams = false;
+export const generateStaticParams = route.generateStaticParams;
+export const generateMetadata = route.generateMetadata;
+export default route.Page;

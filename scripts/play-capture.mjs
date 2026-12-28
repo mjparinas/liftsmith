@@ -91,6 +91,68 @@ async function shotAt(name, re) {
   await shot(name);
 }
 
+/** The first phone shot, cut from the real Today screen: the planned exercises and Start workout,
+ * without the greeting and unlock cards above them. play-compose.mjs puts the pieces in a phone frame. */
+async function shotPlanParts() {
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(300);
+  const list = page.getByTestId("plan-list");
+  await list.waitFor();
+  const section = list.locator("xpath=ancestor::section[1]");
+  const plan = (await section.count()) ? section : list;
+  const start = page.getByRole("button", { name: LANG ? word("today.start") : "Start workout", exact: true }).first();
+  if (await start.isVisible()) await start.screenshot({ path: `${OUT}/start-part.png` });
+  else fs.rmSync(`${OUT}/start-part.png`, { force: true });
+
+  // A tall viewport lets the whole plan fit without scrolling under the fixed bars.
+  const viewport = page.viewportSize();
+  await page.setViewportSize({ width: viewport.width, height: 2200 });
+  const hide = await page.addStyleTag({
+    content: "[data-play-hidden] { visibility: hidden !important; }",
+  });
+  await page.evaluate(() => {
+    for (const el of document.querySelectorAll("body *")) {
+      const p = getComputedStyle(el).position;
+      if (p === "fixed" || p === "sticky") el.setAttribute("data-play-hidden", "");
+    }
+  });
+  await page.waitForTimeout(300);
+  const rows = await plan.evaluate((el) => {
+    const top = el.getBoundingClientRect().top;
+    return [...el.querySelectorAll('[data-testid="plan-list"] > li')].map((li) => li.getBoundingClientRect().bottom - top);
+  });
+  await plan.screenshot({ path: `${OUT}/plan-part.png` });
+  fs.writeFileSync(`${OUT}/plan-part.json`, JSON.stringify({ rows }));
+  await page.evaluate(() => {
+    for (const el of document.querySelectorAll("[data-play-hidden]")) el.removeAttribute("data-play-hidden");
+  });
+  await hide.evaluate((el) => el.remove());
+  await page.setViewportSize(viewport);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  console.log(`  ${OUT}/plan-part.png`);
+}
+
+// Prefer a training day whose plan opens with a main lift, so the first store screenshot shows one.
+const MAIN_LIFT =
+  /^(Back squat|Front squat|Bench press|Incline bench press|Deadlift|Romanian deadlift|Overhead press|Barbell row|Pull-up|Lat pulldown|Leg press|Incline barbell press|Dumbbell bench press|Dumbbell Romanian deadlift|One-arm dumbbell row|T-bar row|Chest-supported dumbbell row)$/;
+let mainPlanTaken = false;
+async function shotMainPlan() {
+  if (mainPlanTaken) return;
+  const list = page.getByTestId("plan-list");
+  await list.waitFor();
+  const names = await list.locator(':scope > li [data-testid="plan-exercise-name"]').allTextContents();
+  console.log(`  plan: ${names.join(", ")}`);
+  if (!MAIN_LIFT.test(names[0]?.trim() ?? "")) return;
+  if (LANG) {
+    await speak(true);
+    await page.evaluate(() => (location.hash = "#/today"));
+    await list.waitFor();
+  }
+  await shotPlanParts();
+  mainPlanTaken = true;
+  if (LANG) await speak(false);
+}
+
 /** Reloads the app in the listing's language (on) or back in English (off). */
 async function speak(on) {
   await page.evaluate((l) => (l ? localStorage.setItem("__playLang", l) : localStorage.removeItem("__playLang")), on ? LANG : "");
@@ -226,6 +288,7 @@ try {
     await page.clock.setSystemTime(days[i]);
     await page.reload();
     await page.getByText("Today's workout").waitFor();
+    if (i >= days.length - 6) await shotMainPlan();
     await workout({ late: i >= days.length - 4, last: i === days.length - 1 });
   }
   await page.clock.setSystemTime(today);
@@ -237,6 +300,7 @@ try {
     await page.getByText(word("td.title"), { exact: true }).first().waitFor();
     await shot("today");
     await shotAt("today-plan", pattern("td.planTitle"));
+    if (!mainPlanTaken) await shotPlanParts();
     for (const [route, name] of [
       ["recovery", "recovery"],
       ["stats", "progress"],
@@ -252,11 +316,14 @@ try {
   } else {
     await page.getByText("Today's workout").waitFor();
 
-    for (const [vp, sfx] of [
-      [PHONE, ""],
-      [TABLET, "-tablet"],
-      [DESKTOP, "-desktop"],
-    ]) {
+    const sizes = process.env.PLAY_PHONE_ONLY
+      ? [[PHONE, ""]]
+      : [
+          [PHONE, ""],
+          [TABLET, "-tablet"],
+          [DESKTOP, "-desktop"],
+        ];
+    for (const [vp, sfx] of sizes) {
       await page.setViewportSize(vp);
       await page.evaluate(() => {
         location.hash = "#/today";
@@ -265,6 +332,7 @@ try {
       await page.getByText("Today's workout").waitFor();
       await shot(`today${sfx}`);
       await shotAt(`today-plan${sfx}`, /exercises · about/i);
+      if (!sfx && !mainPlanTaken) await shotPlanParts();
       await nav("Body");
       await shot(`recovery${sfx}`);
       await nav("Progress");
@@ -305,6 +373,12 @@ try {
     }
 
     // One-handed controls (right hand), then today's workout at phone and tablet size.
+    if (process.env.PLAY_PHONE_ONLY) {
+      if (!taken.has("workout")) throw new Error("no barbell set in the last four workouts to photograph");
+      await browser.close();
+      server.close();
+      process.exit(0);
+    }
     await page.setViewportSize(PHONE);
     await page.evaluate(() => {
       location.hash = "#/settings/workout";

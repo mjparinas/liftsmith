@@ -16,6 +16,7 @@ import { alternatives } from "./generator";
 import { OFFICIAL_PLANS } from "./officialPlans";
 import { COMMON, STAPLE } from "./pickWeights";
 import { PROGRAMS } from "./programs";
+import { addedRoutes } from "./seoAdditions";
 import { SITE_URL } from "./site";
 import { languageAlternates, LOCALIZED_PATHS, localPath, SITE_LANGS } from "./siteLang";
 import { THIRTY_CHALLENGES, thirtyPath } from "./thirtyDay";
@@ -265,6 +266,36 @@ export const TOOL_PAGES = [
     name: "Training max calculator",
     blurb: "Every main set for four-week waves on the squat, bench, deadlift and press.",
   },
+  {
+    path: "/tools/lifting-goal-calculator/",
+    name: "Lifting goal calculator",
+    blurb: "How long it may take to reach a target lift, from a recent set and your experience.",
+  },
+  {
+    path: "/tools/weight-converter/",
+    name: "Gym weight converter",
+    blurb: "Kilograms to pounds and back, with common dumbbells, plates, bars and kettlebells.",
+  },
+  {
+    path: "/tools/protein-calculator/",
+    name: "Protein calculator",
+    blurb: "Your daily protein from your body weight, age and goal, spread across your meals.",
+  },
+  {
+    path: "/tools/30-second-chair-stand-test/",
+    name: "30-second chair stand test",
+    blurb: "A 30-second timer for chair stands, with published ranges by age.",
+  },
+  {
+    path: "/tools/one-leg-balance-test/",
+    name: "One-leg balance test",
+    blurb: "Time a one-leg stand with eyes open or closed and compare it with published times.",
+  },
+  {
+    path: "/tools/dead-hang-test/",
+    name: "Dead hang test",
+    blurb: "Time your dead hang and compare it with a published study of adults.",
+  },
 ] as const;
 
 export interface Route {
@@ -310,7 +341,7 @@ export function siteRoutes(): Route[] {
     { path: "/features/", priority: 0.7 },
     { path: "/simulator/", priority: 0.8 },
     { path: "/works-with/scales/", priority: 0.5 },
-    ...LANDINGS.map((l) => ({ path: landingPath(l), priority: 0.7 })),
+    ...LANDINGS.filter((l) => !l.noindex).map((l) => ({ path: landingPath(l), priority: 0.7 })),
   ];
   // The translated pages (src/lib/siteLang.ts, and the translated tools): every language's copy, each listing all of them.
   for (const path of [...LOCALIZED_PATHS, ...LOCAL_TOOL_PATHS]) {
@@ -369,6 +400,16 @@ export function siteRoutes(): Route[] {
   for (const p of pairs()) r.push({ path: `/muscles/${muscleSlug(p.muscle)}/${equipmentSlug(p.equipment)}/`, priority: 0.6 });
   for (const eq of equipmentWithPages()) r.push({ path: `/equipment/${equipmentSlug(eq)}/`, priority: 0.6 });
   for (const a of ARTICLES) r.push({ path: articlePath(a), date: a.updated ?? a.date, priority: a.kind === "guide" ? 0.7 : 0.6 });
+  const byPath = new Map(r.map((x) => [x.path, x]));
+  for (const added of addedRoutes()) {
+    const existing = byPath.get(added.path);
+    if (existing) {
+      if (added.languages) existing.languages = added.languages;
+    } else {
+      r.push(added);
+      byPath.set(added.path, added);
+    }
+  }
   return r;
 }
 

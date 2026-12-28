@@ -54,6 +54,9 @@ export const BLOG_COACH_CHECKINS: Article[] = [
       {
         tip: "Ask for photos every 4 weeks rather than every week. Changes are easier to see, and a client is more likely to keep sending them.",
       },
+      {
+        p: "For clients who prefer paper, there's a free [printable client check-in form](/printables/personal-trainer-client-check-in/).",
+      },
     ],
   },
 ];

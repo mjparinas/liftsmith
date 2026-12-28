@@ -14,7 +14,11 @@ export function LandingIndex({ group, h1, intro }: { group: Landing["group"]; h1
       <h1 className="mt-3 text-3xl font-extrabold tracking-tight md:text-5xl">{h1}</h1>
       <p className="mt-3 max-w-2xl text-lg text-muted">{intro}</p>
       <LinkGrid
-        items={LANDINGS.filter((l) => l.group === group).map((l) => ({ href: landingPath(l), title: l.name, body: l.description }))}
+        items={LANDINGS.filter((l) => l.group === group && !l.noindex).map((l) => ({
+          href: landingPath(l),
+          title: l.name,
+          body: l.description,
+        }))}
       />
       <p className="mt-8 text-muted">
         See also{" "}

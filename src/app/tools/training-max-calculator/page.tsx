@@ -52,6 +52,7 @@ export default function TrainingMaxPage() {
         { href: "/tools/one-rep-max-calculator/", label: "the one-rep max calculator" },
         { href: "/tools/plate-calculator/", label: "the plate calculator" },
         { href: "/tools/warm-up-calculator/", label: "the warm-up calculator" },
+        { href: "/tools/lifting-goal-calculator/", label: "the lifting goal calculator" },
       ]}
     >
       <TrainingMaxCalculator />

@@ -62,6 +62,7 @@ export default function MacroPage() {
         { href: "/tools/tdee-calculator/", label: "the TDEE calculator" },
         { href: "/tools/body-fat-calculator/", label: "the body fat calculator" },
         { href: "/tools/ffmi-calculator/", label: "the FFMI calculator" },
+        { href: "/tools/protein-calculator/", label: "the protein calculator" },
       ]}
     >
       <MacroCalculator />
