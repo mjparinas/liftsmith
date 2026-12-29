@@ -1,11 +1,12 @@
 // GET /api/connect/sonos/player/?group=<id>: the lifter's Sonos groups and favourites, and what that group is
-// playing. POST { group, command }: play, pause, skip, set or nudge the volume, or play a favourite. A lab
+// playing. GET ?group=<id>&live=1: just that group's volume and mute, so the workout card can follow a change
+// made on the phone. POST { group, command }: play, pause, skip, set or nudge the volume, or play a favourite. A lab
 // (labSonos, docs/decisions/sonos.md); passed through to Sonos, never stored. Server build only.
 import { checkSonosCommand, isSonosId } from "@/lib/cloud";
 import { preflight, readJson, reply, signedIn } from "@/server/accountHttp";
 import { Unlinked } from "@/server/connect";
 import { rateLimit } from "@/server/db";
-import { Gone, sonosCommand, sonosState } from "@/server/sonos";
+import { Gone, sonosCommand, sonosHeard, sonosState } from "@/server/sonos";
 
 export const OPTIONS = preflight;
 
@@ -22,9 +23,21 @@ export async function GET(req: Request, ctx: Ctx) {
   if (provider !== "sonos") return reply(req, 404, { error: "Unknown service" });
   const s = await signedIn(req);
   if (s instanceof Response) return s;
+  const url = new URL(req.url);
+  const group = url.searchParams.get("group");
+  // A 90-minute workout at one read every 2.5 s is about 2,200; 4,000 an hour leaves room for a long session.
+  if (url.searchParams.get("live") === "1") {
+    if (!isSonosId(group)) return reply(req, 400, { error: "Bad group" });
+    if (!(await rateLimit(`sonos-live:${s.accountId}`, 4_000, 3_600_000).catch(() => true)))
+      return reply(req, 429, { error: "Too many tries" });
+    try {
+      return reply(req, 200, await sonosHeard(s.accountId, group));
+    } catch (e) {
+      return failed(req, e);
+    }
+  }
   if (!(await rateLimit(`sonos-state:${s.accountId}`, 600, 3_600_000).catch(() => true)))
     return reply(req, 429, { error: "Too many tries" });
-  const group = new URL(req.url).searchParams.get("group");
   try {
     return reply(req, 200, await sonosState(s.accountId, isSonosId(group) ? group : null));
   } catch (e) {

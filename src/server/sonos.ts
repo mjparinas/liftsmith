@@ -7,6 +7,7 @@ import {
   type SonosCommand,
   type SonosFavourite,
   type SonosGroup,
+  type SonosHeard,
   type SonosNow,
   type SonosSource,
   type SonosState,
@@ -147,6 +148,26 @@ export async function sonosState(
     nowPlaying = toNow(group, playback, meta, vol);
   }
   return { groups, favourites, now: nowPlaying };
+}
+
+/** Volume and mute only, so the workout card can follow a change made on the phone without a full read. */
+export function toHeard(vol: { volume?: number; fixed?: boolean; muted?: boolean }): SonosHeard {
+  return {
+    volume: vol.fixed || typeof vol.volume !== "number" ? null : Math.round(Math.min(100, Math.max(0, vol.volume))),
+    muted: vol.muted === true,
+  };
+}
+
+export async function sonosHeard(
+  accountId: string,
+  group: string,
+  f: Fetch = fetch,
+  env: NodeJS.ProcessEnv = process.env,
+  now = Date.now(),
+): Promise<SonosHeard> {
+  const t = await token(accountId, f, env, now);
+  const vol = await call<{ volume?: number; fixed?: boolean; muted?: boolean }>(t, `/groups/${encodeURIComponent(group)}/groupVolume`, f);
+  return toHeard(vol);
 }
 
 /** The Control API call for one command. Exported for tests. */
