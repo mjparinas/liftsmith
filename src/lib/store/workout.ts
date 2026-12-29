@@ -17,7 +17,7 @@ import { effortBias, exerciseSignal, holdsBack, midAdjust, midAdjustNext, patchI
 import { cardioItem, extraOffer, rehabItems, type ExtraOffer } from "../partExtras";
 import { pickWeights } from "../pickWeights";
 import { bodyMode } from "../pregnancy";
-import { target } from "../progression";
+import { target, TIMED } from "../progression";
 import { noteRatingCool } from "../rateApp";
 import { moveItem } from "../reorder";
 import { doLater, fitToTime } from "../replan";
@@ -190,6 +190,7 @@ export function swappedActive(
   now = Date.now(),
 ): Active {
   const item = a.plan.items[a.index];
+  const from = exercise(item.exerciseId);
   const to = exercise(toId);
   const t = injuredTarget(to, target(to, events, profile, g, now), activeInjuries(events), g, bodyMode(profile, now));
   const done = setsDone(events, a.sessionId, item.exerciseId);
@@ -203,12 +204,14 @@ export function swappedActive(
     // Swapped again while the first was taken: it still stands in for the exercise that was planned.
     takenFrom: taken ? (item.takenFrom ?? item.exerciseId) : undefined,
   };
-  // A program keeps its sets and reps (and the lift the sets count for); only the weight changes,
-  // to what the new exercise usually takes. A ladder step keeps bodyweight.
+  // A program keeps its sets and reps (and the lift the sets count for) when both are counted the same
+  // way; only the weight changes, to what the new exercise usually takes. A hold swapped for reps (or
+  // the other way) takes the new exercise's own count: 30 seconds is not 30 reps. A ladder step keeps bodyweight.
   if (item.setTargets) {
     const rest = item.setTargets.slice(Math.min(done, item.setTargets.length - 1));
-    newItem.setTargets = rest.map((x) => ({ ...x, weight: t.target.weight }));
-    newItem.target = { ...t.target, reps: rest[0].reps, note: item.target.note };
+    const sameCount = TIMED.has(from.id) === TIMED.has(to.id) && !!from.cardio === !!to.cardio;
+    newItem.setTargets = rest.map((x) => ({ ...x, weight: t.target.weight, reps: sameCount ? x.reps : t.target.reps }));
+    newItem.target = sameCount ? { ...t.target, reps: rest[0].reps, note: item.target.note } : t.target;
     newItem.sets = rest.length;
   }
   // The new exercise gets its own warm-ups, unless working sets were already done.
@@ -636,8 +639,10 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
       // rest it cut still has time left, that rest too — remaining seconds as if it had kept counting.
       const restLeft = !!u.prev.restUntil && u.prev.restUntil > now;
       const restWaiting = u.prev.restReady != null && !u.prev.restUntil;
-      const next: Active =
+      const restored: Active =
         restLeft || restWaiting ? { ...u.prev, lastAt: now } : { ...u.prev, lastAt: now, restUntil: null, restReady: undefined };
+      // Rest already ran out: close it where it ended, so the next set's clock isn't the whole rest.
+      const next: Active = restLeft || restWaiting ? restored : closeRanOutRest({ ...u.prev, lastAt: now }, now);
       set({ events, stats: derive(events, now), active: next, undoable: null });
       void deleteEvents(ids);
       persistActive(next);
@@ -761,6 +766,8 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
     },
 
     start(given) {
+      // A warm-up's Start workout (or a second Start) must not replace a workout already running.
+      if (get().active) return;
       const base = given ?? get().preview;
       const g = gym();
       if (!base || !g || !base.items.length) return;
@@ -858,6 +865,7 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
     },
 
     startOneLift() {
+      if (get().active) return false;
       const base = get().preview;
       if (!base) return false;
       const split = makeOneLiftPlan(base);
@@ -902,7 +910,14 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
       const r = afterLog(a, get().events, get().profile.training?.autoRest !== false, now, uid, gym(), get().profile);
       if (!r) return;
       commit(r.evs);
-      set({ active: r.next, undoable: { prev: a, ids: r.evs.map((e) => e.id), until: Math.max(now + UNDO_MS, r.next.restUntil ?? 0) } });
+      set({
+        active: r.next,
+        undoable: {
+          prev: { ...a, hr: a.hr.slice(), hrAt: a.hrAt.slice() },
+          ids: r.evs.map((e) => e.id),
+          until: Math.max(now + UNDO_MS, r.next.restUntil ?? 0),
+        },
+      });
       persistActive(r.next);
       // Plate math (an easter egg, eggs.ts): exactly 420 or 1,337 on a working set gets a joke, once per device.
       const logged = r.evs.find((e) => e.type === "set");

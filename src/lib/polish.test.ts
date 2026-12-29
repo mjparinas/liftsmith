@@ -233,6 +233,8 @@ describe("undo the last set", () => {
     s().undoLast();
     expect(sets()).toHaveLength(1);
     expect(s().active!.restUntil).toBeNull();
+    // The rest closed where it ran out, so the next set's clock isn't the whole rest.
+    expect(s().active!.setStart).toBe(firstUntil);
   });
   it("puts Start rest back when auto-start is off and a set was logged before rest began", () => {
     const s = useApp.getState;
@@ -248,6 +250,16 @@ describe("undo the last set", () => {
     expect(sets()).toHaveLength(1);
     expect(s().active!.restReady).toBe(waiting);
     expect(s().active!.restUntil).toBeNull();
+  });
+  it("does not start a second workout over one already running", () => {
+    const s = useApp.getState;
+    s().start();
+    s().skipWarmup();
+    const id = s().active!.sessionId;
+    s().logSet();
+    s().start();
+    expect(s().active!.sessionId).toBe(id);
+    expect(sets()).toHaveLength(1);
   });
   it("moves only exercises still to come mid-workout", () => {
     const s = useApp.getState;

@@ -51,10 +51,23 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.84.1",
+    version: "0.84.2",
     day: "2027-01-01",
     headline: "A new 3D lifter, and flat bench and incline take turns on chest days",
     changes: [
+      { id: "deadBugReps", kind: "fixed", icon: "clock", route: "exercise/dead-bug" },
+      { id: "plankUpDownReps", kind: "fixed", icon: "clock", route: "exercise/plank-up-down" },
+      { id: "pulseReps", kind: "fixed", icon: "clock", route: "exercise/squat-pulse" },
+      { id: "kickReps", kind: "fixed", icon: "clock", route: "exercise/flutter-kicks" },
+      { id: "kneeCurlSkip", kind: "fixed", icon: "dumbbell", route: "injuries" },
+      { id: "wristPlankSkip", kind: "fixed", icon: "dumbbell", route: "injuries" },
+      { id: "swapHoldReps", kind: "fixed", icon: "dumbbell", route: "injuries" },
+      { id: "setupFreePreview", kind: "fixed", icon: "dumbbell" },
+      { id: "weekPlanStart", kind: "fixed", icon: "calendar" },
+      { id: "keepRunningWorkout", kind: "fixed", icon: "dumbbell" },
+      { id: "levelChipQuiet", kind: "fixed", icon: "trophy", unlock: "awards" },
+      { id: "firstTodayQuiet", kind: "fixed", icon: "calendar" },
+      { id: "nextSetAfterSkip", kind: "fixed", icon: "clock" },
       { id: "rearDeltFlyBells", kind: "fixed", icon: "dumbbell", route: "exercise/rear-delt-fly" },
       { id: "athleteFigure", kind: "new", icon: "recovery" },
       { id: "sonosPhoneVolume", kind: "better", icon: "volume", unlock: "more", route: "connections" },

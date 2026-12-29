@@ -101,6 +101,7 @@ describe("timing", () => {
   it("gives a set 25 s plus 3.5 s a rep, and a hold its seconds plus 15", () => {
     expect(setSeconds(ex("bench-press"), 8)).toBe(53);
     expect(setSeconds(ex("db-shrug-hold"), 30)).toBe(45);
+    expect(setSeconds(ex("kb-suitcase-carry"), 20)).toBe(20 * 2 + 5 + 15);
   });
 
   it("adds setup, warm-ups, working sets and the rests between them", () => {

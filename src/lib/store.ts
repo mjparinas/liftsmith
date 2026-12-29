@@ -27,8 +27,15 @@ import { clearSearch } from "./systemSearch";
 import { lastWeighInKg } from "./tdee";
 import { minutesForToday } from "./training";
 import type { AppEvent, Gym, Profile, StretchEvent } from "./types";
+import { firstDayOf, rekeyPlans, samePlans } from "./weekPlan";
 import { clearWidget } from "./widget";
 import { clearPersonalKeys } from "./wipe";
+
+/** Plans grouped by the lifter's current week start, so Today still finds them after Monday ↔ Sunday. */
+function withKeyedPlans(profile: Profile): Profile {
+  const keyed = rekeyPlans(profile.weekPlans, firstDayOf(profile));
+  return keyed && !samePlans(profile.weekPlans, keyed) ? { ...profile, weekPlans: keyed } : profile;
+}
 
 export { AUTO_END_MS, hrWindow, partNow, REST_PAUSE_SEC, stretching, swappedActive, warmingUp, type Active } from "./store/workout";
 
@@ -107,8 +114,10 @@ export const useApp = create<State>((set, get) => {
 
     async init() {
       const snap = await load();
-      let profile = snap.profile ?? defaultProfile();
+      let profile = withKeyedPlans(snap.profile ?? defaultProfile());
       setWeekStart(profile.training?.weekStart);
+      // A plan saved under the other week start (Monday ↔ Sunday) still belongs to this week.
+      if (snap.profile && profile !== snap.profile) void saveRecord("profile", profile);
       // A new day: the length slider goes back to the lifter's default length.
       const minutes = minutesForToday(profile, Date.now());
       if (minutes) {
@@ -149,7 +158,10 @@ export const useApp = create<State>((set, get) => {
     },
 
     restoreBackup(b) {
-      const { profile, gyms, fresh } = mergeBackup(get(), b);
+      const merged = mergeBackup(get(), b);
+      const profile = withKeyedPlans(merged.profile);
+      const gyms = merged.gyms;
+      const fresh = merged.fresh;
       setWeekStart(profile.training?.weekStart);
       set({ profile, gyms });
       void saveRecord("profile", profile);
@@ -178,9 +190,10 @@ export const useApp = create<State>((set, get) => {
         void saveRecord("gyms", gyms, { remote: true });
       }
       if (profile) {
-        setWeekStart(profile.training?.weekStart);
-        set({ profile, stats: derive(get().events, Date.now()) });
-        void saveRecord("profile", profile, { remote: true });
+        const next = withKeyedPlans(profile);
+        setWeekStart(next.training?.weekStart);
+        set({ profile: next, stats: derive(get().events, Date.now()) });
+        void saveRecord("profile", next, { remote: true });
       }
       // Remote undo / discard can leave the live workout ahead of the log.
       if (fresh.length || gone.size) {

@@ -7,6 +7,7 @@ import { englishName, EXERCISE_BY_ID, LADDER_ONLY } from "./exercises";
 import { alternatives, generate, injuryPass, planSeconds, type Plan, type PlanItem } from "./generator";
 import { t } from "./i18n";
 import { activeInjuries, affects, effectFor } from "./injury";
+import { target, TIMED } from "./progression";
 import { recovery } from "./recovery";
 import { BODY_PARTS, type AppEvent, type BodyPart, type Exercise, type Muscle } from "./types";
 
@@ -285,6 +286,30 @@ describe("injuries on a plan built elsewhere", () => {
       { weight: swapped.target.weight, reps: 5 },
       { weight: swapped.target.weight, reps: 5, amrap: true },
     ]);
+  });
+
+  it("uses the new exercise's own count when a hold is swapped for reps", () => {
+    const p = plan([
+      item("plank", {
+        sets: 3,
+        target: { weight: 0, reps: 30, rir: 2, note: "hold note" },
+        setTargets: [
+          { weight: 0, reps: 30 },
+          { weight: 0, reps: 30 },
+          { weight: 0, reps: 30 },
+        ],
+      }),
+    ]);
+    const out = injuryPass(p, [hurt("wrist", "w")], profile, gym, NOW);
+    expect(out.items).toHaveLength(1);
+    const swapped = out.items[0]!;
+    expect(swapped.exerciseId).not.toBe("plank");
+    expect(affects("wrist", ex(swapped.exerciseId))).toBe(false);
+    expect(TIMED.has("plank")).toBe(true);
+    const own = target(ex(swapped.exerciseId), [], profile, gym, NOW);
+    expect(swapped.target.reps).toBe(TIMED.has(swapped.exerciseId) ? 30 : own.reps);
+    if (!TIMED.has(swapped.exerciseId)) expect(swapped.target.reps).not.toBe(30);
+    expect(swapped.setTargets?.every((s) => s.reps === swapped.target.reps)).toBe(true);
   });
 
   it("drops a skipped lift with nothing left to swap to", () => {

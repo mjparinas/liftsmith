@@ -5,7 +5,7 @@ import { DAY, makeProfile, makeSet, makeTestGym, NOW } from "@/test/factories";
 import { blockWeek } from "./block";
 import { EXERCISE_BY_ID } from "./exercises";
 import { t } from "./i18n";
-import { ageFactor, repRange, sessionsOf, target } from "./progression";
+import { ageFactor, repRange, sessionsOf, target, TIMED } from "./progression";
 import type { AppEvent, FeedbackEvent, SetEvent } from "./types";
 
 // Today's target for one exercise: double progression on loaded lifts, one more rep on bodyweight
@@ -191,5 +191,18 @@ describe("target: loaded lifts", () => {
     const next = after([...built, ...light], afterDeload);
     expect(next.weight).toBeGreaterThanOrEqual(80);
     expect(next.weight).toBeLessThan(90);
+  });
+});
+
+describe("timed work", () => {
+  it("counts dead bugs in reps and the dead-bug hold in seconds", () => {
+    expect(TIMED.has("dead-bug")).toBe(false);
+    expect(TIMED.has("dead-bug-hold")).toBe(true);
+    expect(TIMED.has("bird-dog")).toBe(false);
+    expect(TIMED.has("plank-up-down")).toBe(false);
+    expect(TIMED.has("squat-pulse")).toBe(false);
+    expect(TIMED.has("lunge-pulse")).toBe(false);
+    expect(TIMED.has("flutter-kicks")).toBe(false);
+    expect(TIMED.has("scissor-kicks")).toBe(false);
   });
 });
