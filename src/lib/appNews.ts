@@ -51,10 +51,11 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.84.0",
+    version: "0.84.1",
     day: "2027-01-01",
     headline: "A new 3D lifter, and flat bench and incline take turns on chest days",
     changes: [
+      { id: "rearDeltFlyBells", kind: "fixed", icon: "dumbbell", route: "exercise/rear-delt-fly" },
       { id: "athleteFigure", kind: "new", icon: "recovery" },
       { id: "sonosPhoneVolume", kind: "better", icon: "volume", unlock: "more", route: "connections" },
       { id: "firstWorkoutMatch", kind: "fixed", icon: "dumbbell" },

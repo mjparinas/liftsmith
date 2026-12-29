@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.rearDeltFlyBells.title": "Rear delt flys hold the dumbbells level",
+  "wn.c.rearDeltFlyBells.body":
+    "The how-to figure for bent-over, seated and incline reverse flys now holds the dumbbells with the handles running forward, palms in, instead of standing the weights on end.",
   "wn.c.sonosPhoneVolume.title": "Sonos follows the volume on your phone",
   "wn.c.sonosPhoneVolume.body":
     "Change the volume with your phone’s buttons, Control Center or the Sonos app, and the workout card’s slider moves to match. Follow my workout keeps that level for the set or the rest, so the next switch doesn’t undo it.",
@@ -672,6 +675,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.rearDeltFlyBells.title": "Los pájaros sujetan las mancuernas en horizontal",
+  "wn.c.rearDeltFlyBells.body":
+    "La figura de los pájaros inclinados, sentados o en banco inclinado sujeta ahora las mancuernas con el mango hacia delante y las palmas hacia dentro, en vez de dejarlas de pie.",
   "wn.c.sonosPhoneVolume.title": "Sonos sigue el volumen de tu teléfono",
   "wn.c.sonosPhoneVolume.body":
     "Cambia el volumen con los botones del teléfono, el Centro de control o la app Sonos, y el control de la tarjeta del entrenamiento se mueve igual. Seguir mi entrenamiento guarda ese nivel para la serie o el descanso, así el siguiente cambio no lo deshace.",
@@ -1363,6 +1369,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.rearDeltFlyBells.title": "Les oiseaux tiennent les haltères à plat",
+  "wn.c.rearDeltFlyBells.body":
+    "La figure des oiseaux penchés, assis ou sur banc incliné tient maintenant les haltères poignées vers l’avant, paumes face à face, au lieu de les dresser.",
   "wn.c.sonosPhoneVolume.title": "Sonos suit le volume réglé sur le téléphone",
   "wn.c.sonosPhoneVolume.body":
     "Changez le volume avec les boutons du téléphone, le centre de contrôle ou l’app Sonos, et le curseur de la carte d’entraînement suit. Suivre ma séance garde ce niveau pour la série ou le repos, pour que le prochain changement ne l’annule pas.",
@@ -2058,6 +2067,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.rearDeltFlyBells.title": "Reverse Flys halten die Kurzhanteln waagerecht",
+  "wn.c.rearDeltFlyBells.body":
+    "Die Figur für vorgebeugte, sitzende und schräge Reverse Flys hält die Kurzhanteln jetzt mit dem Griff nach vorn und den Handflächen nach innen, statt sie hochkant zu stellen.",
   "wn.c.sonosPhoneVolume.title": "Sonos folgt der Lautstärke am Telefon",
   "wn.c.sonosPhoneVolume.body":
     "Stell die Lautstärke mit den Tasten am Telefon, im Kontrollzentrum oder in der Sonos-App ein, und der Regler auf der Trainingskarte zieht nach. Mein Training folgen behält diesen Pegel für den Satz oder die Pause, damit der nächste Wechsel ihn nicht rückgängig macht.",
@@ -2748,6 +2760,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.rearDeltFlyBells.title": "Le alzate inverse tengono i manubri in piano",
+  "wn.c.rearDeltFlyBells.body":
+    "La figura delle alzate inverse piegate, sedute o su panca inclinata tiene ora i manubri con l’impugnatura in avanti e i palmi verso l’interno, invece di metterli in piedi.",
   "wn.c.sonosPhoneVolume.title": "Sonos segue il volume del telefono",
   "wn.c.sonosPhoneVolume.body":
     "Cambia il volume con i tasti del telefono, il Centro di Controllo o l’app Sonos, e il cursore sulla scheda dell’allenamento si allinea. Segui il mio allenamento tiene quel livello per la serie o il recupero, così il passaggio successivo non lo annulla.",
@@ -3437,6 +3452,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.rearDeltFlyBells.title": "リアデルトフライはダンベルを水平に持ちます",
+  "wn.c.rearDeltFlyBells.body":
+    "ベントオーバー、シーテッド、インクラインのリアデルトフライの見本は、ダンベルを立てるのではなく、ハンドルを前後に向けて手のひらを内側にして持ちます。",
   "wn.c.sonosPhoneVolume.title": "Sonosがスマホで変えた音量に合わせます",
   "wn.c.sonosPhoneVolume.body":
     "スマホのボタン、コントロールセンター、Sonosアプリで音量を変えると、ワークアウト画面のスライダーも同じ位置に動きます。「ワークアウトに合わせる」はその音量をセット中または休憩中の音量として残すので、次の切り替えで元に戻りません。",
@@ -4089,6 +4107,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.rearDeltFlyBells.title": "O crucifixo inverso segura os halteres na horizontal",
+  "wn.c.rearDeltFlyBells.body":
+    "A figura do crucifixo inverso curvado, sentado ou no banco inclinado agora segura os halteres com o cabo para a frente e as palmas para dentro, em vez de deixá-los em pé.",
   "wn.c.sonosPhoneVolume.title": "O Sonos acompanha o volume no telefone",
   "wn.c.sonosPhoneVolume.body":
     "Mude o volume com os botões do telefone, a Central de Controle ou o app Sonos, e o controle do cartão do treino acompanha. Acompanhar meu treino guarda esse nível para a série ou o descanso, para a próxima troca não desfazer.",
@@ -4768,6 +4789,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.rearDeltFlyBells.title": "리어 델트 플라이가 덤벨을 수평으로 잡아요",
+  "wn.c.rearDeltFlyBells.body":
+    "숙여서, 앉아서, 인클라인에서 하는 리어 델트 플라이 방법 피규어가 이제 덤벨을 세우지 않고, 손잡이를 앞뒤로 두고 손바닥을 안으로 해서 잡아요.",
   "wn.c.sonosPhoneVolume.title": "Sonos가 휴대폰에서 바꾼 볼륨을 따라가요",
   "wn.c.sonosPhoneVolume.body":
     "휴대폰 버튼, 제어 센터, Sonos 앱으로 볼륨을 바꾸면 운동 카드의 슬라이더도 같이 움직여요. 운동에 맞춰 조절은 그 크기를 세트 또는 휴식 볼륨으로 남겨, 다음 전환 때 되돌리지 않아요.",
@@ -5399,6 +5423,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.rearDeltFlyBells.title": "Odwrotne rozpiętki trzymają hantle poziomo",
+  "wn.c.rearDeltFlyBells.body":
+    "Postać w odwrotnych rozpiętkach w opadzie, siedząc i na ławce skośnej trzyma teraz hantle chwytem do przodu, dłońmi do siebie, zamiast stawiać je na sztorc.",
   "wn.c.sonosPhoneVolume.title": "Sonos nadąża za głośnością z telefonu",
   "wn.c.sonosPhoneVolume.body":
     "Zmień głośność przyciskami telefonu, w Centrum sterowania albo w aplikacji Sonos, a suwak na karcie treningu ustawi się tak samo. Podążaj za treningiem zapamiętuje ten poziom na serię albo przerwę, więc następna zmiana go nie cofnie.",
@@ -6075,6 +6102,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.rearDeltFlyBells.title": "Ters fly dumbbellları yatay tutar",
+  "wn.c.rearDeltFlyBells.body":
+    "Eğilerek, oturarak ve eğimli sehpada yapılan ters fly gösterimi artık dumbbellları dik tutmak yerine sapları öne, avuçları içe bakacak şekilde tutar.",
   "wn.c.sonosPhoneVolume.title": "Sonos telefondaki sesi izler",
   "wn.c.sonosPhoneVolume.body":
     "Sesi telefon düğmeleri, Denetim Merkezi veya Sonos uygulamasıyla değiştir; antrenman kartındaki kaydırıcı da aynı yere gelir. Antrenmanımı izlesin bu düzeyi set veya dinlenme sesi olarak tutar, sonraki geçiş onu geri almaz.",
