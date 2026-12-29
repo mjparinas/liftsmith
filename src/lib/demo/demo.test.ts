@@ -344,10 +344,11 @@ describe("exercise demos", () => {
         expect(f.bell[1]).toBeGreaterThan(0);
         expect(Math.abs(dot(f.bar, f.bell))).toBeLessThan(1e-6);
       }
-      // bent-over rear delt fly: the handles in one line while the arms hang, upright with the arms out wide
-      expect(motionFor("rear-delt-fly").bells).toBe("over");
-      expect(main("rear-delt-fly", 0)).toBe("z");
-      expect(main("rear-delt-fly", 1)).toBe("y");
+      // reverse flys: palms in, handles front to back hanging and with the arms out wide (never stood on end)
+      for (const id of ["rear-delt-fly", "db-seated-rear-delt-raise", "db-reverse-fly-incline"]) {
+        expect(motionFor(id).bells, id).toBe("fore");
+        for (const d of [0, 1]) expect(main(id, d), id).toBe("x");
+      }
     }
   });
 

@@ -204,14 +204,12 @@ export type Hold = "each" | "centre" | "R" | "feet";
  * - "side" (the default): an overhand or underhand grip, the handle side to side (presses, curls, front raises,
  *   wide rows, dumbbells in front of the thighs).
  * - "fore": palms in, the handle front to back (at the sides for carries, lunges and shrugs, rows, neutral-grip
- *   presses, lateral raises and chest flys).
+ *   presses, lateral raises, chest flys, and reverse flys bent over or face down).
  * - "neutral": palms in, turning with the forearm, so the handle stands upright once the forearm points forward or
  *   back (hammer curls, kickbacks, thumbs-up raises).
- * - "over": bent over or face down, overhand while the arms hang, the handles in one line, and upright once the
- *   arms are out wide (rear delt flies, reverse flys).
  * - "thumbs": palms in while the arms hang, turning thumbs up as they go out to the side (T raises).
  */
-export type BellGrip = "side" | "fore" | "neutral" | "over" | "thumbs";
+export type BellGrip = "side" | "fore" | "neutral" | "thumbs";
 
 /** `t` with its part along the unit `f` taken out, as a unit vector; null when little is left. */
 function square(t: Vec, f: Vec): Vec | null {
@@ -228,11 +226,6 @@ export function bellAxis(grip: BellGrip | undefined, elbow: Vec, hand: Vec): Vec
   const f: Vec = [d[0] / l, d[1] / l, d[2] / l];
   const side = (): Vec => square([0, 0, 1], f) ?? square([1, 0, 0], f)!;
   const fore = (): Vec => square([1, 0, 0], f) ?? square([0, 0, 1], f)!;
-  if (grip === "over") {
-    // forearm × front: side to side under a hanging arm, upright beside one held out wide
-    const n = Math.hypot(f[1], f[2]);
-    return n < 0.25 ? side() : [0, f[2] / n, -f[1] / n];
-  }
   if (grip === "neutral") {
     // forearm × side to side: front to back under a hanging arm, upright when it points forward or back
     const n = Math.hypot(f[0], f[1]);

@@ -11,7 +11,7 @@ Melvin picked it from the list of ways to get lifters training more often (idea 
 
 ## Data
 
-- `Profile.weekPlans` (`WeekPlan[]`: `week` is the local midnight of the week's first day by Settings › Workout preferences, `days` are `{ at, gymId?, gym? }`, `setAt` is when it was saved). The gym's name is kept with the day so the reminders and the email can say it without the gym list. It syncs with the profile (last write wins), so every device shows the same plan. Only this week and next are kept; saving drops older weeks (`savePlan`).
+- `Profile.weekPlans` (`WeekPlan[]`: `week` is the local midnight of the week's first day by Settings › Workout preferences, `days` are `{ at, gymId?, gym? }`, `setAt` is when it was saved). The gym's name is kept with the day so the reminders and the email can say it without the gym list. It syncs with the profile (last write wins), so every device shows the same plan. Only this week and next are kept; saving drops older weeks (`savePlan`). Changing Monday ↔ Sunday regroups planned days by the week that holds each calendar day (`rekeyPlans`), so a Sunday-start Sunday stays with the previous Monday week and the Monday after it with the next. Launch, a restored backup and a synced profile regroup the same way. `planFor` regroups too, so a plan still stored under the other start still matches, and a Sunday-only plan is not treated as this Monday week. Today's session is also found by calendar day across stored plans.
 - Pure functions in `src/lib/weekPlan.ts` (`draftPlan`, `toggleDay`, `stepTime`, `savePlan`, `planDays`, `offerPlan`, `nextPlanned`, `planReminders`), tested in `weekPlan.test.ts`.
 
 ## Reminders

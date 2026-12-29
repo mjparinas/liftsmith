@@ -11,6 +11,7 @@ import { target, TIMED, type Target } from "./progression";
 import { dayKey, hash, rng } from "./random";
 import type { Call } from "./readiness";
 import { recovery } from "./recovery";
+import { perSide } from "./sides";
 import { groupedSeconds } from "./superset";
 import { PRIORITY_VOLUME } from "./training";
 import {
@@ -136,7 +137,9 @@ export function restFor(ex: Exercise, goal: Profile["goal"], training?: Profile[
 }
 
 export function setSeconds(ex: Exercise, reps: number): number {
-  return TIMED.has(ex.id) ? reps + 15 : 25 + reps * 3.5;
+  // Holds and carries: lead-in, then the seconds. Each-side timed work counts both sides and the 5 s switch.
+  if (TIMED.has(ex.id)) return (perSide(ex.id) ? reps * 2 + 5 : reps) + 15;
+  return 25 + reps * 3.5;
 }
 
 /** How long one exercise takes: setup, warm-up sets and their rests, working sets and the rests between them. */
@@ -857,8 +860,9 @@ export function injuredTarget(
 
 /**
  * Injuries on a plan built elsewhere (a fixed program day or a saved routine): exercises an injury
- * skips are swapped for the closest one that isn't skipped (keeping the program lift's sets and reps),
- * or dropped; lighter ones are scaled, set by set. The adaptive plan does this as it picks.
+ * skips are swapped for the closest one that isn't skipped (keeping the program lift's sets and reps
+ * when both are counted the same way), or dropped; lighter ones are scaled, set by set. The adaptive
+ * plan does this as it picks.
  */
 export function injuryPass(plan: Plan, events: readonly AppEvent[], profile: Profile, gym: Gym, now: number): Plan {
   const hurt = activeInjuries(events, now);
@@ -877,14 +881,17 @@ export function injuryPass(plan: Plan, events: readonly AppEvent[], profile: Pro
         mode,
       ).find((e) => !LADDER_ONLY.has(e.id));
       if (!alt) continue;
+      const from = ex;
       ex = alt;
       const t = target(alt, events, profile, gym, now);
+      // A hold swapped for reps (or the other way) can't keep the old count: 30 seconds is not 30 reps.
+      const sameCount = TIMED.has(from.id) === TIMED.has(alt.id) && !!from.cardio === !!alt.cardio;
       next = {
         ...item,
         exerciseId: alt.id,
-        target: { ...t, reps: item.target.reps, note: item.target.note },
+        target: sameCount ? { ...t, reps: item.target.reps, note: item.target.note } : t,
         warmup: undefined,
-        setTargets: item.setTargets?.map((x) => ({ ...x, weight: t.weight })),
+        setTargets: item.setTargets?.map((x) => ({ ...x, weight: t.weight, reps: sameCount ? x.reps : t.reps })),
       };
     }
     const eff = effectFor(ex, hurt);

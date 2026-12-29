@@ -19,6 +19,7 @@ import { trainingDays } from "./calendar";
 import type { Stats } from "./derive";
 import { exercise } from "./exercises";
 import { game, goalStreak } from "./game";
+import { gameChromeOn } from "./gameChrome";
 import { activeCommit, closestOpenLoop, peakWindow } from "./habits";
 import { currentLang, inSentence, list, t } from "./i18n";
 import { isNative } from "./juice";
@@ -136,7 +137,15 @@ export function openLoopLine(profile: Profile, stats: Stats, events: readonly Ap
   const np = nextPlan();
   const planStub = np?.items?.length ? { items: np.items as import("./generator").PlanItem[] } : null;
   const g = game(events, stats, profile, now);
-  const loop = closestOpenLoop({ events, stats, profile, plan: planStub, achievementsList: g.achievements, now });
+  const chrome = gameChromeOn(profile);
+  const loop = closestOpenLoop({
+    events,
+    stats,
+    profile,
+    plan: chrome ? planStub : null,
+    achievementsList: chrome ? g.achievements : [],
+    now,
+  });
   if (!loop) return undefined;
   if (loop.kind === "mastery") {
     return t("hb.loop.mastery", { count: loop.setsLeft, name: loop.exerciseName, star: loop.star });

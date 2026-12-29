@@ -236,6 +236,20 @@ describe("the signed-in account's own address", () => {
     expect((await subscribe(ok(body()), store, mail, env, MON, me)).body.status).toBe("unsubscribed");
     expect((await subscribe(ok(body({ resubscribe: true })), store, mail, env, MON, me)).body.status).toBe("confirmed");
   });
+
+  it("marks a signed-in under-18 as a teen even if the phone omitted the flag", async () => {
+    const { resetDb, run } = await import("./db");
+    await resetDb();
+    await run("INSERT INTO sync_records (account_id, key, body, updated_at) VALUES (?, 'profile', ?, ?)", [
+      "acc1",
+      JSON.stringify({ birthYear: 2012 }),
+      MON,
+    ]);
+    const store = memoryStore();
+    const f = fakeMail();
+    await subscribe(ok(body()), store, f.mail, env, MON - 3600_000, me);
+    expect(store.subs.get(ID)!.plan.teen).toBe(true);
+  });
 });
 
 describe("scheduling", () => {

@@ -156,6 +156,9 @@ export function Workout() {
   // A reading only counts while the monitor is connected, or while the watch's is fresh.
   const bpm = pickBpm(hr.status === "live" ? lastBpm : null, watchHr, now);
   const [popKey, setPopKey] = useState(0);
+  // Rest auto-start off leaves Log set on screen: ignore a second tap in the same moment.
+  const lastLogAt = useRef(0);
+  const autoRest = useApp((st) => st.profile.training?.autoRest !== false);
   // Camera rep counting (AutoCount.tsx): remembered on this device, front camera by default.
   const [savedCountPrefs, setCountPrefs] = useState<CountPrefs>(loadCountPrefs);
   // Camera and phone motion are separate labs (Settings › Labs): the source is the one that's on, or the
@@ -611,6 +614,13 @@ export function Workout() {
     // log through the store, because those surfaces have Log set and no Skip rest.
     const live = useApp.getState().active;
     if (live?.restUntil && live.restUntil > Date.now()) return;
+    // Only when rest doesn't start itself: Log set stays up, so a double tap could log two sets.
+    // With rest on, Skip rest then Log set on the next set is a new tap, even inside half a second.
+    if (at == null && !autoRest) {
+      const tapped = Date.now();
+      if (tapped - lastLogAt.current < 500) return;
+      lastLogAt.current = tapped;
+    }
     if (held) {
       const a = useApp.getState().active;
       if (a) s.adjust(a.weight, held.reps);

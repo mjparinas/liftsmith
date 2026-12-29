@@ -19,6 +19,7 @@ import {
   offerPlan,
   planDays,
   planFit,
+  planFor,
   plannedToday,
   savePlan,
   stepTime,
@@ -197,7 +198,7 @@ export function PlanWeekSheet({ week: startWeek, onClose }: { week: number; onCl
     setDrafts((d) => (d[w] ? d : { ...d, [w]: draftPlan(profile, w, now, nameOf) }));
   };
   const today = dayStartLocal(now);
-  const saved = !!profile.weekPlans?.some((p) => p.week === week);
+  const saved = !!planFor(profile, week);
   const fit = planFit(plan.days.length, profile.daysPerWeek);
   const active = gyms.find((g) => g.id === profile.activeGymId) ?? gyms[0];
   const fallback = { time: profile.calendar?.time ?? "18:00", ...(active ? { gymId: active.id, gym: active.name } : {}) };

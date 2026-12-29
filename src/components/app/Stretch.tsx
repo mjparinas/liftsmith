@@ -317,6 +317,7 @@ function Routine({ mode }: { mode: Mode }) {
     haptic("tap");
     sound.start();
     if (live) nextPart(skip);
+    else if (active) go("workout");
     else {
       // A warm-up done from the library already happened: the workout starts at the lifting.
       pickPart("warm", false);
@@ -325,6 +326,11 @@ function Routine({ mode }: { mode: Mode }) {
     go("workout");
   };
   const finishWorkout = (skip = false) => {
+    // A cool-down opened over a workout that isn't in its cool-down part must not end the session.
+    if (active && !live) {
+      go("workout");
+      return;
+    }
     endWorkout({ skip });
     // Done takes this screen's place in history, so back from it doesn't land on a finished workout.
     replaceRoute("done");

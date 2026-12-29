@@ -27,6 +27,7 @@ import type { State } from "../store";
 import { healthExternal } from "../twin";
 import type { FeelEvent, Gym, Profile } from "../types";
 import { withoutWarmups } from "../warmup";
+import { firstDayOf, rekeyPlans } from "../weekPlan";
 import { relink, uid, type Ctx } from "./shared";
 import { partsOn } from "./workout";
 
@@ -74,7 +75,7 @@ export interface PlanSlice {
   saveGym(g: Gym): void;
   addGym(preset: GymPreset, id?: string): string;
   /** Adds a gym someone shared (gymShare.ts), or a real gym from the finder (`placeId`), and returns its id. */
-  importGym(kit: GymKit, placeId?: string): string;
+  importGym(kit: GymKit, placeId?: string, id?: string): string;
   removeGym(id: string): void;
   replan(): void;
   /** Keeps the plan source in step with Pro: free lifters follow a free fixed program, and Pro brings back what they had. */
@@ -144,7 +145,11 @@ export function planSlice(c: Ctx): PlanSlice {
     },
 
     setProfile(p) {
-      const profile = { ...get().profile, ...p, updatedAt: Date.now() };
+      const before = firstDayOf(get().profile);
+      let profile = { ...get().profile, ...p, updatedAt: Date.now() };
+      if ("training" in p && firstDayOf(profile) !== before) {
+        profile = { ...profile, weekPlans: rekeyPlans(profile.weekPlans, firstDayOf(profile)) };
+      }
       set({ profile });
       void saveRecord("profile", profile);
       if ("training" in p) {
@@ -180,8 +185,8 @@ export function planSlice(c: Ctx): PlanSlice {
       return g.id;
     },
 
-    importGym(kit, placeId) {
-      const g: Gym = { ...kit, ...(placeId ? { placeId } : {}), id: crypto.randomUUID(), updatedAt: Date.now() };
+    importGym(kit, placeId, id) {
+      const g: Gym = { ...kit, ...(placeId ? { placeId } : {}), id: id ?? crypto.randomUUID(), updatedAt: Date.now() };
       const gyms = [...get().gyms, g];
       set({ gyms });
       void saveRecord("gyms", gyms);
