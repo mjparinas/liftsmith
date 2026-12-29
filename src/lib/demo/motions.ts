@@ -775,7 +775,9 @@ function fly(o: {
     phases: o.first === "lower" ? TEMPO.lowerFirst("Open · 2s", "Squeeze · 1s", "Top", "Stretch") : TEMPO.liftFirst(),
     load: o.cable ? "none" : o.load,
     hold: o.oneArm ? "R" : undefined,
-    bells: o.posture === "bent" || o.posture === "seatedBent" || o.posture === "inclineChest" ? "over" : undefined,
+    // Reverse flys: palms in, handles front to back, the same as a lateral raise (Melvin, 2026-12-28: the weights
+    // stood on end once the arms opened).
+    bells: o.posture === "bent" || o.posture === "seatedBent" || o.posture === "inclineChest" ? "fore" : undefined,
     stance: o.posture === "standing" ? 0.14 : 0.25,
     pose(B, d) {
       let hip: Vec,
