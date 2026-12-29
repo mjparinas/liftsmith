@@ -9,7 +9,13 @@ import { SonosBar } from "./Sonos";
 
 vi.mock("@/lib/sonos", async (importOriginal) => {
   const real = await importOriginal<typeof import("@/lib/sonos")>();
-  return { ...real, refreshSonos: vi.fn(async () => {}), sonosSend: vi.fn(async () => true), sonosMute: vi.fn(async () => true) };
+  return {
+    ...real,
+    refreshSonos: vi.fn(async () => {}),
+    sonosSend: vi.fn(async () => true),
+    sonosMute: vi.fn(async () => true),
+    watchSonosVolume: vi.fn(() => () => {}),
+  };
 });
 
 const now: SonosNow = {
@@ -119,5 +125,13 @@ describe("SonosBar", () => {
     fireEvent.change(slider, { target: { value: "55" } });
     act(() => void vi.advanceTimersByTime(400));
     expect(sonosSend).toHaveBeenCalledWith({ do: "volume", level: 55 });
+  });
+
+  it("moves the slider when the speaker volume changes outside the app", () => {
+    show({ volume: 40 });
+    render(<SonosBar resting={false} />);
+    expect(screen.getByTestId("sonos-volume")).toHaveValue("40");
+    act(() => show({ volume: 67 }));
+    expect(screen.getByTestId("sonos-volume")).toHaveValue("67");
   });
 });

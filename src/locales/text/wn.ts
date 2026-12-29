@@ -4,6 +4,9 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.sonosPhoneVolume.title": "Sonos follows the volume on your phone",
+  "wn.c.sonosPhoneVolume.body":
+    "Change the volume with your phone’s buttons, Control Center or the Sonos app, and the workout card’s slider moves to match. Follow my workout keeps that level for the set or the rest, so the next switch doesn’t undo it.",
   "wn.c.firstWorkoutMatch.title": "Your first workout matches setup",
   "wn.c.firstWorkoutMatch.body":
     "The workout previewed at the end of setup is the one waiting on Today, and Today shows fewer extra cards before your first workout.",
@@ -669,6 +672,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.sonosPhoneVolume.title": "Sonos sigue el volumen de tu teléfono",
+  "wn.c.sonosPhoneVolume.body":
+    "Cambia el volumen con los botones del teléfono, el Centro de control o la app Sonos, y el control de la tarjeta del entrenamiento se mueve igual. Seguir mi entrenamiento guarda ese nivel para la serie o el descanso, así el siguiente cambio no lo deshace.",
   "wn.c.firstWorkoutMatch.title": "Tu primer entrenamiento coincide con la configuración",
   "wn.c.firstWorkoutMatch.body":
     "El entrenamiento que ves al final de la configuración es el que te espera en Hoy, y Hoy muestra menos tarjetas extra antes de tu primer entrenamiento.",
@@ -1357,6 +1363,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.sonosPhoneVolume.title": "Sonos suit le volume réglé sur le téléphone",
+  "wn.c.sonosPhoneVolume.body":
+    "Changez le volume avec les boutons du téléphone, le centre de contrôle ou l’app Sonos, et le curseur de la carte d’entraînement suit. Suivre ma séance garde ce niveau pour la série ou le repos, pour que le prochain changement ne l’annule pas.",
   "wn.c.firstWorkoutMatch.title": "Votre première séance correspond à la configuration",
   "wn.c.firstWorkoutMatch.body":
     "La séance présentée à la fin de la configuration est celle qui vous attend dans Aujourd’hui, avec moins de cartes supplémentaires avant votre première séance.",
@@ -2049,6 +2058,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.sonosPhoneVolume.title": "Sonos folgt der Lautstärke am Telefon",
+  "wn.c.sonosPhoneVolume.body":
+    "Stell die Lautstärke mit den Tasten am Telefon, im Kontrollzentrum oder in der Sonos-App ein, und der Regler auf der Trainingskarte zieht nach. Mein Training folgen behält diesen Pegel für den Satz oder die Pause, damit der nächste Wechsel ihn nicht rückgängig macht.",
   "wn.c.firstWorkoutMatch.title": "Dein erstes Training entspricht der Einrichtung",
   "wn.c.firstWorkoutMatch.body":
     "Das Training aus der Vorschau am Ende der Einrichtung wartet unter Heute auf dich. Vor deinem ersten Training zeigt Heute außerdem weniger zusätzliche Karten.",
@@ -2736,6 +2748,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.sonosPhoneVolume.title": "Sonos segue il volume del telefono",
+  "wn.c.sonosPhoneVolume.body":
+    "Cambia il volume con i tasti del telefono, il Centro di Controllo o l’app Sonos, e il cursore sulla scheda dell’allenamento si allinea. Segui il mio allenamento tiene quel livello per la serie o il recupero, così il passaggio successivo non lo annulla.",
   "wn.c.firstWorkoutMatch.title": "Il primo allenamento corrisponde alla configurazione",
   "wn.c.firstWorkoutMatch.body":
     "L’allenamento mostrato alla fine della configurazione è quello che trovi in Oggi, dove prima del primo allenamento compaiono meno schede aggiuntive.",
@@ -3422,6 +3437,9 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.sonosPhoneVolume.title": "Sonosがスマホで変えた音量に合わせます",
+  "wn.c.sonosPhoneVolume.body":
+    "スマホのボタン、コントロールセンター、Sonosアプリで音量を変えると、ワークアウト画面のスライダーも同じ位置に動きます。「ワークアウトに合わせる」はその音量をセット中または休憩中の音量として残すので、次の切り替えで元に戻りません。",
   "wn.c.firstWorkoutMatch.title": "最初のワークアウトが初期設定のプレビューと一致",
   "wn.c.firstWorkoutMatch.body":
     "初期設定の最後に表示されたワークアウトが「今日」に表示されます。最初のワークアウトを終えるまで、「今日」に表示される追加のカードも少なくなりました。",
@@ -4071,6 +4089,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.sonosPhoneVolume.title": "O Sonos acompanha o volume no telefone",
+  "wn.c.sonosPhoneVolume.body":
+    "Mude o volume com os botões do telefone, a Central de Controle ou o app Sonos, e o controle do cartão do treino acompanha. Acompanhar meu treino guarda esse nível para a série ou o descanso, para a próxima troca não desfazer.",
   "wn.c.firstWorkoutMatch.title": "Seu primeiro treino corresponde à configuração",
   "wn.c.firstWorkoutMatch.body":
     "O treino mostrado no fim da configuração é o que espera em Hoje, e Hoje mostra menos cartões extras antes do seu primeiro treino.",
@@ -4747,6 +4768,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.sonosPhoneVolume.title": "Sonos가 휴대폰에서 바꾼 볼륨을 따라가요",
+  "wn.c.sonosPhoneVolume.body":
+    "휴대폰 버튼, 제어 센터, Sonos 앱으로 볼륨을 바꾸면 운동 카드의 슬라이더도 같이 움직여요. 운동에 맞춰 조절은 그 크기를 세트 또는 휴식 볼륨으로 남겨, 다음 전환 때 되돌리지 않아요.",
   "wn.c.firstWorkoutMatch.title": "첫 운동이 초기 설정 미리보기와 일치해요",
   "wn.c.firstWorkoutMatch.body":
     "초기 설정이 끝날 때 보여 드린 운동이 오늘 화면에 준비돼요. 첫 운동 전에는 오늘 화면에 추가 카드가 더 적게 표시돼요.",
@@ -5375,6 +5399,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.sonosPhoneVolume.title": "Sonos nadąża za głośnością z telefonu",
+  "wn.c.sonosPhoneVolume.body":
+    "Zmień głośność przyciskami telefonu, w Centrum sterowania albo w aplikacji Sonos, a suwak na karcie treningu ustawi się tak samo. Podążaj za treningiem zapamiętuje ten poziom na serię albo przerwę, więc następna zmiana go nie cofnie.",
   "wn.c.firstWorkoutMatch.title": "Pierwszy trening zgodny z konfiguracją",
   "wn.c.firstWorkoutMatch.body":
     "Trening pokazany na końcu konfiguracji czeka na ekranie Dziś, który przed pierwszym treningiem wyświetla mniej dodatkowych kart.",
@@ -6048,6 +6075,9 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.sonosPhoneVolume.title": "Sonos telefondaki sesi izler",
+  "wn.c.sonosPhoneVolume.body":
+    "Sesi telefon düğmeleri, Denetim Merkezi veya Sonos uygulamasıyla değiştir; antrenman kartındaki kaydırıcı da aynı yere gelir. Antrenmanımı izlesin bu düzeyi set veya dinlenme sesi olarak tutar, sonraki geçiş onu geri almaz.",
   "wn.c.firstWorkoutMatch.title": "İlk antrenmanın kurulumla aynı",
   "wn.c.firstWorkoutMatch.body":
     "Kurulumun sonunda gösterilen antrenman Bugün ekranında seni bekliyor. İlk antrenmanından önce Bugün ekranında daha az ek kart görünüyor.",
