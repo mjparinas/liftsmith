@@ -10,7 +10,7 @@ Part of the decision record. [AGENTS.md](../../AGENTS.md) has the rules that app
 - **Welcome sign-in sheet** is titled **Sign in or create account**, with a one-line "New here? Any option below creates your account."
 - **Experience starts on New to lifting** (UX audit, Melvin 2026-11-13). A first run preselects New to lifting, the safe guess (lighter starting weights, familiar lifts; anyone else changes it in one tap); a rerun from Settings keeps the saved answer.
 
-- **The preview is the workout on Today** (2026-12-27): setup picks the new gym's id ahead of time and uses it for both the preview and the saved gym, because the gym's id seeds the day's plan.
+- **The preview is the workout on Today** (2026-12-27): setup picks the new gym's id ahead of time and uses it for both the preview and the saved gym, because the gym's id seeds the day's plan. A nearby gym or a gym kept on a rerun uses that kit, not the commercial preset, and a kg ↔ lb change on the plates pill rebuilds the kit. A rerun also keeps the lifter's workout length and training settings. Without Pro the preview is the free gym-fit program Today shows after setup (`freeProgramFor`); with Pro it is the adaptive plan. Starting a trial on the next native setup step then switches Today to adaptive.
 
 ## Choosing the language before setup (Melvin, 2026-11-16)
 

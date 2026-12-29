@@ -208,20 +208,24 @@ const hasAccount = async (email: string) =>
 export async function startEmail(email: string, mail: SendMail | null, now = Date.now(), ip?: string): Promise<Result> {
   // The store review account signs in with its fixed code (review.ts): nothing to send, and nothing is sent.
   if (isReviewEmail(email)) return { code: 200, body: { ok: true } };
-  const rows = await query<{ sent: number; window_start: number }>("SELECT sent, window_start FROM account_codes WHERE email = ?", [email]);
-  const r = rows[0];
-  const fresh = !r || Number(r.window_start) < now - 86_400_000;
-  const sent = fresh ? 0 : Number(r.sent);
-  if (sent >= CODES_A_DAY) return { code: 429, body: { error: "Too many codes for this address today. Try again tomorrow." } };
   // An address with no account could be anyone's, so those share a cap (mailCap.ts). Over it, the answer is the
   // same and nothing is sent or changed: saying "busy" would tell which addresses have accounts.
   if (!(await hasAccount(email)) && !(await allowStrangerMail("code", email, ip, now))) return { code: 200, body: { ok: true } };
   const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
-  await run(
-    `INSERT INTO account_codes (email, code_hash, expires_at, tries, sent, window_start) VALUES (?, ?, ?, 0, ?, ?)
-     ON CONFLICT(email) DO UPDATE SET code_hash = excluded.code_hash, expires_at = excluded.expires_at, tries = 0, sent = excluded.sent, window_start = excluded.window_start`,
-    [email, hash(`${email}:${code}`), now + CODE_MS, sent + 1, fresh ? now : Number(r!.window_start)],
+  // One statement, so parallel requests can't all read the same count and slip past five codes a day.
+  const claimed = await query<{ sent: number }>(
+    `INSERT INTO account_codes (email, code_hash, expires_at, tries, sent, window_start) VALUES (?, ?, ?, 0, 1, ?)
+     ON CONFLICT(email) DO UPDATE SET
+       code_hash = excluded.code_hash,
+       expires_at = excluded.expires_at,
+       tries = 0,
+       sent = CASE WHEN account_codes.window_start < ? THEN 1 ELSE account_codes.sent + 1 END,
+       window_start = CASE WHEN account_codes.window_start < ? THEN excluded.window_start ELSE account_codes.window_start END
+     WHERE account_codes.window_start < ? OR account_codes.sent < ?
+     RETURNING sent`,
+    [email, hash(`${email}:${code}`), now + CODE_MS, now, now - 86_400_000, now - 86_400_000, now - 86_400_000, CODES_A_DAY],
   );
+  if (!claimed.length) return { code: 429, body: { error: "Too many codes for this address today. Try again tomorrow." } };
   const m = codeMail({
     subject: `${code} is your Liftsmith sign-in code`,
     title: "Your sign-in code",

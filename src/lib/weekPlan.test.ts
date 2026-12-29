@@ -13,8 +13,10 @@ import {
   offerPlan,
   planDays,
   planFit,
+  planFor,
   plannedToday,
   planReminders,
+  rekeyPlans,
   savePlan,
   stepTime,
   toggleDay,
@@ -122,6 +124,38 @@ describe("Today", () => {
     expect(plannedToday(p, at(2, "09:00"))?.at).toBe(at(2, "07:30"));
     expect(plannedToday(p, at(3, "09:00"))).toBeNull();
     expect(currentPlan(p, at(8, "09:00"))).toBeNull();
+  });
+
+  it("still finds a plan saved under the other week start", () => {
+    const sunday = addLocalDays(MON, -1);
+    const saved = weekPlan(sunday, [1, 3]);
+    const monday = { ...base, training: { weekStart: 1 as const }, weekPlans: [saved] };
+    expect(planFor(monday, MON)?.days).toEqual(saved.days);
+    expect(currentPlan(monday, at(2, "09:00"))?.week).toBe(MON);
+    expect(rekeyPlans([saved], 1)?.[0]?.week).toBe(MON);
+    expect(planReminders(monday, at(0, "09:00"))?.weeks).toEqual([MON]);
+    expect(nextPlanned(monday, at(0, "06:00"), at(0, "06:00"), () => null)).toBe(at(0, "07:30"));
+  });
+
+  it("keeps a Sunday-only plan when the week start moves to Monday", () => {
+    const sunday = addLocalDays(MON, -1);
+    const saved = weekPlan(sunday, [0]);
+    const monday = { ...base, training: { weekStart: 1 as const }, weekPlans: [saved] };
+    const prev = addLocalDays(MON, -7);
+    expect(rekeyPlans([saved], 1)?.[0]?.week).toBe(prev);
+    expect(planFor(monday, prev)?.days).toEqual(saved.days);
+    expect(currentPlan(monday, atLocal(sunday, "09:00"))?.week).toBe(prev);
+    expect(plannedToday(monday, atLocal(sunday, "09:00"))?.at).toBe(atLocal(sunday, "07:30"));
+    expect(currentPlan(monday, at(0, "09:00"))).toBeNull();
+  });
+
+  it("splits a Sunday-start week that straddles two Monday weeks", () => {
+    const sunday = addLocalDays(MON, -1);
+    const saved = weekPlan(sunday, [0, 1]);
+    const keyed = rekeyPlans([saved], 1)!;
+    expect(keyed.map((p) => p.week)).toEqual([addLocalDays(MON, -7), MON]);
+    expect(keyed[0]!.days).toEqual([saved.days[0]]);
+    expect(keyed[1]!.days).toEqual([saved.days[1]]);
   });
 
   it("marks each planned day done, today, coming up or gone by", () => {
