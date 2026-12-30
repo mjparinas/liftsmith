@@ -178,4 +178,21 @@ describe("trainers", () => {
     for (const st of extrasDeletes("acc-coach")) await run(st.sql, st.args);
     expect((await placeById(gym))!.trainers).toEqual([]);
   });
+
+  it("refuses under-18 lifters from listing as trainers and hides them from gym pages", async () => {
+    await run("INSERT INTO sync_records (account_id, key, body, updated_at) VALUES (?, 'profile', ?, ?)", [
+      "acc-teen",
+      JSON.stringify({ name: "Teen Lifter", birthYear: 2011 }),
+      NOW,
+    ]);
+    await makeInvite("acc-teen", NOW, "EEEEFFFF");
+    expect(await joinAsTrainer("acc-teen", { place: gym, bio: "Teen" }, NOW)).toEqual({ ok: false, error: "minor" });
+    // Even if listed before birthYear was synced, trainersOf excludes them.
+    await run("INSERT INTO gym_trainers (place_id, account_id, code, bio, status, created_at) VALUES (?, ?, 'TEEN1234', '', 'listed', ?)", [
+      gym,
+      "acc-teen",
+      NOW,
+    ]);
+    expect((await placeById(gym))!.trainers).toEqual([]);
+  });
 });

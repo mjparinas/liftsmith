@@ -19,6 +19,7 @@ import { isPlaceId } from "./gymPlaces";
 import { canManage, managersOf } from "./gymStaff";
 import { checkText } from "./moderation";
 import { notifyPlain } from "./push";
+import { isMinor } from "./teams";
 
 const s = (x: unknown) => (typeof x === "string" ? x : "");
 const n = (x: unknown) => (typeof x === "number" ? x : Number(x ?? 0));
@@ -150,22 +151,27 @@ export interface TrainerRow extends GymTrainer {
   status: "listed" | "pending";
 }
 
-async function trainersWhere(placeId: string, statuses: string[]): Promise<TrainerRow[]> {
+async function trainersWhere(placeId: string, statuses: string[], now = Date.now()): Promise<TrainerRow[]> {
   const rows = await query(
     `SELECT t.account_id, t.code, t.bio, t.status, t.created_at, r.body AS profile FROM gym_trainers t
        LEFT JOIN sync_records r ON r.account_id = t.account_id AND r.key = 'profile'
      WHERE t.place_id = ? AND t.status IN (${statuses.map(() => "?").join(", ")}) ORDER BY t.created_at LIMIT ?`,
     [placeId, ...statuses, EXTRA_LIMITS.trainersShown],
   );
-  return Promise.all(
-    rows.map(async (r) => ({
-      code: s(r.code),
-      name: profileName(s(r.profile)),
-      role: (await roleOf(s(r.account_id))) ?? "",
-      bio: s(r.bio),
-      status: s(r.status) === "pending" ? "pending" : "listed",
-    })),
+  const out = await Promise.all(
+    rows.map(async (r) => {
+      const accountId = s(r.account_id);
+      if (await isMinor(accountId, now)) return null;
+      return {
+        code: s(r.code),
+        name: profileName(s(r.profile)),
+        role: (await roleOf(accountId)) ?? "",
+        bio: s(r.bio),
+        status: s(r.status) === "pending" ? ("pending" as const) : ("listed" as const),
+      };
+    }),
   );
+  return out.filter((x): x is TrainerRow => x !== null);
 }
 
 function profileName(body: string): string {
@@ -182,12 +188,14 @@ export async function trainersOf(placeId: string): Promise<GymTrainer[]> {
   return (await trainersWhere(placeId, ["listed"])).filter((x) => x.name).map(({ code, name, role, bio }) => ({ code, name, role, bio }));
 }
 
-export type TrainerResult = { ok: true; status: "listed" | "pending" } | Fail<"gone" | "coach" | "full" | "words" | "link" | "name">;
+export type TrainerResult =
+  { ok: true; status: "listed" | "pending" } | Fail<"gone" | "coach" | "minor" | "full" | "words" | "link" | "name">;
 
 /** A coach says they train clients at this gym (or changes their line about themselves). */
 export async function joinAsTrainer(accountId: string, b: Record<string, unknown>, now = Date.now()): Promise<TrainerResult> {
   const p = await ownerOf(b.place);
   if (!p) return { ok: false, error: "gone" };
+  if (await isMinor(accountId, now)) return { ok: false, error: "minor" };
   const [coach] = await query("SELECT account_id FROM coach_accounts WHERE account_id = ?", [accountId]);
   if (!coach) return { ok: false, error: "coach" };
   const [profile] = await query("SELECT body FROM sync_records WHERE account_id = ? AND key = 'profile'", [accountId]);

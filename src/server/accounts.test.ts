@@ -170,6 +170,14 @@ describe("accounts", () => {
     expect((await startEmail("a@b.co", null, NOW + 86_400_001)).code).toBe(200);
   });
 
+  it("counts parallel code requests, so a burst can't get past five codes a day", async () => {
+    const results = await Promise.all(Array.from({ length: 12 }, () => startEmail("race@b.co", null, NOW)));
+    expect(results.filter((r) => r.code === 200)).toHaveLength(5);
+    expect(results.filter((r) => r.code === 429)).toHaveLength(7);
+    const [row] = await query<{ sent: number }>("SELECT sent FROM account_codes WHERE email = 'race@b.co'");
+    expect(row.sent).toBe(5);
+  });
+
   describe("the store review account", () => {
     const CODE = "482915067341";
     afterEach(() => {

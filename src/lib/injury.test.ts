@@ -42,6 +42,10 @@ describe("which exercises an injury affects", () => {
   it("flags the obvious lifts for each body part", () => {
     expect(affects("knee", exercise("back-squat"))).toBe(true);
     expect(affects("knee", exercise("leg-extension"))).toBe(true);
+    expect(affects("knee", exercise("seated-leg-curl"))).toBe(true);
+    expect(affects("knee", exercise("lying-leg-curl"))).toBe(true);
+    expect(affects("knee", exercise("band-leg-curl"))).toBe(true);
+    expect(affects("knee", exercise("hamstring-walkout"))).toBe(true);
     expect(affects("knee", exercise("bench-press"))).toBe(false);
     expect(affects("shoulder", exercise("overhead-press"))).toBe(true);
     expect(affects("shoulder", exercise("bench-press"))).toBe(true);
@@ -50,7 +54,29 @@ describe("which exercises an injury affects", () => {
     expect(affects("lowerBack", exercise("romanian-deadlift"))).toBe(true);
     expect(affects("lowerBack", exercise("leg-extension"))).toBe(false);
     expect(affects("wrist", exercise("push-up"))).toBe(true);
+    expect(affects("wrist", exercise("high-plank"))).toBe(true);
+    expect(affects("wrist", exercise("plank-up-down"))).toBe(true);
+    expect(affects("wrist", exercise("farmers-carry"))).toBe(true);
+    expect(affects("wrist", exercise("kb-renegade-row"))).toBe(true);
+    expect(affects("wrist", exercise("db-renegade-row"))).toBe(true);
+    expect(affects("wrist", exercise("bird-dog"))).toBe(true);
+    expect(affects("wrist", exercise("ab-wheel"))).toBe(true);
+    expect(affects("wrist", exercise("l-sit"))).toBe(true);
+    expect(affects("wrist", exercise("slow-mountain-climber"))).toBe(true);
+    expect(affects("wrist", exercise("lat-pulldown"))).toBe(true);
+    expect(affects("wrist", exercise("db-row"))).toBe(true);
+    expect(affects("wrist", exercise("muscle-up"))).toBe(true);
+    expect(affects("wrist", exercise("toes-to-bar"))).toBe(true);
+    expect(affects("wrist", exercise("windshield-wiper"))).toBe(true);
+    expect(affects("wrist", exercise("tricep-dip-floor"))).toBe(true);
+    expect(affects("wrist", exercise("ring-fly"))).toBe(true);
+    expect(affects("wrist", exercise("dip-bar-knee-raise"))).toBe(true);
+    expect(affects("wrist", exercise("seated-knee-tuck"))).toBe(true);
+    expect(affects("wrist", exercise("crunch"))).toBe(false);
     expect(affects("elbow", exercise("barbell-curl"))).toBe(true);
+    expect(affects("elbow", exercise("bench-press"))).toBe(true);
+    expect(affects("elbow", exercise("overhead-press"))).toBe(true);
+    expect(affects("elbow", exercise("push-up"))).toBe(true);
     expect(affects("ankle", exercise("standing-calf-raise"))).toBe(true);
   });
   it("leaves something to train for every body part at a full gym", () => {

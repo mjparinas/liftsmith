@@ -11,6 +11,7 @@ import { target, TIMED, type Target } from "./progression";
 import { dayKey, hash, rng } from "./random";
 import type { Call } from "./readiness";
 import { recovery } from "./recovery";
+import { perSide } from "./sides";
 import { groupedSeconds } from "./superset";
 import { PRIORITY_VOLUME } from "./training";
 import {
@@ -136,7 +137,9 @@ export function restFor(ex: Exercise, goal: Profile["goal"], training?: Profile[
 }
 
 export function setSeconds(ex: Exercise, reps: number): number {
-  return TIMED.has(ex.id) ? reps + 15 : 25 + reps * 3.5;
+  // Holds and carries: lead-in, then the seconds. Each-side timed work counts both sides and the 5 s switch.
+  if (TIMED.has(ex.id)) return (perSide(ex.id) ? reps * 2 + 5 : reps) + 15;
+  return 25 + reps * 3.5;
 }
 
 /** How long one exercise takes: setup, warm-up sets and their rests, working sets and the rests between them. */
@@ -850,17 +853,27 @@ export function injuredTarget(
 ): { target: Target; injuryPct?: number; mode?: BodyMode["kind"] } {
   const eff = effectFor(ex, hurt);
   const injured = eff?.action === "light" ? { target: lighten(t, ex, eff.pct, gym), injuryPct: eff.pct } : { target: t };
-  if (!mode || (injured.injuryPct !== undefined && injured.injuryPct <= mode.pct)) return injured;
+  if (!mode || (injured.injuryPct !== undefined && injured.injuryPct <= mode.pct)) {
+    return mode ? { ...injured, target: { ...injured.target, rir: Math.max(injured.target.rir, mode.minRir) }, mode: mode.kind } : injured;
+  }
   const m = modeTarget(t, ex, mode, gym);
   return { target: m.target, injuryPct: m.pct, mode: mode.kind };
 }
 
 /**
  * Injuries on a plan built elsewhere (a fixed program day or a saved routine): exercises an injury
- * skips are swapped for the closest one that isn't skipped (keeping the program lift's sets and reps),
- * or dropped; lighter ones are scaled, set by set. The adaptive plan does this as it picks.
+ * skips are swapped for the closest one that isn't skipped (keeping the program lift's sets and reps
+ * when both are counted the same way), or dropped; lighter ones are scaled, set by set. The adaptive
+ * plan does this as it picks.
  */
-export function injuryPass(plan: Plan, events: readonly AppEvent[], profile: Profile, gym: Gym, now: number): Plan {
+export function injuryPass(
+  plan: Plan,
+  events: readonly AppEvent[],
+  profile: Profile,
+  gym: Gym,
+  now: number,
+  extraSkip: readonly string[] = [],
+): Plan {
   const hurt = activeInjuries(events, now);
   const mode = bodyMode(profile, now);
   if (!hurt.length && !mode) return plan;
@@ -872,19 +885,22 @@ export function injuryPass(plan: Plan, events: readonly AppEvent[], profile: Pro
       const alt = alternatives(
         ex.id,
         gym,
-        [...items, ...plan.items].map((i) => i.exerciseId),
+        [...extraSkip, ...items.map((i) => i.exerciseId), ...plan.items.map((i) => i.exerciseId)],
         hurt,
         mode,
       ).find((e) => !LADDER_ONLY.has(e.id));
       if (!alt) continue;
+      const from = ex;
       ex = alt;
       const t = target(alt, events, profile, gym, now);
+      // A hold swapped for reps (or the other way) can't keep the old count: 30 seconds is not 30 reps.
+      const sameCount = TIMED.has(from.id) === TIMED.has(alt.id) && !!from.cardio === !!alt.cardio;
       next = {
         ...item,
         exerciseId: alt.id,
-        target: { ...t, reps: item.target.reps, note: item.target.note },
+        target: sameCount ? { ...t, reps: item.target.reps, note: item.target.note } : t,
         warmup: undefined,
-        setTargets: item.setTargets?.map((x) => ({ ...x, weight: t.weight })),
+        setTargets: item.setTargets?.map((x) => ({ ...x, weight: t.weight, reps: sameCount ? x.reps : t.reps })),
       };
     }
     const eff = effectFor(ex, hurt);
@@ -925,7 +941,15 @@ export function injuryPass(plan: Plan, events: readonly AppEvent[], profile: Pro
         challenge: undefined,
         ...(m.pct ? { warmup: undefined } : {}),
       };
-    } else if (mode) next = { ...next, sets: Math.min(next.sets, mode.maxSets), challenge: undefined };
+    } else if (mode)
+      next = {
+        ...next,
+        target: { ...next.target, rir: Math.max(next.target.rir, mode.minRir) },
+        sets: Math.min(next.sets, mode.maxSets),
+        setTargets: next.setTargets?.slice(0, mode.maxSets).map((x) => ({ ...x, amrap: undefined })),
+        mode: mode.kind,
+        challenge: undefined,
+      };
     items.push(next);
   }
   return { ...plan, items, challenge: items.some((i) => i.challenge) };

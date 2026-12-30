@@ -14,6 +14,7 @@ import { flameTaps, LOGO_TAP_GAP_MS } from "@/lib/eggs";
 import { can } from "@/lib/entitlements";
 import { exercise, EXERCISE_BY_ID } from "@/lib/exercises";
 import { bonusToday, freeAdaptiveLeft } from "@/lib/freeAdaptive";
+import { gameChromeOn } from "@/lib/gameChrome";
 import { itemSeconds, planSeconds } from "@/lib/generator";
 import { useOutOfOrder } from "@/lib/gymExtrasApi";
 import { activeCommit, commitIsToday, makeOneLiftPlan, shouldOfferOneLift } from "@/lib/habits";
@@ -73,6 +74,7 @@ import { FirstWorkoutCard, ProgramPicked, RestDayCard } from "./TodayDelight";
 import { TodayGame } from "./TodayGame";
 import { CoachNoteToday } from "./Trainer";
 import { Button, Chip, CountDot, LinkToggle, ProBadge, ProTag, Ring, Section } from "./ui";
+import { useUnlocked } from "./useUnlocked";
 
 export function Flame({ weeks, freezes = 0 }: { weeks: number; freezes?: number }) {
   const lit = weeks > 0;
@@ -238,6 +240,8 @@ export function Today() {
   const member = useProMember();
   const streak = g.streak;
   const lvl = g.level;
+  const awards = useUnlocked("awards");
+  const chrome = gameChromeOn(profile);
   const focus = [...new Set(preview?.items.map((i) => i.focus) ?? [])] as Muscle[];
   const hurt = useMemo(() => activeInjuries(events), [events]);
   const mode = bodyMode(profile, now);
@@ -344,15 +348,17 @@ export function Today() {
           <div className="flex shrink-0 items-center gap-2">
             {/* No streak yet: the This week card says how many more days start one, rather than a flat 0 here. */}
             {(streak.weeks > 0 || streak.freezes > 0) && <Flame weeks={streak.weeks} freezes={streak.freezes} />}
-            <button
-              type="button"
-              onClick={() => go("achievements")}
-              aria-label={`${t("td.lv", { n: lvl.level })}. ${t("td.openAwards", { n: lvl.level })}`}
-              className="press num inline-flex h-12 items-center rounded-full border border-violet/40 bg-violet/12 px-2.5 text-sm font-bold text-violet"
-              title={t("td.lvlTitle", { title: lvl.title, into: lvl.into, span: lvl.span, next: lvl.next ?? t("td.max") })}
-            >
-              {t("td.lv", { n: lvl.level })}
-            </button>
+            {awards && chrome && (
+              <button
+                type="button"
+                onClick={() => go("achievements")}
+                aria-label={`${t("td.lv", { n: lvl.level })}. ${t("td.openAwards", { n: lvl.level })}`}
+                className="press num inline-flex h-12 items-center rounded-full border border-violet/40 bg-violet/12 px-2.5 text-sm font-bold text-violet"
+                title={t("td.lvlTitle", { title: lvl.title, into: lvl.into, span: lvl.span, next: lvl.next ?? t("td.max") })}
+              >
+                {t("td.lv", { n: lvl.level })}
+              </button>
+            )}
             {/* Liftsmith coach lives here on Today so it never fights Start workout (CoachAiBubble.tsx). */}
             <TodayCoachAiChip />
             <button

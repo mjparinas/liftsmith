@@ -136,4 +136,26 @@ describe("deleting a workout and undoing it", () => {
     expect(b.sessions.map((x) => x.sessionId)).toEqual(a.sessions.map((x) => x.sessionId));
     expect([b.totalSets, b.totalVolume, b.weekStreak, b.prs.length]).toEqual([a.totalSets, a.totalVolume, a.weekStreak, a.prs.length]);
   });
+
+  it("clears uneven repsL/repsR when editing a per-side set to equal the weaker side's reps", () => {
+    const uneven: SetEvent = {
+      type: "set",
+      id: "u1",
+      at: NOW,
+      sessionId: "w1",
+      exerciseId: "db-row",
+      weight: 20,
+      reps: 8,
+      repsL: 10,
+      repsR: 8,
+      targetReps: 8,
+      rir: 2,
+    };
+    const ch = editSet([uneven], "u1", { weight: 20, reps: 8 }, id);
+    expect(ch.add).toHaveLength(1);
+    const saved = ch.add[0] as SetEvent;
+    expect(saved.reps).toBe(8);
+    expect(saved.repsL).toBeUndefined();
+    expect(saved.repsR).toBeUndefined();
+  });
 });

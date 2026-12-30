@@ -129,6 +129,13 @@ export interface SonosState {
   now: SonosNow | null;
 }
 
+/** GET /api/connect/sonos/player/?group=<id>&live=1: just the group's volume and mute, for the workout card. */
+export interface SonosHeard {
+  /** 0 to 100; null when the speaker has fixed volume. */
+  volume: number | null;
+  muted: boolean;
+}
+
 export type SonosCommand =
   | { do: "play" }
   | { do: "pause" }

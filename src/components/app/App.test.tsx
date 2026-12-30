@@ -743,12 +743,17 @@ describe("game layer", () => {
   it("Keep it simple is one switch in Settings and hides seasons UI", async () => {
     const user = userEvent.setup();
     await onboard(user);
+    act(() => useApp.getState().setProfile({ reveal: { all: true } }));
+    expect(await screen.findByRole("button", { name: /open Awards/ })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Settings" }));
     await user.click(await screen.findByRole("button", { name: /^Look and feel/ }));
     await user.click(await screen.findByRole("switch", { name: "Keep it simple" }));
     expect(useApp.getState().profile.delight?.simple).toBe(true);
     const { seasonsOn } = await import("@/lib/seasons");
     expect(seasonsOn(useApp.getState().profile)).toBe(false);
+    await user.click(screen.getByRole("button", { name: "Today" }));
+    expect(await screen.findByText("Today's workout")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /open Awards/ })).toBeNull();
   });
 });
 
@@ -767,6 +772,7 @@ describe("saving your progress", () => {
     expect(screen.getByRole("button", { name: "Or add to home screen" })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Start training" }));
     await screen.findByText("Today's workout");
+    expect(screen.queryByRole("button", { name: /open Awards/ })).toBeNull();
   });
 
   it("restores a backup file from Settings", async () => {

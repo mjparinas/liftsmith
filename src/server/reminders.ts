@@ -33,6 +33,7 @@ import {
 import { isMsgLang, say } from "@/lib/messageText";
 
 import { confirmMail, messageMail, proComebackMail, welcomeMail, type Footer, type Mail } from "./reminderEmails";
+import { isMinor } from "./teams";
 import { nextTour, NO_TOUR_FLAGS, tourMail, type TourFlags } from "./tour";
 import { nextWeekly, NO_FACTS, weeklyMail, weeklyStart, type WeeklyFacts } from "./weekly/send";
 
@@ -356,6 +357,7 @@ export async function subscribe(
   // The account's own address: the sign-in already proved it's theirs, so there's nothing to confirm.
   const trusted = !!verified && verified.email.trim().toLowerCase() === body.email;
   const accountId = trusted ? verified!.accountId : (prev?.accountId ?? null);
+  const plan = await planWithTeen(body.plan, accountId, now);
 
   if (!prev) {
     const sub: Sub = {
@@ -366,7 +368,7 @@ export async function subscribe(
       confirmHash: null,
       status: "pending",
       kinds: body.kinds,
-      plan: body.plan,
+      plan,
       consentAt: body.consentAt,
       createdAt: now,
       updatedAt: now,
@@ -378,7 +380,7 @@ export async function subscribe(
     return { code: 200, body: { status: "pending" } };
   }
 
-  const sub: Sub = { ...prev, accountId, kinds: body.kinds, plan: body.plan, updatedAt: now };
+  const sub: Sub = { ...prev, accountId, kinds: body.kinds, plan, updatedAt: now };
   const back = prev.status === "unsubscribed" && body.resubscribe;
   if (prev.email !== body.email || back) {
     // A new address, or someone who unsubscribed turning email back on: confirm again before sending anything,
@@ -464,8 +466,13 @@ export async function unsubscribe(id: string, token: string, store: Store, mail:
   if (!HEX(32).test(id) || !same(unsubToken(id, env.secret), token)) return false;
   const sub = await store.get(id);
   if (!sub) return true; // already gone
-  await cancelScheduled(sub, store, mail, now, () => true);
-  await store.put({ ...sub, status: "unsubscribed", updatedAt: now });
+  // Stop every device subscription sharing this address, not just the lead device that sent this email.
+  const all = new Map<string, Sub>([[sub.id, sub]]);
+  for (const s of await store.confirmedTo(sub.email)) all.set(s.id, s);
+  for (const s of all.values()) {
+    await cancelScheduled(s, store, mail, now, () => true);
+    await store.put({ ...s, status: "unsubscribed", updatedAt: now });
+  }
   return true;
 }
 
@@ -579,8 +586,22 @@ async function cancelScheduled(sub: Sub, store: Store, mail: Mailer, now: number
  * Brings one subscription's scheduled emails in line with its plan for the next day: cancels any that
  * no longer apply (say, a workout was logged) and schedules new ones within the caps.
  */
+async function planWithTeen(plan: Sub["plan"], accountId: string | null, now: number): Promise<Sub["plan"]> {
+  if (!accountId) return plan;
+  // Keep the phone's teen flag until the synced profile has a birth year: isMinor is false when it doesn't know.
+  if (plan.teen || (await isMinor(accountId, now))) return { ...plan, teen: true };
+  return plan;
+}
+
 export async function schedule(sub: Sub, store: Store, mail: Mailer, env: Env, now: number, siblings?: readonly Sub[]): Promise<number> {
   if (sub.status !== "confirmed") return 0;
+  if (sub.accountId) {
+    const plan = await planWithTeen(sub.plan, sub.accountId, now);
+    if (!!plan.teen !== !!sub.plan.teen) {
+      sub = { ...sub, plan };
+      await store.put(sub);
+    } else sub = { ...sub, plan };
+  }
   // Another device's subscription to the same address knows more: it plans, and anything this one scheduled goes.
   const all = siblings ?? (await store.confirmedTo(sub.email));
   const lead = freshest([sub, ...all.filter((s) => s.id !== sub.id)]);

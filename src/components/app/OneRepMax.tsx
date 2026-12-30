@@ -151,7 +151,11 @@ function OneRmSheet({
       </label>
       {r && <Estimate r={r} unit={unit} now={now} />}
       {r && <RepTable e1rm={r.e1rm} unit={unit} />}
-      <SetCalculator unit={unit} seed={r?.basis ? { weight: r.basis.weight, reps: r.basis.reps, rir: r.basis.rir } : undefined} />
+      <SetCalculator
+        key={exerciseId}
+        unit={unit}
+        seed={r?.basis ? { weight: r.basis.weight, reps: r.basis.reps, rir: r.basis.rir } : undefined}
+      />
       <p className="mt-4 text-xs text-faint">{t("orm.method")}</p>
     </Sheet>
   );

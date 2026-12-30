@@ -62,4 +62,14 @@ describe("Just 1 lift & pre-commitment in store", () => {
     expect(useApp.getState().active).toBeNull();
     expect(useApp.getState().profile.nextCommit).toBeUndefined();
   });
+
+  it("does not turn a workout already running into Just 1 lift", () => {
+    useApp.getState().start();
+    const id = useApp.getState().active!.sessionId;
+    const n = useApp.getState().active!.plan.items.length;
+    expect(useApp.getState().startOneLift()).toBe(false);
+    expect(useApp.getState().active!.sessionId).toBe(id);
+    expect(useApp.getState().active!.plan.items).toHaveLength(n);
+    expect(useApp.getState().active!.keepGoing).toBeUndefined();
+  });
 });

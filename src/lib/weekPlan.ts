@@ -64,19 +64,62 @@ export function stepTime(at: number, steps: number): number {
   return atLocal(dayStartLocal(at), `${Math.floor(kept / 60)}:${kept % 60}`);
 }
 
-/** The plan for the week starting `week`, if there is one. */
-export function planFor(profile: Pick<Profile, "weekPlans">, week: number): WeekPlan | null {
-  return profile.weekPlans?.find((p) => p.week === week) ?? null;
+/** The plan for the week starting `week`, if there is one. Days are regrouped by the current week start. */
+export function planFor(profile: Pick<Profile, "weekPlans" | "training">, week: number): WeekPlan | null {
+  return rekeyPlans(profile.weekPlans, firstDayOf(profile))?.find((p) => p.week === week) ?? null;
+}
+
+/** True when two stored plan lists have the same weeks, days and times. */
+export function samePlans(a: readonly WeekPlan[] | undefined, b: readonly WeekPlan[] | undefined): boolean {
+  if (a === b) return true;
+  if (!a || !b || a.length !== b.length) return false;
+  return a.every((p, i) => {
+    const q = b[i]!;
+    return (
+      p.week === q.week &&
+      p.setAt === q.setAt &&
+      p.days.length === q.days.length &&
+      p.days.every((d, j) => d.at === q.days[j]!.at && d.gymId === q.days[j]!.gymId && d.gym === q.days[j]!.gym)
+    );
+  });
+}
+
+/**
+ * Rewrites stored week keys after the lifter changes Monday ↔ Sunday, so Today still finds the plan.
+ * Days are grouped by the week that holds that calendar day: a Sunday-start Sunday belongs to the previous
+ * Monday week, and the Monday after it belongs to the next one.
+ */
+export function rekeyPlans(plans: readonly WeekPlan[] | undefined, first: 0 | 1): WeekPlan[] | undefined {
+  if (!plans?.length) return plans ? [...plans] : undefined;
+  const buckets = new Map<number, WeekPlan>();
+  for (const p of plans) {
+    for (const d of p.days) {
+      const week = weekOf(d.at, first);
+      const hit = buckets.get(week);
+      if (!hit) buckets.set(week, { week, days: [d], setAt: p.setAt });
+      else {
+        if (!hit.days.some((x) => dayStartLocal(x.at) === dayStartLocal(d.at))) hit.days.push(d);
+        hit.setAt = Math.max(hit.setAt, p.setAt);
+      }
+    }
+  }
+  return [...buckets.values()].map((p) => ({ ...p, days: [...p.days].sort((a, b) => a.at - b.at) })).sort((a, b) => a.week - b.week);
 }
 
 /** This week's plan. */
 export const currentPlan = (profile: Pick<Profile, "weekPlans" | "training">, now: number) =>
   planFor(profile, weekOf(now, firstDayOf(profile)));
 
-/** Today's planned session, if this week's plan has one today. */
+/** Today's planned session, if any stored plan has one today (even after a Monday ↔ Sunday change). */
 export function plannedToday(profile: Pick<Profile, "weekPlans" | "training">, now: number): WeekPlanDay | null {
   const today = dayStartLocal(now);
-  return currentPlan(profile, now)?.days.find((d) => dayStartLocal(d.at) === today) ?? null;
+  const fromWeek = currentPlan(profile, now)?.days.find((d) => dayStartLocal(d.at) === today);
+  if (fromWeek) return fromWeek;
+  for (const p of profile.weekPlans ?? []) {
+    const hit = p.days.find((d) => dayStartLocal(d.at) === today);
+    if (hit) return hit;
+  }
+  return null;
 }
 
 /** Which week the sheet opens on: next week on the last day of this one, else this week. */
@@ -124,9 +167,10 @@ export function draftPlan(
  * this week and next are kept. A plan with no days removes that week's plan.
  */
 export function savePlan(profile: Pick<Profile, "weekPlans" | "training">, plan: WeekPlan, now: number): WeekPlan[] {
-  const thisWeek = weekOf(now, firstDayOf(profile));
+  const first = firstDayOf(profile);
+  const thisWeek = weekOf(now, first);
   const days = [...plan.days].sort((a, b) => a.at - b.at);
-  const others = (profile.weekPlans ?? []).filter((p) => p.week !== plan.week && p.week >= thisWeek);
+  const others = (rekeyPlans(profile.weekPlans, first) ?? []).filter((p) => p.week !== plan.week && p.week >= thisWeek);
   const next = days.length ? [...others, { ...plan, days, setAt: now }] : others;
   return next.sort((a, b) => a.week - b.week).slice(0, 2);
 }
@@ -186,8 +230,9 @@ export function planReminders(
   profile: Pick<Profile, "weekPlans" | "training">,
   now: number,
 ): { weeks: number[]; sessions: { at: number; gym?: string }[]; setAt: number } | undefined {
-  const thisWeek = weekOf(now, firstDayOf(profile));
-  const plans = (profile.weekPlans ?? []).filter((p) => p.week >= thisWeek && p.days.length);
+  const first = firstDayOf(profile);
+  const thisWeek = weekOf(now, first);
+  const plans = (rekeyPlans(profile.weekPlans, first) ?? []).filter((p) => p.week >= thisWeek && p.days.length);
   if (!plans.length) return undefined;
   return {
     weeks: plans.map((p) => p.week),
@@ -208,7 +253,7 @@ export function nextPlanned(
   usual: (from: number) => number | null,
 ): number | null {
   const first = firstDayOf(profile);
-  const plans = (profile.weekPlans ?? []).filter((p) => p.week >= weekOf(now, first));
+  const plans = (rekeyPlans(profile.weekPlans, first) ?? []).filter((p) => p.week >= weekOf(now, first));
   let at = from;
   for (let i = 0; i < 3; i++) {
     const week = weekOf(at, first);

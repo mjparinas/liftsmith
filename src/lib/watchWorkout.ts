@@ -197,7 +197,10 @@ export function watchEvents(rec: CarryRecord, r: WatchResult): AppEvent[] | null
       askFeedback: null,
       weight: s.kg ?? cur.weight,
       reps: s.reps,
+      restUntil: null,
+      restReady: undefined,
       setStart: s.from,
+      lastRest: cur.restStart !== undefined ? Math.max(0, Math.round((s.from - cur.restStart) / 1000)) : cur.lastRest,
       ...(s.repsR !== undefined ? { repsR: s.repsR } : {}),
     };
     const done = afterLog(step, evs, true, s.at, () => `${sessionId}-${s.k}`);

@@ -129,6 +129,7 @@ export async function publicProfile(handle: string, now = Date.now()): Promise<P
   const said = ids.length
     ? await query<{
         id: string;
+        account_id: string;
         post_id: string;
         at: number;
         body: string;
@@ -137,7 +138,7 @@ export async function publicProfile(handle: string, now = Date.now()): Promise<P
         public: number;
         reply_to: string;
       }>(
-        `SELECT c.id AS id, c.post_id AS post_id, c.created_at AS at, c.body AS body, cp.handle AS handle, cp.name AS name,
+        `SELECT c.id AS id, c.account_id AS account_id, c.post_id AS post_id, c.created_at AS at, c.body AS body, cp.handle AS handle, cp.name AS name,
            cp.public AS public, c.reply_to AS reply_to
          FROM post_comments c JOIN social_profiles cp ON cp.account_id = c.account_id
          WHERE c.post_id IN (${ids.map(() => "?").join(", ")}) AND ${SHOWN_COMMENT.replace(/\?1/g, "?")}
@@ -145,9 +146,23 @@ export async function publicProfile(handle: string, now = Date.now()): Promise<P
         [...ids, id],
       )
     : [];
+  // Teen-safe: under-18 commenters never appear on public web pages (matches community.ts web mode).
+  const commenterIds = [...new Set(said.map((c) => String(c.account_id)))];
+  const minorCommenter = new Set<string>();
+  await Promise.all(
+    commenterIds.map(async (cid) => {
+      if (await isMinor(cid, now)) minorCommenter.add(cid);
+    }),
+  );
   const byPost = new Map<string, PublicComment[]>();
+  const hiddenByPost = new Map<string, number>();
   for (const c of said) {
-    const list = byPost.get(String(c.post_id)) ?? [];
+    const pid = String(c.post_id);
+    if (minorCommenter.has(String(c.account_id))) {
+      hiddenByPost.set(pid, (hiddenByPost.get(pid) ?? 0) + 1);
+      continue;
+    }
+    const list = byPost.get(pid) ?? [];
     list.push({
       id: String(c.id),
       name: String(c.name),
@@ -156,7 +171,7 @@ export async function publicProfile(handle: string, now = Date.now()): Promise<P
       body: String(c.body),
       ...(c.reply_to ? { replyTo: String(c.reply_to) } : {}),
     });
-    byPost.set(String(c.post_id), list);
+    byPost.set(pid, list);
   }
   const days = await query<{ at: number }>(
     `SELECT at FROM posts WHERE account_id = ? AND hidden = 0 AND audience = 'all' AND at >= ? ORDER BY at LIMIT 200`,
@@ -179,7 +194,7 @@ export async function publicProfile(handle: string, now = Date.now()): Promise<P
         caption: String(r.caption ?? ""),
         likes: Number(r.likes ?? 0),
         cheers: Number(r.cheers ?? 0),
-        commentCount: Number(r.comments ?? 0),
+        commentCount: Math.max(0, Number(r.comments ?? 0) - (hiddenByPost.get(String(r.id)) ?? 0)),
         comments: threaded(byPost.get(String(r.id)) ?? []).slice(0, PAGE_COMMENTS),
       });
     } catch {

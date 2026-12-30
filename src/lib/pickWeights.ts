@@ -337,10 +337,11 @@ function start(id: string, liked: ReadonlySet<string>, base: Record<Popularity, 
   return CLASSIC.has(id) ? pop * CLASSIC_BOOST : pop;
 }
 
-/** New to lifting, or no set logged more than FRESH_DAYS ago (events are in time order). */
+/** New to lifting, or no set logged more than FRESH_DAYS ago (order-independent across imports/restores). */
 export function isFresh(events: readonly AppEvent[], experience: Profile["experience"] | undefined, now: number): boolean {
   if (experience === "new") return true;
-  for (const e of events) if (e.type === "set") return now - e.at < FRESH_DAYS * 86400_000;
+  const cutoff = now - FRESH_DAYS * 86400_000;
+  for (const e of events) if (e.type === "set" && e.at <= cutoff) return false;
   return true;
 }
 

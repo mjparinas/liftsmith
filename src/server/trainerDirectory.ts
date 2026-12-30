@@ -6,6 +6,7 @@
 import { roleOf, type Role } from "./coach";
 import { ratingOf, reviewsOf, type Rating, type Review } from "./coachReviews";
 import { query } from "./db";
+import { isMinor } from "./teams";
 
 /** People a city needs before its directory page is indexed and in the sitemap. */
 export const DIRECTORY_MIN = 2;
@@ -69,14 +70,16 @@ async function listings(citySlug: string | null, now: number): Promise<Listing[]
       ORDER BY t.created_at LIMIT 20000`,
     citySlug ? [citySlug] : [],
   );
-  return rows.flatMap((r) => {
-    const name = adultName(s(r.profile), now);
-    if (!name) return [];
-    const gym = { name: s(r.name), citySlug: s(r.city_slug), slug: s(r.slug) };
-    return [
-      { account: s(r.account_id), code: s(r.code), bio: s(r.bio), name, citySlug: gym.citySlug, city: s(r.city), region: s(r.region), gym },
-    ];
-  });
+  const out = await Promise.all(
+    rows.map(async (r) => {
+      const account = s(r.account_id);
+      const name = adultName(s(r.profile), now);
+      if (!name || (await isMinor(account, now))) return null;
+      const gym = { name: s(r.name), citySlug: s(r.city_slug), slug: s(r.slug) };
+      return { account, code: s(r.code), bio: s(r.bio), name, citySlug: gym.citySlug, city: s(r.city), region: s(r.region), gym };
+    }),
+  );
+  return out.filter((x): x is Listing => x !== null);
 }
 
 /** Every city with at least one listed adult trainer, most people first. */

@@ -22,7 +22,9 @@ included. This file holds how the figure is drawn; what each exercise looks like
 - **Movement eases in and out** (Melvin, 2026-12-26: "they look too stiff"). Reps start and stop softly, the hands and
   the bar lead, and the head and loose limbs follow a moment later.
 - **Hands do what the lift asks.** Fingers close round a bar, handle, cable or dumbbell; palms lie flat in a push-up or
-  a plank; free hands are relaxed.
+  a plank; free hands are relaxed. Reverse flys (bent-over, seated and incline) hold the dumbbells palms in, handles
+  front to back, the same as a lateral raise, so the weights stay level as the arms open (Melvin, 2026-12-28: they
+  stood on end).
 - **Nothing passes through anything.** The bar rests on the skin (on the upper back in a back squat, on the front of the
   shoulders with the elbows high in a front squat), stays centred on the lifter, and clears the head, thighs and shins on
   the way past. Feet stay planted where the exercise puts them, on the ball of the foot when the heel is up, and toes don't

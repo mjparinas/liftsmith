@@ -7,7 +7,17 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 import { t } from "@/lib/i18n";
 import { haptic, sound } from "@/lib/juice";
-import { clampVol, followVolume, refreshSonos, setSonosPrefs, sonosMute, sonosSend, useSonos } from "@/lib/sonos";
+import {
+  clampVol,
+  followVolume,
+  refreshSonos,
+  setSonosPrefs,
+  sonosMute,
+  sonosSend,
+  sonosVolumeDrag,
+  useSonos,
+  watchSonosVolume,
+} from "@/lib/sonos";
 import { useVisible } from "@/lib/visibility";
 
 import { Icon, type IconName } from "./icons";
@@ -40,18 +50,22 @@ function VolumeSlider({
   onChange,
   muted,
   onMute,
+  onHold,
 }: {
   value: number;
   label: string;
   onChange: (v: number) => void;
   muted?: boolean;
   onMute?: () => void;
+  /** Workout card: ignore Sonos volume reads while the knob is held, so the slider doesn't jump. */
+  onHold?: (on: boolean) => void;
 }) {
   // null = no pointer gesture (keyboard / AT still change volume); false = tap on track, ignore; true = drag the knob.
   const allowDrag = useRef<boolean | null>(null);
 
   const endGesture = () => {
     allowDrag.current = null;
+    onHold?.(false);
   };
 
   return (
@@ -82,6 +96,7 @@ function VolumeSlider({
           const rect = e.currentTarget.getBoundingClientRect();
           const thumbX = rect.left + (value / 100) * Math.max(rect.width, 1);
           allowDrag.current = Math.abs(e.clientX - thumbX) <= VOLUME_THUMB_HIT_PX;
+          if (allowDrag.current) onHold?.(true);
         }}
         onPointerUp={endGesture}
         onPointerCancel={endGesture}
@@ -204,11 +219,20 @@ export function SonosBar({ resting }: { resting: boolean }) {
   const [open, setOpen] = useState(false);
   const [vol, setVol] = useState<number | null>(null);
   const wait = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const pending = useRef(false);
   // Read again when the screen opens, comes back, and when rest starts or ends (a good moment for a new song name).
   useEffect(() => {
     if (visible) void refreshSonos();
   }, [visible, resting]);
-  useEffect(() => () => clearTimeout(wait.current), []);
+  // Follow volume changed on the phone, in Control Center or in the Sonos app while this card is on screen.
+  useEffect(() => watchSonosVolume(() => resting), [resting]);
+  useEffect(
+    () => () => {
+      clearTimeout(wait.current);
+      sonosVolumeDrag(false);
+    },
+    [],
+  );
   const now = state?.now && state.now.group === prefs.group ? state.now : null;
   const group = state?.groups.find((g) => g.id === prefs.group);
   const shown = vol ?? now?.volume ?? null;
@@ -219,6 +243,8 @@ export function SonosBar({ resting }: { resting: boolean }) {
     (now?.playing ? t("conn.sonos.playing") : t("conn.sonos.nothing"));
 
   const slide = (next: number) => {
+    pending.current = true;
+    sonosVolumeDrag(true);
     setVol(next);
     clearTimeout(wait.current);
     wait.current = setTimeout(() => {
@@ -229,6 +255,8 @@ export function SonosBar({ resting }: { resting: boolean }) {
       // Follow my workout: the level chosen becomes this set's (or this rest's) volume, so the next set or rest keeps it.
       const keep = followVolume(useSonos.getState().prefs, resting, next);
       if (keep) setSonosPrefs(keep);
+      pending.current = false;
+      sonosVolumeDrag(false);
     }, VOLUME_WAIT_MS);
   };
 
@@ -278,7 +306,17 @@ export function SonosBar({ resting }: { resting: boolean }) {
             <span className="text-sm text-muted">{t("conn.sonos.fixed")}</span>
           </div>
         ) : (
-          <VolumeSlider value={shown} label={t("conn.sonos.volume")} onChange={slide} muted={now.muted} onMute={mute} />
+          <VolumeSlider
+            value={shown}
+            label={t("conn.sonos.volume")}
+            onChange={slide}
+            muted={now.muted}
+            onMute={mute}
+            onHold={(on) => {
+              if (on) sonosVolumeDrag(true);
+              else if (!pending.current) sonosVolumeDrag(false);
+            }}
+          />
         ))}
       <SonosError />
       <Sheet open={open} onClose={() => setOpen(false)} title={t("conn.sonos.settings")}>

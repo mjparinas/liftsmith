@@ -59,6 +59,7 @@ export function mergeRecords(
   recs: Rec[],
   first: boolean,
   now = Date.now(),
+  localDeletedGyms?: ReadonlySet<string>,
 ): { profile: Profile | null; gyms: Gym[] | null; known: string[]; fixed: boolean } {
   let nextProfile: Profile | null = null;
   const p = recs.find((r) => r.key === "profile");
@@ -77,13 +78,14 @@ export function mergeRecords(
     const id = r.key.slice(4);
     const i = list.findIndex((g) => g.id === id);
     if (r.value === null) {
-      if (i >= 0) {
+      if (i >= 0 && r.updatedAt > list[i].updatedAt) {
         list = list.filter((g) => g.id !== id);
         changed = true;
       }
       continue;
     }
     known.push(id);
+    if (i < 0 && localDeletedGyms?.has(id)) continue;
     const g = r.value as Gym;
     if (i < 0) {
       list.push(g);
@@ -176,7 +178,10 @@ async function run(): Promise<void> {
       });
       setAccountPro(!!reply.pro, reply);
       assistant = reply.assistant === true;
-      const merged = mergeRecords(useApp.getState().profile, useApp.getState().gyms, reply.records, s.first);
+      const liveGyms = useApp.getState().gyms;
+      const liveIds = new Set(liveGyms.map((g) => g.id));
+      const localDeletedGyms = new Set(s.gyms.filter((id) => !liveIds.has(id)));
+      const merged = mergeRecords(useApp.getState().profile, liveGyms, reply.records, s.first, Date.now(), localDeletedGyms);
       useApp.getState().applySynced({ events: reply.events, deleted: reply.deleted, profile: merged.profile, gyms: merged.gyms });
       // Re-read: the lifter may have logged more while the request was out.
       const after = readSync();

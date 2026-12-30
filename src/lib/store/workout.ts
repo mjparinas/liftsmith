@@ -17,7 +17,7 @@ import { effortBias, exerciseSignal, holdsBack, midAdjust, midAdjustNext, patchI
 import { cardioItem, extraOffer, rehabItems, type ExtraOffer } from "../partExtras";
 import { pickWeights } from "../pickWeights";
 import { bodyMode } from "../pregnancy";
-import { target } from "../progression";
+import { target, TIMED } from "../progression";
 import { noteRatingCool } from "../rateApp";
 import { moveItem } from "../reorder";
 import { doLater, fitToTime } from "../replan";
@@ -27,6 +27,7 @@ import { doneParts, enterPart, movePart, planParts, type LivePart, type LivePart
 import { implementsFor } from "../sides";
 import { afterSet, linksOf, toggleLink } from "../superset";
 import { takenPick } from "../takenSwap";
+import { cancelTimer } from "../timerRun";
 import { toast } from "../toast";
 import type { AppEvent, Gym, LoadKind, Muscle, Profile, Rating, Routine, SetTag } from "../types";
 import { WARMUP_REST, warmupFor, warmupsOn } from "../warmup";
@@ -71,6 +72,8 @@ export interface Active {
   lastAt: number;
   /** Warm-up sets done for the exercise on screen (warmup.ts). Missing in workouts saved before warm-ups. */
   warm?: number;
+  /** True after the lifter explicitly tapped "Skip warm-up" on the exercise on screen (so reconcileActive doesn't rewind it). */
+  warmSkipped?: boolean;
   /** The heart-rate rest timer lab cut this rest (`restStart` says which one): the reading and seconds saved. */
   hrCut?: { restStart: number; bpm: number; start: number; saved: number };
   /** Rest auto-start is off: the rest (seconds) waiting for a tap on Start rest. */
@@ -164,7 +167,16 @@ export function loadItem(events: AppEvent[], a: Active, index: number, now = Dat
   const first = !started && item.warmup?.[0];
   const t = item.setTargets?.[Math.min(done, item.setTargets.length - 1)] ?? item.target;
   const distanceM = startDistance(exercise(item.exerciseId), events);
-  return { ...a, index, warm, weight: first ? first.weight : t.weight, reps: first ? first.reps : t.reps, distanceM, powerW: undefined };
+  return {
+    ...a,
+    index,
+    warm,
+    warmSkipped: undefined,
+    weight: first ? first.weight : t.weight,
+    reps: first ? first.reps : t.reps,
+    distanceM,
+    powerW: undefined,
+  };
 }
 
 /** How long Undo stays offered after Log set when there's no rest to wait through. */
@@ -190,6 +202,7 @@ export function swappedActive(
   now = Date.now(),
 ): Active {
   const item = a.plan.items[a.index];
+  const from = exercise(item.exerciseId);
   const to = exercise(toId);
   const t = injuredTarget(to, target(to, events, profile, g, now), activeInjuries(events), g, bodyMode(profile, now));
   const done = setsDone(events, a.sessionId, item.exerciseId);
@@ -203,12 +216,14 @@ export function swappedActive(
     // Swapped again while the first was taken: it still stands in for the exercise that was planned.
     takenFrom: taken ? (item.takenFrom ?? item.exerciseId) : undefined,
   };
-  // A program keeps its sets and reps (and the lift the sets count for); only the weight changes,
-  // to what the new exercise usually takes. A ladder step keeps bodyweight.
+  // A program keeps its sets and reps (and the lift the sets count for) when both are counted the same
+  // way; only the weight changes, to what the new exercise usually takes. A hold swapped for reps (or
+  // the other way) takes the new exercise's own count: 30 seconds is not 30 reps. A ladder step keeps bodyweight.
   if (item.setTargets) {
     const rest = item.setTargets.slice(Math.min(done, item.setTargets.length - 1));
-    newItem.setTargets = rest.map((x) => ({ ...x, weight: t.target.weight }));
-    newItem.target = { ...t.target, reps: rest[0].reps, note: item.target.note };
+    const sameCount = TIMED.has(from.id) === TIMED.has(to.id) && !!from.cardio === !!to.cardio;
+    newItem.setTargets = rest.map((x) => ({ ...x, weight: t.target.weight, reps: sameCount ? x.reps : t.target.reps }));
+    newItem.target = sameCount ? { ...t.target, reps: rest[0].reps, note: item.target.note } : t.target;
     newItem.sets = rest.length;
   }
   // The new exercise gets its own warm-ups, unless working sets were already done.
@@ -636,8 +651,10 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
       // rest it cut still has time left, that rest too — remaining seconds as if it had kept counting.
       const restLeft = !!u.prev.restUntil && u.prev.restUntil > now;
       const restWaiting = u.prev.restReady != null && !u.prev.restUntil;
-      const next: Active =
+      const restored: Active =
         restLeft || restWaiting ? { ...u.prev, lastAt: now } : { ...u.prev, lastAt: now, restUntil: null, restReady: undefined };
+      // Rest already ran out: close it where it ended, so the next set's clock isn't the whole rest.
+      const next: Active = restLeft || restWaiting ? restored : closeRanOutRest({ ...u.prev, lastAt: now }, now);
       set({ events, stats: derive(events, now), active: next, undoable: null });
       void deleteEvents(ids);
       persistActive(next);
@@ -750,6 +767,7 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
       const item = a.plan.items[a.index];
       // Only before its first set: once started, finishing it is quicker than coming back.
       if (!item || setsDone(get().events, a.sessionId, item.exerciseId) > 0) return;
+      cancelTimer();
       const next = loadItem(
         get().events,
         { ...a, plan: { ...a.plan, items: doLater(a.plan.items, a.index) }, lastAt: Date.now() },
@@ -761,6 +779,8 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
     },
 
     start(given) {
+      // A warm-up's Start workout (or a second Start) must not replace a workout already running.
+      if (get().active) return;
       const base = given ?? get().preview;
       const g = gym();
       if (!base || !g || !base.items.length) return;
@@ -858,6 +878,7 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
     },
 
     startOneLift() {
+      if (get().active) return false;
       const base = get().preview;
       if (!base) return false;
       const split = makeOneLiftPlan(base);
@@ -902,7 +923,14 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
       const r = afterLog(a, get().events, get().profile.training?.autoRest !== false, now, uid, gym(), get().profile);
       if (!r) return;
       commit(r.evs);
-      set({ active: r.next, undoable: { prev: a, ids: r.evs.map((e) => e.id), until: Math.max(now + UNDO_MS, r.next.restUntil ?? 0) } });
+      set({
+        active: r.next,
+        undoable: {
+          prev: { ...a, hr: a.hr.slice(), hrAt: a.hrAt.slice() },
+          ids: r.evs.map((e) => e.id),
+          until: Math.max(now + UNDO_MS, r.next.restUntil ?? 0),
+        },
+      });
       persistActive(r.next);
       // Plate math (an easter egg, eggs.ts): exactly 420 or 1,337 on a working set gets a joke, once per device.
       const logged = r.evs.find((e) => e.type === "set");
@@ -1021,6 +1049,7 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
       const next: Active = {
         ...a,
         warm: item.warmup!.length,
+        warmSkipped: true,
         weight: item.target.weight,
         reps: item.target.reps,
         restUntil: null,
@@ -1101,6 +1130,7 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
       const g = gym();
       if (!a || !g) return;
       const item = a.plan.items[a.index];
+      cancelTimer();
       const next = swappedActive(a, get().events, get().profile, g, toId, taken);
       commit([{ type: "swap", id: uid(), at: Date.now(), sessionId: a.sessionId, from: item.exerciseId, to: toId, avoid }]);
       track("feature", { name: "swap", detail: avoid ? "not available here" : taken ? "taken" : "swap" });

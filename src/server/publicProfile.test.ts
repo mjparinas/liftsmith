@@ -130,6 +130,12 @@ describe("public profiles on the web", () => {
     await call("acc-c", "comment", { id, text: "Nice bench", replyTo: (first.body.comment as { id: string }).id });
     await call("acc-d", "comment", { id, text: "Suspended later" });
     await call("acc-e", "comment", { id, text: "Blocked later" });
+    await call("acc-teen", "join", { handle: "teen", name: "Teen", agree: true });
+    await query("INSERT INTO sync_records (account_id, key, body, updated_at) VALUES ('acc-teen', 'profile', ?, ?)", [
+      JSON.stringify({ birthYear: 2011 }),
+      NOW,
+    ]);
+    await call("acc-teen", "comment", { id, text: "Under-18 comment" });
     await query("UPDATE social_profiles SET suspended = 1 WHERE account_id = 'acc-d'");
     await call("acc-a", "block", { handle: "eli" });
     // Two cheers during this workout (its session id is the post's workout id), one during another.

@@ -356,16 +356,27 @@ function setIndexOf(events: readonly AppEvent[]): SetIndex {
     }
   sets.sort((a, b) => a.at - b.at);
   const firstSeen = new Map<string, number>();
-  const bestBy = new Map<string, number>();
-  const prTimes: number[] = [];
+  const byExSession = new Map<string, Map<string, { best: number; at: number }>>();
   for (const s of sets) {
     if (!firstSeen.has(s.exerciseId)) firstSeen.set(s.exerciseId, s.at);
     if (s.weight <= 0 || TIMED.has(s.exerciseId)) continue;
     const e = estimate(s.weight, s.reps);
-    const b = bestBy.get(s.exerciseId);
-    if (b !== undefined && e > b + 0.01) prTimes.push(s.at);
-    if (b === undefined || e > b) bestBy.set(s.exerciseId, e);
+    let sessMap = byExSession.get(s.exerciseId);
+    if (!sessMap) byExSession.set(s.exerciseId, (sessMap = new Map()));
+    const prev = sessMap.get(s.sessionId);
+    if (!prev || e > prev.best) sessMap.set(s.sessionId, { best: e, at: s.at });
   }
+  const prTimes: number[] = [];
+  for (const sessMap of byExSession.values()) {
+    // Only a later session beating a prior session's best counts as a PR (matching derive.ts and isPr).
+    const ordered = [...sessMap.values()].sort((a, b) => a.at - b.at);
+    let best: number | undefined;
+    for (const s of ordered) {
+      if (best !== undefined && s.best > best + 0.01) prTimes.push(s.at);
+      if (best === undefined || s.best > best) best = s.best;
+    }
+  }
+  prTimes.sort((a, b) => a - b);
   const res: SetIndex = { sets, firstSeen, prTimes };
   SET_INDEX.set(events, res);
   return res;

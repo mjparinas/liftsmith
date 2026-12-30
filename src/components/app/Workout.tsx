@@ -156,6 +156,9 @@ export function Workout() {
   // A reading only counts while the monitor is connected, or while the watch's is fresh.
   const bpm = pickBpm(hr.status === "live" ? lastBpm : null, watchHr, now);
   const [popKey, setPopKey] = useState(0);
+  // Rest auto-start off leaves Log set on screen: ignore a second tap in the same moment.
+  const lastLogAt = useRef(0);
+  const autoRest = useApp((st) => st.profile.training?.autoRest !== false);
   // Camera rep counting (AutoCount.tsx): remembered on this device, front camera by default.
   const [savedCountPrefs, setCountPrefs] = useState<CountPrefs>(loadCountPrefs);
   // Camera and phone motion are separate labs (Settings › Labs): the source is the one that's on, or the
@@ -362,7 +365,7 @@ export function Workout() {
 
   // Hands-free sets (Labs, handsFree.ts): whichever counter is counting reports here too, and the set logs
   // itself once the reps stop. The key is the set being counted, so a new set starts from nothing.
-  const countKey = `${active?.index}:${doneSets}:${warmDone}:${active?.tag ?? ""}`;
+  const countKey = `${active?.index}:${ex?.id ?? ""}:${doneSets}:${warmDone}:${active?.tag ?? ""}`;
   const [counted, setCounted] = useState<Counted | null>(null);
   const noteCount = (n: number) => setCounted((c) => nextCount(c, countKey, n, Date.now()));
   const planReps = !item
@@ -488,10 +491,10 @@ export function Workout() {
   // A personal best the last set made, for a moment on the watches (watchCelebrate.ts): looked for once per logged set.
   const prMoment = useRef({ key: "", pr: undefined as WatchMoment | undefined });
   // Plan shape for the notification ahead: extracted so the effect deps stay statically checkable.
-  const planAheadKey = active?.plan.items.map((i) => `${i.exerciseId}:${i.group ?? ""}`).join("|");
+  const planAheadKey = active?.plan.items.map((i) => `${i.exerciseId}:${i.sets}:${i.group ?? ""}`).join("|");
   useEffect(() => {
     if (!active || !ex || !gym) return;
-    const key = `${active.index}:${active.restUntil}:${active.weight}:${active.reps}:${doneSets}:${warmDone}:${watchMotion}:${ex.id}:${active.tag ?? ""}:${active.plan.items.length}:${timerRun?.startAt ?? ""}:${cue ?? ""}:${active.askFeedback ?? ""}`;
+    const key = `${active.index}:${active.restUntil}:${active.weight}:${active.reps}:${active.distanceM ?? ""}:${doneSets}:${warmDone}:${watchMotion}:${ex.id}:${active.tag ?? ""}:${planAheadKey ?? ""}:${timerRun?.startAt ?? ""}:${cue ?? ""}:${active.askFeedback ?? ""}`;
     const t0 = Date.now();
     if (key === notified.current.key && t0 - notified.current.at < HR_NOTIFY_MS) return;
     notified.current = { key, at: t0 };
@@ -503,7 +506,7 @@ export function Workout() {
         steps: aheadSteps(active, events, profile.unit, gym, profile.training?.autoRest !== false, undefined, profile),
       };
     // Not on every weight or reps bump: the swap and the sets after it only change when the workout moves on.
-    const takenKey = `${active.index}:${ex.id}:${active.restUntil}:${doneSets}:${warmDone}:${active.plan.items.length}`;
+    const takenKey = `${active.index}:${ex.id}:${active.restUntil}:${doneSets}:${warmDone}:${planAheadKey ?? ""}`;
     if (takenOffer.current.key !== takenKey)
       takenOffer.current = { key: takenKey, text: undefined, step: undefined, ...watchTaken(active, events, profile, gym) };
     const prKey = `${active.sessionId}:${doneSets}:${warmDone}:${active.index}`;
@@ -552,6 +555,7 @@ export function Workout() {
     active?.restUntil,
     active?.weight,
     active?.reps,
+    active?.distanceM,
     doneSets,
     warmDone,
     bpm,
@@ -611,6 +615,13 @@ export function Workout() {
     // log through the store, because those surfaces have Log set and no Skip rest.
     const live = useApp.getState().active;
     if (live?.restUntil && live.restUntil > Date.now()) return;
+    // Only when rest doesn't start itself: Log set stays up, so a double tap could log two sets.
+    // With rest on, Skip rest then Log set on the next set is a new tap, even inside half a second.
+    if (at == null && !autoRest) {
+      const tapped = Date.now();
+      if (tapped - lastLogAt.current < 500) return;
+      lastLogAt.current = tapped;
+    }
     if (held) {
       const a = useApp.getState().active;
       if (a) s.adjust(a.weight, held.reps);
@@ -672,7 +683,7 @@ export function Workout() {
     ex && gym && active
       ? {
           label: t("workout.weight"),
-          suffix: ex.load === "dumbbell" && implementsFor(ex) === 2 ? t("workout.each", { unit }) : unit,
+          suffix: (ex.load === "dumbbell" || ex.load === "kettlebell") && implementsFor(ex) === 2 ? t("workout.each", { unit }) : unit,
           value: fmtNum(fromKg(active.weight, unit)),
           onDown: () => s.adjust(stepLoad(active.weight, -1, ex, gym), active.reps),
           onUp: () => s.adjust(stepLoad(active.weight, 1, ex, gym), active.reps),

@@ -71,6 +71,7 @@ final class WatchModel: NSObject, ObservableObject {
         WCSession.default.activate()
         if run != nil {
             logRanOut()
+            scheduleRestTap()
             beginWorkout()
         }
     }

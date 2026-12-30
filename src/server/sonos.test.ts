@@ -4,7 +4,7 @@ import { checkSonosCommand } from "@/lib/cloud";
 
 import { callback, start, Unlinked } from "./connect";
 import { resetDb } from "./db";
-import { commandCall, Gone, SONOS_API, sonosCommand, sonosState, sourceOf, toNow } from "./sonos";
+import { commandCall, Gone, SONOS_API, sonosCommand, sonosHeard, sonosState, sourceOf, toHeard, toNow } from "./sonos";
 
 const NOW = 1_800_000_000_000;
 const ENV = { SONOS_CLIENT_ID: "sonos-key", SONOS_CLIENT_SECRET: "sonos-secret" } as unknown as NodeJS.ProcessEnv;
@@ -155,6 +155,18 @@ describe("Sonos state", () => {
   it("follows Sonos on which skips a music service allows", () => {
     const n = toNow("G", { availablePlaybackActions: { canSkip: true, canSkipBack: false } }, { container: { type: "station" } }, {});
     expect(n).toMatchObject({ source: null, canSkip: true, canSkipBack: false });
+  });
+
+  it("reads only volume and mute for the workout card to follow the phone", async () => {
+    expect(toHeard({ volume: 140, muted: true })).toEqual({ volume: 100, muted: true });
+    expect(toHeard({ fixed: true, volume: 50 })).toEqual({ volume: null, muted: false });
+    await link();
+    const { f, calls } = fakeFetch({
+      [`${SONOS_API}/groups/RINCON_A%3A1/groupVolume`]: () => ({ body: { volume: 62, muted: false } }),
+    });
+    expect(await sonosHeard("acc1", "RINCON_A:1", f, ENV, NOW)).toEqual({ volume: 62, muted: false });
+    expect(calls).toHaveLength(1);
+    expect(calls[0]!.url).toContain("/groups/RINCON_A%3A1/groupVolume");
   });
 });
 

@@ -172,9 +172,12 @@ function AnniversaryCard({ a, onClose }: { a: AnniversaryLook; onClose: () => vo
  * above the call: a non-card line there pushed the call below the side column (e2e-devices; Melvin, 2026-11-26).
  */
 export function SeasonalTeaser() {
-  const { events, active } = useApp();
+  const { events, profile, stats, active } = useApp();
   const now = useNow(60_000);
   if (active) return null;
+  // Same wait as the seasonal cards: the first Today is about the first workout.
+  const beforeFirst = !!profile.reveal && !profile.reveal.all && !profile.reveal.peak && stats.sessions.length === 0;
+  if (beforeFirst) return null;
   if (seasonalChallenges(events, now).length) return null;
   const teaser = nextSeasonal(now);
   if (!teaser || teaser.start - now >= 7 * 86400_000) return null;

@@ -78,7 +78,16 @@ export function historySlice(c: Ctx): HistorySlice {
     removePastSet(setId) {
       const s = sessionOf(setId);
       if (!s || !finished(s)) return;
-      if (apply(removeSet(get().events, setId))) {
+      const before = get().events;
+      const ch = removeSet(before, setId);
+      if (apply(ch)) {
+        const gone = new Set(ch.remove);
+        const removed = before.filter((e) => gone.has(e.id));
+        const start = removed.find((e) => e.type === "sessionStart")?.at;
+        const end = removed.find((e) => e.type === "sessionEnd")?.at;
+        if (start !== undefined || end !== undefined) {
+          afterDelete(s, start !== undefined && end !== undefined ? { start, end } : undefined);
+        }
         track("feature", { name: "remove_set" });
         get().replan();
       }
