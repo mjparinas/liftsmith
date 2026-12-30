@@ -28,6 +28,7 @@ export const ko: SiteText = {
       support: "지원",
       company: "회사",
       exercises: "운동 가이드",
+      otherSites: "다른 사이트",
     },
     links: {
       openApp: "앱 열기",
