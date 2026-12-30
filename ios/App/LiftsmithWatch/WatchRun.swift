@@ -166,8 +166,8 @@ struct WatchRun: Codable, Equatable {
         if s.f == 1 { ask = k }
         load(k + 1)
         let next = step(k)
-        // The next set of the same exercise keeps what was dialled in, as on the phone.
-        if next?.c == 1 { (kg, reps) = kept }
+        // The next set of the same exercise keeps what was dialled in, as on the phone (never timed holds).
+        if next?.c == 1, next?.a == 1 { (kg, reps) = kept }
         restUntil = s.s > 0 && next != nil ? now + Double(s.s) * 1000 : 0
         setFrom = restUntil > 0 ? restUntil : now
     }

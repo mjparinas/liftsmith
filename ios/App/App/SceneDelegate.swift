@@ -21,6 +21,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         if let item = connectionOptions.shortcutItem {
             _ = Self.open(shortcut: item)
         }
+        // Spotlight result that cold-started the app.
+        connectionOptions.userActivities.forEach { Self.open(spotlight: $0, in: scene) }
     }
 
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
@@ -31,12 +33,18 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
         SceneDelegateProxy.shared.scene(scene, continue: userActivity)
-        // Spotlight result (SystemSearchPlugin): the unique id is the app link.
-        if userActivity.activityType == CSSearchableItemActionType,
-           let id = userActivity.userInfo?[CSSearchableItemActivityIdentifier] as? String,
-           let url = URL(string: id) {
-            UIApplication.shared.open(url)
-        }
+        Self.open(spotlight: userActivity, in: scene)
+    }
+
+    /// Routes a Core Spotlight tap into Capacitor's universal-link handler instead of Safari.
+    private static func open(spotlight activity: NSUserActivity, in scene: UIScene) {
+        guard activity.activityType == CSSearchableItemActionType,
+              let raw = activity.userInfo?[CSSearchableItemActivityIdentifier] as? String else { return }
+        let link = raw.firstIndex(of: "|").map { String(raw[raw.index(after: $0)...]) } ?? raw
+        guard let url = URL(string: link) else { return }
+        let web = NSUserActivity(activityType: NSUserActivityTypeBrowsingWeb)
+        web.webpageURL = url
+        SceneDelegateProxy.shared.scene(scene, continue: web)
     }
 
     func windowScene(_ windowScene: UIWindowScene,

@@ -523,6 +523,7 @@ enum WorkoutTaps {
                 w["hr"] = nil
                 // The steps ahead don't know which of them a Machine taken swap stands in for.
                 w["why"] = nil
+                w["taken"] = nil
                 w["timer"] = nil
                 // The next set's own Start timer comes with the app's next update.
                 w["ts"] = nil
@@ -561,6 +562,7 @@ enum WorkoutTaps {
                 w["adj"] = step["adj"]
                 w["ask"] = nil
                 w["taken"] = nil
+                w["timer"] = nil
                 w["ts"] = nil
                 state["watch"] = w
                 watchUpdate = w

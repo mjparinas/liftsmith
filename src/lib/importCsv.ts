@@ -276,7 +276,7 @@ export function readImport(text: string): ImportFile | null {
       const at = parseDate(get(r, date), get(r, time));
       const n = num(get(r, reps));
       const d = num(get(r, dist));
-      if (at === null || !get(r, ex) || !keep(n, 0)) {
+      if (at === null || !get(r, ex) || !keep(n, 0, d)) {
         skipped++;
         continue;
       }
@@ -288,7 +288,7 @@ export function readImport(text: string): ImportFile | null {
         {
           name: get(r, ex),
           weight: num(get(r, weight)),
-          reps: n,
+          reps: d > 0 ? 0 : n,
           warmup: false,
           unit: get(r, unit) === "lb" ? "lb" : "kg",
           tag: get(r, kind) === "drop" || get(r, kind) === "rest-pause" ? (get(r, kind) === "drop" ? "drop" : "restPause") : undefined,
@@ -335,13 +335,15 @@ export function readImport(text: string): ImportFile | null {
     sets.sort((a, b) => a.at - b.at);
     let key = "";
     let last = -Infinity;
+    const endByKey = new Map<string, number>();
     for (const { at, set } of sets) {
       if (at - last > 3 * 3_600_000) key = `${at}`;
       last = at;
+      endByKey.set(key, at);
       add(key, { title: "Workout", start: +key }, set);
     }
     for (const wk of workouts.values()) {
-      const end = sets.filter((x) => x.at >= wk.start && x.at - wk.start < 12 * 3_600_000).at(-1)?.at ?? wk.start;
+      const end = endByKey.get(wk.key) ?? wk.start;
       if (end > wk.start) wk.minutes = Math.round((end - wk.start) / 60_000) + 2;
     }
     return { format: "fitbod", unit, workouts: [...workouts.values()], skipped };
@@ -560,6 +562,12 @@ const weight = (w: string) => (QUALIFIERS.has(w) ? 2 : 1);
 
 /** The library exercise that best matches a name from another app (weighted Dice on word tokens), if any is close. */
 export function matchExercise(name: string, list: readonly Exercise[] = EXERCISES): { id: string; score: number } | null {
+  const clean = name.trim().toLowerCase();
+  if (!clean) return null;
+  // Exact match against either the current locale's name or English name (so non-English Liftsmith exports round-trip).
+  for (const e of list) {
+    if (e.name.trim().toLowerCase() === clean || englishName(e).trim().toLowerCase() === clean) return { id: e.id, score: 1 };
+  }
   const want = tokens(name);
   if (!want.size) return null;
   const wantW = [...want].reduce((n, w) => n + weight(w), 0);

@@ -6,7 +6,17 @@ import { fromKg, toKg } from "./units";
 
 export function barFor(ex: Exercise, gym: Gym) {
   const id = ex.needs.includes("trapBar") ? "trap" : ex.needs.includes("ezBar") ? "ez" : "olympic";
-  return gym.bars.find((b) => b.id === id) ?? gym.bars[0] ?? { id: "olympic", name: "Barbell", weight: gym.unit === "kg" ? 20 : 45 };
+  const byName =
+    id === "trap"
+      ? (b: { name: string }) => /\b(trap|hex)\b/i.test(b.name)
+      : id === "ez"
+        ? (b: { name: string }) => /\b(ez|curl)\b/i.test(b.name)
+        : (b: { name: string }) => /\b(olympic|barbell|standard)\b/i.test(b.name);
+  return (
+    gym.bars.find((b) => b.id === id) ??
+    gym.bars.find(byName) ??
+    gym.bars[0] ?? { id: "olympic", name: "Barbell", weight: gym.unit === "kg" ? 20 : 45 }
+  );
 }
 
 function nearest(list: number[], v: number): number {

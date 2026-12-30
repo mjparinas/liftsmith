@@ -57,7 +57,7 @@ export function reconcileActive(active: Active | null, events: readonly AppEvent
   const wuLogged = events.filter((e) => e.type === "warmup" && e.sessionId === sid && e.exerciseId === item.exerciseId).length;
   const done = setsDone(events as AppEvent[], sid, item.exerciseId);
   const warm = active.warm ?? 0;
-  if (done > 0 || warm <= wuLogged) return active;
+  if (done > 0 || active.warmSkipped || warm <= wuLogged) return active;
   const nextWarm = item.warmup?.[wuLogged];
   const t = item.setTargets?.[0] ?? item.target;
   return {

@@ -54,7 +54,7 @@ export function editSet(
   if (!old) return NONE;
   const weight = Math.max(0, Math.round(change.weight * 1000) / 1000);
   const reps = Math.max(1, Math.round(change.reps));
-  if (weight === old.weight && reps === old.reps) return NONE;
+  if (weight === old.weight && reps === old.reps && old.repsL === undefined && old.repsR === undefined) return NONE;
   const fresh: SetEvent = { ...old, id: newId(), weight, reps };
   delete fresh.repsL;
   delete fresh.repsR;

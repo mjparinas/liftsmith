@@ -51,7 +51,7 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.84.2",
+    version: "0.84.3",
     day: "2027-01-01",
     headline: "A new 3D lifter, and flat bench and incline take turns on chest days",
     changes: [

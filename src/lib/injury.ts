@@ -31,7 +31,7 @@ const RULES: Record<BodyPart, PartRule> = {
     patterns: ["vpush", "vpull"],
     ids: [],
   },
-  elbow: { primary: ["biceps", "triceps", "forearms"], secondary: ["biceps"], patterns: [], ids: [] },
+  elbow: { primary: ["biceps", "triceps", "forearms"], secondary: ["biceps", "triceps"], patterns: [], ids: [] },
   wrist: {
     primary: ["forearms"],
     secondary: ["forearms"],

@@ -2,7 +2,7 @@ import { blockWeek } from "./block";
 import { date, num, relative, t } from "./i18n";
 import { barFor, machineStep } from "./loads";
 import { smallestJump } from "./plates";
-import { repRange, sessionsOf, TIMED } from "./progression";
+import { ageFactor, LEVEL, planSessions, repRange, sexFactor, TIMED } from "./progression";
 import type { Call } from "./readiness";
 import type { AppEvent, Exercise, Gym, Profile } from "./types";
 import { fmtNum, fromKg } from "./units";
@@ -19,8 +19,6 @@ export interface Why {
   /** Reasons, most important first. */
   lines: string[];
 }
-
-const SHARE = { new: 0.7, intermediate: 1, advanced: 1.25 } as const;
 
 function day(ms: number, now: number): string {
   const d = Math.floor((now - ms) / 86400_000);
@@ -51,9 +49,9 @@ export function explain({ ex, target, events, profile, gym, now, call = "normal"
   const timed = TIMED.has(ex.id);
   const repWord = timed ? t("explain.seconds") : t("explain.reps");
   const count = (n: number) => t(timed ? "explain.secondsN" : "explain.repsN", { count: n });
-  const [lo, hi] = repRange(ex, profile.goal);
+  const [lo, hi] = repRange(ex, profile.goal, profile.training);
   const wk = blockWeek(profile, now);
-  const past = sessionsOf(events, ex.id).filter((s) => s[0]!.sessionId !== sessionId);
+  const past = planSessions(events, ex.id, profile).filter((s) => s[0]!.sessionId !== sessionId);
   const last = past[0];
   const lines: string[] = [];
   let title = target.note.split(" · ")[0]!;
@@ -63,7 +61,7 @@ export function explain({ ex, target, events, profile, gym, now, call = "normal"
     else {
       lines.push(
         t("explain.firstLoad", {
-          pct: Math.round(ex.start * SHARE[profile.experience] * 100),
+          pct: Math.round(ex.start * LEVEL[profile.experience] * sexFactor(ex, profile.sex) * ageFactor(profile.birthYear, now) * 100),
           bw: w(profile.bodyweight),
           level: t(`explain.level.${profile.experience}`),
         }),

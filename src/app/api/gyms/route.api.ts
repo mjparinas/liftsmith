@@ -237,7 +237,9 @@ export async function POST(req: Request) {
     case "trainer": {
       const r = await joinAsTrainer(s.accountId, b);
       if (r.ok) return reply(req, 200, r);
-      return reply(req, r.error === "gone" ? 404 : r.error === "coach" ? 403 : r.error === "full" ? 409 : 400, { error: r.error });
+      return reply(req, r.error === "gone" ? 404 : r.error === "coach" || r.error === "minor" ? 403 : r.error === "full" ? 409 : 400, {
+        error: r.error,
+      });
     }
     case "trainerLeave":
       await leaveAsTrainer(s.accountId, b.place);

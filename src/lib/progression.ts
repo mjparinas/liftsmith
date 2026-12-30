@@ -440,17 +440,25 @@ function baseTarget(ex: Exercise, events: readonly AppEvent[], profile: Profile,
     return { weight: w, reps: lo, rir, note: t("note.deloadLighter") };
   }
 
+  const steppedUp = stepLoad(lastWeight, 1, ex, gym);
+  const canStepUp = steppedUp > lastWeight + 1e-6;
   let weight = lastWeight;
-  let reps = Math.min(hi, Math.max(lo, lastTarget));
+  // At the gym's heaviest available load, keep progressing reps past the top of the range rather than resetting.
+  let reps = canStepUp ? Math.min(hi, Math.max(lo, lastTarget)) : Math.max(lo, lastTarget);
   let note = noteFor(ex, "note.sameAgain");
   if (bigMiss || fb < 0) {
     weight = stepLoad(lastWeight, -1, ex, gym);
     reps = lo;
     note = fb < 0 ? t("note.tooHard") : noteFor(ex, "note.missedTwo");
   } else if (allHit && (lastTarget >= hi || fb > 0)) {
-    weight = stepLoad(lastWeight, 1, ex, gym);
-    reps = lo;
-    note = fb > 0 && lastTarget < hi ? t("note.feltEasy") : noteFor(ex, "note.topOfRange");
+    if (canStepUp) {
+      weight = steppedUp;
+      reps = lo;
+      note = fb > 0 && lastTarget < hi ? t("note.feltEasy") : noteFor(ex, "note.topOfRange");
+    } else {
+      reps = Math.max(hi, lastTarget) + 1;
+      note = noteFor(ex, "note.oneMoreRep");
+    }
   } else if (allHit) {
     reps = Math.min(hi, lastTarget + 1);
     note = noteFor(ex, "note.oneMoreRep");

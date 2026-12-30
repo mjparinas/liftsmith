@@ -27,6 +27,7 @@ import { doneParts, enterPart, movePart, planParts, type LivePart, type LivePart
 import { implementsFor } from "../sides";
 import { afterSet, linksOf, toggleLink } from "../superset";
 import { takenPick } from "../takenSwap";
+import { cancelTimer } from "../timerRun";
 import { toast } from "../toast";
 import type { AppEvent, Gym, LoadKind, Muscle, Profile, Rating, Routine, SetTag } from "../types";
 import { WARMUP_REST, warmupFor, warmupsOn } from "../warmup";
@@ -71,6 +72,8 @@ export interface Active {
   lastAt: number;
   /** Warm-up sets done for the exercise on screen (warmup.ts). Missing in workouts saved before warm-ups. */
   warm?: number;
+  /** True after the lifter explicitly tapped "Skip warm-up" on the exercise on screen (so reconcileActive doesn't rewind it). */
+  warmSkipped?: boolean;
   /** The heart-rate rest timer lab cut this rest (`restStart` says which one): the reading and seconds saved. */
   hrCut?: { restStart: number; bpm: number; start: number; saved: number };
   /** Rest auto-start is off: the rest (seconds) waiting for a tap on Start rest. */
@@ -164,7 +167,16 @@ export function loadItem(events: AppEvent[], a: Active, index: number, now = Dat
   const first = !started && item.warmup?.[0];
   const t = item.setTargets?.[Math.min(done, item.setTargets.length - 1)] ?? item.target;
   const distanceM = startDistance(exercise(item.exerciseId), events);
-  return { ...a, index, warm, weight: first ? first.weight : t.weight, reps: first ? first.reps : t.reps, distanceM, powerW: undefined };
+  return {
+    ...a,
+    index,
+    warm,
+    warmSkipped: undefined,
+    weight: first ? first.weight : t.weight,
+    reps: first ? first.reps : t.reps,
+    distanceM,
+    powerW: undefined,
+  };
 }
 
 /** How long Undo stays offered after Log set when there's no rest to wait through. */
@@ -755,6 +767,7 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
       const item = a.plan.items[a.index];
       // Only before its first set: once started, finishing it is quicker than coming back.
       if (!item || setsDone(get().events, a.sessionId, item.exerciseId) > 0) return;
+      cancelTimer();
       const next = loadItem(
         get().events,
         { ...a, plan: { ...a.plan, items: doLater(a.plan.items, a.index) }, lastAt: Date.now() },
@@ -1036,6 +1049,7 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
       const next: Active = {
         ...a,
         warm: item.warmup!.length,
+        warmSkipped: true,
         weight: item.target.weight,
         reps: item.target.reps,
         restUntil: null,
@@ -1116,6 +1130,7 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
       const g = gym();
       if (!a || !g) return;
       const item = a.plan.items[a.index];
+      cancelTimer();
       const next = swappedActive(a, get().events, get().profile, g, toId, taken);
       commit([{ type: "swap", id: uid(), at: Date.now(), sessionId: a.sessionId, from: item.exerciseId, to: toId, avoid }]);
       track("feature", { name: "swap", detail: avoid ? "not available here" : taken ? "taken" : "swap" });

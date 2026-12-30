@@ -192,8 +192,8 @@ final class WatchRun {
         int rest = s.optInt("s", 0);
         load(k + 1, now);
         JSONObject next = step(k);
-        // The next set of the same exercise keeps what was dialled in, as on the phone.
-        if (next != null && next.optInt("c", 0) == 1) {
+        // The next set of the same exercise keeps what was dialled in, as on the phone (never timed holds).
+        if (next != null && next.optInt("c", 0) == 1 && adjustable()) {
             kg = keptKg;
             reps = keptReps;
         }

@@ -34,6 +34,10 @@ describe("implements and sides", () => {
     expect(implementsFor(exercise("db-good-morning"))).toBe(1);
     expect(implementsFor(exercise("db-overhead-extension"))).toBe(1);
     expect(implementsFor(exercise("kb-swing"))).toBe(1);
+    expect(implementsFor(exercise("kb-front-squat"))).toBe(2);
+    expect(implementsFor(exercise("kb-double-press"))).toBe(2);
+    expect(implementsFor(exercise("db-pullover"))).toBe(1);
+    expect(implementsFor(exercise("db-farmers-walk-heavy"))).toBe(1);
     expect(implementsFor(exercise("bench-press"))).toBe(1);
   });
 

@@ -155,10 +155,12 @@ final class WatchHub {
 
     /** Brings back a run the app was closed in the middle of; one forgotten for hours is finished as it stands. */
     private static void loadRun(Context app) {
+        appContext = app;
         if (runLoaded) return;
         runLoaded = true;
         run = CarryStore.loadRun(app);
         if (run != null && run.forgotten(System.currentTimeMillis())) finishLocal(app);
+        else if (run != null) scheduleBuzz(app, state());
     }
 
     /** Start on watch: today's carried plan, run here. */
