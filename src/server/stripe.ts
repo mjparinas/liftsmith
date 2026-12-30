@@ -75,12 +75,18 @@ export function stripeConfig(env: Env = process.env): StripeConfig | null {
 
 // ---------- Talking to Stripe ----------
 
-type Param = string | number | boolean | null | undefined;
+/** Sentinel passed to `formBody` / `stripeRequest` to explicitly clear a field on Stripe (`key=`). */
+export const CLEAR_PARAM = Symbol("stripe.clear");
 
-/** Stripe's form encoding: nested keys are written out ("line_items[0][price]"). Empty values are left out. */
+export type Param = string | number | boolean | null | undefined | typeof CLEAR_PARAM;
+
+/** Stripe's form encoding: nested keys are written out ("line_items[0][price]"). Empty values are left out; `CLEAR_PARAM` writes `key=`. */
 export function formBody(params: Record<string, Param>): string {
   const q = new URLSearchParams();
-  for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== null && v !== "") q.append(k, String(v));
+  for (const [k, v] of Object.entries(params)) {
+    if (v === CLEAR_PARAM) q.append(k, "");
+    else if (v !== undefined && v !== null && v !== "") q.append(k, String(v));
+  }
   return q.toString();
 }
 

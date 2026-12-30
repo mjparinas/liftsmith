@@ -1357,12 +1357,17 @@ export async function coachTurnNdjson(accountId: string, r: CoachRequest, header
     async start(controller) {
       const send = (ev: CoachStreamEvent) => controller.enqueue(enc.encode(`${JSON.stringify(ev)}\n`));
       try {
-        const ran = await runCoachModel(anthropic, modelBody(open.snap, r, open.share), accountId, r.scopes, now, (text) =>
-          send({ type: "delta", text }),
-        );
+        let ran: ModelRun;
+        try {
+          ran = await runCoachModel(anthropic, modelBody(open.snap, r, open.share), accountId, r.scopes, now, (text) =>
+            send({ type: "delta", text }),
+          );
+        } catch (e) {
+          await releaseTurn(accountId, open.credits.source, now).catch(() => undefined);
+          throw e;
+        }
         send({ type: "done", ...(await finishTurn(accountId, r, open, ran.message, ran)) });
       } catch (e) {
-        await releaseTurn(accountId, open.credits.source, now).catch(() => undefined);
         const mapped = mapModelError(e);
         if (mapped instanceof CoachError)
           send({ type: "error", error: mapped.code, ...(mapped.credits ? { credits: mapped.credits } : {}) });

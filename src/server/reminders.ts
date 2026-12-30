@@ -466,8 +466,13 @@ export async function unsubscribe(id: string, token: string, store: Store, mail:
   if (!HEX(32).test(id) || !same(unsubToken(id, env.secret), token)) return false;
   const sub = await store.get(id);
   if (!sub) return true; // already gone
-  await cancelScheduled(sub, store, mail, now, () => true);
-  await store.put({ ...sub, status: "unsubscribed", updatedAt: now });
+  // Stop every device subscription sharing this address, not just the lead device that sent this email.
+  const all = new Map<string, Sub>([[sub.id, sub]]);
+  for (const s of await store.confirmedTo(sub.email)) all.set(s.id, s);
+  for (const s of all.values()) {
+    await cancelScheduled(s, store, mail, now, () => true);
+    await store.put({ ...s, status: "unsubscribed", updatedAt: now });
+  }
   return true;
 }
 

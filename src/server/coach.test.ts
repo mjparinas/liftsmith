@@ -741,13 +741,33 @@ describe("physio support", () => {
     expect(await roleOf("coach")).toBeNull();
   });
 
-  it("stops coaching and removes the coach role, marker and invite", async () => {
+  it("stops coaching and removes the coach role, marker, invite, private media, and unowned programs while preserving bought ones", async () => {
     await setRole("coach", "physio", NOW);
     await makeInvite("coach", NOW);
+    await run(
+      "INSERT INTO coach_videos (id, coach_id, client_id, path, lift, question, at) VALUES ('v1', 'coach', 'client', '', 'bench-press', '', ?)",
+      [NOW],
+    );
+    await run(
+      "INSERT INTO coach_checkin_photos (checkin_id, question_id, coach_id, client_id, data, at) VALUES ('ck1', 'q1', 'coach', 'client', 'data:image/jpeg;base64,abc', ?)",
+      [NOW],
+    );
+    await run(
+      "INSERT INTO coach_programs (id, coach_id, title, about, level, goal, weeks, days, phases, in_order, price, currency, listed, hidden, created_at, updated_at) VALUES ('prog-free', 'coach', 'Free', '', 'any', 'strength', 4, '[]', '', 0, 0, 'usd', 1, 0, ?, ?)",
+      [NOW, NOW],
+    );
+    await run(
+      "INSERT INTO coach_programs (id, coach_id, title, about, level, goal, weeks, days, phases, in_order, price, currency, listed, hidden, created_at, updated_at) VALUES ('prog-paid', 'coach', 'Paid', '', 'any', 'strength', 4, '[]', '', 0, 29, 'usd', 1, 0, ?, ?)",
+      [NOW, NOW],
+    );
+    await run("INSERT INTO program_owners (program_id, account_id, payment_id, at) VALUES ('prog-paid', 'buyer', 'pi_1', ?)", [NOW]);
     await stopCoach("coach");
     expect(await roleOf("coach")).toBeNull();
     expect((await overview("coach", NOW)).coach).toBe(false);
     expect((await overview("coach", NOW)).invite).toBeNull();
+    expect(await query("SELECT id FROM coach_videos WHERE coach_id = 'coach'")).toEqual([]);
+    expect(await query("SELECT checkin_id FROM coach_checkin_photos WHERE coach_id = 'coach'")).toEqual([]);
+    expect(await query("SELECT id, listed FROM coach_programs WHERE coach_id = 'coach'")).toEqual([{ id: "prog-paid", listed: 0 }]);
   });
 
   it("a routine can say how many times a week, and only 1 to 7", async () => {

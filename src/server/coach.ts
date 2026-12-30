@@ -20,9 +20,11 @@ import { hasRoom } from "./coachPlan";
 import { presenceCleanup, presenceOf, presences, stopTyping, touchSeen, typingTo } from "./coachPresence";
 import { assignsForClient, assignsForPair, type ProgramAssign } from "./coachProgramAssign";
 import { batch, query, rateLimit, run } from "./db";
+import { dropPairVideos } from "./formVideos";
 import { resolveGif } from "./giphy";
 import { notifyCoach } from "./push";
 import { isMinor } from "./teams";
+import { dropPairVoices } from "./voiceMessages";
 
 export const COACH_LIMITS = {
   /** Clients per coach while coach plans are off; with them on, the coach's plan decides (coachPlan.ts). */
@@ -1232,15 +1234,26 @@ export async function setRole(coachId: string, role: unknown, now = Date.now()):
 
 /** Stop an account coaching other people. Incoming coach/client relationships stay intact. */
 export async function stopCoach(coachId: string): Promise<void> {
-  // End monthly Connect payments for every client before the links go: otherwise clients keep paying with no
-  // cancel path (stopMonthly needs isClient, which fails once the link is gone).
+  const now = Date.now();
+  // End monthly Connect payments and drop form videos + voice clips for every client before the links go:
+  // otherwise clients keep paying with no cancel path and private media stays reachable by the ex-coach.
   const clients = await query<{ client_id: string }>("SELECT client_id FROM coach_links WHERE coach_id = ?", [coachId]);
-  for (const c of clients) await endPair(coachId, String(c.client_id)).catch(() => null);
+  const mediaClients = await query<{ client_id: string }>(
+    `SELECT DISTINCT client_id FROM coach_videos WHERE coach_id = ?
+     UNION SELECT DISTINCT client_id FROM coach_messages WHERE coach_id = ?`,
+    [coachId, coachId],
+  ).catch(() => []);
+  const allClients = new Set([...clients, ...mediaClients].map((c) => String(c.client_id)).filter(Boolean));
+  for (const cid of allClients) {
+    await endPair(coachId, cid).catch(() => null);
+    await dropPairVideos(coachId, cid).catch(() => null);
+    await dropPairVoices(coachId, cid).catch(() => null);
+  }
   await batch([
     {
       sql: `INSERT INTO coach_prefs (account_id, alerts, role, kind, updated_at) VALUES (?, 1, NULL, 'trainer', ?)
             ON CONFLICT (account_id) DO UPDATE SET role = NULL, kind = 'trainer', updated_at = excluded.updated_at`,
-      args: [coachId, Date.now()],
+      args: [coachId, now],
     },
     { sql: "DELETE FROM coach_invites WHERE coach_id = ?", args: [coachId] },
     { sql: "DELETE FROM coach_accounts WHERE account_id = ?", args: [coachId] },
@@ -1257,8 +1270,23 @@ export async function stopCoach(coachId: string): Promise<void> {
     { sql: "DELETE FROM coach_slots WHERE coach_id = ?", args: [coachId] },
     { sql: "DELETE FROM coach_checkins WHERE coach_id = ?", args: [coachId] },
     { sql: "DELETE FROM coach_checkin_repeats WHERE coach_id = ?", args: [coachId] },
+    { sql: "DELETE FROM coach_checkin_photos WHERE coach_id = ?", args: [coachId] },
+    { sql: "DELETE FROM coach_calendar_access WHERE owner_id = ?", args: [coachId] },
+    { sql: "DELETE FROM coach_schedule_days WHERE coach_id = ?", args: [coachId] },
     { sql: "DELETE FROM coach_program_assigns WHERE coach_id = ?", args: [coachId] },
-    { sql: "DELETE FROM coach_programs WHERE coach_id = ?", args: [coachId] },
+    // Keep programs someone already owns (free or bought) unlisted so buyers never lose access (matches deleteProgram).
+    {
+      sql: "UPDATE coach_programs SET listed = 0, updated_at = ? WHERE coach_id = ? AND EXISTS (SELECT 1 FROM program_owners o WHERE o.program_id = coach_programs.id)",
+      args: [now, coachId],
+    },
+    {
+      sql: "DELETE FROM program_reviews WHERE program_id IN (SELECT id FROM coach_programs WHERE coach_id = ? AND NOT EXISTS (SELECT 1 FROM program_owners o WHERE o.program_id = coach_programs.id))",
+      args: [coachId],
+    },
+    {
+      sql: "DELETE FROM coach_programs WHERE coach_id = ? AND NOT EXISTS (SELECT 1 FROM program_owners o WHERE o.program_id = coach_programs.id)",
+      args: [coachId],
+    },
   ]);
 }
 

@@ -1138,7 +1138,7 @@ function resolve(exId: string, gym: Gym, used: ReadonlySet<string>, ladder: bool
   return alt?.id ?? null;
 }
 
-function toItems(day: Day, gym: Gym): PlanItem[] {
+function toItems(day: Day, gym: Gym, adjust?: (item: PlanItem) => PlanItem): PlanItem[] {
   const used = new Set<string>();
   const items: PlanItem[] = [];
   for (const slot of day.slots) {
@@ -1151,7 +1151,7 @@ function toItems(day: Day, gym: Gym): PlanItem[] {
     const scale = id === slot.ex ? 1 : orig.start > 0 && ex.start > 0 ? ex.start / orig.start : 0;
     const sets = slot.sets.map((t) => ({ ...t, weight: ex.load === "bodyweight" ? 0 : roundLoad(t.weight * scale, ex, gym).kg }));
     const note = id === slot.ex ? slot.note : t("pgm.standIn", { name: orig.name });
-    items.push({
+    const item: PlanItem = {
       exerciseId: id,
       sets: sets.length,
       restSec: slot.rest,
@@ -1161,7 +1161,8 @@ function toItems(day: Day, gym: Gym): PlanItem[] {
       setTargets: sets,
       scheme: slot.scheme,
       label: slot.label,
-    });
+    };
+    items.push(adjust ? adjust(item) : item);
   }
   const ramps = new Set(day.slots.filter((s) => s.ramp).map((s) => s.key));
   return withWarmups(items, gym, exercise)
@@ -1223,7 +1224,7 @@ export function programPlan({
   const day = s.next;
   const lift = (k: string) => s.lifts[k]!;
   const d = engine.build(s, day, lift, ctx);
-  const items = toItems(d, gym).map((it) => comebackItem(it, events, gym, now));
+  const items = toItems(d, gym, (it) => comebackItem(it, events, gym, now));
   return {
     gymId: gym.id,
     minutes: Math.round(planSeconds(items) / 60),

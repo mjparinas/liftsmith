@@ -160,7 +160,17 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     icon: "🗓️",
     category: "consistency",
     tiers: [4, 20, 52],
-    value: (c) => new Set(c.sessions.filter((s) => [0, 6].includes(new Date(s.at).getDay())).map((s) => weekOf(s.at))).size,
+    value: (c) =>
+      new Set(
+        c.sessions
+          .filter((s) => [0, 6].includes(new Date(s.at).getDay()))
+          .map((s) => {
+            // Bucket Saturday and Sunday of the same weekend together regardless of weekStart (Sunday vs Monday).
+            const d = new Date(s.at);
+            if (d.getDay() === 0) d.setDate(d.getDate() - 1);
+            return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+          }),
+      ).size,
   },
   {
     id: "lunch",

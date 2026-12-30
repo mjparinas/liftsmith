@@ -592,7 +592,8 @@ async function card(viewer: string, p: ProfileRow, now = Date.now()): Promise<Pe
   const mine = await follow(viewer, id);
   const theirs = await follow(id, viewer);
   const relation: Relation = id === viewer ? "self" : iBlocked ? "blocked" : mine?.accepted ? "following" : mine ? "requested" : "none";
-  const canSeePosts = relation === "self" || relation === "following" || (relation !== "blocked" && !!n(p.public));
+  const canSeePosts =
+    relation === "self" || relation === "following" || (relation !== "blocked" && !!n(p.public) && !(await isMinor(id, now)));
   return {
     handle: s(p.handle),
     name: s(p.name),
@@ -2797,6 +2798,7 @@ export async function resolveReports(kind: ReportKind, targetId: string, action:
   let author = kind === "profile" ? targetId : "";
   if (table) author = s((await query(`SELECT account_id FROM ${table} WHERE id = ?`, [targetId]))[0]?.account_id);
   if (kind === "review") author = (await reviewReport(targetId))?.authorId ?? "";
+  if (kind === "routine") author = (await routineReport(targetId))?.authorId ?? "";
   const close = (status: string) => ({
     sql: "UPDATE reports SET status = ? WHERE kind = ? AND target_id = ? AND status = 'open'",
     args: [status, kind, targetId],

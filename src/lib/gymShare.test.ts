@@ -11,7 +11,7 @@ describe("gym links", () => {
     const gym = makeTestGym("commercial", "kg", { name: "Iron Works" });
     expect(decodeGym(encodeGym(kitOf(gym)))).toEqual({
       ...kitOf(gym),
-      bars: gym.bars.map((b, i) => ({ ...b, id: `bar-${i + 1}` })),
+      bars: gym.bars,
       plates: [...gym.plates].sort((a, b) => b.weight - a.weight),
     });
   });
@@ -89,5 +89,19 @@ describe("gym links", () => {
     expect(sameKit(gym, kit)).toBe(true);
     expect(sameKit(gym, { ...kit, dumbbells: kit.dumbbells.slice(1) })).toBe(false);
     expect(sameKit(makeTestGym("home", "kg"), kit)).toBe(false);
+  });
+
+  it("preserves EZ and Trap bar identity for barFor() after encode/decode and on legacy bar-N ids", async () => {
+    const { exercise } = await import("./exercises");
+    const { barFor } = await import("./loads");
+    const gym = makeTestGym("commercial", "kg");
+    const decoded = decodeGym(encodeGym(kitOf(gym)))!;
+    const imported = { ...gym, bars: decoded.bars };
+    expect(barFor(exercise("ez-curl"), imported).id).toBe("ez");
+    expect(barFor(exercise("trap-bar-deadlift"), imported).id).toBe("trap");
+    // Legacy already-imported gym with bar-1/bar-2/bar-3 ids also resolves by bar name.
+    const legacy = { ...gym, bars: gym.bars.map((b, i) => ({ ...b, id: `bar-${i + 1}` })) };
+    expect(barFor(exercise("ez-curl"), legacy).weight).toBe(10);
+    expect(barFor(exercise("trap-bar-deadlift"), legacy).weight).toBe(25);
   });
 });

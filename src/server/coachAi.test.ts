@@ -529,4 +529,19 @@ describe("Liftsmith coach: streaming", () => {
     expect(chunks.join("")).toBe("Go easy.");
     expect(r.reply).toBe("Go easy.");
   });
+
+  it("releases only one credit when a streaming turn ends empty", async () => {
+    await account("p", { pro: true });
+    const ok = fakeModel([{ type: "text", text: "First turn." }]);
+    await coachTurn("p", ask("hi"), { client: ok.client, now: NOW });
+    expect((await usageOf("p", NOW)).monthUsed).toBe(1);
+    const empty = fakeModel([{ type: "text", text: "" }]);
+    const res = await coachTurnNdjson("p", ask("hi"), {}, { client: empty.client, now: NOW + 1000 });
+    const lines = (await res.text())
+      .trim()
+      .split("\n")
+      .map((l) => JSON.parse(l) as { type: string; error?: string });
+    expect(lines.some((l) => l.type === "error" && l.error === "model")).toBe(true);
+    expect((await usageOf("p", NOW + 1000)).monthUsed).toBe(1);
+  });
 });

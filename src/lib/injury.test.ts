@@ -74,6 +74,9 @@ describe("which exercises an injury affects", () => {
     expect(affects("wrist", exercise("seated-knee-tuck"))).toBe(true);
     expect(affects("wrist", exercise("crunch"))).toBe(false);
     expect(affects("elbow", exercise("barbell-curl"))).toBe(true);
+    expect(affects("elbow", exercise("bench-press"))).toBe(true);
+    expect(affects("elbow", exercise("overhead-press"))).toBe(true);
+    expect(affects("elbow", exercise("push-up"))).toBe(true);
     expect(affects("ankle", exercise("standing-calf-raise"))).toBe(true);
   });
   it("leaves something to train for every body part at a full gym", () => {
