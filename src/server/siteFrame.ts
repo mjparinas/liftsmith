@@ -142,6 +142,15 @@ ${col(t.cols.company, [
   ["/trust/", l.trust],
   ["/accessibility/", l.accessibility],
 ])}</div>
+<nav class="wrap" aria-label="${esc(t.cols.otherSites)}"><p class="col-h">${esc(t.cols.otherSites)}</p><p>${[
+    ["https://everydaypane.com/", "Everydaypane"],
+    ["https://www.gradelings.com/", "Gradelings"],
+    ["https://jetsiege.com/", "Jet Siege"],
+    ["https://todaywecould.com/", "Today We Could"],
+    ["https://www.tunedplayer.com/", "Tuned"],
+  ]
+    .map(([href, label]) => `<a href="${esc(href)}">${esc(label)}</a>`)
+    .join(" · ")}</p></nav>
 <div class="wrap fine"><p>© ${new Date().getFullYear()} Liftsmith · Build ${esc(COMMIT)}</p><p>${esc(t.trademarks)}</p></div></footer>`;
 }
 

@@ -28,6 +28,7 @@ export const tr: SiteText = {
       support: "Destek",
       company: "Şirket",
       exercises: "Egzersiz rehberleri",
+      otherSites: "Diğer siteler",
     },
     links: {
       openApp: "Uygulamayı aç",

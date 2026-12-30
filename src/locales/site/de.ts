@@ -22,7 +22,15 @@ export const de: SiteText = {
     startFree: "Starten",
     tagline: "Dein nächster Satz, schon geplant.",
     footerBlurb: "Adaptives Krafttraining für Android, iPhone und das Web. Keine Werbung, niemals.",
-    cols: { product: "Produkt", learn: "Lernen", tools: "Tools", support: "Hilfe", company: "Unternehmen", exercises: "Übungsanleitungen" },
+    cols: {
+      product: "Produkt",
+      learn: "Lernen",
+      tools: "Tools",
+      support: "Hilfe",
+      company: "Unternehmen",
+      exercises: "Übungsanleitungen",
+      otherSites: "Andere Seiten",
+    },
     links: {
       openApp: "App öffnen",
       features: "Funktionen",
