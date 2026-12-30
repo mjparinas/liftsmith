@@ -7,6 +7,7 @@ import { accountInfo } from "@/server/accounts";
 import { coachAiPrices, hasCoachAiPass } from "@/server/coachAiPass";
 import { rateLimit } from "@/server/db";
 import { checkoutUrl, stripeConfig } from "@/server/stripe";
+import { isMinor } from "@/server/teams";
 
 export const OPTIONS = preflight;
 const SAFE_ID = /^[A-Za-z0-9_-]{8,64}$/;
@@ -21,6 +22,7 @@ export async function POST(req: Request) {
   const b = ((await readJson(req)) ?? {}) as { plan?: unknown; installId?: unknown };
   const plan = b.plan === "annual" || b.plan === "monthly" ? b.plan : null;
   if (!plan) return reply(req, 400, { error: "Pick a plan" });
+  if (await isMinor(s.accountId)) return reply(req, 403, { error: "minor" });
   if (await hasCoachAiPass(s.accountId)) return reply(req, 409, { error: "already" });
   const a = await accountInfo(s.accountId);
   if (!a) return reply(req, 401, { error: "Signed out. Sign in again." });

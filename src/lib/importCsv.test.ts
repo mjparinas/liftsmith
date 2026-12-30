@@ -336,4 +336,18 @@ describe("import events", () => {
     const again = importEvents(f, defaultMapping(f), "lb", "g", NOW, new Set(first.events.map((e) => e.id)));
     expect(again.events).toEqual([]);
   });
+
+  it("keeps Fitbod morning and afternoon workouts separate when computing duration", () => {
+    const twoADay = [
+      "Date,Exercise,Reps,Weight(kg),Duration(s),Distance(m),Incline,Resistance,isWarmup,Note,multiplier",
+      "2026-11-03 08:00:00 +0000,Barbell Bench Press,8,80,0,0,0,0,false,,1",
+      "2026-11-03 08:30:00 +0000,Barbell Bench Press,8,80,0,0,0,0,false,,1",
+      "2026-11-03 13:00:00 +0000,Back Squat,5,100,0,0,0,0,false,,1",
+      "2026-11-03 13:20:00 +0000,Back Squat,5,100,0,0,0,0,false,,1",
+    ].join("\n");
+    const f = readImport(twoADay)!;
+    expect(f.workouts).toHaveLength(2);
+    expect(f.workouts[0]!.minutes).toBe(32);
+    expect(f.workouts[1]!.minutes).toBe(22);
+  });
 });

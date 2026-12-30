@@ -156,14 +156,19 @@ export function dbStore(): Store {
       await run("DELETE FROM reminder_sends WHERE sub_id = ?", [subId]);
     },
     async friendActivity(accountId, since) {
-      // People this account follows (accepted), not blocked either way and not suspended, with the workouts each
-      // posted to Friends since `since` (hidden posts left out). The Friends tables live in db.ts's schema.
+      // People this account follows (accepted), not blocked either way, not muted and not suspended, with the workouts
+      // each posted to Friends since `since` that this reader may see (hidden and "Only me" posts left out, and
+      // "friends" posts only for mutual follows). The Friends tables live in db.ts's schema.
       const rows = await query(
         `SELECT p.name AS name, COUNT(*) AS workouts
            FROM follows f
            JOIN social_profiles p ON p.account_id = f.followee_id AND p.suspended = 0
            JOIN posts x ON x.account_id = f.followee_id AND x.at >= ? AND x.hidden = 0
           WHERE f.follower_id = ? AND f.accepted = 1
+            AND (x.audience = 'all' OR (x.audience = 'friends' AND EXISTS (
+              SELECT 1 FROM follows fb WHERE fb.follower_id = f.followee_id AND fb.followee_id = f.follower_id AND fb.accepted = 1
+            )))
+            AND NOT EXISTS (SELECT 1 FROM mutes m WHERE m.muter_id = f.follower_id AND m.muted_id = f.followee_id)
             AND NOT EXISTS (SELECT 1 FROM blocks b WHERE (b.blocker_id = f.follower_id AND b.blocked_id = f.followee_id)
                                                      OR (b.blocker_id = f.followee_id AND b.blocked_id = f.follower_id))
           GROUP BY f.followee_id, p.name

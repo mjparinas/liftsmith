@@ -232,4 +232,50 @@ describe("midAdjustNext", () => {
     // A hard previous lift can still lighten a held-back item.
     expect(midAdjustNext({ ...item, injuryPct: 70 }, -1, row ?? bench, gym, profile)?.weight).toBeLessThan(80);
   });
+
+  it("never reverses bodyweight/timed targets outside [lo, hi], adds reps at max gym weight, and spares AMRAP sets", async () => {
+    const { applyMidTargets } = await import("./midAdjust");
+    // 60 s plank (past hi=45) beaten easily must go up to 61 s, never drop back to 45 s.
+    const easyPlank = midAdjust(
+      { weight: 0, reps: 65, targetReps: 60, targetWeight: 0, rir: 2 },
+      { weight: 0, reps: 60 },
+      { weight: 0, reps: 60 },
+      plank,
+      gym,
+      profile,
+    )!;
+    expect(easyPlank.reps).toBe(61);
+    // 5 push-ups (below lo=6) missed must drop to 3, never jump up to 6.
+    const hardPushUp = midAdjust(
+      { weight: 0, reps: 3, targetReps: 5, targetWeight: 0, rir: 2 },
+      { weight: 0, reps: 5 },
+      { weight: 0, reps: 5 },
+      pushUp,
+      gym,
+      profile,
+    )!;
+    expect(hardPushUp.reps).toBe(3);
+    // At max dumbbell weight, hitting top of range adds a rep instead of looping back to lo.
+    const smallGym = { ...gym, dumbbells: [10, 20] };
+    const dbPress = EXERCISE_BY_ID.get("db-bench-press")!;
+    const maxed = midAdjust(
+      { weight: 20, reps: 14, targetReps: 12, targetWeight: 20, rir: 2 },
+      { weight: 20, reps: 12 },
+      { weight: 20, reps: 12 },
+      dbPress,
+      smallGym,
+      profile,
+    )!;
+    expect(maxed.weight).toBe(20);
+    expect(maxed.reps).toBe(13);
+    // applyMidTargets leaves AMRAP final sets untouched.
+    const targets = [
+      { weight: 100, reps: 3 },
+      { weight: 100, reps: 3 },
+      { weight: 100, reps: 3, amrap: true },
+    ];
+    const patched = applyMidTargets(targets, 1, { weight: 95, reps: 3, note: "Lighter" })!;
+    expect(patched[1]).toEqual({ weight: 95, reps: 3 });
+    expect(patched[2]).toEqual({ weight: 100, reps: 3, amrap: true });
+  });
 });

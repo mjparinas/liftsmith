@@ -192,6 +192,16 @@ describe("target: loaded lifts", () => {
     expect(next.weight).toBeGreaterThanOrEqual(80);
     expect(next.weight).toBeLessThan(90);
   });
+
+  it("keeps progressing reps instead of resetting to lo when the gym has no heavier dumbbell", () => {
+    const db = EXERCISE_BY_ID.get("db-bench-press")!;
+    const cappedGym = { ...gym, dumbbells: [10, 20] };
+    const top = session("s1", 3, "db-bench-press", 20, 12, [12, 12]);
+    const next = target(db, top, profile, cappedGym, NOW);
+    expect(next.weight).toBe(20);
+    expect(next.reps).toBe(13);
+    expect(next.note).toBe(t("note.oneMoreRep"));
+  });
 });
 
 describe("timed work", () => {

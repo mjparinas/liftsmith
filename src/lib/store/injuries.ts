@@ -1,6 +1,7 @@
-import { exercise } from "../exercises";
+import { exercise, LADDER_ONLY } from "../exercises";
 import { alternatives, injuredTarget, injuryPass, type PlanItem } from "../generator";
 import { activeInjuries, effectFor } from "../injury";
+import { roundLoad } from "../loads";
 import { bodyMode } from "../pregnancy";
 import { target } from "../progression";
 import type { BodyPart, InjuryRuleEvent } from "../types";
@@ -32,9 +33,28 @@ function afterInjuryChange(c: Ctx) {
       }
       let ex = exercise(item.exerciseId);
       if (item.setTargets) {
-        // A program's sets: keep its scheme, lighten or swap them in place (once).
-        if (item.injuryPct && effectFor(ex, hurt)?.action !== "skip") items.push(item);
-        else items.push(...injuryPass({ ...a.plan, items: [item] }, events, profile, g, now).items);
+        // A program's sets: keep its scheme, lighten, restore or swap them in place (never duplicating session lifts).
+        const eff = effectFor(ex, hurt);
+        const usedIds = [...items, ...a.plan.items].map((i) => i.exerciseId);
+        if (item.injuryPct && eff?.action !== "skip") {
+          const wantPct = eff?.action === "light" ? eff.pct : 100;
+          if (wantPct === item.injuryPct) {
+            items.push(item);
+          } else {
+            // Reconstruct the unscaled baseline weights before applying the updated injury/mode rule.
+            const unscale = (w: number) => (item.injuryPct && item.injuryPct > 0 ? w / (item.injuryPct / 100) : w);
+            const restored: PlanItem = {
+              ...item,
+              injuryPct: undefined,
+              target: { ...item.target, weight: roundLoad(unscale(item.target.weight), ex, g).kg },
+              setTargets: item.setTargets.map((st) => ({ ...st, weight: roundLoad(unscale(st.weight), ex, g).kg })),
+              warmup: undefined,
+            };
+            items.push(...injuryPass({ ...a.plan, items: [restored] }, events, profile, g, now, usedIds).items);
+          }
+        } else {
+          items.push(...injuryPass({ ...a.plan, items: [item] }, events, profile, g, now, usedIds).items);
+        }
         continue;
       }
       if (effectFor(ex, hurt)?.action === "skip") {
@@ -44,7 +64,7 @@ function afterInjuryChange(c: Ctx) {
           [...items, ...a.plan.items].map((i) => i.exerciseId),
           hurt,
           bodyMode(profile, now),
-        )[0];
+        ).find((e) => !LADDER_ONLY.has(e.id));
         if (!alt) continue;
         ex = alt;
       }

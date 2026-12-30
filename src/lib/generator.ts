@@ -853,7 +853,9 @@ export function injuredTarget(
 ): { target: Target; injuryPct?: number; mode?: BodyMode["kind"] } {
   const eff = effectFor(ex, hurt);
   const injured = eff?.action === "light" ? { target: lighten(t, ex, eff.pct, gym), injuryPct: eff.pct } : { target: t };
-  if (!mode || (injured.injuryPct !== undefined && injured.injuryPct <= mode.pct)) return injured;
+  if (!mode || (injured.injuryPct !== undefined && injured.injuryPct <= mode.pct)) {
+    return mode ? { ...injured, target: { ...injured.target, rir: Math.max(injured.target.rir, mode.minRir) }, mode: mode.kind } : injured;
+  }
   const m = modeTarget(t, ex, mode, gym);
   return { target: m.target, injuryPct: m.pct, mode: mode.kind };
 }
@@ -864,7 +866,14 @@ export function injuredTarget(
  * when both are counted the same way), or dropped; lighter ones are scaled, set by set. The adaptive
  * plan does this as it picks.
  */
-export function injuryPass(plan: Plan, events: readonly AppEvent[], profile: Profile, gym: Gym, now: number): Plan {
+export function injuryPass(
+  plan: Plan,
+  events: readonly AppEvent[],
+  profile: Profile,
+  gym: Gym,
+  now: number,
+  extraSkip: readonly string[] = [],
+): Plan {
   const hurt = activeInjuries(events, now);
   const mode = bodyMode(profile, now);
   if (!hurt.length && !mode) return plan;
@@ -876,7 +885,7 @@ export function injuryPass(plan: Plan, events: readonly AppEvent[], profile: Pro
       const alt = alternatives(
         ex.id,
         gym,
-        [...items, ...plan.items].map((i) => i.exerciseId),
+        [...extraSkip, ...items.map((i) => i.exerciseId), ...plan.items.map((i) => i.exerciseId)],
         hurt,
         mode,
       ).find((e) => !LADDER_ONLY.has(e.id));
@@ -932,7 +941,15 @@ export function injuryPass(plan: Plan, events: readonly AppEvent[], profile: Pro
         challenge: undefined,
         ...(m.pct ? { warmup: undefined } : {}),
       };
-    } else if (mode) next = { ...next, sets: Math.min(next.sets, mode.maxSets), challenge: undefined };
+    } else if (mode)
+      next = {
+        ...next,
+        target: { ...next.target, rir: Math.max(next.target.rir, mode.minRir) },
+        sets: Math.min(next.sets, mode.maxSets),
+        setTargets: next.setTargets?.slice(0, mode.maxSets).map((x) => ({ ...x, amrap: undefined })),
+        mode: mode.kind,
+        challenge: undefined,
+      };
     items.push(next);
   }
   return { ...plan, items, challenge: items.some((i) => i.challenge) };

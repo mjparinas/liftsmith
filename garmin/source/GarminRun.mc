@@ -318,8 +318,8 @@ class GarminRun {
         }
         load(k + 1);
         var next = step(k);
-        // The next set of the same exercise keeps what was dialled in, as on the phone.
-        if (next != null && next.size() > 8 && next[8] == true) {
+        // The next set of the same exercise keeps what was dialled in, as on the phone (never timed holds).
+        if (next != null && next.size() > 8 && next[8] == true && next[7] == true) {
             kg = keptKg;
             reps = keptReps;
         }

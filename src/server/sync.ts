@@ -184,6 +184,11 @@ export async function sync(
       sql: "INSERT INTO sync_records (account_id, key, body, updated_at) VALUES (?, ?, ?, ?) ON CONFLICT(account_id, key) DO UPDATE SET body = excluded.body, updated_at = excluded.updated_at WHERE excluded.updated_at > sync_records.updated_at",
       args: [accountId, r.key, body, r.updatedAt],
     });
+    if (r.key === "profile" && r.value && typeof r.value === "object") {
+      const year = (r.value as { birthYear?: unknown }).birthYear;
+      if (typeof year === "number" && Number.isFinite(year) && new Date(now).getUTCFullYear() - year < 18)
+        writes.push({ sql: "UPDATE social_profiles SET public = 0, home_gym = '' WHERE account_id = ?", args: [accountId] });
+    }
     have.set(r.key, { key: r.key, body, updated_at: r.updatedAt });
   }
   if (writes.length) await batch(writes);

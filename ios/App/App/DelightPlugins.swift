@@ -462,9 +462,9 @@ public class SystemSearchPlugin: CAPPlugin, CAPBridgedPlugin {
         var searchable: [CSSearchableItem] = []
         for value in raw {
             guard let item = value as? [String: Any],
+                  let id = item["id"] as? String, !id.isEmpty,
                   let title = item["title"] as? String,
-                  let url = item["url"] as? String,
-                  item["id"] != nil else { continue }
+                  let url = item["url"] as? String else { continue }
             let subtitle = item["subtitle"] as? String
             let attrs = CSSearchableItemAttributeSet(itemContentType: "public.content")
             attrs.title = title
@@ -473,7 +473,8 @@ public class SystemSearchPlugin: CAPPlugin, CAPBridgedPlugin {
             if let link = URL(string: url) {
                 attrs.contentURL = link
             }
-            let entry = CSSearchableItem(uniqueIdentifier: url, domainIdentifier: Self.domain, attributeSet: attrs)
+            // Include `id` so routines sharing `/app/#/programs` don't collide in Core Spotlight.
+            let entry = CSSearchableItem(uniqueIdentifier: "\(id)|\(url)", domainIdentifier: Self.domain, attributeSet: attrs)
             searchable.append(entry)
         }
         let mirror = searchable

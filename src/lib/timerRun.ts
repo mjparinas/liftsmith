@@ -6,7 +6,7 @@ import { TIMED } from "./progression";
 import type { TimerOffer } from "./sessionNotify";
 import { timerAt, timerHeld, type TimerSpec } from "./setTimer";
 import { perSide } from "./sides";
-import { warmingUp, type Active } from "./store/workout";
+import { stretching, warmingUp, type Active } from "./store/workout";
 import type { AppEvent } from "./types";
 
 // The running set timer (setTimer.ts), kept outside any screen so going to Today and back mid-hold doesn't lose the
@@ -71,14 +71,14 @@ export function takeTimer(key: string, at = Date.now()): Held {
  */
 export function timerOffer(a: Active | null, events: readonly AppEvent[], now: number): { key: string; spec: TimerSpec } | null {
   const item = a?.plan.items[a.index];
-  if (!a || !item) return null;
+  if (!a || !item || stretching(a)) return null;
   const ex = exercise(item.exerciseId);
   if (!TIMED.has(ex.id) || warmingUp(a) || (!!a.restUntil && a.restUntil > now)) return null;
   const doneSets = events.filter(
     (e) => e.type === "set" && e.sessionId === a.sessionId && e.exerciseId === item.exerciseId && !e.tag,
   ).length;
   return {
-    key: `${a.sessionId}:${a.index}:${doneSets}:${a.tag ?? ""}`,
+    key: `${a.sessionId}:${a.index}:${item.exerciseId}:${doneSets}:${a.tag ?? ""}`,
     spec: { target: a.reps, sides: perSide(ex.id) && !ex.cardio ? 2 : 1, up: !!ex.cardio },
   };
 }

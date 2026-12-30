@@ -382,6 +382,13 @@ function LogSheet({
   const here = session.sets.some((x) => x.athlete === athlete.id && x.exercise === item.exerciseId);
   const [weight, setWeight] = useState(() => (from ? plainNum(fromKg(from.weight, unit)) : ""));
   const [reps, setReps] = useState(() => String(item.reps));
+  const pickExercise = (id: string) => {
+    setExercise(id);
+    const nextItem = session.plan.find((p) => p.exerciseId === id) ?? session.plan[0]!;
+    const nextFrom = startWeight(session, athlete.id, nextItem.exerciseId);
+    setWeight(nextFrom ? plainNum(fromKg(nextFrom.weight, unit)) : "");
+    setReps(String(nextItem.reps));
+  };
   const timed = TIMED.has(item.exerciseId);
   const logBox = useRef<HTMLDivElement>(null);
   // Every pre-filled weight says where it came from (Action over stats: every recommendation says why).
@@ -412,7 +419,7 @@ function LogSheet({
       {session.plan.length > 1 && (
         <div className="flex flex-wrap gap-2" role="group" aria-label={t("team.ses.exercise")}>
           {session.plan.map((p) => (
-            <Chip key={p.exerciseId} active={p.exerciseId === item.exerciseId} onClick={() => setExercise(p.exerciseId)}>
+            <Chip key={p.exerciseId} active={p.exerciseId === item.exerciseId} onClick={() => pickExercise(p.exerciseId)}>
               {exerciseName(p.exerciseId)}
             </Chip>
           ))}

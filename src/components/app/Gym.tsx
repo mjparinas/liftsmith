@@ -32,7 +32,9 @@ export function Gym() {
   const { gyms, profile, setProfile, saveGym, addGym, removeGym } = useApp();
   const [adding, setAdding] = useState(false);
   const gym = gyms.find((g) => g.id === profile.activeGymId) ?? gyms[0];
-  const [testKg, setTestKg] = useState(100);
+  const [testText, setTestText] = useState("100");
+  const testKg = Number(testText) || 0;
+  const [barDrafts, setBarDrafts] = useState<Record<string, string>>({});
   const [newPlate, setNewPlate] = useState("");
   const [placeNote, setPlaceNote] = useState<string | null>(null);
   if (!gym) return null;
@@ -225,8 +227,8 @@ export function Gym() {
               <span className="text-muted">{t("gym.try")}</span>
               <BumpField
                 label={t("gym.tryLabel")}
-                value={String(testKg)}
-                onChange={(v) => setTestKg(Number(v) || 0)}
+                value={testText}
+                onChange={setTestText}
                 step={gym.unit === "lb" ? 5 : 2.5}
                 start={testKg}
                 max={1000}
@@ -244,20 +246,30 @@ export function Gym() {
 
       <Section title={t("gym.bars")}>
         <ul className="card divide-y divide-line">
-          {gym.bars.map((b, i) => (
-            <li key={b.id} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3">
-              <span>{barName(b)}</span>
-              <BumpField
-                label={t("gym.barWeight", { name: barName(b) })}
-                value={String(b.weight)}
-                onChange={(v) => update({ bars: gym.bars.map((x, j) => (j === i ? { ...x, weight: Number(v) || 0 } : x)) })}
-                step={gym.unit === "lb" ? 1 : 0.5}
-                start={b.weight}
-                max={100}
-                className="w-44 max-w-full"
-              />
-            </li>
-          ))}
+          {gym.bars.map((b, i) => {
+            const draftKey = `${gym.id}:${gym.unit}:${b.id}`;
+            const barValue = barDrafts[draftKey] ?? String(b.weight);
+            return (
+              <li key={b.id} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3">
+                <span>{barName(b)}</span>
+                <BumpField
+                  label={t("gym.barWeight", { name: barName(b) })}
+                  value={barValue}
+                  onChange={(v) => {
+                    setBarDrafts((d) => ({ ...d, [draftKey]: v }));
+                    const n = Number(v);
+                    if (v === "" || Number.isFinite(n)) {
+                      update({ bars: gym.bars.map((x, j) => (j === i ? { ...x, weight: v === "" ? 0 : n } : x)) });
+                    }
+                  }}
+                  step={gym.unit === "lb" ? 1 : 0.5}
+                  start={b.weight}
+                  max={100}
+                  className="w-44 max-w-full"
+                />
+              </li>
+            );
+          })}
         </ul>
       </Section>
 

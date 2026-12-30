@@ -101,7 +101,7 @@ export function SetCard({
           // This gym's plates are in the other unit: show the weight in the lifter's unit too.
           <p className="num -mt-3 text-sm text-muted">
             ≈{" "}
-            {((w) => (ex.load === "dumbbell" && implementsFor(ex) === 2 ? t("fmt.each", { weight: w }) : w))(
+            {((w) => ((ex.load === "dumbbell" || ex.load === "kettlebell") && implementsFor(ex) === 2 ? t("fmt.each", { weight: w }) : w))(
               `${fmtNum(Math.round(fromKg(active.weight, profile.unit) * 10) / 10)} ${profile.unit}`,
             )}
           </p>

@@ -17,7 +17,6 @@ const ONE_DUMBBELL: ReadonlySet<string> = new Set([
   "db-cross-body-extension",
   "db-single-leg-hip-thrust",
   "db-single-leg-glute-bridge",
-  "kb-side-bend",
   "side-plank-db-row",
   "db-suitcase-lunge",
   "db-offset-squat",
@@ -62,6 +61,35 @@ const ONE_DUMBBELL: ReadonlySet<string> = new Set([
   "db-single-leg-rdl",
   "db-lateral-lunge",
   "db-good-morning",
+  "db-pullover",
+  "db-goblet-squat-heels",
+  "db-sumo-squat",
+  "db-snatch",
+  "db-farmers-walk-heavy",
+  "db-wrist-rotation",
+  "db-box-squat",
+  "db-cossack-squat",
+  "db-frog-pump",
+  "db-plank-drag",
+  "db-pullover-crunch",
+  "db-dead-bug-pullover",
+]);
+/** Kettlebell exercises done with two kettlebells held at once. */
+const TWO_KETTLEBELLS: ReadonlySet<string> = new Set([
+  "kb-front-squat",
+  "kb-double-press",
+  "kb-double-swing",
+  "kb-thruster",
+  "kb-rack-carry",
+  "kb-mixed-carry",
+  "kb-front-rack-reverse-lunge",
+  "kb-lunge",
+  "kb-walking-lunge",
+  "kb-calf-raise",
+  "kb-shrug",
+  "kb-see-saw-press",
+  "kb-gorilla-row",
+  "kb-renegade-row",
 ]);
 /** Exercises done one side at a time, with reps logged per side. */
 const PER_SIDE: ReadonlySet<string> = new Set([
@@ -306,6 +334,7 @@ const PER_SIDE: ReadonlySet<string> = new Set([
 /** How many dumbbells or kettlebells are held at once: 1 or 2. Barbells, machines and bodyweight count as 1. */
 export function implementsFor(ex: Pick<Exercise, "id" | "load">): 1 | 2 {
   if (ex.load === "dumbbell") return ONE_DUMBBELL.has(ex.id) ? 1 : 2;
+  if (ex.load === "kettlebell") return TWO_KETTLEBELLS.has(ex.id) ? 2 : 1;
   return 1;
 }
 

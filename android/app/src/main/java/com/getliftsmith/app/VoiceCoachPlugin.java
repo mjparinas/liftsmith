@@ -128,8 +128,9 @@ public class VoiceCoachPlugin extends Plugin {
                     tts.setAudioAttributes(attrs());
                     tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
                         @Override public void onStart(String id) {}
-                        @Override public void onDone(String id) { release(app); }
-                        @Override public void onError(String id) { release(app); }
+                        @Override public void onDone(String id) { releaseIfCurrent(app, id); }
+                        @Override public void onError(String id) { releaseIfCurrent(app, id); }
+                        @Override public void onStop(String id, boolean interrupted) { releaseIfCurrent(app, id); }
                     });
                     if (pending != null) {
                         tts.setSpeechRate(pendingRate);
@@ -172,13 +173,23 @@ public class VoiceCoachPlugin extends Plugin {
             .build();
     }
 
+    private static long utteranceSeq = 0;
+    private static String currentUtterance = "";
+
     private static void say(Context ctx, String text, float rate) {
         AudioManager am = ctx.getSystemService(AudioManager.class);
         if (am != null) {
-            focus = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK).setAudioAttributes(attrs()).build();
+            if (focus == null) {
+                focus = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK).setAudioAttributes(attrs()).build();
+            }
             am.requestAudioFocus(focus);
         }
-        tts.speak(text, TextToSpeech.QUEUE_FLUSH, new Bundle(), "cue");
+        currentUtterance = "cue-" + (++utteranceSeq);
+        tts.speak(text, TextToSpeech.QUEUE_FLUSH, new Bundle(), currentUtterance);
+    }
+
+    private static synchronized void releaseIfCurrent(Context ctx, String id) {
+        if (id != null && id.equals(currentUtterance)) release(ctx);
     }
 
     private static synchronized void release(Context ctx) {

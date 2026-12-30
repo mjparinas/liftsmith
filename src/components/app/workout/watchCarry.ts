@@ -112,6 +112,7 @@ export function buildCarry({ plan, profile, gym, readiness, now }: CarryInput): 
     const keeps =
       prev !== null &&
       prev.index === cur.index &&
+      !TIMED.has(ex.id) &&
       !warmingUp(prev) &&
       !warmingUp(cur) &&
       !prev.tag &&
