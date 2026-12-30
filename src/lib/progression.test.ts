@@ -202,6 +202,52 @@ describe("target: loaded lifts", () => {
     expect(next.reps).toBe(13);
     expect(next.note).toBe(t("note.oneMoreRep"));
   });
+
+  it("eases Week 1 of a new block when RIR jumps up by 2+ after a peak week, then resumes normal progression", () => {
+    const newBlock = { ...profile, blockStart: NOW };
+    expect(blockWeek(newBlock, NOW)).toMatchObject({ deload: false, rir: 3 });
+    const peakMid = [
+      ...session("w3", 17, "bench-press", 80, 7, [7, 7]).map((s) => ({ ...s, rir: 1 })),
+      ...session("w4", 10, "bench-press", 80, 8, [8, 8]).map((s) => ({ ...s, rir: 0 })),
+    ];
+    // Mid-range peak (80 × 8 @ 0 RIR) resets reps to bottom of range (6) at 80 kg so RIR 3 is honest.
+    expect(after(peakMid, newBlock)).toMatchObject({
+      weight: 80,
+      reps: 6,
+      rir: 3,
+      note: t("note.newBlock", { count: 3 }),
+    });
+
+    // Bottom-of-range peak (80 × 6 @ 0 RIR) steps weight down one notch to 77.5 kg × 6.
+    const peakBottom = [
+      ...session("w3", 17, "bench-press", 80, 6, [6, 6]).map((s) => ({ ...s, rir: 1 })),
+      ...session("w4", 10, "bench-press", 80, 6, [6, 6]).map((s) => ({ ...s, rir: 0 })),
+    ];
+    expect(after(peakBottom, newBlock)).toMatchObject({
+      weight: 77.5,
+      reps: 6,
+      rir: 3,
+      note: t("note.newBlock", { count: 3 }),
+    });
+
+    // Once a session is logged in the new block at RIR 3, normal double progression resumes immediately.
+    const loggedInNewBlock = [...peakMid, ...session("nb1", 1, "bench-press", 80, 6, [6, 6]).map((s) => ({ ...s, rir: 3 }))];
+    expect(after(loggedInNewBlock, newBlock)).toMatchObject({
+      weight: 80,
+      reps: 7,
+      rir: 3,
+      note: t("note.oneMoreRep"),
+    });
+  });
+
+  it("estimates starting weight on a brand-new variation from a logged cousin lift and names it", () => {
+    const strongDbBench = [...session("s1", 6, "db-bench-press", 40, 8, [8, 8]), ...session("s2", 2, "db-bench-press", 40, 9, [9, 9])];
+    const incline = ex("db-incline-press");
+    const cautious = target(incline, [], profile, gym, NOW);
+    const seeded = target(incline, strongDbBench, profile, gym, NOW);
+    expect(seeded.weight).toBeGreaterThan(cautious.weight);
+    expect(seeded.note).toContain("estimated from your");
+  });
 });
 
 describe("timed work", () => {

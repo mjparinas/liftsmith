@@ -97,6 +97,7 @@ export const SETTINGS_INDEX: SettingRef[] = [
   S("train.priorities", "plan"),
   S("train.favourites", "plan"),
   S("train.lessOften", "plan"),
+  S("train.excluded", "plan"),
   S("train.overrides", "plan"),
   // Reminders
   S("msg.push", "reminders", ["msg.title"]),

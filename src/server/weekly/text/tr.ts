@@ -1439,4 +1439,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Pencerenin çıkıp çıkmayacağına Apple ve Google karar verir; Liftsmith’i değerlendir her zaman sayfayı açar.",
   },
+  "today-swap-exclude": {
+    title: "Başlamadan önce egzersiz değiştir veya hariç tut",
+    intro: "Bugün planındaki bir egzersizi incelemek ya da değiştirmek için antrenmanı başlatmana gerek yok.",
+    points: [
+      "Başla’ya dokunmadan önce 3B anlatımını, form ipuçlarını, notlarını ve ayarlarını açmak için Bugün ekranındaki planlı bir egzersize dokun.",
+      "Bugün için anında değiştir; antrenman süresi kaydırıcısını oynatsan bile seçimin korunur.",
+      "Gelecekteki uyarlanabilir planlardan ve değişiklik önerilerinden çıkarmak için Bu egzersizi bir daha önerme seçeneğini aç.",
+      "Yüklenme günleri artık ilk büyük harekette bir tekrar veya ağırlık adımı ekler; yeni varyasyonlar da başlangıç ağırlığını kayıtlı benzer hareketlerden tahmin eder.",
+    ],
+    dyk: "Ayarlar › Antrenman › Plan ayrıntıları › Hariç tutulan egzersizler bölümünden istediğin zaman bir egzersizi geri alabilirsin.",
+  },
 };

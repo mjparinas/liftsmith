@@ -80,6 +80,10 @@ export const fr: FeaturesText = {
     },
   },
   features: {
+    "today-swap-exclude": {
+      name: "Remplacements avant la séance et exercices exclus",
+      body: "Touchez n’importe quel exercice prévu dans Aujourd’hui avant de commencer pour voir sa démo 3D, le remplacer tout de suite ou exclure un exercice afin que le plan adaptatif et les suggestions ne le proposent plus jamais. Les nouvelles variantes estiment aussi leur charge de départ d’après les mouvements proches que vous avez déjà enregistrés.",
+    },
     "gym-widgets": {
       name: "Des widgets pour le site de votre salle",
       body: "Les salles officielles affichent leur horaire des cours, leur équipement ou un badge Retrouvez-nous sur Liftsmith sur leur propre site avec une ligne de code. Ils se mettent à jour tout seuls, dans la langue et l’apparence choisies, et mènent à la page de la salle.",

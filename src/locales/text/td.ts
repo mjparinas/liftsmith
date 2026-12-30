@@ -60,6 +60,7 @@ export const en = {
   "td.busy": "Busy at {at} · ",
   "td.fit": "Fit a {n}-minute workout",
   "td.outOfOrder": "Planned without: {items} (out of order)",
+  "td.backHowTo": "‹ How to",
 } as const;
 
 type Key = keyof typeof en;
@@ -123,6 +124,7 @@ export const es: Partial<Record<Key, Message>> = {
   "td.busy": "Ocupado a las {at} · ",
   "td.fit": "Hacer un entrenamiento de {n} minutos",
   "td.outOfOrder": "Plan sin: {items} (fuera de servicio)",
+  "td.backHowTo": "‹ Cómo se hace",
 };
 
 export const fr: Partial<Record<Key, Message>> = {
@@ -184,6 +186,7 @@ export const fr: Partial<Record<Key, Message>> = {
   "td.busy": "Occupé à {at} · ",
   "td.fit": "Faire une séance de {n} minutes",
   "td.outOfOrder": "Plan sans : {items} (hors service)",
+  "td.backHowTo": "‹ Comment faire",
 };
 
 export const de: Partial<Record<Key, Message>> = {
@@ -245,6 +248,7 @@ export const de: Partial<Record<Key, Message>> = {
   "td.busy": "Beschäftigt um {at} ·",
   "td.fit": "Ein {n}-Minuten-Training einplanen",
   "td.outOfOrder": "Plan ohne: {items} (außer Betrieb)",
+  "td.backHowTo": "‹ So geht’s",
 };
 
 export const it: Partial<Record<Key, Message>> = {
@@ -306,6 +310,7 @@ export const it: Partial<Record<Key, Message>> = {
   "td.busy": "Impegnato alle {at} ·",
   "td.fit": "Fai un allenamento da {n} minuti",
   "td.outOfOrder": "Piano senza: {items} (fuori servizio)",
+  "td.backHowTo": "‹ Come si fa",
 };
 
 export const ja: Partial<Record<Key, Message>> = {
@@ -365,6 +370,7 @@ export const ja: Partial<Record<Key, Message>> = {
   "td.busy": "{at}に予定あり ·",
   "td.fit": "{n}分のワークアウトにする",
   "td.outOfOrder": "使用不可の器具を除外：{items}",
+  "td.backHowTo": "‹ やり方",
 };
 
 export const pt: Partial<Record<Key, Message>> = {
@@ -435,6 +441,7 @@ export const pt: Partial<Record<Key, Message>> = {
   "td.busy": "Ocupado às {at} · ",
   "td.fit": "Encaixar um treino de {n} minutos",
   "td.outOfOrder": "Planejado sem: {items} (com defeito)",
+  "td.backHowTo": "‹ Como fazer",
 };
 
 export const ko: Partial<Record<Key, Message>> = {
@@ -500,6 +507,7 @@ export const ko: Partial<Record<Key, Message>> = {
   "td.busy": "{at} 일정 있음 · ",
   "td.fit": "{n}분 운동 끼워 넣기",
   "td.outOfOrder": "제외하고 계획: {items}(고장)",
+  "td.backHowTo": "‹ 방법",
 };
 
 export const tr: Partial<Record<Key, Message>> = {
@@ -569,6 +577,7 @@ export const tr: Partial<Record<Key, Message>> = {
   "td.busy": "{at} saatinde meşgul · ",
   "td.fit": "{n} dakikalık bir antrenman sığdır",
   "td.outOfOrder": "Şunlar olmadan planlandı: {items} (arızalı)",
+  "td.backHowTo": "‹ Nasıl yapılır",
 };
 
 export const pl: Partial<Record<Key, Message>> = {
@@ -645,4 +654,5 @@ export const pl: Partial<Record<Key, Message>> = {
   "td.busy": "Zajęte o {at} · ",
   "td.fit": "Zmieść trening na {n} min",
   "td.outOfOrder": "Zaplanowano bez: {items} (niesprawne)",
+  "td.backHowTo": "‹ Jak to zrobić",
 };

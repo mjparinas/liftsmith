@@ -1201,8 +1201,8 @@ export function Workout() {
             gymEquipment={gym}
             skip={planSkip}
             hurt={hurt}
-            onPick={(id, avoid) => {
-              s.swap(id, avoid);
+            onPick={(id, avoid, exclude) => {
+              s.swap(id, avoid, false, exclude);
               setSwapOpen(false);
               haptic("tap");
               sound.swap();
@@ -1311,7 +1311,7 @@ export function Workout() {
   );
 }
 
-function SwapList({
+export function SwapList({
   fromId,
   gymEquipment,
   skip,
@@ -1322,28 +1322,49 @@ function SwapList({
   gymEquipment: Parameters<typeof alternatives>[1];
   skip: string[];
   hurt: Injury[];
-  onPick: (id: string, avoid: boolean) => void;
+  onPick: (id: string, avoid: boolean, exclude: boolean) => void;
 }) {
   const [avoid, setAvoid] = useState(false);
+  const [exclude, setExclude] = useState(false);
   const [browsing, setBrowsing] = useState(false);
   const profile = useApp((s) => s.profile);
   const now = useNow(3600_000);
   const hour = Math.floor(now / 3600_000);
+  const allSkip = useMemo(() => [...skip, ...(profile.training?.excluded ?? [])], [skip, profile.training?.excluded]);
   const list = useMemo(
-    () => alternatives(fromId, gymEquipment, skip, hurt, bodyMode(profile, now)).slice(0, 12),
+    () => alternatives(fromId, gymEquipment, allSkip, hurt, bodyMode(profile, now)).slice(0, 12),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [fromId, gymEquipment, skip, hurt, profile, hour],
+    [fromId, gymEquipment, allSkip, hurt, profile, hour],
   );
-  const browserSkip = useMemo(() => [fromId, ...skip], [fromId, skip]);
+  const browserSkip = useMemo(() => [fromId, ...allSkip], [fromId, allSkip]);
   return (
     <div>
-      <InlineSwitch className="mb-3 rounded-xl bg-raised px-3 py-1.5 text-sm" label={t("wk.notHere")} on={avoid} onChange={setAvoid} />
+      <div className="mb-3 space-y-2">
+        <InlineSwitch
+          className="rounded-xl bg-raised px-3 py-1.5 text-sm"
+          label={t("wk.notHere")}
+          on={avoid}
+          onChange={(v) => {
+            setAvoid(v);
+            if (v) setExclude(false);
+          }}
+        />
+        <InlineSwitch
+          className="rounded-xl bg-raised px-3 py-1.5 text-sm"
+          label={t("wk.neverSuggest")}
+          on={exclude}
+          onChange={(v) => {
+            setExclude(v);
+            if (v) setAvoid(false);
+          }}
+        />
+      </div>
       <ul className="divide-y divide-line">
         {list.map((e) => (
           <li key={e.id}>
             <button
               type="button"
-              onClick={() => onPick(e.id, avoid)}
+              onClick={() => onPick(e.id, avoid, exclude)}
               className="press flex w-full items-center justify-between py-3 text-left"
             >
               <span>
@@ -1376,7 +1397,7 @@ function SwapList({
             gym={gymEquipment}
             skip={browserSkip}
             startGroup={exercise(fromId).cardio ? "cardio" : (exercise(fromId).primary[0] ?? null)}
-            onPick={(id) => onPick(id, avoid)}
+            onPick={(id) => onPick(id, avoid, exclude)}
             action={<Icon name="swap" size={16} />}
           />
         </div>
@@ -1398,7 +1419,7 @@ function SwapList({
   );
 }
 
-function NoteEditor({ initial, onSave }: { initial: string; onSave: (text: string) => void }) {
+export function NoteEditor({ initial, onSave }: { initial: string; onSave: (text: string) => void }) {
   const [text, setText] = useState(initial);
   return (
     <div className="border-t border-line pt-4">
@@ -1425,7 +1446,7 @@ function NoteEditor({ initial, onSave }: { initial: string; onSave: (text: strin
 const LOADS: LoadKind[] = ["barbell", "dumbbell", "machine", "kettlebell", "bodyweight"];
 
 /** "Add your own exercise", at the bottom of the swap sheet. */
-function CustomExercise({
+export function CustomExercise({
   muscle,
   onCreate,
 }: {

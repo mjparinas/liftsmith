@@ -1,9 +1,10 @@
 import { eventLog } from "./eventIndex";
+import { EXERCISE_BY_ID } from "./exercises";
 import type { PlanItem, SetTarget } from "./generator";
 import { t } from "./i18n";
 import { roundLoad, stepLoad } from "./loads";
 import { repRange, TIMED } from "./progression";
-import type { AppEvent, Exercise, Gym, Profile, SetEvent } from "./types";
+import type { AppEvent, Exercise, Gym, Muscle, Profile, SetEvent } from "./types";
 
 // Mid-workout set adjustment (docs/decisions/mid-workout-adjustment.md): later sets of the same
 // exercise — and the next exercise — adapt from how this session is going. Pure suggestion;
@@ -296,6 +297,53 @@ export function midAdjustNext(
   };
 }
 
+/** Whether two exercises share working muscles (one's main muscle is a main or helper muscle of the other). */
+export function sharesMuscle(a: Exercise, b: Exercise): boolean {
+  const aAll = new Set<Muscle>([...a.primary, ...a.secondary]);
+  return b.primary.some((m) => aAll.has(m)) || a.primary.some((m) => b.secondary.includes(m));
+}
+
+/**
+ * Picks which upcoming untouched exercise (if any) should be nudged after finishing `fromIndex`:
+ * - First prefers the earliest fresh exercise that shares a muscle with the finished lift (even past an unrelated
+ *   superset partner or leg lift in between).
+ * - When nothing left shares a muscle, an easy signal stays local (no cross-muscle bump), while a hard signal only
+ *   eases the next fresh lift when whole-session fatigue is indicated (a hard compound lift, or 2+ hard exercises in
+ *   this session).
+ */
+export function pickNextAdjustIndex(
+  items: readonly PlanItem[],
+  fromIndex: number,
+  signal: EffortBias,
+  fresh: (index: number) => boolean,
+  hardFinishedCount = 0,
+): number | null {
+  if (signal === 0) return null;
+  const fromItem = items[fromIndex];
+  const fromEx = fromItem ? EXERCISE_BY_ID.get(fromItem.exerciseId) : undefined;
+  if (!fromEx) return null;
+  // Look forward from the finished exercise first, then earlier fresh superset items if any.
+  const order = [
+    ...Array.from({ length: Math.max(0, items.length - fromIndex - 1) }, (_, k) => fromIndex + 1 + k),
+    ...Array.from({ length: Math.max(0, fromIndex) }, (_, k) => k),
+  ];
+  for (const i of order) {
+    const it = items[i]!;
+    if (it.part || it.midNudged || !fresh(i)) continue;
+    const ex = EXERCISE_BY_ID.get(it.exerciseId);
+    if (ex && !ex.cardio && sharesMuscle(fromEx, ex)) return i;
+  }
+  if (signal === 1) return null;
+  if (!fromEx.compound && hardFinishedCount < 2) return null;
+  for (const i of order) {
+    const it = items[i]!;
+    if (it.part || it.midNudged || !fresh(i)) continue;
+    const ex = EXERCISE_BY_ID.get(it.exerciseId);
+    if (ex && !ex.cardio) return i;
+  }
+  return null;
+}
+
 /** Remaining set targets after index `from` (the next set), with the mid-adjust weight and reps (AMRAP sets left alone). */
 export function applyMidTargets(setTargets: SetTarget[] | undefined, from: number, suggest: MidSuggest): SetTarget[] | undefined {
   if (!setTargets) return undefined;
@@ -310,5 +358,6 @@ export function patchItem(item: PlanItem, from: number, suggest: MidSuggest): Pl
     ...item,
     target: { ...item.target, weight: suggest.weight, reps: suggest.reps, note },
     ...(setTargets ? { setTargets } : {}),
+    ...(from === 0 && suggest.note ? { midNudged: true } : {}),
   };
 }

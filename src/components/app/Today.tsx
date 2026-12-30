@@ -72,6 +72,7 @@ import { CALL_STYLE, FEEL_HUE, HUE, muscleHue } from "./theme";
 import { ThirtyTodayCards } from "./ThirtyDay";
 import { FirstWorkoutCard, ProgramPicked, RestDayCard } from "./TodayDelight";
 import { TodayGame } from "./TodayGame";
+import { TodayItemSheet } from "./TodayItemSheet";
 import { CoachNoteToday } from "./Trainer";
 import { Button, Chip, CountDot, LinkToggle, ProBadge, ProTag, Ring, Section } from "./ui";
 import { useUnlocked } from "./useUnlocked";
@@ -218,6 +219,7 @@ export function Today() {
     split,
   } = useApp();
   const [lenKey, setLenKey] = useState(0);
+  const [itemIndex, setItemIndex] = useState<number | null>(null);
   const desktop = useDesktop();
   // Once today's workout is done, Today says so instead of offering the same plan again (polish pass, 2026-11-12).
   // "Train again", or picking a plan (a routine, "Same as last time", a past workout), brings the plan back.
@@ -793,49 +795,69 @@ export function Today() {
                               </button>
                             )}
                             {/* A long muscle name (Portuguese, German) moves under the exercise rather than squeezing it. */}
-                            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-2">
-                              <div className={`min-w-0 flex-[1_1_9rem] ${items.length > 1 && !live ? "max-[389px]:pr-9" : ""}`}>
-                                {ss && (
-                                  <div className="flex items-center gap-1 truncate text-xs font-semibold uppercase tracking-[0.08em] text-accent">
-                                    <Icon name="link" size={12} />
-                                    {ss}
-                                  </div>
-                                )}
-                                <div className="font-semibold break-words" data-testid="plan-exercise-name">
-                                  {ex.name}
-                                </div>
-                                <div className="text-sm text-muted num">
-                                  {it.label ? `${it.label} · ` : ""}
-                                  {it.scheme ?? `${it.sets} × ${repsText(ex, it.target.reps)}`} ·{" "}
-                                  {(it.setTargets ?? []).some((st) => st.weight > it.target.weight) ? t("td.upTo") : ""}
-                                  {loadText(ex, Math.max(it.target.weight, ...(it.setTargets ?? []).map((st) => st.weight)), profile.unit)}
-                                  {" · "}
-                                  {it.warmup ? t("td.warmups", { count: it.warmup.length }) : ""}
-                                  {t("td.mins", { n: Math.max(1, Math.round(itemSeconds(it) / 60)) })}
-                                </div>
-                                {(() => {
-                                  const w = whys?.[i];
-                                  const line = w ? (shared ? itemWhyWithoutLoad(w) : w.short) : "";
-                                  return line ? (
-                                    <p className="mt-0.5 text-xs leading-snug text-faint" data-testid="item-why">
-                                      {line}
-                                    </p>
-                                  ) : null;
-                                })()}
-                              </div>
-                              {it.injuryPct ? (
-                                <span className="shrink-0 rounded-full bg-warn/15 px-2.5 py-0.5 text-xs font-medium text-warn">
-                                  {t(it.mode ? `preg.td.${it.mode}` : "td.injury", { n: it.injuryPct })}
-                                </span>
+                            {(() => {
+                              const w = whys?.[i];
+                              const line = w ? (shared ? itemWhyWithoutLoad(w) : w.short) : "";
+                              const body = (
+                                <>
+                                  <span className={`block min-w-0 flex-[1_1_9rem] ${items.length > 1 && !live ? "max-[389px]:pr-9" : ""}`}>
+                                    {ss && (
+                                      <span className="flex items-center gap-1 truncate text-xs font-semibold uppercase tracking-[0.08em] text-accent">
+                                        <Icon name="link" size={12} />
+                                        {ss}
+                                      </span>
+                                    )}
+                                    <span className="block font-semibold break-words" data-testid="plan-exercise-name">
+                                      {ex.name}
+                                    </span>
+                                    <span className="block text-sm text-muted num">
+                                      {it.label ? `${it.label} · ` : ""}
+                                      {it.scheme ?? `${it.sets} × ${repsText(ex, it.target.reps)}`} ·{" "}
+                                      {(it.setTargets ?? []).some((st) => st.weight > it.target.weight) ? t("td.upTo") : ""}
+                                      {loadText(
+                                        ex,
+                                        Math.max(it.target.weight, ...(it.setTargets ?? []).map((st) => st.weight)),
+                                        profile.unit,
+                                      )}
+                                      {" · "}
+                                      {it.warmup ? t("td.warmups", { count: it.warmup.length }) : ""}
+                                      {t("td.mins", { n: Math.max(1, Math.round(itemSeconds(it) / 60)) })}
+                                    </span>
+                                    {line ? (
+                                      <span className="mt-0.5 block text-xs leading-snug text-faint" data-testid="item-why">
+                                        {line}
+                                      </span>
+                                    ) : null}
+                                  </span>
+                                  {it.injuryPct ? (
+                                    <span className="shrink-0 rounded-full bg-warn/15 px-2.5 py-0.5 text-xs font-medium text-warn">
+                                      {t(it.mode ? `preg.td.${it.mode}` : "td.injury", { n: it.injuryPct })}
+                                    </span>
+                                  ) : (
+                                    <span
+                                      className={`shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-medium ${items.length > 1 && !live ? "hidden min-[390px]:inline" : ""}`}
+                                      style={{ borderColor: `color-mix(in srgb, ${hue} 35%, transparent)`, color: hue }}
+                                    >
+                                      {MUSCLE_LABEL[it.focus]}
+                                    </span>
+                                  )}
+                                </>
+                              );
+                              return live ? (
+                                <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-2">{body}</div>
                               ) : (
-                                <span
-                                  className={`shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-medium ${items.length > 1 && !live ? "hidden min-[390px]:inline" : ""}`}
-                                  style={{ borderColor: `color-mix(in srgb, ${hue} 35%, transparent)`, color: hue }}
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    haptic("tick");
+                                    setItemIndex(i);
+                                  }}
+                                  className="press flex min-h-11 min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-2 rounded-xl text-left"
                                 >
-                                  {MUSCLE_LABEL[it.focus]}
-                                </span>
-                              )}
-                            </div>
+                                  {body}
+                                </button>
+                              );
+                            })()}
                             {picked && (
                               <MoveButtons
                                 name={ex.name}
@@ -952,6 +974,7 @@ export function Today() {
           </div>
         </div>
       )}
+      <TodayItemSheet index={live ? null : itemIndex} items={items} gym={gym} hurt={hurt} onClose={() => setItemIndex(null)} />
     </div>
   );
 }

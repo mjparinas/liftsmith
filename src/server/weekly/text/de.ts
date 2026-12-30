@@ -1448,4 +1448,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Apple und Google entscheiden, ob die Abfrage erscheint; Liftsmith bewerten öffnet immer den Eintrag.",
   },
+  "today-swap-exclude": {
+    title: "Übungen vor dem Start tauschen oder ausschließen",
+    intro: "Du musst das Training nicht erst starten, um eine Übung im heutigen Plan anzusehen oder zu ändern.",
+    points: [
+      "Tippe unter Heute auf eine geplante Übung, um vor dem Start ihre 3D-Anleitung, Technikhinweise, Notizen und Einstellungen zu öffnen.",
+      "Tausche sie direkt für heute aus — deine Wahl bleibt erhalten, auch wenn du den Regler für die Trainingsdauer bewegst.",
+      "Schalte Diese Übung nicht mehr vorschlagen ein, um sie dauerhaft aus adaptiven Plänen und Tauschlisten herauszuhalten.",
+      "Push-Tage erhöhen deine erste Hauptübung jetzt um eine Wiederholung oder Gewichtsstufe, und neue Varianten schätzen ihr Startgewicht aus verwandten Übungen.",
+    ],
+    dyk: "Unter Einstellungen › Workout › Plandetails › Ausgeschlossene Übungen kannst du eine Übung jederzeit zurückholen.",
+  },
 };

@@ -295,8 +295,19 @@ export function SimTodayScreen({ s, activeTarget, update }: ScreenProps) {
                       {starred ? "★" : "☆"}
                     </button>
                   </div>
-                  <p className="truncate text-sm font-bold text-ink">{ex.name}</p>
-                  <p className="mt-1 text-xs leading-snug text-muted">{ex.why}</p>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      update((d) => {
+                        d.exIndex = idx;
+                        d.sheet = "swap";
+                      })
+                    }
+                    className="w-full text-left"
+                  >
+                    <p className="truncate text-sm font-bold text-ink">{ex.name}</p>
+                    <p className="mt-1 text-xs leading-snug text-muted">{ex.why}</p>
+                  </button>
                 </div>
               </div>
             </div>
@@ -979,6 +990,11 @@ export function SimModalSheet({ s, activeTarget, update }: ScreenProps) {
 
         {s.sheet === "swap" && (
           <div className="space-y-2">
+            <SimSwitch
+              label="Don't suggest this exercise again"
+              checked={s.excludeOnSwap}
+              onToggle={() => update((d) => (d.excludeOnSwap = !d.excludeOnSwap))}
+            />
             {["db-bench-press", "incline-db-press", "landmine-press"].map((altId) => {
               const alt = SIM_EXERCISES[altId]!;
               return (
@@ -989,7 +1005,10 @@ export function SimModalSheet({ s, activeTarget, update }: ScreenProps) {
                     update((d) => {
                       d.planIds[d.exIndex] = altId;
                       d.sheet = null;
-                      d.toast = `Swapped to ${alt.name} (${fmtWeight(alt, d.unit)})`;
+                      d.toast = d.excludeOnSwap
+                        ? `Swapped to ${alt.name} · ${ex.name} excluded`
+                        : `Swapped to ${alt.name} (${fmtWeight(alt, d.unit)})`;
+                      d.excludeOnSwap = false;
                     })
                   }
                   className="flex w-full items-center justify-between rounded-xl bg-raised p-2.5 text-left hover:bg-raised/80"

@@ -241,9 +241,10 @@ export function startFix(
   now: number,
   hurt: readonly Injury[] = [],
   mode: BodyMode | null = null,
+  excluded: readonly string[] = [],
 ): PlateauFix {
   const swapTo =
-    kind === "variation" ? alternatives(p.exerciseId, gym, [], hurt, mode).find((e) => e.load !== "bodyweight")?.id : undefined;
+    kind === "variation" ? alternatives(p.exerciseId, gym, excluded, hurt, mode).find((e) => e.load !== "bodyweight")?.id : undefined;
   return { exerciseId: p.exerciseId, kind, startedAt: now, until: now + FIX_MS, from: p.best, swapTo };
 }
 
@@ -334,11 +335,16 @@ export function applyFixes(
       }
       case "variation": {
         if (injured) return item;
-        const taken = plan.items.map((i) => i.exerciseId);
+        const excluded = profile.training?.excluded ?? [];
+        const taken = [...plan.items.map((i) => i.exerciseId), ...excluded];
         const picked = f.swapTo ? EXERCISE_BY_ID.get(f.swapTo) : undefined;
-        // The swap picked when the fix started may be one an injury or the mode now skips: pick again around them.
+        // The swap picked when the fix started may be one an injury, pregnancy mode or exclusions now skip: pick again around them.
         const ok = (e: typeof picked) =>
-          !!e && e.needs.every((n) => gym.equipment.includes(n)) && effectFor(e, hurt)?.action !== "skip" && !modeAvoids(e, mode);
+          !!e &&
+          !excluded.includes(e.id) &&
+          e.needs.every((n) => gym.equipment.includes(n)) &&
+          effectFor(e, hurt)?.action !== "skip" &&
+          !modeAvoids(e, mode);
         const alt = ok(picked)
           ? picked
           : alternatives(ex.id, gym, taken, hurt, mode).find((e) => e.load !== "bodyweight" && e.id !== f.swapTo);
