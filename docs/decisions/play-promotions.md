@@ -6,7 +6,7 @@ Traffic idea 6 of 6 from "Find new ways to grow traffic" (Melvin, 2026-11-27: "d
 
 ## The listing in Portuguese, Korean, Polish and Turkish
 
-Already written on 2026-11-15 with the languages themselves (PR #538): name, short and full description and eight phone screenshots each, in `docs/PLAY_LISTING_TRANSLATIONS.md` (pt-BR text also used for pt-PT), checked by `playListing.test.ts`. **In Play Console (2026-12-30, Melvin asked for all nine languages):** the text and phone screenshots for every language but English (13 Play languages) are saved as a draft of the default store listing. **Held:** 0.85.0 and the English images are in review (submission 16), and sending anything else would restart that review, so the draft is sent only once it's approved and Melvin says go. Saving a draft doesn't touch a review in progress.
+Already written on 2026-11-15 with the languages themselves (PR #538): name, short and full description and eight phone screenshots each, in `docs/PLAY_LISTING_TRANSLATIONS.md` (pt-BR text also used for pt-PT), checked by `playListing.test.ts`. **In Play Console (2026-12-30, Melvin asked for all nine languages):** the text and phone screenshots for every language but English (13 Play languages) were sent for review as submission 17, with 0.85.0 and the current English description and phone screenshots, assets not labelled as AI (Melvin: "just send it", "Dont label it"). Sending restarts a review in progress; saving a draft doesn't touch it.
 
 ## Events
 

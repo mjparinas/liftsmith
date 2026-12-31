@@ -2,9 +2,9 @@
 
 The [English listing](PLAY_LISTING.md) in the app's other nine languages, for Play Console › Grow users › Store presence › Store listings › Default store listing › the language button › **Manage languages**. Paste each language's name, short description and full description, and upload its phone screenshots. Tablet and Chromebook screenshots, the feature graphic and the video stay the English ones, which Play shows for any language that has none of its own.
 
-**In Play Console (2026-12-30):** all 13 Play languages below, with this text and their phone screenshots, are saved as a draft of the default store listing. They are not sent for review: sending anything while submission 16 (0.85.0 and the English images) is in review would restart it. Once it's approved and Melvin says go, open the default store listing, press Next, answer the AI asset question as Melvin decides, save, and send the changes from Publishing overview. The images are in the asset library as `<lang>-01-today.jpg` and so on.
+**In Play Console (2026-12-30):** all 13 Play languages below, with this text and their phone screenshots, were sent for review with 0.85.0 as submission 17 (Melvin: "just send it"), which restarted the review already running. The AI asset question was answered "Don't label assets" (Melvin, 2026-12-30). The images are in the asset library as `<lang>-01-today.jpg` and so on. To change a language later, edit it in the default store listing, press Next, answer the AI asset question, save, and send the changes from Publishing overview; sending while a review is running restarts it.
 
-The English listing in Play Console still differs from [PLAY_LISTING.md](PLAY_LISTING.md) and is not in that draft: the description says "In English, Spanish, French, German, Italian and Japanese." instead of "In ten languages, from English and Spanish to Japanese and Korean." and "quick settings tile" instead of "phone Quick Settings tile", and the eight phone screenshots sent on 2026-12-30 are the 2026-12-26 set, in the older order (the planned exercises before the workout screen).
+The English description and phone screenshots went in the same submission, so the English listing matches [PLAY_LISTING.md](PLAY_LISTING.md) and `store/play/phone/` once it's approved.
 
 Which Play languages get which text:
 
