@@ -115,6 +115,13 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         added: "2026-11-13",
       },
       {
+        id: "today-swap-exclude",
+        name: "Pre-workout swaps and excluded exercises",
+        body: "Tap any planned exercise on Today before starting to check its 3D how-to, swap it on the spot, or exclude an exercise so the adaptive plan and swap suggestions never offer it again. New variations also estimate their starting weight from related lifts you have already logged.",
+        tier: "free",
+        added: "2026-12-30",
+      },
+      {
         id: "mid-workout-adjust",
         name: "Sets that adapt mid-workout",
         body: "Later sets of the same exercise — and the next lift — adjust from how this session is going: a step lighter after a hard miss or tough effort rating, a rep or weight up when you had plenty left, always with a short why under the target. No extra tap during a set.",

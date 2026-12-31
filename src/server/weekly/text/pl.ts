@@ -1440,4 +1440,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Apple i Google decydują, czy monit się pojawi; Oceń Liftsmith zawsze otwiera stronę.",
   },
+  "today-swap-exclude": {
+    title: "Zamień lub wyklucz ćwiczenie przed startem",
+    intro: "Nie musisz rozpoczynać treningu, żeby sprawdzić albo zmienić ćwiczenie w planie na Dziś.",
+    points: [
+      "Dotknij dowolnego zaplanowanego ćwiczenia na ekranie Dziś, aby przed startem otworzyć instrukcję 3D, wskazówki techniczne, notatki i ustawienia.",
+      "Zamień je od ręki na dziś — plan zachowa Twój wybór nawet po przesunięciu suwaka czasu treningu.",
+      "Włącz Nie proponuj więcej tego ćwiczenia, aby wykluczyć je z przyszłych planów adaptacyjnych i list zamiany.",
+      "Mocniejsze dni dodają teraz powtórzenie lub stopień ciężaru w pierwszym dużym ćwiczeniu, a nowe wariacje szacują ciężar startowy z podobnych zapisanych ćwiczeń.",
+    ],
+    dyk: "W Ustawienia › Trening › Szczegóły planu › Wykluczone ćwiczenia możesz w każdej chwili przywrócić wykluczone ćwiczenie.",
+  },
 };

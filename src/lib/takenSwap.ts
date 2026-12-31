@@ -38,7 +38,7 @@ export function takenSwaps(
   if (!busy.length) return [];
   const free = { ...gym, equipment: gym.equipment.filter((e) => !busy.includes(e)) };
   const list = alternatives(exerciseId, free, skip, hurt, mode)
-    .filter((e) => !LADDER_ONLY.has(e.id) && !e.needs.some((n) => busy.includes(n)))
+    .filter((e) => !LADDER_ONLY.has(e.id) && !e.needs.some((n) => busy.includes(n)) && weights.weight(e.id) > 0)
     .map((e) => e.id);
   const short = list.slice(0, TAKEN_SHORTLIST);
   const best = short.reduce<string | undefined>((b, id) => (b === undefined || weights.weight(id) > weights.weight(b) ? id : b), undefined);

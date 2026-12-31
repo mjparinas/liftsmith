@@ -1458,4 +1458,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Apple and Google decide whether the in-app prompt appears; Rate Liftsmith always opens the listing.",
   },
+  "today-swap-exclude": {
+    title: "Swap or exclude an exercise before you start",
+    intro: "You don't have to start the workout to check or change an exercise on Today's plan.",
+    points: [
+      "Tap any planned exercise on Today to open its 3D how-to, form cues, notes and settings before you tap Start.",
+      "Swap it on the spot for today, and the plan keeps your choice even if you move the workout length slider.",
+      "Switch on Don't suggest this exercise again to keep it out of future adaptive plans and swap lists.",
+      "Push days now step your lead lift up a rep or load notch, and brand-new variations estimate their starting weight from related lifts you have already logged.",
+    ],
+    dyk: "Settings › Workout › Plan details › Excluded exercises lets you bring an excluded exercise back any time.",
+  },
 };

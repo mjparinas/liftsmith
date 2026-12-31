@@ -121,6 +121,10 @@ export const pl: FeaturesText = {
     },
   },
   features: {
+    "today-swap-exclude": {
+      name: "Zamiana przed treningiem i wykluczone ćwiczenia",
+      body: "Dotknij dowolnego zaplanowanego ćwiczenia na ekranie Dziś przed startem, aby sprawdzić instrukcję 3D, od razu je zamienić albo wykluczyć ćwiczenie tak, by plan adaptacyjny i podpowiedzi zamiany nigdy więcej go nie proponowały. Nowe wariacje szacują też ciężar startowy na podstawie podobnych ćwiczeń, które masz już zapisane.",
+    },
     "gym-widgets": {
       name: "Widżety na stronę Twojej siłowni",
       body: "Oficjalne siłownie pokazują grafik zajęć, sprzęt albo odznakę „Znajdź nas w Liftsmith” na własnej stronie jedną linijką kodu. Aktualizują się same, w wybranym języku i wyglądzie, i prowadzą do strony siłowni.",

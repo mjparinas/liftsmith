@@ -1444,4 +1444,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Apple e Google decidono se compare la richiesta; Valuta Liftsmith apre sempre la scheda.",
   },
+  "today-swap-exclude": {
+    title: "Sostituisci o escludi un esercizio prima di iniziare",
+    intro: "Non serve avviare l’allenamento per controllare o cambiare un esercizio nel piano di Oggi.",
+    points: [
+      "Tocca qualsiasi esercizio pianificato in Oggi per aprire la guida 3D, i consigli tecnici, le note e le preferenze prima di toccare Inizia.",
+      "Sostituiscilo subito per oggi: il piano mantiene la tua scelta anche se sposti il cursore della durata.",
+      "Attiva Non suggerire più questo esercizio per tenerlo fuori dai futuri piani adattivi e dalle proposte di sostituzione.",
+      "I giorni da spingere aggiungono ora una ripetizione o un passo di carico al primo esercizio fondamentale, e le nuove varianti stimano il carico iniziale dagli esercizi simili registrati.",
+    ],
+    dyk: "In Impostazioni › Allenamento › Dettagli del piano › Esercizi esclusi puoi riattivare un esercizio escluso in qualsiasi momento.",
+  },
 };

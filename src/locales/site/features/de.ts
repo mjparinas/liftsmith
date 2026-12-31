@@ -79,6 +79,10 @@ export const de: FeaturesText = {
     },
   },
   features: {
+    "today-swap-exclude": {
+      name: "Übungen vor dem Start tauschen und ausschließen",
+      body: "Tippe vor dem Start auf eine geplante Übung unter Heute, um die 3D-Anleitung zu prüfen, sie direkt zu tauschen oder eine Übung auszuschließen, damit der adaptive Plan und Tauschvorschläge sie nie wieder anbieten. Neue Varianten schätzen ihr Startgewicht außerdem aus verwandten Übungen, die du bereits eingetragen hast.",
+    },
     "gym-widgets": {
       name: "Widgets für die Website deines Studios",
       body: "Offizielle Studios zeigen ihren Kursplan, ihre Geräte oder ein „Finde uns auf Liftsmith“-Abzeichen mit einer Zeile Code auf ihrer eigenen Website. Sie bleiben von selbst aktuell, in der gewählten Sprache und Optik, und verlinken auf die Seite des Studios.",

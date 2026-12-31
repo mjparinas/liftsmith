@@ -265,6 +265,9 @@ export const WEEKLY: WeeklyEmail[] = [
   L("liftsmith-coach", "both", "today", { fresh: "2026-12-08", shot: false }),
   // New, 2026-12-08: Rate Liftsmith in Help and happier store-rating moments (docs/decisions/growth.md).
   L("dyk-rate", "free", "settings", { roundup: true, fresh: "2026-12-08", shot: false }),
+  // New, 2026-12-30: swap or exclude exercises from Today before starting, plus smarter Push days, block starts and
+  // cousin-lift starting weights (docs/decisions/today-screen.md, pick-weights.md, training-engine.md).
+  L("today-swap-exclude", "free", "today", { fresh: "2026-12-30", shot: false }),
 ];
 
 /** Pro's prices, as the emails say them (docs/decisions/money.md). */

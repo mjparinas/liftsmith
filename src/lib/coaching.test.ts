@@ -6,7 +6,7 @@ import { equipmentTips, loadableTotals, plateTips } from "./buying";
 import { defaultProfile, makeGym } from "./defaults";
 import { exercise } from "./exercises";
 import { explain } from "./explain";
-import { generate, type PlanItem } from "./generator";
+import { generate, planSeconds, type PlanItem } from "./generator";
 import { forecast, observedRate, project, testDay, TYPICAL_MONTHLY } from "./goals";
 import { setLanguage } from "./i18n";
 import { presetLabels, settingsLine, withSettings } from "./machineSettings";
@@ -102,12 +102,23 @@ describe("re-plan mid-workout", () => {
     expect(fit.items).toEqual(plan.items);
     expect(fit.changes).toEqual(["Everything still fits."]);
   });
-  it("moves a busy exercise after the next one", () => {
+  it("moves a busy exercise after the next one, and matches planSeconds with warm-ups and supersets", () => {
     const items = plan.items;
     const later = doLater(items, 0);
     expect(later[1].exerciseId).toBe(items[0].exerciseId);
     expect(later[0].exerciseId).toBe(items[1].exerciseId);
     expect(doLater(items, items.length - 1)).toEqual(items);
+
+    const pairedPlan = generate({
+      gym,
+      profile: { ...profile(), training: { supersets: true } },
+      events: [],
+      minutes: 60,
+      now: NOW,
+    });
+    expect(pairedPlan.items.some((i) => i.group)).toBe(true);
+    expect(remainingSeconds(pairedPlan.items, 0, 0)).toBe(planSeconds(pairedPlan.items));
+    expect(remainingSeconds(plan.items, 0, 0)).toBe(planSeconds(plan.items));
   });
 });
 

@@ -91,6 +91,7 @@ export interface SimState {
   split: "adaptive" | "ppl" | "upperLower" | "fullBody";
   planIds: string[];
   starredIds: string[];
+  excludeOnSwap: boolean;
   weekDays: string[];
   freshStartBanner: boolean;
   coachAssignedBanner: boolean;
@@ -208,6 +209,7 @@ export function freshSimState(device: SimDevice = "phone"): SimState {
     split: "adaptive",
     planIds: [...DEFAULT_PLAN_IDS],
     starredIds: ["bench-press", "overhead-press"],
+    excludeOnSwap: false,
     weekDays: ["Mon 17:30", "Tue 17:30", "Thu 17:30", "Sat 10:00"],
     freshStartBanner: false,
     coachAssignedBanner: false,
