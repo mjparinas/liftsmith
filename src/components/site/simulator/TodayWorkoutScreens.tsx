@@ -295,19 +295,8 @@ export function SimTodayScreen({ s, activeTarget, update }: ScreenProps) {
                       {starred ? "★" : "☆"}
                     </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      update((d) => {
-                        d.exIndex = idx;
-                        d.sheet = "swap";
-                      })
-                    }
-                    className="w-full text-left"
-                  >
-                    <p className="truncate text-sm font-bold text-ink">{ex.name}</p>
-                    <p className="mt-1 text-xs leading-snug text-muted">{ex.why}</p>
-                  </button>
+                  <p className="truncate text-sm font-bold text-ink">{ex.name}</p>
+                  <p className="mt-1 text-xs leading-snug text-muted">{ex.why}</p>
                 </div>
               </div>
             </div>
