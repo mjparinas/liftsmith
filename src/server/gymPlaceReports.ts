@@ -12,7 +12,7 @@ import { batch, query, rateLimit, run, type Row } from "./db";
 import { dropPictures, pictureUrls } from "./gymBlob";
 import { refreshChainsQuietly } from "./gymChains";
 import { classEnds } from "./gymClasses";
-import { isPlaceId, type PlaceKind } from "./gymPlaces";
+import { isPlaceId, staffFields, type PlaceKind } from "./gymPlaces";
 import { staffEnds } from "./gymStaff";
 
 const s = (x: unknown) => (typeof x === "string" ? x : "");
@@ -162,7 +162,7 @@ export async function decidePlace(
   now = Date.now(),
 ): Promise<DecideResult> {
   if (!isPlaceId(id)) return { ok: false, error: "Which gym?" };
-  const [p] = await query("SELECT id, claimed_by FROM gym_places WHERE id = ?", [id]);
+  const [p] = await query("SELECT id, claimed_by, staff_fields FROM gym_places WHERE id = ?", [id]);
   if (!p) return { ok: false, error: "That gym is gone." };
   const close = (status: "done" | "dismissed") => ({
     sql: "UPDATE gym_place_reports SET status = ?, decided_at = ?, decided_by = ? WHERE place_id = ? AND status = 'open'",
@@ -214,6 +214,11 @@ export async function decidePlace(
         args.push(body.kind);
       }
       if (!sets.length) return { ok: false, error: "Nothing to change." };
+      // Remember which details staff set, so a later map import keeps them (savePlaces in gymPlaces.ts).
+      const kept = new Set(staffFields(p.staff_fields));
+      for (const field of Object.keys(EDIT_FIELDS)) if (typeof body[field] === "string") kept.add(field);
+      sets.push("staff_fields = ?");
+      args.push([...kept].sort().join(","));
       await batch([
         { sql: `UPDATE gym_places SET ${sets.join(", ")}, updated_at = ? WHERE id = ?`, args: [...args, now, id] },
         close("done"),

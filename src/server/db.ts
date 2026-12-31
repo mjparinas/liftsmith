@@ -1911,6 +1911,9 @@ const COLUMNS: [table: string, column: string, def: string][] = [
   ["gym_places", "ai_fix_at", "INTEGER NOT NULL DEFAULT 0"],
   // The chain a gym belongs to (gymChains.ts, 2026-11-19): a gym_chains slug, '' for none.
   ["gym_places", "chain", "TEXT NOT NULL DEFAULT ''"],
+  // Details staff fixed by hand (Admin › Reports › Edit, 2026-12-30): a comma list of gym_places columns that a map
+  // import keeps as staff wrote them, so a wrong phone or street the map still has never comes back (gymPlaces.ts).
+  ["gym_places", "staff_fields", "TEXT NOT NULL DEFAULT ''"],
   // The fix-up's strict rules (2026-11-19, second version): the rules a job ran under (1 = the first run, whose
   // corrections are undone), whether that's done, how many suggestions it left, and each change's state (applied,
   // suggested for staff to Apply, dismissed).

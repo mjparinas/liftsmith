@@ -8,7 +8,7 @@
 // Claimed gyms are left as their owner set them.
 import { query, run } from "./db";
 import { badCity, cityName, tidyAddress } from "./gymAddress";
-import { citySlugOf, moveToCity, UA } from "./gymPlaces";
+import { citySlugOf, moveToCity, staffFields, UA } from "./gymPlaces";
 
 export const REPAIR_LIMITS = {
   /** Gyms looked at in one step. */
@@ -98,7 +98,7 @@ export async function repairStep(
   sleep: (ms: number) => Promise<void> = (ms) => new Promise((ok) => setTimeout(ok, ms)),
 ): Promise<RepairStep> {
   const rows = await query(
-    `SELECT id, name, address, city, region, country, postcode, lat, lon, city_slug FROM gym_places
+    `SELECT id, name, address, city, region, country, postcode, lat, lon, city_slug, staff_fields FROM gym_places
      WHERE id > ? AND pending = 0 AND claimed_by = '' ORDER BY id LIMIT ?`,
     [after, REPAIR_LIMITS.batch],
   );
@@ -128,7 +128,10 @@ export async function repairStep(
       } else out.unsure++;
     }
     const address = str(r.address);
-    const tidy = tidyAddress(address, { city, region, postcode: str(r.postcode) });
+    // A street staff fixed by hand is left as they wrote it.
+    const tidy = staffFields(r.staff_fields).includes("address")
+      ? address
+      : tidyAddress(address, { city, region, postcode: str(r.postcode) });
     if (tidy !== address) {
       await run("UPDATE gym_places SET address = ?, updated_at = ? WHERE id = ? AND claimed_by = ''", [tidy, now, id]);
       out.addresses++;

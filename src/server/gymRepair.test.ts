@@ -65,6 +65,16 @@ describe("fixing city names", () => {
     expect(await repairCount()).toBe(0);
   });
 
+  it("leaves a street staff fixed by hand as they wrote it", async () => {
+    await gym({ name: "North Gym", city: "Toronto" });
+    const fixed = await gym({ name: "Iron Den", city: "Toronto", address: "Unit B, 55 King St W,, Toronto," });
+    await run("UPDATE gym_places SET staff_fields = 'address,phone' WHERE id = ?", [fixed]);
+    const r = await repairStep("", never, NOW + 1);
+    expect(r.addresses).toBe(0);
+    const [p] = await query("SELECT address FROM gym_places WHERE id = ?", [fixed]);
+    expect(p!.address).toBe("Unit B, 55 King St W,, Toronto,");
+  });
+
   it("asks the map for a gym with no neighbours, and fixes pages filed under /gyms/gyms/", async () => {
     const lonely = await gym({ name: "DIY Gym24", city: "", region: "", lat: 60, lon: -100 });
     const asked: string[] = [];
