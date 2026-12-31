@@ -1,7 +1,8 @@
 import { blockWeek, inDeload } from "./block";
+import { estimate } from "./e1rm";
 import { eventLog, feedbackFor, setsOfExercise } from "./eventIndex";
 import { EXERCISE_BY_ID, EXERCISES } from "./exercises";
-import { t } from "./i18n";
+import { inSentence, t } from "./i18n";
 import { layoff } from "./layoff";
 import { roundLoad, stepLoad } from "./loads";
 import type { AppEvent, Exercise, Goal, Gym, Profile, SetEvent, TrainingPrefs } from "./types";
@@ -298,6 +299,10 @@ export const FIRST_RIR = 2;
 export const KNOWN_LIFTS = { squat: "back-squat", hpush: "bench-press", hinge: "deadlift", vpush: "overhead-press" } as const;
 
 const UPPER = new Set(["chest", "frontDelts", "sideDelts", "rearDelts", "biceps", "triceps", "forearms", "lats", "upperBack", "traps"]);
+const COUSIN_WINDOW_MS = 180 * 86400_000;
+const COUSIN_MAX_RTF = 20;
+/** Margin when transferring an estimated 1RM from a logged cousin lift to a brand-new variation. */
+export const COUSIN_TRANSFER = 0.88;
 
 /** Strength relative to the table, by sex: unknown sits between the two. */
 export function sexFactor(ex: Exercise, sex: Profile["sex"]): number {
@@ -318,8 +323,73 @@ export function ageFactor(birthYear: number | undefined, now: number): number {
   return 0.65;
 }
 
+/**
+ * Estimates a brand-new lift's 1RM from the closest recently logged cousin lift (same movement pattern and shared
+ * primary muscle for compounds, or same primary muscle for isolations), scaled by their relative `start` ratios.
+ */
+export function cousinStart(
+  ex: Exercise,
+  events: readonly AppEvent[],
+  now: number,
+  ignoreSessionId?: string,
+): { e1rm: number; from: Exercise } | null {
+  if (!events.length || ex.cardio || ex.load === "bodyweight" || TIMED.has(ex.id) || ex.start <= 0) return null;
+  const log = eventLog(events);
+  let best: { e1rm: number; from: Exercise; score: number } | null = null;
+  for (const [id, sets] of log.byExercise) {
+    if (id === ex.id) continue;
+    const c = EXERCISE_BY_ID.get(id);
+    if (!c || c.cardio || c.load === "bodyweight" || TIMED.has(c.id) || c.start <= 0) continue;
+    const matches = ex.compound
+      ? c.compound && c.pattern === ex.pattern && c.primary.some((m) => ex.primary.includes(m))
+      : !c.compound && c.primary[0] !== undefined && c.primary[0] === ex.primary[0];
+    if (!matches) continue;
+    const bySession = new Map<string, number>();
+    for (const s of sets) {
+      if (s.sessionId === ignoreSessionId || s.at > now || now - s.at > COUSIN_WINDOW_MS) continue;
+      if (s.injuryPct || s.partId === "rehab" || s.weight <= 0 || s.reps < 1) continue;
+      const rated = log.effortRir.get(s.id);
+      const rir =
+        rated !== undefined
+          ? Math.max(0, Math.min(4, rated))
+          : s.amrap || s.challenge || (s.targetReps > 0 && s.reps < s.targetReps)
+            ? 0
+            : Math.max(0, Math.min(4, s.rir - Math.max(0, s.reps - s.targetReps)));
+      const rtf = s.reps + rir;
+      if (rtf > COUSIN_MAX_RTF) continue;
+      const est = estimate(s.weight, rtf);
+      if (est > (bySession.get(s.sessionId) ?? 0)) bySession.set(s.sessionId, est);
+    }
+    if (!bySession.size) continue;
+    const top = [...bySession.values()].sort((a, b) => b - a).slice(0, 3);
+    const mean = top.reduce((a, b) => a + b, 0) / top.length;
+    const shared = c.primary.filter((m) => ex.primary.includes(m)).length;
+    const score = (c.load === ex.load ? 4 : 0) + shared * 3 + Math.min(3, bySession.size);
+    const scaled = mean * (ex.start / c.start) * COUSIN_TRANSFER;
+    if (!best || score > best.score || (score === best.score && scaled > best.e1rm)) {
+      best = { e1rm: scaled, from: c, score };
+    }
+  }
+  return best ? { e1rm: best.e1rm, from: best.from } : null;
+}
+
+/** Whether a new build block stepped RIR back up by 2+ from the last build session (after a peak week + deload). */
+export function isNewBlockEase(
+  wk: { deload: boolean; rir: number },
+  past: readonly (readonly SetEvent[])[],
+  bigMiss: boolean,
+  fb: number,
+): boolean {
+  const lastSet = past[0]?.[0];
+  return !wk.deload && past.length >= 2 && !bigMiss && fb <= 0 && !!lastSet && wk.rir - lastSet.rir >= 2;
+}
+
 /** Estimated one-rep max (kg, per hand for dumbbells) for a lift the lifter has never logged. */
-export function startE1rm(ex: Exercise, profile: Profile, now: number): number {
+export function startE1rm(ex: Exercise, profile: Profile, now: number, events: readonly AppEvent[] = []): number {
+  const direct = profile.knownMaxes?.[ex.id];
+  if (direct && direct > 0) return direct;
+  const cousin = cousinStart(ex, events, now);
+  if (cousin) return cousin.e1rm;
   const ref = KNOWN_LIFTS[ex.pattern as keyof typeof KNOWN_LIFTS];
   const known = ref ? profile.knownMaxes?.[ref] : undefined;
   if (known && known > 0) {
@@ -396,23 +466,34 @@ function baseTarget(ex: Exercise, events: readonly AppEvent[], profile: Profile,
     const best = Math.max(...last.map((s) => s.reps));
     const hit = last.every((s) => s.reps >= s.targetReps);
     const fb = lastFeedback(events, ex.id, last[0]!.sessionId) || effortSignal(events, last);
+    if (wk.deload) return { weight: 0, reps: lo, rir, note: noteFor(ex, "note.deloadEasy") };
+    if (isNewBlockEase(wk, past, false, fb) && last[0]!.targetReps > lo) {
+      const eased = Math.max(lo, last[0]!.targetReps - 2);
+      return {
+        weight: 0,
+        reps: eased,
+        rir,
+        note: TIMED.has(ex.id) ? t("note.timedNewBlock") : t("note.newBlock", { count: rir }),
+      };
+    }
     let reps = hit ? last[0]!.targetReps + 1 : last[0]!.targetReps;
     if (fb > 0) reps += 1;
     if (fb < 0) reps = Math.max(lo, reps - 2);
     reps = Math.min(Math.max(lo, reps), Math.max(hi, best + 1));
-    if (wk.deload) return { weight: 0, reps: lo, rir, note: noteFor(ex, "note.deloadEasy") };
     return { weight: 0, reps, rir, note: hit ? noteFor(ex, "note.oneMoreRep") : noteFor(ex, "note.sameAgain") };
   }
 
   if (!last) {
-    const e1 = startE1rm(ex, profile, now);
+    const directKnown = !!profile.knownMaxes?.[ex.id];
+    const cousin = directKnown ? null : cousinStart(ex, events, now);
+    const e1 = cousin ? cousin.e1rm : startE1rm(ex, profile, now);
     const reps = lo;
-    const known = !!profile.knownMaxes?.[KNOWN_LIFTS[ex.pattern as keyof typeof KNOWN_LIFTS]];
+    const known = directKnown || !!profile.knownMaxes?.[KNOWN_LIFTS[ex.pattern as keyof typeof KNOWN_LIFTS]];
     return {
       weight: roundLoad(weightFor(e1, reps, rir + FIRST_RIR), ex, gym).kg,
       reps,
       rir,
-      note: known ? t("note.fromNumbers") : t("note.cautious"),
+      note: cousin ? t("note.fromLift", { name: inSentence(cousin.from.name, true) }) : known ? t("note.fromNumbers") : t("note.cautious"),
     };
   }
 
@@ -438,6 +519,19 @@ function baseTarget(ex: Exercise, events: readonly AppEvent[], profile: Profile,
   if (wk.deload) {
     const w = roundLoad(lastWeight * 0.9, ex, gym).kg;
     return { weight: w, reps: lo, rir, note: t("note.deloadLighter") };
+  }
+
+  // Starting a new build block after a peak week (RIR 0–1 → RIR 3): reset reps to the bottom of the range (or step
+  // weight down one notch when already near the bottom) so leaving 3 reps in reserve is achievable and builds past
+  // the last block's peak over the coming weeks.
+  if (isNewBlockEase(wk, past, bigMiss, fb)) {
+    const easeWeight = (allHit && lastTarget >= hi) || lastTarget > lo + 1 ? lastWeight : stepLoad(lastWeight, -1, ex, gym);
+    return {
+      weight: roundLoad(easeWeight, ex, gym).kg,
+      reps: lo,
+      rir,
+      note: TIMED.has(ex.id) ? t("note.timedNewBlock") : t("note.newBlock", { count: rir }),
+    };
   }
 
   const steppedUp = stepLoad(lastWeight, 1, ex, gym);

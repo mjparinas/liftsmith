@@ -23,6 +23,14 @@ import { SiteMenu } from "./SiteMenu";
 import { StoreBadges } from "./StoreBadges";
 
 const APP_ONLY = /^\/(app|me)\//;
+
+const OTHER_SITES = [
+  { href: "https://everydaypane.com/", label: "Everydaypane" },
+  { href: "https://www.gradelings.com/", label: "Gradelings" },
+  { href: "https://jetsiege.com/", label: "Jet Siege" },
+  { href: "https://todaywecould.com/", label: "Today We Could" },
+  { href: "https://www.tunedplayer.com/", label: "Tuned" },
+] as const;
 // Pages the server draws as plain HTML (the gym finder, gymPage.ts): a normal link, never a client-side Next navigation.
 const SERVER_PAGE = /^\/gyms\//;
 
@@ -204,6 +212,14 @@ export function SiteFooter({ lang = "en", path }: { lang?: SiteLang; path?: stri
           { href: "/accessibility/", label: l.accessibility },
         ])}
       </div>
+      <nav aria-label={t.cols.otherSites} className="mx-auto flex max-w-6xl flex-wrap gap-x-4 gap-y-2 px-4 pb-6 text-sm text-muted">
+        <span className="font-semibold text-ink">{t.cols.otherSites}</span>
+        {OTHER_SITES.map((site) => (
+          <a key={site.href} href={site.href} className="hover:text-ink">
+            {site.label}
+          </a>
+        ))}
+      </nav>
       {path && <LanguageSwitcher lang={lang} path={path} label={t.language} />}
       <div className="mx-auto max-w-6xl space-y-1 px-4 pb-8 text-xs text-faint">
         <p>

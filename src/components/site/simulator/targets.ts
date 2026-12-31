@@ -67,6 +67,14 @@ export const SIM_FEATURE_TARGETS: Record<string, SimJump> = {
       s.screen = "today";
     },
   },
+  "today-swap-exclude": {
+    hint: "Tap any planned lift on Today to swap it before starting, or mark an exercise never to suggest again.",
+    setup: (s) => {
+      s.screen = "today";
+      s.exIndex = 0;
+      s.sheet = "swap";
+    },
+  },
   "mid-workout-adjust": {
     hint: "Rate effort '0 RIR (Max)' or '4+ RIR (Easy)' to watch Set 3 adjust its target weight and why.",
     setup: (s) => {

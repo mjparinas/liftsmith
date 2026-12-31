@@ -316,27 +316,42 @@ describe("trimToFit", () => {
 });
 
 describe("applyCall on a push day", () => {
-  it("takes the first loaded compound one rep closer to failure, skipping isolation, timed and injured lifts", () => {
+  it("advances the first eligible compound (+1 rep, or weight up at top of range) and goes one rep closer to failure", () => {
     const items = [
       item("barbell-curl"),
       item("farmers-carry", { target: { weight: 20, reps: 40, rir: 2, note: "" } }),
       item("back-squat", { injuryPct: 70 }),
+      item("front-squat", { fresh: true }),
       item("bench-press", { target: { weight: 60, reps: 8, rir: 2, note: "Same as last time" } }),
       item("db-bench-press"),
     ];
     applyCall(items, "push", false, gym);
-    expect(items.map((i) => i.target.rir)).toEqual([2, 2, 2, 1, 2]);
-    expect(items[3]!.target.note).toBe(`Same as last time · ${t("note.push")}`);
+    expect(items.map((i) => i.target.rir)).toEqual([2, 2, 2, 2, 1, 2]);
+    expect(items[4]!.target.reps).toBe(9);
+    expect(items[4]!.target.weight).toBe(60);
+    expect(items[4]!.target.note).toBe(`Same as last time · ${t("note.push")}`);
     expect(items.some((i) => i.challenge)).toBe(false);
+
+    // At the top of the muscle goal's 6–10 range, Push steps weight up and resets reps to 6.
+    const top = [item("bench-press", { target: { weight: 60, reps: 10, rir: 2, note: "Hit every set" } })];
+    applyCall(top, "push", false, gym, "muscle");
+    expect(top[0]!.target).toEqual({
+      weight: 62.5,
+      reps: 6,
+      rir: 1,
+      note: `Hit every set · ${t("note.pushWeight")}`,
+    });
   });
 
-  it("never goes past failure, but can still make it the challenge", () => {
-    const items = [item("bench-press", { target: { weight: 60, reps: 8, rir: 0, note: "x" } })];
-    applyCall(items, "push", false, gym);
-    expect(items[0]!.target).toEqual({ weight: 60, reps: 8, rir: 0, note: "x" });
-    applyCall(items, "push", true, gym);
-    expect(items[0]!.challenge).toBe(true);
-    expect(items[0]!.target.note).toBe(t("note.challenge"));
+  it("never goes past 0 RIR, still bumps reps in Week 4, and keeps target steady on a challenge set", () => {
+    const week4 = [item("bench-press", { target: { weight: 60, reps: 8, rir: 0, note: "x" } })];
+    applyCall(week4, "push", false, gym);
+    expect(week4[0]!.target).toEqual({ weight: 60, reps: 9, rir: 0, note: `x · ${t("note.push")}` });
+
+    const chall = [item("bench-press", { target: { weight: 60, reps: 8, rir: 2, note: "x" } })];
+    applyCall(chall, "push", true, gym);
+    expect(chall[0]!.challenge).toBe(true);
+    expect(chall[0]!.target).toEqual({ weight: 60, reps: 8, rir: 1, note: t("note.challenge") });
   });
 
   it("does nothing without a compound to push, or on a normal day", () => {

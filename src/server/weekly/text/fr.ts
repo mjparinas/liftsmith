@@ -1452,4 +1452,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Apple et Google décident si l’invite apparaît ; Noter Liftsmith ouvre toujours la fiche.",
   },
+  "today-swap-exclude": {
+    title: "Remplacez ou excluez un exercice avant de commencer",
+    intro: "Pas besoin de lancer la séance pour consulter ou remplacer un exercice du plan d’Aujourd’hui.",
+    points: [
+      "Touchez n’importe quel exercice prévu dans Aujourd’hui pour ouvrir sa démo 3D, ses repères techniques, vos notes et ses réglages avant de commencer.",
+      "Remplacez-le tout de suite pour aujourd’hui : le plan garde votre choix même si vous bougez le curseur de durée.",
+      "Activez Ne plus suggérer cet exercice pour l’écarter des prochains plans adaptatifs et des propositions de remplacement.",
+      "Les jours à fond ajoutent désormais une répétition ou un palier de charge sur votre premier gros mouvement, et les nouvelles variantes estiment leur charge de départ d’après vos exercices proches.",
+    ],
+    dyk: "Réglages › Séance › Détails du plan › Exercices exclus permet de réintégrer un exercice exclu à tout moment.",
+  },
 };

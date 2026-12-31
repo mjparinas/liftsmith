@@ -5,9 +5,10 @@ import { scheduledRoutine } from "../coachSchedule";
 import { makeGym, type GymPreset } from "../defaults";
 import { derive, setWeekStart } from "../derive";
 import { can } from "../entitlements";
+import { available, exercise, EXERCISE_BY_ID } from "../exercises";
 import { bonusDayCheck, bonusDayEvent, freeAdaptiveLeft } from "../freeAdaptive";
 import { easyWeek, freshPass } from "../freshStart";
-import { generate, injuryPass, planSeconds, type Plan } from "../generator";
+import { applyCall, generate, injuredTarget, injuryPass, planSeconds, restFor, type Plan, type PlanItem } from "../generator";
 import { gymAt, locate, wantsLocation, type Fix } from "../geo";
 import { withoutBroken } from "../gymExtrasApi";
 import type { GymKit } from "../gymShare";
@@ -19,20 +20,94 @@ import { rehabItems } from "../partExtras";
 import { applyFixes, startFix, type FixKind, type Plateau } from "../plateau";
 import { bodyMode } from "../pregnancy";
 import { freeProgramFor, pickProgram, PROGRAM_BY_ID, programPlan } from "../programs";
+import { target, TIMED } from "../progression";
+import { dayKey } from "../random";
 import { readiness, todayFeel, type Call, type Readiness } from "../readiness";
 import { applyOrder } from "../reorder";
 import { planFromRoutine } from "../routines";
 import { splitSession, STRETCH_PART_MIN, type SessionSplit } from "../sessionSplit";
 import type { State } from "../store";
+import { toggleExcluded } from "../training";
 import { healthExternal } from "../twin";
-import type { FeelEvent, Gym, Profile } from "../types";
-import { withoutWarmups } from "../warmup";
+import type { AppEvent, FeelEvent, Gym, Muscle, Profile } from "../types";
+import { warmupsOn, withoutWarmups, withWarmups } from "../warmup";
 import { firstDayOf, rekeyPlans } from "../weekPlan";
 import { relink, uid, type Ctx } from "./shared";
 import { partsOn } from "./workout";
 
 // The profile, gyms and Today's plan: settings, the push/easy call, superset links, plateau fixes and deloads.
 // One slice of the app's state (store.ts puts them together).
+
+export interface TodayPlanSwap {
+  from: string;
+  focus: Muscle;
+  to: string;
+}
+
+/**
+ * Replaces `plan.items[index]` with `toId` on Today before Start, recomputing its target, rest and the plan's warm-ups
+ * while keeping program slots/setTargets or adaptive call adjustments intact.
+ */
+export function swapPlanItem(
+  plan: Plan,
+  index: number,
+  toId: string,
+  ctx: { events: readonly AppEvent[]; profile: Profile; gym: Gym; now: number },
+): Plan {
+  const item = plan.items[index];
+  const to = EXERCISE_BY_ID.get(toId);
+  if (!item || !to) return plan;
+  const from = exercise(item.exerciseId);
+  const hurt = activeInjuries(ctx.events, ctx.now);
+  const mode = bodyMode(ctx.profile, ctx.now);
+  const tg = injuredTarget(to, target(to, ctx.events, ctx.profile, ctx.gym, ctx.now), hurt, ctx.gym, mode);
+  const nextItem: PlanItem = {
+    ...item,
+    exerciseId: toId,
+    restSec: restFor(to, ctx.profile.goal, ctx.profile.training),
+    soloRest: undefined,
+    target: tg.target,
+    injuryPct: tg.injuryPct,
+    ...(tg.mode ? { mode: tg.mode } : { mode: undefined }),
+    challenge: undefined,
+    changeUp: undefined,
+  };
+  if (item.setTargets) {
+    const sameCount = TIMED.has(from.id) === TIMED.has(to.id) && !!from.cardio === !!to.cardio;
+    nextItem.setTargets = item.setTargets.map((x) => ({ ...x, weight: tg.target.weight, reps: sameCount ? x.reps : tg.target.reps }));
+    nextItem.target = sameCount ? { ...tg.target, reps: item.setTargets[0]!.reps, note: item.target.note } : tg.target;
+    nextItem.sets = item.setTargets.length;
+  } else if (!plan.program?.fixed && !plan.routineId) {
+    if (plan.call === "recover") {
+      const copy: PlanItem = { ...nextItem, sets: nextItem.sets + 1 };
+      applyCall([copy], "recover", false, ctx.gym, ctx.profile.goal, ctx.profile.training);
+      copy.sets = item.sets;
+      Object.assign(nextItem, copy);
+    } else if (plan.call === "push") {
+      const firstCompound = plan.items.findIndex(
+        (it, i) =>
+          (i === index ? to : exercise(it.exerciseId)).compound &&
+          !TIMED.has(i === index ? toId : it.exerciseId) &&
+          !(i === index ? nextItem : it).injuryPct &&
+          !(i === index ? nextItem : it).mode &&
+          !(i === index ? nextItem : it).fresh &&
+          !(i === index ? nextItem : it).target.comeback,
+      );
+      if (firstCompound === index) {
+        applyCall([nextItem], "push", plan.challenge, ctx.gym, ctx.profile.goal, ctx.profile.training);
+      }
+    }
+  }
+  let items = [...plan.items];
+  items[index] = nextItem;
+  items = warmupsOn(ctx.profile) ? withWarmups(items, ctx.gym, exercise) : items.map((it) => ({ ...it, warmup: undefined }));
+  return {
+    ...plan,
+    items,
+    challenge: items.some((i) => i.challenge),
+    estMinutes: Math.round(planSeconds(items) / 60),
+  };
+}
 
 export interface PlanSlice {
   /** The plan preview on Today, rebuilt when the length or gym changes. */
@@ -69,6 +144,10 @@ export interface PlanSlice {
   links: string[];
   /** An order chosen on Today by dragging (exercise ids), kept when the plan is rebuilt with the same exercises. */
   order: string[];
+  /** Exercise swaps made on Today for the current day and gym, preserved across length/call rebuilds. */
+  planSwaps: { day: string; gymId: string; list: TodayPlanSwap[] } | null;
+  /** Swaps exercise `index` on Today's preview before starting, recording taste / unavailable / excluded choices. */
+  swapPreview(index: number, toId: string, opts?: { avoid?: boolean; exclude?: boolean }): void;
   /** Switches to the gym the lifter is at, if they opted in. `fix` is for tests. */
   pickGymByLocation(fix?: Fix | null): Promise<string | null>;
   setProfile(p: Partial<Profile>): void;
@@ -128,6 +207,7 @@ export function planSlice(c: Ctx): PlanSlice {
     pickedByLocation: null,
     links: [],
     order: [],
+    planSwaps: null,
     againAt: 0,
     trainAgain() {
       set({ againAt: Date.now() });
@@ -156,6 +236,7 @@ export function planSlice(c: Ctx): PlanSlice {
         setWeekStart(profile.training?.weekStart);
         set({ stats: derive(get().events, Date.now()) });
       }
+      if ("planSource" in p || "activeGymId" in p) set({ planSwaps: null });
       if (
         "minutes" in p ||
         "training" in p ||
@@ -258,6 +339,22 @@ export function planSlice(c: Ctx): PlanSlice {
       if (!fromProgram && !fromRoutine) plan = applyFixes(plan, profile.plateauFixes, events, profile, g, now);
       // The easier week (freshStart.ts) eases the adaptive plan and built-in programs; routines and coach programs run as written.
       if (!fromRoutine && !coachOff) plan = freshPass(plan, ease, planSeconds);
+      // Re-apply swaps the lifter made on Today for this day and gym so slider/call tweaks don't undo them.
+      const ps = get().planSwaps;
+      if (ps && ps.day === dayKey(now) && ps.gymId === active.id && !fromRoutine) {
+        const swappedSlots = new Set<number>();
+        for (const sw of ps.list) {
+          const toEx = EXERCISE_BY_ID.get(sw.to);
+          if (!toEx || (!toEx.custom && !available(g.equipment, [toEx]).length)) continue;
+          if (plan.items.some((it) => it.exerciseId === sw.to)) continue;
+          let idx = plan.items.findIndex((it, i) => !swappedSlots.has(i) && it.exerciseId === sw.from);
+          if (idx < 0) idx = plan.items.findIndex((it, i) => !swappedSlots.has(i) && it.focus === sw.focus);
+          if (idx >= 0) {
+            plan = swapPlanItem(plan, idx, sw.to, { events, profile, gym: g, now });
+            swappedSlots.add(idx);
+          }
+        }
+      }
       // Warm-up sets off (Settings › Training › Adaptive workouts) holds for programs and routines too.
       const bare = withoutWarmups(plan, profile);
       if (bare !== plan) plan = { ...bare, estMinutes: Math.round(planSeconds(bare.items) / 60) };
@@ -341,14 +438,65 @@ export function planSlice(c: Ctx): PlanSlice {
       const now = Date.now();
       const fixes = (get().profile.plateauFixes ?? []).filter((f) => f.exerciseId !== p.exerciseId || f.until < now - 90 * 86400_000);
       get().setProfile({
-        plateauFixes: [...fixes, startFix(p, kind, gym() ?? null, now, activeInjuries(get().events, now), bodyMode(get().profile, now))],
+        plateauFixes: [
+          ...fixes,
+          startFix(
+            p,
+            kind,
+            gym() ?? null,
+            now,
+            activeInjuries(get().events, now),
+            bodyMode(get().profile, now),
+            get().profile.training?.excluded ?? [],
+          ),
+        ],
       });
       track("feature", { name: "plateau_fix", detail: kind });
       get().replan();
     },
 
+    swapPreview(index, toId, opts) {
+      if (get().active) return;
+      const cur = get().preview;
+      const activeGym = gym();
+      if (!cur || !activeGym) return;
+      const item = cur.items[index];
+      if (!item || item.exerciseId === toId || !EXERCISE_BY_ID.has(toId)) return;
+      const g = withoutBroken(activeGym);
+      const now = Date.now();
+      const today = dayKey(now);
+      const fromId = item.exerciseId;
+      const avoid = !!opts?.avoid;
+      const exclude = !!opts?.exclude;
+      const prev = get().planSwaps;
+      const baseList = prev && prev.day === today && prev.gymId === activeGym.id ? [...prev.list] : [];
+      const chainIdx = baseList.findIndex((x) => x.to === fromId);
+      if (chainIdx >= 0) baseList[chainIdx] = { ...baseList[chainIdx]!, to: toId };
+      else baseList.push({ from: fromId, focus: item.focus, to: toId });
+      const order = get().order.map((id) => (id === fromId ? toId : id));
+      const links = get().links.map((l) =>
+        l.replace(new RegExp(`^(!?)${fromId}>`), `$1${toId}>`).replace(new RegExp(`>${fromId}$`), `>${toId}`),
+      );
+      const customPlan = get().split === null && (!!cur.routineId || !cur.program);
+      set({ planSwaps: { day: today, gymId: activeGym.id, list: baseList }, order, links });
+      commit([{ type: "swap", id: uid(), at: now, sessionId: `plan-${today}`, gymId: activeGym.id, from: fromId, to: toId, avoid }]);
+      if (exclude && !get().profile.training?.excluded?.includes(fromId)) {
+        const profile = { ...get().profile, training: toggleExcluded(get().profile.training, fromId), updatedAt: now };
+        set({ profile });
+        void saveRecord("profile", profile);
+      }
+      track("feature", { name: "swap_today", detail: exclude ? "exclude" : avoid ? "not available here" : "swap" });
+      if (customPlan) {
+        const next = swapPlanItem(cur, index, toId, { events: get().events, profile: get().profile, gym: g, now });
+        set({ preview: relink({ ...next, items: applyOrder(next.items, order) }, links) });
+      } else {
+        get().replan();
+      }
+    },
+
     setPlan(plan) {
       if (get().active) return;
+      set({ planSwaps: null });
       if (plan) set({ preview: plan, split: null, againAt: Date.now() });
       else get().replan();
     },
