@@ -19,6 +19,8 @@ export const SECURITY_HEADERS: { key: string; value: string }[] = [
     value: "camera=(self), bluetooth=(self), microphone=(self), geolocation=(self), payment=(), usb=(), browsing-topics=()",
   },
   { key: "Content-Security-Policy", value: CSP },
+  // llms.txt v2: agents that never parse HTML still find the site overview (docs/decisions/public-pages-and-seo.md).
+  { key: "Link", value: '</llms.txt>; rel="describedby"; type="text/markdown"' },
 ];
 
 /**

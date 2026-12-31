@@ -149,6 +149,10 @@ const nextConfig: NextConfig = {
             source: `/${l}/:path*`,
             headers: [{ key: "Content-Language", value: l }],
           })),
+          {
+            source: "/llms.txt",
+            headers: [{ key: "Content-Type", value: "text/markdown; charset=utf-8" }],
+          },
         ],
       }),
   env: {

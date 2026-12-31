@@ -1,0 +1,181 @@
+# Liftsmith
+
+> Liftsmith is an adaptive strength training app. It plans each workout from the lifter's equipment, recovery and training block, explains every pick in a short line, and stays out of the way while they lift.
+
+Base URL: https://www.getliftsmith.com/
+
+Liftsmith is made by an independent developer. The public site is www.getliftsmith.com. Training pages are general guidance, not medical advice. There are no ads, and workouts stay on the phone unless the lifter signs in to sync them.
+
+### How to read this site
+
+- Prefer the pages linked below. The sitemaps list every indexable URL, including thousands of exercise, gym and translated pages this file does not repeat.
+- Canonical addresses use the www host and a trailing slash.
+- English is the default. Home, features, pricing, coaches, many tools, programs, Official Plans, muscles, stretches, 30-day challenges and some articles also exist in: Español (`/es/`), Français (`/fr/`), Deutsch (`/de/`), Italiano (`/it/`), 日本語 (`/ja/`), Português (`/pt/`), 한국어 (`/ko/`), Polski (`/pl/`), Türkçe (`/tr/`).
+- Comparison and import pages name other apps in text only, with dated facts from those apps' own listings. Do not treat a comparison as a ranking we paid for.
+- Features that need Pro are labelled Pro on the site. Labs experiments are Pro. Do not describe a Labs experiment as a default feature.
+- Android is on Google Play. The iPhone app is not on the App Store yet. The full app also runs in the browser at https://www.getliftsmith.com/app/ (that path is the product, not a public article, and is kept out of search).
+
+### Free and Pro
+
+The logger, plate graphic, rest timer and the fixed programs are free. One adaptive workout a week is free. Pro is $6.99 a month or $39.99 a year, with a 14-day trial on the public site. A lifetime unlock is $129.99. Coach plans exist for trainers with more clients. School coaches who prove a school email, and their athletes aged 13 to 18, can get Pro free. Nobody under 13.
+
+## Start here
+
+- [Home](/): What the app does, with a live 3D demo and screenshots.
+- [About](/about/): Why Liftsmith exists and what it will not do.
+- [Features](/features/): Every shipping feature, Free or Pro, and the connections table.
+- [Pricing](/pricing/): Free, Pro and coach plans, with the trial.
+- [Help](/help/): Questions and answers, grouped by topic.
+- [What's new](/whats-new/): Recent changes a lifter would notice.
+- [Web app](/app/): Open Liftsmith in the browser. Not a documentation page.
+
+## Who it is for
+
+- [Workout tracker](/apps/workout-tracker/): A workout tracker and gym log that logs a set in one tap, pre-fills the next one, starts the rest timer itself and plans tomorrow from today. Free, no ads.
+- [Strength training app](/apps/strength-training/): A weight lifting app that plans progressive overload for you: training blocks with reps in reserve, deloads, and the right weight for every set.
+- [Free 5×5 app](/apps/5x5/): Run the classic 5x5 workout free: A and B days, automatic weight jumps, a deload after three misses, plates for every set and a lock-screen rest timer.
+- [Powerlifting app](/apps/powerlifting/): Train the squat, bench and deadlift in blocks with reps in reserve and deloads, track estimated maxes and your DOTS score, and load the bar right every set.
+- [Bodybuilding app](/apps/bodybuilding/): Build muscle with weekly sets per muscle, double progression, a 3D recovery map and push pull legs or upper lower splits that adapt to your recovery.
+- [Home workout app](/apps/home-gym/): A home workout app that only plans exercises your kit allows: dumbbells only, bands, a rack and barbell, or no equipment, with the right weight for each set.
+- [Calisthenics app](/apps/calisthenics/): Bodyweight training with skill ladders for pull-ups, push-ups, dips, squats and core: step up when you hit 3×8, with holds timed and 3D demos.
+- [Workout generator](/apps/workout-generator/): A workout generator that builds today's session from your equipment, recovery, readiness and time, with weights and reps for every set and a reason for each.
+- [Gym app for beginners](/apps/beginners/): New to the gym? Liftsmith tells you what to do each day, how much to lift and how to do each exercise, with 3D demos, warm-ups and starting weights.
+- [Personal trainer app](/apps/personal-trainer-app/): An app for personal trainers and online coaches: invite clients with a link, see their logged workouts, sort who needs you first, and send routines and notes.
+- [Garmin workout app](/apps/garmin-workout-app/): See what Garmin owners can use with Liftsmith today, how the Connect IQ watch app works with buttons, and which Garmin watches it supports.
+- [Wear OS workout app](/apps/wear-os-workout-app/): Log sets, adjust weights and follow rest timers on a Wear OS watch. See setup steps, watch tiles and how phone-free workouts sync to Android.
+
+## Feature pages
+
+- [Lock-screen rest timer](/features/rest-timer/): Free. A rest timer that starts itself after each set and counts down on your lock screen with the next set, plates and a +30 s button. Free on Android and iPhone.
+- [Recovery map](/features/recovery-map/): Pro. See which muscles are recovered and which are still fatigued on a 3D body you can turn, built from your sets, with workouts that train fresh muscles first.
+- [Sets per muscle](/features/sets-per-muscle/): Pro. Hard sets per muscle each week, counted fully for main movers and partly for helpers, against a sensible range, with more work for muscles that fall behind.
+- [Warm-up sets](/features/warm-up-sets/): Free. Liftsmith adds warm-up sets before your heavy lifts, ramping from the empty bar to your working weight, with plates for each and fewer once a muscle is warm.
+- [Plate math](/features/plate-math/): Free. Every barbell set shows the plates for each side, drawn in their colours, from the plates your gym has. Free, in kg or lb, with the nearest weight if needed.
+- [Watch apps](/features/watch-apps/): Free. Your workout on your wrist: the set, weight and reps or the rest countdown, heart rate from the watch, and Log set and +30 s buttons on Apple Watch and Wear OS.
+- [Body and photos](/features/body-tracking/): Free. Log weight, body fat and tape measurements at nine sites, keep progress photos private on your phone, and get a note if weight or body fat moves the wrong way.
+- [Heart rate](/features/heart-rate/): Free. Live heart rate while you lift, from a Bluetooth strap or your watch, on screen and on the lock screen, with a trace of each workout and recovery between sets.
+- [Injury mode](/features/injury-mode/): Free. Tell Liftsmith what hurts and it plans around it: moves that load the sore area are left out or eased, with a pain rating after each workout to show the trend.
+- [Classic programs](/features/programs/): Free. Follow a classic program free: 5x5, novice 3x5, ramping 5x5, tiered progression, training max waves and bodyweight skills, with every weight worked out.
+- [Coaching](/features/coaching/): Pro. Invite clients with one link, see who trained and who needs you first, and give them routines and a note. Coaching is Pro; being a client is free.
+- [Works with smart scales](/works-with/scales/): Scales that fill in a weigh-in.
+
+## Training library
+
+- [Exercises](/exercises/): The lift library, each with setup, cues, muscles and a 3D demo. Guided lifts also have sets, reps, mistakes and a starting-weight table.
+- [Exercise comparisons](/exercises/vs/): Pairs a guide already contrasts, with when to pick each.
+- [Muscles](/muscles/): Best exercises for each muscle, ranked, with why.
+- [Equipment](/equipment/): Lifts grouped by the kit they need.
+- [Stretches](/stretches/): The stretching and mobility library.
+- [Workout simulator](/simulator/): Try a planned session without installing the app.
+
+## Free tools
+
+- [Workout generator](/tools/workout-generator/): A free workout for your equipment, your time and what you want to train, with sets, reps and why for each exercise.
+- [Plate calculator](/tools/plate-calculator/): Which plates go on each side of the bar for any weight, with the plates you own.
+- [One-rep max calculator](/tools/one-rep-max-calculator/): Your estimated max from any set, with a reps-to-weight table and every formula's answer.
+- [Warm-up calculator](/tools/warm-up-calculator/): The warm-up sets for any working weight on the squat, bench, deadlift, press or row, with the plates for each.
+- [RPE chart](/tools/rpe-chart/): The weight for every rep count at every RPE and reps in reserve, from your one-rep max.
+- [Strength standards](/tools/strength-standards/): How strong am I? One lift against lifters of your body weight, age and sex.
+- [DOTS calculator](/tools/dots-calculator/): Your powerlifting total scored for body weight, so lifters of any size can compare.
+- [TDEE calculator](/tools/tdee-calculator/): Calories a day to maintain, cut or lean bulk, with a protein range for lifters.
+- [Wilks calculator](/tools/wilks-calculator/): Your total scored with Wilks, IPF GL points and DOTS, and how far the next level is.
+- [Macro calculator](/tools/macro-calculator/): Protein, fat and carbs to lose fat, maintain or build muscle, with protein set for lifters.
+- [Body fat calculator](/tools/body-fat-calculator/): Your body fat from a tape measure and your height, with the US Navy method.
+- [FFMI calculator](/tools/ffmi-calculator/): How much muscle you carry for your height, and the lean mass to the next band.
+- [Heart rate zone calculator](/tools/heart-rate-zone-calculator/): Your maximum heart rate and five zones, from your age and resting heart rate.
+- [Interval timer](/tools/interval-timer/): EMOM, Tabata or your own work and rest rounds, with a count before every change.
+- [Training max calculator](/tools/training-max-calculator/): Every main set for four-week waves on the squat, bench, deadlift and press.
+- [Lifting goal calculator](/tools/lifting-goal-calculator/): How long it may take to reach a target lift, from a recent set and your experience.
+- [Gym weight converter](/tools/weight-converter/): Kilograms to pounds and back, with common dumbbells, plates, bars and kettlebells.
+- [Protein calculator](/tools/protein-calculator/): Your daily protein from your body weight, age and goal, spread across your meals.
+- [30-second chair stand test](/tools/30-second-chair-stand-test/): A 30-second timer for chair stands, with published ranges by age.
+- [One-leg balance test](/tools/one-leg-balance-test/): Time a one-leg stand with eyes open or closed and compare it with published times.
+- [Dead hang test](/tools/dead-hang-test/): Time your dead hang and compare it with a published study of adults.
+- [Two-plate bench press](/tools/two-plate-bench-press/): What a 225 lb / 100 kg bench takes, and how to get there.
+- [100 kg squat](/tools/100-kg-squat/): What a 100 kg squat takes, and how to get there.
+- [315 lb deadlift](/tools/315-lb-deadlift/): What a 315 lb deadlift takes, and how to get there.
+- [135 lb overhead press](/tools/135-lb-overhead-press/): What a 135 lb overhead press takes, and how to get there.
+- [All tools](/tools/): The index of calculators and tests.
+
+## Programs, plans and challenges
+
+- [Built-in programs](/programs/): Fixed programs and splits, some free and some Pro, with printable pages.
+- [Official Plans](/plans/): First-party workouts and multi-week programs. A free starter shelf; the rest is Pro.
+- [30-day challenges](/challenges/): Bodyweight challenges at three levels.
+- [30-day squat challenge](/challenges/30-day-squat-challenge/): A 30-day bodyweight challenge with a printable calendar.
+- [30-day push up challenge](/challenges/30-day-push-up-challenge/): A 30-day bodyweight challenge with a printable calendar.
+- [30-day plank challenge](/challenges/30-day-plank-challenge/): A 30-day bodyweight challenge with a printable calendar.
+- [30-day pull up challenge](/challenges/30-day-pull-up-challenge/): A 30-day bodyweight challenge with a printable calendar.
+- [30-day sit up challenge](/challenges/30-day-sit-up-challenge/): A 30-day bodyweight challenge with a printable calendar.
+- [30-day glute bridge challenge](/challenges/30-day-glute-bridge-challenge/): A 30-day bodyweight challenge with a printable calendar.
+- [30-day lunge challenge](/challenges/30-day-lunge-challenge/): A 30-day bodyweight challenge with a printable calendar.
+- [30-day wall sit challenge](/challenges/30-day-wall-sit-challenge/): A 30-day bodyweight challenge with a printable calendar.
+- [30-day burpee challenge](/challenges/30-day-burpee-challenge/): A 30-day bodyweight challenge with a printable calendar.
+- [30-day dead hang challenge](/challenges/30-day-dead-hang-challenge/): A 30-day bodyweight challenge with a printable calendar.
+- [30-day calf raise challenge](/challenges/30-day-calf-raise-challenge/): A 30-day bodyweight challenge with a printable calendar.
+- [30-day mountain climber challenge](/challenges/30-day-mountain-climber-challenge/): A 30-day bodyweight challenge with a printable calendar.
+- [Printables](/printables/): Blank logs and trackers to print.
+
+## Guides and blog
+
+- [Guides](/guides/): Longer training explainers.
+- [Reps in reserve (RIR): how hard each set should be](/guides/reps-in-reserve/): What reps in reserve means, how it maps to RPE, how close to failure to train for strength and muscle, and how to get better at judging it.
+- [Deload week: what it is, when to take one and how](/guides/deload-week/): A deload is a planned lighter week that lets fatigue drop so strength can show. When to deload, how to cut volume and load, and signs you need one early.
+- [Progressive overload: how to keep getting stronger](/guides/progressive-overload/): Progressive overload explained: the ways to progress, double progression step by step, how fast to add weight, and what to do when progress stops.
+- [Blog](/blog/): Training articles, grouped by topic below.
+- [Workouts](/blog/topic/workouts/): Complete sessions with the exercises, sets and reps written out. Pick one and start.
+- [Programming](/blog/topic/programming/): How to put a plan together and keep it moving forward: splits, volume, effort, rest and progression.
+- [Strength](/blog/topic/strength/): Getting stronger on the main lifts, and the gear and habits that help.
+- [Beginners](/blog/topic/beginners/): Everything you need for your first months of lifting, without the jargon.
+- [Home workouts](/blog/topic/home-workouts/): Strength training with what you have at home, from no equipment at all to a full home gym.
+- [Recovery](/blog/topic/recovery/): What happens between workouts matters as much as the workouts. Recover well and you can train harder.
+- [Nutrition](/blog/topic/nutrition/): Plain advice on eating for strength and muscle. No meal plans, no fads.
+- [Tracking and progress](/blog/topic/tracking/): How to log your training and tell whether it's working.
+- [Coaching](/blog/topic/coaching/): How to coach lifters between sessions, and what to expect when you train with a coach.
+- [Editorial standards](/editorial-standards/): Who writes the articles and how claims are checked.
+
+## Gyms, coaches and community
+
+- [Find a gym](/gyms/): Real gyms, hours, equipment and class schedules where an official gym posted them.
+- [Gym chains](/gym-chains/): Chains and every branch.
+- [Find a trainer](/trainers/): Opt-in adult coaches and physios by city.
+- [Coaches](/coaches/): Coaching in Liftsmith, including physio support.
+- [Coach programs](/coach-programs/): Programs coaches list on the website.
+- [Routine library](/routines/): Routines lifters published on purpose.
+- [Community](/community/): Ideas, bugs and the roadmap.
+- [Strength standards from lifters](/strength-standards/): Anonymous grouped results once a lift has enough data. Never BMI.
+
+## Switching from another app
+
+- [Import from Strong](/import/strong/): How to bring a Strong CSV export into Liftsmith.
+- [Import from Hevy](/import/hevy/): How to bring a Hevy CSV export into Liftsmith.
+- [Import from Fitbod](/import/fitbod/): How to bring a Fitbod CSV export into Liftsmith.
+- [Import from StrongLifts](/import/stronglifts/): How to bring a StrongLifts CSV export into Liftsmith.
+- [Import from JEFIT](/import/jefit/): How to bring a JEFIT CSV export into Liftsmith.
+- [Import from FitNotes](/import/fitnotes/): How to bring a FitNotes CSV export into Liftsmith.
+- [Compare workout apps](/compare/): Dated, sourced comparisons. The site says when another app may suit the reader better.
+- [Workout tracker apps compared](/compare/best-workout-apps/): Apps grouped by what they are for.
+
+## Help and policies
+
+- [The basics](/help/basics/): What Liftsmith costs, whether there are ads, which phones it runs on, the equipment you need, heart rate monitors, accounts and cancelling.
+- [How the training works](/help/training/): How the app picks your workout, exercises and weights, what RIR and today's call mean, fixed programs, and training around an injury.
+- [Your data, accounts and sync](/help/data/): Where your workouts are kept, moving to a new phone, Health Connect and Apple Health, exporting your data, deleting your account and the app's languages.
+- [Pro, trials and billing](/help/billing/): What Pro costs, how the free trial works, sharing Pro with your family, refunds, and what to do when Pro doesn't show after you buy it.
+- [Something isn't working](/help/trouble/): Fixes for a rest timer missing from your lock screen and a heart rate monitor that won't connect, plus how to report a bug to us.
+- [Contact](/contact/): A form that reaches the same inbox as in-app feedback. Email hello@getliftsmith.com.
+- [Privacy](/privacy/): What is stored, and what is not.
+- [Terms](/terms/): Use of the site and the app. Train safely; not medical advice.
+- [Trust](/trust/): Security and privacy practices.
+- [security.txt](/.well-known/security.txt): How to report a security issue.
+- [Accessibility](/accessibility/): Settings, testing and known gaps.
+- [Delete account](/delete-account/): How to delete an account.
+- [Status](/status/): Whether the online services are up. The app itself works offline.
+
+## Sitemaps
+
+- [Site sitemap](/sitemap.xml): Public pages this file summarises.
+- [People sitemap](/sitemap-people.xml): Public Friends profiles only.
+- [Gym sitemap](/sitemap-gyms.xml): Gyms, cities, chains, trainers, coach programs, routines and community.
+- [Strength standards sitemap](/sitemap-strength.xml): Published standards pages.
+- [robots.txt](/robots.txt): What crawlers may fetch. The app, admin and APIs stay out.
