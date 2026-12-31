@@ -6,7 +6,7 @@ Traffic idea 6 of 6 from "Find new ways to grow traffic" (Melvin, 2026-11-27: "d
 
 ## The listing in Portuguese, Korean, Polish and Turkish
 
-Already written on 2026-11-15 with the languages themselves (PR #538): name, short and full description and eight phone screenshots each, in `docs/PLAY_LISTING_TRANSLATIONS.md` (pt-BR text also used for pt-PT), checked by `playListing.test.ts`. What's left is Play Console: paste them and send them for review with the 11 countries already saved for those languages ([Google Play review](google-play-review.md)). **Held:** phone build 166 and Wear OS build 165 are in production review, and store listing changes go to review too, so nothing is changed in Play Console until that review is approved and Melvin says go.
+Already written on 2026-11-15 with the languages themselves (PR #538): name, short and full description and eight phone screenshots each, in `docs/PLAY_LISTING_TRANSLATIONS.md` (pt-BR text also used for pt-PT), checked by `playListing.test.ts`. **In Play Console (2026-12-30, Melvin asked for all nine languages):** the text and phone screenshots for every language but English (13 Play languages) are saved as a draft of the default store listing. **Held:** 0.85.0 and the English images are in review (submission 16), and sending anything else would restart that review, so the draft is sent only once it's approved and Melvin says go. Saving a draft doesn't touch a review in progress.
 
 ## Events
 

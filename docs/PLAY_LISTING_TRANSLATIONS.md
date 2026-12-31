@@ -1,8 +1,10 @@
 # Google Play store listing: translations
 
-The [English listing](PLAY_LISTING.md) in the app's other nine languages, for Play Console › Grow users › Store presence › Store listings › Manage translations › **Add your own translations**. Paste each language's name, short description and full description, and upload its phone screenshots. Tablet and Chromebook screenshots, the feature graphic and the video stay the English ones, which Play shows for any language that has none of its own.
+The [English listing](PLAY_LISTING.md) in the app's other nine languages, for Play Console › Grow users › Store presence › Store listings › Default store listing › the language button › **Manage languages**. Paste each language's name, short description and full description, and upload its phone screenshots. Tablet and Chromebook screenshots, the feature graphic and the video stay the English ones, which Play shows for any language that has none of its own.
 
-Pending upload (2026-12-27): Google Play was reviewing a production release. After that review finishes, add these nine translations and their phone screenshots, and replace the English description's old six-language line with "In ten languages, from English and Spanish to Japanese and Korean." Keep the screenshots and feature graphic already saved in the default listing's draft unless replacing them with the new order below.
+**In Play Console (2026-12-30):** all 13 Play languages below, with this text and their phone screenshots, are saved as a draft of the default store listing. They are not sent for review: sending anything while submission 16 (0.85.0 and the English images) is in review would restart it. Once it's approved and Melvin says go, open the default store listing, press Next, answer the AI asset question as Melvin decides, save, and send the changes from Publishing overview. The images are in the asset library as `<lang>-01-today.jpg` and so on.
+
+The English listing in Play Console still differs from [PLAY_LISTING.md](PLAY_LISTING.md) and is not in that draft: the description says "In English, Spanish, French, German, Italian and Japanese." instead of "In ten languages, from English and Spanish to Japanese and Korean." and "quick settings tile" instead of "phone Quick Settings tile", and the eight phone screenshots sent on 2026-12-30 are the 2026-12-26 set, in the older order (the planned exercises before the workout screen).
 
 Which Play languages get which text:
 
@@ -77,7 +79,7 @@ CONSTANCIA
 • Amigos si los quieres: publica un entrenamiento para los seguidores que apruebes.
 
 EN TU MUÑECA
-• Wear OS: serie, peso y repeticiones o cuenta atrás del descanso, pulso, registrar con un toque, más un tile y una complicación de Wear OS para la decisión de hoy.
+• Wear OS: serie, peso y repeticiones o cuenta atrás del descanso, pulso, registrar la serie con un toque, más un tile y una complicación de Wear OS con la decisión de hoy.
 
 TUS DATOS, EN TU TELÉFONO
 • Funciona sin conexión. No necesitas cuenta.
@@ -143,7 +145,7 @@ FAITE POUR LA SALLE
 • Un geste enregistre la série comme prévu. La série suivante est toujours remplie.
 • Le minuteur de repos démarre tout seul et affiche les disques de la série suivante, pour charger la barre pendant le repos.
 • Le calcul des disques pour chaque série à la barre, avec les disques que votre salle possède vraiment.
-• Compte à rebours du repos, série suivante et bouton Enregistrer la série sur l’écran de verrouillage et dans la notification.
+• Compte à rebours du repos, série suivante et bouton Valider la série sur l’écran de verrouillage et dans la notification.
 • Une démonstration en 3D de chaque exercice, avec les muscles sollicités.
 • Le mode blessure évite ou allège les exercices qui sollicitent une zone douloureuse.
 
@@ -158,7 +160,7 @@ RESTER RÉGULIER
 • Des amis si vous le souhaitez : publiez une séance pour les abonnés que vous acceptez.
 
 À VOTRE POIGNET
-• Wear OS : série, charge et reps ou compte à rebours du repos, pouls, Log set d’un geste, plus tuile Wear OS et complication pour l’appel du jour.
+• Wear OS : série, charge et reps ou compte à rebours du repos, fréquence cardiaque, série validée d’un geste, plus une tuile et une complication Wear OS avec le choix du jour.
 
 VOS DONNÉES, SUR VOTRE TÉLÉPHONE
 • Fonctionne entièrement hors ligne. Aucun compte nécessaire.
@@ -239,7 +241,7 @@ DRANBLEIBEN
 • Freunde, wenn du willst: Teile ein Training mit Followern, die du bestätigst.
 
 AM HANDGELENK
-• Wear OS: Satz, Gewicht und Wiederholungen oder Pausen-Countdown, Herzfrequenz, Satz per Tipp, plus Wear-OS-Kachel und Complication für den heutigen Aufruf.
+• Wear OS: Satz, Gewicht und Wiederholungen oder Pausen-Countdown, Herzfrequenz, Satz per Tipp eintragen, plus Wear-OS-Kachel und Komplikation mit der Empfehlung für heute.
 
 DEINE DATEN, AUF DEINEM HANDY
 • Funktioniert komplett offline. Kein Konto nötig.
@@ -320,7 +322,7 @@ COSTANZA
 • Amici, se vuoi: pubblica un allenamento per i follower che approvi.
 
 AL POLSO
-• Wear OS: serie, carico e ripetizioni o conto alla rovescia del riposo, frequenza cardiaca, Log set con un tocco, più un tile Wear OS e una complicazione per la chiamata di oggi.
+• Wear OS: serie, carico e ripetizioni o conto alla rovescia del riposo, frequenza cardiaca, serie registrata con un tocco, più un riquadro e una complicazione Wear OS con la scelta di oggi.
 
 I TUOI DATI, SUL TUO TELEFONO
 • Funziona completamente offline. Nessun account necessario.
@@ -402,11 +404,11 @@ Liftsmith は、ジムにある器具、筋肉ごとの回復具合、トレー�
 続けるために
 • 連続記録は目標を達成した週を数えるので、休みの日で途切れることはありません。
 • レベル、週ごとのクエスト、150以上のバッジ、毎回のトレーニング後の宝箱。
-• トレーニング日のリマインダー、ワークアウトを始めるためのホーム画面ウィジェットとクイック設定タイル。
+• トレーニング日のリマインダー、ワークアウトを始めるためのホーム画面ウィジェットとスマホのクイック設定タイル。
 • フレンド機能もお好みで：承認したフォロワーにワークアウトを投稿できます。
 
 手首でも
-• Wear OS：セット、重量、レップまたは休憩のカウントダウン、心拍数、ワンタップ記録。さらに今日のコール用の Wear OS タイルとコンプリケーション。
+• Wear OS：セット、重量、レップまたは休憩のカウントダウン、心拍数、ワンタップ記録。さらに「今日の判断」がわかる Wear OS のタイルとコンプリケーション。
 
 データはあなたのスマホに
 • 完全にオフラインで使えます。アカウントは不要です。
@@ -490,7 +492,7 @@ MANTENHA A CONSTÂNCIA
 • Amigos, se você quiser: publique um treino para seguidores que você aprovar.
 
 NO SEU PULSO
-• Wear OS: série, peso e reps ou contagem do descanso, frequência cardíaca, Log set com um toque, mais um tile Wear OS e uma complicação para a chamada de hoje.
+• Wear OS: série, peso e reps ou contagem do descanso, frequência cardíaca, série registrada com um toque, mais um bloco e uma complicação do Wear OS com a decisão do dia.
 
 SEUS DADOS, NO SEU CELULAR
 • Funciona totalmente offline. Não precisa de conta.
@@ -574,11 +576,11 @@ Liftsmith는 헬스장에 있는 장비, 근육별 회복 상태, 트레이닝 �
 꾸준함 유지
 • 연속 기록은 주간 목표를 채운 주를 세기 때문에, 쉬는 날이 연속 기록을 끊지 않아요.
 • 레벨, 주간 퀘스트, 150개 이상의 배지, 운동할 때마다 받는 상자.
-• 운동하는 날 알림, 그리고 홈 화면 위젯과 빠른 설정 타일로 바로 운동 시작.
+• 운동하는 날 알림, 그리고 홈 화면 위젯과 휴대폰 빠른 설정 타일로 바로 운동 시작.
 • 원한다면 친구 기능도: 내가 승인한 팔로워에게 운동을 공유해요.
 
 손목 위에서
-• Wear OS: 세트·무게·반복 또는 휴식 카운트다운, 심박수, 탭 한 번으로 기록, 그리고 오늘의 콜용 Wear OS 타일과 컴플리케이션.
+• Wear OS: 세트·무게·반복 또는 휴식 카운트다운, 심박수, 탭 한 번으로 기록, 그리고 오늘의 판단을 보여 주는 Wear OS 타일과 컴플리케이션.
 
 내 데이터는 내 휴대폰에
 • 완전히 오프라인으로 작동해요. 계정이 필요 없어요.
@@ -663,7 +665,7 @@ REGULARNOŚĆ
 • Znajomi, jeśli chcesz: publikuj treningi dla obserwujących, których zaakceptujesz.
 
 NA NADGARSTKU
-• Wear OS: seria, ciężar i powtórzenia albo odliczanie przerwy, tętno, zapis jednym stuknięciem, plus kafelek Wear OS i komplikacja na dzisiejsze wezwanie.
+• Wear OS: seria, ciężar i powtórzenia albo odliczanie przerwy, tętno, zapis jednym stuknięciem, plus kafelek i komplikacja Wear OS z decyzją na dziś.
 
 TWOJE DANE, TWÓJ TELEFON
 • Działa w pełni offline. Konto nie jest potrzebne.
@@ -678,7 +680,7 @@ DLA KAŻDEGO, KTO TRENUJE
 • Po polsku, angielsku, hiszpańsku, francusku, niemiecku, włosku, japońsku, portugalsku, koreańsku i turecku.
 
 LIFTSMITH PRO
-Dziennik treningów, obliczanie talerzy, minutnik przerwy, sterowanie z ekranu blokady, stałe programy, jeden adaptacyjny trening w tygodniu i uzasadnienia trenera są za darmo. Pro dodaje codzienne adaptacyjne planowanie, podziały treningowe, mapę regeneracji, zaawansowane statystyki, połączenia z chmurą, detektyw zastojów i planer celów. Wypróbuj za darmo przez 14 dni.
+Dziennik treningów, obliczanie talerzy, minutnik przerwy, sterowanie z ekranu blokady, stałe programy, jeden adaptacyjny trening w tygodniu i uzasadnienia trenera są za darmo. Pro dodaje codzienne adaptacyjne planowanie, podziały treningowe, mapę regeneracji, zaawansowane statystyki, połączenia z chmurą, detektywa zastojów i planer celów. Wypróbuj za darmo przez 14 dni.
 
 Liftsmith nie jest aplikacją medyczną. Porozmawiaj z lekarzem, zanim zaczniesz nowy program treningowy, zwłaszcza po kontuzji.
 
@@ -743,11 +745,11 @@ TOPARLANMA VE İLERLEME
 İSTİKRARLI KAL
 • Seriler hedefini tutturduğun haftaları sayar, dinlenme günleri seriyi asla bozmaz.
 • Seviyeler, haftalık görevler, 150'den fazla rozet ve her antrenmandan sonra bir sandık.
-• Antrenman günlerinde hatırlatıcılar, antrenman başlatmak için ana ekran widget'ı ve hızlı ayar kutucuğu.
+• Antrenman günlerinde hatırlatıcılar, antrenman başlatmak için ana ekran widget'ı ve telefonun hızlı ayar kutucuğu.
 • İstersen arkadaşlar: onayladığın takipçiler için antrenman paylaş.
 
 BİLEĞİNDE
-• Wear OS: set, ağırlık ve tekrarlar veya dinlenme geri sayımı, nabız, tek dokunuşla kayıt, artı bugünün çağrısı için Wear OS kutucuğu ve komplikasyon.
+• Wear OS: set, ağırlık ve tekrarlar veya dinlenme geri sayımı, nabız, tek dokunuşla kayıt, artı günün kararını gösteren Wear OS kutucuğu ve komplikasyonu.
 
 VERİLERİN, TELEFONUNDA
 • Tamamen çevrimdışı çalışır. Hesap gerekmez.
