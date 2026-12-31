@@ -4,6 +4,8 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.newsDay.title": "What's new shows the right day",
+  "wn.c.newsDay.body": "What's new was dated 1 January 2027. The sheet and the website now show the day the release reached the apps.",
   "wn.c.todaySwapExclude.title": "Swap or exclude exercises from Today",
   "wn.c.todaySwapExclude.body":
     "Tap any exercise on Today before starting to view its 3D how-to, swap it for today, or mark it never to be suggested again. Manage excluded exercises any time in Settings › Workout › Plan details.",
@@ -717,6 +719,9 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.newsDay.title": "Novedades muestra el día correcto",
+  "wn.c.newsDay.body":
+    "Novedades estaba fechado el 1 de enero de 2027. La hoja y la web ahora muestran el día en que la versión llegó a las apps.",
   "wn.c.todaySwapExclude.title": "Cambia o excluye ejercicios desde Hoy",
   "wn.c.todaySwapExclude.body":
     "Toca cualquier ejercicio en Hoy antes de empezar para ver su guía 3D, cambiarlo para hoy o marcar que no se vuelva a sugerir. Gestiona los ejercicios excluidos en Ajustes › Entrenamiento › Detalles del plan.",
@@ -1456,6 +1461,9 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.newsDay.title": "Les nouveautés affichent le bon jour",
+  "wn.c.newsDay.body":
+    "Les nouveautés étaient datées du 1er janvier 2027. La fiche et le site indiquent maintenant le jour où la version est arrivée dans les apps.",
   "wn.c.todaySwapExclude.title": "Remplacez ou excluez des exercices depuis Aujourd’hui",
   "wn.c.todaySwapExclude.body":
     "Touchez n’importe quel exercice dans Aujourd’hui avant de commencer pour voir sa démo 3D, le remplacer pour la séance ou ne plus jamais le suggérer. Gérez les exercices exclus dans Réglages › Séance › Détails du plan.",
@@ -2199,6 +2207,9 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.newsDay.title": "Neuigkeiten zeigen den richtigen Tag",
+  "wn.c.newsDay.body":
+    "Neuigkeiten waren auf den 1. Januar 2027 datiert. Das Blatt und die Website zeigen jetzt den Tag, an dem die Version in den Apps ankam.",
   "wn.c.todaySwapExclude.title": "Übungen direkt auf Heute tauschen oder ausschließen",
   "wn.c.todaySwapExclude.body":
     "Tippe vor dem Start auf eine Übung unter Heute, um die 3D-Anleitung zu sehen, sie für heute zu tauschen oder dauerhaft auszuschließen. Ausgeschlossene Übungen verwaltest du unter Einstellungen › Workout › Plandetails.",
@@ -2936,6 +2947,9 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.newsDay.title": "Le novità mostrano il giorno giusto",
+  "wn.c.newsDay.body":
+    "Le novità erano datate 1 gennaio 2027. Il foglio e il sito ora mostrano il giorno in cui la versione è arrivata nelle app.",
   "wn.c.todaySwapExclude.title": "Sostituisci o escludi esercizi da Oggi",
   "wn.c.todaySwapExclude.body":
     "Tocca qualsiasi esercizio in Oggi prima di iniziare per vedere la guida 3D, sostituirlo per oggi o non farlo più suggerire. Gestisci gli esercizi esclusi in Impostazioni › Allenamento › Dettagli del piano.",
@@ -3672,6 +3686,8 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.newsDay.title": "新着情報の日付が正しくなりました",
+  "wn.c.newsDay.body": "新着情報の日付が2027年1月1日になっていました。シートとサイトでは、そのリリースがアプリに届いた日を表示します。",
   "wn.c.todaySwapExclude.title": "「今日」から種目の入れ替えと除外が可能に",
   "wn.c.todaySwapExclude.body":
     "開始前に「今日」の種目をタップして3Dのやり方を見たり、今日だけ別の種目に替えたり、今後提案しないよう除外できます。除外リストは設定 › ワークアウト › プランの詳細で管理できます。",
@@ -4369,6 +4385,9 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.newsDay.title": "As novidades mostram o dia certo",
+  "wn.c.newsDay.body":
+    "As novidades estavam datadas de 1 de janeiro de 2027. A folha e o site agora mostram o dia em que a versão chegou aos apps.",
   "wn.c.todaySwapExclude.title": "Troque ou exclua exercícios direto em Hoje",
   "wn.c.todaySwapExclude.body":
     "Toque em qualquer exercício em Hoje antes de começar para ver a demonstração 3D, trocá-lo para o treino de hoje ou marcar para não sugerir mais. Gerencie os exercícios excluídos em Ajustes › Treino › Detalhes do plano.",
@@ -5096,6 +5115,9 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.newsDay.title": "새 소식에 올바른 날짜가 표시됩니다",
+  "wn.c.newsDay.body":
+    "새 소식의 날짜가 2027년 1월 1일로 되어 있었습니다. 시트와 웹사이트는 이제 그 릴리스가 앱에 도착한 날을 보여 줍니다.",
   "wn.c.todaySwapExclude.title": "오늘 화면에서 바로 운동 교체 및 제외",
   "wn.c.todaySwapExclude.body":
     "시작하기 전 오늘 화면에서 운동을 탭해 3D 방법을 보거나, 오늘만 다른 운동으로 바꾸거나, 다시 추천하지 않도록 제외할 수 있어요. 제외한 운동은 설정 › 운동 › 플랜 세부 정보에서 관리할 수 있어요.",
@@ -5771,6 +5793,9 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.newsDay.title": "Co nowego pokazuje właściwy dzień",
+  "wn.c.newsDay.body":
+    "Co nowego było datowane na 1 stycznia 2027. Arkusz i strona pokazują teraz dzień, w którym wydanie trafiło do aplikacji.",
   "wn.c.todaySwapExclude.title": "Zamieniaj lub wykluczaj ćwiczenia z ekranu Dziś",
   "wn.c.todaySwapExclude.body":
     "Dotknij dowolnego ćwiczenia na ekranie Dziś przed startem, aby zobaczyć instrukcję 3D, zamienić je na dziś lub wykluczyć z przyszłych propozycji. Wykluczonymi ćwiczeniami zarządzasz w Ustawienia › Trening › Szczegóły planu.",
@@ -6495,6 +6520,8 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.newsDay.title": "Yenilikler doğru günü gösteriyor",
+  "wn.c.newsDay.body": "Yenilikler 1 Ocak 2027 tarihli görünüyordu. Sayfa ve site artık sürümün uygulamalara ulaştığı günü gösteriyor.",
   "wn.c.todaySwapExclude.title": "Bugün ekranından egzersiz değiştir veya hariç tut",
   "wn.c.todaySwapExclude.body":
     "Başlamadan önce Bugün ekranındaki herhangi bir egzersize dokunarak 3B anlatımını görebilir, bugünlük değiştirebilir veya bir daha önerilmemesini seçebilirsin. Hariç tutulanları Ayarlar › Antrenman › Plan ayrıntıları bölümünden yönetebilirsin.",

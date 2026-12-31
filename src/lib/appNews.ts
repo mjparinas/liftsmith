@@ -36,7 +36,10 @@ export interface AppRelease {
    * and a fix the patch; several bumps between two promotions share one release, which takes the newest version.
    */
   version: string;
-  /** The day it reached the apps (ISO, Pacific time): also the anchor on /whats-new/. */
+  /**
+   * The day it reached the apps (ISO, Pacific time): also the anchor on /whats-new/. Use that Pacific day, or the
+   * next promotion's Pacific day while the release is still waiting. Never add one to the previous release's day.
+   */
   day: string;
   /** English, for the website's page only. */
   headline: string;
@@ -47,12 +50,20 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
 
 /**
  * Newest first. Add a release at the top when a promotion ships something a lifter will notice, with the version it
- * ships as; a change landing before that promotion joins the top release and moves its version up.
+ * ships as and the Pacific day it reaches the apps (or the next promotion's Pacific day while it waits). Never add
+ * one to the previous release's day. A change landing before that promotion joins the top release and moves its
+ * version up.
  */
 export const RELEASES: readonly AppRelease[] = [
   {
+    version: "0.85.1",
+    day: "2026-12-30",
+    headline: "What's new shows the day the release reached the apps",
+    changes: [{ id: "newsDay", kind: "fixed", icon: "calendar", route: "settings" }],
+  },
+  {
     version: "0.85.0",
-    day: "2027-01-01",
+    day: "2026-12-30",
     headline: "Swap or exclude exercises from Today, smarter adaptive targets, and a new 3D lifter",
     changes: [
       { id: "todaySwapExclude", kind: "new", icon: "swap", route: "today" },
@@ -88,25 +99,25 @@ export const RELEASES: readonly AppRelease[] = [
   },
   {
     version: "0.80.5",
-    day: "2026-12-31",
+    day: "2026-12-19",
     headline: "Streak emails stop saying zero workouts after you’ve trained",
     changes: [{ id: "streakMailZero", kind: "fixed", icon: "flame", route: "settings" }],
   },
   {
     version: "0.80.4",
-    day: "2026-12-30",
+    day: "2026-12-19",
     headline: "Sonos volume only moves when you drag the knob",
     changes: [{ id: "sonosDragVolume", kind: "fixed", icon: "volume", unlock: "more", route: "connections" }],
   },
   {
     version: "0.80.3",
-    day: "2026-12-29",
+    day: "2026-12-18",
     headline: "Body opens at once, with the figure a moment later",
     changes: [{ id: "bodyFigureFast", kind: "fixed", icon: "bolt", route: "recovery" }],
   },
   {
     version: "0.80.1",
-    day: "2026-12-28",
+    day: "2026-12-17",
     headline: "1.25 lb microplates on home gyms, and add any change-plate size under Plates",
     changes: [
       { id: "todayBodyFast", kind: "fixed", icon: "bolt" },
@@ -115,7 +126,7 @@ export const RELEASES: readonly AppRelease[] = [
   },
   {
     version: "0.79.4",
-    day: "2026-12-27",
+    day: "2026-12-16",
     headline: "Lift pictures on Today stay small beside each exercise. Billing, logging and coaching notes stay honest",
     changes: [
       { id: "crossBodyElbow", kind: "fixed", icon: "dumbbell" },
@@ -134,7 +145,7 @@ export const RELEASES: readonly AppRelease[] = [
   },
   {
     version: "0.79.0",
-    day: "2026-12-26",
+    day: "2026-12-15",
     headline: "Today’s plan shows mini lift images, and logged sets stay put",
     changes: [
       { id: "planStills", kind: "better", icon: "dumbbell", route: "today" },
@@ -167,7 +178,7 @@ export const RELEASES: readonly AppRelease[] = [
   },
   {
     version: "0.72.1",
-    day: "2026-12-25",
+    day: "2026-12-09",
     headline: "Clearer reminder emails, and dumbbell good mornings look right",
     changes: [
       { id: "dbGoodMorning", kind: "fixed", icon: "dumbbell", route: "exercise/db-good-morning" },
@@ -176,7 +187,7 @@ export const RELEASES: readonly AppRelease[] = [
   },
   {
     version: "0.71.3",
-    day: "2026-12-24",
+    day: "2026-12-09",
     headline: "Liftsmith Coach sits clearer on the phone, and Today’s greeting fits",
     changes: [
       { id: "todayGreeting", kind: "fixed", icon: "today", route: "today" },
@@ -190,13 +201,13 @@ export const RELEASES: readonly AppRelease[] = [
   },
   {
     version: "0.71.1",
-    day: "2026-12-23",
+    day: "2026-12-08",
     headline: "Liftsmith Coach’s sheet clears the phone’s nav bar",
     changes: [{ id: "coachSheetSafe", kind: "fixed", icon: "sparkle", gate: "adult", route: "today" }],
   },
   {
     version: "0.71.0",
-    day: "2026-12-22",
+    day: "2026-12-08",
     headline: "Rate Liftsmith from Help, and store rating asks wait for happier milestones",
     changes: [
       { id: "rateMoments", kind: "better", icon: "star", gate: "native", route: "settings" },
@@ -205,19 +216,19 @@ export const RELEASES: readonly AppRelease[] = [
   },
   {
     version: "0.70.0",
-    day: "2026-12-21",
+    day: "2026-12-08",
     headline: "Liftsmith Coach: an AI coach in the app that knows your training and suggests changes you confirm",
     changes: [{ id: "liftsmithCoach", kind: "new", icon: "sparkle", gate: "adult", route: "today" }],
   },
   {
     version: "0.69.2",
-    day: "2026-12-20",
+    day: "2026-12-08",
     headline: "Largest text no longer pushes the workout sideways",
     changes: [{ id: "workoutLargeText", kind: "fixed", icon: "dumbbell", route: "today" }],
   },
   {
     version: "0.69.1",
-    day: "2026-12-19",
+    day: "2026-12-08",
     headline: "More Official Plans for trap bars, quiet homes and short sessions — plus save counts that shape Popular",
     changes: [
       { id: "planPhaseC", kind: "new", icon: "layers", route: "plans" },
@@ -226,7 +237,7 @@ export const RELEASES: readonly AppRelease[] = [
   },
   {
     version: "0.68.0",
-    day: "2026-12-18",
+    day: "2026-12-08",
     headline: "A bigger free Official Plans shelf, From Liftsmith days in the library, and save counts",
     changes: [
       { id: "planFreeShelf", kind: "better", icon: "layers", route: "plans" },
@@ -236,7 +247,7 @@ export const RELEASES: readonly AppRelease[] = [
   },
   {
     version: "0.67.0",
-    day: "2026-12-17",
+    day: "2026-12-08",
     headline: "Find Official Plans by days, kind and tags — and keep a standing program while you do a one-off day",
     changes: [
       { id: "planFilters", kind: "new", icon: "search", route: "plans" },
@@ -246,7 +257,7 @@ export const RELEASES: readonly AppRelease[] = [
   },
   {
     version: "0.66.0",
-    day: "2026-12-16",
+    day: "2026-12-08",
     headline: "Quiet moments that say more: ordinary finishes, rest days, Forged, and clearer Plans",
     changes: [
       { id: "planTags", kind: "better", icon: "layers", route: "plans" },
@@ -267,7 +278,7 @@ export const RELEASES: readonly AppRelease[] = [
   },
   {
     version: "0.62.1",
-    day: "2026-12-15",
+    day: "2026-12-07",
     headline:
       "The app notices more: a met weekly goal, plate weights on the 3D bar, a clearer anvil-and-barbell mark, and a friend following back",
     changes: [
@@ -287,7 +298,7 @@ export const RELEASES: readonly AppRelease[] = [
   },
   {
     version: "0.60.0",
-    day: "2026-12-14",
+    day: "2026-12-07",
     headline:
       "A richer live workout on the lock screen, Forge Score measured against real lifters when we have them, a fresh look for the widgets, and on Android a personal best no longer turns the screen white",
     changes: [
@@ -301,13 +312,13 @@ export const RELEASES: readonly AppRelease[] = [
   },
   {
     version: "0.58.1",
-    day: "2026-12-13",
+    day: "2026-12-05",
     headline: "Workout and Friends notifications get clearer titles and fresher wording",
     changes: [{ id: "pushNotify", kind: "better", icon: "bell" }],
   },
   {
     version: "0.58.0",
-    day: "2026-12-12",
+    day: "2026-12-05",
     headline: "Desktop web: keyboard search, rest in the tab title, a floating rest timer, and a richer install",
     changes: [
       { id: "deskKeys", kind: "new", icon: "search" },
@@ -319,7 +330,7 @@ export const RELEASES: readonly AppRelease[] = [
   },
   {
     version: "0.57.1",
-    day: "2026-12-11",
+    day: "2026-12-05",
     headline: "Friendlier empty and offline screens, an Up late greeting, and a little more feel around the edges",
     changes: [
       { id: "edgesEmpty", kind: "better", icon: "sparkle" },
@@ -329,7 +340,7 @@ export const RELEASES: readonly AppRelease[] = [
   },
   {
     version: "0.57.0",
-    day: "2026-12-10",
+    day: "2026-12-05",
     headline: "Milestones get their moment: first workout, count and plate clubs, finished blocks, and saves that say so",
     changes: [
       { id: "milestones", kind: "new", icon: "flag" },
@@ -338,7 +349,7 @@ export const RELEASES: readonly AppRelease[] = [
   },
   {
     version: "0.56.0",
-    day: "2026-12-09",
+    day: "2026-12-05",
     headline:
       "Celebration buzzes that feel like the moment, home-screen quick actions and Spotlight search on iPhone, widgets that follow light and dark, and a cleaner Android splash with predictive back",
     changes: [
@@ -351,7 +362,7 @@ export const RELEASES: readonly AppRelease[] = [
   },
   {
     version: "0.55.0",
-    day: "2026-12-08",
+    day: "2026-12-05",
     headline:
       "Celebration and polish on your wrist: personal bests and Workout done on Wear OS, Apple Watch and Garmin, plus ongoing status, weekly goal on the complication, Always On and Double Tap",
     changes: [
@@ -362,7 +373,7 @@ export const RELEASES: readonly AppRelease[] = [
   },
   {
     version: "0.54.1",
-    day: "2026-12-07",
+    day: "2026-12-05",
     headline:
       "Bumper plates: tell Liftsmith your gym has them and every bar shows same-size plates in Olympic colours; a heart rate line that moves smoothly in real time; and the workout's 3D figure no longer flickers on Android",
     changes: [
@@ -373,7 +384,7 @@ export const RELEASES: readonly AppRelease[] = [
   },
   {
     version: "0.53.0",
-    day: "2026-12-06",
+    day: "2026-12-05",
     headline:
       "Buy personal Pro once on the website for the life of the service; connect your own AI assistant; Forge Score with Bring up, share and Friends; and about two hundred Official Plans to browse, like and rank For you",
     changes: [
@@ -387,7 +398,7 @@ export const RELEASES: readonly AppRelease[] = [
   },
   {
     version: "0.49.0",
-    day: "2026-12-04",
+    day: "2026-12-05",
     headline:
       "Voice messages and GIFs in coach chat, Keep it simple for game chrome, later sets adapt mid-workout, Just 1 lift on the streak reminder, Awards is easier to scan, and the 3D figure's view buttons and grips are fixed",
     changes: [
@@ -403,7 +414,7 @@ export const RELEASES: readonly AppRelease[] = [
   },
   {
     version: "0.46.2",
-    day: "2026-12-03",
+    day: "2026-12-02",
     headline:
       "Tools opens as a rack assistant with on-the-floor tools first, a clearer Friends tab, and Why these muscles on Today in words with a link to Body for the recovery map",
     changes: [
@@ -420,7 +431,7 @@ export const RELEASES: readonly AppRelease[] = [
   },
   {
     version: "0.45.0",
-    day: "2026-12-01",
+    day: "2026-12-02",
     headline:
       "Faster setup with three focused questions and a first-workout preview, lifter skins in Settings › Look and feel, and clearer male and female 3D figures",
     changes: [
@@ -445,13 +456,13 @@ export const RELEASES: readonly AppRelease[] = [
   },
   {
     version: "0.39.0",
-    day: "2026-11-29",
+    day: "2026-11-27",
     headline: "Lift mastery stars for every exercise, with figure colours, share card frames and profile titles to unlock",
     changes: [{ id: "mastery", kind: "new", icon: "star" }],
   },
   {
     version: "0.38.0",
-    day: "2026-11-28",
+    day: "2026-11-27",
     headline:
       "30-day challenges with the day's number on Today, a free workout generator on the website, share any best or max as a card, exercise charts with new bests in gold, website widgets for gym owners, print any routine on one page, and start hold timers on your watch",
     changes: [
@@ -469,7 +480,7 @@ export const RELEASES: readonly AppRelease[] = [
   },
   {
     version: "0.31.0",
-    day: "2026-11-27",
+    day: "2026-11-26",
     headline:
       "Workouts on your watch with your phone away, and bar speed from your wrist: your watch measures each rep, buzzes when it's time to end the set and tunes your first weight",
     changes: [
@@ -499,7 +510,7 @@ export const RELEASES: readonly AppRelease[] = [
   },
   {
     version: "0.20.1",
-    day: "2026-11-26",
+    day: "2026-11-25",
     headline: "My team for school athletes, and coaches lay out programs on a week and a month with Auto-arrange",
     changes: [
       { id: "myTeam", kind: "new", icon: "trophy" },
@@ -532,7 +543,7 @@ export const RELEASES: readonly AppRelease[] = [
   },
   {
     version: "0.15.0",
-    day: "2026-11-23",
+    day: "2026-11-24",
     headline: "Amy voice for the voice coach, and check for updates from Settings on the phones",
     changes: [
       { id: "voiceAmy", kind: "new", icon: "speaker" },
@@ -553,7 +564,7 @@ export const RELEASES: readonly AppRelease[] = [
   },
   {
     version: "0.12.0",
-    day: "2026-11-21",
+    day: "2026-11-20",
     headline:
       "Pregnancy and postpartum mode, five new training seasons, a number on the app icon, workouts from other apps, form videos, a routine library, team sessions for school coaches, every location of a gym chain, insights for gym owners and Undo after deleting a workout",
     changes: [
