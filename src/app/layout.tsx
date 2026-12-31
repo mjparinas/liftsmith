@@ -47,6 +47,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" data-theme="dark">
       <head>
         <SplashLinks />
+        {/* llms.txt v2: agents find the site overview without guessing the path (docs/decisions/public-pages-and-seo.md). */}
+        <link rel="describedby" href="/llms.txt" type="text/markdown" />
       </head>
       <body className="min-h-dvh antialiased">
         {children}
