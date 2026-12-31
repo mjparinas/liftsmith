@@ -81,6 +81,34 @@ describe("staff deciding", () => {
     expect(await reportedPlaces()).toEqual([]);
   });
 
+  it("a detail staff fixed by hand survives a later map import", async () => {
+    // The map has a wrong number and street for gym 1; staff fix both from a report.
+    const map = (tags: Record<string, string>) =>
+      placesFromOsm([{ type: "node", id: 1, lat: 49.1, lon: -122.6, tags: { leisure: "fitness_centre", name: "Iron Works", ...tags } }], {
+        city: "Langley",
+        region: "BC",
+        country: "CA",
+      });
+    await savePlaces(
+      map({ phone: "+1-604-555-0100", "addr:housenumber": "9", "addr:street": "Old Road", website: "https://iron.example/" }),
+      NOW,
+    );
+    await reportPlace("ip:1", a, "wrong", "Old number", NOW);
+    expect(await decidePlace("staff@x", a, "edit", { phone: "604-555-0199", address: "1 Main St" }, NOW)).toEqual({ ok: true });
+    expect(String((await query("SELECT staff_fields FROM gym_places WHERE id = ?", [a]))[0]!.staff_fields)).toBe("address,phone");
+    // The map still has the old number and street, and a new website: the import keeps staff's two, takes the rest.
+    await savePlaces(
+      map({ phone: "+1-604-555-0100", "addr:housenumber": "9", "addr:street": "Old Road", website: "https://iron2.example/" }),
+      NOW + 1,
+    );
+    const p = (await placeById(a))!;
+    expect([p.phone, p.address, p.website]).toEqual(["604-555-0199", "1 Main St", "https://iron2.example/"]);
+    // A second edit adds to the list rather than replacing it.
+    await reportPlace("ip:2", a, "wrong", "", NOW + 2);
+    expect(await decidePlace("staff@x", a, "edit", { hours: "Mo-Fr 09:00-16:00" }, NOW + 2)).toEqual({ ok: true });
+    expect(String((await query("SELECT staff_fields FROM gym_places WHERE id = ?", [a]))[0]!.staff_fields)).toBe("address,hours,phone");
+  });
+
   it("merge moves the lifters, hides the duplicate and sends its page and app link to the kept gym", async () => {
     await joinPlace("acc:1", b, NOW);
     await joinPlace("acc:2", b, NOW);

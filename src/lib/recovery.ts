@@ -73,12 +73,17 @@ function tau(m: Muscle): number {
 export function recovery(events: readonly AppEvent[], now: number): Record<Muscle, number> {
   const fatigue = Object.fromEntries(MUSCLES.map((m) => [m, 0])) as Record<Muscle, number>;
   const horizon = now - 7 * 24 * 3600_000;
-  for (const e of eventLog(events).sets) {
+  const log = eventLog(events);
+  for (const e of log.sets) {
     // Rehab beside the lifting is light by design and doesn't tire a muscle out (sessions-with-parts.md, stage 5).
     if (e.at < horizon || e.at > now || e.partId === "rehab") continue;
     const ex = EXERCISE_BY_ID.get(e.exerciseId);
     if (!ex) continue;
-    const effort = e.rir >= 4 ? 0.6 : e.rir >= 3 ? 0.8 : 1;
+    const rated = log.effortRir.get(e.id);
+    const missed = !e.tag && e.targetReps > 0 && e.reps < e.targetReps;
+    const rir = rated !== undefined ? rated : missed ? 0 : e.rir;
+    const baseEffort = rir >= 4 ? 0.6 : rir >= 3 ? 0.8 : rir <= 0 ? 1.15 : 1;
+    const effort = baseEffort * (e.tag ? 0.5 : 1);
     const age = now - e.at;
     for (const m of ex.primary) fatigue[m] += PER_SET * effort * Math.exp(-age / tau(m));
     for (const m of ex.secondary) fatigue[m] += PER_SET * 0.5 * effort * Math.exp(-age / tau(m));

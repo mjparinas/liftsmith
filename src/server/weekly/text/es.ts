@@ -1444,4 +1444,15 @@ export const emails: Record<string, Words> = {
     ],
     dyk: "Apple y Google deciden si aparece el aviso; Valorar Liftsmith siempre abre la ficha.",
   },
+  "today-swap-exclude": {
+    title: "Cambia o excluye un ejercicio antes de empezar",
+    intro: "No hace falta iniciar el entrenamiento para revisar o cambiar un ejercicio del plan de Hoy.",
+    points: [
+      "Toca cualquier ejercicio planificado en Hoy para ver su guía 3D, consejos de técnica, notas y ajustes antes de tocar Empezar.",
+      "Cámbialo al momento para hoy, y el plan mantendrá tu elección aunque muevas el control de duración.",
+      "Activa No volver a sugerir este ejercicio para dejarlo fuera de futuros planes adaptativos y sugerencias de cambio.",
+      "Los días para apretar ahora suben una repetición o un escalón de peso en tu ejercicio principal, y las nuevas variantes estiman su peso inicial desde ejercicios parecidos que ya registraste.",
+    ],
+    dyk: "En Ajustes › Entrenamiento › Detalles del plan › Ejercicios excluidos puedes recuperar un ejercicio excluido cuando quieras.",
+  },
 };

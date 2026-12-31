@@ -351,6 +351,17 @@ const SAME_FIELDS = [
  * Details the gym's own website may have filled in (gymEnrich.ts), and a chain found from the names of others
  * (gymChains.ts): the map never blanks one, only replaces it.
  */
+/**
+ * The details staff fixed by hand on a gym (`gym_places.staff_fields`, a comma list written by decidePlace's edit): a
+ * map import keeps each as staff wrote it, so a number or street the map still has wrong can't come back.
+ */
+export function staffFields(v: unknown): string[] {
+  return String(v ?? "")
+    .split(",")
+    .map((f) => f.trim())
+    .filter(Boolean);
+}
+
 const KEEP_IF_MAP_EMPTY = [
   "address",
   "hours",
@@ -405,7 +416,7 @@ export async function savePlaces(drafts: PlaceDraft[], now = Date.now()): Promis
       400,
     ).map((part) =>
       query(
-        `SELECT id, claimed_by, source_ref, city_slug, ${SAME_FIELDS.join(", ")} FROM gym_places WHERE source_ref IN (${part.map(() => "?").join(",")})`,
+        `SELECT id, claimed_by, source_ref, city_slug, staff_fields, ${SAME_FIELDS.join(", ")} FROM gym_places WHERE source_ref IN (${part.map(() => "?").join(",")})`,
         part,
       ),
     ),
@@ -450,6 +461,8 @@ export async function savePlaces(drafts: PlaceDraft[], now = Date.now()): Promis
           : { ...d, region: s(old.region) || d.region, country: s(old.country) || d.country };
       if (citySlugOf(next.city, next.region) !== s(old.city_slug)) moves.push(s(old.id));
       for (const f of KEEP_IF_MAP_EMPTY) if (!next[f] && s(old[f])) (next as Record<string, unknown>)[f] = s(old[f]);
+      // A detail staff fixed by hand stays as they wrote it, whatever the map says (decidePlace's edit).
+      for (const f of staffFields(old.staff_fields)) if (f in next) (next as Record<string, unknown>)[f] = s(old[f]);
       if (SAME_FIELDS.every((f) => String(next[f]) === String(old[f] ?? ""))) {
         out.unchanged++;
         continue;

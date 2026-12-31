@@ -386,6 +386,7 @@ export interface PickWeights {
 export function buildWeights(swaps: readonly TasteSwap[], training: Profile["training"], now: number, fresh = false): PickWeights {
   const base = fresh ? BASE_FRESH : BASE;
   const liked = new Set(training?.favourites ?? []);
+  const excluded = new Set(training?.excluded ?? []);
   const resets = training?.pickResets ?? {};
   const away = new Map<string, number>();
   const into = new Map<string, number>();
@@ -403,10 +404,11 @@ export function buildWeights(swaps: readonly TasteSwap[], training: Profile["tra
     return { liked: liked.has(id), away: a, into: i, factor };
   };
   return {
-    weight: (id) => start(id, liked, base) * taste(id).factor,
+    weight: (id) => (excluded.has(id) ? 0 : start(id, liked, base) * taste(id).factor),
     taste,
     lowered: () =>
       [...away.keys()]
+        .filter((id) => !excluded.has(id))
         .map((id) => ({ id, f: taste(id).factor }))
         .filter((x) => x.f < 0.8)
         .sort((x, y) => x.f - y.f || x.id.localeCompare(y.id))

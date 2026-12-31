@@ -112,4 +112,18 @@ describe("Settings › Workout preferences", () => {
     expect(training()?.exercises?.["back-squat"]).toEqual({ reps: [3, 5] });
     expect(training()?.favourites).toEqual(["back-squat"]);
   });
+
+  it("excludes an exercise, drops it from favourites, and resets taste penalties when un-excluded", async () => {
+    const user = userEvent.setup();
+    useApp.getState().setProfile({ training: { favourites: ["back-squat"] } });
+    render(<TrainingSettings />);
+    const excl = screen.getByRole("group", { name: "Exclude an exercise: pick a muscle" });
+    await user.click([...excl.querySelectorAll("button")].find((b) => b.textContent === "Quads")!);
+    await user.click(screen.getByRole("button", { name: /^Back squat/ }));
+    expect(training()?.excluded).toEqual(["back-squat"]);
+    expect(training()?.favourites).toEqual([]);
+    await user.click(screen.getByRole("button", { name: "Remove Back squat from excluded exercises" }));
+    expect(training()?.excluded).toBeUndefined();
+    expect(training()?.pickResets?.["back-squat"]).toBeGreaterThan(0);
+  });
 });

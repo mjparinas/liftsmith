@@ -1,7 +1,9 @@
 import { exercise } from "./exercises";
 import { setSeconds, type PlanItem } from "./generator";
 import { t } from "./i18n";
+import { groupRange, SWITCH_REST } from "./superset";
 import type { Equipment } from "./types";
+import { WARMUP_REST } from "./warmup";
 
 // Changing the plan mid-workout (Melvin picked it, 2026-11-09). Other apps plan before you start and
 // leave you on your own once you're in the gym. Here the lifter can say "I've only got 15 minutes
@@ -15,15 +17,52 @@ export function priority(item: PlanItem, position: number): number {
   return kind * 10 - position * 0.1;
 }
 
-/** Seconds the rest of the session needs from here, counting only the sets still to do. */
+/**
+ * Seconds the rest of the session needs from here, counting remaining working sets, untouched warm-up sets and
+ * shared superset rests (matching `planSeconds` in generator.ts).
+ */
 export function remainingSeconds(items: readonly PlanItem[], index: number, doneOnCurrent: number): number {
   let total = 0;
-  for (let i = index; i < items.length; i++) {
-    const it = items[i]!;
-    const left = i === index ? it.sets - doneOnCurrent : it.sets;
-    if (left <= 0) continue;
-    const ex = exercise(it.exerciseId);
-    total += left * setSeconds(ex, it.target.reps) + left * it.restSec + (i === index && doneOnCurrent > 0 ? 0 : 60);
+  let first = true;
+  for (let i = index; i < items.length;) {
+    const [, rawEnd] = groupRange(items, i);
+    const s = i;
+    const e = Math.min(items.length - 1, Math.max(i, rawEnd));
+    if (s === e) {
+      const it = items[i]!;
+      const left = i === index ? it.sets - doneOnCurrent : it.sets;
+      if (left > 0) {
+        const ex = exercise(it.exerciseId);
+        const started = i === index && doneOnCurrent > 0;
+        const warm = started ? 0 : (it.warmup ?? []).reduce((sum, w) => sum + setSeconds(ex, w.reps) + WARMUP_REST, 0);
+        total += (started ? 0 : 60) + warm + left * setSeconds(ex, it.target.reps) + Math.max(0, left - 1) * it.restSec;
+        if (!first) total += it.restSec;
+        first = false;
+      }
+      i++;
+      continue;
+    }
+    let rounds = 0;
+    let totalSets = 0;
+    let maxRest = 0;
+    for (let k = s; k <= e; k++) {
+      const it = items[k]!;
+      const left = k === index ? it.sets - doneOnCurrent : it.sets;
+      if (left <= 0) continue;
+      const ex = exercise(it.exerciseId);
+      const started = k === index && doneOnCurrent > 0;
+      const warm = started ? 0 : (it.warmup ?? []).reduce((sum, w) => sum + setSeconds(ex, w.reps) + WARMUP_REST, 0);
+      total += (started ? 0 : 60) + warm + left * setSeconds(ex, it.target.reps);
+      rounds = Math.max(rounds, left);
+      totalSets += left;
+      maxRest = Math.max(maxRest, it.restSec);
+    }
+    if (totalSets > 0) {
+      const switches = Math.max(0, totalSets - 1 - Math.max(0, rounds - 1));
+      total += switches * SWITCH_REST + Math.max(0, rounds - 1) * maxRest + (first ? 0 : maxRest);
+      first = false;
+    }
+    i = e + 1;
   }
   return total;
 }

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { makeGym } from "./defaults";
 import { EXERCISE_BY_ID } from "./exercises";
 import type { PlanItem } from "./generator";
-import { effortBias, exerciseSignal, holdsBack, midAdjust, midAdjustNext } from "./midAdjust";
+import { effortBias, exerciseSignal, holdsBack, midAdjust, midAdjustNext, patchItem, pickNextAdjustIndex, sharesMuscle } from "./midAdjust";
 import type { Profile, SetEvent } from "./types";
 
 const gym = makeGym("commercial", "kg", "g1");
@@ -277,5 +277,37 @@ describe("midAdjustNext", () => {
     const patched = applyMidTargets(targets, 1, { weight: 95, reps: 3, note: "Lighter" })!;
     expect(patched[1]).toEqual({ weight: 95, reps: 3 });
     expect(patched[2]).toEqual({ weight: 100, reps: 3, amrap: true });
+  });
+
+  it("targets the next fresh exercise sharing a muscle, and limits cross-muscle nudges to systemic fatigue", () => {
+    const mk = (exerciseId: string, midNudged = false): PlanItem => ({
+      exerciseId,
+      sets: 3,
+      restSec: 120,
+      focus: EXERCISE_BY_ID.get(exerciseId)!.primary[0]!,
+      target: { weight: 60, reps: 8, rir: 2, note: "" },
+      ...(midNudged ? { midNudged: true } : {}),
+    });
+    expect(sharesMuscle(EXERCISE_BY_ID.get("bench-press")!, EXERCISE_BY_ID.get("cable-pushdown")!)).toBe(true);
+    expect(sharesMuscle(EXERCISE_BY_ID.get("bench-press")!, EXERCISE_BY_ID.get("seated-cable-row")!)).toBe(false);
+
+    // Bench Press (0) → Seated Cable Row (1) → Cable Pushdown (2): both hard and easy signals route to Pushdown (2).
+    const plan = [mk("bench-press"), mk("seated-cable-row"), mk("cable-pushdown")];
+    expect(pickNextAdjustIndex(plan, 0, -1, (i) => i > 0, 1)).toBe(2);
+    expect(pickNextAdjustIndex(plan, 0, 1, (i) => i > 0, 0)).toBe(2);
+
+    // Easy signal on Barbell Curl never bumps an unrelated Leg Curl.
+    const unrelatedEasy = [mk("barbell-curl"), mk("lying-leg-curl")];
+    expect(pickNextAdjustIndex(unrelatedEasy, 0, 1, (i) => i > 0, 0)).toBeNull();
+
+    // Hard single isolation lift (Standing Calf Raise) does not drop Back Squat unless 2+ lifts ran hard.
+    const isoThenSquat = [mk("standing-calf-raise"), mk("back-squat")];
+    expect(pickNextAdjustIndex(isoThenSquat, 0, -1, (i) => i > 0, 1)).toBeNull();
+    expect(pickNextAdjustIndex(isoThenSquat, 0, -1, (i) => i > 0, 2)).toBe(1);
+
+    // An item already nudged once before its first set is skipped so two earlier lifts don't double-drop it.
+    const nudged = patchItem(plan[2]!, 0, { weight: 55, reps: 8, note: "Lighter" });
+    expect(nudged.midNudged).toBe(true);
+    expect(pickNextAdjustIndex([plan[0]!, plan[1]!, nudged], 0, -1, (i) => i > 0, 1)).toBe(1);
   });
 });

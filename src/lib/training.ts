@@ -48,7 +48,29 @@ export function isFavourite(profile: Pick<Profile, "training">, exerciseId: stri
 
 export function toggleFavourite(t: TrainingPrefs | undefined, exerciseId: string): TrainingPrefs {
   const list = t?.favourites ?? [];
-  return { ...t, favourites: list.includes(exerciseId) ? list.filter((x) => x !== exerciseId) : [...list, exerciseId] };
+  const adding = !list.includes(exerciseId);
+  const favourites = adding ? [...list, exerciseId] : list.filter((x) => x !== exerciseId);
+  const excluded = adding && t?.excluded?.includes(exerciseId) ? t.excluded.filter((x) => x !== exerciseId) : t?.excluded;
+  return { ...t, favourites, ...(excluded !== undefined ? { excluded } : {}) };
+}
+
+export function isExcluded(profile: Pick<Profile, "training">, exerciseId: string): boolean {
+  return !!profile.training?.excluded?.includes(exerciseId);
+}
+
+/** Adds or removes an exercise from the excluded list; un-excluding also clears earlier taste-swap penalties. */
+export function toggleExcluded(t: TrainingPrefs | undefined, exerciseId: string, now?: number): TrainingPrefs {
+  const list = t?.excluded ?? [];
+  const adding = !list.includes(exerciseId);
+  const excluded = adding ? [...list, exerciseId] : list.filter((x) => x !== exerciseId);
+  const favourites = adding && t?.favourites?.includes(exerciseId) ? t.favourites.filter((x) => x !== exerciseId) : t?.favourites;
+  const pickResets = !adding && now !== undefined ? { ...t?.pickResets, [exerciseId]: now } : t?.pickResets;
+  return {
+    ...t,
+    excluded: excluded.length ? excluded : undefined,
+    ...(favourites !== undefined ? { favourites } : {}),
+    ...(pickResets !== undefined ? { pickResets } : {}),
+  };
 }
 
 /** Forgets the swaps that lowered an exercise's pick weight (pickWeights.ts): only swaps after `now` count again. */
