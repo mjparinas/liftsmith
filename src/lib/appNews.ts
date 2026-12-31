@@ -56,10 +56,13 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.85.1",
-    day: "2026-12-30",
-    headline: "What's new shows the day the release reached the apps",
-    changes: [{ id: "newsDay", kind: "fixed", icon: "calendar", route: "settings" }],
+    version: "0.85.2",
+    day: "2026-12-31",
+    headline: "Burpees that stay above the floor, and What's new on the right day",
+    changes: [
+      { id: "burpeeFloor", kind: "fixed", icon: "dumbbell", route: "exercise/burpee" },
+      { id: "newsDay", kind: "fixed", icon: "calendar", route: "settings" },
+    ],
   },
   {
     version: "0.85.0",
