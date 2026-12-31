@@ -13,6 +13,8 @@ const at = (J: Joints, name: string) => (J as unknown as Record<string, Vec>)[na
 /** Foot pitch lying back along the floor, and the ankle's height then. */
 const LAID = { pitch: 152, ankle: 0.071 };
 const AIR = 0.004;
+/** The middle of the head above the floor when a lifter lies on the back of it. */
+const SKULL = 0.115;
 
 /** How far the foot's sole points down, in degrees, from its heel and toe. */
 const pitchOf = (heel: Vec, toe: Vec) => (Math.atan2(heel[1] - toe[1], toe[0] - heel[0]) * 180) / Math.PI;
@@ -30,7 +32,9 @@ function slide(hip: Vec, ankle: Vec, up: number): number {
 export function plantFeet(m: Motion, id: string, B: Body, F: Figure): Motion {
   if (m.roll) return m;
   const seen = samples(m, 8).map((d) => jointsAt(m, B, d));
-  if (!seen.some((J) => at(J, "toeL")[1] < -0.01 || at(J, "toeR")[1] < -0.01)) return m;
+  // where each part of the rep starts and ends too: a plank held between two jumps is easy to step over
+  const ends = m.phases.flatMap(([, from, to]) => [from, to]).map((d) => jointsAt(m, B, d));
+  if (![...seen, ...ends].some((J) => at(J, "toeL")[1] < -0.01 || at(J, "toeR")[1] < -0.01)) return m;
   const kneels = {} as Record<Side, boolean>;
   for (const s of SIDES)
     // a bear crawl holds its knees just off the floor, up on its toes
@@ -101,8 +105,11 @@ export function layHead(m: Motion): Motion {
       const u = norm(sub(P.sh, P.hip));
       const low = smooth(0.24, 0.18, P.sh[1]) * smooth(0, -0.2, u[0]);
       if (low <= 0 || u[1] >= 0.1) return P;
-      // solve() tips the head up by this much of `headBlend`: enough here to leave it just above level
-      const level = (2 * (0.1 - u[1])) / (1.1 - u[1]);
+      // The higher the hips, the lower the neck points, so the chin tucks to keep the back of the head on the floor.
+      const neck = P.sh[1] + u[1] * b.neck;
+      const tip = clamp((SKULL - neck) / (b.head[1] * 0.94), 0.1, 0.6);
+      // solve() tips the head up by this much of `headBlend`
+      const level = (2 * (tip - u[1])) / (1 + tip - u[1]);
       const blend = P.headBlend ?? 0.45;
       return { ...P, headBlend: lerp(blend, Math.max(blend, level), low) };
     },

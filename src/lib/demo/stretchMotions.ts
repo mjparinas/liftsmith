@@ -2,8 +2,10 @@ import { motionFor, type Motion } from "./motions";
 import {
   add,
   ANKLE_H,
+  ankleBehind,
   clamp,
   ik,
+  KNEEL,
   len,
   lerp,
   lerpV,
@@ -732,8 +734,8 @@ function ankleRocks(): Motion {
 /** A long low lunge, right foot forward, left hand down; the right arm goes from the floor (0) to the sky (1). */
 function lungeReach(B: Body, k: number): Pose {
   const front = V(0.48, ANKLE_H, 0.14);
-  const rear = V(-0.62, ANKLE_H + 0.02, -0.12);
   const hip = V(-0.02, 0.44);
+  const knee = V(hip[0] - Math.sqrt(B.thigh ** 2 - (hip[1] - KNEEL.knee) ** 2), KNEEL.knee);
   const sh = torsoAt(B, hip, 62);
   const jR = shJ(B, hip, sh, 1);
   const a = lerp(-75, 95, k);
@@ -741,7 +743,7 @@ function lungeReach(B: Body, k: number): Pose {
   return {
     hip,
     sh,
-    ankle: per(leg(B, hip, -1, rear), leg(B, hip, 1, front)),
+    ankle: per(ankleBehind(B, knee, -0.12), leg(B, hip, 1, front)),
     foot: { L: 70, R: 0 },
     kneePole: per(V(0.2, -1, -0.1), V(1, 0.4, 0.2)),
     hand: per(arm(B, hip, sh, -1, V(front[0] - 0.05, 0.04, 0.0), 0.99), arm(B, hip, sh, 1, up, 0.97)),
@@ -760,15 +762,16 @@ function cobra(): Motion {
     load: "none",
     stance: 0.1,
     pose(B, d) {
-      const hip = V(0, FLOOR_HIP);
+      const hip = V(0, FLOOR_HIP + 0.015);
       const e = lerp(14, 40, d);
       const sh = torsoAt(B, hip, 90 - e);
       const hand = (sgn: number) => arm(B, hip, sh, sgn, V(sh[0] - 0.02, 0.04, sgn * (B.shW + 0.08)), 0.99);
-      const ankle = (sgn: number) => leg(B, hip, sgn, V(-legMax(B), ANKLE_H + 0.01, sgn * 0.12), 0.98);
+      const fall = hip[1] - KNEEL.knee;
+      const knee = V(-Math.sqrt(B.thigh * B.thigh - fall * fall), KNEEL.knee);
       return {
         hip,
         sh,
-        ankle: per(ankle(-1), ankle(1)),
+        ankle: per(ankleBehind(B, knee, -0.12), ankleBehind(B, knee, 0.12)),
         foot: 85,
         kneePole: V(0, -1, 0.1),
         hand: per(hand(-1), hand(1)),
@@ -960,6 +963,8 @@ function butterfly(): Motion {
   };
 }
 
+/** The middle of a shin lying across the floor. */
+const SHIN_UP = 0.085;
 function pigeon(): Motion {
   return {
     phases: HOLD,
@@ -968,7 +973,11 @@ function pigeon(): Motion {
     pose(B, d) {
       const hip = V(0, 0.22);
       const sh = torsoAt(B, hip, lerp(18, 62, d));
-      const front = leg(B, hip, 1, V(0.3, ANKLE_H + 0.01, -0.18));
+      // the front shin lies across the floor from the knee, out to the side
+      const drop = hip[1] - SHIN_UP;
+      const out = Math.sqrt(B.thigh ** 2 - drop ** 2);
+      const knee = V(out * 0.82, SHIN_UP, B.hipW + out * 0.57);
+      const front = add(knee, mul(V(-0.24, 0, -0.97), B.shin));
       const back = leg(B, hip, -1, V(-legMax(B), ANKLE_H + 0.01, -0.12), 0.98);
       const hand = (sgn: number) => arm(B, hip, sh, sgn, V(sh[0] + 0.25, 0.04, sgn * 0.22), 0.99);
       return {
@@ -976,7 +985,7 @@ function pigeon(): Motion {
         sh,
         ankle: per(back, front),
         foot: { L: 85, R: 30 },
-        kneePole: per(V(0, -1, 0), V(0.6, -0.4, 1)),
+        kneePole: per(V(0, -1, 0), sub(knee, hipJ(B, hip, 1))),
         hand: per(hand(-1), hand(1)),
         elbowPole: V(-1, 0, 0.4),
         headBlend: 0.6,

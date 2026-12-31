@@ -26,6 +26,25 @@ describe("releases", () => {
     for (const r of RELEASES) expect(r.changes.length).toBeGreaterThan(0);
   });
 
+  // Agents once dated each new release one day after the last, then left the top stuck on 2027-01-01.
+  // The day is the Pacific day the release reaches the apps, or the next promotion's day while it waits.
+  it("dates every release on a real Pacific day, never a placeholder in the future", () => {
+    const pacific = (ms: number) =>
+      new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit" }).format(ms);
+    const today = pacific(Date.now());
+    const tomorrow = (() => {
+      const noon = new Date(`${today}T12:00:00Z`);
+      noon.setUTCDate(noon.getUTCDate() + 1);
+      return noon.toISOString().slice(0, 10);
+    })();
+    for (const r of RELEASES) {
+      expect(r.day, r.version).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(Number.isNaN(new Date(`${r.day}T12:00:00Z`).getTime()), r.day).toBe(false);
+      expect(r.day <= tomorrow, `${r.version} is dated ${r.day}, after ${tomorrow}`).toBe(true);
+    }
+    expect(LATEST.day <= tomorrow, `What's new is dated ${LATEST.day}`).toBe(true);
+  });
+
   // docs/decisions/app-versions.md: a feature bumps the minor version and comes with its release here, a fix
   // bumps the patch, and several bumps before one promotion share the top release (moving its version up so
   // scripts/play-notes.mjs always finds the exact version in package.json).
@@ -56,8 +75,9 @@ describe("releases", () => {
   });
 
   it("feed the website's page in English", () => {
+    const sameDay = RELEASES.filter((r) => r.day === LATEST.day);
     const day = WHATS_NEW.find((d) => d.day === LATEST.day);
-    expect(day?.items).toHaveLength(LATEST.changes.length);
+    expect(day?.items).toHaveLength(sameDay.reduce((n, r) => n + r.changes.length, 0));
     expect(day?.items.every((i) => i.title && i.body)).toBe(true);
   });
 });

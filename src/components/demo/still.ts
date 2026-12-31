@@ -2,7 +2,7 @@
 
 import { loadFigure, perform } from "@/lib/demo/figure";
 import { SKEL_MAX } from "@/lib/demo/mesh";
-import { targetsFor } from "@/lib/demo/motions";
+import { targetsFor, type Motion } from "@/lib/demo/motions";
 import { BODIES, lerp, type BodyKey } from "@/lib/demo/rig";
 
 import { VIEW_YAW, type DemoSettings, type Scene } from "./engine";
@@ -23,10 +23,11 @@ export interface StillOptions {
   unit?: "kg" | "lb" | null;
 }
 
-/** How far through the rep to freeze: halfway through the phase with the most effort. */
-export function stillPoint(phases: readonly (readonly [number, number, number, string, number])[]): number {
-  let best = phases[0];
-  for (const p of phases) if (best && p[4] > best[4]) best = p;
+/** How far through the rep to freeze: where the move says, or halfway through the phase with the most effort. */
+export function stillPoint(motion: Pick<Motion, "phases" | "still">): number {
+  if (motion.still !== undefined) return motion.still;
+  let best = motion.phases[0];
+  for (const p of motion.phases) if (best && p[4] > best[4]) best = p;
   return best ? lerp(best[1], best[2], 0.5) : 0.5;
 }
 
@@ -40,7 +41,7 @@ export async function figureStill(o: StillOptions): Promise<HTMLCanvasElement | 
     scene = createScene3D(canvas);
     const p = perform(o.exerciseId, BODIES[o.body], figure);
     const { motion, body, place, box } = p;
-    const d = stillPoint(motion.phases);
+    const d = stillPoint(motion);
     const at = p.posed(d);
     const meshes = newMeshes(p, targetsFor(o.exerciseId));
     poseMeshes(p, at, meshes);

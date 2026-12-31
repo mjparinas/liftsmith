@@ -29,6 +29,27 @@ included. This file holds how the figure is drawn; what each exercise looks like
   shoulders with the elbows high in a front squat), stays centred on the lifter, and clears the head, thighs and shins on
   the way past. Feet stay planted where the exercise puts them, on the ball of the foot when the heel is up, and toes don't
   go through the floor.
+- **Knees and hands stay above the floor in a burpee** (Melvin, 2026-12-30: "fix the knees dipping into the floor on
+  burpees"; the thighs went 6 cm under). When the feet jump back to a plank or in from it, the shoulders stay over the
+  hands, the hips pike up and the feet leave the floor (`jumpedTo` on a `Key`, `keyframes` in `motions.ts`), in every
+  burpee, squat thrust and devil press. A hand on the floor doesn't move while the chest trails the hips (`natural.ts`),
+  and one coming off it keeps its palm level until the fingers have room to hang (`hands.ts`). A new move where the feet
+  jump to a plank sets `jumpedTo`.
+- **A kneeling knee rests on the floor, not in it** (Melvin, 2026-12-30: "fix these … thighs on knee push-ups, knee
+  planks and the cobra stretch, and the head on handstand push-ups"; 5 to 6 cm under). A move on the knees or lying face
+  down puts the ankle with `ankleBehind(body, knee, z)` and the knee at `KNEEL.knee` (`rig.ts`), never by eye: slack in the
+  leg folds the knee down. A handstand push-up stops when the crown touches, and in a glute bridge the chin tucks as the
+  hips rise (`layHead`).
+- **Climbers, archers, hindu push-ups, nordics and the pigeon and World's Greatest stretches stay out of the floor too**
+  (Melvin, 2026-12-31, "the other fixes"; they went 2.5 to 3.5 cm under, now under 1 cm). A **mountain climber** swings each thigh from the long leg behind to a knee under the chest,
+  the shin trailing it, with the hips a little higher and the knees a little out as they pass, because a thigh is longer
+  than a plank's hips are high. Its still picture is taken with the knee driven up (`still` on a `Motion`), not
+  halfway, where the passing knees look like a bear crawl. An **archer or typewriter push-up** has the hands wide and goes over one until the other
+  arm is straight. A **hindu push-up** comes up on straight legs. The **band-assisted nordic**'s band comes from overhead
+  to the chest, as its setup says, so the hands are free to catch the floor. A **reverse
+  Nordic** leans back from the knees (it used to play the Nordic curl, leaning forward). Pigeon's front shin lies across the floor. Still
+  1.5 to 2 cm: the thighs at the far end of an ab-wheel or ring rollout and a deficit push-up, and a forearm in a plank hip
+  twist and a knee plank.
 
 ## How it's built
 
