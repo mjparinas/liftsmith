@@ -51,10 +51,12 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.84.3",
+    version: "0.85.0",
     day: "2027-01-01",
-    headline: "A new 3D lifter, and flat bench and incline take turns on chest days",
+    headline: "Swap or exclude exercises from Today, smarter adaptive targets, and a new 3D lifter",
     changes: [
+      { id: "todaySwapExclude", kind: "new", icon: "swap", route: "today" },
+      { id: "adaptiveTargets", kind: "better", icon: "target", route: "today" },
       { id: "deadBugReps", kind: "fixed", icon: "clock", route: "exercise/dead-bug" },
       { id: "plankUpDownReps", kind: "fixed", icon: "clock", route: "exercise/plank-up-down" },
       { id: "pulseReps", kind: "fixed", icon: "clock", route: "exercise/squat-pulse" },

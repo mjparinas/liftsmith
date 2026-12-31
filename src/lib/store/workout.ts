@@ -13,7 +13,16 @@ import { t } from "../i18n";
 import { activeInjuries } from "../injury";
 import { roundLoad } from "../loads";
 import { deleteEvents } from "../localdb";
-import { effortBias, exerciseSignal, holdsBack, midAdjust, midAdjustNext, patchItem, type MidSuggest } from "../midAdjust";
+import {
+  effortBias,
+  exerciseSignal,
+  holdsBack,
+  midAdjust,
+  midAdjustNext,
+  patchItem,
+  pickNextAdjustIndex,
+  type MidSuggest,
+} from "../midAdjust";
 import { cardioItem, extraOffer, rehabItems, type ExtraOffer } from "../partExtras";
 import { pickWeights } from "../pickWeights";
 import { bodyMode } from "../pregnancy";
@@ -29,6 +38,7 @@ import { afterSet, linksOf, toggleLink } from "../superset";
 import { takenPick } from "../takenSwap";
 import { cancelTimer } from "../timerRun";
 import { toast } from "../toast";
+import { toggleExcluded } from "../training";
 import type { AppEvent, Gym, LoadKind, Muscle, Profile, Rating, Routine, SetTag } from "../types";
 import { WARMUP_REST, warmupFor, warmupsOn } from "../warmup";
 import { persistActive, setsDone, uid, type Ctx } from "./shared";
@@ -386,21 +396,30 @@ export function afterLog(
   if (step.finished && !a.tag) next.askFeedback = item.exerciseId; // Exercise finished: ask how it felt.
   if (step.index !== a.index) {
     next = loadItem(all, next, Math.min(step.index, items.length), now);
-    // Next exercise adapts from how the one just finished went (fresh exercises only).
-    if (step.finished && !a.tag && profile && next.index < next.plan.items.length) {
-      const doneSets = all.filter(
-        (e): e is Extract<AppEvent, { type: "set" }> =>
-          e.type === "set" && e.sessionId === a.sessionId && e.exerciseId === item.exerciseId && !e.tag,
+    // Upcoming fresh exercise adapts from how the one just finished went: same-muscle first, or whole-session fatigue.
+    if (step.finished && !a.tag && profile) {
+      const sessionSets = all.filter(
+        (e): e is Extract<AppEvent, { type: "set" }> => e.type === "set" && e.sessionId === a.sessionId && !e.tag,
       );
+      const doneSets = sessionSets.filter((e) => e.exerciseId === item.exerciseId);
       const signal = exerciseSignal(doneSets, all);
-      const ni = next.plan.items[next.index]!;
-      const nextEx = exercise(ni.exerciseId);
-      const fresh = setsDone(all, a.sessionId, ni.exerciseId) === 0;
-      const suggest = fresh ? midAdjustNext(ni, signal, nextEx, gym, profile, next.plan.week) : null;
-      if (suggest) {
-        next = withMidSuggest(next, next.index, 0, suggest);
-        // Warm-ups stay on their ramp; working weight picks up the new target when they end / are skipped.
-        if (!warmingUp(next)) next = { ...next, weight: suggest.weight, reps: suggest.reps };
+      let hardFinished = 0;
+      for (const pi of next.plan.items) {
+        const ps = sessionSets.filter((e) => e.exerciseId === pi.exerciseId);
+        if (ps.length >= pi.sets && exerciseSignal(ps, all) === -1) hardFinished++;
+      }
+      const targetIdx = pickNextAdjustIndex(
+        next.plan.items,
+        a.index,
+        signal,
+        (i) => setsDone(all, a.sessionId, next.plan.items[i]!.exerciseId) === 0,
+        hardFinished,
+      );
+      if (targetIdx !== null) {
+        const ni = next.plan.items[targetIdx]!;
+        const nextEx = exercise(ni.exerciseId);
+        const suggest = midAdjustNext(ni, signal, nextEx, gym, profile, next.plan.week);
+        if (suggest) next = withMidSuggest(next, targetIdx, 0, suggest);
       }
     }
   }
@@ -535,7 +554,7 @@ export interface WorkoutSlice {
   skipWarmup(): void;
   feedback(r: Rating): void;
   /** `taken`: the equipment was busy ("Machine taken"), so the new exercise says why it's there (why.ts workoutWhy). */
-  swap(toId: string, avoid: boolean, taken?: boolean): void;
+  swap(toId: string, avoid: boolean, taken?: boolean, exclude?: boolean): void;
   /** Marks an exercise as not available at the active gym, the same avoid swap Pick weights already reads. */
   markUnavailable(exerciseId: string): boolean;
   /** "Machine taken" from the watch or the phone (takenSwap.ts): swaps to the best pick. Pro, like working around
@@ -1119,21 +1138,24 @@ export function workoutSlice(c: Ctx): WorkoutSlice {
       const starts = get().events.filter((e) => e.type === "sessionStart" && e.gymId === gymId);
       const last = starts.at(-1);
       const sessionId = a?.sessionId ?? (last && last.type === "sessionStart" ? last.sessionId : "");
-      if (!sessionId) return false;
-      commit([{ type: "swap", id: uid(), at: Date.now(), sessionId, from: exerciseId, to: exerciseId, avoid: true }]);
+      commit([{ type: "swap", id: uid(), at: Date.now(), sessionId, gymId, from: exerciseId, to: exerciseId, avoid: true }]);
       if (!a) get().replan();
       return true;
     },
 
-    swap(toId, avoid, taken = false) {
+    swap(toId, avoid, taken = false, exclude = false) {
       const a = get().active;
       const g = gym();
       if (!a || !g) return;
       const item = a.plan.items[a.index];
+      const fromId = item.exerciseId;
       cancelTimer();
       const next = swappedActive(a, get().events, get().profile, g, toId, taken);
-      commit([{ type: "swap", id: uid(), at: Date.now(), sessionId: a.sessionId, from: item.exerciseId, to: toId, avoid }]);
-      track("feature", { name: "swap", detail: avoid ? "not available here" : taken ? "taken" : "swap" });
+      commit([{ type: "swap", id: uid(), at: Date.now(), sessionId: a.sessionId, gymId: g.id, from: fromId, to: toId, avoid }]);
+      if (exclude && !get().profile.training?.excluded?.includes(fromId)) {
+        get().setProfile({ training: toggleExcluded(get().profile.training, fromId) });
+      }
+      track("feature", { name: "swap", detail: exclude ? "exclude" : avoid ? "not available here" : taken ? "taken" : "swap" });
       set({ active: next });
       persistActive(next);
     },

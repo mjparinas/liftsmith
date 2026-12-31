@@ -121,6 +121,10 @@ export const tr: FeaturesText = {
     },
   },
   features: {
+    "today-swap-exclude": {
+      name: "Başlamadan önce değiştirme ve hariç tutulan egzersizler",
+      body: "Başlamadan önce Bugün ekranındaki planlı bir egzersize dokunarak 3B anlatımını inceleyebilir, anında değiştirebilir veya uyarlanabilir planın ve değişiklik önerilerinin bir daha sunmaması için hariç tutabilirsin. Yeni varyasyonlar da başlangıç ağırlığını daha önce kaydettiğin benzer hareketlerden tahmin eder.",
+    },
     "gym-widgets": {
       name: "Salonunuzun web sitesi için widget'lar",
       body: "Resmi salonlar tek satır kodla ders programlarını, ekipmanlarını ya da Bizi Liftsmith'te bulun rozetini kendi web sitelerinde gösterir. Seçilen dil ve görünümde kendiliğinden güncel kalır ve salonun sayfasına bağlanır.",

@@ -4,6 +4,12 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.todaySwapExclude.title": "Swap or exclude exercises from Today",
+  "wn.c.todaySwapExclude.body":
+    "Tap any exercise on Today before starting to view its 3D how-to, swap it for today, or mark it never to be suggested again. Manage excluded exercises any time in Settings › Workout › Plan details.",
+  "wn.c.adaptiveTargets.title": "Smarter adaptive targets and Push days",
+  "wn.c.adaptiveTargets.body":
+    "Push days now step your lead lift up a rep or load notch, new training blocks ease in at 3 reps in reserve after a peak week, new variations estimate their starting weight from related lifts you have logged, and mid-workout nudges follow the muscles you just worked.",
   "wn.c.deadBugReps.title": "Dead bugs count in reps",
   "wn.c.deadBugReps.body":
     "Dead bugs were planned and logged as a timed hold. They now use reps, like bird dogs. The dead-bug hold is still in seconds.",
@@ -711,6 +717,12 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.todaySwapExclude.title": "Cambia o excluye ejercicios desde Hoy",
+  "wn.c.todaySwapExclude.body":
+    "Toca cualquier ejercicio en Hoy antes de empezar para ver su guía 3D, cambiarlo para hoy o marcar que no se vuelva a sugerir. Gestiona los ejercicios excluidos en Ajustes › Entrenamiento › Detalles del plan.",
+  "wn.c.adaptiveTargets.title": "Objetivos adaptativos y días para apretar más inteligentes",
+  "wn.c.adaptiveTargets.body":
+    "Los días para apretar ahora suben una repetición o un escalón de peso en tu ejercicio principal, los nuevos bloques empiezan más suaves con 3 repeticiones en reserva, las nuevas variantes estiman el peso inicial desde ejercicios relacionados que ya registraste y los ajustes a mitad de sesión siguen los músculos que acabas de trabajar.",
   "wn.c.deadBugReps.title": "Los dead bugs se cuentan en repeticiones",
   "wn.c.deadBugReps.body":
     "Los dead bugs se planificaban y registraban como una isometría. Ahora usan repeticiones, como los bird dogs. El hold de dead bug sigue en segundos.",
@@ -1444,6 +1456,12 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.todaySwapExclude.title": "Remplacez ou excluez des exercices depuis Aujourd’hui",
+  "wn.c.todaySwapExclude.body":
+    "Touchez n’importe quel exercice dans Aujourd’hui avant de commencer pour voir sa démo 3D, le remplacer pour la séance ou ne plus jamais le suggérer. Gérez les exercices exclus dans Réglages › Séance › Détails du plan.",
+  "wn.c.adaptiveTargets.title": "Objectifs adaptatifs et jours à fond plus intelligents",
+  "wn.c.adaptiveTargets.body":
+    "Les jours à fond ajoutent maintenant une répétition ou un palier de charge sur le premier gros mouvement, les nouveaux blocs repartent plus souplement à 3 répétitions en réserve, les nouvelles variantes estiment leur charge de départ d’après vos mouvements proches et les ajustements en séance suivent les muscles sollicités.",
   "wn.c.deadBugReps.title": "Les dead bugs se comptent en répétitions",
   "wn.c.deadBugReps.body":
     "Les dead bugs étaient prévus et enregistrés comme un maintien chronométré. Ils utilisent maintenant des répétitions, comme les bird dogs. Le maintien dead bug reste en secondes.",
@@ -2181,6 +2199,12 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.todaySwapExclude.title": "Übungen direkt auf Heute tauschen oder ausschließen",
+  "wn.c.todaySwapExclude.body":
+    "Tippe vor dem Start auf eine Übung unter Heute, um die 3D-Anleitung zu sehen, sie für heute zu tauschen oder dauerhaft auszuschließen. Ausgeschlossene Übungen verwaltest du unter Einstellungen › Workout › Plandetails.",
+  "wn.c.adaptiveTargets.title": "Klügere adaptive Ziele und Push-Tage",
+  "wn.c.adaptiveTargets.body":
+    "Push-Tage erhöhen die erste Hauptübung jetzt um eine Wiederholung oder Gewichtsstufe, neue Trainingsblöcke starten passend für 3 Wiederholungen in Reserve, neue Varianten schätzen ihr Startgewicht aus verwandten Übungen und Anpassungen im Training folgen den belasteten Muskeln.",
   "wn.c.deadBugReps.title": "Dead Bugs zählen in Wiederholungen",
   "wn.c.deadBugReps.body":
     "Dead Bugs wurden als zeitgesteuertes Halten geplant und erfasst. Sie nutzen jetzt Wiederholungen, wie Bird Dogs. Der Dead-Bug-Hold bleibt in Sekunden.",
@@ -2912,6 +2936,12 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.todaySwapExclude.title": "Sostituisci o escludi esercizi da Oggi",
+  "wn.c.todaySwapExclude.body":
+    "Tocca qualsiasi esercizio in Oggi prima di iniziare per vedere la guida 3D, sostituirlo per oggi o non farlo più suggerire. Gestisci gli esercizi esclusi in Impostazioni › Allenamento › Dettagli del piano.",
+  "wn.c.adaptiveTargets.title": "Obiettivi adattivi e giorni da spingere più intelligenti",
+  "wn.c.adaptiveTargets.body":
+    "I giorni da spingere aggiungono ora una ripetizione o un passo di carico al primo grande esercizio, i nuovi blocchi partono più leggeri per 3 ripetizioni di riserva, le nuove varianti stimano il carico iniziale dagli esercizi simili registrati e gli adattamenti in seduta seguono i muscoli appena allenati.",
   "wn.c.deadBugReps.title": "I dead bug si contano a ripetizioni",
   "wn.c.deadBugReps.body":
     "I dead bug erano pianificati e registrati come tenuta a tempo. Ora usano le ripetizioni, come i bird dog. La tenuta dead bug resta in secondi.",
@@ -3642,6 +3672,12 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.todaySwapExclude.title": "「今日」から種目の入れ替えと除外が可能に",
+  "wn.c.todaySwapExclude.body":
+    "開始前に「今日」の種目をタップして3Dのやり方を見たり、今日だけ別の種目に替えたり、今後提案しないよう除外できます。除外リストは設定 › ワークアウト › プランの詳細で管理できます。",
+  "wn.c.adaptiveTargets.title": "より賢くなったアダプティブ目標とプッシュデー",
+  "wn.c.adaptiveTargets.body":
+    "プッシュデーでは最初の主要種目が1回または1段階重くなり、新ブロックは余力3回に合わせて無理なく始まり、初めてのバリエーションは関連種目の記録から開始重量を推定し、セッション中の調整も使った筋肉に沿うようになりました。",
   "wn.c.deadBugReps.title": "デッドバグは回数で数えます",
   "wn.c.deadBugReps.body":
     "デッドバグは時間制のホールドとして計画・記録されていました。バードドッグと同じく回数になります。デッドバグホールドは秒のままです。",
@@ -4333,6 +4369,12 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.todaySwapExclude.title": "Troque ou exclua exercícios direto em Hoje",
+  "wn.c.todaySwapExclude.body":
+    "Toque em qualquer exercício em Hoje antes de começar para ver a demonstração 3D, trocá-lo para o treino de hoje ou marcar para não sugerir mais. Gerencie os exercícios excluídos em Ajustes › Treino › Detalhes do plano.",
+  "wn.c.adaptiveTargets.title": "Metas adaptativas e dias de forçar mais inteligentes",
+  "wn.c.adaptiveTargets.body":
+    "Dias de forçar agora aumentam uma rep ou um passo de carga no exercício principal, novos blocos começam mais leves para 3 reps na reserva, novas variações estimam a carga inicial a partir de exercícios parecidos já registrados e os ajustes durante o treino seguem os músculos trabalhados.",
   "wn.c.deadBugReps.title": "Os dead bugs contam em repetições",
   "wn.c.deadBugReps.body":
     "Os dead bugs eram planeados e registados como uma isometria cronometrada. Passam a usar repetições, como os bird dogs. O hold de dead bug continua em segundos.",
@@ -5054,6 +5096,12 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.todaySwapExclude.title": "오늘 화면에서 바로 운동 교체 및 제외",
+  "wn.c.todaySwapExclude.body":
+    "시작하기 전 오늘 화면에서 운동을 탭해 3D 방법을 보거나, 오늘만 다른 운동으로 바꾸거나, 다시 추천하지 않도록 제외할 수 있어요. 제외한 운동은 설정 › 운동 › 플랜 세부 정보에서 관리할 수 있어요.",
+  "wn.c.adaptiveTargets.title": "더 똑똑해진 맞춤 목표와 강하게 하는 날",
+  "wn.c.adaptiveTargets.body":
+    "강하게 하는 날에는 첫 주요 운동이 1회 또는 한 단계 올라가고, 새 블록은 3회 여유에 맞춰 부드럽게 시작하며, 새 변형 동작은 기록된 관련 운동에서 시작 무게를 추정하고, 운동 중 조정도 방금 쓴 근육을 따라가요.",
   "wn.c.deadBugReps.title": "데드버그는 횟수로 세요",
   "wn.c.deadBugReps.body": "데드버그가 시간 버티기로 계획되고 기록됐어요. 버드독처럼 이제 횟수를 써요. 데드버그 홀드는 그대로 초 단위예요.",
   "wn.c.plankUpDownReps.title": "플랭크 업다운은 횟수로 세요",
@@ -5723,6 +5771,12 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.todaySwapExclude.title": "Zamieniaj lub wykluczaj ćwiczenia z ekranu Dziś",
+  "wn.c.todaySwapExclude.body":
+    "Dotknij dowolnego ćwiczenia na ekranie Dziś przed startem, aby zobaczyć instrukcję 3D, zamienić je na dziś lub wykluczyć z przyszłych propozycji. Wykluczonymi ćwiczeniami zarządzasz w Ustawienia › Trening › Szczegóły planu.",
+  "wn.c.adaptiveTargets.title": "Mądrzejsze cele adaptacyjne i mocniejsze dni",
+  "wn.c.adaptiveTargets.body":
+    "Mocniejsze dni dodają teraz powtórzenie lub stopień ciężaru w pierwszym dużym ćwiczeniu, nowe bloki zaczynają lżej pod 3 powtórzenia w zapasie, nowe wariacje szacują ciężar startowy z podobnych zapisanych ćwiczeń, a korekty w trakcie treningu podążają za pracującymi mięśniami.",
   "wn.c.deadBugReps.title": "Dead bugi liczą się w powtórzeniach",
   "wn.c.deadBugReps.body":
     "Dead bugi były planowane i zapisywane jako wytrzymanie na czas. Teraz używają powtórzeń, jak bird dogi. Wytrzymanie dead bug zostaje w sekundach.",
@@ -6441,6 +6495,12 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.todaySwapExclude.title": "Bugün ekranından egzersiz değiştir veya hariç tut",
+  "wn.c.todaySwapExclude.body":
+    "Başlamadan önce Bugün ekranındaki herhangi bir egzersize dokunarak 3B anlatımını görebilir, bugünlük değiştirebilir veya bir daha önerilmemesini seçebilirsin. Hariç tutulanları Ayarlar › Antrenman › Plan ayrıntıları bölümünden yönetebilirsin.",
+  "wn.c.adaptiveTargets.title": "Daha akıllı uyarlanabilir hedefler ve yüklenme günleri",
+  "wn.c.adaptiveTargets.body":
+    "Yüklenme günleri artık ilk büyük harekette bir tekrar veya ağırlık adımı ekliyor, yeni bloklar yedekte 3 tekrar için daha dengeli başlıyor, yeni varyasyonlar başlangıç ağırlığını kayıtlı benzer hareketlerden tahmin ediyor ve antrenman içi ayarlar çalıştırdığın kasları izliyor.",
   "wn.c.deadBugReps.title": "Dead bug tekrar olarak sayılır",
   "wn.c.deadBugReps.body":
     "Dead bug süreyle tutuş olarak planlanıp kaydediliyordu. Bird dog gibi artık tekrar kullanır. Dead bug hold hâlâ saniye cinsindendir.",

@@ -75,6 +75,10 @@ export const es: FeaturesText = {
     labs: { title: "Labs", intro: "Experimentos que quien tiene Pro puede activar en Ajustes › Labs. Pueden cambiar o desaparecer." },
   },
   features: {
+    "today-swap-exclude": {
+      name: "Cambios antes de empezar y ejercicios excluidos",
+      body: "Toca cualquier ejercicio planificado en Hoy antes de empezar para ver su guía 3D, cambiarlo al momento o excluir un ejercicio para que el plan adaptativo y las sugerencias de cambio no vuelvan a ofrecerlo. Las nuevas variantes también estiman su peso inicial a partir de ejercicios relacionados que ya registraste.",
+    },
     "gym-widgets": {
       name: "Widgets para la web de tu gimnasio",
       body: "Los gimnasios oficiales ponen su horario de clases, su equipamiento o una insignia de Encuéntranos en Liftsmith en su propia web con una línea de código. Se actualizan solos, en el idioma y el aspecto que elijas, y enlazan a la página del gimnasio.",

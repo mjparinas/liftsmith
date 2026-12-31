@@ -76,6 +76,10 @@ export const it: FeaturesText = {
     },
   },
   features: {
+    "today-swap-exclude": {
+      name: "Sostituzioni prima di iniziare ed esercizi esclusi",
+      body: "Tocca qualsiasi esercizio pianificato in Oggi prima di iniziare per vedere la guida 3D, sostituirlo subito o escludere un esercizio così che il piano adattivo e i suggerimenti non lo propongano più. Le nuove varianti stimano anche il carico iniziale dagli esercizi simili già registrati.",
+    },
     "gym-widgets": {
       name: "Widget per il sito della tua palestra",
       body: "Le palestre ufficiali mostrano l’orario dei corsi, l’attrezzatura o un badge Trovaci su Liftsmith sul proprio sito con una riga di codice. Si aggiornano da soli, nella lingua e nell’aspetto scelti, e portano alla pagina della palestra.",

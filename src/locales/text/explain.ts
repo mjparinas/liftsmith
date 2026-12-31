@@ -17,12 +17,18 @@ export const en = {
   "explain.rirTimed":
     "{week} of this block: stop a few seconds before your form slips. A clean hold counts more than the last few seconds.",
   "explain.firstLoad": "This is your first time, so it starts from about {pct}% of your body weight ({bw}), the usual start for {level}.",
+  "explain.fromLift": "Estimated from your logged sets on {name}, scaled for this variation.",
   "explain.firstLight": "It's on the light side on purpose. If it feels easy, say so after the last set and next time goes up.",
   "explain.firstTitle": "A cautious first try",
   "explain.last": "Last time ({when}): {sets}, aiming for {target}.",
   "explain.feltEasy": "You said it felt too easy, so it moves up a step more.",
   "explain.feltHard": "You said it felt too hard, so it backs off a step.",
   "explain.deload": "It's the deload week, so it's about 10% lighter with fewer sets to let you recover before the next block.",
+  "explain.newBlock": {
+    one: "A new block starts with {count} rep in reserve, so the target steps back slightly to build past your last block.",
+    other: "A new block starts with {count} reps in reserve, so the target steps back slightly to build past your last block.",
+  },
+  "explain.newBlockTimed": "A new block starts further from form slipping, so the time steps back slightly to build back up.",
   "explain.bigMiss": "A set fell 2 or more {unit} short, so the weight drops one step and the {unit} go back to {lo}.",
   "explain.top": "You hit every set at the top of your {lo}–{hi} range, so the weight goes up one step and the {unit} go back to {lo}.",
   "explain.oneMoreRep": "You hit every set, so you get one more rep at the same weight. At {hi} {unit} the weight goes up.",
@@ -63,13 +69,19 @@ export const es: Partial<Record<Key, Message>> = {
     "{week} de este bloque: para unos segundos antes de que se pierda la técnica. Una buena técnica cuenta más que los últimos segundos.",
   "explain.firstLoad":
     "Es tu primera vez, así que parte de aproximadamente el {pct}% de tu peso corporal ({bw}), el comienzo habitual para {level}.",
+  "explain.fromLift": "Estimado a partir de tus series registradas en {name}, ajustado para esta variante.",
+  "explain.deload":
+    "Es la semana de descarga, así que es un 10% más ligero y con menos series para recuperarte antes del siguiente bloque.",
+  "explain.newBlock": {
+    one: "Un nuevo bloque empieza con {count} repetición en reserva, así que el objetivo baja un poco para superar tu bloque anterior.",
+    other: "Un nuevo bloque empieza con {count} repeticiones en reserva, así que el objetivo baja un poco para superar tu bloque anterior.",
+  },
+  "explain.newBlockTimed": "Un nuevo bloque empieza más lejos del fallo técnico, así que el tiempo baja un poco para volver a subir.",
   "explain.firstLight": "Es ligero a propósito. Si te resulta fácil, dilo tras la última serie y la próxima vez sube.",
   "explain.firstTitle": "Un primer intento prudente",
   "explain.last": "La última vez ({when}): {sets}, buscando {target}.",
   "explain.feltEasy": "Dijiste que se hizo demasiado fácil, así que sube un escalón más.",
   "explain.feltHard": "Dijiste que se hizo demasiado duro, así que baja un escalón.",
-  "explain.deload":
-    "Es la semana de descarga, así que es un 10% más ligero y con menos series para recuperarte antes del siguiente bloque.",
   "explain.bigMiss": "En una serie faltaron 2 o más {unit}, así que el peso baja un escalón y vuelves a {lo} {unit}.",
   "explain.top":
     "Completaste todas las series en lo alto de tu rango de {lo}–{hi}, así que el peso sube un escalón y vuelves a {lo} {unit}.",
@@ -113,12 +125,19 @@ export const fr: Partial<Record<Key, Message>> = {
   "explain.rirTimed":
     "{week} de ce bloc : arrêtez quelques secondes avant que la technique ne se dégrade. Une bonne technique compte plus que les dernières secondes.",
   "explain.firstLoad": "C’est votre première fois : on part d’environ {pct} % de votre poids ({bw}), le départ habituel pour {level}.",
+  "explain.fromLift": "Estimé d’après vos séries enregistrées sur {name}, adapté à cette variante.",
   "explain.firstLight": "C’est volontairement léger. Si c’est facile, dites-le après la dernière série et la prochaine fois ça monte.",
   "explain.firstTitle": "Un premier essai prudent",
   "explain.last": "La dernière fois ({when}) : {sets}, pour viser {target}.",
   "explain.feltEasy": "Vous avez trouvé ça trop facile, donc ça monte d’un cran de plus.",
   "explain.feltHard": "Vous avez trouvé ça trop dur, donc ça redescend d’un cran.",
   "explain.deload": "C’est la semaine de décharge : environ 10 % plus léger, avec moins de séries, pour récupérer avant le prochain bloc.",
+  "explain.newBlock": {
+    one: "Un nouveau bloc commence avec {count} répétition en réserve : l’objectif recule légèrement pour dépasser votre bloc précédent.",
+    other:
+      "Un nouveau bloc commence avec {count} répétitions en réserve : l’objectif recule légèrement pour dépasser votre bloc précédent.",
+  },
+  "explain.newBlockTimed": "Un nouveau bloc repart avec plus de marge technique : la durée recule légèrement pour remonter.",
   "explain.bigMiss": "Une série a manqué de 2 {unit} ou plus, donc la charge baisse d’un cran et les {unit} reviennent à {lo}.",
   "explain.top":
     "Toutes les séries réussies en haut de votre fourchette de {lo} à {hi}, donc la charge monte d’un cran et les {unit} reviennent à {lo}.",
@@ -162,6 +181,7 @@ export const de: Partial<Record<Key, Message>> = {
     "{week} dieses Blocks: Hör ein paar Sekunden auf, bevor deine Technik nachlässt. Saubere Technik zählt mehr als die letzten Sekunden.",
   "explain.firstLoad":
     "Das ist dein erstes Mal, also beginnt es bei etwa {pct} % deines Körpergewichts ({bw}), dem üblichen Start für {level}.",
+  "explain.fromLift": "Geschätzt aus deinen eingetragenen Sätzen bei {name}, angepasst an diese Variante.",
   "explain.firstLight":
     "Es ist absichtlich eher leicht. Wenn es sich leicht anfühlt, sag es nach dem letzten Satz, dann geht es nächstes Mal hoch.",
   "explain.firstTitle": "Ein vorsichtiger erster Versuch",
@@ -169,6 +189,12 @@ export const de: Partial<Record<Key, Message>> = {
   "explain.feltEasy": "Du fandest es zu leicht, also geht es einen Schritt mehr nach oben.",
   "explain.feltHard": "Du fandest es zu schwer, also geht es einen Schritt zurück.",
   "explain.deload": "Es ist die Deload-Woche, also etwa 10 % leichter mit weniger Sätzen, damit du dich vor dem nächsten Block erholst.",
+  "explain.newBlock": {
+    one: "Ein neuer Block startet mit {count} Wiederholung in Reserve, daher geht das Ziel leicht zurück, um deinen letzten Block zu übertreffen.",
+    other:
+      "Ein neuer Block startet mit {count} Wiederholungen in Reserve, daher geht das Ziel leicht zurück, um deinen letzten Block zu übertreffen.",
+  },
+  "explain.newBlockTimed": "Ein neuer Block startet mit mehr Technikreserve, daher geht die Zeit leicht zurück, um wieder aufzubauen.",
   "explain.bigMiss":
     "Ein Satz blieb 2 oder mehr {unit} zurück, also sinkt das Gewicht um einen Schritt und die {unit} gehen zurück auf {lo}.",
   "explain.top":
@@ -216,12 +242,19 @@ export const it: Partial<Record<Key, Message>> = {
     "{week} di questo blocco: fermati qualche secondo prima che la tecnica ceda. Una buona tecnica conta più degli ultimi secondi.",
   "explain.firstLoad":
     "È la prima volta, quindi si parte da circa il {pct}% del tuo peso corporeo ({bw}), la partenza abituale per {level}.",
+  "explain.fromLift": "Stimato dalle serie registrate in {name}, adattato per questa variante.",
   "explain.firstLight": "È volutamente leggero. Se ti sembra facile, dillo dopo l’ultima serie e la prossima volta si sale.",
   "explain.firstTitle": "Un primo tentativo prudente",
   "explain.last": "L’ultima volta ({when}): {sets}, puntando a {target}.",
   "explain.feltEasy": "Hai detto che era troppo facile, quindi sale di un passo in più.",
   "explain.feltHard": "Hai detto che era troppo duro, quindi scende di un passo.",
   "explain.deload": "È la settimana di scarico, quindi circa il 10% più leggero con meno serie, per recuperare prima del prossimo blocco.",
+  "explain.newBlock": {
+    one: "Un nuovo blocco inizia con {count} ripetizione di riserva, quindi l’obiettivo arretra leggermente per superare l’ultimo blocco.",
+    other:
+      "Un nuovo blocco inizia con {count} ripetizioni di riserva, quindi l’obiettivo arretra leggermente per superare l’ultimo blocco.",
+  },
+  "explain.newBlockTimed": "Un nuovo blocco inizia con più margine tecnico, quindi il tempo arretra leggermente per risalire.",
   "explain.bigMiss": "Una serie è rimasta corta di 2 o più {unit}, quindi il peso scende di un passo e le {unit} tornano a {lo}.",
   "explain.top":
     "Hai completato ogni serie al massimo dell’intervallo {lo}–{hi}, quindi il peso sale di un passo e le {unit} tornano a {lo}.",
@@ -264,12 +297,17 @@ export const ja: Partial<Record<Key, Message>> = {
   "explain.firstBw": "初めてなので、軽めの{target}から始めます。次回の目標は今日できた分をもとに決まります。",
   "explain.rirTimed": "このブロックの{week}：フォームが崩れる数秒前にやめます。最後の数秒より、正しいフォームのほうが大切です。",
   "explain.firstLoad": "初めてなので、体重（{bw}）の約{pct}%から始めます。{level}の一般的なスタート重量です。",
+  "explain.fromLift": "{name}の記録セットから推定し、このバリエーション向けに調整しています。",
   "explain.firstLight": "あえて軽めにしています。楽に感じたら最後のセットの後にそう答えてください。次回は重くなります。",
   "explain.firstTitle": "慎重な最初の1回",
   "explain.last": "前回（{when}）：{sets}、目標は{target}。",
   "explain.feltEasy": "楽すぎたとのことなので、もう1段階上げます。",
   "explain.feltHard": "きつすぎたとのことなので、1段階下げます。",
   "explain.deload": "ディロード週なので、約10%軽くセット数も減らし、次のブロックの前に回復します。",
+  "explain.newBlock": {
+    other: "新しいブロックは余力{count}回から始まるため、前のブロックを超えていけるよう目標を少し控えめにしています。",
+  },
+  "explain.newBlockTimed": "新しいブロックはフォームに余裕を持って始まるため、時間を少し短めにして積み直します。",
   "explain.bigMiss": "あるセットが{unit}で2以上届かなかったため、重量を1段階下げ、{unit}は{lo}に戻します。",
   "explain.top": "すべてのセットで{lo}〜{hi}の上限に達したため、重量を1段階上げ、{unit}は{lo}に戻します。",
   "explain.oneMoreRep": "すべてのセットを達成したので、同じ重量で1回増やします。{hi}{unit}に達したら重量を上げます。",
@@ -310,6 +348,7 @@ export const pt: Partial<Record<Key, Message>> = {
   "explain.rirTimed":
     "{week} deste bloco: pare alguns segundos antes de a técnica falhar. Uma boa técnica vale mais que os últimos segundos.",
   "explain.firstLoad": "É sua primeira vez, então começa com cerca de {pct}% do seu peso corporal ({bw}), o início comum para {level}.",
+  "explain.fromLift": "Estimado a partir das suas séries registradas em {name}, ajustado para esta variação.",
   "explain.firstLight": "Está leve de propósito. Se parecer fácil, diga isso depois da última série e na próxima vez sobe.",
   "explain.firstTitle": "Uma primeira tentativa cautelosa",
   "explain.last": "Última vez ({when}): {sets}, com meta de {target}.",
@@ -317,6 +356,11 @@ export const pt: Partial<Record<Key, Message>> = {
   "explain.feltHard": "Você disse que estava difícil demais, então recua um passo.",
   "explain.deload":
     "É a semana de deload, então está cerca de 10% mais leve e com menos séries para você se recuperar antes do próximo bloco.",
+  "explain.newBlock": {
+    one: "Um novo bloco começa com {count} rep em reserva, então a meta recua um pouco para superar seu último bloco.",
+    other: "Um novo bloco começa com {count} reps em reserva, então a meta recua um pouco para superar seu último bloco.",
+  },
+  "explain.newBlockTimed": "Um novo bloco começa com mais margem técnica, então o tempo recua um pouco para voltar a subir.",
   "explain.bigMiss": "Uma série ficou 2 ou mais {unit} abaixo, então o peso cai um passo e você volta a {lo} {unit}.",
   "explain.top": "Você fez todas as séries no topo da faixa de {lo}–{hi}, então o peso sobe um passo e você volta a {lo} {unit}.",
   "explain.oneMoreRep": "Você completou todas as séries, então ganha mais uma rep com o mesmo peso. Com {hi} {unit}, o peso sobe.",
@@ -359,12 +403,17 @@ export const ko: Partial<Record<Key, Message>> = {
   "explain.firstBw": "처음이니 가볍게 {target}부터 시작해요. 다음 목표는 오늘 해낸 만큼에 맞춰 정해져요.",
   "explain.rirTimed": "이번 블록 {week}: 자세가 무너지기 몇 초 전에 멈추세요. 마지막 몇 초보다 바른 자세가 더 중요해요.",
   "explain.firstLoad": "처음이라 체중의 약 {pct}%({bw})로 시작해요. {level}의 일반적인 시작 무게예요.",
+  "explain.fromLift": "{name} 기록 세트를 바탕으로 이 변형 동작에 맞게 추정했어요.",
   "explain.firstLight": "일부러 가볍게 잡았어요. 쉬웠다면 마지막 세트 후에 알려 주세요. 다음엔 무게가 올라가요.",
   "explain.firstTitle": "조심스러운 첫 시도",
   "explain.last": "지난번({when}): {sets}, 목표는 {target}.",
   "explain.feltEasy": "너무 쉬웠다고 해서 한 단계 더 올라가요.",
   "explain.feltHard": "너무 힘들었다고 해서 한 단계 내려가요.",
   "explain.deload": "디로드 주간이라 다음 블록 전에 회복할 수 있도록 약 10% 가볍고 세트도 적어요.",
+  "explain.newBlock": {
+    other: "새 블록은 {count}회 여유로 시작하므로 지난 블록을 넘어설 수 있도록 목표를 살짝 낮춰 시작해요.",
+  },
+  "explain.newBlockTimed": "새 블록은 자세 여유를 더 두고 시작하므로 시간을 살짝 줄여 다시 끌어올려요.",
   "explain.bigMiss": "한 세트가 목표보다 2{unit} 이상 모자라서, 무게를 한 단계 내리고 다시 {lo}{unit}부터 시작해요.",
   "explain.top": "모든 세트에서 {lo}–{hi}{unit} 범위의 최상단을 채워서, 무게를 한 단계 올리고 다시 {lo}{unit}부터 시작해요.",
   "explain.oneMoreRep": "모든 세트를 해내서 같은 무게로 1회 더 해요. {hi}{unit}에 도달하면 무게가 올라가요.",
@@ -406,12 +455,18 @@ export const tr: Partial<Record<Key, Message>> = {
   "explain.rirTimed": "Blokta {week}: formun bozulmadan birkaç saniye önce bırak. Temiz form, son birkaç saniyeden daha önemli.",
   "explain.firstLoad":
     "İlk kez yapıyorsun, o yüzden vücut ağırlığının yaklaşık %{pct} kadarıyla ({bw}) başlıyor; {level} için olağan başlangıç bu.",
+  "explain.fromLift": "{name} hareketindeki kayıtlı setlerinden tahmin edilip bu varyasyona göre ölçeklendi.",
   "explain.firstLight": "Bilerek hafif tutuldu. Kolay gelirse son setten sonra söyle, bir dahakine artar.",
   "explain.firstTitle": "Temkinli bir ilk deneme",
   "explain.last": "Geçen sefer ({when}): {sets}, hedef {target}.",
   "explain.feltEasy": "Çok kolay geldiğini söyledin, o yüzden bir adım daha artıyor.",
   "explain.feltHard": "Çok zor geldiğini söyledin, o yüzden bir adım geri çekiliyor.",
   "explain.deload": "Deload haftası, o yüzden bir sonraki bloktan önce toparlanman için yaklaşık %10 daha hafif ve daha az set var.",
+  "explain.newBlock": {
+    one: "Yeni blok yedekte {count} tekrar ile başlar; son bloğunu aşmak için hedef biraz geri çekilir.",
+    other: "Yeni blok yedekte {count} tekrar ile başlar; son bloğunu aşmak için hedef biraz geri çekilir.",
+  },
+  "explain.newBlockTimed": "Yeni blok teknik bozulmadan daha uzakta başlar; yeniden yükselmek için süre biraz geri çekilir.",
   "explain.bigMiss": "Bir set 2 {unit} ya da daha fazla eksik kaldı, o yüzden ağırlık bir adım düşüyor ve {unit} yeniden {lo} oluyor.",
   "explain.top": "Her seti {lo}–{hi} aralığının tepesinde tamamladın, o yüzden ağırlık bir adım artıyor ve {unit} yeniden {lo} oluyor.",
   "explain.oneMoreRep": "Her seti tamamladın, o yüzden aynı ağırlıkta bir tekrar daha var. {hi} {unit} olunca ağırlık artar.",
@@ -458,12 +513,20 @@ export const pl: Partial<Record<Key, Message>> = {
   "explain.rirTimed":
     "{week} tego bloku: skończ kilka sekund przed tym, jak technika się posypie. Czysta technika liczy się bardziej niż ostatnie sekundy.",
   "explain.firstLoad": "To twój pierwszy raz, więc start to ok. {pct}% twojej masy ciała ({bw}), typowy początek dla {level}.",
+  "explain.fromLift": "Oszacowane na podstawie twoich zapisanych serii w ćwiczeniu {name}, przeskalowane pod tę wariację.",
   "explain.firstLight": "Celowo jest lżej. Jeśli będzie łatwo, powiedz to po ostatniej serii, a następnym razem pójdzie w górę.",
   "explain.firstTitle": "Ostrożna pierwsza próba",
   "explain.last": "Ostatnio ({when}): {sets}, cel {target}.",
   "explain.feltEasy": "Według ciebie było za łatwo, więc idzie o krok więcej w górę.",
   "explain.feltHard": "Według ciebie było za ciężko, więc cofa się o krok.",
   "explain.deload": "To tydzień deloadu, więc jest ok. 10% lżej i mniej serii, na regenerację przed kolejnym blokiem.",
+  "explain.newBlock": {
+    one: "Nowy blok zaczyna się z {count} powtórzeniem w zapasie, więc cel lekko się cofa, by przebić poprzedni blok.",
+    few: "Nowy blok zaczyna się z {count} powtórzeniami w zapasie, więc cel lekko się cofa, by przebić poprzedni blok.",
+    many: "Nowy blok zaczyna się z {count} powtórzeniami w zapasie, więc cel lekko się cofa, by przebić poprzedni blok.",
+    other: "Nowy blok zaczyna się z {count} powtórzenia w zapasie, więc cel lekko się cofa, by przebić poprzedni blok.",
+  },
+  "explain.newBlockTimed": "Nowy blok zaczyna się z większym zapasem technicznym, więc czas lekko się cofa, by znów go zbudować.",
   "explain.bigMiss": "W jednej serii zabrakło 2 lub więcej {unit}, więc ciężar spada o krok, a cel wraca do {lo} {unit}.",
   "explain.top": "Każda seria na górze zakresu {lo}–{hi}, więc ciężar rośnie o krok, a cel wraca do {lo} {unit}.",
   "explain.oneMoreRep":
