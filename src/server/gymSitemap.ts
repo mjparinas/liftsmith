@@ -6,7 +6,8 @@
 // indexed, `SITEMAP_PART` at a time (sitemapParts). Server build only.
 import { communityEntries, publicBoard } from "./communityPage";
 import { keptSitemapChains } from "./gymChains";
-import { gymSitemapIndexXml, gymSitemapXml, sitemapParts } from "./gymPage";
+import { keptFilteredGymSitemap } from "./gymFiltered";
+import { gymSitemapIndexXml, gymSitemapXml, SITEMAP_PART, sitemapParts } from "./gymPage";
 import { keptCities, keptSitemapGyms } from "./gymPlaces";
 import { libraryEntries, publicRoutines } from "./libraryPage";
 import { programEntries, publicPrograms } from "./programPage";
@@ -17,7 +18,7 @@ const HEADERS = { "Content-Type": "application/xml; charset=utf-8", "Cache-Contr
 
 /** The sitemap index (no `part`) or one part of it ("1", "2"…). /sitemap-gyms-<n>.xml comes through src/app/api/gyms/sitemap-part/[part]/route.api.ts. */
 export async function gymSitemap(part: string | null): Promise<Response> {
-  const [list, gyms, chains, trainers, programs, community, routines] = await Promise.all([
+  const [list, gyms, chains, trainers, programs, community, routines, filtered] = await Promise.all([
     keptCities().catch(() => []),
     keptSitemapGyms().catch(() => []),
     keptSitemapChains().catch(() => []),
@@ -25,6 +26,7 @@ export async function gymSitemap(part: string | null): Promise<Response> {
     publicPrograms().catch(() => []),
     publicBoard().catch(() => ({ posts: [], shipped: [] })),
     publicRoutines().catch(() => []),
+    keptFilteredGymSitemap().catch(() => []),
   ]);
   const newest = Math.max(0, ...list.map((c) => c.updatedAt));
   const hubs = [
@@ -37,6 +39,8 @@ export async function gymSitemap(part: string | null): Promise<Response> {
     ...libraryEntries(routines),
   ];
   const parts = sitemapParts(hubs, gyms);
+  // Filtered city pages come after the gyms, in parts of their own, so the earlier parts keep their numbers.
+  for (let i = 0; i < filtered.length; i += SITEMAP_PART) parts.push(filtered.slice(i, i + SITEMAP_PART));
   if (part === null) return new Response(gymSitemapIndexXml(parts), { headers: HEADERS });
   const entries = /^\d+$/.test(part) ? parts[Number(part) - 1] : undefined;
   if (!entries) return new Response("Not found", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });

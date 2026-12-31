@@ -8,14 +8,16 @@
 //   Sonos favourite with the workout, and pauses when it ends.
 // Every command goes phone → our server → Sonos's cloud Control API → the speaker, so it works on Android, iOS
 // and the web alike and needs no native code. Nothing here runs on a timer except one timeout for the end of
-// each rest, set only during a workout (docs/decisions/battery.md).
+// each rest, and a volume read every few seconds while the workout card is on screen, so a change made with
+// the phone's buttons shows on the slider too (docs/decisions/battery.md, docs/decisions/sonos.md).
 import { create } from "zustand";
 
 import { api, AuthError, readAccount } from "./auth";
-import type { SonosCommand, SonosGroup, SonosNow, SonosState } from "./cloud";
+import type { SonosCommand, SonosGroup, SonosHeard, SonosNow, SonosState } from "./cloud";
 import { refreshCloud, useCloud } from "./connections";
 import { labOn } from "./labs";
 import type { Active } from "./store/workout";
+import { isVisible, onVisibility } from "./visibility";
 
 export interface SonosPrefs {
   /** The chosen group's id; Sonos changes it when speakers are regrouped, so the name is kept to find it again. */
@@ -108,10 +110,75 @@ function fail(e: unknown): SonosStore["error"] {
   return "failed";
 }
 
+/** How long we wait for our own volume or mute to show up on Sonos before treating a different reading as the lifter. */
+export const HEARD_HOLD_MS = 2500;
+/** How often the workout card asks Sonos for the speaker's volume while it's on screen. */
+export const VOLUME_POLL_MS = 2500;
+
+let hold: { volume?: number; muted?: boolean; until: number } | null = null;
+let dragging = false;
+/** During a workout, the card says whether we're resting so an outside volume change can update set or rest volume. */
+let restingNow: (() => boolean) | null = null;
+let reading = false;
+
+const watchResting = (): boolean | null => (restingNow ? restingNow() : null);
+
+/** Clears the hold, drag and rest flags. Tests only. */
+export function resetSonosHeard(): void {
+  hold = null;
+  dragging = false;
+  restingNow = null;
+}
+
+/** The workout slider is being dragged: ignore Sonos readings until it stops, so the knob doesn't jump. */
+export function sonosVolumeDrag(on: boolean): void {
+  dragging = on;
+}
+
+function expectHeard(part: { volume?: number; muted?: boolean }, now = Date.now()): void {
+  hold = { ...(hold && now < hold.until ? hold : {}), ...part, until: now + HEARD_HOLD_MS };
+}
+
+function holdBlocks(heard: SonosHeard, now = Date.now()): boolean {
+  if (!hold) return false;
+  if (now >= hold.until) {
+    hold = null;
+    return false;
+  }
+  const volOk = hold.volume === undefined || heard.volume === hold.volume;
+  const muteOk = hold.muted === undefined || heard.muted === hold.muted;
+  if (volOk && muteOk) {
+    hold = null;
+    return false;
+  }
+  return true;
+}
+
+/**
+ * A volume or mute reading from Sonos: update the card, and if the lifter changed it on the phone (or in the
+ * Sonos app), keep it as the set or rest volume the same way dragging the card's slider does. Exported for tests.
+ */
+export function applyHeard(heard: SonosHeard, resting: boolean | null, now = Date.now()): void {
+  if (dragging) return;
+  const { state, prefs } = useSonos.getState();
+  const current = state?.now && state.now.group === prefs.group ? state.now : null;
+  if (!current) return;
+  if (holdBlocks(heard, now)) return;
+  const volumeChanged = heard.volume !== current.volume;
+  const mutedChanged = heard.muted !== current.muted;
+  if (!volumeChanged && !mutedChanged) return;
+  useSonos.setState({ state: { ...state!, now: { ...current, volume: heard.volume, muted: heard.muted } } });
+  if (resting !== null && volumeChanged && heard.volume !== null) {
+    const keep = followVolume(prefs, resting, heard.volume);
+    if (keep) setSonosPrefs(keep);
+  }
+}
+
 /** Reads the speakers, favourites and what the chosen one is playing. */
 export async function refreshSonos(): Promise<void> {
   const account = readAccount();
   if (!account) return;
+  reading = true;
   useSonos.setState({ loading: true });
   try {
     const { prefs } = useSonos.getState();
@@ -123,12 +190,81 @@ export async function refreshSonos(): Promise<void> {
       setSonosPrefs({ group: g.id, groupName: g.name });
       state = await ask(g.id);
     }
-    useSonos.setState({ state, error: null });
+    const prev = useSonos.getState().state?.now ?? null;
+    let now = state.now;
+    if (now) {
+      const heard = { volume: now.volume, muted: now.muted };
+      if (dragging || holdBlocks(heard)) {
+        const cur = useSonos.getState().state?.now;
+        if (cur && cur.group === now.group) now = { ...now, volume: cur.volume, muted: cur.muted };
+      }
+    }
+    useSonos.setState({ state: now === state.now ? state : { ...state, now }, error: null });
+    if (
+      now &&
+      prev &&
+      prev.group === now.group &&
+      watchResting() !== null &&
+      !dragging &&
+      now.volume !== null &&
+      now.volume !== prev.volume
+    ) {
+      const keep = followVolume(useSonos.getState().prefs, watchResting()!, now.volume);
+      if (keep) setSonosPrefs(keep);
+    }
   } catch (e) {
     useSonos.setState({ error: fail(e) });
   } finally {
+    reading = false;
     useSonos.setState({ loading: false });
   }
+}
+
+/** Reads just the chosen group's volume and mute. Used while the workout card is on screen. */
+export async function refreshSonosVolume(): Promise<void> {
+  const account = readAccount();
+  const { prefs, state } = useSonos.getState();
+  if (!account || !prefs.group || reading || dragging) return;
+  if (!state?.now || state.now.group !== prefs.group) return;
+  try {
+    const heard = await api<SonosHeard>(`/api/connect/sonos/player/?group=${encodeURIComponent(prefs.group)}&live=1`, {
+      token: account.token,
+    });
+    applyHeard(heard, watchResting());
+  } catch (e) {
+    if (e instanceof AuthError && e.status === 410) {
+      await refreshSonos();
+      return;
+    }
+    if (e instanceof AuthError && (e.status === 409 || e.message === "offline")) useSonos.setState({ error: fail(e) });
+  }
+}
+
+/**
+ * While the workout's Sonos card is on screen, read the speaker's volume every few seconds so a change made
+ * with the phone's buttons, Control Center or the Sonos app shows on the card. Stops when the app is hidden
+ * ([Battery](docs/decisions/battery.md)). Returns the unsubscribe.
+ */
+export function watchSonosVolume(resting: () => boolean): () => void {
+  let timer: ReturnType<typeof setInterval> | undefined;
+  restingNow = resting;
+  const tick = () => {
+    if (!isVisible() || !sonosOn()) return;
+    void refreshSonosVolume();
+  };
+  const arm = (visible: boolean) => {
+    clearInterval(timer);
+    timer = undefined;
+    if (!visible) return;
+    timer = setInterval(tick, VOLUME_POLL_MS);
+  };
+  const off = onVisibility(arm);
+  arm(isVisible());
+  return () => {
+    off();
+    clearInterval(timer);
+    restingNow = null;
+  };
 }
 
 /** What a command changes on screen straight away, before Sonos confirms. Exported for tests. */
@@ -158,7 +294,13 @@ export async function sonosSend(c: SonosCommand, retry = true): Promise<boolean>
   const account = readAccount();
   const { prefs, state } = useSonos.getState();
   if (!account || !prefs.group) return false;
-  if (state?.now && state.now.group === prefs.group) useSonos.setState({ state: { ...state, now: optimistic(state.now, c) } });
+  if (state?.now && state.now.group === prefs.group) {
+    const next = optimistic(state.now, c);
+    useSonos.setState({ state: { ...state, now: next } });
+    if (c.do === "volume" && next.volume !== null) expectHeard({ volume: next.volume });
+    if (c.do === "nudge" && next.volume !== null) expectHeard({ volume: next.volume });
+    if (c.do === "mute") expectHeard({ muted: c.muted });
+  }
   try {
     await api("/api/connect/sonos/player/", { token: account.token, body: { group: prefs.group, command: c } });
     useSonos.setState({ error: null });

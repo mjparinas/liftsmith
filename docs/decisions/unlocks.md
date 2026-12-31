@@ -21,6 +21,8 @@ Always there from day one: Pro and the paywall, imports, Health Connect and Appl
 
 ## The rules
 
+- **Before the first workout** (2026-12-27): Today leaves out the seasonal challenge cards, the seasonal teaser and the New Year challenge offer for a new lifter who hasn't finished a workout, so the first screen shows the workout waiting. They appear after the first finished workout, with Show everything, or for a New Year challenge already joined. The level chip waits with Awards (after that first workout).
+
 - **A moment for each unlock:** the Done screen of the workout that opens one shows a "New for you" card (`NewForYou` in `Done.tsx`): one line on why it helps and a button to where it lives. The thresholds are all different, so one workout opens one thing. An import or a head start opens things quietly; only a finished workout gets a moment (`justUnlocked`).
 - **Nothing is taken away:** the highest count reached is saved on the profile (`reveal.peak`, written by Done), so deleting a workout never hides anything again. The profile syncs, so every device agrees.
 - **Existing accounts keep everything:** only a first setup writes `profile.reveal` (`firstReveal` in `Onboarding.tsx`); a profile without it, from before 2026-11-18, has everything. Rerunning setup changes nothing.

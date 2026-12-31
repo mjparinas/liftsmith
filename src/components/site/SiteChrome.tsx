@@ -15,6 +15,7 @@ import { fill, localPath, SITE_LANG_NAME, SITE_LANGS, type SiteLang } from "@/li
 import { siteText } from "@/locales/site";
 import { CHALLENGE_TEXT } from "@/locales/site/challenge";
 import { PLAN_TEXT } from "@/locales/site/plan";
+import { STRETCH_FOOTER } from "@/locales/site/stretches/footer";
 
 import { DocLang } from "./DocLang";
 import { navFor, type NavLink } from "./nav";
@@ -22,6 +23,14 @@ import { SiteMenu } from "./SiteMenu";
 import { StoreBadges } from "./StoreBadges";
 
 const APP_ONLY = /^\/(app|me)\//;
+
+const OTHER_SITES = [
+  { href: "https://everydaypane.com/", label: "Everydaypane" },
+  { href: "https://www.gradelings.com/", label: "Gradelings" },
+  { href: "https://jetsiege.com/", label: "Jet Siege" },
+  { href: "https://todaywecould.com/", label: "Today We Could" },
+  { href: "https://www.tunedplayer.com/", label: "Tuned" },
+] as const;
 // Pages the server draws as plain HTML (the gym finder, gymPage.ts): a normal link, never a client-side Next navigation.
 const SERVER_PAGE = /^\/gyms\//;
 
@@ -165,6 +174,7 @@ export function SiteFooter({ lang = "en", path }: { lang?: SiteLang; path?: stri
           { href: localPath(lang, "/programs/"), label: l.programs },
           { href: localPath(lang, "/plans/"), label: PLAN_TEXT[lang].plans },
           { href: localPath(lang, "/challenges/"), label: CHALLENGE_TEXT[lang].challenges },
+          { href: localPath(lang, "/stretches/"), label: STRETCH_FOOTER[lang] },
           { href: "/coach-programs/", label: l.coachPrograms },
           { href: "/routines/", label: l.routineLibrary },
           { href: "/equipment/", label: l.equipment },
@@ -202,6 +212,14 @@ export function SiteFooter({ lang = "en", path }: { lang?: SiteLang; path?: stri
           { href: "/accessibility/", label: l.accessibility },
         ])}
       </div>
+      <nav aria-label={t.cols.otherSites} className="mx-auto flex max-w-6xl flex-wrap gap-x-4 gap-y-2 px-4 pb-6 text-sm text-muted">
+        <span className="font-semibold text-ink">{t.cols.otherSites}</span>
+        {OTHER_SITES.map((site) => (
+          <a key={site.href} href={site.href} className="hover:text-ink">
+            {site.label}
+          </a>
+        ))}
+      </nav>
       {path && <LanguageSwitcher lang={lang} path={path} label={t.language} />}
       <div className="mx-auto max-w-6xl space-y-1 px-4 pb-8 text-xs text-faint">
         <p>
@@ -353,15 +371,17 @@ export function CtaInline({
   body,
   button = "Try it free",
   href,
+  label = "Try the app",
 }: {
   cta: string;
   title: string;
   body: string;
   button?: string;
   href?: string;
+  label?: string;
 }) {
   return (
-    <aside className="card-tint my-8 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between" aria-label="Try the app">
+    <aside className="card-tint my-8 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between" aria-label={label}>
       <div>
         <p className="font-bold">{title}</p>
         <p className="mt-1 text-sm text-muted">{body}</p>

@@ -105,6 +105,7 @@ export const emails: Record<string, Words> = {
       "Pesos e reps vêm dos seus últimos treinos, arredondados para o que você consegue montar.",
       "A variedade de exercícios (Ajustes › Planejamento) define com que frequência os exercícios mudam.",
       "Quem usa o grátis ganha um treino adaptativo por semana além do programa; o Pro planeja todos os dias.",
+      "Os dias de peito revezam o supino reto e o inclinado quando a academia tem os dois, e o inclinado conta como trabalho de peito para o trabalho de ombros vir de um desenvolvimento.",
     ],
     dyk: "As prioridades musculares (Preferências de treino) dão mais séries semanais a um músculo até você desativá-las.",
   },
@@ -127,6 +128,7 @@ export const emails: Record<string, Words> = {
       "Desative o timer de descanso automático se preferir iniciá-lo você mesmo.",
       "O modo fantasma deixa você competir com sua última sessão de cada exercício, com os pesos, reps e descansos dela no timer de descanso.",
       "Uma vibração suave 10 segundos antes do fim do descanso, no celular e no relógio, tem seu próprio botão.",
+      "Durante o descanso não há Registrar série. Pule o descanso quando estiver pronto e depois registre a próxima.",
     ],
     dyk: "Os controles para uma mão levam os botões de peso e reps para perto de Registrar série, sob o seu polegar esquerdo ou direito.",
   },
@@ -1441,5 +1443,16 @@ export const emails: Record<string, Words> = {
       "Nunca pedimos uma boa avaliação nem recompensamos uma crítica.",
     ],
     dyk: "A Apple e a Google decidem se o pedido aparece; Avaliar o Liftsmith abre sempre a página.",
+  },
+  "today-swap-exclude": {
+    title: "Troque ou exclua um exercício antes de começar",
+    intro: "Você não precisa iniciar o treino para conferir ou trocar um exercício do plano de Hoje.",
+    points: [
+      "Toque em qualquer exercício planejado em Hoje para abrir a demonstração 3D, dicas de execução, notas e ajustes antes de começar.",
+      "Troque na hora para o treino de hoje, e o plano mantém sua escolha mesmo se você mover o controle de duração.",
+      "Ative Não sugerir este exercício novamente para deixá-lo fora dos próximos planos adaptativos e das listas de troca.",
+      "Dias de forçar agora aumentam uma rep ou um passo de carga no exercício principal, e novas variações estimam o peso inicial a partir de exercícios parecidos já registrados.",
+    ],
+    dyk: "Em Ajustes › Treino › Detalhes do plano › Exercícios excluídos você pode trazer um exercício excluído de volta quando quiser.",
   },
 };

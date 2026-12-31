@@ -200,6 +200,67 @@ describe("undo the last set", () => {
     s().undoLast();
     expect(sets()).toHaveLength(1);
   });
+  it("puts the rest timer back when a set was logged during rest and time is still left", () => {
+    const s = useApp.getState;
+    s().start();
+    s().skipWarmup();
+    s().logSet();
+    const firstUntil = s().active!.restUntil!;
+    const firstStart = s().active!.restStart;
+    const firstTotal = s().active!.restTotal;
+    expect(firstUntil).toBeGreaterThan(Date.now());
+    vi.setSystemTime(Date.now() + 20_000);
+    s().logSet();
+    expect(sets()).toHaveLength(2);
+    expect(s().active!.restUntil).not.toBe(firstUntil);
+    s().undoLast();
+    expect(sets()).toHaveLength(1);
+    expect(s().active!.restUntil).toBe(firstUntil);
+    expect(s().active!.restStart).toBe(firstStart);
+    expect(s().active!.restTotal).toBe(firstTotal);
+    expect(s().active!.restUntil! - Date.now()).toBe(firstUntil - Date.now());
+  });
+  it("leaves rest off when the rest that Log set cut has already run out", () => {
+    const s = useApp.getState;
+    s().start();
+    s().skipWarmup();
+    s().logSet();
+    const firstUntil = s().active!.restUntil!;
+    vi.setSystemTime(firstUntil - 5_000);
+    s().logSet();
+    expect(s().undoable).not.toBeNull();
+    vi.setSystemTime(firstUntil + 1);
+    s().undoLast();
+    expect(sets()).toHaveLength(1);
+    expect(s().active!.restUntil).toBeNull();
+    // The rest closed where it ran out, so the next set's clock isn't the whole rest.
+    expect(s().active!.setStart).toBe(firstUntil);
+  });
+  it("puts Start rest back when auto-start is off and a set was logged before rest began", () => {
+    const s = useApp.getState;
+    s().setProfile({ training: { ...s().profile.training, autoRest: false } });
+    s().start();
+    s().skipWarmup();
+    s().logSet();
+    const waiting = s().active!.restReady;
+    expect(waiting).toBeGreaterThan(0);
+    expect(s().active!.restUntil).toBeNull();
+    s().logSet();
+    s().undoLast();
+    expect(sets()).toHaveLength(1);
+    expect(s().active!.restReady).toBe(waiting);
+    expect(s().active!.restUntil).toBeNull();
+  });
+  it("does not start a second workout over one already running", () => {
+    const s = useApp.getState;
+    s().start();
+    s().skipWarmup();
+    const id = s().active!.sessionId;
+    s().logSet();
+    s().start();
+    expect(s().active!.sessionId).toBe(id);
+    expect(sets()).toHaveLength(1);
+  });
   it("moves only exercises still to come mid-workout", () => {
     const s = useApp.getState;
     s().start();

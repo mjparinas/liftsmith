@@ -20,13 +20,26 @@ describe("recovery", () => {
     expect(r.triceps).toBe(94); // 100 − 6.5, rounded
     expect(r.frontDelts).toBe(94);
     expect(r.quads).toBe(100);
+    // Incline is a chest press: front delts help, the same as flat bench.
+    const incline = recovery([makeSet({ exerciseId: "incline-bench-press", rir: 2, at: NOW })], NOW);
+    expect(incline.chest).toBe(87);
+    expect(incline.frontDelts).toBe(94);
   });
 
-  it("counts sets left far from failure for less", () => {
+  it("counts sets left far from failure for less, and failure, missed sets and bonus sets accurately", () => {
     expect(recovery([bench(0, 2)], NOW).chest).toBe(87);
     expect(recovery([bench(0, 3)], NOW).chest).toBe(90); // 13 × 0.8
     expect(recovery([bench(0, 4)], NOW).chest).toBe(92); // 13 × 0.6
     expect(recovery([bench(0, 5)], NOW).chest).toBe(92);
+    // Logged effort of 0 (failure) or a missed planned set adds 15% more fatigue (13 × 1.15 ≈ 15 → 85%).
+    const s = bench(0, 2);
+    const ratedZero: AppEvent = { type: "effort", id: "ef1", at: NOW, setId: s.id, rir: 0 };
+    const ratedEasy: AppEvent = { type: "effort", id: "ef2", at: NOW, setId: s.id, rir: 4 };
+    expect(recovery([s, ratedZero], NOW).chest).toBe(85);
+    expect(recovery([s, ratedEasy], NOW).chest).toBe(92);
+    expect(recovery([makeSet({ exerciseId: "bench-press", rir: 2, targetReps: 8, reps: 6, at: NOW })], NOW).chest).toBe(85);
+    // Bonus drop / rest-pause sets count at half a working set.
+    expect(recovery([makeSet({ exerciseId: "bench-press", rir: 2, tag: "drop", at: NOW })], NOW).chest).toBe(94);
   });
 
   it("brings back 90% in 72 hours for big muscles and 48 hours for small ones", () => {

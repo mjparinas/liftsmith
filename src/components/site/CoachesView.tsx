@@ -8,6 +8,7 @@ import { pageMeta } from "@/lib/pageMeta";
 import { APP_PATH } from "@/lib/site";
 import { fill, type SiteLang } from "@/lib/siteLang";
 import { siteText } from "@/locales/site";
+import { CHECKIN_LINKS } from "@/locales/site/printableLinks";
 import { filledFaqs, siteVars } from "@/locales/site/vars";
 
 // The page for coaches (trainer mode out of Labs, 2026-11-12; docs/decisions/trainer-mode.md), in every site language:
@@ -103,6 +104,17 @@ export function CoachesView({ lang }: { lang: SiteLang }) {
           </Link>
         </p>
       </Section>
+
+      <p className="text-muted">
+        {CHECKIN_LINKS[lang][0]}{" "}
+        <Link
+          href="/printables/personal-trainer-client-check-in/"
+          hrefLang={lang === "en" ? undefined : "en"}
+          className="text-accent underline"
+        >
+          {CHECKIN_LINKS[lang][1]}
+        </Link>
+      </p>
 
       <Section title={c.faqTitle} id="faq">
         <div className="space-y-3">

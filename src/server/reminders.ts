@@ -33,6 +33,7 @@ import {
 import { isMsgLang, say } from "@/lib/messageText";
 
 import { confirmMail, messageMail, proComebackMail, welcomeMail, type Footer, type Mail } from "./reminderEmails";
+import { isMinor } from "./teams";
 import { nextTour, NO_TOUR_FLAGS, tourMail, type TourFlags } from "./tour";
 import { nextWeekly, NO_FACTS, weeklyMail, weeklyStart, type WeeklyFacts } from "./weekly/send";
 
@@ -319,9 +320,12 @@ function extras(x: Record<string, unknown>): Partial<PlanFields> {
 
 export type Result = { code: number; body: { status?: Status; error?: string } };
 
-async function sendConfirm(sub: Sub, store: Store, mail: Mailer, env: Env, now: number): Promise<boolean> {
+/** Says whether a confirmation may go to this address: the route passes the shared caps (mailCap.ts). */
+export type AllowConfirm = (email: string) => Promise<boolean>;
+
+async function sendConfirm(sub: Sub, store: Store, mail: Mailer, env: Env, now: number, allow: AllowConfirm): Promise<boolean> {
   const recent = sub.confirmSends.filter((t) => now - t < DAY);
-  if (recent.length >= CAPS.confirmPerDay) return false;
+  if (recent.length >= CAPS.confirmPerDay || !(await allow(sub.email))) return false;
   const token = hex(32);
   sub.confirmHash = sha256(token);
   sub.confirmSends = [...recent, now];
@@ -346,12 +350,14 @@ export async function subscribe(
   env: Env,
   now: number,
   verified: Verified | null = null,
+  allow: AllowConfirm = async () => true,
 ): Promise<Result> {
   const prev = await store.get(body.id);
   if (prev && !same(prev.tokenHash, sha256(body.token))) return { code: 403, body: { error: "Not yours" } };
   // The account's own address: the sign-in already proved it's theirs, so there's nothing to confirm.
   const trusted = !!verified && verified.email.trim().toLowerCase() === body.email;
   const accountId = trusted ? verified!.accountId : (prev?.accountId ?? null);
+  const plan = await planWithTeen(body.plan, accountId, now);
 
   if (!prev) {
     const sub: Sub = {
@@ -362,7 +368,7 @@ export async function subscribe(
       confirmHash: null,
       status: "pending",
       kinds: body.kinds,
-      plan: body.plan,
+      plan,
       consentAt: body.consentAt,
       createdAt: now,
       updatedAt: now,
@@ -370,24 +376,24 @@ export async function subscribe(
       confirmSends: [],
     };
     if (trusted) return activate(sub, store, mail, env, now);
-    await sendConfirm(sub, store, mail, env, now);
+    if (!(await sendConfirm(sub, store, mail, env, now, allow))) await store.put(sub);
     return { code: 200, body: { status: "pending" } };
   }
 
-  const sub: Sub = { ...prev, accountId, kinds: body.kinds, plan: body.plan, updatedAt: now };
+  const sub: Sub = { ...prev, accountId, kinds: body.kinds, plan, updatedAt: now };
   const back = prev.status === "unsubscribed" && body.resubscribe;
   if (prev.email !== body.email || back) {
     // A new address, or someone who unsubscribed turning email back on: confirm again before sending anything,
     // unless it's the signed-in account's own address (and, after an unsubscribe, the lifter turned email back on).
     await cancelScheduled(sub, store, mail, now, () => true);
-    Object.assign(sub, { email: body.email, status: "pending" as Status, confirmedAt: null, consentAt: body.consentAt });
+    Object.assign(sub, { email: body.email, status: "pending" as Status, confirmHash: null, confirmedAt: null, consentAt: body.consentAt });
     if (trusted && (prev.status !== "unsubscribed" || back)) return activate(sub, store, mail, env, now);
-    if (!(await sendConfirm(sub, store, mail, env, now))) await store.put(sub);
+    if (!(await sendConfirm(sub, store, mail, env, now, allow))) await store.put(sub);
     return { code: 200, body: { status: "pending" } };
   }
   if (prev.status === "pending" && trusted) return activate(sub, store, mail, env, now);
   if (prev.status === "pending" && body.resubscribe) {
-    if (!(await sendConfirm(sub, store, mail, env, now))) await store.put(sub);
+    if (!(await sendConfirm(sub, store, mail, env, now, allow))) await store.put(sub);
     return { code: 200, body: { status: "pending" } };
   }
   await store.put(sub);
@@ -460,8 +466,13 @@ export async function unsubscribe(id: string, token: string, store: Store, mail:
   if (!HEX(32).test(id) || !same(unsubToken(id, env.secret), token)) return false;
   const sub = await store.get(id);
   if (!sub) return true; // already gone
-  await cancelScheduled(sub, store, mail, now, () => true);
-  await store.put({ ...sub, status: "unsubscribed", updatedAt: now });
+  // Stop every device subscription sharing this address, not just the lead device that sent this email.
+  const all = new Map<string, Sub>([[sub.id, sub]]);
+  for (const s of await store.confirmedTo(sub.email)) all.set(s.id, s);
+  for (const s of all.values()) {
+    await cancelScheduled(s, store, mail, now, () => true);
+    await store.put({ ...s, status: "unsubscribed", updatedAt: now });
+  }
   return true;
 }
 
@@ -575,8 +586,22 @@ async function cancelScheduled(sub: Sub, store: Store, mail: Mailer, now: number
  * Brings one subscription's scheduled emails in line with its plan for the next day: cancels any that
  * no longer apply (say, a workout was logged) and schedules new ones within the caps.
  */
+async function planWithTeen(plan: Sub["plan"], accountId: string | null, now: number): Promise<Sub["plan"]> {
+  if (!accountId) return plan;
+  // Keep the phone's teen flag until the synced profile has a birth year: isMinor is false when it doesn't know.
+  if (plan.teen || (await isMinor(accountId, now))) return { ...plan, teen: true };
+  return plan;
+}
+
 export async function schedule(sub: Sub, store: Store, mail: Mailer, env: Env, now: number, siblings?: readonly Sub[]): Promise<number> {
   if (sub.status !== "confirmed") return 0;
+  if (sub.accountId) {
+    const plan = await planWithTeen(sub.plan, sub.accountId, now);
+    if (!!plan.teen !== !!sub.plan.teen) {
+      sub = { ...sub, plan };
+      await store.put(sub);
+    } else sub = { ...sub, plan };
+  }
   // Another device's subscription to the same address knows more: it plans, and anything this one scheduled goes.
   const all = siblings ?? (await store.confirmedTo(sub.email));
   const lead = freshest([sub, ...all.filter((s) => s.id !== sub.id)]);

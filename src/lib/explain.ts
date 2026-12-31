@@ -2,7 +2,7 @@ import { blockWeek } from "./block";
 import { date, num, relative, t } from "./i18n";
 import { barFor, machineStep } from "./loads";
 import { smallestJump } from "./plates";
-import { repRange, sessionsOf, TIMED } from "./progression";
+import { ageFactor, cousinStart, isNewBlockEase, LEVEL, planSessions, repRange, sexFactor, TIMED } from "./progression";
 import type { Call } from "./readiness";
 import type { AppEvent, Exercise, Gym, Profile } from "./types";
 import { fmtNum, fromKg } from "./units";
@@ -19,8 +19,6 @@ export interface Why {
   /** Reasons, most important first. */
   lines: string[];
 }
-
-const SHARE = { new: 0.7, intermediate: 1, advanced: 1.25 } as const;
 
 function day(ms: number, now: number): string {
   const d = Math.floor((now - ms) / 86400_000);
@@ -51,26 +49,33 @@ export function explain({ ex, target, events, profile, gym, now, call = "normal"
   const timed = TIMED.has(ex.id);
   const repWord = timed ? t("explain.seconds") : t("explain.reps");
   const count = (n: number) => t(timed ? "explain.secondsN" : "explain.repsN", { count: n });
-  const [lo, hi] = repRange(ex, profile.goal);
+  const [lo, hi] = repRange(ex, profile.goal, profile.training);
   const wk = blockWeek(profile, now);
-  const past = sessionsOf(events, ex.id).filter((s) => s[0]!.sessionId !== sessionId);
+  const past = planSessions(events, ex.id, profile).filter((s) => s[0]!.sessionId !== sessionId);
   const last = past[0];
   const lines: string[] = [];
   let title = target.note.split(" · ")[0]!;
 
   if (!last) {
-    if (ex.load === "bodyweight") lines.push(t("explain.firstBw", { target: count(target.reps) }));
-    else {
+    const directKnown = !!profile.knownMaxes?.[ex.id];
+    const cousin = !directKnown && ex.load !== "bodyweight" ? cousinStart(ex, events, now, sessionId) : null;
+    if (ex.load === "bodyweight") {
+      lines.push(t("explain.firstBw", { target: count(target.reps) }));
+      title = t("explain.firstTitle");
+    } else if (cousin) {
+      lines.push(t("explain.fromLift", { name: cousin.from.name }));
+      lines.push(t("explain.firstLight"));
+    } else {
       lines.push(
         t("explain.firstLoad", {
-          pct: Math.round(ex.start * SHARE[profile.experience] * 100),
+          pct: Math.round(ex.start * LEVEL[profile.experience] * sexFactor(ex, profile.sex) * ageFactor(profile.birthYear, now) * 100),
           bw: w(profile.bodyweight),
           level: t(`explain.level.${profile.experience}`),
         }),
       );
       lines.push(t("explain.firstLight"));
+      title = t("explain.firstTitle");
     }
-    title = t("explain.firstTitle");
   } else {
     const sets = [...last].sort((a, b) => a.at - b.at);
     const done = sets.map((s) => (ex.load === "bodyweight" && !s.weight ? num(s.reps) : `${w(s.weight)} × ${num(s.reps)}`)).join(", ");
@@ -84,6 +89,8 @@ export function explain({ ex, target, events, profile, gym, now, call = "normal"
     if (rating < 0) lines.push(t("explain.feltHard"));
     if (wk.deload) lines.push(t("explain.deload"));
     else if (bigMiss && rating >= 0) lines.push(t("explain.bigMiss", { unit: repWord, lo }));
+    else if (isNewBlockEase(wk, past, bigMiss, rating))
+      lines.push(timed ? t("explain.newBlockTimed") : t("explain.newBlock", { count: wk.rir }));
     else if (hitAll && tgt >= hi) lines.push(t("explain.top", { unit: repWord, lo, hi }));
     else if (hitAll && ex.load !== "bodyweight")
       lines.push(t(timed ? "explain.oneMoreTimed" : "explain.oneMoreRep", { hi, unit: repWord }));
@@ -100,7 +107,7 @@ export function explain({ ex, target, events, profile, gym, now, call = "normal"
 
   const scored = readiness !== undefined;
   if (call === "recover") lines.push(scored ? t("explain.easyScore", { score: readiness }) : t("explain.easy"));
-  if (call === "push" && target.note.includes(t("note.push")))
+  if (call === "push" && (target.note.includes(t("note.push")) || target.note.includes(t("note.pushWeight"))))
     lines.push(scored ? t("explain.pushScore", { score: readiness }) : t("explain.push"));
   if (target.note.includes(t("note.challenge"))) lines.push(t("explain.challenge"));
 

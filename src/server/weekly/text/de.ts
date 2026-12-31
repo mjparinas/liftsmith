@@ -104,6 +104,7 @@ export const emails: Record<string, Words> = {
       "Gewichte und Wiederholungen kommen aus deinen letzten Trainings, gerundet auf das, was du auflegen kannst.",
       "Die Übungsvielfalt (Einstellungen › Trainingsplanung) legt fest, wie oft Übungen wechseln.",
       "Ohne Pro gibt es ein adaptives Training pro Woche neben deinem Programm; Pro plant jeden Tag.",
+      "Brusttage wechseln zwischen Flachbank und Schrägbank, wenn dein Studio beides hat, und Schrägbankdrücken zählt als Brustarbeit, damit die Schulterarbeit von einem Schulterdrücken kommt.",
     ],
     dyk: "Muskelprioritäten (Trainingsvorlieben) geben einem Muskel mehr Wochensätze, bis du sie abschaltest.",
   },
@@ -126,6 +127,7 @@ export const emails: Record<string, Words> = {
       "Schalte den automatischen Pausentimer ab, wenn du ihn lieber selbst startest.",
       "Im Geistmodus trittst du gegen deine letzte Einheit jeder Übung an, mit ihren Gewichten, Wiederholungen und Pausen auf dem Pausentimer.",
       "Ein sanftes Vibrieren 10 Sekunden vor Pausenende, am Handy und an der Uhr, hat einen eigenen Schalter.",
+      "In der Pause gibt es kein Satz eintragen. Überspring die Pause, wenn du bereit bist, und trag dann den nächsten Satz ein.",
     ],
     dyk: "Die Einhandbedienung legt die Knöpfe für Gewicht und Wiederholungen neben „Satz eintragen“, unter deinen linken oder rechten Daumen.",
   },
@@ -1445,5 +1447,16 @@ export const emails: Record<string, Words> = {
       "Wir bitten nie um eine gute Bewertung und belohnen keine Rezension.",
     ],
     dyk: "Apple und Google entscheiden, ob die Abfrage erscheint; Liftsmith bewerten öffnet immer den Eintrag.",
+  },
+  "today-swap-exclude": {
+    title: "Übungen vor dem Start tauschen oder ausschließen",
+    intro: "Du musst das Training nicht erst starten, um eine Übung im heutigen Plan anzusehen oder zu ändern.",
+    points: [
+      "Tippe unter Heute auf eine geplante Übung, um vor dem Start ihre 3D-Anleitung, Technikhinweise, Notizen und Einstellungen zu öffnen.",
+      "Tausche sie direkt für heute aus — deine Wahl bleibt erhalten, auch wenn du den Regler für die Trainingsdauer bewegst.",
+      "Schalte Diese Übung nicht mehr vorschlagen ein, um sie dauerhaft aus adaptiven Plänen und Tauschlisten herauszuhalten.",
+      "Push-Tage erhöhen deine erste Hauptübung jetzt um eine Wiederholung oder Gewichtsstufe, und neue Varianten schätzen ihr Startgewicht aus verwandten Übungen.",
+    ],
+    dyk: "Unter Einstellungen › Workout › Plandetails › Ausgeschlossene Übungen kannst du eine Übung jederzeit zurückholen.",
   },
 };

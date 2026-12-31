@@ -104,6 +104,7 @@ export const emails: Record<string, Words> = {
       "Pesi e ripetizioni arrivano dagli ultimi allenamenti, arrotondati a ciò che puoi caricare.",
       "La varietà degli esercizi (Impostazioni › Programmazione) decide quanto spesso cambiano.",
       "Senza Pro hai un allenamento adattivo a settimana accanto al tuo programma; Pro pianifica ogni giorno.",
+      "I giorni petto si alternano tra panca piana e inclinata quando la palestra ha entrambe, e l'inclinata conta come lavoro per il petto così il lavoro per le spalle arriva da una spinta per le spalle.",
     ],
     dyk: "Le priorità muscolari (Preferenze di allenamento) danno a un muscolo più serie a settimana finché non le disattivi.",
   },
@@ -126,6 +127,7 @@ export const emails: Record<string, Words> = {
       "Disattiva il timer di riposo automatico se preferisci avviarlo tu.",
       "La modalità fantasma ti fa sfidare l'ultima sessione di ogni esercizio, con pesi, ripetizioni e riposi sul timer.",
       "Una vibrazione leggera 10 secondi prima della fine del riposo, su telefono e orologio, ha un suo interruttore.",
+      "Durante il recupero non c’è Registra serie. Salta il recupero quando sei pronto, poi registra la serie successiva.",
     ],
     dyk: "I comandi a una mano portano i pulsanti di peso e ripetizioni accanto a Registra serie, sotto il pollice sinistro o destro.",
   },
@@ -1441,5 +1443,16 @@ export const emails: Record<string, Words> = {
       "Non chiediamo mai una buona valutazione e non premiamo una recensione.",
     ],
     dyk: "Apple e Google decidono se compare la richiesta; Valuta Liftsmith apre sempre la scheda.",
+  },
+  "today-swap-exclude": {
+    title: "Sostituisci o escludi un esercizio prima di iniziare",
+    intro: "Non serve avviare l’allenamento per controllare o cambiare un esercizio nel piano di Oggi.",
+    points: [
+      "Tocca qualsiasi esercizio pianificato in Oggi per aprire la guida 3D, i consigli tecnici, le note e le preferenze prima di toccare Inizia.",
+      "Sostituiscilo subito per oggi: il piano mantiene la tua scelta anche se sposti il cursore della durata.",
+      "Attiva Non suggerire più questo esercizio per tenerlo fuori dai futuri piani adattivi e dalle proposte di sostituzione.",
+      "I giorni da spingere aggiungono ora una ripetizione o un passo di carico al primo esercizio fondamentale, e le nuove varianti stimano il carico iniziale dagli esercizi simili registrati.",
+    ],
+    dyk: "In Impostazioni › Allenamento › Dettagli del piano › Esercizi esclusi puoi riattivare un esercizio escluso in qualsiasi momento.",
   },
 };

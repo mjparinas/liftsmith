@@ -139,6 +139,29 @@ describe("coach applyAction mid-workout", () => {
     expect(useApp.getState().events.some((e) => e.type === "note" && e.text === "Seat 4")).toBe(true);
   });
 
+  it("refuses to log a set during rest", () => {
+    useApp.getState().logSet();
+    const a = useApp.getState().active!;
+    useApp.setState({ active: { ...a, restUntil: Date.now() + 60_000 } });
+    const before = useApp.getState().events.filter((e) => e.type === "set").length;
+    expect(applyAction({ tool: "log_set", args: {} }, nav)).toEqual({ ok: false, why: "busy" });
+    expect(useApp.getState().events.filter((e) => e.type === "set")).toHaveLength(before);
+  });
+
+  it("refuses to open a stretch routine while a workout is running", () => {
+    expect(applyAction({ tool: "start_stretch", args: { mode: "warmup" } }, nav)).toEqual({ ok: false, why: "busy" });
+  });
+
+  it("refuses to change the lifting plan during a warm-up", () => {
+    useApp.getState().discard();
+    useApp.getState().pickPart("warm", true);
+    useApp.getState().start();
+    const first = useApp.getState().active!.plan.items[0]!.exerciseId;
+    expect(useApp.getState().active?.parts?.[0]?.kind).toBe("warm");
+    expect(applyAction({ tool: "swap_exercise", args: { to: "db-bench-press" } }, nav)).toEqual({ ok: false, why: "busy" });
+    expect(useApp.getState().active?.plan.items[0]?.exerciseId).toBe(first);
+  });
+
   it("runs Machine taken when Pro is on", () => {
     const before = useApp.getState().active!.plan.items[0]!.exerciseId;
     const r = applyAction({ tool: "taken_swap", args: {} }, nav);

@@ -337,10 +337,11 @@ function start(id: string, liked: ReadonlySet<string>, base: Record<Popularity, 
   return CLASSIC.has(id) ? pop * CLASSIC_BOOST : pop;
 }
 
-/** New to lifting, or no set logged more than FRESH_DAYS ago (events are in time order). */
+/** New to lifting, or no set logged more than FRESH_DAYS ago (order-independent across imports/restores). */
 export function isFresh(events: readonly AppEvent[], experience: Profile["experience"] | undefined, now: number): boolean {
   if (experience === "new") return true;
-  for (const e of events) if (e.type === "set") return now - e.at < FRESH_DAYS * 86400_000;
+  const cutoff = now - FRESH_DAYS * 86400_000;
+  for (const e of events) if (e.type === "set" && e.at <= cutoff) return false;
   return true;
 }
 
@@ -385,6 +386,7 @@ export interface PickWeights {
 export function buildWeights(swaps: readonly TasteSwap[], training: Profile["training"], now: number, fresh = false): PickWeights {
   const base = fresh ? BASE_FRESH : BASE;
   const liked = new Set(training?.favourites ?? []);
+  const excluded = new Set(training?.excluded ?? []);
   const resets = training?.pickResets ?? {};
   const away = new Map<string, number>();
   const into = new Map<string, number>();
@@ -402,10 +404,11 @@ export function buildWeights(swaps: readonly TasteSwap[], training: Profile["tra
     return { liked: liked.has(id), away: a, into: i, factor };
   };
   return {
-    weight: (id) => start(id, liked, base) * taste(id).factor,
+    weight: (id) => (excluded.has(id) ? 0 : start(id, liked, base) * taste(id).factor),
     taste,
     lowered: () =>
       [...away.keys()]
+        .filter((id) => !excluded.has(id))
         .map((id) => ({ id, f: taste(id).factor }))
         .filter((x) => x.f < 0.8)
         .sort((x, y) => x.f - y.f || x.id.localeCompare(y.id))

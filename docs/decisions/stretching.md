@@ -23,7 +23,7 @@ Melvin asked on 2026-11-11: "add all kinds of different stretches, this should b
 
 ## Where it shows
 
-- **Before a workout:** Today's "Warm up first" chip opens the warm-up for today's plan (`#/stretch/warmup`). Settings › Workout › *Warm up before every workout* (off by default) makes Start open it first. Either way it's a list with a reason under each stretch, a Start button and **Skip and start lifting**; the end screen's button is Start workout. Off by default because Start must stay one tap for everyone else ("Focus on the workout").
+- **Before a workout:** Today's "Warm up first" chip opens the warm-up for today's plan (`#/stretch/warmup`). Settings › Workout › *Warm up before every workout* (off by default) makes Start open it first. Either way it's a list with a reason under each stretch, a Start button and **Skip and start lifting**; the end screen's button is Start workout. If a workout is already running, Start workout returns to that session instead of starting another (`start` in the store leaves an active workout alone). A cool-down opened over a workout that isn't in its cool-down part returns to the workout instead of ending it. Off by default because Start must stay one tap for everyone else ("Focus on the workout").
 - **After a workout:** Done shows a *Cool down* card for the muscles just trained (`#/stretch/cooldown`). Settings › Workout › *Offer a cool-down* (on by default) hides it.
 - **Rest days:** Today's rest-day card offers *Stretch today* (`#/stretch/rest`): holds for what trained in the last two days, or the whole body.
 - **Any day:** a *Stretch library* card on Today (under the plan, every day but during a workout; Melvin, 2026-11-14: "Can you add it on today") and Progress › All tools › *Stretch library* (`#/stretch`). Filter by kind and muscle, tap a stretch for its demo and how-to (and *Do this one*), or tick several and *Start*. Picks stay for the session.
@@ -54,6 +54,12 @@ The library has a search box like the exercise browser's (PR #185), using the sa
 ## Platforms
 
 Shared web code: Android, iOS and the web app get the same screens. The only native code is `ScreenAwake` (above), on both phones.
+
+## Public stretching library (2026-12-27)
+
+The website publishes all 61 stretches at `/stretches/<slug>/`, with an index at `/stretches/`, ten body-area collections (such as `/stretches/hips/`) and five warm-up routines (before squats, bench press, deadlift, running and overhead press), in all ten site languages. `src/lib/stretchLibrary.ts` holds the public slugs and extra notes; `src/lib/seoAdditions/stretches.ts` registers the sitemap routes and reuses existing preview cards. Each stretch page shows the app's translated instructions, muscles and dose, plus equipment, position, tips, common mistakes, a 3D demo, related stretches and a link to the app's library (`/app/#/stretch`). English pages add two notes specific to each stretch; the other languages use translated position and body-area tips. Seven stretches that share an exercise's movement fall back to that exercise's still without 3D; the others show their name. The words around them are in `src/locales/site/stretches/`. The stretching blog posts, muscle pages, exercise pages and both footers link into the library. `src/components/site/stretchLibrary.test.tsx` checks unique slugs, routes, translations, links and metadata.
+
+Without a GPU, every public stretch page shows a still: the matching exercise's still for the seven stretches that share its movement, and `public/stills/stretch-<id>.webp` for the rest, drawn by `scripts/og-images.mjs --missing`.
 
 ## Follow-ups
 

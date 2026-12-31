@@ -28,6 +28,7 @@ export const pl: SiteText = {
       support: "Pomoc",
       company: "Firma",
       exercises: "Poradniki ćwiczeń",
+      otherSites: "Inne strony",
     },
     links: {
       openApp: "Otwórz aplikację",

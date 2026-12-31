@@ -74,6 +74,27 @@ describe("merging records", () => {
     expect(r.fixed).toBe(true);
   });
 
+  it("does not resurrect a locally deleted gym during an in-flight sync and ignores older remote tombstones", () => {
+    const g1 = gym("g1", 2000);
+    const g2 = gym("g2", 1000);
+    const p = profile({ activeGymId: "g1", updatedAt: 1000 });
+    const r1 = mergeRecords(
+      p,
+      [g1],
+      [
+        { key: "gym:g1", value: g1, updatedAt: 2000 },
+        { key: "gym:g2", value: g2, updatedAt: 1000 },
+      ],
+      false,
+      3000,
+      new Set(["g2"]),
+    );
+    expect(r1.gyms).toBeNull();
+    expect(r1.known).toEqual(["g1", "g2"]);
+    const r2 = mergeRecords(p, [g1], [{ key: "gym:g1", value: null, updatedAt: 1500 }], false, 3000);
+    expect(r2.gyms).toBeNull();
+  });
+
   it("sends a removal for a gym the account had and this device dropped", () => {
     const recs = localRecords(profile(), [gym("g2")], ["g1", "g2"], 7000);
     expect(recs.map((r) => [r.key, r.value === null])).toEqual([

@@ -36,7 +36,7 @@ import { pickProgram, PROGRAM_BY_ID, type ProgramId } from "./programs";
 import { dayKey } from "./random";
 import { browseLibrary, noteSave } from "./routineLibrary";
 import { decodeRoutine } from "./routineShare";
-import { useApp } from "./store";
+import { stretching, useApp } from "./store";
 import { setsDone, uid } from "./store/shared";
 import { isTeen } from "./teen";
 import { isFavourite, toggleFavourite, withExercisePrefs } from "./training";
@@ -749,6 +749,8 @@ export function applyAction(a: CoachAction, nav: Nav, now = Date.now()): ApplyRe
       return done();
     }
     case "start_stretch":
+      // A warm-up or cool-down opened over a running workout can start a second session or end this one.
+      if (s.active) return { ok: false, why: "busy" };
       nav("stretch", a.args.mode);
       return { ok: true };
     case "plan_week": {
@@ -818,6 +820,9 @@ export function applyAction(a: CoachAction, nav: Nav, now = Date.now()): ApplyRe
       return { ok: true };
     case "log_set": {
       if (!s.active) return { ok: false, why: "noWorkout" };
+      // In the app, rest has no Log set: Skip rest first. Coach follows the same rule.
+      if (s.active.restUntil && s.active.restUntil > now) return { ok: false, why: "busy" };
+      if (stretching(s.active)) return { ok: false, why: "busy" };
       const unit = profile.unit === "lb" ? "lb" : "kg";
       const weight = a.args.weight !== undefined ? toKg(a.args.weight, unit) : s.active.weight;
       const reps = a.args.reps ?? s.active.reps;
@@ -830,6 +835,7 @@ export function applyAction(a: CoachAction, nav: Nav, now = Date.now()): ApplyRe
       return { ok: true };
     case "swap_exercise": {
       if (!s.active) return { ok: false, why: "noWorkout" };
+      if (stretching(s.active)) return { ok: false, why: "busy" };
       const to = resolveExercise(a.args.to);
       if (!to) return { ok: false, why: "notFound" };
       s.swap(to, !!a.args.avoid, !!a.args.taken);
@@ -837,16 +843,19 @@ export function applyAction(a: CoachAction, nav: Nav, now = Date.now()): ApplyRe
     }
     case "taken_swap": {
       if (!s.active) return { ok: false, why: "noWorkout" };
+      if (stretching(s.active)) return { ok: false, why: "busy" };
       if (!can("replan")) return { ok: false, why: "pro" };
       return s.takenSwap() ? { ok: true } : { ok: false, why: "notFound" };
     }
     case "short_on_time": {
       if (!s.active) return { ok: false, why: "noWorkout" };
+      if (stretching(s.active)) return { ok: false, why: "busy" };
       s.shortOnTime(a.args.minutes);
       return { ok: true };
     }
     case "later_exercise": {
       if (!s.active) return { ok: false, why: "noWorkout" };
+      if (stretching(s.active)) return { ok: false, why: "busy" };
       const item = s.active.plan.items[s.active.index];
       if (!item || setsDone(events, s.active.sessionId, item.exerciseId) > 0) return { ok: false, why: "notFound" };
       if (s.active.index >= s.active.plan.items.length - 1) return { ok: false, why: "notFound" };
@@ -855,6 +864,7 @@ export function applyAction(a: CoachAction, nav: Nav, now = Date.now()): ApplyRe
     }
     case "add_exercise": {
       if (!s.active) return { ok: false, why: "noWorkout" };
+      if (stretching(s.active)) return { ok: false, why: "busy" };
       const id = resolveExercise(a.args.exercise);
       if (!id) return { ok: false, why: "notFound" };
       s.addExercise(id);
@@ -862,6 +872,7 @@ export function applyAction(a: CoachAction, nav: Nav, now = Date.now()): ApplyRe
     }
     case "move_exercise": {
       if (!s.active) return { ok: false, why: "noWorkout" };
+      if (stretching(s.active)) return { ok: false, why: "busy" };
       const from = planIndex(a.args.exercise, s.active.index + 1);
       if (from < 0) return { ok: false, why: "notFound" };
       let to = s.active.plan.items.length - 1;

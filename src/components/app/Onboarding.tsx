@@ -12,17 +12,16 @@ import { billingLive, useBilling, webBilling } from "@/lib/billing";
 import { BRAND } from "@/lib/brand";
 import { coachSignup, isCoachSignupHash, isTeamCode, pendingCoach, saveCoachSignup, savePendingCoach } from "@/lib/coachInvite";
 import { savePicked } from "@/lib/coachMode";
-import { PRESETS, unitFromLocale, type GymPreset } from "@/lib/defaults";
+import { PRESETS, switchGymUnit, unitFromLocale, type GymPreset } from "@/lib/defaults";
 import { estimate } from "@/lib/e1rm";
 import { flag } from "@/lib/flags";
 import { markAdded, placeKit } from "@/lib/gymDirectory";
 import { gymName } from "@/lib/gymNames";
-import { decodeGym, type GymKit } from "@/lib/gymShare";
+import { decodeGym, kitOf, type GymKit } from "@/lib/gymShare";
 import { connectHealth, healthAvailable, readBodyStats, readHints } from "@/lib/health";
 import { t } from "@/lib/i18n";
 import { haptic } from "@/lib/juice";
 import { KNOWN_LIFTS } from "@/lib/progression";
-import { noteRatingCool } from "@/lib/rateApp";
 import { keepStorage } from "@/lib/saving";
 import { useApp } from "@/lib/store";
 import { tooYoung } from "@/lib/teen";
@@ -232,6 +231,8 @@ export function Onboarding({ rerun = false }: { rerun?: boolean }) {
   // Signed in on the welcome screen to an account with nothing on it yet: say so on the first question.
   const [freshAccount, setFreshAccount] = useState(false);
   const [keepGyms, setKeepGyms] = useState(rerun && gyms.length > 0);
+  // The gym's id seeds the day's plan: the preview at the end of setup and Today's first workout use the same one.
+  const [setupGymId] = useState(() => crypto.randomUUID());
   const [name, setName] = useState(profile.name);
   const [goal, setGoal] = useState<Goal>(profile.goal);
   // First run starts on New to lifting, the safe guess (lighter starting weights, familiar lifts); a rerun keeps the answer.
@@ -290,7 +291,11 @@ export function Onboarding({ rerun = false }: { rerun?: boolean }) {
 
   const finish = (pro?: Profile["pro"]) => {
     setProfile({ unit });
-    const id = keepGyms ? profile.activeGymId : found ? importGym(found.kit, found.place) : addGym(preset);
+    // The pill is the plates' unit: a rerun that keeps gyms still switches their kit when kg ↔ lb changes.
+    if (keepGyms) {
+      for (const g of useApp.getState().gyms) if (g.unit !== unit) useApp.getState().saveGym(switchGymUnit(g, unit));
+    }
+    const id = keepGyms ? profile.activeGymId : found ? importGym(found.kit, found.place, setupGymId) : addGym(preset, setupGymId);
     if (!keepGyms && found) markAdded(found.place ? null : found.id, found.place);
     const years = Number(age);
     setProfile({
@@ -312,6 +317,7 @@ export function Onboarding({ rerun = false }: { rerun?: boolean }) {
     });
     // A first setup has nothing to catch up on: the current release isn't announced to it (appNews.ts).
     if (!rerun && !profile.onboarded) markSeen();
+    useApp.getState().applyAccess();
     // In a browser, ask it to keep this site's storage, so the workouts saved here aren't cleared (saving.ts).
     void keepStorage();
     track("onboarding_complete", {
@@ -494,6 +500,7 @@ export function Onboarding({ rerun = false }: { rerun?: boolean }) {
                         haptic("tick");
                         setUnit(u);
                         setBw(Math.round(fromKg(toKg(bw, unit), u)));
+                        setFound((f) => (f ? { ...f, kit: kitOf(switchGymUnit({ ...f.kit, id: setupGymId, updatedAt: 0 }, u)) } : f));
                       }}
                       className={`press min-h-9 rounded-full px-4 text-sm font-semibold ${unit === u ? "bg-accent/15 text-accent" : "text-muted"}`}
                     >
@@ -656,16 +663,20 @@ export function Onboarding({ rerun = false }: { rerun?: boolean }) {
         {cur === "save" && (
           <SaveStep
             draft={{
+              gymId: keepGyms ? profile.activeGymId : setupGymId,
               goal,
               experience: exp,
               daysPerWeek: days,
               unit,
+              minutes: profile.minutes,
               bodyweightKg: toKg(bw, unit),
               birthYear: draftBirthYear,
               sex,
               knownMaxes: knownMaxes(maxes, unit, profile.knownMaxes),
+              training: rerun ? profile.training : undefined,
               preset: keepGyms ? "commercial" : found ? "commercial" : preset,
               gymName: keepGyms ? gyms.map((g) => gymName(g.name)).join(", ") : found ? found.kit.name : t(`gym.kind.${preset}`),
+              kit: found?.kit ?? (keepGyms ? gyms.find((g) => g.id === profile.activeGymId) : undefined),
             }}
           />
         )}
@@ -691,7 +702,8 @@ export function Onboarding({ rerun = false }: { rerun?: boolean }) {
               className="mt-2 w-full"
               onClick={() => {
                 track("paywall_close", { from: "setup" });
-                noteRatingCool("paywall");
+                // Choosing the free plan before the first workout is the normal setup path, so it doesn't delay a
+                // rating ask a week or more later. Closing the paywall after training still does.
                 finish(declineTrial(offerDays ?? trialDays, Date.now()));
               }}
             >

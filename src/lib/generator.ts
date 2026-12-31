@@ -4,13 +4,14 @@ import { eventLog } from "./eventIndex";
 import { available, englishName, EXERCISE_BY_ID, EXERCISES, LADDER_ONLY } from "./exercises";
 import { t } from "./i18n";
 import { activeInjuries, effectFor, lighten, skippedIds, type Injury } from "./injury";
-import { stepLoad } from "./loads";
-import { BASE_FRESH, draw, isFresh, pickWeights, popularity, type SwapCache } from "./pickWeights";
+import { roundLoad, stepLoad } from "./loads";
+import { BASE_FRESH, CLASSIC, draw, isFresh, pickWeights, popularity, type SwapCache } from "./pickWeights";
 import { bodyMode, modeAvoids, modeSkipped, modeTarget, type BodyMode } from "./pregnancy";
-import { target, TIMED, type Target } from "./progression";
+import { repRange, target, TIMED, type Target } from "./progression";
 import { dayKey, hash, rng } from "./random";
 import type { Call } from "./readiness";
 import { recovery } from "./recovery";
+import { perSide } from "./sides";
 import { groupedSeconds } from "./superset";
 import { PRIORITY_VOLUME } from "./training";
 import {
@@ -68,6 +69,8 @@ export interface PlanItem {
   overdue?: number;
   /** A lift off the usual list, picked on purpose to change things up (`changeUpDue`); shown in its reason. */
   changeUp?: boolean;
+  /** Already re-aimed before its first set from an earlier finished exercise in this workout (midAdjust.ts). */
+  midNudged?: boolean;
 }
 
 export interface SetTarget {
@@ -136,7 +139,9 @@ export function restFor(ex: Exercise, goal: Profile["goal"], training?: Profile[
 }
 
 export function setSeconds(ex: Exercise, reps: number): number {
-  return TIMED.has(ex.id) ? reps + 15 : 25 + reps * 3.5;
+  // Holds and carries: lead-in, then the seconds. Each-side timed work counts both sides and the 5 s switch.
+  if (TIMED.has(ex.id)) return (perSide(ex.id) ? reps * 2 + 5 : reps) + 15;
+  return 25 + reps * 3.5;
 }
 
 /** How long one exercise takes: setup, warm-up sets and their rests, working sets and the rests between them. */
@@ -172,7 +177,7 @@ export function avoided(events: readonly AppEvent[], gymId: string, now: number)
   const out = new Set<string>();
   for (const e of events) {
     if (e.type === "sessionStart") gymOf.set(e.sessionId, e.gymId);
-    if (e.type === "swap" && e.avoid && gymOf.get(e.sessionId) === gymId && now - e.at < 14 * 86400_000) out.add(e.from);
+    if (e.type === "swap" && e.avoid && (e.gymId ?? gymOf.get(e.sessionId)) === gymId && now - e.at < 14 * 86400_000) out.add(e.from);
   }
   return out;
 }
@@ -429,6 +434,31 @@ export const BODYWEIGHT_CLASSICS: ReadonlySet<string> = new Set(["pull-up", "chi
 
 /** How often last time's main lift for a big muscle comes back, by the Exercise variety setting (`anchor` in generate). */
 export const ANCHOR_KEEP = { consistent: 0.9, balanced: 0.75, variable: 0.5 } as const;
+
+/**
+ * Flat and incline chest presses. Incline is a chest press (front delts help), the same as flat bench, so it
+ * does not cover the shoulder area. After a chest day the next one takes the other angle when the gym has both,
+ * so one press does not lock in (Melvin, 2026-12-24).
+ */
+export const CHEST_FLAT: ReadonlySet<string> = new Set(["bench-press", "db-bench-press", "machine-chest-press", "smith-bench-press"]);
+export const CHEST_INCLINE: ReadonlySet<string> = new Set([
+  "incline-bench-press",
+  "db-incline-press",
+  "db-low-incline-press",
+  "db-incline-neutral-press",
+  "db-incline-alternating-press",
+  "smith-incline-press",
+  "incline-machine-press",
+  "cable-incline-press",
+  "band-incline-press",
+]);
+
+/** The other chest-press angle, when last time's lift was a flat or incline press. */
+export function otherChestAngle(id: string): ReadonlySet<string> | undefined {
+  if (CHEST_FLAT.has(id)) return CHEST_INCLINE;
+  if (CHEST_INCLINE.has(id)) return CHEST_FLAT;
+  return undefined;
+}
 /** How much likelier a lift is drawn for each further area that is due and that it also trains. */
 export const COVER_BONUS = 1;
 /** Lifting days that go by after a change-up before the next one may come, by the Exercise variety setting. */
@@ -550,12 +580,18 @@ export function generate({
   const rec = recovery(events, now);
   const done = weeklySets(events, weekStart(profile, now));
   const hurt = activeInjuries(events, now);
-  const skip = new Set([...exclude, ...avoided(events, gym.id, now), ...skippedIds(EXERCISES, hurt), ...modeSkipped(EXERCISES, mode)]);
+  const training = profile.training;
+  const skip = new Set([
+    ...exclude,
+    ...(training?.excluded ?? []),
+    ...avoided(events, gym.id, now),
+    ...skippedIds(EXERCISES, hurt),
+    ...modeSkipped(EXERCISES, mode),
+  ]);
   const pool = available(gym.equipment).filter(
     (e) => !skip.has(e.id) && !e.custom && e.pattern !== "cardio" && !LADDER_ONLY.has(e.id) && (!day || e.primary.every((m) => day.has(m))),
   );
   const random = rng(hash(dayKey(now) + gym.id));
-  const training = profile.training;
   const favs = new Set(training?.favourites ?? []);
   const prio = new Set(training?.priorities ?? []);
   const recent = recentFor(events);
@@ -655,8 +691,19 @@ export function generate({
     if (!fresh) {
       const last = recent.get(m) ?? [];
       const kept = (e: Exercise): number => Math.min(1, prefs.taste(e.id).factor) * (light(e, gym, own(e.id)) ? BODYWEIGHT_SHARE : 1);
+      const favHere = cands.some((c) => favs.has(c.id));
+      // Chest keeps a staple press, and takes the other angle when the gym has both, so flat bench and incline
+      // share the slot. A favourite still wins. Other big muscles keep last time's staple compound.
+      const lastChest = m === "chest" && big ? last.find((id) => otherChestAngle(id)) : undefined;
+      const rotated = lastChest ? cands.filter((c) => otherChestAngle(lastChest)!.has(c.id)) : [];
+      const sameLoad = lastChest ? rotated.filter((c) => c.load === EXERCISE_BY_ID.get(lastChest)?.load) : [];
+      const anglePool = sameLoad.length ? sameLoad : rotated;
+      const nextAngle = anglePool.find((c) => CLASSIC.has(c.id)) ?? anglePool.find((c) => popularity(c.id) === "staple") ?? anglePool[0];
+      if (nextAngle && !favHere && prefs.taste(nextAngle.id).factor >= 1 && random() < ANCHOR_KEEP[profile.variability] * kept(nextAngle))
+        return nextAngle;
       // Anchor lifts: the staple compound this muscle had last comes back most of the time, so the main lifts
       // recur week after week and their progress shows. A lift the lifter keeps swapping away is no anchor.
+      // Chest tries the other angle first; if that misses, last time's press can still come back.
       const anchor = big
         ? last
             .map((id) =>
@@ -664,15 +711,9 @@ export function generate({
             )
             .find(Boolean)
         : undefined;
-      if (
-        anchor &&
-        (!cands.some((c) => favs.has(c.id)) || favs.has(anchor.id)) &&
-        random() < ANCHOR_KEEP[profile.variability] * kept(anchor)
-      )
-        return anchor;
+      if (anchor && (!favHere || favs.has(anchor.id)) && random() < ANCHOR_KEEP[profile.variability] * kept(anchor)) return anchor;
       const prev = last.map((id) => cands.find((c) => c.id === id)).find(Boolean);
       // A favourite that fits beats keeping last time's exercise, unless last time's was a favourite too.
-      const favHere = cands.some((c) => favs.has(c.id));
       // Last time's pick is kept only when it's at least a common lift for this lifter, so one unusual pick
       // doesn't stick (usability audit, 2026-11-13), and less often after it was swapped away.
       // A bodyweight move is kept from last time as rarely as it is drawn, so push-ups don't stand in for
@@ -770,7 +811,7 @@ export function generate({
   // The change-up never opens the workout: it comes third at the earliest.
   const at = items.findIndex((i) => i.changeUp);
   if (at >= 0 && at < 2 && items.length > 2) items.splice(2, 0, ...items.splice(at, 1));
-  applyCall(items, call, challenge && call === "push" && !week.deload, gym);
+  applyCall(items, call, challenge && call === "push" && !week.deload, gym, profile.goal, training);
   // Sorting and the day's call change which lift comes first and its weight, so the warm-ups are
   // worked out again in the final order. If that tips the plan over the time asked for, extra
   // sets come off the end first.
@@ -820,17 +861,27 @@ export function injuredTarget(
 ): { target: Target; injuryPct?: number; mode?: BodyMode["kind"] } {
   const eff = effectFor(ex, hurt);
   const injured = eff?.action === "light" ? { target: lighten(t, ex, eff.pct, gym), injuryPct: eff.pct } : { target: t };
-  if (!mode || (injured.injuryPct !== undefined && injured.injuryPct <= mode.pct)) return injured;
+  if (!mode || (injured.injuryPct !== undefined && injured.injuryPct <= mode.pct)) {
+    return mode ? { ...injured, target: { ...injured.target, rir: Math.max(injured.target.rir, mode.minRir) }, mode: mode.kind } : injured;
+  }
   const m = modeTarget(t, ex, mode, gym);
   return { target: m.target, injuryPct: m.pct, mode: mode.kind };
 }
 
 /**
  * Injuries on a plan built elsewhere (a fixed program day or a saved routine): exercises an injury
- * skips are swapped for the closest one that isn't skipped (keeping the program lift's sets and reps),
- * or dropped; lighter ones are scaled, set by set. The adaptive plan does this as it picks.
+ * skips are swapped for the closest one that isn't skipped (keeping the program lift's sets and reps
+ * when both are counted the same way), or dropped; lighter ones are scaled, set by set. The adaptive
+ * plan does this as it picks.
  */
-export function injuryPass(plan: Plan, events: readonly AppEvent[], profile: Profile, gym: Gym, now: number): Plan {
+export function injuryPass(
+  plan: Plan,
+  events: readonly AppEvent[],
+  profile: Profile,
+  gym: Gym,
+  now: number,
+  extraSkip: readonly string[] = [],
+): Plan {
   const hurt = activeInjuries(events, now);
   const mode = bodyMode(profile, now);
   if (!hurt.length && !mode) return plan;
@@ -842,19 +893,22 @@ export function injuryPass(plan: Plan, events: readonly AppEvent[], profile: Pro
       const alt = alternatives(
         ex.id,
         gym,
-        [...items, ...plan.items].map((i) => i.exerciseId),
+        [...extraSkip, ...(profile.training?.excluded ?? []), ...items.map((i) => i.exerciseId), ...plan.items.map((i) => i.exerciseId)],
         hurt,
         mode,
       ).find((e) => !LADDER_ONLY.has(e.id));
       if (!alt) continue;
+      const from = ex;
       ex = alt;
       const t = target(alt, events, profile, gym, now);
+      // A hold swapped for reps (or the other way) can't keep the old count: 30 seconds is not 30 reps.
+      const sameCount = TIMED.has(from.id) === TIMED.has(alt.id) && !!from.cardio === !!alt.cardio;
       next = {
         ...item,
         exerciseId: alt.id,
-        target: { ...t, reps: item.target.reps, note: item.target.note },
+        target: sameCount ? { ...t, reps: item.target.reps, note: item.target.note } : t,
         warmup: undefined,
-        setTargets: item.setTargets?.map((x) => ({ ...x, weight: t.weight })),
+        setTargets: item.setTargets?.map((x) => ({ ...x, weight: t.weight, reps: sameCount ? x.reps : t.reps })),
       };
     }
     const eff = effectFor(ex, hurt);
@@ -895,14 +949,32 @@ export function injuryPass(plan: Plan, events: readonly AppEvent[], profile: Pro
         challenge: undefined,
         ...(m.pct ? { warmup: undefined } : {}),
       };
-    } else if (mode) next = { ...next, sets: Math.min(next.sets, mode.maxSets), challenge: undefined };
+    } else if (mode)
+      next = {
+        ...next,
+        target: { ...next.target, rir: Math.max(next.target.rir, mode.minRir) },
+        sets: Math.min(next.sets, mode.maxSets),
+        setTargets: next.setTargets?.slice(0, mode.maxSets).map((x) => ({ ...x, amrap: undefined })),
+        mode: mode.kind,
+        challenge: undefined,
+      };
     items.push(next);
   }
   return { ...plan, items, challenge: items.some((i) => i.challenge) };
 }
 
-/** Turns the day's call into the plan: easy days drop a set and a step of load, push days go one rep closer to failure on the first lift. */
-export function applyCall(items: PlanItem[], call: Call, challenge: boolean, gym: Gym) {
+/**
+ * Turns the day's call into the plan: easy days drop a set and a step of load; push days advance the first eligible
+ * compound (+1 rep, or a load step up at the top of the rep range) and go one rep closer to failure.
+ */
+export function applyCall(
+  items: PlanItem[],
+  call: Call,
+  challenge: boolean,
+  gym: Gym,
+  goal: Profile["goal"] = "muscle",
+  training?: Profile["training"],
+) {
   if (call === "recover") {
     for (const item of items) {
       const ex = EXERCISE_BY_ID.get(item.exerciseId)!;
@@ -930,14 +1002,40 @@ export function applyCall(items: PlanItem[], call: Call, challenge: boolean, gym
     return;
   }
   if (call !== "push") return;
-  // Never push or challenge an exercise kept lighter for an injury.
-  const first = items.find((i) => EXERCISE_BY_ID.get(i.exerciseId)!.compound && !TIMED.has(i.exerciseId) && !i.injuryPct);
+  // Never push or challenge an exercise kept lighter for an injury, pregnancy, fresh start or comeback.
+  const first = items.find(
+    (i) =>
+      EXERCISE_BY_ID.get(i.exerciseId)!.compound && !TIMED.has(i.exerciseId) && !i.injuryPct && !i.mode && !i.fresh && !i.target.comeback,
+  );
   if (!first) return;
-  if (first.target.rir > 0) first.target = { ...first.target, rir: first.target.rir - 1, note: `${first.target.note} · ${t("note.push")}` };
+  const ex = EXERCISE_BY_ID.get(first.exerciseId)!;
+  const nextRir = Math.max(0, first.target.rir - 1);
   if (challenge) {
     first.challenge = true;
-    first.target = { ...first.target, note: t("note.challenge") };
+    first.target = { ...first.target, rir: nextRir, note: t("note.challenge") };
+    return;
   }
+  const [lo, hi] = repRange(ex, goal, training);
+  const joinNote = (base: string, add: string) => (base ? `${base} · ${add}` : add);
+  if (ex.load !== "bodyweight" && first.target.reps >= hi) {
+    const up = roundLoad(stepLoad(first.target.weight, 1, ex, gym), ex, gym).kg;
+    if (up > first.target.weight + 1e-6) {
+      first.target = {
+        ...first.target,
+        weight: up,
+        reps: lo,
+        rir: nextRir,
+        note: joinNote(first.target.note, t("note.pushWeight")),
+      };
+      return;
+    }
+  }
+  first.target = {
+    ...first.target,
+    reps: first.target.reps + 1,
+    rir: nextRir,
+    note: joinNote(first.target.note, t("note.push")),
+  };
 }
 
 /**

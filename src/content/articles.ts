@@ -21,6 +21,7 @@ import { BLOG_E } from "./blog/e";
 import { BLOG_EARN_WEEK_BACK } from "./blog/earnWeekBack";
 import { BLOG_F } from "./blog/f";
 import { BLOG_FEATURE_GUIDES } from "./blog/featureGuides";
+import { BLOG_FITNESS_TESTS } from "./blog/fitnessTests";
 import { BLOG_FORM_CUES } from "./blog/formCues";
 import { BLOG_FORM_VIDEOS } from "./blog/formVideos";
 import { BLOG_FRESH_START } from "./blog/freshStart";
@@ -62,6 +63,7 @@ import { BLOG_SEASONS } from "./blog/seasons";
 import { BLOG_SETTINGS_SEARCH } from "./blog/settingsSearch";
 import { BLOG_SHARE_STATS } from "./blog/shareStats";
 import { BLOG_SITE_PAGES } from "./blog/sitePages";
+import { BLOG_SPORTS_STRENGTH } from "./blog/sportsStrength";
 import { BLOG_T } from "./blog/t";
 import { BLOG_TEAM_SESSION } from "./blog/teamSession";
 import { BLOG_THIRTY_DAY } from "./blog/thirtyDay";
@@ -331,6 +333,8 @@ export const ARTICLES: Article[] = [
   ...BLOG_PRINTABLE_PLANS,
   ...BLOG_EARN_WEEK_BACK,
   ...BLOG_FRESH_START,
+  ...BLOG_SPORTS_STRENGTH,
+  ...BLOG_FITNESS_TESTS,
 ];
 
 export const ARTICLE_BY_SLUG = new Map(ARTICLES.map((a) => [`${a.kind}/${a.slug}`, a]));

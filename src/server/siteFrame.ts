@@ -14,6 +14,7 @@ import { APP_PATH, STORE_LINKS } from "@/lib/site";
 import { fill, localPath } from "@/lib/siteLang";
 import { siteText } from "@/locales/site";
 import { CHALLENGE_TEXT } from "@/locales/site/challenge";
+import { STRETCH_FOOTER } from "@/locales/site/stretches/footer";
 import * as pub from "@/locales/text/pub";
 
 /** Which page the frame is on, for the store links' referrer (the only links that carry a source). */
@@ -110,6 +111,7 @@ ${col(t.cols.learn, [
   [localPath(lang, "/muscles/"), l.muscles],
   [localPath(lang, "/programs/"), l.programs],
   [localPath(lang, "/challenges/"), CHALLENGE_TEXT[lang].challenges],
+  [localPath(lang, "/stretches/"), STRETCH_FOOTER[lang]],
   ["/equipment/", l.equipment],
   ["/guides/", l.guides],
   ["/blog/", l.blog],
@@ -140,6 +142,15 @@ ${col(t.cols.company, [
   ["/trust/", l.trust],
   ["/accessibility/", l.accessibility],
 ])}</div>
+<nav class="wrap" aria-label="${esc(t.cols.otherSites)}"><p class="col-h">${esc(t.cols.otherSites)}</p><p>${[
+    ["https://everydaypane.com/", "Everydaypane"],
+    ["https://www.gradelings.com/", "Gradelings"],
+    ["https://jetsiege.com/", "Jet Siege"],
+    ["https://todaywecould.com/", "Today We Could"],
+    ["https://www.tunedplayer.com/", "Tuned"],
+  ]
+    .map(([href, label]) => `<a href="${esc(href)}">${esc(label)}</a>`)
+    .join(" · ")}</p></nav>
 <div class="wrap fine"><p>© ${new Date().getFullYear()} Liftsmith · Build ${esc(COMMIT)}</p><p>${esc(t.trademarks)}</p></div></footer>`;
 }
 

@@ -72,7 +72,8 @@ export const en = {
     "Which screens and features get used, your device model and app version. Never your weights, workouts in detail or health data. Change it any time in Settings.",
   "setup.pro.title": "Try Pro free for {days} days",
   "setup.pro.decline": "Not now, keep the free plan",
-  "setup.pro.free": "The free plan keeps the workout logger, plate math, rest timer and classic 5x5.",
+  "setup.pro.free":
+    "The free plan keeps the workout logger, plate math, rest timer, a program that fits your gym and one adaptive workout a week.",
   "setup.back": "Back",
   "setup.continue": "Continue",
   "setup.save": "Save",
@@ -178,7 +179,7 @@ export const es: Partial<Record<Key, Message>> = {
   "setup.pro.title": "Prueba Pro gratis durante {days} días",
   "setup.pro.decline": "Ahora no, seguir con el plan gratuito",
   "setup.pro.free":
-    "El plan gratuito incluye el registro de entrenamientos, el cálculo de discos, el temporizador de descanso y el 5x5 clásico.",
+    "El plan gratuito mantiene el registro de entrenamientos, el cálculo de discos, el temporizador de descanso, un programa adaptado a tu gimnasio y un entrenamiento adaptativo a la semana.",
   "setup.back": "Atrás",
   "setup.continue": "Continuar",
   "setup.save": "Guardar",
@@ -282,7 +283,8 @@ export const fr: Partial<Record<Key, Message>> = {
     "Les écrans et fonctions utilisés, le modèle de l’appareil et la version de l’app. Jamais vos charges, le détail de vos séances ni vos données de santé. Modifiable à tout moment dans Réglages.",
   "setup.pro.title": "Essayez Pro gratuitement pendant {days} jours",
   "setup.pro.decline": "Pas maintenant, garder l’offre gratuite",
-  "setup.pro.free": "L’offre gratuite garde le journal de séances, le calcul des disques, le minuteur de repos et le 5x5 classique.",
+  "setup.pro.free":
+    "L’offre gratuite garde le journal de séances, le calcul des disques, le minuteur de repos, un programme adapté à votre salle et une séance adaptative par semaine.",
   "setup.back": "Retour",
   "setup.continue": "Continuer",
   "setup.save": "Enregistrer",
@@ -386,7 +388,8 @@ export const de: Partial<Record<Key, Message>> = {
     "Welche Bildschirme und Funktionen genutzt werden, dein Gerätemodell und die App-Version. Nie deine Gewichte, Trainingsdetails oder Gesundheitsdaten. Jederzeit in den Einstellungen änderbar.",
   "setup.pro.title": "Pro {days} Tage kostenlos testen",
   "setup.pro.decline": "Nicht jetzt, beim kostenlosen Tarif bleiben",
-  "setup.pro.free": "Der kostenlose Tarif behält Trainingsprotokoll, Scheiben-Rechnen, Pausentimer und das klassische 5×5.",
+  "setup.pro.free":
+    "Der kostenlose Tarif behält Trainingsprotokoll, Scheiben-Rechnen, Pausentimer, ein Programm passend zu deinem Gym und ein adaptives Training pro Woche.",
   "setup.back": "Zurück",
   "setup.continue": "Weiter",
   "setup.save": "Speichern",
@@ -490,7 +493,8 @@ export const it: Partial<Record<Key, Message>> = {
     "Quali schermate e funzioni vengono usate, il modello del dispositivo e la versione dell’app. Mai i tuoi pesi, i dettagli degli allenamenti o i dati sulla salute. Puoi cambiarlo quando vuoi nelle Impostazioni.",
   "setup.pro.title": "Prova Pro gratis per {days} giorni",
   "setup.pro.decline": "Non ora, resto con il piano gratuito",
-  "setup.pro.free": "Il piano gratuito include il registro degli allenamenti, il calcolo dei dischi, il timer di riposo e il classico 5x5.",
+  "setup.pro.free":
+    "Il piano gratuito include il registro degli allenamenti, il calcolo dei dischi, il timer di riposo, un programma adatto alla tua palestra e un allenamento adattivo a settimana.",
   "setup.back": "Indietro",
   "setup.continue": "Continua",
   "setup.save": "Salva",
@@ -591,7 +595,8 @@ export const ja: Partial<Record<Key, Message>> = {
     "使われた画面と機能、端末のモデル、アプリのバージョン。重量、ワークアウトの詳細、健康データは送りません。いつでも設定で変更できます。",
   "setup.pro.title": "Pro を{days}日間無料で試す",
   "setup.pro.decline": "今はしない（無料プランのまま）",
-  "setup.pro.free": "無料プランでも、ワークアウトの記録、プレート計算、休憩タイマー、クラシックな5×5が使えます。",
+  "setup.pro.free":
+    "無料プランでも、ワークアウトの記録、プレート計算、休憩タイマー、ジムに合ったプログラム、週1回のアダプティブワークアウトが使えます。",
   "setup.back": "戻る",
   "setup.continue": "次へ",
   "setup.save": "保存",
@@ -694,7 +699,8 @@ export const pt: Partial<Record<Key, Message>> = {
     "Quais telas e recursos são usados, o modelo do aparelho e a versão do app. Nunca seus pesos, treinos em detalhe ou dados de saúde. Mude quando quiser em Ajustes.",
   "setup.pro.title": "Teste o Pro grátis por {days} dias",
   "setup.pro.decline": "Agora não, ficar no plano grátis",
-  "setup.pro.free": "O plano grátis mantém o registro de treinos, o cálculo de anilhas, o timer de descanso e o 5x5 clássico.",
+  "setup.pro.free":
+    "O plano grátis mantém o registro de treinos, o cálculo de anilhas, o timer de descanso, um programa adequado à sua academia e um treino adaptativo por semana.",
   "setup.back": "Voltar",
   "setup.continue": "Continuar",
   "setup.save": "Salvar",
@@ -794,7 +800,7 @@ export const ko: Partial<Record<Key, Message>> = {
     "어떤 화면과 기능을 쓰는지, 기기 모델과 앱 버전. 무게, 운동 세부 내용, 건강 데이터는 절대 보내지 않아요. 설정에서 언제든 바꿀 수 있어요.",
   "setup.pro.title": "Pro를 {days}일 동안 무료로 체험하세요",
   "setup.pro.decline": "나중에, 무료 요금제 유지",
-  "setup.pro.free": "무료 요금제에도 운동 기록, 원판 계산, 휴식 타이머, 클래식 5x5가 있어요.",
+  "setup.pro.free": "무료 요금제에도 운동 기록, 원판 계산, 휴식 타이머, 운동 장소에 맞는 프로그램, 주 1회 적응형 운동이 포함돼요.",
   "setup.back": "뒤로",
   "setup.continue": "계속",
   "setup.save": "저장",
@@ -895,7 +901,8 @@ export const tr: Partial<Record<Key, Message>> = {
     "Hangi ekranların ve özelliklerin kullanıldığı, cihaz modelin ve uygulama sürümü. Asla ağırlıkların, antrenman ayrıntıların ya da sağlık verilerin değil. İstediğin zaman Ayarlar'dan değiştir.",
   "setup.pro.title": "Pro'yu {days} gün ücretsiz dene",
   "setup.pro.decline": "Şimdi değil, ücretsiz planda kal",
-  "setup.pro.free": "Ücretsiz plan antrenman kaydını, plaka hesabını, dinlenme sayacını ve klasik 5x5'i korur.",
+  "setup.pro.free":
+    "Ücretsiz plan antrenman kaydını, plaka hesabını, dinlenme zamanlayıcısını, spor salonuna uygun bir programı ve haftada bir uyarlanabilir antrenmanı korur.",
   "setup.back": "Geri",
   "setup.continue": "Devam",
   "setup.save": "Kaydet",
@@ -998,7 +1005,8 @@ export const pl: Partial<Record<Key, Message>> = {
     "Które ekrany i funkcje są używane, model urządzenia i wersja aplikacji. Nigdy twoje ciężary, szczegóły treningów ani dane zdrowotne. Zmienisz to w każdej chwili w Ustawieniach.",
   "setup.pro.title": "Wypróbuj Pro za darmo przez {days} dni",
   "setup.pro.decline": "Nie teraz, zostaję przy darmowym planie",
-  "setup.pro.free": "Darmowy plan zachowuje dziennik treningów, liczenie talerzy, minutnik przerwy i klasyczne 5x5.",
+  "setup.pro.free":
+    "Darmowy plan zachowuje dziennik treningów, liczenie talerzy, minutnik przerwy, program dopasowany do Twojej siłowni i jeden trening adaptacyjny w tygodniu.",
   "setup.back": "Wstecz",
   "setup.continue": "Dalej",
   "setup.save": "Zapisz",

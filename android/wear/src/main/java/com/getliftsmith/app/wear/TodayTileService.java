@@ -111,6 +111,7 @@ public class TodayTileService extends TileService {
             .build();
 
         return new PrimaryLayout.Builder(device)
+            .setResponsiveContentInsetEnabled(true)
             .setPrimaryLabelTextContent(text(context, label, Typography.TYPOGRAPHY_CAPTION1, ACCENT, 1))
             .setContent(body.build())
             .setPrimaryChipContent(chip)

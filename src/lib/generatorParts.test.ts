@@ -10,6 +10,8 @@ import {
   BODYWEIGHT_CLASSICS,
   BODYWEIGHT_SHARE,
   changeUpDue,
+  CHEST_FLAT,
+  CHEST_INCLINE,
   COVER_GROUPS,
   directGap,
   drawWeight,
@@ -20,6 +22,7 @@ import {
   light,
   LOADED_TWINS,
   orderRank,
+  otherChestAngle,
   overdue,
   planSeconds,
   preferLoaded,
@@ -313,27 +316,42 @@ describe("trimToFit", () => {
 });
 
 describe("applyCall on a push day", () => {
-  it("takes the first loaded compound one rep closer to failure, skipping isolation, timed and injured lifts", () => {
+  it("advances the first eligible compound (+1 rep, or weight up at top of range) and goes one rep closer to failure", () => {
     const items = [
       item("barbell-curl"),
       item("farmers-carry", { target: { weight: 20, reps: 40, rir: 2, note: "" } }),
       item("back-squat", { injuryPct: 70 }),
+      item("front-squat", { fresh: true }),
       item("bench-press", { target: { weight: 60, reps: 8, rir: 2, note: "Same as last time" } }),
       item("db-bench-press"),
     ];
     applyCall(items, "push", false, gym);
-    expect(items.map((i) => i.target.rir)).toEqual([2, 2, 2, 1, 2]);
-    expect(items[3]!.target.note).toBe(`Same as last time · ${t("note.push")}`);
+    expect(items.map((i) => i.target.rir)).toEqual([2, 2, 2, 2, 1, 2]);
+    expect(items[4]!.target.reps).toBe(9);
+    expect(items[4]!.target.weight).toBe(60);
+    expect(items[4]!.target.note).toBe(`Same as last time · ${t("note.push")}`);
     expect(items.some((i) => i.challenge)).toBe(false);
+
+    // At the top of the muscle goal's 6–10 range, Push steps weight up and resets reps to 6.
+    const top = [item("bench-press", { target: { weight: 60, reps: 10, rir: 2, note: "Hit every set" } })];
+    applyCall(top, "push", false, gym, "muscle");
+    expect(top[0]!.target).toEqual({
+      weight: 62.5,
+      reps: 6,
+      rir: 1,
+      note: `Hit every set · ${t("note.pushWeight")}`,
+    });
   });
 
-  it("never goes past failure, but can still make it the challenge", () => {
-    const items = [item("bench-press", { target: { weight: 60, reps: 8, rir: 0, note: "x" } })];
-    applyCall(items, "push", false, gym);
-    expect(items[0]!.target).toEqual({ weight: 60, reps: 8, rir: 0, note: "x" });
-    applyCall(items, "push", true, gym);
-    expect(items[0]!.challenge).toBe(true);
-    expect(items[0]!.target.note).toBe(t("note.challenge"));
+  it("never goes past 0 RIR, still bumps reps in Week 4, and keeps target steady on a challenge set", () => {
+    const week4 = [item("bench-press", { target: { weight: 60, reps: 8, rir: 0, note: "x" } })];
+    applyCall(week4, "push", false, gym);
+    expect(week4[0]!.target).toEqual({ weight: 60, reps: 9, rir: 0, note: `x · ${t("note.push")}` });
+
+    const chall = [item("bench-press", { target: { weight: 60, reps: 8, rir: 2, note: "x" } })];
+    applyCall(chall, "push", true, gym);
+    expect(chall[0]!.challenge).toBe(true);
+    expect(chall[0]!.target).toEqual({ weight: 60, reps: 8, rir: 1, note: t("note.challenge") });
   });
 
   it("does nothing without a compound to push, or on a normal day", () => {
@@ -486,6 +504,11 @@ describe("overdue", () => {
     expect(due.biceps).toBe(DUE_DAYS);
     expect(due.frontDelts).toBe(DUE_DAYS);
     expect(due.sideDelts).toBe(DUE_DAYS);
+    // Incline is chest work: front delts help, so it does not cover the shoulder area.
+    const afterIncline = overdue([...chestOnly(DUE_DAYS), ...makeSets(3, { exerciseId: "incline-bench-press", at: NOW - DAY })], NOW);
+    expect(afterIncline.chest).toBeUndefined();
+    expect(afterIncline.frontDelts).toBe(DUE_DAYS);
+    expect(afterIncline.sideDelts).toBe(DUE_DAYS);
     expect(due.abs).toBe(DUE_DAYS);
     // Legs are four areas: quads, hamstrings, glutes and calves each wait on their own.
     expect(due.calves).toBe(DUE_DAYS);
@@ -886,7 +909,8 @@ describe("anchor lifts", () => {
       // The first compound lift each big muscle leads in a workout.
       for (const i of plan.items)
         if (ex(i.exerciseId).compound && !i.overdue && !i.changeUp && !first.has(i.focus)) first.set(i.focus, i.exerciseId);
-      for (const m of ["chest", "quads", "lats", "upperBack", "hamstrings"] as const) {
+      // Chest takes turns between flat and incline, so that slot is checked in the next test.
+      for (const m of ["quads", "lats", "upperBack", "hamstrings"] as const) {
         const now = first.get(m);
         if (!now) continue;
         if (last.has(m)) {
@@ -899,6 +923,34 @@ describe("anchor lifts", () => {
     expect(turns).toBeGreaterThan(60);
     // About 80% with anchors; keeping last time's pick alone gives about half.
     expect(same / turns).toBeGreaterThan(0.7);
+  });
+
+  it("turns chest from flat bench to incline, and back, when the gym has both", () => {
+    expect(otherChestAngle("bench-press")).toBe(CHEST_INCLINE);
+    expect(otherChestAngle("incline-bench-press")).toBe(CHEST_FLAT);
+    expect(ex("incline-bench-press").primary).toEqual(["chest"]);
+    expect(ex("incline-bench-press").secondary).toEqual(["triceps", "frontDelts"]);
+    const { plans } = followed("commercial", 2, 80);
+    const presses: string[] = [];
+    for (const plan of plans) {
+      const chest = plan.items.find((i) => i.focus === "chest" && (CHEST_FLAT.has(i.exerciseId) || CHEST_INCLINE.has(i.exerciseId)));
+      if (chest) presses.push(chest.exerciseId);
+    }
+    expect(presses.length).toBeGreaterThan(8);
+    let turned = 0;
+    let pairs = 0;
+    for (let i = 1; i < presses.length; i++) {
+      const a = otherChestAngle(presses[i - 1]!);
+      const b = otherChestAngle(presses[i]!);
+      if (!a || !b) continue;
+      pairs++;
+      if (a !== b) turned++;
+    }
+    expect(pairs).toBeGreaterThan(6);
+    // Most chest days take the other angle; a favourite or a miss of the keep chance can repeat.
+    expect(turned / pairs).toBeGreaterThan(0.55);
+    expect(presses.some((id) => CHEST_FLAT.has(id))).toBe(true);
+    expect(presses.some((id) => CHEST_INCLINE.has(id))).toBe(true);
   });
 });
 

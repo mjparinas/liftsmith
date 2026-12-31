@@ -7,6 +7,7 @@
 // workout sessions yet. On the web every call is a no-op. Live heart rate never comes from
 // here: Health Connect is batched, so live HR uses Bluetooth (heartRate.ts).
 import { isNative } from "./juice";
+import { MEASURE_WINDOW } from "./nutrition";
 import type { HealthWorkout } from "./outside";
 import type { HealthMetric } from "./types";
 
@@ -551,7 +552,7 @@ export async function readDaily(days: number, now = Date.now()): Promise<DailyRe
     read("vo2Max"),
     read("respiratoryRate"),
     steps(),
-    readNutrition(Math.min(days, 21)),
+    readNutrition(Math.min(days, MEASURE_WINDOW)),
   ]);
   return [
     ...sleepNights(sleep),

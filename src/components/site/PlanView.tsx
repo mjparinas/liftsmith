@@ -156,6 +156,19 @@ export function PlanView({ lang, id }: { lang: SiteLang; id: string }) {
           ))}
         </dl>
       </section>
+      {lang === "en" && p.id === "climber-s-push-balance" && (
+        <p className="mt-10 max-w-3xl leading-relaxed text-muted">
+          If you also train in other sports, see{" "}
+          <Link href="/blog/strength-training-for-martial-arts/" className="text-accent underline underline-offset-2">
+            strength training for martial arts
+          </Link>{" "}
+          for pulling and grip work, or{" "}
+          <Link href="/blog/strength-training-for-golf/" className="text-accent underline underline-offset-2">
+            strength training for golf
+          </Link>{" "}
+          for hips and upper back.
+        </p>
+      )}
       <section className="mt-10">
         <h2 className="text-2xl font-bold tracking-tight">{t.more}</h2>
         <LinkGrid

@@ -438,6 +438,8 @@ async function addMember(team: Team, accountId: string, age: number, now: number
     { sql: "DELETE FROM team_left WHERE team_id = ? AND account_id = ?", args: [team.id, accountId] },
     // A team's coach never sees the athlete's cycle (coach.ts TEAM_NEVER), so a switch turned on before is turned off.
     { sql: "UPDATE coach_shares SET cycle = 0 WHERE coach_id = ? AND client_id = ?", args: [team.coachId, accountId] },
+    // Teen-safe: an under-18 joining a school team can't stay public or show a home gym in Friends.
+    ...(age < 18 ? [{ sql: "UPDATE social_profiles SET public = 0, home_gym = '' WHERE account_id = ?", args: [accountId] }] : []),
   ]);
 }
 

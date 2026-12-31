@@ -238,6 +238,7 @@ function celebrate(el: HTMLElement | null, run: ThirtyRun, day: number) {
       const pro = profile.pro;
       setTimeout(() => {
         void maybeAskRating({
+          setupDeclinedAt: useApp.getState().profile.pro?.declinedAt,
           workouts: stats.sessions.length,
           firstAt: first.start,
           prs: 0,

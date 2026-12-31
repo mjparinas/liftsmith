@@ -85,6 +85,7 @@ No two days are the same, and they shouldn't be. Here's what goes into each work
 - Weights and reps come from your last workouts, rounded to what you can load.
 - Exercise variety (Settings › Training) sets how often exercises change.
 - Free gets one adaptive workout a week beside your program; Pro plans every day.
+- Chest days take turns between flat bench and incline when your gym has both, and incline counts as chest work so shoulder work comes from a shoulder lift.
 Did you know? Muscle priorities (Plan details) give a muscle more weekly sets until you turn it off.
 
 ### W7 · Lifting is better with friends
@@ -514,6 +515,7 @@ Small switches that change how a workout feels.
 - **Smart plate memory:** between sets, only the plates to add or take off.
 - **Ghost mode:** race your last session of each exercise, its weights, reps and rests on the rest timer.
 - **Buzz 10 seconds before rest ends,** on the phone and the watch.
+- **No Log set during rest:** Skip rest, then log the next set.
 
 ### D2 · Did you know: tune the plan
 Free · Lifters · Screen: Settings › Workout › Plan details
@@ -992,3 +994,5 @@ Did you know? Team links now work when an athlete signs in after opening them, s
 **Updated 2026-12-08.** `official-plans` trimmed to five points (weekly max): ~30 free shelf / Pro for the rest, filters and tags, save a day without leaving a standing program, From Liftsmith library days and save counts on cards; `fresh` set to 2026-12-08 so it goes next again ([Official Plans](official-plans.md) Phase B).
 
 **Updated 2026-12-19.** `official-plans` folds in trap-bar / quiet-home / twenty-minute free plans, For you / Popular soft-boost from save counts, and public pages that can show saves; `fresh` set to 2026-12-19 so it goes next again ([Official Plans](official-plans.md) Phase C).
+
+**New, 2026-12-30.** "Swap or exclude an exercise before you start" (`today-swap-exclude`): tapping any planned exercise on Today opens its 3D how-to and in-sheet Swap before Start (preserved across length/call changes), Don't suggest this exercise again (`training.excluded` in Plan details), Push days stepping the lead lift up a rep or load notch, and cousin-lift starting weights ([Today screen](today-screen.md), [Pick weights](pick-weights.md), [Training engine](training-engine.md)), in every language, without a screenshot (`shot: false`; the Today exercise sheet opens on tap).

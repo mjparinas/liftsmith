@@ -5,6 +5,7 @@
 !src/**/*.ts
 !src/**/*.tsx
 !scripts/
+!scripts/**/
 !scripts/**/*.mjs
 !*.config.mjs
 !*.config.ts

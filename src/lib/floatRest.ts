@@ -1,6 +1,6 @@
 // The floating rest timer (docs/decisions/desktop-layout.md "Keyboard, search and the floating timer"): on the desktop
 // web app, Float the timer on the rest card opens a small always-on-top window (Document Picture-in-Picture, Chrome and
-// Edge) with the countdown, the next set, Log set and +30 s, so a lifter working in another window still sees rest run
+// Edge) with the countdown, the next set, Skip rest and +30 s, so a lifter working in another window still sees rest run
 // out. Browsers without it never show the button. The window closes when rest ends or the workout does.
 
 interface PipApi {

@@ -68,6 +68,7 @@ export default function WarmupPage() {
         { href: "/blog/how-to-warm-up-for-lifting/", label: "how to warm up for lifting" },
         { href: "/tools/plate-calculator/", label: "the plate calculator" },
         { href: "/blog/dynamic-vs-static-stretching/", label: "dynamic vs static stretching" },
+        { href: "/blog/getting-back-into-lifting/#return-calculator", label: "choosing weights after a break" },
       ]}
     >
       <WarmupCalculator />

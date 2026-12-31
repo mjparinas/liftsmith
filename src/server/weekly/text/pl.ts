@@ -103,6 +103,7 @@ export const emails: Record<string, Words> = {
       "Ciężary i powtórzenia wynikają z ostatnich treningów, zaokrąglone do tego, co da się założyć.",
       "Różnorodność ćwiczeń (Ustawienia › Planowanie) określa, jak często zmieniają się ćwiczenia.",
       "W wersji darmowej dostajesz jeden trening adaptacyjny w tygodniu obok programu; Pro planuje każdy dzień.",
+      "Dni klatki występują na zmianę między wyciskaniem płaskim i skośnym, gdy siłownia ma oba, a skośne liczy się jako praca klatki, więc praca barków pochodzi z wyciskania na barki.",
     ],
     dyk: "Priorytetowe mięśnie (Preferencje treningu) dają mięśniowi więcej serii w tygodniu, dopóki tego nie wyłączysz.",
   },
@@ -125,6 +126,7 @@ export const emails: Record<string, Words> = {
       "Wyłącz automatyczny minutnik przerwy, jeśli wolisz włączać go samodzielnie.",
       "Tryb ducha pozwala ścigać się z ostatnią sesją każdego ćwiczenia: jej ciężarami, powtórzeniami i przerwami na minutniku.",
       "Delikatna wibracja 10 sekund przed końcem przerwy, na telefonie i zegarku, ma własny przełącznik.",
+      "W przerwie nie ma Zapisz serię. Pomiń przerwę, gdy będziesz gotowy, i wtedy zapisz następną.",
     ],
     dyk: "Obsługa jedną ręką przenosi przyciski ciężaru i powtórzeń obok Zapisz serię, pod twój lewy lub prawy kciuk.",
   },
@@ -1437,5 +1439,16 @@ export const emails: Record<string, Words> = {
       "Nigdy nie prosimy o dobrą ocenę i nie nagradzamy recenzji.",
     ],
     dyk: "Apple i Google decydują, czy monit się pojawi; Oceń Liftsmith zawsze otwiera stronę.",
+  },
+  "today-swap-exclude": {
+    title: "Zamień lub wyklucz ćwiczenie przed startem",
+    intro: "Nie musisz rozpoczynać treningu, żeby sprawdzić albo zmienić ćwiczenie w planie na Dziś.",
+    points: [
+      "Dotknij dowolnego zaplanowanego ćwiczenia na ekranie Dziś, aby przed startem otworzyć instrukcję 3D, wskazówki techniczne, notatki i ustawienia.",
+      "Zamień je od ręki na dziś — plan zachowa Twój wybór nawet po przesunięciu suwaka czasu treningu.",
+      "Włącz Nie proponuj więcej tego ćwiczenia, aby wykluczyć je z przyszłych planów adaptacyjnych i list zamiany.",
+      "Mocniejsze dni dodają teraz powtórzenie lub stopień ciężaru w pierwszym dużym ćwiczeniu, a nowe wariacje szacują ciężar startowy z podobnych zapisanych ćwiczeń.",
+    ],
+    dyk: "W Ustawienia › Trening › Szczegóły planu › Wykluczone ćwiczenia możesz w każdej chwili przywrócić wykluczone ćwiczenie.",
   },
 };

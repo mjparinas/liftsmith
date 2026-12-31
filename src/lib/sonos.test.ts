@@ -6,14 +6,21 @@ import type { SonosGroup, SonosNow } from "./cloud";
 import { useCloud } from "./connections";
 import { setLab } from "./labs";
 import {
+  applyHeard,
   followVolume,
   followWorkout,
+  HEARD_HOLD_MS,
   musicSteps,
   optimistic,
   pickGroup,
+  refreshSonosVolume,
+  resetSonosHeard,
   setSonosPrefs,
   SONOS_DEFAULTS,
+  sonosSend,
   useSonos,
+  VOLUME_POLL_MS,
+  watchSonosVolume,
   type SonosPrefs,
 } from "./sonos";
 import type { Active } from "./store/workout";
@@ -206,5 +213,137 @@ describe("followWorkout", () => {
     expect(useSonos.getState().state?.now?.playing).toBe(false);
     expect(useSonos.getState().state?.groups[0]?.playing).toBe(false);
     off();
+  });
+});
+
+const playing = {
+  group: "G1",
+  playing: true,
+  volume: 40,
+  muted: false,
+  track: "Lift Off",
+  artist: null,
+  image: null,
+  source: null,
+  canSkip: true,
+  canSkipBack: true,
+};
+
+describe("applyHeard", () => {
+  beforeEach(() => {
+    resetSonosHeard();
+    localStorage.clear();
+    useSonos.setState({
+      prefs,
+      state: { groups: [{ id: "G1", name: "Garage", household: "H", playing: true }], favourites: [], now: playing },
+      error: null,
+    });
+  });
+  afterEach(() => {
+    resetSonosHeard();
+    localStorage.clear();
+  });
+
+  it("moves the slider when the speaker volume changes on the phone, and keeps that as the set volume", () => {
+    applyHeard({ volume: 62, muted: false }, false);
+    expect(useSonos.getState().state?.now?.volume).toBe(62);
+    expect(useSonos.getState().prefs.setVolume).toBe(62);
+  });
+
+  it("during rest, a louder speaker becomes the rest volume", () => {
+    applyHeard({ volume: 18, muted: false }, true);
+    expect(useSonos.getState().prefs).toMatchObject({ setVolume: 40, restVolume: 18 });
+  });
+
+  it("shows a mute from the Sonos app without changing the saved volumes", () => {
+    applyHeard({ volume: 40, muted: true }, false);
+    expect(useSonos.getState().state?.now?.muted).toBe(true);
+    expect(useSonos.getState().prefs).toMatchObject({ setVolume: 40, restVolume: 25 });
+  });
+
+  it("ignores a stale reading while our own volume command is still landing", async () => {
+    localStorage.setItem(ACCOUNT_KEY, JSON.stringify({ token: "tok", id: "a1" }));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("{}", { status: 200 })),
+    );
+    await sonosSend({ do: "volume", level: 25 });
+    applyHeard({ volume: 40, muted: false }, true);
+    expect(useSonos.getState().state?.now?.volume).toBe(25);
+    expect(useSonos.getState().prefs.restVolume).toBe(25);
+    applyHeard({ volume: 25, muted: false }, true);
+    expect(useSonos.getState().state?.now?.volume).toBe(25);
+    vi.unstubAllGlobals();
+    localStorage.removeItem(ACCOUNT_KEY);
+  });
+
+  it("after the hold, a different reading is the lifter again", async () => {
+    vi.useFakeTimers();
+    localStorage.setItem(ACCOUNT_KEY, JSON.stringify({ token: "tok", id: "a1" }));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("{}", { status: 200 })),
+    );
+    await sonosSend({ do: "volume", level: 25 });
+    vi.advanceTimersByTime(HEARD_HOLD_MS);
+    applyHeard({ volume: 55, muted: false }, false);
+    expect(useSonos.getState().state?.now?.volume).toBe(55);
+    expect(useSonos.getState().prefs.setVolume).toBe(55);
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+    localStorage.removeItem(ACCOUNT_KEY);
+  });
+});
+
+describe("watchSonosVolume", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    resetSonosHeard();
+    localStorage.setItem(ACCOUNT_KEY, JSON.stringify({ token: "tok", id: "a1" }));
+    setLab("labSonos", true);
+    useCloud.setState({ status: { ready: {} as never, linked: { sonos: { since: NOW } } } });
+    useSonos.setState({
+      prefs,
+      state: { groups: [{ id: "G1", name: "Garage", household: "H", playing: true }], favourites: [], now: playing },
+      error: null,
+    });
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+    resetSonosHeard();
+    localStorage.clear();
+    useCloud.setState({ status: null });
+  });
+
+  it("reads the speaker volume while the card is on screen, and stops when the app is hidden", async () => {
+    const urls: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => {
+        urls.push(String(url));
+        return new Response(JSON.stringify({ volume: 71, muted: false }), { status: 200 });
+      }),
+    );
+    const off = watchSonosVolume(() => false);
+    await vi.advanceTimersByTimeAsync(VOLUME_POLL_MS);
+    expect(urls.some((u) => u.includes("live=1"))).toBe(true);
+    expect(useSonos.getState().state?.now?.volume).toBe(71);
+    expect(useSonos.getState().prefs.setVolume).toBe(71);
+    const n = urls.length;
+    Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "hidden" });
+    document.dispatchEvent(new Event("visibilitychange"));
+    await vi.advanceTimersByTimeAsync(VOLUME_POLL_MS * 3);
+    expect(urls.length).toBe(n);
+    Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "visible" });
+    off();
+  });
+
+  it("asks only for volume, not the whole household", async () => {
+    const fetch = vi.fn(async () => new Response(JSON.stringify({ volume: 33, muted: true }), { status: 200 }));
+    vi.stubGlobal("fetch", fetch);
+    await refreshSonosVolume();
+    expect(String((fetch.mock.calls[0] as unknown as [string] | undefined)?.[0])).toMatch(/live=1/);
+    expect(useSonos.getState().state?.now).toMatchObject({ volume: 33, muted: true });
   });
 });

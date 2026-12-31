@@ -301,6 +301,12 @@ async function main() {
       fs.mkdirSync(path.join(WEAR, `mipmap-${dens}`), { recursive: true });
       fs.copyFileSync(path.join(RES, `mipmap-${dens}`, `${f}.png`), path.join(WEAR, `mipmap-${dens}`, `${f}.png`));
     }
+    // Splash needs a bitmap: mipmap-anydpi round icons are adaptive XML, which Wear's launch screen may skip.
+    fs.mkdirSync(path.join(WEAR, `drawable-${dens}`), { recursive: true });
+    fs.copyFileSync(
+      path.join(RES, `mipmap-${dens}`, "ic_launcher_round.png"),
+      path.join(WEAR, `drawable-${dens}`, "watch_splash_icon.png"),
+    );
   }
   fs.mkdirSync(path.join(WEAR, "mipmap-anydpi"), { recursive: true });
   for (const f of ["ic_launcher", "ic_launcher_round"])

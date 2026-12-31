@@ -76,6 +76,10 @@ export const it: FeaturesText = {
     },
   },
   features: {
+    "today-swap-exclude": {
+      name: "Sostituzioni prima di iniziare ed esercizi esclusi",
+      body: "Tocca qualsiasi esercizio pianificato in Oggi prima di iniziare per vedere la guida 3D, sostituirlo subito o escludere un esercizio così che il piano adattivo e i suggerimenti non lo propongano più. Le nuove varianti stimano anche il carico iniziale dagli esercizi simili già registrati.",
+    },
     "gym-widgets": {
       name: "Widget per il sito della tua palestra",
       body: "Le palestre ufficiali mostrano l’orario dei corsi, l’attrezzatura o un badge Trovaci su Liftsmith sul proprio sito con una riga di codice. Si aggiornano da soli, nella lingua e nell’aspetto scelti, e portano alla pagina della palestra.",
@@ -817,7 +821,7 @@ export const it: FeaturesText = {
     },
     "desk-keys": {
       name: "Ricerca da tastiera e timer flottante",
-      body: "Nella web app desktop, Ctrl o ⌘K apre qualsiasi schermata o impostazione, ? elenca le scorciatoie e G più una lettera va a una scheda. In riposo, Timer flottante apre una piccola finestra sempre in primo piano con il conto alla rovescia, Registra serie e +30 s dove il browser lo supporta. Anche il titolo della scheda mostra il conto alla rovescia accanto ai messaggi del coach.",
+      body: "Nella web app desktop, Ctrl o ⌘K apre qualsiasi schermata o impostazione, ? elenca le scorciatoie e G più una lettera va a una scheda. In riposo, Timer flottante apre una piccola finestra sempre in primo piano con il conto alla rovescia, Salta il riposo e +30 s dove il browser lo supporta. Anche il titolo della scheda mostra il conto alla rovescia accanto ai messaggi del coach.",
       note: "Web app in una finestra larga con mouse. Il timer flottante richiede Chrome o Edge.",
     },
     "web-install": {

@@ -151,7 +151,11 @@ function OneRmSheet({
       </label>
       {r && <Estimate r={r} unit={unit} now={now} />}
       {r && <RepTable e1rm={r.e1rm} unit={unit} />}
-      <SetCalculator unit={unit} seed={r?.basis ? { weight: r.basis.weight, reps: r.basis.reps, rir: r.basis.rir } : undefined} />
+      <SetCalculator
+        key={exerciseId}
+        unit={unit}
+        seed={r?.basis ? { weight: r.basis.weight, reps: r.basis.reps, rir: r.basis.rir } : undefined}
+      />
       <p className="mt-4 text-xs text-faint">{t("orm.method")}</p>
     </Sheet>
   );
@@ -251,7 +255,7 @@ function Bump({
       <div className="text-xs text-muted">{label}</div>
       <div className="mt-1 flex items-center justify-between gap-1">
         <BumpButton dir={-1} size="md" aria={t("orm.less", { what: inSentence(label, true) })} onStep={bump} />
-        <span className="num min-w-0 truncate text-center text-lg font-bold" aria-live="polite">
+        <span className="num min-w-0 truncate text-center text-lg font-bold" aria-live="polite" data-step-value>
           {fmtNum(Math.round(value * 10) / 10)}
           {suffix ? <span className="text-xs font-normal text-muted"> {suffix}</span> : null}
         </span>
@@ -260,6 +264,12 @@ function Bump({
     </div>
   );
 }
+
+/**
+ * Two steppers side by side need room for "142.5 kg" between their buttons, which a phone's half column doesn't
+ * have (it showed "14…"). They sit in two columns only where each gets 12rem, so bigger text stacks them sooner.
+ */
+const STEP_GRID = "grid grid-cols-[repeat(auto-fit,minmax(min(12rem,100%),1fr))] gap-3";
 
 const weightStep = (unit: Unit) => (unit === "lb" ? 5 : 2.5);
 
@@ -278,7 +288,7 @@ function SetCalculator({ unit, seed }: { unit: Unit; seed?: { weight: number; re
     <div className="mt-5">
       <h3 className="font-semibold">{t("orm.calc")}</h3>
       <p className="text-sm text-muted">{t("orm.calcBody")}</p>
-      <div className="mt-2 grid grid-cols-2 gap-3">
+      <div className={`mt-2 ${STEP_GRID}`}>
         <Bump label={t("orm.weight")} value={w} onChange={setW} step={weightStep(unit)} suffix={unit} />
         <Bump label={t("orm.reps")} value={reps} onChange={setReps} step={1} min={1} max={30} />
       </div>
@@ -373,7 +383,7 @@ export function DotsCard() {
         )}
         <details className="mt-2">
           <summary className="press min-h-11 cursor-pointer py-2 text-sm font-semibold text-accent">{t("dots.calc")}</summary>
-          <div className="mt-1 grid grid-cols-2 gap-3">
+          <div className={`mt-1 ${STEP_GRID}`}>
             {lifts.map((k) => (
               <Bump key={k} label={liftName(k)} value={field(k)} onChange={(v) => setEdit({ ...edit, [k]: v })} step={step} suffix={unit} />
             ))}
@@ -398,5 +408,5 @@ export function DotsCard() {
   );
 }
 
-// Shared with Tools (src/components/app/tools/): the stepper, the weight step and the set calculator.
-export { Bump as StepValue, SetCalculator, weightStep };
+// Shared with Tools (src/components/app/tools/): the stepper, its grid, the weight step and the set calculator.
+export { Bump as StepValue, SetCalculator, STEP_GRID, weightStep };

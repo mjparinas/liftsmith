@@ -209,6 +209,10 @@ export const BLOG_G: Article[] = [
       {
         p: "Cardio progress is time and distance: going the same distance faster, or further in the same time. In Liftsmith, cardio exercises log **time** and, for runs, walks, rides, rows and sleds, **distance** too, both pre-filled from last time so logging stays one tap. Strength plans stay strength plans; you add cardio to a routine or a workout when you want it, and pair a heart rate monitor to see how hard each session was.",
       },
+      { p: "Record your runs, rides and walks on the free [printable cardio log](/printables/cardio-log/)." },
+      {
+        p: "For a schedule built around one activity, see [strength training for cyclists](/blog/strength-training-for-cycling/) or [strength training for soccer](/blog/strength-training-for-soccer/).",
+      },
     ],
     faq: [
       [
@@ -264,6 +268,9 @@ export const BLOG_G: Article[] = [
       { h2: "Fitting it in" },
       {
         p: "Pick how many minutes you have in Liftsmith and it builds a workout that fits, warm-ups and rest included. Add a finisher to the end of a workout or save it in a routine, and log it by time, with distance for sleds, runs and rows.",
+      },
+      {
+        p: "For a longer preparation plan that combines strength and conditioning, see [police physical fitness test training](/blog/police-physical-fitness-test-training/).",
       },
     ],
     faq: [

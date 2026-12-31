@@ -31,7 +31,7 @@ export interface SiteText {
     startFree: string;
     tagline: string;
     footerBlurb: string;
-    cols: { product: string; learn: string; tools: string; support: string; company: string; exercises: string };
+    cols: { product: string; learn: string; tools: string; support: string; company: string; exercises: string; otherSites: string };
     links: {
       openApp: string;
       features: string;

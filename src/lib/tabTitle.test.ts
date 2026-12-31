@@ -56,7 +56,7 @@ describe("the tab title", () => {
     expect(restLine(NOW, null, NOW - 10, true, SAY)).toBe("Rest over");
     // Looking at the app: nothing to say.
     expect(restLine(NOW, NOW - 10, null, false, SAY)).toBeNull();
-    // Skipped early (Log set now), or no rest at all.
+    // Skipped early, or no rest at all.
     expect(restLine(NOW, null, NOW + 30_000, true, SAY)).toBeNull();
     expect(restLine(NOW, null, null, true, SAY)).toBeNull();
   });

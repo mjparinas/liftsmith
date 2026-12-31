@@ -87,7 +87,7 @@ export function PlateTool() {
           {fmtNum(loading.total)} <span className="text-lg font-semibold text-muted">{unit}</span>
         </p>
         <div className="mt-2">
-          <PlateBar loading={loading} bar={bar.weight} unit={unit} />
+          <PlateBar loading={loading} bar={bar.weight} unit={unit} ez={bar.id === "ez"} />
         </div>
         {near && (
           <p className="mt-2 text-sm text-muted">

@@ -156,6 +156,9 @@ export function Workout() {
   // A reading only counts while the monitor is connected, or while the watch's is fresh.
   const bpm = pickBpm(hr.status === "live" ? lastBpm : null, watchHr, now);
   const [popKey, setPopKey] = useState(0);
+  // Rest auto-start off leaves Log set on screen: ignore a second tap in the same moment.
+  const lastLogAt = useRef(0);
+  const autoRest = useApp((st) => st.profile.training?.autoRest !== false);
   // Camera rep counting (AutoCount.tsx): remembered on this device, front camera by default.
   const [savedCountPrefs, setCountPrefs] = useState<CountPrefs>(loadCountPrefs);
   // Camera and phone motion are separate labs (Settings › Labs): the source is the one that's on, or the
@@ -362,7 +365,7 @@ export function Workout() {
 
   // Hands-free sets (Labs, handsFree.ts): whichever counter is counting reports here too, and the set logs
   // itself once the reps stop. The key is the set being counted, so a new set starts from nothing.
-  const countKey = `${active?.index}:${doneSets}:${warmDone}:${active?.tag ?? ""}`;
+  const countKey = `${active?.index}:${ex?.id ?? ""}:${doneSets}:${warmDone}:${active?.tag ?? ""}`;
   const [counted, setCounted] = useState<Counted | null>(null);
   const noteCount = (n: number) => setCounted((c) => nextCount(c, countKey, n, Date.now()));
   const planReps = !item
@@ -488,10 +491,10 @@ export function Workout() {
   // A personal best the last set made, for a moment on the watches (watchCelebrate.ts): looked for once per logged set.
   const prMoment = useRef({ key: "", pr: undefined as WatchMoment | undefined });
   // Plan shape for the notification ahead: extracted so the effect deps stay statically checkable.
-  const planAheadKey = active?.plan.items.map((i) => `${i.exerciseId}:${i.group ?? ""}`).join("|");
+  const planAheadKey = active?.plan.items.map((i) => `${i.exerciseId}:${i.sets}:${i.group ?? ""}`).join("|");
   useEffect(() => {
     if (!active || !ex || !gym) return;
-    const key = `${active.index}:${active.restUntil}:${active.weight}:${active.reps}:${doneSets}:${warmDone}:${watchMotion}:${ex.id}:${active.tag ?? ""}:${active.plan.items.length}:${timerRun?.startAt ?? ""}:${cue ?? ""}:${active.askFeedback ?? ""}`;
+    const key = `${active.index}:${active.restUntil}:${active.weight}:${active.reps}:${active.distanceM ?? ""}:${doneSets}:${warmDone}:${watchMotion}:${ex.id}:${active.tag ?? ""}:${planAheadKey ?? ""}:${timerRun?.startAt ?? ""}:${cue ?? ""}:${active.askFeedback ?? ""}`;
     const t0 = Date.now();
     if (key === notified.current.key && t0 - notified.current.at < HR_NOTIFY_MS) return;
     notified.current = { key, at: t0 };
@@ -503,7 +506,7 @@ export function Workout() {
         steps: aheadSteps(active, events, profile.unit, gym, profile.training?.autoRest !== false, undefined, profile),
       };
     // Not on every weight or reps bump: the swap and the sets after it only change when the workout moves on.
-    const takenKey = `${active.index}:${ex.id}:${active.restUntil}:${doneSets}:${warmDone}:${active.plan.items.length}`;
+    const takenKey = `${active.index}:${ex.id}:${active.restUntil}:${doneSets}:${warmDone}:${planAheadKey ?? ""}`;
     if (takenOffer.current.key !== takenKey)
       takenOffer.current = { key: takenKey, text: undefined, step: undefined, ...watchTaken(active, events, profile, gym) };
     const prKey = `${active.sessionId}:${doneSets}:${warmDone}:${active.index}`;
@@ -552,6 +555,7 @@ export function Workout() {
     active?.restUntil,
     active?.weight,
     active?.reps,
+    active?.distanceM,
     doneSets,
     warmDone,
     bpm,
@@ -607,6 +611,17 @@ export function Workout() {
 
   // Log set saves the seconds the timer counted, when it's running; a countdown that ran out logs at its end.
   const logAt = (at?: number, held: Held = null) => {
+    // During rest the set isn't being done: Skip rest first, then Log set. Lock screen and watches still
+    // log through the store, because those surfaces have Log set and no Skip rest.
+    const live = useApp.getState().active;
+    if (live?.restUntil && live.restUntil > Date.now()) return;
+    // Only when rest doesn't start itself: Log set stays up, so a double tap could log two sets.
+    // With rest on, Skip rest then Log set on the next set is a new tap, even inside half a second.
+    if (at == null && !autoRest) {
+      const tapped = Date.now();
+      if (tapped - lastLogAt.current < 500) return;
+      lastLogAt.current = tapped;
+    }
     if (held) {
       const a = useApp.getState().active;
       if (a) s.adjust(a.weight, held.reps);
@@ -668,7 +683,7 @@ export function Workout() {
     ex && gym && active
       ? {
           label: t("workout.weight"),
-          suffix: ex.load === "dumbbell" && implementsFor(ex) === 2 ? t("workout.each", { unit }) : unit,
+          suffix: (ex.load === "dumbbell" || ex.load === "kettlebell") && implementsFor(ex) === 2 ? t("workout.each", { unit }) : unit,
           value: fmtNum(fromKg(active.weight, unit)),
           onDown: () => s.adjust(stepLoad(active.weight, -1, ex, gym), active.reps),
           onUp: () => s.adjust(stepLoad(active.weight, 1, ex, gym), active.reps),
@@ -1049,10 +1064,7 @@ export function Workout() {
                   until={active.restUntil ?? now}
                   total={active.restTotal}
                   next={`${ex.name} · ${loadText(ex, active.weight, profile.unit)} × ${repsText(ex, active.reps)}`}
-                  onLog={() => {
-                    s.skipRest();
-                    log();
-                  }}
+                  onSkip={() => s.skipRest()}
                 />
               }
             />
@@ -1107,7 +1119,7 @@ export function Workout() {
           )}
           {((undoShown && !resting) || voiceLog || tempoCoach || timerStart) && (
             <div className="mb-2 flex flex-wrap items-start justify-center gap-2">
-              {/* While resting, Undo sits beside Log set now instead, clear of the rest card (polish pass, 2026-11-12). */}
+              {/* While resting, Undo sits in the bottom bar instead, clear of the rest card. */}
               {!resting && <UndoChip now={now} warmup={!!s.undoable && s.undoable.prev.warm !== undefined && warmingUp(s.undoable.prev)} />}
               {voiceLog && <VoiceLog unit={unit} onLog={log} paused={!visible || infoOpen || swapOpen || endOpen || whyOpen || planOpen} />}
               {tempoCoach && tempo && (
@@ -1126,22 +1138,12 @@ export function Workout() {
               {coolNext ? t("str.part.toCool") : t("workout.finish")}
             </Button>
           ) : resting ? (
-            <div className="flex items-stretch gap-2">
+            <div className="flex justify-center">
               <UndoChip
                 now={now}
                 className="rounded-2xl"
                 warmup={!!s.undoable && s.undoable.prev.warm !== undefined && warmingUp(s.undoable.prev)}
               />
-              <Button
-                kind="ghost"
-                className="min-w-0 flex-1 py-5 text-xl"
-                onClick={() => {
-                  s.skipRest();
-                  log();
-                }}
-              >
-                {t("workout.logNow")}
-              </Button>
             </div>
           ) : (
             <div className={docked ? `flex items-stretch gap-3 ${hand === "left" ? "flex-row-reverse" : ""}` : ""}>
@@ -1199,8 +1201,8 @@ export function Workout() {
             gymEquipment={gym}
             skip={planSkip}
             hurt={hurt}
-            onPick={(id, avoid) => {
-              s.swap(id, avoid);
+            onPick={(id, avoid, exclude) => {
+              s.swap(id, avoid, false, exclude);
               setSwapOpen(false);
               haptic("tap");
               sound.swap();
@@ -1309,7 +1311,7 @@ export function Workout() {
   );
 }
 
-function SwapList({
+export function SwapList({
   fromId,
   gymEquipment,
   skip,
@@ -1320,28 +1322,49 @@ function SwapList({
   gymEquipment: Parameters<typeof alternatives>[1];
   skip: string[];
   hurt: Injury[];
-  onPick: (id: string, avoid: boolean) => void;
+  onPick: (id: string, avoid: boolean, exclude: boolean) => void;
 }) {
   const [avoid, setAvoid] = useState(false);
+  const [exclude, setExclude] = useState(false);
   const [browsing, setBrowsing] = useState(false);
   const profile = useApp((s) => s.profile);
   const now = useNow(3600_000);
   const hour = Math.floor(now / 3600_000);
+  const allSkip = useMemo(() => [...skip, ...(profile.training?.excluded ?? [])], [skip, profile.training?.excluded]);
   const list = useMemo(
-    () => alternatives(fromId, gymEquipment, skip, hurt, bodyMode(profile, now)).slice(0, 12),
+    () => alternatives(fromId, gymEquipment, allSkip, hurt, bodyMode(profile, now)).slice(0, 12),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [fromId, gymEquipment, skip, hurt, profile, hour],
+    [fromId, gymEquipment, allSkip, hurt, profile, hour],
   );
-  const browserSkip = useMemo(() => [fromId, ...skip], [fromId, skip]);
+  const browserSkip = useMemo(() => [fromId, ...allSkip], [fromId, allSkip]);
   return (
     <div>
-      <InlineSwitch className="mb-3 rounded-xl bg-raised px-3 py-1.5 text-sm" label={t("wk.notHere")} on={avoid} onChange={setAvoid} />
+      <div className="mb-3 space-y-2">
+        <InlineSwitch
+          className="rounded-xl bg-raised px-3 py-1.5 text-sm"
+          label={t("wk.notHere")}
+          on={avoid}
+          onChange={(v) => {
+            setAvoid(v);
+            if (v) setExclude(false);
+          }}
+        />
+        <InlineSwitch
+          className="rounded-xl bg-raised px-3 py-1.5 text-sm"
+          label={t("wk.neverSuggest")}
+          on={exclude}
+          onChange={(v) => {
+            setExclude(v);
+            if (v) setAvoid(false);
+          }}
+        />
+      </div>
       <ul className="divide-y divide-line">
         {list.map((e) => (
           <li key={e.id}>
             <button
               type="button"
-              onClick={() => onPick(e.id, avoid)}
+              onClick={() => onPick(e.id, avoid, exclude)}
               className="press flex w-full items-center justify-between py-3 text-left"
             >
               <span>
@@ -1374,7 +1397,7 @@ function SwapList({
             gym={gymEquipment}
             skip={browserSkip}
             startGroup={exercise(fromId).cardio ? "cardio" : (exercise(fromId).primary[0] ?? null)}
-            onPick={(id) => onPick(id, avoid)}
+            onPick={(id) => onPick(id, avoid, exclude)}
             action={<Icon name="swap" size={16} />}
           />
         </div>
@@ -1396,7 +1419,7 @@ function SwapList({
   );
 }
 
-function NoteEditor({ initial, onSave }: { initial: string; onSave: (text: string) => void }) {
+export function NoteEditor({ initial, onSave }: { initial: string; onSave: (text: string) => void }) {
   const [text, setText] = useState(initial);
   return (
     <div className="border-t border-line pt-4">
@@ -1423,7 +1446,7 @@ function NoteEditor({ initial, onSave }: { initial: string; onSave: (text: strin
 const LOADS: LoadKind[] = ["barbell", "dumbbell", "machine", "kettlebell", "bodyweight"];
 
 /** "Add your own exercise", at the bottom of the swap sheet. */
-function CustomExercise({
+export function CustomExercise({
   muscle,
   onCreate,
 }: {

@@ -1911,6 +1911,9 @@ const COLUMNS: [table: string, column: string, def: string][] = [
   ["gym_places", "ai_fix_at", "INTEGER NOT NULL DEFAULT 0"],
   // The chain a gym belongs to (gymChains.ts, 2026-11-19): a gym_chains slug, '' for none.
   ["gym_places", "chain", "TEXT NOT NULL DEFAULT ''"],
+  // Details staff fixed by hand (Admin › Reports › Edit, 2026-12-30): a comma list of gym_places columns that a map
+  // import keeps as staff wrote them, so a wrong phone or street the map still has never comes back (gymPlaces.ts).
+  ["gym_places", "staff_fields", "TEXT NOT NULL DEFAULT ''"],
   // The fix-up's strict rules (2026-11-19, second version): the rules a job ran under (1 = the first run, whose
   // corrections are undone), whether that's done, how many suggestions it left, and each change's state (applied,
   // suggested for staff to Apply, dismissed).
@@ -2017,6 +2020,11 @@ const LATE_SCHEMA = [
   `CREATE INDEX IF NOT EXISTS gym_places_own ON gym_places (source) WHERE source <> 'osm'`,
   // A chain's branches (gymChains.ts): its page, its counts and its logo read only the gyms in a chain.
   `CREATE INDEX IF NOT EXISTS gym_places_chain ON gym_places (chain) WHERE chain <> ''`,
+  // Filtered city gym pages (gymFiltered.ts): only gyms whose recorded data may confirm 24-hour opening or wheelchair access.
+  `CREATE INDEX IF NOT EXISTS gym_places_filtered ON gym_places (city_slug, slug) WHERE hidden = 0 AND kind = 'gym' AND (wheelchair IN ('yes', 'designated') OR instr(hours, '24/7') > 0 OR instr(hours, '24:00') > 0)`,
+  // Addresses a gym already uses that a filtered city page would also use.
+  `CREATE INDEX IF NOT EXISTS gym_places_filter_slugs ON gym_places (slug, city_slug) WHERE slug IN ('24-hour', '24-hour-gyms', 'wheelchair-accessible', 'wheelchair-accessible-gyms')`,
+  `CREATE INDEX IF NOT EXISTS gym_moves_filter_slugs ON gym_moves (old_slug, old_city_slug) WHERE old_slug IN ('24-hour', '24-hour-gyms', 'wheelchair-accessible', 'wheelchair-accessible-gyms')`,
   // Friends activity (replies to your comments) and erasing an account's comments.
   `CREATE INDEX IF NOT EXISTS post_comments_account ON post_comments (account_id)`,
   `CREATE INDEX IF NOT EXISTS post_comments_reply ON post_comments (reply_to) WHERE reply_to <> ''`,

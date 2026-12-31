@@ -21,6 +21,7 @@ import {
   REST_OPTIONS,
   restLabel,
   SET_OPTIONS,
+  toggleExcluded,
   toggleFavourite,
   togglePriority,
   withExercisePrefs,
@@ -236,6 +237,37 @@ export function TrainingSettings() {
       </Section>
 
       <LessOften />
+
+      <Section title={t("train.excluded")}>
+        <ul className="card divide-y divide-line/70">
+          {(tp.excluded ?? [])
+            .filter((id) => EXERCISE_BY_ID.has(id))
+            .map((id) => (
+              <li key={id} className="flex items-center justify-between gap-3 px-4 py-2">
+                <span className="min-w-0 truncate">{exercise(id).name}</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    haptic("tick");
+                    setProfile({ training: toggleExcluded(profile.training, id, Date.now()) });
+                  }}
+                  className="press min-h-11 shrink-0 px-2 text-sm text-muted"
+                  aria-label={t("train.removeExcluded", { name: exercise(id).name })}
+                >
+                  {t("train.remove")}
+                </button>
+              </li>
+            ))}
+          {!tp.excluded?.length && <li className="px-4 py-3 text-sm text-muted">{t("train.none")}</li>}
+        </ul>
+        <ExercisePicker
+          id="excl"
+          label={t("train.findExcluded")}
+          skip={tp.excluded ?? []}
+          onPick={(id) => setProfile({ training: toggleExcluded(profile.training, id) })}
+        />
+        <p className="mt-2 px-1 text-xs text-faint">{t("train.excludedNote")}</p>
+      </Section>
 
       <Section title={t("train.overrides")}>
         <ul className="card divide-y divide-line/70">

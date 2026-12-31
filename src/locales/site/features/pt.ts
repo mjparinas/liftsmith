@@ -121,6 +121,10 @@ export const pt: FeaturesText = {
     },
   },
   features: {
+    "today-swap-exclude": {
+      name: "Trocas antes do treino e exercícios excluídos",
+      body: "Toque em qualquer exercício planejado em Hoje antes de começar para ver a demonstração 3D, trocá-lo na hora ou excluir um exercício para que o plano adaptativo e as sugestões de troca nunca mais o ofereçam. Novas variações também estimam o peso inicial a partir de exercícios parecidos que você já registrou.",
+    },
     "gym-widgets": {
       name: "Widgets para o site da sua academia",
       body: "Academias oficiais colocam a grade de aulas, os equipamentos ou um selo Encontre a gente no Liftsmith no próprio site com uma linha de código. Eles se atualizam sozinhos, no idioma e na aparência escolhidos, e levam para a página da academia.",
@@ -885,7 +889,7 @@ export const pt: FeaturesText = {
     },
     "desk-keys": {
       name: "Busca no teclado e timer flutuante",
-      body: "No app web para computador, Ctrl ou ⌘K vai a qualquer tela ou ajuste, ? lista os atalhos e G mais uma letra abre uma aba. No descanso, Timer flutuante abre uma janela sempre por cima com a contagem, Registrar série e +30 s onde o navegador permite. O título da aba também mostra a contagem junto com as mensagens do coach.",
+      body: "No app web para computador, Ctrl ou ⌘K vai a qualquer tela ou ajuste, ? lista os atalhos e G mais uma letra abre uma aba. No descanso, Timer flutuante abre uma janela sempre por cima com a contagem, Pular descanso e +30 s onde o navegador permite. O título da aba também mostra a contagem junto com as mensagens do coach.",
       note: "App web numa janela larga com mouse. O timer flutuante precisa do Chrome ou Edge.",
     },
     "web-install": {

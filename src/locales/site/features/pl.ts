@@ -121,6 +121,10 @@ export const pl: FeaturesText = {
     },
   },
   features: {
+    "today-swap-exclude": {
+      name: "Zamiana przed treningiem i wykluczone ćwiczenia",
+      body: "Dotknij dowolnego zaplanowanego ćwiczenia na ekranie Dziś przed startem, aby sprawdzić instrukcję 3D, od razu je zamienić albo wykluczyć ćwiczenie tak, by plan adaptacyjny i podpowiedzi zamiany nigdy więcej go nie proponowały. Nowe wariacje szacują też ciężar startowy na podstawie podobnych ćwiczeń, które masz już zapisane.",
+    },
     "gym-widgets": {
       name: "Widżety na stronę Twojej siłowni",
       body: "Oficjalne siłownie pokazują grafik zajęć, sprzęt albo odznakę „Znajdź nas w Liftsmith” na własnej stronie jedną linijką kodu. Aktualizują się same, w wybranym języku i wyglądzie, i prowadzą do strony siłowni.",
@@ -885,7 +889,7 @@ export const pl: FeaturesText = {
     },
     "desk-keys": {
       name: "Szukanie z klawiatury i pływający minutnik",
-      body: "W aplikacji webowej na komputerze Ctrl lub ⌘K otwiera ekran lub ustawienie, ? pokazuje skróty, a G i litera przechodzi do zakładki. W przerwie Pływający minutnik otwiera małe okno na wierzchu z odliczaniem, Zapisz serię i +30 s, gdy przeglądarka to umie. Tytuł karty też pokazuje odliczanie obok nieprzeczytanych wiadomości trenera.",
+      body: "W aplikacji webowej na komputerze Ctrl lub ⌘K otwiera ekran lub ustawienie, ? pokazuje skróty, a G i litera przechodzi do zakładki. W przerwie Pływający minutnik otwiera małe okno na wierzchu z odliczaniem, Pomiń przerwę i +30 s, gdy przeglądarka to umie. Tytuł karty też pokazuje odliczanie obok nieprzeczytanych wiadomości trenera.",
       note: "Aplikacja webowa w szerokim oknie z myszą. Pływający minutnik wymaga Chrome lub Edge.",
     },
     "web-install": {

@@ -83,6 +83,18 @@ async function confirmed(now = MON - 3600_000) {
   return { store, ...f };
 }
 
+describe("capped confirmations", () => {
+  it("sends nothing but still answers pending, and drops the old address's link", async () => {
+    const { mail, sent } = fakeMail();
+    const store = memoryStore();
+    await subscribe(ok(body()), store, mail, env, MON);
+    const r = await subscribe(ok(body({ email: "other@example.com" })), store, mail, env, MON, null, async () => false);
+    expect(r.body.status).toBe("pending");
+    expect(sent).toHaveLength(1);
+    expect((await store.get(ID))?.confirmHash).toBeNull();
+  });
+});
+
 describe("checking the subscription", () => {
   it("accepts what the app sends and normalises the address", () => {
     const b = ok(body());
@@ -223,6 +235,20 @@ describe("the signed-in account's own address", () => {
     await unsubscribe(ID, unsubToken(ID, env.secret), store, mail, env, MON);
     expect((await subscribe(ok(body()), store, mail, env, MON, me)).body.status).toBe("unsubscribed");
     expect((await subscribe(ok(body({ resubscribe: true })), store, mail, env, MON, me)).body.status).toBe("confirmed");
+  });
+
+  it("marks a signed-in under-18 as a teen even if the phone omitted the flag", async () => {
+    const { resetDb, run } = await import("./db");
+    await resetDb();
+    await run("INSERT INTO sync_records (account_id, key, body, updated_at) VALUES (?, 'profile', ?, ?)", [
+      "acc1",
+      JSON.stringify({ birthYear: 2012 }),
+      MON,
+    ]);
+    const store = memoryStore();
+    const f = fakeMail();
+    await subscribe(ok(body()), store, f.mail, env, MON - 3600_000, me);
+    expect(store.subs.get(ID)!.plan.teen).toBe(true);
   });
 });
 
@@ -586,25 +612,33 @@ describe("database store", () => {
     const follow = (b: string, accepted = 1) =>
       run("INSERT INTO follows (follower_id, followee_id, accepted, created_at) VALUES ('me', ?, ?, ?)", [b, accepted, t]);
     let n = 0;
-    const post = (who: string, at: number, hidden = 0) =>
-      run("INSERT INTO posts (id, account_id, workout_id, created_at, at, body, hidden) VALUES (?, ?, ?, ?, ?, '{}', ?)", [
+    const post = (who: string, at: number, hidden = 0, audience = "all") =>
+      run("INSERT INTO posts (id, account_id, workout_id, created_at, at, body, hidden, audience) VALUES (?, ?, ?, ?, ?, '{}', ?, ?)", [
         `p${++n}`,
         who,
         `w${n}`,
         at,
         at,
         hidden,
+        audience,
       ]);
     await profile("sam", "Sam");
     await profile("alex", "Alex");
+    await profile("muted", "Muted");
     await profile("gone", "Gone", 1);
     await profile("blocked", "Blocked");
     await profile("pending", "Pending");
-    for (const f of ["sam", "alex", "gone", "blocked"]) await follow(f);
+    for (const f of ["sam", "alex", "muted", "gone", "blocked"]) await follow(f);
     await follow("pending", 0);
     await post("sam", t + 1);
     await post("sam", t + 2);
+    await post("sam", t + 20, 0, "me"); // Only me: never leaks to followers
+    await post("sam", t + 21, 0, "friends"); // One-way follow: sam does not follow me back
     await post("alex", t + 3);
+    await post("alex", t + 22, 0, "friends"); // Mutual follow: included once alex follows me back
+    await run("INSERT INTO follows (follower_id, followee_id, accepted, created_at) VALUES ('alex', 'me', 1, ?)", [t]);
+    await post("muted", t + 23);
+    await run("INSERT INTO mutes (muter_id, muted_id, created_at) VALUES ('me', 'muted', ?)", [t]);
     await post("alex", t - 10 * 86_400_000); // too old
     await post("alex", t + 4, 1); // hidden
     await post("gone", t + 5);
@@ -612,8 +646,24 @@ describe("database store", () => {
     await post("pending", t + 7);
     await run("INSERT INTO blocks (blocker_id, blocked_id, created_at) VALUES ('blocked', 'me', ?)", [t]);
     expect(await dbStore().friendActivity!("me", t - 86_400_000)).toEqual([
+      { name: "Alex", workouts: 2 },
       { name: "Sam", workouts: 2 },
-      { name: "Alex", workouts: 1 },
     ]);
+  });
+
+  it("unsubscribe stops every confirmed device subscription for the same email", async () => {
+    const store = memoryStore();
+    const f = fakeMail();
+    const ID2 = "b".repeat(32);
+    const TOK2 = "c".repeat(64);
+    await subscribe(ok(body()), store, f.mail, env, MON - 3600_000);
+    await confirm(ID, confirmToken(f.sent[0]), store, f.mail, env, MON - 3600_000);
+    await subscribe(ok({ ...body(), id: ID2, token: TOK2 }), store, f.mail, env, MON - 3500_000);
+    await confirm(ID2, confirmToken(f.sent.at(-1)!), store, f.mail, env, MON - 3500_000);
+    expect((await store.confirmedTo("lifter@example.com")).map((s) => s.id).sort()).toEqual([ID, ID2].sort());
+    expect(await unsubscribe(ID, unsubToken(ID, env.secret), store, f.mail, env, MON)).toBe(true);
+    expect(await store.confirmedTo("lifter@example.com")).toEqual([]);
+    expect((await store.get(ID))?.status).toBe("unsubscribed");
+    expect((await store.get(ID2))?.status).toBe("unsubscribed");
   });
 });

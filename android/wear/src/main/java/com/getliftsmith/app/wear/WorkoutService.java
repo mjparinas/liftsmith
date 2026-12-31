@@ -1,5 +1,6 @@
 package com.getliftsmith.app.wear;
 
+import android.Manifest;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -107,6 +108,7 @@ public class WorkoutService extends Service implements SensorEventListener, Watc
             stopSelf();
             return;
         }
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return;
         if (ongoing != null && notification != null) {
             String status = statusLine(s);
             notification.setContentText(status);

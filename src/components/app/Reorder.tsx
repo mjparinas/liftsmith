@@ -181,9 +181,15 @@ export function MoveButtons({
   onDown: () => void;
   onDone: () => void;
 }) {
-  const cls = "press grid h-11 w-11 place-items-center rounded-full border border-line bg-surface text-ink disabled:opacity-40";
+  const cls = "press grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line bg-surface text-ink disabled:opacity-40";
   return (
-    <div className="flex shrink-0 items-center gap-1" data-no-drag role="group" aria-label={t("pol.move", { name })}>
+    // A full-width line below the exercise keeps its name, details and reasons at their usual width.
+    <div
+      className="flex w-full shrink-0 flex-wrap items-center gap-2 ps-[clamp(0px,calc(100%_-_9.25rem),3.5rem)]"
+      data-no-drag
+      role="group"
+      aria-label={t("pol.move", { name })}
+    >
       <button type="button" className={cls} disabled={!canUp} onClick={onUp} aria-label={t("pol.moveUp", { name })}>
         <Icon name="chevronUp" size={20} />
       </button>

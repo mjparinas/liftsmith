@@ -17,7 +17,7 @@ import { coachPlanOf } from "./coachPlan";
 import { batch, query, run } from "./db";
 import { flagStates } from "./flags";
 import { notifyCoach } from "./push";
-import { StripeError, stripeRequest, verifySignature, type Fetch } from "./stripe";
+import { CLEAR_PARAM, StripeError, stripeRequest, verifySignature, type Fetch, type Param } from "./stripe";
 
 type Env = Record<string, string | undefined>;
 
@@ -83,7 +83,7 @@ export const call = <T>(
   cfg: PayConfig,
   method: "GET" | "POST" | "DELETE",
   path: string,
-  params: Record<string, string | number | boolean | undefined> = {},
+  params: Record<string, Param> = {},
   account?: string,
   f: Fetch = fetch,
 ) => stripeRequest<T>(cfg.secret, method, path, params, f, account);
@@ -583,12 +583,12 @@ export async function refreshCoachFees(
   let n = 0;
   for (const s of live) {
     try {
-      // An empty value clears the share on Stripe's side; 0 isn't a share Stripe takes.
+      // An empty value (`CLEAR_PARAM` → `application_fee_percent=`) clears the share on Stripe's side; 0 isn't a share Stripe takes.
       await call(
         cfg,
         "POST",
         `/subscriptions/${encodeURIComponent(String(s.sub_id))}`,
-        { application_fee_percent: fee > 0 ? fee : "" },
+        { application_fee_percent: fee > 0 ? fee : CLEAR_PARAM },
         acc.stripe_id,
         f,
       );

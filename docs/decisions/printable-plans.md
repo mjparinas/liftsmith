@@ -32,3 +32,9 @@ Melvin, 2026-11-27 (traffic idea 5: "do them all, put effort into them"): every 
 
 - Features page `printable-plans` (Free), blog post `printable-workout-plans`, weekly email `printable-plans` and What's new `printRoutine` (0.37.0).
 - Analytics: `routine_print` when a lifter prints from the app.
+
+## Blank templates (2026-12-27)
+
+- `/printables/` and six English pages under it (`/printables/<slug>/`): a weekly workout log, body measurement tracker, personal trainer client check-in form, personal best tracker, 30-day workout tracker and cardio log. Each explains how to use the sheet, shows the sheet itself and prints only that sheet on one page, with the site address and a QR code back to the template.
+- Words in `src/content/printables.ts`, the sheet in `src/lib/printableTemplates.ts`, reusing `PRINT_CSS`, the brand mark, the QR code and `/print.js` from the program sheets. `printSheet.ts` is unchanged, so existing program PDFs stay valid. Routes are registered in `src/lib/seoAdditions/printables.ts`.
+- Linked from `/programs/`, `/coaches/` and relevant blog posts. `src/components/site/printables.test.tsx` checks the pages, links and printing.

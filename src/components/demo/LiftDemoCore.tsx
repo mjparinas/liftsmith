@@ -19,7 +19,7 @@ import { HeartReadout } from "./HeartReadout";
 // English names from the server and keep every app string (three languages) out of its pages. The app uses
 // LiftDemo (LiftDemo.tsx), which passes the translated names.
 //
-// The exercise demo: a procedural 3D hologram figure (three.js, lazy-loaded) performing the lift,
+// The exercise demo: an anatomical 3D wireframe figure (three.js, lazy-loaded) performing the lift,
 // male or female from the same motion, with toggles for the skeleton, target muscles and bar path.
 // In the app the body follows the sex in Settings (male when it isn't set; Melvin, 2026-11-09), so
 // there's no body toggle or body label there; the public site's demos keep the toggle (`bodyToggle`).
@@ -74,8 +74,8 @@ export interface LiftDemoProps {
   /** One dumbbell's weight in the gym unit; sizes hex heads and the white stamp. */
   bellWeight?: number | null;
   /**
-   * Surface style for the 3D figure: translucent flesh over the hologram wire (`hybrid`, the default),
-   * opaque lit skin (`matte`), or the cyan hologram (`holo`).
+   * Surface style for the 3D figure: the wireframe hologram (`holo`, the default), translucent flesh over it
+   * (`hybrid`) or opaque lit skin (`matte`). Left out, it's the lifter's own skin (skins.ts).
    */
   skin?: DemoSkin;
   className?: string;
@@ -180,11 +180,14 @@ export function LiftDemoCore({
   dance: danceOn = true,
   onDance,
   phaseText,
+  fallbackImage,
 }: LiftDemoProps & {
   labels: Partial<Record<Muscle, string>>;
   words?: DemoWords;
   /** The phase readout in the reader's language (the app passes phaseWord); English as the motions have it otherwise. */
   phaseText?: (label: string) => string;
+  /** A still picture for a movement that isn't an exercise (a stretch that shares an exercise's motion). */
+  fallbackImage?: string;
 }) {
   const VIEWS = viewsOf(w);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -259,10 +262,11 @@ export function LiftDemoCore({
     let cancelled = false;
     const canvas = canvasRef.current;
     (async () => {
-      const { startLoop } = await import("./engine");
+      const [{ startLoop }, { loadFigure }] = await Promise.all([import("./engine"), import("@/lib/demo/figure")]);
       let scene;
       try {
-        const { createScene3D } = await import("./scene3d");
+        // The body comes with the scene, so a figure that can't be fetched falls back to the still picture too.
+        const [{ createScene3D }] = await Promise.all([import("./scene3d"), loadFigure(latest.current.body)]);
         // Let the screen paint first, so opening it (Body › Health) never waits on the figure being built.
         await afterPaint();
         if (cancelled) return;
@@ -362,8 +366,18 @@ export function LiftDemoCore({
             onError={() => setFailedStill(ex.id)}
           />
         )}
-        {(mode === "none" || (mode === "still" && noStill)) && (
-          <div className="absolute inset-0 grid place-items-center p-4 text-center text-sm text-muted">{name}</div>
+        {mode === "still" && !ex && fallbackImage && failedStill !== fallbackImage ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={fallbackImage}
+            alt={alt}
+            className="absolute inset-0 h-full w-full object-contain"
+            onError={() => setFailedStill(fallbackImage)}
+          />
+        ) : (
+          (mode === "none" || (mode === "still" && noStill)) && (
+            <div className="absolute inset-0 grid place-items-center p-4 text-center text-sm text-muted">{name}</div>
+          )
         )}
         {!controls && (
           <div

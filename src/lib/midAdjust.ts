@@ -1,9 +1,10 @@
 import { eventLog } from "./eventIndex";
+import { EXERCISE_BY_ID } from "./exercises";
 import type { PlanItem, SetTarget } from "./generator";
 import { t } from "./i18n";
 import { roundLoad, stepLoad } from "./loads";
 import { repRange, TIMED } from "./progression";
-import type { AppEvent, Exercise, Gym, Profile, SetEvent } from "./types";
+import type { AppEvent, Exercise, Gym, Muscle, Profile, SetEvent } from "./types";
 
 // Mid-workout set adjustment (docs/decisions/mid-workout-adjustment.md): later sets of the same
 // exercise — and the next exercise — adapt from how this session is going. Pure suggestion;
@@ -108,9 +109,11 @@ export function midAdjust(
 
   if (hard) {
     if (bw) {
+      const nextR = plannedR <= lo ? Math.max(1, plannedR - 2) : Math.max(lo, plannedR - 2);
+      if (nextR >= plannedR) return { weight: 0, reps: plannedR, note: "" };
       return {
         weight: 0,
-        reps: Math.max(lo, plannedR - 2),
+        reps: nextR,
         note: timed
           ? effort === -1
             ? t("note.midEffortHardTimedBw")
@@ -121,8 +124,24 @@ export function midAdjust(
       };
     }
     if (!gym) return null;
+    const steppedDown = roundLoad(stepLoad(logged.weight, -1, ex, gym), ex, gym).kg;
+    if (steppedDown >= logged.weight - 1e-6) {
+      const nextR = plannedR <= lo ? Math.max(1, plannedR - 2) : Math.max(lo, plannedR - 2);
+      if (nextR >= plannedR) return { weight: logged.weight, reps: plannedR, note: "" };
+      return {
+        weight: logged.weight,
+        reps: nextR,
+        note: timed
+          ? effort === -1
+            ? t("note.midEffortHardTimedBw")
+            : t("note.midMissTimedBw")
+          : effort === -1
+            ? t("note.midEffortHardBw")
+            : t("note.midMissBw"),
+      };
+    }
     return {
-      weight: roundLoad(stepLoad(logged.weight, -1, ex, gym), ex, gym).kg,
+      weight: steppedDown,
       reps: plannedR,
       note: timed
         ? effort === -1
@@ -135,15 +154,30 @@ export function midAdjust(
   }
 
   if (easy) {
-    // Top of the rep range (or already past it): weight up, reps back to the bottom — same shape as between sessions.
+    // Top of the rep range (or already past it): weight up when the gym has a heavier step, else keep adding reps.
     if (!bw && gym && plannedR >= hi) {
+      const steppedUp = roundLoad(stepLoad(logged.weight, 1, ex, gym), ex, gym).kg;
+      if (steppedUp > logged.weight + 1e-6) {
+        return {
+          weight: steppedUp,
+          reps: lo,
+          note: timed ? t("note.midEasyUpTimed") : t("note.midEasyUp"),
+        };
+      }
       return {
-        weight: roundLoad(stepLoad(logged.weight, 1, ex, gym), ex, gym).kg,
-        reps: lo,
-        note: timed ? t("note.midEasyUpTimed") : t("note.midEasyUp"),
+        weight: logged.weight,
+        reps: plannedR + 1,
+        note: timed
+          ? effort === 1 && delta < 2
+            ? t("note.midEffortEasyTimed")
+            : t("note.midEasyTimed")
+          : effort === 1 && delta < 2
+            ? t("note.midEffortEasy")
+            : t("note.midEasy"),
       };
     }
-    const reps = Math.min(hi, plannedR + 1);
+    // Bodyweight and timed holds can already sit past `hi` (e.g. 60 s plank, 25 push-ups): never drop them back to `hi`.
+    const reps = bw ? plannedR + 1 : Math.min(hi, plannedR + 1);
     if (bw) {
       return {
         weight: 0,
@@ -206,15 +240,27 @@ export function midAdjustNext(
 
   if (signal === -1) {
     if (bw) {
+      const nextR = first.reps <= lo ? Math.max(1, first.reps - 2) : Math.max(lo, first.reps - 2);
+      if (nextR >= first.reps) return null;
       return {
         weight: 0,
-        reps: Math.max(lo, first.reps - 2),
+        reps: nextR,
         note: timed ? t("note.midNextHardTimedBw") : t("note.midNextHardBw"),
       };
     }
     if (!gym) return null;
+    const steppedDown = roundLoad(stepLoad(first.weight, -1, ex, gym), ex, gym).kg;
+    if (steppedDown >= first.weight - 1e-6) {
+      const nextR = first.reps <= lo ? Math.max(1, first.reps - 2) : Math.max(lo, first.reps - 2);
+      if (nextR >= first.reps) return null;
+      return {
+        weight: first.weight,
+        reps: nextR,
+        note: timed ? t("note.midNextHardTimedBw") : t("note.midNextHardBw"),
+      };
+    }
     return {
-      weight: roundLoad(stepLoad(first.weight, -1, ex, gym), ex, gym).kg,
+      weight: steppedDown,
       reps: first.reps,
       note: timed ? t("note.midNextHardTimed") : t("note.midNextHard"),
     };
@@ -222,19 +268,26 @@ export function midAdjustNext(
 
   // Easy previous exercise.
   if (bw) {
-    const reps = Math.min(hi, first.reps + 1);
     return {
       weight: 0,
-      reps,
+      reps: first.reps + 1,
       note: timed ? t("note.midNextEasyTimedBw") : t("note.midNextEasyBw"),
     };
   }
   if (!gym) return null;
   if (first.reps >= hi) {
+    const steppedUp = roundLoad(stepLoad(first.weight, 1, ex, gym), ex, gym).kg;
+    if (steppedUp > first.weight + 1e-6) {
+      return {
+        weight: steppedUp,
+        reps: lo,
+        note: timed ? t("note.midNextEasyUpTimed") : t("note.midNextEasyUp"),
+      };
+    }
     return {
-      weight: roundLoad(stepLoad(first.weight, 1, ex, gym), ex, gym).kg,
-      reps: lo,
-      note: timed ? t("note.midNextEasyUpTimed") : t("note.midNextEasyUp"),
+      weight: first.weight,
+      reps: first.reps + 1,
+      note: timed ? t("note.midNextEasyTimed") : t("note.midNextEasy"),
     };
   }
   return {
@@ -244,10 +297,57 @@ export function midAdjustNext(
   };
 }
 
-/** Remaining set targets after index `from` (the next set), with the mid-adjust weight and reps. */
+/** Whether two exercises share working muscles (one's main muscle is a main or helper muscle of the other). */
+export function sharesMuscle(a: Exercise, b: Exercise): boolean {
+  const aAll = new Set<Muscle>([...a.primary, ...a.secondary]);
+  return b.primary.some((m) => aAll.has(m)) || a.primary.some((m) => b.secondary.includes(m));
+}
+
+/**
+ * Picks which upcoming untouched exercise (if any) should be nudged after finishing `fromIndex`:
+ * - First prefers the earliest fresh exercise that shares a muscle with the finished lift (even past an unrelated
+ *   superset partner or leg lift in between).
+ * - When nothing left shares a muscle, an easy signal stays local (no cross-muscle bump), while a hard signal only
+ *   eases the next fresh lift when whole-session fatigue is indicated (a hard compound lift, or 2+ hard exercises in
+ *   this session).
+ */
+export function pickNextAdjustIndex(
+  items: readonly PlanItem[],
+  fromIndex: number,
+  signal: EffortBias,
+  fresh: (index: number) => boolean,
+  hardFinishedCount = 0,
+): number | null {
+  if (signal === 0) return null;
+  const fromItem = items[fromIndex];
+  const fromEx = fromItem ? EXERCISE_BY_ID.get(fromItem.exerciseId) : undefined;
+  if (!fromEx) return null;
+  // Look forward from the finished exercise first, then earlier fresh superset items if any.
+  const order = [
+    ...Array.from({ length: Math.max(0, items.length - fromIndex - 1) }, (_, k) => fromIndex + 1 + k),
+    ...Array.from({ length: Math.max(0, fromIndex) }, (_, k) => k),
+  ];
+  for (const i of order) {
+    const it = items[i]!;
+    if (it.part || it.midNudged || !fresh(i)) continue;
+    const ex = EXERCISE_BY_ID.get(it.exerciseId);
+    if (ex && !ex.cardio && sharesMuscle(fromEx, ex)) return i;
+  }
+  if (signal === 1) return null;
+  if (!fromEx.compound && hardFinishedCount < 2) return null;
+  for (const i of order) {
+    const it = items[i]!;
+    if (it.part || it.midNudged || !fresh(i)) continue;
+    const ex = EXERCISE_BY_ID.get(it.exerciseId);
+    if (ex && !ex.cardio) return i;
+  }
+  return null;
+}
+
+/** Remaining set targets after index `from` (the next set), with the mid-adjust weight and reps (AMRAP sets left alone). */
 export function applyMidTargets(setTargets: SetTarget[] | undefined, from: number, suggest: MidSuggest): SetTarget[] | undefined {
   if (!setTargets) return undefined;
-  return setTargets.map((st, i) => (i < from ? st : { ...st, weight: suggest.weight, reps: suggest.reps }));
+  return setTargets.map((st, i) => (i < from || st.amrap ? st : { ...st, weight: suggest.weight, reps: suggest.reps }));
 }
 
 /** Patch a plan item with a mid-adjust suggestion from set index `from` (0 = whole exercise). */
@@ -258,5 +358,6 @@ export function patchItem(item: PlanItem, from: number, suggest: MidSuggest): Pl
     ...item,
     target: { ...item.target, weight: suggest.weight, reps: suggest.reps, note },
     ...(setTargets ? { setTargets } : {}),
+    ...(from === 0 && suggest.note ? { midNudged: true } : {}),
   };
 }

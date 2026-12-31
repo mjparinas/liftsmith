@@ -49,6 +49,9 @@ export const BLOG_NEW_FEATURES: Article[] = [
       {
         p: "Until then, the health app route gives Liftsmith everything it needs to plan around how you slept. You don't lose anything by setting it up now: when the direct link opens, your history stays where it is.",
       },
+      {
+        p: "See [Liftsmith for Garmin](/apps/garmin-workout-app/) for the watch app's controls, supported models and current availability.",
+      },
     ],
     faq: [
       [

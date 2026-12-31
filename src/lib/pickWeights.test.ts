@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 
 import { DAY, makeProfile, makeSet, makeTestGym, NOW } from "@/test/factories";
@@ -227,10 +227,10 @@ describe("buildWeights", () => {
     expect(buildWeights([ts("bench-press", "db-fly")], { favourites: ["bench-press"] }, NOW).lowered()).toEqual([]);
   });
 
-  it("keeps every weight positive and never below the floor share of its popularity", () => {
+  it("keeps every weight positive and never below the floor share of its popularity", async () => {
     const ids = ["bench-press", "db-fly", "kb-windmill", "back-squat"];
     const id = fc.constantFrom(...ids);
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.array(fc.record({ from: id, to: id, age: fc.integer({ min: -DAY, max: 2 * SWAP_FORGET }) }), { maxLength: 40 }),
         fc.subarray(ids),
@@ -477,7 +477,8 @@ describe("draw", () => {
 describe("the adaptive plan", () => {
   const days = 40;
   // A lifter who has logged for a few months (an old set), unless `fresh`.
-  const old = makeSet({ at: NOW - 120 * DAY });
+  // A squat: each day is planned on its own, and a stale bench would make every chest day take the incline.
+  const old = makeSet({ at: NOW - 120 * DAY, exerciseId: "back-squat" });
   const plans = (
     gymPreset: Parameters<typeof makeTestGym>[0],
     training?: TrainingPrefs,
@@ -513,8 +514,11 @@ describe("the adaptive plan", () => {
 
   it("picks classic barbell compounds more often than peer machine and dumbbell staples", () => {
     const ps = plans("commercial");
-    expect(daysWith(ps, "bench-press")).toBeGreaterThan(days / 5);
-    expect(daysWith(ps, "bench-press")).toBeGreaterThanOrEqual(daysWith(ps, "machine-chest-press"));
+    const chestClassic = ps.filter((p) =>
+      p.items.some((i) => i.exerciseId === "bench-press" || i.exerciseId === "incline-bench-press"),
+    ).length;
+    expect(chestClassic).toBeGreaterThan(days / 5);
+    expect(chestClassic).toBeGreaterThanOrEqual(daysWith(ps, "machine-chest-press"));
     expect(daysWith(ps, "back-squat")).toBeGreaterThanOrEqual(daysWith(ps, "leg-press"));
     expect(daysWith(ps, "overhead-press")).toBeGreaterThanOrEqual(daysWith(ps, "db-shoulder-press"));
   });

@@ -130,6 +130,22 @@ for (const { name } of pick()) {
       check(gap.start >= 0, `${name}: the tab bar covers Start workout by ${-gap.start}px`, fail);
     }
     await bar.evaluate((el) => el.remove());
+    // A three-digit weight fits between a stepper's buttons ("142.5 kg" used to be cut to "14…" on phones).
+    await page.goto(`${server.url}/app/#/tools/strength`);
+    await page.locator("[data-step-value]").first().waitFor();
+    await noSideScroll("strength score");
+    const cut = await page.evaluate(
+      () =>
+        [...document.querySelectorAll("[data-step-value]")].filter((el) => {
+          const number = el.firstChild;
+          const was = number.nodeValue;
+          number.nodeValue = "142.5";
+          const over = el.scrollWidth > el.clientWidth;
+          number.nodeValue = was;
+          return over;
+        }).length,
+    );
+    check(cut === 0, `${name}: ${cut} weights on Strength score are cut off`, fail);
     // The retired /me/ dashboard sends old links into the app; its Log a workout tab is a screen there now.
     await page.goto(`${server.url}/me/#/log`);
     await page.getByRole("heading", { name: "Log a past workout" }).waitFor();

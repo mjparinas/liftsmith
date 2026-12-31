@@ -5,6 +5,7 @@
 // each page says something of its own (not the same page with the keyword swapped).
 import { LANDINGS_APPS } from "./landings/apps";
 import { LANDINGS_FEATURES } from "./landings/features";
+import { LANDINGS_WATCHES } from "./landings/watches";
 
 export type ScreenId = "today" | "workout" | "rest" | "recovery" | "progress" | "done";
 
@@ -32,8 +33,10 @@ export interface Landing {
   faq: [string, string][];
   /** Further reading: other pages on the site. */
   links: { href: string; label: string }[];
+  /** Built and reachable, but kept out of search, the sitemap and site listings until the product ships. */
+  noindex?: boolean;
 }
 
-export const LANDINGS: Landing[] = [...LANDINGS_APPS, ...LANDINGS_FEATURES];
+export const LANDINGS: Landing[] = [...LANDINGS_APPS, ...LANDINGS_FEATURES, ...LANDINGS_WATCHES];
 export const landingPath = (l: Pick<Landing, "group" | "slug">) => `/${l.group}/${l.slug}/`;
 export const LANDING_BY_PATH = new Map(LANDINGS.map((l) => [landingPath(l), l]));

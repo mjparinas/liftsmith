@@ -528,6 +528,8 @@ export interface TrainingPrefs {
   coolDown?: boolean;
   /** Liked exercises: the adaptive planner picks them much more often (pickWeights.ts). */
   favourites?: string[];
+  /** Excluded exercises: never picked by the adaptive planner or suggested as swaps (training.ts). */
+  excluded?: string[];
   /** When the lifter reset an exercise's pick weight (ms), by exercise id: swaps before then no longer count (pickWeights.ts). */
   pickResets?: Record<string, number>;
   /** Muscles that get more weekly sets and go first in the plan. */
@@ -700,7 +702,7 @@ export interface DelightPrefs {
   icon?: string;
   /** Themes the lifter has already been told about, for the "new theme" moment. */
   seenThemes?: string[];
-  /** Lifter skin picked in Settings › Look and feel (skins.ts). Missing: Hybrid flesh ("hybrid"). */
+  /** Lifter skin picked in Settings › Look and feel (skins.ts). Missing: the wireframe, Classic cyan ("holo"). */
   skin?: string;
   /** Lifter skins the lifter has already been told about, for the "new lifter skin" moment. */
   seenSkins?: string[];
@@ -888,6 +890,8 @@ export interface SwapEvent extends EventBase {
   to: string;
   /** Not available here: the generator avoids it at this gym for two weeks. */
   avoid: boolean;
+  /** Active gym when swapped on Today before a workout session starts. */
+  gymId?: string;
 }
 
 /** The first day of a period, logged by the lifter (cycle-aware readiness). */

@@ -13,6 +13,7 @@ import { BRAND } from "./brand";
 import { EXERCISE_BY_ID, EXERCISES } from "./exercises";
 import { OFFICIAL_BY_ID } from "./officialPlans";
 import { equipmentLabel, equipmentSlug, equipmentWithPages, exercisesFor, exercisesWith, MUSCLE_NAME, muscleSlug, TOOL_PAGES } from "./seo";
+import { addedOg } from "./seoAdditions";
 import { isSiteLang } from "./siteLang";
 import { THIRTY_BY_SLUG, THIRTY_CHALLENGES } from "./thirtyDay";
 import { MUSCLES } from "./types";
@@ -46,6 +47,8 @@ export const PROGRAM_FIGURE: Partial<Record<string, string>> = {
 };
 
 export function ogFile(path: string): string {
+  const added = addedOg(path);
+  if (added) return added;
   const all = path.split("/").filter(Boolean);
   // A page in another language shares its English page's card (/es/exercises/<id>/ → the exercise's card).
   const seg = all.length > 1 && isSiteLang(all[0]!) ? all.slice(1) : all;
@@ -149,7 +152,7 @@ export function ogCards(): OgCard[] {
       file: `tools/${t.path.split("/")[2]}.jpg`,
       kicker: "Free tool",
       title: t.name,
-      exercise: t.path.includes("plate") ? "bench-press" : DEFAULT_FIGURE,
+      exercise: TOOL_FIGURE[t.path] ?? (t.path.includes("plate") ? "bench-press" : DEFAULT_FIGURE),
     });
   // 30-day challenges: the name is the page's address in words ("30-day push-up challenge").
   for (const c of THIRTY_CHALLENGES)
@@ -171,6 +174,16 @@ export function ogCards(): OgCard[] {
     });
   return cards;
 }
+
+/** The figure on a tool's card, where another exercise fits better than the squat. */
+const TOOL_FIGURE: Record<string, string> = {
+  "/tools/lifting-goal-calculator/": "bench-press",
+  "/tools/weight-converter/": "db-bench-press",
+  "/tools/protein-calculator/": "goblet-squat",
+  "/tools/30-second-chair-stand-test/": "box-squat",
+  "/tools/one-leg-balance-test/": "single-leg-rdl",
+  "/tools/dead-hang-test/": "dead-hang",
+};
 
 /** The figure on a landing page's card, where another lift fits better than the squat. */
 const LANDING_FIGURE: Record<string, string> = {

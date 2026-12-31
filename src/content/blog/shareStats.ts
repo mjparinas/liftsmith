@@ -45,6 +45,7 @@ export const BLOG_SHARE_STATS: Article[] = [
       {
         p: "In the Android and iPhone apps the card goes to your phone's own share sheet, so you can post it, message it or save it to your photos. In the web app it opens your browser's share menu where there is one, and downloads the picture where there isn't. Heart rate, body weight and places never appear on any card.",
       },
+      { p: "To keep a paper record of your records, print the free [personal best tracker](/printables/personal-best-tracker/)." },
     ],
   },
 ];

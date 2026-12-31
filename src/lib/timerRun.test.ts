@@ -140,6 +140,13 @@ describe("Start timer from a watch", () => {
     // Only the first replayed tap is absorbed; a later one logs.
     expect(absorbLogTap(start + s(LEAD_SEC + 10))).toBe(false);
   });
+
+  it("changes timerOffer key when swapping to another timed exercise at the same index", () => {
+    const o1 = offer();
+    useApp.getState().swap("side-plank", false);
+    const o2 = offer();
+    expect(o2.key).not.toBe(o1.key);
+  });
 });
 
 describe("timed holds on a phone-free watch workout", () => {
@@ -192,5 +199,23 @@ describe("timed holds on a phone-free watch workout", () => {
       T0 + s(3600 * 4),
     )!;
     expect(bad.sets[0]!.repsR).toBeUndefined();
+  });
+
+  it("never carries c: 1 onto timed holds, and watchEvents records restSec on normal rests", () => {
+    plankFirst();
+    const st = useApp.getState();
+    const c = buildCarry({ plan: st.preview, profile: st.profile, gym: st.gyms[0]!, readiness: st.readiness, now: T0 })!;
+    expect(c.carry.st.filter((x) => x.m).every((x) => x.c === undefined)).toBe(true);
+    // Two plank sets separated by a 90 s rest: set 2 starts at T0 + 120 s (30 s work + 90 s rest) and ends at T0 + 150 s.
+    const sets = [
+      [0, T0 + 30_000, -1, c.carry.st[0]!.r, T0],
+      [1, T0 + 150_000, -1, c.carry.st[1]!.r, T0 + 120_000],
+    ];
+    const r = parseWatchResult({ id: "w12345abf", c: c.carry.id, start: T0, end: T0 + 160_000, sets, rates: [], hr: [] }, T0 + s(3600))!;
+    const evs = watchEvents(c.record, r)!;
+    const logged = evs.filter((e) => e.type === "set");
+    expect(logged).toHaveLength(2);
+    expect(logged[1]!.type === "set" && logged[1]!.restSec).toBe(90);
+    expect(logged[1]!.type === "set" && logged[1]!.durationSec).toBe(30);
   });
 });

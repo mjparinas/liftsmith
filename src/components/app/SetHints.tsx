@@ -14,7 +14,7 @@ import { Icon } from "./icons";
  * especially for dumbbell exercises that it's the weight per arm"), and the reps per side (below).
  */
 export function SetHints({ ex, className = "" }: { ex: Pick<Exercise, "id" | "cardio" | "load" | "pattern">; className?: string }) {
-  const pair = !ex.cardio && ex.load === "dumbbell" && implementsFor(ex) === 2;
+  const pair = !ex.cardio && (ex.load === "dumbbell" || ex.load === "kettlebell") && implementsFor(ex) === 2;
   const side = !ex.cardio && perSide(ex.id);
   if (!pair && !side) return null;
   return (

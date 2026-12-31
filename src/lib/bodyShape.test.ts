@@ -49,7 +49,10 @@ describe("body shape", () => {
     const b = shapeBody("male", { heightCm: 176, weightKg: 100, bodyFat: 30 });
     expect(b.shW).toBeGreaterThan(base.shW);
     expect(b.torsoFront.map((r) => r[0])).toEqual(base.torsoFront.map((r) => r[0]));
-    expect(b.side.thigh.length).toBe(base.side.thigh.length);
+    expect([b.thigh, b.shin, b.upper, b.fore, b.torso]).toEqual([base.thigh, base.shin, base.upper, base.fore, base.torso]);
+    expect(b.girth!.thigh).toBeGreaterThan(1);
+    expect(b.girth!.trunk.map((r) => r[1]!).every((x) => x > 1)).toBe(true);
+    expect(b.girth!.def).toBeLessThan(1);
     expect(b.torsoFront[2]![1]!).toBeGreaterThan(base.torsoFront[2]![1]!);
   });
 

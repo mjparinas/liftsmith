@@ -84,7 +84,15 @@ await still(
 stills.push([`${TMP}/00.png`, CARD_S]);
 for (const [i, [img, k, t, l, pos]] of SCENES.entries()) {
   const out = `${TMP}/${String(i + 1).padStart(2, "0")}.png`;
-  await still(scene(url(`${RAW}/${img}.png`), k, t, l, pos), out);
+  // The plan scene shows the planned exercises, as the first phone screenshot does.
+  const source = img === "today" && fs.existsSync(`${RAW}/plan-part.png`) ? "plan-part" : img;
+  let html = scene(url(`${RAW}/${source}.png`), k, t, l, pos);
+  if (source === "plan-part")
+    html = html.replace(
+      "</style>",
+      ".win { background:#080b10; padding:28px 16px 0; } .win img { height:auto; object-fit:contain; }</style>",
+    );
+  await still(html, out);
   stills.push([out, SCENE_S]);
 }
 await still(card(icon, `Lift with a plan.`, "Get Liftsmith on Google Play"), `${TMP}/99.png`);

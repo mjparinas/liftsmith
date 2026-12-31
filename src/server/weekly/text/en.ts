@@ -125,6 +125,7 @@ export const emails: Record<string, Words> = {
       "Weights and reps come from your last workouts, rounded to what you can load.",
       "Exercise variety (Settings › Training) sets how often exercises change.",
       "Free lifters get one adaptive workout a week beside their program; Pro plans every day.",
+      "Chest days take turns between flat bench and incline when your gym has both, and incline counts as chest work so shoulder work comes from a shoulder lift.",
     ],
     dyk: "Muscle priorities (Workout preferences) give a muscle more weekly sets until you turn it off.",
   },
@@ -147,6 +148,7 @@ export const emails: Record<string, Words> = {
       "Turn off the automatic rest timer if you'd rather start it yourself.",
       "Ghost mode lets you race your last session of each exercise, with its weights, reps and rests on the rest timer.",
       "A gentle buzz 10 seconds before rest ends, on the phone and the watch, has its own switch.",
+      "During rest there is no Log set. Skip rest when you're ready, then log the next set.",
     ],
     dyk: "One-handed controls move the weight and rep buttons beside Log set, under your left or right thumb.",
   },
@@ -1455,5 +1457,16 @@ export const emails: Record<string, Words> = {
       "We never ask for a good rating or reward a review.",
     ],
     dyk: "Apple and Google decide whether the in-app prompt appears; Rate Liftsmith always opens the listing.",
+  },
+  "today-swap-exclude": {
+    title: "Swap or exclude an exercise before you start",
+    intro: "You don't have to start the workout to check or change an exercise on Today's plan.",
+    points: [
+      "Tap any planned exercise on Today to open its 3D how-to, form cues, notes and settings before you tap Start.",
+      "Swap it on the spot for today, and the plan keeps your choice even if you move the workout length slider.",
+      "Switch on Don't suggest this exercise again to keep it out of future adaptive plans and swap lists.",
+      "Push days now step your lead lift up a rep or load notch, and brand-new variations estimate their starting weight from related lifts you have already logged.",
+    ],
+    dyk: "Settings › Workout › Plan details › Excluded exercises lets you bring an excluded exercise back any time.",
   },
 };

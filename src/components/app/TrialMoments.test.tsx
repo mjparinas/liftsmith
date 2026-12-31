@@ -2,7 +2,7 @@
 // What Pro did in the trial, shown where it counts (docs/decisions/money.md "The first two weeks"): a coach's
 // note at the halfway point, in the last two days and after it lapsed, the paywall's recap, and a line at the
 // end of each adaptive workout. Every one is recorded for the admin Funnel tab.
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { OUTBOX_KEY, setAnalytics } from "@/lib/analytics";
@@ -13,7 +13,7 @@ import type { AppEvent } from "@/lib/types";
 import { makeWorkout } from "@/test/factories";
 
 import { CoachNotes } from "./Insights";
-import { TrialDone, TrialRecap } from "./TrialMoments";
+import { FreeAdaptiveDone, TrialDone, TrialRecap } from "./TrialMoments";
 
 const DAY = 86_400_000;
 
@@ -102,6 +102,57 @@ describe("the trial's Pro moments", () => {
     expect(screen.getByRole("region", { name: "Pro this workout" })).toHaveTextContent(
       "Pro raised back squat today. 6 days left in your trial.",
     );
+  });
+
+  it("explains the first adaptive workout in a trial when no weight has changed yet", () => {
+    const now = Date.now();
+    const start = now - DAY;
+    const events: AppEvent[] = makeWorkout("first", now - 3600_000, [{ exerciseId: "back-squat", weight: 60, targetWeight: 60 }]);
+    useApp.getState().setProfile({ onboarded: true, pro: { offeredAt: start, plan: "annual", trialStartedAt: start, trialDays: 14 } });
+    useApp.setState({ events, stats: derive(events, now) });
+    setBillingLive(true, trialEnt(start + 14 * DAY));
+    render(
+      <>
+        <TrialDone sessionId="first" />
+        <FreeAdaptiveDone sessionId="first" />
+      </>,
+    );
+    expect(screen.getByRole("region", { name: "Pro this workout" })).toHaveTextContent(
+      "Pro planned this workout from your gym and your recovery.",
+    );
+    expect(screen.queryByTestId("free-adaptive-done")).toBeNull();
+  });
+
+  it("shows a free lifter what their adaptive workout did and opens Pro", () => {
+    const now = Date.now();
+    const adaptive: AppEvent[] = makeWorkout("free", now - 7200_000, [{ exerciseId: "back-squat", weight: 60, targetWeight: 60 }]);
+    const fixed: AppEvent[] = makeWorkout("fixed", now - 3600_000, [{ exerciseId: "back-squat", weight: 60, targetWeight: 60 }]).map((e) =>
+      e.type === "sessionStart" ? { ...e, source: "manual" as const } : e,
+    );
+    const events = [...adaptive, ...fixed];
+    useApp.getState().setProfile({ onboarded: true });
+    useApp.setState({ events, stats: derive(events, now) });
+
+    const off = render(<FreeAdaptiveDone sessionId="free" />);
+    expect(screen.queryByTestId("free-adaptive-done")).toBeNull();
+    off.unmount();
+
+    setBillingLive(true, null);
+    const other = render(<FreeAdaptiveDone sessionId="fixed" />);
+    expect(screen.queryByTestId("free-adaptive-done")).toBeNull();
+    other.unmount();
+
+    const free = render(<FreeAdaptiveDone sessionId="free" />);
+    expect(screen.getByTestId("free-adaptive-done")).toHaveTextContent(
+      "This workout was planned from your gym, your recovery and your training history.",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "See Pro for every workout" }));
+    expect(location.hash).toBe("#/pro/done");
+    free.unmount();
+
+    setBillingLive(true, { ...trialEnt(now + 30 * DAY), trial: false });
+    render(<FreeAdaptiveDone sessionId="free" />);
+    expect(screen.queryByTestId("free-adaptive-done")).toBeNull();
   });
 
   it("shows nothing when billing isn't live", () => {

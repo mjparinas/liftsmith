@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 
 import { BRAND } from "@/lib/brand";
 import { embedFor } from "@/lib/embeds";
+import { hasArticleTranslation } from "@/lib/seoAdditions/translations";
 import { SITE_URL } from "@/lib/site";
 import { localPath, type SiteLang } from "@/lib/siteLang";
 import { toolGuide, type ToolGuide } from "@/locales/site/tools/guides";
@@ -120,7 +121,10 @@ export function ToolPage(p: ToolPageProps) {
           {p.reading.map((r, i) => (
             <span key={r.href}>
               {i > 0 ? (i === p.reading.length - 1 ? f.and : lang === "ja" ? "、" : ", ") : null}
-              <Link href={r.href} className="text-accent underline underline-offset-2">
+              <Link
+                href={lang !== "en" && hasArticleTranslation(r.href) ? localPath(lang, r.href) : r.href}
+                className="text-accent underline underline-offset-2"
+              >
                 {r.label}
               </Link>
             </span>

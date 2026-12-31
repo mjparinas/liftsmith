@@ -494,7 +494,7 @@ export const BLOG_FEATURE_GUIDES: Article[] = [
       },
       { h2: "Log a workout from the keyboard" },
       {
-        p: "If you train with a laptop nearby, the live workout stays a focused, phone-width panel in the middle of the screen, and the keyboard works: **L** logs the set (ending rest first), **↑** and **↓** change the reps, and **Shift** with the arrows changes the weight. It's also the quickest way to add a workout you did without the app, with **Log a past workout**.",
+        p: "If you train with a laptop nearby, the live workout stays a focused, phone-width panel in the middle of the screen, and the keyboard works: **L** logs the set (during rest it skips rest), **↑** and **↓** change the reps, and **Shift** with the arrows changes the weight. It's also the quickest way to add a workout you did without the app, with **Log a past workout**.",
       },
       { h2: "For coaches" },
       {

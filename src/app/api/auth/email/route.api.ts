@@ -1,6 +1,7 @@
 // POST /api/auth/email/ {email}: emails a six-digit sign-in code (Resend). Server build only.
 import { hasDb, preflight, readJson, reply } from "@/server/accountHttp";
 import { cleanEmail, limited, resendMail, startEmail } from "@/server/accounts";
+import { clientIp } from "@/server/http";
 
 export const OPTIONS = preflight;
 
@@ -10,6 +11,6 @@ export async function POST(req: Request) {
   const raw = (await readJson(req)) as { email?: unknown } | undefined;
   const email = cleanEmail(raw?.email);
   if (!email) return reply(req, 400, { error: "Enter an email address." });
-  const r = await startEmail(email, resendMail());
+  const r = await startEmail(email, resendMail(), Date.now(), clientIp(req));
   return reply(req, r.code, r.body);
 }

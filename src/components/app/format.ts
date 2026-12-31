@@ -10,8 +10,8 @@ import { fmtNum, fromKg } from "@/lib/units";
 export function loadText(ex: Exercise, kg: number, unit: Unit): string {
   if (ex.load === "bodyweight") return kg > 0 ? `+${fmtNum(fromKg(kg, unit))} ${unit}` : t("fmt.bodyweight");
   const w = `${fmtNum(fromKg(kg, unit))} ${unit}`;
-  // "each" only for a pair: a one-dumbbell move's weight is just the dumbbell.
-  return ex.load === "dumbbell" && implementsFor(ex) === 2 ? t("fmt.each", { weight: w }) : w;
+  // "each" only for a pair (two dumbbells or two kettlebells): a single implement's weight is just the implement.
+  return (ex.load === "dumbbell" || ex.load === "kettlebell") && implementsFor(ex) === 2 ? t("fmt.each", { weight: w }) : w;
 }
 
 /**

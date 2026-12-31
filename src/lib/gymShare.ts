@@ -67,7 +67,13 @@ export function encodeGym(g: GymKit): string {
     n: cleanName(g.name),
     u: g.unit,
     e: g.equipment.filter((e) => (EQUIPMENT as readonly string[]).includes(e)),
-    b: g.bars.slice(0, MAX_BARS).map((b) => [b.name.slice(0, GYM_NAME_MAX), b.weight]),
+    b: g.bars
+      .slice(0, MAX_BARS)
+      .map((b) =>
+        b.id === "olympic" || b.id === "ez" || b.id === "trap"
+          ? [b.name.slice(0, GYM_NAME_MAX), b.weight, b.id]
+          : [b.name.slice(0, GYM_NAME_MAX), b.weight],
+      ),
     p: g.plates.slice(0, MAX_PLATES).map((p) => [p.weight, p.count]),
     d: g.dumbbells.slice(0, MAX_WEIGHTS),
     k: g.kettlebells.slice(0, MAX_WEIGHTS),
@@ -113,7 +119,20 @@ export function decodeGym(code: string): GymKit | null {
       if (!Array.isArray(b)) return;
       const name = cleanName(b[0]);
       const weight = num(b[1], 0, 100);
-      if (name && weight !== null) bars.push({ id: `bar-${i + 1}`, name, weight });
+      if (name && weight !== null) {
+        const rawId = b[2];
+        const id =
+          rawId === "olympic" || rawId === "ez" || rawId === "trap"
+            ? rawId
+            : /\b(trap|hex)\b/i.test(name)
+              ? "trap"
+              : /\b(ez|curl)\b/i.test(name)
+                ? "ez"
+                : /\b(olympic|barbell)\b/i.test(name)
+                  ? "olympic"
+                  : `bar-${i + 1}`;
+        bars.push({ id, name, weight });
+      }
     });
   const plates: PlateStock[] = [];
   if (Array.isArray(r.p))

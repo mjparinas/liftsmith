@@ -104,6 +104,7 @@ export const emails: Record<string, Words> = {
       "Ağırlıklar ve tekrarlar son antrenmanlarından gelir, takabileceğin ağırlığa yuvarlanır.",
       "Egzersiz çeşitliliği (Ayarlar › Program), egzersizlerin ne sıklıkla değişeceğini belirler.",
       "Ücretsiz kullananlar programlarının yanında haftada bir uyarlanabilir antrenman alır; Pro her günü planlar.",
+      "Salonunda ikisi de varsa göğüs günleri düz bench ile incline arasında sırayla gelir; incline göğüs işi sayılır, böylece omuz işi bir omuz press'inden gelir.",
     ],
     dyk: "Kas öncelikleri (Antrenman tercihleri), sen kapatana kadar bir kasa haftada daha fazla set verir.",
   },
@@ -126,6 +127,7 @@ export const emails: Record<string, Words> = {
       "Dinlenme sayacını kendin başlatmak istersen otomatik başlamasını kapat.",
       "Hayalet modu, her egzersizde son seansınla yarışmanı sağlar; ağırlıkları, tekrarları ve dinlenmeleri dinlenme sayacında görünür.",
       "Dinlenme bitmeden 10 saniye önce telefonda ve saatte gelen hafif titreşimin kendi anahtarı var.",
+      "Dinlenirken Seti kaydet yok. Hazır olunca dinlenmeyi atla, sonra sonraki seti kaydet.",
     ],
     dyk: "Tek elle kullanım, ağırlık ve tekrar düğmelerini Seti kaydet'in yanına, sol ya da sağ başparmağının altına taşır.",
   },
@@ -1436,5 +1438,16 @@ export const emails: Record<string, Words> = {
       "İyi bir puan istemeyiz ve incelemeyi ödüllendirmeyiz.",
     ],
     dyk: "Pencerenin çıkıp çıkmayacağına Apple ve Google karar verir; Liftsmith’i değerlendir her zaman sayfayı açar.",
+  },
+  "today-swap-exclude": {
+    title: "Başlamadan önce egzersiz değiştir veya hariç tut",
+    intro: "Bugün planındaki bir egzersizi incelemek ya da değiştirmek için antrenmanı başlatmana gerek yok.",
+    points: [
+      "Başla’ya dokunmadan önce 3B anlatımını, form ipuçlarını, notlarını ve ayarlarını açmak için Bugün ekranındaki planlı bir egzersize dokun.",
+      "Bugün için anında değiştir; antrenman süresi kaydırıcısını oynatsan bile seçimin korunur.",
+      "Gelecekteki uyarlanabilir planlardan ve değişiklik önerilerinden çıkarmak için Bu egzersizi bir daha önerme seçeneğini aç.",
+      "Yüklenme günleri artık ilk büyük harekette bir tekrar veya ağırlık adımı ekler; yeni varyasyonlar da başlangıç ağırlığını kayıtlı benzer hareketlerden tahmin eder.",
+    ],
+    dyk: "Ayarlar › Antrenman › Plan ayrıntıları › Hariç tutulan egzersizler bölümünden istediğin zaman bir egzersizi geri alabilirsin.",
   },
 };

@@ -364,6 +364,15 @@ describe("the Connect webhook", () => {
     expect(
       calls.some((c) => c.method === "POST" && c.url.includes("/subscriptions/sub_fee") && c.body.includes("application_fee_percent=2")),
     ).toBe(true);
+    // Upgrading to Coach (0% fee) explicitly sends application_fee_percent= to clear the fee on Stripe.
+    await setFlag("coachPlans", false, 100, "test", NOW);
+    calls.length = 0;
+    expect(await refreshCoachFees("coach", CFG, fake, NOW)).toBe(1);
+    expect(
+      calls.some(
+        (c) => c.method === "POST" && c.url.includes("/subscriptions/sub_fee") && /(^|&)application_fee_percent=(&|$)/.test(c.body),
+      ),
+    ).toBe(true);
     await run("UPDATE coach_subs SET status = 'canceled' WHERE sub_id = ?", ["sub_fee"]);
     expect(await refreshCoachFees("coach", CFG, fake, NOW)).toBe(0);
   });

@@ -4,6 +4,82 @@ import type { Message } from "@/lib/i18n";
 // source, and the website's /whats-new/ page reads the English. `wn.c.<id>` is one change in a release.
 
 export const en = {
+  "wn.c.todaySwapExclude.title": "Swap or exclude exercises from Today",
+  "wn.c.todaySwapExclude.body":
+    "Tap any exercise on Today before starting to view its 3D how-to, swap it for today, or mark it never to be suggested again. Manage excluded exercises any time in Settings › Workout › Plan details.",
+  "wn.c.adaptiveTargets.title": "Smarter adaptive targets and Push days",
+  "wn.c.adaptiveTargets.body":
+    "Push days now step your lead lift up a rep or load notch, new training blocks ease in at 3 reps in reserve after a peak week, new variations estimate their starting weight from related lifts you have logged, and mid-workout nudges follow the muscles you just worked.",
+  "wn.c.deadBugReps.title": "Dead bugs count in reps",
+  "wn.c.deadBugReps.body":
+    "Dead bugs were planned and logged as a timed hold. They now use reps, like bird dogs. The dead-bug hold is still in seconds.",
+  "wn.c.plankUpDownReps.title": "Plank up-downs count in reps",
+  "wn.c.plankUpDownReps.body": "Plank up-downs were planned as a hold in seconds. Each press up and lower now counts as a rep.",
+  "wn.c.pulseReps.title": "Squat and lunge pulses count in reps",
+  "wn.c.pulseReps.body": "Squat pulses and lunge pulses were planned as a hold in seconds. Each small pulse now counts as a rep.",
+  "wn.c.kickReps.title": "Flutter and scissor kicks count in reps",
+  "wn.c.kickReps.body": "Flutter kicks and scissor kicks were planned as a hold in seconds. Each kick now counts as a rep.",
+  "wn.c.wristPlankSkip.title": "A sore wrist skips every plank and hand-supported move",
+  "wn.c.wristPlankSkip.body":
+    "Injury mode skipped the floor plank and side plank, but high planks, bird dogs, rollouts, L-sits, rows, pulldowns, hanging core, floor dips, ring leans, carries and other hand-supported work could still be offered. Those now sit out with the rest of the wrist work.",
+  "wn.c.swapHoldReps.title": "Injury swaps keep seconds and reps apart",
+  "wn.c.swapHoldReps.body":
+    "When a hold was swapped for a rep exercise, injury mode and a mid-workout Swap on a program could keep the hold's seconds as a rep count. The new exercise now uses its own target.",
+  "wn.c.setupFreePreview.title": "Setup previews the workout Today will show",
+  "wn.c.setupFreePreview.body":
+    "Without Pro, the last setup step could preview an adaptive workout, then Today switched to the free program. The preview now matches that first workout.",
+  "wn.c.kneeCurlSkip.title": "A sore knee skips every leg curl",
+  "wn.c.kneeCurlSkip.body":
+    "Injury mode skipped lying curls and Nordics, but seated, band, sliding and other curl variations could still be planned. Those now sit out with the rest of the knee work.",
+  "wn.c.weekPlanStart.title": "Plan my week stays after a week-start change",
+  "wn.c.weekPlanStart.body":
+    "Switching the week from Sunday to Monday, or the other way, could hide this week's planned days. Today and the reminders keep the plan.",
+  "wn.c.keepRunningWorkout.title": "A warm-up can't replace a workout in progress",
+  "wn.c.keepRunningWorkout.body":
+    "Opening a warm-up or cool-down while a workout was running, then tapping Start or Finish, could start a second session or end the first. The running workout stays.",
+  "wn.c.levelChipQuiet.title": "Today's level waits for Awards",
+  "wn.c.levelChipQuiet.body":
+    "The level chip showed before the first workout, and stayed on Today with Keep it simple. It now appears with Awards, and hides while Keep it simple is on.",
+  "wn.c.firstTodayQuiet.title": "The first Today is about the first workout",
+  "wn.c.firstTodayQuiet.body":
+    "A seasonal teaser could sit on Today before any workout. It now waits until the first workout is finished, like the challenge cards.",
+  "wn.c.nextSetAfterSkip.title": "Skip rest then Log set still logs the next set",
+  "wn.c.nextSetAfterSkip.body":
+    "A half-second guard meant to stop a double tap could ignore Log set right after Skip rest. The next set logs as soon as rest is skipped.",
+  "wn.c.rearDeltFlyBells.title": "Rear delt flys hold the dumbbells level",
+  "wn.c.rearDeltFlyBells.body":
+    "The how-to figure for bent-over, seated and incline reverse flys now holds the dumbbells with the handles running forward, palms in, instead of standing the weights on end.",
+  "wn.c.sonosPhoneVolume.title": "Sonos follows the volume on your phone",
+  "wn.c.sonosPhoneVolume.body":
+    "Change the volume with your phone’s buttons, Control Center or the Sonos app, and the workout card’s slider moves to match. Follow my workout keeps that level for the set or the rest, so the next switch doesn’t undo it.",
+  "wn.c.firstWorkoutMatch.title": "Your first workout matches setup",
+  "wn.c.firstWorkoutMatch.body":
+    "The workout previewed at the end of setup is the one waiting on Today, and Today shows fewer extra cards before your first workout.",
+  "wn.c.reorderBelow.title": "Reordering leaves exercise details readable",
+  "wn.c.reorderBelow.body":
+    "Holding a lift to reorder it on Today or in Coming up puts the move buttons below the row, so the name, sets and weights stay full width.",
+  "wn.c.strengthBoxes.title": "Strength score shows the whole weight",
+  "wn.c.strengthBoxes.body":
+    "Three-digit weights were cut off on phones in Tools › Strength score and the one-rep max calculator. Each lift now has room for its full number.",
+  "wn.c.athleteFigure.title": "A new 3D lifter",
+  "wn.c.athleteFigure.body":
+    "The 3D figure has a new body: an athletic man or woman, drawn as a wireframe. Fingers wrap around the bar, movements ease in and out, and the figure breathes gently between reps. You’ll see it in every demo, the recovery map and Shape the figure like me.",
+  "wn.c.tBarSolidPlates.title": "T-bar and landmine bars match other barbells",
+  "wn.c.tBarSolidPlates.body":
+    "T-bar rows and landmine exercises now show a solid silver bar anchored to the floor, with coloured plates stamped with their weight on one end.",
+  "wn.c.ezBarVisible.title": "EZ-bar lifts show the curly bar",
+  "wn.c.ezBarVisible.body":
+    "Skull crushers, EZ curls, preacher curls and the other EZ-bar lifts draw a deeper W-shaped bar in the demo, and the plate graphic on the set is curly too.",
+  "wn.c.wearRound.title": "Round Wear OS watches",
+  "wn.c.wearRound.body": "Text and buttons stay inside the curved edge. Scroll to read longer instructions or reach the last button.",
+  "wn.c.restNoLog.title": "Rest has no Log set",
+  "wn.c.restNoLog.body": "While you rest, Log set is gone so a stray tap can't log the next set. Skip rest when you're ready, then log.",
+  "wn.c.undoRestBack.title": "Undo puts the rest timer back",
+  "wn.c.undoRestBack.body":
+    "Logged a set during rest by mistake? Undo takes the set back and, if rest still had time left, brings that rest timer back with the seconds remaining.",
+  "wn.c.chestPressTurns.title": "Flat bench and incline take turns",
+  "wn.c.chestPressTurns.body":
+    "Adaptive chest days now share the slot between flat bench and incline when your gym has both. Incline counts as chest work, so shoulder work comes from a shoulder lift.",
   "wn.c.suitcaseBothSides.title": "Suitcase carries count both sides",
   "wn.c.suitcaseBothSides.body":
     "A dumbbell or kettlebell suitcase carry, the suitcase march, the one-sided dumbbell hold and the one-sided dumbbell carry now plan the seconds for each side. The timer counts one side, gives you a moment to switch hands, then counts the other.",
@@ -641,6 +717,87 @@ export const en = {
 type Key = keyof typeof en;
 
 export const es: Partial<Record<Key, Message>> = {
+  "wn.c.todaySwapExclude.title": "Cambia o excluye ejercicios desde Hoy",
+  "wn.c.todaySwapExclude.body":
+    "Toca cualquier ejercicio en Hoy antes de empezar para ver su guía 3D, cambiarlo para hoy o marcar que no se vuelva a sugerir. Gestiona los ejercicios excluidos en Ajustes › Entrenamiento › Detalles del plan.",
+  "wn.c.adaptiveTargets.title": "Objetivos adaptativos y días para apretar más inteligentes",
+  "wn.c.adaptiveTargets.body":
+    "Los días para apretar ahora suben una repetición o un escalón de peso en tu ejercicio principal, los nuevos bloques empiezan más suaves con 3 repeticiones en reserva, las nuevas variantes estiman el peso inicial desde ejercicios relacionados que ya registraste y los ajustes a mitad de sesión siguen los músculos que acabas de trabajar.",
+  "wn.c.deadBugReps.title": "Los dead bugs se cuentan en repeticiones",
+  "wn.c.deadBugReps.body":
+    "Los dead bugs se planificaban y registraban como una isometría. Ahora usan repeticiones, como los bird dogs. El hold de dead bug sigue en segundos.",
+  "wn.c.plankUpDownReps.title": "Los plank up-downs se cuentan en repeticiones",
+  "wn.c.plankUpDownReps.body":
+    "Los plank up-downs se planificaban como una isometría en segundos. Cada subida y bajada cuenta ahora como una repetición.",
+  "wn.c.pulseReps.title": "Los pulsos de sentadilla y zancada se cuentan en repeticiones",
+  "wn.c.pulseReps.body":
+    "Los pulsos de sentadilla y de zancada se planificaban como una isometría en segundos. Cada pulso pequeño cuenta ahora como una repetición.",
+  "wn.c.kickReps.title": "Los flutter kicks y las tijeras se cuentan en repeticiones",
+  "wn.c.kickReps.body":
+    "Los flutter kicks y las tijeras se planificaban como una isometría en segundos. Cada patada cuenta ahora como una repetición.",
+  "wn.c.wristPlankSkip.title": "Una muñeca dolorida salta las planchas y el trabajo apoyado en las manos",
+  "wn.c.wristPlankSkip.body":
+    "El modo lesión saltaba la plancha en el suelo y la plancha lateral, pero la plancha alta, los bird dogs, los rollouts, los L-sit, los remos, los jalones, el core colgado, los fondos en el suelo, los apoyos en anillas, los acarreos y otro trabajo apoyado en las manos podían seguir ofreciéndose. Ahora se apartan con el resto del trabajo de muñeca.",
+  "wn.c.swapHoldReps.title": "Los cambios por lesión no mezclan segundos y repeticiones",
+  "wn.c.swapHoldReps.body":
+    "Cuando se cambiaba una isometría por un ejercicio de repeticiones, el modo lesión y un Cambio a mitad de un programa podían dejar los segundos como número de repeticiones. El ejercicio nuevo usa ahora su propio objetivo.",
+  "wn.c.setupFreePreview.title": "La configuración muestra el entrenamiento que verá Hoy",
+  "wn.c.setupFreePreview.body":
+    "Sin Pro, el último paso de la configuración podía mostrar un entrenamiento adaptable y luego Hoy pasaba al programa gratuito. La vista previa coincide ahora con ese primer entrenamiento.",
+  "wn.c.kneeCurlSkip.title": "Una rodilla dolorida salta todos los curls de pierna",
+  "wn.c.kneeCurlSkip.body":
+    "El modo lesión saltaba el curl tumbado y el nórdico, pero el curl sentado, con banda, deslizante y otras variantes podían seguir en el plan. Ahora también se apartan con el resto del trabajo de rodilla.",
+  "wn.c.weekPlanStart.title": "Planificar la semana se mantiene al cambiar el inicio",
+  "wn.c.weekPlanStart.body":
+    "Pasar la semana de domingo a lunes, o al revés, podía ocultar los días planificados de esta semana. Hoy y los recordatorios conservan el plan.",
+  "wn.c.keepRunningWorkout.title": "Un calentamiento no sustituye un entrenamiento en curso",
+  "wn.c.keepRunningWorkout.body":
+    "Abrir un calentamiento o una vuelta a la calma con un entrenamiento en curso y pulsar Empezar o Terminar podía iniciar otra sesión o cerrar la primera. El entrenamiento en curso se queda.",
+  "wn.c.levelChipQuiet.title": "El nivel de Hoy espera a Logros",
+  "wn.c.levelChipQuiet.body":
+    "La ficha de nivel se veía antes del primer entrenamiento y seguía en Hoy con Mantenerlo simple. Ahora aparece con Logros y se oculta mientras Mantenerlo simple está activo.",
+  "wn.c.firstTodayQuiet.title": "El primer Hoy trata del primer entrenamiento",
+  "wn.c.firstTodayQuiet.body":
+    "Un aviso de temporada podía estar en Hoy antes de cualquier entrenamiento. Ahora espera a que termine el primero, como las tarjetas de retos.",
+  "wn.c.nextSetAfterSkip.title": "Saltar el descanso y Registrar serie sigue registrando la siguiente",
+  "wn.c.nextSetAfterSkip.body":
+    "Un filtro de medio segundo para evitar un doble toque podía ignorar Registrar serie justo después de Saltar el descanso. La siguiente serie se registra en cuanto se salta el descanso.",
+  "wn.c.rearDeltFlyBells.title": "Los pájaros sujetan las mancuernas en horizontal",
+  "wn.c.rearDeltFlyBells.body":
+    "La figura de los pájaros inclinados, sentados o en banco inclinado sujeta ahora las mancuernas con el mango hacia delante y las palmas hacia dentro, en vez de dejarlas de pie.",
+  "wn.c.sonosPhoneVolume.title": "Sonos sigue el volumen de tu teléfono",
+  "wn.c.sonosPhoneVolume.body":
+    "Cambia el volumen con los botones del teléfono, el Centro de control o la app Sonos, y el control de la tarjeta del entrenamiento se mueve igual. Seguir mi entrenamiento guarda ese nivel para la serie o el descanso, así el siguiente cambio no lo deshace.",
+  "wn.c.firstWorkoutMatch.title": "Tu primer entrenamiento coincide con la configuración",
+  "wn.c.firstWorkoutMatch.body":
+    "El entrenamiento que ves al final de la configuración es el que te espera en Hoy, y Hoy muestra menos tarjetas extra antes de tu primer entrenamiento.",
+  "wn.c.reorderBelow.title": "Reordenar deja legibles los detalles del ejercicio",
+  "wn.c.reorderBelow.body":
+    "Al mantener pulsado un ejercicio para cambiarlo de orden en Hoy o en Siguientes, los botones para moverlo pasan debajo de la fila, así que el nombre, las series y los pesos conservan todo su ancho.",
+  "wn.c.strengthBoxes.title": "La puntuación de fuerza muestra el peso completo",
+  "wn.c.strengthBoxes.body":
+    "En el teléfono, los pesos de tres cifras salían cortados en la puntuación de fuerza y en la calculadora de 1RM. Ahora cada levantamiento tiene sitio para su número completo.",
+  "wn.c.athleteFigure.title": "Un nuevo atleta en 3D",
+  "wn.c.athleteFigure.body":
+    "La figura 3D tiene un cuerpo nuevo: un hombre o una mujer de complexión atlética, dibujados en malla de líneas. Los dedos rodean la barra, los movimientos empiezan y terminan con suavidad y la figura respira ligeramente entre repeticiones. La verás en todas las demostraciones, en el mapa de recuperación y al darle tu forma.",
+  "wn.c.tBarSolidPlates.title": "Las barras en T y landmine coinciden con las demás barras",
+  "wn.c.tBarSolidPlates.body":
+    "El remo en T y los ejercicios landmine ahora muestran una barra plateada sólida apoyada en el suelo, con discos de colores que indican su peso en un extremo.",
+  "wn.c.ezBarVisible.title": "Los ejercicios con barra EZ muestran la barra curva",
+  "wn.c.ezBarVisible.body":
+    "Los skull crushers, curls con EZ, preacher curls y el resto de ejercicios con barra EZ dibujan una W más marcada en la demo, y el gráfico de discos de la serie también es curvo.",
+  "wn.c.wearRound.title": "Relojes redondos con Wear OS",
+  "wn.c.wearRound.body":
+    "El texto y los botones se ajustan al borde curvo de la pantalla. Desliza para leer instrucciones largas o llegar al último botón.",
+  "wn.c.restNoLog.title": "En el descanso no hay Registrar serie",
+  "wn.c.restNoLog.body":
+    "Mientras descansas, Registrar serie desaparece para que un toque suelto no registre la siguiente serie. Salta el descanso cuando estés listo y luego registra.",
+  "wn.c.undoRestBack.title": "Deshacer recupera el temporizador de descanso",
+  "wn.c.undoRestBack.body":
+    "¿Registraste una serie durante el descanso por error? Deshacer la quita y, si aún quedaba tiempo de descanso, vuelve a poner ese temporizador con los segundos que quedaban.",
+  "wn.c.chestPressTurns.title": "El press plano y el inclinado se turnan",
+  "wn.c.chestPressTurns.body":
+    "Los días de pecho adaptativos ahora se reparten el hueco entre el press plano y el inclinado cuando tu gimnasio tiene ambos. El inclinado cuenta como trabajo de pecho, así que el trabajo de hombros sale de un press de hombros.",
   "wn.c.suitcaseBothSides.title": "El paseo maleta cuenta ambos lados",
   "wn.c.suitcaseBothSides.body":
     "El paseo maleta con mancuerna o kettlebell, la marcha maleta, el sostén unilateral y el paseo con una mancuerna ahora marcan los segundos de cada lado. El temporizador cuenta un lado, te deja un momento para cambiar de mano y luego cuenta el otro.",
@@ -1299,6 +1456,87 @@ export const es: Partial<Record<Key, Message>> = {
 };
 
 export const fr: Partial<Record<Key, Message>> = {
+  "wn.c.todaySwapExclude.title": "Remplacez ou excluez des exercices depuis Aujourd’hui",
+  "wn.c.todaySwapExclude.body":
+    "Touchez n’importe quel exercice dans Aujourd’hui avant de commencer pour voir sa démo 3D, le remplacer pour la séance ou ne plus jamais le suggérer. Gérez les exercices exclus dans Réglages › Séance › Détails du plan.",
+  "wn.c.adaptiveTargets.title": "Objectifs adaptatifs et jours à fond plus intelligents",
+  "wn.c.adaptiveTargets.body":
+    "Les jours à fond ajoutent maintenant une répétition ou un palier de charge sur le premier gros mouvement, les nouveaux blocs repartent plus souplement à 3 répétitions en réserve, les nouvelles variantes estiment leur charge de départ d’après vos mouvements proches et les ajustements en séance suivent les muscles sollicités.",
+  "wn.c.deadBugReps.title": "Les dead bugs se comptent en répétitions",
+  "wn.c.deadBugReps.body":
+    "Les dead bugs étaient prévus et enregistrés comme un maintien chronométré. Ils utilisent maintenant des répétitions, comme les bird dogs. Le maintien dead bug reste en secondes.",
+  "wn.c.plankUpDownReps.title": "Les planches montée-descente se comptent en répétitions",
+  "wn.c.plankUpDownReps.body":
+    "Les planches montée-descente étaient prévues comme un maintien en secondes. Chaque montée et descente compte maintenant comme une répétition.",
+  "wn.c.pulseReps.title": "Les pulses de squat et de fente se comptent en répétitions",
+  "wn.c.pulseReps.body":
+    "Les pulses de squat et de fente étaient prévus comme un maintien en secondes. Chaque petit pulse compte maintenant comme une répétition.",
+  "wn.c.kickReps.title": "Les battements et les ciseaux se comptent en répétitions",
+  "wn.c.kickReps.body":
+    "Les battements de jambes et les ciseaux étaient prévus comme un maintien en secondes. Chaque battement compte maintenant comme une répétition.",
+  "wn.c.wristPlankSkip.title": "Un poignet douloureux saute les planches et le travail en appui sur les mains",
+  "wn.c.wristPlankSkip.body":
+    "Le mode blessure sautait la planche au sol et la planche latérale, mais la planche haute, les bird dogs, les rollouts, les L-sit, les rowings, les tirages, le gainage suspendu, les dips au sol, les appuis sur anneaux, les portés et d'autres appuis sur les mains pouvaient encore être proposés. Ils sont maintenant écartés avec le reste du travail de poignet.",
+  "wn.c.swapHoldReps.title": "Les échanges pour blessure séparent secondes et répétitions",
+  "wn.c.swapHoldReps.body":
+    "Quand un maintien était remplacé par un exercice en répétitions, le mode blessure et un échange en cours de programme pouvaient garder les secondes comme nombre de répétitions. Le nouvel exercice utilise maintenant son propre objectif.",
+  "wn.c.setupFreePreview.title": "La configuration montre la séance qu'Aujourd'hui affichera",
+  "wn.c.setupFreePreview.body":
+    "Sans Pro, la dernière étape de la configuration pouvait montrer une séance adaptive, puis Aujourd'hui passait au programme gratuit. L'aperçu correspond maintenant à cette première séance.",
+  "wn.c.kneeCurlSkip.title": "Un genou douloureux saute tous les curls de jambe",
+  "wn.c.kneeCurlSkip.body":
+    "Le mode blessure sautait le curl allongé et le nordique, mais le curl assis, à l'élastique, glissé et d'autres variantes pouvaient encore être prévus. Ils sont maintenant écartés avec le reste du travail de genou.",
+  "wn.c.weekPlanStart.title": "Le plan de la semaine reste après un changement de début",
+  "wn.c.weekPlanStart.body":
+    "Passer la semaine du dimanche au lundi, ou l'inverse, pouvait masquer les jours prévus de cette semaine. Aujourd'hui et les rappels gardent le plan.",
+  "wn.c.keepRunningWorkout.title": "Un échauffement ne remplace pas une séance en cours",
+  "wn.c.keepRunningWorkout.body":
+    "Ouvrir un échauffement ou un retour au calme pendant une séance, puis toucher Commencer ou Terminer, pouvait lancer une deuxième séance ou arrêter la première. La séance en cours reste.",
+  "wn.c.levelChipQuiet.title": "Le niveau d'Aujourd'hui attend les trophées",
+  "wn.c.levelChipQuiet.body":
+    "La pastille de niveau s'affichait avant la première séance, et restait sur Aujourd'hui avec Garder simple. Elle apparaît maintenant avec les trophées, et se cache tant que Garder simple est activé.",
+  "wn.c.firstTodayQuiet.title": "Le premier Aujourd'hui parle de la première séance",
+  "wn.c.firstTodayQuiet.body":
+    "Un aperçu de saison pouvait rester sur Aujourd'hui avant toute séance. Il attend maintenant la fin de la première, comme les cartes de défis.",
+  "wn.c.nextSetAfterSkip.title": "Passer le repos puis Valider la série enregistre bien la suivante",
+  "wn.c.nextSetAfterSkip.body":
+    "Un filtre d'une demi-seconde contre le double toucher pouvait ignorer Valider la série juste après Passer le repos. La série suivante s'enregistre dès que le repos est passé.",
+  "wn.c.rearDeltFlyBells.title": "Les oiseaux tiennent les haltères à plat",
+  "wn.c.rearDeltFlyBells.body":
+    "La figure des oiseaux penchés, assis ou sur banc incliné tient maintenant les haltères poignées vers l’avant, paumes face à face, au lieu de les dresser.",
+  "wn.c.sonosPhoneVolume.title": "Sonos suit le volume réglé sur le téléphone",
+  "wn.c.sonosPhoneVolume.body":
+    "Changez le volume avec les boutons du téléphone, le centre de contrôle ou l’app Sonos, et le curseur de la carte d’entraînement suit. Suivre ma séance garde ce niveau pour la série ou le repos, pour que le prochain changement ne l’annule pas.",
+  "wn.c.firstWorkoutMatch.title": "Votre première séance correspond à la configuration",
+  "wn.c.firstWorkoutMatch.body":
+    "La séance présentée à la fin de la configuration est celle qui vous attend dans Aujourd’hui, avec moins de cartes supplémentaires avant votre première séance.",
+  "wn.c.reorderBelow.title": "Réorganiser laisse les détails de l’exercice lisibles",
+  "wn.c.reorderBelow.body":
+    "Maintenir un mouvement appuyé pour changer son ordre dans Aujourd’hui ou À suivre place les boutons de déplacement sous la ligne, pour que le nom, les séries et les charges gardent toute leur largeur.",
+  "wn.c.strengthBoxes.title": "Le score de force affiche le poids en entier",
+  "wn.c.strengthBoxes.body":
+    "Sur téléphone, les poids à trois chiffres étaient coupés dans le score de force et le calculateur de 1RM. Chaque mouvement a maintenant la place d’afficher son nombre complet.",
+  "wn.c.athleteFigure.title": "Un nouvel athlète en 3D",
+  "wn.c.athleteFigure.body":
+    "La figure 3D a un nouveau corps : un homme ou une femme au physique athlétique, dessinés en fil de fer. Les doigts entourent la barre, les mouvements démarrent et s’arrêtent en douceur, et la figure respire légèrement entre les répétitions. Elle apparaît dans toutes les démos, sur la carte de récupération et quand vous lui donnez votre silhouette.",
+  "wn.c.tBarSolidPlates.title": "Les barres T et landmine ressemblent aux autres barres",
+  "wn.c.tBarSolidPlates.body":
+    "Le rowing T-bar et les exercices landmine affichent désormais une barre argentée pleine ancrée au sol, avec des disques de couleur indiquant leur poids à une extrémité.",
+  "wn.c.ezBarVisible.title": "Les mouvements à barre EZ montrent la barre coudée",
+  "wn.c.ezBarVisible.body":
+    "Skull crushers, curls EZ, preacher curls et les autres mouvements à barre EZ dessinent une barre en W plus marquée dans la démo, et le schéma des disques de la série est coudé aussi.",
+  "wn.c.wearRound.title": "Montres Wear OS rondes",
+  "wn.c.wearRound.body":
+    "Le texte et les boutons restent à l’intérieur du cadran rond. Fais défiler pour lire les consignes longues ou atteindre le dernier bouton.",
+  "wn.c.restNoLog.title": "Pas de Valider la série pendant le repos",
+  "wn.c.restNoLog.body":
+    "Pendant le repos, Valider la série disparaît pour qu’un toucher accidentel n’enregistre pas la série suivante. Passez le repos quand vous êtes prêt, puis validez.",
+  "wn.c.undoRestBack.title": "Annuler remet le minuteur de repos",
+  "wn.c.undoRestBack.body":
+    "Vous avez validé une série pendant le repos par erreur ? Annuler la retire et, s’il restait du temps de repos, remet ce minuteur avec les secondes restantes.",
+  "wn.c.chestPressTurns.title": "Le développé plat et l'incliné se relaient",
+  "wn.c.chestPressTurns.body":
+    "Les jours pecs adaptatifs partagent maintenant le créneau entre le développé plat et l'incliné quand votre salle a les deux. L'incliné compte comme du travail de pecs, donc le travail d'épaules vient d'un développé épaules.",
   "wn.c.suitcaseBothSides.title": "La marche valise compte les deux côtés",
   "wn.c.suitcaseBothSides.body":
     "La marche valise à l’haltère ou au kettlebell, la marche valise sur place, le maintien unilatéral et le porté à un haltère indiquent maintenant les secondes de chaque côté. Le minuteur compte un côté, laisse un instant pour changer de main, puis compte l’autre.",
@@ -1961,6 +2199,86 @@ export const fr: Partial<Record<Key, Message>> = {
 };
 
 export const de: Partial<Record<Key, Message>> = {
+  "wn.c.todaySwapExclude.title": "Übungen direkt auf Heute tauschen oder ausschließen",
+  "wn.c.todaySwapExclude.body":
+    "Tippe vor dem Start auf eine Übung unter Heute, um die 3D-Anleitung zu sehen, sie für heute zu tauschen oder dauerhaft auszuschließen. Ausgeschlossene Übungen verwaltest du unter Einstellungen › Workout › Plandetails.",
+  "wn.c.adaptiveTargets.title": "Klügere adaptive Ziele und Push-Tage",
+  "wn.c.adaptiveTargets.body":
+    "Push-Tage erhöhen die erste Hauptübung jetzt um eine Wiederholung oder Gewichtsstufe, neue Trainingsblöcke starten passend für 3 Wiederholungen in Reserve, neue Varianten schätzen ihr Startgewicht aus verwandten Übungen und Anpassungen im Training folgen den belasteten Muskeln.",
+  "wn.c.deadBugReps.title": "Dead Bugs zählen in Wiederholungen",
+  "wn.c.deadBugReps.body":
+    "Dead Bugs wurden als zeitgesteuertes Halten geplant und erfasst. Sie nutzen jetzt Wiederholungen, wie Bird Dogs. Der Dead-Bug-Hold bleibt in Sekunden.",
+  "wn.c.plankUpDownReps.title": "Plank-Up-Downs zählen in Wiederholungen",
+  "wn.c.plankUpDownReps.body":
+    "Plank-Up-Downs wurden als Halten in Sekunden geplant. Jedes Hochdrücken und Absenken zählt jetzt als Wiederholung.",
+  "wn.c.pulseReps.title": "Kniebeugen- und Ausfallschritt-Pulse zählen in Wiederholungen",
+  "wn.c.pulseReps.body":
+    "Kniebeugen-Pulse und Ausfallschritt-Pulse wurden als Halten in Sekunden geplant. Jeder kleine Puls zählt jetzt als Wiederholung.",
+  "wn.c.kickReps.title": "Flatterkicks und Scherenkicks zählen in Wiederholungen",
+  "wn.c.kickReps.body": "Flatterkicks und Scherenkicks wurden als Halten in Sekunden geplant. Jeder Kick zählt jetzt als Wiederholung.",
+  "wn.c.wristPlankSkip.title": "Ein schmerzendes Handgelenk lässt Planks und Übungen auf den Händen aus",
+  "wn.c.wristPlankSkip.body":
+    "Der Verletzungsmodus ließ das Boden-Plank und das Seitstütz aus, aber hohe Planks, Bird Dogs, Rollouts, L-Sits, Rudern, Latzüge, hängendes Core, Boden-Dips, Ringstütze, Carries und andere Übungen auf den Händen konnten noch angeboten werden. Die fallen jetzt mit der übrigen Handgelenksarbeit aus.",
+  "wn.c.swapHoldReps.title": "Verletzungs-Tausche halten Sekunden und Wiederholungen getrennt",
+  "wn.c.swapHoldReps.body":
+    "Wenn ein Halten gegen eine Wiederholungsübung getauscht wurde, konnten Verletzungsmodus und ein Tausch mitten in einem Programm die Sekunden als Wiederholungszahl behalten. Die neue Übung nutzt jetzt ihr eigenes Ziel.",
+  "wn.c.setupFreePreview.title": "Die Einrichtung zeigt das Training, das Heute anzeigt",
+  "wn.c.setupFreePreview.body":
+    "Ohne Pro konnte der letzte Einrichtungsschritt ein adaptives Training zeigen, und Heute wechselte dann zum kostenlosen Programm. Die Vorschau entspricht jetzt diesem ersten Training.",
+  "wn.c.kneeCurlSkip.title": "Ein schmerzendes Knie lässt jede Beinbeuge aus",
+  "wn.c.kneeCurlSkip.body":
+    "Der Verletzungsmodus ließ liegende Beinbeugen und Nordics aus, aber sitzende, Band-, Gleit- und andere Varianten konnten noch geplant werden. Die fallen jetzt mit der übrigen Kniearbeit aus.",
+  "wn.c.weekPlanStart.title": "Der Wochenplan bleibt nach einem Wechsel des Wochenstarts",
+  "wn.c.weekPlanStart.body":
+    "Die Woche von Sonntag auf Montag oder umgekehrt zu stellen, konnte die geplanten Tage dieser Woche verbergen. Heute und die Erinnerungen behalten den Plan.",
+  "wn.c.keepRunningWorkout.title": "Ein Aufwärmen ersetzt kein laufendes Training",
+  "wn.c.keepRunningWorkout.body":
+    "Ein Aufwärmen oder Cool-down während eines laufenden Trainings zu öffnen und dann Start oder Beenden zu tippen, konnte eine zweite Einheit starten oder die erste beenden. Das laufende Training bleibt.",
+  "wn.c.levelChipQuiet.title": "Das Level auf Heute wartet auf Erfolge",
+  "wn.c.levelChipQuiet.body":
+    "Der Level-Chip erschien vor dem ersten Training und blieb auf Heute bei Einfach halten. Er kommt jetzt mit den Erfolgen und verschwindet, solange Einfach halten an ist.",
+  "wn.c.firstTodayQuiet.title": "Das erste Heute gilt dem ersten Training",
+  "wn.c.firstTodayQuiet.body":
+    "Ein Saisonhinweis konnte auf Heute stehen, bevor ein Training stattfand. Er wartet jetzt, bis das erste Training fertig ist, wie die Challenge-Karten.",
+  "wn.c.nextSetAfterSkip.title": "Pause überspringen und Satz eintragen speichert den nächsten Satz",
+  "wn.c.nextSetAfterSkip.body":
+    "Ein Halbsekunden-Schutz gegen Doppeltippen konnte Satz eintragen direkt nach Pause überspringen ignorieren. Der nächste Satz wird gespeichert, sobald die Pause übersprungen ist.",
+  "wn.c.rearDeltFlyBells.title": "Reverse Flys halten die Kurzhanteln waagerecht",
+  "wn.c.rearDeltFlyBells.body":
+    "Die Figur für vorgebeugte, sitzende und schräge Reverse Flys hält die Kurzhanteln jetzt mit dem Griff nach vorn und den Handflächen nach innen, statt sie hochkant zu stellen.",
+  "wn.c.sonosPhoneVolume.title": "Sonos folgt der Lautstärke am Telefon",
+  "wn.c.sonosPhoneVolume.body":
+    "Stell die Lautstärke mit den Tasten am Telefon, im Kontrollzentrum oder in der Sonos-App ein, und der Regler auf der Trainingskarte zieht nach. Mein Training folgen behält diesen Pegel für den Satz oder die Pause, damit der nächste Wechsel ihn nicht rückgängig macht.",
+  "wn.c.firstWorkoutMatch.title": "Dein erstes Training entspricht der Einrichtung",
+  "wn.c.firstWorkoutMatch.body":
+    "Das Training aus der Vorschau am Ende der Einrichtung wartet unter Heute auf dich. Vor deinem ersten Training zeigt Heute außerdem weniger zusätzliche Karten.",
+  "wn.c.reorderBelow.title": "Beim Umsortieren bleiben Übungsdetails lesbar",
+  "wn.c.reorderBelow.body":
+    "Hältst du eine Übung in Heute oder Als Nächstes gedrückt, um die Reihenfolge zu ändern, stehen die Verschieben-Tasten unter der Zeile, damit Name, Sätze und Gewichte die volle Breite behalten.",
+  "wn.c.strengthBoxes.title": "Der Kraftwert zeigt das ganze Gewicht",
+  "wn.c.strengthBoxes.body":
+    "Auf dem Handy waren dreistellige Gewichte beim Kraftwert und im 1RM-Rechner abgeschnitten. Jetzt hat jede Übung Platz für die ganze Zahl.",
+  "wn.c.athleteFigure.title": "Eine neue 3D-Figur",
+  "wn.c.athleteFigure.body":
+    "Die 3D-Figur hat einen neuen Körper: ein athletischer Mann oder eine athletische Frau, als Drahtgitter gezeichnet. Die Finger umschließen die Stange, Bewegungen laufen weich an und aus, und die Figur atmet zwischen den Wiederholungen leicht. Du siehst sie in jeder Demo, auf der Erholungskarte und wenn du sie nach dir formst.",
+  "wn.c.tBarSolidPlates.title": "T-Bar und Landmine passen zu anderen Langhanteln",
+  "wn.c.tBarSolidPlates.body":
+    "T-Bar-Rudern und Landmine-Übungen zeigen jetzt eine massive silberne Stange, die am Boden verankert ist, mit farbigen, beschrifteten Gewichtsscheiben an einem Ende.",
+  "wn.c.ezBarVisible.title": "EZ-Bar-Übungen zeigen die gebogene Stange",
+  "wn.c.ezBarVisible.body":
+    "Skull Crusher, EZ-Curls, Preacher Curls und die anderen EZ-Bar-Übungen zeichnen eine tiefere W-förmige Stange in der Demo, und die Scheibengrafik am Satz ist ebenfalls gebogen.",
+  "wn.c.wearRound.title": "Runde Wear OS-Uhren",
+  "wn.c.wearRound.body":
+    "Texte und Tasten passen auf das runde Display. Scrolle, um längere Hinweise zu lesen oder die letzte Taste zu erreichen.",
+  "wn.c.restNoLog.title": "In der Pause kein Satz eintragen",
+  "wn.c.restNoLog.body":
+    "Während der Pause ist Satz eintragen weg, damit ein versehentlicher Tipp den nächsten Satz nicht einträgt. Überspring die Pause, wenn du bereit bist, und trag dann ein.",
+  "wn.c.undoRestBack.title": "Rückgängig holt den Pausentimer zurück",
+  "wn.c.undoRestBack.body":
+    "Satz in der Pause aus Versehen eingetragen? Rückgängig nimmt den Satz zurück und bringt den Pausentimer mit der restlichen Zeit zurück, falls noch Pause übrig war.",
+  "wn.c.chestPressTurns.title": "Flachbank und Schrägbank wechseln sich ab",
+  "wn.c.chestPressTurns.body":
+    "Adaptive Brusttage teilen den Platz jetzt zwischen Flachbank und Schrägbank, wenn dein Studio beides hat. Schrägbankdrücken zählt als Brustarbeit, damit die Schulterarbeit von einem Schulterdrücken kommt.",
   "wn.c.suitcaseBothSides.title": "Koffertragen zählt beide Seiten",
   "wn.c.suitcaseBothSides.body":
     "Koffertragen mit Kurzhantel oder Kettlebell, Koffer-Marschieren, einseitiges Halten und einseitiges Kurzhanteltragen planen die Sekunden jetzt pro Seite. Der Timer zählt eine Seite, gibt einen Moment zum Handwechsel und zählt dann die andere.",
@@ -2618,6 +2936,86 @@ export const de: Partial<Record<Key, Message>> = {
 };
 
 export const it: Partial<Record<Key, Message>> = {
+  "wn.c.todaySwapExclude.title": "Sostituisci o escludi esercizi da Oggi",
+  "wn.c.todaySwapExclude.body":
+    "Tocca qualsiasi esercizio in Oggi prima di iniziare per vedere la guida 3D, sostituirlo per oggi o non farlo più suggerire. Gestisci gli esercizi esclusi in Impostazioni › Allenamento › Dettagli del piano.",
+  "wn.c.adaptiveTargets.title": "Obiettivi adattivi e giorni da spingere più intelligenti",
+  "wn.c.adaptiveTargets.body":
+    "I giorni da spingere aggiungono ora una ripetizione o un passo di carico al primo grande esercizio, i nuovi blocchi partono più leggeri per 3 ripetizioni di riserva, le nuove varianti stimano il carico iniziale dagli esercizi simili registrati e gli adattamenti in seduta seguono i muscoli appena allenati.",
+  "wn.c.deadBugReps.title": "I dead bug si contano a ripetizioni",
+  "wn.c.deadBugReps.body":
+    "I dead bug erano pianificati e registrati come tenuta a tempo. Ora usano le ripetizioni, come i bird dog. La tenuta dead bug resta in secondi.",
+  "wn.c.plankUpDownReps.title": "I plank su e giù si contano a ripetizioni",
+  "wn.c.plankUpDownReps.body":
+    "I plank su e giù erano pianificati come tenuta in secondi. Ogni salita e discesa ora conta come una ripetizione.",
+  "wn.c.pulseReps.title": "I pulse di squat e affondo si contano a ripetizioni",
+  "wn.c.pulseReps.body":
+    "I pulse di squat e di affondo erano pianificati come tenuta in secondi. Ogni piccolo pulse ora conta come una ripetizione.",
+  "wn.c.kickReps.title": "I flutter kick e le forbici si contano a ripetizioni",
+  "wn.c.kickReps.body": "I flutter kick e le forbici erano pianificati come tenuta in secondi. Ogni calcio ora conta come una ripetizione.",
+  "wn.c.wristPlankSkip.title": "Un polso dolorante salta i plank e il lavoro in appoggio sulle mani",
+  "wn.c.wristPlankSkip.body":
+    "La modalità infortunio saltava il plank a terra e il plank laterale, ma il plank alto, i bird dog, i rollout, gli L-sit, le remate, le lat machine, il core appeso, i dip a terra, gli appoggi agli anelli, i carry e altro lavoro in appoggio sulle mani potevano ancora essere proposti. Ora restano fuori con il resto del lavoro per il polso.",
+  "wn.c.swapHoldReps.title": "I cambi per infortunio tengono distinti secondi e ripetizioni",
+  "wn.c.swapHoldReps.body":
+    "Quando una tenuta veniva sostituita con un esercizio a ripetizioni, la modalità infortunio e un cambio a metà di un programma potevano tenere i secondi come numero di ripetizioni. Il nuovo esercizio usa ora il proprio obiettivo.",
+  "wn.c.setupFreePreview.title": "La configurazione mostra l'allenamento che Oggi mostrerà",
+  "wn.c.setupFreePreview.body":
+    "Senza Pro, l'ultimo passo della configurazione poteva mostrare un allenamento adattivo, poi Oggi passava al programma gratuito. L'anteprima ora coincide con quel primo allenamento.",
+  "wn.c.kneeCurlSkip.title": "Un ginocchio dolorante salta ogni leg curl",
+  "wn.c.kneeCurlSkip.body":
+    "La modalità infortunio saltava il curl sdraiato e il nordic, ma curl seduto, con elastico, scorrevole e altre varianti potevano ancora entrare nel piano. Ora restano fuori con il resto del lavoro per il ginocchio.",
+  "wn.c.weekPlanStart.title": "Il piano della settimana resta dopo il cambio di inizio",
+  "wn.c.weekPlanStart.body":
+    "Passare la settimana da domenica a lunedì, o viceversa, poteva nascondere i giorni pianificati di questa settimana. Oggi e i promemoria tengono il piano.",
+  "wn.c.keepRunningWorkout.title": "Un riscaldamento non sostituisce un allenamento in corso",
+  "wn.c.keepRunningWorkout.body":
+    "Aprire un riscaldamento o un defaticamento con un allenamento in corso e toccare Inizia o Termina poteva avviare una seconda sessione o chiudere la prima. L'allenamento in corso resta.",
+  "wn.c.levelChipQuiet.title": "Il livello di Oggi aspetta i premi",
+  "wn.c.levelChipQuiet.body":
+    "Il chip del livello compariva prima del primo allenamento e restava su Oggi con Tienilo semplice. Ora arriva con i premi e si nasconde mentre Tienilo semplice è attivo.",
+  "wn.c.firstTodayQuiet.title": "Il primo Oggi riguarda il primo allenamento",
+  "wn.c.firstTodayQuiet.body":
+    "Un anticipo di stagione poteva stare su Oggi prima di qualsiasi allenamento. Ora aspetta che il primo sia finito, come le schede delle sfide.",
+  "wn.c.nextSetAfterSkip.title": "Salta il recupero e Registra serie registra ancora la successiva",
+  "wn.c.nextSetAfterSkip.body":
+    "Un filtro di mezzo secondo contro il doppio tocco poteva ignorare Registra serie subito dopo Salta il recupero. La serie successiva si registra appena salti il recupero.",
+  "wn.c.rearDeltFlyBells.title": "Le alzate inverse tengono i manubri in piano",
+  "wn.c.rearDeltFlyBells.body":
+    "La figura delle alzate inverse piegate, sedute o su panca inclinata tiene ora i manubri con l’impugnatura in avanti e i palmi verso l’interno, invece di metterli in piedi.",
+  "wn.c.sonosPhoneVolume.title": "Sonos segue il volume del telefono",
+  "wn.c.sonosPhoneVolume.body":
+    "Cambia il volume con i tasti del telefono, il Centro di Controllo o l’app Sonos, e il cursore sulla scheda dell’allenamento si allinea. Segui il mio allenamento tiene quel livello per la serie o il recupero, così il passaggio successivo non lo annulla.",
+  "wn.c.firstWorkoutMatch.title": "Il primo allenamento corrisponde alla configurazione",
+  "wn.c.firstWorkoutMatch.body":
+    "L’allenamento mostrato alla fine della configurazione è quello che trovi in Oggi, dove prima del primo allenamento compaiono meno schede aggiuntive.",
+  "wn.c.reorderBelow.title": "Riordinare lascia leggibili i dettagli dell’esercizio",
+  "wn.c.reorderBelow.body":
+    "Tenendo premuto un esercizio per cambiarne l’ordine in Oggi o in Prossimi, i pulsanti per spostarlo vanno sotto la riga, così nome, serie e carichi mantengono tutta la larghezza.",
+  "wn.c.strengthBoxes.title": "Il punteggio di forza mostra tutto il peso",
+  "wn.c.strengthBoxes.body":
+    "Sul telefono i pesi a tre cifre erano tagliati nel punteggio di forza e nel calcolatore del massimale. Ora ogni alzata ha spazio per il numero intero.",
+  "wn.c.athleteFigure.title": "Un nuovo atleta in 3D",
+  "wn.c.athleteFigure.body":
+    "La figura 3D ha un corpo nuovo: un uomo o una donna dal fisico atletico, disegnati a reticolo. Le dita avvolgono il bilanciere, i movimenti partono e si fermano con dolcezza e la figura respira leggermente tra le ripetizioni. La trovi in ogni demo, nella mappa del recupero e quando le dai la tua forma.",
+  "wn.c.tBarSolidPlates.title": "Le barre T e landmine sono come gli altri bilancieri",
+  "wn.c.tBarSolidPlates.body":
+    "Il rematore T-bar e gli esercizi landmine ora mostrano una barra argentata piena ancorata al pavimento, con dischi colorati che riportano il peso su un'estremità.",
+  "wn.c.ezBarVisible.title": "Gli esercizi con bilanciere EZ mostrano la barra curva",
+  "wn.c.ezBarVisible.body":
+    "Skull crusher, curl EZ, preacher curl e gli altri esercizi con bilanciere EZ disegnano una W più marcata nella demo, e lo schema dei dischi della serie è curvo anche lui.",
+  "wn.c.wearRound.title": "Orologi Wear OS rotondi",
+  "wn.c.wearRound.body":
+    "Testo e pulsanti rimangono all’interno del bordo curvo. Scorri per leggere le istruzioni più lunghe o raggiungere l’ultimo pulsante.",
+  "wn.c.restNoLog.title": "In recupero non c’è Registra serie",
+  "wn.c.restNoLog.body":
+    "Mentre recuperi, Registra serie sparisce così un tocco distratto non registra la serie successiva. Salta il recupero quando sei pronto, poi registra.",
+  "wn.c.undoRestBack.title": "Annulla ripristina il timer di recupero",
+  "wn.c.undoRestBack.body":
+    "Hai registrato una serie durante il recupero per errore? Annulla la toglie e, se restava ancora tempo di recupero, rimette quel timer con i secondi rimasti.",
+  "wn.c.chestPressTurns.title": "Panca piana e inclinata si alternano",
+  "wn.c.chestPressTurns.body":
+    "I giorni petto adattivi ora condividono lo slot tra panca piana e inclinata quando la palestra ha entrambe. L'inclinata conta come lavoro per il petto, così il lavoro per le spalle arriva da una spinta per le spalle.",
   "wn.c.suitcaseBothSides.title": "La camminata a valigia conta entrambi i lati",
   "wn.c.suitcaseBothSides.body":
     "La camminata a valigia con manubrio o kettlebell, la marcia a valigia, la tenuta unilaterale e il trasporto con un manubrio ora indicano i secondi di ogni lato. Il timer conta un lato, lascia un momento per cambiare mano e poi conta l’altro.",
@@ -3274,6 +3672,83 @@ export const it: Partial<Record<Key, Message>> = {
 };
 
 export const ja: Partial<Record<Key, Message>> = {
+  "wn.c.todaySwapExclude.title": "「今日」から種目の入れ替えと除外が可能に",
+  "wn.c.todaySwapExclude.body":
+    "開始前に「今日」の種目をタップして3Dのやり方を見たり、今日だけ別の種目に替えたり、今後提案しないよう除外できます。除外リストは設定 › ワークアウト › プランの詳細で管理できます。",
+  "wn.c.adaptiveTargets.title": "より賢くなったアダプティブ目標とプッシュデー",
+  "wn.c.adaptiveTargets.body":
+    "プッシュデーでは最初の主要種目が1回または1段階重くなり、新ブロックは余力3回に合わせて無理なく始まり、初めてのバリエーションは関連種目の記録から開始重量を推定し、セッション中の調整も使った筋肉に沿うようになりました。",
+  "wn.c.deadBugReps.title": "デッドバグは回数で数えます",
+  "wn.c.deadBugReps.body":
+    "デッドバグは時間制のホールドとして計画・記録されていました。バードドッグと同じく回数になります。デッドバグホールドは秒のままです。",
+  "wn.c.plankUpDownReps.title": "プランクアップダウンは回数で数えます",
+  "wn.c.plankUpDownReps.body": "プランクアップダウンは秒のホールドとして計画されていました。上がって下がる動きが1回になります。",
+  "wn.c.pulseReps.title": "スクワットとランジのパルスは回数で数えます",
+  "wn.c.pulseReps.body": "スクワットパルスとランジパルスは秒のホールドとして計画されていました。小さな上下が1回になります。",
+  "wn.c.kickReps.title": "フラッターキックとシザーキックは回数で数えます",
+  "wn.c.kickReps.body": "フラッターキックとシザーキックは秒のホールドとして計画されていました。キックが1回になります。",
+  "wn.c.wristPlankSkip.title": "手首が痛いときはプランクと手をつく種目を外します",
+  "wn.c.wristPlankSkip.body":
+    "けがモードは床のプランクとサイドプランクを外していましたが、ハイプランク、バードドッグ、ロールアウト、Lシット、ロウ、プルダウン、ぶら下がりコア、床のディップス、リング支持、キャリーなど手をつく種目は残ることがありました。ほかの手首の種目と同じく外れます。",
+  "wn.c.swapHoldReps.title": "けがの入れ替えは秒と回数を混ぜません",
+  "wn.c.swapHoldReps.body":
+    "ホールドを回数の種目に替えたとき、けがモードとプログラム中の入れ替えが秒数を回数として残すことがありました。新しい種目は自分の目標を使います。",
+  "wn.c.setupFreePreview.title": "初期設定は今日に出るワークアウトを表示します",
+  "wn.c.setupFreePreview.body":
+    "Proがないとき、初期設定の最後がアダプティブのワークアウトを出し、そのあと今日が無料プログラムに切り替わることがありました。プレビューはその最初のワークアウトと一致します。",
+  "wn.c.kneeCurlSkip.title": "膝が痛いときはすべてのレッグカールを外します",
+  "wn.c.kneeCurlSkip.body":
+    "けがモードはライイングカールとノルディックを外していましたが、シーテッド、バンド、スライディングなどのバリエーションは計画に残ることがありました。ほかの膝の種目と同じく外れます。",
+  "wn.c.weekPlanStart.title": "週の始まりを変えても週間プランは残ります",
+  "wn.c.weekPlanStart.body":
+    "週の始まりを日曜から月曜、またはその逆にすると、今週の予定日が消えることがありました。今日とリマインダーはプランを維持します。",
+  "wn.c.keepRunningWorkout.title": "ウォームアップが進行中のワークアウトを置き換えません",
+  "wn.c.keepRunningWorkout.body":
+    "ワークアウト中にウォームアップやクールダウンを開き、開始や終了を押すと、別のセッションが始まったり最初のセッションが終わったりすることがありました。進行中のワークアウトはそのままです。",
+  "wn.c.levelChipQuiet.title": "今日のレベルは実績のあとに出ます",
+  "wn.c.levelChipQuiet.body":
+    "レベル表示が最初のワークアウト前から出て、シンプルにするがオンでも今日に残っていました。実績と一緒に出て、シンプルにするのあいだは隠れます。",
+  "wn.c.firstTodayQuiet.title": "最初の今日は最初のワークアウトのためです",
+  "wn.c.firstTodayQuiet.body":
+    "季節の予告が、まだ一度もワークアウトしていない今日に出ることがありました。チャレンジカードと同じく、最初のワークアウトが終わるまで待ちます。",
+  "wn.c.nextSetAfterSkip.title": "休憩をスキップしてセットを記録すると次のセットが残ります",
+  "wn.c.nextSetAfterSkip.body":
+    "二度押しを防ぐ0.5秒の判定が、休憩スキップ直後のセット記録を無視することがありました。休憩を飛ばせば、すぐに次のセットを記録できます。",
+  "wn.c.rearDeltFlyBells.title": "リアデルトフライはダンベルを水平に持ちます",
+  "wn.c.rearDeltFlyBells.body":
+    "ベントオーバー、シーテッド、インクラインのリアデルトフライの見本は、ダンベルを立てるのではなく、ハンドルを前後に向けて手のひらを内側にして持ちます。",
+  "wn.c.sonosPhoneVolume.title": "Sonosがスマホで変えた音量に合わせます",
+  "wn.c.sonosPhoneVolume.body":
+    "スマホのボタン、コントロールセンター、Sonosアプリで音量を変えると、ワークアウト画面のスライダーも同じ位置に動きます。「ワークアウトに合わせる」はその音量をセット中または休憩中の音量として残すので、次の切り替えで元に戻りません。",
+  "wn.c.firstWorkoutMatch.title": "最初のワークアウトが初期設定のプレビューと一致",
+  "wn.c.firstWorkoutMatch.body":
+    "初期設定の最後に表示されたワークアウトが「今日」に表示されます。最初のワークアウトを終えるまで、「今日」に表示される追加のカードも少なくなりました。",
+  "wn.c.reorderBelow.title": "並び替え中も種目の詳細が読みやすいままになります",
+  "wn.c.reorderBelow.body":
+    "「今日」や「次の種目」で種目を長押しして順番を変えるとき、移動ボタンが行の下に並ぶようになり、種目名やセット・重量が狭くならずに読めます。",
+  "wn.c.strengthBoxes.title": "筋力スコアで重量がすべて表示されます",
+  "wn.c.strengthBoxes.body":
+    "スマホの筋力スコアと1RM計算で、3桁の重量が途中で切れていました。各種目の数字が最後まで見えるようになりました。",
+  "wn.c.athleteFigure.title": "新しい3Dフィギュア",
+  "wn.c.athleteFigure.body":
+    "3Dフィギュアの体が新しくなりました。引き締まった男性と女性の体をワイヤーフレームで描いています。指はバーをしっかり握り、動きはなめらかに始まって終わり、レップの合間には静かに呼吸します。すべてのデモ、回復マップ、自分の体型に合わせたフィギュアで見られます。",
+  "wn.c.tBarSolidPlates.title": "Tバーとランドマインが他のバーベルと同じ表示に",
+  "wn.c.tBarSolidPlates.body":
+    "Tバーロウとランドマイン種目は、床に固定された銀色のバーと、片側に重さが印字された色付きプレートを表示します。",
+  "wn.c.ezBarVisible.title": "EZバー種目が曲がったバーを表示します",
+  "wn.c.ezBarVisible.body":
+    "スカルクラッシャー、EZカール、プリーチャーカールなど、EZバー種目はデモでより深いW字のバーを描き、セットのプレート図も曲がったバーになります。",
+  "wn.c.wearRound.title": "丸型の Wear OS ウォッチ",
+  "wn.c.wearRound.body": "画面の丸い縁で文字やボタンが切れなくなりました。スクロールすると、長い説明の続きや最後のボタンが表示されます。",
+  "wn.c.restNoLog.title": "休憩中はセット記録がありません",
+  "wn.c.restNoLog.body":
+    "休憩中は「セットを記録」がなくなり、誤タップで次のセットが記録されません。準備ができたら休憩をスキップし、それから記録します。",
+  "wn.c.undoRestBack.title": "取り消しで休憩タイマーが戻ります",
+  "wn.c.undoRestBack.body":
+    "休憩中に誤ってセットを記録したときは、取り消しでそのセットを戻し、休憩がまだ残っていれば残り秒数のままタイマーも戻します。",
+  "wn.c.chestPressTurns.title": "フラットベンチとインクラインが交互に入ります",
+  "wn.c.chestPressTurns.body":
+    "アダプティブの胸の日は、ジムに両方あるときフラットベンチとインクラインで枠を分けます。インクラインは胸の種目として数えるので、肩の種目は肩のプレスから入ります。",
   "wn.c.suitcaseBothSides.title": "スーツケースキャリーは左右とも数えます",
   "wn.c.suitcaseBothSides.body":
     "ダンベルやケトルベルのスーツケースキャリー、スーツケースマーチ、片手ホールド、片手キャリーは、秒数が片側ずつになりました。タイマーは片方を数え、持ち替える時間を置いてからもう片方を数えます。",
@@ -3894,6 +4369,87 @@ export const ja: Partial<Record<Key, Message>> = {
 };
 
 export const pt: Partial<Record<Key, Message>> = {
+  "wn.c.todaySwapExclude.title": "Troque ou exclua exercícios direto em Hoje",
+  "wn.c.todaySwapExclude.body":
+    "Toque em qualquer exercício em Hoje antes de começar para ver a demonstração 3D, trocá-lo para o treino de hoje ou marcar para não sugerir mais. Gerencie os exercícios excluídos em Ajustes › Treino › Detalhes do plano.",
+  "wn.c.adaptiveTargets.title": "Metas adaptativas e dias de forçar mais inteligentes",
+  "wn.c.adaptiveTargets.body":
+    "Dias de forçar agora aumentam uma rep ou um passo de carga no exercício principal, novos blocos começam mais leves para 3 reps na reserva, novas variações estimam a carga inicial a partir de exercícios parecidos já registrados e os ajustes durante o treino seguem os músculos trabalhados.",
+  "wn.c.deadBugReps.title": "Os dead bugs contam em repetições",
+  "wn.c.deadBugReps.body":
+    "Os dead bugs eram planeados e registados como uma isometria cronometrada. Passam a usar repetições, como os bird dogs. O hold de dead bug continua em segundos.",
+  "wn.c.plankUpDownReps.title": "Os plank up-downs contam em repetições",
+  "wn.c.plankUpDownReps.body":
+    "Os plank up-downs eram planeados como uma isometria em segundos. Cada subida e descida conta agora como uma repetição.",
+  "wn.c.pulseReps.title": "Os pulsos de agachamento e afundo contam em repetições",
+  "wn.c.pulseReps.body":
+    "Os pulsos de agachamento e de afundo eram planeados como uma isometria em segundos. Cada pulso pequeno conta agora como uma repetição.",
+  "wn.c.kickReps.title": "Os flutter kicks e as tesouras contam em repetições",
+  "wn.c.kickReps.body":
+    "Os flutter kicks e as tesouras eram planeados como uma isometria em segundos. Cada pontapé conta agora como uma repetição.",
+  "wn.c.wristPlankSkip.title": "Um pulso dorido salta as pranchas e o trabalho apoiado nas mãos",
+  "wn.c.wristPlankSkip.body":
+    "O modo lesão saltava a prancha no chão e a prancha lateral, mas a prancha alta, os bird dogs, os rollouts, os L-sit, as remadas, as puxadas, o core pendurado, os fundos no chão, os apoios nas argolas, os carries e outro trabalho apoiado nas mãos ainda podiam ser oferecidos. Agora ficam de fora com o resto do trabalho de pulso.",
+  "wn.c.swapHoldReps.title": "As trocas por lesão separam segundos e repetições",
+  "wn.c.swapHoldReps.body":
+    "Quando uma isometria era trocada por um exercício de repetições, o modo lesão e uma troca no meio de um programa podiam manter os segundos como número de repetições. O exercício novo usa agora o próprio objetivo.",
+  "wn.c.setupFreePreview.title": "A configuração mostra o treino que Hoje vai mostrar",
+  "wn.c.setupFreePreview.body":
+    "Sem Pro, o último passo da configuração podia mostrar um treino adaptativo e depois Hoje mudava para o programa gratuito. A pré-visualização coincide agora com esse primeiro treino.",
+  "wn.c.kneeCurlSkip.title": "Um joelho dorido salta todos os curls de perna",
+  "wn.c.kneeCurlSkip.body":
+    "O modo lesão saltava o curl deitado e o nórdico, mas o curl sentado, com banda, deslizante e outras variantes ainda podiam entrar no plano. Agora ficam de fora com o resto do trabalho de joelho.",
+  "wn.c.weekPlanStart.title": "O plano da semana mantém-se depois de mudar o início",
+  "wn.c.weekPlanStart.body":
+    "Mudar a semana de domingo para segunda, ou o contrário, podia esconder os dias planeados desta semana. Hoje e os lembretes mantêm o plano.",
+  "wn.c.keepRunningWorkout.title": "Um aquecimento não substitui um treino a decorrer",
+  "wn.c.keepRunningWorkout.body":
+    "Abrir um aquecimento ou um retorno à calma com um treino a decorrer e tocar em Começar ou Terminar podia iniciar outra sessão ou terminar a primeira. O treino a decorrer fica.",
+  "wn.c.levelChipQuiet.title": "O nível de Hoje espera pelos Prêmios",
+  "wn.c.levelChipQuiet.body":
+    "O chip de nível aparecia antes do primeiro treino e ficava em Hoje com Manter simples. Agora surge com os Prêmios e some enquanto Manter simples está ligado.",
+  "wn.c.firstTodayQuiet.title": "O primeiro Hoje é sobre o primeiro treino",
+  "wn.c.firstTodayQuiet.body":
+    "Um aviso de época podia ficar em Hoje antes de qualquer treino. Agora espera até o primeiro treino terminar, como os cartões de desafios.",
+  "wn.c.nextSetAfterSkip.title": "Saltar o descanso e Registrar série ainda regista a seguinte",
+  "wn.c.nextSetAfterSkip.body":
+    "Um filtro de meio segundo contra um toque duplo podia ignorar Registrar série logo depois de Saltar o descanso. A série seguinte regista-se assim que o descanso é saltado.",
+  "wn.c.rearDeltFlyBells.title": "O crucifixo inverso segura os halteres na horizontal",
+  "wn.c.rearDeltFlyBells.body":
+    "A figura do crucifixo inverso curvado, sentado ou no banco inclinado agora segura os halteres com o cabo para a frente e as palmas para dentro, em vez de deixá-los em pé.",
+  "wn.c.sonosPhoneVolume.title": "O Sonos acompanha o volume no telefone",
+  "wn.c.sonosPhoneVolume.body":
+    "Mude o volume com os botões do telefone, a Central de Controle ou o app Sonos, e o controle do cartão do treino acompanha. Acompanhar meu treino guarda esse nível para a série ou o descanso, para a próxima troca não desfazer.",
+  "wn.c.firstWorkoutMatch.title": "Seu primeiro treino corresponde à configuração",
+  "wn.c.firstWorkoutMatch.body":
+    "O treino mostrado no fim da configuração é o que espera em Hoje, e Hoje mostra menos cartões extras antes do seu primeiro treino.",
+  "wn.c.reorderBelow.title": "Reordenar mantém os detalhes do exercício legíveis",
+  "wn.c.reorderBelow.body":
+    "Ao segurar um exercício para mudar a ordem em Hoje ou em A seguir, os botões de mover ficam abaixo da linha, para que o nome, as séries e as cargas mantenham toda a largura.",
+  "wn.c.strengthBoxes.title": "A pontuação de força mostra o peso inteiro",
+  "wn.c.strengthBoxes.body":
+    "No celular, os pesos de três dígitos apareciam cortados na pontuação de força e na calculadora de 1RM. Agora cada levantamento tem espaço para o número completo.",
+  "wn.c.athleteFigure.title": "Um novo atleta em 3D",
+  "wn.c.athleteFigure.body":
+    "A figura 3D tem um corpo novo: um homem ou uma mulher de porte atlético, desenhados em malha de linhas. Os dedos envolvem a barra, os movimentos começam e terminam com suavidade e a figura respira de leve entre as repetições. Ela aparece em todas as demonstrações, no mapa de recuperação e quando você dá a ela a sua forma.",
+  "wn.c.tBarSolidPlates.title": "As barras T e landmine combinam com as outras barras",
+  "wn.c.tBarSolidPlates.body":
+    "A remada cavalinho e os exercícios landmine agora mostram uma barra prateada sólida apoiada no chão, com anilhas coloridas que indicam o peso numa das extremidades.",
+  "wn.c.ezBarVisible.title": "Os exercícios com barra EZ mostram a barra curva",
+  "wn.c.ezBarVisible.body":
+    "Skull crushers, curls com EZ, preacher curls e os outros exercícios com barra EZ desenham um W mais marcado na demo, e o gráfico de anilhas da série também é curvo.",
+  "wn.c.wearRound.title": "Relógios redondos com Wear OS",
+  "wn.c.wearRound.body":
+    "O texto e os botões ficam dentro da borda curva da tela. Role para ler instruções mais longas ou chegar ao último botão.",
+  "wn.c.restNoLog.title": "No descanso não há Registrar série",
+  "wn.c.restNoLog.body":
+    "Enquanto descansa, Registrar série some para um toque solto não registrar a série seguinte. Pule o descanso quando estiver pronto e depois registre.",
+  "wn.c.undoRestBack.title": "Desfazer devolve o temporizador de descanso",
+  "wn.c.undoRestBack.body":
+    "Registou uma série durante o descanso por engano? Desfazer tira-a e, se ainda restava tempo de descanso, devolve esse temporizador com os segundos que faltavam.",
+  "wn.c.chestPressTurns.title": "Supino reto e inclinado se revezam",
+  "wn.c.chestPressTurns.body":
+    "Os dias de peito adaptativos agora dividem a vaga entre o supino reto e o inclinado quando a academia tem os dois. O inclinado conta como trabalho de peito, então o trabalho de ombros vem de um desenvolvimento.",
   "wn.c.suitcaseBothSides.title": "A caminhada unilateral conta os dois lados",
   "wn.c.suitcaseBothSides.body":
     "A caminhada unilateral com halter ou kettlebell, a marcha, a sustentação e o carregamento com um halter agora planejam os segundos de cada lado. O timer conta um lado, dá um instante para trocar de mão e depois conta o outro.",
@@ -4540,6 +5096,80 @@ export const pt: Partial<Record<Key, Message>> = {
 };
 
 export const ko: Partial<Record<Key, Message>> = {
+  "wn.c.todaySwapExclude.title": "오늘 화면에서 바로 운동 교체 및 제외",
+  "wn.c.todaySwapExclude.body":
+    "시작하기 전 오늘 화면에서 운동을 탭해 3D 방법을 보거나, 오늘만 다른 운동으로 바꾸거나, 다시 추천하지 않도록 제외할 수 있어요. 제외한 운동은 설정 › 운동 › 플랜 세부 정보에서 관리할 수 있어요.",
+  "wn.c.adaptiveTargets.title": "더 똑똑해진 맞춤 목표와 강하게 하는 날",
+  "wn.c.adaptiveTargets.body":
+    "강하게 하는 날에는 첫 주요 운동이 1회 또는 한 단계 올라가고, 새 블록은 3회 여유에 맞춰 부드럽게 시작하며, 새 변형 동작은 기록된 관련 운동에서 시작 무게를 추정하고, 운동 중 조정도 방금 쓴 근육을 따라가요.",
+  "wn.c.deadBugReps.title": "데드버그는 횟수로 세요",
+  "wn.c.deadBugReps.body": "데드버그가 시간 버티기로 계획되고 기록됐어요. 버드독처럼 이제 횟수를 써요. 데드버그 홀드는 그대로 초 단위예요.",
+  "wn.c.plankUpDownReps.title": "플랭크 업다운은 횟수로 세요",
+  "wn.c.plankUpDownReps.body": "플랭크 업다운이 초 단위 버티기로 계획됐어요. 올라갔다 내려오는 동작이 이제 한 번이에요.",
+  "wn.c.pulseReps.title": "스쿼트·런지 펄스는 횟수로 세요",
+  "wn.c.pulseReps.body": "스쿼트 펄스와 런지 펄스가 초 단위 버티기로 계획됐어요. 작은 반동이 이제 한 번이에요.",
+  "wn.c.kickReps.title": "플러터 킥과 시저 킥은 횟수로 세요",
+  "wn.c.kickReps.body": "플러터 킥과 시저 킥이 초 단위 버티기로 계획됐어요. 차는 동작이 이제 한 번이에요.",
+  "wn.c.wristPlankSkip.title": "손목이 아프면 플랭크와 손을 짚는 운동을 건너뛰어요",
+  "wn.c.wristPlankSkip.body":
+    "부상 모드는 바닥 플랭크와 사이드 플랭크만 빼 두고, 하이 플랭크, 버드독, 롤아웃, L싯, 로우, 풀다운, 매달려 하는 코어, 바닥 딥스, 링 지지, 캐리처럼 손을 짚는 운동은 남을 수 있었어요. 이제 다른 손목 운동과 같이 빠져요.",
+  "wn.c.swapHoldReps.title": "부상으로 바꿀 때 초와 횟수를 섞지 않아요",
+  "wn.c.swapHoldReps.body":
+    "버티기를 횟수 운동으로 바꿀 때, 부상 모드와 프로그램 중 교체가 초를 횟수로 남길 수 있었어요. 새 운동은 이제 자기 목표를 써요.",
+  "wn.c.setupFreePreview.title": "초기 설정이 오늘에 나올 운동을 보여 줘요",
+  "wn.c.setupFreePreview.body":
+    "Pro가 없으면 초기 설정 마지막에서 적응형 운동을 보여 준 뒤 오늘이 무료 프로그램으로 바뀔 수 있었어요. 미리보기가 이제 그 첫 운동과 같아요.",
+  "wn.c.kneeCurlSkip.title": "무릎이 아프면 모든 레그 컬을 건너뛰어요",
+  "wn.c.kneeCurlSkip.body":
+    "부상 모드는 라잉 컬과 노르딕만 빼 두고, 시티드·밴드·슬라이딩 같은 변형은 계획에 남을 수 있었어요. 이제 다른 무릎 운동과 같이 빠져요.",
+  "wn.c.weekPlanStart.title": "주 시작을 바꿔도 이번 주 계획이 남아요",
+  "wn.c.weekPlanStart.body":
+    "주를 일요일에서 월요일로, 또는 그 반대로 바꾸면 이번 주 계획한 날이 사라질 수 있었어요. 오늘과 알림이 계획을 유지해요.",
+  "wn.c.keepRunningWorkout.title": "워밍업이 진행 중인 운동을 바꾸지 않아요",
+  "wn.c.keepRunningWorkout.body":
+    "운동 중에 워밍업이나 쿨다운을 연 뒤 시작이나 종료를 누르면 두 번째 세션이 시작되거나 첫 세션이 끝날 수 있었어요. 진행 중인 운동은 그대로예요.",
+  "wn.c.levelChipQuiet.title": "오늘의 레벨은 업적 다음에 나와요",
+  "wn.c.levelChipQuiet.body":
+    "레벨 표시가 첫 운동 전부터 보였고, 단순하게가 켜져 있어도 오늘에 남아 있었어요. 이제 업적과 함께 나타나고, 단순하게가 켜져 있는 동안은 숨겨져요.",
+  "wn.c.firstTodayQuiet.title": "첫 오늘은 첫 운동을 위한 화면이에요",
+  "wn.c.firstTodayQuiet.body":
+    "아직 운동을 한 번도 안 한 오늘에 시즌 예고가 나올 수 있었어요. 챌린지 카드처럼 첫 운동이 끝날 때까지 기다려요.",
+  "wn.c.nextSetAfterSkip.title": "휴식 건너뛰기 뒤 세트 기록이 다음 세트를 남겨요",
+  "wn.c.nextSetAfterSkip.body":
+    "두 번 누르기를 막는 0.5초 보호가 휴식 건너뛰기 직후 세트 기록을 무시할 수 있었어요. 휴식을 건너뛰면 바로 다음 세트를 기록해요.",
+  "wn.c.rearDeltFlyBells.title": "리어 델트 플라이가 덤벨을 수평으로 잡아요",
+  "wn.c.rearDeltFlyBells.body":
+    "숙여서, 앉아서, 인클라인에서 하는 리어 델트 플라이 방법 피규어가 이제 덤벨을 세우지 않고, 손잡이를 앞뒤로 두고 손바닥을 안으로 해서 잡아요.",
+  "wn.c.sonosPhoneVolume.title": "Sonos가 휴대폰에서 바꾼 볼륨을 따라가요",
+  "wn.c.sonosPhoneVolume.body":
+    "휴대폰 버튼, 제어 센터, Sonos 앱으로 볼륨을 바꾸면 운동 카드의 슬라이더도 같이 움직여요. 운동에 맞춰 조절은 그 크기를 세트 또는 휴식 볼륨으로 남겨, 다음 전환 때 되돌리지 않아요.",
+  "wn.c.firstWorkoutMatch.title": "첫 운동이 초기 설정 미리보기와 일치해요",
+  "wn.c.firstWorkoutMatch.body":
+    "초기 설정이 끝날 때 보여 드린 운동이 오늘 화면에 준비돼요. 첫 운동 전에는 오늘 화면에 추가 카드가 더 적게 표시돼요.",
+  "wn.c.reorderBelow.title": "순서를 바꿀 때도 운동 정보가 그대로 읽혀요",
+  "wn.c.reorderBelow.body":
+    "오늘이나 다음 운동에서 운동을 길게 눌러 순서를 바꿀 때 이동 버튼이 줄 아래로 내려가서, 이름과 세트·무게가 좁아지지 않고 한눈에 보여요.",
+  "wn.c.strengthBoxes.title": "근력 점수에 무게가 모두 보여요",
+  "wn.c.strengthBoxes.body": "휴대폰의 근력 점수와 1RM 계산기에서 세 자리 무게가 잘려 보였어요. 이제 운동마다 숫자가 끝까지 보여요.",
+  "wn.c.athleteFigure.title": "새로운 3D 인체 모형",
+  "wn.c.athleteFigure.body":
+    "3D 인체 모형이 새로워졌어요. 탄탄한 남성과 여성의 몸을 와이어프레임으로 그렸어요. 손가락이 바를 제대로 감싸고, 동작이 부드럽게 시작하고 끝나며, 반복 사이에는 가볍게 숨을 쉬어요. 모든 시범, 회복 지도, 내 체형에 맞춘 모형에서 볼 수 있어요.",
+  "wn.c.tBarSolidPlates.title": "T바와 랜드마인이 다른 바벨과 같은 모습이에요",
+  "wn.c.tBarSolidPlates.body": "T바 로우와 랜드마인 운동은 이제 바닥에 고정된 은색 바와 한쪽 끝에 무게가 표시된 색상별 원판을 보여 줘요.",
+  "wn.c.ezBarVisible.title": "EZ바 동작이 굽은 바를 보여요",
+  "wn.c.ezBarVisible.body":
+    "스컬 크러셔, EZ 컬, 프리처 컬 등 EZ바 동작은 데모에서 더 깊은 W자 바를 그리고, 세트 원판 그림도 굽은 바로 보여요.",
+  "wn.c.wearRound.title": "원형 Wear OS 시계",
+  "wn.c.wearRound.body":
+    "화면의 둥근 가장자리에서 글자와 버튼이 잘리지 않아요. 스크롤하면 긴 안내문을 끝까지 읽거나 마지막 버튼을 누를 수 있어요.",
+  "wn.c.restNoLog.title": "휴식 중에는 세트 기록이 없어요",
+  "wn.c.restNoLog.body": "쉬는 동안 세트 기록이 사라져 실수로 다음 세트가 기록되지 않아요. 준비되면 휴식을 건너뛴 뒤 기록하세요.",
+  "wn.c.undoRestBack.title": "실행 취소하면 휴식 타이머가 돌아옵니다",
+  "wn.c.undoRestBack.body":
+    "휴식 중에 실수로 세트를 기록했나요? 실행 취소가 그 세트를 되돌리고, 휴식이 아직 남아 있으면 남은 초와 함께 휴식 타이머도 다시 켭니다.",
+  "wn.c.chestPressTurns.title": "플랫 벤치와 인클라인이 번갈아 나와요",
+  "wn.c.chestPressTurns.body":
+    "적응형 가슴 운동은 헬스장에 둘 다 있으면 플랫 벤치와 인클라인이 자리를 나눠 가져요. 인클라인은 가슴 운동으로 쳐서, 어깨 운동은 어깨 프레스에서 나와요.",
   "wn.c.suitcaseBothSides.title": "수트케이스 캐리는 양쪽을 세요",
   "wn.c.suitcaseBothSides.body":
     "덤벨이나 케틀벨 수트케이스 캐리, 수트케이스 마치, 한쪽 홀드, 한쪽 캐리는 이제 초를 한쪽 기준으로 잡아요. 타이머가 한쪽을 세고, 손을 바꿀 틈을 준 뒤 다른 쪽을 세요.",
@@ -5141,6 +5771,87 @@ export const ko: Partial<Record<Key, Message>> = {
 };
 
 export const pl: Partial<Record<Key, Message>> = {
+  "wn.c.todaySwapExclude.title": "Zamieniaj lub wykluczaj ćwiczenia z ekranu Dziś",
+  "wn.c.todaySwapExclude.body":
+    "Dotknij dowolnego ćwiczenia na ekranie Dziś przed startem, aby zobaczyć instrukcję 3D, zamienić je na dziś lub wykluczyć z przyszłych propozycji. Wykluczonymi ćwiczeniami zarządzasz w Ustawienia › Trening › Szczegóły planu.",
+  "wn.c.adaptiveTargets.title": "Mądrzejsze cele adaptacyjne i mocniejsze dni",
+  "wn.c.adaptiveTargets.body":
+    "Mocniejsze dni dodają teraz powtórzenie lub stopień ciężaru w pierwszym dużym ćwiczeniu, nowe bloki zaczynają lżej pod 3 powtórzenia w zapasie, nowe wariacje szacują ciężar startowy z podobnych zapisanych ćwiczeń, a korekty w trakcie treningu podążają za pracującymi mięśniami.",
+  "wn.c.deadBugReps.title": "Dead bugi liczą się w powtórzeniach",
+  "wn.c.deadBugReps.body":
+    "Dead bugi były planowane i zapisywane jako wytrzymanie na czas. Teraz używają powtórzeń, jak bird dogi. Wytrzymanie dead bug zostaje w sekundach.",
+  "wn.c.plankUpDownReps.title": "Plank w górę i w dół liczy się w powtórzeniach",
+  "wn.c.plankUpDownReps.body":
+    "Plank w górę i w dół był planowany jako wytrzymanie w sekundach. Każde wypchnięcie i zejście liczy się teraz jako powtórzenie.",
+  "wn.c.pulseReps.title": "Pulsowanie w przysiadzie i wykroku liczy się w powtórzeniach",
+  "wn.c.pulseReps.body":
+    "Pulsowanie w przysiadzie i wykroku było planowane jako wytrzymanie w sekundach. Każdy mały puls liczy się teraz jako powtórzenie.",
+  "wn.c.kickReps.title": "Nożyce pionowe i poziome liczą się w powtórzeniach",
+  "wn.c.kickReps.body":
+    "Nożyce pionowe i poziome były planowane jako wytrzymanie w sekundach. Każde kopnięcie liczy się teraz jako powtórzenie.",
+  "wn.c.wristPlankSkip.title": "Bolący nadgarstek pomija plank i ćwiczenia na dłoniach",
+  "wn.c.wristPlankSkip.body":
+    "Tryb kontuzji pomijał plank na ziemi i plank boczny, ale wysoki plank, bird dogi, rollouty, L-sity, wiosłowania, ściągania drążka, ćwiczenia w zwisie, pompki na ziemi, podpory na kółkach, noszenia i inne ćwiczenia na dłoniach mogły nadal być proponowane. Teraz wypadają razem z resztą pracy nadgarstka.",
+  "wn.c.swapHoldReps.title": "Zamiany przy kontuzji nie mieszają sekund i powtórzeń",
+  "wn.c.swapHoldReps.body":
+    "Gdy wytrzymanie było zamieniane na ćwiczenie na powtórzenia, tryb kontuzji i zamiana w trakcie programu mogły zostawić sekundy jako liczbę powtórzeń. Nowe ćwiczenie używa teraz własnego celu.",
+  "wn.c.setupFreePreview.title": "Konfiguracja pokazuje trening, który zobaczysz na Dziś",
+  "wn.c.setupFreePreview.body":
+    "Bez Pro ostatni krok konfiguracji mógł pokazać trening adaptacyjny, a potem Dziś przełączało się na darmowy program. Podgląd zgadza się teraz z tym pierwszym treningiem.",
+  "wn.c.kneeCurlSkip.title": "Bolące kolano pomija każde uginanie nóg",
+  "wn.c.kneeCurlSkip.body":
+    "Tryb kontuzji pomijał uginanie leżąc i nordic, ale uginanie siedząc, z gumą, ślizgowe i inne odmiany mogły nadal trafić do planu. Teraz wypadają razem z resztą pracy kolana.",
+  "wn.c.weekPlanStart.title": "Plan tygodnia zostaje po zmianie początku tygodnia",
+  "wn.c.weekPlanStart.body":
+    "Zmiana tygodnia z niedzieli na poniedziałek albo odwrotnie mogła ukryć zaplanowane dni tego tygodnia. Dziś i przypomnienia zachowują plan.",
+  "wn.c.keepRunningWorkout.title": "Rozgrzewka nie zastępuje trwającego treningu",
+  "wn.c.keepRunningWorkout.body":
+    "Otwarcie rozgrzewki albo schłodzenia w trakcie treningu i stuknięcie Start albo Zakończ mogło zacząć drugą sesję albo zakończyć pierwszą. Trwający trening zostaje.",
+  "wn.c.levelChipQuiet.title": "Poziom na Dziś czeka na Nagrody",
+  "wn.c.levelChipQuiet.body":
+    "Znacznik poziomu pokazywał się przed pierwszym treningiem i zostawał na Dziś przy Trzymaj prosto. Teraz pojawia się z Nagrodami i chowa się, gdy Trzymaj prosto jest włączone.",
+  "wn.c.firstTodayQuiet.title": "Pierwsze Dziś dotyczy pierwszego treningu",
+  "wn.c.firstTodayQuiet.body":
+    "Zapowiedź sezonu mogła stać na Dziś przed jakimkolwiek treningiem. Czeka teraz, aż skończy się pierwszy, tak jak karty wyzwań.",
+  "wn.c.nextSetAfterSkip.title": "Pomiń przerwę i Zapisz serię nadal zapisuje następną",
+  "wn.c.nextSetAfterSkip.body":
+    "Półsekundowa ochrona przed podwójnym stuknięciem mogła zignorować Zapisz serię zaraz po Pomiń przerwę. Następna seria zapisuje się, gdy tylko pominiesz przerwę.",
+  "wn.c.rearDeltFlyBells.title": "Odwrotne rozpiętki trzymają hantle poziomo",
+  "wn.c.rearDeltFlyBells.body":
+    "Postać w odwrotnych rozpiętkach w opadzie, siedząc i na ławce skośnej trzyma teraz hantle chwytem do przodu, dłońmi do siebie, zamiast stawiać je na sztorc.",
+  "wn.c.sonosPhoneVolume.title": "Sonos nadąża za głośnością z telefonu",
+  "wn.c.sonosPhoneVolume.body":
+    "Zmień głośność przyciskami telefonu, w Centrum sterowania albo w aplikacji Sonos, a suwak na karcie treningu ustawi się tak samo. Podążaj za treningiem zapamiętuje ten poziom na serię albo przerwę, więc następna zmiana go nie cofnie.",
+  "wn.c.firstWorkoutMatch.title": "Pierwszy trening zgodny z konfiguracją",
+  "wn.c.firstWorkoutMatch.body":
+    "Trening pokazany na końcu konfiguracji czeka na ekranie Dziś, który przed pierwszym treningiem wyświetla mniej dodatkowych kart.",
+  "wn.c.reorderBelow.title": "Zmiana kolejności nie ściska szczegółów ćwiczenia",
+  "wn.c.reorderBelow.body":
+    "Gdy przytrzymasz ćwiczenie, by zmienić jego kolejność w Dzisiaj lub Następne, przyciski przesuwania trafiają pod wiersz, dzięki czemu nazwa, serie i ciężary zachowują pełną szerokość.",
+  "wn.c.strengthBoxes.title": "Wynik siłowy pokazuje cały ciężar",
+  "wn.c.strengthBoxes.body":
+    "Na telefonie trzycyfrowe ciężary były ucięte w wyniku siłowym i kalkulatorze 1RM. Teraz przy każdym boju mieści się cała liczba.",
+  "wn.c.athleteFigure.title": "Nowa postać 3D",
+  "wn.c.athleteFigure.body":
+    "Postać 3D ma nowe ciało: wysportowanego mężczyzny lub kobiety, narysowane jako siatka. Palce obejmują gryf, ruchy płynnie się zaczynają i kończą, a między powtórzeniami postać lekko oddycha. Zobaczysz ją w każdym pokazie, na mapie regeneracji i wtedy, gdy nadasz jej swoją sylwetkę.",
+  "wn.c.tBarSolidPlates.title": "Drążki T-bar i landmine wyglądają jak inne sztangi",
+  "wn.c.tBarSolidPlates.body":
+    "Wiosłowanie T-bar i ćwiczenia landmine pokazują teraz pełny srebrny gryf oparty na podłodze, z kolorowymi talerzami z oznaczeniem ciężaru na jednym końcu.",
+  "wn.c.ezBarVisible.title": "Ćwiczenia z gryfem EZ pokazują wygięty gryf",
+  "wn.c.ezBarVisible.body":
+    "Skull crusher, uginania EZ, preacher curl i inne ćwiczenia z gryfem EZ rysują w demie głębsze W, a rysunek talerzy przy serii też pokazuje wygięty gryf.",
+  "wn.c.wearRound.title": "Okrągłe zegarki z Wear OS",
+  "wn.c.wearRound.body":
+    "Tekst i przyciski mieszczą się na okrągłym ekranie. Przewiń, aby przeczytać dłuższe wskazówki lub przejść do ostatniego przycisku.",
+  "wn.c.restNoLog.title": "W przerwie nie ma Zapisz serię",
+  "wn.c.restNoLog.body":
+    "Podczas przerwy Zapisz serię znika, żeby przypadkowe stuknięcie nie zapisało następnej serii. Pomiń przerwę, gdy będziesz gotowy, i wtedy zapisz.",
+  "wn.c.undoRestBack.title": "Cofnij przywraca timer przerwy",
+  "wn.c.undoRestBack.body":
+    "Zapisałeś serię w trakcie przerwy przez pomyłkę? Cofnij usuwa tę serię i, jeśli przerwa jeszcze trwała, przywraca timer z pozostałymi sekundami.",
+  "wn.c.chestPressTurns.title": "Wyciskanie płaskie i skośne występują na zmianę",
+  "wn.c.chestPressTurns.body":
+    "Adaptacyjne dni klatki dzielą teraz miejsce między wyciskanie płaskie i skośne, gdy siłownia ma oba. Skośne liczy się jako praca klatki, więc praca barków pochodzi z wyciskania na barki.",
   "wn.c.suitcaseBothSides.title": "Spacer z walizką liczy obie strony",
   "wn.c.suitcaseBothSides.body":
     "Spacer z walizką z hantlem lub kettlebellem, marsz, utrzymanie w jednej ręce i noszenie jednego hantla planują teraz sekundy na każdą stronę. Timer liczy jedną stronę, daje chwilę na zmianę ręki i potem liczy drugą.",
@@ -5784,6 +6495,84 @@ export const pl: Partial<Record<Key, Message>> = {
 };
 
 export const tr: Partial<Record<Key, Message>> = {
+  "wn.c.todaySwapExclude.title": "Bugün ekranından egzersiz değiştir veya hariç tut",
+  "wn.c.todaySwapExclude.body":
+    "Başlamadan önce Bugün ekranındaki herhangi bir egzersize dokunarak 3B anlatımını görebilir, bugünlük değiştirebilir veya bir daha önerilmemesini seçebilirsin. Hariç tutulanları Ayarlar › Antrenman › Plan ayrıntıları bölümünden yönetebilirsin.",
+  "wn.c.adaptiveTargets.title": "Daha akıllı uyarlanabilir hedefler ve yüklenme günleri",
+  "wn.c.adaptiveTargets.body":
+    "Yüklenme günleri artık ilk büyük harekette bir tekrar veya ağırlık adımı ekliyor, yeni bloklar yedekte 3 tekrar için daha dengeli başlıyor, yeni varyasyonlar başlangıç ağırlığını kayıtlı benzer hareketlerden tahmin ediyor ve antrenman içi ayarlar çalıştırdığın kasları izliyor.",
+  "wn.c.deadBugReps.title": "Dead bug tekrar olarak sayılır",
+  "wn.c.deadBugReps.body":
+    "Dead bug süreyle tutuş olarak planlanıp kaydediliyordu. Bird dog gibi artık tekrar kullanır. Dead bug hold hâlâ saniye cinsindendir.",
+  "wn.c.plankUpDownReps.title": "Plank yukarı-aşağı tekrar olarak sayılır",
+  "wn.c.plankUpDownReps.body":
+    "Plank yukarı-aşağı saniye cinsinden tutuş olarak planlanıyordu. Her yukarı kalkış ve iniş artık bir tekrardır.",
+  "wn.c.pulseReps.title": "Squat ve lunge pulse tekrar olarak sayılır",
+  "wn.c.pulseReps.body": "Squat pulse ve lunge pulse saniye cinsinden tutuş olarak planlanıyordu. Her küçük yaylanma artık bir tekrardır.",
+  "wn.c.kickReps.title": "Flutter kick ve makas tekrar olarak sayılır",
+  "wn.c.kickReps.body": "Flutter kick ve makas saniye cinsinden tutuş olarak planlanıyordu. Her vuruş artık bir tekrardır.",
+  "wn.c.wristPlankSkip.title": "Ağrıyan bilek plankları ve ellere dayanan hareketleri atlar",
+  "wn.c.wristPlankSkip.body":
+    "Sakatlık modu yerdeki plankı ve yan plankı atlıyordu ama yüksek plank, bird dog, rollout, L-sit, row, pulldown, asılı core, yer dips, halka desteği, taşıma ve ellere dayanan diğer işler hâlâ önerilebiliyordu. Artık diğer bilek işleriyle birlikte dışarıda kalır.",
+  "wn.c.swapHoldReps.title": "Sakatlık değişimleri saniye ile tekrarı ayırır",
+  "wn.c.swapHoldReps.body":
+    "Bir tutuş tekrarlı bir hareketle değiştirildiğinde sakatlık modu ve program sırasında bir değişim saniyeleri tekrar sayısı olarak bırakabiliyordu. Yeni hareket artık kendi hedefini kullanır.",
+  "wn.c.setupFreePreview.title": "Kurulum Bugün'ün göstereceği antrenmanı gösterir",
+  "wn.c.setupFreePreview.body":
+    "Pro yokken kurulumun son adımı uyarlanır bir antrenman gösterebiliyor, sonra Bugün ücretsiz programa geçebiliyordu. Önizleme artık o ilk antrenmanla aynı.",
+  "wn.c.kneeCurlSkip.title": "Ağrıyan diz her bacak curlünü atlar",
+  "wn.c.kneeCurlSkip.body":
+    "Sakatlık modu yatarak curl ve nordic'i atlıyordu ama oturarak, bantlı, kayarak ve diğer çeşitler plana girebiliyordu. Artık diğer diz işleriyle birlikte dışarıda kalır.",
+  "wn.c.weekPlanStart.title": "Hafta başlangıcı değişince Planla haftam kalır",
+  "wn.c.weekPlanStart.body":
+    "Haftayı pazardan pazartesiye veya tersine almak, bu haftanın planlı günlerini gizleyebiliyordu. Bugün ve hatırlatmalar planı korur.",
+  "wn.c.keepRunningWorkout.title": "Isınma süren antrenmanın yerini almaz",
+  "wn.c.keepRunningWorkout.body":
+    "Antrenman sürerken ısınma veya soğuma açıp Başla veya Bitir'e dokunmak ikinci bir oturum başlatabilir veya ilkini bitirebilirdi. Süren antrenman kalır.",
+  "wn.c.levelChipQuiet.title": "Bugün'deki seviye Ödülleri bekler",
+  "wn.c.levelChipQuiet.body":
+    "Seviye rozeti ilk antrenmandan önce görünüyor ve Basit tut açıkken Bugün'de kalıyordu. Artık Ödüllerle gelir ve Basit tut açıkken gizlenir.",
+  "wn.c.firstTodayQuiet.title": "İlk Bugün ilk antrenman içindir",
+  "wn.c.firstTodayQuiet.body":
+    "Henüz hiç antrenman yokken Bugün'de bir sezon duyurusu durabiliyordu. Meydan okuma kartları gibi ilk antrenman bitene kadar bekler.",
+  "wn.c.nextSetAfterSkip.title": "Dinlenmeyi atla sonra Seti kaydet sonraki seti kaydeder",
+  "wn.c.nextSetAfterSkip.body":
+    "Çift dokunuşu kesen yarım saniyelik koruma, Dinlenmeyi atla hemen ardından Seti kaydet'i yok sayabiliyordu. Dinlenme atlanınca sonraki set hemen kaydolur.",
+  "wn.c.rearDeltFlyBells.title": "Ters fly dumbbellları yatay tutar",
+  "wn.c.rearDeltFlyBells.body":
+    "Eğilerek, oturarak ve eğimli sehpada yapılan ters fly gösterimi artık dumbbellları dik tutmak yerine sapları öne, avuçları içe bakacak şekilde tutar.",
+  "wn.c.sonosPhoneVolume.title": "Sonos telefondaki sesi izler",
+  "wn.c.sonosPhoneVolume.body":
+    "Sesi telefon düğmeleri, Denetim Merkezi veya Sonos uygulamasıyla değiştir; antrenman kartındaki kaydırıcı da aynı yere gelir. Antrenmanımı izlesin bu düzeyi set veya dinlenme sesi olarak tutar, sonraki geçiş onu geri almaz.",
+  "wn.c.firstWorkoutMatch.title": "İlk antrenmanın kurulumla aynı",
+  "wn.c.firstWorkoutMatch.body":
+    "Kurulumun sonunda gösterilen antrenman Bugün ekranında seni bekliyor. İlk antrenmanından önce Bugün ekranında daha az ek kart görünüyor.",
+  "wn.c.reorderBelow.title": "Sırayı değiştirirken hareket ayrıntıları okunaklı kalıyor",
+  "wn.c.reorderBelow.body":
+    "Bugün veya Sıradakiler listesinde bir hareketi basılı tutup sırasını değiştirirken taşıma düğmeleri satırın altına geçiyor; böylece ad, setler ve ağırlıklar tam genişlikte kalıyor.",
+  "wn.c.strengthBoxes.title": "Güç puanı ağırlığın tamamını gösteriyor",
+  "wn.c.strengthBoxes.body":
+    "Telefonda üç haneli ağırlıklar güç puanında ve 1RM hesaplayıcısında kesiliyordu. Artık her kaldırışta sayının tamamı sığıyor.",
+  "wn.c.athleteFigure.title": "Yeni 3D figür",
+  "wn.c.athleteFigure.body":
+    "3D figürün yeni bir vücudu var: tel kafes olarak çizilmiş atletik bir erkek ya da kadın. Parmaklar barı sarıyor, hareketler yumuşakça başlayıp bitiyor ve figür tekrarlar arasında hafifçe nefes alıyor. Onu tüm gösterimlerde, toparlanma haritasında ve kendi vücuduna göre şekillendirdiğinde görürsün.",
+  "wn.c.tBarSolidPlates.title": "T-bar ve landmine diğer halterlerle aynı görünüyor",
+  "wn.c.tBarSolidPlates.body":
+    "T-bar row ve landmine hareketleri artık zemine sabitlenmiş dolu gümüş bir bar ve tek ucunda ağırlığı yazılı renkli plakalar gösteriyor.",
+  "wn.c.ezBarVisible.title": "EZ bar hareketleri kıvrımlı barı gösterir",
+  "wn.c.ezBarVisible.body":
+    "Skull crusher, EZ curl, preacher curl ve diğer EZ bar hareketleri demoda daha derin W şeklinde bar çizer; setin plaka grafiği de kıvrımlıdır.",
+  "wn.c.wearRound.title": "Yuvarlak Wear OS saatler",
+  "wn.c.wearRound.body": "Metin ve düğmeler yuvarlak ekrana sığıyor. Uzun talimatları okumak veya son düğmeye ulaşmak için ekranı kaydır.",
+  "wn.c.restNoLog.title": "Dinlenmede Seti kaydet yok",
+  "wn.c.restNoLog.body":
+    "Dinlenirken Seti kaydet kalkar; yanlışlıkla dokununca sonraki set kaydolmaz. Hazır olunca dinlenmeyi atla, sonra kaydet.",
+  "wn.c.undoRestBack.title": "Geri al dinlenme zamanlayıcısını geri getirir",
+  "wn.c.undoRestBack.body":
+    "Dinlenirken yanlışlıkla set mi kaydettin? Geri al o seti siler ve dinlenme süresi hâlâ kaldıysa zamanlayıcıyı kalan saniyelerle geri getirir.",
+  "wn.c.chestPressTurns.title": "Düz bench ve incline sırayla gelir",
+  "wn.c.chestPressTurns.body":
+    "Uyarlanabilir göğüs günleri, salonunda ikisi de varsa yeri düz bench ile incline arasında paylaşır. Incline göğüs işi sayılır, böylece omuz işi bir omuz press'inden gelir.",
   "wn.c.suitcaseBothSides.title": "Suitcase carry iki tarafı da sayar",
   "wn.c.suitcaseBothSides.body":
     "Dambıl veya kettlebell suitcase carry, suitcase march, tek taraflı tutuş ve tek dambıl taşıma artık saniyeleri her taraf için planlar. Zamanlayıcı bir tarafı sayar, el değiştirmek için kısa bir süre verir, sonra diğerini sayar.",

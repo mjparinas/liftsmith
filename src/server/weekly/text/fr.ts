@@ -105,6 +105,7 @@ export const emails: Record<string, Words> = {
       "Charges et répétitions viennent de vos dernières séances, arrondies à ce que vous pouvez monter.",
       "La variété des exercices (Réglages › Entraînement) règle la fréquence à laquelle ils changent.",
       "Sans Pro, vous avez une séance adaptative par semaine à côté de votre programme ; Pro planifie chaque jour.",
+      "Les jours pecs se relaient entre le développé plat et l'incliné quand votre salle a les deux, et l'incliné compte comme du travail de pecs pour que le travail d'épaules vienne d'un développé épaules.",
     ],
     dyk: "Les priorités musculaires (Préférences d'entraînement) donnent plus de séries par semaine à un muscle jusqu'à ce que vous les coupiez.",
   },
@@ -127,6 +128,7 @@ export const emails: Record<string, Words> = {
       "Coupez le minuteur de repos automatique si vous préférez le lancer vous-même.",
       "Le mode fantôme vous fait affronter votre dernière séance de chaque exercice, avec ses charges, répétitions et repos sur le minuteur.",
       "Une vibration douce 10 secondes avant la fin du repos, sur le téléphone et la montre, a son propre interrupteur.",
+      "Pendant le repos, il n’y a pas de Valider la série. Passez le repos quand vous êtes prêt, puis validez la suivante.",
     ],
     dyk: "Les commandes à une main placent les boutons de charge et de répétitions à côté d'Enregistrer la série, sous votre pouce gauche ou droit.",
   },
@@ -1449,5 +1451,16 @@ export const emails: Record<string, Words> = {
       "Nous ne demandons jamais une bonne note et ne récompensons pas un avis.",
     ],
     dyk: "Apple et Google décident si l’invite apparaît ; Noter Liftsmith ouvre toujours la fiche.",
+  },
+  "today-swap-exclude": {
+    title: "Remplacez ou excluez un exercice avant de commencer",
+    intro: "Pas besoin de lancer la séance pour consulter ou remplacer un exercice du plan d’Aujourd’hui.",
+    points: [
+      "Touchez n’importe quel exercice prévu dans Aujourd’hui pour ouvrir sa démo 3D, ses repères techniques, vos notes et ses réglages avant de commencer.",
+      "Remplacez-le tout de suite pour aujourd’hui : le plan garde votre choix même si vous bougez le curseur de durée.",
+      "Activez Ne plus suggérer cet exercice pour l’écarter des prochains plans adaptatifs et des propositions de remplacement.",
+      "Les jours à fond ajoutent désormais une répétition ou un palier de charge sur votre premier gros mouvement, et les nouvelles variantes estiment leur charge de départ d’après vos exercices proches.",
+    ],
+    dyk: "Réglages › Séance › Détails du plan › Exercices exclus permet de réintégrer un exercice exclu à tout moment.",
   },
 };

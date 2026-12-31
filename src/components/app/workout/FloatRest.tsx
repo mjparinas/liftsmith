@@ -13,10 +13,10 @@ import { restClock } from "@/lib/tabTitle";
 import { Button } from "../ui";
 
 // Float the timer (floatRest.ts): one button on the rest card, desktop web app only, never during a set. The floating
-// window is drawn by React into the other document, so its Log set and +30 s are the workout screen's own. It lives as
+// window is drawn by React into the other document, so its Skip rest and +30 s are the workout screen's own. It lives as
 // long as this component, which the rest card holds: rest ending or the workout ending closes it.
 
-export function FloatRest({ until, total, next, onLog }: { until: number; total: number; next: string; onLog: () => void }) {
+export function FloatRest({ until, total, next, onSkip }: { until: number; total: number; next: string; onSkip: () => void }) {
   const desktop = useDesktop();
   const [win, setWin] = useState<Window | null>(null);
   const mounted = useRef(true);
@@ -52,13 +52,13 @@ export function FloatRest({ until, total, next, onLog }: { until: number; total:
       <Button kind="quiet" icon="clock" className="mt-2" onClick={() => void toggle()}>
         {win ? t("keys.floatOff") : t("keys.float")}
       </Button>
-      {win && createPortal(<FloatBody win={win} until={until} total={total} next={next} onLog={onLog} />, win.document.body)}
+      {win && createPortal(<FloatBody win={win} until={until} total={total} next={next} onSkip={onSkip} />, win.document.body)}
     </>
   );
 }
 
 /** The floating window's page. It keeps its own clock, on rest's seconds, because the workout's stops in a hidden tab. */
-function FloatBody({ win, until, total, next, onLog }: { win: Window; until: number; total: number; next: string; onLog: () => void }) {
+function FloatBody({ win, until, total, next, onSkip }: { win: Window; until: number; total: number; next: string; onSkip: () => void }) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     let id = 0;
@@ -87,8 +87,8 @@ function FloatBody({ win, until, total, next, onLog }: { win: Window; until: num
         <Button kind="ghost" icon="plus" className="flex-1" onClick={() => useApp.getState().addRest(30)} label={t("workout.add30")}>
           30 s
         </Button>
-        <Button className="flex-1" onClick={onLog}>
-          {t("workout.logSet")}
+        <Button kind="ghost" className="flex-1" onClick={onSkip}>
+          {t("workout.skipRest")}
         </Button>
       </div>
     </main>

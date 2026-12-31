@@ -2,7 +2,10 @@
 // HTML with no scripts (except /gyms/'s map, gymsNear.ts) and their own strict CSP (src/server/gymPage.ts). Anything not found gets a noindex page. A visit
 // with ?from=qr came from the gym's poster or stand and is counted (gymPosters.ts). /gyms/<city>/<gym>/report/ is the
 // Report a problem form (GET shows it, POST sends it; gymReportPage.ts). Server build only.
+import { gymFilterOf } from "@/lib/gymFilters";
 import { addressKey } from "@/server/gymDirectory";
+import { cityFilteredGyms, cityFilteredLinks } from "@/server/gymFiltered";
+import { filteredCityHtml, filteredLinksHtml } from "@/server/gymFilteredPage";
 import { cityHtml, goneHtml, GYM_GONE_HEADERS, GYM_PAGE_HEADERS, gymHtml, indexHtml, pageLang } from "@/server/gymPage";
 import { mergedPath, reportPlace } from "@/server/gymPlaceReports";
 import { cityPlaces, keptCities, movedCity, movedGym, placeBySlug } from "@/server/gymPlaces";
@@ -38,7 +41,25 @@ export async function GET(req: Request) {
       if (!p) {
         // A page that moved city (gym_moves), or a duplicate staff merged into another gym (gymPlaceReports.ts).
         const to = (await movedGym(city, gym)) ?? (await mergedPath(city, gym));
-        return to ? moved(to, u.get("poster") === "1") : gone();
+        if (to) return moved(to, u.get("poster") === "1");
+        // /gyms/<city>/24-hour/ and /gyms/<city>/wheelchair-accessible/: a gym that already has the address keeps it.
+        const filter = gymFilterOf(gym);
+        if (filter && u.get("poster") !== "1" && u.get("report") !== "1") {
+          const lists = await cityFilteredGyms(city);
+          const current = lists.find((l) => l.filter === filter);
+          if (!current) {
+            // The whole city may have moved to another address.
+            const movedTo = await movedCity(city);
+            if (movedTo) {
+              const target = (await cityFilteredGyms(movedTo.split("/")[2])).find((l) => l.filter === filter);
+              if (target) return moved(target.path);
+            }
+            return gone();
+          }
+          if (current.path !== `/gyms/${city}/${gym}/`) return moved(current.path);
+          return new Response(filteredCityHtml(city, current, lists, lang), { headers: GYM_PAGE_HEADERS });
+        }
+        return gone();
       }
       // /gyms/<city>/<gym>/report/: Report a problem with this page (gymReportPage.ts).
       if (u.get("report") === "1") return new Response(reportPageHtml(p, lang), { headers: GYM_REPORT_HEADERS });
@@ -57,8 +78,13 @@ export async function GET(req: Request) {
         const to = await movedCity(city);
         return to ? moved(to) : gone();
       }
-      const trainers = (await cityTrainers(city).catch(() => ({ people: [] }))).people.length;
-      return new Response(cityHtml(city, list, lang, trainers), { headers: GYM_PAGE_HEADERS });
+      const [trainers, filters] = await Promise.all([
+        cityTrainers(city)
+          .then((d) => d.people.length)
+          .catch(() => 0),
+        cityFilteredLinks(city, list).catch(() => []),
+      ]);
+      return new Response(cityHtml(city, list, lang, trainers, filteredLinksHtml(filters, lang)), { headers: GYM_PAGE_HEADERS });
     }
     // /gyms/ runs one script of our own (the map of the closest gyms), so it gets its own policy (gymsNear.ts). The city
     // list reads every gym row, so the server keeps it (keptCities) and the edge keeps the page an hour.

@@ -14,6 +14,7 @@ import { flameTaps, LOGO_TAP_GAP_MS } from "@/lib/eggs";
 import { can } from "@/lib/entitlements";
 import { exercise, EXERCISE_BY_ID } from "@/lib/exercises";
 import { bonusToday, freeAdaptiveLeft } from "@/lib/freeAdaptive";
+import { gameChromeOn } from "@/lib/gameChrome";
 import { itemSeconds, planSeconds } from "@/lib/generator";
 import { useOutOfOrder } from "@/lib/gymExtrasApi";
 import { activeCommit, commitIsToday, makeOneLiftPlan, shouldOfferOneLift } from "@/lib/habits";
@@ -71,8 +72,10 @@ import { CALL_STYLE, FEEL_HUE, HUE, muscleHue } from "./theme";
 import { ThirtyTodayCards } from "./ThirtyDay";
 import { FirstWorkoutCard, ProgramPicked, RestDayCard } from "./TodayDelight";
 import { TodayGame } from "./TodayGame";
+import { TodayItemSheet } from "./TodayItemSheet";
 import { CoachNoteToday } from "./Trainer";
 import { Button, Chip, CountDot, LinkToggle, ProBadge, ProTag, Ring, Section } from "./ui";
+import { useUnlocked } from "./useUnlocked";
 
 export function Flame({ weeks, freezes = 0 }: { weeks: number; freezes?: number }) {
   const lit = weeks > 0;
@@ -216,6 +219,7 @@ export function Today() {
     split,
   } = useApp();
   const [lenKey, setLenKey] = useState(0);
+  const [itemIndex, setItemIndex] = useState<number | null>(null);
   const desktop = useDesktop();
   // Once today's workout is done, Today says so instead of offering the same plan again (polish pass, 2026-11-12).
   // "Train again", or picking a plan (a routine, "Same as last time", a past workout), brings the plan back.
@@ -238,6 +242,8 @@ export function Today() {
   const member = useProMember();
   const streak = g.streak;
   const lvl = g.level;
+  const awards = useUnlocked("awards");
+  const chrome = gameChromeOn(profile);
   const focus = [...new Set(preview?.items.map((i) => i.focus) ?? [])] as Muscle[];
   const hurt = useMemo(() => activeInjuries(events), [events]);
   const mode = bodyMode(profile, now);
@@ -344,15 +350,17 @@ export function Today() {
           <div className="flex shrink-0 items-center gap-2">
             {/* No streak yet: the This week card says how many more days start one, rather than a flat 0 here. */}
             {(streak.weeks > 0 || streak.freezes > 0) && <Flame weeks={streak.weeks} freezes={streak.freezes} />}
-            <button
-              type="button"
-              onClick={() => go("achievements")}
-              aria-label={`${t("td.lv", { n: lvl.level })}. ${t("td.openAwards", { n: lvl.level })}`}
-              className="press num inline-flex h-12 items-center rounded-full border border-violet/40 bg-violet/12 px-2.5 text-sm font-bold text-violet"
-              title={t("td.lvlTitle", { title: lvl.title, into: lvl.into, span: lvl.span, next: lvl.next ?? t("td.max") })}
-            >
-              {t("td.lv", { n: lvl.level })}
-            </button>
+            {awards && chrome && (
+              <button
+                type="button"
+                onClick={() => go("achievements")}
+                aria-label={`${t("td.lv", { n: lvl.level })}. ${t("td.openAwards", { n: lvl.level })}`}
+                className="press num inline-flex h-12 items-center rounded-full border border-violet/40 bg-violet/12 px-2.5 text-sm font-bold text-violet"
+                title={t("td.lvlTitle", { title: lvl.title, into: lvl.into, span: lvl.span, next: lvl.next ?? t("td.max") })}
+              >
+                {t("td.lv", { n: lvl.level })}
+              </button>
+            )}
             {/* Liftsmith coach lives here on Today so it never fights Start workout (CoachAiBubble.tsx). */}
             <TodayCoachAiChip />
             <button
@@ -763,7 +771,7 @@ export function Today() {
                             key={it.exerciseId}
                             {...(live ? {} : reorder.row(i))}
                             data-superset={it.group ?? undefined}
-                            className={`animate-rise relative flex select-none items-center gap-3 px-4 py-3.5 transition-shadow ${i > 0 ? (joinsPrev ? "border-t border-dashed border-accent/40" : "border-t border-line/70") : ""} ${ss ? "bg-accent/10" : ""} ${look.className}`}
+                            className={`animate-rise relative flex select-none items-center gap-3 px-4 py-3.5 transition-shadow ${picked ? "flex-wrap" : ""} ${i > 0 ? (joinsPrev ? "border-t border-dashed border-accent/40" : "border-t border-line/70") : ""} ${ss ? "bg-accent/10" : ""} ${look.className}`}
                             style={{ animationDelay: `${i * 40}ms`, ...look.css }}
                           >
                             <span
@@ -786,34 +794,71 @@ export function Today() {
                                 <ExerciseStill id={it.exerciseId} n={i + 1} hue={hue} />
                               </button>
                             )}
-                            <div className={`min-w-0 flex-1 ${items.length > 1 && !live ? "max-[389px]:pr-9" : ""}`}>
-                              {ss && (
-                                <div className="flex items-center gap-1 truncate text-xs font-semibold uppercase tracking-[0.08em] text-accent">
-                                  <Icon name="link" size={12} />
-                                  {ss}
-                                </div>
-                              )}
-                              <div className="truncate font-semibold">{ex.name}</div>
-                              <div className="text-sm text-muted num">
-                                {it.label ? `${it.label} · ` : ""}
-                                {it.scheme ?? `${it.sets} × ${repsText(ex, it.target.reps)}`} ·{" "}
-                                {(it.setTargets ?? []).some((st) => st.weight > it.target.weight) ? t("td.upTo") : ""}
-                                {loadText(ex, Math.max(it.target.weight, ...(it.setTargets ?? []).map((st) => st.weight)), profile.unit)}
-                                {" · "}
-                                {it.warmup ? t("td.warmups", { count: it.warmup.length }) : ""}
-                                {t("td.mins", { n: Math.max(1, Math.round(itemSeconds(it) / 60)) })}
-                              </div>
-                              {(() => {
-                                const w = whys?.[i];
-                                const line = w ? (shared ? itemWhyWithoutLoad(w) : w.short) : "";
-                                return line ? (
-                                  <p className="mt-0.5 text-xs leading-snug text-faint" data-testid="item-why">
-                                    {line}
-                                  </p>
-                                ) : null;
-                              })()}
-                            </div>
-                            {picked ? (
+                            {/* A long muscle name (Portuguese, German) moves under the exercise rather than squeezing it. */}
+                            {(() => {
+                              const w = whys?.[i];
+                              const line = w ? (shared ? itemWhyWithoutLoad(w) : w.short) : "";
+                              const body = (
+                                <>
+                                  <span className={`block min-w-0 flex-[1_1_9rem] ${items.length > 1 && !live ? "max-[389px]:pr-9" : ""}`}>
+                                    {ss && (
+                                      <span className="flex items-center gap-1 truncate text-xs font-semibold uppercase tracking-[0.08em] text-accent">
+                                        <Icon name="link" size={12} />
+                                        {ss}
+                                      </span>
+                                    )}
+                                    <span className="block font-semibold break-words" data-testid="plan-exercise-name">
+                                      {ex.name}
+                                    </span>
+                                    <span className="block text-sm text-muted num">
+                                      {it.label ? `${it.label} · ` : ""}
+                                      {it.scheme ?? `${it.sets} × ${repsText(ex, it.target.reps)}`} ·{" "}
+                                      {(it.setTargets ?? []).some((st) => st.weight > it.target.weight) ? t("td.upTo") : ""}
+                                      {loadText(
+                                        ex,
+                                        Math.max(it.target.weight, ...(it.setTargets ?? []).map((st) => st.weight)),
+                                        profile.unit,
+                                      )}
+                                      {" · "}
+                                      {it.warmup ? t("td.warmups", { count: it.warmup.length }) : ""}
+                                      {t("td.mins", { n: Math.max(1, Math.round(itemSeconds(it) / 60)) })}
+                                    </span>
+                                    {line ? (
+                                      <span className="mt-0.5 block text-xs leading-snug text-faint" data-testid="item-why">
+                                        {line}
+                                      </span>
+                                    ) : null}
+                                  </span>
+                                  {it.injuryPct ? (
+                                    <span className="shrink-0 rounded-full bg-warn/15 px-2.5 py-0.5 text-xs font-medium text-warn">
+                                      {t(it.mode ? `preg.td.${it.mode}` : "td.injury", { n: it.injuryPct })}
+                                    </span>
+                                  ) : (
+                                    <span
+                                      className={`shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-medium ${items.length > 1 && !live ? "hidden min-[390px]:inline" : ""}`}
+                                      style={{ borderColor: `color-mix(in srgb, ${hue} 35%, transparent)`, color: hue }}
+                                    >
+                                      {MUSCLE_LABEL[it.focus]}
+                                    </span>
+                                  )}
+                                </>
+                              );
+                              return live ? (
+                                <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-2">{body}</div>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    haptic("tick");
+                                    setItemIndex(i);
+                                  }}
+                                  className="press flex min-h-11 min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-2 rounded-xl text-left"
+                                >
+                                  {body}
+                                </button>
+                              );
+                            })()}
+                            {picked && (
                               <MoveButtons
                                 name={ex.name}
                                 canUp={i > 0}
@@ -822,17 +867,6 @@ export function Today() {
                                 onDown={() => reorder.step(i, 1)}
                                 onDone={() => reorder.setPicked(null)}
                               />
-                            ) : it.injuryPct ? (
-                              <span className="shrink-0 rounded-full bg-warn/15 px-2.5 py-0.5 text-xs font-medium text-warn">
-                                {t(it.mode ? `preg.td.${it.mode}` : "td.injury", { n: it.injuryPct })}
-                              </span>
-                            ) : (
-                              <span
-                                className={`shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-medium ${items.length > 1 && !live ? "hidden min-[390px]:inline" : ""}`}
-                                style={{ borderColor: `color-mix(in srgb, ${hue} 35%, transparent)`, color: hue }}
-                              >
-                                {MUSCLE_LABEL[it.focus]}
-                              </span>
                             )}
                             {/* Sits on the line between this exercise and the one above, which is the pair it joins. */}
                             {i > 0 && !live && (
@@ -940,6 +974,7 @@ export function Today() {
           </div>
         </div>
       )}
+      <TodayItemSheet index={live ? null : itemIndex} items={items} gym={gym} hurt={hurt} onClose={() => setItemIndex(null)} />
     </div>
   );
 }

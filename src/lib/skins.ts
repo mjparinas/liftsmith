@@ -76,10 +76,10 @@ export function skinsForBadge(id: string): { tier: Tier; skin: LifterSkin }[] {
   return LIFTER_SKINS.filter((s) => s.badge?.id === id).map((s) => ({ tier: s.badge!.tier, skin: s }));
 }
 
-/** The default lifter skin when none is picked or a saved skin is locked (PR #760: classic hybrid flesh). */
-export const DEFAULT_SKIN: LifterSkinId = "hybrid";
+/** The default lifter skin when none is picked or a saved skin is locked (the wireframe, Melvin 2026-12-26). */
+export const DEFAULT_SKIN: LifterSkinId = "holo";
 
-/** The skin to draw: the picked one if it's unlocked, otherwise Hybrid flesh (`hybrid`). */
+/** The skin to draw: the picked one if it's unlocked, otherwise Classic cyan (`holo`). */
 export function activeSkin(picked: string | undefined, c: UnlockContext): LifterSkin {
   const s = picked ? SKIN_BY_ID.get(picked) : undefined;
   return s && skinUnlocked(s, c) ? s : SKIN_BY_ID.get(DEFAULT_SKIN)!;

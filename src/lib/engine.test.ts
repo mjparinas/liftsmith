@@ -33,6 +33,9 @@ describe("exercise library", () => {
       expect(e.primary.length).toBeGreaterThan(0);
       expect(e.cues.length).toBeGreaterThan(0);
     }
+    expect(exercise("incline-bench-press").primary).toEqual(["chest"]);
+    expect(exercise("db-incline-press").primary).toEqual(["chest"]);
+    expect(exercise("incline-machine-press").primary).toEqual(["chest"]);
   });
   it("has bodyweight exercises for every major muscle", () => {
     const bw = EXERCISES.filter((e) => e.needs.length === 0);

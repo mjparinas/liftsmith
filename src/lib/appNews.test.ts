@@ -27,13 +27,13 @@ describe("releases", () => {
   });
 
   // docs/decisions/app-versions.md: a feature bumps the minor version and comes with its release here, a fix
-  // bumps the patch, and several bumps before one promotion share the top release.
-  it("are keyed by version, newest first, and the newest matches package.json's minor version", () => {
+  // bumps the patch, and several bumps before one promotion share the top release (moving its version up so
+  // scripts/play-notes.mjs always finds the exact version in package.json).
+  it("are keyed by version, newest first, and the newest matches package.json's version", () => {
     const versions = RELEASES.map((r) => r.version);
     for (const v of versions) expect(v).toMatch(/^\d+\.\d+\.\d+$/);
     for (let i = 1; i < versions.length; i++) expect(compareVersions(versions[i - 1]!, versions[i]!), versions[i]).toBeGreaterThan(0);
-    expect(compareVersions(LATEST.version, pkg.version)).toBeLessThanOrEqual(0);
-    expect(LATEST.version.split(".").slice(0, 2), "a minor bump needs a release in RELEASES").toEqual(pkg.version.split(".").slice(0, 2));
+    expect(LATEST.version, "every version bump needs RELEASES[0].version updated for Play release notes").toBe(pkg.version);
   });
 
   it("have a title and a body for every change in every language", () => {

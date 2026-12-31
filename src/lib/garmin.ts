@@ -16,11 +16,7 @@ type Plugin = {
   addListener?(event: "change", cb: () => void): ListenerHandle | Promise<ListenerHandle>;
 };
 
-/**
- * The watch app's page in Garmin's Connect IQ Store. Empty until Garmin approves the first upload; Connected apps
- * then shows a "Get the watch app" button. Set it to the listing's link (apps.garmin.com/apps/<store id>).
- */
-export const GARMIN_STORE_URL = "";
+export { GARMIN_STORE_URL } from "./garminStore";
 
 function plugin(): Plugin | undefined {
   if (typeof window === "undefined" || platform() === "web") return undefined;

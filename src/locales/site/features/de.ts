@@ -79,6 +79,10 @@ export const de: FeaturesText = {
     },
   },
   features: {
+    "today-swap-exclude": {
+      name: "Übungen vor dem Start tauschen und ausschließen",
+      body: "Tippe vor dem Start auf eine geplante Übung unter Heute, um die 3D-Anleitung zu prüfen, sie direkt zu tauschen oder eine Übung auszuschließen, damit der adaptive Plan und Tauschvorschläge sie nie wieder anbieten. Neue Varianten schätzen ihr Startgewicht außerdem aus verwandten Übungen, die du bereits eingetragen hast.",
+    },
     "gym-widgets": {
       name: "Widgets für die Website deines Studios",
       body: "Offizielle Studios zeigen ihren Kursplan, ihre Geräte oder ein „Finde uns auf Liftsmith“-Abzeichen mit einer Zeile Code auf ihrer eigenen Website. Sie bleiben von selbst aktuell, in der gewählten Sprache und Optik, und verlinken auf die Seite des Studios.",
@@ -824,7 +828,7 @@ export const de: FeaturesText = {
     },
     "desk-keys": {
       name: "Tastatursuche und schwebender Pausentimer",
-      body: "In der Desktop-Web-App öffnet Ctrl oder ⌘K jede Ansicht oder Einstellung, ? listet die Kürzel, und G plus ein Buchstabe wechselt den Tab. In der Pause öffnet Timer schweben lassen ein kleines Fenster obenauf mit Countdown, Satz eintragen und +30 s, wo der Browser es kann. Der Tab-Titel zeigt den Countdown neben ungelesenen Coach-Nachrichten.",
+      body: "In der Desktop-Web-App öffnet Ctrl oder ⌘K jede Ansicht oder Einstellung, ? listet die Kürzel, und G plus ein Buchstabe wechselt den Tab. In der Pause öffnet Timer schweben lassen ein kleines Fenster obenauf mit Countdown, Pause überspringen und +30 s, wo der Browser es kann. Der Tab-Titel zeigt den Countdown neben ungelesenen Coach-Nachrichten.",
       note: "Web-App in einem breiten Fenster mit Maus. Der schwebende Timer braucht Chrome oder Edge.",
     },
     "web-install": {
