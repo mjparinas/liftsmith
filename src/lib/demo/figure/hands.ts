@@ -84,13 +84,19 @@ function closed(motion: Motion, id: string, s: Side, poses: readonly Joints[], p
 }
 
 interface Contact {
+  /** How far the hand has come off the surface: the palm rises with it and only then lets the fingers hang. */
+  off: number;
   /** 0 clear of the surface to 1 resting on it. */
   on: number;
   up: Vec;
   at: Vec;
 }
 const NEAR = 0.05;
-const CLEAR = 0.15;
+/** Where the fingers start to hang: with the hand lower than this they'd reach through the floor. */
+const LET = 0.09;
+const CLEAR = 0.2;
+/** A hand beside a bench or a box is clear of it sooner. */
+const BESIDE = 0.15;
 
 /** The floor, bench or wall under a hand, in the figure's own frame. */
 function surface(hand: Vec, d: number, place: Placement, props: ReturnType<NonNullable<Motion["props"]>>): Contact | null {
@@ -99,7 +105,8 @@ function surface(hand: Vec, d: number, place: Placement, props: ReturnType<NonNu
   const height = placeVec(hand, place.roll(d), place.lift, place.shiftZ, place.yaw(d))[1];
   const z = -Math.sin(roll);
   const up: Vec = [-z * Math.sin(turn), Math.cos(roll), z * Math.cos(turn)];
-  let best: Contact | null = height < CLEAR ? { on: 1 - smooth(NEAR, CLEAR, height), up, at: sub(hand, mul(up, height)) } : null;
+  let best: Contact | null =
+    height < CLEAR ? { off: Math.max(0, height - NEAR), on: 1 - smooth(LET, CLEAR, height), up, at: sub(hand, mul(up, height)) } : null;
   for (const p of props) {
     if (p.kind !== "box" || p.follow || p.rise) continue;
     const a = ((p.tilt ?? 0) * Math.PI) / 180;
@@ -112,11 +119,11 @@ function surface(hand: Vec, d: number, place: Placement, props: ReturnType<NonNu
     const face = past.indexOf(Math.max(...past));
     const gap = past[face]!;
     // the top of a bench or a wall's face; never the underside or the ends of a thin plate
-    if (gap < -0.06 || gap > CLEAR || past.some((v, k) => k !== face && v > 0.03)) continue;
+    if (gap < -0.06 || gap > BESIDE || past.some((v, k) => k !== face && v > 0.03)) continue;
     const out = mul(axes[face]!, Math.sign(dot(q, axes[face]!)) || 1);
     if (out[1] < -0.3 || Math.min(...p.size.filter((_, k) => k !== face)) < 0.12) continue;
-    const on = 1 - smooth(NEAR, CLEAR, Math.max(0, gap));
-    if (!best || on > best.on) best = { on, up: out, at: sub(hand, mul(out, gap)) };
+    const on = 1 - smooth(NEAR, BESIDE, Math.max(0, gap));
+    if (!best || on > best.on) best = { off: 0, on, up: out, at: sub(hand, mul(out, gap)) };
   }
   return best;
 }
@@ -167,7 +174,7 @@ export function planHands(
     const ahead = len(spine) > 0.35 ? spine : flatOn([1, 0, 0]);
     const fingers = norm(lerpV(norm(ahead), len(fore) > 1e-3 ? norm(fore) : norm(ahead), lying));
     const back = lying * palm.long + (1 - lying) * 0.02;
-    const wrist = add(add(c.at, mul(c.up, palm.thick + 0.002)), mul(fingers, -back));
+    const wrist = add(add(c.at, mul(c.up, palm.thick + 0.002 + c.off)), mul(fingers, -back));
     return { open: 1, flat: c.on, up: c.up, fingers, wrist };
   };
   const at = (J: Joints, d: number): Hands => ({ L: one("L", J, d), R: one("R", J, d) });

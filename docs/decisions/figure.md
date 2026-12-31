@@ -29,6 +29,18 @@ included. This file holds how the figure is drawn; what each exercise looks like
   shoulders with the elbows high in a front squat), stays centred on the lifter, and clears the head, thighs and shins on
   the way past. Feet stay planted where the exercise puts them, on the ball of the foot when the heel is up, and toes don't
   go through the floor.
+- **Knees and hands stay above the floor in a burpee** (Melvin, 2026-12-30: "fix the knees dipping into the floor on
+  burpees"; the thighs went 6 cm under). When the feet jump back to a plank or in from it, the shoulders stay over the
+  hands, the hips pike up and the feet leave the floor (`jumpedTo` on a `Key`, `keyframes` in `motions.ts`), in every
+  burpee, squat thrust and devil press. A hand on the floor doesn't move while the chest trails the hips (`natural.ts`),
+  and one coming off it keeps its palm level until the fingers have room to hang (`hands.ts`). A new move where the feet
+  jump to a plank sets `jumpedTo`.
+- **A kneeling knee rests on the floor, not in it** (Melvin, 2026-12-30: "fix these … thighs on knee push-ups, knee
+  planks and the cobra stretch, and the head on handstand push-ups"; 5 to 6 cm under). A move on the knees or lying face
+  down puts the ankle with `ankleBehind(body, knee, z)` and the knee at `KNEEL.knee` (`rig.ts`), never by eye: slack in the
+  leg folds the knee down. A handstand push-up stops when the crown touches, and in a glute bridge the chin tucks as the
+  hips rise (`layHead`). Known leftovers, 2 to 3.5 cm for a moment: mountain climbers (the stride needs redrawing), the
+  hindu push-up, and the straight forearm in archer and typewriter push-ups.
 
 ## How it's built
 

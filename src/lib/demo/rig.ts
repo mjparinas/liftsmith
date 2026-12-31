@@ -504,6 +504,17 @@ export interface PoseOpts {
 }
 
 /** Turns a pose into every joint, solving knees and elbows with IK. */
+/** Where the middle of a knee sits with its skin just resting on the floor, and an ankle with the foot laid back. */
+export const KNEEL = { knee: 0.075, ankle: 0.071 };
+/**
+ * The ankle that puts a leg's knee exactly at `knee`. Aiming the ankle by eye leaves slack in the leg, and the knee
+ * folds down through the floor to take it up (Melvin, 2026-12-30: knee push-ups, knee planks and the cobra).
+ */
+export function ankleBehind(B: Body, knee: Vec, z: number, y = KNEEL.ankle): Vec {
+  const up = knee[1] - y;
+  return V(knee[0] - Math.sqrt(B.shin * B.shin - up * up), y, z);
+}
+
 export function solve(pose: Pose, B: Body, o: PoseOpts): Joints {
   const up = norm(sub(pose.sh, pose.hip));
   const blend = pose.headBlend ?? 0.45;

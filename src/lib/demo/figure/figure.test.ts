@@ -245,6 +245,82 @@ describe("the feet", () => {
   });
 });
 
+describe("burpees and the floor", () => {
+  // Melvin, 2026-12-30: "fix the knees dipping into the floor on burpees". They went 6 cm under as the feet jumped back.
+  const BURPEES = EXERCISES.map((e) => e.id).filter((id) => /burpee|sprawl|squat-thrust|plank-to-squat|devil-press/.test(id));
+  for (const key of KEYS)
+    it(`${key}: the knees stay off the floor while the feet jump back and in, in every kind of burpee`, () => {
+      expect(BURPEES.length).toBeGreaterThan(10);
+      const F = FIGURES[key];
+      const legs = pointsOf(F, /thigh|shin/);
+      for (const id of BURPEES) {
+        const p = perform(id, BODIES[key], F);
+        const out = new Float32Array(F.n * 3);
+        for (const d of samples(p.motion, 40)) {
+          p.skin(p.posed(d), out);
+          expect(Math.min(...legs.map((i) => out[i * 3 + 1]!)), `${id} at ${d}`).toBeGreaterThan(-0.012);
+        }
+      }
+    });
+
+  it("leave the hands where they're planted, on the floor and never in it, as the demo plays", () => {
+    for (const key of KEYS) {
+      const F = FIGURES[key];
+      const fingers = pointsOf(F, /hand/);
+      const out = new Float32Array(F.n * 3);
+      for (const id of ["burpee", "half-burpee", "kb-burpee-deadlift", "burpee-pull-up"]) {
+        const p = perform(id, BODIES[key], F);
+        for (let i = 0; i < 120; i++) {
+          const m = p.moment((i / 120) * p.rep);
+          const [x, y] = p.posed(m.d).J.handR;
+          if (y < 0.035) expect(Math.hypot(m.J.handR[0] - x, m.J.handR[1] - y), `${id} hand at ${m.d}`).toBeLessThan(0.004);
+          p.skin(m, out);
+          expect(Math.min(...fingers.map((k) => out[k * 3 + 1]!)), `${id} fingers at ${m.d}`).toBeGreaterThan(-0.008);
+        }
+      }
+    }
+  });
+
+  it("keep the feet planted in a plank the feet only jump through", () => {
+    const { J } = perform("lateral-burpee", BODIES.male, FIGURES.male).posed(0.2);
+    expect(J.ankleL[1]).toBeGreaterThan(0.13);
+  });
+});
+
+describe("knees, thighs and heads on the floor", () => {
+  // Melvin, 2026-12-30: thighs went 5 to 6 cm under on the kneeling moves, the head 5 cm on a handstand push-up
+  const MOVES = ["knee-push-up", "knee-plank", "stretch:cobra", "handstand-push-up", "superman", "glute-bridge", "band-leg-curl"];
+  for (const key of KEYS)
+    it(`${key}: rest on it, never in it`, () => {
+      const F = FIGURES[key];
+      const skin = pointsOf(F, /thigh|shin|head|torso/);
+      const out = new Float32Array(F.n * 3);
+      for (const id of MOVES) {
+        const p = perform(id, BODIES[key], F);
+        for (const d of samples(p.motion, 24)) {
+          p.skin(p.posed(d), out);
+          expect(Math.min(...skin.map((i) => out[i * 3 + 1]!)), `${id} at ${d}`).toBeGreaterThan(-0.015);
+        }
+      }
+    });
+
+  it("still bring the head right down to the floor at the bottom of a handstand push-up", () => {
+    for (const key of KEYS) {
+      const F = FIGURES[key];
+      const p = perform("handstand-push-up", BODIES[key], F);
+      const out = new Float32Array(F.n * 3);
+      p.skin(p.posed(1), out);
+      expect(Math.min(...pointsOf(F, /head/).map((i) => out[i * 3 + 1]!))).toBeLessThan(0.03);
+    }
+  });
+
+  it("keep the knees in one place through a knee push-up", () => {
+    const { motion } = perform("knee-push-up", BODIES.male, FIGURES.male);
+    const knees = samples(motion, 12).map((d) => jointsAt(motion, BODIES.male, d).kneeR);
+    for (const k of knees) expect(Math.hypot(k[0] - knees[0]![0], k[1] - knees[0]![1])).toBeLessThan(0.01);
+  });
+});
+
 describe("the muscles and the lifter's own shape", () => {
   it("paints every muscle on both bodies, the same on the left and the right", () => {
     for (const key of KEYS) {

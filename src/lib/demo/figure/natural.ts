@@ -222,15 +222,18 @@ export function moment(m: Motion, B: Body, c: Clock, an: Anchors, t: number, qui
   const hands = { L: sideOf(now.hand, "L", -1, o.grip), R: sideOf(now.hand, "R", 1, o.grip) };
   const P: Pose = { ...now };
   if (!an.shFixed && !an.contact) {
-    const k = an.handFixed ? 0.3 : 1;
+    // hands on the floor (a burpee) stay put for as long as they're down, even when the rep moves them later
+    const low = Math.min(hands.L[1], hands.R[1]);
+    const down = m.roll ? 0 : 1 - settle(clamp((low - 0.04) / 0.14, 0, 1));
+    const k = an.handFixed ? 0.3 : lerp(1, 0.3, down);
     const sh = add(now.hip, mul(norm(add(mul(spine, 1 - k), mul(late, k))), gap(now.sh, now.hip)));
     const by = sub(sh, now.sh);
     P.sh = sh;
     if (!an.handFixed) {
       // arms hanging straight down let the shoulders go without the bar, so it never swings into the shins
-      const down = now.bar ? -norm(sub(now.bar, now.sh))[1] : 0;
-      by[0] *= 1 - clamp((down - 0.6) / 0.3, 0, 1);
-      for (const [s] of SIDES) hands[s] = add(hands[s], by);
+      const hang = now.bar ? -norm(sub(now.bar, now.sh))[1] : 0;
+      by[0] *= 1 - clamp((hang - 0.6) / 0.3, 0, 1);
+      for (const [s] of SIDES) hands[s] = add(hands[s], mul(by, 1 - down));
       if (now.bar) P.bar = add(now.bar, by);
     }
   }

@@ -2,8 +2,10 @@ import { motionFor, type Motion } from "./motions";
 import {
   add,
   ANKLE_H,
+  ankleBehind,
   clamp,
   ik,
+  KNEEL,
   len,
   lerp,
   lerpV,
@@ -760,15 +762,16 @@ function cobra(): Motion {
     load: "none",
     stance: 0.1,
     pose(B, d) {
-      const hip = V(0, FLOOR_HIP);
+      const hip = V(0, FLOOR_HIP + 0.015);
       const e = lerp(14, 40, d);
       const sh = torsoAt(B, hip, 90 - e);
       const hand = (sgn: number) => arm(B, hip, sh, sgn, V(sh[0] - 0.02, 0.04, sgn * (B.shW + 0.08)), 0.99);
-      const ankle = (sgn: number) => leg(B, hip, sgn, V(-legMax(B), ANKLE_H + 0.01, sgn * 0.12), 0.98);
+      const fall = hip[1] - KNEEL.knee;
+      const knee = V(-Math.sqrt(B.thigh * B.thigh - fall * fall), KNEEL.knee);
       return {
         hip,
         sh,
-        ankle: per(ankle(-1), ankle(1)),
+        ankle: per(ankleBehind(B, knee, -0.12), ankleBehind(B, knee, 0.12)),
         foot: 85,
         kneePole: V(0, -1, 0.1),
         hand: per(hand(-1), hand(1)),
