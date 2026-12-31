@@ -7,6 +7,9 @@ export const en = {
   "wn.c.burpeeFloor.title": "Burpees stay above the floor",
   "wn.c.burpeeFloor.body":
     "In the 3D demos of burpees and other jump-back moves, the hips now lift as the feet jump, so the knees no longer sink through the floor. Knees, hands and heads now rest on the floor in knee push-ups, planks, handstands and bridges too.",
+  "wn.c.climberStride.title": "Mountain climbers drive the knee under the chest",
+  "wn.c.climberStride.body":
+    "In the 3D demos, mountain climbers now bring each knee up under the chest, archer push-ups keep the far arm straight, and the band-assisted hamstring lower shows its band from overhead. Reverse Nordics now lean back, not forward. Dive push-ups, the pigeon stretch and the lunge with a reach no longer dip into the floor.",
   "wn.c.newsDay.title": "What's new shows the right day",
   "wn.c.newsDay.body": "What's new was dated 1 January 2027. The sheet and the website now show the day the release reached the apps.",
   "wn.c.todaySwapExclude.title": "Swap or exclude exercises from Today",
@@ -725,6 +728,9 @@ export const es: Partial<Record<Key, Message>> = {
   "wn.c.burpeeFloor.title": "Los burpees ya no atraviesan el suelo",
   "wn.c.burpeeFloor.body":
     "En las demos 3D de burpees y otros ejercicios con salto atrás, la cadera sube cuando saltan los pies, así que las rodillas ya no se hunden en el suelo. Rodillas, manos y cabeza también descansan sobre el suelo en flexiones de rodillas, planchas, pinos y puentes.",
+  "wn.c.climberStride.title": "Los escaladores llevan la rodilla bajo el pecho",
+  "wn.c.climberStride.body":
+    "En las demos 3D, los escaladores ahora llevan cada rodilla bajo el pecho, las flexiones de arquero mantienen recto el brazo lejano y el descenso de isquios asistido muestra la banda desde arriba. El nórdico inverso ahora se inclina hacia atrás, no hacia delante. Las flexiones de buceo, la paloma y la zancada con alcance ya no se hunden en el suelo.",
   "wn.c.newsDay.title": "Novedades muestra el día correcto",
   "wn.c.newsDay.body":
     "Novedades estaba fechado el 1 de enero de 2027. La hoja y la web ahora muestran el día en que la versión llegó a las apps.",
@@ -1470,6 +1476,9 @@ export const fr: Partial<Record<Key, Message>> = {
   "wn.c.burpeeFloor.title": "Les burpees restent au-dessus du sol",
   "wn.c.burpeeFloor.body":
     "Dans les démos 3D des burpees et des autres mouvements avec saut arrière, les hanches montent quand les pieds sautent : les genoux ne traversent plus le sol. Genoux, mains et tête reposent aussi sur le sol dans les pompes sur les genoux, les planches, les équilibres et les ponts.",
+  "wn.c.climberStride.title": "Les grimpeurs ramènent le genou sous la poitrine",
+  "wn.c.climberStride.body":
+    "Dans les démos 3D, les grimpeurs ramènent maintenant chaque genou sous la poitrine, les pompes archer gardent le bras éloigné tendu et la descente des ischios assistée montre son élastique fixé en haut. Le Nordic inversé se penche maintenant en arrière, pas en avant. Les pompes plongeantes, le pigeon et la fente avec rotation ne s’enfoncent plus dans le sol.",
   "wn.c.newsDay.title": "Les nouveautés affichent le bon jour",
   "wn.c.newsDay.body":
     "Les nouveautés étaient datées du 1er janvier 2027. La fiche et le site indiquent maintenant le jour où la version est arrivée dans les apps.",
@@ -2219,6 +2228,9 @@ export const de: Partial<Record<Key, Message>> = {
   "wn.c.burpeeFloor.title": "Burpees bleiben über dem Boden",
   "wn.c.burpeeFloor.body":
     "In den 3D-Demos von Burpees und anderen Übungen mit Sprung nach hinten hebt sich jetzt die Hüfte beim Sprung, sodass die Knie nicht mehr im Boden versinken. Auch bei Knie-Liegestützen, Planks, Handständen und Brücken liegen Knie, Hände und Kopf jetzt auf dem Boden.",
+  "wn.c.climberStride.title": "Bergsteiger ziehen das Knie unter die Brust",
+  "wn.c.climberStride.body":
+    "In den 3D-Demos ziehen Bergsteiger jetzt jedes Knie unter die Brust, Bogenschützen-Liegestütze halten den äußeren Arm gestreckt, und beim Beinbeuger-Absenken mit Band kommt das Band von oben. Der Reverse Nordic lehnt sich jetzt nach hinten statt nach vorn. Tauch-Liegestütze, die Taube und der Ausfallschritt mit Rotation sinken nicht mehr in den Boden.",
   "wn.c.newsDay.title": "Neuigkeiten zeigen den richtigen Tag",
   "wn.c.newsDay.body":
     "Neuigkeiten waren auf den 1. Januar 2027 datiert. Das Blatt und die Website zeigen jetzt den Tag, an dem die Version in den Apps ankam.",
@@ -2962,6 +2974,9 @@ export const it: Partial<Record<Key, Message>> = {
   "wn.c.burpeeFloor.title": "I burpee restano sopra il pavimento",
   "wn.c.burpeeFloor.body":
     "Nelle demo 3D dei burpee e degli altri esercizi con salto indietro, ora le anche salgono mentre i piedi saltano, quindi le ginocchia non affondano più nel pavimento. Ginocchia, mani e testa ora poggiano a terra anche nei piegamenti sulle ginocchia, nei plank, nelle verticali e nei ponti.",
+  "wn.c.climberStride.title": "I mountain climber portano il ginocchio sotto il petto",
+  "wn.c.climberStride.body":
+    "Nelle demo 3D i mountain climber ora portano ogni ginocchio sotto il petto, i piegamenti dell’arciere tengono teso il braccio lontano e la discesa dei femorali assistita mostra l’elastico dall’alto. Il reverse Nordic ora si inclina all’indietro, non in avanti. I piegamenti a tuffo, il piccione e l’affondo con allungo non affondano più nel pavimento.",
   "wn.c.newsDay.title": "Le novità mostrano il giorno giusto",
   "wn.c.newsDay.body":
     "Le novità erano datate 1 gennaio 2027. Il foglio e il sito ora mostrano il giorno in cui la versione è arrivata nelle app.",
@@ -3704,6 +3719,9 @@ export const ja: Partial<Record<Key, Message>> = {
   "wn.c.burpeeFloor.title": "バーピーの膝が床に沈まなくなりました",
   "wn.c.burpeeFloor.body":
     "バーピーなど足を後ろに跳ばす種目の3Dデモで、足を跳ばすときに腰が上がるようになり、膝が床を突き抜けなくなりました。膝つき腕立て伏せ、プランク、逆立ち、ブリッジでも、膝や手、頭が床の上に乗るようになりました。",
+  "wn.c.climberStride.title": "マウンテンクライマーの膝が胸の下まで来るようになりました",
+  "wn.c.climberStride.body":
+    "3Dデモで、マウンテンクライマーは膝を胸の下まで引きつけ、アーチャープッシュアップは遠い方の腕をまっすぐに保ち、バンド補助のハムストリング種目は頭上からのバンドを表示するようになりました。リバースノルディックは前ではなく後ろに倒れます。ダイブプッシュアップ、鳩のポーズ、リーチ付きランジも床に沈まなくなりました。",
   "wn.c.newsDay.title": "新着情報の日付が正しくなりました",
   "wn.c.newsDay.body": "新着情報の日付が2027年1月1日になっていました。シートとサイトでは、そのリリースがアプリに届いた日を表示します。",
   "wn.c.todaySwapExclude.title": "「今日」から種目の入れ替えと除外が可能に",
@@ -4406,6 +4424,9 @@ export const pt: Partial<Record<Key, Message>> = {
   "wn.c.burpeeFloor.title": "Os burpees não atravessam mais o chão",
   "wn.c.burpeeFloor.body":
     "Nas demos 3D de burpees e outros exercícios com salto para trás, o quadril agora sobe quando os pés saltam, então os joelhos não afundam mais no chão. Joelhos, mãos e cabeça também repousam sobre o chão em flexões de joelhos, pranchas, paradas de mão e pontes.",
+  "wn.c.climberStride.title": "O escalador leva o joelho até embaixo do peito",
+  "wn.c.climberStride.body":
+    "Nas demos 3D, o escalador agora leva cada joelho até embaixo do peito, a flexão arqueiro mantém o braço de fora esticado e a descida de posterior assistida mostra o elástico vindo de cima. O nórdico reverso agora inclina para trás, não para a frente. A flexão hindu, o pombo e o avanço com alcance não afundam mais no chão.",
   "wn.c.newsDay.title": "As novidades mostram o dia certo",
   "wn.c.newsDay.body":
     "As novidades estavam datadas de 1 de janeiro de 2027. A folha e o site agora mostram o dia em que a versão chegou aos apps.",
@@ -5139,6 +5160,9 @@ export const ko: Partial<Record<Key, Message>> = {
   "wn.c.burpeeFloor.title": "버피 동작이 더 이상 바닥을 뚫지 않습니다",
   "wn.c.burpeeFloor.body":
     "버피처럼 발을 뒤로 점프하는 운동의 3D 데모에서 이제 발이 뛸 때 엉덩이가 올라가 무릎이 바닥 아래로 들어가지 않습니다. 무릎 푸시업, 플랭크, 물구나무, 브리지에서도 무릎과 손, 머리가 바닥 위에 놓입니다.",
+  "wn.c.climberStride.title": "마운틴 클라이머의 무릎이 가슴 아래까지 올라옵니다",
+  "wn.c.climberStride.body":
+    "3D 데모에서 이제 마운틴 클라이머는 무릎을 가슴 아래까지 당기고, 아처 푸시업은 먼 쪽 팔을 곧게 유지하며, 밴드 보조 햄스트링 운동은 위에서 내려오는 밴드를 보여 줍니다. 리버스 노르딕은 이제 앞이 아니라 뒤로 기울입니다. 다이브 푸시업, 비둘기 자세, 런지 앤 리치도 더 이상 바닥에 파묻히지 않습니다.",
   "wn.c.newsDay.title": "새 소식에 올바른 날짜가 표시됩니다",
   "wn.c.newsDay.body":
     "새 소식의 날짜가 2027년 1월 1일로 되어 있었습니다. 시트와 웹사이트는 이제 그 릴리스가 앱에 도착한 날을 보여 줍니다.",
@@ -5820,6 +5844,9 @@ export const pl: Partial<Record<Key, Message>> = {
   "wn.c.burpeeFloor.title": "Burpees nie przechodzą już przez podłogę",
   "wn.c.burpeeFloor.body":
     "W demonstracjach 3D burpees i innych ćwiczeń z wyskokiem nóg w tył biodra unoszą się teraz podczas skoku, więc kolana nie zapadają się już w podłogę. Kolana, dłonie i głowa opierają się teraz na podłodze także w pompkach na kolanach, plankach, staniu na rękach i mostkach.",
+  "wn.c.climberStride.title": "Wspinaczka górska prowadzi kolano pod klatkę",
+  "wn.c.climberStride.body":
+    "W demonstracjach 3D wspinaczka górska prowadzi teraz każde kolano pod klatkę piersiową, pompki łucznika trzymają dalszą rękę prosto, a opuszczanie na dwugłowe z gumą pokazuje gumę zaczepioną u góry. Odwrotny nordic odchyla się teraz do tyłu, a nie do przodu. Pompki hinduskie, gołąb i wykrok z sięganiem nie zapadają się już w podłogę.",
   "wn.c.newsDay.title": "Co nowego pokazuje właściwy dzień",
   "wn.c.newsDay.body":
     "Co nowego było datowane na 1 stycznia 2027. Arkusz i strona pokazują teraz dzień, w którym wydanie trafiło do aplikacji.",
@@ -6550,6 +6577,9 @@ export const tr: Partial<Record<Key, Message>> = {
   "wn.c.burpeeFloor.title": "Burpee hareketleri artık zeminin üstünde",
   "wn.c.burpeeFloor.body":
     "Burpee ve ayakların geriye sıçradığı diğer hareketlerin 3B gösterimlerinde artık ayaklar sıçrarken kalça yükseliyor, böylece dizler zemine batmıyor. Diz üstü şınav, plank, amuda kalkma ve köprülerde de dizler, eller ve baş artık zeminin üstünde duruyor.",
+  "wn.c.climberStride.title": "Mountain climber dizi göğsün altına çekiyor",
+  "wn.c.climberStride.body":
+    "3B gösterimlerde mountain climber artık her dizi göğsün altına çekiyor, okçu şınavda uzaktaki kol düz kalıyor ve bant destekli arka bacak hareketinde bant yukarıdan geliyor. Reverse Nordic artık öne değil arkaya eğiliyor. Dive şınav, güvercin ve uzanmalı lunge artık zemine batmıyor.",
   "wn.c.newsDay.title": "Yenilikler doğru günü gösteriyor",
   "wn.c.newsDay.body": "Yenilikler 1 Ocak 2027 tarihli görünüyordu. Sayfa ve site artık sürümün uygulamalara ulaştığı günü gösteriyor.",
   "wn.c.todaySwapExclude.title": "Bugün ekranından egzersiz değiştir veya hariç tut",

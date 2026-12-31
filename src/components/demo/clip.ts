@@ -102,7 +102,7 @@ export async function figureClip(o: {
       paint(at, at.effort, turn, out);
     },
     still(out) {
-      paint(p.posed(stillPoint(motion.phases)), 1, 0, out);
+      paint(p.posed(stillPoint(motion)), 1, 0, out);
     },
     dispose: () => scene.dispose(),
   };

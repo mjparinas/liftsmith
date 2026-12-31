@@ -60,6 +60,8 @@ export interface Motion {
   restOn?: number;
   /** Whole-figure turn about the vertical axis in degrees (a jump with a half turn). */
   yaw?: (d: number) => number;
+  /** Where in the rep a still picture is taken, when halfway through the hardest phase doesn't show the move. */
+  still?: number;
 }
 
 // ---------- shared helpers ----------
@@ -902,6 +904,8 @@ interface PushUpOpts {
   rotate?: boolean;
   /** Hands on a medicine ball. */
   ball?: boolean;
+  /** Starts only as high as straight arms reach to hands this wide. */
+  locked?: boolean;
 }
 function pushUp(o: PushUpOpts): Motion {
   const lower = TEMPO.lowerFirst(
@@ -927,7 +931,8 @@ function pushUp(o: PushUpOpts): Motion {
       const legL = o.knees ? B.thigh : legMax(B) * 0.99;
       const Lb = legL + B.torso;
       const r = reach(B) * 0.97;
-      const shTop = handY + Math.sqrt(r * r - back * back);
+      const out = o.locked ? (o.width ?? 0.22) - B.shW : 0;
+      const shTop = handY + Math.sqrt(r * r - back * back - out * out);
       const shBot = o.scap ? shTop - 0.05 : o.deficit ? handY - 0.02 : handY + (o.close ? 0.2 : 0.17);
       const shY = lerp(shTop, shBot, d);
       const thTop = Math.asin(clamp((shTop - pivotY) / Lb, -1, 1));
@@ -2105,7 +2110,8 @@ function lyingLegCurl(kind: "dumbbell" | "machine" | "band"): Motion {
   };
 }
 
-function nordic(): Motion {
+/** Nordic curls. `band`: a band from overhead, looped round the chest, so the hands stay free to catch the floor. */
+function nordic(o: { band?: boolean } = {}): Motion {
   return {
     phases: [
       [0.5, 0, 0, "Kneel tall", 0.35],
@@ -2116,17 +2122,17 @@ function nordic(): Motion {
     load: "none",
     stance: 0.12,
     pose(B, d) {
-      const knee = V(0, 0.07);
+      const knee = V(0, KNEEL.knee);
       const a = lerp(0, 68, d);
       const dir = V(Math.sin(rad(a)), Math.cos(rad(a)));
-      const hip = add(knee, mul(dir, B.thigh * 0.995));
+      const hip = add(knee, mul(dir, B.thigh));
       const sh = add(hip, mul(dir, B.torso));
       const n = frontOf(a);
       const hand = add(lerpV(hip, sh, 0.8), mul(n, 0.15 + 0.2 * d));
       return {
         hip,
         sh,
-        ankle: V(-B.shin * 0.98, 0.08, 0.12),
+        ankle: ankleBehind(B, knee, 0.12),
         foot: 70,
         kneePole: V(0, -1, 0.1),
         hand: V(hand[0], hand[1] - 0.05 * d, 0.2),
@@ -2134,7 +2140,42 @@ function nordic(): Motion {
         headBlend: 0.2,
       };
     },
-    props: () => [rail(V(-0.48, 0.17, 0), 0.6, "z")],
+    props: () => {
+      const p: Prop[] = [rail(V(-0.48, 0.17, 0), 0.6, "z")];
+      if (o.band) p.push({ kind: "band", through: [V(-0.35, 2.1, 0), "upperBack"] });
+      return p;
+    },
+  };
+}
+
+/** Reverse Nordic: kneeling tall, then leaning back from the knees in one line, arms ahead for balance, and up with the thighs. */
+function reverseNordic(): Motion {
+  return {
+    phases: [
+      [0.5, 0, 0, "Kneel tall", 0.35],
+      [2.4, 0, 1, "Lean back · 2s", 0.7],
+      [0.4, 1, 1, "Stretch", 0.6],
+      [1.2, 1, 0, "Rise", 1],
+    ],
+    load: "none",
+    stance: 0.12,
+    pose(B, d) {
+      const knee = V(0, KNEEL.knee);
+      const lean = lerp(0, -48, d);
+      const hip = torsoAt({ ...B, torso: B.thigh }, knee, lean);
+      const sh = torsoAt(B, hip, lean);
+      const hand = swing(sh, reach(B) * 0.93, 80);
+      return {
+        hip,
+        sh,
+        ankle: ankleBehind(B, knee, 0.12),
+        foot: 70,
+        kneePole: V(1, 0, 0.1),
+        hand: V(hand[0], hand[1], B.shW),
+        elbowPole: V(0, -1, 0.3),
+        headBlend: lerp(0.2, 0.7, d),
+      };
+    },
   };
 }
 
@@ -2632,19 +2673,31 @@ function mountainClimber(): Motion {
       [0.4, 0, 1, "Drive", 1],
       [0.4, 1, 0, "Switch", 1],
     ],
+    // halfway the knees are passing each other, which looks like a bear crawl
+    still: 0,
     load: "none",
     stance: 0.1,
     grip: base.grip,
     pose(B, d) {
       const p = base.pose(B, 0);
-      const back = p.ankle as Vec;
-      const tuck = V(p.hip[0] - 0.08, 0.36, 0.12);
-      const at = (k: number, sgn: number): Vec => {
-        // An arc, so the knee clears the floor on its way forward.
-        const v = lerpV(back, tuck, k);
-        return V(v[0], v[1] + 0.15 * Math.sin(Math.PI * k), sgn * 0.11);
+      // a thigh is longer than a plank's hips are high, so the hips ride up a little to let the knees through
+      const hipY = p.hip[1] + 0.05 + 0.05 * Math.sin(Math.PI * d);
+      const hip = V(p.sh[0] - Math.sqrt(B.torso ** 2 - (p.sh[1] - hipY) ** 2), hipY);
+      // the thigh swings from the long leg behind (0) to the knee under the chest (1), and the shin trails it
+      const stride = (k: number, sgn: number) => {
+        const through = Math.sin(Math.PI * k);
+        const y = 0.15 + 0.06 * through;
+        const long = -Math.acos((hipY - y) / (legMax(B) * 0.985));
+        const a = lerp(long, rad(62), k);
+        const out = 0.3 * through + 0.08 * k;
+        const down = B.thigh * Math.sqrt(1 - out * out);
+        const thigh = V(Math.sin(a) * down, -Math.cos(a) * down, sgn * out * B.thigh);
+        const knee = add(V(hip[0], hip[1], sgn * B.hipW), thigh);
+        return { ankle: ankleBehind(B, knee, knee[2], y), pole: thigh, foot: lerp(38, 55, k) + 10 * through };
       };
-      return { ...p, ankle: per(at(d, -1), at(1 - d, 1)), kneePole: V(1, -0.2, 0.1) };
+      const L = stride(d, -1);
+      const R = stride(1 - d, 1);
+      return { ...p, hip, ankle: per(L.ankle, R.ankle), kneePole: per(L.pole, R.pole), foot: { L: L.foot, R: R.foot } };
     },
   };
 }
@@ -3101,17 +3154,24 @@ function spidermanPushUp(): Motion {
   });
 }
 
+/** The hands wide enough that one arm is straight along the floor when the chest is over the other. */
+const ARCHER = { width: 0.46, locked: true };
+/** A push-up shifted toward the hand on one side (`by` 1 or -1) as far as the other arm reaches when it's straight. */
+function overHand(B: Body, p: Pose, by: number): Pose {
+  const hand = handsLR(p);
+  const sh = add(p.sh, mul(norm(sub(p.sh, p.hip)), -B.shDrop));
+  const flat = Math.sqrt(Math.max(0, (reach(B) * 0.985) ** 2 - (sh[0] - hand.R[0]) ** 2 - (sh[1] - hand.R[1]) ** 2));
+  const s = V(0, 0, by * Math.max(0, B.shW + flat - hand.R[2]));
+  return { ...p, hip: add(p.hip, mul(s, 0.6)), sh: add(p.sh, s), hand, elbowPole: per(V(-1, 0.3, -0.7), V(-1, 0.3, 0.7)) };
+}
+
 function archerPushUp(o: { rings?: boolean }): Motion {
-  const base = pushUp({ width: 0.34, rings: o.rings });
-  return twoSided(base, ["Lower to one side", "Push"], (B, depth, sgn) => {
-    const p = base.pose(B, depth);
-    const s = V(0, 0, sgn * 0.2 * depth);
-    return { ...p, hip: add(p.hip, mul(s, 0.4)), sh: add(p.sh, s), hand: handsLR(p), elbowPole: per(V(-0.3, 0.4, -1), V(-0.3, 0.4, 1)) };
-  });
+  const base = pushUp({ ...ARCHER, rings: o.rings });
+  return twoSided(base, ["Lower to one side", "Push"], (B, depth, sgn) => overHand(B, base.pose(B, depth), sgn));
 }
 
 function typewriterPushUp(): Motion {
-  const base = pushUp({ width: 0.34 });
+  const base = pushUp(ARCHER);
   return {
     ...base,
     phases: [
@@ -3122,10 +3182,7 @@ function typewriterPushUp(): Motion {
     pose(B, d) {
       const u = clamp(d, 0, 1) * 4;
       const depth = u < 1 ? u : u > 3 ? 4 - u : 1;
-      const shift = u > 1 && u < 3 ? 0.2 * Math.sin(Math.PI * (u - 1)) : 0;
-      const p = base.pose(B, depth);
-      const s = V(0, 0, shift);
-      return { ...p, hip: add(p.hip, mul(s, 0.4)), sh: add(p.sh, s), hand: handsLR(p), elbowPole: per(V(-0.3, 0.4, -1), V(-0.3, 0.4, 1)) };
+      return overHand(B, base.pose(B, depth), u > 1 && u < 3 ? Math.sin(Math.PI * (u - 1)) : 0);
     },
   };
 }
@@ -3633,12 +3690,11 @@ function plankToPike(o: { slide?: boolean }): Motion {
 
 /** Hindu push-up: from a pike, swoop the chest down between the hands and up into an upward dog, then push back to the pike. */
 function hinduPushUp(): Motion {
-  // shoulder positions and the direction from the shoulders to the hips at the pike, the swoop and the upward dog
-  const keys = [
-    { sh: V(0.17, 0.47), phi: 144 },
-    { sh: V(0.6, 0.25), phi: 186 },
-    { sh: V(0.45, 0.58), phi: 220 },
-  ];
+  // shoulder positions and the direction from the shoulders to the hips at the pike and the swoop
+  const pike = { sh: V(0.17, 0.47), phi: 144 };
+  const swoop = { sh: V(0.6, 0.25), phi: 186 };
+  const hipOf = (B: Body, sh: Vec, phi: number) => add(sh, V(Math.cos(rad(phi)) * B.torso, Math.sin(rad(phi)) * B.torso));
+  const ankleOf = (B: Body, hip: Vec, sgn: number) => within(V(hip[0], hip[1], sgn * B.hipW), V(-0.8, 0.1, sgn * 0.12), legMax(B) * 0.99);
   return {
     phases: [
       [1.0, 0, 0.5, "Swoop down", 0.8],
@@ -3650,21 +3706,24 @@ function hinduPushUp(): Motion {
     stance: 0.12,
     pose(B, d) {
       const s = clamp(d, 0, 1) * 2;
-      const i = Math.min(1, Math.floor(s));
-      const t = s - i;
-      const a = keys[i]!,
-        b = keys[i + 1]!;
-      const sh = lerpV(a.sh, b.sh, t);
-      // the hips stay up through the swoop, so the thighs skim the floor
-      const phi = rad(lerp(a.phi, b.phi, t) - (i ? 11 * Math.sin(Math.PI * t ** 1.3) : 0));
-      const hip = add(sh, V(Math.cos(phi) * B.torso, Math.sin(phi) * B.torso));
-      const leg = legMax(B) * 0.99;
-      const ankle = (sgn: number) => within(V(hip[0], hip[1], sgn * B.hipW), V(-0.8, 0.1, sgn * 0.12), leg);
+      const t = Math.min(1, s);
+      let sh = lerpV(pike.sh, swoop.sh, t);
+      let hip = hipOf(B, sh, lerp(pike.phi, swoop.phi, t));
+      const ankle = per(ankleOf(B, hip, -1), ankleOf(B, hip, 1));
+      if (s > 1) {
+        // up into the dog on straight legs: the hips turn about the feet and the chest about the hips, so no knee folds down
+        const leg = sub(hip, ankle.R);
+        const l = Math.hypot(leg[0], leg[1]);
+        const up = lerp(Math.atan2(leg[1], leg[0]), rad(10), s - 1);
+        const chest = rad(lerp(swoop.phi - 180, 43, s - 1));
+        hip = V(ankle.R[0] + Math.cos(up) * l, ankle.R[1] + Math.sin(up) * l);
+        sh = add(hip, V(Math.cos(chest) * B.torso, Math.sin(chest) * B.torso));
+      }
       return {
         hip,
         sh,
-        ankle: per(ankle(-1), ankle(1)),
-        foot: lerp(30, -20, d),
+        ankle,
+        foot: lerp(30, 42, t),
         kneePole: V(0, -1, 0.1),
         hand: V(0.45, 0.03, 0.24),
         elbowPole: V(-0.8, 0.4, 0.5),
@@ -7340,7 +7399,7 @@ const MOTIONS: Record<string, () => Motion> = {
   "kb-swing": kbSwing,
   "single-leg-rdl": () => rdl({ load: "none", single: true }),
   "lying-leg-curl": () => lyingLegCurl("machine"),
-  "nordic-curl": nordic,
+  "nordic-curl": () => nordic(),
   "glute-bridge": () => bridge({}),
   "hip-thrust": () => bridge({ bench: true, bar: true }),
   "single-leg-hip-thrust": () => bridge({ bench: true, single: true }),
@@ -7436,7 +7495,7 @@ const MOTIONS: Record<string, () => Motion> = {
   "bear-crawl": bearCrawl,
   "tricep-dip-floor": () => dip({ bench: true }),
   "sissy-squat": sissySquat,
-  "reverse-nordic": nordic,
+  "reverse-nordic": reverseNordic,
   "cable-row-wide": seatedRow,
   "single-arm-cable-row": seatedRow,
   "close-grip-pulldown": () => pulldown(),
@@ -7899,7 +7958,7 @@ const MOTIONS: Record<string, () => Motion> = {
   "deep-squat-hold": () => squat({ hold: "arms" }),
   "box-pistol-squat": () => pistol({ box: true }),
   "assisted-pistol-squat": () => pistol({ assisted: true }),
-  "band-assisted-nordic": nordic,
+  "band-assisted-nordic": () => nordic({ band: true }),
   "hamstring-walkout": () => bridgeWalkout({}),
   "single-leg-db-calf-raise": () => calfRaise({ single: true, step: true, load: "dumbbell", hold: "R" }),
   "smith-seated-calf-raise": () => calfRaise({ machine: true, load: "none" }),

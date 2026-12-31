@@ -56,11 +56,12 @@ export const KINDS: readonly NewsKind[] = ["new", "better", "fixed"];
  */
 export const RELEASES: readonly AppRelease[] = [
   {
-    version: "0.85.2",
+    version: "0.85.3",
     day: "2026-12-31",
-    headline: "Burpees that stay above the floor, and What's new on the right day",
+    headline: "Burpees, mountain climbers and more stay above the floor, and What's new on the right day",
     changes: [
       { id: "burpeeFloor", kind: "fixed", icon: "dumbbell", route: "exercise/burpee" },
+      { id: "climberStride", kind: "fixed", icon: "dumbbell", route: "exercise/mountain-climber" },
       { id: "newsDay", kind: "fixed", icon: "calendar", route: "settings" },
     ],
   },

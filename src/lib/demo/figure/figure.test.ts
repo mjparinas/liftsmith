@@ -321,6 +321,83 @@ describe("knees, thighs and heads on the floor", () => {
   });
 });
 
+describe("climbers, archers, the hindu push-up, nordics, pigeon and the World's Greatest stretch", () => {
+  // Melvin, 2026-12-31: the last moves whose skin went 2.5 to 3.5 cm into the floor for a moment of the rep
+  const CLIMBERS = [
+    "mountain-climber",
+    "plank-knee-to-elbow",
+    "cross-body-mountain-climber",
+    "slow-mountain-climber",
+    "spiderman-plank",
+    "slider-mountain-climber",
+  ];
+  const MOVES = [
+    ...CLIMBERS,
+    "hindu-push-up",
+    "archer-push-up",
+    "ring-archer-push-up",
+    "typewriter-push-up",
+    "nordic-curl",
+    "band-assisted-nordic",
+    "reverse-nordic",
+    "stretch:worlds-greatest",
+    "stretch:pigeon",
+  ];
+  for (const key of KEYS)
+    for (const id of MOVES)
+      it(`${key}: ${id} keeps its skin out of the floor, as it plays`, () => {
+        const p = perform(id, BODIES[key], FIGURES[key]);
+        for (let i = 0; i < 40; i++) {
+          const out = skinAt(p, (i / 40) * p.rep, true);
+          let low = 0;
+          for (let k = 1; k < out.length; k += 3) low = Math.min(low, out[k]!);
+          expect(low, `${id} at ${i} of 40`).toBeGreaterThan(-0.01);
+        }
+      });
+
+  it("a climber drives one knee up under the chest, toes just off the floor, while the other leg is long behind", () => {
+    for (const key of KEYS)
+      for (const id of CLIMBERS) {
+        const B = BODIES[key];
+        const p = perform(id, B, FIGURES[key]);
+        // its picture is taken here too, not as the knees pass
+        expect(p.motion.still, id).toBe(0);
+        const { J } = p.posed(0);
+        expect(J.kneeR[0], id).toBeGreaterThan(J.hipR[0] + 0.3);
+        expect(J.ankleR[1], id).toBeLessThan(J.kneeR[1]);
+        expect(len(sub(J.ankleL, J.hipL)), id).toBeGreaterThan((B.thigh + B.shin) * 0.96);
+      }
+  });
+
+  it("an archer push-up keeps the far arm straight and the chest over the other hand", () => {
+    for (const key of KEYS) {
+      const B = BODIES[key];
+      const { J } = perform("archer-push-up", B, FIGURES[key]).posed(0.5);
+      expect(len(sub(J.shR, J.handR))).toBeGreaterThan((B.upper + B.fore) * 0.95);
+      expect(Math.abs(J.shL[2] - J.handL[2])).toBeLessThan(0.1);
+    }
+  });
+
+  it("a reverse Nordic leans back from the knees with the hips straight, where a Nordic curl leans forward", () => {
+    for (const key of KEYS) {
+      const { J } = perform("reverse-nordic", BODIES[key], FIGURES[key]).posed(1);
+      expect(J.shC[0]).toBeLessThan(J.hipC[0] - 0.2);
+      expect(J.hipC[0]).toBeLessThan(J.kneeR[0] - 0.2);
+      const thigh = (J.hipC[0] - J.kneeR[0]) / (J.hipC[1] - J.kneeR[1]);
+      expect((J.shC[0] - J.hipC[0]) / (J.shC[1] - J.hipC[1])).toBeCloseTo(thigh, 1);
+      expect(perform("nordic-curl", BODIES[key], FIGURES[key]).posed(1).J.shC[0]).toBeGreaterThan(0.2);
+    }
+  });
+
+  it("the band in a band-assisted nordic comes from overhead to the chest, leaving the hands free to catch the floor", () => {
+    const p = perform("band-assisted-nordic", BODIES.male, FIGURES.male);
+    const bands = (p.motion.props?.(BODIES.male) ?? []).filter((q) => q.kind === "band" || q.kind === "cable");
+    expect(bands).toHaveLength(1);
+    expect(bands[0]).toMatchObject({ kind: "band", through: [[expect.any(Number), 2.1, 0], "upperBack"] });
+    expect(p.hands.shut).toEqual({ L: false, R: false });
+  });
+});
+
 describe("the muscles and the lifter's own shape", () => {
   it("paints every muscle on both bodies, the same on the left and the right", () => {
     for (const key of KEYS) {
