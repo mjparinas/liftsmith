@@ -14,6 +14,7 @@ describe("security headers", () => {
     expect(h["X-Frame-Options"]).toBe("SAMEORIGIN");
     expect(h["X-Content-Type-Options"]).toBe("nosniff");
     expect(h["Strict-Transport-Security"]).toMatch(/max-age=\d{8}/);
+    expect(h["Link"]).toBe('</llms.txt>; rel="describedby"; type="text/markdown"');
   });
   it("leaves the camera and Bluetooth the web app uses", () => {
     expect(h["Permissions-Policy"]).toContain("camera=(self)");
